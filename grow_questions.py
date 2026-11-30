@@ -102,14 +102,16 @@ JSON schema per item:
 
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.75}
+        "generationConfig": {
+            "thinkingConfig": {"thinkingLevel": "MEDIUM"}
+        }
     }
     if use_search:
         body["tools"] = [{"google_search": {}}]
     else:
         body["generationConfig"]["responseMimeType"] = "application/json"
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={GEMINI_API_KEY}"
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
@@ -170,10 +172,12 @@ def upload_to_supabase(rows):
     url = f"{SUPABASE_URL}/rest/v1/questions"
     headers = {
         "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
         "Content-Type": "application/json",
         "Prefer": "resolution=ignore-duplicates,return=minimal",
     }
+    # Legacy service_role JWTs use Bearer; new sb_secret_ keys authenticate via apikey header alone
+    if not SUPABASE_SERVICE_KEY.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {SUPABASE_SERVICE_KEY}"
     req = urllib.request.Request(
         url,
         data=json.dumps(rows).encode("utf-8"),
