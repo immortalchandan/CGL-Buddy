@@ -599,7 +599,7 @@
           ARISE // CGL SYSTEM <span class="v-tag">v3.0</span>
         </div>
         <div class="hunter-line">
-          <span>Hunter:</span>
+          <span>Aspirant:</span>
           <button id="editNameBtn" class="hunter-name-btn" title="Edit Hunter Name">Sung Jin-Woo</button>
           <span id="hudRankBadge" class="rank-badge">E-Rank</span>
           <span id="hudTitleTag" class="chip">Awakened Aspirant</span>
@@ -632,12 +632,12 @@
   <!-- MAIN SEGMENTED NAVIGATION -->
   <div class="main-nav-wrap">
     <nav class="main-nav" aria-label="Main Modules">
-      <button class="nav-btn active" data-tab="command"><span class="nav-ico">🧭</span> <span class="nav-lbl">Command</span></button>
-      <button class="nav-btn" data-tab="dungeon"><span class="nav-ico">♾️</span> <span class="nav-lbl">Pattern Dungeon</span></button>
-      <button class="nav-btn" data-tab="redgate"><span class="nav-ico">⛩️</span> <span class="nav-lbl">Red Gate Mock</span></button>
-      <button class="nav-btn" data-tab="arena"><span class="nav-ico">⚔️</span> <span class="nav-lbl">Boss &amp; Gym</span></button>
-      <button class="nav-btn" data-tab="vault"><span class="nav-ico">📚</span> <span class="nav-lbl">PYQ &amp; Grimoire</span></button>
-      <button class="nav-btn" data-tab="shadows"><span class="nav-ico">👤</span> <span class="nav-lbl">Shadow Army</span> <span id="navShadowBadge" class="nav-badge" style="display:none">0</span></button>
+      <button class="nav-btn active" data-tab="command"><span class="nav-ico">🧭</span> <span class="nav-lbl">Dashboard</span></button>
+      <button class="nav-btn" data-tab="dungeon"><span class="nav-ico">♾️</span> <span class="nav-lbl">Topic Practice</span></button>
+      <button class="nav-btn" data-tab="redgate"><span class="nav-ico">⛩️</span> <span class="nav-lbl">Mock Tests</span></button>
+      <button class="nav-btn" data-tab="arena"><span class="nav-ico">⚔️</span> <span class="nav-lbl">Speed &amp; Skills</span></button>
+      <button class="nav-btn" data-tab="vault"><span class="nav-ico">📚</span> <span class="nav-lbl">Study &amp; PYQs</span></button>
+      <button class="nav-btn" data-tab="shadows"><span class="nav-ico">👤</span> <span class="nav-lbl">Mistake Vault</span> <span id="navShadowBadge" class="nav-badge" style="display:none">0</span></button>
     </nav>
   </div>
 
@@ -657,11 +657,11 @@
       </button>
       <button class="pillar-btn" id="pillarSpeedBtn">
         <div class="pillar-head">⚡ 3. Boost Speed</div>
-        <div class="pillar-sub">60s Speed-Math Gym &amp; Monarch Boss raids</div>
+        <div class="pillar-sub">Speed math, shortcuts, triage &amp; timed drills</div>
       </button>
       <button class="pillar-btn" id="pillarMockBtn">
         <div class="pillar-head">⛩️ 4. Exam Simulation</div>
-        <div class="pillar-sub">2026 Red Gate sectional-lock mock &amp; DEST</div>
+        <div class="pillar-sub">Sectional-lock full mocks, mini-mocks &amp; DEST</div>
       </button>
     </div>
 
@@ -684,7 +684,7 @@
       <div class="kpi-box">
         <div class="kpi-label">Patterns Mastered</div>
         <div class="kpi-val" id="kpiMastered">0 / 28</div>
-        <div class="kpi-sub" id="kpiDueShadows">0 Shadows Fading</div>
+        <div class="kpi-sub" id="kpiDueShadows">0 Due Mistakes</div>
       </div>
     </div>
 
@@ -693,11 +693,11 @@
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">📋 Daily Quest: Prepare to Become Strong</div>
-            <div class="card-sub">Complete daily targets or survive the 20s/Q Penalty Zone.</div>
+            <div class="card-title">📋 Daily Study Checklist</div>
+            <div class="card-sub">Complete your daily study targets to keep your consistency streak active.</div>
           </div>
           <span id="streakSafeChip" class="chip chip-ok">✓ Streak Consistent</span>
-          <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Penalty Drill (3Q)</button>
+          <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Missed-Day Catchup (3Q)</button>
         </div>
         <div id="dailyQuestList"></div>
         <div class="flex-between mt-12">
@@ -710,7 +710,7 @@
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">🎯 Plateau Finder &amp; Smart Recommender</div>
+            <div class="card-title">🎯 Weak Topic Finder</div>
             <div class="card-sub">Flags Accuracy &lt;60% and 2026 Speed Budget traps with instant raids.</div>
           </div>
           <button id="quickRandomDungeonBtn" class="btn btn-sm">⚡ Random Drill</button>
@@ -724,7 +724,7 @@
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">🏛️ Job Change Quest — Dream Post Tracker</div>
+            <div class="card-title">🏛️ Target Post Score Tracker</div>
             <div class="card-sub">Projected Tier-2 Paper I Score (/390) vs 2026 target cutoffs.</div>
           </div>
           <div class="flex-row">
@@ -765,7 +765,7 @@
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">⏳ Deep-Focus Raid Timer (Study Clock)</div>
+            <div class="card-title">⏳ Focus Study Timer (Pomodoro)</div>
             <div class="card-sub">Lock in distraction-free study sprints. Completes for +100 XP &amp; +50 💎.</div>
           </div>
           <span class="chip chip-ok" id="pomoTodayChip">0m Focused Today</span>
@@ -825,7 +825,7 @@
     <div class="glass card mb-12">
       <div class="card-header">
         <div>
-          <div class="card-title">♾️ Unlimited Questions &amp; Infinite Pattern Mastery Dungeon</div>
+          <div class="card-title">♾️ Unlimited Practice &amp; Weak-Pattern Mastery</div>
           <div class="card-sub">Drill infinite procedural Quant &amp; Reasoning variations or pattern-tagged English, GS &amp; Computer sets back-to-back until you shatter your plateau.</div>
         </div>
         <div class="seg-group">
@@ -860,7 +860,7 @@
           </select>
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button id="startDungeonBtn" class="btn btn-primary" style="width:100%;">⚔️ Enter Pattern Dungeon</button>
+          <button id="startDungeonBtn" class="btn btn-primary" style="width:100%;">▶ Start Practice</button>
         </div>
       </div>
     </div>
@@ -901,7 +901,7 @@
 
       <div class="flex-between mt-16" id="dgActions" style="display:none;">
         <div class="flex-row">
-          <button id="dgAriseBtn" class="btn btn-danger btn-sm" style="display:none;">👤 ARISE (Extract Shadow)</button>
+          <button id="dgAriseBtn" class="btn btn-danger btn-sm" style="display:none;">🔖 Save to Mistake Vault</button>
           <select id="dgErrorTagSel" class="select" style="width:auto;padding:6px 10px;font-size:12px;display:none;">
             <option value="Conceptual">Tag Mistake: Conceptual Gap</option>
             <option value="Silly">Tag Mistake: Silly / Calc Slip</option>
@@ -922,7 +922,7 @@
     <div id="rgLobby" class="glass card">
       <div class="card-header">
         <div>
-          <div class="card-title">⛩️ 2026 SSC CGL Red Gate — Sectional Lock Mock Simulator</div>
+          <div class="card-title">📝 2026 SSC CGL Sectional-Lock Mock Simulator</div>
           <div class="card-sub">Strict sectional timing with zero time rollover. Once a section locks, you advance immediately to the next gate.</div>
         </div>
         <span class="chip chip-bad">Zero Rollover Lock</span>
@@ -950,7 +950,7 @@
       </div>
 
       <div class="flex-row">
-        <button id="startRedGateBtn" class="btn btn-primary">⛩️ Enter Red Gate</button>
+        <button id="startRedGateBtn" class="btn btn-primary">▶ Start Mock Test</button>
         <button id="rgWarmupBtn" class="btn">🔥 3-Min Anti-Repeat Warmup</button>
       </div>
 
@@ -1048,13 +1048,13 @@
   <section id="tab-arena" class="view-section">
     <div class="flex-between mb-12">
       <div class="seg-group">
-        <button class="seg-btn active" data-subarena="boss">👑 Monarch Boss Raids</button>
-        <button class="seg-btn" data-subarena="gym">⚡ Speed-Math Mental Gym</button>
-        <button class="seg-btn" data-subarena="dest">⌨️ DEST Typing Raid</button>
-        <button class="seg-btn" data-subarena="triage">🎯 5s Triage</button>
-        <button class="seg-btn" data-subarena="sniper">⚡ Shortcut Sniper</button>
+        <button class="seg-btn active" data-subarena="boss">🏆 Timed Challenge</button>
+        <button class="seg-btn" data-subarena="gym">🔢 Speed Math</button>
+        <button class="seg-btn" data-subarena="dest">⌨️ DEST Typing Test</button>
+        <button class="seg-btn" data-subarena="triage">🎯 5s Skip/Solve</button>
+        <button class="seg-btn" data-subarena="sniper">⚡ Math Shortcuts</button>
         <button class="seg-btn" data-subarena="englab">📖 Tier-2 English</button>
-        <button class="seg-btn" data-subarena="nopen">🧠 15s No-Pen Quant</button>
+        <button class="seg-btn" data-subarena="nopen">🧠 15s Mental Quant</button>
       </div>
       <span class="chip">High-Intensity Combat Drills</span>
     </div>
@@ -1063,7 +1063,7 @@
     <div id="arena-boss" class="glass card">
       <div class="card-header">
         <div>
-          <div class="card-title">👑 Monarch Boss Raids</div>
+          <div class="card-title">🏆 Timed Challenge</div>
           <div class="card-sub">Fast accurate answers deal Critical Damage. Wrong answers drain your Hunter HP. Defeat Monarchs for Titles &amp; Crystals!</div>
         </div>
       </div>
@@ -1075,7 +1075,7 @@
     <div id="arena-gym" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">⚡ Speed-Math Mental Gym (60s Instant Dungeon)</div>
+          <div class="card-title">🔢 Speed Math (60s Instant Dungeon)</div>
           <div class="card-sub">Build lightning SSC CGL calculation reflexes: Squares (11–35), Cubes (1–20), Fraction ↔ %, and 2-Digit Vedic Multiplication.</div>
         </div>
         <select id="gymModeSel" class="select" style="width:auto;">
@@ -1107,7 +1107,7 @@
     <div id="arena-dest" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">⌨️ DEST Typing Raid — Session II Boss</div>
+          <div class="card-title">⌨️ DEST Typing Test — Session II Boss</div>
           <div class="card-sub">Live Net WPM, Key Depressions, Accuracy %, and Error % against SSC UR (≤20%) and CPT (≤5%) benchmarks.</div>
         </div>
         <div class="flex-row">
@@ -1165,7 +1165,7 @@
     <div id="arena-sniper" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">⚡ Shortcut Sniper Lab (&lt;10s Mental Kills)</div>
+          <div class="card-title">⚡ Math Shortcuts Lab (&lt;10s Mental Kills)</div>
           <div class="card-sub">Solve Quant without full calculation using Unit Digit, Digital Sum (Mod 9), Divisibility (11), and Value Putting.</div>
         </div>
         <div class="flex-row">
@@ -1257,7 +1257,7 @@
     <div id="arena-nopen" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">🧠 15-Second "No-Pen Mental Quant" Gauntlet</div>
+          <div class="card-title">🧠 15-Second Mental Quant Drill (No Pen)</div>
           <div class="card-sub">Zero scratchpad. Train instant mental solving of 1-liner Arithmetic to save 8–10 minutes in Tier-2 Maths.</div>
         </div>
         <div class="flex-row">
@@ -1280,11 +1280,11 @@
   <section id="tab-vault" class="view-section">
     <div class="flex-between mb-12">
       <div class="seg-group">
-        <button class="seg-btn active" data-subvault="learn">🎓 Learn Academy</button>
-        <button class="seg-btn" data-subvault="livegs">🌍 Live Hourly GS Feed</button>
-        <button class="seg-btn" data-subvault="pyq">🗂️ PYQ Vault (2019–2026)</button>
-        <button class="seg-btn" data-subvault="import">📥 Bulk JSON/CSV Importer</button>
-        <button class="seg-btn" data-subvault="grimoire">📖 Formula &amp; Vocab Grimoire</button>
+        <button class="seg-btn active" data-subvault="learn">🎓 Concept Lessons</button>
+        <button class="seg-btn" data-subvault="livegs">🌍 Daily GS News</button>
+        <button class="seg-btn" data-subvault="pyq">🗂️ PYQ Bank (2019–2026)</button>
+        <button class="seg-btn" data-subvault="import">📥 Import PYQs</button>
+        <button class="seg-btn" data-subvault="grimoire">📖 Formula Sheet</button>
       </div>
       <span class="chip" id="vaultCountChip">0 PYQs Stored</span>
     </div>
@@ -1293,7 +1293,7 @@
     <div id="vault-learn" class="glass card">
       <div class="card-header">
         <div>
-          <div class="card-title">🎓 Learn Academy — Zero-to-Shortcut SSC CGL Study Hub</div>
+          <div class="card-title">🎓 Concept Lessons — Zero-to-Shortcut SSC CGL Study Hub</div>
           <div class="card-sub">Learn new concepts from scratch, absorb 10-second shortcuts, drill active-recall flashcards, and jump straight into pattern mastery.</div>
         </div>
         <div class="seg-group">
@@ -1350,7 +1350,7 @@
     <div id="vault-livegs" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">🌍 Hourly Live GS Current Affairs &amp; Static GK Radar</div>
+          <div class="card-title">🌍 Daily GS Current Affairs &amp; Static GK Feed</div>
           <div class="card-sub">Auto-fetches live headlines, India polity/economy updates &amp; On-This-Day History via public CORS APIs and turns them into quizzable GS cards.</div>
         </div>
         <div class="flex-row">
@@ -1414,7 +1414,7 @@
     <div id="vault-grimoire" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">📖 Formula &amp; Vocab Grimoire (System Codex)</div>
+          <div class="card-title">📖 Formula Sheet (System Codex)</div>
           <div class="card-sub">High-yield SSC CGL shortcuts, idioms, Polity articles &amp; Excel keys. Mark memorized or launch an instant drill.</div>
         </div>
         <div class="flex-row">
@@ -1441,12 +1441,12 @@
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">👤 Shadow Army — Mistake Vault &amp; Decay SRS</div>
-            <div class="card-sub">Extracted mistakes decay over time. Re-battle fading shadows to rank them up to Marshal (Purified).</div>
+            <div class="card-title">🔁 Mistake Vault &amp; Spaced Revision</div>
+            <div class="card-sub">Saved mistakes resurface for spaced revision until you solve them consistently.</div>
           </div>
           <div class="flex-row">
             <button id="printCheatSheetBtn" class="btn btn-sm">🖨️ Print Last-Day Sheet</button>
-            <button id="battleDueShadowBtn" class="btn btn-primary btn-sm">⚔️ Re-Battle Fading Shadow</button>
+            <button id="battleDueShadowBtn" class="btn btn-primary btn-sm">🔁 Revise Due Mistake</button>
           </div>
         </div>
         <div id="shadowArmyList"></div>
@@ -1457,7 +1457,7 @@
         <div class="glass card">
           <div class="card-header">
             <div>
-              <div class="card-title">🧬 Hunter Stat Allocation</div>
+              <div class="card-title">📈 Study Perks &amp; Upgrades</div>
               <div class="card-sub">Earn Stat Points every level-up for permanent exam perks.</div>
             </div>
             <span class="chip chip-ok">Points Available: <strong id="statPointsVal">3</strong></span>
@@ -1468,7 +1468,7 @@
         <div class="glass card">
           <div class="card-header">
             <div>
-              <div class="card-title">🛒 System Shop</div>
+              <div class="card-title">🛒 Power-Ups Store</div>
               <div class="card-sub">Spend Mana Crystals on combat runes &amp; streak shields.</div>
             </div>
             <span class="stat-pill">💎 <span id="shopCrystals">250</span></span>
@@ -1570,9 +1570,9 @@
       penaltyPending: false,
       dailyQuests: [
         { id: 'dq1', label: 'Solve 10 Quant / Reasoning Variations', progress: 0, target: 10, done: false },
-        { id: 'dq2', label: 'Complete 1 Speed-Math or DEST Typing Raid', progress: 0, target: 1, done: false },
+        { id: 'dq2', label: 'Complete 1 Speed-Math or DEST Typing Practice', progress: 0, target: 1, done: false },
         { id: 'dq3', label: 'Learn 1 Concept or Review 5 Flashcards / Grimoire', progress: 0, target: 5, done: false },
-        { id: 'dq4', label: 'Purify 1 Shadow or Clear a Red Gate Section', progress: 0, target: 1, done: false }
+        { id: 'dq4', label: 'Revise 1 Saved Mistake or Complete a Mock Test', progress: 0, target: 1, done: false }
       ],
       dailyClaimed: false,
       patternStats: {}, // { patternKey: { subject, name, attempts, correct, totalTime, mastered } }
@@ -2623,7 +2623,7 @@
     const nextPost = DREAM_POSTS.slice().reverse().find(p => p.cutoff > state.projectedTier2);
     $('kpiTopPost').textContent = nextPost ? `Next Target: ${nextPost.name.split(' ')[0]} (${nextPost.cutoff})` : 'All Dream Cutoffs Cleared!';
     $('kpiMastered').textContent = `${masteredCount} / ${allPats.length}`;
-    $('kpiDueShadows').textContent = `${dueCount} Shadows Fading`;
+    $('kpiDueShadows').textContent = `${dueCount} Due Mistakes`;
     $('projectedScoreInput').value = state.projectedTier2;
 
     // Show Penalty Drill ONLY when a consistency day was missed
@@ -2697,7 +2697,7 @@
             <div style="font-weight:750;font-size:13.5px;">${s.name} <span class="chip" style="margin-left:6px;">${s.subject}</span></div>
             <div class="muted" style="font-size:12px;">${s.reason} · Launch 10-variation mastery streak</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-raid-subj="${s.subject}" data-raid-pat="${s.id}">⚔️ Break Plateau</button>
+          <button class="btn btn-primary btn-sm" data-raid-subj="${s.subject}" data-raid-pat="${s.id}">▶ Practice Now</button>
         `;
         pWrap.appendChild(div);
       });
@@ -2711,7 +2711,7 @@
             <div style="font-weight:750;font-size:13.5px;">${p.name} <span class="chip chip-bad" style="margin-left:6px;">${tag}</span></div>
             <div class="muted" style="font-size:12px;">${p.subject} · ${p.attempts} attempts · Avg ${p.avg}s</div>
           </div>
-          <button class="btn btn-danger btn-sm" data-raid-subj="${p.subject}" data-raid-pat="${p.id}">⚔️ Break Plateau</button>
+          <button class="btn btn-danger btn-sm" data-raid-subj="${p.subject}" data-raid-pat="${p.id}">▶ Practice Now</button>
         `;
         pWrap.appendChild(div);
       });
@@ -3103,12 +3103,12 @@
     rep.innerHTML = `
       <div class="card-header">
         <div>
-          <div class="card-title">⛩️ Red Gate Sectional Breakdown Report</div>
+          <div class="card-title">📝 Mock Test Sectional Breakdown Report</div>
           <div class="card-sub">Final Score: <strong>${totalScore.toFixed(2)} / ${maxScore}</strong> · ${wrongList.length} Mistakes Ready for ARISE</div>
         </div>
         <div class="flex-row">
-          ${wrongList.length ? `<button id="rgExtractAllBtn" class="btn btn-danger btn-sm">👤 ARISE All ${wrongList.length} Mistakes</button>` : ''}
-          <button id="rgBackLobbyBtn" class="btn btn-primary btn-sm">New Red Gate</button>
+          ${wrongList.length ? `<button id="rgExtractAllBtn" class="btn btn-danger btn-sm">🔖 Save All ${wrongList.length} Mistakes</button>` : ''}
+          <button id="rgBackLobbyBtn" class="btn btn-primary btn-sm">New Mock Test</button>
         </div>
       </div>
       <div class="grid-3 mb-12">
@@ -3505,7 +3505,7 @@
         <div class="quest-row" style="align-items:flex-start;flex-direction:column;">
           <div class="flex-between" style="width:100%;">
             <div class="flex-row">${statusChip}<span class="chip">${s.subject} · ${s.pattern}</span></div>
-            <button class="btn btn-primary btn-sm" data-rebattle="${s.id}">⚔️ Re-Battle</button>
+            <button class="btn btn-primary btn-sm" data-rebattle="${s.id}">🔁 Revise</button>
           </div>
           <div style="font-size:13px;font-weight:600;margin-top:4px;">${s.q.slice(0, 140)}${s.q.length > 140 ? '...' : ''}</div>
           <input class="input" style="margin-top:7px;padding:6px 10px;font-size:12px;" data-shnote="${s.id}" placeholder="Why I missed this (saved to Last-Day Cheat Sheet)..." value="${(s.note || '').replace(/"/g, '&quot;')}">
@@ -5332,8 +5332,8 @@ ${a} × ${b} + ${c}`,
    * 16G. SUPABASE FREE-TIER AUTH & CROSS-DEVICE CLOUD SYNC
    * ========================================================================= */
   // Optional: Hardcode your free Supabase URL & Anon Key here before hosting on GitHub Pages / Netlify / Vercel
-  const DEFAULT_SUPABASE_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_ANON_KEY = '';
   const CLOUD_CFG_KEY = 'arise_cgl_v3_supabase_cfg';
 
   const SUPABASE_SQL_SCHEMA = `create table if not exists public.hunter_saves (
