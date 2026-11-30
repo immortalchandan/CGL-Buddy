@@ -1,0 +1,32 @@
+name: Auto-Grow All SSC CGL Topics
+
+on:
+  schedule:
+    # Runs automatically every 6 hours, growing EVERY SSC CGL subject & topic
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      subject_focus:
+        description: 'Run all topics (all) or one subject (Quant, Reasoning, English, GS, Computer)'
+        required: false
+        default: 'all'
+
+jobs:
+  generate-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate fresh questions across EVERY topic and upload to Supabase
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUBJECT_FOCUS: ${{ github.event.inputs.subject_focus || 'all' }}
+        run: python3 scripts/grow_questions.py
