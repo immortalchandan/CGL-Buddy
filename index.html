@@ -1283,10 +1283,9 @@
         <button class="seg-btn active" data-subvault="learn">🎓 Concept Lessons</button>
         <button class="seg-btn" data-subvault="livegs">🌍 Daily GS News</button>
         <button class="seg-btn" data-subvault="pyq">🗂️ PYQ Bank (2019–2026)</button>
-        <button class="seg-btn" data-subvault="import">📥 Import PYQs</button>
         <button class="seg-btn" data-subvault="grimoire">📖 Formula Sheet</button>
       </div>
-      <span class="chip" id="vaultCountChip">0 PYQs Stored</span>
+      <div class="flex-row"><span class="chip chip-ok" id="cloudDbCountChip">☁️ 0 DB Qs</span><button id="refreshCloudDbBtn" class="btn btn-sm">🔄 Sync DB</button><span class="chip" id="vaultCountChip">0 PYQs Stored</span></div>
     </div>
 
     <!-- LEARN ACADEMY: MICRO-LESSONS + ACTIVE-RECALL FLASHCARDS -->
@@ -1388,26 +1387,6 @@
         </select>
       </div>
       <div id="pyqListWrap"></div>
-    </div>
-
-    <!-- BULK IMPORTER -->
-    <div id="vault-import" class="glass card" style="display:none;">
-      <div class="card-header">
-        <div>
-          <div class="card-title">📥 Bulk PYQ JSON / CSV Importer</div>
-          <div class="card-sub">Load thousands of your own SSC CGL PYQs directly into local browser storage.</div>
-        </div>
-        <button id="loadSampleImportBtn" class="btn btn-sm">Paste Sample JSON</button>
-      </div>
-      <p class="muted mb-12">JSON array format: <code>[{"year":2025,"tier":"Tier-1","shift":"Shift 1","subject":"Quant","pattern":"Percentage","q":"...","opts":["A","B","C","D"],"ans":0,"sol":"..."}]</code> — or CSV with header <code>year,tier,shift,subject,pattern,q,optA,optB,optC,optD,ans,sol</code>.</p>
-      <textarea id="bulkImportText" class="textarea" placeholder="Paste JSON array or CSV rows here..."></textarea>
-      <div class="flex-between mt-12">
-        <input id="bulkFileInput" type="file" accept=".json,.csv,.txt" style="font-size:12.5px;">
-        <div class="flex-row">
-          <button id="exportPyqBtn" class="btn btn-sm">📤 Export All PYQs (JSON)</button>
-          <button id="runImportBtn" class="btn btn-primary">Import Into Vault</button>
-        </div>
-      </div>
     </div>
 
     <!-- FORMULA & VOCAB GRIMOIRE -->
@@ -2431,22 +2410,41 @@
   // Unified pattern catalog
   function getAllPatterns() {
     const list = [];
-    QUANT_GENERATORS.forEach(g => list.push({ id: g.id, name: g.name, subject: 'Quant', procedural: true }));
-    REASONING_GENERATORS.forEach(g => list.push({ id: g.id, name: g.name, subject: 'Reasoning', procedural: true }));
     const seen = new Set();
-    STATIC_BANK.forEach(q => {
-      if (!seen.has(q.patternId)) {
-        seen.add(q.patternId);
-        list.push({ id: q.patternId, name: q.pattern, subject: q.subject, procedural: false });
-      }
-    });
+    const addPat = (id, name, subject, procedural, topic) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      list.push({ id, name, subject, procedural, topic: topic || (typeof inferTopic === 'function' ? inferTopic(subject, name) : 'General') });
+    };
+    QUANT_GENERATORS.forEach(g => addPat(g.id, g.name, 'Quant', true));
+    REASONING_GENERATORS.forEach(g => addPat(g.id, g.name, 'Reasoning', true));
+    STATIC_BANK.forEach(q => addPat(q.patternId, q.pattern, q.subject, false));
     if (state.liveGsQuestions && state.liveGsQuestions.length) {
-      list.push({ id: 'g_live_ca', name: 'Live Hourly Current Affairs', subject: 'GS', procedural: false });
+      addPat('g_live_ca', 'Live Hourly Current Affairs', 'GS', false, 'Current Affairs');
     }
+    (window._cloudQuestions || []).forEach(q => {
+      const pid = q.patternId || ('db_' + (q.subject || 'GS') + '_' + (q.pattern || 'General').toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+      addPat(pid, q.pattern || 'Cloud Bank', q.subject || 'GS', false, q.topic);
+    });
     return list;
   }
 
   function generateQuestionFor(subject, patternId = null, diff = 2) {
+    const allPats = typeof getAllPatterns === 'function' ? getAllPatterns() : [];
+    const targetPatObj = patternId ? allPats.find(p => p.id === patternId) : null;
+    const dbPool = (window._cloudQuestions || []).filter(x =>
+      x.subject === subject &&
+      (!patternId || x.patternId === patternId || (targetPatObj && x.pattern.toLowerCase() === targetPatObj.name.toLowerCase()))
+    );
+    const useDbItem = (pool) => {
+      const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool);
+      const cor = item.opts[item.ans];
+      const sh = shuffle(item.opts);
+      return { ...item, opts: sh, ans: sh.indexOf(cor), hint: item.hint || ('Focus on ' + item.pattern) };
+    };
+    if (dbPool.length && ( (patternId && patternId.startsWith('db_')) || Math.random() < 0.72 )) {
+      return useDbItem(dbPool);
+    }
     if (subject === 'Quant') {
       const gen = patternId ? QUANT_GENERATORS.find(g => g.id === patternId) : pick(QUANT_GENERATORS);
       return (gen || QUANT_GENERATORS[0]).generate(diff);
@@ -2460,11 +2458,21 @@
       }
       return q;
     }
-    const combinedStatic = subject === 'GS' && state.liveGsQuestions && state.liveGsQuestions.length
-      ? [...state.liveGsQuestions, ...STATIC_BANK]
-      : STATIC_BANK;
+    const combinedStatic = [
+      ...dbPool,
+      ...(subject === 'GS' && state.liveGsQuestions && state.liveGsQuestions.length ? state.liveGsQuestions : []),
+      ...STATIC_BANK
+    ];
     const pool = combinedStatic.filter(x => x.subject === subject && (!patternId || x.patternId === patternId));
-    const item = pick(pool.length ? pool : STATIC_BANK);
+    const activePool = pool.length ? pool : STATIC_BANK;
+    if (!window._seenStaticQs) window._seenStaticQs = new Set();
+    let freshStatic = activePool.filter(x => !window._seenStaticQs.has(x.q));
+    if (!freshStatic.length) {
+      activePool.forEach(x => window._seenStaticQs.delete(x.q));
+      freshStatic = activePool;
+    }
+    const item = pick(freshStatic);
+    if (item && item.q) window._seenStaticQs.add(item.q);
     // Shuffle options cleanly so repetition isn't memorized by option position
     const correctText = item.opts[item.ans];
     const shuffledOpts = shuffle(item.opts);
@@ -2795,12 +2803,25 @@
   function populatePatternSelect() {
     const subj = $('dungeonSubjectSel').value;
     const pats = getAllPatterns().filter(p => p.subject === subj);
+    const byTopic = {};
+    pats.forEach(p => {
+      const t = p.topic || 'General';
+      if (!byTopic[t]) byTopic[t] = [];
+      byTopic[t].push(p);
+    });
     const sel = $('dungeonPatternSel');
-    sel.innerHTML = pats.map(p => {
-      const ps = state.patternStats[p.id];
-      const badge = ps && ps.mastered ? ' ★ Mastered' : (p.procedural ? ' (∞)' : '');
-      return `<option value="${p.id}">${p.name}${badge}</option>`;
-    }).join('');
+    const prev = sel.value;
+    sel.innerHTML = Object.entries(byTopic).map(([topic, items]) => `
+      <optgroup label="${topic}">
+        ${items.map(p => {
+          const ps = state.patternStats[p.id];
+          const dbCnt = (window._cloudQuestions || []).filter(x => x.patternId === p.id || (x.subject === p.subject && x.pattern === p.name)).length;
+          const badge = ps && ps.mastered ? ' ★ Mastered' : (dbCnt ? ` (${dbCnt} DB)` : (p.procedural ? ' (∞)' : ''));
+          return `<option value="${p.id}">${p.name}${badge}</option>`;
+        }).join('')}
+      </optgroup>
+    `).join('');
+    if (prev && pats.some(p => p.id === prev)) sel.value = prev;
   }
 
   function launchPatternDungeon(subject, patternId) {
@@ -3359,7 +3380,7 @@
   /* =========================================================================
    * 13. PYQ VAULT, BULK IMPORTER & GRIMOIRE
    * ========================================================================= */
-  function getAllPyqs() { return [...state.customPyqs, ...BUILTIN_PYQS]; }
+  function getAllPyqs() { return [...(window._cloudQuestions || []), ...state.customPyqs, ...BUILTIN_PYQS]; }
 
   function renderPyqVault() {
     const all = getAllPyqs();
@@ -3386,7 +3407,7 @@
 
     const wrap = $('pyqListWrap');
     if (!filtered.length) {
-      wrap.innerHTML = `<div class="muted">No PYQs match these filters. Try clearing filters or importing your own bank.</div>`;
+      wrap.innerHTML = `<div class="muted">No questions match these filters. Try clearing filters or syncing your cloud database.</div>`;
       return;
     }
     wrap.innerHTML = filtered.slice(0, 40).map((p, idx) => `
@@ -3414,39 +3435,6 @@
         btn.textContent = open ? 'Show Answer' : 'Hide Answer';
       });
     });
-  }
-
-  function runBulkImport() {
-    const raw = $('bulkImportText').value.trim();
-    if (!raw) { toast('Paste JSON or CSV data first.'); return; }
-    let imported = [];
-    try {
-      if (raw.startsWith('[')) {
-        const arr = JSON.parse(raw);
-        imported = arr.filter(x => x && x.q && Array.isArray(x.opts) && x.opts.length >= 2);
-      } else {
-        const lines = raw.split(/\r?\n/).filter(l => l.trim());
-        const start = lines[0].toLowerCase().includes('year') ? 1 : 0;
-        for (let i = start; i < lines.length; i++) {
-          const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
-          if (cols.length >= 11) {
-            imported.push({
-              year: Number(cols[0]) || 2025, tier: cols[1] || 'Tier-1', shift: cols[2] || 'Imported',
-              subject: cols[3] || 'Quant', pattern: cols[4] || 'General', q: cols[5],
-              opts: [cols[6], cols[7], cols[8], cols[9]], ans: Number(cols[10]) || 0, sol: cols[11] || ''
-            });
-          }
-        }
-      }
-      if (!imported.length) { toast('No valid PYQ rows detected. Check format.'); return; }
-      state.customPyqs = [...imported, ...state.customPyqs];
-      saveState();
-      renderPyqVault();
-      toast(`📥 Imported ${imported.length} PYQs into local Vault!`);
-      $('bulkImportText').value = '';
-    } catch (e) {
-      toast('Import parse error: verify valid JSON array or CSV.');
-    }
   }
 
   function renderGrimoire() {
@@ -3719,7 +3707,7 @@
     b.addEventListener('click', () => {
       document.querySelectorAll('[data-subvault]').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
-      ['learn', 'livegs', 'pyq', 'import', 'grimoire'].forEach(k => $(`vault-${k}`).style.display = k === b.dataset.subvault ? 'block' : 'none');
+      ['learn', 'livegs', 'pyq', 'grimoire'].forEach(k => $(`vault-${k}`).style.display = k === b.dataset.subvault ? 'block' : 'none');
     });
   });
 
@@ -3893,29 +3881,6 @@
   ['pyqSearchInput', 'pyqYearSel', 'pyqTierSel', 'pyqSubjSel'].forEach(id => {
     $(id).addEventListener('input', renderPyqVault);
     $(id).addEventListener('change', renderPyqVault);
-  });
-  $('loadSampleImportBtn').addEventListener('click', () => {
-    $('bulkImportText').value = JSON.stringify([
-      { year: 2026, tier: 'Tier-1', shift: '16 Sep Shift 2', subject: 'Quant', pattern: 'Time & Work', q: 'A does a work in 10 days and B in 15 days. Together they finish it in?', opts: ['6 days', '5 days', '8 days', '7.5 days'], ans: 0, sol: 'LCM=30; eff 3+2=5; 30/5 = 6 days.' },
-      { year: 2025, tier: 'Tier-2', shift: 'Paper I', subject: 'GS', pattern: 'Indian Polity', q: 'Which Article deals with Money Bills?', opts: ['Article 110', 'Article 112', 'Article 108', 'Article 123'], ans: 0, sol: 'Article 110 defines Money Bills.' }
-    ], null, 2);
-  });
-  $('runImportBtn').addEventListener('click', runBulkImport);
-  $('bulkFileInput').addEventListener('change', (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => { $('bulkImportText').value = reader.result; toast('File loaded into editor. Click Import Into Vault.'); };
-    reader.readAsText(f);
-  });
-  $('exportPyqBtn').addEventListener('click', () => {
-    const data = JSON.stringify(getAllPyqs(), null, 2);
-    const blob = new Blob([data], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'arise_cgl_pyq_vault.json';
-    a.click();
-    toast('📤 Exported PYQ Vault JSON.');
   });
   $('grimoireSearch').addEventListener('input', renderGrimoire);
   $('grimoireCatSel').addEventListener('change', renderGrimoire);
@@ -4095,6 +4060,7 @@
   renderRootTrees();
   renderRcLab();
   updateCloudHudBtn();
+  fetchCloudQuestions(true);
   if (cloud.accessToken && cloud.userId) pullStateFromCloud(true);
   renderLiveGsFeed();
     toast('🌍 Added to Live GS Quiz Bank & Pattern Dungeon!');
@@ -4615,7 +4581,18 @@
   function nextTriageCard() {
     clearInterval(trState.timerId);
     trState.active = true;
-    trState.item = pick(TRIAGE_ITEMS);
+    const dbTriage = (window._cloudQuestions || []).length && Math.random() < 0.6
+      ? (() => {
+          const q = pickFreshFromPool(window._cloudQuestions);
+          const len = q.q.length;
+          const best = len < 95 ? 'solve' : (len < 185 ? 'round2' : 'skip');
+          const why = best === 'solve' ? `Concise ${q.subject} (${q.pattern}) question — high ROI in Round-1!`
+            : best === 'round2' ? `Moderate ${q.subject} (${q.pattern}) setup — best solved in Round-2.`
+            : `Lengthy ${q.subject} (${q.pattern}) stem — skip first to protect your sectional clock!`;
+          return { q: q.q, best, why };
+        })()
+      : null;
+    trState.item = dbTriage || pick(TRIAGE_ITEMS);
     trState.tLeft = 5.0;
     $('triageFeedback').style.display = 'none';
     $('triagePromptStatus').textContent = 'DECIDE NOW! Solve, Round-2, or Skip?';
@@ -5218,6 +5195,13 @@ ${a} × ${b} + ${c}`,
   let np = { active: false, q: null, tLeft: 15.0, timerId: null, streak: 0 };
 
   function genNoPenQ() {
+    const shortDbQuant = (window._cloudQuestions || []).filter(x => x.subject === 'Quant' && x.q.length <= 125 && x.opts.length === 4);
+    if (shortDbQuant.length && Math.random() < 0.55) {
+      const item = pickFreshFromPool(shortDbQuant);
+      const cor = item.opts[item.ans];
+      const sh = shuffle(item.opts);
+      return { q: item.q, opts: sh, ans: sh.indexOf(cor), sol: item.sol || ('Pattern: ' + item.pattern) };
+    }
     const kind = pick(['pct', 'si', 'avg', 'ratio']);
     if (kind === 'pct') {
       const p = pick([10, 15, 20, 25, 30, 40]);
@@ -5332,8 +5316,8 @@ ${a} × ${b} + ${c}`,
    * 16G. SUPABASE FREE-TIER AUTH & CROSS-DEVICE CLOUD SYNC
    * ========================================================================= */
   // Optional: Hardcode your free Supabase URL & Anon Key here before hosting on GitHub Pages / Netlify / Vercel
-  const DEFAULT_SUPABASE_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_ANON_KEY = '';
   const CLOUD_CFG_KEY = 'arise_cgl_v3_supabase_cfg';
 
   const SUPABASE_SQL_SCHEMA = `create table if not exists public.hunter_saves (
@@ -5585,6 +5569,112 @@ create policy "Users manage own save" on public.hunter_saves
   }
 
   $('cloudSyncBtn').addEventListener('click', openCloudSyncModal);
+
+  /* =========================================================================
+   * 16H. SUPABASE SHARED QUESTION BANK (THOUSANDS OF CLOUD QUESTIONS)
+   * ========================================================================= */
+  window._cloudQuestions = [];
+  window._seenCloudIds = new Set();
+
+  function inferTopic(subj, pat) {
+    const p = (pat || '').toLowerCase();
+    if (subj === 'Quant') {
+      if (/geo|trig|mens|algebra|circle|triangle|cylinder|height|coord/.test(p)) return 'Advance Maths';
+      if (/di|chart|graph|data|table/.test(p)) return 'Data Interpretation';
+      return 'Arithmetic';
+    }
+    if (subj === 'Reasoning') {
+      if (/visual|dice|mirror|water|triangle|paper|figure/.test(p)) return 'Non-Verbal & Visual';
+      return 'Verbal & Analytical';
+    }
+    if (subj === 'English') {
+      if (/vocab|idiom|syn|ant|one-word|root/.test(p)) return 'Vocabulary';
+      if (/cloze|rc|pqrs|para|comprehension/.test(p)) return 'Reading & Cloze';
+      return 'Grammar';
+    }
+    if (subj === 'GS') {
+      if (/polity|constit|article/.test(p)) return 'Polity';
+      if (/hist|modern|ancient|medieval/.test(p)) return 'History';
+      if (/sci|bio|phys|chem/.test(p)) return 'General Science';
+      if (/geo|river|pass/.test(p)) return 'Geography';
+      if (/current|live|news/.test(p)) return 'Current Affairs';
+      return 'Static GK';
+    }
+    if (subj === 'Computer') {
+      if (/net|osi|cyber|protocol|mail/.test(p)) return 'Networking & Security';
+      return 'MS Office & Basics';
+    }
+    return 'General';
+  }
+
+  function pickFreshFromPool(pool) {
+    if (!pool.length) return null;
+    let fresh = pool.filter(x => !x._dbId || !window._seenCloudIds.has(x._dbId));
+    if (!fresh.length) {
+      pool.forEach(x => { if (x._dbId) window._seenCloudIds.delete(x._dbId); });
+      fresh = pool;
+    }
+    const chosen = pick(fresh);
+    if (chosen && chosen._dbId) window._seenCloudIds.add(chosen._dbId);
+    return chosen;
+  }
+
+  function normalizeDbRow(r) {
+    let opts = [];
+    try { opts = Array.isArray(r.opts) ? r.opts : (typeof r.opts === 'string' ? JSON.parse(r.opts) : []); } catch (e) { opts = []; }
+    const subj = r.subject || 'GS';
+    const pat = r.pattern || r.topic || 'General';
+    const topic = (r.topic && r.topic !== 'General') ? r.topic : inferTopic(subj, pat);
+    return {
+      _dbId: r.id || ('db_' + Math.random().toString(36).slice(2)),
+      year: Number(r.year) || 2026,
+      tier: r.tier || 'Tier-1',
+      shift: r.shift || 'Cloud DB',
+      subject: subj,
+      topic,
+      pattern: pat,
+      patternId: r.pattern_id || ('db_' + subj + '_' + pat.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
+      q: r.q || '',
+      opts,
+      ans: Number(r.ans) || 0,
+      sol: r.sol || ''
+    };
+  }
+
+  async function fetchCloudQuestions(silent = true) {
+    const chip = $('cloudDbCountChip');
+    if (!cloud.url || !cloud.anonKey) {
+      if (chip) chip.textContent = '☁️ Local Bank';
+      return;
+    }
+    try {
+      let rows = [];
+      for (let page = 0; page < 5; page++) {
+        const from = page * 1000, to = from + 999;
+        const res = await fetch(`${cloud.url}/rest/v1/questions?select=*&order=id.desc`, {
+          headers: { ...sbHeaders(false), 'Range': `${from}-${to}` }
+        });
+        if (!res.ok) { if (page === 0) throw new Error('HTTP ' + res.status); break; }
+        const batch = await res.json();
+        if (!Array.isArray(batch) || !batch.length) break;
+        rows = rows.concat(batch);
+        if (batch.length < 1000) break;
+      }
+      if (Array.isArray(rows)) {
+        window._cloudQuestions = rows.map(normalizeDbRow).filter(x => x.q && x.opts.length >= 2);
+        if (chip) chip.textContent = `☁️ ${window._cloudQuestions.length} DB Qs`;
+        populatePatternSelect();
+        renderPyqVault();
+        renderCommand();
+        if (!silent) toast(`☁️ Loaded ${window._cloudQuestions.length} questions from Cloud Database!`);
+      }
+    } catch (e) {
+      if (chip) chip.textContent = '☁️ DB Offline';
+      if (!silent) toast('Could not load cloud questions. Verify the "questions" table exists in Supabase.');
+    }
+  }
+
+  $('refreshCloudDbBtn').addEventListener('click', () => fetchCloudQuestions(false));
 
   /* =========================================================================
    * 17. BOOTSTRAP
