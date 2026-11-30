@@ -617,8 +617,8 @@
         <button id="tier2Btn" class="seg-btn" data-tier="T2">Tier-2 (+3/-1)</button>
       </div>
 
-      <button id="cloudSyncBtn" class="btn btn-sm" title="Supabase Cloud Login & Cross-Device Sync">☁️ Cloud Sync</button>
-      <button id="themeToggleBtn" class="btn btn-sm" title="Toggle Monarch Frost / Shadow Obsidian">🌙 Obsidian</button>
+      <button id="cloudSyncBtn" class="btn btn-sm" title="Sign in to sync your progress across devices">Sign In</button>
+      <button id="themeToggleBtn" class="btn btn-sm" style="width:36px;height:36px;padding:0;border-radius:999px;" aria-label="Toggle Light and Dark Mode" title="Switch Theme"></button>
     </div>
   </header>
 
@@ -696,7 +696,8 @@
             <div class="card-title">📋 Daily Quest: Prepare to Become Strong</div>
             <div class="card-sub">Complete daily targets or survive the 20s/Q Penalty Zone.</div>
           </div>
-          <button id="launchPenaltyBtn" class="btn btn-danger btn-sm">⚠️ Penalty Drill (3Q)</button>
+          <span id="streakSafeChip" class="chip chip-ok">✓ Streak Consistent</span>
+          <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Penalty Drill (3Q)</button>
         </div>
         <div id="dailyQuestList"></div>
         <div class="flex-between mt-12">
@@ -1565,6 +1566,8 @@
       totalCorrect: 0,
       totalTimeSec: 0,
       dailyDate: new Date().toISOString().slice(0, 10),
+      lastActiveDate: new Date().toISOString().slice(0, 10),
+      penaltyPending: false,
       dailyQuests: [
         { id: 'dq1', label: 'Solve 10 Quant / Reasoning Variations', progress: 0, target: 10, done: false },
         { id: 'dq2', label: 'Complete 1 Speed-Math or DEST Typing Raid', progress: 0, target: 1, done: false },
@@ -1605,6 +1608,11 @@
       merged.mistakeTypes = Object.assign(def.mistakeTypes, parsed.mistakeTypes || {});
       const today = new Date().toISOString().slice(0, 10);
       if (merged.dailyDate !== today) {
+        const prevDate = merged.lastActiveDate || merged.dailyDate;
+        const gapDays = Math.round((new Date(today).getTime() - new Date(prevDate).getTime()) / 86400000);
+        if (gapDays > 1 || (gapDays >= 1 && !merged.dailyClaimed)) {
+          merged.penaltyPending = true;
+        }
         merged.dailyDate = today;
         merged.dailyClaimed = false;
         merged.dailyQuests = def.dailyQuests;
@@ -2565,7 +2573,10 @@
    * ========================================================================= */
   function renderHud() {
     document.documentElement.setAttribute('data-theme', state.theme);
-    $('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️ Monarch Frost' : '🌙 Shadow Obsidian';
+    const sunIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const moonIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    $('themeToggleBtn').innerHTML = state.theme === 'dark' ? sunIcon : moonIcon;
+    $('themeToggleBtn').title = state.theme === 'dark' ? 'Switch to Monarch Frost (Light Mode)' : 'Switch to Shadow Obsidian (Dark Mode)';
 
     $('tier1Btn').classList.toggle('active', state.tierMode === 'T1');
     $('tier2Btn').classList.toggle('active', state.tierMode === 'T2');
@@ -2614,6 +2625,12 @@
     $('kpiMastered').textContent = `${masteredCount} / ${allPats.length}`;
     $('kpiDueShadows').textContent = `${dueCount} Shadows Fading`;
     $('projectedScoreInput').value = state.projectedTier2;
+
+    // Show Penalty Drill ONLY when a consistency day was missed
+    const penBtn = $('launchPenaltyBtn');
+    const safeChip = $('streakSafeChip');
+    if (penBtn) penBtn.style.display = state.penaltyPending ? 'inline-flex' : 'none';
+    if (safeChip) safeChip.style.display = state.penaltyPending ? 'none' : 'inline-flex';
 
     // Daily Quests (Clickable to Launch + Live Progress)
     const qWrap = $('dailyQuestList');
@@ -3621,6 +3638,8 @@
       clearInterval(tId);
       if (idx >= 3) {
         const survived = correct >= 2;
+        state.penaltyPending = false;
+        state.lastActiveDate = new Date().toISOString().slice(0, 10);
         if (survived) {
           awardRewards(75, 35, '⚠️ Penalty Zone Survived');
         } else if (state.shields > 0) {
@@ -3632,6 +3651,7 @@
           saveState();
           renderHud();
         }
+        renderCommand();
         openModal(`
           <div class="card-title mb-12">${survived ? '🏆 Penalty Zone Survived!' : '⚠️ Penalty Triggered'}</div>
           <p class="muted mb-12">You scored <strong>${correct} / 3</strong>. ${survived ? 'Your streak is safe and bonus XP was awarded.' : 'A Streak Freeze Shield was consumed (or streak reset to 1d).'}</p>
@@ -3735,6 +3755,8 @@
   $('claimDailyBtn').addEventListener('click', () => {
     if (state.dailyClaimed) return;
     state.dailyClaimed = true;
+    state.lastActiveDate = new Date().toISOString().slice(0, 10);
+    state.penaltyPending = false;
     state.streak += 1;
     saveState();
     awardRewards(120, 60, '📋 Daily Quest Completed');
@@ -5353,11 +5375,11 @@ create policy "Users manage own save" on public.hunter_saves
     const btn = $('cloudSyncBtn');
     if (!btn) return;
     if (cloud.accessToken && cloud.email) {
-      btn.textContent = '☁️ Synced';
+      btn.textContent = 'Signed In ✓';
       btn.style.borderColor = 'var(--success)';
       btn.style.color = 'var(--success)';
     } else {
-      btn.textContent = '☁️ Cloud Sync';
+      btn.textContent = 'Sign In';
       btn.style.borderColor = '';
       btn.style.color = '';
     }
@@ -5477,49 +5499,36 @@ create policy "Users manage own save" on public.hunter_saves
 
   function openCloudSyncModal() {
     const signedIn = !!(cloud.accessToken && cloud.email);
-    const lastStr = cloud.lastSyncTs ? new Date(cloud.lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not synced yet';
+    const lastStr = cloud.lastSyncTs ? new Date(cloud.lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now';
     openModal(`
       <div class="flex-between mb-12">
-        <div class="card-title">☁️ Cloud Account &amp; Cross-Device Sync (Supabase Free)</div>
+        <div class="card-title">${signedIn ? 'Hunter Account' : 'Sign In'}</div>
         <button class="btn btn-sm" id="closeCloudModBtn">✕</button>
       </div>
-      <p class="muted mb-12" style="font-size:12.5px;">Sync XP, Rank, Shadow Army, Pattern Mastery, PYQs &amp; Notes automatically across your phone and laptop using a free Supabase project.</p>
+      <p class="muted mb-12" style="font-size:12.5px;">${signedIn ? 'Your XP, Shadow Army, Pattern Mastery, PYQs, and notes sync automatically across all your devices.' : 'Sign in or create an account to save your progress online and continue seamlessly from any device.'}</p>
 
       ${signedIn ? `
         <div class="lesson-block" style="border-left-color:var(--success);margin-bottom:12px;">
-          <strong>🟢 Signed in as: ${cloud.email}</strong><br>
-          <span class="muted" style="font-size:12px;">Auto-Sync Active · Last synced: ${lastStr}</span>
+          <strong>🟢 ${cloud.email}</strong><br>
+          <span class="muted" style="font-size:12px;">Auto-Sync Active · Last saved: ${lastStr}</span>
         </div>
-        <div class="flex-row mb-12">
-          <button class="btn btn-primary btn-sm" id="cloudPushBtn">⬆️ Push Local → Cloud</button>
-          <button class="btn btn-sm" id="cloudPullBtn">⬇️ Pull Cloud → Device</button>
+        <div class="flex-row">
+          <button class="btn btn-primary btn-sm" id="cloudPushBtn">Sync Now</button>
+          <button class="btn btn-sm" id="cloudPullBtn">Restore Save</button>
           <button class="btn btn-danger btn-sm" id="cloudSignOutBtn">Sign Out</button>
         </div>
       ` : `
-        <div class="glass-soft" style="padding:12px 14px;margin-bottom:12px;">
-          <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Step 1: Connect Free Supabase Project</div>
-          <input id="sbUrlInput" class="input mb-12" style="margin-bottom:8px;" placeholder="https://your-project.supabase.co" value="${cloud.url}">
-          <input id="sbKeyInput" class="input" placeholder="Supabase Anon Public Key (eyJ...)" value="${cloud.anonKey}">
-          <div class="flex-between mt-12">
-            <button class="btn btn-sm" id="copySbSqlBtn">📋 Copy 1-Click SQL Table</button>
-            <button class="btn btn-sm" id="saveSbCfgBtn">Save Project Keys</button>
-          </div>
-        </div>
-
-        <div class="glass-soft" style="padding:12px 14px;">
-          <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Step 2: Hunter Email Login / Sign Up</div>
-          <input id="sbEmailInput" type="email" class="input" style="margin-bottom:8px;" placeholder="you@example.com" value="${cloud.email}">
-          <input id="sbPassInput" type="password" class="input" placeholder="Password (min 6 chars)">
-          <div class="flex-between mt-12">
+        <div class="glass-soft" style="padding:14px;">
+          <label class="kpi-label" for="sbEmailInput">Email</label>
+          <input id="sbEmailInput" type="email" class="input" style="margin-top:6px;margin-bottom:10px;" placeholder="you@example.com" value="${cloud.email}">
+          <label class="kpi-label" for="sbPassInput">Password</label>
+          <input id="sbPassInput" type="password" class="input" style="margin-top:6px;" placeholder="Minimum 6 characters">
+          <div class="flex-between mt-16">
             <button class="btn btn-sm" id="sbSignUpBtn">Create Account</button>
-            <button class="btn btn-primary btn-sm" id="sbSignInBtn">Log In &amp; Sync</button>
+            <button class="btn btn-primary btn-sm" id="sbSignInBtn">Sign In</button>
           </div>
         </div>
       `}
-      <details style="margin-top:12px;font-size:12px;color:var(--text-secondary);">
-        <summary style="cursor:pointer;font-weight:700;">View 1-Time Supabase Free Setup SQL</summary>
-        <pre class="mono" style="margin-top:8px;padding:10px;border-radius:10px;background:var(--bg-input);overflow-x:auto;font-size:11px;">${SUPABASE_SQL_SCHEMA}</pre>
-      </details>
     `);
 
     $('closeCloudModBtn').addEventListener('click', closeModal);
@@ -5529,25 +5538,21 @@ create policy "Users manage own save" on public.hunter_saves
       $('cloudSignOutBtn').addEventListener('click', () => {
         cloud.accessToken = ''; cloud.refreshToken = ''; cloud.userId = ''; cloud.email = '';
         saveCloudCfg();
-        toast('Signed out. Local save remains intact.');
+        toast('Signed out. Local progress remains saved on this device.');
         openCloudSyncModal();
       });
     } else {
-      $('copySbSqlBtn').addEventListener('click', () => copyTextSafe(SUPABASE_SQL_SCHEMA));
-      $('saveSbCfgBtn').addEventListener('click', () => {
-        cloud.url = $('sbUrlInput').value.trim().replace(/\/+$/, '');
-        cloud.anonKey = $('sbKeyInput').value.trim();
-        saveCloudCfg();
-        toast('Supabase project credentials saved locally.');
-      });
       const authAction = async (mode) => {
-        cloud.url = $('sbUrlInput').value.trim().replace(/\/+$/, '');
-        cloud.anonKey = $('sbKeyInput').value.trim();
         const email = $('sbEmailInput').value.trim();
         const password = $('sbPassInput').value;
-        if (!cloud.url || !cloud.anonKey) { toast('Paste your Supabase URL & Anon Key first.'); return; }
-        if (!email || password.length < 6) { toast('Enter a valid email and 6+ character password.'); return; }
-        saveCloudCfg();
+        if (!cloud.url || !cloud.anonKey) {
+          toast('Online sync backend is not configured yet in index.html.');
+          return;
+        }
+        if (!email || password.length < 6) {
+          toast('Enter a valid email and a password of at least 6 characters.');
+          return;
+        }
         try {
           const endpoint = mode === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
           const res = await fetch(`${cloud.url}${endpoint}`, {
@@ -5556,7 +5561,7 @@ create policy "Users manage own save" on public.hunter_saves
           });
           const data = await res.json();
           if (!res.ok) {
-            toast(`Auth error: ${data.error_description || data.msg || data.message || res.status}`);
+            toast(`${data.error_description || data.msg || data.message || 'Sign in failed.'}`);
             return;
           }
           if (data.access_token) {
@@ -5568,10 +5573,10 @@ create policy "Users manage own save" on public.hunter_saves
             await pullStateFromCloud(false);
             openCloudSyncModal();
           } else {
-            toast('Account created! Check your email to confirm (or disable email confirm in Supabase Auth), then Log In.');
+            toast('Account created! Please check your email to confirm, then Sign In.');
           }
         } catch (err) {
-          toast('Network error reaching Supabase. Check your Project URL.');
+          toast('Unable to connect right now. Please try again in a moment.');
         }
       };
       $('sbSignUpBtn').addEventListener('click', () => authAction('signup'));
