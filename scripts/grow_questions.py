@@ -100,26 +100,52 @@ JSON schema per item:
   "sol": "Concise explanation..."
 }}"""
 
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "thinkingConfig": {"thinkingLevel": "MEDIUM"}
+    # Primary model: gemini-4-hydrogen; automatic fallback on temporary HTTP 503/429 overload
+    model_chain = [
+        ("gemini-4-hydrogen", True),
+        ("gemini-3.8-flash", False),
+        ("gemini-3.5-flash-lite", False),
+    ]
+    data = None
+    last_err = None
+    for model_id, is_hydrogen in model_chain:
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {}
         }
-    }
-    if use_search:
-        body["tools"] = [{"google_search": {}}]
-    else:
-        body["generationConfig"]["responseMimeType"] = "application/json"
+        if is_hydrogen:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "MEDIUM"}
+        if use_search:
+            body["tools"] = [{"google_search": {}}]
+        else:
+            body["generationConfig"]["responseMimeType"] = "application/json"
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={GEMINI_API_KEY}"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={GEMINI_API_KEY}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(body).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                if model_id != "gemini-4-hydrogen":
+                    print(f"  -> Succeeded via fallback model: {model_id}")
+                break
+            except urllib.error.HTTPError as e:
+                last_err = f"HTTP {e.code} on {model_id}"
+                if e.code in (429, 500, 503, 504) and attempt < 2:
+                    wait_s = 4 * (attempt + 1)
+                    print(f"  -> {model_id} returned HTTP {e.code}, retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                break
+        if data is not None:
+            break
+    if data is None:
+        raise RuntimeError(f"All models busy/unavailable ({last_err})")
 
     parts = data["candidates"][0]["content"]["parts"]
     raw_text = "".join(p.get("text", "") for p in parts).strip()
