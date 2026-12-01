@@ -1554,7 +1554,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div id="arena-dest" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">⌨️ DEST Typing Test — Session II Boss</div>
+          <div class="card-title">⌨️ DEST Typing Test (Session II)</div>
           <div class="card-sub">Live Net WPM, Key Depressions, Accuracy %, and Error % against SSC UR (≤20%) and CPT (≤5%) benchmarks.</div>
         </div>
         <div class="flex-row">
@@ -2139,7 +2139,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   }
 
   function formatMathInline(str) {
-    let s = escapeHtmlSafe(str).trim();
+    let s = escapeHtmlSafe(str).replace(/\\n/g, '\n').trim();
     // Convert ASCII arrows -> or => into clean arrows
     s = s.replace(/\s*(?:->|=&gt;|⇒|→)\s*/g, ' <span class="math-arrow">→</span> ');
     // Convert exponents like (a+b)^2, a^n, 10^-3, x^2 into real superscripts
@@ -2209,6 +2209,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     s = s.replace(/√[\(\[]([^()\[\]]{1,42})[\)\]]/g, (_, inner) =>
       `<span class="math-sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">${inner}</span></span>`
     );
+    s = s.replace(/\n+/g, '<br>');
     return s;
   }
 
@@ -2588,7 +2589,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     $('kpiTier2').textContent = `${state.projectedTier2} / 390`;
     const nextPost = DREAM_POSTS.slice().reverse().find(p => p.cutoff > state.projectedTier2);
     $('kpiTopPost').textContent = nextPost ? `Next Target: ${nextPost.name.split(' ')[0]} (${nextPost.cutoff})` : 'All Dream Cutoffs Cleared!';
-    $('kpiMastered').textContent = `${masteredCount} / ${allPats.length}`;
+    $('kpiMastered').textContent = `${masteredCount} / ${Math.max(21, allPats.length)}`;
     $('kpiDueShadows').textContent = `${dueCount} Due Mistakes`;
     $('projectedScoreInput').value = state.projectedTier2;
 
@@ -3153,7 +3154,28 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       </div>
     `;
     const exBtn = $('rgExtractAllBtn');
-    if (exBtn) exBtn.addEventListener('click', () => { wrongList.forEach(q => extractShadow(q)); exBtn.disabled = true; exBtn.textContent = 'Extracted ✓'; });
+    if (exBtn) exBtn.addEventListener('click', () => {
+      let added = 0;
+      const existingQs = new Set((state.shadows || []).map(s => s.q));
+      wrongList.forEach(q => {
+        if (q && q.q && !existingQs.has(q.q)) {
+          existingQs.add(q.q);
+          state.shadows.unshift({
+            id: 'sh_' + Date.now() + '_' + randInt(10, 999),
+            q: q.q, opts: q.opts, ans: q.ans, sol: q.sol,
+            subject: q.subject, pattern: q.pattern, patternId: q.patternId,
+            level: 1, createdTs: Date.now(), nextReviewTs: Date.now() + 1000 * 60 * 5
+          });
+          added++;
+        }
+      });
+      saveState();
+      renderHud();
+      renderShadowArmy();
+      exBtn.disabled = true;
+      exBtn.textContent = `Saved (${added}) ✓`;
+      toast(`🔖 Saved ${added} missed question(s) to your Mistake Vault!`);
+    });
     $('rgBackLobbyBtn').addEventListener('click', () => { rep.style.display = 'none'; $('rgLobby').style.display = 'block'; });
     renderCommand();
   }
@@ -3494,7 +3516,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   /* =========================================================================
    * 14. SHADOW ARMY (SRS DECAY), STATS & SYSTEM SHOP
    * ========================================================================= */
-  const SHADOW_RANKS = ['', 'Normal Shadow', 'Shadow Knight', 'Shadow General', 'Marshal (Purified)'];
+  const SHADOW_RANKS = ['', 'Normal Shadow', 'Shadow Knight', 'Shadow General', 'Mastered ✓'];
 
   function renderShadowArmy() {
     const wrap = $('shadowArmyList');
@@ -3504,15 +3526,15 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     }
     wrap.innerHTML = state.shadows.slice(0, 25).map(s => {
       const due = s.level < 4 && Date.now() >= s.nextReviewTs;
-      const statusChip = s.level >= 4 ? `<span class="chip chip-ok">Marshal (Purified)</span>`
-        : (due ? `<span class="chip chip-bad">Fading · Due Now</span>` : `<span class="chip chip-warn">Stable · ${SHADOW_RANKS[s.level]}</span>`);
+      const statusChip = s.level >= 4 ? `<span class="chip chip-ok">Mastered ✓</span>`
+        : (due ? `<span class="chip chip-bad">Due for Revision</span>` : `<span class="chip chip-warn">Stable · ${SHADOW_RANKS[s.level]}</span>`);
       return `
         <div class="quest-row" style="align-items:flex-start;flex-direction:column;">
           <div class="flex-between" style="width:100%;">
             <div class="flex-row">${statusChip}<span class="chip">${s.subject} · ${s.pattern}</span></div>
             <button class="btn btn-primary btn-sm" data-rebattle="${s.id}">🔁 Revise</button>
           </div>
-          <div style="font-size:13px;font-weight:600;margin-top:4px;">${s.q.slice(0, 140)}${s.q.length > 140 ? '...' : ''}</div>
+          <div style="font-size:13px;font-weight:600;margin-top:4px;">${formatMathInline(s.q.slice(0, 140))}${s.q.length > 140 ? '...' : ''}</div>
           <input class="input" style="margin-top:7px;padding:6px 10px;font-size:12px;" data-shnote="${s.id}" placeholder="Why I missed this (saved to Last-Day Cheat Sheet)..." value="${(s.note || '').replace(/"/g, '&quot;')}">
         </div>
       `;
@@ -3557,7 +3579,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           sh.level = Math.min(4, sh.level + 1);
           const intervals = [0, 1000*60*60*6, 1000*60*60*24, 1000*60*60*72, 1000*60*60*24*30];
           sh.nextReviewTs = Date.now() + intervals[sh.level];
-          awardRewards(35, 18, `👤 Shadow Ranked Up to ${SHADOW_RANKS[sh.level]}`); incrementDailyQuest('dq4', 1);
+          awardRewards(35, 18, `🔁 Mistake Revised — ${SHADOW_RANKS[sh.level]}`); incrementDailyQuest('dq4', 1);
         } else {
           sh.level = 1;
           sh.nextReviewTs = Date.now() + 1000 * 60 * 5;
@@ -3566,7 +3588,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         renderShadowArmy();
         renderHud();
         $('shModRes').style.display = 'block';
-        $('shModRes').innerHTML = `<strong>${ok ? '✅ Shadow Subdued!' : '❌ Shadow Escaped (Decay Reset)'}</strong><br>${sh.sol || ''}`;
+        $('shModRes').innerHTML = `<strong>${ok ? '✅ Correct — Retention Strengthened!' : '❌ Missed — Scheduled for Quick Re-Review'}</strong>${formatStepByStep(sh.sol)}`;
       });
     });
   }
@@ -3574,10 +3596,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function renderStatsAndShop() {
     $('statPointsVal').textContent = state.statPoints;
     const defs = [
-      { k: 'STR', name: 'Strength (STR)', perk: '+8% XP & +3 Boss Crit DMG per point' },
+      { k: 'STR', name: 'Strength (STR)', perk: '+8% XP & +3 Timed Sprint bonus per point' },
       { k: 'AGI', name: 'Agility (AGI)', perk: '+5s Mock Test sectional buffer per point' },
       { k: 'INT', name: 'Intelligence (INT)', perk: 'Enhances Formula Hints & Mastery insight' },
-      { k: 'PER', name: 'Perception (PER)', perk: '+8% Mana Crystal drops per point' }
+      { k: 'PER', name: 'Perception (PER)', perk: '+8% Points bonus per point' }
     ];
     $('statAllocList').innerHTML = defs.map(d => `
       <div class="quest-row">
@@ -4588,7 +4610,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function nextTriageCard() {
     clearInterval(trState.timerId);
     trState.active = true;
-    const dbTriage = (window._cloudQuestions || []).length && Math.random() < 0.6
+    const dbTriage = (window._cloudQuestions || []).length > 0
       ? (() => {
           const q = pickFreshFromPool(window._cloudQuestions);
           const len = q.q.length;
@@ -4607,7 +4629,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     trState.tLeft = 5.0;
     $('triageFeedback').style.display = 'none';
     $('triagePromptStatus').textContent = 'DECIDE NOW! Solve, Round-2, or Skip?';
-    $('triageCardBox').innerHTML = `<div style="font-size:15.5px;font-weight:700;line-height:1.5;">${trState.item.q}</div>`;
+    $('triageCardBox').innerHTML = `<div style="font-size:15.5px;font-weight:700;line-height:1.55;">${formatMathInline(trState.item.q)}</div>`;
     ['triageSolveBtn', 'triageRound2Btn', 'triageSkipBtn'].forEach(id => $(id).disabled = false);
     trState.timerId = setInterval(() => {
       trState.tLeft = Math.max(0, round2(trState.tLeft - 0.1));
@@ -5105,7 +5127,7 @@ ${a} × ${b} + ${c}`,
     a.href = URL.createObjectURL(blob);
     a.download = `arise_cgl_hunter_save_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    toast('💾 Full Hunter Save exported! Import on phone or laptop to sync.');
+    toast('💾 Full Progress Backup exported! Import on phone or laptop to sync.');
   });
 
   $('importSaveInput').addEventListener('change', (e) => {
@@ -5115,8 +5137,14 @@ ${a} × ${b} + ${c}`,
     r.onload = () => {
       try {
         const parsed = JSON.parse(r.result);
-        if (!parsed || typeof parsed !== 'object' || !('level' in parsed)) { toast('Invalid Hunter Save file.'); return; }
-        state = Object.assign(defaultState(), parsed);
+        if (!parsed || typeof parsed !== 'object' || !('level' in parsed)) { toast('Invalid backup JSON file.'); e.target.value = ''; return; }
+        const def = defaultState();
+        state = Object.assign(def, parsed);
+        state.mistakeTypes = Object.assign(def.mistakeTypes, parsed.mistakeTypes || {});
+        state.errorCauseStats = Object.assign(def.errorCauseStats, parsed.errorCauseStats || {});
+        state.topicElo = parsed.topicElo || {};
+        state.mockHistory = Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [];
+        e.target.value = '';
         saveState();
         populatePatternSelect();
         renderHud();
@@ -5126,9 +5154,9 @@ ${a} × ${b} + ${c}`,
         renderShadowArmy();
         renderStatsAndShop();
         renderLearnAcademy();
-        toast('✅ Hunter Save restored & synced across devices!');
+        toast('✅ Progress Backup restored & synced across devices!');
       } catch (err) {
-        toast('Could not parse Hunter Save JSON.');
+        toast('Could not parse Progress Backup JSON.');
       }
     };
     r.readAsText(f);
@@ -5290,15 +5318,16 @@ ${a} × ${b} + ${c}`,
   $('printCheatSheetBtn').addEventListener('click', () => {
     const shadowRows = (state.shadows || []).slice(0, 12).map((s, i) => `
       <div class="lesson-block" style="margin-top:6px;">
-        <strong>${i + 1}. [${s.subject} · ${s.pattern}]</strong> ${s.q.slice(0, 120)}<br>
-        <span><strong>Fix:</strong> ${s.sol || ''}</span>
-        ${s.note ? `<br><span><strong>My Note:</strong> ${s.note}</span>` : ''}
+        <strong>${i + 1}. [${s.subject} · ${s.pattern}]</strong> ${formatMathInline(s.q.slice(0, 160))}
+        ${formatStepByStep(s.sol || '')}
+        ${s.note ? `<div class="muted" style="margin-top:5px;"><strong>My Note:</strong> ${escapeHtmlSafe(s.note)}</div>` : ''}
       </div>
-    `).join('') || '<p class="muted">No Shadows extracted yet — your unmastered Grimoire formulas are listed below.</p>';
+    `).join('') || '<p class="muted">No saved mistakes yet — your unmastered Formula Vault shortcuts are listed below.</p>';
 
     const unmasteredFormulas = GRIMOIRE_ENTRIES.filter(g => !state.grimoireMastered[g.id]).map(g => `
-      <div style="padding:6px 0;border-bottom:1px solid var(--border-glass);font-size:12.5px;">
-        <strong>${g.title} (${g.cat}):</strong> <span class="mono">${g.formula}</span>
+      <div style="padding:8px 0;border-bottom:1px solid var(--border-glass);font-size:12.5px;">
+        <strong>${g.title} (${g.cat}):</strong>
+        ${formatFormulaList(g.formula)}
       </div>
     `).join('');
 
@@ -5649,9 +5678,15 @@ create policy "Users manage own save" on public.hunter_saves
       pattern: pat,
       patternId: r.pattern_id || ('db_' + subj + '_' + pat.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
       ...(() => {
-        const rawQ = String(r.q || '');
-        const tagMatch = rawQ.match(/\s*\[(20\d{2}[^\]]{0,24})\]\s*/);
-        const cleanQ = rawQ.replace(/\s*\[(20\d{2}[^\]]{0,24})\]\s*/g, ' ').replace(/\s+([.?!,])/g, '$1').replace(/\s+/g, ' ').trim();
+        const rawQ = String(r.q || '').replace(/\\n/g, '\n');
+        const tagRe = /\s*\[(20\d{2}[^\]]{0,24}|(?:Set|Case|Var|Batch|Shift|Ref|ID)\s*#?\d+[^\]]{0,12})\]\s*/gi;
+        const tagMatch = rawQ.match(/\[(20\d{2}[^\]]{0,24})\]/);
+        const cleanQ = rawQ
+          .replace(tagRe, ' ')
+          .replace(/[ \t]+([.?!,])/g, '$1')
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\n[ \t]+/g, '\n')
+          .trim();
         return { q: cleanQ, metaTag: tagMatch ? tagMatch[1] : String(Number(r.year) || 2027) };
       })(),
       opts,
@@ -5662,7 +5697,7 @@ create policy "Users manage own save" on public.hunter_saves
 
   function isValidVerifiedQuestion(norm) {
     if (!norm || typeof norm.q !== 'string') return false;
-    const qTxt = norm.q.replace(/\s+/g, ' ').trim();
+    const qTxt = norm.q.replace(/\\n/g, '\n').replace(/[ \t]+/g, ' ').trim();
     if (qTxt.length < 10) return false;
     const badTokens = /\b(?:undefined|NaN|TODO|FIXME)\b|\[object Object\]|^null$/i;
     if (badTokens.test(qTxt)) return false;
@@ -7511,6 +7546,9 @@ create policy "Users manage own save" on public.hunter_saves
     nextGymProblem = function() {
       const mode = $('gymModeSel') ? $('gymModeSel').value : 'mixed';
       const slowKeys = Object.entries(state.slowMathFacts || {}).filter(([, v]) => v.avgSec >= 3.0 || v.misses > 0);
+      if (mode === 'slow' && !slowKeys.length && gym.score === 0) {
+        toast('🎯 No >3s slow facts logged yet — running Mixed Blitz to detect them automatically!');
+      }
       if (mode === 'slow' && slowKeys.length) {
         const [promptStr, info] = pick(slowKeys);
         gym.expected = String(info.ans);
@@ -7613,6 +7651,13 @@ create policy "Users manage own save" on public.hunter_saves
 
   initPersistentSession();
   resetDest(false);
+  renderLearnAcademy();
+  renderFlashcard();
+  renderPqrs();
+  renderCloze();
+  renderRootTrees();
+  renderRcLab();
+  renderBossLobby();
   renderPyqVault();
   renderGrimoire();
   renderShadowArmy();
