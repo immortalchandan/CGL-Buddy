@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARISE // CGL SYSTEM v3 — Solo Leveling SSC CGL Engine</title>
@@ -580,6 +584,77 @@
     .no-print { display: none !important; }
     .lesson-block { background: #f8fafc !important; color: #000 !important; border-left: 3px solid #0284c7 !important; }
   }
+
+/* === DEEP PERSONALIZATION & SMART GROWTH SUITE === */
+.quad-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+@media (max-width:720px){ .quad-grid { grid-template-columns:1fr; } }
+.quad-box {
+  background:var(--surface-2); border:1px solid var(--border); border-radius:16px;
+  padding:14px; display:flex; flex-direction:column; gap:8px; min-height:118px;
+}
+.quad-box.q-master { border-color:rgba(52,211,153,0.35); }
+.quad-box.q-speed { border-color:rgba(251,191,36,0.38); }
+.quad-box.q-rush { border-color:rgba(251,146,60,0.42); }
+.quad-box.q-bleed { border-color:rgba(251,113,133,0.45); }
+.quad-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:13px; }
+.quad-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.quad-pill {
+  border:1px solid var(--border-strong); background:var(--surface-1); color:var(--text);
+  border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer;
+  transition:transform .12s ease, border-color .15s ease;
+}
+.quad-pill:hover { transform:translateY(-1px); border-color:var(--accent); }
+.conf-bar, .cause-bar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px;
+  padding:9px 12px; border-radius:13px; background:var(--surface-2); border:1px solid var(--border);
+}
+.conf-chip, .cause-chip {
+  border:1px solid var(--border-strong); background:var(--surface-1); color:var(--text);
+  border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer;
+  transition:all .14s ease;
+}
+.conf-chip.active, .cause-chip.active {
+  background:var(--accent); color:#fff; border-color:var(--accent);
+}
+.cause-chip:hover, .conf-chip:hover { border-color:var(--accent); }
+.rescue-banner {
+  display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  padding:11px 14px; border-radius:14px; margin-bottom:12px;
+  background:rgba(251,113,133,0.11); border:1px solid rgba(251,113,133,0.38); font-size:12.5px;
+}
+.roi-card {
+  margin:12px 0; padding:14px; border-radius:16px;
+  background:var(--surface-2); border:1px solid rgba(56,189,248,0.35);
+}
+.coach-cta-row {
+  display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;
+}
+.diag-modal-backdrop {
+  position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.78);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  display:none; align-items:center; justify-content:center; padding:16px;
+}
+.diag-modal-card {
+  width:100%; max-width:680px; max-height:90vh; overflow-y:auto;
+  border-radius:22px; padding:20px; background:var(--bg); border:1px solid var(--border-strong);
+  box-shadow:0 24px 64px rgba(0,0,0,0.55);
+}
+
+/* === NEXT-FRONTIER PLATFORM SUITE === */
+.roadmap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+@media (max-width:720px){ .roadmap-grid { grid-template-columns:1fr; } }
+.roadmap-phase {
+  background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:12px;
+}
+.roadmap-phase.active-phase { border-color:var(--accent); box-shadow:0 0 0 1px rgba(56,189,248,0.22); }
+.gap-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 12px; }
+@media (max-width:600px){ .gap-bars { grid-template-columns:1fr; } }
+.gap-item { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:9px 11px; font-size:12px; }
+.report-bar {
+  display:none; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px;
+  padding:9px 12px; border-radius:12px; background:rgba(251,113,133,0.08); border:1px solid rgba(251,113,133,0.3);
+}
+.dest-kd-wrap { margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -645,6 +720,61 @@
   <!-- TAB 1: COMMAND HUD                                        -->
   <!-- ========================================================= -->
   <section id="tab-command" class="view-section active">
+    <!-- PERSONALIZED ADAPTIVE LEARNING COACH & CUSTOM MASTERY PATH -->
+    <div class="glass card mb-12" id="personalCoachCard" style="border-color:var(--border-strong);">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🧠 Your Personal Adaptive Learning Path</div>
+          <div class="card-sub" id="coachDiagnosisText">Tailored live from your accuracy, speed traps, learned chapters &amp; target post so you break plateaus faster.</div>
+        </div>
+        <div class="flex-row">
+          <select id="lpLevelSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Your Current Prep Stage">
+            <option value="beginner">Stage: Beginner (Concepts First)</option>
+            <option value="intermediate" selected>Stage: Intermediate (Break Plateaus)</option>
+            <option value="advanced">Stage: Advanced (340+ Speed Push)</option>
+          </select>
+          <select id="lpHoursSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Daily Study Time">
+            <option value="2">1–2 hrs/day</option>
+            <option value="4" selected>3–4 hrs/day</option>
+            <option value="6">5+ hrs/day</option>
+          </select>
+          <select id="lpFocusSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Priority Focus">
+            <option value="auto" selected>Focus: Auto-Detect Weakest</option>
+            <option value="Quant">Focus: Quant Mastery</option>
+            <option value="English">Focus: English (135 Marks)</option>
+            <option value="Reasoning">Focus: Reasoning Speed</option>
+            <option value="GS">Focus: GS &amp; Computer</option>
+          </select>
+        </div>
+      </div>
+      <div class="coach-cta-row">
+        <button id="launchOptimal25Btn" class="btn btn-primary btn-sm">⚡ Start Today's Optimal 25</button>
+        <button id="launchInterleavedBtn" class="btn btn-sm">🔀 Exam-Switch Mix (15Q)</button>
+        <button id="launchDiagnosticBtn" class="btn btn-sm">🧭 15-Min Calibration Diagnostic</button>
+        <span class="chip" id="coachEloChip">Avg Skill Rating: 1200</span>
+        <span class="chip chip-warn" id="coachBottleneckChip" style="display:none;"></span>
+        <button id="fixBottleneckBtn" class="btn btn-sm" style="display:none;">🛠 Fix Top Bottleneck</button>
+      </div>
+      <div id="coachPrereqStrip" class="rescue-banner" style="margin-top:0;margin-bottom:12px;"></div>
+      <div id="customPathSteps" class="grid-3"></div>
+    </div>
+
+    <!-- SPEED-VS-ACCURACY QUADRANT MATRIX & EXAM-DAY PLAYBOOK -->
+    <div class="glass card mb-12" id="quadrantMatrixCard">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🎯 Speed-vs-Accuracy Quadrant Matrix</div>
+          <div class="card-sub">Maps your attempted topics by speed (≤40s) &amp; accuracy (≥70%). Tap any topic pill to launch its exact remedy.</div>
+        </div>
+        <div class="flex-row">
+          <span class="chip" id="quadCountChip">0 Topics Mapped</span>
+          <button id="openPlaybookFromDashBtn" class="btn btn-sm" style="display:none;">📋 Exam-Day Playbook</button>
+        </div>
+      </div>
+      <div class="quad-grid" id="quadrantMatrixGrid"></div>
+      <div id="dashPlaybookSummary" class="roi-card" style="display:none;margin-bottom:0;"></div>
+    </div>
+
     <!-- 4-PILLAR ALL-IN-ONE STUDY LAUNCHPAD -->
     <div class="grid-4 mb-12">
       <button class="pillar-btn" id="pillarLearnBtn">
@@ -743,7 +873,17 @@
             <input id="projectedScoreInput" type="number" min="0" max="390" class="input" style="width:74px;padding:5px 8px;font-size:12.5px;" value="240" title="Raw Tier-2 Score">
           </div>
         </div>
-        <div class="muted mb-12" id="jcNormSummary" style="font-size:12px;">Normalized Projected Score: 240 / 390 (UR)</div>
+        <div class="flex-between mb-12" style="gap:8px;flex-wrap:wrap;">
+          <div class="muted" id="jcNormSummary" style="font-size:12px;">Normalized Projected Score: 240 / 390 (UR)</div>
+          <select id="dreamPostSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Select Your Dream Post">
+            <option value="aso_mea">Dream Post: ASO in MEA (338 UR)</option>
+            <option value="iti">Dream Post: Income Tax Inspector (332 UR)</option>
+            <option value="excise" selected>Dream Post: Excise / GST Inspector (322 UR)</option>
+            <option value="aao">Dream Post: AAO / Paper-III Track (315 UR)</option>
+            <option value="ta">Dream Post: Tax Assistant (304 UR)</option>
+          </select>
+        </div>
+        <div id="dreamPostGapBox"></div>
         <div id="jobChangeList"></div>
       </div>
 
@@ -810,10 +950,13 @@
           <label class="muted" for="examDateInput" style="font-size:12px;">Target Exam:</label>
           <input id="examDateInput" type="date" class="input" style="width:auto;padding:5px 9px;font-size:12.5px;">
           <span class="chip chip-warn" id="examCountdownChip">Set Date</span>
+          <span class="chip chip-ok" id="offlineCacheChip">📲 Offline Ready</span>
+          <button id="pwaInstallBtn" class="btn btn-primary btn-sm" style="display:none;">📲 Install App</button>
           <button id="exportSaveBtn" class="btn btn-sm">💾 Export Save</button>
           <label class="btn btn-sm" style="cursor:pointer;">📥 Import Save <input id="importSaveInput" type="file" accept=".json" style="display:none;"></label>
         </div>
       </div>
+      <div id="autoRoadmapBox"></div>
       <div id="syllabusHeatmapGrid" class="heatmap-grid"></div>
     </div>
   </section>
@@ -838,11 +981,11 @@
         <div>
           <label class="kpi-label" for="dungeonSubjectSel">Subject</label>
           <select id="dungeonSubjectSel" class="select mt-12" style="margin-top:6px;">
-            <option value="Quant">Quantitative Aptitude (Procedural ∞)</option>
-            <option value="Reasoning">Reasoning (Procedural ∞)</option>
-            <option value="English">English Comprehension (Pattern Bank)</option>
-            <option value="GS">General Awareness (Pattern Bank)</option>
-            <option value="Computer">Computer Knowledge (Pattern Bank)</option>
+            <option value="Quant">Quantitative Aptitude (Adaptive DB)</option>
+            <option value="Reasoning">Reasoning (Adaptive DB)</option>
+            <option value="English">English Comprehension (Adaptive DB)</option>
+            <option value="GS">General Awareness (Adaptive DB)</option>
+            <option value="Computer">Computer Knowledge (Adaptive DB)</option>
           </select>
         </div>
         <div>
@@ -871,6 +1014,7 @@
         <div class="flex-row">
           <span class="chip" id="dgPatternChip">Select a pattern &amp; enter</span>
           <span class="chip chip-warn" id="dgRankChip">Rank: E</span>
+          <span class="chip" id="dgEloChip">Skill Elo: 1200</span>
           <span class="chip" id="dgGoalChip">Goal: 8/10 Acc &amp; ≤35s avg</span>
         </div>
         <div class="flex-row">
@@ -891,13 +1035,31 @@
         <div class="bar-track"><div id="dgProgressFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
       </div>
 
+      <div id="dgPrereqRescueBox" class="rescue-banner"></div>
       <div id="dgHintBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--warning);"></div>
 
       <div id="dgQuestionWrap">
         <p class="muted">Choose a subject and micro-pattern above, then click <strong>Enter Pattern Dungeon</strong> to launch infinite back-to-back variations.</p>
       </div>
 
+      <div id="dgConfidenceBar" class="conf-bar" style="display:none;">
+        <span class="muted" style="font-size:12px;font-weight:700;">Confidence (SRS Lock):</span>
+        <button type="button" class="conf-chip active" data-conf="sure">✅ Sure</button>
+        <button type="button" class="conf-chip" data-conf="5050">⚖️ 50-50</button>
+        <button type="button" class="conf-chip" data-conf="guess">🎲 Guessed</button>
+        <span class="muted" id="dgConfNote" style="font-size:11.5px;margin-left:auto;">Lucky guesses auto-queue for 48h SRS</span>
+      </div>
+
       <div id="dgSolutionBox" class="solution-box" style="display:none;"></div>
+
+      <div id="dgErrorCauseBar" class="cause-bar" style="display:none;">
+        <span class="muted" style="font-size:12px;font-weight:700;">Why did you miss it? (1-tap remedy):</span>
+        <button type="button" class="cause-chip" data-cause="ConceptGap">🧠 Concept Gap</button>
+        <button type="button" class="cause-chip" data-cause="CalcSlip">🧮 Calc Slip</button>
+        <button type="button" class="cause-chip" data-cause="MisreadTrap">⚠️ Misread Trap</button>
+        <button type="button" class="cause-chip" data-cause="TimeGuess">⏱️ Time Guess</button>
+        <button type="button" id="dgCauseRemedyBtn" class="btn btn-primary btn-sm" style="display:none;margin-left:auto;"></button>
+      </div>
 
       <div class="flex-between mt-16" id="dgActions" style="display:none;">
         <div class="flex-row">
@@ -909,7 +1071,17 @@
             <option value="Guess">Tag Mistake: Blind Guess</option>
           </select>
         </div>
-        <button id="dgNextBtn" class="btn btn-primary">Next Variation →</button>
+        <div class="flex-row">
+          <button type="button" id="dgReportBtn" class="btn btn-sm" title="Flag typo or wrong answer key for owner review">🚩 Report Issue</button>
+          <button id="dgNextBtn" class="btn btn-primary">Next Variation →</button>
+        </div>
+      </div>
+      <div id="dgReportBar" class="report-bar">
+        <span class="muted" style="font-size:12px;font-weight:700;">Flag question for owner review:</span>
+        <button type="button" class="cause-chip" data-rep="Wrong Answer Key">❌ Wrong Key</button>
+        <button type="button" class="cause-chip" data-rep="Typo / Broken Math">✏️ Typo / Math</button>
+        <button type="button" class="cause-chip" data-rep="Ambiguous Options">⚠️ Ambiguous</button>
+        <button type="button" class="cause-chip" data-rep="Duplicate">♻️ Duplicate</button>
       </div>
     </div>
   </section>
@@ -951,7 +1123,21 @@
 
       <div class="flex-row">
         <button id="startRedGateBtn" class="btn btn-primary">▶ Start Mock Test</button>
+        <button id="startWeeklyLiveMockBtn" class="btn btn-primary" style="background:linear-gradient(135deg,#0284c7,#7c3aed);">🏆 Start Weekly All-India Live Mock</button>
         <button id="rgWarmupBtn" class="btn">🔥 3-Min Anti-Repeat Warmup</button>
+      </div>
+      <div id="weeklyMockPanel" class="roi-card mt-12">
+        <div class="flex-between mb-8" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong>🏆 Weekly All-India Live Mock &amp; Percentile Leaderboard</strong>
+            <div class="muted" style="font-size:12px;" id="weeklyMockCodeText">Active Week · Real peer percentile &amp; topper speed benchmark</div>
+          </div>
+          <div class="flex-row">
+            <span class="chip chip-ok" id="weeklyMyRankChip">Not Attempted Yet</span>
+            <button type="button" id="refreshLeaderboardBtn" class="btn btn-sm">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="weeklyLeaderboardWrap" class="table-wrap"></div>
       </div>
 
       <!-- CUSTOM TARGETED MINI-MOCK BUILDER -->
@@ -1126,6 +1312,13 @@
         <div class="kpi-box"><div class="kpi-label">Error %</div><div class="kpi-val" id="destErr">0.0%</div><div class="kpi-sub" id="destBench">UR ≤20% · CPT ≤5%</div></div>
       </div>
 
+      <div class="dest-kd-wrap">
+        <div class="flex-between" style="font-size:12px;margin-bottom:5px;">
+          <span id="destKdLabel">SSC DEST Progress: 0 / 2,000 Key Depressions (Projected 15m: 0)</span>
+          <span class="mono" id="destMistakeBreakdown">Full: 0 · Half: 0 · Cat Limit (UR): ≤20%</span>
+        </div>
+        <div class="bar-track"><div id="destKdFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
+      </div>
       <div id="destPassageDisplay" class="dest-passage"></div>
       <textarea id="destInput" class="textarea" placeholder="Start typing the passage above to begin the DEST Raid timer..."></textarea>
       <div id="destResultBanner" class="solution-box" style="display:none;"></div>
@@ -1285,7 +1478,7 @@
         <button class="seg-btn" data-subvault="pyq">🗂️ PYQ Bank (2019–2026)</button>
         <button class="seg-btn" data-subvault="grimoire">📖 Formula Sheet</button>
       </div>
-      <div class="flex-row"><span class="chip chip-ok" id="cloudDbCountChip">☁️ 0 DB Qs</span><button id="refreshCloudDbBtn" class="btn btn-sm">🔄 Sync DB</button><span class="chip" id="vaultCountChip">0 PYQs Stored</span></div>
+      <div class="flex-row"><span class="chip chip-ok" id="cloudDbCountChip">☁️ Adaptive DB Live</span><span class="chip" id="vaultCountChip">0 PYQs Stored</span></div>
     </div>
 
     <!-- LEARN ACADEMY: MICRO-LESSONS + ACTIVE-RECALL FLASHCARDS -->
@@ -1306,7 +1499,7 @@
         <div class="flex-between mb-12">
           <div class="flex-row">
             <select id="learnSubjFilter" class="select" style="width:auto;padding:7px 12px;">
-              <option value="">All Subjects (12 Core Chapters)</option>
+              <option value="">All Subjects (Full 2027 Syllabus)</option>
               <option value="Quant">Quantitative Aptitude</option>
               <option value="Reasoning">Reasoning</option>
               <option value="English">English Comprehension</option>
@@ -1571,7 +1764,17 @@
       targetExamDate: '2027-02-15',
       category: 'UR',
       shiftAdj: 0,
-      learnLang: 'en'
+      learnLang: 'en',
+      answeredDbIds: [],
+      learningProfile: { level: 'intermediate', hours: 4, focus: 'auto' },
+      topicElo: {}, // { key: { rating: 1200, streak: 0, missStreak: 0, attempts: 0, subject, name } }
+      errorCauseStats: { ConceptGap: 0, CalcSlip: 0, MisreadTrap: 0, TimeGuess: 0 },
+      errorCauseByTopic: {},
+      diagnosticDone: false,
+      diagnosticReport: null,
+      mockHistory: [],
+      dreamPost: 'excise',
+      pendingReports: []
     };
   }
 
@@ -1585,6 +1788,10 @@
       merged.stats = Object.assign(def.stats, parsed.stats || {});
       merged.inventory = Object.assign(def.inventory, parsed.inventory || {});
       merged.mistakeTypes = Object.assign(def.mistakeTypes, parsed.mistakeTypes || {});
+      merged.errorCauseStats = Object.assign(def.errorCauseStats, parsed.errorCauseStats || {});
+      merged.topicElo = parsed.topicElo || {};
+      merged.errorCauseByTopic = parsed.errorCauseByTopic || {};
+      merged.mockHistory = Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [];
       const today = new Date().toISOString().slice(0, 10);
       if (merged.dailyDate !== today) {
         const prevDate = merged.lastActiveDate || merged.dailyDate;
@@ -1700,804 +1907,73 @@
   }
 
   /* =========================================================================
-   * 3. UNLIMITED PROCEDURAL QUESTION ENGINE (QUANT & REASONING)
+   * 3. 100% DATABASE-DRIVEN ADAPTIVE QUESTION ENGINE (ZERO HARDCODED QUESTIONS)
    * ========================================================================= */
-  const QUANT_GENERATORS = [
-    {
-      id: 'q_dishonest', name: 'Dishonest Shopkeeper', subject: 'Quant',
-      hint: 'Profit % = [(True Weight / False Weight) × (1 + Markup%) − 1] × 100',
-      generate(diff = 2) {
-        const falseWt = pick(diff >= 3 ? [750, 800, 840, 850, 900, 920] : [800, 900, 750]);
-        const markup = diff >= 3 ? pick([10, 15, 20, 25]) : pick([0, 10, 20]);
-        const factor = (1000 / falseWt) * (1 + markup / 100);
-        const profit = round2((factor - 1) * 100);
-        const { opts, ans } = buildNumericOptions(profit, '%', [profit + 4, profit - 4, profit + 2.5, profit - 3, profit + 8]);
-        const text = markup === 0
-          ? `A dishonest shopkeeper claims to sell goods at cost price, but uses a false weight of ${falseWt} g instead of 1 kg. Find his actual profit percentage.`
-          : `A dishonest dealer marks up his goods by ${markup}% above cost price and uses a false weight of ${falseWt} g instead of 1 kg. What is his net profit percentage?`;
-        const sol = `Effective multiplier = (1000 / ${falseWt})${markup ? ` × ${1 + markup/100}` : ''} = ${round2(factor)}. Net Profit % = (${round2(factor)} − 1) × 100 = ${profit}%.`;
-        return { subject: 'Quant', pattern: 'Dishonest Shopkeeper', patternId: this.id, q: text, opts, ans, sol, hint: this.hint };
-      }
-    },
-    {
-      id: 'q_price_cons', name: 'Price & Consumption %', subject: 'Quant',
-      hint: 'If price rises by R%, reduction in consumption = [R / (100 + R)] × 100%',
-      generate(diff = 2) {
-        const r = pick(diff >= 3 ? [15, 20, 25, 30, 40, 60] : [10, 20, 25, 50]);
-        const red = round2((r / (100 + r)) * 100);
-        const { opts, ans } = buildNumericOptions(red, '%', [r, red + 2.5, red - 2.5, red + 5, round2((r / (100 - r)) * 100)]);
-        return {
-          subject: 'Quant', pattern: 'Price & Consumption %', patternId: this.id,
-          q: `The price of sugar increases by ${r}%. By what percentage should a family reduce its consumption so that total expenditure remains unchanged?`,
-          opts, ans,
-          sol: `Required % reduction = [R / (100 + R)] × 100 = [${r} / ${100 + r}] × 100 = ${red}%.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_time_work', name: 'Time & Work (Leaving)', subject: 'Quant',
-      hint: 'Take LCM of days as Total Work. Compute daily efficiency and subtract work done before A leaves.',
-      generate(diff = 2) {
-        const pairs = diff >= 3 ? [[12,18],[15,20],[18,24],[16,24],[20,30]] : [[10,15],[12,15],[12,24],[15,30]];
-        const [a, b] = pick(pairs);
-        const lcm = (x, y) => { let g = (m, n) => n ? g(n, m % n) : m; return (x * y) / g(x, y); };
-        const W = lcm(a, b);
-        const ea = W / a, eb = W / b;
-        const k = randInt(2, Math.max(2, Math.floor(W / (ea + eb)) - 1));
-        const rem = W - k * (ea + eb);
-        const remDays = round2(rem / eb);
-        const { opts, ans } = buildNumericOptions(remDays, ' days', [remDays + 1, remDays + 2, Math.max(1, remDays - 1), remDays + k]);
-        return {
-          subject: 'Quant', pattern: 'Time & Work (Leaving)', patternId: this.id,
-          q: `A can complete a work in ${a} days and B can complete it in ${b} days. They start working together, but A leaves after ${k} days. In how many days will B finish the remaining work?`,
-          opts, ans,
-          sol: `Total Work = LCM(${a}, ${b}) = ${W} units. Efficiency: A = ${ea}, B = ${eb}. In ${k} days together they do ${k}×(${ea}+${eb}) = ${k*(ea+eb)} units. Remaining = ${rem} units. B takes ${rem}/${eb} = ${remDays} days.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_boat_stream', name: 'Boat & Stream', subject: 'Quant',
-      hint: 'Downstream = B + S, Upstream = B − S. Still water B = (D + U)/2, Stream S = (D − U)/2.',
-      generate(diff = 2) {
-        const b = randInt(diff >= 3 ? 10 : 6, diff >= 3 ? 22 : 14);
-        const s = randInt(2, Math.min(6, b - 2));
-        const down = b + s, up = b - s;
-        const askRound = diff >= 3;
-        if (askRound) {
-          const dist = down * up;
-          const time = round2(dist / down + dist / up);
-          const { opts, ans } = buildNumericOptions(time, ' hrs', [time + 2, time - 2, time + 1, time + 4]);
-          return {
-            subject: 'Quant', pattern: 'Boat & Stream', patternId: this.id,
-            q: `A boat has a speed of ${b} km/h in still water and the stream flows at ${s} km/h. How many total hours will it take to row ${dist} km downstream and return to the starting point?`,
-            opts, ans,
-            sol: `Downstream speed = ${b}+${s} = ${down} km/h; Upstream speed = ${b}−${s} = ${up} km/h. Total time = ${dist}/${down} + ${dist}/${up} = ${dist/down} + ${dist/up} = ${time} hrs.`,
-            hint: this.hint
-          };
-        } else {
-          const tD = randInt(2, 4), tU = randInt(3, 5);
-          const d1 = down * tD, d2 = up * tU;
-          const { opts, ans } = buildNumericOptions(b, ' km/h', [b + 1, b - 1, b + 2, s + 2]);
-          return {
-            subject: 'Quant', pattern: 'Boat & Stream', patternId: this.id,
-            q: `A boat travels ${d1} km downstream in ${tD} hours and ${d2} km upstream in ${tU} hours. What is the speed of the boat in still water?`,
-            opts, ans,
-            sol: `Downstream = ${d1}/${tD} = ${down} km/h. Upstream = ${d2}/${tU} = ${up} km/h. Still water speed = (${down} + ${up}) / 2 = ${b} km/h.`,
-            hint: this.hint
-          };
-        }
-      }
-    },
-    {
-      id: 'q_ci_si', name: '2-Year CI − SI Difference', subject: 'Quant',
-      hint: 'For 2 years: CI − SI = P × (R / 100)²',
-      generate(diff = 2) {
-        const r = pick(diff >= 3 ? [8, 12, 15, 20] : [5, 10, 20]);
-        const P = pick([2000, 4000, 5000, 8000, 10000, 12500, 15000, 20000]);
-        const diffVal = round2(P * (r / 100) * (r / 100));
-        const { opts, ans } = buildNumericOptions(diffVal, '', [diffVal + 20, Math.max(5, diffVal - 15), diffVal * 2, diffVal + 50]);
-        return {
-          subject: 'Quant', pattern: '2-Year CI − SI Difference', patternId: this.id,
-          q: `Find the difference between Compound Interest (compounded annually) and Simple Interest on ₹${P.toLocaleString('en-IN')} at ${r}% per annum for 2 years.`,
-          opts: opts.map(o => '₹' + o), ans,
-          sol: `CI − SI (2 yrs) = P × (R/100)² = ${P} × (${r}/100)² = ₹${diffVal}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_algebra_rec', name: 'Algebraic Identities (x + 1/x)', subject: 'Quant',
-      hint: 'If x + 1/x = k, then x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k.',
-      generate(diff = 2) {
-        const k = randInt(3, diff >= 3 ? 9 : 7);
-        const cube = diff >= 3;
-        const val = cube ? (k * k * k - 3 * k) : (k * k - 2);
-        const { opts, ans } = buildNumericOptions(val, '', cube ? [k*k*k + 3*k, k*k*k - k, val + 6, val - 6] : [k*k + 2, k*k, val + 4, val - 2]);
-        return {
-          subject: 'Quant', pattern: 'Algebraic Identities (x + 1/x)', patternId: this.id,
-          q: cube
-            ? `If x + (1/x) = ${k}, find the value of x³ + (1/x³).`
-            : `If x + (1/x) = ${k}, find the value of x² + (1/x²).`,
-          opts, ans,
-          sol: cube
-            ? `Using x³ + 1/x³ = k³ − 3k = ${k}³ − 3(${k}) = ${k*k*k} − ${3*k} = ${val}.`
-            : `Using x² + 1/x² = k² − 2 = ${k}² − 2 = ${k*k} − 2 = ${val}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_ratio_mix', name: 'Ratio & Mixture Addition', subject: 'Quant',
-      hint: 'Keep the unchanged component equal in ratio units, then equate the unit change to the added quantity.',
-      generate(diff = 2) {
-        const m = randInt(3, 7);
-        const w1 = randInt(1, 3);
-        const w2 = w1 + randInt(1, 3);
-        const unit = randInt(diff >= 3 ? 5 : 3, 10);
-        const total = (m + w1) * unit;
-        const addW = (w2 - w1) * unit;
-        const { opts, ans } = buildNumericOptions(addW, ' L', [addW + unit, Math.max(2, addW - unit), addW + 4, addW * 2]);
-        return {
-          subject: 'Quant', pattern: 'Ratio & Mixture Addition', patternId: this.id,
-          q: `A ${total}-litre mixture contains milk and water in the ratio ${m}:${w1}. How many litres of water must be added to make the ratio ${m}:${w2}?`,
-          opts, ans,
-          sol: `Initial ratio sum = ${m}+${w1} = ${m+w1} units = ${total} L → 1 unit = ${unit} L. Milk stays ${m} units; water increases from ${w1} to ${w2} units (+${w2-w1} units) = ${w2-w1} × ${unit} = ${addW} L.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_train', name: 'Train & Platform Speed', subject: 'Quant',
-      hint: 'Speed (m/s) = Speed (km/h) × 5/18. Total distance = Train length + Platform length.',
-      generate(diff = 2) {
-        const spKmh = pick([36, 54, 72, 90, 108]);
-        const spMs = (spKmh * 5) / 18;
-        const tLen = randInt(12, 26) * 10;
-        const pLen = randInt(14, 34) * 10;
-        const time = round2((tLen + pLen) / spMs);
-        const { opts, ans } = buildNumericOptions(time, ' s', [time + 2, Math.max(2, time - 2), time + 4, round2(tLen / spMs)]);
-        return {
-          subject: 'Quant', pattern: 'Train & Platform Speed', patternId: this.id,
-          q: `A train ${tLen} m long is running at ${spKmh} km/h. How many seconds will it take to completely cross a platform ${pLen} m long?`,
-          opts, ans,
-          sol: `Speed = ${spKmh} × (5/18) = ${spMs} m/s. Total distance = ${tLen} + ${pLen} = ${tLen + pLen} m. Time = ${tLen + pLen} / ${spMs} = ${time} s.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_cp_sp', name: 'Profit & Loss (CP of x = SP of y)', subject: 'Quant',
-      hint: 'If CP of x articles = SP of y articles, Profit/Loss % = [(x − y) / y] × 100.',
-      generate(diff = 2) {
-        const y = pick([10, 12, 15, 16, 20, 25]);
-        const x = y + pick([2, 3, 4, 5, 6]);
-        const prof = round2(((x - y) / y) * 100);
-        const { opts, ans } = buildNumericOptions(prof, '%', [round2(((x - y) / x) * 100), prof + 5, Math.max(2, prof - 5), prof + 10]);
-        return {
-          subject: 'Quant', pattern: 'Profit & Loss (CP of x = SP of y)', patternId: this.id,
-          q: `If the cost price of ${x} articles is equal to the selling price of ${y} articles, find the profit percentage.`,
-          opts, ans,
-          sol: `CP/SP = ${y}/${x}. Profit % = [(${x} − ${y}) / ${y}] × 100 = ${prof}%.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_avg_rep', name: 'Average & Replacement', subject: 'Quant',
-      hint: 'New Weight = Old Weight + (Number of Members × Change in Average).',
-      generate(diff = 2) {
-        const n = randInt(6, 15);
-        const oldW = randInt(42, 68);
-        const inc = pick([1, 1.5, 2, 2.5, 3]);
-        const newW = round2(oldW + n * inc);
-        const { opts, ans } = buildNumericOptions(newW, ' kg', [newW + 3, newW - 3, oldW + inc, newW + n]);
-        return {
-          subject: 'Quant', pattern: 'Average & Replacement', patternId: this.id,
-          q: `The average weight of ${n} persons increases by ${inc} kg when a person weighing ${oldW} kg is replaced by a new person. What is the weight of the new person?`,
-          opts, ans,
-          sol: `Total increase = ${n} × ${inc} = ${round2(n * inc)} kg. New person's weight = ${oldW} + ${round2(n * inc)} = ${newW} kg.`,
-          hint: this.hint
-        };
-      }
-    }
-  ];
+  const QUANT_GENERATORS = [];
+  const REASONING_GENERATORS = [];
+  const STATIC_BANK = [];
+  const BUILTIN_PYQS = [];
 
-  // ADVANCE MATHS (LIVE SVG FIGURES) + LIVE SVG DATA INTERPRETATION
-  QUANT_GENERATORS.push(
-    {
-      id: 'q_geo_circle', name: 'Geometry: Circle Chord & Center Angle', subject: 'Quant',
-      hint: 'Angle subtended by an arc at the center is DOUBLE the angle subtended at any point on the remaining circumference.',
-      generate(diff = 2) {
-        const circum = randInt(diff >= 3 ? 28 : 25, 68);
-        const center = circum * 2;
-        const askReflex = diff >= 4;
-        const val = askReflex ? (360 - center) : center;
-        const { opts, ans } = buildNumericOptions(val, '°', [val + 10, Math.max(10, val - 10), circum, 180 - circum]);
-        const svg = `<svg viewBox="0 0 220 140" style="width:220px;height:140px;">
-          <circle cx="110" cy="74" r="54" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="110" cy="74" r="3" fill="#fbbf24"/>
-          <line x1="68" y1="108" x2="110" y2="74" stroke="#fbbf24" stroke-width="2"/>
-          <line x1="152" y1="108" x2="110" y2="74" stroke="#fbbf24" stroke-width="2"/>
-          <line x1="68" y1="108" x2="110" y2="20" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <line x1="152" y1="108" x2="110" y2="20" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="110" y="14" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">P (${circum}°)</text>
-          <text x="110" y="65" fill="#fbbf24" font-size="11" font-weight="800" text-anchor="middle">O (?)</text>
-          <text x="58" y="118" fill="#f8fafc" font-size="11" font-weight="700">A</text>
-          <text x="158" y="118" fill="#f8fafc" font-size="11" font-weight="700">B</text>
-        </svg>`;
-        return {
-          subject: 'Quant', pattern: 'Geometry: Circle Chord & Center Angle', patternId: this.id,
-          q: askReflex
-            ? `In the circle with center O, chord AB subtends ∠APB = ${circum}° on the major arc. Find the reflex angle ∠AOB.`
-            : `In the circle with center O, chord AB subtends ∠APB = ${circum}° at point P on the circumference. Find ∠AOB.`,
-          opts, ans, svg,
-          sol: askReflex
-            ? `Central ∠AOB = 2 × ${circum}° = ${center}°. Reflex ∠AOB = 360° − ${center}° = ${val}°.`
-            : `By Central Angle Theorem, ∠AOB = 2 × ∠APB = 2 × ${circum}° = ${center}°.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_trig_height', name: 'Trigonometry: Heights & Distances', subject: 'Quant',
-      hint: 'tan 45° = 1 (Height = Base), tan 60° = √3, tan 30° = 1/√3.',
-      generate() {
-        const angle = pick([30, 45, 60]);
-        const base = randInt(12, 48);
-        let ansStr = '', opts = [], sol = '';
-        if (angle === 45) {
-          ansStr = `${base} m`;
-          const res = buildNumericOptions(base, ' m', [base + 4, Math.max(4, base - 4), base * 2, base + 10]);
-          opts = res.opts;
-          sol = `tan 45° = Height / Base ⇒ 1 = H / ${base} ⇒ Height = ${base} m.`;
-        } else if (angle === 60) {
-          ansStr = `${base}√3 m`;
-          opts = shuffle([`${base}√3 m`, `${base} m`, `${base}/√3 m`, `${base * 2} m`]);
-          sol = `tan 60° = H / ${base} ⇒ √3 = H / ${base} ⇒ Height = ${base}√3 m.`;
-        } else {
-          const cleanB = base * 3;
-          ansStr = `${base}√3 m`;
-          opts = shuffle([`${base}√3 m`, `${cleanB}√3 m`, `${base} m`, `${cleanB / 2} m`]);
-          sol = `tan 30° = H / ${cleanB} ⇒ 1/√3 = H / ${cleanB} ⇒ H = ${cleanB}/√3 = ${base}√3 m.`;
-        }
-        const dispBase = angle === 30 ? base * 3 : base;
-        const svg = `<svg viewBox="0 0 240 120" style="width:240px;height:120px;">
-          <polygon points="40,100 190,100 190,26" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="2"/>
-          <rect x="178" y="88" width="12" height="12" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="115" y="115" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Base = ${dispBase} m</text>
-          <text x="206" y="66" fill="#34d399" font-size="11" font-weight="800">H = ?</text>
-          <text x="72" y="92" fill="#fbbf24" font-size="11" font-weight="800">${angle}°</text>
-        </svg>`;
-        return {
-          subject: 'Quant', pattern: 'Trigonometry: Heights & Distances', patternId: this.id,
-          q: `From a point on the ground ${dispBase} m away from the foot of a tower, the angle of elevation of its top is ${angle}°. Find the height of the tower.`,
-          opts, ans: opts.indexOf(ansStr), svg, sol, hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_mens_3d', name: '3D Mensuration: Cylinder & Cone Volume', subject: 'Quant',
-      hint: 'Volume of Cylinder = πr²h; Volume of Cone = (1/3)πr²h (1 Cylinder = 3 Cones of same r, h).',
-      generate(diff = 2) {
-        const r = pick([3, 4, 6, 7]);
-        const hCyl = randInt(6, 15);
-        const hCone = pick([3, 6, 9]);
-        const numCones = round2((3 * hCyl) / hCone);
-        const cleanH = hCone * randInt(2, diff >= 3 ? 6 : 4);
-        const exactCount = (3 * cleanH) / hCone;
-        const { opts, ans } = buildNumericOptions(exactCount, ' cones', [exactCount + 2, Math.max(1, exactCount - 2), exactCount / 3, exactCount + 3]);
-        return {
-          subject: 'Quant', pattern: '3D Mensuration: Cylinder & Cone Volume', patternId: this.id,
-          q: `A solid metallic cylinder of radius ${r} cm and height ${cleanH} cm is melted and recast into identical cones each of radius ${r} cm and height ${hCone} cm. How many cones are formed?`,
-          opts, ans,
-          sol: `Number of cones = (πr²·${cleanH}) / ((1/3)πr²·${hCone}) = (3 × ${cleanH}) / ${hCone} = ${exactCount} cones.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'q_di_bar', name: 'Data Interpretation (Live SVG Bar Chart)', subject: 'Quant',
-      hint: 'Read bar heights cleanly. % Increase = [(Final − Initial) / Initial] × 100.',
-      generate() {
-        const years = ['2022', '2023', '2024', '2025'];
-        const v0 = pick([40, 50, 60, 80, 100]);
-        const v1 = v0 + pick([10, 20, 25]);
-        const v2 = v1 + pick([15, 20, 30]);
-        const v3 = v0 + pick([20, 40, 50, 60]);
-        const vals = [v0, v1, v2, v3];
-        const maxV = Math.max(...vals) + 20;
-        const pctInc = round2(((v3 - v0) / v0) * 100);
-        const { opts, ans } = buildNumericOptions(pctInc, '%', [pctInc + 5, Math.max(5, pctInc - 5), pctInc + 10, round2(((v3 - v0) / v3) * 100)]);
-        const bars = vals.map((v, i) => {
-          const bh = Math.round((v / maxV) * 86);
-          const x = 28 + i * 62;
-          const y = 104 - bh;
-          return `<rect x="${x}" y="${y}" width="36" height="${bh}" rx="6" fill="url(#diGrad)"/><text x="${x + 18}" y="${y - 5}" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">${v}</text><text x="${x + 18}" y="120" fill="#a1a1aa" font-size="10.5" font-weight="700" text-anchor="middle">${years[i]}</text>`;
-        }).join('');
-        const svg = `<svg viewBox="0 0 280 130" style="width:100%;max-width:280px;height:130px;">
-          <defs><linearGradient id="diGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
-          <line x1="16" y1="104" x2="266" y2="104" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-          ${bars}
-        </svg>`;
-        return {
-          subject: 'Quant', pattern: 'Data Interpretation (Live SVG Bar Chart)', patternId: this.id,
-          q: `The bar chart shows annual revenue (₹ Crore) of a firm from 2022 to 2025. What is the percentage increase in revenue from 2022 to 2025?`,
-          opts, ans, svg,
-          sol: `2022 = ${v0}, 2025 = ${v3}. % Increase = [(${v3} − ${v0}) / ${v0}] × 100 = ${pctInc}%.`,
-          hint: this.hint
-        };
-      }
-    }
-  );
-
-  const REASONING_GENERATORS = [
-    {
-      id: 'r_num_series', name: 'Number Series', subject: 'Reasoning',
-      hint: 'Check first differences, second differences, or n² ± n / n³ ± n rules.',
-      generate(diff = 2) {
-        const kind = diff >= 3 ? pick(['diff2', 'sqPlus', 'multPlus']) : pick(['diff2', 'sqPlus']);
-        let seq = [], next = 0, rule = '';
-        if (kind === 'diff2') {
-          const a0 = randInt(3, 18), d0 = randInt(3, 8), step = randInt(2, 5);
-          seq = [a0];
-          for (let i = 0; i < 4; i++) seq.push(seq[seq.length - 1] + d0 + i * step);
-          next = seq[seq.length - 1] + d0 + 4 * step;
-          rule = `Differences increase by +${step} each step (${d0}, ${d0+step}, ${d0+2*step}, ${d0+3*step}, ${d0+4*step}).`;
-        } else if (kind === 'sqPlus') {
-          const start = randInt(2, 6), offset = pick([1, 2, -1, 3]);
-          for (let i = 0; i < 5; i++) { const n = start + i; seq.push(n * n + offset); }
-          const nNext = start + 5;
-          next = nNext * nNext + offset;
-          rule = `Each term follows n² ${offset >= 0 ? '+ ' + offset : '− ' + Math.abs(offset)} starting at n=${start}. Next is ${nNext}² ${offset >= 0 ? '+' : '−'} ${Math.abs(offset)} = ${next}.`;
-        } else {
-          const a0 = randInt(2, 6), k = randInt(1, 4);
-          seq = [a0];
-          for (let i = 0; i < 4; i++) seq.push(seq[seq.length - 1] * 2 + k);
-          next = seq[seq.length - 1] * 2 + k;
-          rule = `Each term is (previous × 2) + ${k}. Next = ${seq[seq.length-1]}×2 + ${k} = ${next}.`;
-        }
-        const { opts, ans } = buildNumericOptions(next, '', [next + 2, next - 2, next + 4, next - 3, next + 6]);
-        return {
-          subject: 'Reasoning', pattern: 'Number Series', patternId: this.id,
-          q: `Find the missing number in the series:\n${seq.join(', ')}, ?`,
-          opts, ans, sol: rule, hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_coding', name: 'Coding-Decoding (Letter Shift)', subject: 'Reasoning',
-      hint: 'Convert letters to A=1..Z=26 positions and measure the shift between original and coded letters.',
-      generate(diff = 2) {
-        const words = ['MONARCH', 'SHADOW', 'SYSTEM', 'HUNTER', 'MATRIX', 'VECTOR', 'SIGNAL', 'PORTAL', 'KNIGHT', 'ZENITH'];
-        const w1 = pick(words);
-        let w2 = pick(words);
-        while (w2 === w1) w2 = pick(words);
-        const shift = diff >= 3 ? pick([2, 3, -2, -3]) : pick([1, 2, 3]);
-        const encode = (w) => w.split('').map(ch => {
-          const code = ((ch.charCodeAt(0) - 65 + shift + 26) % 26) + 65;
-          return String.fromCharCode(code);
-        }).join('');
-        const c1 = encode(w1), c2 = encode(w2);
-        const wrong = (s) => w2.split('').map((ch, idx) => {
-          const code = ((ch.charCodeAt(0) - 65 + s + (idx === 2 ? 1 : 0) + 26) % 26) + 65;
-          return String.fromCharCode(code);
-        }).join('');
-        const set = new Set([c2, wrong(shift), encode(w2).slice(0,-1) + String.fromCharCode(((c2.charCodeAt(c2.length-1)-65+1)%26)+65), wrong(shift + 1)]);
-        while (set.size < 4) set.add(wrong(shift + set.size + 1));
-        const opts = shuffle(Array.from(set));
-        return {
-          subject: 'Reasoning', pattern: 'Coding-Decoding (Letter Shift)', patternId: this.id,
-          q: `In a certain code language, '${w1}' is written as '${c1}'. How will '${w2}' be written in that same code?`,
-          opts, ans: opts.indexOf(c2),
-          sol: `Every letter is shifted by ${shift > 0 ? '+' + shift : shift} in the alphabet. Applying ${shift > 0 ? '+' + shift : shift} to '${w2}' gives '${c2}'.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_bodmas', name: 'Mathematical Operations (Symbol Swap)', subject: 'Reasoning',
-      hint: 'Substitute the new operators first, then strictly apply BODMAS (Division → Multiplication → Addition → Subtraction).',
-      generate(diff = 2) {
-        const b = randInt(2, 6);
-        const a = b * randInt(3, diff >= 3 ? 12 : 8);
-        const c = randInt(2, 7);
-        const d = randInt(5, 25);
-        const e = randInt(2, 12);
-        // Real expression: a / b * c + d - e
-        const val = (a / b) * c + d - e;
-        const { opts, ans } = buildNumericOptions(val, '', [val + 4, val - 4, val + 2, val - 3, Math.max(1, val + 8)]);
-        return {
-          subject: 'Reasoning', pattern: 'Mathematical Operations (Symbol Swap)', patternId: this.id,
-          q: `If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', then evaluate:\n${a} + ${b} − ${c} × ${d} ÷ ${e}`,
-          opts, ans,
-          sol: `After substituting symbols: ${a} ÷ ${b} × ${c} + ${d} − ${e} = ${a/b} × ${c} + ${d} − ${e} = ${(a/b)*c} + ${d} − ${e} = ${val}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_direction', name: 'Direction & Shortest Distance', subject: 'Reasoning',
-      hint: 'Track Net North-South (Δy) and Net East-West (Δx), then apply Pythagoras: √(Δx² + Δy²).',
-      generate(diff = 2) {
-        const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
-        const [dx, dy, hyp] = pick(triples);
-        const extra = diff >= 3 ? randInt(3, 8) : 0;
-        const { opts, ans } = buildNumericOptions(hyp, ' m', [dx + dy, hyp + 2, Math.max(2, hyp - 2), hyp + 4]);
-        const q = extra
-          ? `A hunter walks ${dy + extra} m North, turns right and walks ${dx} m East, then turns right again and walks ${extra} m South. What is the shortest distance from the starting point?`
-          : `A hunter walks ${dy} m North, then turns right and walks ${dx} m East. What is the shortest distance from the starting point?`;
-        return {
-          subject: 'Reasoning', pattern: 'Direction & Shortest Distance', patternId: this.id,
-          q, opts, ans,
-          sol: `Net North displacement = ${dy} m, Net East displacement = ${dx} m. Shortest distance = √(${dx}² + ${dy}²) = √${dx*dx + dy*dy} = ${hyp} m.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_syllogism', name: 'Syllogisms (2-Statement)', subject: 'Reasoning',
-      hint: 'Draw minimal Venn diagrams. "All A are B" + "All B are C" guarantees "All A are C" and "Some C are A".',
-      generate() {
-        const sets = [
-          ['Swords', 'Blades', 'Weapons'],
-          ['Hunters', 'Warriors', 'Protectors'],
-          ['Books', 'Pages', 'Libraries'],
-          ['Roses', 'Flowers', 'Plants'],
-          ['Laptops', 'Gadgets', 'Machines']
-        ];
-        const [A, B, C] = pick(sets);
-        const type = pick([1, 2]);
-        if (type === 1) {
-          return {
-            subject: 'Reasoning', pattern: 'Syllogisms (2-Statement)', patternId: this.id,
-            q: `Statements:\n1. All ${A} are ${B}.\n2. All ${B} are ${C}.\n\nConclusions:\nI. All ${A} are ${C}.\nII. Some ${C} are ${A}.`,
-            opts: ['Both I and II follow', 'Only Conclusion I follows', 'Only Conclusion II follows', 'Neither I nor II follows'],
-            ans: 0,
-            sol: `Since ${A} ⊂ ${B} ⊂ ${C}, every ${A} is a ${C} (I follows) and at least some ${C} are ${A} (II follows).`,
-            hint: this.hint
-          };
-        } else {
-          return {
-            subject: 'Reasoning', pattern: 'Syllogisms (2-Statement)', patternId: this.id,
-            q: `Statements:\n1. Some ${A} are ${B}.\n2. No ${B} is a ${C}.\n\nConclusions:\nI. Some ${A} are not ${C}.\nII. All ${A} are ${C}.`,
-            opts: ['Only Conclusion I follows', 'Only Conclusion II follows', 'Both I and II follow', 'Neither I nor II follows'],
-            ans: 0,
-            sol: `The part of ${A} that overlaps with ${B} cannot be ${C}, so "Some ${A} are not ${C}" definitely follows (I). Conclusion II is contradicted.`,
-            hint: this.hint
-          };
-        }
-      }
-    },
-    {
-      id: 'r_blood', name: 'Blood Relations', subject: 'Reasoning',
-      hint: 'Map generation levels: Parents (+1), Siblings (0), Children (−1).',
-      generate() {
-        const templates = [
-          {
-            q: 'Pointing to a photograph, Rohan says, "He is the only son of my grandfather\'s only son." How is the man in the photograph related to Rohan?',
-            opts: ['Rohan himself', 'Brother', 'Cousin', 'Uncle'], ans: 0,
-            sol: 'Grandfather\'s only son = Rohan\'s father. His only son = Rohan himself.'
-          },
-          {
-            q: 'A is the brother of B. C is the mother of A. D is the father of C. E is the son of B. How is A related to E?',
-            opts: ['Uncle', 'Father', 'Grandfather', 'Brother'], ans: 0,
-            sol: 'A is the brother of B, and E is B\'s son. Therefore A is E\'s Uncle.'
-          },
-          {
-            q: 'P is the sister of Q. R is the father of Q. S is the mother of R. How is P related to S?',
-            opts: ['Granddaughter', 'Daughter', 'Niece', 'Sister'], ans: 0,
-            sol: 'P and Q are children of R, and S is R\'s mother. Since P is female, P is S\'s Granddaughter.'
-          },
-          {
-            q: 'If X is the daughter of Y\'s mother\'s only brother, how is X related to Y?',
-            opts: ['Cousin', 'Sister', 'Aunt', 'Niece'], ans: 0,
-            sol: 'Y\'s mother\'s brother = Y\'s maternal uncle. His daughter X is Y\'s Cousin.'
-          }
-        ];
-        const t = pick(templates);
-        return { subject: 'Reasoning', pattern: 'Blood Relations', patternId: this.id, q: t.q, opts: shuffle(t.opts), ans: -1, _correctText: t.opts[t.ans], sol: t.sol, hint: this.hint };
-      }
-    },
-    {
-      id: 'r_seating', name: 'Linear Seating Arrangement', subject: 'Reasoning',
-      hint: 'Place fixed corner clues first, then chain immediate left/right neighbors facing North.',
-      generate() {
-        const names = shuffle(['Aarav', 'Bhavna', 'Chirag', 'Diya', 'Eshan']);
-        // Order left to right: 0, 1, 2, 3, 4
-        const [p0, p1, p2, p3, p4] = names;
-        const askIdx = pick([1, 2, 3]);
-        const q = `Five friends ${names.slice().sort().join(', ')} are sitting in a straight row facing North.\n• ${p0} is at the extreme left end.\n• ${p2} sits exactly in the middle.\n• ${p1} sits immediately between ${p0} and ${p2}.\n• ${p4} sits at the extreme right end.\nWho sits ${askIdx === 2 ? 'in the exact middle' : askIdx === 1 ? 'second from the left' : 'immediately to the left of ' + p4}?`;
-        const correct = names[askIdx];
-        const opts = shuffle([p0, p1, p2, p3, p4].filter((x, i) => i === askIdx || i !== 0).slice(0, 4));
-        if (!opts.includes(correct)) opts[0] = correct;
-        const finalOpts = shuffle(opts);
-        return {
-          subject: 'Reasoning', pattern: 'Linear Seating Arrangement', patternId: this.id,
-          q, opts: finalOpts, ans: finalOpts.indexOf(correct),
-          sol: `Left-to-right order: ${p0} — ${p1} — ${p2} — ${p3} — ${p4}. Therefore the answer is ${correct}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_analogy', name: 'Number Analogy', subject: 'Reasoning',
-      hint: 'Test square/cube relationships: n : n² + n, n : n² − 1, or n : n³ + n.',
-      generate(diff = 2) {
-        const a = randInt(4, 9), b = randInt(5, 11);
-        const type = diff >= 3 ? 'cube' : 'sq';
-        const f = (n) => type === 'cube' ? n * n * n + n : n * n + n;
-        const val = f(b);
-        const { opts, ans } = buildNumericOptions(val, '', [val + b, val - b, val + 2, val - 2]);
-        return {
-          subject: 'Reasoning', pattern: 'Number Analogy', patternId: this.id,
-          q: `Select the number that relates to the third number in the same way as the second relates to the first:\n${a} : ${f(a)} :: ${b} : ?`,
-          opts, ans,
-          sol: type === 'cube' ? `Pattern is n : n³ + n. ${a}³+${a}=${f(a)}, so ${b}³+${b} = ${val}.` : `Pattern is n : n² + n. ${a}²+${a}=${f(a)}, so ${b}²+${b} = ${val}.`,
-          hint: this.hint
-        };
-      }
-    }
-  ];
-
-  /* =========================================================================
-   * 4. DEEP PATTERN-TAGGED BANKS (ENGLISH, GS, COMPUTER)
-   * ========================================================================= */
-  // NON-VERBAL VISUAL REASONING (LIVE SVG PUZZLES)
-  REASONING_GENERATORS.push(
-    {
-      id: 'r_vis_dice', name: 'Visual Reasoning: Dice Opposite Face (SVG)', subject: 'Reasoning',
-      hint: 'When two dice views share 1 common face, rotate clockwise from that common face on both dice to pair opposite faces.',
-      generate() {
-        const faces = shuffle([1, 2, 3, 4, 5, 6]);
-        // Common face = faces[0]; Die 1 clockwise: [0, 1, 2]; Die 2 clockwise: [0, 3, 4]; Opposite of 0 is 5; Opposite of 1 is 3; Opposite of 2 is 4.
-        const [c, a1, a2, b1, b2, oppC] = faces;
-        const askCommon = Math.random() < 0.5;
-        const target = askCommon ? c : a1;
-        const ansVal = askCommon ? oppC : b1;
-        const { opts, ans } = buildNumericOptions(ansVal, '', faces.filter(x => x !== target));
-        const drawDie = (top, left, right, xOff) => `
-          <g transform="translate(${xOff},12)">
-            <polygon points="50,6 92,28 50,50 8,28" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8"/>
-            <polygon points="8,28 50,50 50,96 8,74" fill="rgba(129,140,248,0.14)" stroke="#818cf8" stroke-width="1.8"/>
-            <polygon points="92,28 50,50 50,96 92,74" fill="rgba(192,132,252,0.16)" stroke="#c084fc" stroke-width="1.8"/>
-            <text x="50" y="34" fill="#f8fafc" font-size="16" font-weight="800" text-anchor="middle">${top}</text>
-            <text x="29" y="68" fill="#f8fafc" font-size="16" font-weight="800" text-anchor="middle">${left}</text>
-            <text x="71" y="68" fill="#f8fafc" font-size="16" font-weight="800" text-anchor="middle">${right}</text>
-          </g>`;
-        const svg = `<svg viewBox="0 0 240 120" style="width:240px;height:120px;">${drawDie(c, a2, a1, 10)}${drawDie(c, b2, b1, 130)}</svg>`;
-        return {
-          subject: 'Reasoning', pattern: 'Visual Reasoning: Dice Opposite Face (SVG)', patternId: this.id,
-          q: `Two positions of the same standard 6-faced dice (1 to 6) are shown below. Which number will be on the face opposite to ${target}?`,
-          opts, ans, svg,
-          sol: askCommon
-            ? `Common face is ${c}. The four visible neighbors are ${a1}, ${a2}, ${b1}, ${b2}. The only missing number is ${oppC}, so ${oppC} is opposite ${c}.`
-            : `Rotating clockwise from common face ${c}: Die 1 gives ${c}→${a1}→${a2}; Die 2 gives ${c}→${b1}→${b2}. Therefore ${b1} is opposite ${a1}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_vis_tri', name: 'Visual Reasoning: Counting Triangles (SVG)', subject: 'Reasoning',
-      hint: 'For a triangle split into n base sectors: Total = n(n+1)/2. Multiply by (h+1) if there are h horizontal cuts.',
-      generate(diff = 2) {
-        const n = randInt(3, 6);
-        const horiz = diff >= 3 ? 1 : 0;
-        const total = (n * (n + 1) / 2) * (horiz + 1);
-        const { opts, ans } = buildNumericOptions(total, '', [total + 2, Math.max(3, total - 2), total + n, total + 4]);
-        let lines = '';
-        for (let i = 1; i < n; i++) {
-          const bx = 24 + (192 / n) * i;
-          lines += `<line x1="120" y1="14" x2="${bx.toFixed(1)}" y2="112" stroke="#38bdf8" stroke-width="1.6"/>`;
-        }
-        const hLine = horiz ? `<line x1="72" y1="63" x2="168" y2="63" stroke="#fbbf24" stroke-width="1.8"/>` : '';
-        const svg = `<svg viewBox="0 0 240 124" style="width:240px;height:124px;">
-          <polygon points="120,14 24,112 216,112" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-width="2"/>
-          ${lines}${hLine}
-        </svg>`;
-        return {
-          subject: 'Reasoning', pattern: 'Visual Reasoning: Counting Triangles (SVG)', patternId: this.id,
-          q: 'How many total triangles are present in the given figure?',
-          opts, ans, svg,
-          sol: `Base is divided into ${n} parts ⇒ ${n}×${n+1}/2 = ${n*(n+1)/2} triangles${horiz ? '. With 1 horizontal cut (2 levels), multiply by 2 ⇒ ' + total : ''}.`,
-          hint: this.hint
-        };
-      }
-    },
-    {
-      id: 'r_vis_mirror', name: 'Visual Reasoning: Mirror Clock Image (SVG)', subject: 'Reasoning',
-      hint: 'Vertical Mirror Image Time = 11:60 − Given Time.',
-      generate() {
-        const hr = randInt(1, 10);
-        const min = pick([10, 15, 20, 25, 35, 40, 45, 50]);
-        const mHr = 11 - hr;
-        const mMin = 60 - min;
-        const ansStr = `${mHr}:${String(mMin).padStart(2, '0')}`;
-        const wrong1 = `${(mHr % 12) + 1}:${String(mMin).padStart(2, '0')}`;
-        const wrong2 = `${mHr}:${String((mMin + 10) % 60).padStart(2, '0')}`;
-        const wrong3 = `${12 - hr}:${String(min).padStart(2, '0')}`;
-        const opts = shuffle([ansStr, wrong1, wrong2, wrong3]);
-        const minAng = (min * 6 - 90) * Math.PI / 180;
-        const hrAng = ((hr + min / 60) * 30 - 90) * Math.PI / 180;
-        const mx = 70 + 36 * Math.cos(minAng), my = 65 + 36 * Math.sin(minAng);
-        const hx = 70 + 24 * Math.cos(hrAng), hy = 65 + 24 * Math.sin(hrAng);
-        const svg = `<svg viewBox="0 0 180 130" style="width:180px;height:130px;">
-          <circle cx="70" cy="65" r="48" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="2"/>
-          <line x1="70" y1="65" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="70" y1="65" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="70" cy="65" r="3" fill="#f8fafc"/>
-          <line x1="142" y1="14" x2="142" y2="116" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="158" y="68" fill="#fb7185" font-size="10" font-weight="800">Mirror</text>
-        </svg>`;
-        return {
-          subject: 'Reasoning', pattern: 'Visual Reasoning: Mirror Clock Image (SVG)', patternId: this.id,
-          q: `A clock shows ${hr}:${String(min).padStart(2, '0')}. What time will appear in a vertical mirror placed to its right?`,
-          opts, ans: opts.indexOf(ansStr), svg,
-          sol: `Mirror Time = 11:60 − ${hr}:${String(min).padStart(2, '0')} = ${ansStr}.`,
-          hint: this.hint
-        };
-      }
-    }
-  );
-
-  const STATIC_BANK = [
-    // ENGLISH — Conditional Sentences
-    { subject:'English', pattern:'Conditional Sentences', patternId:'e_cond', q:'Identify the grammatically correct sentence:', opts:['If I had studied harder, I would have cleared Tier-2.','If I would have studied harder, I would have cleared Tier-2.','If I studied harder, I would have cleared Tier-2.','If I had studied harder, I will have cleared Tier-2.'], ans:0, sol:'Type-3 Conditional uses: If + Past Perfect (had + V3), ... would have + V3.' },
-    { subject:'English', pattern:'Conditional Sentences', patternId:'e_cond', q:'Fill in the blank: "Had she informed me earlier, I ______ helped her."', opts:['would have','will have','would','had'], ans:0, sol:'Inverted Type-3 conditional ("Had + subject + V3") pairs with "would have + V3".' },
-    { subject:'English', pattern:'Conditional Sentences', patternId:'e_cond', q:'Spot the error: "Unless you do not work hard, you cannot succeed."', opts:['Unless you do not','work hard,','you cannot','succeed.'], ans:0, sol:'"Unless" is already negative; remove "do not" → "Unless you work hard".' },
-    { subject:'English', pattern:'Conditional Sentences', patternId:'e_cond', q:'Choose the correct form: "If I ______ a bird, I would fly across the ocean."', opts:['were','was','am','have been'], ans:0, sol:'Hypothetical / subjunctive Type-2 conditionals always use "were" with I/he/she.' },
-    { subject:'English', pattern:'Conditional Sentences', patternId:'e_cond', q:'Fill in the blank: "If it rains tomorrow, the match ______ cancelled."', opts:['will be','would be','had been','was'], ans:0, sol:'Type-1 Conditional: If + Simple Present → Simple Future (will + V1).' },
-
-    // ENGLISH — Subject-Verb Agreement & Error Spotting
-    { subject:'English', pattern:'Error Spotting & SVA', patternId:'e_sva', q:'Spot the error: "Neither the captain nor the players was present at the briefing."', opts:['was present','Neither the captain','nor the players','at the briefing.'], ans:0, sol:'With "Neither...nor", the verb agrees with the nearer subject ("players" → plural "were").' },
-    { subject:'English', pattern:'Error Spotting & SVA', patternId:'e_sva', q:'Fill in the blank: "One of my friends ______ selected as an Income Tax Inspector."', opts:['has been','have been','were','are'], ans:0, sol:'"One of + plural noun" always takes a singular verb ("has been").' },
-    { subject:'English', pattern:'Error Spotting & SVA', patternId:'e_sva', q:'Spot the error: "The committee were divided in its opinion on the new bill."', opts:['in its opinion','The committee','were divided','on the new bill.'], ans:0, sol:'When a collective noun acts as divided individuals ("were"), use plural pronoun "their".' },
-    { subject:'English', pattern:'Error Spotting & SVA', patternId:'e_sva', q:'Fill in the blank: "Scarcely had he reached the station ______ the train departed."', opts:['when','than','then','before'], ans:0, sol:'"Hardly / Scarcely" is always paired with "when" (whereas "No sooner" pairs with "than").' },
-    { subject:'English', pattern:'Error Spotting & SVA', patternId:'e_sva', q:'Spot the error: "He is senior than me by three years in the department."', opts:['senior than','He is','me by three years','in the department.'], ans:0, sol:'Latin comparatives (senior, junior, superior, prior) take "to", not "than".' },
-
-    // ENGLISH — Idioms & Vocab
-    { subject:'English', pattern:'Idioms & Vocabulary', patternId:'e_vocab', q:'Select the meaning of the idiom: "Burn the midnight oil"', opts:['Work or study late into the night','Waste precious resources','Start a heated argument','Destroy evidence secretly'], ans:0, sol:'"Burn the midnight oil" means to read or work late into the night.' },
-    { subject:'English', pattern:'Idioms & Vocabulary', patternId:'e_vocab', q:'Select the synonym of "EPHEMERAL":', opts:['Transitory','Perpetual','Enduring','Sturdy'], ans:0, sol:'Ephemeral means lasting for a very short time → Transitory.' },
-    { subject:'English', pattern:'Idioms & Vocabulary', patternId:'e_vocab', q:'One-word substitution: "A person who can use both hands equally well"', opts:['Ambidextrous','Omnipotent','Altruist','Stoic'], ans:0, sol:'Ambidextrous = able to use right and left hands equally well.' },
-    { subject:'English', pattern:'Idioms & Vocabulary', patternId:'e_vocab', q:'Meaning of the idiom: "To bite the bullet"', opts:['To endure a painful situation bravely','To act recklessly without planning','To surrender immediately','To criticize someone harshly'], ans:0, sol:'"Bite the bullet" means to face a difficult or unpleasant task with courage.' },
-    { subject:'English', pattern:'Idioms & Vocabulary', patternId:'e_vocab', q:'Select the antonym of "LOQUACIOUS":', opts:['Taciturn','Garrulous','Verbose','Talkative'], ans:0, sol:'Loquacious = very talkative; its antonym is Taciturn (reserved/uncommunicative).' },
-
-    // ENGLISH — Active / Passive & Narration
-    { subject:'English', pattern:'Voice & Narration', patternId:'e_voice', q:'Convert to Passive Voice: "The officer signed the clearance order."', opts:['The clearance order was signed by the officer.','The clearance order is signed by the officer.','The clearance order had been signed by the officer.','The officer was signed by the clearance order.'], ans:0, sol:'Simple Past Active (V2) → Passive: was/were + V3.' },
-    { subject:'English', pattern:'Voice & Narration', patternId:'e_voice', q:'Convert to Passive Voice: "Who taught you French?"', opts:['By whom were you taught French?','By whom was you taught French?','Who was taught French by you?','By whom are you taught French?'], ans:0, sol:'"Who" changes to "By whom" + were + subject + V3.' },
-    { subject:'English', pattern:'Voice & Narration', patternId:'e_voice', q:'Convert to Indirect Speech: He said, "I am preparing for SSC CGL."', opts:['He said that he was preparing for SSC CGL.','He said that he is preparing for SSC CGL.','He said that I was preparing for SSC CGL.','He told that he had prepared for SSC CGL.'], ans:0, sol:'Present Continuous in direct speech shifts to Past Continuous in indirect speech.' },
-    { subject:'English', pattern:'Voice & Narration', patternId:'e_voice', q:'Convert to Passive Voice: "Close the gate immediately."', opts:['Let the gate be closed immediately.','The gate is closed immediately.','Let the gate closed immediately.','You are closed the gate immediately.'], ans:0, sol:'Imperative active sentences convert using: Let + object + be + V3.' },
-
-    // GS — Indian Polity & Articles
-    { subject:'GS', pattern:'Indian Polity & Articles', patternId:'g_polity', q:'Which Article of the Indian Constitution deals with the Abolition of Untouchability?', opts:['Article 17','Article 14','Article 19','Article 21'], ans:0, sol:'Article 17 abolishes "Untouchability" and forbids its practice in any form.' },
-    { subject:'GS', pattern:'Indian Polity & Articles', patternId:'g_polity', q:'Article 32, called the "Heart and Soul of the Constitution" by Dr. B.R. Ambedkar, provides for:', opts:['Right to Constitutional Remedies','Uniform Civil Code','Finance Commission','Abolition of Titles'], ans:0, sol:'Article 32 empowers citizens to move the Supreme Court for enforcement of Fundamental Rights via writs.' },
-    { subject:'GS', pattern:'Indian Polity & Articles', patternId:'g_polity', q:'Which Constitutional Amendment lowered the voting age from 21 to 18 years?', opts:['61st Amendment (1988)','42nd Amendment (1976)','44th Amendment (1978)','73rd Amendment (1992)'], ans:0, sol:'The 61st Constitutional Amendment Act, 1988 amended Article 326 to lower voting age to 18.' },
-    { subject:'GS', pattern:'Indian Polity & Articles', patternId:'g_polity', q:'Under which Article is the Finance Commission of India constituted by the President?', opts:['Article 280','Article 324','Article 110','Article 148'], ans:0, sol:'Article 280 provides for a Finance Commission every 5 years.' },
-    { subject:'GS', pattern:'Indian Polity & Articles', patternId:'g_polity', q:'Which Article establishes the Comptroller and Auditor General (CAG) of India?', opts:['Article 148','Article 76','Article 112','Article 352'], ans:0, sol:'Article 148 provides for an independent office of the CAG of India.' },
-
-    // GS — History
-    { subject:'GS', pattern:'Indian History', patternId:'g_history', q:'The Battle of Plassey was fought in which year?', opts:['1757','1764','1761','1857'], ans:0, sol:'Battle of Plassey (23 June 1757) between Robert Clive (EIC) and Siraj-ud-Daulah.' },
-    { subject:'GS', pattern:'Indian History', patternId:'g_history', q:'Who founded the "Atmiya Sabha" in 1815?', opts:['Raja Ram Mohan Roy','Swami Dayananda Saraswati','Ishwar Chandra Vidyasagar','Jyotirao Phule'], ans:0, sol:'Raja Ram Mohan Roy founded Atmiya Sabha in 1815 in Calcutta (later Brahmo Samaj in 1828).' },
-    { subject:'GS', pattern:'Indian History', patternId:'g_history', q:'Which Mauryan ruler convened the Third Buddhist Council at Pataliputra?', opts:['Ashoka','Chandragupta Maurya','Bindusara','Kanishka'], ans:0, sol:'Emperor Ashoka patronized the Third Buddhist Council (~250 BCE) presided by Moggaliputta Tissa.' },
-    { subject:'GS', pattern:'Indian History', patternId:'g_history', q:'The Poona Pact (1932) was signed between Mahatma Gandhi and:', opts:['Dr. B.R. Ambedkar','Muhammad Ali Jinnah','Lord Irwin','Subhas Chandra Bose'], ans:0, sol:'Signed in September 1932 at Yerwada Central Jail regarding reserved seats for Depressed Classes.' },
-
-    // GS — General Science
-    { subject:'GS', pattern:'General Science', patternId:'g_science', q:'What is the SI unit of Electric Resistance?', opts:['Ohm','Volt','Ampere','Watt'], ans:0, sol:'Resistance is measured in Ohms (Ω) = Volt / Ampere.' },
-    { subject:'GS', pattern:'General Science', patternId:'g_science', q:'Deficiency of Vitamin D in children primarily causes:', opts:['Rickets','Scurvy','Beriberi','Night Blindness'], ans:0, sol:'Vitamin D (Calciferol) deficiency leads to soft/weak bones (Rickets in children, Osteomalacia in adults).' },
-    { subject:'GS', pattern:'General Science', patternId:'g_science', q:'Which organelle is known as the "Powerhouse of the Cell"?', opts:['Mitochondria','Ribosome','Golgi Apparatus','Lysosome'], ans:0, sol:'Mitochondria generate most of the cell\'s ATP via cellular respiration.' },
-    { subject:'GS', pattern:'General Science', patternId:'g_science', q:'What is the chemical formula of Washing Soda?', opts:['Na₂CO₃·10H₂O','NaHCO₃','CaOCl₂','CaSO₄·½H₂O'], ans:0, sol:'Washing soda is Sodium Carbonate Decahydrate (Na₂CO₃·10H₂O); NaHCO₃ is Baking Soda.' },
-
-    // GS — Static GK & Geography
-    { subject:'GS', pattern:'Static GK & Geography', patternId:'g_static', q:'"Sattriya" is a classical dance form originating from which Indian state?', opts:['Assam','Manipur','Odisha','Kerala'], ans:0, sol:'Sattriya was introduced by Srimanta Sankardev in 15th-century Assam.' },
-    { subject:'GS', pattern:'Static GK & Geography', patternId:'g_static', q:'Which river is known as the "Dakshin Ganga" (Ganga of the South)?', opts:['Godavari','Krishna','Kaveri','Mahanadi'], ans:0, sol:'Godavari is the longest peninsular river (~1,465 km), called Dakshin Ganga.' },
-    { subject:'GS', pattern:'Static GK & Geography', patternId:'g_static', q:'Zoji La Pass connects Srinagar with which region?', opts:['Leh (Ladakh)','Shimla','Gangtok','Tawang'], ans:0, sol:'Zoji La in the Himalayas connects Kashmir Valley (Srinagar) to Dras and Leh.' },
-    { subject:'GS', pattern:'Static GK & Geography', patternId:'g_static', q:'Which is the only floating National Park in the world?', opts:['Keibul Lamjao National Park','Kaziranga National Park','Sundarbans National Park','Hemis National Park'], ans:0, sol:'Keibul Lamjao on Loktak Lake in Manipur is famous for floating phumdis and Sangai deer.' },
-
-    // COMPUTER — MS Office & Shortcuts
-    { subject:'Computer', pattern:'MS Office & Excel Shortcuts', patternId:'c_office', q:'In MS Excel, which function key opens the "Edit active cell" mode directly?', opts:['F2','F5','F7','F12'], ans:0, sol:'F2 edits the active cell; F7 runs Spell Check; F12 opens Save As.' },
-    { subject:'Computer', pattern:'MS Office & Excel Shortcuts', patternId:'c_office', q:'In MS Excel, what does the formula =SUM(A1:A5) do?', opts:['Adds all numeric values from cell A1 through A5','Counts non-empty cells in A1 to A5','Finds the average of A1 and A5','Multiplies A1 by A5'], ans:0, sol:'The colon (:) denotes a contiguous cell range from A1 to A5.' },
-    { subject:'Computer', pattern:'MS Office & Excel Shortcuts', patternId:'c_office', q:'In MS Word, which shortcut inserts a manual Page Break?', opts:['Ctrl + Enter','Shift + Enter','Alt + Enter','Ctrl + Shift + B'], ans:0, sol:'Ctrl + Enter inserts a page break; Shift + Enter inserts a line break.' },
-    { subject:'Computer', pattern:'MS Office & Excel Shortcuts', patternId:'c_office', q:'Which shortcut key opens the "Save As" dialog box in MS Office?', opts:['F12','Ctrl + S','F4','Alt + F4'], ans:0, sol:'F12 opens Save As directly; Ctrl + S saves the current file.' },
-
-    // COMPUTER — Networking & Security
-    { subject:'Computer', pattern:'Networking & Cybersecurity', patternId:'c_net', q:'Which protocol is used for sending emails from a client to a mail server?', opts:['SMTP','POP3','IMAP','FTP'], ans:0, sol:'SMTP (Simple Mail Transfer Protocol, port 25/587) sends email; POP3/IMAP retrieve email.' },
-    { subject:'Computer', pattern:'Networking & Cybersecurity', patternId:'c_net', q:'How many layers are there in the OSI networking reference model?', opts:['7 Layers','4 Layers','5 Layers','6 Layers'], ans:0, sol:'OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.' },
-    { subject:'Computer', pattern:'Networking & Cybersecurity', patternId:'c_net', q:'Which type of memory is volatile and loses data when power is turned off?', opts:['RAM','ROM','SSD','EEPROM'], ans:0, sol:'RAM (Random Access Memory) is volatile; ROM/SSD/EEPROM are non-volatile.' },
-    { subject:'Computer', pattern:'Networking & Cybersecurity', patternId:'c_net', q:'What does "Phishing" refer to in cybersecurity?', opts:['Fraudulent attempts to steal sensitive data by disguising as a trusted entity','Encrypting files to demand ransom','Flooding a server with traffic to crash it','Self-replicating malware inside boot sectors'], ans:0, sol:'Phishing uses deceptive emails/sites to steal credentials; encrypting for payment is Ransomware.' }
-  ];
-
-  // Unified pattern catalog
   function getAllPatterns() {
     const list = [];
     const seen = new Set();
-    const addPat = (id, name, subject, procedural, topic) => {
+    const addPat = (id, name, subject, topic) => {
       if (seen.has(id)) return;
       seen.add(id);
-      list.push({ id, name, subject, procedural, topic: topic || (typeof inferTopic === 'function' ? inferTopic(subject, name) : 'General') });
+      list.push({ id, name, subject, procedural: false, topic: topic || (typeof inferTopic === 'function' ? inferTopic(subject, name) : 'General') });
     };
-    QUANT_GENERATORS.forEach(g => addPat(g.id, g.name, 'Quant', true));
-    REASONING_GENERATORS.forEach(g => addPat(g.id, g.name, 'Reasoning', true));
-    STATIC_BANK.forEach(q => addPat(q.patternId, q.pattern, q.subject, false));
     if (state.liveGsQuestions && state.liveGsQuestions.length) {
-      addPat('g_live_ca', 'Live Hourly Current Affairs', 'GS', false, 'Current Affairs');
+      addPat('g_live_ca', 'Live Hourly Current Affairs', 'GS', 'Current Affairs');
     }
     (window._cloudQuestions || []).forEach(q => {
       const pid = q.patternId || ('db_' + (q.subject || 'GS') + '_' + (q.pattern || 'General').toLowerCase().replace(/[^a-z0-9]+/g, '_'));
-      addPat(pid, q.pattern || 'Cloud Bank', q.subject || 'GS', false, q.topic);
+      addPat(pid, q.pattern || 'General', q.subject || 'GS', q.topic);
     });
     return list;
   }
 
   function generateQuestionFor(subject, patternId = null, diff = 2) {
-    const allPats = typeof getAllPatterns === 'function' ? getAllPatterns() : [];
-    const targetPatObj = patternId ? allPats.find(p => p.id === patternId) : null;
-    const dbPool = (window._cloudQuestions || []).filter(x =>
-      x.subject === subject &&
-      (!patternId || x.patternId === patternId || (targetPatObj && x.pattern.toLowerCase() === targetPatObj.name.toLowerCase()))
-    );
-    const useDbItem = (pool) => {
-      const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool);
-      const cor = item.opts[item.ans];
-      const sh = shuffle(item.opts);
-      return { ...item, opts: sh, ans: sh.indexOf(cor), hint: item.hint || ('Focus on ' + item.pattern) };
-    };
-    if (dbPool.length && ( (patternId && patternId.startsWith('db_')) || Math.random() < 0.72 )) {
-      return useDbItem(dbPool);
-    }
-    if (subject === 'Quant') {
-      const gen = patternId ? QUANT_GENERATORS.find(g => g.id === patternId) : pick(QUANT_GENERATORS);
-      return (gen || QUANT_GENERATORS[0]).generate(diff);
-    }
-    if (subject === 'Reasoning') {
-      const gen = patternId ? REASONING_GENERATORS.find(g => g.id === patternId) : pick(REASONING_GENERATORS);
-      const q = (gen || REASONING_GENERATORS[0]).generate(diff);
-      if (q.ans === -1 && q._correctText) {
-        q.ans = q.opts.indexOf(q._correctText);
-        delete q._correctText;
-      }
-      return q;
-    }
-    const combinedStatic = [
-      ...dbPool,
-      ...(subject === 'GS' && state.liveGsQuestions && state.liveGsQuestions.length ? state.liveGsQuestions : []),
-      ...STATIC_BANK
+    const allDb = [
+      ...(window._cloudQuestions || []),
+      ...(subject === 'GS' && state.liveGsQuestions ? state.liveGsQuestions : [])
     ];
-    const pool = combinedStatic.filter(x => x.subject === subject && (!patternId || x.patternId === patternId));
-    const activePool = pool.length ? pool : STATIC_BANK;
-    if (!window._seenStaticQs) window._seenStaticQs = new Set();
-    let freshStatic = activePool.filter(x => !window._seenStaticQs.has(x.q));
-    if (!freshStatic.length) {
-      activePool.forEach(x => window._seenStaticQs.delete(x.q));
-      freshStatic = activePool;
+    const allPats = getAllPatterns();
+    const targetPatObj = patternId ? allPats.find(p => p.id === patternId) : null;
+    let pool = allDb.filter(x =>
+      (!subject || x.subject === subject) &&
+      (!patternId || x.patternId === patternId || (targetPatObj && (x.pattern || '').toLowerCase() === targetPatObj.name.toLowerCase()))
+    );
+    if (!pool.length && subject) {
+      pool = allDb.filter(x => x.subject === subject);
     }
-    const item = pick(freshStatic);
-    if (item && item.q) window._seenStaticQs.add(item.q);
-    // Shuffle options cleanly so repetition isn't memorized by option position
-    const correctText = item.opts[item.ans];
-    const shuffledOpts = shuffle(item.opts);
+    if (!pool.length) {
+      pool = allDb;
+    }
+    if (!pool.length) {
+      // Trigger automatic fetch if Supabase is configured, and return clean connecting state
+      if (typeof fetchAdaptiveChunk === 'function') fetchAdaptiveChunk(subject || null, 120);
+      return {
+        _empty: true,
+        subject: subject || 'Database',
+        pattern: 'Loading Adaptive Database',
+        patternId: 'db_loading',
+        q: 'No database questions loaded yet. Configure DEFAULT_SUPABASE_URL & DEFAULT_SUPABASE_ANON_KEY in index.html and ensure public.questions has rows — questions stream automatically per your adaptive profile.',
+        opts: ['Waiting for Supabase connection...', 'Ensure public.questions is seeded', 'Check RLS SELECT policy', 'Refresh after configuring keys'],
+        ans: 0,
+        sol: 'All questions are loaded dynamically from your Supabase public.questions table with zero hardcoded questions.',
+        hint: 'Connect your Supabase project URL & Publishable key in index.html.'
+      };
+    }
+    const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool);
+    const cor = item.opts[item.ans];
+    const sh = shuffle(item.opts);
     return {
-      subject: item.subject, pattern: item.pattern, patternId: item.patternId,
-      q: item.q, opts: shuffledOpts, ans: shuffledOpts.indexOf(correctText),
-      sol: item.sol, hint: `Focus on ${item.pattern} core rule.`
+      ...item,
+      opts: sh,
+      ans: sh.indexOf(cor),
+      hint: item.hint || ('Focus on ' + (item.pattern || item.topic || item.subject))
     };
   }
-
-  /* =========================================================================
-   * 5. BUILT-IN PYQ VAULT (2019–2026) & GRIMOIRE CODEX
-   * ========================================================================= */
-  const BUILTIN_PYQS = [
-    { year: 2026, tier: 'Tier-1', shift: '14 Sep Shift 1', subject: 'Quant', pattern: 'Dishonest Shopkeeper', q: 'A trader marks his goods 20% above CP and uses a 900g weight instead of 1 kg. Find his net profit %.', opts: ['33.33%', '30%', '25%', '28.5%'], ans: 0, sol: '(1000/900)×1.2 = 4/3 → +33.33%.' },
-    { year: 2026, tier: 'Tier-2', shift: 'Paper I Shift 1', subject: 'Computer', pattern: 'MS Office & Excel Shortcuts', q: 'Which Excel shortcut selects the entire current column?', opts: ['Ctrl + Space', 'Shift + Space', 'Alt + Space', 'Ctrl + Shift + C'], ans: 0, sol: 'Ctrl + Space selects the column; Shift + Space selects the row.' },
-    { year: 2025, tier: 'Tier-1', shift: '19 Sep Shift 2', subject: 'English', pattern: 'Conditional Sentences', q: 'Spot the error: "Had I knew about the traffic, I would have left early."', opts: ['Had I knew', 'about the traffic,', 'I would have', 'left early.'], ans: 0, sol: '"Had" takes V3 ("known"), not V2 ("knew").' },
-    { year: 2025, tier: 'Tier-2', shift: 'Paper I Shift 1', subject: 'Quant', pattern: 'Algebraic Identities (x + 1/x)', q: 'If x + 1/x = 5, find the value of x³ + 1/x³.', opts: ['110', '125', '140', '95'], ans: 0, sol: 'k³ − 3k = 125 − 15 = 110.' },
-    { year: 2024, tier: 'Tier-1', shift: '11 Sep Shift 3', subject: 'GS', pattern: 'Indian Polity & Articles', q: 'Which Article empowers the President to promulgate Ordinances during recess of Parliament?', opts: ['Article 123', 'Article 213', 'Article 72', 'Article 143'], ans: 0, sol:'Article 123 = President\'s Ordinance; Article 213 = Governor\'s Ordinance.' },
-    { year: 2024, tier: 'Tier-2', shift: 'Paper I Shift 1', subject: 'Reasoning', pattern: 'Number Series', q: 'Find the next term: 7, 15, 31, 63, ?', opts: ['127', '125', '129', '121'], ans: 0, sol: 'Each term is 2n + 1 → 63×2 + 1 = 127.' },
-    { year: 2023, tier: 'Tier-1', shift: '17 Jul Shift 1', subject: 'GS', pattern: 'Static GK & Geography', q: 'Rukmini Devi Arundale is famously associated with which classical dance?', opts: ['Bharatanatyam', 'Kathak', 'Kuchipudi', 'Odissi'], ans: 0, sol: 'Rukmini Devi Arundale revived Bharatanatyam and founded Kalakshetra.' },
-    { year: 2022, tier: 'Tier-2', shift: '02 Mar Shift 1', subject: 'Quant', pattern: '2-Year CI − SI Difference', q: 'The difference between CI and SI on ₹8,000 for 2 years at 10% p.a. is:', opts: ['₹80', '₹160', '₹40', '₹100'], ans: 0, sol: 'P(R/100)² = 8000 × (1/100) = ₹80.' },
-    { year: 2021, tier: 'Tier-1', shift: '13 Aug Shift 2', subject: 'English', pattern: 'Idioms & Vocabulary', q: 'Meaning of "A bolt from the blue":', opts: ['A complete surprise', 'A lucky windfall', 'A heavy storm', 'A planned attack'], ans: 0, sol: 'Means an unexpected and shocking event.' },
-    { year: 2019, tier: 'Tier-1', shift: '04 Jun Shift 1', subject: 'GS', pattern: 'Indian History', q: 'Who was the Viceroy of India during the Partition of Bengal in 1905?', opts: ['Lord Curzon', 'Lord Minto', 'Lord Hardinge', 'Lord Ripon'], ans: 0, sol: 'Lord Curzon partitioned Bengal on 16 October 1905.' }
-  ];
 
   const GRIMOIRE_ENTRIES = [
     { id: 'gr1', cat: 'Quant', title: 'Dishonest Shopkeeper Multiplier', formula: 'Net Factor = (True Wt / False Wt) × (1 + Markup%) × (1 − Disc%)', patternId: 'q_dishonest', subject: 'Quant' },
@@ -2522,6 +1998,13 @@
    * ========================================================================= */
   function recordAttempt(qObj, isCorrect, timeSec, mistakeTag = null) {
     state.totalSolved += 1;
+    if (qObj && qObj._dbId && isCorrect) {
+      if (!Array.isArray(state.answeredDbIds)) state.answeredDbIds = [];
+      if (!state.answeredDbIds.includes(qObj._dbId)) {
+        state.answeredDbIds.push(qObj._dbId);
+        if (state.answeredDbIds.length > 3000) state.answeredDbIds = state.answeredDbIds.slice(-3000);
+      }
+    }
     if (isCorrect) state.totalCorrect += 1;
     state.totalTimeSec += Math.min(180, Math.max(1, timeSec));
 
@@ -3762,7 +3245,7 @@
   });
 
   // Dungeon bindings
-  $('dungeonSubjectSel').addEventListener('change', populatePatternSelect);
+  $('dungeonSubjectSel').addEventListener('change', () => { populatePatternSelect(); fetchAdaptiveChunk($('dungeonSubjectSel').value, 100); });
   document.querySelectorAll('[data-dmode]').forEach(b => {
     b.addEventListener('click', () => {
       document.querySelectorAll('[data-dmode]').forEach(x => x.classList.remove('active'));
@@ -4061,6 +3544,7 @@
   renderRcLab();
   updateCloudHudBtn();
   fetchCloudQuestions(true);
+  fetchCloudStudyModules();
   if (cloud.accessToken && cloud.userId) pullStateFromCloud(true);
   renderLiveGsFeed();
     toast('🌍 Added to Live GS Quiz Bank & Pattern Dungeon!');
@@ -4566,16 +4050,8 @@
     $('warmupLaunchRgBtn').addEventListener('click', () => { closeModal(); startRedGate(); });
   });
 
-  // 5-SECOND SKIP-OR-SOLVE TRIAGE DRILL
-  const TRIAGE_ITEMS = [
-    { q: 'If x + 1/x = 7, find the value of x² + 1/x².', best: 'solve', why: 'Direct formula k² − 2 = 47 takes under 6 seconds. Always Solve Now!' },
-    { q: 'A 6-row Data Interpretation table asks for the compound ratio of average exports of 4 countries across 5 years minus 13.7% tax.', best: 'skip', why: 'Multi-step heavy decimal DI takes >100s. Skip Trap in Round-1!' },
-    { q: 'A boat goes 42 km upstream and 56 km downstream in 10 hours; also 56 km upstream and 42 km downstream in 11 hours. Find stream speed.', best: 'round2', why: 'Solvable via simultaneous equation or option testing in ~55s. Mark for Round-2!' },
-    { q: 'Which Article of the Indian Constitution abolishes Untouchability?', best: 'solve', why: 'Direct 4-second recall (Article 17). Instant Solve Now!' },
-    { q: 'A hollow spherical shell of external radius 13.7 cm and thickness 1.9 cm is melted into 17 unequal frustums of varying heights. Find slant height.', best: 'skip', why: 'Brutal calculation trap with ugly decimals. Skip immediately to save 2 minutes!' },
-    { q: 'Spot the error: "Neither the manager nor the employees was informed about the audit."', best: 'solve', why: 'Instant SVA rule check (nearer subject "employees" → were). Under 10s!' },
-    { q: 'Eight people sit around a circular table; 4 face inward and 4 face outward with 6 layered conditional seating clues.', best: 'round2', why: 'High-accuracy puzzle but takes 60–75s to map. Mark for Round-2!' }
-  ];
+  // 5-SECOND SKIP-OR-SOLVE TRIAGE DRILL (100% DATABASE-DRIVEN)
+  const TRIAGE_ITEMS = [];
   let trState = { active: false, item: null, tLeft: 5.0, timerId: null, total: 0, right: 0 };
 
   function nextTriageCard() {
@@ -4592,7 +4068,11 @@
           return { q: q.q, best, why };
         })()
       : null;
-    trState.item = dbTriage || pick(TRIAGE_ITEMS);
+    trState.item = dbTriage || {
+      q: 'Waiting for Supabase database questions... Configure your Supabase keys in index.html to stream live triage questions.',
+      best: 'solve',
+      why: 'Once connected to Supabase public.questions, 5s Triage automatically streams adaptive questions from your database.'
+    };
     trState.tLeft = 5.0;
     $('triageFeedback').style.display = 'none';
     $('triagePromptStatus').textContent = 'DECIDE NOW! Solve, Round-2, or Skip?';
@@ -5195,41 +4675,22 @@ ${a} × ${b} + ${c}`,
   let np = { active: false, q: null, tLeft: 15.0, timerId: null, streak: 0 };
 
   function genNoPenQ() {
-    const shortDbQuant = (window._cloudQuestions || []).filter(x => x.subject === 'Quant' && x.q.length <= 125 && x.opts.length === 4);
-    if (shortDbQuant.length && Math.random() < 0.55) {
-      const item = pickFreshFromPool(shortDbQuant);
+    const dbQuant = (window._cloudQuestions || []).filter(x => x.subject === 'Quant' && x.opts && x.opts.length === 4);
+    const shortQ = dbQuant.filter(x => x.q.length <= 140);
+    const pool = shortQ.length ? shortQ : dbQuant;
+    if (pool.length) {
+      const item = pickFreshFromPool(pool);
       const cor = item.opts[item.ans];
       const sh = shuffle(item.opts);
       return { q: item.q, opts: sh, ans: sh.indexOf(cor), sol: item.sol || ('Pattern: ' + item.pattern) };
     }
-    const kind = pick(['pct', 'si', 'avg', 'ratio']);
-    if (kind === 'pct') {
-      const p = pick([10, 15, 20, 25, 30, 40]);
-      const base = pick([120, 160, 240, 320, 400, 480, 600]);
-      const val = (p * base) / 100;
-      const { opts, ans } = buildNumericOptions(val, '', [val + 6, Math.max(4, val - 6), val + 12, val + 10]);
-      return { q: `Mental Calc (No Pen): What is ${p}% of ${base}?`, opts, ans, sol: `10% = ${base/10}, so ${p}% = ${val}.` };
-    }
-    if (kind === 'si') {
-      const P = pick([2000, 3000, 4000, 5000, 6000]);
-      const R = pick([4, 5, 6, 8, 10]);
-      const T = pick([2, 3, 4]);
-      const val = (P * R * T) / 100;
-      const { opts, ans } = buildNumericOptions(val, '', [val + 100, Math.max(50, val - 100), val + 200, val * 2]);
-      return { q: `Mental SI: Simple Interest on ₹${P} at ${R}% p.a. for ${T} years?`, opts: opts.map(o => '₹' + o), ans, sol: `Total % = ${R}×${T} = ${R*T}%. ${R*T}% of ${P} = ₹${val}.` };
-    }
-    if (kind === 'avg') {
-      const mid = randInt(15, 65);
-      const val = mid + 2;
-      const { opts, ans } = buildNumericOptions(val, '', [mid, mid + 1, mid + 3, mid + 4]);
-      return { q: `The average of 5 consecutive integers is ${mid}. What is the LARGEST integer?`, opts, ans, sol: `In 5 consecutive integers, the average is the 3rd (middle) term = ${mid}. Largest = ${mid} + 2 = ${val}.` };
-    }
-    const a = randInt(2, 5), b = randInt(3, 7);
-    const mult = pick([10, 20, 25, 30, 40]);
-    const total = (a + b) * mult;
-    const val = Math.max(a, b) * mult;
-    const { opts, ans } = buildNumericOptions(val, '', [Math.min(a, b) * mult, val + mult, Math.max(10, val - mult), total]);
-    return { q: `₹${total} is divided in the ratio ${a}:${b}. What is the LARGER share?`, opts: opts.map(o => '₹' + o), ans, sol: `Sum = ${a+b} units = ₹${total} ⇒ 1 unit = ₹${mult}. Larger share = ${Math.max(a,b)}×${mult} = ₹${val}.` };
+    if (typeof fetchAdaptiveChunk === 'function') fetchAdaptiveChunk('Quant', 120);
+    return {
+      q: 'Waiting for Quant questions from Supabase database...',
+      opts: ['Connect Supabase in index.html', 'Seed public.questions', 'Auto-loads on open', 'Zero hardcoded questions'],
+      ans: 0,
+      sol: 'Connect Supabase URL & Publishable key in index.html to stream live Quant questions.'
+    };
   }
 
   function nextNoPenQ() {
@@ -5316,8 +4777,8 @@ ${a} × ${b} + ${c}`,
    * 16G. SUPABASE FREE-TIER AUTH & CROSS-DEVICE CLOUD SYNC
    * ========================================================================= */
   // Optional: Hardcode your free Supabase URL & Anon Key here before hosting on GitHub Pages / Netlify / Vercel
-  const DEFAULT_SUPABASE_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_ANON_KEY = '';
   const CLOUD_CFG_KEY = 'arise_cgl_v3_supabase_cfg';
 
   const SUPABASE_SQL_SCHEMA = `create table if not exists public.hunter_saves (
@@ -5575,48 +5036,36 @@ create policy "Users manage own save" on public.hunter_saves
    * ========================================================================= */
   window._cloudQuestions = [];
   window._seenCloudIds = new Set();
+  window._cloudInFlight = {};
 
   function inferTopic(subj, pat) {
     const p = (pat || '').toLowerCase();
     if (subj === 'Quant') {
-      if (/geo|trig|mens|algebra|circle|triangle|cylinder|height|coord/.test(p)) return 'Advance Maths';
+      if (/stat|prob|mean|median|mode|variance/.test(p)) return 'Statistics & Probability';
+      if (/geo|trig|mens|algebra|circle|triangle|cylinder|height|coord|pyramid|prism/.test(p)) return 'Advance Maths';
+      if (/divis|lcm|hcf|number|remain/.test(p)) return 'Number System';
       if (/di|chart|graph|data|table/.test(p)) return 'Data Interpretation';
       return 'Arithmetic';
     }
     if (subj === 'Reasoning') {
+      if (/suff|crit|infer/.test(p)) return 'Analytical & Data Sufficiency';
       if (/visual|dice|mirror|water|triangle|paper|figure/.test(p)) return 'Non-Verbal & Visual';
       return 'Verbal & Analytical';
     }
     if (subj === 'English') {
       if (/vocab|idiom|syn|ant|one-word|root/.test(p)) return 'Vocabulary';
       if (/cloze|rc|pqrs|para|comprehension/.test(p)) return 'Reading & Cloze';
-      return 'Grammar';
+      return 'Grammar & Usage';
     }
     if (subj === 'GS') {
-      if (/polity|constit|article/.test(p)) return 'Polity';
-      if (/hist|modern|ancient|medieval/.test(p)) return 'History';
-      if (/sci|bio|phys|chem/.test(p)) return 'General Science';
-      if (/geo|river|pass/.test(p)) return 'Geography';
-      if (/current|live|news/.test(p)) return 'Current Affairs';
+      if (/polity|constit|article|econ|rbi|fiscal|finance/.test(p)) return 'Polity & Economy';
+      if (/hist|geo|river|pass|dance|park/.test(p)) return 'History & Geography';
+      if (/sci|bio|phys|chem|vitamin|unit/.test(p)) return 'General Science';
+      if (/current|live|news|scheme/.test(p)) return 'Current Affairs';
       return 'Static GK';
     }
-    if (subj === 'Computer') {
-      if (/net|osi|cyber|protocol|mail/.test(p)) return 'Networking & Security';
-      return 'MS Office & Basics';
-    }
+    if (subj === 'Computer') return 'Database, MS Office & Security';
     return 'General';
-  }
-
-  function pickFreshFromPool(pool) {
-    if (!pool.length) return null;
-    let fresh = pool.filter(x => !x._dbId || !window._seenCloudIds.has(x._dbId));
-    if (!fresh.length) {
-      pool.forEach(x => { if (x._dbId) window._seenCloudIds.delete(x._dbId); });
-      fresh = pool;
-    }
-    const chosen = pick(fresh);
-    if (chosen && chosen._dbId) window._seenCloudIds.add(chosen._dbId);
-    return chosen;
   }
 
   function normalizeDbRow(r) {
@@ -5627,9 +5076,9 @@ create policy "Users manage own save" on public.hunter_saves
     const topic = (r.topic && r.topic !== 'General') ? r.topic : inferTopic(subj, pat);
     return {
       _dbId: r.id || ('db_' + Math.random().toString(36).slice(2)),
-      year: Number(r.year) || 2026,
-      tier: r.tier || 'Tier-1',
-      shift: r.shift || 'Cloud DB',
+      year: Number(r.year) || 2027,
+      tier: r.tier || 'Tier-2',
+      shift: r.shift || 'Adaptive Cloud',
       subject: subj,
       topic,
       pattern: pat,
@@ -5641,40 +5090,1580 @@ create policy "Users manage own save" on public.hunter_saves
     };
   }
 
-  async function fetchCloudQuestions(silent = true) {
+  function mergeCloudRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return 0;
+    const existing = new Set(window._cloudQuestions.map(x => x._dbId));
+    let added = 0;
+    rows.forEach(r => {
+      const norm = normalizeDbRow(r);
+      if (norm.q && norm.opts.length >= 2 && !existing.has(norm._dbId)) {
+        existing.add(norm._dbId);
+        window._cloudQuestions.push(norm);
+        added++;
+      }
+    });
     const chip = $('cloudDbCountChip');
+    if (chip) chip.textContent = `☁️ Adaptive Live (${window._cloudQuestions.length} Ready)`;
+    if (added > 0) {
+      populatePatternSelect();
+      renderPyqVault();
+      renderCommand();
+    }
+    return added;
+  }
+
+  // Adaptive Picker: prioritizes unseen questions matching aspirant's weakest patterns & unstarted topics
+  function pickFreshFromPool(pool) {
+    if (!pool.length) return null;
+    const solvedSet = new Set(state.answeredDbIds || []);
+    let unseen = pool.filter(x => !x._dbId || (!window._seenCloudIds.has(x._dbId) && !solvedSet.has(x._dbId)));
+    if (unseen.length < 8 && pool[0] && pool[0].subject) {
+      // Automatically stream a fresh chunk for this subject in the background!
+      fetchAdaptiveChunk(pool[0].subject, 120);
+    }
+    if (!unseen.length) {
+      unseen = pool.filter(x => !x._dbId || !window._seenCloudIds.has(x._dbId));
+      if (!unseen.length) {
+        pool.forEach(x => { if (x._dbId) window._seenCloudIds.delete(x._dbId); });
+        unseen = pool;
+      }
+    }
+    // Weight toward weakest / unstarted patterns for maximum aspirant improvement
+    const weakPool = unseen.filter(x => {
+      const ps = state.patternStats[x.patternId];
+      if (!ps) return true; // unstarted topic
+      const acc = ps.attempts ? (ps.correct / ps.attempts) : 0;
+      return !ps.mastered && acc < 0.68;
+    });
+    const finalPool = (weakPool.length && Math.random() < 0.72) ? weakPool : unseen;
+    const chosen = pick(finalPool);
+    if (chosen && chosen._dbId) window._seenCloudIds.add(chosen._dbId);
+    return chosen;
+  }
+
+  // Automatic On-Demand Chunk Streamer (uses fast get_random_questions RPC with randomized offset fallback)
+  async function fetchAdaptiveChunk(subject = null, limit = 120) {
     if (!cloud.url || !cloud.anonKey) {
+      const chip = $('cloudDbCountChip');
       if (chip) chip.textContent = '☁️ Local Bank';
       return;
     }
+    const lockKey = subject || 'ALL';
+    if (window._cloudInFlight[lockKey]) return;
+    window._cloudInFlight[lockKey] = true;
     try {
-      let rows = [];
-      for (let page = 0; page < 5; page++) {
-        const from = page * 1000, to = from + 999;
-        const res = await fetch(`${cloud.url}/rest/v1/questions?select=*&order=id.desc`, {
-          headers: { ...sbHeaders(false), 'Range': `${from}-${to}` }
-        });
-        if (!res.ok) { if (page === 0) throw new Error('HTTP ' + res.status); break; }
-        const batch = await res.json();
-        if (!Array.isArray(batch) || !batch.length) break;
-        rows = rows.concat(batch);
-        if (batch.length < 1000) break;
+      // 1. Try fast Postgres random sampler RPC first
+      const rpcRes = await fetch(`${cloud.url}/rest/v1/rpc/get_random_questions`, {
+        method: 'POST',
+        headers: sbHeaders(false),
+        body: JSON.stringify({ p_subject: subject, p_limit: limit })
+      });
+      if (rpcRes.ok) {
+        const rows = await rpcRes.json();
+        if (Array.isArray(rows) && rows.length) {
+          mergeCloudRows(rows);
+          return;
+        }
       }
-      if (Array.isArray(rows)) {
-        window._cloudQuestions = rows.map(normalizeDbRow).filter(x => x.q && x.opts.length >= 2);
-        if (chip) chip.textContent = `☁️ ${window._cloudQuestions.length} DB Qs`;
-        populatePatternSelect();
-        renderPyqVault();
-        renderCommand();
-        if (!silent) toast(`☁️ Loaded ${window._cloudQuestions.length} questions from Cloud Database!`);
+      // 2. Fallback: randomized range slice directly from public.questions
+      const randOffset = Math.floor(Math.random() * 400);
+      const qFilter = subject ? `&subject=eq.${encodeURIComponent(subject)}` : '';
+      const res = await fetch(`${cloud.url}/rest/v1/questions?select=*${qFilter}&order=id.desc`, {
+        headers: { ...sbHeaders(false), 'Range': `${randOffset}-${randOffset + limit - 1}` }
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        mergeCloudRows(rows);
       }
     } catch (e) {
-      if (chip) chip.textContent = '☁️ DB Offline';
-      if (!silent) toast('Could not load cloud questions. Verify the "questions" table exists in Supabase.');
+      const chip = $('cloudDbCountChip');
+      if (chip && !window._cloudQuestions.length) chip.textContent = '☁️ Offline Bank';
+    } finally {
+      window._cloudInFlight[lockKey] = false;
     }
   }
 
-  $('refreshCloudDbBtn').addEventListener('click', () => fetchCloudQuestions(false));
+  // On page open: automatically load personalized chunks tailored to the user's weakest subjects
+  async function fetchCloudQuestions() {
+    if (!cloud.url || !cloud.anonKey) {
+      const chip = $('cloudDbCountChip');
+      if (chip) chip.textContent = '☁️ Local Bank';
+      return;
+    }
+    // Determine weakest subject from aspirant progress
+    const subjAcc = { Quant: [], Reasoning: [], English: [], GS: [], Computer: [] };
+    Object.values(state.patternStats || {}).forEach(ps => {
+      if (subjAcc[ps.subject] && ps.attempts) subjAcc[ps.subject].push(ps.correct / ps.attempts);
+    });
+    const rankedSubjs = Object.keys(subjAcc).sort((a, b) => {
+      const avA = subjAcc[a].length ? subjAcc[a].reduce((x, y) => x + y, 0) / subjAcc[a].length : 0.5;
+      const avB = subjAcc[b].length ? subjAcc[b].reduce((x, y) => x + y, 0) / subjAcc[b].length : 0.5;
+      return avA - avB;
+    });
+    // Stream adaptive chunks across all 5 subjects, prioritizing aspirant's focus & weakest subject
+    const focusSubj = state.learningProfile && state.learningProfile.focus !== 'auto' ? state.learningProfile.focus : rankedSubjs[0];
+    await Promise.allSettled([
+      fetchAdaptiveChunk(focusSubj, 150),
+      fetchAdaptiveChunk('Quant', 80),
+      fetchAdaptiveChunk('Reasoning', 80),
+      fetchAdaptiveChunk('English', 80),
+      fetchAdaptiveChunk('GS', 80),
+      fetchAdaptiveChunk('Computer', 60)
+    ]);
+  }
+
+  /* =========================================================================
+   * 16I. FULL-SYLLABUS ADAPTIVE LESSONS, FLASHCARDS & SUPABASE STUDY_MODULES
+   * ========================================================================= */
+  CONCEPT_LESSONS.push(...[{"id": "l_numsys", "subject": "Quant", "title": "Number System: Divisibility (8/9/11/72) & Remainders", "patternId": "db_2027_ns", "mins": "4 min", "intuition": "Tier-2 loves 9-digit divisibility by 72 (split into 8 and 9) or 88 (split into 8 and 11). Always solve divisibility by 8 on the last 3 digits first to lock y, then use digit sum (9) or alternating sum (11) to lock x.", "shortcut": "72 = 8×9 | 88 = 8×11 | Last 3 digits ÷ 8 | Digit sum ÷ 9 | (Odd-place − Even-place) ÷ 11 | Odd n: (a^n + b^n) ÷ (a+b) leaves 0.", "example": "785x3678y ÷ 72 -> 78y ÷ 8 gives y = 4. Digit sum 48 + x ÷ 9 gives x = 6 -> x + y = 10.", "trap": "Check if the question asks for the LARGEST or SMALLEST possible value of x before locking your answer."}, {"id": "l_discounts", "subject": "Quant", "title": "Profit-Loss, Markup & Successive Discounts", "patternId": "db_2027_pl", "mins": "4 min", "intuition": "Every discount applies to Marked Price (MP), while profit applies to Cost Price (CP). Chain multipliers directly instead of calculating intermediate rupee values.", "shortcut": "CP / MP = (100 − Discount%) / (100 + Profit%) | Net 2-Discount = a + b − (ab/100).", "example": "20% discount still gives 20% profit -> CP/MP = 80/120 = 2/3 -> MP is 50% above CP.", "trap": "Successive discounts of 20% + 10% equal 28%, NEVER 30%."}, {"id": "l_tsd_mix", "subject": "Quant", "title": "Trains, Mixtures & Repeated Replacement", "patternId": "db_2027_tsd", "mins": "4 min", "intuition": "For opposite-direction trains, speeds add and total distance is always the sum of both lengths. For repeated milk-water replacement, multiply by the remaining fraction each cycle.", "shortcut": "km/h × (5/18) = m/s | Repeated Replacement: Final Pure = Initial × (1 − Drawn/Total)^n.", "example": "40 L milk, 4 L replaced twice -> 40 × (1 − 4/40)² = 40 × 0.81 = 32.4 L milk left.", "trap": "When crossing a pole, distance = train length only; when crossing a platform, add both lengths."}, {"id": "l_geo_coord", "subject": "Quant", "title": "Geometry: Circles, Triangles & Coordinate Geometry", "patternId": "q_geo_circle", "mins": "5 min", "intuition": "Coordinate Geometry & Circle Theorems are fast formula kills in Tier-2. Learn the 4 core rules: Distance, Slope, Intersecting Chords, and Similar Triangle Area Ratios.", "shortcut": "Dist = √[(Δx)²+(Δy)²] | Slope = Δy/Δx | Chords: AP×PB = CP×PD | Area Ratio = (Side Ratio)² | Central ∠ = 2 × Circumference ∠.", "example": "ΔABC ~ ΔDEF with areas 64 & 121 -> side ratio = √(64/121) = 8/11.", "trap": "In a right triangle, Circumradius = Hypotenuse/2, whereas Inradius = (a + b − c)/2."}, {"id": "l_trig_mens", "subject": "Quant", "title": "Trigonometry & 3D Mensuration (Prism, Pyramid, Hemisphere)", "patternId": "q_trig_height", "mins": "5 min", "intuition": "Most Tier-2 Trig collapses in 5 seconds via sec²θ − tan²θ = 1 or putting θ = 45°. For 3D shapes, remember: Prism = Base Area × Height, Pyramid = (1/3) × Base Area × Height.", "shortcut": "secθ − tanθ = 1/(secθ + tanθ) | Solid Hemisphere TSA = 3πr² | Cylinder = 3 Cones | Pyramid Vol = (1/3)·Base·H.", "example": "secθ + tanθ = 5 -> secθ − tanθ = 1/5 = 0.2 instantly.", "trap": "Curved Surface Area of hemisphere is 2πr², but TOTAL Surface Area of a SOLID hemisphere includes the flat base = 3πr²!"}, {"id": "l_stats_prob", "subject": "Quant", "title": "Statistics & Probability (2026–2027 Tier-2 Must-Know)", "patternId": "q_stats_emp", "mins": "4 min", "intuition": "Statistics & Probability contribute 3–4 guaranteed Tier-2 questions. Almost all are solved with 3 core formulas in under 20 seconds.", "shortcut": "Mode = 3·Median − 2·Mean | Variance = SD² | Adding a constant k to all data leaves SD UNCHANGED | P(E) = Favorable / Total.", "example": "Mean = 24, Median = 26 -> Mode = 3(26) − 2(24) = 30.", "trap": "Always SORT the observations in ascending order before picking the Median!"}, {"id": "l_datasuff", "subject": "Reasoning", "title": "Tier-2 Data Sufficiency & Critical Thinking", "patternId": "r_data_suff", "mins": "4 min", "intuition": "Never waste time computing the full final answer in Data Sufficiency—only check whether the given statements provide a UNIQUE answer.", "shortcut": "Test Statement I ALONE first -> Forget I and test II ALONE -> Only combine I + II if neither worked alone.", "example": "Is X even? I: 3X+1 is odd (X even -> sufficient alone). II: X² ÷ 4 (X even -> sufficient alone). Answer: Either I OR II alone!", "trap": "In Statement-Conclusion, reject extreme words like 'ALL', 'ONLY', 'NEVER', or 'EVERYONE' unless explicitly stated."}, {"id": "l_rank_clock", "subject": "Reasoning", "title": "Ranking, Blood Relations, Clocks & Visual Counting", "patternId": "r_vis_tri", "mins": "4 min", "intuition": "These 4 high-frequency topics are pure formula kills that let you clear Reasoning in under 12 minutes.", "shortcut": "Right Rank = Total − Left + 1 | Clock Angle = |30H − 5.5M| | Mirror Time = 11:60 − H:MM | Triangles = [n(n+1)/2] × levels.", "example": "Clock at 4:20 -> |30(4) − 5.5(20)| = |120 − 110| = 10°.", "trap": "If Clock Angle exceeds 180°, subtract it from 360° to get the smaller (acute/reflex-free) angle."}, {"id": "l_voice_narr", "subject": "English", "title": "Active-Passive Voice, Narration & Phrasal Verbs", "patternId": "e_voice", "mins": "4 min", "intuition": "Voice & Narration questions in Tier-2 can be solved in 8 seconds by scanning ONLY the helping verb tense—never read all 4 full sentences word-by-word.", "shortcut": "V2 -> was/were + V3 | is/are+V-ing -> is/are+being+V3 | has/have+V3 -> has/have+been+V3 | Imperative -> Let + obj + be + V3.", "example": "'is investigating' -> immediately hunt for 'is being investigated' in the options!", "trap": "Voice NEVER changes tense (Present stays Present); Narration backshifts tense when reporting verb is Past ('said')."}, {"id": "l_vocab_cloze", "subject": "English", "title": "Tier-2 Reading Comprehension, Cloze & Root Vocab", "patternId": "e_vocab", "mins": "4 min", "intuition": "English is 135/390 marks in Tier-2. Master Latin/Greek roots (1 root = 6 words) and check tone (+ / − / neutral) before filling any Cloze blank.", "shortcut": "BENE=Good · MAL=Bad · LOQ=Speak · CHRON=Time · OMNI=All · PHIL=Love · MIS=Hate | Cloze: check grammar preposition + tone.", "example": "Blank followed by 'to' -> immediately eliminate options that cannot collocate with 'to' (prefer 'conducive to', 'averse to').", "trap": "In RC Tone questions, SSC passages are almost always Analytical/Informative—avoid extreme 'Sarcastic' or 'Hostile' choices unless obvious."}, {"id": "l_econ_fin", "subject": "GS", "title": "RBI Monetary Policy, Budgets & Paper-III Finance Basics", "patternId": "db_2027_gs_polity_economy", "mins": "5 min", "intuition": "2026–2027 GA tests WHY economic tools work, and Paper-III (AAO) tests core accounting & fiscal concepts.", "shortcut": "Higher Repo -> Curbs Inflation | Fiscal Deficit = Total Exp − Non-Debt Receipts | Primary Deficit = Fiscal − Interest | Assets = Liabilities + Equity.", "example": "RBI hikes Repo Rate -> Bank borrowing gets costlier -> Money supply contracts -> Demand-pull inflation cools.", "trap": "Do not confuse Revenue Deficit (Revenue Exp − Revenue Receipts) with Fiscal Deficit (includes Capital Expenditure too)."}, {"id": "l_geo_sci", "subject": "GS", "title": "Indian Geography (Rivers/Passes/Parks) & Applied Science", "patternId": "db_2027_gs_general_science", "mins": "5 min", "intuition": "Static GK + General Science account for over 50% of SSC CGL GA. Pair every phenomenon with its physical principle (TIR, Osmosis, Orographic rain).", "shortcut": "West-flowing Rift Rivers: Narmada & Tapi | Optical Fibre = TIR | Washing Soda = Na2CO3·10H2O | POP = CaSO4·½H2O | O− Universal Donor.", "example": "Pickles stay fresh in salt/sugar because hypertonic osmosis draws water out of bacteria (plasmolysis).", "trap": "Baking Soda is NaHCO3 (Bicarbonate); Washing Soda is Na2CO3·10H2O (Carbonate Decahydrate)."}, {"id": "l_sql_dbms", "subject": "Computer", "title": "Tier-2 Database, SQL Queries & Cybersecurity", "patternId": "db_2027_computer_sql", "mins": "4 min", "intuition": "Tier-2 Computer now features 2–3 Database & SQL questions plus 5–6 Networking & Security questions—easy 100% accuracy once you know the core keywords.", "shortcut": "WHERE filters rows | HAVING filters GROUP BY | DROP kills schema+data | TRUNCATE wipes rows only | ACID | HTTPS=443, DNS=53, SMTP=25/587.", "example": "Need to filter groups where COUNT(*) > 5 -> MUST use HAVING, never WHERE.", "trap": "Primary Key disallows NULL and duplicates; Foreign Key CAN contain NULLs and duplicates while referencing another table's Primary Key."}]);
+  FLASHCARDS.push(...[{"deck": "Quant", "front": "Empirical Formula linking Mean, Median & Mode?", "back": "Mode = 3·Median − 2·Mean", "hook": "Remember 3-2-1: Mode = 3 Median − 2 Mean!"}, {"deck": "Quant", "front": "What happens to Standard Deviation if +10 is added to every number?", "back": "Unchanged (stays the exact same)", "hook": "SD measures spread, not position—only multiplication scales SD."}, {"deck": "Quant", "front": "Intersecting Chords Theorem (internal intersection at P)?", "back": "AP × PB = CP × PD", "hook": "Product of segments on Chord 1 = Product on Chord 2."}, {"deck": "Quant", "front": "Total Surface Area of a SOLID Hemisphere?", "back": "3πr² (CSA is 2πr² + flat circle πr²)", "hook": "Don't forget the flat circular base!"}, {"deck": "Quant", "front": "Volume of a Right Pyramid vs Right Prism?", "back": "Pyramid = (1/3)·Base Area·H | Prism = Base Area·H", "hook": "Any pointed shape (Cone/Pyramid) always has a 1/3 factor!"}, {"deck": "Quant", "front": "If secθ + tanθ = k, what is secθ − tanθ?", "back": "1 / k", "hook": "Because sec²θ − tan²θ = (sec+tan)(sec−tan) = 1."}, {"deck": "English", "front": "'A number of students' vs 'The number of students' — verb?", "back": "A number of -> PLURAL (are/have) | The number of -> SINGULAR (is/has)", "hook": "'A' = many (plural); 'The' = specific count (singular)."}, {"deck": "English", "front": "Preposition after 'Acquitted', 'Conducive', 'Adept'?", "back": "Acquitted OF · Conducive TO · Adept AT", "hook": "Top 3 SSC Tier-2 fixed prepositions!"}, {"deck": "GS", "front": "Primary Deficit formula in Union Budget?", "back": "Fiscal Deficit − Interest Payments", "hook": "Primary = current-year borrowing excluding past debt interest."}, {"deck": "GS", "front": "Which Article gives High Courts wider Writ power than Supreme Court?", "back": "Article 226 (covers Fundamental + Legal rights)", "hook": "Art 32 = SC (FR only); Art 226 = HC (FR + Legal rights)."}, {"deck": "GS", "front": "Principle behind Optical Fibre internet cables?", "back": "Total Internal Reflection (TIR)", "hook": "Light stays trapped inside the denser glass core."}, {"deck": "Computer", "front": "Difference between WHERE and HAVING in SQL?", "back": "WHERE filters raw rows; HAVING filters grouped aggregates (GROUP BY)", "hook": "W comes before G, H comes after GROUP BY!"}, {"deck": "Computer", "front": "Difference between DROP, TRUNCATE, and DELETE in SQL?", "back": "DROP = schema+data | TRUNCATE = all rows (DDL) | DELETE = filtered rows (DML)", "hook": "DELETE supports WHERE; TRUNCATE & DROP wipe instantly."}, {"deck": "Computer", "front": "Default TCP Ports: HTTP, HTTPS, DNS, SMTP?", "back": "HTTP 80 · HTTPS 443 · DNS 53 · SMTP 25/587", "hook": "Memorize these 4 for guaranteed Tier-2 Computer marks!"}]);
+  GRIMOIRE_ENTRIES.push(...[{"id": "gr11", "cat": "Quant", "title": "Statistics & Probability Core 3", "formula": "Mode = 3·Median − 2·Mean | Variance = SD² | P(E) = Favorable / Total", "patternId": "q_stats_emp", "subject": "Quant"}, {"id": "gr12", "cat": "Quant", "title": "Coordinate Geometry & Chords", "formula": "Dist = √(Δx²+Δy²) | Slope = Δy/Δx | Chords: AP·PB = CP·PD | Right Δ R = H/2", "patternId": "q_geo_circle", "subject": "Quant"}, {"id": "gr13", "cat": "Quant", "title": "3D Mensuration Solids", "formula": "Prism = Base·H | Pyramid = (1/3)Base·H | Solid Hemisphere TSA = 3πr²", "patternId": "q_mens_3d", "subject": "Quant"}, {"id": "gr14", "cat": "Quant", "title": "Divisibility Sniper (72 / 88)", "formula": "72 = 8×9 (last 3 digits ÷ 8 & digit sum ÷ 9) | 88 = 8×11 (alt-digit diff ÷ 11)", "patternId": "db_2027_ns", "subject": "Quant"}, {"id": "gr15", "cat": "English", "title": "Tier-2 Voice 5-Second Rule", "formula": "V2→was/were+V3 | is+Ving→is+being+V3 | has+V3→has+been+V3 | Let+obj+be+V3", "patternId": "e_voice", "subject": "English"}, {"id": "gr16", "cat": "GS", "title": "Budget Deficits & Accounting (Paper-III)", "formula": "Fiscal = Exp − Non-Debt Receipts | Primary = Fiscal − Interest | Assets = Liab + Equity", "patternId": "db_2027_gs_polity_economy", "subject": "GS"}, {"id": "gr17", "cat": "Computer", "title": "Tier-2 SQL & DBMS Cheat Sheet", "formula": "WHERE (rows) vs HAVING (GROUP BY) | DROP (table) vs TRUNCATE (rows) | ACID | 2NF (no partial dep)", "patternId": "db_2027_computer_sql", "subject": "Computer"}]);
+
+  // Override renderLearnAcademy with Aspirant-Adaptive Priority Sorting (Weakest & Unstarted First!)
+  const _baseRenderLearn = renderLearnAcademy;
+  renderLearnAcademy = function() {
+    const subj = $('learnSubjFilter').value;
+    const filtered = CONCEPT_LESSONS.filter(l => !subj || l.subject === subj);
+    // Score each lesson by how much it will help THIS specific aspirant right now
+    const scored = filtered.map(l => {
+      const mastered = !!(state.lessonsMastered && state.lessonsMastered[l.id]);
+      const ps = state.patternStats && state.patternStats[l.patternId];
+      const acc = ps && ps.attempts ? Math.round((ps.correct / ps.attempts) * 100) : null;
+      let priority = 50;
+      let recTag = '';
+      if (!mastered && acc !== null && acc < 65) { priority = 100; recTag = `🔥 Weak (${acc}% acc) — Study Now`; }
+      else if (!mastered && acc === null) { priority = 75; recTag = '✨ New Syllabus Topic'; }
+      else if (!mastered) { priority = 60; recTag = '📈 Boost Speed'; }
+      else { priority = 10; recTag = ''; }
+      return { l, mastered, priority, recTag };
+    }).sort((a, b) => b.priority - a.priority);
+
+    const masteredCount = Object.values(state.lessonsMastered || {}).filter(Boolean).length;
+    $('learnMasteryChip').textContent = `${masteredCount} / ${CONCEPT_LESSONS.length} Mastered`;
+
+    const grid = $('lessonGrid');
+    grid.innerHTML = scored.map(({ l, mastered, recTag }) => `
+      <div class="lesson-card" style="${recTag.startsWith('🔥') ? 'border-color:rgba(251,113,133,0.45);' : ''}">
+        <div>
+          <div class="flex-between">
+            <span class="chip">${l.subject}</span>
+            <span class="chip ${mastered ? 'chip-ok' : (recTag.startsWith('🔥') ? 'chip-bad' : '')}">${mastered ? 'Mastered ✓' : (recTag || l.mins)}</span>
+          </div>
+          <div style="font-weight:800;font-size:14.5px;margin-top:8px;">${l.title}</div>
+          <div class="muted" style="font-size:12px;margin-top:4px;">${l.intuition.slice(0, 96)}...</div>
+        </div>
+        <div class="flex-between">
+          <button class="btn btn-primary btn-sm" data-open-lesson="${l.id}">📘 Study Lesson</button>
+          <button class="btn btn-sm" data-drill-lesson-s="${l.subject}" data-drill-lesson-p="${l.patternId}">⚔️ Practice</button>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('[data-open-lesson]').forEach(b => {
+      b.addEventListener('click', () => openLessonReader(b.dataset.openLesson));
+    });
+    grid.querySelectorAll('[data-drill-lesson-p]').forEach(b => {
+      b.addEventListener('click', () => launchPatternDungeon(b.dataset.drillLessonS, b.dataset.drillLessonP));
+    });
+  };
+
+  // Automatically fetch owner-managed study_modules (lessons, flashcards, formulas) from Supabase
+  async function fetchCloudStudyModules() {
+    if (!cloud.url || !cloud.anonKey) return;
+    try {
+      const res = await fetch(`${cloud.url}/rest/v1/study_modules?select=*&order=id.asc&limit=500`, {
+        headers: sbHeaders(false)
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return;
+      const seenL = new Set(CONCEPT_LESSONS.map(x => x.id));
+      const seenF = new Set(FLASHCARDS.map(x => x.front));
+      const seenG = new Set(GRIMOIRE_ENTRIES.map(x => x.id));
+      let changed = false;
+      rows.forEach(r => {
+        const p = r.payload || {};
+        if (r.kind === 'lesson' && r.slug && !seenL.has(r.slug)) {
+          seenL.add(r.slug);
+          CONCEPT_LESSONS.push({
+            id: r.slug, subject: r.subject || 'GS', title: r.title || 'Lesson',
+            patternId: p.patternId || '', mins: p.mins || '4 min',
+            intuition: p.intuition || '', shortcut: p.shortcut || '',
+            example: p.example || '', trap: p.trap || ''
+          });
+          changed = true;
+        } else if (r.kind === 'flashcard' && p.front && !seenF.has(p.front)) {
+          seenF.add(p.front);
+          FLASHCARDS.push({ deck: r.subject || 'GS', front: p.front, back: p.back || '', hook: p.hook || '' });
+          changed = true;
+        } else if (r.kind === 'formula' && r.slug && !seenG.has(r.slug)) {
+          seenG.add(r.slug);
+          GRIMOIRE_ENTRIES.push({
+            id: r.slug, cat: r.subject || 'Quant', title: r.title || 'Formula',
+            formula: p.formula || '', patternId: p.patternId || '', subject: r.subject || 'Quant'
+          });
+          changed = true;
+        }
+      });
+      if (changed) {
+        renderLearnAcademy();
+        renderFlashcard();
+        renderGrimoire();
+      }
+    } catch (e) {}
+  }
+
+  /* =========================================================================
+   * 16J. PERSONALIZED ADAPTIVE LEARNING COACH (PLATEAU-BREAKER PATH ENGINE)
+   * ========================================================================= */
+  function renderPersonalCoach() {
+    if (!state.learningProfile) state.learningProfile = { level: 'intermediate', hours: 4, focus: 'auto' };
+    const lp = state.learningProfile;
+    if ($('lpLevelSel')) $('lpLevelSel').value = lp.level || 'intermediate';
+    if ($('lpHoursSel')) $('lpHoursSel').value = String(lp.hours || 4);
+    if ($('lpFocusSel')) $('lpFocusSel').value = lp.focus || 'auto';
+
+    // 1. Analyze weakest / plateaued patterns & unlearned syllabus chapters
+    const focusSubj = lp.focus && lp.focus !== 'auto' ? lp.focus : null;
+    const tracked = Object.entries(state.patternStats || {}).map(([id, p]) => ({
+      id, ...p,
+      acc: p.attempts ? Math.round((p.correct / p.attempts) * 100) : 0,
+      avg: p.attempts ? round2(p.totalTime / p.attempts) : 0,
+      budget: SPEED_BUDGET[p.subject] || 35
+    })).filter(p => !focusSubj || p.subject === focusSubj || (focusSubj === 'GS' && p.subject === 'Computer'));
+
+    const weakPat = tracked.filter(p => !p.mastered && (p.acc < 68 || p.avg > p.budget)).sort((a, b) => a.acc - b.acc)[0];
+
+    // Find highest-priority unmastered Concept Lesson matching weak pattern or focus subject
+    const unmasteredLessons = CONCEPT_LESSONS.filter(l =>
+      !(state.lessonsMastered && state.lessonsMastered[l.id]) &&
+      (!focusSubj || l.subject === focusSubj || (focusSubj === 'GS' && l.subject === 'Computer'))
+    );
+    const targetLesson = (weakPat && CONCEPT_LESSONS.find(l => l.patternId === weakPat.id))
+      || unmasteredLessons[0]
+      || CONCEPT_LESSONS[0];
+
+    // Analyze dominant mistake root-cause
+    const mt = state.mistakeTypes || {};
+    const topErr = Object.entries(mt).sort((a, b) => b[1] - a[1])[0];
+    const topErrType = (topErr && topErr[1] > 0) ? topErr[0] : (lp.level === 'beginner' ? 'Conceptual' : 'TimeTrap');
+    const dueMistakes = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+
+    // Personalized Diagnosis Banner
+    const dailyTargetQs = Number(lp.hours || 4) * 20;
+    const diagEl = $('coachDiagnosisText');
+    if (weakPat) {
+      diagEl.textContent = `Custom Plan (${dailyTargetQs} Qs/day): Your #1 plateau is ${weakPat.name} (${weakPat.acc}% acc, ${weakPat.avg}s avg). Primary leak: ${topErrType}. Complete these 3 steps to break it:`;
+    } else {
+      diagEl.textContent = `Custom Plan (${dailyTargetQs} Qs/day · ${lp.level.toUpperCase()}): Zero active plateaus yet — follow this adaptive 3-step loop to build concepts, lock speed, and push toward 340+/390.`;
+    }
+
+    // Build the 3 Personalized Steps
+    const step1 = {
+      tag: lp.level === 'beginner' ? 'Step 1 · Core Concept' : 'Step 1 · Fix Concept Gap',
+      title: targetLesson ? targetLesson.title : 'Complete Next Concept Lesson',
+      desc: targetLesson ? `${targetLesson.subject} · ${targetLesson.mins} shortcut lesson tailored to your ${focusSubj || 'weakest'} track.` : 'Review high-yield shortcuts.',
+      btn: '📘 Learn Concept',
+      act: () => {
+        openVaultSubtab('learn');
+        if (targetLesson) openLessonReader(targetLesson.id);
+      }
+    };
+
+    const drillSubj = weakPat ? weakPat.subject : (targetLesson ? targetLesson.subject : (focusSubj || 'Quant'));
+    const drillPatId = weakPat ? weakPat.id : (targetLesson ? targetLesson.patternId : 'q_dishonest');
+    const drillName = weakPat ? weakPat.name : (targetLesson ? targetLesson.title : 'Dishonest Shopkeeper');
+    const step2 = {
+      tag: weakPat ? 'Step 2 · Break Plateau' : 'Step 2 · Master Pattern',
+      title: `10-Variation Drill: ${drillName}`,
+      desc: weakPat ? `Currently ${weakPat.acc}% acc (${weakPat.avg}s). Hit ≥80% within speed budget to mark Mastered.` : `Lock in muscle memory with back-to-back ${drillSubj} variations.`,
+      btn: '▶ Start Mastery Drill',
+      act: () => launchPatternDungeon(drillSubj, drillPatId)
+    };
+
+    let step3;
+    if (dueMistakes > 0) {
+      step3 = {
+        tag: 'Step 3 · Retention Lock',
+        title: `Revise ${dueMistakes} Due Mistake(s)`,
+        desc: 'Spaced revision prevents repeating old traps in mocks. Clear due cards now.',
+        btn: '🔁 Revise Mistakes',
+        act: () => switchTab('shadows')
+      };
+    } else if (topErrType === 'TimeTrap' || lp.level === 'advanced') {
+      step3 = {
+        tag: 'Step 3 · Speed & Triage',
+        title: lp.level === 'advanced' ? 'Sectional-Lock Mock Test' : '5s Skip/Solve + 15s Mental Quant',
+        desc: lp.level === 'advanced' ? 'Test under 2026–2027 zero-rollover sectional timers and audit wasted seconds.' : 'Eliminate hesitation and save 8–10 minutes in Tier-2.',
+        btn: lp.level === 'advanced' ? '📝 Launch Mock' : '⚡ Boost Speed',
+        act: () => {
+          if (lp.level === 'advanced') switchTab('redgate');
+          else { switchTab('arena'); const b = document.querySelector('[data-subarena="triage"]'); if (b) b.click(); }
+        }
+      };
+    } else {
+      step3 = {
+        tag: 'Step 3 · Active Recall',
+        title: 'Flashcards & Daily GS News',
+        desc: 'Lock in Polity Articles, Vocab roots, and live current affairs in 5 minutes.',
+        btn: '🃏 Flip Flashcards',
+        act: () => {
+          openVaultSubtab('learn');
+          const b = document.querySelector('[data-learnmode="flashcards"]');
+          if (b) b.click();
+        }
+      };
+    }
+
+    const steps = [step1, step2, step3];
+    const wrap = $('customPathSteps');
+    wrap.innerHTML = steps.map((st, idx) => `
+      <div class="kpi-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <span class="chip ${idx === 1 && weakPat ? 'chip-bad' : 'chip-ok'}">${st.tag}</span>
+          <div style="font-weight:800;font-size:14px;margin-top:8px;">${st.title}</div>
+          <div class="muted" style="font-size:12px;margin-top:4px;line-height:1.45;">${st.desc}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" data-coachstep="${idx}">${st.btn}</button>
+      </div>
+    `).join('');
+    wrap.querySelectorAll('[data-coachstep]').forEach(btn => {
+      btn.addEventListener('click', () => steps[Number(btn.dataset.coachstep)].act());
+    });
+  }
+
+  ['lpLevelSel', 'lpHoursSel', 'lpFocusSel'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      if (!state.learningProfile) state.learningProfile = { level: 'intermediate', hours: 4, focus: 'auto' };
+      state.learningProfile.level = $('lpLevelSel').value;
+      state.learningProfile.hours = Number($('lpHoursSel').value);
+      state.learningProfile.focus = $('lpFocusSel').value;
+      saveState();
+      renderPersonalCoach();
+      renderLearnAcademy();
+      toast('🧠 Personal learning path updated for your goals!');
+    });
+  });
+
+  // Hook into renderCommand so the Personal Coach updates live after every solve/lesson/mock
+  const _origRenderCommand3 = renderCommand;
+  renderCommand = function() {
+    _origRenderCommand3();
+    renderPersonalCoach();
+  };
+
+  /* =========================================================================
+   * 16K. DEEP PERSONALIZATION & SMART GROWTH ENGINE (ALL 8 UPGRADES)
+   * ========================================================================= */
+  const PREREQ_MAP = [
+    { match: /compound interest|ci\b|si\b|installment/i, prereq: 'Percentage & Ratio', subject: 'Quant', lessonId: 'l_discounts' },
+    { match: /profit|loss|discount|dishonest|markup/i, prereq: 'Percentage & Ratio', subject: 'Quant', lessonId: 'l_discounts' },
+    { match: /time.*work|pipe|cistern|alternate/i, prereq: 'LCM & Ratio Basics', subject: 'Quant', lessonId: 'l_numsys' },
+    { match: /train|boat|mixture|alligation|tsd|speed/i, prereq: 'Ratio & Fractions', subject: 'Quant', lessonId: 'l_tsd_mix' },
+    { match: /mensuration|3d|prism|pyramid|hemisphere|cylinder|cone/i, prereq: 'Geometry & Area Basics', subject: 'Quant', lessonId: 'l_geo_coord' },
+    { match: /trig|height|distance|sec|tan|sin|cos/i, prereq: 'Geometry & Triangles', subject: 'Quant', lessonId: 'l_geo_coord' },
+    { match: /algebra|polynomial|quadratic/i, prereq: 'Number System & Identities', subject: 'Quant', lessonId: 'l_numsys' },
+    { match: /geometry|circle|chord|triangle|coordinate/i, prereq: 'Lines, Angles & Similarity', subject: 'Quant', lessonId: 'l_geo_coord' },
+    { match: /stat|probab|median|variance|deviation/i, prereq: 'Averages & Counting', subject: 'Quant', lessonId: 'l_stats_prob' },
+    { match: /data suff|critical|inference|assumption/i, prereq: 'Syllogism & Logical Deduction', subject: 'Reasoning', lessonId: 'l_datasuff' },
+    { match: /cloze|rc|comprehension|pqrs|para/i, prereq: 'Grammar Rules & Root Vocab', subject: 'English', lessonId: 'l_vocab_cloze' },
+    { match: /voice|narration|direct|indirect/i, prereq: 'Tenses & Helping Verbs', subject: 'English', lessonId: 'l_voice_narr' },
+    { match: /sql|dbms|database|network|cyber/i, prereq: 'Computer Fundamentals', subject: 'Computer', lessonId: 'l_sql_dbms' },
+    { match: /econom|budget|rbi|finance|polity|article/i, prereq: 'Static GK & Core Polity', subject: 'GS', lessonId: 'l_econ_fin' }
+  ];
+
+  function findPrereqFor(topicName, subject) {
+    const t = String(topicName || '');
+    for (const rule of PREREQ_MAP) {
+      if (rule.match.test(t)) return rule;
+    }
+    if (subject === 'Quant') return { prereq: 'Number System & Ratio Core', subject: 'Quant', lessonId: 'l_numsys' };
+    if (subject === 'English') return { prereq: 'Root Vocab & Grammar Core', subject: 'English', lessonId: 'l_vocab_cloze' };
+    return null;
+  }
+
+  function getQuestionDiffRating(qObj) {
+    const d = String((qObj && qObj.difficulty) || '').toLowerCase();
+    const tier = String((qObj && qObj.tier) || '').toLowerCase();
+    if (d === 'easy') return 1050;
+    if (d === 'hard' || tier.includes('tier-2')) return 1550;
+    return 1300;
+  }
+
+  function getTopicEloObj(key, subject, name) {
+    if (!state.topicElo) state.topicElo = {};
+    if (!state.topicElo[key]) {
+      state.topicElo[key] = { rating: 1200, streak: 0, missStreak: 0, attempts: 0, subject: subject || 'Quant', name: name || key };
+    }
+    return state.topicElo[key];
+  }
+
+  function updateTopicElo(qObj, isCorrect, timeSec) {
+    if (!qObj) return null;
+    const key = qObj.patternId || `${qObj.subject}_${qObj.pattern}`;
+    const entry = getTopicEloObj(key, qObj.subject, qObj.pattern || qObj.topic);
+    const qRating = getQuestionDiffRating(qObj);
+    const expected = 1 / (1 + Math.pow(10, (qRating - entry.rating) / 400));
+    const budget = SPEED_BUDGET[qObj.subject] || 35;
+    const speedFactor = isCorrect ? (timeSec <= budget * 0.75 ? 1.15 : (timeSec > budget * 1.4 ? 0.7 : 1.0)) : 1.0;
+    const K = 32;
+    const delta = Math.round(K * ((isCorrect ? speedFactor : 0) - expected));
+    entry.rating = Math.max(800, Math.min(2200, entry.rating + delta));
+    entry.attempts += 1;
+    if (isCorrect) {
+      entry.streak = (entry.streak || 0) + 1;
+      entry.missStreak = 0;
+    } else {
+      entry.streak = 0;
+      entry.missStreak = (entry.missStreak || 0) + 1;
+    }
+    return { entry, delta };
+  }
+
+  function getTargetDiffFromElo(rating) {
+    if (rating < 1150) return 'Easy';
+    if (rating >= 1450) return 'Hard';
+    return 'Medium';
+  }
+
+  function getAvgUserElo() {
+    const vals = Object.values(state.topicElo || {}).filter(e => e.attempts > 0);
+    if (!vals.length) return 1200;
+    return Math.round(vals.reduce((s, e) => s + e.rating, 0) / vals.length);
+  }
+
+  // Hook recordAttempt to update Per-Topic Elo automatically
+  const _baseRecordAttempt = recordAttempt;
+  recordAttempt = function(qObj, isCorrect, timeSec, mistakeTag = null) {
+    const eloRes = updateTopicElo(qObj, isCorrect, timeSec);
+    _baseRecordAttempt(qObj, isCorrect, timeSec, mistakeTag);
+    return eloRes;
+  };
+
+  // Upgrade normalizeDbRow to preserve difficulty column
+  const _baseNormalizeDbRow = normalizeDbRow;
+  normalizeDbRow = function(r) {
+    const obj = _baseNormalizeDbRow(r);
+    obj.difficulty = r.difficulty || (String(obj.tier || '').includes('Tier-2') ? 'Hard' : 'Medium');
+    return obj;
+  };
+
+  // Upgrade pickFreshFromPool to match target difficulty based on aspirant's live Topic Elo
+  const _basePickFreshFromPool = pickFreshFromPool;
+  pickFreshFromPool = function(pool) {
+    if (!pool || !pool.length) return null;
+    const avgElo = getAvgUserElo();
+    const wantDiff = getTargetDiffFromElo(avgElo);
+    const diffMatched = pool.filter(q => (q.difficulty || 'Medium') === wantDiff);
+    const workingPool = (diffMatched.length >= 4 && Math.random() < 0.72) ? diffMatched : pool;
+    return _basePickFreshFromPool(workingPool);
+  };
+
+  // =========================================================================
+  // SERVER-SIDE SMART BLENDED FEED ("TODAY'S OPTIMAL 25") + INTERLEAVED MODE
+  // =========================================================================
+  let smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
+  let dgSelectedConf = 'sure';
+
+  async function fetchSmartBlendedFeed(limit = 25) {
+    const weakTopics = Object.values(state.patternStats || {})
+      .filter(p => p.attempts > 0 && (p.correct / p.attempts) < 0.7)
+      .sort((a, b) => (a.correct / a.attempts) - (b.correct / b.attempts))
+      .slice(0, 6)
+      .map(p => p.name);
+    const targetDiff = getTargetDiffFromElo(getAvgUserElo());
+    const excludeNumeric = (state.answeredDbIds || []).map(x => Number(x)).filter(n => Number.isFinite(n)).slice(-200);
+
+    // 1. Try server-side Supabase get_adaptive_chunk RPC first
+    if (cloud.url && cloud.anonKey) {
+      try {
+        const res = await fetch(`${cloud.url}/rest/v1/rpc/get_adaptive_chunk`, {
+          method: 'POST',
+          headers: sbHeaders(false),
+          body: JSON.stringify({
+            p_weak_topics: weakTopics,
+            p_target_diff: targetDiff,
+            p_exclude_ids: excludeNumeric,
+            p_limit: limit
+          })
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length >= 5) {
+            mergeCloudRows(rows);
+            return rows.map(normalizeDbRow);
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 2. Client-side adaptive blend fallback: 50% Weakest + 25% Due SRS + 15% Stretch Hard + 10% Maintenance
+    const pool = (window._cloudQuestions || []).slice();
+    const out = [];
+    const usedQ = new Set();
+    const pushUnique = (item) => {
+      if (!item || !item.q || usedQ.has(item.q)) return false;
+      usedQ.add(item.q);
+      out.push(item);
+      return true;
+    };
+
+    // 25% Due SRS Shadows
+    const dueShadows = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs);
+    dueShadows.slice(0, Math.ceil(limit * 0.25)).forEach(s => pushUnique({
+      _dbId: s.id, subject: s.subject, pattern: s.pattern, patternId: s.patternId || s.pattern,
+      q: s.q, opts: s.opts, ans: s.ans, sol: s.sol, difficulty: 'Medium', _fromSrs: true
+    }));
+
+    // 50% Weakest Topics
+    const weakSet = new Set(weakTopics);
+    const weakPool = pool.filter(q => weakSet.has(q.pattern) || weakSet.has(q.topic));
+    weakPool.sort(() => Math.random() - 0.5).slice(0, Math.ceil(limit * 0.5)).forEach(pushUnique);
+
+    // 15% Stretch Hard / Tier-2
+    const hardPool = pool.filter(q => q.difficulty === 'Hard' || String(q.tier || '').includes('Tier-2'));
+    hardPool.sort(() => Math.random() - 0.5).slice(0, Math.ceil(limit * 0.15)).forEach(pushUnique);
+
+    // Fill remainder (Maintenance / Unseen)
+    const solvedSet = new Set(state.answeredDbIds || []);
+    const unseen = pool.filter(q => !solvedSet.has(q._dbId)).sort(() => Math.random() - 0.5);
+    for (const q of unseen) {
+      if (out.length >= limit) break;
+      pushUnique(q);
+    }
+    for (const q of pool.sort(() => Math.random() - 0.5)) {
+      if (out.length >= limit) break;
+      pushUnique(q);
+    }
+    return out.slice(0, limit);
+  }
+
+  async function launchOptimal25() {
+    toast('⚡ Building Today\'s Optimal 25 (50% Weak · 25% SRS · 15% Hard · 10% Mix)...');
+    if ((window._cloudQuestions || []).length < 20) await fetchCloudQuestions();
+    const items = await fetchSmartBlendedFeed(25);
+    if (!items.length) {
+      toast('Connect your Supabase question bank first to stream Today\'s Optimal 25.');
+      return;
+    }
+    smartQueue = { active: true, mode: 'optimal25', items, idx: 0, hideTopic: false };
+    dgState.mode = 'unlimited';
+    dgState.targetCount = items.length;
+    dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    switchTab('dungeon');
+    nextDungeonQuestion();
+  }
+
+  async function launchInterleavedMix() {
+    toast('🔀 Launching Interleaved Exam-Switch Mix (Topics hidden until answered!)...');
+    if ((window._cloudQuestions || []).length < 15) await fetchCloudQuestions();
+    const weakTopics = Object.values(state.patternStats || {})
+      .filter(p => p.attempts > 0 && (p.correct / p.attempts) < 0.72)
+      .sort((a, b) => (a.correct / a.attempts) - (b.correct / b.attempts))
+      .slice(0, 4).map(p => p.name);
+    let pool = (window._cloudQuestions || []).filter(q => !weakTopics.length || weakTopics.includes(q.pattern) || weakTopics.includes(q.topic));
+    if (pool.length < 15) pool = (window._cloudQuestions || []).slice();
+    const items = pool.sort(() => Math.random() - 0.5).slice(0, 15);
+    if (!items.length) {
+      toast('No cloud questions loaded yet — check your Supabase connection.');
+      return;
+    }
+    smartQueue = { active: true, mode: 'interleaved', items, idx: 0, hideTopic: true };
+    dgState.mode = 'unlimited';
+    dgState.targetCount = items.length;
+    dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    switchTab('dungeon');
+    nextDungeonQuestion();
+  }
+
+  // Override startDungeonSession to clear smartQueue when user manually starts a normal drill
+  const _baseStartDungeonSession = startDungeonSession;
+  startDungeonSession = function() {
+    smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
+    _baseStartDungeonSession();
+  };
+
+  // Override nextDungeonQuestion to support SmartQueue, Elo chip, Confidence Bar, Interleaved hidden topic, and Prerequisite Rescue
+  const _baseNextDungeonQuestion = nextDungeonQuestion;
+  nextDungeonQuestion = function() {
+    dgSelectedConf = 'sure';
+    document.querySelectorAll('#dgConfidenceBar .conf-chip').forEach(b => b.classList.toggle('active', b.dataset.conf === 'sure'));
+    if ($('dgErrorCauseBar')) $('dgErrorCauseBar').style.display = 'none';
+    if ($('dgCauseRemedyBtn')) $('dgCauseRemedyBtn').style.display = 'none';
+    document.querySelectorAll('#dgErrorCauseBar .cause-chip').forEach(b => b.classList.remove('active'));
+
+    if (smartQueue.active && smartQueue.idx < smartQueue.items.length) {
+      const q = smartQueue.items[smartQueue.idx++];
+      const origGen = generateQuestionFor;
+      generateQuestionFor = () => q;
+      try { _baseNextDungeonQuestion(); } finally { generateQuestionFor = origGen; }
+      if (smartQueue.mode === 'optimal25') {
+        $('dgGoalChip').textContent = `⚡ Optimal 25 · Q ${smartQueue.idx}/${smartQueue.items.length}${q._fromSrs ? ' (SRS)' : ''}`;
+      } else if (smartQueue.mode === 'interleaved') {
+        $('dgGoalChip').textContent = `🔀 Exam-Switch Mix · Q ${smartQueue.idx}/${smartQueue.items.length}`;
+        $('dgPatternChip').textContent = `${q.subject} · Topic Hidden (Identify Formula First!)`;
+      }
+    } else {
+      if (smartQueue.active) {
+        smartQueue.active = false;
+        toast('🏆 Smart Adaptive Session Completed! Your Skill Ratings & Quadrant Matrix updated.');
+      }
+      _baseNextDungeonQuestion();
+    }
+
+    const q = dgState.currentQ;
+    if (q) {
+      const key = q.patternId || `${q.subject}_${q.pattern}`;
+      const eloObj = getTopicEloObj(key, q.subject, q.pattern || q.topic);
+      const diffLabel = getTargetDiffFromElo(eloObj.rating);
+      if ($('dgEloChip')) $('dgEloChip').textContent = `Skill Elo: ${eloObj.rating} (${diffLabel})`;
+      if ($('dgConfidenceBar')) $('dgConfidenceBar').style.display = 'flex';
+
+      // Prerequisite Rescue check (if 2 consecutive misses OR <55% accuracy on this topic)
+      const ps = state.patternStats[key];
+      const acc = ps && ps.attempts >= 2 ? (ps.correct / ps.attempts) : 1;
+      const rescueBox = $('dgPrereqRescueBox');
+      if (rescueBox) {
+        if ((eloObj.missStreak || 0) >= 2 || acc < 0.55) {
+          const pr = findPrereqFor(q.pattern || q.topic, q.subject);
+          if (pr) {
+            rescueBox.style.display = 'flex';
+            rescueBox.innerHTML = `
+              <div><strong>🛟 Plateau Rescue Detected:</strong> Struggling on <strong>${q.pattern || q.topic}</strong>. Fix prerequisite <strong>${pr.prereq}</strong> first for faster mastery!</div>
+              <button type="button" class="btn btn-primary btn-sm" id="dgOpenPrereqBtn">📘 5-Min Prerequisite Booster</button>
+            `;
+            $('dgOpenPrereqBtn').addEventListener('click', () => {
+              openVaultSubtab('learn');
+              if (pr.lessonId) openLessonReader(pr.lessonId);
+            });
+          } else {
+            rescueBox.style.display = 'none';
+          }
+        } else {
+          rescueBox.style.display = 'none';
+        }
+      }
+    }
+  };
+
+  // Override handleDungeonAnswer to reveal hidden Interleaved topic, handle Confidence-Weighted 48h SRS, and show 1-tap 4-Bucket Error Root-Cause Tagger
+  const _baseHandleDungeonAnswer = handleDungeonAnswer;
+  handleDungeonAnswer = function(choiceIdx) {
+    _baseHandleDungeonAnswer(choiceIdx);
+    const q = dgState.currentQ;
+    if (!q) return;
+    const isCorrect = choiceIdx === q.ans;
+
+    if (smartQueue.active && smartQueue.hideTopic) {
+      $('dgPatternChip').textContent = `${q.subject} · ${q.pattern} (Revealed)`;
+    }
+
+    const key = q.patternId || `${q.subject}_${q.pattern}`;
+    const eloObj = getTopicEloObj(key, q.subject, q.pattern || q.topic);
+    if ($('dgEloChip')) $('dgEloChip').textContent = `Skill Elo: ${eloObj.rating} (${getTargetDiffFromElo(eloObj.rating)})`;
+
+    // Confidence-Weighted SRS: if answered CORRECTLY but marked 50-50 or Guessed -> schedule 48h SRS review!
+    if (isCorrect && (dgSelectedConf === '5050' || dgSelectedConf === 'guess')) {
+      scheduleLuckyGuessSrs(q);
+    }
+
+    // Show 1-tap 4-Bucket Error Root-Cause Tagger on wrong answer
+    if (!isCorrect && $('dgErrorCauseBar')) {
+      $('dgErrorCauseBar').style.display = 'flex';
+    }
+  };
+
+  function scheduleLuckyGuessSrs(qObj) {
+    const exists = state.shadows.find(s => s.q === qObj.q);
+    const review48h = Date.now() + 48 * 3600 * 1000;
+    if (exists) {
+      exists.nextReviewTs = Math.min(exists.nextReviewTs, review48h);
+      exists.level = 1;
+    } else {
+      state.shadows.unshift({
+        id: 'sh_guess_' + Date.now() + '_' + randInt(10, 99),
+        q: qObj.q, opts: qObj.opts, ans: qObj.ans, sol: qObj.sol,
+        subject: qObj.subject, pattern: qObj.pattern, patternId: qObj.patternId,
+        level: 1, createdTs: Date.now(), nextReviewTs: review48h
+      });
+    }
+    saveState();
+    renderShadowArmy();
+    toast('🎲 Lucky guess caught! Queued in Mistake Vault for 48h SRS lock-in.');
+  }
+
+  // Wire Confidence Bar clicks (works both BEFORE answering and immediately AFTER a correct answer)
+  document.querySelectorAll('#dgConfidenceBar .conf-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dgSelectedConf = btn.dataset.conf;
+      document.querySelectorAll('#dgConfidenceBar .conf-chip').forEach(b => b.classList.toggle('active', b === btn));
+      if (dgState.answered && dgState.currentQ && (dgSelectedConf === '5050' || dgSelectedConf === 'guess')) {
+        scheduleLuckyGuessSrs(dgState.currentQ);
+      }
+    });
+  });
+
+  // Wire 1-tap 4-Bucket Error Root-Cause Tagger & Auto-Prescribed Remedies
+  const CAUSE_TO_LEGACY = { ConceptGap: 'Conceptual', CalcSlip: 'Silly', MisreadTrap: 'Silly', TimeGuess: 'TimeTrap' };
+  const CAUSE_REMEDIES = {
+    ConceptGap: {
+      label: '📘 Open Linked Concept Lesson',
+      run: (q) => {
+        const pr = findPrereqFor(q ? (q.pattern || q.topic) : '', q ? q.subject : 'Quant');
+        openVaultSubtab('learn');
+        if (pr && pr.lessonId) openLessonReader(pr.lessonId);
+      }
+    },
+    CalcSlip: {
+      label: '⚡ Launch 15s Mental Quant Sprint',
+      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="mental"]'); if (b) b.click(); }
+    },
+    MisreadTrap: {
+      label: '🎯 Practice Trap-Check & Shortcuts',
+      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="shortcut"]'); if (b) b.click(); }
+    },
+    TimeGuess: {
+      label: '⏱️ Launch 5s Skip/Solve Triage',
+      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="triage"]'); if (b) b.click(); }
+    }
+  };
+
+  document.querySelectorAll('#dgErrorCauseBar .cause-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cause = btn.dataset.cause;
+      document.querySelectorAll('#dgErrorCauseBar .cause-chip').forEach(b => b.classList.toggle('active', b === btn));
+      if (!state.errorCauseStats) state.errorCauseStats = { ConceptGap: 0, CalcSlip: 0, MisreadTrap: 0, TimeGuess: 0 };
+      state.errorCauseStats[cause] = (state.errorCauseStats[cause] || 0) + 1;
+      const leg = CAUSE_TO_LEGACY[cause] || 'Conceptual';
+      state.mistakeTypes[leg] = (state.mistakeTypes[leg] || 0) + 1;
+      const q = dgState.currentQ;
+      if (q) {
+        const tk = q.pattern || q.topic || 'General';
+        state.errorCauseByTopic[tk] = cause;
+      }
+      saveState();
+      const rem = CAUSE_REMEDIES[cause];
+      const remBtn = $('dgCauseRemedyBtn');
+      if (rem && remBtn) {
+        remBtn.textContent = rem.label;
+        remBtn.style.display = 'inline-flex';
+        remBtn.onclick = () => rem.run(q);
+      }
+      renderCommand();
+      toast(`Tagged as ${btn.textContent.trim()} — remedy ready!`);
+    });
+  });
+
+  // =========================================================================
+  // SPEED-VS-ACCURACY QUADRANT MATRIX + EXAM-DAY PLAYBOOK SUMMARY
+  // =========================================================================
+  function renderQuadrantMatrix() {
+    const grid = $('quadrantMatrixGrid');
+    if (!grid) return;
+    const entries = Object.entries(state.patternStats || {})
+      .filter(([, p]) => p.attempts > 0)
+      .map(([id, p]) => {
+        const acc = Math.round((p.correct / p.attempts) * 100);
+        const avg = Math.round(p.totalTime / p.attempts);
+        const elo = (state.topicElo && state.topicElo[id]) ? state.topicElo[id].rating : 1200;
+        return { id, subject: p.subject, name: p.name || id, acc, avg, elo, attempts: p.attempts };
+      });
+
+    if ($('quadCountChip')) $('quadCountChip').textContent = `${entries.length} Topics Mapped`;
+
+    const qMaster = entries.filter(e => e.acc >= 70 && e.avg <= 40);
+    const qSpeed = entries.filter(e => e.acc >= 70 && e.avg > 40);
+    const qRush = entries.filter(e => e.acc < 70 && e.avg <= 40);
+    const qBleed = entries.filter(e => e.acc < 70 && e.avg > 40);
+
+    const renderPills = (list, actionType, emptyTxt) => {
+      if (!list.length) return `<div class="muted" style="font-size:12px;">${emptyTxt}</div>`;
+      return `<div class="quad-pills">${list.slice(0, 8).map(e =>
+        `<button type="button" class="quad-pill" data-qact="${actionType}" data-qsubj="${e.subject}" data-qid="${e.id}" data-qname="${e.name}" title="Elo ${e.elo} · ${e.attempts} Qs">${e.name} · ${e.acc}% · ${e.avg}s</button>`
+      ).join('')}</div>`;
+    };
+
+    grid.innerHTML = `
+      <div class="quad-box q-master">
+        <div class="quad-head"><span style="color:var(--success);">🟢 Fast &amp; Accurate (Maintain)</span><span class="chip chip-ok">${qMaster.length}</span></div>
+        <div class="muted" style="font-size:11.5px;">≥70% acc &amp; ≤40s · Keep on light weekly SRS maintenance.</div>
+        ${renderPills(qMaster, 'maintain', 'Solve topics accurately under 40s to lock them here.')}
+      </div>
+      <div class="quad-box q-speed">
+        <div class="quad-head"><span style="color:var(--warning);">🟡 Slow &amp; Accurate (Speed Bottleneck)</span><span class="chip chip-warn">${qSpeed.length}</span></div>
+        <div class="muted" style="font-size:11.5px;">≥70% acc &amp; &gt;40s · Skip theory, run Shortcut Sniper &amp; sprints.</div>
+        ${renderPills(qSpeed, 'speed', 'No speed bottlenecks flagged yet.')}
+      </div>
+      <div class="quad-box q-rush">
+        <div class="quad-head"><span style="color:#fb923c;">🟠 Fast &amp; Inaccurate (Careless / Rushing)</span><span class="chip">${qRush.length}</span></div>
+        <div class="muted" style="font-size:11.5px;">&lt;70% acc &amp; ≤40s · Slow down 3s to re-read traps &amp; units.</div>
+        ${renderPills(qRush, 'rush', 'No rushing traps detected yet.')}
+      </div>
+      <div class="quad-box q-bleed">
+        <div class="quad-head"><span style="color:var(--danger);">🔴 Slow &amp; Inaccurate (Score Bleeder)</span><span class="chip chip-bad">${qBleed.length}</span></div>
+        <div class="muted" style="font-size:11.5px;">&lt;70% acc &amp; &gt;40s · Study Concept Lesson or Skip in Exam until ready.</div>
+        ${renderPills(qBleed, 'bleed', 'Great! Zero score-bleeder topics right now.')}
+      </div>
+    `;
+
+    grid.querySelectorAll('.quad-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.qact;
+        const subj = btn.dataset.qsubj;
+        const id = btn.dataset.qid;
+        const name = btn.dataset.qname;
+        if (act === 'speed') {
+          switchTab('arena');
+          const b = document.querySelector('[data-subarena="shortcut"]');
+          if (b) b.click();
+          toast(`⚡ Speed remedy for ${name}: Shortcut Sniper opened!`);
+        } else if (act === 'bleed') {
+          const pr = findPrereqFor(name, subj);
+          openVaultSubtab('learn');
+          if (pr && pr.lessonId) openLessonReader(pr.lessonId);
+          toast(`📘 Concept rescue for ${name} opened!`);
+        } else {
+          launchPatternDungeon(subj, id);
+        }
+      });
+    });
+
+    // Update Coach Elo, Top Bottleneck, Prerequisite Strip & Latest Exam-Day Playbook
+    if ($('coachEloChip')) {
+      const avgElo = getAvgUserElo();
+      $('coachEloChip').textContent = `Avg Skill Elo: ${avgElo} (${getTargetDiffFromElo(avgElo)})`;
+    }
+    if ($('launchDiagnosticBtn')) {
+      $('launchDiagnosticBtn').textContent = state.diagnosticDone ? '🧭 Re-Calibrate (15m)' : '🧭 15-Min Calibration Diagnostic';
+    }
+
+    const causeEntries = Object.entries(state.errorCauseStats || {}).sort((a, b) => b[1] - a[1]);
+    const topC = causeEntries[0];
+    const bChip = $('coachBottleneckChip');
+    const bBtn = $('fixBottleneckBtn');
+    const causeNames = { ConceptGap: 'Concept Gaps', CalcSlip: 'Calc Slips', MisreadTrap: 'Misread Traps', TimeGuess: 'Time-Pressure Guesses' };
+    if (topC && topC[1] > 0 && bChip && bBtn) {
+      bChip.style.display = 'inline-flex';
+      bChip.textContent = `Top Leak: ${causeNames[topC[0]] || topC[0]} (${topC[1]})`;
+      bBtn.style.display = 'inline-flex';
+      bBtn.onclick = () => CAUSE_REMEDIES[topC[0]] && CAUSE_REMEDIES[topC[0]].run(null);
+    } else if (bChip && bBtn) {
+      bChip.style.display = 'none';
+      bBtn.style.display = 'none';
+    }
+
+    // Prerequisite Coach Alert on Dashboard
+    const prereqStrip = $('coachPrereqStrip');
+    if (prereqStrip) {
+      const stalled = entries.filter(e => e.attempts >= 2 && e.acc < 55).sort((a, b) => a.acc - b.acc)[0];
+      if (stalled) {
+        const pr = findPrereqFor(stalled.name, stalled.subject);
+        if (pr) {
+          prereqStrip.style.display = 'flex';
+          prereqStrip.innerHTML = `
+            <div><strong>🔗 Prerequisite Alert:</strong> <strong>${stalled.name}</strong> is at ${stalled.acc}% acc. Strengthen <strong>${pr.prereq}</strong> first to break this plateau faster.</div>
+            <button type="button" class="btn btn-primary btn-sm" id="dashPrereqGoBtn">📘 Fix Prerequisite</button>
+          `;
+          $('dashPrereqGoBtn').addEventListener('click', () => {
+            openVaultSubtab('learn');
+            if (pr.lessonId) openLessonReader(pr.lessonId);
+          });
+        } else prereqStrip.style.display = 'none';
+      } else prereqStrip.style.display = 'none';
+    }
+
+    // Latest Exam-Day Playbook Summary from Mock History
+    const pbBox = $('dashPlaybookSummary');
+    const latestMock = (state.mockHistory || [])[0];
+    if (pbBox && latestMock) {
+      pbBox.style.display = 'block';
+      pbBox.innerHTML = `
+        <div class="flex-between" style="gap:8px;flex-wrap:wrap;">
+          <strong>📋 Your Exam-Day Playbook (Latest ${latestMock.format} Mock)</strong>
+          <span class="chip chip-ok">Smart-Skip Gain: +${latestMock.potentialGain.toFixed(1)} marks</span>
+        </div>
+        <div class="muted mt-8" style="font-size:12.5px;line-height:1.5;">
+          <strong>Best Section Order:</strong> ${latestMock.order.join(' → ')} ·
+          <strong>Ego-Solving Drain (&gt;60s wrong):</strong> ${latestMock.egoCount} Qs (−${latestMock.egoMarksLost.toFixed(1)} marks) ·
+          <strong>Rule:</strong> ${latestMock.skipRule}
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // ZERO-ROLLOVER EXAM-DAY ROI SIMULATOR (HOOKED INTO MOCK TEST REPORT)
+  // =========================================================================
+  const _baseFinishRedGate = finishRedGate;
+  finishRedGate = function() {
+    // Capture ROI stats before base report renders
+    const pos = rg.format === 'T1' ? 2 : 3;
+    const neg = rg.format === 'T1' ? 0.5 : 1;
+    let egoWrongCount = 0, egoWrongSec = 0, totalNegLost = 0, rawScore = 0;
+    const secRoi = rg.sections.map(sec => {
+      let c = 0, w = 0, t = 0;
+      sec.questions.forEach(q => {
+        const ts = q.timeSpent || 0;
+        t += ts;
+        if (q.userAns === q.ans) c++;
+        else if (q.userAns !== null) {
+          w++;
+          totalNegLost += neg;
+          if (ts > 60) { egoWrongCount++; egoWrongSec += ts; }
+        }
+      });
+      const sc = c * pos - w * neg;
+      rawScore += sc;
+      const mpm = t > 0 ? (sc / (t / 60)) : sc;
+      return { name: sec.name, subject: sec.subject, sc, mpm, w, c };
+    });
+
+    const orderedSecs = secRoi.slice().sort((a, b) => b.mpm - a.mpm).map(s => s.subject);
+    const potentialGain = egoWrongCount * neg + Math.floor(egoWrongSec / 45) * pos * 0.5;
+    const skipRule = egoWrongCount > 0
+      ? `Hard-skip any ${secRoi.sort((a,b)=>b.w-a.w)[0].subject} question past 50s`
+      : 'Maintain 40s first-pass scan, mark & return';
+
+    state.mockHistory = [{
+      ts: Date.now(), format: rg.format, rawScore,
+      egoCount: egoWrongCount, egoMarksLost: egoWrongCount * neg,
+      totalNegLost, potentialGain, order: orderedSecs, skipRule
+    }, ...(state.mockHistory || [])].slice(0, 10);
+    saveState();
+
+    _baseFinishRedGate();
+
+    const rep = $('rgReport');
+    if (rep) {
+      const roiEl = document.createElement('div');
+      roiEl.className = 'roi-card';
+      roiEl.innerHTML = `
+        <div class="flex-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong>📊 Zero-Rollover Exam-Day ROI Simulator</strong>
+          <span class="chip chip-ok">Projected Smart-Skip Score: ${(rawScore + potentialGain).toFixed(2)}</span>
+        </div>
+        <div class="grid-3 mb-12">
+          <div class="kpi-box"><div class="kpi-label">Negative Marking Drain</div><div class="kpi-val" style="color:var(--danger);">−${totalNegLost.toFixed(1)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Ego-Solving (&gt;60s Wrong)</div><div class="kpi-val" style="color:var(--warning);">${egoWrongCount} Qs (${egoWrongSec}s)</div></div>
+          <div class="kpi-box"><div class="kpi-label">Recoverable Marks</div><div class="kpi-val" style="color:var(--success);">+${potentialGain.toFixed(1)}</div></div>
+        </div>
+        <div class="muted" style="font-size:12.5px;line-height:1.5;">
+          <strong>Personal Playbook:</strong> Recommended high-ROI section flow is <strong>${orderedSecs.join(' → ')}</strong>. ${skipRule}.
+        </div>
+      `;
+      const tbl = rep.querySelector('.table-wrap');
+      if (tbl) rep.insertBefore(roiEl, tbl);
+      else rep.appendChild(roiEl);
+    }
+  };
+
+  // =========================================================================
+  // 15-MINUTE ADAPTIVE ONBOARDING DIAGNOSTIC (20 QUESTIONS)
+  // =========================================================================
+  let diagState = { active: false, items: [], idx: 0, secLeft: 900, timerId: null, qStart: 0, results: [] };
+
+  async function openDiagnosticModal() {
+    const modal = $('diagnosticModal');
+    const body = $('diagBody');
+    if (!modal || !body) return;
+    modal.style.display = 'flex';
+    clearInterval(diagState.timerId);
+    body.innerHTML = `<div class="muted" style="padding:20px 0;text-align:center;">⏳ Loading 20 calibrated questions across Quant, Reasoning, English &amp; GA from Supabase...</div>`;
+
+    if ((window._cloudQuestions || []).length < 20) await fetchCloudQuestions();
+    const pool = window._cloudQuestions || [];
+    const pickN = (subj, n) => pool.filter(q => q.subject === subj).sort(() => Math.random() - 0.5).slice(0, n);
+    let items = [
+      ...pickN('Quant', 5),
+      ...pickN('Reasoning', 5),
+      ...pickN('English', 5),
+      ...pickN('GS', 3),
+      ...pickN('Computer', 2)
+    ];
+    if (items.length < 10) {
+      items = pool.slice().sort(() => Math.random() - 0.5).slice(0, 20);
+    }
+    if (!items.length) {
+      body.innerHTML = `<div class="solution-box">No cloud questions available yet. Connect your Supabase URL &amp; Publishable Key in <code>index.html</code> first.</div>`;
+      return;
+    }
+
+    diagState = { active: true, items, idx: 0, secLeft: 900, timerId: null, qStart: Date.now(), results: [] };
+    diagState.timerId = setInterval(() => {
+      diagState.secLeft = Math.max(0, diagState.secLeft - 1);
+      const m = String(Math.floor(diagState.secLeft / 60)).padStart(2, '0');
+      const s = String(diagState.secLeft % 60).padStart(2, '0');
+      if ($('diagTimerChip')) $('diagTimerChip').textContent = `${m}:${s}`;
+      if (diagState.secLeft <= 0) finishDiagnostic();
+    }, 1000);
+    renderDiagnosticQuestion();
+  }
+
+  function renderDiagnosticQuestion() {
+    const body = $('diagBody');
+    if (diagState.idx >= diagState.items.length) {
+      finishDiagnostic();
+      return;
+    }
+    const q = diagState.items[diagState.idx];
+    diagState.qStart = Date.now();
+    $('diagSubtitle').textContent = `Question ${diagState.idx + 1} of ${diagState.items.length} · ${q.subject} · ${q.pattern || q.topic}`;
+    body.innerHTML = `
+      <div class="bar-track mb-12"><div class="bar-fill" style="width:${Math.round((diagState.idx / diagState.items.length) * 100)}%;background:var(--accent);"></div></div>
+      <div class="flex-between mb-12">
+        <span class="chip">${q.subject} · ${q.pattern || q.topic}</span>
+        <span class="chip">${q.difficulty || 'Medium'}</span>
+      </div>
+      <div class="q-stem">${q.q}</div>
+      <div class="opt-grid">
+        ${q.opts.map((o, i) => `<button type="button" class="opt-btn" data-dopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div class="flex-between mt-12">
+        <button type="button" class="btn btn-sm" id="diagSkipBtn">Skip (Unknown Topic)</button>
+        <button type="button" class="btn btn-sm" id="diagFinishEarlyBtn">Finish &amp; Calibrate Now</button>
+      </div>
+    `;
+    body.querySelectorAll('[data-dopt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = Number(btn.dataset.dopt) === q.ans;
+        const sec = Math.max(1, Math.round((Date.now() - diagState.qStart) / 1000));
+        recordAttempt(q, ok, sec);
+        diagState.results.push({ q, ok, sec, skipped: false });
+        diagState.idx++;
+        renderDiagnosticQuestion();
+      });
+    });
+    $('diagSkipBtn').addEventListener('click', () => {
+      recordAttempt(q, false, 45, 'Conceptual');
+      diagState.results.push({ q, ok: false, sec: 45, skipped: true });
+      diagState.idx++;
+      renderDiagnosticQuestion();
+    });
+    $('diagFinishEarlyBtn').addEventListener('click', finishDiagnostic);
+  }
+
+  function finishDiagnostic() {
+    clearInterval(diagState.timerId);
+    diagState.active = false;
+    const res = diagState.results;
+    const total = res.length || 1;
+    const correct = res.filter(r => r.ok).length;
+    const pct = Math.round((correct / total) * 100);
+
+    // Auto-set aspirant stage based on diagnostic calibration
+    if (!state.learningProfile) state.learningProfile = { level: 'intermediate', hours: 4, focus: 'auto' };
+    state.learningProfile.level = pct < 45 ? 'beginner' : (pct >= 78 ? 'advanced' : 'intermediate');
+    state.diagnosticDone = true;
+
+    const bySubj = {};
+    res.forEach(r => {
+      const s = r.q.subject;
+      if (!bySubj[s]) bySubj[s] = { c: 0, t: 0 };
+      bySubj[s].t++; if (r.ok) bySubj[s].c++;
+    });
+    const weakestSubj = Object.entries(bySubj).sort((a, b) => (a[1].c / a[1].t) - (b[1].c / b[1].t))[0];
+    if (weakestSubj) state.learningProfile.focus = weakestSubj[0];
+
+    const blindSpots = res.filter(r => !r.ok).map(r => r.q.pattern || r.q.topic).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
+    const mastered = res.filter(r => r.ok && r.sec <= 40).map(r => r.q.pattern || r.q.topic).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
+    state.diagnosticReport = { pct, correct, total, blindSpots, mastered, ts: Date.now() };
+    saveState();
+    renderCommand();
+
+    $('diagSubtitle').textContent = `Calibration Complete · Initial Avg Skill Rating: ${getAvgUserElo()}`;
+    $('diagBody').innerHTML = `
+      <div class="grid-3 mb-12">
+        <div class="kpi-box"><div class="kpi-label">Diagnostic Score</div><div class="kpi-val">${correct} / ${total} (${pct}%)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Calibrated Stage</div><div class="kpi-val" style="text-transform:capitalize;">${state.learningProfile.level}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Priority Focus</div><div class="kpi-val">${state.learningProfile.focus}</div></div>
+      </div>
+      <div class="solution-box mb-12">
+        <strong>🎯 Week-1 Action Plan Generated:</strong><br>
+        <strong>Blind Spots to Fix First:</strong> ${blindSpots.length ? blindSpots.join(', ') : 'None — strong baseline!'}<br>
+        <strong>Fast &amp; Mastered (Skip Basics):</strong> ${mastered.length ? mastered.join(', ') : 'Complete more questions to unlock.'}
+      </div>
+      <div class="flex-between">
+        <button type="button" class="btn btn-sm" id="diagCloseDoneBtn">View Quadrant Matrix</button>
+        <button type="button" class="btn btn-primary btn-sm" id="diagStartOpt25Btn">⚡ Start Today's Optimal 25</button>
+      </div>
+    `;
+    $('diagCloseDoneBtn').addEventListener('click', () => { $('diagnosticModal').style.display = 'none'; });
+    $('diagStartOpt25Btn').addEventListener('click', () => { $('diagnosticModal').style.display = 'none'; launchOptimal25(); });
+  }
+
+  // Wire new Dashboard & Modal buttons
+  if ($('launchOptimal25Btn')) $('launchOptimal25Btn').addEventListener('click', launchOptimal25);
+  if ($('launchInterleavedBtn')) $('launchInterleavedBtn').addEventListener('click', launchInterleavedMix);
+  if ($('launchDiagnosticBtn')) $('launchDiagnosticBtn').addEventListener('click', openDiagnosticModal);
+  if ($('closeDiagModalBtn')) $('closeDiagModalBtn').addEventListener('click', () => {
+    clearInterval(diagState.timerId);
+    $('diagnosticModal').style.display = 'none';
+  });
+
+  // Hook renderPersonalCoach so Quadrant Matrix, Elo, Bottleneck & Playbook always stay synced
+  const _origRenderPersonalCoach = renderPersonalCoach;
+  renderPersonalCoach = function() {
+    _origRenderPersonalCoach();
+    renderQuadrantMatrix();
+  };
+
+  /* =========================================================================
+   * 16L. NEXT-FRONTIER PLATFORM SUITE (ALL 7 UPGRADES)
+   * ========================================================================= */
+
+  // -------------------------------------------------------------------------
+  // 1. INSTALLABLE PWA + OFFLINE COMMUTE CACHE (120-Q LOCALSTORAGE BANK)
+  // -------------------------------------------------------------------------
+  const OFFLINE_BANK_KEY = 'arise_offline_bank_v3';
+  let deferredInstallPrompt = null;
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if ($('pwaInstallBtn')) $('pwaInstallBtn').style.display = 'inline-flex';
+  });
+  if ($('pwaInstallBtn')) {
+    $('pwaInstallBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      $('pwaInstallBtn').style.display = 'none';
+    });
+  }
+
+  function hydrateOfflineBank() {
+    try {
+      const raw = localStorage.getItem(OFFLINE_BANK_KEY);
+      if (!raw) return 0;
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length) {
+        const added = mergeCloudRows(arr);
+        if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 Offline Ready (${Math.min(120, window._cloudQuestions.length)} Cached)`;
+        return added;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
+  function persistOfflineBank() {
+    try {
+      const slice = (window._cloudQuestions || []).slice(-120).map(q => ({
+        id: q._dbId, year: q.year, tier: q.tier, shift: q.shift,
+        subject: q.subject, topic: q.topic, pattern: q.pattern, pattern_id: q.patternId,
+        difficulty: q.difficulty || 'Medium', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol
+      }));
+      if (slice.length) {
+        localStorage.setItem(OFFLINE_BANK_KEY, JSON.stringify(slice));
+        if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 Offline Ready (${slice.length} Cached)`;
+      }
+    } catch (e) {}
+  }
+
+  const _baseMergeCloudRows = mergeCloudRows;
+  mergeCloudRows = function(rows) {
+    const added = _baseMergeCloudRows(rows);
+    if (added > 0) persistOfflineBank();
+    return added;
+  };
+  hydrateOfflineBank();
+
+  // -------------------------------------------------------------------------
+  // 2. PATTERN-SIBLING SRS ("TWIN VARIATIONS" IN MISTAKE VAULT)
+  // -------------------------------------------------------------------------
+  function findPatternSibling(sh) {
+    const pool = (window._cloudQuestions || []).filter(q =>
+      q.q !== sh.q && (
+        (sh.patternId && q.patternId === sh.patternId) ||
+        (sh.pattern && q.pattern && q.pattern.toLowerCase() === sh.pattern.toLowerCase()) ||
+        (q.subject === sh.subject && sh.pattern && q.topic && q.topic.toLowerCase().includes(sh.pattern.toLowerCase().slice(0, 6)))
+      )
+    );
+    return pool.length ? pick(pool) : null;
+  }
+
+  const _baseRenderShadowArmy = renderShadowArmy;
+  renderShadowArmy = function() {
+    _baseRenderShadowArmy();
+    const wrap = $('shadowArmyList');
+    if (!wrap || !state.shadows.length) return;
+    wrap.querySelectorAll('[data-rebattle]').forEach(btn => {
+      const sid = btn.dataset.rebattle;
+      if (btn.parentElement && !btn.parentElement.querySelector('[data-twinbattle]')) {
+        const twinBtn = document.createElement('button');
+        twinBtn.className = 'btn btn-sm';
+        twinBtn.dataset.twinbattle = sid;
+        twinBtn.textContent = '🧬 Twin Variation';
+        twinBtn.title = 'Test a fresh unseen question from the exact same pattern so you prove mastery, not memory';
+        twinBtn.addEventListener('click', () => openTwinRebattleModal(sid));
+        btn.parentElement.insertBefore(twinBtn, btn);
+      }
+    });
+  };
+
+  function openTwinRebattleModal(shadowId) {
+    const sh = state.shadows.find(s => s.id === shadowId);
+    if (!sh) return;
+    const sibling = findPatternSibling(sh);
+    if (!sibling) {
+      toast('No unseen sibling cached for this pattern yet — launching original SRS card.');
+      openShadowRebattleModal(shadowId);
+      return;
+    }
+    openModal(`
+      <div class="flex-between mb-12">
+        <div class="card-title">🧬 Pattern-Sibling SRS (Twin Variation)</div>
+        <button class="btn btn-sm" id="closeModBtn">✕</button>
+      </div>
+      <div class="flex-row mb-12">
+        <span class="chip chip-ok">Anti-Memorization Check</span>
+        <span class="chip">${sibling.subject} · ${sibling.pattern}</span>
+      </div>
+      <div class="q-stem">${sibling.q}</div>
+      <div class="opt-grid" id="shTwinOpts">
+        ${sibling.opts.map((o, i) => `<button class="opt-btn" data-topt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div id="shTwinRes" class="solution-box" style="display:none;"></div>
+    `);
+    $('closeModBtn').addEventListener('click', closeModal);
+    document.querySelectorAll('#shTwinOpts .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.topt);
+        const ok = idx === sibling.ans;
+        document.querySelectorAll('#shTwinOpts .opt-btn').forEach((b, i) => {
+          b.disabled = true;
+          if (i === sibling.ans) b.classList.add('correct');
+          else if (i === idx && !ok) b.classList.add('wrong');
+        });
+        recordAttempt(sibling, ok, 25);
+        if (ok) {
+          sh.level = Math.min(4, sh.level + 1);
+          const intervals = [0, 1000*60*60*6, 1000*60*60*24, 1000*60*60*72, 1000*60*60*24*30];
+          sh.nextReviewTs = Date.now() + intervals[sh.level];
+          awardRewards(45, 25, `🧬 Twin Pattern Mastered! Ranked up to ${SHADOW_RANKS[sh.level]}`);
+          incrementDailyQuest('dq4', 1);
+        } else {
+          sh.level = 1;
+          sh.nextReviewTs = Date.now() + 1000 * 60 * 10;
+        }
+        saveState();
+        renderShadowArmy();
+        renderCommand();
+        const r = $('shTwinRes');
+        r.style.display = 'block';
+        r.innerHTML = `<strong>${ok ? '✅ True Method Mastery Confirmed!' : '❌ Method Slip — Re-queued in SRS'}</strong><br>${sibling.sol}`;
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. DREAM-POST GAP ENGINE (PER-SUBJECT DEFICIT + OPTIMAL 25 WEIGHTING)
+  // -------------------------------------------------------------------------
+  const DREAM_POST_GAP_CONFIG = {
+    aso_mea: { name: 'ASO in MEA', cutoffs: { UR: 338, OBC: 330, EWS: 328, SC: 306, ST: 294 }, targets: { Quant: 84, Reasoning: 84, English: 123, GS: 47 } },
+    iti:     { name: 'Income Tax Inspector', cutoffs: { UR: 332, OBC: 325, EWS: 323, SC: 302, ST: 290 }, targets: { Quant: 82, Reasoning: 83, English: 121, GS: 46 } },
+    excise:  { name: 'Excise / GST Inspector', cutoffs: { UR: 322, OBC: 314, EWS: 313, SC: 292, ST: 280 }, targets: { Quant: 78, Reasoning: 81, English: 118, GS: 45 } },
+    aao:     { name: 'AAO (Paper-III Track)', cutoffs: { UR: 315, OBC: 306, EWS: 305, SC: 284, ST: 272 }, targets: { Quant: 76, Reasoning: 79, English: 116, GS: 44 } },
+    ta:      { name: 'Tax Assistant', cutoffs: { UR: 304, OBC: 296, EWS: 295, SC: 274, ST: 262 }, targets: { Quant: 72, Reasoning: 77, English: 112, GS: 43 } }
+  };
+
+  function computeDreamPostGaps() {
+    const post = DREAM_POST_GAP_CONFIG[state.dreamPost || 'excise'] || DREAM_POST_GAP_CONFIG.excise;
+    const cat = state.category || 'UR';
+    const targetTotal = post.cutoffs[cat] || post.cutoffs.UR;
+    const scale = targetTotal / post.cutoffs.UR;
+    const maxMarks = { Quant: 90, Reasoning: 90, English: 135, GS: 75 };
+    const subjAcc = { Quant: [], Reasoning: [], English: [], GS: [] };
+    Object.values(state.patternStats || {}).forEach(ps => {
+      if (subjAcc[ps.subject] && ps.attempts > 0) subjAcc[ps.subject].push(ps.correct / ps.attempts);
+    });
+    const gaps = ['Quant', 'Reasoning', 'English', 'GS'].map(s => {
+      const avgAcc = subjAcc[s].length ? subjAcc[s].reduce((a, b) => a + b, 0) / subjAcc[s].length : 0.62;
+      const proj = Math.round(maxMarks[s] * avgAcc);
+      const goal = Math.round(post.targets[s] * scale);
+      return { subject: s, proj, goal, max: maxMarks[s], gap: Math.max(0, goal - proj) };
+    });
+    return { post, cat, targetTotal, gaps };
+  }
+
+  function renderDreamPostGap() {
+    const box = $('dreamPostGapBox');
+    if (!box) return;
+    if ($('dreamPostSel')) $('dreamPostSel').value = state.dreamPost || 'excise';
+    const { post, cat, targetTotal, gaps } = computeDreamPostGaps();
+    const sorted = gaps.slice().sort((a, b) => b.gap - a.gap);
+    const topGap = sorted[0];
+    const totalGap = gaps.reduce((s, g) => s + g.gap, 0);
+    box.innerHTML = `
+      <div class="solution-box" style="margin-bottom:10px;border-left-color:var(--accent);">
+        <strong>🎯 Marks Gap to ${post.name} (${cat} Cutoff: ${targetTotal}/390):</strong>
+        ${totalGap === 0
+          ? 'You are pacing AT or ABOVE your dream post cutoff!'
+          : `Focus first on <strong>${topGap.subject} (+${topGap.gap} marks needed)</strong>. Today's Optimal 25 auto-weights this gap.`}
+      </div>
+      <div class="gap-bars">
+        ${gaps.map(g => `
+          <div class="gap-item">
+            <div class="flex-between"><strong>${g.subject}</strong><span class="mono" style="color:${g.gap > 0 ? 'var(--warning)' : 'var(--success)'};">${g.gap > 0 ? `Need +${g.gap}` : 'On Target ✓'}</span></div>
+            <div class="muted" style="font-size:11px;margin-top:2px;">Est. ${g.proj} / Target ${g.goal} (Max ${g.max})</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if ($('dreamPostSel')) {
+    $('dreamPostSel').addEventListener('change', () => {
+      state.dreamPost = $('dreamPostSel').value;
+      saveState();
+      renderDreamPostGap();
+      toast(`🎯 Dream Post locked: ${DREAM_POST_GAP_CONFIG[state.dreamPost].name}`);
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. OFFICIAL SSC DEST TYPING AUDIT (2,000 KD / 15m + FULL vs HALF MISTAKES)
+  // -------------------------------------------------------------------------
+  function computeOfficialSscDestAudit(refText, typedText) {
+    const refWords = refText.trim().split(/\s+/).filter(Boolean);
+    const typedWords = typedText.trim().split(/\s+/).filter(Boolean);
+    const n = typedWords.length;
+    let full = 0, half = 0;
+    for (let i = 0; i < n; i++) {
+      const r = refWords[i] || '';
+      const t = typedWords[i] || '';
+      if (!r) { full++; continue; } // extra word addition
+      if (t === r) continue;
+      if (t.toLowerCase() === r.toLowerCase()) { half++; continue; } // capitalization error = half mistake
+      const rClean = r.replace(/[.,;:!?"'()-]/g, '');
+      const tClean = t.replace(/[.,;:!?"'()-]/g, '');
+      if (tClean.toLowerCase() === rClean.toLowerCase()) { half++; continue; } // punctuation = half mistake
+      full++; // substitution / spelling error = full mistake
+    }
+    // Check double spaces (half mistake each)
+    const extraSpaces = (typedText.match(/ {2,}/g) || []).length;
+    half += extraSpaces;
+    const totalWords = Math.max(1, n);
+    const errPct = round2(((full + 0.5 * half) / totalWords) * 100);
+    return { full, half, errPct, typedWords: n };
+  }
+
+  const _baseUpdateDestDisplay = updateDestDisplay;
+  updateDestDisplay = function() {
+    _baseUpdateDestDisplay();
+    const typed = $('destInput').value;
+    const keys = typed.length;
+    const elapsedSec = Math.max(1, dest.dur - dest.timeLeft);
+    const proj15m = Math.round((keys / elapsedSec) * 900);
+    const audit = computeOfficialSscDestAudit(dest.passage, typed);
+    const cat = state.category || 'UR';
+    const catLimit = cat === 'UR' ? 20 : ((cat === 'OBC' || cat === 'EWS') ? 25 : 30);
+
+    if ($('destErr') && keys >= 5) $('destErr').textContent = `${audit.errPct}%`;
+    if ($('destBench')) {
+      $('destBench').textContent = audit.errPct <= 5 ? '✅ CPT Qualified (≤5%)'
+        : (audit.errPct <= catLimit ? `🟡 ${cat} Pass (≤${catLimit}%)` : `❌ Above ${cat} Limit (${catLimit}%)`);
+    }
+    if ($('destKdLabel')) $('destKdLabel').textContent = `SSC DEST Progress: ${keys} / 2,000 Key Depressions (Proj. 15m: ${proj15m})`;
+    if ($('destMistakeBreakdown')) $('destMistakeBreakdown').textContent = `Full: ${audit.full} · Half: ${audit.half} · ${cat} Limit: ≤${catLimit}%`;
+    if ($('destKdFill')) $('destKdFill').style.width = `${Math.min(100, Math.round((proj15m / 2000) * 100))}%`;
+  };
+
+  // -------------------------------------------------------------------------
+  // 5. 1-TAP QUESTION QUALITY FLAG (public.question_reports)
+  // -------------------------------------------------------------------------
+  if ($('dgReportBtn')) {
+    $('dgReportBtn').addEventListener('click', () => {
+      const bar = $('dgReportBar');
+      if (bar) bar.style.display = bar.style.display === 'flex' ? 'none' : 'flex';
+    });
+  }
+  document.querySelectorAll('#dgReportBar [data-rep]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const q = dgState.currentQ;
+      const reason = btn.dataset.rep;
+      if (!q) return;
+      const payload = {
+        question_id: String(q._dbId || q.q.slice(0, 48)),
+        subject: q.subject || '',
+        pattern: q.pattern || '',
+        reason,
+        details: q.q.slice(0, 180)
+      };
+      let sent = false;
+      if (cloud.url && cloud.anonKey) {
+        try {
+          const res = await fetch(`${cloud.url}/rest/v1/question_reports`, {
+            method: 'POST',
+            headers: { ...sbHeaders(false), 'Prefer': 'return=minimal' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) sent = true;
+        } catch (e) {}
+      }
+      if (!sent) {
+        if (!Array.isArray(state.pendingReports)) state.pendingReports = [];
+        state.pendingReports.push({ ...payload, ts: Date.now() });
+        saveState();
+      }
+      if ($('dgReportBar')) $('dgReportBar').style.display = 'none';
+      toast(sent ? `🚩 Question flagged (${reason}) — sent to owner review queue.` : `🚩 Flag saved locally (${reason}) — will sync when online.`);
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 6. AUTO-REBALANCING EXAM COUNTDOWN STUDY CALENDAR
+  // -------------------------------------------------------------------------
+  function renderAutoRoadmap() {
+    const box = $('autoRoadmapBox');
+    if (!box) return;
+    const targetStr = state.targetExamDate || '2027-02-15';
+    const daysLeft = Math.max(1, Math.ceil((new Date(targetStr).getTime() - Date.now()) / 86400000));
+    const totalLessons = CONCEPT_LESSONS.length || 25;
+    const doneLessons = Object.values(state.lessonsMastered || {}).filter(Boolean).length;
+    const remLessons = Math.max(0, totalLessons - doneLessons);
+    const hrs = (state.learningProfile && state.learningProfile.hours) || 4;
+    const baseDailyQs = hrs * 20;
+    const pressureBoost = daysLeft < 45 ? 1.35 : (daysLeft < 90 ? 1.15 : 1.0);
+    const adjDailyQs = Math.round(baseDailyQs * pressureBoost);
+    const lessonsPerWeek = daysLeft > 14 ? Math.max(1, Math.ceil(remLessons / Math.max(1, (daysLeft * 0.55) / 7))) : remLessons;
+
+    const p1Days = Math.round(daysLeft * 0.45);
+    const p2Days = Math.round(daysLeft * 0.35);
+    const p3Days = Math.max(1, daysLeft - p1Days - p2Days);
+    const curPhase = daysLeft <= 21 ? 3 : (remLessons <= Math.ceil(totalLessons * 0.3) ? 2 : 1);
+
+    box.innerHTML = `
+      <div class="roadmap-grid">
+        <div class="roadmap-phase ${curPhase === 1 ? 'active-phase' : ''}">
+          <div class="flex-between"><strong>Phase 1 · Foundation</strong><span class="chip ${curPhase === 1 ? 'chip-ok' : ''}">${p1Days}d</span></div>
+          <div class="muted mt-8" style="font-size:12px;">Finish remaining <strong>${remLessons}</strong> lessons (~${lessonsPerWeek}/wk) + Easy/Med Elo drills.</div>
+        </div>
+        <div class="roadmap-phase ${curPhase === 2 ? 'active-phase' : ''}">
+          <div class="flex-between"><strong>Phase 2 · Speed &amp; Traps</strong><span class="chip ${curPhase === 2 ? 'chip-ok' : ''}">${p2Days}d</span></div>
+          <div class="muted mt-8" style="font-size:12px;">Clear Quadrant bottlenecks with <strong>${adjDailyQs} Qs/day</strong> + Exam-Switch Mix.</div>
+        </div>
+        <div class="roadmap-phase ${curPhase === 3 ? 'active-phase' : ''}">
+          <div class="flex-between"><strong>Phase 3 · Mock &amp; SRS</strong><span class="chip ${curPhase === 3 ? 'chip-ok' : ''}">${p3Days}d</span></div>
+          <div class="muted mt-8" style="font-size:12px;">Full Zero-Rollover Mocks + Twin-Variation SRS + DEST 2,000 KD drills.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. WEEKLY ALL-INDIA LIVE MOCK & PERCENTILE LEADERBOARD
+  // -------------------------------------------------------------------------
+  function getCurrentWeekId() {
+    const d = new Date();
+    const start = new Date(d.getFullYear(), 0, 1);
+    const wk = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
+    return `${d.getFullYear()}-W${String(wk).padStart(2, '0')}`;
+  }
+  let isWeeklyLiveMockRun = false;
+
+  async function loadWeeklyLeaderboard() {
+    const weekId = getCurrentWeekId();
+    if ($('weeklyMockCodeText')) $('weeklyMockCodeText').textContent = `Active Challenge: ${weekId} · Real peer percentile & topper speed benchmark`;
+    const wrap = $('weeklyLeaderboardWrap');
+    if (!wrap) return;
+    if (!cloud.url || !cloud.anonKey) {
+      wrap.innerHTML = `<div class="muted" style="font-size:12px;padding:8px 0;">Connect Supabase in <code>index.html</code> to load live All-India Weekly rankings.</div>`;
+      return;
+    }
+    try {
+      const res = await fetch(`${cloud.url}/rest/v1/rpc/get_weekly_leaderboard`, {
+        method: 'POST',
+        headers: sbHeaders(false),
+        body: JSON.stringify({ p_week_id: weekId, p_limit: 15 })
+      });
+      if (!res.ok) throw new Error('RPC not ready');
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        wrap.innerHTML = `<div class="muted" style="font-size:12px;padding:8px 0;">No scores submitted for <strong>${weekId}</strong> yet — be the first to set the All-India benchmark!</div>`;
+        return;
+      }
+      const myName = state.hunterName || 'Aspirant';
+      const mine = rows.find(r => r.display_name === myName);
+      if (mine && $('weeklyMyRankChip')) {
+        $('weeklyMyRankChip').textContent = `AIR #${mine.rank_num}/${mine.total_players} · ${mine.percentile}%ile`;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead><tr><th>AIR</th><th>Aspirant</th><th>Score</th><th>Acc</th><th>Avg/Q</th><th>Percentile</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr style="${r.display_name === myName ? 'background:rgba(56,189,248,0.12);' : ''}">
+                <td class="mono"><strong>#${r.rank_num}</strong></td>
+                <td>${String(r.display_name || 'Aspirant').replace(/</g, '&lt;')}</td>
+                <td class="mono"><strong>${Number(r.score).toFixed(1)} / ${r.max_score}</strong></td>
+                <td class="mono">${Math.round(r.accuracy || 0)}%</td>
+                <td class="mono">${Math.round(r.avg_sec || 0)}s</td>
+                <td><span class="chip chip-ok">${r.percentile}%ile</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    } catch (e) {
+      wrap.innerHTML = `<div class="muted" style="font-size:12px;padding:8px 0;">Run the updated <code>supabase_setup.sql</code> once in Supabase SQL Editor to activate the Weekly All-India Leaderboard.</div>`;
+    }
+  }
+
+  if ($('startWeeklyLiveMockBtn')) {
+    $('startWeeklyLiveMockBtn').addEventListener('click', () => {
+      isWeeklyLiveMockRun = true;
+      startRedGate();
+      toast(`🏆 Weekly All-India Live Mock (${getCurrentWeekId()}) started — your score will post to the leaderboard!`);
+    });
+  }
+  if ($('refreshLeaderboardBtn')) $('refreshLeaderboardBtn').addEventListener('click', loadWeeklyLeaderboard);
+
+  // Hook finishRedGate to post Weekly Live Mock score & refresh Percentile Leaderboard
+  const _prevFinishRedGate2 = finishRedGate;
+  finishRedGate = function() {
+    const wasWeekly = isWeeklyLiveMockRun;
+    isWeeklyLiveMockRun = false;
+    _prevFinishRedGate2();
+    if (wasWeekly && cloud.url && cloud.anonKey) {
+      const latest = (state.mockHistory || [])[0];
+      const totalQs = rg.sections.reduce((s, sec) => s + sec.questions.length, 0) || 1;
+      const pos = rg.format === 'T1' ? 2 : 3;
+      const maxScore = totalQs * pos;
+      let c = 0, t = 0;
+      rg.sections.forEach(sec => sec.questions.forEach(q => { t += (q.timeSpent || 0); if (q.userAns === q.ans) c++; }));
+      fetch(`${cloud.url}/rest/v1/mock_attempts`, {
+        method: 'POST',
+        headers: { ...sbHeaders(false), 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          week_id: getCurrentWeekId(),
+          format: rg.format,
+          display_name: state.hunterName || 'Aspirant',
+          score: latest ? Number(latest.rawScore.toFixed(2)) : 0,
+          max_score: maxScore,
+          accuracy: Math.round((c / totalQs) * 100),
+          avg_sec: Math.round(t / totalQs)
+        })
+      }).then(() => {
+        toast('🏆 Score posted to Weekly All-India Live Leaderboard!');
+        loadWeeklyLeaderboard();
+      }).catch(() => {});
+    }
+  };
+
+  // Hook renderPersonalCoach so Dream-Post Gap & Auto-Rebalancing Calendar always stay synced
+  const _origRenderPersonalCoach2 = renderPersonalCoach;
+  renderPersonalCoach = function() {
+    _origRenderPersonalCoach2();
+    renderDreamPostGap();
+    renderAutoRoadmap();
+  };
+  loadWeeklyLeaderboard();
 
   /* =========================================================================
    * 17. BOOTSTRAP
@@ -5693,5 +6682,22 @@ create policy "Users manage own save" on public.hunter_saves
   }
 })();
 </script>
+
+<!-- 15-MINUTE ADAPTIVE ONBOARDING DIAGNOSTIC MODAL -->
+<div id="diagnosticModal" class="diag-modal-backdrop" role="dialog" aria-modal="true" aria-label="15-Minute Adaptive Calibration Diagnostic">
+  <div class="diag-modal-card">
+    <div class="flex-between mb-12">
+      <div>
+        <div class="card-title">🧭 15-Minute Adaptive Calibration Diagnostic</div>
+        <div class="card-sub" id="diagSubtitle">20 rapid questions across Quant, Reasoning, English &amp; GA to calibrate your per-topic Skill Ratings &amp; Week-1 plan.</div>
+      </div>
+      <div class="flex-row">
+        <span class="stat-pill mono" id="diagTimerChip">15:00</span>
+        <button id="closeDiagModalBtn" class="btn btn-sm">✕</button>
+      </div>
+    </div>
+    <div id="diagBody"></div>
+  </div>
+</div>
 </body>
 </html>
