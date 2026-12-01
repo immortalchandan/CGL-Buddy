@@ -1073,7 +1073,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           </div>
           <div class="flex-row">
             <span class="chip" id="quadCountChip">0 Topics Mapped</span>
-            <button id="openPlaybookFromDashBtn" class="btn btn-sm" style="display:none;">📋 Exam-Day Playbook</button>
+            
           </div>
         </div>
         <div class="quad-grid" id="quadrantMatrixGrid"></div>
@@ -1269,6 +1269,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <span class="chip chip-warn" id="dgRankChip">Level: Easy</span>
           <span class="chip" id="dgEloChip">Skill Elo: 1200</span>
           <span class="chip" id="dgGoalChip">Goal: 8/10 Acc &amp; ≤35s avg</span>
+          <span class="muted mono" id="dgYearTag" style="font-size:11.5px;margin-left:auto;"></span>
         </div>
         <div class="flex-row">
           <span class="stat-pill mono">⏱️ <span id="dgTimer">0.0s</span></span>
@@ -2199,7 +2200,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     });
 
     // 6. Pure numeric or algebraic token fractions (BODMAS-safe inside 1 - 4/40, x + 1/x, Work/A, H/2)
-    s = s.replace(/(?<![A-Za-z0-9\/-])(\d{1,5}|Δ[xy]|ab|CP|MP|SP|Work|Hypotenuse|Drawn|Favorable|Base|Distance|Time|Speed|Profit|Loss|H|r|R|n|1)\s*\/\s*(\d{1,5}|Δ[xy]|CP|MP|SP|Total|Time|Speed|A|B|C|x|y|k|2|3|4|100|1000)(?![A-Za-z0-9\/])/g, (m, a, b) => {
+    s = s.replace(/(?<![A-Za-z0-9\/-])(\d{1,5}|Δ[xy]|ab|CP|MP|SP|Work|Hypotenuse|Drawn|Favorable|Base|Distance|Time|Speed|Profit|Loss|H|r|R|n|1)\s*\/\s*(\d{1,5}|Δ[xy]|CP|MP|SP|Total|Time|Speed|x[²³⁴]|y[²³⁴]|a[²³]|b[²³]|A|B|C|x|y|k|2|3|4|100|1000)(?![A-Za-z0-9\/²³⁴])/g, (m, a, b) => {
       if ((a === '25' && b === '587') || (a === '110' && b === '995')) return m;
       return makeFracHtml(a, b);
     });
@@ -2418,16 +2419,24 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     if (!pool.length) {
       // Trigger automatic fetch if Supabase is configured, and return clean connecting state
       if (typeof fetchAdaptiveChunk === 'function') fetchAdaptiveChunk(subject || null, 120);
+      const isCfg = !!(typeof cloud !== 'undefined' && cloud.url && cloud.anonKey);
+      const subjLabel = subject || 'this subject';
       return {
         _empty: true,
         subject: subject || 'Database',
-        pattern: 'Loading Adaptive Database',
+        pattern: isCfg ? `No ${subjLabel} Rows Found` : 'Database Not Configured',
         patternId: 'db_loading',
-        q: 'No database questions loaded yet. Configure DEFAULT_SUPABASE_URL & DEFAULT_SUPABASE_ANON_KEY in index.html and ensure public.questions has rows — questions stream automatically per your adaptive profile.',
-        opts: ['Waiting for Supabase connection...', 'Ensure public.questions is seeded', 'Check RLS SELECT policy', 'Refresh after configuring keys'],
+        q: isCfg
+          ? `Connected to Supabase, but 0 questions were found for "${subjLabel}" in public.questions. Run 03_supabase_2027_2100_all_topics.sql (or 04_supabase_2027_10500_more_all_topics.sql) in Supabase SQL Editor to seed all 5 subjects.`
+          : 'Database not configured yet. Paste your Supabase Project URL and Publishable Key in index.html.',
+        opts: isCfg
+          ? [`Seed ${subjLabel} via Supabase SQL Editor`, 'Verify subject column uses Computer / English / Reasoning', 'Check public.questions SELECT RLS policy', 'Tap subject button again after seeding']
+          : ['Paste DEFAULT_SUPABASE_URL in index.html', 'Paste DEFAULT_SUPABASE_ANON_KEY in index.html', 'Run 01_supabase_setup.sql', 'Refresh the page'],
         ans: 0,
-        sol: 'All questions are loaded dynamically from your Supabase public.questions table with zero hardcoded questions.',
-        hint: 'Connect your Supabase project URL & Publishable key in index.html.'
+        sol: isCfg
+          ? `Your Supabase connection is active (${cloud.url}), so adding ${subjLabel} rows to public.questions will make them stream here immediately.`
+          : 'All questions load dynamically from Supabase with zero hardcoded questions.',
+        hint: isCfg ? `Check public.questions in Supabase Table Editor for subject = "${subjLabel}".` : 'Add Supabase URL & Publishable key.'
       };
     }
     const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool);
@@ -2826,6 +2835,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     const rankNames = ['Easy', 'Medium', 'Hard', 'Topper Speed'];
     const budget = SPEED_BUDGET[q.subject] || 35;
     $('dgPatternChip').textContent = `${q.subject} · ${q.pattern}`;
+    if ($('dgYearTag')) $('dgYearTag').textContent = q.metaTag || (q.year ? String(q.year) : '');
     $('dgRankChip').textContent = `Difficulty: ${rankNames[effDiff - 1]}`;
     $('dgGoalChip').textContent = dgState.mode === 'mastery' ? `Break Plateau: 8/10 Acc & ≤${budget}s` : 'Unlimited Mode';
     $('dgHintBox').style.display = 'none';
@@ -2894,7 +2904,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     $('dgActions').style.display = 'flex';
     if (!isCorrect) {
       $('dgAriseBtn').style.display = 'inline-flex';
-      $('dgErrorTagSel').style.display = 'inline-block';
+      if ($('dgErrorTagSel')) $('dgErrorTagSel').style.display = 'none';
     }
 
     updateDungeonProgress();
@@ -2935,11 +2945,11 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     timeLeft: 180, timerId: null, frozenUntil: 0
   };
 
-  function startRedGate() {
+  async function startRedGate() {
     const fmt = $('rgFormatSel').value;
     const accel = $('rgSpeedSel').value === 'accel';
     const qPerSec = accel ? 8 : 15;
-    const agiBonus = (state.stats.AGI - 1) * 5; // +5s per AGI level
+    const agiBonus = (state.stats.AGI - 1) * 5;
 
     const defs = fmt === 'T1'
       ? [
@@ -2956,19 +2966,35 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           { name: 'Computer Knowledge Module', subject: 'Computer', mins: accel ? 3 : 15 }
         ];
 
+    // Ensure every mock section has fresh questions loaded from Supabase before starting timer
+    const missingSubjs = defs.map(d => d.subject).filter(s =>
+      (window._cloudQuestions || []).filter(x => String(x.subject || '').toLowerCase() === s.toLowerCase()).length < qPerSec
+    );
+    if (missingSubjs.length && typeof fetchAdaptiveChunk === 'function') {
+      toast('⏳ Preparing fresh exam questions from database...');
+      await Promise.allSettled(missingSubjs.map(s => fetchAdaptiveChunk(s, 80)));
+    }
+
     rg.active = true;
     rg.format = fmt;
     rg.secIdx = 0;
     rg.qIdx = 0;
     rg.frozenUntil = 0;
-    rg.sections = defs.map(d => ({
-      ...d,
-      durSec: d.mins * 60 + agiBonus,
-      questions: Array.from({ length: qPerSec }, () => ({
-        ...generateQuestionFor(d.subject, null, 2),
-        userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0
-      }))
-    }));
+    rg.sections = defs.map(d => {
+      const seenInSec = new Set();
+      const qs = [];
+      for (let i = 0; i < qPerSec; i++) {
+        let qObj = generateQuestionFor(d.subject, null, 2);
+        let tries = 0;
+        while (qObj && qObj._dbId && seenInSec.has(qObj._dbId) && tries < 6) {
+          qObj = generateQuestionFor(d.subject, null, 2);
+          tries++;
+        }
+        if (qObj && qObj._dbId) seenInSec.add(qObj._dbId);
+        qs.push({ ...qObj, userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
+      }
+      return { ...d, durSec: d.mins * 60 + agiBonus, questions: qs };
+    });
 
     $('rgLobby').style.display = 'none';
     $('rgReport').style.display = 'none';
@@ -3018,7 +3044,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       pChip.textContent = ts >= 55 ? `⚠️ Q: ${ts}s (Skip & Mark?)` : `⏱️ Q: ${ts}s`;
       pChip.className = 'chip mono ' + (ts >= 55 ? 'pace-red' : ts >= 35 ? 'pace-amber' : '');
     }
-    $('rgQPatternTag').textContent = q.pattern;
+    $('rgQPatternTag').textContent = `${q.pattern}${q.metaTag ? ' · ' + q.metaTag : (q.year ? ' · ' + q.year : '')}`;
     $('rgQStem').innerHTML = formatMathInline(q.q);
     const rgSvg = $('rgQSvg');
     if (rgSvg) {
@@ -3160,8 +3186,18 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     });
   }
 
-  function startBossBattle(bossId) {
+  async function startBossBattle(bossId) {
     const b = MONARCH_BOSSES.find(x => x.id === bossId);
+    if (!b) return;
+    const needed = b.subject === 'Mixed' ? ['Quant', 'Reasoning', 'English', 'GS', 'Computer'] : [b.subject];
+    const missing = needed.filter(s =>
+      (window._cloudQuestions || []).filter(x => String(x.subject || '').toLowerCase() === s.toLowerCase()).length < 5
+    );
+    if (missing.length && typeof fetchAdaptiveChunk === 'function') {
+      $('bossBattleArea').style.display = 'block';
+      $('bossBattleArea').innerHTML = `<div class="muted" style="padding:16px 0;">⏳ Loading fresh <strong>${b.name}</strong> questions from database...</div>`;
+      await Promise.allSettled(missing.map(s => fetchAdaptiveChunk(s, 80)));
+    }
     bossBattle = { boss: b, bossHp: b.maxHp, hunterHp: 100, qStart: Date.now(), q: null };
     $('bossBattleArea').style.display = 'block';
     nextBossTurn();
@@ -3845,7 +3881,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   });
   $('destResetBtn').addEventListener('click', () => resetDest(true));
   $('destInput').addEventListener('input', () => {
-    if (!dest.running) {
+    if (!dest.running && $('destInput').value.length > 0) {
+      clearInterval(dest.timerId);
       dest.running = true;
       dest.timerId = setInterval(() => {
         dest.timeLeft -= 1;
@@ -4530,8 +4567,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <p class="muted mb-12">Scan your top 5 mistake traps &amp; high-yield formulas right before entering the Mock Test so you never repeat them.</p>
       ${items.map((it, i) => `
         <div class="lesson-block" style="margin-top:8px;">
-          <strong>${i + 1}. ${it.title}</strong><br>
-          <span class="muted">${it.body}</span>
+          <strong>${i + 1}. ${it.title}</strong>
+          ${formatFormulaList(it.body)}
         </div>
       `).join('')}
       <div class="flex-between mt-16">
@@ -5138,11 +5175,32 @@ ${a} × ${b} + ${c}`,
   });
 
   // Custom Targeted Mini-Mock Launcher (uses full Mock Test engine)
-  $('launchCustomMockBtn').addEventListener('click', () => {
+  $('launchCustomMockBtn').addEventListener('click', async () => {
     const subj = $('cmSubjSel').value;
     const count = Number($('cmCountSel').value);
     const mins = Number($('cmTimeSel').value);
     const allSubjs = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+    const needed = subj === 'Mixed' ? allSubjs : [subj];
+    const missing = needed.filter(s =>
+      (window._cloudQuestions || []).filter(x => String(x.subject || '').toLowerCase() === s.toLowerCase()).length < Math.min(count, 10)
+    );
+    if (missing.length && typeof fetchAdaptiveChunk === 'function') {
+      toast(`⏳ Loading fresh ${subj} questions from database...`);
+      await Promise.allSettled(missing.map(s => fetchAdaptiveChunk(s, 80)));
+    }
+    const seen = new Set();
+    const qs = [];
+    for (let i = 0; i < count; i++) {
+      const targetS = subj === 'Mixed' ? allSubjs[i % allSubjs.length] : subj;
+      let qObj = generateQuestionFor(targetS, null, 2);
+      let tries = 0;
+      while (qObj && qObj._dbId && seen.has(qObj._dbId) && tries < 6) {
+        qObj = generateQuestionFor(targetS, null, 2);
+        tries++;
+      }
+      if (qObj && qObj._dbId) seen.add(qObj._dbId);
+      qs.push({ ...qObj, userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
+    }
     rg.active = true;
     rg.format = state.tierMode || 'T1';
     rg.secIdx = 0;
@@ -5153,10 +5211,7 @@ ${a} × ${b} + ${c}`,
       subject: subj,
       mins,
       durSec: mins * 60,
-      questions: Array.from({ length: count }, () => ({
-        ...generateQuestionFor(subj === 'Mixed' ? pick(allSubjs) : subj, null, 2),
-        userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0
-      }))
+      questions: qs
     }];
     $('rgLobby').style.display = 'none';
     $('rgReport').style.display = 'none';
@@ -5593,7 +5648,12 @@ create policy "Users manage own save" on public.hunter_saves
       topic,
       pattern: pat,
       patternId: r.pattern_id || ('db_' + subj + '_' + pat.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
-      q: r.q || '',
+      ...(() => {
+        const rawQ = String(r.q || '');
+        const tagMatch = rawQ.match(/\s*\[(20\d{2}[^\]]{0,24})\]\s*/);
+        const cleanQ = rawQ.replace(/\s*\[(20\d{2}[^\]]{0,24})\]\s*/g, ' ').replace(/\s+([.?!,])/g, '$1').replace(/\s+/g, ' ').trim();
+        return { q: cleanQ, metaTag: tagMatch ? tagMatch[1] : String(Number(r.year) || 2027) };
+      })(),
       opts,
       ans: Number(r.ans) || 0,
       sol: r.sol || ''
@@ -5604,7 +5664,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (!norm || typeof norm.q !== 'string') return false;
     const qTxt = norm.q.replace(/\s+/g, ' ').trim();
     if (qTxt.length < 10) return false;
-    const badTokens = /\b(?:undefined|null|NaN|TODO|FIXME)\b|\[object Object\]/i;
+    const badTokens = /\b(?:undefined|NaN|TODO|FIXME)\b|\[object Object\]|^null$/i;
     if (badTokens.test(qTxt)) return false;
     if (!Array.isArray(norm.opts) || norm.opts.length !== 4) return false;
     const cleanOpts = norm.opts.map(o => String(o == null ? '' : o).replace(/\s+/g, ' ').trim());
@@ -5690,15 +5750,24 @@ create policy "Users manage own save" on public.hunter_saves
             return mergeCloudRows(rows);
           }
         }
-        // Fallback: direct query with zero-offset guarantee (never returns empty on smaller subject pools)
-        const qFilter = subject ? `&subject=ilike.${encodeURIComponent(subject + '*')}` : '';
-        const res = await fetch(`${cloud.url}/rest/v1/questions?select=*${qFilter}&order=id.desc&limit=${limit}`, {
+        // Fallback 1: exact subject match with zero-offset guarantee
+        const qEq = subject ? `&subject=eq.${encodeURIComponent(subject)}` : '';
+        const resEq = await fetch(`${cloud.url}/rest/v1/questions?select=*${qEq}&order=id.desc&limit=${limit}`, {
           headers: sbHeaders(false)
         });
-        if (res.ok) {
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length) {
-            return mergeCloudRows(rows);
+        if (resEq.ok) {
+          const rows = await resEq.json();
+          if (Array.isArray(rows) && rows.length) return mergeCloudRows(rows);
+        }
+        // Fallback 2: case-insensitive prefix match (catches 'Computer Knowledge', 'English Comprehension', etc.)
+        if (subject) {
+          const qIlike = `&subject=ilike.${encodeURIComponent(subject + '*')}`;
+          const resIl = await fetch(`${cloud.url}/rest/v1/questions?select=*${qIlike}&order=id.desc&limit=${limit}`, {
+            headers: sbHeaders(false)
+          });
+          if (resIl.ok) {
+            const rows = await resIl.json();
+            if (Array.isArray(rows) && rows.length) return mergeCloudRows(rows);
           }
         }
         return 0;
@@ -6351,11 +6420,11 @@ create policy "Users manage own save" on public.hunter_saves
     },
     CalcSlip: {
       label: '⚡ Launch 15s Mental Quant Sprint',
-      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="mental"]'); if (b) b.click(); }
+      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="nopen"]'); if (b) b.click(); }
     },
     MisreadTrap: {
       label: '🎯 Practice Trap-Check & Shortcuts',
-      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="shortcut"]'); if (b) b.click(); }
+      run: () => { switchTab('arena'); const b = document.querySelector('[data-subarena="sniper"]'); if (b) b.click(); }
     },
     TimeGuess: {
       label: '⏱️ Launch 5s Skip/Solve Triage',
@@ -6449,7 +6518,7 @@ create policy "Users manage own save" on public.hunter_saves
         const name = btn.dataset.qname;
         if (act === 'speed') {
           switchTab('arena');
-          const b = document.querySelector('[data-subarena="shortcut"]');
+          const b = document.querySelector('[data-subarena="sniper"]');
           if (b) b.click();
           toast(`⚡ Speed remedy for ${name}: Shortcut Sniper opened!`);
         } else if (act === 'bleed') {
