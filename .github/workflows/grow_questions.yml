@@ -2,6 +2,7 @@ name: Auto-Grow All SSC CGL Topics
 
 on:
   schedule:
+    # Runs automatically every 6 hours, growing EVERY SSC CGL subject & topic
     - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
@@ -16,10 +17,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Generate fresh questions across EVERY topic and upload to Supabase
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
