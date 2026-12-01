@@ -655,6 +655,59 @@
   padding:9px 12px; border-radius:12px; background:rgba(251,113,133,0.08); border:1px solid rgba(251,113,133,0.3);
 }
 .dest-kd-wrap { margin-bottom:12px; }
+
+/* === CALM, SIMPLE & UNCLUTTERED UX OVERHAUL === */
+.rpg-hidden, #hudRankBadge, #hudTitleTag { display:none !important; }
+#personalCoachCard .card-header { flex-wrap:nowrap; align-items:flex-start; }
+.app-shell { max-width:1120px !important; padding:14px 18px 86px !important; }
+.topbar { padding:12px 16px !important; margin-bottom:14px !important; border-radius:18px !important; }
+.brand-title { font-size:15.5px !important; letter-spacing:-0.01em !important; }
+.main-nav-wrap { margin-bottom:18px !important; }
+.main-nav { padding:5px !important; gap:4px !important; }
+.nav-btn { padding:8px 14px !important; font-size:13px !important; font-weight:600 !important; }
+.card { padding:20px 22px !important; border-radius:20px !important; }
+.card-header { margin-bottom:16px !important; gap:12px !important; }
+.card-title { font-size:16.5px !important; letter-spacing:-0.015em !important; }
+.card-sub { font-size:13px !important; line-height:1.45 !important; }
+.grid-2, .grid-3, .grid-4 { gap:14px !important; }
+.kpi-box { padding:15px 16px !important; border-radius:16px !important; }
+.kpi-val { font-size:21px !important; }
+.dash-subtabs {
+  display:inline-flex; align-items:center; gap:4px; padding:4px;
+  border-radius:999px; background:var(--surface-2); border:1px solid var(--border);
+  margin-bottom:16px; max-width:100%; overflow-x:auto;
+}
+.dash-subtab-btn {
+  border:none; background:transparent; color:var(--text-secondary);
+  padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700;
+  cursor:pointer; white-space:nowrap; transition:all .16s ease;
+}
+.dash-subtab-btn:hover { color:var(--text); }
+.dash-subtab-btn.active {
+  background:var(--surface-1); color:var(--text);
+  box-shadow:0 2px 8px rgba(0,0,0,0.22);
+}
+.dash-panel { display:none; }
+.dash-panel.active { display:block; }
+.plan-settings-drawer {
+  display:none; flex-wrap:wrap; gap:8px; padding:12px 14px; margin-bottom:14px;
+  border-radius:14px; background:var(--surface-2); border:1px solid var(--border);
+}
+.plan-settings-drawer.open { display:flex; }
+.hero-primary-btn {
+  padding:11px 20px !important; font-size:14px !important; font-weight:700 !important;
+  border-radius:12px !important;
+}
+.step-card-btn-quiet {
+  background:var(--surface-1) !important; color:var(--text) !important;
+  border:1px solid var(--border-strong) !important; box-shadow:none !important;
+}
+.step-card-btn-quiet:hover { border-color:var(--accent) !important; }
+@media (max-width:720px) {
+  .card { padding:16px !important; }
+  .dash-subtabs { width:100%; justify-content:space-between; }
+  .dash-subtab-btn { flex:1; text-align:center; padding:8px 10px; font-size:12.5px; }
+}
 </style>
 </head>
 <body>
@@ -665,31 +718,28 @@
 </div>
 
 <div class="app-shell">
-  <!-- TOP HUNTER HUD -->
+  <!-- CLEAN MINIMAL TOP BAR -->
   <header class="glass topbar">
     <div class="brand-cluster">
       <div class="brand-sigil">A3</div>
       <div>
-        <div class="brand-title">
-          ARISE // CGL SYSTEM <span class="v-tag">v3.0</span>
-        </div>
+        <div class="brand-title">ARISE CGL</div>
         <div class="hunter-line">
-          <span>Aspirant:</span>
-          <button id="editNameBtn" class="hunter-name-btn" title="Edit Hunter Name">Sung Jin-Woo</button>
-          <span id="hudRankBadge" class="rank-badge">E-Rank</span>
-          <span id="hudTitleTag" class="chip">Awakened Aspirant</span>
+          <button id="editNameBtn" class="hunter-name-btn" title="Edit Your Name">Sung Jin-Woo</button>
+          <span id="hudRankBadge" class="rank-badge rpg-hidden">E-Rank</span>
+          <span id="hudTitleTag" class="chip rpg-hidden">Awakened Aspirant</span>
         </div>
       </div>
     </div>
 
     <div class="hud-controls">
-      <div class="stat-pill" title="Hunter Level & XP">⚡ <span id="hudLevel">Lv. 1</span></div>
-      <div class="stat-pill" title="Mana Crystals">💎 <span id="hudCrystals">250</span></div>
-      <div class="stat-pill" title="7-Day Streak & Freeze Shields">🔥 <span id="hudStreak">1d</span> · 🛡️ <span id="hudShields">1</span></div>
+      <div class="stat-pill rpg-hidden">⚡ <span id="hudLevel">Lv. 1</span></div>
+      <div class="stat-pill rpg-hidden">💎 <span id="hudCrystals">250</span></div>
+      <div class="stat-pill" title="Daily Consistency Streak">🔥 <span id="hudStreak">1d</span><span class="rpg-hidden"> · 🛡️ <span id="hudShields">1</span></span></div>
 
-      <div class="seg-group" role="group" aria-label="SSC Tier Scoring Mode">
-        <button id="tier1Btn" class="seg-btn active" data-tier="T1">Tier-1 (+2/-0.5)</button>
-        <button id="tier2Btn" class="seg-btn" data-tier="T2">Tier-2 (+3/-1)</button>
+      <div class="seg-group" role="group" aria-label="SSC Tier Mode">
+        <button id="tier1Btn" class="seg-btn active" data-tier="T1">Tier-1</button>
+        <button id="tier2Btn" class="seg-btn" data-tier="T2">Tier-2</button>
       </div>
 
       <button id="cloudSyncBtn" class="btn btn-sm" title="Sign in to sync your progress across devices">Sign In</button>
@@ -697,11 +747,11 @@
     </div>
   </header>
 
-  <!-- XP PROGRESS STRIP -->
-  <div class="glass-soft xp-strip">
-    <span class="mono" style="font-size:12px;font-weight:800;" id="xpLabel">0 / 200 XP</span>
+  <!-- HIDDEN XP TRACKER (KEPT FOR PROGRESS LOGIC WITHOUT VISUAL CLUTTER) -->
+  <div class="glass-soft xp-strip rpg-hidden">
+    <span id="xpLabel">0 / 200 XP</span>
     <div class="xp-track"><div id="xpBarFill" class="xp-fill" style="width:0%"></div></div>
-    <span class="mono" style="font-size:11.5px;color:var(--text-secondary);" id="hudStatsMini">STR 1 · AGI 1 · INT 1 · PER 1</span>
+    <span id="hudStatsMini">STR 1 · AGI 1 · INT 1 · PER 1</span>
   </div>
 
   <!-- MAIN SEGMENTED NAVIGATION -->
@@ -720,25 +770,40 @@
   <!-- TAB 1: COMMAND HUD                                        -->
   <!-- ========================================================= -->
   <section id="tab-command" class="view-section active">
-    <!-- PERSONALIZED ADAPTIVE LEARNING COACH & CUSTOM MASTERY PATH -->
-    <div class="glass card mb-12" id="personalCoachCard" style="border-color:var(--border-strong);">
-      <div class="card-header">
-        <div>
-          <div class="card-title">🧠 Your Personal Adaptive Learning Path</div>
-          <div class="card-sub" id="coachDiagnosisText">Tailored live from your accuracy, speed traps, learned chapters &amp; target post so you break plateaus faster.</div>
+    <!-- CLEAN 3-VIEW DASHBOARD SWITCHER -->
+    <div class="flex-between" style="flex-wrap:wrap;gap:10px;margin-bottom:4px;">
+      <div class="dash-subtabs" role="tablist" aria-label="Dashboard Sections">
+        <button type="button" class="dash-subtab-btn active" data-dashview="today">📅 Today's Plan</button>
+        <button type="button" class="dash-subtab-btn" data-dashview="analytics">📊 Analytics &amp; Weaknesses</button>
+        <button type="button" class="dash-subtab-btn" data-dashview="roadmap">🗺️ Roadmap &amp; Target Post</button>
+      </div>
+      <span class="chip" id="coachEloChip">Skill Rating: 1200</span>
+    </div>
+
+    <!-- ==================== VIEW 1: TODAY'S PLAN (CLEAN & FOCUSED) ==================== -->
+    <div id="dashPanel-today" class="dash-panel active">
+      <!-- HERO: WHAT TO DO NEXT -->
+      <div class="glass card mb-16" id="personalCoachCard" style="border-color:var(--border-strong);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Today's Study Plan</div>
+            <div class="card-sub" id="coachDiagnosisText">Personalized from your accuracy, speed, and target exam so you always know what to do next.</div>
+          </div>
+          <button type="button" id="togglePlanSettingsBtn" class="btn btn-sm">⚙️ Customize</button>
         </div>
-        <div class="flex-row">
-          <select id="lpLevelSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Your Current Prep Stage">
+
+        <div id="planSettingsDrawer" class="plan-settings-drawer">
+          <select id="lpLevelSel" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;" title="Your Current Prep Stage">
             <option value="beginner">Stage: Beginner (Concepts First)</option>
             <option value="intermediate" selected>Stage: Intermediate (Break Plateaus)</option>
             <option value="advanced">Stage: Advanced (340+ Speed Push)</option>
           </select>
-          <select id="lpHoursSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Daily Study Time">
+          <select id="lpHoursSel" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;" title="Daily Study Time">
             <option value="2">1–2 hrs/day</option>
             <option value="4" selected>3–4 hrs/day</option>
             <option value="6">5+ hrs/day</option>
           </select>
-          <select id="lpFocusSel" class="select" style="width:auto;padding:5px 9px;font-size:12px;" title="Priority Focus">
+          <select id="lpFocusSel" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;" title="Priority Focus">
             <option value="auto" selected>Focus: Auto-Detect Weakest</option>
             <option value="Quant">Focus: Quant Mastery</option>
             <option value="English">Focus: English (135 Marks)</option>
@@ -746,116 +811,148 @@
             <option value="GS">Focus: GS &amp; Computer</option>
           </select>
         </div>
-      </div>
-      <div class="coach-cta-row">
-        <button id="launchOptimal25Btn" class="btn btn-primary btn-sm">⚡ Start Today's Optimal 25</button>
-        <button id="launchInterleavedBtn" class="btn btn-sm">🔀 Exam-Switch Mix (15Q)</button>
-        <button id="launchDiagnosticBtn" class="btn btn-sm">🧭 15-Min Calibration Diagnostic</button>
-        <span class="chip" id="coachEloChip">Avg Skill Rating: 1200</span>
-        <span class="chip chip-warn" id="coachBottleneckChip" style="display:none;"></span>
-        <button id="fixBottleneckBtn" class="btn btn-sm" style="display:none;">🛠 Fix Top Bottleneck</button>
-      </div>
-      <div id="coachPrereqStrip" class="rescue-banner" style="margin-top:0;margin-bottom:12px;"></div>
-      <div id="customPathSteps" class="grid-3"></div>
-    </div>
 
-    <!-- SPEED-VS-ACCURACY QUADRANT MATRIX & EXAM-DAY PLAYBOOK -->
-    <div class="glass card mb-12" id="quadrantMatrixCard">
-      <div class="card-header">
-        <div>
-          <div class="card-title">🎯 Speed-vs-Accuracy Quadrant Matrix</div>
-          <div class="card-sub">Maps your attempted topics by speed (≤40s) &amp; accuracy (≥70%). Tap any topic pill to launch its exact remedy.</div>
+        <div class="coach-cta-row" style="margin-bottom:16px;">
+          <button id="launchOptimal25Btn" class="btn btn-primary hero-primary-btn">▶ Start Today's Optimal 25</button>
+          <button id="launchDiagnosticBtn" class="btn btn-sm">🧭 15-Min Diagnostic</button>
+          <button id="launchInterleavedBtn" class="btn btn-sm">🔀 Exam-Switch Mix</button>
+          <span class="chip chip-warn" id="coachBottleneckChip" style="display:none;"></span>
+          <button id="fixBottleneckBtn" class="btn btn-sm" style="display:none;">🛠 Fix Top Leak</button>
         </div>
-        <div class="flex-row">
-          <span class="chip" id="quadCountChip">0 Topics Mapped</span>
-          <button id="openPlaybookFromDashBtn" class="btn btn-sm" style="display:none;">📋 Exam-Day Playbook</button>
+        <div id="coachPrereqStrip" class="rescue-banner" style="margin-top:0;margin-bottom:14px;"></div>
+        <div id="customPathSteps" class="grid-3"></div>
+      </div>
+
+      <!-- COMPACT 4-METRIC SNAPSHOT -->
+      <div class="grid-4 mb-16">
+        <div class="kpi-box">
+          <div class="kpi-label">Questions Solved</div>
+          <div class="kpi-val" id="kpiSolved">0</div>
+          <div class="kpi-sub" id="kpiAccuracy">Accuracy: 0%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Avg Solve Speed</div>
+          <div class="kpi-val" id="kpiSpeed">0.0s</div>
+          <div class="kpi-sub">Target: ≤36s / Q</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Projected Tier-2</div>
+          <div class="kpi-val" id="kpiTier2">240 / 390</div>
+          <div class="kpi-sub" id="kpiTopPost">Next Target: Excise (322)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Topics Mastered</div>
+          <div class="kpi-val" id="kpiMastered">0 / 28</div>
+          <div class="kpi-sub" id="kpiDueShadows">0 Due Mistakes</div>
         </div>
       </div>
-      <div class="quad-grid" id="quadrantMatrixGrid"></div>
-      <div id="dashPlaybookSummary" class="roi-card" style="display:none;margin-bottom:0;"></div>
-    </div>
 
-    <!-- 4-PILLAR ALL-IN-ONE STUDY LAUNCHPAD -->
-    <div class="grid-4 mb-12">
-      <button class="pillar-btn" id="pillarLearnBtn">
-        <div class="pillar-head">🎓 1. Learn New Concept</div>
-        <div class="pillar-sub">Micro-lessons, shortcuts &amp; flip flashcards</div>
-      </button>
-      <button class="pillar-btn" id="pillarMasterBtn">
-        <div class="pillar-head">♾️ 2. Master Pattern</div>
-        <div class="pillar-sub">Infinite same-formula variations to break plateaus</div>
-      </button>
-      <button class="pillar-btn" id="pillarSpeedBtn">
-        <div class="pillar-head">⚡ 3. Boost Speed</div>
-        <div class="pillar-sub">Speed math, shortcuts, triage &amp; timed drills</div>
-      </button>
-      <button class="pillar-btn" id="pillarMockBtn">
-        <div class="pillar-head">⛩️ 4. Exam Simulation</div>
-        <div class="pillar-sub">Sectional-lock full mocks, mini-mocks &amp; DEST</div>
-      </button>
-    </div>
-
-    <div class="grid-4 mb-12">
-      <div class="kpi-box">
-        <div class="kpi-label">Questions Cleared</div>
-        <div class="kpi-val" id="kpiSolved">0</div>
-        <div class="kpi-sub" id="kpiAccuracy">Accuracy: 0%</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Avg Solve Speed</div>
-        <div class="kpi-val" id="kpiSpeed">0.0s</div>
-        <div class="kpi-sub">2026 Budget: ≤36s/Q</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Projected Tier-2</div>
-        <div class="kpi-val" id="kpiTier2">240 / 390</div>
-        <div class="kpi-sub" id="kpiTopPost">Next Target: Excise (322)</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Patterns Mastered</div>
-        <div class="kpi-val" id="kpiMastered">0 / 28</div>
-        <div class="kpi-sub" id="kpiDueShadows">0 Due Mistakes</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <!-- DAILY QUESTS & PENALTY ZONE -->
-      <div class="glass card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">📋 Daily Study Checklist</div>
-            <div class="card-sub">Complete your daily study targets to keep your consistency streak active.</div>
+      <!-- DAILY CHECKLIST + FOCUS TIMER (CLEAN 2-COLUMN ROW) -->
+      <div class="grid-2">
+        <div class="glass card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📋 Daily Study Checklist</div>
+              <div class="card-sub">Finish these 4 small targets to keep your daily streak active.</div>
+            </div>
+            <span id="streakSafeChip" class="chip chip-ok">✓ On Track</span>
+            <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Missed-Day Catchup (3Q)</button>
           </div>
-          <span id="streakSafeChip" class="chip chip-ok">✓ Streak Consistent</span>
-          <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Missed-Day Catchup (3Q)</button>
-        </div>
-        <div id="dailyQuestList"></div>
-        <div class="flex-between mt-12">
-          <span class="muted" id="dailyQuestStatus">0 / 4 Completed</span>
-          <button id="claimDailyBtn" class="btn btn-primary btn-sm" disabled>Claim +120 XP &amp; +60 💎</button>
-        </div>
-      </div>
-
-      <!-- PLATEAU FINDER & SMART RECOMMENDER -->
-      <div class="glass card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">🎯 Weak Topic Finder</div>
-            <div class="card-sub">Flags Accuracy &lt;60% and 2026 Speed Budget traps with instant raids.</div>
+          <div id="dailyQuestList"></div>
+          <div class="flex-between mt-12">
+            <span class="muted" id="dailyQuestStatus">0 / 4 Completed</span>
+            <button id="claimDailyBtn" class="btn btn-primary btn-sm" disabled>Complete Day ✓</button>
           </div>
-          <button id="quickRandomDungeonBtn" class="btn btn-sm">⚡ Random Drill</button>
         </div>
-        <div id="plateauList"></div>
+
+        <div class="glass card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⏳ Focus Study Timer</div>
+              <div class="card-sub">Distraction-free 25m or 50m study blocks.</div>
+            </div>
+            <span class="chip chip-ok" id="pomoTodayChip">0m Today</span>
+          </div>
+          <div class="flex-between" style="gap:12px;">
+            <div class="pomo-display" id="pomoClock">25:00</div>
+            <div class="flex-row">
+              <select id="pomoDurSel" class="select" style="width:auto;padding:7px 10px;">
+                <option value="25">25m Sprint</option>
+                <option value="50">50m Deep Block</option>
+                <option value="5">5m Break</option>
+              </select>
+              <button id="pomoStartBtn" class="btn btn-primary btn-sm">▶ Start</button>
+              <button id="pomoResetBtn" class="btn btn-sm">↻</button>
+            </div>
+          </div>
+          <div class="muted mt-12" id="pomoStatusText" style="font-size:12.5px;">Pair one 25-minute block with Today's Optimal 25 for steady daily progress.</div>
+        </div>
       </div>
     </div>
 
-    <div class="grid-2 mt-16">
-      <!-- JOB CHANGE QUEST -->
+    <!-- ==================== VIEW 2: ANALYTICS & WEAKNESSES ==================== -->
+    <div id="dashPanel-analytics" class="dash-panel">
+      <!-- SPEED-VS-ACCURACY QUADRANT MATRIX -->
+      <div class="glass card mb-16" id="quadrantMatrixCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎯 Speed-vs-Accuracy Quadrant Matrix</div>
+            <div class="card-sub">Tap any topic pill to launch its matching remedy (Shortcut Drill, Concept Lesson, or Practice).</div>
+          </div>
+          <div class="flex-row">
+            <span class="chip" id="quadCountChip">0 Topics Mapped</span>
+            <button id="openPlaybookFromDashBtn" class="btn btn-sm" style="display:none;">📋 Exam-Day Playbook</button>
+          </div>
+        </div>
+        <div class="quad-grid" id="quadrantMatrixGrid"></div>
+        <div id="dashPlaybookSummary" class="roi-card" style="display:none;margin-bottom:0;"></div>
+      </div>
+
+      <div class="grid-2 mb-16">
+        <div class="glass card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎯 Weak Topic Finder</div>
+              <div class="card-sub">Topics below 60% accuracy or slower than exam speed budget.</div>
+            </div>
+            <button id="quickRandomDungeonBtn" class="btn btn-sm">⚡ Quick Drill</button>
+          </div>
+          <div id="plateauList"></div>
+        </div>
+
+        <div class="glass card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🔬 Mistake Root-Cause Analytics</div>
+              <div class="card-sub">Why you miss questions + accuracy by subject.</div>
+            </div>
+            <span class="chip" id="analyticsTotalErr">0 Logged Errors</span>
+          </div>
+          <div id="mistakeAnalyticsBox"></div>
+        </div>
+      </div>
+
       <div class="glass card">
         <div class="card-header">
           <div>
-            <div class="card-title">🏛️ Target Post Score Tracker</div>
-            <div class="card-sub">Projected Tier-2 Paper I Score (/390) vs 2026 target cutoffs.</div>
+            <div class="card-title">📈 Accuracy Trend &amp; Smart Next Steps</div>
+            <div class="card-sub">Live accuracy trajectory across your recent sessions.</div>
+          </div>
+          <button id="openLiveGsQuickBtn" class="btn btn-sm">🌍 Live GS Brief</button>
+        </div>
+        <div id="adaptivePlanBox"></div>
+        <div class="spark-wrap" id="accuracySparkWrap"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: ROADMAP & TARGET POST ==================== -->
+    <div id="dashPanel-roadmap" class="dash-panel">
+      <!-- TARGET POST SCORE TRACKER & DREAM-POST GAP -->
+      <div class="glass card mb-16">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏛️ Dream Post &amp; Score Gap Tracker</div>
+            <div class="card-sub">See exactly how many marks you need per subject for your target SSC CGL post.</div>
           </div>
           <div class="flex-row">
             <select id="jcCatSel" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
@@ -887,77 +984,46 @@
         <div id="jobChangeList"></div>
       </div>
 
-      <!-- MISTAKE PATTERN ANALYTICS (SYSTEM RADAR) -->
-      <div class="glass card">
+      <!-- AUTO-REBALANCING ROADMAP + SYLLABUS HEATMAP + BACKUP -->
+      <div class="glass card mb-16">
         <div class="card-header">
           <div>
-            <div class="card-title">🔬 Mistake Pattern Analytics</div>
-            <div class="card-sub">Root-cause breakdown of wrong answers + subject accuracy bars.</div>
+            <div class="card-title">🗺️ Exam Countdown, Study Phases &amp; Syllabus Map</div>
+            <div class="card-sub">Automatically adjusts your daily target pace based on days left. Tap any topic tile to practice.</div>
           </div>
-          <span class="chip" id="analyticsTotalErr">0 Logged Errors</span>
-        </div>
-        <div id="mistakeAnalyticsBox"></div>
-      </div>
-    </div>
-
-    <div class="grid-2 mt-16">
-      <!-- DEEP-FOCUS POMODORO RAID TIMER -->
-      <div class="glass card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">⏳ Focus Study Timer (Pomodoro)</div>
-            <div class="card-sub">Lock in distraction-free study sprints. Completes for +100 XP &amp; +50 💎.</div>
-          </div>
-          <span class="chip chip-ok" id="pomoTodayChip">0m Focused Today</span>
-        </div>
-        <div class="flex-between" style="gap:12px;">
-          <div class="pomo-display" id="pomoClock">25:00</div>
           <div class="flex-row">
-            <select id="pomoDurSel" class="select" style="width:auto;padding:7px 10px;">
-              <option value="25">25m Sprint</option>
-              <option value="50">50m Deep Block</option>
-              <option value="5">5m Recovery</option>
-            </select>
-            <button id="pomoStartBtn" class="btn btn-primary btn-sm">▶ Start</button>
-            <button id="pomoResetBtn" class="btn btn-sm">↻</button>
+            <label class="muted" for="examDateInput" style="font-size:12px;">Target Exam:</label>
+            <input id="examDateInput" type="date" class="input" style="width:auto;padding:5px 9px;font-size:12.5px;">
+            <span class="chip chip-warn" id="examCountdownChip">Set Date</span>
+            <span class="chip chip-ok" id="offlineCacheChip">📲 Offline Ready</span>
+            <button id="pwaInstallBtn" class="btn btn-primary btn-sm" style="display:none;">📲 Install App</button>
+            <button id="exportSaveBtn" class="btn btn-sm">💾 Backup</button>
+            <label class="btn btn-sm" style="cursor:pointer;">📥 Restore <input id="importSaveInput" type="file" accept=".json" style="display:none;"></label>
           </div>
         </div>
-        <div class="muted mt-12" id="pomoStatusText" style="font-size:12px;">Tip: Pair a 25m sprint with Infinite Pattern Mastery for maximum retention.</div>
+        <div id="autoRoadmapBox"></div>
+        <div id="syllabusHeatmapGrid" class="heatmap-grid"></div>
       </div>
 
-      <!-- ADAPTIVE STUDY PRESCRIPTION & TRAJECTORY -->
-      <div class="glass card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">📈 Adaptive Prescription &amp; Accuracy Trend</div>
-            <div class="card-sub">Auto-prioritized next actions + live session accuracy trajectory.</div>
-          </div>
-          <button id="openLiveGsQuickBtn" class="btn btn-sm">🌍 Live GS Brief</button>
-        </div>
-        <div id="adaptivePlanBox"></div>
-        <div class="spark-wrap" id="accuracySparkWrap"></div>
+      <!-- 4-PILLAR QUICK LAUNCHPAD -->
+      <div class="grid-4">
+        <button class="pillar-btn" id="pillarLearnBtn">
+          <div class="pillar-head">🎓 1. Learn Concept</div>
+          <div class="pillar-sub">Short lessons &amp; flashcards</div>
+        </button>
+        <button class="pillar-btn" id="pillarMasterBtn">
+          <div class="pillar-head">♾️ 2. Topic Practice</div>
+          <div class="pillar-sub">Adaptive questions by topic</div>
+        </button>
+        <button class="pillar-btn" id="pillarSpeedBtn">
+          <div class="pillar-head">⚡ 3. Boost Speed</div>
+          <div class="pillar-sub">Shortcuts, triage &amp; DEST</div>
+        </button>
+        <button class="pillar-btn" id="pillarMockBtn">
+          <div class="pillar-head">⛩️ 4. Mock Tests</div>
+          <div class="pillar-sub">Timed Tier-1 &amp; Tier-2 mocks</div>
+        </button>
       </div>
-    </div>
-
-    <!-- SYLLABUS COVERAGE HEATMAP + EXAM COUNTDOWN + SAVE SYNC -->
-    <div class="glass card mt-16">
-      <div class="card-header">
-        <div>
-          <div class="card-title">🗺️ Syllabus Coverage Heatmap &amp; Exam Countdown</div>
-          <div class="card-sub">Tap any pattern tile to drill it directly. Export/Import your full Hunter Save to sync phone ↔ laptop.</div>
-        </div>
-        <div class="flex-row">
-          <label class="muted" for="examDateInput" style="font-size:12px;">Target Exam:</label>
-          <input id="examDateInput" type="date" class="input" style="width:auto;padding:5px 9px;font-size:12.5px;">
-          <span class="chip chip-warn" id="examCountdownChip">Set Date</span>
-          <span class="chip chip-ok" id="offlineCacheChip">📲 Offline Ready</span>
-          <button id="pwaInstallBtn" class="btn btn-primary btn-sm" style="display:none;">📲 Install App</button>
-          <button id="exportSaveBtn" class="btn btn-sm">💾 Export Save</button>
-          <label class="btn btn-sm" style="cursor:pointer;">📥 Import Save <input id="importSaveInput" type="file" accept=".json" style="display:none;"></label>
-        </div>
-      </div>
-      <div id="autoRoadmapBox"></div>
-      <div id="syllabusHeatmapGrid" class="heatmap-grid"></div>
     </div>
   </section>
 
@@ -4774,7 +4840,7 @@ ${a} × ${b} + ${c}`,
    * ========================================================================= */
   // Optional: Hardcode your free Supabase URL & Anon Key here before hosting on GitHub Pages / Netlify / Vercel
   const DEFAULT_SUPABASE_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  const DEFAULT_SUPABASE_ANON_KEY = '';
   const CLOUD_CFG_KEY = 'arise_cgl_v3_supabase_cfg';
 
   const SUPABASE_SQL_SCHEMA = `create table if not exists public.hunter_saves (
@@ -5429,7 +5495,7 @@ create policy "Users manage own save" on public.hunter_saves
           <div style="font-weight:800;font-size:14px;margin-top:8px;">${st.title}</div>
           <div class="muted" style="font-size:12px;margin-top:4px;line-height:1.45;">${st.desc}</div>
         </div>
-        <button class="btn btn-primary btn-sm" data-coachstep="${idx}">${st.btn}</button>
+        <button class="btn btn-sm step-card-btn-quiet" data-coachstep="${idx}">${st.btn}</button>
       </div>
     `).join('');
     wrap.querySelectorAll('[data-coachstep]').forEach(btn => {
@@ -6699,6 +6765,21 @@ create policy "Users manage own save" on public.hunter_saves
   populatePatternSelect();
   renderHud();
   renderCommand();
+  // Clean Dashboard Sub-Tab Switcher & Collapsible Plan Settings
+  document.querySelectorAll('.dash-subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.dashview;
+      document.querySelectorAll('.dash-subtab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('active', p.id === 'dashPanel-' + target));
+    });
+  });
+  if ($('togglePlanSettingsBtn') && $('planSettingsDrawer')) {
+    $('togglePlanSettingsBtn').addEventListener('click', () => {
+      const open = $('planSettingsDrawer').classList.toggle('open');
+      $('togglePlanSettingsBtn').textContent = open ? '✓ Done' : '⚙️ Customize';
+    });
+  }
+
   initPersistentSession();
   resetDest(false);
   renderPyqVault();
