@@ -6,7 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>ARISE // CGL SYSTEM v3 — Solo Leveling SSC CGL Engine</title>
 <style>
   :root {
@@ -708,6 +710,156 @@
   .dash-subtabs { width:100%; justify-content:space-between; }
   .dash-subtab-btn { flex:1; text-align:center; padding:8px 10px; font-size:12.5px; }
 }
+
+/* === HUMAN-READABLE FORMULAS, CONCEPTS & STEP-BY-STEP SOLUTIONS === */
+.formula-stack { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.formula-row {
+  padding:9px 13px; border-radius:11px;
+  background:var(--bg-input); border:1px solid var(--border);
+  font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size:13.5px; font-weight:600; line-height:1.55; color:var(--text);
+  letter-spacing:0.005em;
+}
+.formula-row .f-key { color:var(--accent); font-weight:700; margin-right:4px; }
+.step-stack { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+.step-row {
+  display:flex; align-items:flex-start; gap:9px;
+  font-size:13.5px; line-height:1.6; color:var(--text);
+}
+.step-num {
+  flex:0 0 auto; min-width:22px; height:22px; border-radius:999px;
+  background:var(--surface-1); border:1px solid var(--border-strong);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; color:var(--accent); margin-top:2px;
+}
+.prose-stack { display:flex; flex-direction:column; gap:8px; margin-top:6px; font-size:13.8px; line-height:1.65; }
+.prose-stack p { margin:0; }
+.math-arrow { color:var(--accent); font-weight:800; padding:0 4px; }
+.lesson-block { padding:14px 16px !important; line-height:1.65 !important; }
+.solution-box { line-height:1.65 !important; font-size:13.5px !important; }
+
+/* === TEXTBOOK STACKED MATH FRACTIONS & RADICALS === */
+.math-frac {
+  display:inline-flex; flex-direction:column; align-items:center;
+  vertical-align:middle; margin:0 4px; line-height:1.15; font-size:0.92em;
+}
+.math-frac .frac-num {
+  padding:0 5px 2px; border-bottom:1.5px solid currentColor; text-align:center;
+}
+.math-frac .frac-den {
+  padding:2px 5px 0; text-align:center;
+}
+.math-sqrt {
+  display:inline-flex; align-items:baseline; vertical-align:middle; margin:0 2px;
+}
+.math-sqrt .sqrt-sym { font-size:1.15em; font-weight:700; margin-right:1px; color:var(--accent); }
+.math-sqrt .sqrt-body {
+  border-top:1.5px solid currentColor; padding:1px 4px 0; display:inline-block;
+}
+.formula-row {
+  padding:12px 15px !important; line-height:1.9 !important; overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.formula-lhs { color:var(--accent); font-weight:800; }
+.formula-eq { padding:0 6px; color:var(--text-secondary); font-weight:800; }
+.formula-note {
+  margin-top:6px; padding-top:6px; border-top:1px dashed var(--border);
+  font-size:12.5px; font-weight:500; color:var(--text-secondary); line-height:1.5;
+}
+
+/* === NATIVE iOS & ANDROID MOBILE OPTIMIZATION === */
+html, body {
+  overscroll-behavior-y:none;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+}
+button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, .cause-chip {
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.table-wrap, .dash-subtabs {
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.table-wrap::-webkit-scrollbar, .dash-subtabs::-webkit-scrollbar { display:none; }
+
+@media (max-width: 768px) {
+  body {
+    padding-top:env(safe-area-inset-top);
+  }
+  .app-shell {
+    padding:10px 12px calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input, select, textarea, .input, .select, .textarea {
+    font-size:16px !important;
+  }
+  /* Comfortable 44px+ Apple HIG / Material touch targets */
+  .btn, .opt-btn, .seg-btn, .dash-subtab-btn {
+    min-height:44px;
+  }
+  .btn-sm {
+    min-height:38px; padding:8px 12px !important;
+  }
+  .topbar {
+    padding:10px 12px !important; gap:8px !important; flex-wrap:wrap;
+  }
+  .hud-controls {
+    width:100%; justify-content:space-between; gap:6px !important;
+  }
+  .main-nav-wrap {
+    position:fixed !important; left:0; right:0; bottom:0; z-index:900;
+    margin:0 !important; padding:6px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+    background:rgba(10,12,18,0.88);
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    border-top:1px solid var(--border-strong);
+  }
+  [data-theme="light"] .main-nav-wrap {
+    background:rgba(245,247,252,0.92);
+  }
+  .main-nav {
+    width:100%; justify-content:space-around; border:none !important;
+    background:transparent !important; box-shadow:none !important; padding:0 !important;
+  }
+  .nav-btn {
+    flex:1; flex-direction:column; gap:2px !important; padding:6px 4px !important;
+    min-height:46px; font-size:10.5px !important; border-radius:12px !important;
+  }
+  .nav-ico { font-size:16px; line-height:1; }
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns:1fr !important;
+  }
+  #dashPanel-today .grid-4 {
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  }
+  .coach-cta-row {
+    flex-direction:column; align-items:stretch !important;
+  }
+  .coach-cta-row .btn, .hero-primary-btn {
+    width:100%; justify-content:center;
+  }
+  .opt-btn {
+    padding:13px 14px !important; font-size:14.5px !important;
+  }
+  .q-stem {
+    font-size:15.5px !important; line-height:1.55 !important;
+  }
+  .diag-modal-card {
+    max-height:92dvh; padding:16px; border-radius:18px;
+  }
+}
+
+/* === 1-GLANCE CRISP EXPLANATIONS === */
+.step-row.step-final {
+  padding:8px 11px; border-radius:10px;
+  background:rgba(52,211,153,0.10); border:1px solid rgba(52,211,153,0.28);
+  font-weight:700;
+}
+.step-row.step-final .step-num {
+  background:var(--success); color:#04130c; border-color:var(--success);
+}
+.prose-stack p { max-width:68ch; }
 </style>
 </head>
 <body>
@@ -1889,6 +2041,168 @@
   const $ = (id) => document.getElementById(id);
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  // Human-Readable Formula, Concept & Step-by-Step Solution Formatter
+  function escapeHtmlSafe(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function makeFracHtml(num, den) {
+    return `<span class="math-frac"><span class="frac-num">${num.trim()}</span><span class="frac-den">${den.trim()}</span></span>`;
+  }
+
+  function formatMathInline(str) {
+    let s = escapeHtmlSafe(str).trim();
+    // Convert ASCII arrows -> or => into clean arrows
+    s = s.replace(/\s*(?:->|=&gt;|⇒|→)\s*/g, ' <span class="math-arrow">→</span> ');
+    // Convert exponents like (a+b)^2, a^n, 10^-3, x^2 into real superscripts
+    s = s.replace(/([A-Za-z0-9\)\]])\^\(([^)]+)\)/g, '$1<sup>$2</sup>');
+    s = s.replace(/([A-Za-z0-9\)\]])\^(-?[A-Za-z0-9]+)/g, '$1<sup>$2</sup>');
+    // Convert common chemical formulas into proper subscripts
+    const chemMap = {
+      'Na2CO3': 'Na<sub>2</sub>CO<sub>3</sub>',
+      'NaHCO3': 'NaHCO<sub>3</sub>',
+      'CaSO4': 'CaSO<sub>4</sub>',
+      'H2SO4': 'H<sub>2</sub>SO<sub>4</sub>',
+      'H2O': 'H<sub>2</sub>O',
+      'CO2': 'CO<sub>2</sub>',
+      'O2': 'O<sub>2</sub>',
+      'O3': 'O<sub>3</sub>',
+      'N2': 'N<sub>2</sub>',
+      'CH4': 'CH<sub>4</sub>',
+      'NH3': 'NH<sub>3</sub>',
+      'CaCO3': 'CaCO<sub>3</sub>',
+      'CaOCl2': 'CaOCl<sub>2</sub>'
+    };
+    Object.keys(chemMap).forEach(k => {
+      s = s.replace(new RegExp('\\b' + k + '\\b', 'g'), chemMap[k]);
+    });
+
+    const isBadPart = (txt) => /[=,:;×÷<>→]|\b(?:is|are|was|were|be|and|or|gives|leaves|WRONG|RIGHT|for|to|of|in|on|at|by|Port|IMAP|POP3|SMTP|HTTP|Cone|Pyramid|acute|reflex|Tier|min|sec|hr|hrs|day|days|wk|UR|OBC|SC|ST|EWS|DDL|DML|As well as|Along with|Neither|Either)\b/i.test(txt);
+
+    // 1. (Expr1) / (Expr2) — explicit BODMAS grouping on both sides
+    s = s.replace(/\(([^()\/=,:;]{1,32})\)\s*\/\s*\(([^()\/=,:;]{1,32})\)/g, (m, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      return makeFracHtml(a, b);
+    });
+
+    // 2. n(n+1)/2 or (Numerator Expr) / SingleToken
+    s = s.replace(/([A-Za-z]\([^()\/=,:;×÷]{1,16}\)|\([^()\/=,:;×÷]{1,28}\))\s*\/\s*([A-Za-z0-9Δπθ²³]+)/g, (m, a, b) => {
+      const cleanA = (a.startsWith('(') && a.endsWith(')')) ? a.slice(1, -1) : a;
+      if (isBadPart(cleanA) || isBadPart(b)) return m;
+      return makeFracHtml(cleanA, b);
+    });
+
+    // 3. SingleToken / (Denominator Expr) — e.g. 1/(secθ + tanθ)
+    s = s.replace(/(?<![A-Za-z0-9\/])([A-Za-z0-9Δπθ²³]+)\s*\/\s*\(([^()\/=,:;×÷]{1,28})\)/g, (m, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      return makeFracHtml(a, b);
+    });
+
+    // 4. Parenthesized single fraction with SPACES around "/" and NO + or - inside (BODMAS-safe)
+    s = s.replace(/\(([^()\/=,:;×÷+\-−]{1,22})\s+\/\s+([^()\/=,:;×÷+\-−]{1,22})\)/g, (m, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      if (a.trim().split(/\s+/).length > 2 || b.trim().split(/\s+/).length > 2) return m;
+      return makeFracHtml(a, b);
+    });
+
+    // 5. Named multi-word math ratios with SPACES around "/" right after "=" — e.g. "= Remaining Work / Active Efficiency"
+    s = s.replace(/(^|=\s*)([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)\s+\/\s+([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)(?=[.,;\s]|$)/g, (m, eq, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      return eq + makeFracHtml(a, b);
+    });
+
+    // 6. Pure numeric or algebraic token fractions (BODMAS-safe inside 1 - 4/40, x + 1/x, Work/A, H/2)
+    s = s.replace(/(?<![A-Za-z0-9\/-])(\d{1,5}|Δ[xy]|ab|CP|MP|SP|Work|Hypotenuse|Drawn|Favorable|Base|Distance|Time|Speed|Profit|Loss|H|r|R|n|1)\s*\/\s*(\d{1,5}|Δ[xy]|CP|MP|SP|Total|Time|Speed|A|B|C|x|y|k|2|3|4|100|1000)(?![A-Za-z0-9\/])/g, (m, a, b) => {
+      if ((a === '25' && b === '587') || (a === '110' && b === '995')) return m;
+      return makeFracHtml(a, b);
+    });
+
+    // 7. Square roots √(...) or √[...] into real radical bar
+    s = s.replace(/√[\(\[]([^()\[\]]{1,42})[\)\]]/g, (_, inner) =>
+      `<span class="math-sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">${inner}</span></span>`
+    );
+    return s;
+  }
+
+  function formatFormulaList(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return '';
+    // Split ONLY on spaced pipes " | " so absolute value |30H - 5.5M| is NEVER broken!
+    let parts = text.split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
+    if (parts.length === 1 && text.includes(' · ') && text.split(' · ').length >= 3) {
+      parts = text.split(/\s+·\s+/).map(x => x.trim()).filter(Boolean);
+    }
+    if (parts.length === 1 && text.includes('; ')) {
+      parts = text.split(/;\s+/).map(x => x.trim()).filter(Boolean);
+    }
+
+    // Expand any multi-equation sentences separated by ". " into separate formula rows
+    const rows = [];
+    parts.forEach(part => {
+      const sents = part.split(/\.\s+(?=[A-Z])/).map(x => x.replace(/\.$/, '').trim()).filter(Boolean);
+      if (sents.length === 2 && !/[=→⇒:]/.test(sents[1])) {
+        // Second sentence is a pure explanatory tip (like "Subtract 1 and x 100 for Profit %")
+        rows.push({ main: sents[0], note: sents[1] });
+      } else {
+        sents.forEach(st => rows.push({ main: st, note: '' }));
+      }
+    });
+
+    return `<div class="formula-stack">${rows.map(({ main, note }) => {
+      let mainHtml = '';
+      const eqIdx = main.indexOf(' = ');
+      const colonMatch = main.match(/^([^:=→]{2,26}:)\s*(.+)$/);
+      if (colonMatch) {
+        mainHtml = `<span class="f-key">${escapeHtmlSafe(colonMatch[1])}</span> ${formatMathInline(colonMatch[2])}`;
+      } else if (eqIdx > 0 && eqIdx < 34) {
+        const lhs = main.slice(0, eqIdx).trim();
+        const rhs = main.slice(eqIdx + 3).trim();
+        mainHtml = `<span class="formula-lhs">${formatMathInline(lhs)}</span><span class="formula-eq">=</span><span>${formatMathInline(rhs)}</span>`;
+      } else {
+        mainHtml = formatMathInline(main);
+      }
+      return `<div class="formula-row"><div>${mainHtml}</div>${note ? `<div class="formula-note">💡 ${formatMathInline(note)}</div>` : ''}</div>`;
+    }).join('')}</div>`;
+  }
+
+  function formatStepByStep(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return '';
+    // Break into crisp, 1-glance steps (prioritize arrows, pipes, semicolons, then sentences)
+    let steps = [];
+    if (/\s*(?:->|=>|→)\s*/.test(text)) {
+      steps = text.split(/\s*(?:->|=>|→)\s*/).map(x => x.trim()).filter(Boolean);
+    } else if (text.includes(' | ')) {
+      steps = text.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+    } else if (text.includes('; ')) {
+      steps = text.split(/;\s+/).map(x => x.trim()).filter(Boolean);
+    } else {
+      steps = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(x => x.trim()).filter(Boolean);
+    }
+    // Keep scannable: merge extra tiny tail fragments if >4 steps
+    if (steps.length > 4) {
+      steps = [...steps.slice(0, 3), steps.slice(3).join(' · ')];
+    }
+    if (steps.length <= 1) {
+      return `<div class="step-stack"><div class="step-row step-final"><span class="step-num">✓</span><div>${formatMathInline(text)}</div></div></div>`;
+    }
+    return `<div class="step-stack">${steps.map((st, idx) => {
+      const isLast = idx === steps.length - 1;
+      return `<div class="step-row ${isLast ? 'step-final' : ''}"><span class="step-num">${isLast ? '✓' : idx + 1}</span><div>${formatMathInline(st)}</div></div>`;
+    }).join('')}</div>`;
+  }
+
+  function formatReadableProse(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return '';
+    if (text.includes(' | ')) return formatFormulaList(text);
+    const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(x => x.trim()).filter(Boolean);
+    return `<div class="prose-stack">${sentences.map(s => `<p>${formatMathInline(s)}</p>`).join('')}</div>`;
+  }
   const shuffle = (arr) => {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -2419,13 +2733,13 @@
 
     const wrap = $('dgQuestionWrap');
     wrap.innerHTML = `
-      <div class="q-stem">${q.q}</div>
+      <div class="q-stem">${formatMathInline(q.q)}</div>
       ${q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : ''}
       <div class="opt-grid" id="dgOpts">
         ${q.opts.map((o, i) => `
           <button class="opt-btn" data-opt="${i}">
             <span class="opt-key">${'ABCD'[i]}</span>
-            <span>${o}</span>
+            <span>${formatMathInline(o)}</span>
           </button>
         `).join('')}
       </div>
@@ -2470,7 +2784,7 @@
 
     const solBox = $('dgSolutionBox');
     solBox.style.display = 'block';
-    solBox.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'} (${elapsed.toFixed(1)}s)</strong><br>${q.sol}`;
+    solBox.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'} (${elapsed.toFixed(1)}s)</strong>${formatStepByStep(q.sol)}`;
 
     $('dgActions').style.display = 'flex';
     if (!isCorrect) {
@@ -2600,7 +2914,7 @@
       pChip.className = 'chip mono ' + (ts >= 55 ? 'pace-red' : ts >= 35 ? 'pace-amber' : '');
     }
     $('rgQPatternTag').textContent = q.pattern;
-    $('rgQStem').textContent = q.q;
+    $('rgQStem').innerHTML = formatMathInline(q.q);
     const rgSvg = $('rgQSvg');
     if (rgSvg) {
       if (q.svg) { rgSvg.style.display = 'flex'; rgSvg.innerHTML = q.svg; }
@@ -2610,7 +2924,7 @@
     const optsEl = $('rgOpts');
     optsEl.innerHTML = q.opts.map((o, i) => `
       <button class="opt-btn ${q.userAns === i ? 'selected' : ''} ${q.eliminated.includes(i) ? 'eliminated' : ''}" data-ropt="${i}">
-        <span class="opt-key">${'ABCD'[i]}</span><span>${o}</span>
+        <span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span>
       </button>
     `).join('');
     optsEl.querySelectorAll('.opt-btn').forEach(b => {
@@ -2764,9 +3078,9 @@
         ${feedback ? `<div style="margin-top:10px;font-size:13px;font-weight:700;">${feedback}</div>` : ''}
       </div>
       <div class="chip">${q.subject} · ${q.pattern}</div>
-      <div class="q-stem">${q.q}</div>
+      <div class="q-stem">${formatMathInline(q.q)}</div>
       <div class="opt-grid" id="bossOpts">
-        ${q.opts.map((o, i) => `<button class="opt-btn" data-bopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${q.opts.map((o, i) => `<button class="opt-btn" data-bopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
     `;
     area.querySelectorAll('[data-bopt]').forEach(btn => {
@@ -3001,7 +3315,7 @@
               <span class="chip ${done ? 'chip-ok' : ''}">${done ? 'Memorized ✓' : 'Study'}</span>
             </div>
             <div style="font-weight:800;font-size:14.5px;margin-top:8px;">${g.title}</div>
-            <div class="mono" style="font-size:12.5px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg-input);line-height:1.5;">${g.formula}</div>
+            ${formatFormulaList(g.formula)}
           </div>
           <div class="flex-between">
             <button class="btn btn-sm" data-gmem="${g.id}">${done ? 'Unmark' : 'Mark Memorized'}</button>
@@ -3069,9 +3383,9 @@
         <button class="btn btn-sm" id="closeModBtn">✕</button>
       </div>
       <div class="chip mb-12">${sh.subject} · ${sh.pattern}</div>
-      <div class="q-stem">${sh.q}</div>
+      <div class="q-stem">${formatMathInline(sh.q)}</div>
       <div class="opt-grid" id="shModOpts">
-        ${sh.opts.map((o, i) => `<button class="opt-btn" data-sopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${sh.opts.map((o, i) => `<button class="opt-btn" data-sopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
       <div id="shModRes" class="solution-box" style="display:none;"></div>
     `);
@@ -3204,9 +3518,9 @@
           <div class="card-title" style="color:var(--danger);">⚠️ PENALTY ZONE (${idx + 1}/3)</div>
           <span class="stat-pill mono" id="penTimer">⏱️ 20s</span>
         </div>
-        <div class="q-stem">${q.q}</div>
+        <div class="q-stem">${formatMathInline(q.q)}</div>
         <div class="opt-grid" id="penOpts">
-          ${q.opts.map((o, i) => `<button class="opt-btn" data-popt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+          ${q.opts.map((o, i) => `<button class="opt-btn" data-popt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
         </div>
       `);
       document.querySelectorAll('#penOpts .opt-btn').forEach(b => {
@@ -3331,7 +3645,7 @@
     box.style.display = 'block';
     const step1 = `<div><strong>Step 1 (Pattern Rule):</strong> ${q.hint || ('Identify the core ' + q.pattern + ' rule.')}</div>`;
     const step2 = dgState.hintStep >= 2 ? `<div style="margin-top:6px;"><strong>Step 2 (Setup Clue):</strong> Break the given values into a clean ratio/equation and eliminate 2 extreme options first.</div>` : '';
-    const step3 = dgState.hintStep >= 3 ? `<div style="margin-top:6px;"><strong>Step 3 (Final Walkthrough):</strong> ${q.sol}</div>` : '';
+    const step3 = dgState.hintStep >= 3 ? `<div style="margin-top:8px;"><strong>Step 3 (Final Walkthrough):</strong>${formatStepByStep(q.sol)}</div>` : '';
     box.innerHTML = step1 + step2 + step3;
   });
   $('dgUse5050Btn').addEventListener('click', () => {
@@ -3952,11 +4266,11 @@
           </div>
           <button class="btn btn-sm" id="closeLessonReaderBtn">✕ Close</button>
         </div>
-        <div class="lesson-block"><strong>🧠 ${state.learnLang === "hi" ? "Concept Samjho (Hinglish):" : "Core Concept &amp; Intuition:"}</strong><br>${state.learnLang === "hi" ? (HINGLISH_NOTES[l.id] || l.intuition) : l.intuition}</div>
+        <div class="lesson-block"><strong>🧠 ${state.learnLang === "hi" ? "Concept Samjho (Hinglish):" : "Core Concept &amp; Intuition:"}</strong>${formatReadableProse(state.learnLang === "hi" ? (HINGLISH_NOTES[l.id] || l.intuition) : l.intuition)}</div>
         <div class="svg-diagram-box">${getLessonSvgDiagram(l.subject, l.id)}</div>
-        <div class="lesson-block" style="border-left-color:var(--success);"><strong>⚡ 10-Second SSC CGL Shortcut:</strong><br><span class="mono">${l.shortcut}</span></div>
-        <div class="lesson-block" style="border-left-color:var(--accent-2);"><strong>📝 Worked Example:</strong><br>${l.example}</div>
-        <div class="lesson-block" style="border-left-color:var(--danger);"><strong>⚠️ Common Exam Trap:</strong><br>${l.trap}</div>
+        <div class="lesson-block" style="border-left-color:var(--success);"><strong>⚡ Key Formulas &amp; 10-Second Shortcuts:</strong>${formatFormulaList(l.shortcut)}</div>
+        <div class="lesson-block" style="border-left-color:var(--accent-2);"><strong>📝 Step-by-Step Worked Example:</strong>${formatStepByStep(l.example)}</div>
+        <div class="lesson-block" style="border-left-color:var(--danger);"><strong>⚠️ Common Exam Trap:</strong>${formatReadableProse(l.trap)}</div>
         <div class="flex-between mt-16">
           <button class="btn ${done ? 'btn-sm' : 'btn-success btn-sm'}" id="markLessonDoneBtn">${done ? '✓ Mastered' : '✓ Mark Lesson Mastered (+40 XP)'}</button>
           <button class="btn btn-primary btn-sm" id="drillFromReaderBtn">⚔️ Practice This Pattern Now →</button>
@@ -3991,14 +4305,14 @@
     if (!fcState.flipped) {
       stage.innerHTML = `
         <span class="chip">${card.deck} · Front</span>
-        <div style="font-size:21px;font-weight:850;line-height:1.35;">${card.front}</div>
+        <div style="font-size:20px;font-weight:800;line-height:1.45;max-width:560px;">${formatMathInline(card.front)}</div>
         <div class="muted" style="font-size:12px;">Tap to reveal answer</div>
       `;
     } else {
       stage.innerHTML = `
         <span class="chip chip-ok">Answer Revealed</span>
-        <div style="font-size:22px;font-weight:850;color:var(--success);">${card.back}</div>
-        <div class="muted" style="font-size:13px;max-width:460px;">💡 ${card.hook}</div>
+        <div style="width:100%;max-width:520px;text-align:left;">${formatFormulaList(card.back)}</div>
+        <div class="muted" style="font-size:13.5px;max-width:520px;line-height:1.55;">💡 ${formatMathInline(card.hook)}</div>
       `;
     }
   }
@@ -5161,13 +5475,30 @@ create policy "Users manage own save" on public.hunter_saves
     };
   }
 
+  function isValidVerifiedQuestion(norm) {
+    if (!norm || typeof norm.q !== 'string') return false;
+    const qTxt = norm.q.replace(/\s+/g, ' ').trim();
+    if (qTxt.length < 10) return false;
+    const badTokens = /\b(?:undefined|null|NaN|TODO|FIXME)\b|\[object Object\]/i;
+    if (badTokens.test(qTxt)) return false;
+    if (!Array.isArray(norm.opts) || norm.opts.length !== 4) return false;
+    const cleanOpts = norm.opts.map(o => String(o == null ? '' : o).replace(/\s+/g, ' ').trim());
+    if (cleanOpts.some(o => !o || badTokens.test(o))) return false;
+    if (new Set(cleanOpts.map(o => o.toLowerCase())).size < 4) return false;
+    if (!Number.isInteger(norm.ans) || norm.ans < 0 || norm.ans > 3) return false;
+    norm.q = qTxt;
+    norm.opts = cleanOpts;
+    norm.sol = String(norm.sol || '').replace(/\s+/g, ' ').trim() || `Correct option is ${'ABCD'[norm.ans]}: ${cleanOpts[norm.ans]}.`;
+    return true;
+  }
+
   function mergeCloudRows(rows) {
     if (!Array.isArray(rows) || !rows.length) return 0;
     const existing = new Set(window._cloudQuestions.map(x => x._dbId));
     let added = 0;
     rows.forEach(r => {
       const norm = normalizeDbRow(r);
-      if (norm.q && norm.opts.length >= 2 && !existing.has(norm._dbId)) {
+      if (isValidVerifiedQuestion(norm) && !existing.has(norm._dbId)) {
         existing.add(norm._dbId);
         window._cloudQuestions.push(norm);
         added++;
@@ -5289,6 +5620,8 @@ create policy "Users manage own save" on public.hunter_saves
   CONCEPT_LESSONS.push(...[{"id": "l_numsys", "subject": "Quant", "title": "Number System: Divisibility (8/9/11/72) & Remainders", "patternId": "db_2027_ns", "mins": "4 min", "intuition": "Tier-2 loves 9-digit divisibility by 72 (split into 8 and 9) or 88 (split into 8 and 11). Always solve divisibility by 8 on the last 3 digits first to lock y, then use digit sum (9) or alternating sum (11) to lock x.", "shortcut": "72 = 8×9 | 88 = 8×11 | Last 3 digits ÷ 8 | Digit sum ÷ 9 | (Odd-place − Even-place) ÷ 11 | Odd n: (a^n + b^n) ÷ (a+b) leaves 0.", "example": "785x3678y ÷ 72 -> 78y ÷ 8 gives y = 4. Digit sum 48 + x ÷ 9 gives x = 6 -> x + y = 10.", "trap": "Check if the question asks for the LARGEST or SMALLEST possible value of x before locking your answer."}, {"id": "l_discounts", "subject": "Quant", "title": "Profit-Loss, Markup & Successive Discounts", "patternId": "db_2027_pl", "mins": "4 min", "intuition": "Every discount applies to Marked Price (MP), while profit applies to Cost Price (CP). Chain multipliers directly instead of calculating intermediate rupee values.", "shortcut": "CP / MP = (100 − Discount%) / (100 + Profit%) | Net 2-Discount = a + b − (ab/100).", "example": "20% discount still gives 20% profit -> CP/MP = 80/120 = 2/3 -> MP is 50% above CP.", "trap": "Successive discounts of 20% + 10% equal 28%, NEVER 30%."}, {"id": "l_tsd_mix", "subject": "Quant", "title": "Trains, Mixtures & Repeated Replacement", "patternId": "db_2027_tsd", "mins": "4 min", "intuition": "For opposite-direction trains, speeds add and total distance is always the sum of both lengths. For repeated milk-water replacement, multiply by the remaining fraction each cycle.", "shortcut": "km/h × (5/18) = m/s | Repeated Replacement: Final Pure = Initial × (1 − Drawn/Total)^n.", "example": "40 L milk, 4 L replaced twice -> 40 × (1 − 4/40)² = 40 × 0.81 = 32.4 L milk left.", "trap": "When crossing a pole, distance = train length only; when crossing a platform, add both lengths."}, {"id": "l_geo_coord", "subject": "Quant", "title": "Geometry: Circles, Triangles & Coordinate Geometry", "patternId": "q_geo_circle", "mins": "5 min", "intuition": "Coordinate Geometry & Circle Theorems are fast formula kills in Tier-2. Learn the 4 core rules: Distance, Slope, Intersecting Chords, and Similar Triangle Area Ratios.", "shortcut": "Dist = √[(Δx)²+(Δy)²] | Slope = Δy/Δx | Chords: AP×PB = CP×PD | Area Ratio = (Side Ratio)² | Central ∠ = 2 × Circumference ∠.", "example": "ΔABC ~ ΔDEF with areas 64 & 121 -> side ratio = √(64/121) = 8/11.", "trap": "In a right triangle, Circumradius = Hypotenuse/2, whereas Inradius = (a + b − c)/2."}, {"id": "l_trig_mens", "subject": "Quant", "title": "Trigonometry & 3D Mensuration (Prism, Pyramid, Hemisphere)", "patternId": "q_trig_height", "mins": "5 min", "intuition": "Most Tier-2 Trig collapses in 5 seconds via sec²θ − tan²θ = 1 or putting θ = 45°. For 3D shapes, remember: Prism = Base Area × Height, Pyramid = (1/3) × Base Area × Height.", "shortcut": "secθ − tanθ = 1/(secθ + tanθ) | Solid Hemisphere TSA = 3πr² | Cylinder = 3 Cones | Pyramid Vol = (1/3)·Base·H.", "example": "secθ + tanθ = 5 -> secθ − tanθ = 1/5 = 0.2 instantly.", "trap": "Curved Surface Area of hemisphere is 2πr², but TOTAL Surface Area of a SOLID hemisphere includes the flat base = 3πr²!"}, {"id": "l_stats_prob", "subject": "Quant", "title": "Statistics & Probability (2026–2027 Tier-2 Must-Know)", "patternId": "q_stats_emp", "mins": "4 min", "intuition": "Statistics & Probability contribute 3–4 guaranteed Tier-2 questions. Almost all are solved with 3 core formulas in under 20 seconds.", "shortcut": "Mode = 3·Median − 2·Mean | Variance = SD² | Adding a constant k to all data leaves SD UNCHANGED | P(E) = Favorable / Total.", "example": "Mean = 24, Median = 26 -> Mode = 3(26) − 2(24) = 30.", "trap": "Always SORT the observations in ascending order before picking the Median!"}, {"id": "l_datasuff", "subject": "Reasoning", "title": "Tier-2 Data Sufficiency & Critical Thinking", "patternId": "r_data_suff", "mins": "4 min", "intuition": "Never waste time computing the full final answer in Data Sufficiency—only check whether the given statements provide a UNIQUE answer.", "shortcut": "Test Statement I ALONE first -> Forget I and test II ALONE -> Only combine I + II if neither worked alone.", "example": "Is X even? I: 3X+1 is odd (X even -> sufficient alone). II: X² ÷ 4 (X even -> sufficient alone). Answer: Either I OR II alone!", "trap": "In Statement-Conclusion, reject extreme words like 'ALL', 'ONLY', 'NEVER', or 'EVERYONE' unless explicitly stated."}, {"id": "l_rank_clock", "subject": "Reasoning", "title": "Ranking, Blood Relations, Clocks & Visual Counting", "patternId": "r_vis_tri", "mins": "4 min", "intuition": "These 4 high-frequency topics are pure formula kills that let you clear Reasoning in under 12 minutes.", "shortcut": "Right Rank = Total − Left + 1 | Clock Angle = |30H − 5.5M| | Mirror Time = 11:60 − H:MM | Triangles = [n(n+1)/2] × levels.", "example": "Clock at 4:20 -> |30(4) − 5.5(20)| = |120 − 110| = 10°.", "trap": "If Clock Angle exceeds 180°, subtract it from 360° to get the smaller (acute/reflex-free) angle."}, {"id": "l_voice_narr", "subject": "English", "title": "Active-Passive Voice, Narration & Phrasal Verbs", "patternId": "e_voice", "mins": "4 min", "intuition": "Voice & Narration questions in Tier-2 can be solved in 8 seconds by scanning ONLY the helping verb tense—never read all 4 full sentences word-by-word.", "shortcut": "V2 -> was/were + V3 | is/are+V-ing -> is/are+being+V3 | has/have+V3 -> has/have+been+V3 | Imperative -> Let + obj + be + V3.", "example": "'is investigating' -> immediately hunt for 'is being investigated' in the options!", "trap": "Voice NEVER changes tense (Present stays Present); Narration backshifts tense when reporting verb is Past ('said')."}, {"id": "l_vocab_cloze", "subject": "English", "title": "Tier-2 Reading Comprehension, Cloze & Root Vocab", "patternId": "e_vocab", "mins": "4 min", "intuition": "English is 135/390 marks in Tier-2. Master Latin/Greek roots (1 root = 6 words) and check tone (+ / − / neutral) before filling any Cloze blank.", "shortcut": "BENE=Good · MAL=Bad · LOQ=Speak · CHRON=Time · OMNI=All · PHIL=Love · MIS=Hate | Cloze: check grammar preposition + tone.", "example": "Blank followed by 'to' -> immediately eliminate options that cannot collocate with 'to' (prefer 'conducive to', 'averse to').", "trap": "In RC Tone questions, SSC passages are almost always Analytical/Informative—avoid extreme 'Sarcastic' or 'Hostile' choices unless obvious."}, {"id": "l_econ_fin", "subject": "GS", "title": "RBI Monetary Policy, Budgets & Paper-III Finance Basics", "patternId": "db_2027_gs_polity_economy", "mins": "5 min", "intuition": "2026–2027 GA tests WHY economic tools work, and Paper-III (AAO) tests core accounting & fiscal concepts.", "shortcut": "Higher Repo -> Curbs Inflation | Fiscal Deficit = Total Exp − Non-Debt Receipts | Primary Deficit = Fiscal − Interest | Assets = Liabilities + Equity.", "example": "RBI hikes Repo Rate -> Bank borrowing gets costlier -> Money supply contracts -> Demand-pull inflation cools.", "trap": "Do not confuse Revenue Deficit (Revenue Exp − Revenue Receipts) with Fiscal Deficit (includes Capital Expenditure too)."}, {"id": "l_geo_sci", "subject": "GS", "title": "Indian Geography (Rivers/Passes/Parks) & Applied Science", "patternId": "db_2027_gs_general_science", "mins": "5 min", "intuition": "Static GK + General Science account for over 50% of SSC CGL GA. Pair every phenomenon with its physical principle (TIR, Osmosis, Orographic rain).", "shortcut": "West-flowing Rift Rivers: Narmada & Tapi | Optical Fibre = TIR | Washing Soda = Na2CO3·10H2O | POP = CaSO4·½H2O | O− Universal Donor.", "example": "Pickles stay fresh in salt/sugar because hypertonic osmosis draws water out of bacteria (plasmolysis).", "trap": "Baking Soda is NaHCO3 (Bicarbonate); Washing Soda is Na2CO3·10H2O (Carbonate Decahydrate)."}, {"id": "l_sql_dbms", "subject": "Computer", "title": "Tier-2 Database, SQL Queries & Cybersecurity", "patternId": "db_2027_computer_sql", "mins": "4 min", "intuition": "Tier-2 Computer now features 2–3 Database & SQL questions plus 5–6 Networking & Security questions—easy 100% accuracy once you know the core keywords.", "shortcut": "WHERE filters rows | HAVING filters GROUP BY | DROP kills schema+data | TRUNCATE wipes rows only | ACID | HTTPS=443, DNS=53, SMTP=25/587.", "example": "Need to filter groups where COUNT(*) > 5 -> MUST use HAVING, never WHERE.", "trap": "Primary Key disallows NULL and duplicates; Foreign Key CAN contain NULLs and duplicates while referencing another table's Primary Key."}]);
   FLASHCARDS.push(...[{"deck": "Quant", "front": "Empirical Formula linking Mean, Median & Mode?", "back": "Mode = 3·Median − 2·Mean", "hook": "Remember 3-2-1: Mode = 3 Median − 2 Mean!"}, {"deck": "Quant", "front": "What happens to Standard Deviation if +10 is added to every number?", "back": "Unchanged (stays the exact same)", "hook": "SD measures spread, not position—only multiplication scales SD."}, {"deck": "Quant", "front": "Intersecting Chords Theorem (internal intersection at P)?", "back": "AP × PB = CP × PD", "hook": "Product of segments on Chord 1 = Product on Chord 2."}, {"deck": "Quant", "front": "Total Surface Area of a SOLID Hemisphere?", "back": "3πr² (CSA is 2πr² + flat circle πr²)", "hook": "Don't forget the flat circular base!"}, {"deck": "Quant", "front": "Volume of a Right Pyramid vs Right Prism?", "back": "Pyramid = (1/3)·Base Area·H | Prism = Base Area·H", "hook": "Any pointed shape (Cone/Pyramid) always has a 1/3 factor!"}, {"deck": "Quant", "front": "If secθ + tanθ = k, what is secθ − tanθ?", "back": "1 / k", "hook": "Because sec²θ − tan²θ = (sec+tan)(sec−tan) = 1."}, {"deck": "English", "front": "'A number of students' vs 'The number of students' — verb?", "back": "A number of -> PLURAL (are/have) | The number of -> SINGULAR (is/has)", "hook": "'A' = many (plural); 'The' = specific count (singular)."}, {"deck": "English", "front": "Preposition after 'Acquitted', 'Conducive', 'Adept'?", "back": "Acquitted OF · Conducive TO · Adept AT", "hook": "Top 3 SSC Tier-2 fixed prepositions!"}, {"deck": "GS", "front": "Primary Deficit formula in Union Budget?", "back": "Fiscal Deficit − Interest Payments", "hook": "Primary = current-year borrowing excluding past debt interest."}, {"deck": "GS", "front": "Which Article gives High Courts wider Writ power than Supreme Court?", "back": "Article 226 (covers Fundamental + Legal rights)", "hook": "Art 32 = SC (FR only); Art 226 = HC (FR + Legal rights)."}, {"deck": "GS", "front": "Principle behind Optical Fibre internet cables?", "back": "Total Internal Reflection (TIR)", "hook": "Light stays trapped inside the denser glass core."}, {"deck": "Computer", "front": "Difference between WHERE and HAVING in SQL?", "back": "WHERE filters raw rows; HAVING filters grouped aggregates (GROUP BY)", "hook": "W comes before G, H comes after GROUP BY!"}, {"deck": "Computer", "front": "Difference between DROP, TRUNCATE, and DELETE in SQL?", "back": "DROP = schema+data | TRUNCATE = all rows (DDL) | DELETE = filtered rows (DML)", "hook": "DELETE supports WHERE; TRUNCATE & DROP wipe instantly."}, {"deck": "Computer", "front": "Default TCP Ports: HTTP, HTTPS, DNS, SMTP?", "back": "HTTP 80 · HTTPS 443 · DNS 53 · SMTP 25/587", "hook": "Memorize these 4 for guaranteed Tier-2 Computer marks!"}]);
   GRIMOIRE_ENTRIES.push(...[{"id": "gr11", "cat": "Quant", "title": "Statistics & Probability Core 3", "formula": "Mode = 3·Median − 2·Mean | Variance = SD² | P(E) = Favorable / Total", "patternId": "q_stats_emp", "subject": "Quant"}, {"id": "gr12", "cat": "Quant", "title": "Coordinate Geometry & Chords", "formula": "Dist = √(Δx²+Δy²) | Slope = Δy/Δx | Chords: AP·PB = CP·PD | Right Δ R = H/2", "patternId": "q_geo_circle", "subject": "Quant"}, {"id": "gr13", "cat": "Quant", "title": "3D Mensuration Solids", "formula": "Prism = Base·H | Pyramid = (1/3)Base·H | Solid Hemisphere TSA = 3πr²", "patternId": "q_mens_3d", "subject": "Quant"}, {"id": "gr14", "cat": "Quant", "title": "Divisibility Sniper (72 / 88)", "formula": "72 = 8×9 (last 3 digits ÷ 8 & digit sum ÷ 9) | 88 = 8×11 (alt-digit diff ÷ 11)", "patternId": "db_2027_ns", "subject": "Quant"}, {"id": "gr15", "cat": "English", "title": "Tier-2 Voice 5-Second Rule", "formula": "V2→was/were+V3 | is+Ving→is+being+V3 | has+V3→has+been+V3 | Let+obj+be+V3", "patternId": "e_voice", "subject": "English"}, {"id": "gr16", "cat": "GS", "title": "Budget Deficits & Accounting (Paper-III)", "formula": "Fiscal = Exp − Non-Debt Receipts | Primary = Fiscal − Interest | Assets = Liab + Equity", "patternId": "db_2027_gs_polity_economy", "subject": "GS"}, {"id": "gr17", "cat": "Computer", "title": "Tier-2 SQL & DBMS Cheat Sheet", "formula": "WHERE (rows) vs HAVING (GROUP BY) | DROP (table) vs TRUNCATE (rows) | ACID | 2NF (no partial dep)", "patternId": "db_2027_computer_sql", "subject": "Computer"}]);
+
+  GRIMOIRE_ENTRIES.push(...[{"id": "gr18", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_ns", "title": "Digital Sum (C9) — 3-Second Option Killer", "formula": "Replace 9s with 0 and sum digits to 1 digit | Match Digital Sum of LHS and RHS to eliminate 3 options instantly | Works for +, −, ×, Powers (never use on rounded decimals)"}, {"id": "gr19", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_ns", "title": "Unit Digit Cyclicity (Powers in 5 Seconds)", "formula": "Ends in 0, 1, 5, 6 → Unit digit NEVER changes | Ends in 4 or 9 → Odd power = 4 or 9, Even power = 6 or 1 | Ends in 2, 3, 7, 8 → Divide power by 4 (if rem = 0, use power 4)"}, {"id": "gr20", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_pl", "title": "AB Rule (Constant Product / Expenditure)", "formula": "If Price rises by (1 / n) → Cut consumption by (1 / (n + 1)) to keep spend constant | Example: +25% (+1/4) price rise → −20% (−1/5) consumption cut"}, {"id": "gr21", "cat": "Quant", "subject": "Quant", "patternId": "q_cisi", "title": "Compound Interest Golden Ratios (No Formula Needed)", "formula": "2 Years CI = 2 : 1 | 3 Years CI = 3 : 3 : 1 | 4 Years CI = 4 : 6 : 4 : 1 | 2-Yr Net Rate = 2R + (R² / 100)%"}, {"id": "gr22", "cat": "Quant", "subject": "Quant", "patternId": "q_cisi", "title": "CI & SI Installment Shortcut", "formula": "CI 2-Yr Equal Installment X → Principal = X/(1 + r) + X/(1 + r)² | Ratio Trick: If r = 10% (10→11), multiply Yr-1 by 11 → Total P = 210 parts, each Installment = 121 parts"}, {"id": "gr23", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_tsd", "title": "Alligation Cross-Ratio (Mixtures, Avg & Profit)", "formula": "Quantity Ratio = (Dearer − Mean) / (Mean − Cheaper) | Use directly whenever two groups/rates/averages combine into one overall mean"}, {"id": "gr24", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_tsd", "title": "Average Speed & Late/Early Arrival Sniper", "formula": "Equal Distance Avg Speed = (2ab) / (a + b) | Late/Early Distance = [(S1 × S2) / (S1 − S2)] × ΔTime | Opposite Trains: add speeds · Same Direction: subtract speeds"}, {"id": "gr25", "cat": "Quant", "subject": "Quant", "patternId": "db_2027_pl", "title": "Same SP One-Profit One-Loss Trap", "formula": "If two items sold at SAME SP with +x% profit and −x% loss → ALWAYS Net Loss = (x² / 100)% | If CP is same (+x% and −x%) → 0% (No Profit, No Loss)"}, {"id": "gr26", "cat": "Quant", "subject": "Quant", "patternId": "q_timework", "title": "MDH / Chain Rule & Efficiency Inverse", "formula": "(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2 | Time Ratio is ALWAYS inverse of Efficiency Ratio (Eff 3:2 → Days 2:3)"}, {"id": "gr27", "cat": "Quant", "subject": "Quant", "patternId": "q_trig_height", "title": "Trigonometry Value-Putting Cheat Code", "formula": "Sin/Cos only → Put θ = 0° or 90° | Tan/Cot/Sec/Cosec present → Put θ = 45° (never let denominator = 0) | If A + B = 90° → sinA = cosB, tanA·tanB = 1"}, {"id": "gr28", "cat": "Quant", "subject": "Quant", "patternId": "q_geo_circle", "title": "SSC Favorite Pythagorean Triplets (Zero Calculation)", "formula": "(3, 4, 5) · (5, 12, 13) · (8, 15, 17) · (7, 24, 25) · (9, 40, 41) · (20, 21, 29) | Scaling any triplet by k also gives a valid right triangle"}, {"id": "gr29", "cat": "Quant", "subject": "Quant", "patternId": "q_geo_circle", "title": "Circle Secant-Tangent & Direct Common Tangent", "formula": "Tangent-Secant: PT² = PA × PB | Direct Common Tangent = √[d² − (R − r)²] | Transverse Common Tangent = √[d² − (R + r)²]"}, {"id": "gr30", "cat": "Quant", "subject": "Quant", "patternId": "q_mens_3d", "title": "Mensuration 11-Divisibility & Scaling Shortcut", "formula": "Whenever π (22/7) appears in Circle/Cylinder/Cone/Sphere → Check option divisible by 11 FIRST | If side/radius scales by k → Area scales by k², Volume scales by k³"}, {"id": "gr31", "cat": "Quant", "subject": "Quant", "patternId": "q_algebra", "title": "Algebra Symmetry & Zero-Putting Trick", "formula": "1 Equation with 2 or 3 variables → Set extra variable(s) = 0 (avoid 0/0) | If a + b + c = 0 → a³ + b³ + c³ = 3abc | If a² + b² + c² = ab + bc + ca → a = b = c"}, {"id": "gr32", "cat": "Reasoning", "subject": "Reasoning", "patternId": "r_series", "title": "Alphabet Rank (EJOTY) & Opposite-Letter Pairs", "formula": "EJOTY = 5, 10, 15, 20, 25 | Opposite Pair Sum = 27 (A↔Z, B↔Y, C↔X, D↔W, E↔V, F↔U, G↔T, H↔S, I↔R, J↔Q, K↔P, L↔O, M↔N)"}, {"id": "gr33", "cat": "Reasoning", "subject": "Reasoning", "patternId": "r_vis_tri", "title": "Dice Opposite-Face 3-Second Rule", "formula": "1 Face Common → Rotate CLOCKWISE from common face in both views to pair opposites | 2 Faces Common → The remaining 2 faces are directly opposite each other"}, {"id": "gr34", "cat": "Reasoning", "subject": "Reasoning", "patternId": "r_vis_tri", "title": "Calendar Odd-Days & Leap Year Check", "formula": "100 yrs = 5 odd days · 200 yrs = 3 · 300 yrs = 1 · 400 yrs = 0 | Same Calendar repeats after +6 yrs (leap+1), +11 yrs (leap+2/+3), or +28 yrs (leap year)"}, {"id": "gr35", "cat": "English", "subject": "English", "patternId": "e_vocab", "title": "PQRS Para-Jumble 10-Second Elimination", "formula": "Opening sentence NEVER starts with Pronoun (He/It/They) or Connector (However/Therefore) | Always pair Mandatory Links: Noun → Pronoun, Acronym Full Form → Short Form, Cause → Effect"}, {"id": "gr36", "cat": "English", "subject": "English", "patternId": "e_voice", "title": "Direct-Indirect Narration Backshift Table", "formula": "Simple Present → Simple Past | Present Cont → Past Cont | Simple Past → Past Perfect (had + V3) | will → would · can → could · today → that day · tomorrow → the next day"}, {"id": "gr37", "cat": "Computer", "subject": "Computer", "patternId": "db_2027_computer_sql", "title": "SQL Execution Order & Excel Formula Traps", "formula": "SQL Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY | Excel: VLOOKUP needs lookup column on LEFT · COUNT counts numbers only, COUNTA counts all non-empty cells"}]);
 
   // Override renderLearnAcademy with Aspirant-Adaptive Priority Sorting (Weakest & Unstarted First!)
   const _baseRenderLearn = renderLearnAcademy;
@@ -6187,9 +6520,9 @@ create policy "Users manage own save" on public.hunter_saves
         <span class="chip">${q.subject} · ${q.pattern || q.topic}</span>
         <span class="chip">${q.difficulty || 'Medium'}</span>
       </div>
-      <div class="q-stem">${q.q}</div>
+      <div class="q-stem">${formatMathInline(q.q)}</div>
       <div class="opt-grid">
-        ${q.opts.map((o, i) => `<button type="button" class="opt-btn" data-dopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${q.opts.map((o, i) => `<button type="button" class="opt-btn" data-dopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
       <div class="flex-between mt-12">
         <button type="button" class="btn btn-sm" id="diagSkipBtn">Skip (Unknown Topic)</button>
@@ -6395,9 +6728,9 @@ create policy "Users manage own save" on public.hunter_saves
         <span class="chip chip-ok">Anti-Memorization Check</span>
         <span class="chip">${sibling.subject} · ${sibling.pattern}</span>
       </div>
-      <div class="q-stem">${sibling.q}</div>
+      <div class="q-stem">${formatMathInline(sibling.q)}</div>
       <div class="opt-grid" id="shTwinOpts">
-        ${sibling.opts.map((o, i) => `<button class="opt-btn" data-topt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${sibling.opts.map((o, i) => `<button class="opt-btn" data-topt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
       <div id="shTwinRes" class="solution-box" style="display:none;"></div>
     `);
@@ -6427,7 +6760,7 @@ create policy "Users manage own save" on public.hunter_saves
         renderCommand();
         const r = $('shTwinRes');
         r.style.display = 'block';
-        r.innerHTML = `<strong>${ok ? '✅ True Method Mastery Confirmed!' : '❌ Method Slip — Re-queued in SRS'}</strong><br>${sibling.sol}`;
+        r.innerHTML = `<strong>${ok ? '✅ True Method Mastery Confirmed!' : '❌ Method Slip — Re-queued in SRS'}</strong>${formatStepByStep(sibling.sol)}`;
       });
     });
   }
