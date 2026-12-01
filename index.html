@@ -1183,19 +1183,33 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   <!-- TAB 2: INFINITE PATTERN MASTERY DUNGEON                   -->
   <!-- ========================================================= -->
   <section id="tab-dungeon" class="view-section">
-    <div class="glass card mb-12">
-      <div class="card-header">
+    <div class="glass card mb-12" id="dgSetupCard">
+      <div class="card-header" style="margin-bottom:10px !important;">
         <div>
-          <div class="card-title">♾️ Unlimited Practice &amp; Weak-Pattern Mastery</div>
-          <div class="card-sub">Drill infinite procedural Quant &amp; Reasoning variations or pattern-tagged English, GS &amp; Computer sets back-to-back until you shatter your plateau.</div>
+          <div class="card-title">Topic Practice</div>
+          <div class="card-sub">Tap any subject below to start immediately, or open Filters to pick a specific chapter.</div>
         </div>
-        <div class="seg-group">
-          <button id="modeMasteryBtn" class="seg-btn active" data-dmode="mastery">Pattern Mastery (Same Formula)</button>
-          <button id="modeEndlessBtn" class="seg-btn" data-dmode="endless">Unlimited Subject Mix</button>
+        <div class="flex-row">
+          <button type="button" id="dgToggleFiltersBtn" class="btn btn-sm">⚙️ Filters</button>
         </div>
       </div>
 
-      <div class="grid-4">
+      <!-- 1-TAP SUBJECT QUICK-START BAR -->
+      <div class="flex-row" style="flex-wrap:wrap;gap:7px;margin-bottom:10px;" id="dgQuickSubjBar">
+        <button type="button" class="btn btn-primary btn-sm" data-qsubj-start="Optimal25">⚡ Optimal 25</button>
+        <button type="button" class="btn btn-sm" data-qsubj-start="Quant">📐 Quant</button>
+        <button type="button" class="btn btn-sm" data-qsubj-start="Reasoning">🧩 Reasoning</button>
+        <button type="button" class="btn btn-sm" data-qsubj-start="English">📖 English</button>
+        <button type="button" class="btn btn-sm" data-qsubj-start="GS">🌍 GS</button>
+        <button type="button" class="btn btn-sm" data-qsubj-start="Computer">💻 Computer</button>
+      </div>
+
+      <div id="dgFiltersWrap" style="display:none;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="seg-group mb-12">
+          <button id="modeMasteryBtn" class="seg-btn active" data-dmode="mastery">Same-Topic Mastery</button>
+          <button id="modeEndlessBtn" class="seg-btn" data-dmode="endless">Mixed Subject</button>
+        </div>
+        <div class="grid-4">
         <div>
           <label class="kpi-label" for="dungeonSubjectSel">Subject</label>
           <select id="dungeonSubjectSel" class="select mt-12" style="margin-top:6px;">
@@ -1223,6 +1237,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div style="display:flex;align-items:flex-end;">
           <button id="startDungeonBtn" class="btn btn-primary" style="width:100%;">▶ Start Practice</button>
         </div>
+      </div>
       </div>
     </div>
 
@@ -1253,6 +1268,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="bar-track"><div id="dgProgressFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
       </div>
 
+      <div id="dgFatigueBox" class="rescue-banner" style="background:rgba(56,189,248,0.10);border-color:rgba(56,189,248,0.35);"></div>
       <div id="dgPrereqRescueBox" class="rescue-banner"></div>
       <div id="dgHintBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--warning);"></div>
 
@@ -1460,7 +1476,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <button class="seg-btn" data-subarena="englab">📖 Tier-2 English</button>
         <button class="seg-btn" data-subarena="nopen">🧠 15s Mental Quant</button>
       </div>
-      <span class="chip">High-Intensity Combat Drills</span>
+      <span class="chip">Timed Exam-Speed Drills</span>
     </div>
 
     <!-- SUB-ARENA A: MONARCH BOSS RAIDS -->
@@ -1468,7 +1484,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div class="card-header">
         <div>
           <div class="card-title">🏆 Timed Challenge</div>
-          <div class="card-sub">Fast accurate answers deal Critical Damage. Wrong answers drain your Hunter HP. Defeat Monarchs for Titles &amp; Crystals!</div>
+          <div class="card-sub">Answer fast and accurately to clear each subject sprint before your accuracy meter runs out.</div>
         </div>
       </div>
       <div id="bossSelectGrid" class="grid-4 mb-12"></div>
@@ -1479,7 +1495,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div id="arena-gym" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">🔢 Speed Math (60s Instant Dungeon)</div>
+          <div class="card-title">🔢 Speed Math (60s Calculation Drill)</div>
           <div class="card-sub">Build lightning SSC CGL calculation reflexes: Squares (11–35), Cubes (1–20), Fraction ↔ %, and 2-Digit Vedic Multiplication.</div>
         </div>
         <select id="gymModeSel" class="select" style="width:auto;">
@@ -1893,6 +1909,24 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 <!-- TOAST STACK -->
 <div id="toastStack" class="toast-stack"></div>
 
+
+<!-- 15-MINUTE ADAPTIVE ONBOARDING DIAGNOSTIC MODAL -->
+<div id="diagnosticModal" class="diag-modal-backdrop" role="dialog" aria-modal="true" aria-label="15-Minute Adaptive Calibration Diagnostic">
+  <div class="diag-modal-card">
+    <div class="flex-between mb-12">
+      <div>
+        <div class="card-title">🧭 15-Minute Adaptive Calibration Diagnostic</div>
+        <div class="card-sub" id="diagSubtitle">20 rapid questions across Quant, Reasoning, English &amp; GA to calibrate your per-topic Skill Ratings &amp; Week-1 plan.</div>
+      </div>
+      <div class="flex-row">
+        <span class="stat-pill mono" id="diagTimerChip">15:00</span>
+        <button id="closeDiagModalBtn" class="btn btn-sm">✕</button>
+      </div>
+    </div>
+    <div id="diagBody"></div>
+  </div>
+</div>
+
 <script>
 (function() {
   'use strict';
@@ -1929,10 +1963,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   ];
 
   const MONARCH_BOSSES = [
-    { id: 'igris', name: 'Igris the Bloodred', subject: 'Quant', maxHp: 100, rewardXp: 160, rewardCrystals: 75, title: 'Knight Slayer', desc: 'Quant Procedural Boss · Fast solves deal 30 Crit DMG.' },
-    { id: 'beru', name: 'Beru the Ant King', subject: 'Reasoning', maxHp: 110, rewardXp: 180, rewardCrystals: 85, title: 'Jeju Island Victor', desc: 'Reasoning Speed Boss · High-velocity logic traps.' },
-    { id: 'baran', name: 'Baran the Demon King', subject: 'English', maxHp: 100, rewardXp: 165, rewardCrystals: 75, title: 'Grammar Sovereign', desc: 'English & Vocab Boss · Precision error spotting.' },
-    { id: 'antares', name: 'Antares, Dragon Monarch', subject: 'Mixed', maxHp: 140, rewardXp: 260, rewardCrystals: 140, title: 'True Shadow Monarch', desc: 'S-Rank Full CGL Mixed Gauntlet.' }
+    { id: 'igris', name: 'Quant Speed Sprint', subject: 'Quant', maxHp: 100, rewardXp: 160, rewardCrystals: 75, title: 'Quant Finisher', desc: 'Fast Quant drill · Solves under 22s score bonus progress.' },
+    { id: 'beru', name: 'Reasoning Logic Blitz', subject: 'Reasoning', maxHp: 110, rewardXp: 180, rewardCrystals: 85, title: 'Reasoning Pro', desc: 'High-speed Reasoning · Series, coding & logic traps.' },
+    { id: 'baran', name: 'English Accuracy Sprint', subject: 'English', maxHp: 100, rewardXp: 165, rewardCrystals: 75, title: 'English Ace', desc: 'Tier-2 English precision · Grammar, voice & vocab.' },
+    { id: 'antares', name: 'Full CGL Mixed Gauntlet', subject: 'Mixed', maxHp: 140, rewardXp: 260, rewardCrystals: 140, title: 'CGL Top-100 Ready', desc: 'All-subjects Tier-1 & Tier-2 exam-pressure sprint.' }
   ];
 
   const SPEED_BUDGET = { Quant: 42, Reasoning: 34, English: 24, GS: 18, Computer: 22 };
@@ -2319,12 +2353,14 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     ];
     const allPats = getAllPatterns();
     const targetPatObj = patternId ? allPats.find(p => p.id === patternId) : null;
+    const subjLower = subject ? String(subject).toLowerCase() : '';
+    const cleanPatId = (patternId && String(patternId).trim()) ? String(patternId).trim() : null;
     let pool = allDb.filter(x =>
-      (!subject || x.subject === subject) &&
-      (!patternId || x.patternId === patternId || (targetPatObj && (x.pattern || '').toLowerCase() === targetPatObj.name.toLowerCase()))
+      (!subjLower || String(x.subject || '').toLowerCase() === subjLower) &&
+      (!cleanPatId || x.patternId === cleanPatId || (targetPatObj && (x.pattern || '').toLowerCase() === targetPatObj.name.toLowerCase()))
     );
-    if (!pool.length && subject) {
-      pool = allDb.filter(x => x.subject === subject);
+    if (!pool.length && subjLower) {
+      pool = allDb.filter(x => String(x.subject || '').toLowerCase() === subjLower);
     }
     if (!pool.length) {
       pool = allDb;
@@ -2665,7 +2701,12 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 
   function populatePatternSelect() {
     const subj = $('dungeonSubjectSel').value;
-    const pats = getAllPatterns().filter(p => p.subject === subj);
+    const subjLower = String(subj || '').toLowerCase();
+    const subjCloud = (window._cloudQuestions || []).filter(x => String(x.subject || '').toLowerCase() === subjLower);
+    if (subjCloud.length < 5 && typeof fetchAdaptiveChunk === 'function') {
+      fetchAdaptiveChunk(subj, 120);
+    }
+    const pats = getAllPatterns().filter(p => String(p.subject || '').toLowerCase() === subjLower);
     const byTopic = {};
     pats.forEach(p => {
       const t = p.topic || 'General';
@@ -2674,17 +2715,20 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     });
     const sel = $('dungeonPatternSel');
     const prev = sel.value;
-    sel.innerHTML = Object.entries(byTopic).map(([topic, items]) => `
+    const allOpt = `<option value="">All ${subj} Topics (Adaptive Mix${subjCloud.length ? ` · ${subjCloud.length} DB` : ''})</option>`;
+    const groupsHtml = Object.entries(byTopic).map(([topic, items]) => `
       <optgroup label="${topic}">
         ${items.map(p => {
           const ps = state.patternStats[p.id];
-          const dbCnt = (window._cloudQuestions || []).filter(x => x.patternId === p.id || (x.subject === p.subject && x.pattern === p.name)).length;
-          const badge = ps && ps.mastered ? ' ★ Mastered' : (dbCnt ? ` (${dbCnt} DB)` : (p.procedural ? ' (∞)' : ''));
+          const dbCnt = subjCloud.filter(x => x.patternId === p.id || (x.pattern || '').toLowerCase() === (p.name || '').toLowerCase()).length;
+          const badge = ps && ps.mastered ? ' ★ Mastered' : (dbCnt ? ` (${dbCnt} DB)` : '');
           return `<option value="${p.id}">${p.name}${badge}</option>`;
         }).join('')}
       </optgroup>
     `).join('');
+    sel.innerHTML = allOpt + groupsHtml;
     if (prev && pats.some(p => p.id === prev)) sel.value = prev;
+    else sel.value = '';
   }
 
   function launchPatternDungeon(subject, patternId) {
@@ -2695,16 +2739,27 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     startDungeonSession();
   }
 
-  function startDungeonSession() {
+  async function startDungeonSession() {
     clearInterval(dgState.timerId);
     dgState.active = true;
     dgState.subject = $('dungeonSubjectSel').value;
-    dgState.patternId = dgState.mode === 'mastery' ? $('dungeonPatternSel').value : null;
+    const chosenPat = ($('dungeonPatternSel').value || '').trim();
+    dgState.patternId = (dgState.mode === 'mastery' && chosenPat) ? chosenPat : null;
     dgState.diffMode = $('dungeonDiffSel').value;
     dgState.sessionCount = 0;
     dgState.sessionCorrect = 0;
     dgState.sessionTime = 0;
     dgState.streak = 0;
+
+    // If this subject has no loaded questions in memory yet, fetch a fresh chunk from Supabase first!
+    const subjLower = String(dgState.subject || '').toLowerCase();
+    const hasSubjQs = (window._cloudQuestions || []).some(x => String(x.subject || '').toLowerCase() === subjLower);
+    if (!hasSubjQs && typeof fetchAdaptiveChunk === 'function') {
+      const wrap = $('dgQuestionWrap');
+      if (wrap) wrap.innerHTML = `<div class="muted" style="padding:18px 0;">⏳ Streaming fresh <strong>${dgState.subject}</strong> questions from database...</div>`;
+      await fetchAdaptiveChunk(dgState.subject, 120);
+      populatePatternSelect();
+    }
     nextDungeonQuestion();
   }
 
@@ -3027,13 +3082,13 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="kpi-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
           <div>
             <div class="flex-between">
-              <span class="chip ${won ? 'chip-ok' : 'chip-bad'}">${won ? 'Slain ✓' : b.subject}</span>
-              <span class="mono" style="font-size:11.5px;">HP ${b.maxHp}</span>
+              <span class="chip ${won ? 'chip-ok' : 'chip-bad'}">${won ? 'Cleared ✓' : b.subject}</span>
+              <span class="mono" style="font-size:11.5px;">Target: ${b.maxHp} pts</span>
             </div>
             <div style="font-weight:800;font-size:15px;margin-top:8px;">${b.name}</div>
             <div class="muted" style="font-size:12px;margin-top:4px;">${b.desc}</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-boss="${b.id}">⚔️ Challenge Boss</button>
+          <button class="btn btn-primary btn-sm" data-boss="${b.id}">▶ Start Challenge</button>
         </div>
       `;
     }).join('');
@@ -3067,11 +3122,11 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div class="boss-banner">
         <div class="grid-2">
           <div>
-            <div class="flex-between" style="font-size:13px;font-weight:800;margin-bottom:5px;"><span>👑 ${b.name}</span><span>${bossBattle.bossHp} / ${b.maxHp} HP</span></div>
+            <div class="flex-between" style="font-size:13px;font-weight:800;margin-bottom:5px;"><span>🎯 ${b.name}</span><span>${bossBattle.bossHp} / ${b.maxHp} pts left</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${bPct}%;background:var(--danger);"></div></div>
           </div>
           <div>
-            <div class="flex-between" style="font-size:13px;font-weight:800;margin-bottom:5px;"><span>🛡️ ${state.hunterName}</span><span>${bossBattle.hunterHp} / 100 HP</span></div>
+            <div class="flex-between" style="font-size:13px;font-weight:800;margin-bottom:5px;"><span>✅ Accuracy Meter</span><span>${bossBattle.hunterHp}%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${hPct}%;background:var(--success);"></div></div>
           </div>
         </div>
@@ -3097,23 +3152,23 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
             state.defeatedBosses[b.id] = true;
             state.title = b.title;
             saveState();
-            awardRewards(b.rewardXp, b.rewardCrystals, `👑 MONARCH SLAIN! Title unlocked: "${b.title}"`);
-            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--success);"><strong>🏆 Victory! You defeated ${b.name}!</strong><br>Unlocked Title: <strong>${b.title}</strong> · +${b.rewardXp} XP · +${b.rewardCrystals} 💎</div>`;
+            awardRewards(b.rewardXp, b.rewardCrystals, `🏆 Challenge Cleared: ${b.name}`);
+            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--success);"><strong>🏆 Challenge Cleared: ${b.name}!</strong><br>Milestone earned: <strong>${b.title}</strong>. Ready for the next sprint.</div>`;
             renderBossLobby();
             renderHud();
             return;
           }
           nextBossTurn();
-          renderBossTurn(crit ? `⚡ CRITICAL HIT! Dealt ${dmg} DMG (${sec.toFixed(1)}s)!` : `⚔️ Direct Hit! Dealt ${dmg} DMG.`);
+          renderBossTurn(crit ? `⚡ Fast Solve (${sec.toFixed(1)}s)! +${dmg} pts bonus progress.` : `✅ Correct! +${dmg} pts progress.`);
         } else {
           bossBattle.hunterHp = Math.max(0, bossBattle.hunterHp - 25);
           extractShadow(q);
           if (bossBattle.hunterHp <= 0) {
-            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--danger);"><strong>💀 Defeated by ${b.name}!</strong><br>Your mistakes were extracted into the Shadow Army. Regroup and challenge again.</div>`;
+            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--danger);"><strong>⚠️ Sprint Stopped: ${b.name}</strong><br>Your missed questions were saved to your Mistake Vault. Review them and retry!</div>`;
             return;
           }
           nextBossTurn();
-          renderBossTurn(`💥 ${b.name} counter-attacked for 25 DMG! Wrong answer extracted to Shadow Army.`);
+          renderBossTurn(`❌ Incorrect (−25% accuracy meter). Saved to your Mistake Vault for revision.`);
         }
       });
     });
@@ -3283,10 +3338,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           </div>
           <button class="btn btn-sm" data-pyq-sol="psol_${idx}">Show Answer</button>
         </div>
-        <div style="font-weight:650;margin:8px 0;font-size:14px;">${p.q}</div>
-        <div class="muted" style="font-size:12.5px;">${p.opts.map((o, i) => `(${'ABCD'[i]}) ${o}`).join(' &nbsp; ')}</div>
+        <div style="font-weight:650;margin:8px 0;font-size:14px;line-height:1.55;">${formatMathInline(p.q)}</div>
+        <div class="muted" style="font-size:12.5px;line-height:1.6;">${p.opts.map((o, i) => `(${'ABCD'[i]}) ${formatMathInline(o)}`).join(' &nbsp;·&nbsp; ')}</div>
         <div id="psol_${idx}" class="solution-box" style="display:none;margin-top:8px;">
-          <strong>Answer: (${'ABCD'[p.ans]}) ${p.opts[p.ans]}</strong> — ${p.sol || ''}
+          <strong>Answer: (${'ABCD'[p.ans]}) ${formatMathInline(p.opts[p.ans])}</strong>${formatStepByStep(p.sol || '')}
         </div>
       </div>
     `).join('');
@@ -4558,9 +4613,9 @@ ${a} × ${b} + ${c}`,
     $('sniperSolBox').style.display = 'none';
     const box = $('sniperQuestionBox');
     box.innerHTML = `
-      <div class="q-stem">${snState.q.q}</div>
+      <div class="q-stem">${formatMathInline(snState.q.q)}</div>
       <div class="opt-grid" id="sniperOpts">
-        ${snState.q.opts.map((o, i) => `<button class="opt-btn" data-snopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${snState.q.opts.map((o, i) => `<button class="opt-btn" data-snopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
     `;
     box.querySelectorAll('[data-snopt]').forEach(btn => {
@@ -4579,7 +4634,7 @@ ${a} × ${b} + ${c}`,
         if (ok) awardRewards(sec <= 10 ? 28 : 16, sec <= 10 ? 12 : 6, sec <= 10 ? '⚡ SNIPER KILL (<10s)!' : '');
         const sol = $('sniperSolBox');
         sol.style.display = 'block';
-        sol.innerHTML = `<strong>${ok ? (sec <= 10 ? '⚡ Sniper Kill!' : '✅ Correct!') : '❌ Missed!'} (${sec.toFixed(1)}s)</strong><br>${snState.q.sol}`;
+        sol.innerHTML = `<strong>${ok ? (sec <= 10 ? '⚡ Sniper Kill!' : '✅ Correct!') : '❌ Missed!'} (${sec.toFixed(1)}s)</strong>${formatStepByStep(snState.q.sol)}`;
       });
     });
     snState.timerId = setInterval(() => {
@@ -5077,9 +5132,9 @@ ${a} × ${b} + ${c}`,
     $('npFeedback').style.display = 'none';
     const box = $('npQuestionBox');
     box.innerHTML = `
-      <div class="q-stem" style="margin-top:0;">${np.q.q}</div>
+      <div class="q-stem" style="margin-top:0;">${formatMathInline(np.q.q)}</div>
       <div class="opt-grid">
-        ${np.q.opts.map((o, i) => `<button class="opt-btn" data-npopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+        ${np.q.opts.map((o, i) => `<button class="opt-btn" data-npopt="${i}"><span class="opt-key">${'ABCD'[i]}</span><span>${formatMathInline(o)}</span></button>`).join('')}
       </div>
     `;
     box.querySelectorAll('[data-npopt]').forEach(btn => {
@@ -5108,7 +5163,7 @@ ${a} × ${b} + ${c}`,
     $('npStreakChip').textContent = `Streak: ${np.streak}`;
     const fb = $('npFeedback');
     fb.style.display = 'block';
-    fb.innerHTML = `<strong>${ok ? '⚡ Mental Kill!' : (choice === -1 ? '⏱️ 15s Timeout!' : '❌ Missed!')}</strong> ${np.q.sol}`;
+    fb.innerHTML = `<strong>${ok ? '⚡ Mental Kill!' : (choice === -1 ? '⏱️ 15s Timeout!' : '❌ Missed!')}</strong>${formatStepByStep(np.q.sol)}`;
     $('npStartBtn').textContent = 'Next 15s Kill →';
   }
   $('npStartBtn').addEventListener('click', nextNoPenQ);
@@ -6601,9 +6656,21 @@ create policy "Users manage own save" on public.hunter_saves
   if ($('launchOptimal25Btn')) $('launchOptimal25Btn').addEventListener('click', launchOptimal25);
   if ($('launchInterleavedBtn')) $('launchInterleavedBtn').addEventListener('click', launchInterleavedMix);
   if ($('launchDiagnosticBtn')) $('launchDiagnosticBtn').addEventListener('click', openDiagnosticModal);
-  if ($('closeDiagModalBtn')) $('closeDiagModalBtn').addEventListener('click', () => {
+  function closeDiagnosticModal() {
     clearInterval(diagState.timerId);
-    $('diagnosticModal').style.display = 'none';
+    diagState.active = false;
+    if ($('diagnosticModal')) $('diagnosticModal').style.display = 'none';
+  }
+  if ($('closeDiagModalBtn')) $('closeDiagModalBtn').addEventListener('click', closeDiagnosticModal);
+  if ($('diagnosticModal')) {
+    $('diagnosticModal').addEventListener('click', (e) => {
+      if (e.target === $('diagnosticModal')) closeDiagnosticModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('diagnosticModal') && $('diagnosticModal').style.display === 'flex') {
+      closeDiagnosticModal();
+    }
   });
 
   // Hook renderPersonalCoach so Quadrant Matrix, Elo, Bottleneck & Playbook always stay synced
@@ -7113,6 +7180,121 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
 
+  /* =========================================================================
+   * 16M. ZERO-FRICTION UX & ADAPTIVE FATIGUE / ELO TIER-UP ENGINE
+   * ========================================================================= */
+  if ($('dgToggleFiltersBtn') && $('dgFiltersWrap')) {
+    $('dgToggleFiltersBtn').addEventListener('click', () => {
+      const wrap = $('dgFiltersWrap');
+      const isOpen = wrap.style.display === 'block';
+      wrap.style.display = isOpen ? 'none' : 'block';
+      $('dgToggleFiltersBtn').textContent = isOpen ? '⚙️ Filters' : '✓ Hide Filters';
+    });
+  }
+  document.querySelectorAll('#dgQuickSubjBar [data-qsubj-start]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.qsubjStart;
+      if ($('dgFiltersWrap')) $('dgFiltersWrap').style.display = 'none';
+      if ($('dgToggleFiltersBtn')) $('dgToggleFiltersBtn').textContent = '⚙️ Filters';
+      if (target === 'Optimal25') {
+        launchOptimal25();
+        return;
+      }
+      if ($('dungeonSubjectSel')) $('dungeonSubjectSel').value = target;
+      dgState.mode = 'endless';
+      populatePatternSelect();
+      startDungeonSession();
+      toast(`▶ Practicing ${target} (Adaptive Difficulty)`);
+    });
+  });
+
+  // Session Fatigue / Tilt Detector + Live Elo Tier-Up Feedback
+  let rollingRecentOutcomes = [];
+  const _prevHandleDg2 = handleDungeonAnswer;
+  handleDungeonAnswer = function(choiceIdx) {
+    const q = dgState.currentQ;
+    const key = q ? (q.patternId || `${q.subject}_${q.pattern}`) : null;
+    const prevTier = key ? getTargetDiffFromElo(getTopicEloObj(key, q.subject, q.pattern).rating) : null;
+
+    _prevHandleDg2(choiceIdx);
+
+    if (!q) return;
+    const isCorrect = choiceIdx === q.ans;
+    rollingRecentOutcomes = [...rollingRecentOutcomes.slice(-4), isCorrect];
+
+    if (key && prevTier) {
+      const newRating = getTopicEloObj(key, q.subject, q.pattern).rating;
+      const newTier = getTargetDiffFromElo(newRating);
+      if (isCorrect && prevTier !== newTier && ((prevTier === 'Easy' && newTier === 'Medium') || (prevTier === 'Medium' && newTier === 'Hard'))) {
+        toast(`🚀 Adaptive Level Up in ${q.pattern || q.topic}: ${prevTier} → ${newTier} (Elo ${newRating})`);
+      }
+    }
+
+    const fBox = $('dgFatigueBox');
+    if (fBox) {
+      const recentMisses = rollingRecentOutcomes.filter(x => !x).length;
+      if (rollingRecentOutcomes.length >= 5 && recentMisses >= 4) {
+        fBox.style.display = 'flex';
+        fBox.innerHTML = `
+          <div><strong>🧠 Fatigue Check:</strong> 4 of your last 5 were misses — pushing while tired locks in mistakes. Take a quick reset or rebuild momentum:</div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-sm" id="dgEasyRebuildBtn">🟢 Switch to Easy Warmup</button>
+            <button type="button" class="btn btn-primary btn-sm" id="dgFlashBreakBtn">🃏 3-Min Flashcards</button>
+          </div>
+        `;
+        $('dgEasyRebuildBtn').addEventListener('click', () => {
+          rollingRecentOutcomes = [];
+          fBox.style.display = 'none';
+          if ($('dungeonDiffSel')) $('dungeonDiffSel').value = '1';
+          dgState.diffMode = '1';
+          nextDungeonQuestion();
+          toast('🟢 Switched to Foundation difficulty to rebuild momentum!');
+        });
+        $('dgFlashBreakBtn').addEventListener('click', () => {
+          rollingRecentOutcomes = [];
+          fBox.style.display = 'none';
+          openVaultSubtab('learn');
+          const b = document.querySelector('[data-learnmode="flashcards"]');
+          if (b) b.click();
+        });
+      } else if (isCorrect) {
+        fBox.style.display = 'none';
+      }
+    }
+  };
+
+  // Desktop Keyboard Shortcuts in Topic Practice (1-4 / A-D to answer, Enter/Space for Next, H for Hint, Esc to close modals)
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if ($('diagnosticModal') && $('diagnosticModal').style.display === 'flex') return;
+    const modal = $('modalBackdrop');
+    if (modal && modal.classList.contains('open')) {
+      if (e.key === 'Escape') closeModal();
+      return;
+    }
+    const dgTab = $('tab-dungeon');
+    if (!dgTab || !dgTab.classList.contains('active') || !dgState.currentQ) return;
+
+    const k = e.key.toLowerCase();
+    if (!dgState.answered) {
+      const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+      if (k in idxMap) {
+        const btns = document.querySelectorAll('#dgOpts .opt-btn');
+        if (btns[idxMap[k]] && !btns[idxMap[k]].disabled) {
+          e.preventDefault();
+          btns[idxMap[k]].click();
+        }
+      } else if (k === 'h' && $('dgHintBtn')) {
+        e.preventDefault();
+        $('dgHintBtn').click();
+      }
+    } else if ((e.key === 'Enter' || e.key === ' ') && $('dgNextBtn')) {
+      e.preventDefault();
+      $('dgNextBtn').click();
+    }
+  });
+
   initPersistentSession();
   resetDest(false);
   renderPyqVault();
@@ -7126,21 +7308,5 @@ create policy "Users manage own save" on public.hunter_saves
 })();
 </script>
 
-<!-- 15-MINUTE ADAPTIVE ONBOARDING DIAGNOSTIC MODAL -->
-<div id="diagnosticModal" class="diag-modal-backdrop" role="dialog" aria-modal="true" aria-label="15-Minute Adaptive Calibration Diagnostic">
-  <div class="diag-modal-card">
-    <div class="flex-between mb-12">
-      <div>
-        <div class="card-title">🧭 15-Minute Adaptive Calibration Diagnostic</div>
-        <div class="card-sub" id="diagSubtitle">20 rapid questions across Quant, Reasoning, English &amp; GA to calibrate your per-topic Skill Ratings &amp; Week-1 plan.</div>
-      </div>
-      <div class="flex-row">
-        <span class="stat-pill mono" id="diagTimerChip">15:00</span>
-        <button id="closeDiagModalBtn" class="btn btn-sm">✕</button>
-      </div>
-    </div>
-    <div id="diagBody"></div>
-  </div>
-</div>
 </body>
 </html>
