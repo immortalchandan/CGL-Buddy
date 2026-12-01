@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>ARISE // CGL SYSTEM v3 — Solo Leveling SSC CGL Engine</title>
+<title>ARISE CGL — Adaptive SSC CGL Prep</title>
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
@@ -860,6 +860,26 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   background:var(--success); color:#04130c; border-color:var(--success);
 }
 .prose-stack p { max-width:68ch; }
+
+/* === TCS iON OFFICIAL SSC CGL CBT EXAM-HALL PALETTE === */
+.cbt-legend-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+  margin-bottom:12px; font-size:11.5px; color:var(--text-secondary);
+}
+.cbt-leg-item { display:flex; align-items:center; gap:6px; }
+.cbt-badge {
+  min-width:22px; height:20px; border-radius:6px; display:inline-flex;
+  align-items:center; justify-content:center; font-weight:800; font-size:11px; color:#fff;
+}
+.cbt-badge.b-ans, .pal-dot.cbt-ans { background:#16a34a !important; border-color:#22c55e !important; color:#fff !important; }
+.cbt-badge.b-notans, .pal-dot.cbt-notans { background:#dc2626 !important; border-color:#ef4444 !important; color:#fff !important; }
+.cbt-badge.b-mark, .pal-dot.cbt-mark { background:#7c3aed !important; border-color:#a78bfa !important; color:#fff !important; border-radius:999px !important; }
+.cbt-badge.b-ansmark, .pal-dot.cbt-ansmark {
+  background:#7c3aed !important; border-color:#22c55e !important; color:#fff !important;
+  border-radius:999px !important; position:relative; box-shadow:inset 0 0 0 2px #22c55e;
+}
+.cbt-badge.b-unvis { background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text); }
+.pal-dot.current { outline:2px solid var(--accent); outline-offset:2px; transform:scale(1.06); }
 </style>
 </head>
 <body>
@@ -877,9 +897,9 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div>
         <div class="brand-title">ARISE CGL</div>
         <div class="hunter-line">
-          <button id="editNameBtn" class="hunter-name-btn" title="Edit Your Name">Sung Jin-Woo</button>
+          <button id="editNameBtn" class="hunter-name-btn" title="Edit Your Name">Aspirant</button>
           <span id="hudRankBadge" class="rank-badge rpg-hidden">E-Rank</span>
-          <span id="hudTitleTag" class="chip rpg-hidden">Awakened Aspirant</span>
+          <span id="hudTitleTag" class="chip rpg-hidden">SSC CGL Aspirant</span>
         </div>
       </div>
     </div>
@@ -1227,11 +1247,11 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div>
           <label class="kpi-label" for="dungeonDiffSel">Difficulty Tier</label>
           <select id="dungeonDiffSel" class="select" style="margin-top:6px;">
-            <option value="auto">Auto-Escalate (E → S Rank)</option>
-            <option value="1">E-Rank (Foundation)</option>
-            <option value="2">C-Rank (Exam Standard)</option>
-            <option value="3">A-Rank (Trap Variant)</option>
-            <option value="4">S-Rank (Monarch Speed)</option>
+            <option value="auto">Auto-Adaptive (Matches Your Elo)</option>
+            <option value="1">Easy (Foundation)</option>
+            <option value="2">Medium (Exam Standard)</option>
+            <option value="3">Hard (Tier-2 Traps)</option>
+            <option value="4">Topper Speed</option>
           </select>
         </div>
         <div style="display:flex;align-items:flex-end;">
@@ -1246,14 +1266,14 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div class="flex-between mb-12">
         <div class="flex-row">
           <span class="chip" id="dgPatternChip">Select a pattern &amp; enter</span>
-          <span class="chip chip-warn" id="dgRankChip">Rank: E</span>
+          <span class="chip chip-warn" id="dgRankChip">Level: Easy</span>
           <span class="chip" id="dgEloChip">Skill Elo: 1200</span>
           <span class="chip" id="dgGoalChip">Goal: 8/10 Acc &amp; ≤35s avg</span>
         </div>
         <div class="flex-row">
           <span class="stat-pill mono">⏱️ <span id="dgTimer">0.0s</span></span>
           <span class="stat-pill">🔥 Streak: <span id="dgStreak">0</span></span>
-          <button id="dgUse5050Btn" class="btn btn-sm" title="Use 50/50 Rune from Inventory">✂️ 50/50 (<span id="dg5050Count">0</span>)</button>
+          <button id="dgUse5050Btn" class="btn btn-sm" title="Use 50/50 Hint from Inventory">✂️ 50/50 (<span id="dg5050Count">0</span>)</button>
           <button id="dgHintBtn" class="btn btn-sm">💡 Formula Hint</button>
           <button id="dgScratchBtn" class="btn btn-sm">✏️ Rough Sheet</button>
         </div>
@@ -1273,7 +1293,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div id="dgHintBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--warning);"></div>
 
       <div id="dgQuestionWrap">
-        <p class="muted">Choose a subject and micro-pattern above, then click <strong>Enter Pattern Dungeon</strong> to launch infinite back-to-back variations.</p>
+        <p class="muted">Choose a subject and micro-pattern above, then click <strong>Enter Topic Practice</strong> to launch infinite back-to-back variations.</p>
       </div>
 
       <div id="dgConfidenceBar" class="conf-bar" style="display:none;">
@@ -1359,6 +1379,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <button id="startRedGateBtn" class="btn btn-primary">▶ Start Mock Test</button>
         <button id="startWeeklyLiveMockBtn" class="btn btn-primary" style="background:linear-gradient(135deg,#0284c7,#7c3aed);">🏆 Start Weekly All-India Live Mock</button>
         <button id="rgWarmupBtn" class="btn">🔥 3-Min Anti-Repeat Warmup</button>
+        <button type="button" id="rgColdStartBtn" class="btn">⚡ 5-Min Pre-Mock Warmup</button>
       </div>
       <div id="weeklyMockPanel" class="roi-card mt-12">
         <div class="flex-between mb-8" style="gap:8px;flex-wrap:wrap;">
@@ -1440,19 +1461,23 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <div class="flex-between mt-16">
             <div class="flex-row">
               <button id="rgPrevBtn" class="btn btn-sm">← Prev</button>
-              <button id="rgClearBtn" class="btn btn-sm">Clear</button>
-              <button id="rgMarkBtn" class="btn btn-sm">🔖 Mark Review</button>
+              <button id="rgClearBtn" class="btn btn-sm">Clear Response</button>
+              <button id="rgMarkBtn" class="btn btn-sm">🟣 Mark for Review &amp; Next</button>
             </div>
             <button id="rgNextBtn" class="btn btn-primary btn-sm">Save &amp; Next →</button>
           </div>
         </div>
 
         <div class="glass card">
-          <div class="card-title mb-12">🗺️ Question Palette</div>
+          <div class="flex-between mb-12">
+            <div class="card-title">🖥️ TCS iON Question Palette</div>
+            <span class="chip chip-ok">CBT Mode</span>
+          </div>
+          <div id="rgCbtLegend" class="cbt-legend-grid"></div>
+          <button type="button" id="rgRound2Btn" class="btn btn-sm mb-12" style="width:100%;">⚡ Round 2: Jump to Marked / Unanswered</button>
           <div id="rgPalette" class="palette-grid"></div>
-          <div class="mt-16 muted" style="font-size:12px;line-height:1.6;">
-            <div>🟢 Answered &nbsp; 🟣 Marked &nbsp; ⬜ Unvisited</div>
-            <div class="mt-12" id="rgSectionLockInfo">Sectional Lock Active: Cannot return once locked.</div>
+          <div class="mt-16 muted" style="font-size:11.5px;line-height:1.55;">
+            <div id="rgSectionLockInfo">Sectional Lock Active: Answered &amp; Marked questions are evaluated. Cannot return once section locks.</div>
           </div>
         </div>
       </div>
@@ -1500,6 +1525,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         </div>
         <select id="gymModeSel" class="select" style="width:auto;">
           <option value="mixed">Mixed Calculation Blitz</option>
+          <option value="slow">🎯 Slow Facts Only (Adaptive)</option>
           <option value="squares">Squares &amp; Cubes</option>
           <option value="frac">Fraction ↔ Percentage</option>
           <option value="mult">2-Digit × 2-Digit Speed</option>
@@ -1592,7 +1618,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div id="arena-sniper" class="glass card" style="display:none;">
       <div class="card-header">
         <div>
-          <div class="card-title">⚡ Math Shortcuts Lab (&lt;10s Mental Kills)</div>
+          <div class="card-title">⚡ 10-Second Option-Elimination &amp; Math Shortcuts Lab</div>
           <div class="card-sub">Solve Quant without full calculation using Unit Digit, Digital Sum (Mod 9), Divisibility (11), and Value Putting.</div>
         </div>
         <div class="flex-row">
@@ -1603,7 +1629,16 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
             <option value="div11">Divisibility by 11</option>
             <option value="valput">Value Putting (θ=45° / x=1)</option>
           </select>
-          <button id="sniperNextBtn" class="btn btn-primary btn-sm">⚡ New Target</button>
+          <button id="sniperNextBtn" class="btn btn-primary btn-sm">▶ Next Question</button>
+        </div>
+      </div>
+      <div class="flex-between mb-12" style="gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+        <span style="font-size:12.5px;font-weight:700;">⚡ 10s Elimination Checklist:</span>
+        <div class="flex-row" style="gap:5px;flex-wrap:wrap;">
+          <span class="chip">1. Unit Digit</span>
+          <span class="chip">2. Digital Sum (C9)</span>
+          <span class="chip">3. 11-Divisibility</span>
+          <span class="chip">4. Range Estimate</span>
         </div>
       </div>
       <div class="flex-between mb-12">
@@ -1618,6 +1653,19 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 
     <!-- SUB-ARENA F: TIER-2 ENGLISH HEAVYWEIGHT LAB (PQRS, CLOZE, ROOTS) -->
     <div id="arena-englab" class="glass card" style="display:none;">
+      <div class="roi-card" style="margin-top:0;margin-bottom:14px;">
+        <div class="flex-between mb-8" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong>🔥 Daily 5-Min Tier-2 English Vocab, Idioms &amp; Prepositions (135-Mark Edge)</strong>
+            <div class="muted" style="font-size:12px;" id="engDailyProgress">Card 1 / 15 · High-frequency SSC CGL Tier-2 retention loop</div>
+          </div>
+          <div class="flex-row">
+            <button type="button" id="engDailyRevealBtn" class="btn btn-primary btn-sm">Reveal Meaning</button>
+            <button type="button" id="engDailyNextBtn" class="btn btn-sm">Next →</button>
+          </div>
+        </div>
+        <div id="engDailyCardBox" style="padding:10px 12px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border);"></div>
+      </div>
       <div class="card-header">
         <div>
           <div class="card-title">📖 Tier-2 English Heavyweight Lab (135-Mark Booster)</div>
@@ -1875,7 +1923,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <div class="card-header">
             <div>
               <div class="card-title">🛒 Power-Ups Store</div>
-              <div class="card-sub">Spend Mana Crystals on combat runes &amp; streak shields.</div>
+              <div class="card-sub">Spend Points on combat runes &amp; streak shields.</div>
             </div>
             <span class="stat-pill">💎 <span id="shopCrystals">250</span></span>
           </div>
@@ -1956,8 +2004,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   ];
 
   const SHOP_ITEMS = [
-    { id: 'rune5050', name: '50/50 Elimination Rune', cost: 40, icon: '✂️', desc: 'Removes 2 wrong options in Dungeon or Red Gate.' },
-    { id: 'runeFreeze', name: 'Time Freeze Rune', cost: 50, icon: '❄️', desc: 'Pauses Red Gate sectional clock for 30 seconds.' },
+    { id: 'rune5050', name: '50/50 Elimination Rune', cost: 40, icon: '✂️', desc: 'Removes 2 wrong options in Dungeon or Mock Test.' },
+    { id: 'runeFreeze', name: 'Time Freeze Rune', cost: 50, icon: '❄️', desc: 'Pauses Mock Test sectional clock for 30 seconds.' },
     { id: 'shield', name: 'Streak Freeze Shield', cost: 80, icon: '🛡️', desc: 'Protects your 7-day streak from Penalty failure.' },
     { id: 'potion', name: 'Elixir of Monarch (+120 XP)', cost: 65, icon: '🧪', desc: 'Instant XP boost toward your next Hunter Rank.' }
   ];
@@ -1975,8 +2023,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     return {
       theme: 'dark',
       tierMode: 'T1',
-      hunterName: 'Sung Jin-Woo',
-      title: 'Awakened Aspirant',
+      hunterName: 'Aspirant',
+      title: 'SSC CGL Aspirant',
       level: 1,
       xp: 0,
       crystals: 250,
@@ -1995,7 +2043,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       dailyQuests: [
         { id: 'dq1', label: 'Solve 10 Quant / Reasoning Variations', progress: 0, target: 10, done: false },
         { id: 'dq2', label: 'Complete 1 Speed-Math or DEST Typing Practice', progress: 0, target: 1, done: false },
-        { id: 'dq3', label: 'Learn 1 Concept or Review 5 Flashcards / Grimoire', progress: 0, target: 5, done: false },
+        { id: 'dq3', label: 'Learn 1 Concept or Review 5 Flashcards / Formulas', progress: 0, target: 5, done: false },
         { id: 'dq4', label: 'Revise 1 Saved Mistake or Complete a Mock Test', progress: 0, target: 1, done: false }
       ],
       dailyClaimed: false,
@@ -2026,7 +2074,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       diagnosticReport: null,
       mockHistory: [],
       dreamPost: 'excise',
-      pendingReports: []
+      pendingReports: [],
+      slowMathFacts: {}
     };
   }
 
@@ -2362,7 +2411,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     if (!pool.length && subjLower) {
       pool = allDb.filter(x => String(x.subject || '').toLowerCase() === subjLower);
     }
-    if (!pool.length) {
+    // Only fall back to allDb when NO specific subject was requested (prevents Quant leaking into Reasoning/English/Computer!)
+    if (!pool.length && !subjLower) {
       pool = allDb;
     }
     if (!pool.length) {
@@ -2458,7 +2508,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function extractShadow(qObj) {
     const exists = state.shadows.some(s => s.q === qObj.q);
     if (exists) {
-      toast('This Shadow is already in your Shadow Army.');
+      toast('This question is already saved in your Mistake Vault.');
       return;
     }
     state.shadows.unshift({
@@ -2472,7 +2522,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     saveState();
     renderHud();
     renderShadowArmy();
-    toast('👤 ARISE! Shadow extracted into your Shadow Army.');
+    toast('👤 🔖 Saved to Mistake Vault for spaced revision.');
   }
 
   /* =========================================================================
@@ -2685,7 +2735,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       `;
     });
     if (!totalErr) {
-      html += `<div class="muted" style="font-size:12px;margin-top:8px;">Solve questions in Pattern Dungeon or Red Gate to populate live error diagnostics.</div>`;
+      html += `<div class="muted" style="font-size:12px;margin-top:8px;">Solve questions in Topic Practice or Mock Test to populate live error diagnostics.</div>`;
     }
     mWrap.innerHTML = html;
   }
@@ -2773,7 +2823,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     dgState.answered = false;
     dgState.qStartTs = Date.now();
 
-    const rankNames = ['E-Rank', 'C-Rank', 'A-Rank', 'S-Rank'];
+    const rankNames = ['Easy', 'Medium', 'Hard', 'Topper Speed'];
     const budget = SPEED_BUDGET[q.subject] || 35;
     $('dgPatternChip').textContent = `${q.subject} · ${q.pattern}`;
     $('dgRankChip').textContent = `Difficulty: ${rankNames[effDiff - 1]}`;
@@ -2916,7 +2966,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       durSec: d.mins * 60 + agiBonus,
       questions: Array.from({ length: qPerSec }, () => ({
         ...generateQuestionFor(d.subject, null, 2),
-        userAns: null, marked: false, eliminated: [], timeSpent: 0
+        userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0
       }))
     }));
 
@@ -2989,16 +3039,29 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       });
     });
 
+    q.visited = true;
+    let cAns = 0, cNotAns = 0, cMark = 0, cAnsMark = 0, cUnvis = 0;
     const pal = $('rgPalette');
     pal.innerHTML = sec.questions.map((item, i) => {
-      const cls = [
-        'pal-dot',
-        i === rg.qIdx ? 'current' : '',
-        item.userAns !== null ? 'answered' : '',
-        item.marked ? 'marked' : ''
-      ].join(' ');
-      return `<button class="${cls}" data-pidx="${i}">${i + 1}</button>`;
+      let stateCls = '';
+      if (item.userAns !== null && item.marked) { stateCls = 'cbt-ansmark'; cAnsMark++; }
+      else if (item.userAns !== null) { stateCls = 'cbt-ans'; cAns++; }
+      else if (item.marked) { stateCls = 'cbt-mark'; cMark++; }
+      else if (item.visited) { stateCls = 'cbt-notans'; cNotAns++; }
+      else { cUnvis++; }
+      const cls = ['pal-dot', i === rg.qIdx ? 'current' : '', stateCls].filter(Boolean).join(' ');
+      return `<button class="${cls}" data-pidx="${i}" title="Q${i + 1}">${i + 1}</button>`;
     }).join('');
+    const leg = $('rgCbtLegend');
+    if (leg) {
+      leg.innerHTML = `
+        <div class="cbt-leg-item"><span class="cbt-badge b-ans">${cAns}</span> Answered</div>
+        <div class="cbt-leg-item"><span class="cbt-badge b-notans">${cNotAns}</span> Not Answered</div>
+        <div class="cbt-leg-item"><span class="cbt-badge b-mark">${cMark}</span> Marked</div>
+        <div class="cbt-leg-item"><span class="cbt-badge b-ansmark">${cAnsMark}</span> Ans &amp; Marked</div>
+        <div class="cbt-leg-item"><span class="cbt-badge b-unvis">${cUnvis}</span> Not Visited</div>
+      `;
+    }
     pal.querySelectorAll('.pal-dot').forEach(d => {
       d.addEventListener('click', () => { rg.qIdx = Number(d.dataset.pidx); renderRedGateQuestion(); });
     });
@@ -3036,7 +3099,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       return `<tr><td><strong>${sec.name}</strong></td><td>${c}</td><td>${w}</td><td>${u}</td><td class="mono"><strong>${sc.toFixed(2)} / ${mx}</strong></td></tr>`;
     }).join('');
 
-    awardRewards(110 + Math.max(0, Math.round(totalScore * 2)), 55, '⛩️ Red Gate Cleared'); incrementDailyQuest('dq4', 1);
+    awardRewards(110 + Math.max(0, Math.round(totalScore * 2)), 55, '⛩️ Mock Test Completed'); incrementDailyQuest('dq4', 1);
     const rep = $('rgReport');
     rep.style.display = 'block';
     rep.innerHTML = `
@@ -3400,7 +3463,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function renderShadowArmy() {
     const wrap = $('shadowArmyList');
     if (!state.shadows.length) {
-      wrap.innerHTML = `<div class="muted">No Shadows extracted yet. When you miss a question in Pattern Dungeon, Red Gate, or Boss Raids, click <strong>ARISE</strong> to capture and purify it here.</div>`;
+      wrap.innerHTML = `<div class="muted">No saved mistakes yet. When you miss a question in Topic Practice or Mock Tests, tap <strong>Save to Mistake Vault</strong> to revise it here.</div>`;
       return;
     }
     wrap.innerHTML = state.shadows.slice(0, 25).map(s => {
@@ -3434,7 +3497,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     if (!sh) return;
     openModal(`
       <div class="flex-between mb-12">
-        <div class="card-title">👤 Shadow Re-Battle (${SHADOW_RANKS[sh.level]})</div>
+        <div class="card-title">👤 Mistake Revision (${SHADOW_RANKS[sh.level]})</div>
         <button class="btn btn-sm" id="closeModBtn">✕</button>
       </div>
       <div class="chip mb-12">${sh.subject} · ${sh.pattern}</div>
@@ -3476,7 +3539,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     $('statPointsVal').textContent = state.statPoints;
     const defs = [
       { k: 'STR', name: 'Strength (STR)', perk: '+8% XP & +3 Boss Crit DMG per point' },
-      { k: 'AGI', name: 'Agility (AGI)', perk: '+5s Red Gate sectional buffer per point' },
+      { k: 'AGI', name: 'Agility (AGI)', perk: '+5s Mock Test sectional buffer per point' },
       { k: 'INT', name: 'Intelligence (INT)', perk: 'Enhances Formula Hints & Mastery insight' },
       { k: 'PER', name: 'Perception (PER)', perk: '+8% Mana Crystal drops per point' }
     ];
@@ -3570,7 +3633,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       const q = qs[idx];
       openModal(`
         <div class="flex-between mb-12">
-          <div class="card-title" style="color:var(--danger);">⚠️ PENALTY ZONE (${idx + 1}/3)</div>
+          <div class="card-title" style="color:var(--danger);">⚠️ MISSED-DAY CATCHUP (${idx + 1}/3)</div>
           <span class="stat-pill mono" id="penTimer">⏱️ 20s</span>
         </div>
         <div class="q-stem">${formatMathInline(q.q)}</div>
@@ -3705,14 +3768,14 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   });
   $('dgUse5050Btn').addEventListener('click', () => {
     if (!dgState.currentQ || dgState.answered) return;
-    if ((state.inventory.rune5050 || 0) <= 0) { toast('No 50/50 Runes left! Buy more in System Shop.'); return; }
+    if ((state.inventory.rune5050 || 0) <= 0) { toast('No 50/50 Hints left! Buy more in Practice Tools.'); return; }
     state.inventory.rune5050 -= 1;
     saveState(); renderHud();
     const wrongs = shuffle([0, 1, 2, 3].filter(i => i !== dgState.currentQ.ans)).slice(0, 2);
     document.querySelectorAll('#dgOpts .opt-btn').forEach((btn, idx) => {
       if (wrongs.includes(idx)) btn.classList.add('eliminated');
     });
-    toast('✂️ 50/50 Rune activated!');
+    toast('✂️ 50/50 Hint activated!');
   });
   $('dgAriseBtn').addEventListener('click', () => {
     if (dgState.currentQ) extractShadow(dgState.currentQ);
@@ -3723,7 +3786,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     toast(`Mistake tagged as ${e.target.value}`);
   });
 
-  // Red Gate bindings
+  // Mock Test bindings
   $('startRedGateBtn').addEventListener('click', startRedGate);
   $('rgPrevBtn').addEventListener('click', () => { if (rg.qIdx > 0) { rg.qIdx--; renderRedGateQuestion(); } });
   $('rgNextBtn').addEventListener('click', () => {
@@ -3745,13 +3808,13 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     toast('❄️ Sectional Clock Frozen for 30 seconds!');
   });
   $('rg5050Btn').addEventListener('click', () => {
-    if ((state.inventory.rune5050 || 0) <= 0) { toast('No 50/50 Runes left!'); return; }
+    if ((state.inventory.rune5050 || 0) <= 0) { toast('No 50/50 Hints left!'); return; }
     const q = rg.sections[rg.secIdx].questions[rg.qIdx];
     if (q.eliminated.length) return;
     state.inventory.rune5050 -= 1;
     q.eliminated = shuffle([0, 1, 2, 3].filter(i => i !== q.ans)).slice(0, 2);
     saveState(); renderHud(); renderRedGateQuestion();
-    toast('✂️ 50/50 Rune activated!');
+    toast('✂️ 50/50 Hint activated!');
   });
 
   // Speed-Math Gym bindings
@@ -3803,7 +3866,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   $('grimoireSearch').addEventListener('input', renderGrimoire);
   $('grimoireCatSel').addEventListener('change', renderGrimoire);
 
-  // Shadow Army due battle shortcut
+  // Mistake Vault due battle shortcut
   $('battleDueShadowBtn').addEventListener('click', () => {
     const due = state.shadows.find(s => s.level < 4 && Date.now() >= s.nextReviewTs) || state.shadows[0];
     if (!due) { toast('No Shadows in your army yet! Extract a mistake first.'); return; }
@@ -3978,7 +4041,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   renderRootTrees();
   renderRcLab();
   renderLiveGsFeed();
-    toast('🌍 Added to Live GS Quiz Bank & Pattern Dungeon!');
+    toast('🌍 Added to Live GS Quiz Bank & Topic Practice!');
   }
 
   async function syncHourlyGsFeed(silent = false) {
@@ -4087,7 +4150,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     }
   }, 60000 * 5);
 
-  // Desktop Keyboard Shortcuts for Pattern Dungeon (1-4 / A-D, Enter = Next, H = Hint)
+  // Desktop Keyboard Shortcuts for Topic Practice (1-4 / A-D, Enter = Next, H = Hint)
   document.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -4135,7 +4198,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function launchDailyQuest(dqId) {
     if (dqId === 'dq1') {
       launchPatternDungeon('Quant', 'q_dishonest');
-      toast('⚔️ Launched Daily Quest: Quant / Reasoning Pattern Dungeon!');
+      toast('⚔️ Launched Daily Quest: Quant / Reasoning Topic Practice!');
     } else if (dqId === 'dq2') {
       switchTab('arena');
       const gymBtn = document.querySelector('[data-subarena="gym"]');
@@ -4151,7 +4214,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         if (due) openShadowRebattleModal(due.id);
       } else {
         switchTab('redgate');
-        toast('⛩️ Launched Daily Quest: 2026 Red Gate Sectional Mock!');
+        toast('⛩️ Launched Daily Quest: 2026 Mock Test Sectional Mock!');
       }
     }
   }
@@ -4464,7 +4527,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="card-title">🔥 3-Minute Pre-Mock Anti-Repeat Warmup</div>
         <button class="btn btn-sm" id="closeWarmupBtn">✕</button>
       </div>
-      <p class="muted mb-12">Scan your top 5 mistake traps &amp; high-yield formulas right before entering the Red Gate so you never repeat them.</p>
+      <p class="muted mb-12">Scan your top 5 mistake traps &amp; high-yield formulas right before entering the Mock Test so you never repeat them.</p>
       ${items.map((it, i) => `
         <div class="lesson-block" style="margin-top:8px;">
           <strong>${i + 1}. ${it.title}</strong><br>
@@ -4473,7 +4536,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       `).join('')}
       <div class="flex-between mt-16">
         <button class="btn btn-sm" id="warmupDoneBtn">Close</button>
-        <button class="btn btn-primary btn-sm" id="warmupLaunchRgBtn">⛩️ Warmup Done — Enter Red Gate</button>
+        <button class="btn btn-primary btn-sm" id="warmupLaunchRgBtn">⛩️ Warmup Done — Enter Mock Test</button>
       </div>
     `);
     $('closeWarmupBtn').addEventListener('click', closeModal);
@@ -5074,7 +5137,7 @@ ${a} × ${b} + ${c}`,
     });
   });
 
-  // Custom Targeted Mini-Mock Launcher (uses full Red Gate engine)
+  // Custom Targeted Mini-Mock Launcher (uses full Mock Test engine)
   $('launchCustomMockBtn').addEventListener('click', () => {
     const subj = $('cmSubjSel').value;
     const count = Number($('cmCountSel').value);
@@ -5092,7 +5155,7 @@ ${a} × ${b} + ${c}`,
       durSec: mins * 60,
       questions: Array.from({ length: count }, () => ({
         ...generateQuestionFor(subj === 'Mixed' ? pick(allSubjs) : subj, null, 2),
-        userAns: null, marked: false, eliminated: [], timeSpent: 0
+        userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0
       }))
     }];
     $('rgLobby').style.display = 'none';
@@ -5195,7 +5258,7 @@ ${a} × ${b} + ${c}`,
           <button class="btn btn-sm" id="closePrintModBtn">✕</button>
         </div>
       </div>
-      <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;">1. Personal Shadow Army Traps &amp; Notes</div>
+      <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;">1. Personal Mistake Vault Traps &amp; Notes</div>
       ${shadowRows}
       <div style="font-weight:800;font-size:13.5px;margin:14px 0 6px;">2. Unmastered High-Yield Formulas &amp; Shortcuts</div>
       ${unmasteredFormulas || '<p class="muted">All Grimoire formulas mastered!</p>'}
@@ -5387,10 +5450,10 @@ create policy "Users manage own save" on public.hunter_saves
     const lastStr = cloud.lastSyncTs ? new Date(cloud.lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now';
     openModal(`
       <div class="flex-between mb-12">
-        <div class="card-title">${signedIn ? 'Hunter Account' : 'Sign In'}</div>
+        <div class="card-title">${signedIn ? 'Account' : 'Sign In'}</div>
         <button class="btn btn-sm" id="closeCloudModBtn">✕</button>
       </div>
-      <p class="muted mb-12" style="font-size:12.5px;">${signedIn ? 'Your XP, Shadow Army, Pattern Mastery, PYQs, and notes sync automatically across all your devices.' : 'Sign in or create an account to save your progress online and continue seamlessly from any device.'}</p>
+      <p class="muted mb-12" style="font-size:12.5px;">${signedIn ? 'Your XP, Mistake Vault, Pattern Mastery, PYQs, and notes sync automatically across all your devices.' : 'Sign in or create an account to save your progress online and continue seamlessly from any device.'}</p>
 
       ${signedIn ? `
         <div class="lesson-block" style="border-left-color:var(--success);margin-bottom:12px;">
@@ -5511,7 +5574,14 @@ create policy "Users manage own save" on public.hunter_saves
   function normalizeDbRow(r) {
     let opts = [];
     try { opts = Array.isArray(r.opts) ? r.opts : (typeof r.opts === 'string' ? JSON.parse(r.opts) : []); } catch (e) { opts = []; }
-    const subj = r.subject || 'GS';
+    const rawSubj = String(r.subject || 'GS').trim();
+    const sLow = rawSubj.toLowerCase();
+    const subj = /quant|math|arith|adv/.test(sLow) ? 'Quant'
+      : /reason|logic|intel/.test(sLow) ? 'Reasoning'
+      : /eng|vocab|gram|comp.*eng/.test(sLow) ? 'English'
+      : /comp|sql|dbms|excel|cyber/.test(sLow) ? 'Computer'
+      : /gs|ga|gk|general aware|polity|hist|geo|econ|sci|current/.test(sLow) ? 'GS'
+      : rawSubj;
     const pat = r.pattern || r.topic || 'General';
     const topic = (r.topic && r.topic !== 'General') ? r.topic : inferTopic(subj, pat);
     return {
@@ -5603,41 +5673,45 @@ create policy "Users manage own save" on public.hunter_saves
     if (!cloud.url || !cloud.anonKey) {
       const chip = $('cloudDbCountChip');
       if (chip) chip.textContent = '☁️ Local Bank';
-      return;
+      return 0;
     }
     const lockKey = subject || 'ALL';
-    if (window._cloudInFlight[lockKey]) return;
-    window._cloudInFlight[lockKey] = true;
-    try {
-      // 1. Try fast Postgres random sampler RPC first
-      const rpcRes = await fetch(`${cloud.url}/rest/v1/rpc/get_random_questions`, {
-        method: 'POST',
-        headers: sbHeaders(false),
-        body: JSON.stringify({ p_subject: subject, p_limit: limit })
-      });
-      if (rpcRes.ok) {
-        const rows = await rpcRes.json();
-        if (Array.isArray(rows) && rows.length) {
-          mergeCloudRows(rows);
-          return;
+    if (window._cloudInFlight[lockKey]) return window._cloudInFlight[lockKey];
+    const runPromise = (async () => {
+      try {
+        const rpcRes = await fetch(`${cloud.url}/rest/v1/rpc/get_random_questions`, {
+          method: 'POST',
+          headers: sbHeaders(false),
+          body: JSON.stringify({ p_subject: subject, p_limit: limit })
+        });
+        if (rpcRes.ok) {
+          const rows = await rpcRes.json();
+          if (Array.isArray(rows) && rows.length) {
+            return mergeCloudRows(rows);
+          }
         }
+        // Fallback: direct query with zero-offset guarantee (never returns empty on smaller subject pools)
+        const qFilter = subject ? `&subject=ilike.${encodeURIComponent(subject + '*')}` : '';
+        const res = await fetch(`${cloud.url}/rest/v1/questions?select=*${qFilter}&order=id.desc&limit=${limit}`, {
+          headers: sbHeaders(false)
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length) {
+            return mergeCloudRows(rows);
+          }
+        }
+        return 0;
+      } catch (e) {
+        const chip = $('cloudDbCountChip');
+        if (chip && !window._cloudQuestions.length) chip.textContent = '☁️ Offline Bank';
+        return 0;
+      } finally {
+        delete window._cloudInFlight[lockKey];
       }
-      // 2. Fallback: randomized range slice directly from public.questions
-      const randOffset = Math.floor(Math.random() * 400);
-      const qFilter = subject ? `&subject=eq.${encodeURIComponent(subject)}` : '';
-      const res = await fetch(`${cloud.url}/rest/v1/questions?select=*${qFilter}&order=id.desc`, {
-        headers: { ...sbHeaders(false), 'Range': `${randOffset}-${randOffset + limit - 1}` }
-      });
-      if (res.ok) {
-        const rows = await res.json();
-        mergeCloudRows(rows);
-      }
-    } catch (e) {
-      const chip = $('cloudDbCountChip');
-      if (chip && !window._cloudQuestions.length) chip.textContent = '☁️ Offline Bank';
-    } finally {
-      window._cloudInFlight[lockKey] = false;
-    }
+    })();
+    window._cloudInFlight[lockKey] = runPromise;
+    return runPromise;
   }
 
   // On page open: automatically load personalized chunks tailored to the user's weakest subjects
@@ -6139,9 +6213,9 @@ create policy "Users manage own save" on public.hunter_saves
 
   // Override startDungeonSession to clear smartQueue when user manually starts a normal drill
   const _baseStartDungeonSession = startDungeonSession;
-  startDungeonSession = function() {
+  startDungeonSession = async function() {
     smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
-    _baseStartDungeonSession();
+    return await _baseStartDungeonSession();
   };
 
   // Override nextDungeonQuestion to support SmartQueue, Elo chip, Confidence Bar, Interleaved hidden topic, and Prerequisite Rescue
@@ -7294,6 +7368,179 @@ create policy "Users manage own save" on public.hunter_saves
       $('dgNextBtn').click();
     }
   });
+
+  /* =========================================================================
+   * 16N. ALL 6 HIGH-ROI PERFORMANCE BOOSTERS (MARKS + SPEED + EXECUTION)
+   * ========================================================================= */
+
+  // BOOSTER 1: "Fix This Mock in 15 Mins" Auto-Remediation on Mock Report
+  const _prevFinishRgForRemed = finishRedGate;
+  finishRedGate = function() {
+    const weakPats = new Set();
+    const weakSubjs = new Set();
+    (rg.sections || []).forEach(sec => {
+      (sec.questions || []).forEach(q => {
+        const missed = q.userAns !== null && q.userAns !== q.ans;
+        const slow = (q.timeSpent || 0) >= 55;
+        if (missed || slow) {
+          if (q.pattern) weakPats.add(q.pattern);
+          if (q.subject) weakSubjs.add(q.subject);
+        }
+      });
+    });
+    _prevFinishRgForRemed();
+    const rep = $('rgReport');
+    if (rep && (weakPats.size > 0 || weakSubjs.size > 0)) {
+      const hdr = rep.querySelector('.card-header .flex-row');
+      if (hdr && !$('rgFixMock15Btn')) {
+        const btn = document.createElement('button');
+        btn.id = 'rgFixMock15Btn';
+        btn.className = 'btn btn-primary btn-sm';
+        btn.textContent = '🎯 Fix This Mock in 15 Mins';
+        btn.addEventListener('click', async () => {
+          const pool = (window._cloudQuestions || []).filter(q => weakPats.has(q.pattern) || weakSubjs.has(q.subject));
+          const items = pool.sort(() => Math.random() - 0.5).slice(0, 15);
+          if (!items.length) { launchOptimal25(); return; }
+          smartQueue = { active: true, mode: 'optimal25', items, idx: 0, hideTopic: false };
+          dgState.mode = 'unlimited';
+          dgState.targetCount = items.length;
+          dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+          switchTab('dungeon');
+          nextDungeonQuestion();
+          toast(`🎯 15-Min Recovery Drill launched (${items.length} Qs targeting your exact mock leaks)!`);
+        });
+        hdr.prepend(btn);
+      }
+    }
+  };
+
+  // BOOSTER 2: 2-Round Paper-Solving Trainer (Jump to Marked & Unanswered in TCS iON Mock)
+  if ($('rgRound2Btn')) {
+    $('rgRound2Btn').addEventListener('click', () => {
+      const sec = rg.sections && rg.sections[rg.secIdx];
+      if (!sec || !sec.questions.length) return;
+      const total = sec.questions.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (rg.qIdx + offset) % total;
+        const item = sec.questions[idx];
+        if (item.marked || item.userAns === null) {
+          rg.qIdx = idx;
+          renderRedGateQuestion();
+          toast(`⚡ Round 2: Jumped to Q${idx + 1} (${item.marked ? 'Marked for Review' : 'Unanswered'})`);
+          return;
+        }
+      }
+      toast('✅ All questions in this section are already answered!');
+    });
+  }
+
+  // BOOSTER 3: Slow-Fact Adaptive Calculation Sniper (tracks >3s facts in Speed Math)
+  let lastGymQStartTs = Date.now();
+  let lastGymPrompt = '';
+  if (typeof nextGymProblem === 'function') {
+    const _baseNextGym = nextGymProblem;
+    nextGymProblem = function() {
+      const mode = $('gymModeSel') ? $('gymModeSel').value : 'mixed';
+      const slowKeys = Object.entries(state.slowMathFacts || {}).filter(([, v]) => v.avgSec >= 3.0 || v.misses > 0);
+      if (mode === 'slow' && slowKeys.length) {
+        const [promptStr, info] = pick(slowKeys);
+        gym.expected = String(info.ans);
+        if ($('gymPrompt')) $('gymPrompt').textContent = `${promptStr} (Slow Fact · ${info.avgSec.toFixed(1)}s)`;
+        if ($('gymAnswerInput')) { $('gymAnswerInput').value = ''; $('gymAnswerInput').focus(); }
+        lastGymPrompt = promptStr;
+        lastGymQStartTs = Date.now();
+        return;
+      }
+      _baseNextGym();
+      lastGymPrompt = ($('gymPrompt') ? $('gymPrompt').textContent : '').trim();
+      lastGymQStartTs = Date.now();
+    };
+    if ($('gymAnswerInput')) {
+      $('gymAnswerInput').addEventListener('input', () => {
+        const val = $('gymAnswerInput').value.trim();
+        if (gym.active && val === String(gym.expected) && lastGymPrompt) {
+          const sec = (Date.now() - lastGymQStartTs) / 1000;
+          if (!state.slowMathFacts) state.slowMathFacts = {};
+          if (sec >= 3.0) {
+            state.slowMathFacts[lastGymPrompt] = { ans: gym.expected, avgSec: sec, misses: 0 };
+            saveState();
+          } else if (state.slowMathFacts[lastGymPrompt] && sec < 2.5) {
+            delete state.slowMathFacts[lastGymPrompt];
+            saveState();
+            toast(`⚡ Mastered slow fact ${lastGymPrompt} in ${sec.toFixed(1)}s!`);
+          }
+        }
+      });
+    }
+  }
+
+  // BOOSTER 5: Daily 5-Min Tier-2 English Vocab, Idioms & Fixed Prepositions Booster
+  const TIER2_ENG_DAILY = [
+    { type: 'Fixed Preposition', q: 'Acquitted ___ the charges', a: 'OF (Acquitted of)', tip: 'Always "acquitted of" — never "from".' },
+    { type: 'Fixed Preposition', q: 'Conducive ___ good health', a: 'TO (Conducive to)', tip: 'Conducive, detrimental, and averse all take TO.' },
+    { type: 'Fixed Preposition', q: 'Adept ___ solving puzzles', a: 'AT / IN (Adept at)', tip: 'Adept AT a skill; Adapt TO a situation.' },
+    { type: 'Fixed Preposition', q: 'Abstain ___ alcohol', a: 'FROM (Abstain from)', tip: 'Abstain/Refrain/Desist always take FROM.' },
+    { type: 'Idiom', q: 'To burn the midnight oil', a: 'To study or work late into the night', tip: 'High-frequency SSC Tier-2 idiom.' },
+    { type: 'Idiom', q: 'A bolt from the blue', a: 'A sudden, completely unexpected shock', tip: 'Think lightning striking from a clear blue sky.' },
+    { type: 'Idiom', q: 'To hit the nail on the head', a: 'To say or do something exactly right', tip: 'Exact precision in diagnosis or answer.' },
+    { type: 'Idiom', q: 'To throw in the towel', a: 'To admit defeat and give up', tip: 'From boxing when a coach stops the fight.' },
+    { type: 'One-Word Sub', q: 'One who can use both hands equally well', a: 'Ambidextrous', tip: 'AMBI (both) + DEXTER (right/skillful).' },
+    { type: 'One-Word Sub', q: 'A remedy for all diseases', a: 'Panacea', tip: 'PAN (all) + AKEIA (cure).' },
+    { type: 'One-Word Sub', q: 'Fear of confined or closed spaces', a: 'Claustrophobia', tip: 'CLAUSTRUM (enclosed) + PHOBIA (fear).' },
+    { type: 'One-Word Sub', q: 'Government by a small elite group', a: 'Oligarchy', tip: 'OLIGOS (few) + ARCHY (rule).' },
+    { type: 'Phrasal Verb', q: 'Call off', a: 'To cancel an event or plan', tip: 'Call OFF = cancel; Put OFF = postpone.' },
+    { type: 'Phrasal Verb', q: 'Look down upon', a: 'To regard someone as inferior', tip: 'Opposite: Look UP to (admire).' },
+    { type: 'Confusable Pair', q: 'Compliment vs Complement', a: 'Compliment = praise · Complement = completes/matches', tip: '"I" like a complIment; complEment = complEte.' }
+  ];
+  let engDailyIdx = 0;
+  let engDailyRevealed = false;
+  function renderEngDailyCard() {
+    const box = $('engDailyCardBox');
+    if (!box) return;
+    const item = TIER2_ENG_DAILY[engDailyIdx % TIER2_ENG_DAILY.length];
+    if ($('engDailyProgress')) $('engDailyProgress').textContent = `Card ${(engDailyIdx % TIER2_ENG_DAILY.length) + 1} / ${TIER2_ENG_DAILY.length} · ${item.type}`;
+    box.innerHTML = engDailyRevealed
+      ? `<div style="font-weight:800;font-size:15px;color:var(--success);">✅ ${item.a}</div><div class="muted mt-4" style="font-size:12.5px;">💡 ${item.tip}</div>`
+      : `<div style="font-weight:750;font-size:15px;">${item.q}</div><div class="muted mt-4" style="font-size:12px;">Think of the answer first, then tap Reveal Meaning.</div>`;
+    if ($('engDailyRevealBtn')) $('engDailyRevealBtn').textContent = engDailyRevealed ? 'Hide' : 'Reveal Meaning';
+  }
+  if ($('engDailyRevealBtn')) $('engDailyRevealBtn').addEventListener('click', () => { engDailyRevealed = !engDailyRevealed; renderEngDailyCard(); });
+  if ($('engDailyNextBtn')) $('engDailyNextBtn').addEventListener('click', () => { engDailyIdx++; engDailyRevealed = false; renderEngDailyCard(); });
+  renderEngDailyCard();
+
+  // BOOSTER 6: 5-Min Pre-Mock "Cold-Start" Warmup
+  if ($('rgColdStartBtn')) {
+    $('rgColdStartBtn').addEventListener('click', () => {
+      const a = randInt(12, 29), b = randInt(6, 9);
+      const sq = randInt(16, 34);
+      const due = (state.shadows || []).filter(s => s.level < 4).slice(0, 2);
+      const tips = GRIMOIRE_ENTRIES.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+      openModal(`
+        <div class="flex-between mb-12">
+          <div class="card-title">⚡ 5-Min Pre-Mock Cold-Start Warmup</div>
+          <button class="btn btn-sm" id="closeWarmupModBtn">✕</button>
+        </div>
+        <div class="solution-box mb-12" style="border-left-color:var(--accent);">
+          <strong>1. Mental Ignition (Solve in your head in 15s):</strong><br>
+          • <strong>${a} × ${b}</strong> = <span class="muted">(${a * b})</span><br>
+          • <strong>${sq}²</strong> = <span class="muted">(${sq * sq})</span><br>
+          • <strong>37.5% of 640</strong> = <span class="muted">(3/8 × 640 = 240)</span>
+        </div>
+        <div class="solution-box mb-12" style="border-left-color:var(--success);">
+          <strong>2. Quick Shortcut Refresh:</strong>
+          ${tips.map(t => `<div style="margin-top:6px;"><strong>${t.title}:</strong>${formatFormulaList(t.formula)}</div>`).join('')}
+        </div>
+        ${due.length ? `<div class="solution-box mb-12" style="border-left-color:var(--warning);"><strong>3. Watch Out for Your Recent Traps:</strong><br>${due.map(d => `• ${d.subject} — ${d.pattern}`).join('<br>')}</div>` : ''}
+        <div class="flex-between">
+          <button class="btn btn-sm" id="warmupCloseOnlyBtn">Close</button>
+          <button class="btn btn-primary btn-sm" id="warmupLaunchMockBtn">▶ Brain Ready — Start Mock Now</button>
+        </div>
+      `);
+      $('closeWarmupModBtn').addEventListener('click', closeModal);
+      $('warmupCloseOnlyBtn').addEventListener('click', closeModal);
+      $('warmupLaunchMockBtn').addEventListener('click', () => { closeModal(); startRedGate(); });
+    });
+  }
 
   initPersistentSession();
   resetDest(false);
