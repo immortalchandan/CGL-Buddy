@@ -24,54 +24,48 @@ SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 SUBJECT_FOCUS = os.environ.get("SUBJECT_FOCUS", "all").strip()
 
-# Each subject pillar rotates cleanly across its sub-topics on every run
-TOPIC_PILLARS = [
-    [
-        ("Quant", "Arithmetic", "Dishonest Shopkeeper, Profit & Loss, Percentage", False),
-        ("Quant", "Arithmetic", "Time & Work, Pipes, Boat & Stream, Trains", False),
-        ("Quant", "Arithmetic", "CI & SI, Ratio & Mixture, Average", False),
-    ],
-    [
-        ("Quant", "Advance Maths", "Algebraic Identities & Quadratic Equations", False),
-        ("Quant", "Advance Maths", "Geometry: Circles, Triangles & Polygons", False),
-        ("Quant", "Advance Maths", "Trigonometry & 3D Mensuration", False),
-    ],
-    [
-        ("Reasoning", "Verbal & Analytical", "Number Series, Analogy & Coding-Decoding", False),
-        ("Reasoning", "Verbal & Analytical", "Syllogisms, Blood Relations & Seating", False),
-        ("Reasoning", "Verbal & Analytical", "BODMAS Symbol Swap, Clocks, Ranking & Direction", False),
-    ],
-    [
-        ("English", "Grammar", "Conditional Sentences, SVA & Error Spotting", False),
-        ("English", "Vocabulary", "High-Yield SSC Synonyms, Antonyms & Idioms", False),
-        ("English", "Grammar", "Active-Passive Voice, Narration & Fixed Prepositions", False),
-    ],
-    [
-        ("GS", "Current Affairs", "Live India & SSC CGL Current Affairs", True),
-        ("GS", "Polity", "Indian Constitution Articles, Amendments & Bodies", False),
-        ("GS", "History", "Modern, Ancient & Medieval Indian History", False),
-        ("GS", "Geography", "Indian Rivers, Passes, Dams & National Parks", False),
-        ("GS", "General Science", "Physics SI Units, Chemistry Formulas & Biology", False),
-    ],
-    [
-        ("Computer", "MS Office & Basics", "Tier-2 MS Excel Formulas, Word & Shortcuts", False),
-        ("Computer", "Networking & Security", "OSI Model, Protocols, Ports & Cybersecurity", False),
-        ("Computer", "Hardware & OS", "Memory Hierarchy, CPU & Operating Systems", False),
-    ],
+# COMPLETE 2027 SSC CGL SYLLABUS — ALL 21 TOPICS GROWN ON EVERY RUN (8 Qs x 21 = 168 Qs/run)
+ALL_SYLLABUS_TOPICS = [
+    # QUANTITATIVE APTITUDE (9 Topics — Full Tier-1 + Tier-2 Coverage)
+    ("Quant", "Number System", "Divisibility Rules (8/9/11/72/88), Remainders, LCM & HCF", False),
+    ("Quant", "Arithmetic", "Percentage, Dishonest Shopkeeper, Profit-Loss & Successive Discounts", False),
+    ("Quant", "Arithmetic", "Simple Interest, 2-Year/3-Year CI-SI Difference & Installments", False),
+    ("Quant", "Arithmetic", "Time & Work (Alternate Days/Leaving), Pipes & Cisterns", False),
+    ("Quant", "Arithmetic", "Time-Speed-Distance, Trains, Boat & Stream, Ratio, Mixture & Average", False),
+    ("Quant", "Advance Maths", "Algebra: 3-Variable Identities, Reciprocal Powers, Surds & Linear Equations", False),
+    ("Quant", "Advance Maths", "Geometry & Coordinate Geometry: Circle Chords/Tangents, Triangles & Distance", False),
+    ("Quant", "Advance Maths", "Trigonometry & Mensuration 3D: Identities, Heights-Distances, Prism, Pyramid, Cone & Sphere", False),
+    ("Quant", "Statistics & Probability", "Mean, Median, Mode, Standard Deviation, Variance & Simple Probability", False),
+
+    # REASONING & GENERAL INTELLIGENCE (4 Topics)
+    ("Reasoning", "Verbal & Analytical", "Number Series, Semantic/Number Analogy & Coding-Decoding", False),
+    ("Reasoning", "Analytical & Data Sufficiency", "Tier-2 Data Sufficiency (Statements I & II) & Critical Thinking Inference", False),
+    ("Reasoning", "Verbal & Analytical", "Syllogisms, Venn Diagrams, Statement-Conclusion & BODMAS Symbol Swap", False),
+    ("Reasoning", "Verbal & Analytical", "Blood Relations, Direction Sense, Order & Ranking, Seating & Clocks", False),
+
+    # ENGLISH LANGUAGE & COMPREHENSION (3 Topics — 135-Mark Tier-2 Core)
+    ("English", "Grammar & Usage", "Error Spotting, Subject-Verb Agreement, Conditional Sentences & Fixed Prepositions", False),
+    ("English", "Grammar & Usage", "Tier-2 Sentence Improvement, Active-Passive Voice & Direct-Indirect Narration", False),
+    ("English", "Vocabulary", "Contextual Synonyms, Antonyms, Phrasal Verbs, Idioms & One-Word Substitution", False),
+
+    # GENERAL AWARENESS (4 Topics — Application-Based 2027 Focus)
+    ("GS", "Current Affairs", "Live 2026-2027 India & World Current Affairs, Schemes, Indices & Awards", True),
+    ("GS", "Polity & Economy", "Application-Based Constitution Articles, Amendments, RBI Monetary Policy & Finance Basics", False),
+    ("GS", "History & Geography", "Modern Freedom Movement, Ancient/Medieval Books, Indian Rivers, Passes & Static GK", False),
+    ("GS", "General Science", "Applied Physics SI Units, Chemistry Formulas, Vitamins & Human Biology", False),
+
+    # COMPUTER KNOWLEDGE (1 Comprehensive Tier-2 Topic — 12 Qs)
+    ("Computer", "Database, MS Office & Security", "Tier-2 SQL/DBMS Keys, MS Excel Formulas/Shortcuts, OSI Layers & Cybersecurity", False),
 ]
 
 
 def select_batches():
-    slot = datetime.datetime.utcnow().timetuple().tm_yday * 4 + (datetime.datetime.utcnow().hour // 6)
-    selected = []
-    for pillar in TOPIC_PILLARS:
-        item = pillar[slot % len(pillar)]
-        if SUBJECT_FOCUS.lower() in ("all", "auto", "") or item[0].lower() == SUBJECT_FOCUS.lower():
-            selected.append(item)
-    return selected
+    if SUBJECT_FOCUS.lower() in ("all", "auto", ""):
+        return ALL_SYLLABUS_TOPICS
+    return [t for t in ALL_SYLLABUS_TOPICS if t[0].lower() == SUBJECT_FOCUS.lower()]
 
 
-def call_gemini(subject, topic, pattern, use_search=False, count=10):
+def call_gemini(subject, topic, pattern, use_search=False, count=8):
     today = datetime.date.today().isoformat()
     prompt = f"""You are an expert SSC CGL Tier-1 & Tier-2 exam setter.
 Today's date is {today}.
@@ -81,19 +75,21 @@ Generate {count} strictly original, factually accurate, exam-grade SSC CGL multi
 - Pattern: {pattern}
 
 Rules:
-1. Every question must be 100% factually and mathematically accurate for SSC CGL 2026 Tier-1 / Tier-2.
-2. Provide exactly 4 distinct answer choices in `opts`, with the correct option at index `ans` (0, 1, 2, or 3).
-3. Include a crisp 1-2 sentence shortcut or explanation in `sol`.
+1. Every question must match the NEW 2026-2027 SSC CGL Tier-1/Tier-2 pattern (strict sectional speed, multi-concept Quant/Stats/Coord Geo, Data Sufficiency, application-based GA, and SQL/DBMS Computer).
+2. Balance difficulty across the batch: include 2 "Easy" (foundation/Tier-1), 4 "Medium" (standard exam), and 2 "Hard" (Tier-2 multi-concept trap) questions, tagging each in `difficulty`.
+3. Provide exactly 4 distinct answer choices in `opts`, with the correct option at index `ans` (0, 1, 2, or 3).
+4. Include a crisp 1-2 sentence shortcut or explanation in `sol`.
 4. Return ONLY a valid JSON array — no markdown fences, no commentary.
 
 JSON schema per item:
 {{
-  "year": 2026,
+  "year": 2027,
   "tier": "Tier-1" or "Tier-2",
-  "shift": "Auto {today}",
+  "shift": "2027 Auto {today}",
   "subject": "{subject}",
   "topic": "{topic}",
   "pattern": "{pattern}",
+  "difficulty": "Easy" or "Medium" or "Hard",
   "q": "Question text...",
   "opts": ["Option A", "Option B", "Option C", "Option D"],
   "ans": 0,
@@ -178,14 +174,18 @@ def sanitize_rows(items, fallback_subj, fallback_topic, fallback_pat):
         subj = str(x.get("subject", fallback_subj)).strip() or fallback_subj
         pat = str(x.get("pattern", fallback_pat)).strip() or fallback_pat
         pid = "db_" + subj.lower() + "_" + re.sub(r"[^a-z0-9]+", "_", pat.lower()).strip("_")
+        raw_diff = str(x.get("difficulty", "")).strip().title()
+        if raw_diff not in ("Easy", "Medium", "Hard"):
+            raw_diff = "Hard" if "tier-2" in str(x.get("tier", "")).lower() else "Medium"
         clean.append({
-            "year": int(x.get("year", 2026)),
+            "year": int(x.get("year", 2027)),
             "tier": str(x.get("tier", "Tier-1")),
             "shift": str(x.get("shift", f"Auto {datetime.date.today().isoformat()}")),
             "subject": subj,
             "topic": str(x.get("topic", fallback_topic)),
             "pattern": pat,
             "pattern_id": pid,
+            "difficulty": raw_diff,
             "q": q,
             "opts": opts,
             "ans": ans,
@@ -223,8 +223,8 @@ def main():
     total_sent = 0
     for idx, (subject, topic, pattern, use_search) in enumerate(batches):
         try:
-            print(f"[{idx+1}/{len(batches)}] Generating 10 Qs -> {subject} / {topic} ({pattern}) | Search={use_search}")
-            raw_items = call_gemini(subject, topic, pattern, use_search=use_search, count=10)
+            print(f"[{idx+1}/{len(batches)}] Generating 8 Qs -> {subject} / {topic} ({pattern}) | Search={use_search}")
+            raw_items = call_gemini(subject, topic, pattern, use_search=use_search, count=8)
             rows = sanitize_rows(raw_items, subject, topic, pattern)
             if rows:
                 status = upload_to_supabase(rows)
@@ -233,7 +233,7 @@ def main():
         except Exception as exc:
             print(f"  -> Batch skipped due to error: {exc}", file=sys.stderr)
         if idx + 1 < len(batches):
-            time.sleep(2)
+            time.sleep(3)
 
     print(f"All-topics run complete! Total fresh questions sent: {total_sent} (duplicates auto-skipped by md5(q) index).")
     if total_sent == 0:
