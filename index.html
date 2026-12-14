@@ -1269,6 +1269,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <span class="chip chip-warn" id="dgRankChip">Level: Easy</span>
           <span class="chip" id="dgEloChip">Skill Elo: 1200</span>
           <span class="chip" id="dgGoalChip">Goal: 8/10 Acc &amp; ≤35s avg</span>
+          <span class="chip" id="dgAdaptiveWhyChip" style="display:none;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.38);color:#6ee7b7"></span>
           <span class="muted mono" id="dgYearTag" style="font-size:11.5px;margin-left:auto;"></span>
         </div>
         <div class="flex-row">
@@ -5708,7 +5709,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (!Number.isInteger(norm.ans) || norm.ans < 0 || norm.ans > 3) return false;
     norm.q = qTxt;
     norm.opts = cleanOpts;
-    norm.sol = String(norm.sol || '').replace(/\s+/g, ' ').trim() || `Correct option is ${'ABCD'[norm.ans]}: ${cleanOpts[norm.ans]}.`;
+    norm.sol = String(norm.sol || '').replace(/\\n/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n[ \t]+/g, '\n').trim() || `Correct option is ${'ABCD'[norm.ans]}: ${cleanOpts[norm.ans]}.`;
     return true;
   }
 
@@ -6187,15 +6188,185 @@ create policy "Users manage own save" on public.hunter_saves
     return obj;
   };
 
-  // Upgrade pickFreshFromPool to match target difficulty based on aspirant's live Topic Elo
+  // =========================================================================
+  // PERSONALIZED PROGRESS & OVERALL IMPROVEMENT ENGINE (Multi-Factor Scorer)
+  // =========================================================================
+  const CGL_TIER2_MARKS_WEIGHT = { English: 135, Quant: 90, Reasoning: 90, GS: 75, Computer: 60 };
+  const ROMAN_STAGE_MAP = { I:1, II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10, XI:11, XII:12, XIII:13, XIV:14, XV:15 };
+
+  function getPatternStageIndex(patternName) {
+    const m = String(patternName || '').match(/\bType\s+(XIV|XIII|XII|XI|IX|VIII|VII|VI|IV|V|III|II|I|X)\b/i);
+    return m ? (ROMAN_STAGE_MAP[m[1].toUpperCase()] || null) : null;
+  }
+
+  function getSubjectMasteryScore(subj) {
+    const entries = Object.values(state.patternStats || {}).filter(p => p.subject === subj && p.attempts > 0);
+    if (!entries.length) return 0.35; // Unstarted subject gets moderate-high priority
+    const totalAtt = entries.reduce((s, p) => s + p.attempts, 0);
+    const totalCor = entries.reduce((s, p) => s + p.correct, 0);
+    const acc = totalAtt ? (totalCor / totalAtt) : 0.35;
+    const eloEntries = Object.values(state.topicElo || {}).filter(e => e.subject === subj && e.attempts > 0);
+    const avgElo = eloEntries.length ? (eloEntries.reduce((s, e) => s + e.rating, 0) / eloEntries.length) : 1200;
+    const eloNorm = Math.max(0, Math.min(1, (avgElo - 900) / 800));
+    return 0.65 * acc + 0.35 * eloNorm;
+  }
+
+  function getSubjectImprovementWeights() {
+    const raw = {};
+    let sum = 0;
+    Object.keys(CGL_TIER2_MARKS_WEIGHT).forEach(subj => {
+      const mastery = getSubjectMasteryScore(subj);
+      const gainPotential = CGL_TIER2_MARKS_WEIGHT[subj] * Math.max(0.22, 1.15 - mastery);
+      raw[subj] = gainPotential;
+      sum += gainPotential;
+    });
+    const norm = {};
+    Object.keys(raw).forEach(subj => { norm[subj] = sum ? (raw[subj] / sum) : 0.2; });
+    return norm;
+  }
+
+  function getActiveStageForTopic(pool) {
+    // Finds lowest Type I..XIV stage in this pool not yet mastered (<3 attempts or <75% accuracy)
+    const stages = new Map();
+    pool.forEach(q => {
+      const st = getPatternStageIndex(q.pattern);
+      if (st !== null) {
+        if (!stages.has(st)) stages.set(st, q.patternId || `${q.subject}_${q.pattern}`);
+      }
+    });
+    if (stages.size < 2) return null;
+    const sortedStages = Array.from(stages.keys()).sort((a, b) => a - b);
+    for (const st of sortedStages) {
+      const pid = stages.get(st);
+      const ps = state.patternStats[pid];
+      const acc = ps && ps.attempts ? (ps.correct / ps.attempts) : 0;
+      if (!ps || ps.attempts < 3 || acc < 0.75) return st;
+    }
+    return sortedStages[sortedStages.length - 1];
+  }
+
+  function scoreQuestionForImprovement(q, activeStage, dueShadowPatterns, subjWeights) {
+    const key = q.patternId || `${q.subject}_${q.pattern}`;
+    const ps = state.patternStats[key];
+    const eloObj = getTopicEloObj(key, q.subject, q.pattern || q.topic);
+    const targetDiff = getTargetDiffFromElo(eloObj.rating);
+    const qDiff = q.difficulty || 'Medium';
+    const budget = SPEED_BUDGET[q.subject] || 35;
+
+    let score = 0;
+    let reason = '';
+
+    // 1. Spaced Repetition / Due Mistake Vault priority
+    if (q._fromSrs || dueShadowPatterns.has(key) || dueShadowPatterns.has(q.pattern)) {
+      score += 52;
+      reason = '🔁 Spaced Review (Due Mistake)';
+    }
+
+    // 2. Progressive Type I -> Type XIV Ladder (guides aspirant step-by-step)
+    const st = getPatternStageIndex(q.pattern);
+    if (activeStage !== null && st !== null) {
+      if (st === activeStage) {
+        score += 46;
+        if (!reason) reason = `📈 Progress Ladder (Type ${Object.keys(ROMAN_STAGE_MAP).find(k => ROMAN_STAGE_MAP[k] === st) || st} · Active)`;
+      } else if (st === activeStage - 1) {
+        score += 18;
+        if (!reason) reason = `🔄 Reinforcing Prior Stage`;
+      } else if (st === activeStage + 1) {
+        score += 12;
+        if (!reason) reason = `🚀 Next-Stage Stretch`;
+      } else if (st > activeStage + 1) {
+        score -= 28; // Hold back advanced stages until foundation is solid
+      }
+    }
+
+    // 3. Per-Topic Weakness & Speed Deficit Targeting
+    if (ps && ps.attempts > 0) {
+      const acc = ps.correct / ps.attempts;
+      const avgTime = ps.totalTime / ps.attempts;
+      if (acc < 0.65) {
+        score += 38;
+        if (!reason) reason = `🎯 Weak Pattern (${Math.round(acc * 100)}% acc)`;
+      } else if (avgTime > budget * 1.15) {
+        score += 24;
+        if (!reason) reason = `⏱️ Speed Target (${Math.round(avgTime)}s vs ${budget}s goal)`;
+      } else if (!ps.mastered) {
+        score += 14;
+        if (!reason) reason = `⚡ Mastery Push (${ps.correct}/${ps.attempts})`;
+      } else {
+        score -= 10;
+        if (!reason) reason = `🛡️ Retention Check`;
+      }
+    } else {
+      score += 20; // Unstarted pattern calibration
+      if (!reason) reason = `🧭 New Pattern Calibration`;
+    }
+
+    // 4. Per-Topic Elo Difficulty Matching
+    const diffRank = { Easy: 1, Medium: 2, Hard: 3 };
+    const gap = (diffRank[qDiff] || 2) - (diffRank[targetDiff] || 2);
+    if (gap === 0) {
+      score += 26;
+    } else if (gap === 1) {
+      score += 10;
+      if (!reason || reason.startsWith('🧭')) reason = `🚀 Level-Up Stretch (${qDiff})`;
+    } else if (gap === -1) {
+      score += 4;
+    } else {
+      score -= 16;
+    }
+
+    // 5. Overall CGL Tier-2 Score Gain Weight
+    score += (subjWeights[q.subject] || 0.2) * 20;
+
+    // Controlled jitter so top candidates rotate naturally without repetition
+    score += Math.random() * 14;
+
+    return { score, reason: reason || `🎯 Adaptive Target (${targetDiff})` };
+  }
+
+  // Upgrade pickFreshFromPool to use Multi-Factor Personalized Improvement Scoring
   const _basePickFreshFromPool = pickFreshFromPool;
   pickFreshFromPool = function(pool) {
     if (!pool || !pool.length) return null;
-    const avgElo = getAvgUserElo();
-    const wantDiff = getTargetDiffFromElo(avgElo);
-    const diffMatched = pool.filter(q => (q.difficulty || 'Medium') === wantDiff);
-    const workingPool = (diffMatched.length >= 4 && Math.random() < 0.72) ? diffMatched : pool;
-    return _basePickFreshFromPool(workingPool);
+    const solvedSet = new Set(state.answeredDbIds || []);
+    let unseen = pool.filter(x => !x._dbId || (!window._seenCloudIds.has(x._dbId) && !solvedSet.has(x._dbId)));
+    if (unseen.length < 8 && pool[0] && pool[0].subject) {
+      fetchAdaptiveChunk(pool[0].subject, 120);
+    }
+    if (!unseen.length) {
+      unseen = pool.filter(x => !x._dbId || !window._seenCloudIds.has(x._dbId));
+      if (!unseen.length) {
+        pool.forEach(x => { if (x._dbId) window._seenCloudIds.delete(x._dbId); });
+        unseen = pool;
+      }
+    }
+    const activeStage = getActiveStageForTopic(unseen);
+    const dueShadowPatterns = new Set(
+      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).map(s => s.patternId || s.pattern)
+    );
+    const subjWeights = getSubjectImprovementWeights();
+
+    // Sample up to 80 candidates for instant scoring with zero UI lag
+    const candidates = unseen.length > 80
+      ? unseen.slice().sort(() => Math.random() - 0.5).slice(0, 80)
+      : unseen;
+    let best = null;
+    let bestScore = -Infinity;
+    let bestReason = '';
+    for (const q of candidates) {
+      const { score, reason } = scoreQuestionForImprovement(q, activeStage, dueShadowPatterns, subjWeights);
+      if (score > bestScore) {
+        bestScore = score;
+        best = q;
+        bestReason = reason;
+      }
+    }
+    const chosen = best || _basePickFreshFromPool(unseen);
+    if (chosen) {
+      chosen._adaptiveReason = bestReason || '🎯 Personalized Match';
+      if (chosen._dbId) window._seenCloudIds.add(chosen._dbId);
+    }
+    return chosen;
   };
 
   // =========================================================================
@@ -6212,8 +6383,12 @@ create policy "Users manage own save" on public.hunter_saves
       .map(p => p.name);
     const targetDiff = getTargetDiffFromElo(getAvgUserElo());
     const excludeNumeric = (state.answeredDbIds || []).map(x => Number(x)).filter(n => Number.isFinite(n)).slice(-200);
+    const subjWeights = getSubjectImprovementWeights();
+    const dueShadowPatterns = new Set(
+      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).map(s => s.patternId || s.pattern)
+    );
 
-    // 1. Try server-side Supabase get_adaptive_chunk RPC first
+    // 1. Ensure cloud pool has fresh questions from all subjects (weighted by overall improvement need)
     if (cloud.url && cloud.anonKey) {
       try {
         const res = await fetch(`${cloud.url}/rest/v1/rpc/get_adaptive_chunk`, {
@@ -6228,51 +6403,75 @@ create policy "Users manage own save" on public.hunter_saves
         });
         if (res.ok) {
           const rows = await res.json();
-          if (Array.isArray(rows) && rows.length >= 5) {
-            mergeCloudRows(rows);
-            return rows.map(normalizeDbRow);
-          }
+          if (Array.isArray(rows) && rows.length) mergeCloudRows(rows);
         }
       } catch (e) {}
     }
 
-    // 2. Client-side adaptive blend fallback: 50% Weakest + 25% Due SRS + 15% Stretch Hard + 10% Maintenance
+    // 2. Overall Improvement Allocator:
+    //    Interleaves due SRS mistakes every 4th slot + allocates remaining slots across all 5 subjects
+    //    proportional to (Tier-2 Marks Share × Current Weakness Gap), using Multi-Factor Scoring inside each subject!
     const pool = (window._cloudQuestions || []).slice();
+    const solvedSet = new Set(state.answeredDbIds || []);
     const out = [];
     const usedQ = new Set();
-    const pushUnique = (item) => {
+    const pushUnique = (item, reasonOverride = null) => {
       if (!item || !item.q || usedQ.has(item.q)) return false;
       usedQ.add(item.q);
+      if (reasonOverride) item._adaptiveReason = reasonOverride;
       out.push(item);
       return true;
     };
 
-    // 25% Due SRS Shadows
-    const dueShadows = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs);
-    dueShadows.slice(0, Math.ceil(limit * 0.25)).forEach(s => pushUnique({
+    // Reserve up to 20% for Due SRS Mistakes (spaced repetition)
+    const dueShadows = (state.shadows || [])
+      .filter(s => s.level < 4 && Date.now() >= s.nextReviewTs)
+      .slice(0, Math.max(1, Math.floor(limit * 0.2)));
+    const srsQueue = dueShadows.map(s => ({
       _dbId: s.id, subject: s.subject, pattern: s.pattern, patternId: s.patternId || s.pattern,
-      q: s.q, opts: s.opts, ans: s.ans, sol: s.sol, difficulty: 'Medium', _fromSrs: true
+      q: s.q, opts: s.opts, ans: s.ans, sol: s.sol, difficulty: 'Medium', _fromSrs: true,
+      _adaptiveReason: '🔁 Spaced Review (Due Mistake)'
     }));
 
-    // 50% Weakest Topics
-    const weakSet = new Set(weakTopics);
-    const weakPool = pool.filter(q => weakSet.has(q.pattern) || weakSet.has(q.topic));
-    weakPool.sort(() => Math.random() - 0.5).slice(0, Math.ceil(limit * 0.5)).forEach(pushUnique);
+    // Build per-subject ranked pools using Multi-Factor Improvement Scorer
+    const remainingSlots = Math.max(1, limit - srsQueue.length);
+    const subjBuckets = {};
+    Object.keys(CGL_TIER2_MARKS_WEIGHT).forEach(subj => {
+      const sPool = pool.filter(q => q.subject === subj && !solvedSet.has(q._dbId));
+      const fallbackPool = sPool.length ? sPool : pool.filter(q => q.subject === subj);
+      const activeStage = getActiveStageForTopic(fallbackPool);
+      const scored = fallbackPool.map(q => {
+        const res = scoreQuestionForImprovement(q, activeStage, dueShadowPatterns, subjWeights);
+        return { q: { ...q, _adaptiveReason: res.reason }, score: res.score };
+      }).sort((a, b) => b.score - a.score);
+      subjBuckets[subj] = scored.map(x => x.q);
+    });
 
-    // 15% Stretch Hard / Tier-2
-    const hardPool = pool.filter(q => q.difficulty === 'Hard' || String(q.tier || '').includes('Tier-2'));
-    hardPool.sort(() => Math.random() - 0.5).slice(0, Math.ceil(limit * 0.15)).forEach(pushUnique);
+    // Allocate slots proportionally to overall improvement weights
+    const rankedSubjects = Object.keys(subjWeights).sort((a, b) => subjWeights[b] - subjWeights[a]);
+    const mainQueue = [];
+    rankedSubjects.forEach(subj => {
+      const targetForSubj = Math.max(2, Math.round(remainingSlots * subjWeights[subj]));
+      const bucket = subjBuckets[subj] || [];
+      for (let i = 0; i < Math.min(targetForSubj, bucket.length); i++) {
+        mainQueue.push(bucket[i]);
+      }
+    });
 
-    // Fill remainder (Maintenance / Unseen)
-    const solvedSet = new Set(state.answeredDbIds || []);
-    const unseen = pool.filter(q => !solvedSet.has(q._dbId)).sort(() => Math.random() - 0.5);
-    for (const q of unseen) {
-      if (out.length >= limit) break;
-      pushUnique(q);
+    // Interleave mainQueue & srsQueue (every 4th question is a due mistake review when available)
+    let mIdx = 0, sIdx = 0;
+    while (out.length < limit && (mIdx < mainQueue.length || sIdx < srsQueue.length)) {
+      if (sIdx < srsQueue.length && (out.length % 4 === 3 || mIdx >= mainQueue.length)) {
+        pushUnique(srsQueue[sIdx++]);
+      } else if (mIdx < mainQueue.length) {
+        pushUnique(mainQueue[mIdx++]);
+      }
     }
-    for (const q of pool.sort(() => Math.random() - 0.5)) {
+
+    // Fill any remaining gap from unseen pool
+    for (const q of pool.filter(x => !solvedSet.has(x._dbId)).sort(() => Math.random() - 0.5)) {
       if (out.length >= limit) break;
-      pushUnique(q);
+      pushUnique({ ...q, _adaptiveReason: '🧭 Overall Syllabus Coverage' });
     }
     return out.slice(0, limit);
   }
@@ -6356,6 +6555,15 @@ create policy "Users manage own save" on public.hunter_saves
       const eloObj = getTopicEloObj(key, q.subject, q.pattern || q.topic);
       const diffLabel = getTargetDiffFromElo(eloObj.rating);
       if ($('dgEloChip')) $('dgEloChip').textContent = `Skill Elo: ${eloObj.rating} (${diffLabel})`;
+      const whyChip = $('dgAdaptiveWhyChip');
+      if (whyChip) {
+        if (q._adaptiveReason) {
+          whyChip.textContent = q._adaptiveReason;
+          whyChip.style.display = 'inline-flex';
+        } else {
+          whyChip.style.display = 'none';
+        }
+      }
       if ($('dgConfidenceBar')) $('dgConfidenceBar').style.display = 'flex';
 
       // Prerequisite Rescue check (if 2 consecutive misses OR <55% accuracy on this topic)
