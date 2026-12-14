@@ -1203,6 +1203,16 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   <!-- TAB 2: INFINITE PATTERN MASTERY DUNGEON                   -->
   <!-- ========================================================= -->
   <section id="tab-dungeon" class="view-section">
+    <!-- COMPACT FOCUS BAR (Shown automatically during active practice so question fills top of screen!) -->
+    <div class="glass card mb-12" id="dgCompactBar" style="display:none;padding:10px 14px !important;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="chip" id="dgCompactSelection" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.4);color:#93c5fd;font-weight:700;">Practicing</span>
+        </div>
+        <button type="button" id="dgChangeTopicBtn" class="btn btn-sm">🔄 Change Topic / Type</button>
+      </div>
+    </div>
+
     <div class="glass card mb-12" id="dgSetupCard">
       <div class="card-header" style="margin-bottom:10px !important;">
         <div>
@@ -7811,14 +7821,59 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgConfidenceBar')) $('dgConfidenceBar').style.display = 'none';
   }
 
+  function setDungeonFocusMode(isFocus, labelText = '') {
+    const setupCard = $('dgSetupCard');
+    const compactBar = $('dgCompactBar');
+    const compactLbl = $('dgCompactSelection');
+    if (isFocus) {
+      if (setupCard) setupCard.style.display = 'none';
+      if (compactBar) compactBar.style.display = 'block';
+      if (compactLbl) {
+        const autoLbl = labelText || [
+          dgState.subject || 'Quant',
+          dgState.topic || '',
+          (dgState.patternId && typeof ALGEBRA_BOOK_TYPES !== 'undefined'
+            ? (ALGEBRA_BOOK_TYPES.find(t => t.pid === dgState.patternId)?.pattern || '')
+            : '')
+        ].filter(Boolean).join(' → ');
+        compactLbl.textContent = `🎯 ${autoLbl}`;
+      }
+      if ($('dgFiltersWrap')) $('dgFiltersWrap').style.display = 'none';
+      if ($('dgToggleFiltersBtn')) $('dgToggleFiltersBtn').textContent = '⚙️ Filters';
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    } else {
+      if (setupCard) setupCard.style.display = 'block';
+      if (compactBar) compactBar.style.display = 'none';
+      clearInterval(dgState.timerId);
+      dgState.active = false;
+      if ($('dgTimer')) $('dgTimer').textContent = '0.0s';
+    }
+  }
+
+  if ($('dgChangeTopicBtn')) {
+    $('dgChangeTopicBtn').addEventListener('click', () => {
+      setDungeonFocusMode(false);
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+  }
+
   window.triggerManualDungeonStart = async function() {
     if (window._dgPendingMode === 'optimal25') {
       window._dgPendingMode = 'topic';
+      setDungeonFocusMode(true, '⚡ Optimal 25 (Overall Improvement Mix)');
       await launchOptimal25();
       return;
     }
+    setDungeonFocusMode(true);
     await startDungeonSession();
   };
+
+  // Also collapse setup card if user clicks the "▶ Start Practice" button inside ⚙️ Filters
+  if ($('startDungeonBtn')) {
+    $('startDungeonBtn').addEventListener('click', () => {
+      setDungeonFocusMode(true);
+    }, true);
+  }
 
   if ($('dgManualStartBtn')) {
     $('dgManualStartBtn').addEventListener('click', () => window.triggerManualDungeonStart());
