@@ -78,7 +78,7 @@ Rules:
 1. Every question must match the NEW 2026-2027 SSC CGL Tier-1/Tier-2 pattern (strict sectional speed, multi-concept Quant/Stats/Coord Geo, Data Sufficiency, application-based GA, and SQL/DBMS Computer).
 2. Balance difficulty across the batch: include 2 "Easy" (foundation/Tier-1), 4 "Medium" (standard exam), and 2 "Hard" (Tier-2 multi-concept trap) questions, tagging each in `difficulty`.
 3. Provide exactly 4 distinct answer choices in `opts`, with the correct option at index `ans` (0, 1, 2, or 3).
-4. Include a crisp 1-2 sentence shortcut or explanation in `sol`.
+4. Keep `sol` ultra-clear and readable in one glance (max 35 words): write 2-3 short steps separated by ` -> ` ending directly with the final answer.
 4. Return ONLY a valid JSON array — no markdown fences, no commentary.
 
 JSON schema per item:
@@ -160,10 +160,11 @@ def sanitize_rows(items, fallback_subj, fallback_topic, fallback_pat):
             continue
         q = str(x.get("q", "")).strip()
         opts = x.get("opts", [])
-        if not q or not isinstance(opts, list) or len(opts) != 4:
+        bad_re = re.compile(r"\b(?:undefined|null|NaN|TODO|FIXME)\b|\[object Object\]", re.I)
+        if not q or len(q) < 12 or bad_re.search(q) or not isinstance(opts, list) or len(opts) != 4:
             continue
-        opts = [str(o).strip() for o in opts]
-        if len(set(opts)) < 4:
+        opts = [re.sub(r"\s+", " ", str(o)).strip() for o in opts]
+        if any(not o or bad_re.search(o) for o in opts) or len(set(o.lower() for o in opts)) < 4:
             continue
         try:
             ans = int(x.get("ans", 0))
