@@ -1177,6 +1177,30 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div id="syllabusHeatmapGrid" class="heatmap-grid"></div>
       </div>
 
+      <!-- POST-WISE TIER-2 CUTOFF GAP TRACKER + MARKS-LOST POST-MORTEM -->
+      <div class="grid-2 mb-12" id="cglProInsightsGrid">
+        <div class="glass card">
+          <div class="card-header" style="margin-bottom:8px !important;">
+            <div>
+              <div class="card-title">🏛️ Post-Wise Tier-2 Cutoff Gap Tracker</div>
+              <div class="card-sub">Projected Tier-2 score (/390) mapped against realistic SSC CGL post bands.</div>
+            </div>
+            <span class="chip chip-ok" id="postProjScoreChip">Projected: -- / 390</span>
+          </div>
+          <div id="postCutoffTrackerBody"></div>
+        </div>
+        <div class="glass card">
+          <div class="card-header" style="margin-bottom:8px !important;">
+            <div>
+              <div class="card-title">📉 Marks-Lost Post-Mortem</div>
+              <div class="card-sub">Separates avoidable slips from conceptual gaps (Tier-2 × 3.0 marks impact).</div>
+            </div>
+            <span class="chip chip-warn" id="marksRecoverableChip">Recoverable: --</span>
+          </div>
+          <div id="marksLostPostMortemBody"></div>
+        </div>
+      </div>
+
       <!-- 4-PILLAR QUICK LAUNCHPAD -->
       <div class="grid-4">
         <button class="pillar-btn" id="pillarLearnBtn">
@@ -1221,6 +1245,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         </div>
         <div class="flex-row" style="gap:8px;">
           <button type="button" id="dgManualStartBtn" class="btn btn-primary btn-sm">▶ Start Practice</button>
+          <button type="button" id="dgSaveOfflineBtn" class="btn btn-sm" title="Cache current chapter locally for offline practice">📥 Save Offline</button>
           <button type="button" id="dgToggleFiltersBtn" class="btn btn-sm">⚙️ Filters</button>
         </div>
       </div>
@@ -1301,6 +1326,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <button id="dgUse5050Btn" class="btn btn-sm" title="Use 50/50 Hint from Inventory">✂️ 50/50 (<span id="dg5050Count">0</span>)</button>
           <button id="dgHintBtn" class="btn btn-sm">💡 Formula Hint</button>
           <button id="dgScratchBtn" class="btn btn-sm">✏️ Rough Sheet</button>
+          <button id="dgStarBtn" class="btn btn-sm" title="Star this PYQ for Final-Week Revision">☆ Star</button>
         </div>
       </div>
 
@@ -1385,6 +1411,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <select id="rgFormatSel" class="select" style="margin-top:8px;">
             <option value="T1">Tier-1 (4 × 15m · +2/-0.50)</option>
             <option value="T2">Tier-2 Paper I (M 30m, R 30m, E 40m, GA 20m, Comp 15m · +3/-1)</option>
+            <option value="T2_OFFICIAL">🏛️ Official Full Tier-2 (30M + 30R + 45E + 25GA + 20Comp · +3/-1)</option>
           </select>
         </div>
         <div class="kpi-box">
@@ -1525,6 +1552,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <button class="seg-btn" data-subarena="sniper">⚡ Math Shortcuts</button>
         <button class="seg-btn" data-subarena="englab">📖 Tier-2 English</button>
         <button class="seg-btn" data-subarena="nopen">🧠 15s Mental Quant</button>
+        <button class="seg-btn" data-subarena="rcsuite">📑 RC · Cloze · PQRS</button>
+        <button class="seg-btn" data-subarena="calcgym">🧮 5-Min Calc Gym</button>
       </div>
       <span class="chip">Timed Exam-Speed Drills</span>
     </div>
@@ -1772,6 +1801,49 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       </div>
       <div id="npFeedback" class="solution-box" style="display:none;"></div>
     </div>
+    <!-- SPLIT-SCREEN TIER-2 ENGLISH: RC · CLOZE TEST · PQRS · VOICE/NARRATION -->
+    <div id="arena-rcsuite" class="glass card" style="display:none;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📑 Tier-2 English Score Multiplier (135 / 390 Marks)</div>
+          <div class="card-sub">Split-screen Reading Comprehension &amp; Cloze Test (passage pinned left, questions right) + PQRS Para-Jumbles + 5s Voice/Narration Elimination.</div>
+        </div>
+        <div class="seg-group" id="rcSuiteModeBtns">
+          <button type="button" class="seg-btn active" data-rcmode="rc">📖 Split-Screen RC</button>
+          <button type="button" class="seg-btn" data-rcmode="cloze">✍️ Cloze Test</button>
+          <button type="button" class="seg-btn" data-rcmode="pqrs">🔀 PQRS Builder</button>
+          <button type="button" class="seg-btn" data-rcmode="voice">⚡ 5s Voice/Narration</button>
+        </div>
+      </div>
+      <div id="rcSuiteStage"></div>
+    </div>
+
+    <!-- 5-MINUTE DAILY CALCULATION GYM -->
+    <div id="arena-calcgym" class="glass card" style="display:none;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🧮 5-Minute Daily Calculation Gym</div>
+          <div class="card-sub">Shave 8–10 minutes off Section I by building automatic recall for tables, squares, cubes, fractions &amp; unit digits.</div>
+        </div>
+        <div class="flex-row">
+          <span class="stat-pill mono">⏱️ <span id="cgTimer">05:00</span></span>
+          <span class="stat-pill">✅ <span id="cgScore">0</span></span>
+          <span class="chip chip-ok" id="cgBestChip">Best: 0</span>
+        </div>
+      </div>
+      <div class="flex-row mb-12" style="flex-wrap:wrap;gap:6px;" id="cgModeBar">
+        <button type="button" class="btn btn-primary btn-sm" data-cgmode="mixed">⚡ All Mixed</button>
+        <button type="button" class="btn btn-sm" data-cgmode="tables">✖️ Tables (12–29)</button>
+        <button type="button" class="btn btn-sm" data-cgmode="squares">² Squares (11–50)</button>
+        <button type="button" class="btn btn-sm" data-cgmode="cubes">³ Cubes (2–30)</button>
+        <button type="button" class="btn btn-sm" data-cgmode="fracs">½ Fraction ↔ %</button>
+        <button type="button" class="btn btn-sm" data-cgmode="unit">🔢 Unit Digit</button>
+        <button type="button" id="cgStartBtn" class="btn btn-primary btn-sm" style="margin-left:auto;">▶ Start 5-Min Gym</button>
+      </div>
+      <div id="cgStage" class="glass-soft" style="padding:20px;text-align:center;">
+        <div class="muted" style="font-size:14px;">Pick a drill mode above and click <strong>▶ Start 5-Min Gym</strong> — type your answer and press <strong>Enter</strong>.</div>
+      </div>
+    </div>
   </section>
 
   <!-- ========================================================= -->
@@ -1929,6 +2001,29 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           </div>
         </div>
         <div id="shadowArmyList"></div>
+      </div>
+
+      <!-- STARRED PYQs FINAL-WEEK REVISION VAULT -->
+      <div class="glass card" id="starredVaultCard" style="grid-column:1 / -1;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⭐ Starred PYQs — Final-Week Revision Vault</div>
+            <div class="card-sub">Every tricky PYQ you star during Topic Practice is saved here with its full step-by-step solution.</div>
+          </div>
+          <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
+            <select id="starredSubjFilter" class="select" style="width:auto;padding:6px 10px;">
+              <option value="">All Subjects</option>
+              <option value="Quant">Quant</option>
+              <option value="Reasoning">Reasoning</option>
+              <option value="English">English</option>
+              <option value="GS">GS</option>
+              <option value="Computer">Computer</option>
+            </select>
+            <button type="button" id="practiceStarredBtn" class="btn btn-primary btn-sm">▶ Practice Starred</button>
+            <button type="button" id="exportLast15DaysBtn" class="btn btn-sm">📄 Last-15-Days Revision Sheet</button>
+          </div>
+        </div>
+        <div id="starredVaultList"></div>
       </div>
 
       <!-- STAT ALLOCATION & SYSTEM SHOP -->
@@ -2991,7 +3086,15 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     const qPerSec = accel ? 8 : 15;
     const agiBonus = (state.stats.AGI - 1) * 5;
 
-    const defs = fmt === 'T1'
+    const defs = fmt === 'T2_OFFICIAL'
+      ? [
+          { name: 'Sec I · Mod I: Quant (30 Qs)', subject: 'Quant', mins: accel ? 10 : 30, count: 30 },
+          { name: 'Sec I · Mod II: Reasoning (30 Qs)', subject: 'Reasoning', mins: accel ? 10 : 30, count: 30 },
+          { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', mins: accel ? 15 : 40, count: 45 },
+          { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', mins: accel ? 8 : 20, count: 25 },
+          { name: 'Sec III: Computer Qualifying (20 Qs · 30% UR)', subject: 'Computer', mins: accel ? 6 : 15, count: 20 }
+        ]
+      : fmt === 'T1'
       ? [
           { name: 'Quantitative Aptitude', subject: 'Quant', mins: accel ? 3 : 15 },
           { name: 'General Intelligence & Reasoning', subject: 'Reasoning', mins: accel ? 3 : 15 },
@@ -3023,7 +3126,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     rg.sections = defs.map(d => {
       const seenInSec = new Set();
       const qs = [];
-      for (let i = 0; i < qPerSec; i++) {
+      for (let i = 0; i < (d.count || qPerSec); i++) {
         let qObj = generateQuestionFor(d.subject, null, 2);
         let tries = 0;
         while (qObj && qObj._dbId && seenInSec.has(qObj._dbId) && tries < 6) {
@@ -8204,6 +8307,559 @@ create policy "Users manage own save" on public.hunter_saves
   if (state.gsAutoHourly && (!state.gsLastSyncTs || Date.now() - state.gsLastSyncTs >= 3600000)) {
     syncHourlyGsFeed(true);
   }
+
+  /* =========================================================================
+   * 17. SSC CGL PRO SUITE (STARRED VAULT · CUTOFF TRACKER · MARKS-LOST ·
+   *     LAST-15-DAYS SHEET · OFFLINE CACHE · SPLIT-SCREEN RC/CLOZE/PQRS ·
+   *     5-MIN CALC GYM)
+   * ========================================================================= */
+  (function initCglProSuite() {
+    if (!Array.isArray(state.starredQs)) state.starredQs = [];
+    if (!state.calcGymBest) state.calcGymBest = 0;
+
+    // --- A. 1-TAP OFFLINE CHAPTER CACHE ---
+    const OFFLINE_CACHE_KEY = 'arise_offline_chapter_cache_v1';
+    try {
+      const savedCache = JSON.parse(localStorage.getItem(OFFLINE_CACHE_KEY) || '[]');
+      if (Array.isArray(savedCache) && savedCache.length) {
+        mergeCloudRows(savedCache);
+        if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 ${savedCache.length} Qs Cached Offline`;
+      }
+    } catch (e) {}
+
+    if ($('dgSaveOfflineBtn')) {
+      $('dgSaveOfflineBtn').addEventListener('click', async () => {
+        const subj = dgState.subject || ($('dungeonSubjectSel') ? $('dungeonSubjectSel').value : 'Quant');
+        const topic = dgState.topic || '';
+        if (topic && typeof fetchTopicChunk === 'function') {
+          toast(`📥 Downloading ${subj} → ${topic} for offline practice...`);
+          await fetchTopicChunk(subj, topic, 500);
+        }
+        const toCache = (window._cloudQuestions || []).filter(q =>
+          String(q.subject || '').toLowerCase() === String(subj).toLowerCase() &&
+          (!topic || String(q.topic || '').toLowerCase() === String(topic).toLowerCase())
+        );
+        if (!toCache.length) {
+          toast('No questions loaded yet for this chapter — select a chapter first.');
+          return;
+        }
+        try {
+          const existing = JSON.parse(localStorage.getItem(OFFLINE_CACHE_KEY) || '[]');
+          const byId = new Map(existing.map(x => [x._dbId || x.q, x]));
+          toCache.forEach(x => byId.set(x._dbId || x.q, x));
+          const merged = Array.from(byId.values()).slice(-1200);
+          localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(merged));
+          if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 ${merged.length} Qs Cached Offline`;
+          toast(`✅ Saved ${toCache.length} ${topic || subj} questions for offline practice!`);
+        } catch (e) {
+          toast('Storage limit reached — clear old browser cache to save more offline.');
+        }
+      });
+    }
+
+    // --- B. 1-TAP ⭐ STAR / BOOKMARK VAULT ---
+    function isQuestionStarred(qObj) {
+      if (!qObj || !qObj.q) return false;
+      return (state.starredQs || []).some(s => (s._dbId && qObj._dbId && s._dbId === qObj._dbId) || s.q === qObj.q);
+    }
+
+    function syncStarBtnUI() {
+      const btn = $('dgStarBtn');
+      if (!btn) return;
+      const starred = isQuestionStarred(dgState.currentQ);
+      btn.textContent = starred ? '⭐ Starred' : '☆ Star';
+      btn.classList.toggle('btn-primary', starred);
+    }
+
+    if ($('dgStarBtn')) {
+      $('dgStarBtn').addEventListener('click', () => {
+        const q = dgState.currentQ;
+        if (!q || !q.q || q._empty) return;
+        if (!Array.isArray(state.starredQs)) state.starredQs = [];
+        const idx = state.starredQs.findIndex(s => (s._dbId && q._dbId && s._dbId === q._dbId) || s.q === q.q);
+        if (idx >= 0) {
+          state.starredQs.splice(idx, 1);
+          toast('Removed from Starred PYQ Vault.');
+        } else {
+          state.starredQs.unshift({
+            _dbId: q._dbId, subject: q.subject, topic: q.topic || '', pattern: q.pattern || '',
+            patternId: q.patternId || '', year: q.year || '', q: q.q, opts: q.opts, ans: q.ans,
+            sol: q.sol || '', starredAt: Date.now()
+          });
+          if (state.starredQs.length > 500) state.starredQs = state.starredQs.slice(0, 500);
+          toast('⭐ Saved to Final-Week Revision Vault!');
+        }
+        saveState();
+        syncStarBtnUI();
+        renderStarredVault();
+      });
+    }
+
+    const _prevNextDgStar = nextDungeonQuestion;
+    nextDungeonQuestion = function() {
+      _prevNextDgStar();
+      syncStarBtnUI();
+    };
+
+    function renderStarredVault() {
+      const wrap = $('starredVaultList');
+      if (!wrap) return;
+      const filterSubj = $('starredSubjFilter') ? $('starredSubjFilter').value : '';
+      const list = (state.starredQs || []).filter(x => !filterSubj || x.subject === filterSubj);
+      if (!list.length) {
+        wrap.innerHTML = `<div class="muted" style="padding:12px 0;font-size:13px;">No starred PYQs yet${filterSubj ? ` in ${filterSubj}` : ''}. Tap <strong>☆ Star</strong> on any tricky question during Topic Practice to save it here for final-week revision.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.slice(0, 80).map((item, idx) => `
+        <div class="glass-soft" style="padding:12px 14px;margin-bottom:8px;">
+          <div class="flex-between" style="gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <span class="chip">${item.subject}${item.topic ? ' · ' + item.topic : ''}${item.pattern ? ' · ' + item.pattern : ''}</span>
+            <div class="flex-row" style="gap:6px;">
+              ${item.year ? `<span class="muted mono" style="font-size:11px;">${item.year}</span>` : ''}
+              <button type="button" class="btn btn-sm" onclick="window._removeStarred(${idx})">✕ Unstar</button>
+            </div>
+          </div>
+          <div style="font-weight:600;margin-bottom:6px;">${typeof formatMathInline === 'function' ? formatMathInline(item.q) : item.q}</div>
+          <div style="font-size:12.5px;color:#6ee7b7;margin-bottom:4px;">Answer: <strong>${'ABCD'[item.ans] || 'A'}) ${typeof formatMathInline === 'function' ? formatMathInline((item.opts || [])[item.ans] || '') : ((item.opts || [])[item.ans] || '')}</strong></div>
+          <details style="font-size:12.5px;color:var(--muted);">
+            <summary style="cursor:pointer;color:#93c5fd;">View Step-by-Step Solution</summary>
+            <div style="margin-top:6px;line-height:1.55;">${typeof formatStepByStep === 'function' ? formatStepByStep(item.sol || '') : (item.sol || '')}</div>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    window._removeStarred = function(idx) {
+      const filterSubj = $('starredSubjFilter') ? $('starredSubjFilter').value : '';
+      const list = (state.starredQs || []).filter(x => !filterSubj || x.subject === filterSubj);
+      const target = list[idx];
+      if (!target) return;
+      state.starredQs = (state.starredQs || []).filter(x => x !== target);
+      saveState();
+      renderStarredVault();
+      syncStarBtnUI();
+    };
+
+    if ($('starredSubjFilter')) $('starredSubjFilter').addEventListener('change', renderStarredVault);
+
+    if ($('practiceStarredBtn')) {
+      $('practiceStarredBtn').addEventListener('click', () => {
+        const filterSubj = $('starredSubjFilter') ? $('starredSubjFilter').value : '';
+        const list = (state.starredQs || []).filter(x => !filterSubj || x.subject === filterSubj);
+        if (!list.length) { toast('Star at least 1 question first!'); return; }
+        smartQueue = { active: true, mode: 'optimal25', items: list.map(x => ({ ...x, _adaptiveReason: '⭐ Starred Revision PYQ' })), idx: 0, hideTopic: false };
+        dgState.mode = 'unlimited';
+        dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+        switchTab('dungeon');
+        if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `⭐ Starred PYQs (${list.length})`);
+        nextDungeonQuestion();
+      });
+    }
+
+    // --- C. AUTO-GENERATED "LAST-15-DAYS" FORMULA & MISTAKE REVISION SHEET ---
+    function openLast15DaysSheet() {
+      const weakPats = Object.values(state.patternStats || {})
+        .filter(p => p.attempts >= 1)
+        .map(p => ({ ...p, acc: Math.round((p.correct / p.attempts) * 100), avg: (p.totalTime / p.attempts).toFixed(1) }))
+        .sort((a, b) => a.acc - b.acc)
+        .slice(0, 12);
+      const starred = (state.starredQs || []).slice(0, 40);
+      const shadows = (state.shadows || []).filter(s => s.level < 4).slice(0, 25);
+
+      const win = window.open('', '_blank');
+      if (!win) { toast('Allow popups to open the printable Last-15-Days Revision Sheet.'); return; }
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>SSC CGL Last-15-Days Revision Sheet</title>
+        <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:24px auto;padding:0 18px;color:#0f172a;line-height:1.5}
+        h1{border-bottom:2px solid #0284c7;padding-bottom:6px;margin-bottom:4px}h2{color:#0369a1;margin-top:22px;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+        .card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px 0;page-break-inside:avoid}
+        .tag{display:inline-block;font-size:11px;background:#e0f2fe;color:#0369a1;padding:2px 7px;border-radius:4px;font-weight:600}
+        .ans{color:#047857;font-weight:700;margin:4px 0}.sol{font-size:13px;color:#334155;white-space:pre-line}
+        @media print{.no-print{display:none}}</style></head><body>
+        <div class="no-print" style="margin-bottom:14px;"><button onclick="window.print()" style="padding:8px 16px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">🖨️ Print / Save as PDF</button></div>
+        <h1>SSC CGL — Last-15-Days Personal Revision Sheet</h1>
+        <p style="color:#475569;font-size:13px;">Generated from your live accuracy, speed deficits, Mistake Vault &amp; Starred PYQs.</p>
+        <h2>1. Priority Weak &amp; Slow Patterns (${weakPats.length})</h2>
+        ${weakPats.length ? weakPats.map(p => `<div class="card"><span class="tag">${p.subject}</span> <strong>${p.name}</strong> — Accuracy: <strong>${p.acc}%</strong> (${p.correct}/${p.attempts}) · Avg Speed: <strong>${p.avg}s</strong></div>`).join('') : '<p>Solve a few questions in Topic Practice to populate your weak patterns.</p>'}
+        <h2>2. Starred Revision PYQs (${starred.length})</h2>
+        ${starred.length ? starred.map((s, i) => `<div class="card"><span class="tag">${s.subject} · ${s.pattern || s.topic}</span><div><strong>Q${i+1}.</strong> ${s.q}</div><div class="ans">Ans: ${(s.opts||[])[s.ans] || ''}</div><div class="sol">${s.sol || ''}</div></div>`).join('') : '<p>No starred questions yet.</p>'}
+        <h2>3. Active Mistake Vault Items (${shadows.length})</h2>
+        ${shadows.length ? shadows.map((s, i) => `<div class="card"><span class="tag">${s.subject} · ${s.pattern}</span><div><strong>M${i+1}.</strong> ${s.q}</div><div class="ans">Ans: ${(s.opts||[])[s.ans] || ''}</div><div class="sol">${s.sol || ''}</div></div>`).join('') : '<p>No active mistakes pending — great work!</p>'}
+        </body></html>`);
+      win.document.close();
+    }
+    if ($('exportLast15DaysBtn')) $('exportLast15DaysBtn').addEventListener('click', openLast15DaysSheet);
+
+    // --- D. POST-WISE TIER-2 CUTOFF GAP TRACKER + MARKS-LOST POST-MORTEM ---
+    const POST_BANDS = [
+      { post: 'ASO in MEA / CSS (4600 GP)', cutoff: 335 },
+      { post: 'Income Tax Inspector (4600 GP)', cutoff: 328 },
+      { post: 'GST / Central Excise Inspector', cutoff: 320 },
+      { post: 'CAG Auditor / Accountant (2800 GP)', cutoff: 308 },
+      { post: 'Tax Assistant (CBIC / CBDT)', cutoff: 298 }
+    ];
+
+    function renderCglProInsights() {
+      const cutoffEl = $('postCutoffTrackerBody');
+      const projChip = $('postProjScoreChip');
+      if (cutoffEl) {
+        const weights = { English: 135, Quant: 90, Reasoning: 90, GS: 75 };
+        let projected = 0;
+        const subjGaps = [];
+        Object.entries(weights).forEach(([subj, maxM]) => {
+          const stats = Object.values(state.patternStats || {}).filter(p => p.subject === subj && p.attempts > 0);
+          const att = stats.reduce((s, p) => s + p.attempts, 0);
+          const cor = stats.reduce((s, p) => s + p.correct, 0);
+          const acc = att > 0 ? (cor / att) : 0.62;
+          const netRate = Math.max(0.25, Math.min(0.97, 0.88 * (acc - (1 - acc) / 3)));
+          const est = Math.round(maxM * netRate);
+          projected += est;
+          subjGaps.push({ subj, gap: maxM - est });
+        });
+        subjGaps.sort((a, b) => b.gap - a.gap);
+        if (projChip) projChip.textContent = `Projected: ${projected} / 390`;
+
+        const nextBand = POST_BANDS.slice().reverse().find(b => b.cutoff > projected) || POST_BANDS[0];
+        const gapMarks = Math.max(0, nextBand.cutoff - projected);
+
+        cutoffEl.innerHTML = POST_BANDS.map(b => {
+          const pct = Math.min(100, Math.round((projected / b.cutoff) * 100));
+          const met = projected >= b.cutoff;
+          return `<div style="margin-bottom:8px;">
+            <div class="flex-between" style="font-size:12px;margin-bottom:3px;">
+              <span>${met ? '✅' : '🎯'} <strong>${b.post}</strong></span>
+              <span class="mono" style="color:${met ? '#6ee7b7' : '#fbbf24'}">${met ? 'In Range' : `-${b.cutoff - projected} marks`} (${b.cutoff})</span>
+            </div>
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${pct}%;background:${met ? 'var(--success)' : 'linear-gradient(90deg,#38bdf8,#818cf8)'};"></div></div>
+          </div>`;
+        }).join('') + `<div class="muted" style="font-size:12px;margin-top:8px;">💡 ${gapMarks > 0 ? `Gain <strong>+${gapMarks} marks</strong> in <strong>${subjGaps[0].subj}</strong> &amp; <strong>${subjGaps[1].subj}</strong> to enter <strong>${nextBand.post}</strong> range.` : '🔥 You are already tracking inside top-tier 4600 GP cutoff range!'}</div>`;
+      }
+
+      const mlEl = $('marksLostPostMortemBody');
+      const recChip = $('marksRecoverableChip');
+      if (mlEl) {
+        const mt = state.mistakeTypes || {};
+        const rows = [
+          { key: 'Conceptual', label: 'Concept / Formula Gap', count: mt.Conceptual || 0, color: '#f87171', avoidable: false },
+          { key: 'Silly', label: 'Calculation / Silly Slip', count: (mt.Silly || 0) + (mt.Calculation || 0), color: '#fbbf24', avoidable: true },
+          { key: 'Misread', label: 'Misread Question / Option Trap', count: mt.Misread || 0, color: '#fb923c', avoidable: true },
+          { key: 'TimeTrap', label: 'Time Pressure / Ego Trap', count: mt.TimeTrap || 0, color: '#38bdf8', avoidable: true }
+        ];
+        const totalErr = rows.reduce((s, r) => s + r.count, 0) || 1;
+        const avoidableMarks = rows.filter(r => r.avoidable).reduce((s, r) => s + r.count * 3, 0);
+        if (recChip) recChip.textContent = `Avoidable: -${avoidableMarks} Tier-2 pts`;
+        mlEl.innerHTML = rows.map(r => {
+          const pct = Math.round((r.count / totalErr) * 100);
+          return `<div style="margin-bottom:9px;">
+            <div class="flex-between" style="font-size:12px;margin-bottom:3px;">
+              <span><strong>${r.label}</strong></span>
+              <span class="mono">${r.count} errs · <strong>-${r.count * 3}</strong> Tier-2 marks</span>
+            </div>
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${pct}%;background:${r.color};"></div></div>
+          </div>`;
+        }).join('') + `<div class="muted" style="font-size:12px;margin-top:8px;">⚡ Slowing down 3 seconds on option verification recovers <strong>+${avoidableMarks}</strong> avoidable marks without learning a single new chapter.</div>`;
+      }
+    }
+
+    const _prevRenderCmdPro = renderCommand;
+    renderCommand = function() {
+      _prevRenderCmdPro();
+      renderCglProInsights();
+      renderStarredVault();
+    };
+    renderCglProInsights();
+    renderStarredVault();
+
+    // --- E. SPLIT-SCREEN TIER-2 ENGLISH SUITE (RC · CLOZE · PQRS · 5s VOICE/NARRATION) ---
+    const RC_DATA = [
+      {
+        title: 'Digital Public Infrastructure & Financial Inclusion',
+        passage: 'Over the past decade, India’s Digital Public Infrastructure (DPI) has demonstrated how interoperable open protocols can deliver population-scale services at negligible marginal cost. Unlike closed proprietary platforms that lock users into a single ecosystem, DPI layers—digital identity, instant payment rails, and consent-based data sharing—allow both public agencies and private innovators to build competing solutions on shared rails. Economists note that the real dividend lies not merely in transaction volume, but in formalizing micro-enterprises that previously lacked verifiable cash-flow records for affordable credit.',
+        qs: [
+          { q: 'According to the passage, what distinguishes DPI from closed proprietary platforms?', opts: ['Higher transaction fees for private agencies', 'Interoperable open protocols that prevent user lock-in', 'Exclusive government ownership of all apps', 'Elimination of micro-enterprises'], ans: 1, sol: 'Sentence 2 explicitly contrasts closed proprietary platforms (which lock users in) with DPI’s interoperable open protocols.' },
+          { q: 'What do economists identify as the "real dividend" of DPI?', opts: ['Replacing physical currency completely', 'Increasing advertising revenue for startups', 'Formalizing micro-enterprises to access verifiable cash-flow credit', 'Reducing internet bandwidth usage'], ans: 2, sol: 'The final sentence states the real dividend lies in formalizing micro-enterprises that previously lacked verifiable cash-flow records for credit.' },
+          { q: 'Which word is closest in meaning to "negligible" as used in the passage?', opts: ['Substantial', 'Trivial', 'Mandatory', 'Volatile'], ans: 1, sol: 'Negligible means so small as to be not worth considering — synonymous with trivial.' }
+        ]
+      },
+      {
+        title: 'Urban Heat Islands & Sponge Cities',
+        passage: 'Rapid concretization has turned many metropolitan centers into urban heat islands where nighttime temperatures remain three to five degrees higher than surrounding rural belts. Impermeable asphalt surfaces prevent rainwater percolation, simultaneously worsening monsoon flooding and depleting shallow aquifers. Urban planners increasingly advocate "sponge city" retrofits—permeable pavements, restored wetlands, and bioswales—that absorb stormwater where it falls while lowering ambient temperatures through evapotranspiration.',
+        qs: [
+          { q: 'Why do impermeable asphalt surfaces create a dual problem?', opts: ['They raise winter cold and dry up rivers', 'They worsen monsoon flooding while depleting shallow aquifers', 'They increase traffic congestion and noise', 'They reduce property tax collection'], ans: 1, sol: 'Sentence 2 directly links impermeable asphalt to both monsoon flooding and aquifer depletion.' },
+          { q: 'How do sponge-city features lower ambient temperatures?', opts: ['Through underground air-conditioning', 'Through evapotranspiration from wetlands and bioswales', 'By banning nighttime construction', 'By painting rooftops black'], ans: 1, sol: 'The last sentence attributes cooling to evapotranspiration.' }
+        ]
+      }
+    ];
+
+    const CLOZE_DATA = {
+      title: 'Tier-2 Cloze Test (5 Blanks)',
+      passage: 'Effective exam preparation is rarely a sprint of desperate cramming; it is a disciplined system of daily feedback. Aspirants who track their recurring errors [1] _____ faster than those who merely solve thousands of random questions. When a candidate pauses to diagnose whether a miss stemmed from a conceptual gap or a hasty [2] _____, the brain encodes a durable warning signal. Over twelve weeks, this habit [3] _____ into calm accuracy under pressure, enabling the student to [4] _____ time-trap questions within ten seconds and protect [5] _____ marks.',
+      blanks: [
+        { num: 1, opts: ['stagnate', 'improve', 'hesitate', 'decline'], ans: 1, sol: 'Positive contrast with random solving requires "improve".' },
+        { num: 2, opts: ['oversight', 'triumph', 'foundation', 'architecture'], ans: 0, sol: 'A "hasty oversight" pairs naturally with a conceptual gap as a cause of mistakes.' },
+        { num: 3, opts: ['evaporates', 'compounds', 'contradicts', 'separates'], ans: 1, sol: '"Compounds into calm accuracy" expresses cumulative growth over 12 weeks.' },
+        { num: 4, opts: ['bypass', 'worship', 'invent', 'memorize'], ans: 0, sol: 'In CBT exams, smart aspirants "bypass" time-trap questions within 10 seconds.' },
+        { num: 5, opts: ['borrowed', 'hard-earned', 'irrelevant', 'accidental'], ans: 1, sol: 'Avoiding negative marking protects "hard-earned" marks.' }
+      ]
+    };
+
+    const PQRS_DATA = [
+      {
+        parts: { P: 'Consequently, coastal ecosystems face unprecedented coral bleaching.', Q: 'Oceans absorb over ninety percent of the excess heat trapped by greenhouse gases.', R: 'This thermal expansion also accelerates global sea-level rise.', S: 'Marine biologists warn that recovery requires rapid emissions cuts.' },
+        order: 'QRPS',
+        clue: 'Start with independent topic sentence (Q: Oceans absorb heat) → "This thermal expansion" links R to Q → "Consequently" gives effect (P) → concluding warning (S).'
+      },
+      {
+        parts: { P: 'However, mere memorization of isolated rules fails under timed Tier-2 pressure.', Q: 'Reading editorials daily builds natural grammatical intuition.', R: 'Most aspirants begin English preparation with thick grammar manuals.', S: 'Combining active reading with error-spotting drills bridges that gap.' },
+        order: 'RPQS',
+        clue: 'R introduces the common habit → "However" (P) contrasts it → Q introduces the better habit → S synthesizes both ("bridges that gap").'
+      }
+    ];
+
+    const VOICE_NARR_DATA = [
+      { tag: 'Active → Passive (5s Check)', q: 'The committee has finalized the revised exam calendar.', opts: ['The revised exam calendar was finalized by the committee.', 'The revised exam calendar has been finalized by the committee.', 'The revised exam calendar is being finalized by the committee.', 'The revised exam calendar had been finalized by the committee.'], ans: 1, sol: '5s Shortcut: Present Perfect ("has finalized") ALWAYS becomes "has/have + been + V3" → eliminate was/is being/had been immediately!' },
+      { tag: 'Direct → Indirect (5s Check)', q: 'She said to me, "Did you submit the dossier yesterday?"', opts: ['She asked me if I had submitted the dossier the previous day.', 'She asked me that did I submit the dossier yesterday.', 'She told me whether I submitted the dossier yesterday.', 'She asked me if I have submitted the dossier the previous day.'], ans: 0, sol: '5s Shortcut: Simple Past ("Did submit") → Past Perfect ("had submitted") + "yesterday" → "the previous day".' },
+      { tag: 'Passive → Active (5s Check)', q: 'Let the urgent notice be dispatched immediately.', opts: ['Dispatch the urgent notice immediately.', 'You are dispatching the urgent notice immediately.', 'The urgent notice is dispatched immediately.', 'Have you dispatched the urgent notice immediately?'], ans: 0, sol: '5s Shortcut: Imperative passive ("Let + Obj + be + V3") converts directly to "V1 + Obj".' }
+    ];
+
+    let rcMode = 'rc', rcPassageIdx = 0, pqrsIdx = 0, pqrsPicked = [], vnIdx = 0;
+
+    function renderRcSuite() {
+      const stage = $('rcSuiteStage');
+      if (!stage) return;
+      if (rcMode === 'rc') {
+        const item = RC_DATA[rcPassageIdx % RC_DATA.length];
+        stage.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;">
+            <div class="glass-soft" style="padding:16px;position:sticky;top:12px;">
+              <div class="flex-between mb-8">
+                <span class="chip chip-ok">Passage ${rcPassageIdx + 1}/${RC_DATA.length}</span>
+                <button type="button" class="btn btn-sm" onclick="window._nextRcPassage()">Next Passage →</button>
+              </div>
+              <div style="font-weight:800;font-size:15px;margin-bottom:8px;">${item.title}</div>
+              <div style="font-size:14px;line-height:1.72;color:#e2e8f0;">${item.passage}</div>
+            </div>
+            <div>
+              ${item.qs.map((qObj, qi) => `
+                <div class="glass-soft" style="padding:14px;margin-bottom:10px;">
+                  <div style="font-weight:700;margin-bottom:8px;">Q${qi + 1}. ${qObj.q}</div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${qObj.opts.map((o, oi) => `<button type="button" class="btn btn-sm" style="text-align:left;justify-content:flex-start;" onclick="window._checkRcAns(${qi},${oi})">${'ABCD'[oi]}) ${o}</button>`).join('')}
+                  </div>
+                  <div id="rcFb_${qi}" style="display:none;margin-top:8px;font-size:12.5px;padding:8px;border-radius:6px;background:rgba(15,23,42,0.5);"></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (rcMode === 'cloze') {
+        stage.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;">
+            <div class="glass-soft" style="padding:16px;">
+              <div style="font-weight:800;font-size:15px;margin-bottom:8px;">${CLOZE_DATA.title}</div>
+              <div style="font-size:14px;line-height:1.8;color:#e2e8f0;">${CLOZE_DATA.passage}</div>
+            </div>
+            <div>
+              ${CLOZE_DATA.blanks.map((b, bi) => `
+                <div class="glass-soft" style="padding:12px;margin-bottom:8px;">
+                  <div style="font-weight:700;margin-bottom:6px;">Blank [${b.num}]</div>
+                  <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
+                    ${b.opts.map((o, oi) => `<button type="button" class="btn btn-sm" onclick="window._checkClozeAns(${bi},${oi})">${o}</button>`).join('')}
+                  </div>
+                  <div id="clozeFb_${bi}" style="display:none;margin-top:6px;font-size:12px;"></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (rcMode === 'pqrs') {
+        const item = PQRS_DATA[pqrsIdx % PQRS_DATA.length];
+        stage.innerHTML = `
+          <div class="glass-soft" style="padding:16px;">
+            <div class="flex-between mb-12">
+              <span class="chip">Para-Jumble ${pqrsIdx + 1}/${PQRS_DATA.length}</span>
+              <button type="button" class="btn btn-sm" onclick="window._nextPqrs()">Next PQRS →</button>
+            </div>
+            ${['P','Q','R','S'].map(k => `<div style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;"><strong>${k}.</strong> ${item.parts[k]}</div>`).join('')}
+            <div class="flex-row mt-12" style="gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="muted" style="font-size:13px;">Tap order:</span>
+              ${['P','Q','R','S'].map(k => `<button type="button" class="btn btn-sm ${pqrsPicked.includes(k) ? 'btn-primary' : ''}" onclick="window._pickPqrs('${k}')">${k}</button>`).join('')}
+              <button type="button" class="btn btn-sm" onclick="window._resetPqrs()">↺ Reset</button>
+              <span class="chip chip-ok mono" style="margin-left:auto;">Your Order: ${pqrsPicked.join(' → ') || '---'}</span>
+            </div>
+            <div id="pqrsFb" style="margin-top:10px;font-size:13px;"></div>
+          </div>`;
+      } else {
+        const item = VOICE_NARR_DATA[vnIdx % VOICE_NARR_DATA.length];
+        stage.innerHTML = `
+          <div class="glass-soft" style="padding:16px;">
+            <div class="flex-between mb-8">
+              <span class="chip chip-warn">${item.tag}</span>
+              <button type="button" class="btn btn-sm" onclick="window._nextVn()">Next Drill →</button>
+            </div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:12px;">${item.q}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${item.opts.map((o, oi) => `<button type="button" class="btn" style="text-align:left;justify-content:flex-start;" onclick="window._checkVn(${oi})">${'ABCD'[oi]}) ${o}</button>`).join('')}
+            </div>
+            <div id="vnFb" style="display:none;margin-top:10px;font-size:13px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.55);"></div>
+          </div>`;
+      }
+    }
+
+    window._nextRcPassage = () => { rcPassageIdx = (rcPassageIdx + 1) % RC_DATA.length; renderRcSuite(); };
+    window._checkRcAns = (qi, oi) => {
+      const qObj = RC_DATA[rcPassageIdx % RC_DATA.length].qs[qi];
+      const fb = $(`rcFb_${qi}`);
+      const ok = oi === qObj.ans;
+      if (fb) { fb.style.display = 'block'; fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Correct!' : '❌ Correct: ' + 'ABCD'[qObj.ans]}</strong> — ${qObj.sol}`; }
+    };
+    window._checkClozeAns = (bi, oi) => {
+      const b = CLOZE_DATA.blanks[bi];
+      const fb = $(`clozeFb_${bi}`);
+      const ok = oi === b.ans;
+      if (fb) { fb.style.display = 'block'; fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Correct!' : '❌ Ans: ' + b.opts[b.ans]}</strong> · ${b.sol}`; }
+    };
+    window._pickPqrs = (k) => {
+      if (pqrsPicked.includes(k)) return;
+      pqrsPicked.push(k);
+      renderRcSuite();
+      if (pqrsPicked.length === 4) {
+        const item = PQRS_DATA[pqrsIdx % PQRS_DATA.length];
+        const ok = pqrsPicked.join('') === item.order;
+        const fb = $('pqrsFb');
+        if (fb) fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Perfect Order!' : '❌ Correct Order: ' + item.order}</strong><br><span class="muted">${item.clue}</span>`;
+      }
+    };
+    window._resetPqrs = () => { pqrsPicked = []; renderRcSuite(); };
+    window._nextPqrs = () => { pqrsIdx = (pqrsIdx + 1) % PQRS_DATA.length; pqrsPicked = []; renderRcSuite(); };
+    window._checkVn = (oi) => {
+      const item = VOICE_NARR_DATA[vnIdx % VOICE_NARR_DATA.length];
+      const fb = $('vnFb');
+      const ok = oi === item.ans;
+      if (fb) { fb.style.display = 'block'; fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Nailed in <5s!' : '❌ Correct: ' + 'ABCD'[item.ans]}</strong><br>${item.sol}`; }
+    };
+    window._nextVn = () => { vnIdx = (vnIdx + 1) % VOICE_NARR_DATA.length; renderRcSuite(); };
+
+    document.querySelectorAll('#rcSuiteModeBtns [data-rcmode]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#rcSuiteModeBtns [data-rcmode]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        rcMode = b.dataset.rcmode;
+        renderRcSuite();
+      });
+    });
+    renderRcSuite();
+
+    // --- F. 5-MINUTE DAILY CALCULATION GYM ---
+    const FRAC_BANK = [
+      ['1/6 as % (2 dec)', '16.67'], ['1/7 as % (2 dec)', '14.28'], ['1/8 as %', '12.5'],
+      ['1/9 as % (2 dec)', '11.11'], ['1/11 as % (2 dec)', '9.09'], ['1/12 as % (2 dec)', '8.33'],
+      ['3/8 as %', '37.5'], ['5/8 as %', '62.5'], ['7/8 as %', '87.5'],
+      ['2/3 as % (2 dec)', '66.67'], ['4/7 as % (2 dec)', '57.14'], ['5/6 as % (2 dec)', '83.33']
+    ];
+    let cgMode = 'mixed', cgTimerId = null, cgSecLeft = 300, cgScore = 0, cgCurrentAns = '';
+
+    function genCalcPrompt(mode) {
+      const pickMode = mode === 'mixed' ? ['tables','squares','cubes','fracs','unit'][Math.floor(Math.random() * 5)] : mode;
+      if (pickMode === 'tables') {
+        const a = 12 + Math.floor(Math.random() * 18), b = 3 + Math.floor(Math.random() * 7);
+        return { text: `${a} × ${b} = ?`, ans: String(a * b) };
+      }
+      if (pickMode === 'squares') {
+        const n = 11 + Math.floor(Math.random() * 40);
+        return { text: `${n}² = ?`, ans: String(n * n) };
+      }
+      if (pickMode === 'cubes') {
+        const n = 2 + Math.floor(Math.random() * 29);
+        return { text: `${n}³ = ?`, ans: String(n * n * n) };
+      }
+      if (pickMode === 'fracs') {
+        const [q, a] = FRAC_BANK[Math.floor(Math.random() * FRAC_BANK.length)];
+        return { text: `${q} = ? (number only)`, ans: a };
+      }
+      const base = 12 + Math.floor(Math.random() * 87), exp = 13 + Math.floor(Math.random() * 80);
+      const ud = Math.pow(base % 10, ((exp - 1) % 4) + 1) % 10;
+      return { text: `Unit digit of (${base})^${exp} = ?`, ans: String(ud) };
+    }
+
+    function nextCalcQuestion() {
+      const item = genCalcPrompt(cgMode);
+      cgCurrentAns = item.ans;
+      const stage = $('cgStage');
+      if (!stage) return;
+      stage.innerHTML = `
+        <div style="font-size:28px;font-weight:800;margin-bottom:14px;letter-spacing:.5px;">${item.text}</div>
+        <div class="flex-row" style="justify-content:center;gap:8px;">
+          <input id="cgInput" class="input mono" style="max-width:180px;text-align:center;font-size:20px;" placeholder="Answer..." autocomplete="off">
+          <button type="button" id="cgSubmitBtn" class="btn btn-primary">Check ↵</button>
+        </div>
+        <div id="cgFeedback" class="muted" style="margin-top:10px;font-size:13px;min-height:18px;"></div>`;
+      const inp = $('cgInput');
+      if (inp) {
+        inp.focus();
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkCalcAns(); });
+      }
+      if ($('cgSubmitBtn')) $('cgSubmitBtn').addEventListener('click', checkCalcAns);
+    }
+
+    function checkCalcAns() {
+      const inp = $('cgInput');
+      if (!inp) return;
+      const val = inp.value.trim().replace(/%$/, '');
+      if (!val) return;
+      const ok = val === cgCurrentAns || (Math.abs(parseFloat(val) - parseFloat(cgCurrentAns)) < 0.06);
+      if (ok) {
+        cgScore++;
+        if ($('cgScore')) $('cgScore').textContent = String(cgScore);
+        if (cgScore > (state.calcGymBest || 0)) {
+          state.calcGymBest = cgScore;
+          if ($('cgBestChip')) $('cgBestChip').textContent = `Best: ${cgScore}`;
+          saveState();
+        }
+        nextCalcQuestion();
+      } else {
+        if ($('cgFeedback')) $('cgFeedback').innerHTML = `<span style="color:#f87171;">Expected <strong>${cgCurrentAns}</strong> — keep going!</span>`;
+        inp.value = '';
+        inp.focus();
+      }
+    }
+
+    if ($('cgBestChip')) $('cgBestChip').textContent = `Best: ${state.calcGymBest || 0}`;
+    document.querySelectorAll('#cgModeBar [data-cgmode]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#cgModeBar [data-cgmode]').forEach(x => x.classList.remove('btn-primary'));
+        b.classList.add('btn-primary');
+        cgMode = b.dataset.cgmode;
+      });
+    });
+    if ($('cgStartBtn')) {
+      $('cgStartBtn').addEventListener('click', () => {
+        clearInterval(cgTimerId);
+        cgSecLeft = 300; cgScore = 0;
+        if ($('cgScore')) $('cgScore').textContent = '0';
+        nextCalcQuestion();
+        cgTimerId = setInterval(() => {
+          cgSecLeft--;
+          const m = String(Math.floor(cgSecLeft / 60)).padStart(2, '0');
+          const s = String(cgSecLeft % 60).padStart(2, '0');
+          if ($('cgTimer')) $('cgTimer').textContent = `${m}:${s}`;
+          if (cgSecLeft <= 0) {
+            clearInterval(cgTimerId);
+            if ($('cgStage')) $('cgStage').innerHTML = `<div style="font-size:20px;font-weight:800;">🏁 5-Min Gym Complete! Score: ${cgScore} (${(cgScore / 5).toFixed(1)} Q/min)</div><div class="muted mt-8">Tap <strong>▶ Start 5-Min Gym</strong> to beat your record!</div>`;
+          }
+        }, 1000);
+      });
+    }
+
+    // Wire new subarena tabs cleanly
+    document.querySelectorAll('[data-subarena="rcsuite"], [data-subarena="calcgym"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tab-arena .seg-btn[data-subarena]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#tab-arena > div[id^="arena-"]').forEach(d => d.style.display = 'none');
+        const target = $('arena-' + btn.dataset.subarena);
+        if (target) target.style.display = 'block';
+      });
+    });
+  })();
+
 })();
 </script>
 

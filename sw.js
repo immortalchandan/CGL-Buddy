@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arise-cgl-v3-shell-7';
+const CACHE_NAME = 'arise-cgl-v3-shell-8';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
