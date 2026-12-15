@@ -2317,6 +2317,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       solvedById: {},
       bookmarkedIds: [],
       chapterResume: null,
+      chapterProgress: {},
+      topicTotals: {},
+      subjectTotals: {},
+      patternTotals: {},
       queueFilter: 'unsolved' 
     };
   }
@@ -2338,6 +2342,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       merged.solvedById = (parsed.solvedById && typeof parsed.solvedById === 'object') ? parsed.solvedById : {};
       merged.bookmarkedIds = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
       merged.chapterResume = parsed.chapterResume || null;
+      merged.chapterProgress = (parsed.chapterProgress && typeof parsed.chapterProgress === 'object') ? parsed.chapterProgress : {};
+      merged.topicTotals = (parsed.topicTotals && typeof parsed.topicTotals === 'object') ? parsed.topicTotals : {};
+      merged.subjectTotals = (parsed.subjectTotals && typeof parsed.subjectTotals === 'object') ? parsed.subjectTotals : {};
+      merged.patternTotals = (parsed.patternTotals && typeof parsed.patternTotals === 'object') ? parsed.patternTotals : {};
       merged.queueFilter = parsed.queueFilter || 'unsolved';
       const today = new Date().toISOString().slice(0, 10);
       if (merged.dailyDate !== today) {
@@ -3118,7 +3126,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   const LESSON_PATTERN_RESOLVER = {
     // Quant
     db_2027_ns:      { topic: 'Number System',            label: 'Number System & Divisibility',    kw: ['divisib', 'remainder', 'unit digit', 'number system', 'hcf', 'lcm', 'prime', 'factor'] },
-    db_2027_pl:      { topic: 'Arithmetic',               label: 'Profit, Loss & Discounts',        kw: ['profit', 'loss', 'discount', 'marked price', 'cost price', 'selling price', 'dishonest', 'markup'] },
+    db_2027_pl:      { topic: 'Profit & Loss',            label: 'Profit, Loss & Discounts',        kw: ['profit', 'loss', 'discount', 'marked price', 'cost price', 'selling price', 'dishonest', 'markup'] },
+    q_discount:      { topic: 'Discount',                 label: 'Discount & Marked Price',         kw: ['discount', 'marked price', 'successive', 'buy', 'free', 'tag price'] },
     q_dishonest:     { topic: 'Profit & Loss',               label: 'Profit, Loss & Dishonest Dealer', kw: ['dishonest', 'false weight', 'profit', 'loss', 'discount', 'cost price', 'marked price'] },
     q_price_cons:    { topic: 'Percentage',               label: 'Percentage (Price & Consumption)',kw: ['price', 'consumption', 'expenditure', 'percent', '%'] },
     db_2027_tsd:     { topic: 'Arithmetic',               label: 'Time-Speed-Distance & Mixtures',  kw: ['train', 'speed', 'distance', 'km/h', 'mixture', 'alligation', 'milk', 'boat', 'stream', 'platform'] },
@@ -5895,24 +5904,115 @@ create policy "Users manage own save" on public.hunter_saves
     } catch (e) { return false; }
   }
 
-  async function pushStateToCloud(silent = false) {
+  let _cloudDirty = false;
+
+  function mergeRemoteAndLocalState(localSt, remoteSt) {
+    const def = defaultState();
+    const loc = Object.assign({}, def, localSt || {});
+    const rem = Object.assign({}, def, remoteSt || {});
+    const localTs = Number(loc._updatedAt || 0);
+    const remoteTs = Number(rem._updatedAt || 0);
+    const newer = remoteTs >= localTs ? rem : loc;
+    const merged = Object.assign({}, def, newer);
+
+    // 1. Union answeredDbIds (never lose a solved question across devices)
+    const ansSet = new Set([
+      ...(Array.isArray(loc.answeredDbIds) ? loc.answeredDbIds : []),
+      ...(Array.isArray(rem.answeredDbIds) ? rem.answeredDbIds : [])
+    ]);
+    merged.answeredDbIds = Array.from(ansSet);
+
+    // 2. Merge solvedById keeping the most recent timestamp per question ID
+    const mergedSolved = Object.assign({}, loc.solvedById || {});
+    Object.entries(rem.solvedById || {}).forEach(([k, v]) => {
+      if (!v) return;
+      const prev = mergedSolved[k];
+      if (!prev || Number(v.ts || 0) >= Number(prev.ts || 0)) {
+        mergedSolved[k] = v;
+      }
+    });
+    merged.solvedById = mergedSolved;
+
+    // 3. Union bookmarkedIds
+    const bmSet = new Set([
+      ...(Array.isArray(loc.bookmarkedIds) ? loc.bookmarkedIds : []),
+      ...(Array.isArray(rem.bookmarkedIds) ? rem.bookmarkedIds : [])
+    ]);
+    merged.bookmarkedIds = Array.from(bmSet);
+
+    // 4. Merge per-chapter progress independently (newest updatedAt wins per chapter)
+    const mergedChap = Object.assign({}, loc.chapterProgress || {});
+    Object.entries(rem.chapterProgress || {}).forEach(([ck, cv]) => {
+      if (!cv) return;
+      const prev = mergedChap[ck];
+      if (!prev || Number(cv.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+        mergedChap[ck] = cv;
+      }
+    });
+    merged.chapterProgress = mergedChap;
+
+    // 5. Pick newest chapterResume pointer
+    const locResTs = Number((loc.chapterResume && loc.chapterResume.updatedAt) || 0);
+    const remResTs = Number((rem.chapterResume && rem.chapterResume.updatedAt) || 0);
+    merged.chapterResume = remResTs >= locResTs ? (rem.chapterResume || loc.chapterResume) : (loc.chapterResume || rem.chapterResume);
+
+    // 6. Preserve max topic/subject/pattern total counts
+    ['topicTotals', 'subjectTotals', 'patternTotals'].forEach(field => {
+      const m = Object.assign({}, loc[field] || {});
+      Object.entries(rem[field] || {}).forEach(([k, v]) => {
+        m[k] = Math.max(Number(m[k] || 0), Number(v || 0));
+      });
+      merged[field] = m;
+    });
+    merged._totalRemoteQuestions = Math.max(Number(loc._totalRemoteQuestions || 0), Number(rem._totalRemoteQuestions || 0));
+
+    // 7. Merge mistake vault (shadows) by id/q
+    const shadowMap = new Map();
+    [...(Array.isArray(loc.shadows) ? loc.shadows : []), ...(Array.isArray(rem.shadows) ? rem.shadows : [])].forEach(sh => {
+      if (!sh) return;
+      const key = sh.id || sh._dbId || sh.q;
+      if (!key) return;
+      const prev = shadowMap.get(key);
+      if (!prev || Number(sh.addedAt || 0) >= Number(prev.addedAt || 0)) {
+        shadowMap.set(key, sh);
+      }
+    });
+    merged.shadows = Array.from(shadowMap.values());
+
+    // 8. Keep higher cumulative counters
+    merged.totalSolved = Math.max(Number(loc.totalSolved || 0), Number(rem.totalSolved || 0), Object.keys(mergedSolved).length);
+    merged.totalCorrect = Math.max(
+      Number(loc.totalCorrect || 0),
+      Number(rem.totalCorrect || 0),
+      Object.values(mergedSolved).filter(v => v && v.ok === 1).length
+    );
+    merged._updatedAt = Math.max(localTs, remoteTs, Date.now());
+    return merged;
+  }
+
+  async function pushStateToCloud(silent = false, useKeepalive = false) {
     if (!cloud.url || !cloud.anonKey || !cloud.accessToken || !cloud.userId) return false;
     try {
-      let res = await fetch(`${cloud.url}/rest/v1/hunter_saves`, {
+      const payload = JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() });
+      const opts = {
         method: 'POST',
         headers: { ...sbHeaders(true), 'Prefer': 'resolution=merge-duplicates' },
-        body: JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() })
-      });
-      if (res.status === 401 && await refreshSupabaseSession()) {
+        body: payload
+      };
+      if (useKeepalive) opts.keepalive = true;
+      let res = await fetch(`${cloud.url}/rest/v1/hunter_saves`, opts);
+      if (res.status === 401 && !useKeepalive && await refreshSupabaseSession()) {
         res = await fetch(`${cloud.url}/rest/v1/hunter_saves`, {
           method: 'POST',
           headers: { ...sbHeaders(true), 'Prefer': 'resolution=merge-duplicates' },
-          body: JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() })
+          body: payload
         });
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      _cloudDirty = false;
       cloud.lastSyncTs = Date.now();
       saveCloudCfg();
+      if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
       if (!silent) toast('☁️ Progress synced to Supabase cloud!');
       return true;
     } catch (e) {
@@ -5936,16 +6036,34 @@ create policy "Users manage own save" on public.hunter_saves
       const rows = await res.json();
       if (Array.isArray(rows) && rows.length && rows[0].state) {
         const remoteState = rows[0].state;
+        const prevLocalSolved = Object.keys(state.solvedById || {}).length + (state.answeredDbIds || []).length;
+        const remoteSolved = Object.keys(remoteState.solvedById || {}).length + (remoteState.answeredDbIds || []).length;
         const localTs = Number(state._updatedAt || 0);
         const remoteTs = Number(remoteState._updatedAt || 0);
-        if (silent && localTs > remoteTs && state.totalSolved > 0) {
-          await pushStateToCloud(true);
-          return true;
-        }
-        state = Object.assign(defaultState(), remoteState);
+
+        state = mergeRemoteAndLocalState(state, remoteState);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         cloud.lastSyncTs = Date.now();
         saveCloudCfg();
+
+        // If local device had newer progress/questions not yet in remote, push the merged state back up
+        if (localTs > remoteTs || prevLocalSolved > remoteSolved) {
+          pushStateToCloud(true);
+        }
+
+        // Restore last active chapter into Practice UI if user is not currently mid-question
+        if (state.chapterResume && state.chapterResume.subject && (!dgState || !dgState.active)) {
+          const r = state.chapterResume;
+          dgState.subject = r.subject;
+          dgState.topic = r.topic || null;
+          dgState.patternId = r.patternId || null;
+          dgState.mode = r.topic ? 'mastery' : 'endless';
+          if ($('dungeonSubjectSel')) $('dungeonSubjectSel').value = r.subject;
+          document.querySelectorAll('#dgQuickSubjBar [data-qsubj-start]').forEach(b => {
+            b.classList.toggle('btn-primary', b.dataset.qsubjStart === r.subject);
+          });
+        }
+
         populatePatternSelect();
         renderHud();
         renderCommand();
@@ -5955,7 +6073,16 @@ create policy "Users manage own save" on public.hunter_saves
         renderStatsAndShop();
         renderLearnAcademy();
         renderLiveGsFeed();
-        if (!silent) toast('☁️ Cloud progress restored to this device!');
+        if (typeof renderTopicChipsBar === 'function') {
+          renderTopicChipsBar((dgState && dgState.subject) || 'Quant', (dgState && dgState.topic) || '');
+        }
+        if (typeof renderSubTypeBar === 'function' && dgState && dgState.topic) {
+          renderSubTypeBar(dgState.subject || 'Quant', dgState.topic, dgState.patternId || '');
+          if (dgState.patternId && $('dungeonPatternSel')) $('dungeonPatternSel').value = dgState.patternId;
+        }
+        if (typeof window.renderResumeBanner === 'function') window.renderResumeBanner();
+        if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
+        if (!silent) toast('☁️ Cloud progress restored & merged on this device!');
         return true;
       } else {
         // First time user: push current local progress up to cloud
@@ -5971,9 +6098,30 @@ create policy "Users manage own save" on public.hunter_saves
 
   function scheduleCloudPush() {
     if (!cloud.accessToken || !cloud.userId) return;
+    _cloudDirty = true;
     clearTimeout(cloudPushTimer);
-    cloudPushTimer = setTimeout(() => { pushStateToCloud(true); }, 2500);
+    cloudPushTimer = setTimeout(() => { pushStateToCloud(true); }, 1200);
   }
+
+  // Flush pending cloud progress immediately when closing/switching tabs, and pull fresh progress when returning
+  window.addEventListener('pagehide', () => {
+    if (_cloudDirty && cloud.accessToken && cloud.userId) {
+      pushStateToCloud(true, true);
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (_cloudDirty && cloud.accessToken && cloud.userId) pushStateToCloud(true, true);
+    } else if (document.visibilityState === 'visible') {
+      if (cloud.accessToken && cloud.userId) pullStateFromCloud(true);
+    }
+  });
+  window.addEventListener('online', () => {
+    if (cloud.accessToken && cloud.userId) {
+      if (_cloudDirty) pushStateToCloud(true);
+      else pullStateFromCloud(true);
+    }
+  });
 
   function copyTextSafe(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -8062,7 +8210,7 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
   const SUBJECT_TOPICS_CATALOG = {
-    Quant: ['Percentage', 'Profit & Loss', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
+    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
     Reasoning: ['Verbal & Analytical', 'Analytical & Data Sufficiency'],
     English: ['Grammar & Usage', 'Vocabulary'],
     GS: ['Polity & Economy', 'History & Geography', 'General Science', 'Current Affairs'],
@@ -8117,7 +8265,7 @@ create policy "Users manage own save" on public.hunter_saves
       `<button type="button" class="btn btn-sm ${!activeTopic ? 'btn-primary' : ''}" data-dg-topic="">All ${subj}</button>`,
       ...baseList.map(t => {
         const isAct = activeTopic && activeTopic.toLowerCase() === t.toLowerCase();
-        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Algebra: ' · 402 PYQs' };
+        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', Algebra: ' · 402 PYQs' };
         const badge = (subj === 'Quant' && BOOK_BADGES[t]) ? BOOK_BADGES[t] : '';
         return `<button type="button" class="btn btn-sm ${isAct ? 'btn-primary' : ''}" data-dg-topic="${t.replace(/"/g, '&quot;')}">${t}${badge}</button>`;
       })
@@ -8133,21 +8281,25 @@ create policy "Users manage own save" on public.hunter_saves
         dgState.active = false;
         if ($('dgTimer')) $('dgTimer').textContent = '0.0s';
         if ($('dungeonSubjectSel')) $('dungeonSubjectSel').value = subj;
+        const cKey = `${String(subj).toLowerCase()}::${String(chosenTopic || '').toLowerCase()}`;
+        const savedChap = (chosenTopic && state.chapterProgress && state.chapterProgress[cKey]) ? state.chapterProgress[cKey] : null;
+        const restoredPid = (savedChap && savedChap.patternId) ? savedChap.patternId : null;
         dgState.subject = subj;
         dgState.topic = chosenTopic || null;
-        dgState.patternId = null;
+        dgState.patternId = restoredPid;
         dgState.mode = chosenTopic ? 'mastery' : 'endless';
         renderTopicChipsBar(subj, chosenTopic);
 
-        const label = chosenTopic ? `${subj} → ${chosenTopic}` : `All ${subj}`;
-        showDungeonReadyState(label, chosenTopic ? 'Loading chapter questions in background...' : 'Ready to start when you are.');
+        const label = chosenTopic ? `${subj} → ${chosenTopic}${savedChap && savedChap.patternLabel && restoredPid ? ' → ' + savedChap.patternLabel : ''}` : `All ${subj}`;
+        showDungeonReadyState(label, chosenTopic ? 'Loading chapter questions...' : 'Ready to start when you are.');
 
         if (chosenTopic) {
+          const expectedTotal = (typeof window.getTrueTopicTotal === 'function') ? window.getTrueTopicTotal(subj, chosenTopic) : 20;
           const loadedForTopic = (window._cloudQuestions || []).filter(
             x => String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
                  String(x.topic || '').toLowerCase() === chosenTopic.toLowerCase()
           ).length;
-          if (loadedForTopic < 20) {
+          if (loadedForTopic < Math.min(expectedTotal || 20, 750) && loadedForTopic < 20 || (expectedTotal > 20 && loadedForTopic < expectedTotal)) {
             await fetchTopicChunk(subj, chosenTopic, 750);
           }
         } else {
@@ -8159,15 +8311,21 @@ create policy "Users manage own save" on public.hunter_saves
           }
         }
         populatePatternSelect();
-        renderSubTypeBar(subj, chosenTopic, '');
+        if (restoredPid && $('dungeonPatternSel')) $('dungeonPatternSel').value = restoredPid;
+        renderSubTypeBar(subj, chosenTopic, restoredPid || '');
         const hasStagedTypes = chosenTopic && (window._cloudQuestions || []).some(
           x => String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
                String(x.topic || '').toLowerCase() === chosenTopic.toLowerCase() &&
                getPatternStageIndex(x.pattern) !== null
         );
-        showDungeonReadyState(label, hasStagedTypes
-          ? `All ${chosenTopic} Types loaded in strict book order. Pick a specific Type above or tap "▶ Start Practice" to master serially.`
-          : 'Questions loaded & ready. Tap "▶ Start Practice" to begin the timer.');
+        const trueDone = (chosenTopic && typeof window.getTrueTopicSolved === 'function') ? window.getTrueTopicSolved(subj, chosenTopic) : 0;
+        const trueTot = (chosenTopic && typeof window.getTrueTopicTotal === 'function') ? window.getTrueTopicTotal(subj, chosenTopic) : 0;
+        const resumeNote = (savedChap && (trueDone > 0 || savedChap.lastDbId))
+          ? `Progress saved (${trueDone}/${trueTot || '?'} solved). Tap "▶ Start Practice" to continue right where you left off${savedChap.patternLabel ? ` (${savedChap.patternLabel})` : ''}.`
+          : (hasStagedTypes
+            ? `All ${chosenTopic} Types ready in strict book order (${trueTot || ''} PYQs). Pick a Type above or tap "▶ Start Practice".`
+            : 'Questions loaded & ready. Tap "▶ Start Practice" to begin.');
+        showDungeonReadyState(label, resumeNote);
       });
     });
   }
@@ -8243,7 +8401,9 @@ create policy "Users manage own save" on public.hunter_saves
       ...typeList.map(t => {
         const items = topicPool.filter(x => x.patternId === t.pid || (x.pattern || '').toLowerCase() === t.pattern.toLowerCase());
         const done = items.filter(x => solvedSet.has(x._dbId)).length;
-        const tot = items.length;
+        const pKey = `${subj.toLowerCase()}::${String(topic).toLowerCase()}::${String(t.pid).toLowerCase()}`;
+        const remotePTot = (state.patternTotals && Number(state.patternTotals[pKey])) ? Number(state.patternTotals[pKey]) : 0;
+        const tot = Math.max(remotePTot, items.length);
         const isMastered = tot > 0 && done >= tot;
         const isAct = activePid === t.pid;
         const prog = tot ? ` (${done}/${tot}${isMastered ? ' ✓' : ''})` : '';
@@ -8263,6 +8423,18 @@ create policy "Users manage own save" on public.hunter_saves
         dgState.patternId = chosenPid || null;
         dgState.mode = 'mastery';
         if ($('dungeonPatternSel')) $('dungeonPatternSel').value = chosenPid;
+        if (!state.chapterProgress || typeof state.chapterProgress !== 'object') state.chapterProgress = {};
+        const cKey = `${subj.toLowerCase()}::${String(topic).toLowerCase()}`;
+        const prevC = state.chapterProgress[cKey] || {};
+        state.chapterProgress[cKey] = {
+          ...prevC,
+          subject: subj,
+          topic: topic,
+          patternId: chosenPid || '',
+          patternLabel: meta ? meta.pattern : '',
+          updatedAt: Date.now()
+        };
+        saveState();
         renderSubTypeBar(subj, topic, chosenPid);
         const lbl = meta ? `${topic} → ${meta.pattern}` : `${topic} → Serial Mastery (${firstR} → ${lastR})`;
         showDungeonReadyState(lbl, 'Questions will be served strictly in book order. Tap "▶ Start Practice" to begin.');
@@ -10095,9 +10267,13 @@ create policy "Users manage own save" on public.hunter_saves
       const pill = $('dgCacheStatusPill');
       if (!pill) return;
       const totalCached = (window._cloudQuestions || []).length;
-      const solvedCnt = Object.keys(state.solvedById || {}).length || (state.answeredDbIds || []).length;
-      pill.textContent = extra || `⚡ ${totalCached.toLocaleString()} Qs cached locally · ${solvedCnt} solved`;
+      const solvedCnt = Math.max(Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
+      const cloudTag = (cloud && cloud.accessToken && cloud.userId)
+        ? ' · ☁️ Online Sync Active'
+        : ' · 💾 Local Only (Sign in for multi-device sync)';
+      pill.textContent = extra || `⚡ ${totalCached.toLocaleString()} Qs cached · ${solvedCnt} solved${cloudTag}`;
     }
+    window.updateCacheStatusPill = updateCacheStatusPill;
 
     // Wrap mergeCloudRows so every freshly fetched row is auto-cached to IndexedDB
     const _baseMergeCloudRows = mergeCloudRows;
@@ -10154,7 +10330,158 @@ create policy "Users manage own save" on public.hunter_saves
       return added;
     };
 
-    // Persist solved/wrong details + chapterResume on every attempt
+    // Known book-chapter totals (instant floor even on first-ever offline open)
+    const KNOWN_TOPIC_TOTALS = {
+      'quant::percentage': 416,
+      'quant::profit & loss': 253,
+      'quant::discount': 235,
+      'quant::algebra': 402
+    };
+
+    function chapterKey(subject, topic) {
+      return `${String(subject || 'Quant').toLowerCase()}::${String(topic || '').toLowerCase()}`;
+    }
+
+    function getTrueTopicTotal(subject, topic) {
+      const s = String(subject || 'Quant').toLowerCase();
+      const t = String(topic || '').toLowerCase();
+      const key = `${s}::${t}`;
+      const remoteCnt = (state.topicTotals && Number(state.topicTotals[key])) ? Number(state.topicTotals[key]) : 0;
+      const knownCnt = KNOWN_TOPIC_TOTALS[key] || 0;
+      const loadedCnt = (window._cloudQuestions || []).filter(
+        x => String(x.subject || '').toLowerCase() === s && String(x.topic || '').toLowerCase() === t
+      ).length;
+      return Math.max(remoteCnt, knownCnt, loadedCnt);
+    }
+    window.getTrueTopicTotal = getTrueTopicTotal;
+
+    function getTrueSubjectTotal(subject) {
+      const s = String(subject || 'Quant').toLowerCase();
+      const remoteCnt = (state.subjectTotals && Number(state.subjectTotals[s])) ? Number(state.subjectTotals[s]) : 0;
+      const loadedCnt = (window._cloudQuestions || []).filter(
+        x => String(x.subject || '').toLowerCase() === s
+      ).length;
+      let sumKnown = 0;
+      Object.entries(KNOWN_TOPIC_TOTALS).forEach(([k, v]) => {
+        if (k.startsWith(s + '::')) sumKnown += v;
+      });
+      return Math.max(remoteCnt, sumKnown, loadedCnt);
+    }
+    window.getTrueSubjectTotal = getTrueSubjectTotal;
+
+    function getTrueTopicSolved(subject, topic) {
+      const s = String(subject || 'Quant').toLowerCase();
+      const t = String(topic || '').toLowerCase();
+      const ids = new Set();
+      const solvedSet = new Set(state.answeredDbIds || []);
+      (window._cloudQuestions || []).forEach(x => {
+        if (x && x._dbId != null &&
+            String(x.subject || '').toLowerCase() === s &&
+            String(x.topic || '').toLowerCase() === t &&
+            solvedSet.has(x._dbId)) {
+          ids.add(String(x._dbId));
+        }
+      });
+      Object.entries(state.solvedById || {}).forEach(([dbId, v]) => {
+        if (!v) return;
+        const vt = String(v.topic || '').toLowerCase();
+        const vs = String(v.subject || '').toLowerCase();
+        if (vt === t && (!vs || vs === s)) {
+          ids.add(String(dbId));
+        }
+      });
+      return ids.size;
+    }
+    window.getTrueTopicSolved = getTrueTopicSolved;
+
+    // Fetch exact total counts per subject, topic, and pattern from Supabase (lightweight metadata-only query)
+    let _lastTotalsSyncTs = 0;
+    async function fetchRemoteTopicTotals(force = false) {
+      if (!cloud.url || !cloud.anonKey) return;
+      if (!force && (Date.now() - _lastTotalsSyncTs) < 180000) return;
+      _lastTotalsSyncTs = Date.now();
+      try {
+        const topicMap = {};
+        const subjMap = {};
+        const patMap = {};
+        let totalAll = 0;
+        let offset = 0;
+        const pageSize = 1000;
+        for (let page = 0; page < 25; page++) {
+          const res = await fetch(
+            `${cloud.url}/rest/v1/questions?select=subject,topic,pattern_id&order=id.asc&limit=${pageSize}&offset=${offset}`,
+            { headers: sbHeaders(false) }
+          );
+          if (!res.ok) break;
+          const rows = await res.json();
+          if (!Array.isArray(rows) || !rows.length) break;
+          rows.forEach(r => {
+            const s = String(r.subject || 'Quant').trim().toLowerCase();
+            const t = String(r.topic || '').trim().toLowerCase();
+            const p = String(r.pattern_id || '').trim().toLowerCase();
+            subjMap[s] = (subjMap[s] || 0) + 1;
+            if (t) {
+              const tk = `${s}::${t}`;
+              topicMap[tk] = (topicMap[tk] || 0) + 1;
+              if (p) {
+                const pk = `${s}::${t}::${p}`;
+                patMap[pk] = (patMap[pk] || 0) + 1;
+              }
+            }
+            totalAll++;
+          });
+          if (rows.length < pageSize) break;
+          offset += pageSize;
+        }
+        if (totalAll > 0) {
+          state.topicTotals = topicMap;
+          state.subjectTotals = subjMap;
+          state.patternTotals = patMap;
+          state._totalRemoteQuestions = totalAll;
+          saveState();
+          const chip = $('cloudDbCountChip');
+          if (chip) chip.textContent = `☁️ Live (${totalAll.toLocaleString()} PYQs)`;
+          if (dgState && dgState.subject) {
+            renderTopicChipsBar(dgState.subject, dgState.topic || '');
+            if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
+          }
+          renderResumeBanner();
+        }
+      } catch (e) { /* silent offline fallback */ }
+    }
+
+    function saveChapterCursor(qObj, answered = false) {
+      if (!qObj || qObj._dbId == null) return;
+      const subj = qObj.subject || dgState.subject || 'Quant';
+      const topic = qObj.topic || dgState.topic || '';
+      const pid = dgState.patternId || '';
+      const patLabel = qObj.pattern || topic || '';
+      if (!state.chapterProgress || typeof state.chapterProgress !== 'object') state.chapterProgress = {};
+      if (topic) {
+        const cKey = chapterKey(subj, topic);
+        const prev = state.chapterProgress[cKey] || {};
+        state.chapterProgress[cKey] = {
+          subject: subj,
+          topic: topic,
+          patternId: pid,
+          patternLabel: patLabel,
+          lastDbId: qObj._dbId,
+          lastAnsweredDbId: answered ? qObj._dbId : (prev.lastAnsweredDbId || null),
+          updatedAt: Date.now()
+        };
+      }
+      state.chapterResume = {
+        subject: subj,
+        topic: topic,
+        patternId: pid,
+        patternLabel: patLabel,
+        lastDbId: qObj._dbId,
+        updatedAt: Date.now()
+      };
+      saveState();
+    }
+
+    // Persist solved/wrong details + per-chapter progress on every attempt
     const _baseRecordAttempt = recordAttempt;
     recordAttempt = function(qObj, isCorrect, timeSec, mistakeTag = null) {
       _baseRecordAttempt(qObj, isCorrect, timeSec, mistakeTag);
@@ -10164,19 +10491,11 @@ create policy "Users manage own save" on public.hunter_saves
           ok: isCorrect ? 1 : 0,
           ts: Date.now(),
           sec: Math.round(timeSec || 0),
+          subject: qObj.subject || dgState.subject || 'Quant',
           topic: qObj.topic || dgState.topic || '',
           pid: qObj.patternId || dgState.patternId || ''
         };
-        // Save exact resume pointer
-        state.chapterResume = {
-          subject: qObj.subject || dgState.subject || 'Quant',
-          topic: qObj.topic || dgState.topic || '',
-          patternId: dgState.patternId || qObj.patternId || '',
-          patternLabel: qObj.pattern || dgState.topic || '',
-          lastDbId: qObj._dbId,
-          updatedAt: Date.now()
-        };
-        saveState();
+        saveChapterCursor(qObj, true);
         renderResumeBanner();
         updateCacheStatusPill();
         if (dgState && dgState.subject) {
@@ -10186,25 +10505,28 @@ create policy "Users manage own save" on public.hunter_saves
       }
     };
 
-    // Upgrade renderTopicChipsBar to display live solved/total progress right on each Chapter chip
+    // Upgrade renderTopicChipsBar to ALWAYS show true total counts (never dependent on loaded state)
     const _baseRenderTopicChipsBar = renderTopicChipsBar;
     renderTopicChipsBar = function(subject, activeTopic = '') {
       _baseRenderTopicChipsBar(subject, activeTopic);
       const bar = $('dgTopicChipsBar');
       if (!bar) return;
       const subj = subject || 'Quant';
-      const solvedSet = new Set(state.answeredDbIds || []);
       bar.querySelectorAll('[data-dg-topic]').forEach(btn => {
         const t = btn.dataset.dgTopic;
-        if (!t) return;
-        const pool = (window._cloudQuestions || []).filter(
-          x => String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
-               String(x.topic || '').toLowerCase() === t.toLowerCase()
-        );
-        if (pool.length > 0) {
-          const done = pool.filter(x => solvedSet.has(x._dbId)).length;
-          const pct = Math.round((done / pool.length) * 100);
-          btn.textContent = `${t} · ${done}/${pool.length}${done >= pool.length ? ' ✓' : (done > 0 ? ` (${pct}%)` : '')}`;
+        if (!t) {
+          const sTot = getTrueSubjectTotal(subj);
+          if (sTot > 0) btn.textContent = `All ${subj} · ${sTot.toLocaleString()}`;
+          return;
+        }
+        const tot = getTrueTopicTotal(subj, t);
+        const done = getTrueTopicSolved(subj, t);
+        if (tot > 0) {
+          const cappedDone = Math.min(done, tot);
+          const pct = Math.round((cappedDone / tot) * 100);
+          btn.textContent = `${t} · ${cappedDone}/${tot}${cappedDone >= tot ? ' ✓' : (cappedDone > 0 ? ` (${pct}%)` : '')}`;
+        } else if (done > 0) {
+          btn.textContent = `${t} · ${done} solved`;
         }
       });
     };
@@ -10226,8 +10548,11 @@ create policy "Users manage own save" on public.hunter_saves
         (!r.topic || String(x.topic || '').toLowerCase() === String(r.topic).toLowerCase()) &&
         (!r.patternId || x.patternId === r.patternId)
       );
-      const done = pool.filter(x => solvedSet.has(x._dbId)).length;
-      const tot = pool.length;
+      const done = r.topic && !r.patternId ? getTrueTopicSolved(r.subject, r.topic) : pool.filter(x => solvedSet.has(x._dbId)).length;
+      const pKey = (r.topic && r.patternId) ? `${String(r.subject).toLowerCase()}::${String(r.topic).toLowerCase()}::${String(r.patternId).toLowerCase()}` : '';
+      const tot = r.topic
+        ? (r.patternId ? Math.max((state.patternTotals && Number(state.patternTotals[pKey])) || 0, pool.length) : getTrueTopicTotal(r.subject, r.topic))
+        : Math.max(getTrueSubjectTotal(r.subject), pool.length);
       const labelParts = [r.subject, r.topic, r.patternLabel].filter(Boolean);
       txt.textContent = labelParts.join(' → ');
       const wrongCnt = Object.values(state.solvedById || {}).filter(v => v && v.ok === 0 && (!r.topic || String(v.topic).toLowerCase() === String(r.topic).toLowerCase())).length;
@@ -10309,6 +10634,10 @@ create policy "Users manage own save" on public.hunter_saves
     nextDungeonQuestion = function() {
       _baseNextDgQ();
       syncBookmarkBtn();
+      if (dgState && dgState.currentQ && dgState.currentQ._dbId != null) {
+        saveChapterCursor(dgState.currentQ, false);
+        renderResumeBanner();
+      }
     };
 
     // Upgrade pickFreshFromPool so book-order Types ALWAYS resume strictly in order at the next unsolved PYQ
@@ -10333,27 +10662,60 @@ create policy "Users manage own save" on public.hunter_saves
         if (bmOnly.length) working = bmOnly;
       }
 
-      if (isBookStaged) {
-        // Strict serial book order: sort by Type stage first, then by database id ascending
-        working.sort((a, b) => {
+      // Sort deterministically: book-staged chapters by Type stage -> _dbId; all other chapters by _dbId ascending
+      working.sort((a, b) => {
+        if (isBookStaged) {
           const sa = getPatternStageIndex(a.pattern) ?? 999;
           const sb = getPatternStageIndex(b.pattern) ?? 999;
           if (sa !== sb) return sa - sb;
-          return (Number(a._dbId) || 0) - (Number(b._dbId) || 0);
-        });
-        if (mode === 'unsolved') {
-          const nextUnsolved = working.find(x => x._dbId == null || (!solvedSet.has(x._dbId) && !window._seenCloudIds.has(x._dbId)));
-          if (nextUnsolved) {
-            if (nextUnsolved._dbId != null) window._seenCloudIds.add(nextUnsolved._dbId);
-            return nextUnsolved;
-          }
-          const anyUnsolved = working.find(x => x._dbId == null || !solvedSet.has(x._dbId));
-          if (anyUnsolved) {
-            if (anyUnsolved._dbId != null) window._seenCloudIds.add(anyUnsolved._dbId);
-            return anyUnsolved;
+        }
+        return (Number(a._dbId) || 0) - (Number(b._dbId) || 0);
+      });
+
+      const activeTopic = (dgState && dgState.topic) ? dgState.topic : (working[0] && working[0].topic ? working[0].topic : '');
+      const activeSubj = (dgState && dgState.subject) ? dgState.subject : (working[0] && working[0].subject ? working[0].subject : 'Quant');
+      const savedChap = (activeTopic && state.chapterProgress) ? state.chapterProgress[chapterKey(activeSubj, activeTopic)] : null;
+
+      if (mode === 'unsolved') {
+        // 1. If user closed the app while viewing an unsolved question in this chapter, resume that exact question first
+        if (savedChap && savedChap.lastDbId != null) {
+          const exactResume = working.find(
+            x => x._dbId === savedChap.lastDbId && !solvedSet.has(x._dbId) && !window._seenCloudIds.has(x._dbId)
+          );
+          if (exactResume) {
+            window._seenCloudIds.add(exactResume._dbId);
+            return exactResume;
           }
         }
-        // For wrong / bookmarked / all / completed serial: pick first unseen in book order
+        // 2. Otherwise, pick the next unsolved question strictly after the last answered/viewed question in this chapter
+        const anchorId = savedChap ? (savedChap.lastAnsweredDbId || savedChap.lastDbId) : null;
+        if (anchorId != null) {
+          const anchorIdx = working.findIndex(x => x._dbId === anchorId);
+          if (anchorIdx >= 0) {
+            for (let i = anchorIdx + 1; i < working.length; i++) {
+              const cand = working[i];
+              if (cand._dbId == null || (!solvedSet.has(cand._dbId) && !window._seenCloudIds.has(cand._dbId))) {
+                if (cand._dbId != null) window._seenCloudIds.add(cand._dbId);
+                return cand;
+              }
+            }
+          }
+        }
+        // 3. Fallback: first unsolved question in chapter order
+        const nextUnsolved = working.find(x => x._dbId == null || (!solvedSet.has(x._dbId) && !window._seenCloudIds.has(x._dbId)));
+        if (nextUnsolved) {
+          if (nextUnsolved._dbId != null) window._seenCloudIds.add(nextUnsolved._dbId);
+          return nextUnsolved;
+        }
+        const anyUnsolved = working.find(x => x._dbId == null || !solvedSet.has(x._dbId));
+        if (anyUnsolved) {
+          if (anyUnsolved._dbId != null) window._seenCloudIds.add(anyUnsolved._dbId);
+          return anyUnsolved;
+        }
+      }
+
+      if (isBookStaged || activeTopic) {
+        // For wrong / bookmarked / all / completed chapter: proceed cleanly in sequential order
         let nextInOrder = working.find(x => x._dbId == null || !window._seenCloudIds.has(x._dbId));
         if (!nextInOrder) {
           working.forEach(x => { if (x._dbId != null) window._seenCloudIds.delete(x._dbId); });
@@ -10400,6 +10762,7 @@ create policy "Users manage own save" on public.hunter_saves
             if (rows.length < 500) break;
           }
           await idbSetMeta('sync::maxId', { maxId: Math.max(cursor, remoteMaxId), ts: Date.now() });
+          fetchRemoteTopicTotals(true);
           renderResumeBanner();
         } else if (localMaxId === 0) {
           await idbSetMeta('sync::maxId', { maxId: remoteMaxId, ts: Date.now() });
@@ -10434,16 +10797,40 @@ create policy "Users manage own save" on public.hunter_saves
           if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
         }
       }
+      // Restore last active chapter selection in the UI by default on reopen
+      if (state.chapterResume && state.chapterResume.subject) {
+        const r = state.chapterResume;
+        dgState.subject = r.subject;
+        dgState.topic = r.topic || null;
+        dgState.patternId = r.patternId || null;
+        dgState.mode = r.topic ? 'mastery' : 'endless';
+        if ($('dungeonSubjectSel')) $('dungeonSubjectSel').value = r.subject;
+        document.querySelectorAll('#dgQuickSubjBar [data-qsubj-start]').forEach(b => {
+          b.classList.toggle('btn-primary', b.dataset.qsubjStart === r.subject);
+        });
+        renderTopicChipsBar(r.subject, r.topic || '');
+        if (r.topic) {
+          renderSubTypeBar(r.subject, r.topic, r.patternId || '');
+          if (r.patternId && $('dungeonPatternSel')) $('dungeonPatternSel').value = r.patternId;
+        }
+      } else {
+        renderTopicChipsBar(dgState.subject || 'Quant', dgState.topic || '');
+      }
+      if (state._totalRemoteQuestions && $('cloudDbCountChip')) {
+        $('cloudDbCountChip').textContent = `☁️ Live (${Number(state._totalRemoteQuestions).toLocaleString()} PYQs)`;
+      }
       renderResumeBanner();
 
-      // Quietly warm key chapters + pull any newly uploaded PYQs in the background
+      // Quietly fetch exact DB totals for all chapters + warm key chapters + pull newly uploaded PYQs
+      fetchRemoteTopicTotals(true);
       const idleRun = () => {
         runSilentDeltaSync(true);
+        fetchRemoteTopicTotals(false);
         const toWarm = [];
         if (state.chapterResume && state.chapterResume.topic) {
           toWarm.push([state.chapterResume.subject || 'Quant', state.chapterResume.topic]);
         }
-        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Algebra']);
+        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Discount'], ['Quant', 'Algebra']);
         const seen = new Set();
         toWarm.forEach(([s, t], idx) => {
           const k = `${s}::${t}`;
