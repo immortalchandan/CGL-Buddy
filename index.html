@@ -8210,7 +8210,7 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
   const SUBJECT_TOPICS_CATALOG = {
-    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Simple Interest', 'Compound Interest', 'Ratio', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
+    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Simple Interest', 'Compound Interest', 'Ratio', 'Proportion', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
     Reasoning: ['Verbal & Analytical', 'Analytical & Data Sufficiency'],
     English: ['Grammar & Usage', 'Vocabulary'],
     GS: ['Polity & Economy', 'History & Geography', 'General Science', 'Current Affairs'],
@@ -8265,7 +8265,7 @@ create policy "Users manage own save" on public.hunter_saves
       `<button type="button" class="btn btn-sm ${!activeTopic ? 'btn-primary' : ''}" data-dg-topic="">All ${subj}</button>`,
       ...baseList.map(t => {
         const isAct = activeTopic && activeTopic.toLowerCase() === t.toLowerCase();
-        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', 'Simple Interest': ' · 267 PYQs', 'Compound Interest': ' · 160 PYQs', Ratio: ' · 162 PYQs', Algebra: ' · 402 PYQs' };
+        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', 'Simple Interest': ' · 267 PYQs', 'Compound Interest': ' · 160 PYQs', Ratio: ' · 162 PYQs', Proportion: ' · 90 PYQs', Algebra: ' · 402 PYQs' };
         const badge = (subj === 'Quant' && BOOK_BADGES[t]) ? BOOK_BADGES[t] : '';
         return `<button type="button" class="btn btn-sm ${isAct ? 'btn-primary' : ''}" data-dg-topic="${t.replace(/"/g, '&quot;')}">${t}${badge}</button>`;
       })
@@ -10338,6 +10338,7 @@ create policy "Users manage own save" on public.hunter_saves
       'quant::simple interest': 267,
       'quant::compound interest': 160,
       'quant::ratio': 162,
+      'quant::proportion': 90,
       'quant::algebra': 402
     };
 
@@ -10833,7 +10834,7 @@ create policy "Users manage own save" on public.hunter_saves
         if (state.chapterResume && state.chapterResume.topic) {
           toWarm.push([state.chapterResume.subject || 'Quant', state.chapterResume.topic]);
         }
-        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Discount'], ['Quant', 'Simple Interest'], ['Quant', 'Compound Interest'], ['Quant', 'Ratio'], ['Quant', 'Algebra']);
+        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Discount'], ['Quant', 'Simple Interest'], ['Quant', 'Compound Interest'], ['Quant', 'Ratio'], ['Quant', 'Proportion'], ['Quant', 'Algebra']);
         const seen = new Set();
         toWarm.forEach(([s, t], idx) => {
           const k = `${s}::${t}`;
