@@ -3131,7 +3131,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     q_dishonest:     { topic: 'Profit & Loss',               label: 'Profit, Loss & Dishonest Dealer', kw: ['dishonest', 'false weight', 'profit', 'loss', 'discount', 'cost price', 'marked price'] },
     q_price_cons:    { topic: 'Percentage',               label: 'Percentage (Price & Consumption)',kw: ['price', 'consumption', 'expenditure', 'percent', '%'] },
     db_2027_tsd:     { topic: 'Arithmetic',               label: 'Time-Speed-Distance & Mixtures',  kw: ['train', 'speed', 'distance', 'km/h', 'mixture', 'alligation', 'milk', 'boat', 'stream', 'platform'] },
-    q_cisi:          { topic: 'Arithmetic',               label: 'Compound & Simple Interest',      kw: ['compound interest', 'simple interest', 'principal', 'annum', 'installment', 'ci', 'si'] },
+    q_cisi:          { topic: 'Simple Interest',          label: 'Compound & Simple Interest',      kw: ['simple interest', 'principal', 'annum', 'installment', 'compound interest', 'si', 'ci'] },
     q_ci_si:         { topic: 'Arithmetic',               label: 'Compound & Simple Interest',      kw: ['compound interest', 'simple interest', 'principal', 'annum', 'installment'] },
     q_timework:      { topic: 'Arithmetic',               label: 'Time, Work & Pipes',              kw: ['days', 'work', 'efficiency', 'pipe', 'cistern', 'tank', 'men', 'complete'] },
     q_algebra:       { topic: 'Algebra',                  label: 'Algebra',                         kw: ['algebra', 'x + 1/x', 'x²', 'x³', 'a + b', 'polynomial', 'equation'] },
@@ -8210,7 +8210,7 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
   const SUBJECT_TOPICS_CATALOG = {
-    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
+    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Simple Interest', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
     Reasoning: ['Verbal & Analytical', 'Analytical & Data Sufficiency'],
     English: ['Grammar & Usage', 'Vocabulary'],
     GS: ['Polity & Economy', 'History & Geography', 'General Science', 'Current Affairs'],
@@ -8265,7 +8265,7 @@ create policy "Users manage own save" on public.hunter_saves
       `<button type="button" class="btn btn-sm ${!activeTopic ? 'btn-primary' : ''}" data-dg-topic="">All ${subj}</button>`,
       ...baseList.map(t => {
         const isAct = activeTopic && activeTopic.toLowerCase() === t.toLowerCase();
-        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', Algebra: ' · 402 PYQs' };
+        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', 'Simple Interest': ' · 267 PYQs', Algebra: ' · 402 PYQs' };
         const badge = (subj === 'Quant' && BOOK_BADGES[t]) ? BOOK_BADGES[t] : '';
         return `<button type="button" class="btn btn-sm ${isAct ? 'btn-primary' : ''}" data-dg-topic="${t.replace(/"/g, '&quot;')}">${t}${badge}</button>`;
       })
@@ -10335,6 +10335,7 @@ create policy "Users manage own save" on public.hunter_saves
       'quant::percentage': 416,
       'quant::profit & loss': 253,
       'quant::discount': 235,
+      'quant::simple interest': 267,
       'quant::algebra': 402
     };
 
@@ -10830,7 +10831,7 @@ create policy "Users manage own save" on public.hunter_saves
         if (state.chapterResume && state.chapterResume.topic) {
           toWarm.push([state.chapterResume.subject || 'Quant', state.chapterResume.topic]);
         }
-        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Discount'], ['Quant', 'Algebra']);
+        toWarm.push(['Quant', 'Percentage'], ['Quant', 'Profit & Loss'], ['Quant', 'Discount'], ['Quant', 'Simple Interest'], ['Quant', 'Algebra']);
         const seen = new Set();
         toWarm.forEach(([s, t], idx) => {
           const k = `${s}::${t}`;
