@@ -8210,7 +8210,7 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
   const SUBJECT_TOPICS_CATALOG = {
-    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Simple Interest', 'Compound Interest', 'Ratio', 'Proportion', 'Age', 'Partnership', 'Algebra', 'Arithmetic', 'Advance Maths', 'Statistics & Probability', 'Number System'],
+    Quant: ['Percentage', 'Profit & Loss', 'Discount', 'Simple Interest', 'Compound Interest', 'Ratio', 'Proportion', 'Age', 'Partnership', 'Mixture & Alligation', 'Average', 'Time & Work', 'Pipe & Cistern', 'Time & Distance', 'Race & Circular Motion', 'Train', 'Boat & Stream', 'Number System', 'LCM & HCF', 'Simplification', 'Algebra', 'Trigonometry', 'Height & Distance', 'Geometry', 'Co-ordinate Geometry', 'Mensuration 2D & 3D', 'Arithmetic', 'Advance Maths', 'Statistics & Probability'],
     Reasoning: ['Verbal & Analytical', 'Analytical & Data Sufficiency'],
     English: ['Grammar & Usage', 'Vocabulary'],
     GS: ['Polity & Economy', 'History & Geography', 'General Science', 'Current Affairs'],
@@ -8265,7 +8265,7 @@ create policy "Users manage own save" on public.hunter_saves
       `<button type="button" class="btn btn-sm ${!activeTopic ? 'btn-primary' : ''}" data-dg-topic="">All ${subj}</button>`,
       ...baseList.map(t => {
         const isAct = activeTopic && activeTopic.toLowerCase() === t.toLowerCase();
-        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', 'Simple Interest': ' · 267 PYQs', 'Compound Interest': ' · 160 PYQs', Ratio: ' · 162 PYQs', Proportion: ' · 90 PYQs', Age: ' · 50 PYQs', Partnership: ' · 47 PYQs', Algebra: ' · 402 PYQs' };
+        const BOOK_BADGES = { Percentage: ' · 416 PYQs', 'Profit & Loss': ' · 253 PYQs', Discount: ' · 235 PYQs', 'Simple Interest': ' · 267 PYQs', 'Compound Interest': ' · 160 PYQs', Ratio: ' · 162 PYQs', Proportion: ' · 90 PYQs', Age: ' · 50 PYQs', Partnership: ' · 47 PYQs', 'Mixture & Alligation': ' · 136 PYQs', Average: ' · 226 PYQs', 'Time & Work': ' · 278 PYQs', 'Pipe & Cistern': ' · 89 PYQs', 'Time & Distance': ' · 253 PYQs', 'Race & Circular Motion': ' · 78 PYQs', Train: ' · 57 PYQs', 'Boat & Stream': ' · 78 PYQs', 'Number System': ' · 392 PYQs', 'LCM & HCF': ' · 84 PYQs', Simplification: ' · 283 PYQs', Algebra: ' · 402 PYQs', Trigonometry: ' · 532 PYQs', 'Height & Distance': ' · 50 PYQs', Geometry: ' · 629 PYQs', 'Co-ordinate Geometry': ' · 115 PYQs', 'Mensuration 2D & 3D': ' · 664 PYQs' };
         const badge = (subj === 'Quant' && BOOK_BADGES[t]) ? BOOK_BADGES[t] : '';
         return `<button type="button" class="btn btn-sm ${isAct ? 'btn-primary' : ''}" data-dg-topic="${t.replace(/"/g, '&quot;')}">${t}${badge}</button>`;
       })
@@ -10341,7 +10341,23 @@ create policy "Users manage own save" on public.hunter_saves
       'quant::proportion': 90,
       'quant::age': 50,
       'quant::partnership': 47,
-      'quant::algebra': 402
+      'quant::mixture & alligation': 136,
+      'quant::average': 226,
+      'quant::time & work': 278,
+      'quant::pipe & cistern': 89,
+      'quant::time & distance': 253,
+      'quant::race & circular motion': 78,
+      'quant::train': 57,
+      'quant::boat & stream': 78,
+      'quant::number system': 392,
+      'quant::lcm & hcf': 84,
+      'quant::simplification': 283,
+      'quant::algebra': 402,
+      'quant::trigonometry': 532,
+      'quant::height & distance': 50,
+      'quant::geometry': 629,
+      'quant::co-ordinate geometry': 115,
+      'quant::mensuration 2d & 3d': 664
     };
 
     function chapterKey(subject, topic) {
