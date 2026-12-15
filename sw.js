@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arise-cgl-v3-shell-28';
+const CACHE_NAME = 'arise-cgl-v3-shell-31';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -13,17 +13,23 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
+// Stale-While-Revalidate for instant cold boot + silent background refresh
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(e.request).then((m) => m || caches.match('./index.html')))
+    caches.match(e.request).then((cached) => {
+      const networkFetch = fetch(e.request)
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached || caches.match('./index.html'));
+      return cached || networkFetch;
+    })
   );
 });

@@ -1321,7 +1321,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 
       <!-- 1-TAP CHAPTER / TOPIC PRACTICE BAR (Auto-updates per subject) -->
       <div id="dgTopicChipsWrap" style="padding-top:8px;margin-bottom:8px;border-top:1px solid var(--border);">
-        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600;letter-spacing:.3px;" id="dgTopicChipsLabel">CHAPTERS · QUANT (TAP ANY CHAPTER TO PRACTICE)</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.3px;" id="dgTopicChipsLabel">CHAPTERS · QUANT (TAP ANY CHAPTER TO PRACTICE)</div>
+          <input type="search" id="dgChapterSearchInput" placeholder="Filter chapters (e.g. Trig, Mens)..." autocomplete="off" style="padding:4px 9px;font-size:11.5px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,0.04));color:var(--text);min-width:190px;max-width:240px;" />
+        </div>
         <div class="flex-row" id="dgTopicChipsBar" style="flex-wrap:wrap;gap:6px;"></div>
       </div>
 
@@ -1338,7 +1341,9 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <button type="button" class="btn btn-sm" data-qfilter="wrong">✕ Wrong Only</button>
           <button type="button" class="btn btn-sm" data-qfilter="bookmarked">★ Bookmarked</button>
           <button type="button" class="btn btn-sm" data-qfilter="all">↺ All (Re-practice)</button>
+          <button type="button" class="btn btn-sm" id="dgPyqOnlyBtn" title="Hide synthetic 2027 rows and practice authentic SSC PYQs only">📘 Book PYQs Only</button>
         </div>
+        <span class="stat-pill mono" id="dgSpeedBenchPill" style="display:none;font-size:11px;"></span>
       </div>
 
       <div id="dgFiltersWrap" style="display:none;padding-top:10px;border-top:1px solid var(--border);">
@@ -2325,50 +2330,94 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     };
   }
 
+  const STORAGE_BACKUP_KEY = 'arise_cgl_system_v3_state_backup';
+  const APP_SCHEMA_VERSION = 30;
+
   function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      const def = defaultState();
-      const merged = Object.assign(def, parsed);
-      merged.stats = Object.assign(def.stats, parsed.stats || {});
-      merged.inventory = Object.assign(def.inventory, parsed.inventory || {});
-      merged.mistakeTypes = Object.assign(def.mistakeTypes, parsed.mistakeTypes || {});
-      merged.errorCauseStats = Object.assign(def.errorCauseStats, parsed.errorCauseStats || {});
-      merged.topicElo = parsed.topicElo || {};
-      merged.errorCauseByTopic = parsed.errorCauseByTopic || {};
-      merged.mockHistory = Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [];
-      merged.solvedById = (parsed.solvedById && typeof parsed.solvedById === 'object') ? parsed.solvedById : {};
-      merged.bookmarkedIds = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
-      merged.chapterResume = parsed.chapterResume || null;
-      merged.chapterProgress = (parsed.chapterProgress && typeof parsed.chapterProgress === 'object') ? parsed.chapterProgress : {};
-      merged.topicTotals = (parsed.topicTotals && typeof parsed.topicTotals === 'object') ? parsed.topicTotals : {};
-      merged.subjectTotals = (parsed.subjectTotals && typeof parsed.subjectTotals === 'object') ? parsed.subjectTotals : {};
-      merged.patternTotals = (parsed.patternTotals && typeof parsed.patternTotals === 'object') ? parsed.patternTotals : {};
-      merged.queueFilter = parsed.queueFilter || 'unsolved';
-      const today = new Date().toISOString().slice(0, 10);
-      if (merged.dailyDate !== today) {
-        const prevDate = merged.lastActiveDate || merged.dailyDate;
-        const gapDays = Math.round((new Date(today).getTime() - new Date(prevDate).getTime()) / 86400000);
-        if (gapDays > 1 || (gapDays >= 1 && !merged.dailyClaimed)) {
-          merged.penaltyPending = true;
-        }
-        merged.dailyDate = today;
-        merged.dailyClaimed = false;
-        merged.dailyQuests = def.dailyQuests;
-      }
-      return merged;
-    } catch (e) {
-      return defaultState();
+    let raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    let parsed = null;
+    if (raw) {
+      try { parsed = JSON.parse(raw); } catch (_) { parsed = null; }
     }
+    // Automatic recovery from rolling backup if primary key is missing or corrupted
+    if (!parsed || typeof parsed !== 'object') {
+      try {
+        const bak = localStorage.getItem(STORAGE_BACKUP_KEY);
+        if (bak) parsed = JSON.parse(bak);
+      } catch (_) { parsed = null; }
+    }
+    if (!parsed || typeof parsed !== 'object') return defaultState();
+
+    // Snapshot pre-upgrade state once whenever a new app version boots on existing progress
+    const prevVer = Number(parsed._schemaVer || 0);
+    if (prevVer !== APP_SCHEMA_VERSION && (Number(parsed.totalSolved || 0) > 0 || Object.keys(parsed.solvedById || {}).length > 0)) {
+      try { localStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(parsed)); } catch (_) {}
+    }
+
+    const def = defaultState();
+    const merged = Object.assign(def, parsed);
+    merged._schemaVer = APP_SCHEMA_VERSION;
+    merged.stats = Object.assign(def.stats, parsed.stats || {});
+    merged.inventory = Object.assign(def.inventory, parsed.inventory || {});
+    merged.mistakeTypes = Object.assign(def.mistakeTypes, parsed.mistakeTypes || {});
+    merged.errorCauseStats = Object.assign(def.errorCauseStats, parsed.errorCauseStats || {});
+    merged.topicElo = parsed.topicElo || {};
+    merged.errorCauseByTopic = parsed.errorCauseByTopic || {};
+    merged.mockHistory = Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [];
+    merged.solvedById = (parsed.solvedById && typeof parsed.solvedById === 'object') ? parsed.solvedById : {};
+    merged.bookmarkedIds = Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [];
+    merged.starredQs = Array.isArray(parsed.starredQs) ? parsed.starredQs : [];
+    merged.chapterResume = parsed.chapterResume || null;
+    merged.chapterProgress = (parsed.chapterProgress && typeof parsed.chapterProgress === 'object') ? parsed.chapterProgress : {};
+    merged.topicTotals = (parsed.topicTotals && typeof parsed.topicTotals === 'object') ? parsed.topicTotals : {};
+    merged.subjectTotals = (parsed.subjectTotals && typeof parsed.subjectTotals === 'object') ? parsed.subjectTotals : {};
+    merged.patternTotals = (parsed.patternTotals && typeof parsed.patternTotals === 'object') ? parsed.patternTotals : {};
+    merged.queueFilter = parsed.queueFilter || 'unsolved';
+    merged.pyqOnly = Boolean(parsed.pyqOnly);
+
+    const today = new Date().toISOString().slice(0, 10);
+    if (merged.dailyDate !== today) {
+      const prevDate = merged.lastActiveDate || merged.dailyDate;
+      const gapDays = Math.round((new Date(today).getTime() - new Date(prevDate).getTime()) / 86400000);
+      if (gapDays > 1 || (gapDays >= 1 && !merged.dailyClaimed)) {
+        merged.penaltyPending = true;
+      }
+      merged.dailyDate = today;
+      merged.dailyClaimed = false;
+      merged.dailyQuests = def.dailyQuests;
+    }
+    return merged;
   }
 
   let state = loadState();
 
+  let _lastBackupWriteTs = 0;
+  function flushBackupSnapshot(serializedOverride = null) {
+    try {
+      if (Number(state.totalSolved || 0) > 0 || Object.keys(state.solvedById || {}).length > 0) {
+        localStorage.setItem(STORAGE_BACKUP_KEY, serializedOverride || JSON.stringify(state));
+        _lastBackupWriteTs = Date.now();
+      }
+    } catch (_) {}
+  }
+  window.addEventListener('pagehide', () => flushBackupSnapshot());
+
   function saveState() {
+    state._schemaVer = APP_SCHEMA_VERSION;
     state._updatedAt = Date.now();
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (Array.isArray(state.answeredDbIds) && state.answeredDbIds.length > 1) {
+      const dedup = Array.from(new Set(state.answeredDbIds));
+      if (dedup.length !== state.answeredDbIds.length) state.answeredDbIds = dedup;
+    }
+    try {
+      const serialized = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      // Throttle rolling safety backup writes to every 5s (plus immediate flush on pagehide)
+      if ((Date.now() - _lastBackupWriteTs) >= 5000) {
+        flushBackupSnapshot(serialized);
+      }
+    } catch (e) {}
     if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
   }
 
@@ -5979,6 +6028,24 @@ create policy "Users manage own save" on public.hunter_saves
     });
     merged.shadows = Array.from(shadowMap.values());
 
+    // 7b. Union-merge starredQs & mockHistory so neither device loses revisions or mock records
+    const starMap = new Map();
+    [...(Array.isArray(loc.starredQs) ? loc.starredQs : []), ...(Array.isArray(rem.starredQs) ? rem.starredQs : [])].forEach(sq => {
+      if (!sq) return;
+      const sk = sq._dbId || sq.q;
+      if (sk && !starMap.has(sk)) starMap.set(sk, sq);
+    });
+    merged.starredQs = Array.from(starMap.values());
+
+    const mockMap = new Map();
+    [...(Array.isArray(loc.mockHistory) ? loc.mockHistory : []), ...(Array.isArray(rem.mockHistory) ? rem.mockHistory : [])].forEach(mh => {
+      if (!mh) return;
+      const mk = mh.id || `${mh.date || ''}_${mh.format || ''}_${mh.score || 0}_${mh.total || 0}`;
+      if (!mockMap.has(mk)) mockMap.set(mk, mh);
+    });
+    merged.mockHistory = Array.from(mockMap.values()).sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+    merged.pyqOnly = (localTs >= remoteTs) ? Boolean(loc.pyqOnly) : Boolean(rem.pyqOnly);
+
     // 8. Keep higher cumulative counters
     merged.totalSolved = Math.max(Number(loc.totalSolved || 0), Number(rem.totalSolved || 0), Object.keys(mergedSolved).length);
     merged.totalCorrect = Math.max(
@@ -5990,8 +6057,20 @@ create policy "Users manage own save" on public.hunter_saves
     return merged;
   }
 
+  window._cloudInitialPullDone = false;
+  window._cloudLastKnownSolved = 0;
+
   async function pushStateToCloud(silent = false, useKeepalive = false) {
     if (!cloud.url || !cloud.anonKey || !cloud.accessToken || !cloud.userId) return false;
+    const localSolvedCnt = Math.max(Number(state.totalSolved || 0), Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
+    // Safety Guard 1: Never allow an automatic/silent push before initial cloud pull merges existing progress
+    if (silent && !window._cloudInitialPullDone) return false;
+    // Safety Guard 2: Never overwrite a non-empty cloud save with an empty local state
+    if (localSolvedCnt === 0 && (state.bookmarkedIds || []).length === 0 && window._cloudLastKnownSolved > 0) {
+      if (!silent) toast('🛡️ Blocked empty-state overwrite — restoring cloud save instead.');
+      await pullStateFromCloud(true);
+      return false;
+    }
     try {
       const payload = JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() });
       const opts = {
@@ -6034,10 +6113,12 @@ create policy "Users manage own save" on public.hunter_saves
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
+      window._cloudInitialPullDone = true;
       if (Array.isArray(rows) && rows.length && rows[0].state) {
         const remoteState = rows[0].state;
         const prevLocalSolved = Object.keys(state.solvedById || {}).length + (state.answeredDbIds || []).length;
         const remoteSolved = Object.keys(remoteState.solvedById || {}).length + (remoteState.answeredDbIds || []).length;
+        window._cloudLastKnownSolved = Math.max(window._cloudLastKnownSolved || 0, remoteSolved, Number(remoteState.totalSolved || 0));
         const localTs = Number(state._updatedAt || 0);
         const remoteTs = Number(remoteState._updatedAt || 0);
 
@@ -6099,7 +6180,9 @@ create policy "Users manage own save" on public.hunter_saves
   function scheduleCloudPush() {
     if (!cloud.accessToken || !cloud.userId) return;
     _cloudDirty = true;
+    if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
     clearTimeout(cloudPushTimer);
+    if (navigator.onLine === false) return; // Wait for 'online' auto-flush
     cloudPushTimer = setTimeout(() => { pushStateToCloud(true); }, 1200);
   }
 
@@ -6116,10 +6199,18 @@ create policy "Users manage own save" on public.hunter_saves
       if (cloud.accessToken && cloud.userId) pullStateFromCloud(true);
     }
   });
-  window.addEventListener('online', () => {
+  window.addEventListener('offline', () => {
+    if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
+  });
+  window.addEventListener('online', async () => {
+    if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
     if (cloud.accessToken && cloud.userId) {
-      if (_cloudDirty) pushStateToCloud(true);
-      else pullStateFromCloud(true);
+      if (_cloudDirty) {
+        const ok = await pushStateToCloud(true);
+        if (ok) toast('☁️ Back online — pending progress synced!');
+      } else {
+        pullStateFromCloud(true);
+      }
     }
   });
 
@@ -6322,9 +6413,29 @@ create policy "Users manage own save" on public.hunter_saves
     return true;
   }
 
+  window._cloudIdSet = window._cloudIdSet || new Set();
+  let _mergeUiTimer = null;
+  function schedulePostMergeUiRefresh() {
+    clearTimeout(_mergeUiTimer);
+    _mergeUiTimer = setTimeout(() => {
+      populatePatternSelect();
+      const vaultTab = $('tab-vault');
+      if (vaultTab && vaultTab.classList.contains('active')) renderPyqVault();
+      const cmdTab = $('tab-command');
+      if (cmdTab && cmdTab.classList.contains('active')) renderCommand();
+      if (dgState && dgState.subject) {
+        renderTopicChipsBar(dgState.subject, dgState.topic || '');
+        if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
+      }
+    }, 250);
+  }
+
   function mergeCloudRows(rows) {
     if (!Array.isArray(rows) || !rows.length) return 0;
-    const existing = new Set(window._cloudQuestions.map(x => x._dbId));
+    const existing = window._cloudIdSet;
+    if (existing.size < window._cloudQuestions.length) {
+      window._cloudQuestions.forEach(x => { if (x && x._dbId != null) existing.add(x._dbId); });
+    }
     let added = 0;
     rows.forEach(r => {
       const norm = normalizeDbRow(r);
@@ -6336,11 +6447,7 @@ create policy "Users manage own save" on public.hunter_saves
     });
     const chip = $('cloudDbCountChip');
     if (chip) chip.textContent = `☁️ Adaptive Live (${window._cloudQuestions.length} Ready)`;
-    if (added > 0) {
-      populatePatternSelect();
-      renderPyqVault();
-      renderCommand();
-    }
+    if (added > 0) schedulePostMergeUiRefresh();
     return added;
   }
 
@@ -6429,10 +6536,19 @@ create policy "Users manage own save" on public.hunter_saves
   }
 
   // On page open: automatically load personalized chunks tailored to the user's weakest subjects
-  async function fetchCloudQuestions() {
+  async function fetchCloudQuestions(force = false) {
     if (!cloud.url || !cloud.anonKey) {
       const chip = $('cloudDbCountChip');
       if (chip) chip.textContent = '☁️ Local Bank';
+      return;
+    }
+    // Wait briefly if IndexedDB boot hydration is still running so we don't fire 6 unnecessary RPCs
+    if (!force && window._idbBootPromise) {
+      try { await window._idbBootPromise; } catch (_) {}
+    }
+    if (!force && (window._cloudQuestions || []).length >= 80) {
+      const chip = $('cloudDbCountChip');
+      if (chip) chip.textContent = `☁️ Live (${window._cloudQuestions.length.toLocaleString()} Ready)`;
       return;
     }
     // Determine weakest subject from aspirant progress
@@ -7741,15 +7857,13 @@ create policy "Users manage own save" on public.hunter_saves
   }
 
   function persistOfflineBank() {
+    // Question caching is handled asynchronously by IndexedDB (never block main thread or eat 5MB localStorage quota)
     try {
-      const slice = (window._cloudQuestions || []).slice(-120).map(q => ({
-        id: q._dbId, year: q.year, tier: q.tier, shift: q.shift,
-        subject: q.subject, topic: q.topic, pattern: q.pattern, pattern_id: q.patternId,
-        difficulty: q.difficulty || 'Medium', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol
-      }));
-      if (slice.length) {
-        localStorage.setItem(OFFLINE_BANK_KEY, JSON.stringify(slice));
-        if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 Offline Ready (${slice.length} Cached)`;
+      localStorage.removeItem(OFFLINE_BANK_KEY);
+      localStorage.removeItem('arise_cgl_v3_offline_cache_v1');
+      const totalLoaded = (window._cloudQuestions || []).length;
+      if (totalLoaded && $('offlineCacheChip')) {
+        $('offlineCacheChip').textContent = `📲 Offline Ready (${totalLoaded.toLocaleString()} in IDB)`;
       }
     } catch (e) {}
   }
@@ -8159,7 +8273,7 @@ create policy "Users manage own save" on public.hunter_saves
    * ========================================================================= */
   async function initPersistentSession() {
     updateCloudHudBtn();
-    fetchCloudQuestions();
+    setTimeout(() => fetchCloudQuestions(false), 50);
     fetchCloudStudyModules();
     if (!cloud.url || !cloud.anonKey) return;
     if (cloud.refreshToken) {
@@ -8217,21 +8331,27 @@ create policy "Users manage own save" on public.hunter_saves
     Computer: ['Database, MS Office & Security', 'Database & SQL', 'Networking & Security']
   };
 
-  async function fetchTopicChunk(subject, topic, limit = 750) {
+  async function fetchTopicChunk(subject, topic, limit = 2000) {
     if (!cloud.url || !cloud.anonKey || !subject || !topic) return 0;
     const lockKey = `TOPIC_${subject}_${topic}`;
     if (window._cloudInFlight[lockKey]) return window._cloudInFlight[lockKey];
     const runPromise = (async () => {
       try {
-        const url = `${cloud.url}/rest/v1/questions?select=*&subject=eq.${encodeURIComponent(subject)}&topic=eq.${encodeURIComponent(topic)}&order=id.asc&limit=${limit}`;
-        const res = await fetch(url, { headers: sbHeaders(false) });
-        if (res.ok) {
+        const pageSize = 1000;
+        let offset = 0;
+        let totalAdded = 0;
+        const maxPages = Math.max(1, Math.ceil((limit || 2000) / pageSize));
+        for (let page = 0; page < maxPages; page++) {
+          const url = `${cloud.url}/rest/v1/questions?select=*&subject=eq.${encodeURIComponent(subject)}&topic=eq.${encodeURIComponent(topic)}&order=id.asc&limit=${pageSize}&offset=${offset}`;
+          const res = await fetch(url, { headers: sbHeaders(false) });
+          if (!res.ok) break;
           const rows = await res.json();
-          if (Array.isArray(rows) && rows.length) {
-            return mergeCloudRows(rows);
-          }
+          if (!Array.isArray(rows) || !rows.length) break;
+          totalAdded += mergeCloudRows(rows);
+          if (rows.length < pageSize) break;
+          offset += pageSize;
         }
-        return 0;
+        return totalAdded;
       } catch (e) {
         return 0;
       } finally {
@@ -8299,8 +8419,8 @@ create policy "Users manage own save" on public.hunter_saves
             x => String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
                  String(x.topic || '').toLowerCase() === chosenTopic.toLowerCase()
           ).length;
-          if (loadedForTopic < Math.min(expectedTotal || 20, 750) && loadedForTopic < 20 || (expectedTotal > 20 && loadedForTopic < expectedTotal)) {
-            await fetchTopicChunk(subj, chosenTopic, 750);
+          if (loadedForTopic < 20 || (expectedTotal > 0 && loadedForTopic < expectedTotal)) {
+            await fetchTopicChunk(subj, chosenTopic, Math.max(2000, expectedTotal + 200));
           }
         } else {
           const loadedForSubj = (window._cloudQuestions || []).filter(
@@ -8646,9 +8766,19 @@ create policy "Users manage own save" on public.hunter_saves
         e.preventDefault();
         $('dgHintBtn').click();
       }
-    } else if ((e.key === 'Enter' || e.key === ' ') && $('dgNextBtn')) {
+    } else if ((e.key === 'Enter' || e.key === ' ' || k === 'n') && $('dgNextBtn')) {
       e.preventDefault();
       $('dgNextBtn').click();
+    }
+    if (k === 'b' && $('dgBookmarkBtn')) {
+      e.preventDefault();
+      $('dgBookmarkBtn').click();
+    } else if (k === 's' && $('dgStarBtn')) {
+      e.preventDefault();
+      $('dgStarBtn').click();
+    } else if (k === 'r' && $('dgScratchBtn')) {
+      e.preventDefault();
+      $('dgScratchBtn').click();
     }
   });
 
@@ -8882,15 +9012,15 @@ create policy "Users manage own save" on public.hunter_saves
           return;
         }
         try {
-          const existing = JSON.parse(localStorage.getItem(OFFLINE_CACHE_KEY) || '[]');
-          const byId = new Map(existing.map(x => [x._dbId || x.q, x]));
-          toCache.forEach(x => byId.set(x._dbId || x.q, x));
-          const merged = Array.from(byId.values()).slice(-1200);
-          localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(merged));
-          if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 ${merged.length} Qs Cached Offline`;
-          toast(`✅ Saved ${toCache.length} ${topic || subj} questions for offline practice!`);
+          if (typeof idbPutQuestions === 'function') {
+            await idbPutQuestions(toCache);
+          }
+          try { localStorage.removeItem(OFFLINE_CACHE_KEY); } catch (_) {}
+          const totalLoaded = (window._cloudQuestions || []).length;
+          if ($('offlineCacheChip')) $('offlineCacheChip').textContent = `📲 ${totalLoaded.toLocaleString()} Qs Cached in IDB`;
+          toast(`✅ Saved ${toCache.length} ${topic || subj} questions to IndexedDB for offline practice!`);
         } catch (e) {
-          toast('Storage limit reached — clear old browser cache to save more offline.');
+          toast('IndexedDB cache write failed — check browser storage settings.');
         }
       });
     }
@@ -8922,7 +9052,7 @@ create policy "Users manage own save" on public.hunter_saves
           state.starredQs.unshift({
             _dbId: q._dbId, subject: q.subject, topic: q.topic || '', pattern: q.pattern || '',
             patternId: q.patternId || '', year: q.year || '', q: q.q, opts: q.opts, ans: q.ans,
-            sol: q.sol || '', starredAt: Date.now()
+            sol: q._dbId ? '' : (q.sol || ''), starredAt: Date.now()
           });
           if (state.starredQs.length > 500) state.starredQs = state.starredQs.slice(0, 500);
           toast('⭐ Saved to Final-Week Revision Vault!');
@@ -10268,9 +10398,13 @@ create policy "Users manage own save" on public.hunter_saves
       if (!pill) return;
       const totalCached = (window._cloudQuestions || []).length;
       const solvedCnt = Math.max(Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
-      const cloudTag = (cloud && cloud.accessToken && cloud.userId)
-        ? ' · ☁️ Online Sync Active'
-        : ' · 💾 Local Only (Sign in for multi-device sync)';
+      let cloudTag = ' · 💾 Local Only (Sign in for multi-device sync)';
+      if (cloud && cloud.accessToken && cloud.userId) {
+        if (navigator.onLine === false && _cloudDirty) cloudTag = ' · ⏳ Offline (Pending Sync)';
+        else if (navigator.onLine === false) cloudTag = ' · 📴 Offline Ready';
+        else if (_cloudDirty) cloudTag = ' · ⏳ Pending Sync...';
+        else cloudTag = ' · ☁️ Online Sync Active';
+      }
       pill.textContent = extra || `⚡ ${totalCached.toLocaleString()} Qs cached · ${solvedCnt} solved${cloudTag}`;
     }
     window.updateCacheStatusPill = updateCacheStatusPill;
@@ -10284,17 +10418,13 @@ create policy "Users manage own save" on public.hunter_saves
         const newlyAdded = (window._cloudQuestions || []).slice(prevLen);
         idbPutQuestions(newlyAdded);
         updateCacheStatusPill();
-        if (dgState && dgState.subject) {
-          renderTopicChipsBar(dgState.subject, dgState.topic || '');
-          if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
-        }
       }
       return added;
     };
 
     // Upgrade fetchTopicChunk to Cache-First + Stale-While-Revalidate (instant 0ms open!)
     const _networkFetchTopicChunk = fetchTopicChunk;
-    fetchTopicChunk = async function(subject, topic, limit = 750, forceRefresh = false) {
+    fetchTopicChunk = async function(subject, topic, limit = 2000, forceRefresh = false) {
       if (!subject || !topic) return 0;
       const metaKey = `topic::${String(subject).toLowerCase()}::${String(topic).toLowerCase()}`;
       const localCount = (window._cloudQuestions || []).filter(
@@ -10427,33 +10557,69 @@ create policy "Users manage own save" on public.hunter_saves
         const subjMap = {};
         const patMap = {};
         let totalAll = 0;
-        let offset = 0;
-        const pageSize = 1000;
-        for (let page = 0; page < 25; page++) {
-          const res = await fetch(
-            `${cloud.url}/rest/v1/questions?select=subject,topic,pattern_id&order=id.asc&limit=${pageSize}&offset=${offset}`,
-            { headers: sbHeaders(false) }
-          );
-          if (!res.ok) break;
-          const rows = await res.json();
-          if (!Array.isArray(rows) || !rows.length) break;
-          rows.forEach(r => {
-            const s = String(r.subject || 'Quant').trim().toLowerCase();
-            const t = String(r.topic || '').trim().toLowerCase();
-            const p = String(r.pattern_id || '').trim().toLowerCase();
-            subjMap[s] = (subjMap[s] || 0) + 1;
-            if (t) {
-              const tk = `${s}::${t}`;
-              topicMap[tk] = (topicMap[tk] || 0) + 1;
-              if (p) {
-                const pk = `${s}::${t}::${p}`;
-                patMap[pk] = (patMap[pk] || 0) + 1;
-              }
-            }
-            totalAll++;
+        let usedRpc = false;
+        // Fast path: 1-call server-side GROUP BY RPC (~5 KB instead of 10-20 paginated REST calls)
+        try {
+          const rpcRes = await fetch(`${cloud.url}/rest/v1/rpc/get_question_bank_counts`, {
+            method: 'POST',
+            headers: sbHeaders(true),
+            body: '{}'
           });
-          if (rows.length < pageSize) break;
-          offset += pageSize;
+          if (rpcRes.ok) {
+            const agg = await rpcRes.json();
+            if (Array.isArray(agg) && agg.length) {
+              usedRpc = true;
+              agg.forEach(r => {
+                const s = String(r.subject || 'Quant').trim().toLowerCase();
+                const t = String(r.topic || '').trim().toLowerCase();
+                const p = String(r.pattern_id || '').trim().toLowerCase();
+                const c = Number(r.cnt) || 0;
+                if (!c) return;
+                subjMap[s] = (subjMap[s] || 0) + c;
+                if (t) {
+                  const tk = `${s}::${t}`;
+                  topicMap[tk] = (topicMap[tk] || 0) + c;
+                  if (p) {
+                    const pk = `${s}::${t}::${p}`;
+                    patMap[pk] = (patMap[pk] || 0) + c;
+                  }
+                }
+                totalAll += c;
+              });
+            }
+          }
+        } catch (_) {}
+
+        // Graceful fallback if 01b_performance_and_dedup_upgrade.sql hasn't been run yet
+        if (!usedRpc) {
+          let offset = 0;
+          const pageSize = 1000;
+          for (let page = 0; page < 25; page++) {
+            const res = await fetch(
+              `${cloud.url}/rest/v1/questions?select=subject,topic,pattern_id&order=id.asc&limit=${pageSize}&offset=${offset}`,
+              { headers: sbHeaders(false) }
+            );
+            if (!res.ok) break;
+            const rows = await res.json();
+            if (!Array.isArray(rows) || !rows.length) break;
+            rows.forEach(r => {
+              const s = String(r.subject || 'Quant').trim().toLowerCase();
+              const t = String(r.topic || '').trim().toLowerCase();
+              const p = String(r.pattern_id || '').trim().toLowerCase();
+              subjMap[s] = (subjMap[s] || 0) + 1;
+              if (t) {
+                const tk = `${s}::${t}`;
+                topicMap[tk] = (topicMap[tk] || 0) + 1;
+                if (p) {
+                  const pk = `${s}::${t}::${p}`;
+                  patMap[pk] = (patMap[pk] || 0) + 1;
+                }
+              }
+              totalAll++;
+            });
+            if (rows.length < pageSize) break;
+            offset += pageSize;
+          }
         }
         if (totalAll > 0) {
           state.topicTotals = topicMap;
@@ -10509,8 +10675,25 @@ create policy "Users manage own save" on public.hunter_saves
       _baseRecordAttempt(qObj, isCorrect, timeSec, mistakeTag);
       if (qObj && qObj._dbId != null) {
         if (!state.solvedById || typeof state.solvedById !== 'object') state.solvedById = {};
+        const prevRec = state.solvedById[String(qObj._dbId)] || null;
+        let needFix = false;
+        let fixStreak = 0;
+        if (!isCorrect) {
+          needFix = true;
+          fixStreak = 0;
+        } else if (prevRec && (prevRec.needFix || prevRec.ok === 0)) {
+          fixStreak = (prevRec.fixStreak || 0) + 1;
+          needFix = fixStreak < 2;
+          if (needFix) {
+            toast('✓ 1/2 right — solve once more to clear from Wrong Queue!');
+          } else {
+            toast('✅ Cleared from Wrong Queue (2× consecutive streak)!');
+          }
+        }
         state.solvedById[String(qObj._dbId)] = {
           ok: isCorrect ? 1 : 0,
+          needFix: needFix,
+          fixStreak: fixStreak,
           ts: Date.now(),
           sec: Math.round(timeSec || 0),
           subject: qObj.subject || dgState.subject || 'Quant',
@@ -10520,6 +10703,7 @@ create policy "Users manage own save" on public.hunter_saves
         saveChapterCursor(qObj, true);
         renderResumeBanner();
         updateCacheStatusPill();
+        if (typeof updateChapterSpeedPill === 'function') updateChapterSpeedPill();
         if (dgState && dgState.subject) {
           renderTopicChipsBar(dgState.subject, dgState.topic || '');
           if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
@@ -10676,8 +10860,21 @@ create policy "Users manage own save" on public.hunter_saves
       const isBookStaged = pool.some(x => getPatternStageIndex(x.pattern) !== null);
       let working = pool.slice();
 
+      if (state.pyqOnly) {
+        const realOnly = working.filter(x => {
+          const yr = Number(x.year) || 0;
+          const pid = String(x.patternId || '');
+          return (yr === 0 || yr < 2027) && !pid.startsWith('db_2027');
+        });
+        if (realOnly.length) working = realOnly;
+      }
+
       if (mode === 'wrong') {
-        const wrongOnly = working.filter(x => x._dbId != null && solvedMap[String(x._dbId)] && solvedMap[String(x._dbId)].ok === 0);
+        const wrongOnly = working.filter(x => {
+          if (x._dbId == null) return false;
+          const rec = solvedMap[String(x._dbId)];
+          return rec && (rec.ok === 0 || rec.needFix === true);
+        });
         if (wrongOnly.length) working = wrongOnly;
       } else if (mode === 'bookmarked') {
         const bmOnly = working.filter(x => x._dbId != null && bmSet.has(x._dbId));
@@ -10768,10 +10965,10 @@ create policy "Users manage own save" on public.hunter_saves
         const meta = await idbGetMeta('sync::maxId');
         const localMaxId = meta && Number(meta.maxId) ? Number(meta.maxId) : 0;
 
-        // If new questions were added to Supabase, silently pull them in batches of 500
+        // If new questions were added to Supabase, pull ALL new rows in batches of 500 (never skip past cursor!)
         if (localMaxId > 0 && remoteMaxId > localMaxId) {
           let cursor = localMaxId;
-          for (let page = 0; page < 4; page++) {
+          for (let page = 0; page < 40; page++) {
             const deltaRes = await fetch(
               `${cloud.url}/rest/v1/questions?select=*&id=gt.${cursor}&order=id.asc&limit=500`,
               { headers: sbHeaders(false) }
@@ -10781,9 +10978,9 @@ create policy "Users manage own save" on public.hunter_saves
             if (!Array.isArray(rows) || !rows.length) break;
             mergeCloudRows(rows);
             cursor = Math.max(cursor, ...rows.map(r => Number(r.id) || 0));
+            await idbSetMeta('sync::maxId', { maxId: cursor, ts: Date.now() });
             if (rows.length < 500) break;
           }
-          await idbSetMeta('sync::maxId', { maxId: Math.max(cursor, remoteMaxId), ts: Date.now() });
           fetchRemoteTopicTotals(true);
           renderResumeBanner();
         } else if (localMaxId === 0) {
@@ -10792,6 +10989,79 @@ create policy "Users manage own save" on public.hunter_saves
       } catch (e) { /* silent offline fallback */ }
     }
 
+    // --- Debounced Chapter Quick-Search, Book PYQs Only Toggle & Per-Chapter Speed Benchmark ---
+    function updateChapterSpeedPill() {
+      const pill = $('dgSpeedBenchPill');
+      if (!pill) return;
+      const subj = (dgState && dgState.subject) ? dgState.subject.toLowerCase() : 'quant';
+      const topic = (dgState && dgState.topic) ? dgState.topic.toLowerCase() : '';
+      const solvedMap = state.solvedById || {};
+      let sumSec = 0, cnt = 0, okCnt = 0;
+      Object.values(solvedMap).forEach(r => {
+        if (!r || !r.sec || r.sec <= 0 || r.sec > 600) return;
+        if (String(r.subject || '').toLowerCase() !== subj) return;
+        if (topic && String(r.topic || '').toLowerCase() !== topic) return;
+        sumSec += r.sec;
+        cnt++;
+        if (r.ok) okCnt++;
+      });
+      if (!cnt) {
+        pill.style.display = 'none';
+        return;
+      }
+      const avg = Math.round(sumSec / cnt);
+      const acc = Math.round((okCnt / cnt) * 100);
+      const pace = avg <= 45 ? 'Tier-1 Pace' : (avg <= 65 ? 'Tier-2 Pace' : 'Target ≤45s');
+      pill.style.display = 'inline-flex';
+      pill.textContent = `⚡ ${topic ? dgState.topic : dgState.subject}: ${avg}s/Q · ${acc}% (${pace})`;
+      pill.style.color = avg <= 45 ? '#6ee7b7' : (avg <= 65 ? '#fbbf24' : '#f87171');
+    }
+    window.updateChapterSpeedPill = updateChapterSpeedPill;
+
+    // Hook renderTopicChipsBar to preserve active chapter search filter + refresh speed pill
+    const _searchInput = $('dgChapterSearchInput');
+    function applyChapterSearchFilter() {
+      const bar = $('dgTopicChipsBar');
+      if (!bar || !_searchInput) return;
+      const q = _searchInput.value.trim().toLowerCase();
+      bar.querySelectorAll('[data-dg-topic]').forEach(btn => {
+        const t = (btn.dataset.dgTopic || '').toLowerCase();
+        btn.style.display = (!q || !t || t.includes(q)) ? '' : 'none';
+      });
+    }
+    if (_searchInput) {
+      let _searchTimer = null;
+      _searchInput.addEventListener('input', () => {
+        clearTimeout(_searchTimer);
+        _searchTimer = setTimeout(applyChapterSearchFilter, 120);
+      });
+    }
+    const _prevRenderTopicChipsBar2 = renderTopicChipsBar;
+    renderTopicChipsBar = function(subject, activeTopic = '') {
+      _prevRenderTopicChipsBar2(subject, activeTopic);
+      applyChapterSearchFilter();
+      updateChapterSpeedPill();
+    };
+
+    // Real Book PYQs Only Toggle
+    const _pyqBtn = $('dgPyqOnlyBtn');
+    function syncPyqOnlyBtn() {
+      if (!_pyqBtn) return;
+      const on = !!state.pyqOnly;
+      _pyqBtn.classList.toggle('btn-primary', on);
+      _pyqBtn.textContent = on ? '📘 Book PYQs Only ✓' : '📘 Book PYQs Only';
+    }
+    if (_pyqBtn) {
+      _pyqBtn.addEventListener('click', () => {
+        state.pyqOnly = !state.pyqOnly;
+        saveState();
+        syncPyqOnlyBtn();
+        toast(state.pyqOnly ? 'Showing authentic SSC Book PYQs only' : 'Showing all questions (Book PYQs + practice bank)');
+      });
+      syncPyqOnlyBtn();
+    }
+    updateChapterSpeedPill();
+
     // Auto-check silently when returning to tab or coming back online
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') runSilentDeltaSync(false);
@@ -10799,10 +11069,11 @@ create policy "Users manage own save" on public.hunter_saves
     window.addEventListener('online', () => runSilentDeltaSync(true));
 
     // 0-ms Cold-Start Boot Hydration from IndexedDB + Automatic Silent Sync & Warmup
-    (async function bootHydrateAndPrefetch() {
+    window._idbBootPromise = (async function bootHydrateAndPrefetch() {
       const cached = await idbGetAllQuestions();
       if (cached.length) {
-        const existing = new Set((window._cloudQuestions || []).map(x => x._dbId));
+        const existing = window._cloudIdSet || (window._cloudIdSet = new Set());
+        (window._cloudQuestions || []).forEach(x => { if (x && x._dbId != null) existing.add(x._dbId); });
         let restored = 0;
         cached.forEach(item => {
           if (item && item._dbId != null && !existing.has(item._dbId)) {
