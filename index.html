@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -55,6 +56,7 @@
     --surface-2: var(--bg-elevated);
     --border: var(--border-glass);
     --text: var(--text-primary);
+    --muted: var(--text-muted);
   }
 
   /* MONARCH FROST (LIGHT MODE) */
@@ -65,7 +67,7 @@
     --bg-glass-strong: rgba(255, 255, 255, 0.84);
     --bg-glass-hover: rgba(255, 255, 255, 0.78);
     --bg-input: rgba(241, 245, 255, 0.85);
-    --border-glass: rgba(255, 255, 255, 0.82);
+    --border-glass: rgba(15, 23, 42, 0.14);
     --border-strong: rgba(59, 130, 246, 0.28);
     --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(148, 163, 184, 0.18);
     --shadow-glass: 0 16px 40px rgba(30, 64, 175, 0.09), 0 2px 8px rgba(15, 23, 42, 0.05);
@@ -90,6 +92,7 @@
     --surface-2: var(--bg-elevated);
     --border: var(--border-glass);
     --text: var(--text-primary);
+      --muted: var(--text-muted);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -341,9 +344,11 @@
     text-align: left; padding: 13px 15px; border-radius: var(--radius-md);
     background: var(--bg-elevated); border: 1.5px solid var(--border-glass);
     color: var(--text-primary); font-family: inherit; font-size: 14px; font-weight: 600;
-    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+    cursor: pointer; display: flex; align-items: center; gap: 10px; line-height: 1.42;
     transition: all var(--transition);
   }
+  [data-theme="dark"] select option { background: #0e1118; color: #f8fafc; }
+  [data-theme="light"] select option { background: #ffffff; color: #0f172a; }
   .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-glass-hover); transform: translateY(-1px); }
   .opt-btn.selected { border-color: var(--accent); background: var(--chip-bg); }
   .opt-btn.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.18); }
@@ -416,9 +421,12 @@
     font-size: 13px; font-weight: 650; animation: fadeIn 180ms ease;
   }
 
+  .mt-8 { margin-top: 8px; }
   .mt-12 { margin-top: 12px; }
   .mt-16 { margin-top: 16px; }
+  .mb-8 { margin-bottom: 8px; }
   .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
   .flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .mono { font-family: var(--font-mono); }
@@ -550,7 +558,7 @@
   }
 
   /* SCRATCHPAD, HEATMAP & RC SPEED LAB */
-  .scratchpad-drawer {
+  .scratchpad-drawer { z-index: 950 !important; 
     position: fixed; right: 16px; bottom: 84px; width: 340px; max-width: calc(100vw - 24px);
     z-index: 95; padding: 12px; display: none;
   }
@@ -779,17 +787,24 @@
   font-size:1.16em; font-weight:700; line-height:1; margin-right:1px; color:var(--accent); vertical-align:middle;
 }
 .math-sqrt .sqrt-body {
-  border-top:1.5px solid currentColor; padding:1px 4px 0; display:inline-block; vertical-align:middle;
+  border-top:1.5px solid currentColor; padding:2px 5px 0; display:inline-block; vertical-align:middle;
 }
+.math-sqrt .math-sqrt { margin-top:2px; }
+.math-sqrt .math-sqrt .sqrt-body { padding-top:1px; }
 .math-sup {
   font-size:0.74em; line-height:0; position:relative; vertical-align:baseline; top:-0.48em; font-weight:700;
 }
 .q-stem, .solution-box, .step-row { line-height:1.95; }
-.q-stem { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.q-stem { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:4px 0; }
 .step-row > div { flex:1; min-width:0; overflow-wrap:break-word; }
-.opt-btn { line-height:1.7; }
-.opt-btn > span:last-child { min-width:0; overflow-wrap:break-word; }
-.opt-btn span { line-height:1.55; }
+.opt-btn { line-height:1.45; }
+.opt-btn > span:last-child { min-width:0; overflow-wrap:break-word; line-height:1.55; }
+.opt-btn .math-frac { line-height:1.08; margin:3px 3px; font-size:0.84em; }
+.opt-btn:has(.math-frac) { padding:14px 16px; min-height:56px; }
+[data-theme="light"] .cbt-badge.b-notvis, [data-theme="light"] .pal-dot.cbt-notvis {
+  background:#e2e8f0 !important; color:#1e293b !important; border:1px solid #94a3b8 !important;
+}
+.opt-btn .math-sqrt { line-height:1.15; }
 .formula-row {
   padding:12px 15px !important; line-height:1.9 !important; overflow-x:auto;
   -webkit-overflow-scrolling:touch;
@@ -857,10 +872,13 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     background:transparent !important; box-shadow:none !important; padding:0 !important;
   }
   .nav-btn {
-    flex:1; flex-direction:column; gap:2px !important; padding:6px 4px !important;
-    min-height:46px; font-size:10.5px !important; border-radius:12px !important;
+    flex:1; flex-direction:column; gap:2px !important; padding:6px 2px !important;
+    min-height:48px; font-size:9.5px !important; border-radius:12px !important; position:relative; min-width:0;
   }
+  .nav-lbl { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; font-size:9.5px; }
   .nav-ico { font-size:16px; line-height:1; }
+  .nav-badge { top:2px; right:4px; }
+  #personalCoachCard .card-header { flex-wrap:wrap !important; }
   .grid-2, .grid-3, .grid-4 {
     grid-template-columns:1fr !important;
   }
@@ -892,6 +910,12 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 }
 .step-row.step-final .step-num {
   background:var(--success); color:#04130c; border-color:var(--success);
+}
+[data-theme="light"] .step-row.step-final .step-num { color:#ffffff; }
+.pal-dot.cbt-ansmark, .cbt-badge.b-ansmark { position:relative; }
+.pal-dot.cbt-ansmark::after, .cbt-badge.b-ansmark::after {
+  content:''; position:absolute; width:8px; height:8px; border-radius:50%;
+  background:#22c55e; border:1.5px solid #ffffff; bottom:-2px; right:-2px;
 }
 .prose-stack p { max-width:68ch; }
 
@@ -1201,7 +1225,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
             <label class="muted" for="examDateInput" style="font-size:12px;">Target Exam:</label>
             <input id="examDateInput" type="date" class="input" style="width:auto;padding:5px 9px;font-size:12.5px;">
             <span class="chip chip-warn" id="examCountdownChip">Set Date</span>
-            <span class="chip chip-ok" id="offlineCacheChip">📲 Offline Ready</span>
+            <span class="chip" id="offlineCacheChip">📲 Checking Cache…</span>
             <button id="pwaInstallBtn" class="btn btn-primary btn-sm" style="display:none;">📲 Install App</button>
             <button id="exportSaveBtn" class="btn btn-sm">💾 Backup</button>
             <label class="btn btn-sm" style="cursor:pointer;">📥 Restore <input id="importSaveInput" type="file" accept=".json" style="display:none;"></label>
@@ -1344,7 +1368,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div id="dgTopicChipsWrap" style="padding-top:8px;margin-bottom:8px;border-top:1px solid var(--border);">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
           <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.3px;" id="dgTopicChipsLabel">CHAPTERS · QUANT (TAP ANY CHAPTER TO PRACTICE)</div>
-          <input type="search" id="dgChapterSearchInput" placeholder="Filter chapters (e.g. Trig, Mens)..." autocomplete="off" style="padding:4px 9px;font-size:11.5px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,0.04));color:var(--text);min-width:190px;max-width:240px;" />
+          <input type="search" id="dgChapterSearchInput" class="input" placeholder="Filter chapters (e.g. Trig, Mens)..." autocomplete="off" style="padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text);min-width:190px;max-width:240px;min-height:32px;" />
         </div>
         <div class="flex-row" id="dgTopicChipsBar" style="flex-wrap:wrap;gap:6px;"></div>
       </div>
@@ -1364,6 +1388,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
           <button type="button" class="btn btn-sm" data-qfilter="all">↺ All (Re-practice)</button>
           <button type="button" class="btn btn-sm" id="dgPyqOnlyBtn" title="Hide synthetic 2027 rows and practice authentic SSC PYQs only">📘 Book PYQs Only</button>
         </div>
+        <span class="chip mono" id="dgCacheStatusPill" style="font-size:11px;">☁️ Syncing...</span>
         <span class="stat-pill mono" id="dgSpeedBenchPill" style="display:none;font-size:11px;"></span>
       </div>
 
@@ -2397,7 +2422,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     merged.queueFilter = parsed.queueFilter || 'unsolved';
     merged.pyqOnly = Boolean(parsed.pyqOnly);
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10); // IST (UTC+5:30)
     if (merged.dailyDate !== today) {
       const prevDate = merged.lastActiveDate || merged.dailyDate;
       const gapDays = Math.round((new Date(today).getTime() - new Date(prevDate).getTime()) / 86400000);
@@ -2491,7 +2516,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         out = out.slice(0, start) + stash(m[0]) + out.slice(start + m[0].length);
         continue;
       }
-      out = out.slice(0, start) + stash(makeSqrtHtml(inner, isCube ? '3' : '')) + out.slice(i);
+      const processedInner = replaceBalancedRoots(inner, stash);
+      out = out.slice(0, start) + stash(makeSqrtHtml(processedInner, isCube ? '3' : '')) + out.slice(i);
     }
     return out;
   }
@@ -2517,8 +2543,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     // 0. Protect URLs, dates (14/07/2023), and unit/prose slashes (km/h, m/s, ₹/kg, is/are, and/or)
     s = s.replace(/https?:\/\/[^\s<]+/g, m => stash(m));
     s = s.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g, m => stash(m));
-    s = s.replace(/\b(?:km|m|cm|mm|Rs\.?|₹|kg|g|gm|L|l|ml|hr|hrs|min|sec|day|days|yr|yrs|wk|unit|units)\s*\/\s*(?:h|hr|hrs|s|sec|min|kg|g|gm|L|l|m|cm|day|yr|year|month|week|dozen|piece|unit|head|person)\b/gi, m => stash(m));
-    s = s.replace(/₹\s*\/\s*(?:kg|g|gm|L|l|m|dozen|unit|piece|hr|day|month)\b/gi, m => stash(m));
+    s = s.replace(/\b(?:km|m|cm|mm|Rs\.?|₹|CP|SP|MP|kg|g|gm|L|l|ml|hr|hrs|min|sec|day|days|yr|yrs|wk|unit|units)\s*\/\s*(?:h|hr|hrs|s|sec|min|kg|g|gm|L|l|m|cm|day|yr|year|month|week|dozen|piece|unit|head|person|box|boxes|packet|packets|item|items)\b/gi, m => stash(m));
+    s = s.replace(/₹\s*\d*(?:\.\d+)?\s*\/\s*(?:kg|g|gm|L|l|ml|m|dozen|unit|piece|hr|day|month|box|boxes|packet|item)\b/gi, m => stash(m));
     s = s.replace(/\b(?:is|are|was|were|and|or|more|less|increase|decrease|profit|loss|pass|fail|passing|failure|true|false|yes|no|on|off|in|out|up|down|male|female|boys|girls|men|women|before|after|early|late|high|low|min|max|per|each|either|neither|both|all|none|start|end|input|output|read|write|import|export|save|load|tier|shift|date|time|type|part|chapter|topic|question|option|answer|speed|accuracy|tcp|udp|http|https|imap|pop3|smtp|ddl|dml|sql|html|css|js|pdf|csv|json|ur|obc|sc|st|ews)\s*\/\s*[A-Za-z0-9]+/gi, m => stash(m));
 
     // 1. Clean raw LaTeX commands if present in any older rows
@@ -2655,6 +2681,61 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       if (isBadPart(a) || isBadPart(b)) return m;
       return stash(makeFracHtml(a, b));
     });
+
+    // 6i-2. Balanced-paren compound fractions with nested (...) like ((x+3)(x-3))/(x+3) or (2(5+4))/(5-4)
+    {
+      const findBalancedLeft = (str, slashIdx) => {
+        let j = slashIdx - 1;
+        while (j >= 0 && str[j] === ' ') j--;
+        if (j < 0 || str[j] !== ')') return null;
+        let depth = 1, k = j - 1;
+        while (k >= 0 && depth > 0) {
+          if (str[k] === ')') depth++;
+          else if (str[k] === '(') depth--;
+          k--;
+        }
+        return depth === 0 ? { start: k + 1, end: j + 1, inner: str.slice(k + 2, j) } : null;
+      };
+      const findBalancedRight = (str, slashIdx) => {
+        let j = slashIdx + 1;
+        while (j < str.length && str[j] === ' ') j++;
+        if (j >= str.length || str[j] !== '(') return null;
+        let depth = 1, k = j + 1;
+        while (k < str.length && depth > 0) {
+          if (str[k] === '(') depth++;
+          else if (str[k] === ')') depth--;
+          k++;
+        }
+        return depth === 0 ? { start: j, end: k, inner: str.slice(j + 1, k - 1) } : null;
+      };
+      for (let guard = 0; guard < 16; guard++) {
+        let matched = false;
+        for (let pos = 0; pos < s.length; pos++) {
+          if (s[pos] !== '/') continue;
+          const L = findBalancedLeft(s, pos);
+          const R = findBalancedRight(s, pos);
+          if (L && R && L.inner.length <= 75 && R.inner.length <= 75 && !/[=,:;]/.test(L.inner) && !/[=,:;]/.test(R.inner) && !isBadPart(L.inner) && !isBadPart(R.inner)) {
+            s = s.slice(0, L.start) + stash(makeFracHtml(L.inner, R.inner)) + s.slice(R.end);
+            matched = true; break;
+          }
+          if (L && !R && L.inner.length <= 75 && !/[=,:;]/.test(L.inner) && !isBadPart(L.inner)) {
+            const rMatch = s.slice(pos + 1).match(/^\s*([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉]+|@@M\d+@@)/);
+            if (rMatch && !isBadPart(rMatch[1])) {
+              s = s.slice(0, L.start) + stash(makeFracHtml(L.inner, rMatch[1])) + s.slice(pos + 1 + rMatch[0].length);
+              matched = true; break;
+            }
+          }
+          if (!L && R && R.inner.length <= 75 && !/[=,:;]/.test(R.inner) && !isBadPart(R.inner)) {
+            const lMatch = s.slice(0, pos).match(/([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉]+|@@M\d+@@)\s*$/);
+            if (lMatch && !isBadPart(lMatch[1])) {
+              s = s.slice(0, pos - lMatch[0].length) + stash(makeFracHtml(lMatch[1], R.inner)) + s.slice(R.end);
+              matched = true; break;
+            }
+          }
+        }
+        if (!matched) break;
+      }
+    }
 
     // 6j. Wrap bare parenthesized single fractions like (175/4) or (20/15) in snug tall parens so they stay atomic
     s = s.replace(/\(\s*(@@M\d+@@)\s*\)/g, (_, tok) =>
@@ -2913,7 +2994,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         hint: isCfg ? `Check public.questions in Supabase Table Editor for subject = "${subjLabel}".` : 'Add Supabase URL & Publishable key.'
       };
     }
-    const item = (typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool)) || pick(pool);
+    const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool, { ignoreQueueFilter: Boolean(window._rgGeneratingMock) }) : pick(pool);
     if (!item || !Array.isArray(item.opts) || !item.opts.length) {
       return { _empty: true, subject: subjLabel, topic: '', pattern: 'No Matching Questions', patternId: 'none', q: 'No questions matched the active filter. Switch queue filter to "All" or pick another chapter.', opts: ['—', '—', '—', '—'], ans: 0, sol: '', hint: 'Switch queue filter.' };
     }
@@ -3571,8 +3652,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       ? [
           { name: 'Sec I · Mod I: Quant (30 Qs)', subject: 'Quant', mins: accel ? 10 : 30, count: 30 },
           { name: 'Sec I · Mod II: Reasoning (30 Qs)', subject: 'Reasoning', mins: accel ? 10 : 30, count: 30 },
-          { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', mins: accel ? 15 : 40, count: 45 },
-          { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', mins: accel ? 8 : 20, count: 25 },
+          { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', mins: accel ? 15 : 45, count: 45 },
+          { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', mins: accel ? 8 : 15, count: 25 },
           { name: 'Sec III: Computer Qualifying (20 Qs · 30% UR)', subject: 'Computer', mins: accel ? 6 : 15, count: 20 }
         ]
       : fmt === 'T1'
@@ -3604,6 +3685,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     rg.secIdx = 0;
     rg.qIdx = 0;
     rg.frozenUntil = 0;
+    window._rgGeneratingMock = true;
+    try {
     rg.sections = defs.map(d => {
       const seenInSec = new Set();
       const qs = [];
@@ -3619,6 +3702,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       }
       return { ...d, durSec: d.mins * 60 + agiBonus, questions: qs };
     });
+    } finally { window._rgGeneratingMock = false; }
 
     $('rgLobby').style.display = 'none';
     $('rgReport').style.display = 'none';
@@ -3769,13 +3853,70 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="kpi-box"><div class="kpi-label">Time Wasted (Skipped)</div><div class="kpi-val" style="color:var(--warning);">${timeSkipped}s</div></div>
       </div>
       ${slowestQ && slowestQ.timeSpent > 0 ? `<div class="solution-box mb-12" style="border-left-color:var(--warning);"><strong>⏱️ Biggest Time-Sink Detected:</strong> ${slowestQ.subject} · ${slowestQ.pattern} (${slowestQ.timeSpent}s spent) — Practice 5s Triage to spot these earlier!</div>` : ''}
-      <div class="table-wrap">
+      <div class="table-wrap mb-12">
         <table>
           <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
+      <div class="mt-16" style="border-top:1px solid var(--border);padding-top:12px;">
+        <div class="flex-between mb-8">
+          <div style="font-weight:800;font-size:14.5px;">📖 Question-by-Question Solution Review</div>
+          <div class="flex-row" id="rgRevFilterBar" style="gap:6px;">
+            <button type="button" class="btn btn-sm btn-primary" data-rgrev="all">All</button>
+            <button type="button" class="btn btn-sm" data-rgrev="wrong">❌ Wrong</button>
+            <button type="button" class="btn btn-sm" data-rgrev="skipped">⏭ Skipped</button>
+            <button type="button" class="btn btn-sm" data-rgrev="marked">🟣 Marked</button>
+          </div>
+        </div>
+        <div id="rgReviewList"></div>
+      </div>
     `;
+    const renderMockReview = (filterMode = 'all') => {
+      const box = $('rgReviewList');
+      if (!box) return;
+      const items = [];
+      rg.sections.forEach(sec => {
+        sec.questions.forEach((q, qi) => {
+          const status = q.userAns === null ? 'skipped' : (q.userAns === q.ans ? 'correct' : 'wrong');
+          if (filterMode === 'wrong' && status !== 'wrong') return;
+          if (filterMode === 'skipped' && status !== 'skipped') return;
+          if (filterMode === 'marked' && !q.marked) return;
+          items.push({ secName: sec.name, qi: qi + 1, q, status });
+        });
+      });
+      if (!items.length) {
+        box.innerHTML = `<div class="muted" style="padding:10px 0;">No questions in this filter.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(({ secName, qi, q, status }) => {
+        const badge = status === 'correct' ? '<span class="chip chip-ok">✅ Correct</span>'
+          : status === 'wrong' ? '<span class="chip chip-danger">❌ Wrong</span>'
+          : '<span class="chip chip-warn">⏭ Skipped</span>';
+        const userTxt = q.userAns === null ? 'Not Attempted' : `${'ABCD'[q.userAns]}) ${formatMathInline((q.opts || [])[q.userAns] || '')}`;
+        const corTxt = `${'ABCD'[q.ans]}) ${formatMathInline((q.opts || [])[q.ans] || '')}`;
+        return `<div class="glass-soft" style="padding:12px 14px;margin-bottom:8px;">
+          <div class="flex-between mb-8" style="gap:6px;">
+            <span class="chip">${escapeHtmlSafe(secName)} · Q${qi}${q.marked ? ' · 🟣 Marked' : ''}</span>
+            <div class="flex-row" style="gap:6px;">${badge}<span class="muted mono" style="font-size:11px;">${q.timeSpent || 0}s</span></div>
+          </div>
+          <div style="font-weight:600;margin-bottom:6px;line-height:1.65;">${formatMathInline(q.q)}</div>
+          <div style="font-size:12.5px;margin-bottom:4px;">Your Answer: <strong>${userTxt}</strong> &nbsp;|&nbsp; Correct: <strong style="color:var(--success);">${corTxt}</strong></div>
+          <details style="font-size:12.5px;color:var(--text-secondary);">
+            <summary style="cursor:pointer;color:var(--accent);font-weight:600;">View Step-by-Step Solution</summary>
+            <div style="margin-top:6px;">${formatStepByStep(q.sol || 'No detailed solution saved.')}</div>
+          </details>
+        </div>`;
+      }).join('');
+    };
+    renderMockReview('all');
+    document.querySelectorAll('#rgRevFilterBar [data-rgrev]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rgRevFilterBar [data-rgrev]').forEach(b => b.classList.remove('btn-primary'));
+        btn.classList.add('btn-primary');
+        renderMockReview(btn.dataset.rgrev);
+      });
+    });
     const exBtn = $('rgExtractAllBtn');
     if (exBtn) exBtn.addEventListener('click', () => {
       let added = 0;
@@ -3926,7 +4067,20 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   function nextGymProblem() {
     const mode = $('gymModeSel').value;
     const type = mode === 'mixed' ? pick(['squares', 'frac', 'mult']) : mode;
-    if (type === 'squares') {
+    if (type === 'slow') {
+      const slowList = Array.isArray(state.slowMathFacts) ? state.slowMathFacts.filter(x => x && x.prompt && x.expected) : [];
+      if (slowList.length) {
+        const picked = pick(slowList);
+        $('gymPrompt').textContent = picked.prompt;
+        gym.expected = String(picked.expected);
+        $('gymAnswerInput').value = '';
+        $('gymAnswerInput').focus();
+        return;
+      } else {
+        toast('No slow facts recorded yet — practicing mixed speed facts!');
+      }
+    }
+    if (type === 'squares' || (type === 'slow' && Math.random() < 0.34)) {
       if (Math.random() < 0.65) {
         const n = randInt(11, 35);
         $('gymPrompt').textContent = `${n}² = ?`;
@@ -4346,7 +4500,17 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   /* =========================================================================
    * 16. NAVIGATION & EVENT BINDINGS
    * ========================================================================= */
+  function stopArenaTimers() {
+    try { if (typeof gym !== 'undefined' && gym.timerId) { clearInterval(gym.timerId); gym.timerId = null; gym.active = false; } } catch(_) {}
+    try { if (typeof dest !== 'undefined' && dest.timerId) { clearInterval(dest.timerId); dest.timerId = null; dest.active = false; } } catch(_) {}
+    try { if (typeof trState !== 'undefined' && trState.timerId) { clearInterval(trState.timerId); trState.timerId = null; trState.active = false; } } catch(_) {}
+    try { if (typeof snState !== 'undefined' && snState.timerId) { clearInterval(snState.timerId); snState.timerId = null; snState.active = false; } } catch(_) {}
+    try { if (typeof np !== 'undefined' && np.timerId) { clearInterval(np.timerId); np.timerId = null; np.active = false; } } catch(_) {}
+    try { if (window._stopExtraArenaTimers) window._stopExtraArenaTimers(); } catch(_) {}
+  }
+
   function switchTab(tab) {
+    if (tab !== 'arena') stopArenaTimers();
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
     if (tab === 'command') renderCommand();
@@ -4360,6 +4524,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   // Sub-tabs: Arena
   document.querySelectorAll('[data-subarena]').forEach(b => {
     b.addEventListener('click', () => {
+      stopArenaTimers();
       document.querySelectorAll('[data-subarena]').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       document.querySelectorAll('#tab-arena > div[id^="arena-"]').forEach(d => { d.style.display = d.id === `arena-${b.dataset.subarena}` ? 'block' : 'none'; });
@@ -4480,10 +4645,34 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   });
   $('rgClearBtn').addEventListener('click', () => { rg.sections[rg.secIdx].questions[rg.qIdx].userAns = null; renderRedGateQuestion(); });
   $('rgMarkBtn').addEventListener('click', () => {
-    const q = rg.sections[rg.secIdx].questions[rg.qIdx];
-    q.marked = !q.marked; renderRedGateQuestion();
+    const sec = rg.sections[rg.secIdx];
+    const q = sec.questions[rg.qIdx];
+    q.marked = true;
+    if (rg.qIdx + 1 < sec.questions.length) rg.qIdx++;
+    renderRedGateQuestion();
   });
-  $('rgLockSecBtn').addEventListener('click', advanceRedGateSection);
+  $('rgLockSecBtn').addEventListener('click', () => {
+    const sec = rg.sections[rg.secIdx];
+    const ansCnt = sec.questions.filter(q => q.userAns !== null).length;
+    const unansCnt = sec.questions.length - ansCnt;
+    const markCnt = sec.questions.filter(q => q.marked).length;
+    const isFinal = rg.secIdx + 1 >= rg.sections.length;
+    openModal(
+      isFinal ? 'Submit Full Mock Test?' : `Lock "${sec.name}" & Proceed?`,
+      `<div style="font-size:13.5px;line-height:1.6;">
+        <div class="grid-3 mb-12">
+          <div class="kpi-box"><div class="kpi-label">Answered</div><div class="kpi-val" style="color:var(--success);">${ansCnt}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Not Answered</div><div class="kpi-val" style="color:var(--danger);">${unansCnt}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Marked</div><div class="kpi-val" style="color:var(--accent-3);">${markCnt}</div></div>
+        </div>
+        <div class="muted">${isFinal ? 'Submitting will calculate your final score and open question-by-question solutions.' : 'Once locked, you cannot return to this section.'}</div>
+      </div>`,
+      `<button type="button" class="btn" id="rgCancelLockBtn">Cancel</button>
+       <button type="button" class="btn btn-primary" id="rgConfirmLockBtn">${isFinal ? '✅ Submit Mock' : '🔒 Lock & Next'}</button>`
+    );
+    $('rgCancelLockBtn').addEventListener('click', closeModal);
+    $('rgConfirmLockBtn').addEventListener('click', () => { closeModal(); advanceRedGateSection(); });
+  });
   $('rgFreezeBtn').addEventListener('click', () => {
     if ((state.inventory.runeFreeze || 0) <= 0) { toast('No Time Freeze Runes left!'); return; }
     state.inventory.runeFreeze -= 1;
@@ -4835,21 +5024,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     }
   }, 60000 * 5);
 
-  // Desktop Keyboard Shortcuts for Topic Practice (1-4 / A-D, Enter = Next, H = Hint)
-  document.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (!$('tab-dungeon').classList.contains('active') || !dgState.active) return;
-    const key = e.key.toLowerCase();
-    const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
-    if (key in map && !dgState.answered) {
-      handleDungeonAnswer(map[key]);
-    } else if (key === 'enter' && dgState.answered) {
-      nextDungeonQuestion();
-    } else if (key === 'h') {
-      $('dgHintBtn').click();
-    }
-  });
+  // (Single unified desktop keyboard shortcut listener lives below in Topic Practice module)
 
   // Hook renderAdaptiveAndSparkline into renderCommand
   const _origRenderCommand = renderCommand;
@@ -5238,7 +5413,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     trState.active = true;
     const dbTriage = (window._cloudQuestions || []).length > 0
       ? (() => {
-          const q = pickFreshFromPool(window._cloudQuestions);
+          const q = pickFreshFromPool(window._cloudQuestions, { ignoreQueueFilter: true });
+          if (!q || !q.q) return null;
           const len = q.q.length;
           const best = len < 95 ? 'solve' : (len < 185 ? 'round2' : 'skip');
           const why = best === 'solve' ? `Concise ${q.subject} (${q.pattern}) question — high ROI in Round-1!`
@@ -5326,8 +5502,7 @@ ${a} × ${b} + ${c}`,
       const d1 = randInt(2, 8), d2 = randInt(1, 7), d4 = randInt(1, 8), d5 = randInt(1, 7);
       // (d1 + x + d5) - (d2 + d4) ≡ 0 mod 11
       const need = ((d2 + d4 - d1 - d5) % 11 + 11) % 11;
-      const x = need === 10 ? 0 : need;
-      const fixedD5 = need === 10 ? (d5 + 1) % 10 : d5;
+      const fixedD5 = need === 10 ? (d5 === 9 ? 8 : d5 + 1) : d5;
       const realX = ((d2 + d4 - d1 - fixedD5) % 11 + 11) % 11;
       const safeX = realX <= 9 ? realX : 2;
       const numStr = `${d1}${d2}x${d4}${fixedD5}`;
@@ -5780,6 +5955,12 @@ ${a} × ${b} + ${c}`,
         renderShadowArmy();
         renderStatsAndShop();
         renderLearnAcademy();
+        if (typeof renderResumeBanner === 'function') renderResumeBanner();
+        if (typeof renderTopicChipsBar === 'function') renderTopicChipsBar(dgState.subject || 'Quant', dgState.topic || '');
+        if (typeof renderStarredVault === 'function') renderStarredVault();
+        if (typeof window.syncPyqOnlyBtn === 'function') window.syncPyqOnlyBtn();
+        if (typeof window.applyQueueFilterUI === 'function') window.applyQueueFilterUI();
+        if (typeof window.updateCacheStatusPill === 'function') window.updateCacheStatusPill();
         toast('✅ Progress Backup restored & synced across devices!');
       } catch (err) {
         toast('Could not parse Progress Backup JSON.');
@@ -5844,6 +6025,8 @@ ${a} × ${b} + ${c}`,
     }
     const seen = new Set();
     const qs = [];
+    window._rgGeneratingMock = true;
+    try {
     for (let i = 0; i < count; i++) {
       const targetS = subj === 'Mixed' ? allSubjs[i % allSubjs.length] : subj;
       let qObj = generateQuestionFor(targetS, null, 2);
@@ -5855,6 +6038,7 @@ ${a} × ${b} + ${c}`,
       if (qObj && qObj._dbId) seen.add(qObj._dbId);
       qs.push({ ...qObj, userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
     }
+    } finally { window._rgGeneratingMock = false; }
     rg.active = true;
     rg.format = state.tierMode || 'T1';
     rg.secIdx = 0;
@@ -5882,10 +6066,12 @@ ${a} × ${b} + ${c}`,
     const shortQ = dbQuant.filter(x => x.q.length <= 140);
     const pool = shortQ.length ? shortQ : dbQuant;
     if (pool.length) {
-      const item = pickFreshFromPool(pool);
+      const item = pickFreshFromPool(pool, { ignoreQueueFilter: true });
+      if (item && Array.isArray(item.opts)) {
       const cor = item.opts[item.ans];
       const sh = shuffle(item.opts);
       return { q: item.q, opts: sh, ans: sh.indexOf(cor), sol: item.sol || ('Pattern: ' + item.pattern) };
+      }
     }
     if (typeof fetchAdaptiveChunk === 'function') fetchAdaptiveChunk('Quant', 120);
     return {
@@ -6166,8 +6352,11 @@ create policy "Users manage own save" on public.hunter_saves
   window._cloudInitialPullDone = false;
   window._cloudLastKnownSolved = 0;
 
+  let _pushInFlight = null;
+  let _pushQueued = false;
   async function pushStateToCloud(silent = false, useKeepalive = false) {
     if (!cloud.url || !cloud.anonKey || !cloud.accessToken || !cloud.userId) return false;
+    if (_pushInFlight && !useKeepalive) { _pushQueued = true; return _pushInFlight; }
     const localSolvedCnt = Math.max(Number(state.totalSolved || 0), Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
     // Safety Guard 1: Never allow an automatic/silent push before initial cloud pull merges existing progress
     if (silent && !window._cloudInitialPullDone) return false;
@@ -6177,6 +6366,7 @@ create policy "Users manage own save" on public.hunter_saves
       await pullStateFromCloud(true);
       return false;
     }
+    const runPush = (async () => {
     try {
       const payload = JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() });
       const opts = {
@@ -6203,7 +6393,16 @@ create policy "Users manage own save" on public.hunter_saves
     } catch (e) {
       if (!silent) toast('⚠️ Cloud push failed. Verify Supabase URL, key & SQL table.');
       return false;
+    } finally {
+      _pushInFlight = null;
+      if (_pushQueued && !useKeepalive) {
+        _pushQueued = false;
+        setTimeout(() => pushStateToCloud(true), 250);
+      }
     }
+    })();
+    if (!useKeepalive) _pushInFlight = runPush;
+    return runPush;
   }
 
   let _pullInFlight = null;
@@ -6378,13 +6577,52 @@ create policy "Users manage own save" on public.hunter_saves
     `);
 
     $('closeCloudModBtn').addEventListener('click', closeModal);
+    const modBody = $('modalBody');
+    if (modBody && !$('clearQCacheBtn')) {
+      const toolsDiv = document.createElement('div');
+      toolsDiv.className = 'flex-row mt-12';
+      toolsDiv.style.cssText = 'padding-top:10px;border-top:1px solid var(--border);gap:8px;';
+      toolsDiv.innerHTML = `<button type="button" id="clearQCacheBtn" class="btn btn-sm" title="Clears offline question cache only; your progress is untouched">🧹 Clear Question Cache</button>
+        <button type="button" id="resetLocalProgBtn" class="btn btn-sm btn-danger" title="Wipes local progress on this device">⚠️ Reset Local Progress</button>`;
+      modBody.appendChild(toolsDiv);
+      $('clearQCacheBtn').addEventListener('click', async () => {
+        try {
+          await new Promise((res) => { const r = indexedDB.deleteDatabase('AriseCGL_QBank_v1'); r.onsuccess = r.onerror = r.onblocked = res; });
+          localStorage.removeItem('arise_cgl_qbank_meta_v1');
+          window._cloudQuestions = [];
+          if (window._cloudIdSet) window._cloudIdSet.clear();
+          toast('🧹 Question cache cleared! Fresh PYQs will load on demand (your progress is safe).');
+        } catch(_) { toast('Could not clear question cache.'); }
+      });
+      $('resetLocalProgBtn').addEventListener('click', () => {
+        if (!confirm('Reset ALL local progress on this device? (Export a JSON backup first if you want a copy.)')) return;
+        state = defaultState();
+        try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_BACKUP_KEY); } catch(_) {}
+        saveState();
+        renderHud(); renderCommand();
+        if (typeof renderTopicChipsBar === 'function') renderTopicChipsBar(dgState.subject || 'Quant', '');
+        toast('Local progress reset.');
+        closeModal();
+      });
+    }
     if (signedIn) {
       $('cloudPushBtn').addEventListener('click', async () => { await pushStateToCloud(false); openCloudSyncModal(); });
       $('cloudPullBtn').addEventListener('click', async () => { await pullStateFromCloud(false); openCloudSyncModal(); });
       $('cloudSignOutBtn').addEventListener('click', () => {
+        const clearLocal = confirm('Signed out! Do you also want to clear local progress on this device (recommended on shared computers)?\n\nCancel = Keep local progress for your next sign-in.');
+        cloud.lastUserId = cloud.userId || cloud.lastUserId || '';
         cloud.accessToken = ''; cloud.refreshToken = ''; cloud.userId = ''; cloud.email = '';
+        window._cloudInitialPullDone = false;
+        window._cloudLastKnownSolved = 0;
+        if (clearLocal) {
+          state = defaultState();
+          cloud.lastUserId = '';
+          try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_BACKUP_KEY); } catch(_) {}
+          saveState();
+          renderHud(); renderCommand();
+        }
         saveCloudCfg();
-        toast('Signed out. Local progress remains saved on this device.');
+        toast(clearLocal ? 'Signed out & cleared local device state.' : 'Signed out. Local progress remains saved on this device.');
         openCloudSyncModal();
       });
     } else {
@@ -6411,9 +6649,18 @@ create policy "Users manage own save" on public.hunter_saves
             return;
           }
           if (data.access_token) {
+            const newUid = (data.user && data.user.id) || '';
+            if (cloud.lastUserId && newUid && cloud.lastUserId !== newUid) {
+              // Different account signing in on same device: isolate local state so User A never merges into User B
+              state = defaultState();
+              window._cloudInitialPullDone = false;
+              window._cloudLastKnownSolved = 0;
+              try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_BACKUP_KEY); } catch(_) {}
+            }
             cloud.accessToken = data.access_token;
             cloud.refreshToken = data.refresh_token || '';
-            cloud.userId = (data.user && data.user.id) || '';
+            cloud.userId = newUid;
+            cloud.lastUserId = newUid;
             cloud.email = (data.user && data.user.email) || email;
             saveCloudCfg();
             await pullStateFromCloud(false);
@@ -8692,6 +8939,11 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgSolutionBox')) $('dgSolutionBox').style.display = 'none';
     if ($('dgHintBox')) $('dgHintBox').style.display = 'none';
     if ($('dgConfidenceBar')) $('dgConfidenceBar').style.display = 'none';
+    if ($('dgActions')) $('dgActions').style.display = 'none';
+    if ($('dgErrorCauseBar')) $('dgErrorCauseBar').style.display = 'none';
+    if ($('dgReportBar')) $('dgReportBar').style.display = 'none';
+    if ($('dgConceptBreakerBox')) $('dgConceptBreakerBox').style.display = 'none';
+    if ($('dgFatigueBox')) $('dgFatigueBox').style.display = 'none';
   }
 
   function setDungeonFocusMode(isFocus, labelText = '') {
@@ -8773,6 +9025,7 @@ create policy "Users manage own save" on public.hunter_saves
 
       window._dgPendingMode = 'topic';
       if ($('dungeonSubjectSel')) $('dungeonSubjectSel').value = target;
+      if ($('dgChapterSearchInput')) $('dgChapterSearchInput').value = '';
       dgState.subject = target;
       dgState.topic = null;
       dgState.patternId = null;
@@ -8864,7 +9117,7 @@ create policy "Users manage own save" on public.hunter_saves
       return;
     }
     const dgTab = $('tab-dungeon');
-    if (!dgTab || !dgTab.classList.contains('active') || !dgState.currentQ) return;
+    if (!dgTab || !dgTab.classList.contains('active') || !dgState.active || !dgState.currentQ) return;
 
     const k = e.key.toLowerCase();
     if (!dgState.answered) {
@@ -9158,20 +9411,24 @@ create policy "Users manage own save" on public.hunter_saves
         if (!q || !q.q || q._empty) return;
         if (!Array.isArray(state.starredQs)) state.starredQs = [];
         const idx = state.starredQs.findIndex(s => (s._dbId && q._dbId && s._dbId === q._dbId) || s.q === q.q);
+        if (!Array.isArray(state.bookmarkedIds)) state.bookmarkedIds = [];
         if (idx >= 0) {
           state.starredQs.splice(idx, 1);
+          if (q._dbId != null) state.bookmarkedIds = state.bookmarkedIds.filter(id => id !== q._dbId);
           toast('Removed from Starred PYQ Vault.');
         } else {
           state.starredQs.unshift({
             _dbId: q._dbId, subject: q.subject, topic: q.topic || '', pattern: q.pattern || '',
             patternId: q.patternId || '', year: q.year || '', q: q.q, opts: q.opts, ans: q.ans,
-            sol: q._dbId ? '' : (q.sol || ''), starredAt: Date.now()
+            sol: q.sol || '', starredAt: Date.now()
           });
+          if (q._dbId != null && !state.bookmarkedIds.includes(q._dbId)) state.bookmarkedIds.push(q._dbId);
           if (state.starredQs.length > 500) state.starredQs = state.starredQs.slice(0, 500);
-          toast('⭐ Saved to Final-Week Revision Vault!');
+          toast('⭐ Saved to Starred Vault & Bookmarks!');
         }
         saveState();
         syncStarBtnUI();
+        if (typeof window._syncBookmarkBtn === 'function') window._syncBookmarkBtn();
         renderStarredVault();
       });
     }
@@ -9204,7 +9461,10 @@ create policy "Users manage own save" on public.hunter_saves
           <div style="font-size:12.5px;color:var(--success);margin-bottom:4px;">Answer: <strong>${'ABCD'[item.ans] || 'A'}) ${typeof formatMathInline === 'function' ? formatMathInline((item.opts || [])[item.ans] || '') : ((item.opts || [])[item.ans] || '')}</strong></div>
           <details style="font-size:12.5px;color:var(--muted);">
             <summary style="cursor:pointer;color:var(--accent);">View Step-by-Step Solution</summary>
-            <div style="margin-top:6px;line-height:1.55;">${typeof formatStepByStep === 'function' ? formatStepByStep(item.sol || '') : (item.sol || '')}</div>
+            <div style="margin-top:6px;line-height:1.55;">${(() => {
+              const liveSol = item.sol || ((window._cloudQuestions || []).find(x => x._dbId != null && x._dbId === item._dbId)?.sol) || 'Open this question in Practice to load full solution.';
+              return typeof formatStepByStep === 'function' ? formatStepByStep(liveSol) : liveSol;
+            })()}</div>
           </details>
         </div>
       `).join('');
@@ -9228,7 +9488,11 @@ create policy "Users manage own save" on public.hunter_saves
         const filterSubj = $('starredSubjFilter') ? $('starredSubjFilter').value : '';
         const list = (state.starredQs || []).filter(x => !filterSubj || x.subject === filterSubj);
         if (!list.length) { toast('Star at least 1 question first!'); return; }
-        smartQueue = { active: true, mode: 'optimal25', items: list.map(x => ({ ...x, _adaptiveReason: '⭐ Starred Revision PYQ' })), idx: 0, hideTopic: false };
+        smartQueue = { active: true, mode: 'optimal25', items: list.map(x => {
+          const live = x.sol ? null : (window._cloudQuestions || []).find(c => c._dbId != null && c._dbId === x._dbId);
+          return { ...x, sol: x.sol || (live && live.sol) || '', _adaptiveReason: '⭐ Starred Revision PYQ' };
+        }), idx: 0, hideTopic: false };
+        dgState.active = true;
         dgState.mode = 'unlimited';
         dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
         switchTab('dungeon');
@@ -9308,7 +9572,7 @@ create policy "Users manage own save" on public.hunter_saves
           return `<div style="margin-bottom:8px;">
             <div class="flex-between" style="font-size:12px;margin-bottom:3px;">
               <span>${met ? '✅' : '🎯'} <strong>${b.post}</strong></span>
-              <span class="mono" style="color:${met ? '#6ee7b7' : '#fbbf24'}">${met ? 'In Range' : `-${b.cutoff - projected} marks`} (${b.cutoff})</span>
+              <span class="mono" style="color:${met ? 'var(--success)' : 'var(--warning)'}">${met ? 'In Range' : `-${b.cutoff - projected} marks`} (${b.cutoff})</span>
             </div>
             <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${pct}%;background:${met ? 'var(--success)' : 'linear-gradient(90deg,#38bdf8,#818cf8)'};"></div></div>
           </div>`;
@@ -9417,7 +9681,7 @@ create policy "Users manage own save" on public.hunter_saves
                 <button type="button" class="btn btn-sm" onclick="window._nextRcPassage()">Next Passage →</button>
               </div>
               <div style="font-weight:800;font-size:15px;margin-bottom:8px;">${item.title}</div>
-              <div style="font-size:14px;line-height:1.72;color:#e2e8f0;">${item.passage}</div>
+              <div style="font-size:14px;line-height:1.72;color:var(--text);">${item.passage}</div>
             </div>
             <div>
               ${item.qs.map((qObj, qi) => `
@@ -9426,7 +9690,7 @@ create policy "Users manage own save" on public.hunter_saves
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     ${qObj.opts.map((o, oi) => `<button type="button" class="btn btn-sm" style="text-align:left;justify-content:flex-start;" onclick="window._checkRcAns(${qi},${oi})">${'ABCD'[oi]}) ${o}</button>`).join('')}
                   </div>
-                  <div id="rcFb_${qi}" style="display:none;margin-top:8px;font-size:12.5px;padding:8px;border-radius:6px;background:rgba(15,23,42,0.5);"></div>
+                  <div id="rcFb_${qi}" style="display:none;margin-top:8px;font-size:12.5px;padding:8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);"></div>
                 </div>
               `).join('')}
             </div>
@@ -9436,7 +9700,7 @@ create policy "Users manage own save" on public.hunter_saves
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;">
             <div class="glass-soft" style="padding:16px;">
               <div style="font-weight:800;font-size:15px;margin-bottom:8px;">${CLOZE_DATA.title}</div>
-              <div style="font-size:14px;line-height:1.8;color:#e2e8f0;">${CLOZE_DATA.passage}</div>
+              <div style="font-size:14px;line-height:1.8;color:var(--text);">${CLOZE_DATA.passage}</div>
             </div>
             <div>
               ${CLOZE_DATA.blanks.map((b, bi) => `
@@ -9479,7 +9743,7 @@ create policy "Users manage own save" on public.hunter_saves
             <div style="display:flex;flex-direction:column;gap:8px;">
               ${item.opts.map((o, oi) => `<button type="button" class="btn" style="text-align:left;justify-content:flex-start;" onclick="window._checkVn(${oi})">${'ABCD'[oi]}) ${o}</button>`).join('')}
             </div>
-            <div id="vnFb" style="display:none;margin-top:10px;font-size:13px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.55);"></div>
+            <div id="vnFb" style="display:none;margin-top:10px;font-size:13px;padding:10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);"></div>
           </div>`;
       }
     }
@@ -9758,19 +10022,21 @@ create policy "Users manage own save" on public.hunter_saves
       return `<div class="glass-soft" style="padding:12px 14px;margin-bottom:8px;">
         <div style="font-weight:700;margin-bottom:8px;font-size:13.5px;">Q${qi+1}. ${qObj.q}</div>
         <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
-          ${qObj.opts.map(o => `<button type="button" class="btn btn-sm" onclick="window._checkDi(${qi},'${String(o).replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+          ${qObj.opts.map((o, oi) => `<button type="button" class="btn btn-sm" data-di-q="${qi}" onclick="window._checkDi(${qi},${oi})">${escapeHtmlSafe(o)}</button>`).join('')}
         </div>
         <div id="diFb_${qi}" style="display:none;margin-top:6px;font-size:12px;"></div>
       </div>`;
     }
     window._refreshDi = renderDiLab;
-    window._checkDi = (qi, picked) => {
+    window._checkDi = (qi, oi) => {
       const qObj = (window._diQs || [])[qi];
       const fb = $(`diFb_${qi}`);
       if (!qObj || !fb) return;
+      const picked = qObj.opts[oi];
       const ok = picked === qObj.ans;
+      document.querySelectorAll(`[data-di-q="${qi}"]`).forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Correct!' : '❌ Ans: ' + qObj.ans}</strong> · ${qObj.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Ans: ' + escapeHtmlSafe(qObj.ans)}</strong> · ${qObj.sol}`;
     };
     document.querySelectorAll('#diChartModeBtns [data-dimode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -9809,12 +10075,13 @@ create policy "Users manage own save" on public.hunter_saves
         const chosen = askPairs[Math.floor(Math.random() * askPairs.length)];
         window._nvrAns = String(chosen.opp);
         window._nvrSol = chosen.rule;
-        const opts = shuffle([chosen.opp, ...faces.filter(x => x !== chosen.opp && x !== chosen.ask).slice(0, 3)]);
+        const opts = shuffle([chosen.opp, ...faces.filter(x => x !== chosen.opp && x !== chosen.ask).slice(0, 3)]).map(String);
+        window._nvrOpts = opts;
         stage.innerHTML = `<div class="glass-soft" style="padding:16px;text-align:center;">
           <div class="flex-between mb-8"><span class="chip chip-ok">Dice Opposite Face Rule</span><button type="button" class="btn btn-sm" onclick="window._refreshNvr()">🔄 New Dice</button></div>
           <div class="flex-row" style="justify-content:center;gap:24px;margin:10px 0;">${drawDiceSvg(faces[0], faces[2], faces[1])}${drawDiceSvg(faces[0], faces[4], faces[3])}</div>
           <div style="font-size:16px;font-weight:700;margin:10px 0;">Two positions of the same dice are shown. Which number is opposite to <strong>${chosen.ask}</strong>?</div>
-          <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map(o => `<button type="button" class="btn" onclick="window._checkNvr('${o}')">${o}</button>`).join('')}</div>
+          <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map((o, oi) => `<button type="button" class="btn" data-nvr-opt onclick="window._checkNvr(${oi})">${escapeHtmlSafe(o)}</button>`).join('')}</div>
           <div id="nvrFb" style="display:none;margin-top:10px;font-size:13px;"></div>
         </div>`;
       } else if (nvrMode === 'count') {
@@ -9831,12 +10098,13 @@ create policy "Users manage own save" on public.hunter_saves
             lines += `<line x1="110" y1="15" x2="${x}" y2="145" stroke="#38bdf8" stroke-width="2"/>`;
           }
           if (h === 2) lines += `<line x1="65" y1="80" x2="155" y2="80" stroke="#fbbf24" stroke-width="2"/>`;
-          const opts = shuffle([total, total + n, Math.max(3, total - n), total + 2]);
+          const opts = shuffle([total, total + n, Math.max(3, total - n), total + 2]).map(String);
+          window._nvrOpts = opts;
           stage.innerHTML = `<div class="glass-soft" style="padding:16px;text-align:center;">
             <div class="flex-between mb-8"><span class="chip chip-ok">Counting Triangles</span><button type="button" class="btn btn-sm" onclick="window._refreshNvr()">🔄 New Figure</button></div>
             <svg viewBox="0 0 220 160" style="width:220px;height:150px;"><polygon points="110,15 20,145 200,145" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2.5"/>${lines}</svg>
             <div style="font-size:16px;font-weight:700;margin:8px 0;">How many total triangles are in this figure?</div>
-            <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map(o => `<button type="button" class="btn" onclick="window._checkNvr('${o}')">${o}</button>`).join('')}</div>
+            <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map((o, oi) => `<button type="button" class="btn" data-nvr-opt onclick="window._checkNvr(${oi})">${escapeHtmlSafe(o)}</button>`).join('')}</div>
             <div id="nvrFb" style="display:none;margin-top:10px;font-size:13px;"></div>
           </div>`;
         } else {
@@ -9850,12 +10118,13 @@ create policy "Users manage own save" on public.hunter_saves
             grid += `<line x1="${20 + i*step}" y1="20" x2="${20 + i*step}" y2="140" stroke="#34d399" stroke-width="2"/>`;
             grid += `<line x1="20" y1="${20 + i*step}" x2="140" y2="${20 + i*step}" stroke="#34d399" stroke-width="2"/>`;
           }
-          const opts = shuffle([total, n*n, total + 4, total - 3]);
+          const opts = shuffle([total, n*n, total + 4, total - 3]).map(String);
+          window._nvrOpts = opts;
           stage.innerHTML = `<div class="glass-soft" style="padding:16px;text-align:center;">
             <div class="flex-between mb-8"><span class="chip chip-ok">Counting Squares (${n}×${n})</span><button type="button" class="btn btn-sm" onclick="window._refreshNvr()">🔄 New Figure</button></div>
             <svg viewBox="0 0 160 160" style="width:160px;height:160px;">${grid}</svg>
             <div style="font-size:16px;font-weight:700;margin:8px 0;">How many total squares are in this ${n}×${n} grid?</div>
-            <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map(o => `<button type="button" class="btn" onclick="window._checkNvr('${o}')">${o}</button>`).join('')}</div>
+            <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map((o, oi) => `<button type="button" class="btn" data-nvr-opt onclick="window._checkNvr(${oi})">${escapeHtmlSafe(o)}</button>`).join('')}</div>
             <div id="nvrFb" style="display:none;margin-top:10px;font-size:13px;"></div>
           </div>`;
         }
@@ -9873,6 +10142,7 @@ create policy "Users manage own save" on public.hunter_saves
           { id: 'D', tf: 'scale(1,1)' }
         ]);
         const labels = ['A', 'B', 'C', 'D'];
+        window._nvrOpts = labels;
         const correctIdx = cards.findIndex(c => c.id === 'A');
         window._nvrAns = labels[correctIdx];
         stage.innerHTML = `<div class="glass-soft" style="padding:16px;text-align:center;">
@@ -9880,7 +10150,7 @@ create policy "Users manage own save" on public.hunter_saves
           <div style="font-size:28px;font-weight:900;letter-spacing:4px;padding:12px;border:1px dashed var(--border);display:inline-block;margin:8px 0;">${w}</div>
           <div style="font-size:15px;font-weight:700;margin:8px 0;">Select the correct <strong>${kind}</strong>:</div>
           <div class="grid-2" style="max-width:440px;margin:0 auto;gap:10px;">
-            ${cards.map((c, idx) => `<button type="button" class="btn" style="justify-content:center;padding:12px;" onclick="window._checkNvr('${labels[idx]}')"><span class="muted" style="margin-right:8px;">${labels[idx]})</span><span style="display:inline-block;font-weight:800;letter-spacing:3px;transform:${c.tf};">${w}</span></button>`).join('')}
+            ${cards.map((c, idx) => `<button type="button" class="btn" data-nvr-opt style="justify-content:center;padding:12px;" onclick="window._checkNvr(${idx})"><span class="muted" style="margin-right:8px;">${labels[idx]})</span><span style="display:inline-block;font-weight:800;letter-spacing:3px;transform:${c.tf};">${w}</span></button>`).join('')}
           </div>
           <div id="nvrFb" style="display:none;margin-top:10px;font-size:13px;"></div>
         </div>`;
@@ -9890,6 +10160,8 @@ create policy "Users manage own save" on public.hunter_saves
           { st: 'No Pen is Book. All Books are Papers.', c1: 'No Pen is Paper.', c2: 'Some Papers are not Pens.', ans: 'Only II follows', sol: 'The part of Papers that is Books cannot be Pens ⇒ Some Papers are not Pens (II definitely follows).' }
         ];
         const s = sylls[Math.floor(Math.random() * sylls.length)];
+        const sOpts = ['Only I follows', 'Only II follows', 'Both I & II follow', 'Neither follows'];
+        window._nvrOpts = sOpts;
         window._nvrAns = s.ans;
         window._nvrSol = s.sol;
         stage.innerHTML = `<div class="glass-soft" style="padding:16px;">
@@ -9897,19 +10169,21 @@ create policy "Users manage own save" on public.hunter_saves
           <div style="font-weight:700;margin-bottom:6px;">Statements: ${s.st}</div>
           <div class="muted" style="font-size:13.5px;margin-bottom:10px;">I. ${s.c1}<br>II. ${s.c2}</div>
           <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
-            ${['Only I follows', 'Only II follows', 'Both I & II follow', 'Neither follows'].map(o => `<button type="button" class="btn btn-sm" onclick="window._checkNvr('${o}')">${o}</button>`).join('')}
+            ${sOpts.map((o, oi) => `<button type="button" class="btn btn-sm" data-nvr-opt onclick="window._checkNvr(${oi})">${escapeHtmlSafe(o)}</button>`).join('')}
           </div>
           <div id="nvrFb" style="display:none;margin-top:10px;font-size:13px;"></div>
         </div>`;
       }
     }
     window._refreshNvr = renderNvrLab;
-    window._checkNvr = (picked) => {
+    window._checkNvr = (idx) => {
       const fb = $('nvrFb');
       if (!fb) return;
+      const picked = Array.isArray(window._nvrOpts) ? window._nvrOpts[idx] : String(idx);
       const ok = picked === window._nvrAns;
+      document.querySelectorAll('[data-nvr-opt]').forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Correct!' : '❌ Correct: ' + window._nvrAns}</strong> — ${window._nvrSol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Correct: ' + escapeHtmlSafe(window._nvrAns)}</strong> — ${window._nvrSol}`;
     };
     document.querySelectorAll('#nvrModeBtns [data-nvrmode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -9960,7 +10234,7 @@ create policy "Users manage own save" on public.hunter_saves
         <span class="chip chip-warn mb-8">Shortcut: ${item.tag}</span>
         <div style="font-size:17px;font-weight:700;margin:8px 0 12px;">${item.q}</div>
         <div class="grid-2" style="gap:8px;">
-          ${item.opts.map((o, i) => `<button type="button" class="btn" onclick="window._checkElim('${o}')">${'ABCD'[i]}) ${o}</button>`).join('')}
+          ${item.opts.map((o, i) => `<button type="button" class="btn" data-elim-opt onclick="window._checkElim(${i})">${'ABCD'[i]}) ${escapeHtmlSafe(o)}</button>`).join('')}
         </div>
         <div id="elimFb" style="display:none;margin-top:10px;font-size:13px;"></div>
       </div>`;
@@ -9979,20 +10253,23 @@ create policy "Users manage own save" on public.hunter_saves
         }
       }, 100);
     }
-    window._checkElim = (picked) => {
+    window._checkElim = (oi) => {
       clearInterval(elimTimerId);
       const item = window._elimItem;
       const fb = $('elimFb');
       if (!item || !fb) return;
+      const picked = item.opts[oi];
       const ok = picked === item.ans;
+      document.querySelectorAll('[data-elim-opt]').forEach(b => b.disabled = true);
       elimStreak = ok ? elimStreak + 1 : 0;
       if ($('elimStreak')) $('elimStreak').textContent = String(elimStreak);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Eliminated in ' + (10 - elimLeft).toFixed(1) + 's!' : '❌ Ans: ' + item.ans}</strong> — ${item.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Eliminated in ' + (10 - elimLeft).toFixed(1) + 's!' : '❌ Ans: ' + escapeHtmlSafe(item.ans)}</strong> — ${item.sol}`;
     };
     if ($('elimNextBtn')) $('elimNextBtn').addEventListener('click', nextElimQ);
     window._elimStarted = false;
     window._ensureElimStarted = () => { if (!window._elimStarted) { window._elimStarted = true; nextElimQ(); } };
+    window._stopExtraArenaTimers = () => { try { clearInterval(cgTimerId); cgTimerId = null; } catch(_){} try { clearInterval(elimTimerId); elimTimerId = null; } catch(_){} };
 
     // --- 4. TIER-2 COMPUTER QUALIFYING SHIELD & EXCEL FORMULA LAB ---
     const COMP_BANKS = {
@@ -10026,7 +10303,7 @@ create policy "Users manage own save" on public.hunter_saves
         <div class="flex-between mb-8"><span class="chip chip-ok">${ccMode.toUpperCase()} · Q ${(ccIdx % bank.length) + 1}/${bank.length}</span><button type="button" class="btn btn-sm" onclick="window._nextCc()">Next Question →</button></div>
         <div style="font-size:16px;font-weight:700;margin-bottom:12px;">${item.q}</div>
         <div class="grid-2" style="gap:8px;">
-          ${item.opts.map((o, oi) => `<button type="button" class="btn" style="text-align:left;justify-content:flex-start;" onclick="window._checkCc(${oi})">${'ABCD'[oi]}) ${o}</button>`).join('')}
+          ${item.opts.map((o, oi) => `<button type="button" class="btn" data-cc-opt style="text-align:left;justify-content:flex-start;" onclick="window._checkCc(${oi})">${'ABCD'[oi]}) ${escapeHtmlSafe(o)}</button>`).join('')}
         </div>
         <div id="ccFb" style="display:none;margin-top:10px;font-size:13px;"></div>
       </div>`;
@@ -10038,8 +10315,9 @@ create policy "Users manage own save" on public.hunter_saves
       const fb = $('ccFb');
       if (!fb) return;
       const ok = oi === item.ans;
+      document.querySelectorAll('[data-cc-opt]').forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Correct! (+3 Tier-2 Computer)' : '❌ Ans: ' + 'ABCD'[item.ans]}</strong> — ${item.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct! (+3 Tier-2 Computer)' : '❌ Ans: ' + 'ABCD'[item.ans]}</strong> — ${item.sol}`;
     };
     document.querySelectorAll('#compCramModeBtns [data-ccmode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -10941,21 +11219,34 @@ create policy "Users manage own save" on public.hunter_saves
       btn.textContent = isBm ? '★ Bookmarked' : '☆ Bookmark';
       btn.classList.toggle('btn-primary', isBm);
     }
+    window._syncBookmarkBtn = syncBookmarkBtn;
     if ($('dgBookmarkBtn')) {
       $('dgBookmarkBtn').addEventListener('click', () => {
-        if (!dgState.currentQ || dgState.currentQ._dbId == null) return;
+        const q = dgState.currentQ;
+        if (!q || q._dbId == null) return;
         if (!Array.isArray(state.bookmarkedIds)) state.bookmarkedIds = [];
-        const id = dgState.currentQ._dbId;
+        if (!Array.isArray(state.starredQs)) state.starredQs = [];
+        const id = q._dbId;
         const idx = state.bookmarkedIds.indexOf(id);
         if (idx >= 0) {
           state.bookmarkedIds.splice(idx, 1);
+          state.starredQs = state.starredQs.filter(s => s._dbId !== id);
           toast('Removed bookmark');
         } else {
           state.bookmarkedIds.push(id);
-          toast('★ Bookmarked for revision');
+          if (!state.starredQs.some(s => s._dbId === id)) {
+            state.starredQs.unshift({
+              _dbId: id, subject: q.subject, topic: q.topic || '', pattern: q.pattern || '',
+              patternId: q.patternId || '', year: q.year || '', q: q.q, opts: q.opts, ans: q.ans,
+              sol: q.sol || '', starredAt: Date.now()
+            });
+          }
+          toast('★ Bookmarked & saved to Starred Vault');
         }
         saveState();
         syncBookmarkBtn();
+        if (typeof syncStarBtnUI === 'function') syncStarBtnUI();
+        if (typeof renderStarredVault === 'function') renderStarredVault();
       });
     }
     const _baseNextDgQ = nextDungeonQuestion;
@@ -10971,9 +11262,10 @@ create policy "Users manage own save" on public.hunter_saves
     // Upgrade pickFreshFromPool so book-order Types ALWAYS resume strictly in order at the next unsolved PYQ
     // and respect Wrong Only / Bookmarked / All filters cleanly!
     const _basePickFresh = pickFreshFromPool;
-    pickFreshFromPool = function(pool) {
+    pickFreshFromPool = function(pool, opts = {}) {
       if (!Array.isArray(pool) || !pool.length) return null;
-      const mode = state.queueFilter || 'unsolved';
+      const ignoreFilter = Boolean(opts && opts.ignoreQueueFilter);
+      const mode = ignoreFilter ? 'all' : (state.queueFilter || 'unsolved');
       const solvedSet = new Set(state.answeredDbIds || []);
       const solvedMap = state.solvedById || {};
       const bmSet = new Set(state.bookmarkedIds || []);
@@ -10982,25 +11274,25 @@ create policy "Users manage own save" on public.hunter_saves
       const isBookStaged = pool.some(x => getPatternStageIndex(x.pattern) !== null);
       let working = pool.slice();
 
-      if (state.pyqOnly) {
-        const realOnly = working.filter(x => {
+      if (!ignoreFilter && state.pyqOnly) {
+        working = working.filter(x => {
           const yr = Number(x.year) || 0;
           const pid = String(x.patternId || '');
           return (yr === 0 || yr < 2027) && !pid.startsWith('db_2027');
         });
-        if (realOnly.length) working = realOnly;
+        if (!working.length) return null;
       }
 
       if (mode === 'wrong') {
-        const wrongOnly = working.filter(x => {
+        working = working.filter(x => {
           if (x._dbId == null) return false;
           const rec = solvedMap[String(x._dbId)];
           return rec && (rec.ok === 0 || rec.needFix === true);
         });
-        if (wrongOnly.length) working = wrongOnly;
+        if (!working.length) return null;
       } else if (mode === 'bookmarked') {
-        const bmOnly = working.filter(x => x._dbId != null && bmSet.has(x._dbId));
-        if (bmOnly.length) working = bmOnly;
+        working = working.filter(x => x._dbId != null && bmSet.has(x._dbId));
+        if (!working.length) return null;
       }
 
       // Sort deterministically: book-staged chapters by Type stage -> _dbId; all other chapters by _dbId ascending
@@ -11136,7 +11428,7 @@ create policy "Users manage own save" on public.hunter_saves
       const pace = avg <= 45 ? 'Tier-1 Pace' : (avg <= 65 ? 'Tier-2 Pace' : 'Target ≤45s');
       pill.style.display = 'inline-flex';
       pill.textContent = `⚡ ${topic ? dgState.topic : dgState.subject}: ${avg}s/Q · ${acc}% (${pace})`;
-      pill.style.color = avg <= 45 ? '#6ee7b7' : (avg <= 65 ? '#fbbf24' : '#f87171');
+      pill.style.color = avg <= 45 ? 'var(--success)' : (avg <= 65 ? 'var(--warning)' : 'var(--danger)');
     }
     window.updateChapterSpeedPill = updateChapterSpeedPill;
 
