@@ -50,6 +50,11 @@
     --pill-bg: rgba(8, 8, 12, 0.90);
     --pill-active: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
     --chip-bg: rgba(56, 189, 248, 0.13);
+    --bg: var(--bg-base);
+    --surface-1: var(--bg-glass-strong);
+    --surface-2: var(--bg-elevated);
+    --border: var(--border-glass);
+    --text: var(--text-primary);
   }
 
   /* MONARCH FROST (LIGHT MODE) */
@@ -80,6 +85,11 @@
     --pill-bg: rgba(255, 255, 255, 0.66);
     --pill-active: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(79, 70, 229, 0.18));
     --chip-bg: rgba(2, 132, 199, 0.11);
+    --bg: var(--bg-base);
+    --surface-1: var(--bg-glass-strong);
+    --surface-2: var(--bg-elevated);
+    --border: var(--border-glass);
+    --text: var(--text-primary);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -391,12 +401,12 @@
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(4, 8, 18, 0.68);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    display: none; place-items: center; z-index: 100; padding: 16px;
+    display: none; place-items: center; z-index: 1000; padding: 16px;
   }
   .modal-backdrop.open { display: grid; }
   .modal-card { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 22px; }
   .toast-stack {
-    position: fixed; bottom: 18px; right: 18px; z-index: 120;
+    position: fixed; bottom: 18px; right: 18px; z-index: 1100;
     display: flex; flex-direction: column; gap: 8px; max-width: 340px;
   }
   .toast {
@@ -775,8 +785,10 @@
   font-size:0.74em; line-height:0; position:relative; vertical-align:baseline; top:-0.48em; font-weight:700;
 }
 .q-stem, .solution-box, .step-row { line-height:1.95; }
+.q-stem { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .step-row > div { flex:1; min-width:0; overflow-wrap:break-word; }
 .opt-btn { line-height:1.7; }
+.opt-btn > span:last-child { min-width:0; overflow-wrap:break-word; }
 .opt-btn span { line-height:1.55; }
 .formula-row {
   padding:12px 15px !important; line-height:1.9 !important; overflow-x:auto;
@@ -1285,10 +1297,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div class="glass card mb-12" id="dgCompactBar" style="display:none;padding:10px 14px !important;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <span class="chip" id="dgCompactSelection" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.4);color:#93c5fd;font-weight:700;">Practicing</span>
+          <span class="chip" id="dgCompactSelection" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.4);color:var(--accent);font-weight:700;">Practicing</span>
         </div>
         <div class="flex-row" style="gap:6px;">
-          <button type="button" id="dgMemoryLockBtn" class="btn btn-sm" style="display:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.45);color:#d8b4fe;">🧠 2-Min Memory Lock (0)</button>
+          <button type="button" id="dgMemoryLockBtn" class="btn btn-sm" style="display:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.45);color:var(--accent-3);">🧠 2-Min Memory Lock (0)</button>
           <button type="button" id="dgChangeTopicBtn" class="btn btn-sm">🔄 Change Topic / Type</button>
         </div>
       </div>
@@ -1398,7 +1410,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="flex-row">
           <span class="chip" id="dgPatternChip">Select a pattern &amp; enter</span>
           <span class="chip chip-warn" id="dgRankChip">Level: Easy</span>
-          <span class="chip" id="dgAdaptiveWhyChip" style="display:none;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.38);color:#6ee7b7"></span>
+          <span class="chip" id="dgAdaptiveWhyChip" style="display:none;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.38);color:var(--success)"></span>
           <span class="muted mono" id="dgYearTag" style="font-size:11.5px;margin-left:auto;"></span>
         </div>
         <div class="flex-row">
@@ -2496,7 +2508,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     };
     const restoreAll = (text) => {
       let out = text;
-      for (let pass = 0; pass < 8 && /@@M\d+@@/.test(out); pass++) {
+      for (let pass = 0; pass < 10 && /@@M\d+@@/.test(out); pass++) {
         out = out.replace(/@@M(\d+)@@/g, (_, idx) => tokens[Number(idx)] ?? '');
       }
       return out;
@@ -2547,81 +2559,112 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     });
 
     // 4a. Atomic parenthesized fraction raised to a power: (1/32)^(-2/5), (a/b)^2 -> ONE unbreakable inline atom!
-    s = s.replace(/\(\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\/\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\)\s*\^\s*\(([^()]{1,20})\)/g, (_, a, b, exp) =>
+    s = s.replace(/\(\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\/\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\)\s*\^\s*\(([^()]{1,24})\)/g, (_, a, b, exp) =>
       stash(`<span class="math-group"><span class="math-paren">(</span>${makeFracHtml(a, b)}<span class="math-paren">)</span><sup class="math-sup">${exp.trim()}</sup></span>`)
     );
-    s = s.replace(/\(\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\/\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\)\s*\^\s*([\-−+]?[A-Za-z0-9.\/]+)/g, (_, a, b, exp) =>
+    s = s.replace(/\(\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\/\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+)\s*\)\s*\^\s*([\-−+]?[A-Za-z0-9.\/?]+)/g, (_, a, b, exp) =>
       stash(`<span class="math-group"><span class="math-paren">(</span>${makeFracHtml(a, b)}<span class="math-paren">)</span><sup class="math-sup">${exp.trim()}</sup></span>`)
     );
 
-    // 4b. Convert ALL remaining "^" exponents into crisp HTML superscripts (stashed)
-    s = s.replace(/([A-Za-z0-9\)\]πθαβγΔ]|@@M\d+@@)\s*\^\s*\(([^()]{1,24})\)/g, (_, base, exp) =>
+    // 4b. Convert ALL remaining "^" exponents into crisp HTML superscripts (including ^? and nested parens up to 48 chars)
+    s = s.replace(/([A-Za-z0-9\)\]πθαβγΔ]|@@M\d+@@)\s*\^\s*\(([^()]{1,48})\)/g, (_, base, exp) =>
       base + stash(`<sup class="math-sup">${exp.trim()}</sup>`)
     );
-    s = s.replace(/([A-Za-z0-9\)\]πθαβγΔ]|@@M\d+@@)\s*\^\s*([\-−+]?[A-Za-z0-9.]+(?:\s*\/\s*[A-Za-z0-9]+)?)/g, (_, base, exp) =>
+    s = s.replace(/([A-Za-z0-9\)\]πθαβγΔ]|@@M\d+@@)\s*\^\s*([\-−+]?[A-Za-z0-9.?]+(?:\s*\/\s*[A-Za-z0-9]+)?)/g, (_, base, exp) =>
       base + stash(`<sup class="math-sup">${exp.trim()}</sup>`)
     );
 
-    // 5. Helper to guard against prose being turned into fractions
+    // 5. Convert ALL simple/inline roots BEFORE fractions so (2√21)/21, 5/(3√3), 1/√x, and √a/b render cleanly!
+    s = s.replace(/∛\s*([A-Za-z0-9.,πθαβγΔ²³⁴₀₁₂₃₄₅₆₇₈₉]+(?:@@M\d+@@)*)/g, (_, inner) => stash(makeSqrtHtml(inner, '3')));
+    s = s.replace(/√\s*([A-Za-z0-9.,πθαβγΔ²³⁴₀₁₂₃₄₅₆₇₈₉]+(?:@@M\d+@@)*)/g, (_, inner) => stash(makeSqrtHtml(inner)));
+    s = s.replace(/(?:cbrt|∛)\s*\(([^()\/]{1,48})\)/gi, (_, inner) => stash(makeSqrtHtml(inner, '3')));
+    s = s.replace(/(?:sqrt|√)\s*\(([^()\/]{1,56})\)/gi, (_, inner) => stash(makeSqrtHtml(inner)));
+
+    // 6. Helper to guard against prose being turned into fractions
     const isBadPart = (txt) => /[=,:;<>→]|\b(?:is|are|was|were|be|been|and|or|gives|leaves|WRONG|RIGHT|for|to|of|in|on|at|by|from|with|the|than|then|when|what|find|that|this|port|imap|pop3|smtp|http|cone|pyramid|acute|reflex|tier|shift|min|sec|hr|hrs|day|days|wk|ur|obc|sc|st|ews|ddl|dml|neither|either)\b/i.test(txt);
 
-    // 6. Convert parenthesized / grouped fractions FIRST (BODMAS-safe stacked fractions)
-    // 6a. [coeff](Expr1) / (Expr2)
-    s = s.replace(/((?:\d{1,5}|[A-Za-zΔπθ])?\([^()\/=,:;]{1,42}\))\s*\/\s*\(([^()\/=,:;]{1,42})\)/g, (m, a, b) => {
-      const cleanA = (a.startsWith('(') && a.endsWith(')')) ? a.slice(1, -1) : a;
-      if (isBadPart(cleanA) || isBadPart(b)) return m;
-      return stash(makeFracHtml(cleanA, b));
-    });
+    // 6a. Function-style geometry ratios: Area(△PMN) / Area(△PQR), Perimeter(△XYZ) / Perimeter(△PQR)
+    s = s.replace(/\b([A-Za-z]{2,14}\([^()\/=,:;]{1,28}\))\s*\/\s*([A-Za-z]{2,14}\([^()\/=,:;]{1,28}\))/g, (m, a, b) =>
+      stash(makeFracHtml(a, b))
+    );
 
-    // 6b. [coeff](Expr1) / Token
-    s = s.replace(/((?:\d{1,5}|[A-Za-zΔπθ])?\([^()\/=,:;]{1,42}\))\s*\/\s*([A-Za-z0-9.,Δπθαβγ²³⁴%]+(?:@@M\d+@@)?)/g, (m, a, b) => {
-      const cleanA = (a.startsWith('(') && a.endsWith(')')) ? a.slice(1, -1) : a;
-      if (isBadPart(cleanA) || isBadPart(b)) return m;
-      return stash(makeFracHtml(cleanA, b));
-    });
-
-    // 6c. Token / (Expr2)
-    s = s.replace(/(?<![A-Za-z0-9\/])([A-Za-z0-9.,Δπθαβγ²³⁴]+(?:@@M\d+@@)?)\s*\/\s*\(([^()\/=,:;]{1,42})\)/g, (m, a, b) => {
+    // 6b. Bracketed fractions: [(x - y)(x² + y² + xy)] / [(x - y)(x + y)]
+    s = s.replace(/\[([^\[\]\/=,:;]{1,48})\]([²³⁴]|@@M\d+@@)?\s*\/\s*\[([^\[\]\/=,:;]{1,48})\]([²³⁴]|@@M\d+@@)?/g, (m, a, ea, b, eb) => {
       if (isBadPart(a) || isBadPart(b)) return m;
-      return stash(makeFracHtml(a, b));
+      const num = ea ? `(${a})${ea}` : a;
+      const den = eb ? `(${b})${eb}` : b;
+      return stash(makeFracHtml(num, den));
     });
 
-    // 6d. Mixed numbers: 16 2/3%, 6 58/107%, 28 4/7%, 2 5/7
-    s = s.replace(/(?<![A-Za-z0-9\/.,])(\d{1,4})\s+(\d{1,4})\s*\/\s*(\d{1,4})(?![A-Za-z0-9\/])/g, (m, whole, num, den) => {
+    // 6c. Parenthesized fractions with optional exponents: (cost − sint)² / (cost + sint)², 100(p − q)/(100 − q)
+    s = s.replace(/(?<![A-Za-z])((?:\d{1,5}|[A-Za-zΔπθ])?\([^()\/=,:;]{1,42}\)(?:[²³⁴]|@@M\d+@@)?)\s*\/\s*(\([^()\/=,:;]{1,42}\)(?:[²³⁴]|@@M\d+@@)?)/g, (m, a, b) => {
+      const cleanA = (a.startsWith('(') && a.endsWith(')')) ? a.slice(1, -1) : a;
+      const cleanB = (b.startsWith('(') && b.endsWith(')')) ? b.slice(1, -1) : b;
+      if (isBadPart(cleanA) || isBadPart(cleanB)) return m;
+      return stash(makeFracHtml(cleanA, cleanB));
+    });
+
+    // 6d. [coeff](Expr1)[exp] / Token — e.g. (3x + 2y)²/36, (10000 − r²)/10000, n(n+1)/2
+    s = s.replace(/(?<![A-Za-z])((?:\d{1,5}|[A-Za-zΔπθ])?\([^()\/=,:;]{1,42}\)(?:[²³⁴]|@@M\d+@@)?)\s*\/\s*([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉%]+(?:@@M\d+@@)*|@@M\d+@@)/g, (m, a, b) => {
+      const cleanA = (a.startsWith('(') && a.endsWith(')')) ? a.slice(1, -1) : a;
+      if (isBadPart(cleanA) || isBadPart(b)) return m;
+      return stash(makeFracHtml(cleanA, b));
+    });
+
+    // 6e. Token / (Expr2)[exp] — e.g. 5/(3√3), 1/(a − √6), 1/(secθ + tanθ)
+    s = s.replace(/(?<![A-Za-z0-9\/)\]])([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉]+(?:@@M\d+@@)*|@@M\d+@@)\s*\/\s*(\([^()\/=,:;]{1,42}\)(?:[²³⁴]|@@M\d+@@)?)/g, (m, a, b) => {
+      const cleanB = (b.startsWith('(') && b.endsWith(')')) ? b.slice(1, -1) : b;
+      if (isBadPart(a) || isBadPart(cleanB)) return m;
+      return stash(makeFracHtml(a, cleanB));
+    });
+
+    // 6f. Mixed numbers: 16 2/3%, 6 58/107%, 28 4/7%, 2 5/7
+    s = s.replace(/(?<![A-Za-z0-9\/.])(\d{1,4})\s+(\d{1,4})\s*\/\s*(\d{1,4})(?![A-Za-z0-9\/])/g, (m, whole, num, den) => {
       if (Number(num) >= Number(den) * 20) return m;
       return stash(`<span class="math-mixed"><span>${whole}</span>${makeFracHtml(num, den)}</span>`);
     });
 
-    // 6e. Named multi-word math ratios right after "=" — e.g. "= Base / Hypotenuse"
+    // 6g. Named multi-word math ratios right after "=" — e.g. "= Base / Hypotenuse"
     s = s.replace(/(^|=\s*)([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)\s+\/\s+([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)(?=[.,;\s]|$)/g, (m, eq, a, b) => {
       if (isBadPart(a) || isBadPart(b)) return m;
       return eq + stash(makeFracHtml(a, b));
     });
 
-    // 6f. General numeric, decimal, Greek (π/6, θ/2), or algebraic monomial fractions
-    const tokPat = '(?:\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?(?:[a-zA-ZπθαβγΔ²³⁴]|@@M\\d+@@)*|(?:sin|cos|tan|cot|sec|cosec)[²³]?(?:@@M\\d+@@)?[A-Za-zθ]|Δ[xy]|CP|MP|SP|SI|CI|Work|Hypotenuse|Perpendicular|Drawn|Favorable|Base|Distance|Time|Speed|Profit|Loss|Total|[a-zA-ZπθαβγΔ](?:[²³⁴]|@@M\\d+@@)?)';
-    const genFracRe = new RegExp(`(?<![A-Za-z0-9\\/.,])(${tokPat})\\s*\\/\\s*(${tokPat})(?![A-Za-z0-9\\/])`, 'g');
+    // 6h. General numeric, decimal, Greek (π/6, θ/2), root (1/√x, √a/b), subscript (a₁/a₂), or algebraic monomial fractions (1/ab, xyz/3)
+    const tokPat = '(?:\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?(?:[a-zA-ZπθαβγΔ²³⁴₀₁₂₃₄₅₆₇₈₉]|@@M\\d+@@)*|(?:sin|cos|tan|cot|sec|cosec)[²³]?(?:@@M\\d+@@)?[A-Za-zθ]|Δ[xy]|CP|MP|SP|SI|CI|Work|Hypotenuse|Perpendicular|Drawn|Favorable|Base|Distance|Time|Speed|Profit|Loss|Total|(?:@@M\\d+@@)+|[a-zA-ZπθαβγΔ](?:[²³⁴₀₁₂₃₄₅₆₇₈₉]|@@M\\d+@@)?|[a-z]{2,3}(?:[²³⁴]|@@M\\d+@@)?)';
+    const badWord23 = /^(?:is|are|was|or|of|to|in|on|at|by|as|an|be|do|go|if|it|me|my|no|so|up|us|we|and|the|for|not|but|all|any|can|had|has|her|him|his|how|man|men|new|now|old|one|our|out|own|per|run|say|see|she|sum|ten|two|use|way|who|why|you|km|kg|gm|ml|hr|min|sec|day|yr|yrs|wk|rs|ur|sc|st|obc|ews)$/i;
+    const genFracRe = new RegExp(`(?<![A-Za-z0-9\\/.])(-?${tokPat})\\s*\\/\\s*(-?${tokPat})(?![A-Za-z0-9\\/])`, 'g');
     s = s.replace(genFracRe, (m, a, b) => {
       if ((a === '25' && b === '587') || (a === '110' && b === '995')) return m;
-      if (/^[A-Z]$/.test(a) && /^[A-Z]$/.test(b) && (a + '/' + b === 'I/O' || a + '/' + b === 'A/C')) return m;
+      const ca = a.replace(/^-/, ''), cb = b.replace(/^-/, '');
+      if (badWord23.test(ca) || badWord23.test(cb)) return m;
+      if (/^[A-Z]$/.test(ca) && /^[A-Z]$/.test(cb) && (ca + '/' + cb === 'I/O' || ca + '/' + cb === 'A/C')) return m;
       return stash(makeFracHtml(a, b));
     });
 
-    // 6g. Parenthesized expressions containing already-stashed fractions divided by a token: (π/6 + π/2) / 2
-    s = s.replace(/\(([^()\/=,:;]{1,48})\)\s*\/\s*([A-Za-z0-9.,Δπθαβγ²³⁴]+|@@M\d+@@)/g, (m, a, b) => {
+    // 6i. Compound fractions after inner fractions are stashed: (x⁴ + 1/x²)/(x² - 3x + 1), 2/(p - 5 + 1/p), (π/6 + π/2)/2
+    s = s.replace(/\(([^()\/=,:;]{1,56})\)\s*\/\s*\(([^()\/=,:;]{1,56})\)/g, (m, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      return stash(makeFracHtml(a, b));
+    });
+    s = s.replace(/\(([^()\/=,:;]{1,56})\)\s*\/\s*([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉]+|@@M\d+@@)/g, (m, a, b) => {
+      if (isBadPart(a) || isBadPart(b)) return m;
+      return stash(makeFracHtml(a, b));
+    });
+    s = s.replace(/(?<![A-Za-z0-9\/)\]])([A-Za-z0-9.,Δπθαβγ²³⁴₀₁₂₃₄₅₆₇₈₉]+|@@M\d+@@)\s*\/\s*\(([^()\/=,:;]{1,56})\)/g, (m, a, b) => {
       if (isBadPart(a) || isBadPart(b)) return m;
       return stash(makeFracHtml(a, b));
     });
 
-    // 6h. Wrap bare parenthesized single fractions like (175/4) or (20/15) in snug tall parens so they stay atomic
+    // 6j. Wrap bare parenthesized single fractions like (175/4) or (20/15) in snug tall parens so they stay atomic
     s = s.replace(/\(\s*(@@M\d+@@)\s*\)/g, (_, tok) =>
       stash(`<span class="math-group"><span class="math-paren">(</span>${tok}<span class="math-paren">)</span></span>`)
     );
 
-    // 7. Convert ALL roots into visual radical bars (balanced-paren aware, runs AFTER fractions!)
+    // 7. Convert ALL remaining / nested / fraction-wrapping roots (e.g. √(a/b), √((65−63)(65+63)), ∛(2197/4096))
     s = replaceBalancedRoots(s, stash);
-    s = s.replace(/∛\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+(?:@@M\d+@@)*|@@M\d+@@)/g, (_, inner) => stash(makeSqrtHtml(inner, '3')));
-    s = s.replace(/√\s*([A-Za-z0-9.,πθαβγΔ²³⁴]+(?:@@M\d+@@)*|@@M\d+@@)/g, (_, inner) => stash(makeSqrtHtml(inner)));
+    s = s.replace(/∛\s*(@@M\d+@@)/g, (_, inner) => stash(makeSqrtHtml(inner, '3')));
+    s = s.replace(/√\s*(@@M\d+@@)/g, (_, inner) => stash(makeSqrtHtml(inner)));
 
     // 8. Unpack all stashed HTML tokens and convert newlines
     s = restoreAll(s);
@@ -2870,7 +2913,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         hint: isCfg ? `Check public.questions in Supabase Table Editor for subject = "${subjLabel}".` : 'Add Supabase URL & Publishable key.'
       };
     }
-    const item = typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool);
+    const item = (typeof pickFreshFromPool === 'function' ? pickFreshFromPool(pool) : pick(pool)) || pick(pool);
+    if (!item || !Array.isArray(item.opts) || !item.opts.length) {
+      return { _empty: true, subject: subjLabel, topic: '', pattern: 'No Matching Questions', patternId: 'none', q: 'No questions matched the active filter. Switch queue filter to "All" or pick another chapter.', opts: ['—', '—', '—', '—'], ans: 0, sol: '', hint: 'Switch queue filter.' };
+    }
     const cor = item.opts[item.ans];
     const sh = shuffle(item.opts);
     return {
@@ -3294,10 +3340,10 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     if (typeof setDungeonFocusMode === 'function') {
       setDungeonFocusMode(true, `${subj} → ${displayLabel}`);
     }
-    if ($('dgQuestionText')) {
-      $('dgQuestionText').innerHTML = `<div class="muted" style="padding:18px 0;">⏳ Loading <strong>${displayLabel}</strong> questions...</div>`;
+    if ($('dgQuestionWrap')) {
+      $('dgQuestionWrap').innerHTML = `<div class="muted" style="padding:18px 0;">⏳ Loading <strong>${escapeHtmlSafe(displayLabel)}</strong> questions...</div>`;
     }
-    if ($('dgOptions')) $('dgOptions').innerHTML = '';
+    if ($('dgSolutionBox')) $('dgSolutionBox').style.display = 'none';
 
     const subjLower = subj.toLowerCase();
     const findMatches = () => {
@@ -4316,7 +4362,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     b.addEventListener('click', () => {
       document.querySelectorAll('[data-subarena]').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
-      ['boss', 'gym', 'dest', 'triage', 'sniper', 'englab', 'nopen'].forEach(k => $(`arena-${k}`).style.display = k === b.dataset.subarena ? 'block' : 'none');
+      document.querySelectorAll('#tab-arena > div[id^="arena-"]').forEach(d => { d.style.display = d.id === `arena-${b.dataset.subarena}` ? 'block' : 'none'; });
+      if (b.dataset.subarena === 'elimlab' && typeof window._ensureElimStarted === 'function') window._ensureElimStarted();
     });
   });
 
@@ -4342,7 +4389,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     openModal(`
       <div class="card-title mb-12">Edit Hunter Profile</div>
       <label class="kpi-label" for="hunterNameInput">Hunter Name</label>
-      <input id="hunterNameInput" class="input mt-12" style="margin-top:6px;" value="${state.hunterName}">
+      <input id="hunterNameInput" class="input mt-12" style="margin-top:6px;" value="${escapeHtmlSafe(state.hunterName).replace(/"/g, '&quot;')}">
       <div class="flex-between mt-16">
         <button class="btn btn-sm" id="cancelNameBtn">Cancel</button>
         <button class="btn btn-primary btn-sm" id="saveNameBtn">Save Name</button>
@@ -5913,7 +5960,7 @@ ${a} × ${b} + ${c}`,
     openModal(`
       <div class="flex-between mb-12">
         <div>
-          <div class="card-title">🖨️ Last-Day SSC CGL Revision Sheet — ${state.hunterName}</div>
+          <div class="card-title">🖨️ Last-Day SSC CGL Revision Sheet — ${escapeHtmlSafe(state.hunterName)}</div>
           <div class="muted" style="font-size:12px;">Generated ${new Date().toLocaleDateString()} · Personal Mistake Notes + Unmastered Shortcuts</div>
         </div>
         <div class="flex-row no-print">
@@ -6137,7 +6184,7 @@ create policy "Users manage own save" on public.hunter_saves
         headers: { ...sbHeaders(true), 'Prefer': 'resolution=merge-duplicates' },
         body: payload
       };
-      if (useKeepalive) opts.keepalive = true;
+      if (useKeepalive && payload.length < 60000) opts.keepalive = true;
       let res = await fetch(`${cloud.url}/rest/v1/hunter_saves`, opts);
       if (res.status === 401 && !useKeepalive && await refreshSupabaseSession()) {
         res = await fetch(`${cloud.url}/rest/v1/hunter_saves`, {
@@ -6159,8 +6206,11 @@ create policy "Users manage own save" on public.hunter_saves
     }
   }
 
+  let _pullInFlight = null;
   async function pullStateFromCloud(silent = false) {
     if (!cloud.url || !cloud.anonKey || !cloud.accessToken || !cloud.userId) return false;
+    if (_pullInFlight) return _pullInFlight;
+    _pullInFlight = (async () => {
     try {
       let res = await fetch(`${cloud.url}/rest/v1/hunter_saves?user_id=eq.${encodeURIComponent(cloud.userId)}&select=state,updated_at`, {
         headers: sbHeaders(true)
@@ -6233,7 +6283,11 @@ create policy "Users manage own save" on public.hunter_saves
     } catch (e) {
       if (!silent) toast('⚠️ Cloud pull failed. Check Supabase table & RLS policy.');
       return false;
+    } finally {
+      _pullInFlight = null;
     }
+    })();
+    return _pullInFlight;
   }
 
   function scheduleCloudPush() {
@@ -6301,7 +6355,7 @@ create policy "Users manage own save" on public.hunter_saves
 
       ${signedIn ? `
         <div class="lesson-block" style="border-left-color:var(--success);margin-bottom:12px;">
-          <strong>🟢 ${cloud.email}</strong><br>
+          <strong>🟢 ${escapeHtmlSafe(cloud.email)}</strong><br>
           <span class="muted" style="font-size:12px;">Auto-Sync Active · Last saved: ${lastStr}</span>
         </div>
         <div class="flex-row">
@@ -8387,7 +8441,7 @@ create policy "Users manage own save" on public.hunter_saves
     Reasoning: ['Verbal & Analytical', 'Analytical & Data Sufficiency'],
     English: ['Grammar & Usage', 'Vocabulary'],
     GS: ['Polity & Economy', 'History & Geography', 'General Science', 'Current Affairs'],
-    Computer: ['Database, MS Office & Security', 'Database & SQL', 'Networking & Security']
+    Computer: ['Database, MS Office & Security']
   };
 
   async function fetchTopicChunk(subject, topic, limit = 2000) {
@@ -8627,16 +8681,15 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgTimer')) $('dgTimer').textContent = '0.0s';
     if ($('dgPatternChip')) $('dgPatternChip').textContent = selectionLabel;
     if ($('dgAdaptiveWhyChip')) $('dgAdaptiveWhyChip').style.display = 'none';
-    if ($('dgQuestionText')) {
-      $('dgQuestionText').innerHTML = `
+    if ($('dgQuestionWrap')) {
+      $('dgQuestionWrap').innerHTML = `
         <div style="padding:10px 0;">
-          <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Selected: ${selectionLabel}</div>
-          <div class="muted" style="font-size:13px;margin-bottom:14px;">${statusLine}</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Selected: ${escapeHtmlSafe(selectionLabel)}</div>
+          <div class="muted" style="font-size:13px;margin-bottom:14px;">${escapeHtmlSafe(statusLine)}</div>
           <button type="button" class="btn btn-primary" onclick="triggerManualDungeonStart()">▶ Start Practice</button>
         </div>`;
     }
-    if ($('dgOptions')) $('dgOptions').innerHTML = '';
-    if ($('dgFeedback')) $('dgFeedback').style.display = 'none';
+    if ($('dgSolutionBox')) $('dgSolutionBox').style.display = 'none';
     if ($('dgHintBox')) $('dgHintBox').style.display = 'none';
     if ($('dgConfidenceBar')) $('dgConfidenceBar').style.display = 'none';
   }
@@ -8747,6 +8800,7 @@ create policy "Users manage own save" on public.hunter_saves
   let rollingRecentOutcomes = [];
   const _prevHandleDg2 = handleDungeonAnswer;
   handleDungeonAnswer = function(choiceIdx) {
+    if (dgState.answered) return;
     const q = dgState.currentQ;
     const key = q ? (q.patternId || `${q.subject}_${q.pattern}`) : null;
     const prevTier = key ? getTargetDiffFromElo(getTopicEloObj(key, q.subject, q.pattern).rating) : null;
@@ -8804,7 +8858,7 @@ create policy "Users manage own save" on public.hunter_saves
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
     if ($('diagnosticModal') && $('diagnosticModal').style.display === 'flex') return;
-    const modal = $('modalBackdrop');
+    const modal = $('appModal');
     if (modal && modal.classList.contains('open')) {
       if (e.key === 'Escape') closeModal();
       return;
@@ -9147,9 +9201,9 @@ create policy "Users manage own save" on public.hunter_saves
             </div>
           </div>
           <div style="font-weight:600;margin-bottom:6px;">${typeof formatMathInline === 'function' ? formatMathInline(item.q) : item.q}</div>
-          <div style="font-size:12.5px;color:#6ee7b7;margin-bottom:4px;">Answer: <strong>${'ABCD'[item.ans] || 'A'}) ${typeof formatMathInline === 'function' ? formatMathInline((item.opts || [])[item.ans] || '') : ((item.opts || [])[item.ans] || '')}</strong></div>
+          <div style="font-size:12.5px;color:var(--success);margin-bottom:4px;">Answer: <strong>${'ABCD'[item.ans] || 'A'}) ${typeof formatMathInline === 'function' ? formatMathInline((item.opts || [])[item.ans] || '') : ((item.opts || [])[item.ans] || '')}</strong></div>
           <details style="font-size:12.5px;color:var(--muted);">
-            <summary style="cursor:pointer;color:#93c5fd;">View Step-by-Step Solution</summary>
+            <summary style="cursor:pointer;color:var(--accent);">View Step-by-Step Solution</summary>
             <div style="margin-top:6px;line-height:1.55;">${typeof formatStepByStep === 'function' ? formatStepByStep(item.sol || '') : (item.sol || '')}</div>
           </details>
         </div>
@@ -9937,7 +9991,8 @@ create policy "Users manage own save" on public.hunter_saves
       fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#f87171'}">${ok ? '✅ Eliminated in ' + (10 - elimLeft).toFixed(1) + 's!' : '❌ Ans: ' + item.ans}</strong> — ${item.sol}`;
     };
     if ($('elimNextBtn')) $('elimNextBtn').addEventListener('click', nextElimQ);
-    nextElimQ();
+    window._elimStarted = false;
+    window._ensureElimStarted = () => { if (!window._elimStarted) { window._elimStarted = true; nextElimQ(); } };
 
     // --- 4. TIER-2 COMPUTER QUALIFYING SHIELD & EXCEL FORMULA LAB ---
     const COMP_BANKS = {
@@ -9999,7 +10054,7 @@ create policy "Users manage own save" on public.hunter_saves
     // --- 5. SSC OFFICIAL FULL-MISTAKE vs HALF-MISTAKE DEST EVALUATOR ---
     if ($('destEvalSscBtn')) {
       $('destEvalSscBtn').addEventListener('click', () => {
-        const refEl = $('destPromptBox');
+        const refEl = $('destPassageDisplay');
         const inpEl = $('destInput');
         const outEl = $('destSscEvalOut');
         if (!refEl || !inpEl || !outEl) return;
@@ -10049,10 +10104,9 @@ create policy "Users manage own save" on public.hunter_saves
         const pos = isT2 ? 3 : 2, neg = isT2 ? 1 : 0.5;
         let wrongCount = 0, unattemptedCount = 0;
         rg.sections.forEach(s => {
-          (s.qs || []).forEach((q, idx) => {
-            const ans = s.answers ? s.answers[idx] : undefined;
-            if (ans === undefined || ans === null) unattemptedCount++;
-            else if (ans !== q.ans) wrongCount++;
+          (s.questions || []).forEach(q => {
+            if (q.userAns === undefined || q.userAns === null) unattemptedCount++;
+            else if (q.userAns !== q.ans) wrongCount++;
           });
         });
         const recoverableSkip = Math.min(wrongCount, 4);
@@ -10064,7 +10118,7 @@ create policy "Users manage own save" on public.hunter_saves
         box.innerHTML = `
           <div style="font-weight:800;font-size:14px;margin-bottom:4px;">⏱️ Post-Mock "What-If Time Allocation" Simulator</div>
           <div class="muted" style="font-size:13px;">
-            If you had skipped your <strong>${recoverableSkip}</strong> slowest wrong attempts (saving <strong>+${(recoverableSkip * neg).toFixed(1)}</strong> negative marks) and redirected those minutes to <strong>${extraEasy}</strong> easy unattempted questions (<strong>+${(extraEasy * pos).toFixed(1)}</strong> marks), your score would jump by <strong style="color:#6ee7b7;">+${whatIfGain.toFixed(1)} marks</strong>!
+            If you had skipped your <strong>${recoverableSkip}</strong> slowest wrong attempts (saving <strong>+${(recoverableSkip * neg).toFixed(1)}</strong> negative marks) and redirected those minutes to <strong>${extraEasy}</strong> easy unattempted questions (<strong>+${(extraEasy * pos).toFixed(1)}</strong> marks), your score would jump by <strong style="color:var(--success);">+${whatIfGain.toFixed(1)} marks</strong>!
           </div>`;
         rep.appendChild(box);
       };
@@ -10305,6 +10359,7 @@ create policy "Users manage own save" on public.hunter_saves
 
     const _prevHandleGrowth = handleDungeonAnswer;
     handleDungeonAnswer = function(choiceIdx) {
+      if (dgState.answered) return;
       const q = dgState.currentQ;
       const elapsedSec = q ? (Date.now() - dgState.qStartTs) / 1000 : 0;
       _prevHandleGrowth(choiceIdx);
@@ -10453,7 +10508,7 @@ create policy "Users manage own save" on public.hunter_saves
     }
 
     function updateCacheStatusPill(extra = '') {
-      const pill = $('dgCacheStatusPill');
+      const pill = $('dgCacheStatusPill') || $('cloudDbCountChip');
       if (!pill) return;
       const totalCached = (window._cloudQuestions || []).length;
       const solvedCnt = Math.max(Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
@@ -10491,16 +10546,23 @@ create policy "Users manage own save" on public.hunter_saves
              String(x.topic || '').toLowerCase() === String(topic).toLowerCase()
       ).length;
 
-      if (!forceRefresh && localCount >= 20) {
+      const expectedTot = (typeof getTrueTopicTotal === 'function') ? getTrueTopicTotal(subject, topic) : 0;
+      const isCompleteLocally = expectedTot > 0 ? (localCount >= expectedTot) : (localCount >= 20);
+      if (!forceRefresh && isCompleteLocally && localCount >= 20) {
         const meta = await idbGetMeta(metaKey);
         const age = meta && meta.ts ? (Date.now() - meta.ts) : Infinity;
         if (age < STALE_MS) {
           updateCacheStatusPill(`⚡ ${topic} loaded instantly (${localCount} Qs cached)`);
           return 0;
         }
-        // Stale-while-revalidate in background (zero blocking!)
-        _networkFetchTopicChunk(subject, topic, limit).then(() => {
-          idbSetMeta(metaKey, { ts: Date.now(), count: localCount });
+        _networkFetchTopicChunk(subject, topic, limit).then((bgAdded) => {
+          const postCount = (window._cloudQuestions || []).filter(
+            x => String(x.subject || '').toLowerCase() === String(subject).toLowerCase() &&
+                 String(x.topic || '').toLowerCase() === String(topic).toLowerCase()
+          ).length;
+          if (bgAdded > 0 || postCount >= localCount) {
+            idbSetMeta(metaKey, { ts: Date.now(), count: postCount });
+          }
           updateCacheStatusPill();
         });
         return 0;
@@ -10731,7 +10793,7 @@ create policy "Users manage own save" on public.hunter_saves
     // Persist solved/wrong details + per-chapter progress on every attempt
     const _baseRecordAttempt = recordAttempt;
     recordAttempt = function(qObj, isCorrect, timeSec, mistakeTag = null) {
-      _baseRecordAttempt(qObj, isCorrect, timeSec, mistakeTag);
+      const _recRes = _baseRecordAttempt(qObj, isCorrect, timeSec, mistakeTag);
       if (qObj && qObj._dbId != null) {
         if (!state.solvedById || typeof state.solvedById !== 'object') state.solvedById = {};
         const prevRec = state.solvedById[String(qObj._dbId)] || null;
@@ -10768,6 +10830,7 @@ create policy "Users manage own save" on public.hunter_saves
           if (dgState.topic) renderSubTypeBar(dgState.subject, dgState.topic, dgState.patternId || '');
         }
       }
+      return _recRes;
     };
 
     // Upgrade renderTopicChipsBar to ALWAYS show true total counts (never dependent on loaded state)
