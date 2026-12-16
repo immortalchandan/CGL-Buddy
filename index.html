@@ -1657,6 +1657,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="flex-row" style="gap:6px;">
           <button type="button" id="dgMemoryLockBtn" class="btn btn-sm" style="display:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.45);color:var(--accent-3);">🧠 2-Min Memory Lock (0)</button>
           <button type="button" id="dgChangeTopicBtn" class="btn btn-sm">🔄 Change Topic / Type</button>
+          <button type="button" id="dgStopCompactBtn" class="btn btn-danger btn-sm" title="End today's practice and save your progress">⏹ End Practice</button>
         </div>
       </div>
     </div>
@@ -1797,6 +1798,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <button type="button" id="dgBookmarkBtn" class="btn btn-sm" title="Bookmark this question for quick revision">☆ Bookmark</button>
           <button id="dgScratchBtn" class="btn btn-sm">✏️ Rough Sheet</button>
           <button id="dgStarBtn" class="btn btn-sm" title="Star this PYQ for Final-Week Revision">☆ Star</button>
+          <button type="button" id="dgStopPracticeBtn" class="btn btn-danger btn-sm" style="display:none;" title="Stop and save today's practice session">⏹ Stop</button>
         </div>
       </div>
 
@@ -9661,6 +9663,7 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgBookQNumChip')) $('dgBookQNumChip').style.display = 'none';
     if ($('dgRetryChip')) $('dgRetryChip').style.display = 'none';
     if ($('dgTypeMasteredBanner')) $('dgTypeMasteredBanner').style.display = 'none';
+    if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').style.display = 'none';
     if ($('dgQuestionWrap')) {
       $('dgQuestionWrap').innerHTML = `
         <div style="padding:10px 0;">
@@ -13080,6 +13083,7 @@ create policy "Users manage own save" on public.hunter_saves
   nextDungeonQuestion = function() {
     stopGoldGateTimer();
     _prevNextDgSuite();
+    if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').style.display = 'inline-flex';
     const q = dgState && dgState.currentQ;
     updateCheatStripUI(q);
 
@@ -13169,6 +13173,87 @@ create policy "Users manage own save" on public.hunter_saves
   window.getChapterKillerQuestions = getChapterKillerQuestions;
   window.getChapterRustyTypes = getChapterRustyTypes;
   window.stopGoldGateTimer = stopGoldGateTimer;
+
+  /* =========================================================================
+   * STOP / END TODAY'S PRACTICE SESSION (shell-41)
+   * ========================================================================= */
+  function stopDungeonPractice() {
+    clearInterval(dgState.timerId);
+    dgState.timerId = null;
+    if (typeof stopGoldGateTimer === 'function') stopGoldGateTimer();
+    const lastQ = dgState && dgState.currentQ;
+    const subj = (dgState && dgState.subject) || (lastQ && lastQ.subject) || 'Quant';
+    const topic = (dgState && dgState.topic) || (lastQ && lastQ.topic) || '';
+    const pid = (dgState && dgState.patternId) || (lastQ && lastQ.patternId) || '';
+
+    if (lastQ && lastQ._dbId != null && typeof saveChapterCursor === 'function') {
+      saveChapterCursor(lastQ, false);
+    }
+    dgState.active = false;
+    dgState.answered = false;
+    if (smartQueue && smartQueue.active) {
+      smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
+    }
+    if ($('dgHintBtn')) $('dgHintBtn').disabled = false;
+    if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(false);
+
+    ['dgStopPracticeBtn', 'dgSolutionBox', 'dgActions', 'dgHintBox', 'dgRetryChip', 'dgConfidenceBar', 'dgErrorCauseBar', 'dgConceptBreakerBox'].forEach(id => {
+      if ($(id)) $(id).style.display = 'none';
+    });
+
+    const cnt = Number(dgState.sessionCount || 0);
+    const cor = Number(dgState.sessionCorrect || 0);
+    const acc = cnt ? Math.round((cor / cnt) * 100) : 0;
+    const avg = cnt ? (dgState.sessionTime / cnt).toFixed(1) : '0.0';
+    const today = getIstDateStr();
+    const todayTotal = (state.todaySolvedDate === today) ? (Number(state.todaySolvedCount) || 0) : 0;
+    const typeSt = (topic && pid && typeof getTypeMasteryStatus === 'function') ? getTypeMasteryStatus(subj, topic, pid) : null;
+
+    saveState();
+    renderHud();
+    renderCommand();
+    if (typeof renderResumeBanner === 'function') renderResumeBanner();
+
+    const wrap = $('dgQuestionWrap');
+    if (wrap) {
+      const typeLine = typeSt && typeSt.total
+        ? `<div class="muted" style="font-size:12.5px;margin-top:6px;">🎯 <strong>${escapeHtmlSafe((typeSt.curType && typeSt.curType.label) || topic)} Mastery:</strong> ${typeSt.solved}/${typeSt.total} solved correctly${typeSt.pendingRetries ? ` · 🔁 ${typeSt.pendingRetries} mistake${typeSt.pendingRetries > 1 ? 's' : ''} saved for later retry` : ' · ✨ 0 mistakes pending'}</div>`
+        : '';
+      wrap.innerHTML = `
+        <div style="padding:18px 16px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-strong);">
+          <div style="font-size:16px;font-weight:800;color:var(--success);margin-bottom:4px;">✅ Today's Practice Saved!</div>
+          <div class="muted" style="font-size:13px;">Great discipline — your exact chapter &amp; Type position is locked in so you can resume right where you left off.</div>
+          <div class="grid-4" style="margin-top:14px;margin-bottom:12px;">
+            <div class="kpi-box"><div class="kpi-label">This Session</div><div class="kpi-val">${cnt} Qs</div></div>
+            <div class="kpi-box"><div class="kpi-label">Accuracy</div><div class="kpi-val">${acc}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Avg Speed</div><div class="kpi-val">${avg}s</div></div>
+            <div class="kpi-box"><div class="kpi-label">Today's Total</div><div class="kpi-val">${todayTotal} Qs</div></div>
+          </div>
+          ${typeLine}
+          <div class="flex-row" style="gap:8px;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" id="dgResumeAfterStopBtn" class="btn btn-primary btn-sm">▶ Resume Practice</button>
+            <button type="button" id="dgBackToDashBtn" class="btn btn-sm">🧭 Back to Dashboard</button>
+          </div>
+        </div>
+      `;
+      if ($('dgResumeAfterStopBtn')) {
+        $('dgResumeAfterStopBtn').addEventListener('click', () => {
+          dgState.active = true;
+          nextDungeonQuestion();
+        });
+      }
+      if ($('dgBackToDashBtn')) {
+        $('dgBackToDashBtn').addEventListener('click', () => {
+          switchTab('command');
+        });
+      }
+    }
+    toast('⏹ Practice stopped & progress saved for today!');
+  }
+
+  if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').addEventListener('click', stopDungeonPractice);
+  if ($('dgStopCompactBtn')) $('dgStopCompactBtn').addEventListener('click', stopDungeonPractice);
+  window.stopDungeonPractice = stopDungeonPractice;
 
 })();
 </script>
