@@ -939,6 +939,308 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 }
 .cbt-badge.b-unvis { background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text); }
 .pal-dot.current { outline:2px solid var(--accent); outline-offset:2px; transform:scale(1.06); }
+
+  /* DAILY HYPE & CONSISTENCY PULSE CARD */
+  .hype-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(129, 140, 248, 0.08) 55%, rgba(192, 132, 252, 0.08)), var(--bg-glass);
+    border-color: var(--border-strong);
+    padding: 18px 20px;
+  }
+  [data-theme="light"] .hype-card {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.09), rgba(79, 70, 229, 0.07) 55%, rgba(147, 51, 234, 0.06)), rgba(255, 255, 255, 0.86);
+    border-color: rgba(2, 132, 199, 0.28);
+  }
+  .hype-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hype-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .hype-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  .hype-quote {
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .hype-action {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .hype-action strong { color: var(--accent); font-weight: 700; }
+  .hype-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-glass);
+  }
+  .hype-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .hype-week {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hype-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 34px;
+    padding: 6px 5px;
+    border-radius: 11px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-glass);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: transform var(--transition), border-color var(--transition), background var(--transition);
+  }
+  .hype-day-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.28);
+  }
+  .hype-day.done {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--success);
+    background: rgba(52, 211, 153, 0.10);
+  }
+  [data-theme="light"] .hype-day.done {
+    background: rgba(5, 150, 105, 0.11);
+    border-color: rgba(5, 150, 105, 0.35);
+  }
+  .hype-day.done .hype-day-dot {
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  }
+  .hype-day.today {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+  .hype-day.today:not(.done) .hype-day-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .hype-momentum {
+    flex: 1 1 220px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hype-top-right .chip, .hype-top-right .btn { white-space: nowrap; }
+  .hype-m-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .hype-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.20);
+    overflow: hidden;
+  }
+  .hype-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hype-pledge-btn {
+    white-space: nowrap;
+    font-weight: 800;
+    padding: 9px 16px;
+    flex-shrink: 0;
+  }
+  .hype-pledge-btn.locked {
+    background: rgba(52, 211, 153, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: var(--success) !important;
+    box-shadow: none !important;
+  }
+  @media (max-width: 680px) {
+    .hype-pledge-btn { width: 100%; justify-content: center; }
+  }
+  @media (max-width: 640px) {
+    .hype-card { padding: 15px 14px; }
+    .hype-quote { font-size: 15.5px; }
+    .hype-day { min-width: 30px; padding: 5px 3px; }
+  }
+
+
+  /* TYPE MASTERY & SPACED MISTAKE RE-QUEUE */
+  .type-mastery-box {
+    display: none;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-glass);
+  }
+  .type-mastery-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .type-mastered-banner {
+    display: none;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  [data-theme="light"] .type-mastered-banner {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.12), rgba(2, 132, 199, 0.10));
+    border-color: rgba(5, 150, 105, 0.40);
+  }
+
+
+  /* CHAPTER & TYPE MASTERY SUITE (shell-40) */
+  .chapter-tools-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-glass);
+  }
+  .cheat-strip {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+  }
+  .cheat-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cheat-strip-body {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-glass);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .cheat-strip.open .cheat-strip-body { display: block; }
+  .cheat-strip-body ul { margin: 4px 0 0 18px; padding: 0; }
+  .cheat-strip-body li { margin-bottom: 3px; }
+  .chapter-map-panel {
+    display: none;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding: 14px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+  }
+  .chapter-map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .cmap-tile {
+    padding: 11px 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    cursor: pointer;
+    transition: transform var(--transition), border-color var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cmap-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  [data-theme="light"] .cmap-tile {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(15, 23, 42, 0.12);
+  }
+  .cmap-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .cmap-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .gold-timer-urgent {
+    background: rgba(251, 113, 133, 0.18) !important;
+    border-color: rgba(251, 113, 133, 0.55) !important;
+    color: var(--danger) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1013,6 +1315,34 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 
     <!-- ==================== VIEW 1: TODAY'S PLAN (CLEAN & FOCUSED) ==================== -->
     <div id="dashPanel-today" class="dash-panel active">
+      <!-- DAILY HYPE & CONSISTENCY PULSE -->
+      <div class="glass card hype-card mb-16" id="dailyHypeCard">
+        <div class="hype-top">
+          <div class="hype-badges">
+            <span class="hype-tag" id="hypeTag">⚡ DAILY SPARK</span>
+            <span class="chip" id="hypeDateChip" style="font-size:11.5px;">Today</span>
+            <span class="chip chip-ok" id="hypeExamCountdownChip" style="font-size:11.5px;">🎯 Target Post</span>
+          </div>
+          <div class="hype-top-right">
+            <span class="chip" id="hypeTodayQsChip" style="font-size:11.5px;">0 / 25 Qs Today</span>
+            <button type="button" id="hypeNextSparkBtn" class="btn btn-sm" title="Show another motivation spark">↻ New Spark</button>
+          </div>
+        </div>
+        <div class="hype-quote" id="hypeQuoteText">Loading today's momentum brief...</div>
+        <div class="hype-action" id="hypeActionText"></div>
+        <div class="hype-bottom">
+          <div class="hype-week" id="hypeWeekStrip" aria-label="Last 7 days consistency"></div>
+          <div class="hype-momentum">
+            <div class="hype-m-row">
+              <span id="hypeStreakLabel">🔥 1-Day Streak</span>
+              <span id="hypeMilestoneText" class="muted" style="font-size:11.5px;">2d to 3-Day Spark</span>
+            </div>
+            <div class="hype-bar-track"><div class="hype-bar-fill" id="hypeMilestoneBar" style="width:33%;"></div></div>
+          </div>
+          <button type="button" id="hypePledgeBtn" class="btn btn-primary btn-sm hype-pledge-btn">🔥 Lock In Today</button>
+        </div>
+      </div>
+
       <!-- HERO: WHAT TO DO NEXT -->
       <div class="glass card mb-16" id="personalCoachCard" style="border-color:var(--border-strong);">
         <div class="card-header">
@@ -1363,6 +1693,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <button type="button" class="btn btn-sm" data-qsubj-start="English">📖 English</button>
         <button type="button" class="btn btn-sm" data-qsubj-start="GS">🌍 GS</button>
         <button type="button" class="btn btn-sm" data-qsubj-start="Computer">💻 Computer</button>
+        <button type="button" class="btn btn-sm" id="dgMasteryMapBtn" style="margin-left:auto;">🗺️ 26-Chapter Mastery Map</button>
       </div>
 
       <!-- 1-TAP CHAPTER / TOPIC PRACTICE BAR (Auto-updates per subject) -->
@@ -1374,10 +1705,28 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="flex-row" id="dgTopicChipsBar" style="flex-wrap:wrap;gap:6px;"></div>
       </div>
 
+      <!-- 26-CHAPTER EXAM-READINESS MASTERY MAP -->
+      <div id="dgChapterMapPanel" class="chapter-map-panel">
+        <div class="flex-between" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-weight:800;font-size:14px;" id="dgChapterMapTitle">🗺️ 26-Chapter Exam-Readiness Map</div>
+            <div class="muted" style="font-size:12px;" id="dgChapterMapSub">Coverage, accuracy, CGL speed pace, Gold Types &amp; Killer Qs at a glance. Tap any chapter to jump in.</div>
+          </div>
+          <button type="button" id="dgCloseMasteryMapBtn" class="btn btn-sm">✕ Close Map</button>
+        </div>
+        <div id="dgChapterMapGrid" class="chapter-map-grid"></div>
+      </div>
+
       <!-- SERIAL BOOK-ORDER TYPE LADDER (Type I -> Type XIV) -->
       <div id="dgSubTypeWrap" style="display:none;padding-top:8px;margin-bottom:8px;border-top:1px solid var(--border);">
         <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600;letter-spacing:.3px;" id="dgSubTypeLabel">SERIAL MASTERY LADDER · BOOK ORDER (TYPE I → XIV)</div>
         <div class="flex-row" id="dgSubTypeBar" style="flex-wrap:wrap;gap:6px;"></div>
+        <div class="chapter-tools-bar" id="dgChapterToolsBar">
+          <button type="button" id="dgBlindDrillBtn" class="btn btn-sm" title="Mixes chapter Types and hides the Type badge until after you answer">🎭 Blind Type Drill</button>
+          <button type="button" id="dgGoldGateBtn" class="btn btn-sm" title="5 random questions from this Type · 35s strict timer · no hints">👑 Gold Gate (5Q · 35s)</button>
+          <button type="button" id="dgRustRefreshBtn" class="btn btn-sm" title="3-question quick retention refresh for Types untouched for 7+ days">⏳ Rust Refresh</button>
+          <button type="button" id="dgKillerQsBtn" class="btn btn-sm" title="Auto-playlist of chapter questions missed 2+ times or taking > 60s">🔥 Killer Qs (0)</button>
+        </div>
       </div>
 
       <!-- QUEUE MODE FILTER + CACHE STATUS BAR -->
@@ -1436,6 +1785,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="flex-row">
           <span class="chip" id="dgPatternChip">Select a pattern &amp; enter</span>
           <span class="chip chip-ok mono" id="dgBookQNumChip" style="display:none;font-size:11.5px;"></span>
+          <span class="chip chip-warn" id="dgRetryChip" style="display:none;font-size:11.5px;font-weight:800;"></span>
           <span class="chip chip-warn" id="dgRankChip">Level: Easy</span>
           <span class="chip" id="dgAdaptiveWhyChip" style="display:none;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.38);color:var(--success)"></span>
           <span class="muted mono" id="dgYearTag" style="font-size:11.5px;margin-left:auto;"></span>
@@ -1459,10 +1809,41 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div class="bar-track"><div id="dgProgressFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
       </div>
 
+      <!-- TYPE MASTERY & SPACED MISTAKE RE-QUEUE BAR -->
+      <div id="dgTypeMasteryBox" class="type-mastery-box">
+        <div class="type-mastery-top">
+          <span id="dgTypeMasteryLabel">🎯 Type Mastery: 0 / 0 Solved Correctly</span>
+          <span id="dgTypeRetryCountChip" class="chip" style="font-size:11px;">✨ 0 Mistakes Pending</span>
+        </div>
+        <div class="bar-track"><div id="dgTypeMasteryFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--warning),var(--success));"></div></div>
+      </div>
+      <div id="dgTypeMasteredBanner" class="type-mastered-banner">
+        <div>
+          <div style="font-weight:800;font-size:14px;color:var(--success);" id="dgTypeMasteredTitle">🏆 Type Mastered!</div>
+          <div class="muted" style="font-size:12.5px;" id="dgTypeMasteredSub">You solved every question of this type correctly with 0 mistakes left.</div>
+        </div>
+        <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
+          <button type="button" id="dgBannerGoldBtn" class="btn btn-sm">👑 Take Gold Gate (5Q · 35s)</button>
+          <button type="button" id="dgAdvanceNextTypeBtn" class="btn btn-primary btn-sm">▶ Move to Next Type →</button>
+        </div>
+      </div>
+
       <div id="dgFatigueBox" class="rescue-banner" style="background:rgba(56,189,248,0.10);border-color:rgba(56,189,248,0.35);"></div>
       <div id="dgPrereqRescueBox" class="rescue-banner"></div>
       <div id="dgConceptBreakerBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--danger);background:rgba(244,63,94,0.10);"></div>
       <div id="dgHintBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--warning);"></div>
+
+      <!-- PRE-TYPE 1-MIN FORMULA & SHORTCUT STRIP + SPEED BENCHMARK -->
+      <div id="dgCheatStrip" class="cheat-strip">
+        <div class="cheat-strip-head" id="dgCheatStripToggle">
+          <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:800;color:var(--accent);" id="dgCheatStripTitle">⚡ 1-Min Type Formula &amp; Shortcut Strip</span>
+            <span class="chip" id="dgTypeSpeedBenchChip" style="font-size:11px;display:none;"></span>
+          </div>
+          <span class="muted" id="dgCheatToggleLbl" style="font-size:11.5px;font-weight:700;">Show Shortcuts ▾</span>
+        </div>
+        <div class="cheat-strip-body" id="dgCheatStripBody"></div>
+      </div>
 
       <div id="dgQuestionWrap">
         <p class="muted">Choose a subject and micro-pattern above, then click <strong>Enter Topic Practice</strong> to launch infinite back-to-back variations.</p>
@@ -2378,7 +2759,15 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       topicTotals: {},
       subjectTotals: {},
       patternTotals: {},
-      queueFilter: 'unsolved' 
+      queueFilter: 'unsolved',
+      activeDays: [getIstDateStr()],
+      dailyPledgeDate: '',
+      todaySolvedDate: getIstDateStr(),
+      todaySolvedCount: 0,
+      typeRetryQueue: {},
+      typeStepCount: {},
+      typeMasteryMeta: {},
+      killerQs: {}
     };
   }
 
@@ -2431,6 +2820,14 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     merged.patternTotals = (parsed.patternTotals && typeof parsed.patternTotals === 'object') ? parsed.patternTotals : {};
     merged.queueFilter = parsed.queueFilter || 'unsolved';
     merged.pyqOnly = Boolean(parsed.pyqOnly);
+    merged.activeDays = Array.isArray(parsed.activeDays) ? parsed.activeDays.filter(d => typeof d === 'string').slice(-90) : [getIstDateStr()];
+    merged.dailyPledgeDate = typeof parsed.dailyPledgeDate === 'string' ? parsed.dailyPledgeDate : '';
+    merged.todaySolvedDate = typeof parsed.todaySolvedDate === 'string' ? parsed.todaySolvedDate : getIstDateStr();
+    merged.todaySolvedCount = (merged.todaySolvedDate === getIstDateStr()) ? (Number(parsed.todaySolvedCount) || 0) : 0;
+    merged.typeRetryQueue = (parsed.typeRetryQueue && typeof parsed.typeRetryQueue === 'object') ? parsed.typeRetryQueue : {};
+    merged.typeStepCount = (parsed.typeStepCount && typeof parsed.typeStepCount === 'object') ? parsed.typeStepCount : {};
+    merged.typeMasteryMeta = (parsed.typeMasteryMeta && typeof parsed.typeMasteryMeta === 'object') ? parsed.typeMasteryMeta : {};
+    merged.killerQs = (parsed.killerQs && typeof parsed.killerQs === 'object') ? parsed.killerQs : {};
 
     const today = getIstDateStr();
     if (merged.dailyDate !== today) {
@@ -3045,8 +3442,23 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   /* =========================================================================
    * 6. PERFORMANCE RECORDING & SHADOW EXTRACTION
    * ========================================================================= */
+  function markTodayActive(incSolved = false) {
+    const today = getIstDateStr();
+    if (!Array.isArray(state.activeDays)) state.activeDays = [];
+    if (!state.activeDays.includes(today)) {
+      state.activeDays.push(today);
+      if (state.activeDays.length > 90) state.activeDays = state.activeDays.slice(-90);
+    }
+    if (state.todaySolvedDate !== today) {
+      state.todaySolvedDate = today;
+      state.todaySolvedCount = 0;
+    }
+    if (incSolved) state.todaySolvedCount = (Number(state.todaySolvedCount) || 0) + 1;
+  }
+
   function recordAttempt(qObj, isCorrect, timeSec, mistakeTag = null) {
     state.totalSolved += 1;
+    markTodayActive(true);
     if (qObj && qObj._dbId && isCorrect) {
       if (!Array.isArray(state.answeredDbIds)) state.answeredDbIds = [];
       if (!state.answeredDbIds.includes(qObj._dbId)) {
@@ -3065,6 +3477,37 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     ps.attempts += 1;
     if (isCorrect) ps.correct += 1;
     ps.totalTime += Math.min(180, Math.max(1, timeSec));
+
+    // Track Killer Questions (missed 2+ times OR >60s solve) & per-Type Speed/Retention metadata
+    if (qObj && qObj._dbId != null) {
+      if (!state.killerQs || typeof state.killerQs !== 'object') state.killerQs = {};
+      const kId = String(qObj._dbId);
+      const prevK = state.killerQs[kId] || { dbId: qObj._dbId, subject: qObj.subject || 'Quant', topic: qObj.topic || '', patternId: qObj.patternId || '', pattern: qObj.pattern || '', misses: 0, maxSec: 0, conquered: false, lastTs: 0 };
+      prevK.maxSec = Math.max(prevK.maxSec || 0, Math.round(timeSec));
+      prevK.lastTs = Date.now();
+      if (!isCorrect) {
+        prevK.misses = (prevK.misses || 0) + 1;
+        prevK.conquered = false;
+      } else if (timeSec > 60) {
+        prevK.conquered = false;
+      } else if (timeSec <= 45 && (prevK.misses >= 2 || prevK.maxSec > 60)) {
+        prevK.conquered = true;
+      }
+      if (prevK.misses >= 1 || prevK.maxSec > 60) {
+        state.killerQs[kId] = prevK;
+      }
+    }
+    if (qObj && qObj.topic && qObj.patternId && typeof getTypeRetryKey === 'function') {
+      if (!state.typeMasteryMeta || typeof state.typeMasteryMeta !== 'object') state.typeMasteryMeta = {};
+      const tKeyM = getTypeRetryKey(qObj.subject, qObj.topic, qObj.patternId);
+      const m = state.typeMasteryMeta[tKeyM] || { attempts: 0, correct: 0, totalTime: 0, avgSec: 0, lastPracticedAt: 0, masteredAt: 0, goldAt: 0 };
+      m.attempts = (m.attempts || 0) + 1;
+      if (isCorrect) m.correct = (m.correct || 0) + 1;
+      m.totalTime = (m.totalTime || 0) + Math.min(180, Math.max(1, timeSec));
+      m.avgSec = Math.round((m.totalTime / m.attempts) * 10) / 10;
+      m.lastPracticedAt = Date.now();
+      state.typeMasteryMeta[tKeyM] = m;
+    }
 
     if (!isCorrect) {
       const budget = SPEED_BUDGET[qObj.subject] || 35;
@@ -3149,6 +3592,134 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     $('rgFreezeCount').textContent = state.inventory.runeFreeze || 0;
   }
 
+  const DAILY_HYPE_SPARKS = [
+    { tag: 'INSPECTOR MINDSET', quote: 'Three stars on the shoulder are never won in one lucky week — they are forged by showing up on the days you feel tired.', action: 'Solve 15 PYQs before touching any distraction. Momentum beats mood every single time.' },
+    { tag: 'CONSISTENCY LAW', quote: 'An average aspirant who solves 30 questions every day for 180 days destroys a genius who studies 12 hours once a week.', action: 'Protect your streak today — even a 10-minute sprint keeps the chain unbroken.' },
+    { tag: 'EXAM REALITY', quote: 'SSC CGL does not reward who read the most books. It rewards who recognizes the exact PYQ pattern in 25 seconds under pressure.', action: 'Pick one weak chapter type today and drill 10 consecutive variations until the shortcut feels automatic.' },
+    { tag: 'RANKER HABIT', quote: 'Your competitors are waiting for Monday, a new batch, or a better timetable. You are already on the board today.', action: 'Start Today\'s Optimal 25 right now — the first 5 questions are the hardest wall to break.' },
+    { tag: 'DISCIPLINE', quote: 'Every skipped day whispers that tomorrow will be easier. Tomorrow is never easier — today is the cheapest day to build rank.', action: 'Lock in your daily check-in and clear at least 1 due item from your Mistake Vault.' },
+    { tag: 'DREAM POST FUEL', quote: 'Picture your roll number in the final PDF — ASO MEA, Income Tax, Excise. That moment is paid for in quiet daily installments.', action: 'Aim for ≥85% accuracy on your next 15-question block; precision is what separates Tier-2 toppers.' },
+    { tag: 'COMEBACK FUEL', quote: 'A low mock score is not a verdict — it is a free X-ray showing the exact 20 marks waiting to be unlocked.', action: 'Turn 3 wrong questions from your last session into permanent rules in your Mistake Vault.' },
+    { tag: 'SPEED EDGE', quote: 'Saving just 8 seconds per Quant question gives you 4 extra minutes in Tier-2 — enough to flip 5 border questions into +15 marks.', action: 'Run one 3-minute Speed-Math warm-up before jumping into chapter PYQs.' },
+    { tag: 'SILENT GRIND', quote: 'Let your mock percentiles make the noise. Work in silence today while everyone else debates cutoffs online.', action: 'Run one focused 25-minute timer block with your phone face-down.' },
+    { tag: 'COMPOUNDING', quote: 'One mastered pattern per day is 30 patterns a month — in 4 months, almost every Tier-1 & Tier-2 paper looks familiar.', action: 'Open Topic Practice and push one chapter type past 80% accuracy today.' },
+    { tag: 'ZERO EXCUSES', quote: 'You don\'t need a 6-hour empty slot to stay consistent. You need 25 honest minutes and zero excuses.', action: 'If today is packed, hit 10 high-ROI questions now to keep your streak fire alive.' },
+    { tag: 'TIER-2 FOCUS', quote: 'English (135) + Quant & Reasoning (180) decide 80% of your final post. Daily reps here pay the highest interest rate.', action: 'Pair one Quant pattern drill with 10 quick English/Reasoning reps today.' },
+    { tag: 'PRESSURE PROOF', quote: 'Amateurs practice until they get a question right once. Rankers practice until they cannot get it wrong under a ticking clock.', action: 'Retry your starred PYQs under 35 seconds each to lock in exam-hall calm.' },
+    { tag: 'MINDSET SHIFT', quote: 'Don\'t study to finish the syllabus — study to eliminate every silly mistake that steals 2.5 marks at a time.', action: 'Slow down on the final line of each question today; verify what is actually asked before clicking.' },
+    { tag: 'DAILY PROMISE', quote: 'Future you is watching what you do in the next 30 minutes. Give them a reason to thank you on result day.', action: 'Hit "Lock In Today" and complete your first 10 questions before taking a break.' },
+    { tag: 'PYQ MASTERY', quote: 'Over 70% of SSC CGL Quant & Reasoning repeats core book archetypes with fresh numbers. Master the book, own the exam.', action: 'Work sequentially through your current chapter\'s PDF Type Qs — track every Q# you conquer.' },
+    { tag: 'RESILIENCE', quote: 'Everyone feels motivated on Day 1. Selection belongs to the aspirant who still shows up on Day 47 when nobody is clapping.', action: 'Look at your 7-day strip and add today\'s green dot — never miss two days in a row.' },
+    { tag: 'SHARP FOCUS', quote: 'Half-hearted 4-hour scrolling feels like study and scores like zero. 45 minutes of active solving beats it every time.', action: 'Start the Focus Study Timer for 25m and chase pure active solving.' },
+    { tag: 'CUTOFF BREAKER', quote: 'The gap between missing the list and landing a Level-7 Inspector post is often just 6–8 questions you already knew.', action: 'Audit your weakest subject today and turn one red quadrant topic into green.' },
+    { tag: 'IDENTITY', quote: 'Stop saying "I am preparing for CGL." Act like an officer already on duty — punctual, structured, and relentless.', action: 'Knock out 2 of your 4 Daily Study Checklist items before tonight.' },
+    { tag: 'MOMENTUM', quote: 'Action creates motivation, not the other way around. Start solving Question 1 and watch your focus catch fire by Question 4.', action: 'Click "Start Today\'s Optimal 25" — commit to just the first 5 questions.' },
+    { tag: 'ACCURACY FIRST', quote: 'Negative marking punishes ego. Skipping one 2-minute trap cleanly is a topper skill worth +4 marks in saved time.', action: 'Practice strict 40-second discipline today: if stuck, mark, learn the trick, and move.' },
+    { tag: 'FAMILY PRIDE', quote: 'Think of the call you\'ll make home the evening the final selection list drops. That 2-minute call is worth every tough morning.', action: 'Dedicate today\'s session to one chapter you\'ve been avoiding.' },
+    { tag: 'SMALL WINS', quote: 'Big ranks are just a stack of boring, unbroken 25-question days that nobody else had the patience to repeat.', action: 'Hit today\'s question target and claim your daily completion check.' }
+  ];
+
+  const STREAK_MILESTONES = [
+    { days: 3, label: '3-Day Spark' },
+    { days: 7, label: '7-Day Iron Habit' },
+    { days: 14, label: '14-Day Ranker Rhythm' },
+    { days: 21, label: '21-Day Unbreakable' },
+    { days: 30, label: '30-Day Inspector Grind' },
+    { days: 60, label: '60-Day Top-100 Engine' },
+    { days: 100, label: '100-Day Legend' }
+  ];
+
+  let _hypeSparkOffset = 0;
+
+  function getDailySparkIndex() {
+    const today = getIstDateStr();
+    let hash = 0;
+    for (let i = 0; i < today.length; i++) hash = ((hash * 31) + today.charCodeAt(i)) >>> 0;
+    return (hash + _hypeSparkOffset) % DAILY_HYPE_SPARKS.length;
+  }
+
+  function renderDailyHype() {
+    const card = $('dailyHypeCard');
+    if (!card) return;
+    const today = getIstDateStr();
+    const spark = DAILY_HYPE_SPARKS[getDailySparkIndex()];
+
+    if ($('hypeTag')) $('hypeTag').textContent = `⚡ ${spark.tag}`;
+    if ($('hypeQuoteText')) $('hypeQuoteText').textContent = `“${spark.quote}”`;
+    if ($('hypeActionText')) $('hypeActionText').innerHTML = `<strong>Today's Edge:</strong> ${escapeHtmlSafe(spark.action)}`;
+
+    // Formatted IST date chip
+    const dateChip = $('hypeDateChip');
+    if (dateChip) {
+      const dt = new Date(today + 'T00:00:00+05:30');
+      const label = dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      dateChip.textContent = `📅 ${label}`;
+    }
+
+    // Exam countdown & Dream Post
+    const cdChip = $('hypeExamCountdownChip');
+    if (cdChip) {
+      const targetDateStr = state.targetExamDate || '2027-02-15';
+      const tNow = new Date(today + 'T00:00:00+05:30').getTime();
+      const tExam = new Date(targetDateStr + 'T00:00:00+05:30').getTime();
+      const dLeft = (Number.isFinite(tNow) && Number.isFinite(tExam)) ? Math.max(0, Math.ceil((tExam - tNow) / 86400000)) : null;
+      const postObj = DREAM_POSTS.find(p => p.name.toLowerCase().includes((state.dreamPost || 'excise').toLowerCase())) || DREAM_POSTS[DREAM_POSTS.length - 1];
+      const postShort = postObj ? postObj.name.split('(')[0].trim() : 'SSC CGL';
+      cdChip.textContent = dLeft !== null ? `⏳ D-${dLeft} · ${postShort}` : `🎯 ${postShort}`;
+    }
+
+    // Today's question target progress
+    const hrs = Number((state.learningProfile && state.learningProfile.hours) || 4);
+    const dailyTarget = hrs >= 6 ? 40 : (hrs <= 2 ? 15 : 25);
+    const solvedToday = (state.todaySolvedDate === today) ? (Number(state.todaySolvedCount) || 0) : 0;
+    const qsChip = $('hypeTodayQsChip');
+    if (qsChip) {
+      qsChip.textContent = solvedToday >= dailyTarget ? `🔥 ${solvedToday}/${dailyTarget} Qs Crushed` : `🎯 ${solvedToday}/${dailyTarget} Qs Today`;
+      qsChip.className = 'chip ' + (solvedToday >= dailyTarget ? 'chip-ok' : '');
+    }
+
+    // 7-day consistency strip
+    const weekWrap = $('hypeWeekStrip');
+    if (weekWrap) {
+      const activeSet = new Set(Array.isArray(state.activeDays) ? state.activeDays : []);
+      if (solvedToday > 0 || state.dailyPledgeDate === today || state.dailyClaimed) activeSet.add(today);
+      const dayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      const baseMs = new Date(today + 'T00:00:00+05:30').getTime();
+      let html = '';
+      for (let offset = 6; offset >= 0; offset--) {
+        const istObj = new Date(baseMs - offset * 86400000 + 19800000);
+        const iso = istObj.toISOString().slice(0, 10);
+        const isToday = (offset === 0);
+        const isDone = activeSet.has(iso);
+        const wd = dayNames[istObj.getUTCDay()];
+        const cls = 'hype-day' + (isDone ? ' done' : '') + (isToday ? ' today' : '');
+        html += `<div class="${cls}" title="${iso}${isDone ? ' · Active' : ' · Missed'}"><span>${isToday ? 'Now' : wd}</span><span class="hype-day-dot"></span></div>`;
+      }
+      weekWrap.innerHTML = html;
+    }
+
+    // Streak & next milestone bar
+    const streak = Math.max(1, Number(state.streak || 1));
+    const nextMs = STREAK_MILESTONES.find(m => m.days > streak) || STREAK_MILESTONES[STREAK_MILESTONES.length - 1];
+    const prevMsDays = (STREAK_MILESTONES.filter(m => m.days <= streak).slice(-1)[0] || { days: 0 }).days;
+    const span = Math.max(1, nextMs.days - prevMsDays);
+    const pct = streak >= nextMs.days ? 100 : Math.max(10, Math.min(100, Math.round(((streak - prevMsDays) / span) * 100)));
+    const remain = Math.max(0, nextMs.days - streak);
+    if ($('hypeStreakLabel')) $('hypeStreakLabel').textContent = `🔥 ${streak}-Day Consistency Streak`;
+    if ($('hypeMilestoneText')) {
+      $('hypeMilestoneText').textContent = remain > 0 ? `${remain}d to ${nextMs.label}` : `🏆 ${nextMs.label} Unlocked!`;
+    }
+    if ($('hypeMilestoneBar')) $('hypeMilestoneBar').style.width = `${pct}%`;
+
+    // Lock-in Pledge button state
+    const pledgeBtn = $('hypePledgeBtn');
+    if (pledgeBtn) {
+      const locked = (state.dailyPledgeDate === today) || solvedToday > 0 || state.dailyClaimed;
+      pledgeBtn.classList.toggle('locked', locked);
+      pledgeBtn.textContent = locked ? '✓ Locked In Today' : '🔥 Lock In Today';
+    }
+  }
+
   function renderCommand() {
     const acc = state.totalSolved ? Math.round((state.totalCorrect / state.totalSolved) * 100) : 0;
     const avgSpd = state.totalSolved ? (state.totalTimeSec / state.totalSolved).toFixed(1) : '0.0';
@@ -3156,6 +3727,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     const masteredCount = Object.values(state.patternStats).filter(p => p.mastered).length;
     const dueCount = state.shadows.filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
 
+    renderDailyHype();
     $('kpiSolved').textContent = state.totalSolved;
     $('kpiAccuracy').textContent = `Accuracy: ${acc}%`;
     $('kpiSpeed').textContent = `${avgSpd}s`;
@@ -4569,6 +5141,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   }
 
   function switchTab(tab) {
+    if (typeof stopGoldGateTimer === 'function') stopGoldGateTimer();
     if (tab !== 'arena') stopArenaTimers();
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
@@ -4629,7 +5202,30 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
 
   // Command bindings
   $('launchPenaltyBtn').addEventListener('click', openPenaltyDrill);
+    if ($('hypeNextSparkBtn')) {
+    $('hypeNextSparkBtn').addEventListener('click', () => {
+      _hypeSparkOffset = (_hypeSparkOffset + 1) % DAILY_HYPE_SPARKS.length;
+      renderDailyHype();
+    });
+  }
+  if ($('hypePledgeBtn')) {
+    $('hypePledgeBtn').addEventListener('click', () => {
+      const today = getIstDateStr();
+      if (state.dailyPledgeDate === today) {
+        toast('🔥 Already locked in today! Hit Start Today\'s Optimal 25 to build momentum.');
+        return;
+      }
+      state.dailyPledgeDate = today;
+      markTodayActive(false);
+      awardRewards(15, 5, '🔥 Locked In for Today! Consistency +15 XP');
+      saveState();
+      renderHud();
+      renderDailyHype();
+    });
+  }
+
   $('claimDailyBtn').addEventListener('click', () => {
+    markTodayActive(false);
     if (state.dailyClaimed) return;
     state.dailyClaimed = true;
     state.lastActiveDate = getIstDateStr();
@@ -6650,7 +7246,7 @@ create policy "Users manage own save" on public.hunter_saves
       $('clearQCacheBtn').addEventListener('click', async () => {
         try {
           await new Promise((res) => { const r = indexedDB.deleteDatabase('AriseCGL_QBank_v1'); r.onsuccess = r.onerror = r.onblocked = res; });
-          localStorage.removeItem('arise_cgl_qbank_meta_v1');
+          try { localStorage.removeItem('arise_cgl_qbank_meta_v1'); } catch (_) {}
           window._cloudQuestions = [];
           if (window._cloudIdSet) window._cloudIdSet.clear();
           toast('🧹 Question cache cleared! Fresh PYQs will load on demand (your progress is safe).');
@@ -9011,7 +9607,16 @@ create policy "Users manage own save" on public.hunter_saves
         const tot = Math.max(remotePTot, items.length);
         const isMastered = tot > 0 && done >= tot;
         const isAct = activePid === t.pid;
-        const prog = tot ? ` (${done}/${tot}${isMastered ? ' ✓' : ''})` : '';
+        const tqKey = `${subj.toLowerCase()}::${String(topic).toLowerCase()}::${String(t.pid).toLowerCase()}`;
+        const rQueue = (state.typeRetryQueue && Array.isArray(state.typeRetryQueue[tqKey])) ? state.typeRetryQueue[tqKey].filter(r => !solvedSet.has(r.dbId)) : [];
+        const retryTag = rQueue.length ? ` · 🔁${rQueue.length}` : '';
+        const tMeta = (state.typeMasteryMeta && state.typeMasteryMeta[tqKey]) ? state.typeMasteryMeta[tqKey] : null;
+        const isGold = Boolean(tMeta && tMeta.goldAt);
+        const lastTs = tMeta ? (tMeta.lastPracticedAt || tMeta.goldAt || tMeta.masteredAt || 0) : 0;
+        const isRusty = (isMastered && !rQueue.length) && lastTs > 0 && ((Date.now() - lastTs) >= 7 * 86400000);
+        const crownTag = isGold ? ' 👑' : (isMastered && !rQueue.length ? ' ✓' : '');
+        const rustTag = isRusty ? ' ⏳' : '';
+        const prog = tot ? ` (${done}/${tot}${crownTag}${rustTag}${retryTag})` : '';
         return `<button type="button" class="btn btn-sm ${isAct ? 'btn-primary' : ''}" data-dg-subtype="${t.pid.replace(/"/g, '&quot;')}" title="${t.pattern.replace(/"/g, '&quot;')}">${t.prefix}Type ${t.roman} · ${t.short}${prog}</button>`;
       })
     ];
@@ -9054,6 +9659,8 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgPatternChip')) $('dgPatternChip').textContent = selectionLabel;
     if ($('dgAdaptiveWhyChip')) $('dgAdaptiveWhyChip').style.display = 'none';
     if ($('dgBookQNumChip')) $('dgBookQNumChip').style.display = 'none';
+    if ($('dgRetryChip')) $('dgRetryChip').style.display = 'none';
+    if ($('dgTypeMasteredBanner')) $('dgTypeMasteredBanner').style.display = 'none';
     if ($('dgQuestionWrap')) {
       $('dgQuestionWrap').innerHTML = `
         <div style="padding:10px 0;">
@@ -11446,6 +12053,62 @@ create policy "Users manage own save" on public.hunter_saves
       const savedChap = (activeTopic && state.chapterProgress) ? state.chapterProgress[chapterKey(activeSubj, activeTopic)] : null;
 
       if (mode === 'unsolved') {
+        // 0. TYPE MASTERY SPACED MISTAKE RE-QUEUE:
+        // If practicing a Type or staged chapter (not a Mock Test), resurface mistakes after 3-question spacing
+        // until the aspirant solves every mistake of that Type correctly before moving to the next Type.
+        if (!window._rgGeneratingMock && activeTopic && typeof getTypeRetryKey === 'function') {
+          const activePidForRetry = (dgState && dgState.patternId)
+            ? dgState.patternId
+            : (working.find(x => x._dbId == null || !solvedSet.has(x._dbId)) || working[0] || {}).patternId || '';
+          const tKey = getTypeRetryKey(activeSubj, activeTopic, activePidForRetry);
+          const qArr = (state.typeRetryQueue && Array.isArray(state.typeRetryQueue[tKey])) ? state.typeRetryQueue[tKey] : [];
+          // Prune any already-correctly-solved questions from retry queue
+          const activeRetries = qArr.filter(r => r && r.dbId != null && !solvedSet.has(r.dbId));
+          if (state.typeRetryQueue && activeRetries.length !== qArr.length) {
+            state.typeRetryQueue[tKey] = activeRetries;
+          }
+          const curStep = (state.typeStepCount && Number(state.typeStepCount[tKey])) || 0;
+          const retryIdSet = new Set(activeRetries.map(r => r.dbId));
+
+          // 0a. Serve any due mistake ONLY after BOTH wide question gap (12 Qs) AND time cooldown (8 min) have elapsed
+          // so the aspirant cannot rely on short-term memory of the solution or option letter!
+          const nowTs = Date.now();
+          const dueEntry = activeRetries
+            .filter(r => (Number(r.dueAfter) || 0) <= curStep && (Number(r.dueAtTs) || 0) <= nowTs)
+            .sort((a, b) => (a.dueAfter || 0) - (b.dueAfter || 0))[0];
+          if (dueEntry) {
+            const dueQ = working.find(x => x._dbId === dueEntry.dbId);
+            if (dueQ) {
+              const baseRetry = { ...dueQ, _isTypeRetry: true, _retryWrongCount: dueEntry.wrongCount || 1, _retryPendingTotal: activeRetries.length };
+              return typeof shuffleRetryOptions === 'function' ? shuffleRetryOptions(baseRetry) : baseRetry;
+            }
+          }
+
+          // 0b. Prefer fresh unsolved questions of THIS Type that aren't cooling down in the retry queue;
+          // once fresh questions of this Type are exhausted, serve the earliest pending mistake immediately
+          // so the aspirant masters 100% of this Type BEFORE advancing to the next Type!
+          const sameTypeWorking = activePidForRetry
+            ? working.filter(x => String(x.patternId || '').toLowerCase() === String(activePidForRetry).toLowerCase())
+            : working;
+          const freshInType = sameTypeWorking.filter(x => x._dbId != null && !solvedSet.has(x._dbId) && !retryIdSet.has(x._dbId));
+          if (freshInType.length) {
+            const anchorId0 = savedChap ? (savedChap.lastAnsweredDbId || savedChap.lastDbId) : null;
+            const aIdx0 = anchorId0 != null ? freshInType.findIndex(x => x._dbId > anchorId0) : 0;
+            const pickedFresh = freshInType[aIdx0 >= 0 ? aIdx0 : 0];
+            if (pickedFresh && pickedFresh._dbId != null) window._seenCloudIds.add(pickedFresh._dbId);
+            return pickedFresh;
+          }
+          if (activeRetries.length) {
+            // All fresh questions of this Type are done -> serve oldest pending mistake with shuffled options
+            const nextRetry = activeRetries.slice().sort((a, b) => (a.dueAtTs || a.dueAfter || 0) - (b.dueAtTs || b.dueAfter || 0))[0];
+            const retryQ = working.find(x => x._dbId === nextRetry.dbId);
+            if (retryQ) {
+              const baseRetry = { ...retryQ, _isTypeRetry: true, _retryWrongCount: nextRetry.wrongCount || 1, _retryPendingTotal: activeRetries.length };
+              return typeof shuffleRetryOptions === 'function' ? shuffleRetryOptions(baseRetry) : baseRetry;
+            }
+          }
+        }
+
         // 1. If user closed the app while viewing an unsolved question in this chapter, resume that exact question first
         if (savedChap && savedChap.lastDbId != null) {
           const exactResume = working.find(
@@ -11686,6 +12349,826 @@ create policy "Users manage own save" on public.hunter_saves
       else setTimeout(idleRun, 1000);
     })();
   })();
+
+  /* =========================================================================
+   * TYPE MASTERY & SPACED MISTAKE RE-QUEUE ENGINE (shell-38)
+   * ========================================================================= */
+  function shuffleRetryOptions(q) {
+    if (!q || !Array.isArray(q.opts) || q.opts.length < 2 || typeof q.ans !== 'number') return q;
+    // Skip shuffle if any option refers to letter positions or "All/None of the above"
+    const unsafeRe = /\b(both|all of the|none of the|all of these|none of these|option\s*[a-d]|above|neither|either)\b/i;
+    if (q.opts.some(o => unsafeRe.test(String(o || '')))) return q;
+    const origAns = q.ans;
+    const pairs = q.opts.map((text, idx) => ({ text, isAns: idx === origAns }));
+    // Fisher-Yates shuffle, retrying up to 5 times so the correct answer moves to a different slot
+    for (let attempt = 0; attempt < 5; attempt++) {
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+      }
+      const newAns = pairs.findIndex(p => p.isAns);
+      if (newAns !== origAns || pairs.length <= 1) break;
+    }
+    const newAnsIdx = pairs.findIndex(p => p.isAns);
+    return { ...q, opts: pairs.map(p => p.text), ans: newAnsIdx, _optionsShuffled: newAnsIdx !== origAns };
+  }
+
+  function getTypeRetryKey(subj, topic, pid) {
+    return `${String(subj || 'Quant').toLowerCase()}::${String(topic || '').toLowerCase()}::${String(pid || '').toLowerCase()}`;
+  }
+
+  function getOrderedTypesForTopic(subj, topic) {
+    if (!topic) return [];
+    const pool = (window._cloudQuestions || []).filter(
+      x => String(x.subject || '').toLowerCase() === String(subj || 'Quant').toLowerCase() &&
+           String(x.topic || '').toLowerCase() === String(topic).toLowerCase()
+    );
+    const map = new Map();
+    pool.forEach(x => {
+      const st = getPatternStageIndex(x.pattern);
+      if (st === null) return;
+      const pid = x.patternId || `${subj}_${x.pattern}`;
+      if (!map.has(pid)) {
+        const patStr = String(x.pattern || '');
+        const rm = patStr.match(/\bType\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|IX|VIII|VII|VI|IV|V|III|II|I|X)(?:\s*\(([A-Z])\))?\b/i);
+        const label = rm ? `Type ${rm[1].toUpperCase()}${rm[2] ? '(' + rm[2].toUpperCase() + ')' : ''}` : `Type ${st}`;
+        map.set(pid, { st, pid, pattern: patStr, label });
+      }
+    });
+    return Array.from(map.values()).sort((a, b) => a.st - b.st);
+  }
+
+  function getTypeMasteryStatus(subj, topic, pid) {
+    if (!topic || !pid) return null;
+    const solvedSet = new Set(state.answeredDbIds || []);
+    const items = (window._cloudQuestions || []).filter(x => {
+      if (String(x.subject || '').toLowerCase() !== String(subj || 'Quant').toLowerCase()) return false;
+      if (String(x.topic || '').toLowerCase() !== String(topic).toLowerCase()) return false;
+      if (String(x.patternId || '').toLowerCase() !== String(pid).toLowerCase()) return false;
+      const yr = Number(x.year) || 0;
+      return (yr === 0 || yr < 2027) && !String(x.patternId || '').startsWith('db_2027');
+    });
+    const tKey = getTypeRetryKey(subj, topic, pid);
+    const remoteTot = (state.patternTotals && Number(state.patternTotals[tKey])) ? Number(state.patternTotals[tKey]) : 0;
+    const total = Math.max(remoteTot, items.length);
+    const solved = items.filter(x => x._dbId != null && solvedSet.has(x._dbId)).length;
+    const retries = (state.typeRetryQueue && Array.isArray(state.typeRetryQueue[tKey]))
+      ? state.typeRetryQueue[tKey].filter(r => r && r.dbId != null && !solvedSet.has(r.dbId))
+      : [];
+    const mastered = total > 0 && solved >= total && retries.length === 0;
+    const types = getOrderedTypesForTopic(subj, topic);
+    const curIdx = types.findIndex(t => String(t.pid).toLowerCase() === String(pid).toLowerCase());
+    const curType = curIdx >= 0 ? types[curIdx] : null;
+    const nextType = (curIdx >= 0 && curIdx + 1 < types.length) ? types[curIdx + 1] : null;
+    return { tKey, total, solved, pendingRetries: retries.length, mastered, curType, nextType };
+  }
+
+  function updateTypeMasteryUI(qObj = null) {
+    const box = $('dgTypeMasteryBox');
+    const banner = $('dgTypeMasteredBanner');
+    const retryChip = $('dgRetryChip');
+    if (!box || !banner) return;
+
+    const q = qObj || (dgState && dgState.currentQ);
+    const subj = (dgState && dgState.subject) || (q && q.subject) || 'Quant';
+    const topic = (dgState && dgState.topic) || (q && q.topic) || '';
+    const pid = (dgState && dgState.patternId) || (q && q.patternId) || '';
+
+    if (retryChip) {
+      if (q && q._isTypeRetry) {
+        const wc = q._retryWrongCount || 1;
+        retryChip.textContent = `🔁 Retry Mistake${wc > 1 ? ` (×${wc})` : ''}${q._optionsShuffled ? ' · Options Shuffled' : ''} · Solve to Master`;
+        retryChip.style.display = 'inline-flex';
+      } else {
+        retryChip.style.display = 'none';
+      }
+    }
+
+    if (!topic || !pid || (smartQueue && smartQueue.active)) {
+      box.style.display = 'none';
+      banner.style.display = 'none';
+      return;
+    }
+
+    const st = getTypeMasteryStatus(subj, topic, pid);
+    if (!st || st.total === 0) {
+      box.style.display = 'none';
+      banner.style.display = 'none';
+      return;
+    }
+
+    box.style.display = 'block';
+    const pct = Math.min(100, Math.round((st.solved / st.total) * 100));
+    const typeName = (st.curType && st.curType.label) || 'Current Type';
+    if ($('dgTypeMasteryLabel')) {
+      $('dgTypeMasteryLabel').textContent = `🎯 ${typeName} Mastery: ${st.solved} / ${st.total} Solved Correctly (${pct}%)`;
+    }
+    const rChip = $('dgTypeRetryCountChip');
+    if (rChip) {
+      if (st.pendingRetries > 0) {
+        rChip.textContent = `🔁 ${st.pendingRetries} Mistake${st.pendingRetries > 1 ? 's' : ''} Queued for Retry`;
+        rChip.className = 'chip chip-warn';
+      } else if (st.mastered) {
+        rChip.textContent = `🏆 Mastered (0 Mistakes Left)`;
+        rChip.className = 'chip chip-ok';
+      } else {
+        rChip.textContent = `✨ 0 Mistakes Pending`;
+        rChip.className = 'chip chip-ok';
+      }
+    }
+    if ($('dgTypeMasteryFill')) $('dgTypeMasteryFill').style.width = `${pct}%`;
+
+    if (st.mastered) {
+      banner.style.display = 'flex';
+      if ($('dgTypeMasteredTitle')) {
+        $('dgTypeMasteredTitle').textContent = `🏆 ${typeName} Mastered! (${st.solved}/${st.total} Solved Correctly)`;
+      }
+      if ($('dgTypeMasteredSub')) {
+        $('dgTypeMasteredSub').textContent = st.nextType
+          ? `Every question and mistake in ${typeName} is conquered. Ready to unlock ${st.nextType.label}!`
+          : `You conquered all types in ${topic}! Pick your next chapter to keep climbing.`;
+      }
+      const advBtn = $('dgAdvanceNextTypeBtn');
+      if (advBtn) {
+        if (st.nextType) {
+          advBtn.style.display = 'inline-flex';
+          advBtn.textContent = `▶ Move to ${st.nextType.label} →`;
+          advBtn.dataset.nextPid = st.nextType.pid;
+          advBtn.dataset.nextSubj = subj;
+          advBtn.dataset.nextTopic = topic;
+        } else {
+          advBtn.style.display = 'none';
+        }
+      }
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function recordTypeMasteryOutcome(q, isCorrect) {
+    if (!q || q._dbId == null || !q.topic || !q.patternId) return;
+    if (!state.typeRetryQueue || typeof state.typeRetryQueue !== 'object') state.typeRetryQueue = {};
+    if (!state.typeStepCount || typeof state.typeStepCount !== 'object') state.typeStepCount = {};
+
+    const tKey = getTypeRetryKey(q.subject, q.topic, q.patternId);
+    state.typeStepCount[tKey] = (Number(state.typeStepCount[tKey]) || 0) + 1;
+    const step = state.typeStepCount[tKey];
+    if (!Array.isArray(state.typeRetryQueue[tKey])) state.typeRetryQueue[tKey] = [];
+    const queue = state.typeRetryQueue[tKey];
+    const idx = queue.findIndex(r => r && r.dbId === q._dbId);
+
+    if (isCorrect) {
+      if (idx >= 0) {
+        queue.splice(idx, 1);
+        const rem = queue.length;
+        toast(rem > 0
+          ? `✅ Mistake conquered! ${rem} queued mistake${rem > 1 ? 's' : ''} left to master this Type.`
+          : `🔥 All queued mistakes cleared! Keep going to master this Type.`);
+      }
+    } else {
+      // Schedule this mistake after a wide gap (12 questions + 8 min cooldown, or end-of-type pass)
+      // with shuffled options so the aspirant genuinely re-solves instead of remembering the option letter!
+      const spacing = 12;
+      const cooldownMs = 8 * 60 * 1000;
+      const dueAtTs = Date.now() + cooldownMs;
+      if (idx >= 0) {
+        queue[idx].wrongCount = (queue[idx].wrongCount || 1) + 1;
+        queue[idx].dueAfter = step + spacing;
+        queue[idx].dueAtTs = dueAtTs;
+      } else {
+        queue.push({ dbId: q._dbId, dueAfter: step + spacing, dueAtTs, wrongCount: 1 });
+      }
+      toast(`🔁 Queued for later retry with shuffled options (${queue.length} mistake${queue.length > 1 ? 's' : ''} pending in this Type)`);
+    }
+
+    const st = getTypeMasteryStatus(q.subject, q.topic, q.patternId);
+    if (st && st.mastered) {
+      const pKey = q.patternId;
+      if (!state.patternStats[pKey]) {
+        state.patternStats[pKey] = { subject: q.subject, name: q.pattern, attempts: st.total, correct: st.solved, totalTime: 0, mastered: true };
+      } else {
+        state.patternStats[pKey].mastered = true;
+      }
+      if (!state.typeMasteryMeta || typeof state.typeMasteryMeta !== 'object') state.typeMasteryMeta = {};
+      const tm = state.typeMasteryMeta[tKey] || {};
+      if (!tm.masteredAt) tm.masteredAt = Date.now();
+      tm.lastPracticedAt = Date.now();
+      state.typeMasteryMeta[tKey] = tm;
+    }
+
+    saveState();
+    updateTypeMasteryUI(q);
+    if (dgState && dgState.topic && typeof renderSubTypeBar === 'function') {
+      renderSubTypeBar(dgState.subject || q.subject, dgState.topic, dgState.patternId || '');
+    }
+  }
+
+  if ($('dgAdvanceNextTypeBtn')) {
+    $('dgAdvanceNextTypeBtn').addEventListener('click', () => {
+      const btn = $('dgAdvanceNextTypeBtn');
+      const nextPid = btn.dataset.nextPid || '';
+      const subj = btn.dataset.nextSubj || dgState.subject || 'Quant';
+      const topic = btn.dataset.nextTopic || dgState.topic || '';
+      if (!nextPid) return;
+      smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
+      dgState.subject = subj;
+      dgState.topic = topic;
+      dgState.patternId = nextPid;
+      dgState.mode = 'mastery';
+      dgState.active = true;
+      if ($('dungeonPatternSel')) $('dungeonPatternSel').value = nextPid;
+      if (typeof renderSubTypeBar === 'function') renderSubTypeBar(subj, topic, nextPid);
+      $('dgTypeMasteredBanner').style.display = 'none';
+      nextDungeonQuestion();
+      toast(`🚀 Unlocked & started ${btn.textContent.replace('▶ Move to ', '').replace(' →', '')}!`);
+    });
+  }
+
+  const _prevNextDgMastery = nextDungeonQuestion;
+  nextDungeonQuestion = function() {
+    _prevNextDgMastery();
+    updateTypeMasteryUI(dgState && dgState.currentQ);
+  };
+
+  const _prevHandleDgMastery = handleDungeonAnswer;
+  handleDungeonAnswer = function(choiceIdx) {
+    const q = dgState && dgState.currentQ;
+    const wasAnswered = dgState && dgState.answered;
+    _prevHandleDgMastery(choiceIdx);
+    if (!wasAnswered && q) {
+      const isCorrect = choiceIdx === q.ans;
+      recordTypeMasteryOutcome(q, isCorrect);
+    }
+  };
+
+  window.getTypeRetryKey = getTypeRetryKey;
+  window.shuffleRetryOptions = shuffleRetryOptions;
+  window.getTypeMasteryStatus = getTypeMasteryStatus;
+  window.recordTypeMasteryOutcome = recordTypeMasteryOutcome;
+  window.updateTypeMasteryUI = updateTypeMasteryUI;
+
+  /* =========================================================================
+   * CHAPTER & TYPE MASTERY SUITE (shell-40):
+   * 1. Blind Type Recognition Drill   2. Timed Type Gold Gate (5Q · 35s)
+   * 3. 7-Day Rust Detector & Refresh  4. Pre-Type 1-Min Formula Cheat Strip
+   * 5. Chapter Killer Qs Auto-Playlist 6. 26-Chapter Mastery Map
+   * ========================================================================= */
+  const CHAPTER_CHEAT_SHEETS = {
+    'percentage': [
+      '<strong>Fraction ↔ % Core:</strong> 1/6 = 16⅔%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11%, 1/11 = 9.09%, 1/12 = 8.33%.',
+      '<strong>Successive Change:</strong> x + y + (xy)/100 · Price × Consumption = Expenditure (inverse ratio when Exp is constant).',
+      '<strong>Exam Trap:</strong> Always check the base ("more/less than <em>B</em>" → denominator is B).'
+    ],
+    'profit & loss': [
+      '<strong>Core Link:</strong> CP × (100 + P%) = SP = MP × (100 − D%) ⇒ CP/MP = (100 − D%)/(100 + P%).',
+      '<strong>Dishonest Dealer:</strong> Profit% = [(True Wt − False Wt) / False Wt] × 100 · Multiply ratios for markup + false weight.',
+      '<strong>Same SP Trick:</strong> +x% and −x% on equal SP always gives net Loss = x²/100 %.'
+    ],
+    'discount': [
+      '<strong>Equivalent Discount:</strong> D_eq = d₁ + d₂ − (d₁d₂)/100 · "Buy x Get y Free" ⇒ D% = [y / (x + y)] × 100.',
+      '<strong>CP to MP Ratio:</strong> CP : MP = (100 − D) : (100 + P). Works in 1 step for 80% of SSC CGL Discount PYQs.'
+    ],
+    'simple interest': [
+      '<strong>Zero-Formula Ratio:</strong> SI = (R × T)% of Principal · If sum becomes n times in T yrs ⇒ (n − 1) × 100 = R × T.',
+      '<strong>Installment Shortcut:</strong> Equal Installment = (100A) / [100t + Rt(t − 1)/2].'
+    ],
+    'compound interest': [
+      '<strong>2-Yr & 3-Yr Trees:</strong> 2-yr CI − SI = P(R/100)² · 3-yr CI − SI = P(R/100)²(3 + R/100).',
+      '<strong>Effective 2-Yr Rate:</strong> 2R + R²/100 · Half-yearly ⇒ R/2, 2T · Quarterly ⇒ R/4, 4T.'
+    ],
+    'ratio': [
+      '<strong>Cross-Product Method:</strong> For (ax + c)/(bx + d) = p/q, cross-multiply ratios directly instead of writing equations.',
+      '<strong>Coins & Mixtures:</strong> Always convert Value ratio ↔ Number ratio using denomination before equating total.'
+    ],
+    'proportion': [
+      '<strong>3 Key Means:</strong> Mean = √(ab) · Third = b²/a · Fourth = bc/a · Componendo-Dividendo when (a+b)/(a−b) appears.'
+    ],
+    'age': [
+      '<strong>Constant Difference Law:</strong> Age gap between two people NEVER changes — equalize ratio differences first!'
+    ],
+    'partnership': [
+      '<strong>Profit Share:</strong> Profit ∝ Capital × Time · Working partner salary is deducted from total profit BEFORE ratio split.'
+    ],
+    'mixture & alligation': [
+      '<strong>Alligation Rule:</strong> (Dearer − Mean) : (Mean − Cheaper) = Qty_Cheaper : Qty_Dearer (always use same unit: CP or % milk).',
+      '<strong>Repeated Replacement:</strong> Final Conc = Initial × (1 − x/V)ⁿ.'
+    ],
+    'average': [
+      '<strong>Deviation Shortcut:</strong> Pick a clean assumed mean; sum of deviations = 0. Saves 20s on large 5-digit averages.',
+      '<strong>Replacement/Inclusion:</strong> New Avg = Old Avg ± (Change / New Count).'
+    ],
+    'time & work': [
+      '<strong>LCM Efficiency Method:</strong> Total Work = LCM(days) · Efficiency = Work/Days · MDH Rule: (M₁D₁H₁)/W₁ = (M₂D₂H₂)/W₂.',
+      '<strong>Leaving Before Completion:</strong> Add the work of whoever leaves X days early to Total Work and divide by combined efficiency.'
+    ],
+    'pipe & cistern': [
+      '<strong>Sign Discipline:</strong> Filling pipes = +Efficiency, Emptying/Leak pipes = −Efficiency. Watch for alternate-hour last-hour overshoot!'
+    ],
+    'time speed & distance': [
+      '<strong>Unit Switch:</strong> km/h → m/s (× 5/18) · m/s → km/h (× 18/5) · Avg Speed (equal dist) = 2xy/(x + y).',
+      '<strong>Constant Distance:</strong> Speed ∝ 1/Time · Late/Early Formula: D = [S₁S₂ / |S₁ − S₂|] × Δt.'
+    ],
+    'boat & stream': [
+      '<strong>4-Line Anchor:</strong> D = B + S, U = B − S ⇒ B = (D + U)/2, S = (D − U)/2 · Round-trip: D = T(B² − S²)/(2B).'
+    ],
+    'number system': [
+      '<strong>Divisibility Trio:</strong> 8 (last 3 digits), 9 (digit sum), 11 (|odd − even sum| = 0 or 11), 72 = 8×9, 88 = 8×11.',
+      '<strong>Unit Digit & Remainders:</strong> Cyclicity of 4 for powers · Fermat/Euler totient for large powers mod prime.'
+    ],
+    'lcm & hcf': [
+      '<strong>Golden Product:</strong> a × b = HCF × LCM · Numbers are Hx and Hy where gcd(x, y) = 1 · LCM = Hxy.'
+    ],
+    'simplification': [
+      '<strong>VBODMAS Order:</strong> Vinculum (bar) → Brackets → Of (binds tighter than ÷!) → Division → Multiplication → Add/Sub.'
+    ],
+    'surds & indices': [
+      '<strong>Conjugate Trick:</strong> 1/(√a − √b) = (√a + √b)/(a − b) · √(a + b ± 2√ab) = √a ± √b.'
+    ],
+    'algebra': [
+      '<strong>Reciprocal Ladder:</strong> x + 1/x = k ⇒ x² + 1/x² = k² − 2 · x³ + 1/x³ = k³ − 3k · x⁵ + 1/x⁵ = (x²+1/x²)(x³+1/x³) − k.',
+      '<strong>Cubic Identity:</strong> a³ + b³ + c³ − 3abc = (a+b+c)[(a+b+c)² − 3(ab+bc+ca)] = ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²].',
+      '<strong>Value Putting:</strong> If equations < variables, set extra variables to 0 or 1 (never make denominator 0!).'
+    ],
+    'geometry': [
+      '<strong>Triangle Centers:</strong> Incenter ∠BIC = 90° + A/2 · Circumcenter ∠BOC = 2A · Orthocenter ∠BHC = 180° − A.',
+      '<strong>Circle Power Theorems:</strong> PA·PB = PC·PD = PT² · Alternate Segment Theorem: ∠tangent-chord = inscribed angle.'
+    ],
+    'coordinate geometry': [
+      '<strong>Fast Lines:</strong> Slope m = (y₂−y₁)/(x₂−x₁) · Perpendicular ⇒ m₁m₂ = −1 · Area = ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|.'
+    ],
+    'mensuration 2d': [
+      '<strong>Triplets Save Lives:</strong> (3,4,5), (5,12,13), (7,24,25), (8,15,17), (9,40,41) · Equilateral Δ: Area = (√3/4)a², r = a/2√3, R = a/√3.',
+      '<strong>Scaling Rule:</strong> If side scales by k, Perimeter ×k and Area ×k².'
+    ],
+    'mensuration 3d': [
+      '<strong>Volume Conservation:</strong> Melting/recasting keeps Volume equal · Frustum V = (πh/3)(R² + r² + Rr).',
+      '<strong>Prism & Pyramid:</strong> Prism V = Base Area × h · Pyramid V = ⅓ × Base Area × h · CSA = ½ × Perimeter × slant height.'
+    ],
+    'trigonometry': [
+      '<strong>Reciprocal Pairs:</strong> secθ + tanθ = k ⇒ secθ − tanθ = 1/k · cosecθ + cotθ = k ⇒ cosecθ − cotθ = 1/k.',
+      '<strong>Value Putting:</strong> Put θ = 45° (for sin/cos/tan) or 0°/90° when options are constants and no 0/0 occurs.'
+    ],
+    'height & distance': [
+      '<strong>Standard Ratios:</strong> 30°–60°–90° ⇒ 1 : √3 : 2 · 45°–45°–90° ⇒ 1 : 1 : √2 · 30° & 60° combo ⇒ d = h(√3 − 1/√3) = 2h/√3.'
+    ],
+    'statistics & probability': [
+      '<strong>Empirical Relation:</strong> Mode = 3·Median − 2·Mean · Variance = σ² · CV = (σ/Mean) × 100.'
+    ],
+    'data interpretation': [
+      '<strong>Approximation First:</strong> Round to 2–3 significant digits when options are > 5% apart; convert pie degrees × (100/360) = × 5/18.'
+    ]
+  };
+
+  function getCheatLinesForTopic(subj, topic, patName) {
+    const tLow = String(topic || '').toLowerCase();
+    for (const [k, lines] of Object.entries(CHAPTER_CHEAT_SHEETS)) {
+      if (tLow.includes(k) || k.includes(tLow)) return lines;
+    }
+    const sLow = String(subj || '').toLowerCase();
+    if (sLow === 'reasoning') return [
+      '<strong>Pattern Scan Order:</strong> Difference → Double Difference → Squares/Cubes (±1) → Prime/Alternate series.',
+      '<strong>Coding & Syllogism:</strong> Write EJOTY (5-10-15-20-25) & opposite pairs (AZ, BY, CX) mentally; use 100-50 or clean Venn.'
+    ];
+    if (sLow === 'english') return [
+      '<strong>Grammar First:</strong> Check Subject-Verb agreement, Tense consistency, and Preposition pairs before judging meaning.',
+      '<strong>Voice/Narration:</strong> Eliminate by helping-verb tense shift first — solves 90% of CGL Voice/Narration in under 15s.'
+    ];
+    return [
+      '<strong>CGL Precision Rule:</strong> Read the final line first to confirm what is asked, eliminate 2 options fast, and verify units.'
+    ];
+  }
+
+  function getChapterKillerQuestions(subj, topic) {
+    const sLow = String(subj || 'Quant').toLowerCase();
+    const tLow = String(topic || '').toLowerCase();
+    const pool = (window._cloudQuestions || []).filter(x =>
+      String(x.subject || '').toLowerCase() === sLow &&
+      (!tLow || String(x.topic || '').toLowerCase() === tLow)
+    );
+    const killerMap = state.killerQs || {};
+    const solvedMap = state.solvedById || {};
+    return pool.filter(x => {
+      if (x._dbId == null) return false;
+      const kRec = killerMap[String(x._dbId)];
+      if (kRec && !kRec.conquered && ((kRec.misses || 0) >= 2 || (kRec.maxSec || 0) > 60)) return true;
+      const sRec = solvedMap[String(x._dbId)];
+      if (sRec && sRec.ok === 0 && ((sRec.sec || 0) > 60 || (sRec.tries || 0) >= 2)) return true;
+      return false;
+    });
+  }
+
+  function getChapterRustyTypes(subj, topic) {
+    const types = getOrderedTypesForTopic(subj, topic);
+    const now = Date.now();
+    const RUST_MS = 7 * 86400000;
+    return types.filter(t => {
+      const st = getTypeMasteryStatus(subj, topic, t.pid);
+      if (!st || !st.mastered) return false;
+      const m = (state.typeMasteryMeta && state.typeMasteryMeta[st.tKey]) || null;
+      const lastTs = m ? (m.lastPracticedAt || m.goldAt || m.masteredAt || 0) : 0;
+      return lastTs > 0 && (now - lastTs) >= RUST_MS;
+    });
+  }
+
+  function updateChapterToolsBar(subj, topic, activePid = '') {
+    const bar = $('dgChapterToolsBar');
+    if (!bar) return;
+    if (!topic) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+
+    const killers = getChapterKillerQuestions(subj, topic);
+    const kBtn = $('dgKillerQsBtn');
+    if (kBtn) {
+      kBtn.textContent = `🔥 Killer Qs (${killers.length})`;
+      kBtn.classList.toggle('btn-danger', killers.length > 0);
+    }
+
+    const rusty = getChapterRustyTypes(subj, topic);
+    const rBtn = $('dgRustRefreshBtn');
+    if (rBtn) {
+      rBtn.textContent = rusty.length ? `⏳ Rust Refresh (${rusty.length} Fading)` : '⏳ Quick Refresh (3Q)';
+      rBtn.classList.toggle('btn-primary', rusty.length > 0);
+    }
+
+    const gBtn = $('dgGoldGateBtn');
+    if (gBtn) {
+      const st = activePid ? getTypeMasteryStatus(subj, topic, activePid) : null;
+      const tMeta = (st && state.typeMasteryMeta && state.typeMasteryMeta[st.tKey]) || null;
+      gBtn.textContent = (tMeta && tMeta.goldAt) ? '👑 Re-Test Gold Gate' : '👑 Gold Gate (5Q · 35s)';
+    }
+  }
+
+  function updateCheatStripUI(qObj = null) {
+    const strip = $('dgCheatStrip');
+    if (!strip) return;
+    // Hide during Gold Gate (no hints) or Blind Mode (no spoilers)
+    if (smartQueue && smartQueue.active && (smartQueue.mode === 'gold_gate' || smartQueue.mode === 'blind_chapter')) {
+      strip.style.display = 'none';
+      return;
+    }
+    const q = qObj || (dgState && dgState.currentQ);
+    const subj = (dgState && dgState.subject) || (q && q.subject) || 'Quant';
+    const topic = (dgState && dgState.topic) || (q && q.topic) || '';
+    const pid = (dgState && dgState.patternId) || (q && q.patternId) || '';
+    if (!topic) { strip.style.display = 'none'; return; }
+
+    strip.style.display = 'block';
+    const patName = (q && q.pattern) || '';
+    if ($('dgCheatStripTitle')) {
+      $('dgCheatStripTitle').textContent = `⚡ 1-Min Shortcut Strip · ${topic}`;
+    }
+    const lines = getCheatLinesForTopic(subj, topic, patName);
+    if ($('dgCheatStripBody')) {
+      $('dgCheatStripBody').innerHTML = `<ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    // Per-Type Speed Benchmark Badge
+    const benchChip = $('dgTypeSpeedBenchChip');
+    if (benchChip) {
+      const budget = SPEED_BUDGET[subj] || 42;
+      const tKey = pid ? getTypeRetryKey(subj, topic, pid) : '';
+      const tm = (tKey && state.typeMasteryMeta && state.typeMasteryMeta[tKey]) || null;
+      if (tm && tm.attempts > 0) {
+        const acc = Math.round((tm.correct / tm.attempts) * 100);
+        const avg = tm.avgSec || 0;
+        const delta = Math.round(avg - budget);
+        benchChip.style.display = 'inline-flex';
+        if (avg <= budget) {
+          benchChip.className = 'chip chip-ok';
+          benchChip.textContent = `⚡ ${acc}% Acc · ${avg}s avg (Under ${budget}s CGL Pace)`;
+        } else {
+          benchChip.className = 'chip chip-warn';
+          benchChip.textContent = `⚠️ ${acc}% Acc · ${avg}s avg (+${delta}s over ${budget}s pace)`;
+        }
+      } else {
+        benchChip.style.display = 'none';
+      }
+    }
+  }
+
+  function stopGoldGateTimer() {
+    if (dgState && dgState.goldTimerId) {
+      clearInterval(dgState.goldTimerId);
+      dgState.goldTimerId = null;
+    }
+    const tPill = $('dgTimer') && $('dgTimer').parentElement;
+    if (tPill) tPill.classList.remove('gold-timer-urgent');
+  }
+
+  function launchBlindTypeDrill() {
+    const subj = (dgState && dgState.subject) || ($('dungeonSubjectSel') && $('dungeonSubjectSel').value) || 'Quant';
+    const topic = (dgState && dgState.topic) || '';
+    if (!topic) { toast('Select a chapter first to launch a Blind Type Recognition Drill.'); return; }
+    const pool = (window._cloudQuestions || []).filter(x =>
+      String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
+      String(x.topic || '').toLowerCase() === topic.toLowerCase() &&
+      (Number(x.year) || 0) < 2027
+    );
+    if (pool.length < 3) { toast('Load at least 3 questions in this chapter first.'); return; }
+
+    // Prefer mixing across completed/practiced types if >=2 exist, otherwise all types in the chapter
+    const types = getOrderedTypesForTopic(subj, topic);
+    const solvedSet = new Set(state.answeredDbIds || []);
+    const practicedPids = new Set(types.filter(t => pool.some(x => x.patternId === t.pid && solvedSet.has(x._dbId))).map(t => t.pid));
+    let cand = practicedPids.size >= 2 ? pool.filter(x => practicedPids.has(x.patternId)) : pool.slice();
+    const shuffled = cand.slice().sort(() => Math.random() - 0.5).slice(0, 15).map(q => shuffleRetryOptions({ ...q, _adaptiveReason: `🎭 Blind Type Drill · ${topic}` }));
+
+    stopGoldGateTimer();
+    smartQueue = { active: true, mode: 'blind_chapter', items: shuffled, idx: 0, hideTopic: true, meta: { subj, topic } };
+    dgState.active = true; dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `🎭 Blind Type Drill · ${topic}`);
+    nextDungeonQuestion();
+    toast(`🎭 Blind Type Drill started (${shuffled.length} mixed Qs — Type badge hidden until answered!)`);
+  }
+
+  function launchGoldGateSprint(overrideSubj, overrideTopic, overridePid) {
+    const subj = overrideSubj || (dgState && dgState.subject) || 'Quant';
+    const topic = overrideTopic || (dgState && dgState.topic) || '';
+    const pid = overridePid || (dgState && dgState.patternId) || '';
+    if (!topic || !pid) { toast('Tap any specific Type (e.g. Type I, Type II) first to take its 5Q Gold Gate!'); return; }
+
+    const pool = (window._cloudQuestions || []).filter(x =>
+      String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
+      String(x.topic || '').toLowerCase() === topic.toLowerCase() &&
+      String(x.patternId || '').toLowerCase() === pid.toLowerCase() &&
+      (Number(x.year) || 0) < 2027
+    );
+    if (!pool.length) { toast('No questions loaded for this Type yet — wait a second for sync.'); return; }
+
+    const picked = pool.slice().sort(() => Math.random() - 0.5).slice(0, 5).map(q => shuffleRetryOptions({ ...q, _isGoldGate: true, _adaptiveReason: '👑 Timed Gold Gate (35s/Q · No Hints)' }));
+    stopGoldGateTimer();
+    smartQueue = {
+      active: true, mode: 'gold_gate', items: picked, idx: 0, hideTopic: false,
+      meta: { subj, topic, pid, tKey: getTypeRetryKey(subj, topic, pid), correct: 0, totalTime: 0, total: picked.length }
+    };
+    dgState.active = true; dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `👑 Gold Gate · ${topic}`);
+    nextDungeonQuestion();
+    toast(`👑 Gold Gate Live! Solve ${picked.length} Qs at ≥80% accuracy & ≤35s avg (no hints).`);
+  }
+
+  function launchRustRefreshDrill() {
+    const subj = (dgState && dgState.subject) || 'Quant';
+    const topic = (dgState && dgState.topic) || '';
+    if (!topic) { toast('Select a chapter first.'); return; }
+    const rusty = getChapterRustyTypes(subj, topic);
+    const pool = (window._cloudQuestions || []).filter(x =>
+      String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
+      String(x.topic || '').toLowerCase() === topic.toLowerCase() &&
+      (Number(x.year) || 0) < 2027
+    );
+    let cand = rusty.length
+      ? pool.filter(x => rusty.some(r => r.pid === x.patternId))
+      : pool.filter(x => (state.answeredDbIds || []).includes(x._dbId));
+    if (!cand.length) cand = pool;
+    const picked = cand.slice().sort(() => Math.random() - 0.5).slice(0, 3).map(q => shuffleRetryOptions({ ...q, _adaptiveReason: '⏳ 3Q Retention Refresh' }));
+    if (!picked.length) { toast('No questions loaded yet for refresh.'); return; }
+    stopGoldGateTimer();
+    smartQueue = { active: true, mode: 'rust_refresh', items: picked, idx: 0, hideTopic: false, meta: { subj, topic } };
+    dgState.active = true; dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `⏳ 3Q Retention Refresh · ${topic}`);
+    nextDungeonQuestion();
+    toast(`⏳ Launching 3-Question Retention Refresh for ${topic}!`);
+  }
+
+  function launchKillerQsDrill() {
+    const subj = (dgState && dgState.subject) || 'Quant';
+    const topic = (dgState && dgState.topic) || '';
+    if (!topic) { toast('Select a chapter first.'); return; }
+    const killers = getChapterKillerQuestions(subj, topic);
+    if (!killers.length) {
+      toast('✨ Zero Killer Qs in this chapter! Questions missed 2+ times or taking >60s appear here automatically.');
+      return;
+    }
+    const picked = killers.slice(0, 15).map(q => shuffleRetryOptions({ ...q, _adaptiveReason: '🔥 Chapter Killer Q (Missed 2+× or >60s)' }));
+    stopGoldGateTimer();
+    smartQueue = { active: true, mode: 'killer_qs', items: picked, idx: 0, hideTopic: false, meta: { subj, topic } };
+    dgState.active = true; dgState.sessionCount = 0; dgState.sessionCorrect = 0; dgState.sessionTime = 0; dgState.streak = 0;
+    if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `🔥 Killer Qs · ${topic}`);
+    nextDungeonQuestion();
+    toast(`🔥 Killer Qs Playlist started (${picked.length} high-trap questions with shuffled options)!`);
+  }
+
+  function renderChapterMasteryMap() {
+    const grid = $('dgChapterMapGrid');
+    if (!grid) return;
+    const subj = (dgState && dgState.subject) || ($('dungeonSubjectSel') && $('dungeonSubjectSel').value) || 'Quant';
+    const subjLow = subj.toLowerCase();
+    const allQs = (window._cloudQuestions || []).filter(x => String(x.subject || '').toLowerCase() === subjLow && (Number(x.year) || 0) < 2027);
+    const solvedSet = new Set(state.answeredDbIds || []);
+    const budget = SPEED_BUDGET[subj] || 42;
+
+    // Collect chapters from topicTotals + loaded cloud questions
+    const chapSet = new Set();
+    Object.keys(state.topicTotals || {}).forEach(k => {
+      const parts = k.split('::');
+      if (parts.length === 2 && parts[0] === subjLow) chapSet.add(parts[1]);
+    });
+    allQs.forEach(x => { if (x.topic) chapSet.add(String(x.topic).trim().toLowerCase()); });
+
+    // Preserve canonical display names
+    const nameMap = {};
+    allQs.forEach(x => { if (x.topic) nameMap[String(x.topic).trim().toLowerCase()] = String(x.topic).trim(); });
+    const chapters = Array.from(chapSet).map(k => nameMap[k] || k.replace(/\w/g, c => c.toUpperCase())).sort((a, b) => a.localeCompare(b));
+
+    if ($('dgChapterMapTitle')) $('dgChapterMapTitle').textContent = `🗺️ ${chapters.length || 26}-Chapter Exam-Readiness Map (${subj})`;
+
+    if (!chapters.length) {
+      grid.innerHTML = `<div class="muted" style="padding:10px 0;">Chapters are syncing from your question bank...</div>`;
+      return;
+    }
+
+    grid.innerHTML = chapters.map(ch => {
+      const chLow = ch.toLowerCase();
+      const chQs = allQs.filter(x => String(x.topic || '').toLowerCase() === chLow);
+      const remoteTot = (state.topicTotals && Number(state.topicTotals[`${subjLow}::${chLow}`])) || 0;
+      const total = Math.max(remoteTot, chQs.length);
+      const solved = chQs.filter(x => x._dbId != null && solvedSet.has(x._dbId)).length;
+      const pct = total ? Math.min(100, Math.round((solved / total) * 100)) : 0;
+
+      const types = getOrderedTypesForTopic(subj, ch);
+      let masteredTypes = 0, goldTypes = 0, totalAtt = 0, totalCor = 0, totalTime = 0;
+      types.forEach(t => {
+        const st = getTypeMasteryStatus(subj, ch, t.pid);
+        if (st && st.mastered) masteredTypes++;
+        const tm = (st && state.typeMasteryMeta && state.typeMasteryMeta[st.tKey]) || null;
+        if (tm && tm.goldAt) goldTypes++;
+        if (tm && tm.attempts) {
+          totalAtt += tm.attempts;
+          totalCor += tm.correct || 0;
+          totalTime += tm.totalTime || 0;
+        }
+      });
+      const acc = totalAtt ? Math.round((totalCor / totalAtt) * 100) : 0;
+      const avgSec = totalAtt ? Math.round(totalTime / totalAtt) : 0;
+      const killerCnt = getChapterKillerQuestions(subj, ch).length;
+
+      let statusText = '⏳ Untouched', statusCls = 'chip';
+      if (types.length > 0 && goldTypes === types.length) { statusText = '👑 Exam-Ready'; statusCls = 'chip chip-ok'; }
+      else if (pct >= 80 && avgSec > 0 && avgSec <= budget) { statusText = '✅ Strong'; statusCls = 'chip chip-ok'; }
+      else if (avgSec > budget && totalAtt >= 3) { statusText = '🐢 Too Slow'; statusCls = 'chip chip-warn'; }
+      else if (solved > 0) { statusText = '⚡ In Progress'; statusCls = 'chip'; }
+
+      return `
+        <div class="cmap-tile" data-cmap-topic="${escapeHtmlSafe(ch)}">
+          <div class="cmap-head">
+            <span>${escapeHtmlSafe(ch)}</span>
+            <span class="${statusCls}" style="font-size:10px;padding:2px 7px;white-space:nowrap;">${statusText}</span>
+          </div>
+          <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
+          <div class="cmap-meta">
+            <span>📘 ${solved}/${total} Qs (${pct}%)</span>
+            ${types.length ? `<span>🎯 ${masteredTypes}/${types.length} Types</span>` : ''}
+            ${goldTypes ? `<span>👑 ${goldTypes}</span>` : ''}
+            ${totalAtt ? `<span>${acc}% · ${avgSec}s</span>` : ''}
+            ${killerCnt ? `<span style="color:var(--danger);font-weight:700;">🔥 ${killerCnt}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-cmap-topic]').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const chosen = tile.dataset.cmapTopic;
+        if ($('dgChapterMapPanel')) $('dgChapterMapPanel').style.display = 'none';
+        const matchBtn = Array.from(document.querySelectorAll('#dgTopicChipsBar [data-dg-topic]'))
+          .find(b => String(b.dataset.dgTopic || '').toLowerCase() === chosen.toLowerCase());
+        if (matchBtn) {
+          matchBtn.click();
+        } else {
+          dgState.subject = subj;
+          dgState.topic = chosen;
+          dgState.patternId = null;
+          if (typeof renderSubTypeBar === 'function') renderSubTypeBar(subj, chosen, '');
+          toast(`📘 Opened ${chosen}`);
+        }
+      });
+    });
+  }
+
+  // Wire all new buttons cleanly
+  if ($('dgCheatStripToggle')) {
+    $('dgCheatStripToggle').addEventListener('click', () => {
+      const strip = $('dgCheatStrip');
+      if (!strip) return;
+      const open = strip.classList.toggle('open');
+      if ($('dgCheatToggleLbl')) $('dgCheatToggleLbl').textContent = open ? 'Hide Shortcuts ▴' : 'Show Shortcuts ▾';
+    });
+  }
+  if ($('dgBlindDrillBtn')) $('dgBlindDrillBtn').addEventListener('click', launchBlindTypeDrill);
+  if ($('dgGoldGateBtn')) $('dgGoldGateBtn').addEventListener('click', () => launchGoldGateSprint());
+  if ($('dgBannerGoldBtn')) $('dgBannerGoldBtn').addEventListener('click', () => launchGoldGateSprint());
+  if ($('dgRustRefreshBtn')) $('dgRustRefreshBtn').addEventListener('click', launchRustRefreshDrill);
+  if ($('dgKillerQsBtn')) $('dgKillerQsBtn').addEventListener('click', launchKillerQsDrill);
+  if ($('dgMasteryMapBtn')) {
+    $('dgMasteryMapBtn').addEventListener('click', () => {
+      const panel = $('dgChapterMapPanel');
+      if (!panel) return;
+      const show = panel.style.display !== 'block';
+      panel.style.display = show ? 'block' : 'none';
+      if (show) renderChapterMasteryMap();
+    });
+  }
+  if ($('dgCloseMasteryMapBtn')) {
+    $('dgCloseMasteryMapBtn').addEventListener('click', () => {
+      if ($('dgChapterMapPanel')) $('dgChapterMapPanel').style.display = 'none';
+    });
+  }
+
+  // Wrap nextDungeonQuestion & handleDungeonAnswer for Blind reveal + Gold Gate 35s countdown + Cheat Strip
+  const _prevNextDgSuite = nextDungeonQuestion;
+  nextDungeonQuestion = function() {
+    stopGoldGateTimer();
+    _prevNextDgSuite();
+    const q = dgState && dgState.currentQ;
+    updateCheatStripUI(q);
+
+    // Blind Mode: hide Type badge & Book Q# until answered!
+    if (smartQueue && smartQueue.active && smartQueue.mode === 'blind_chapter' && q) {
+      if ($('dgPatternChip')) $('dgPatternChip').textContent = `🎭 ${q.topic || q.subject} · Blind Mode (Identify Type First!)`;
+      if ($('dgBookQNumChip')) $('dgBookQNumChip').style.display = 'none';
+    }
+
+    // Gold Gate: disable hints & run strict 35s countdown clock!
+    if ($('dgHintBtn')) $('dgHintBtn').disabled = Boolean(smartQueue && smartQueue.active && smartQueue.mode === 'gold_gate');
+    if (smartQueue && smartQueue.active && smartQueue.mode === 'gold_gate' && q) {
+      if ($('dgPatternChip')) $('dgPatternChip').textContent = `👑 Gold Gate Q ${smartQueue.idx}/${smartQueue.items.length} · 35s Limit`;
+      clearInterval(dgState.timerId);
+      const limitMs = 35000;
+      const startTs = Date.now();
+      dgState.qStartTs = startTs;
+      const tPill = $('dgTimer') && $('dgTimer').parentElement;
+      dgState.goldTimerId = setInterval(() => {
+        const rem = Math.max(0, (limitMs - (Date.now() - startTs)) / 1000);
+        if ($('dgTimer')) $('dgTimer').textContent = `${rem.toFixed(1)}s`;
+        if (tPill) tPill.classList.toggle('gold-timer-urgent', rem <= 10);
+        if (rem <= 0 && !dgState.answered) {
+          stopGoldGateTimer();
+          toast('⏱️ 35s Gold Gate clock expired!');
+          handleDungeonAnswer(-1);
+        }
+      }, 100);
+    }
+  };
+
+  const _prevHandleDgSuite = handleDungeonAnswer;
+  handleDungeonAnswer = function(choiceIdx) {
+    stopGoldGateTimer();
+    const q = dgState && dgState.currentQ;
+    const wasAnswered = dgState && dgState.answered;
+    const elapsedNow = Math.max(0.5, (Date.now() - (dgState.qStartTs || Date.now())) / 1000);
+    _prevHandleDgSuite(choiceIdx);
+
+    if (!wasAnswered && q) {
+      // Blind Mode: reveal true Type & Book Q# immediately upon answering!
+      if (smartQueue && smartQueue.active && smartQueue.mode === 'blind_chapter') {
+        if ($('dgPatternChip')) $('dgPatternChip').textContent = `🎭 Revealed: ${q.pattern}`;
+        const bm = typeof getBookQuestionMeta === 'function' ? getBookQuestionMeta(q) : null;
+        if (bm && $('dgBookQNumChip')) {
+          $('dgBookQNumChip').textContent = bm.badge;
+          $('dgBookQNumChip').style.display = 'inline-flex';
+        }
+      }
+
+      // Gold Gate scoring & crown unlock after final question
+      if (smartQueue && smartQueue.active && smartQueue.mode === 'gold_gate' && smartQueue.meta) {
+        const m = smartQueue.meta;
+        if (choiceIdx === q.ans) m.correct += 1;
+        m.totalTime += Math.min(35, elapsedNow);
+        if (smartQueue.idx >= smartQueue.items.length) {
+          const acc = Math.round((m.correct / Math.max(1, m.total)) * 100);
+          const avg = Math.round((m.totalTime / Math.max(1, m.total)) * 10) / 10;
+          if (acc >= 80 && avg <= 35) {
+            if (!state.typeMasteryMeta || typeof state.typeMasteryMeta !== 'object') state.typeMasteryMeta = {};
+            const prev = state.typeMasteryMeta[m.tKey] || {};
+            prev.goldAt = Date.now();
+            prev.lastPracticedAt = Date.now();
+            prev.goldBestAcc = Math.max(prev.goldBestAcc || 0, acc);
+            prev.goldBestAvg = prev.goldBestAvg ? Math.min(prev.goldBestAvg, avg) : avg;
+            state.typeMasteryMeta[m.tKey] = prev;
+            saveState();
+            awardRewards(120, 40, `👑 GOLD MASTERED! ${m.correct}/${m.total} (${acc}%) · Avg ${avg}s!`);
+          } else {
+            toast(`👑 Gold Gate Result: ${m.correct}/${m.total} (${acc}%) · Avg ${avg}s (Need ≥80% & ≤35s)`);
+          }
+          if (typeof renderSubTypeBar === 'function') renderSubTypeBar(m.subj, m.topic, m.pid);
+        }
+      }
+
+      updateCheatStripUI(q);
+      if (dgState && dgState.topic) updateChapterToolsBar(dgState.subject || q.subject, dgState.topic, dgState.patternId || '');
+    }
+  };
+
+  window.updateChapterToolsBar = updateChapterToolsBar;
+  window.renderChapterMasteryMap = renderChapterMasteryMap;
+  window.launchBlindTypeDrill = launchBlindTypeDrill;
+  window.launchGoldGateSprint = launchGoldGateSprint;
+  window.launchRustRefreshDrill = launchRustRefreshDrill;
+  window.launchKillerQsDrill = launchKillerQsDrill;
+  window.getChapterKillerQuestions = getChapterKillerQuestions;
+  window.getChapterRustyTypes = getChapterRustyTypes;
+  window.stopGoldGateTimer = stopGoldGateTimer;
 
 })();
 </script>
