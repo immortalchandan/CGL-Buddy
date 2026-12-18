@@ -1160,35 +1160,6 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     padding-top: 8px;
     border-top: 1px dashed var(--border-glass);
   }
-  .cheat-strip {
-    display: none;
-    margin-bottom: 12px;
-    padding: 10px 14px;
-    border-radius: var(--radius-md);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
-  }
-  .cheat-strip-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .cheat-strip-body {
-    display: none;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-glass);
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-  }
-  .cheat-strip.open .cheat-strip-body { display: block; }
-  .cheat-strip-body ul { margin: 4px 0 0 18px; padding: 0; }
-  .cheat-strip-body li { margin-bottom: 3px; }
   .chapter-map-panel {
     display: none;
     margin-top: 10px;
@@ -1323,6 +1294,103 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     #dungeonStage .chip { font-size: 10.5px; padding: 3px 7px; }
   }
 
+
+  /* SHELL-57 MINIMALIST DECLUTTER PASS */
+  :root {
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+  .glass.card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14) !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
+    padding: 16px 18px;
+  }
+  [data-theme="light"] .glass.card {
+    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(15, 23, 42, 0.09) !important;
+  }
+  .topbar {
+    box-shadow: none !important;
+    padding: 10px 16px;
+  }
+  .main-nav {
+    box-shadow: none !important;
+  }
+  /* Calm, compact 1-line daily quote banner */
+  #dailyHypeCard {
+    padding: 13px 16px !important;
+    background: var(--bg-glass) !important;
+  }
+  #dailyHypeCard .hype-top { margin-bottom: 6px; }
+  #hypeTag, #hypeTodayQsChip, #hypeActionText, #hypeWeekStrip, .hype-bar-track, #hypeMilestoneText {
+    display: none !important;
+  }
+  #dailyHypeCard .hype-quote {
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
+    margin: 0 0 8px 0 !important;
+    font-weight: 650 !important;
+  }
+  #dailyHypeCard .hype-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  #dailyHypeCard .hype-momentum { flex: 0 1 auto !important; }
+  #hypeStreakLabel { font-size: 12px !important; color: var(--text-muted); font-weight: 700; }
+
+  /* Hide decorative/noisy chips & redundant cards */
+  #coachEloChip,
+  #tab-arena > .flex-between > .chip,
+  #dashOwsSubText,
+  #dashOwsDailyCard .ows-bar-track,
+  #launchDiagnosticBtn,
+  #launchInterleavedBtn,
+  #cglProInsightsGrid > .glass.card:first-child {
+    display: none !important;
+  }
+  @media (max-width: 768px) {
+    .dash-subtabs { gap: 4px !important; padding: 3px !important; width: 100% !important; }
+    .dash-subtab-btn {
+      flex: 1 1 0 !important;
+      padding: 7px 6px !important;
+      font-size: 12px !important;
+      text-align: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+  }
+  #cglProInsightsGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Compact Dashboard OWS & Quick Strip */
+  #dashOwsDailyCard { padding: 14px 16px !important; }
+  #dashOwsDailyCard .ows-dash-stats { margin-top: 8px !important; gap: 6px !important; }
+  .srs-quick-strip { gap: 8px !important; margin-bottom: 14px !important; }
+  .srs-quick-pill {
+    padding: 9px 11px !important;
+    border-radius: 12px !important;
+    background: var(--bg-glass) !important;
+    box-shadow: none !important;
+  }
+
+  /* Compact Blackbook OWS KPIs so question card sits high above the fold */
+  #tab-ows .ows-kpi-grid { gap: 8px !important; margin: 10px 0 !important; }
+  #tab-ows .ows-kpi { padding: 9px 12px !important; border-radius: 12px !important; }
+  #tab-ows .ows-kpi-val { font-size: 18px !important; }
+
+  /* Quieter Mock Tests decorative pills */
+  #rgSetup .chip-bad,
+  #rgSetup .glass-soft .chip { display: none !important; }
+
+  /* Generous calm spacing & less visual noise */
+  .card-sub { font-size: 12px; opacity: 0.78; }
+
 </style>
 </head>
 <body>
@@ -1390,8 +1458,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div class="flex-between" style="flex-wrap:wrap;gap:10px;margin-bottom:4px;">
       <div class="dash-subtabs" role="tablist" aria-label="Dashboard Sections">
         <button type="button" class="dash-subtab-btn active" data-dashview="today">📅 Today's Plan</button>
-        <button type="button" class="dash-subtab-btn" data-dashview="analytics">📊 Analytics &amp; Weaknesses</button>
-        <button type="button" class="dash-subtab-btn" data-dashview="roadmap">🗺️ Roadmap &amp; Target Post</button>
+        <button type="button" class="dash-subtab-btn" data-dashview="analytics">📊 Analytics</button>
+        <button type="button" class="dash-subtab-btn" data-dashview="roadmap">🗺️ Roadmap</button>
       </div>
       <span class="chip" id="coachEloChip">Skill Rating: 1200</span>
     </div>
@@ -1429,7 +1497,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div class="glass card ows-dash-card mb-16" id="dashOwsDailyCard">
         <div class="ows-dash-row">
           <div>
-            <div class="card-title" style="font-size:1rem;">📖 Daily Blackbook 2026 — One Word Substitution</div>
+            <div class="card-title" style="font-size:1rem;">📖 Daily Blackbook OWS</div>
             <div class="card-sub" id="dashOwsSubText">Spaced repetition: 1d → 3d → 7d → 15d → 30d until permanently memorized.</div>
           </div>
           <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
@@ -1491,7 +1559,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         <div id="planSettingsDrawer" class="plan-settings-drawer">
           <select id="lpLevelSel" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;" title="Your Current Prep Stage">
             <option value="beginner">Stage: Beginner (Fundamentals Practice)</option>
-            <option value="intermediate" selected>Stage: Intermediate (Break Plateaus)</option>
+            <option value="intermediate" selected>Stage: Intermediate (Speed &amp; Accuracy)</option>
             <option value="advanced">Stage: Advanced (340+ Speed Push)</option>
           </select>
           <select id="lpHoursSel" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;" title="Daily Study Time">
@@ -1942,15 +2010,6 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         </div>
       </div>
 
-      <!-- PLATEAU SHATTER PROGRESS -->
-      <div class="mb-12">
-        <div class="flex-between" style="font-size:12px;margin-bottom:5px;">
-          <span id="dgProgressLabel">Plateau Break Progress: 0 / 10 Variations</span>
-          <span class="mono" id="dgLiveStats">Acc: 0% · Avg: 0.0s</span>
-        </div>
-        <div class="bar-track"><div id="dgProgressFill" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--success));"></div></div>
-      </div>
-
       <!-- TYPE MASTERY & SPACED MISTAKE RE-QUEUE BAR -->
       <div id="dgTypeMasteryBox" class="type-mastery-box">
         <div class="type-mastery-top">
@@ -1974,18 +2033,6 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
       <div id="dgPrereqRescueBox" class="rescue-banner"></div>
       <div id="dgConceptBreakerBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--danger);background:rgba(244,63,94,0.10);"></div>
       <div id="dgHintBox" class="solution-box" style="display:none;margin-bottom:12px;border-left-color:var(--warning);"></div>
-
-      <!-- PRE-TYPE 1-MIN FORMULA & SHORTCUT STRIP + SPEED BENCHMARK -->
-      <div id="dgCheatStrip" class="cheat-strip">
-        <div class="cheat-strip-head" id="dgCheatStripToggle">
-          <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;font-weight:800;color:var(--accent);" id="dgCheatStripTitle">⚡ 1-Min Type Formula &amp; Shortcut Strip</span>
-            <span class="chip" id="dgTypeSpeedBenchChip" style="font-size:11px;display:none;"></span>
-          </div>
-          <span class="muted" id="dgCheatToggleLbl" style="font-size:11.5px;font-weight:700;">Show Shortcuts ▾</span>
-        </div>
-        <div class="cheat-strip-body" id="dgCheatStripBody"></div>
-      </div>
 
       <div id="dgQuestionWrap">
         <p class="muted">Choose a subject and chapter above, then tap <b>▶ Start Practice</b> to begin.</p>
@@ -2046,7 +2093,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div id="rgLobby" class="glass card">
       <div class="card-header">
         <div>
-          <div class="card-title">📝 2026 SSC CGL Sectional-Lock Mock Simulator</div>
+          <div class="card-title">📝 SSC CGL Mock Simulator</div>
           <div class="card-sub">Strict sectional timing with zero time rollover. Once a section locks, you advance immediately to the next gate.</div>
         </div>
         <span class="chip chip-bad">Zero Rollover Lock</span>
@@ -2754,8 +2801,8 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     <div class="glass card mb-16">
       <div class="card-header" style="flex-wrap:wrap;gap:10px;">
         <div>
-          <div class="card-title">📖 Blackbook 2026 — Daily One Word Substitution (SRS Engine)</div>
-          <div class="card-sub">2,485 authentic Blackbook 2026 entries (Top 200 SSC · All SSC A2 · Other Exams A4). Missed words repeat after 5–7 cards &amp; return across 1d → 3d → 7d → 15d → 30d until locked in memory.</div>
+          <div class="card-title">📖 Blackbook 2026 — One Word Substitution</div>
+          <div class="card-sub">2,485 Blackbook 2026 entries · Auto-synced SRS (1d → 3d → 7d → 15d → 30d).</div>
         </div>
         <div class="flex-row" style="gap:8px;flex-wrap:wrap;">
           <span id="owsCloudSyncPill" class="chip" style="font-size:11.5px;">☁️ Checking sync...</span>
@@ -4504,7 +4551,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
     $('dgPatternChip').textContent = `${q.subject} · ${q.pattern}`;
     if ($('dgYearTag')) $('dgYearTag').textContent = q.metaTag || (q.year ? String(q.year) : '');
     $('dgRankChip').textContent = `Difficulty: ${rankNames[effDiff - 1]}`;
-    if ($('dgGoalChip')) $('dgGoalChip').textContent = dgState.mode === 'mastery' ? `Break Plateau: 8/10 Acc & ≤${budget}s` : 'Unlimited Mode';
+    if ($('dgGoalChip')) $('dgGoalChip').textContent = dgState.mode === 'mastery' ? `Target: 8/10 Acc & ≤${budget}s` : 'Unlimited Mode';
     $('dgHintBox').style.display = 'none';
     dgState.hintStep = 0;
     $('dgHintBtn').textContent = '💡 Formula Hint';
@@ -4604,7 +4651,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
         if (ps && !ps.mastered) {
           ps.mastered = true;
           saveState();
-          awardRewards(150, 80, `🔥 PLATEAU SHATTERED: ${q.pattern}`);
+          awardRewards(150, 80, `🔥 Pattern Mastered: ${q.pattern}`);
           populatePatternSelect();
           renderCommand();
         }
@@ -4613,12 +4660,7 @@ button, a, select, input, textarea, .opt-btn, .nav-btn, .quad-pill, .conf-chip, 
   }
 
   function updateDungeonProgress() {
-    const pct = Math.min(100, Math.round((dgState.sessionCount / dgState.targetCount) * 100));
-    const acc = dgState.sessionCount ? Math.round((dgState.sessionCorrect / dgState.sessionCount) * 100) : 0;
-    const avg = dgState.sessionCount ? (dgState.sessionTime / dgState.sessionCount).toFixed(1) : '0.0';
-    $('dgProgressLabel').textContent = `Plateau Break Progress: ${dgState.sessionCount} / ${dgState.targetCount} Variations`;
-    $('dgProgressFill').style.width = `${pct}%`;
-    $('dgLiveStats').textContent = `Acc: ${acc}% · Avg: ${avg}s`;
+    
   }
 
   /* =========================================================================
@@ -13368,53 +13410,7 @@ create policy "Users manage own save" on public.hunter_saves
     }
   }
 
-  function updateCheatStripUI(qObj = null) {
-    const strip = $('dgCheatStrip');
-    if (!strip) return;
-    // Hide during Gold Gate (no hints) or Blind Mode (no spoilers)
-    if (smartQueue && smartQueue.active && (smartQueue.mode === 'gold_gate' || smartQueue.mode === 'blind_chapter')) {
-      strip.style.display = 'none';
-      return;
-    }
-    const q = qObj || (dgState && dgState.currentQ);
-    const subj = (dgState && dgState.subject) || (q && q.subject) || 'Quant';
-    const topic = (dgState && dgState.topic) || (q && q.topic) || '';
-    const pid = (dgState && dgState.patternId) || (q && q.patternId) || '';
-    if (!topic) { strip.style.display = 'none'; return; }
-
-    strip.style.display = 'block';
-    const patName = (q && q.pattern) || '';
-    if ($('dgCheatStripTitle')) {
-      $('dgCheatStripTitle').textContent = `⚡ 1-Min Shortcut Strip · ${topic}`;
-    }
-    const lines = getCheatLinesForTopic(subj, topic, patName);
-    if ($('dgCheatStripBody')) {
-      $('dgCheatStripBody').innerHTML = `<ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
-    }
-
-    // Per-Type Speed Benchmark Badge
-    const benchChip = $('dgTypeSpeedBenchChip');
-    if (benchChip) {
-      const budget = SPEED_BUDGET[subj] || 42;
-      const tKey = pid ? getTypeRetryKey(subj, topic, pid) : '';
-      const tm = (tKey && state.typeMasteryMeta && state.typeMasteryMeta[tKey]) || null;
-      if (tm && tm.attempts > 0) {
-        const acc = Math.round((tm.correct / tm.attempts) * 100);
-        const avg = tm.avgSec || 0;
-        const delta = Math.round(avg - budget);
-        benchChip.style.display = 'inline-flex';
-        if (avg <= budget) {
-          benchChip.className = 'chip chip-ok';
-          benchChip.textContent = `⚡ ${acc}% Acc · ${avg}s avg (Under ${budget}s CGL Pace)`;
-        } else {
-          benchChip.className = 'chip chip-warn';
-          benchChip.textContent = `⚠️ ${acc}% Acc · ${avg}s avg (+${delta}s over ${budget}s pace)`;
-        }
-      } else {
-        benchChip.style.display = 'none';
-      }
-    }
-  }
+  function updateCheatStripUI() {}
 
   function stopGoldGateTimer() {
     if (dgState && dgState.goldTimerId) {
@@ -13617,14 +13613,7 @@ create policy "Users manage own save" on public.hunter_saves
   }
 
   // Wire all new buttons cleanly
-  if ($('dgCheatStripToggle')) {
-    $('dgCheatStripToggle').addEventListener('click', () => {
-      const strip = $('dgCheatStrip');
-      if (!strip) return;
-      const open = strip.classList.toggle('open');
-      if ($('dgCheatToggleLbl')) $('dgCheatToggleLbl').textContent = open ? 'Hide Shortcuts ▴' : 'Show Shortcuts ▾';
-    });
-  }
+
   if ($('dgBlindDrillBtn')) $('dgBlindDrillBtn').addEventListener('click', launchBlindTypeDrill);
   if ($('dgGoldGateBtn')) $('dgGoldGateBtn').addEventListener('click', () => launchGoldGateSprint());
   if ($('dgBannerGoldBtn')) $('dgBannerGoldBtn').addEventListener('click', () => launchGoldGateSprint());
@@ -13652,7 +13641,6 @@ create policy "Users manage own save" on public.hunter_saves
     _prevNextDgSuite();
     if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').style.display = 'inline-flex';
     const q = dgState && dgState.currentQ;
-    updateCheatStripUI(q);
 
     // Blind Mode: hide Type badge & Book Q# until answered!
     if (smartQueue && smartQueue.active && smartQueue.mode === 'blind_chapter' && q) {
@@ -13726,8 +13714,7 @@ create policy "Users manage own save" on public.hunter_saves
         }
       }
 
-      updateCheatStripUI(q);
-      if (dgState && dgState.topic) updateChapterToolsBar(dgState.subject || q.subject, dgState.topic, dgState.patternId || '');
+        if (dgState && dgState.topic) updateChapterToolsBar(dgState.subject || q.subject, dgState.topic, dgState.patternId || '');
     }
   };
 
@@ -13956,14 +13943,30 @@ create policy "Users manage own save" on public.hunter_saves
       if (isDue) dueIds.push(id);
       else if (!rec) newIds.push(id);
     }
-    if (deck === 'weak') return weakIds.slice(0, 40);
-    // Prioritize lowest-box due words first so shaky words come first
-    dueIds.sort((a, b) => (Number((prog[a] && prog[a].b) || 0) - Number((prog[b] && prog[b].b) || 0)));
+    const owsShuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    };
+    if (deck === 'weak') return owsShuffle(weakIds).slice(0, 40);
+    // Shuffle due words within each SRS box tier so next-day reviews never repeat yesterday's exact opening order
+    const shuffledDue = owsShuffle(dueIds).sort((a, b) => (Number((prog[a] && prog[a].b) || 0) - Number((prog[b] && prog[b].b) || 0)));
     const newBudget = deck === 'daily'
       ? Math.max(0, (daily.target || 15) - (daily.newDone || 0))
       : Math.min(25, daily.target || 15);
-    const pickedNew = newIds.slice(0, newBudget > 0 ? newBudget : (dueIds.length === 0 ? Math.min(10, newIds.length) : 0));
-    return dueIds.concat(pickedNew);
+    const pickedNew = owsShuffle(newIds.slice(0, newBudget > 0 ? newBudget : (shuffledDue.length === 0 ? Math.min(10, newIds.length) : 0)));
+    // Interleave fresh New words FIRST (2 New : 1 Due) so every new day opens with brand-new words while still completing all due SRS reviews
+    const mixed = [];
+    let ni = 0, di = 0;
+    while (ni < pickedNew.length || di < shuffledDue.length) {
+      if (ni < pickedNew.length) mixed.push(pickedNew[ni++]);
+      if (ni < pickedNew.length) mixed.push(pickedNew[ni++]);
+      if (di < shuffledDue.length) mixed.push(shuffledDue[di++]);
+    }
+    return mixed;
   }
 
   function buildOwsMcqOptions(targetId) {
