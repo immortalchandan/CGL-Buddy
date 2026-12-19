@@ -1,4 +1,4 @@
-const CACHE = 'arise-cgl-v3-shell-58';
+const CACHE = 'cgl-buddy-v71-flagship-bugfix-polish';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
