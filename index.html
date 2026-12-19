@@ -6557,6 +6557,929 @@ body.zen-mode #dgQuestionWrap {
     font-size: 15px !important;
   }
 }
+
+/* === v77_visual_mastery_suite.css === */
+
+/* 1. Animated SVG Focus Timer Ring */
+.v77-pomo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.v77-pomo-ring {
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.v77-pomo-track {
+  fill: none;
+  stroke: var(--border-glass, var(--border));
+  stroke-width: 4.5;
+}
+.v77-pomo-prog {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms ease, stroke 300ms ease;
+}
+.v77-pomo-prog.v77-warn {
+  stroke: #f59e0b;
+}
+
+/* 2. Chapter Mastery Intensity Tiles (bottom progress micro-bar + heat border) */
+.v77-ch-tile {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.v77-ch-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: var(--v77-pct, 0%);
+  background: var(--v77-bar-color, var(--accent));
+  opacity: 0.9;
+  transition: width 260ms ease;
+  pointer-events: none;
+}
+.v77-ch-tile.v77-heat-low {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border)) !important;
+}
+.v77-ch-tile.v77-heat-mid {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  --v77-bar-color: #f59e0b;
+}
+.v77-ch-tile.v77-heat-high {
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  --v77-bar-color: #10b981;
+}
+
+/* 3. 5-Subject SVG Radar Balance Card (#v77SubjectRadarCard) */
+#v77SubjectRadarCard .v77-radar-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  #v77SubjectRadarCard .v77-radar-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+.v77-radar-svg {
+  width: 210px;
+  height: 210px;
+  overflow: visible;
+}
+.v77-radar-ring {
+  fill: none;
+  stroke: var(--border-glass, var(--border));
+  stroke-width: 1;
+}
+.v77-radar-axis {
+  stroke: var(--border-glass, var(--border));
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.v77-radar-poly {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: all 320ms ease;
+}
+.v77-radar-dot {
+  fill: var(--accent);
+  stroke: var(--bg-card);
+  stroke-width: 2;
+}
+.v77-radar-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+.v77-radar-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+.v77-rbar-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.v77-rbar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+  border: 1px solid var(--border-glass, var(--border));
+}
+.v77-rbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 320ms ease;
+}
+
+/* 4. Post-Mock Time-Per-Question Strip */
+.v77-time-strip-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-glass, var(--border));
+}
+.v77-time-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.v77-time-strip {
+  display: flex;
+  gap: 3px;
+  height: 16px;
+  align-items: flex-end;
+  width: 100%;
+  overflow-x: auto;
+}
+.v77-time-bar {
+  flex: 1 1 6px;
+  min-width: 5px;
+  border-radius: 3px 3px 1px 1px;
+  background: #10b981;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+.v77-time-bar.v77-t-mid { background: #f59e0b; }
+.v77-time-bar.v77-t-slow { background: #ef4444; }
+.v77-time-bar:hover { transform: scaleY(1.15); opacity: 0.9; }
+
+/* 5. Rough Sheet Studio Tools (Paper Grid / Blank modes + Undo / Eraser active states) */
+#scratchCanvas.v77-paper-grid {
+  background-image:
+    linear-gradient(to right, var(--v73-dot-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--v73-dot-color) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  background-position: 0 0 !important;
+}
+#scratchCanvas.v77-paper-blank {
+  background-image: none !important;
+}
+.v77-sc-tool-btn {
+  appearance: none;
+  border: 1px solid var(--border-glass, var(--border));
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 140ms ease;
+}
+.v77-sc-tool-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.v77-sc-tool-btn.active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+[data-theme="dark"] .v77-sc-tool-btn.active {
+  color: #ffffff;
+}
+
+/* 6. Sticky Bottom Action Bar in Practice (Tablet & Mobile <= 1140px) */
+#v77PracDock {
+  display: none;
+}
+@media (max-width: 1140px) {
+  #v77PracDock.v77-dock-visible {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 520;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--bg-glass-strong, var(--bg-card));
+    border: 1px solid var(--border-glass, var(--border));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  body.scratch-open #v77PracDock {
+    display: none !important;
+  }
+  @media (max-width: 768px) {
+    body:not(.zen-mode) #v77PracDock.v77-dock-visible {
+      bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+  }
+  #v77PracDock .btn {
+    min-height: 36px !important;
+    padding: 6px 11px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+}
+
+/* 7. Reading Density Modes (Compact vs Cozy) */
+[data-density="compact"] .card {
+  padding: 14px 16px !important;
+}
+[data-density="compact"] .q-stem {
+  line-height: 1.55 !important;
+}
+[data-density="cozy"] .card {
+  padding: 20px 22px !important;
+}
+[data-density="cozy"] .q-stem {
+  line-height: 1.85 !important;
+}
+
+/* 8. Streak 5x/10x Micro-Pulse & Option Selection Polish */
+@keyframes v77StreakPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50% { transform: scale(1.09); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.v77-streak-pulse {
+  animation: v77StreakPulse 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#dgOpts .opt-btn {
+  transition: transform 120ms ease, border-color 160ms ease, background-color 160ms ease !important;
+}
+#dgOpts .opt-btn:active {
+  transform: scale(0.99);
+}
+
+/* === v78_flagship_premium_craft.css === */
+
+/* 1. Micro-Grain Surface Texture + Ambient Accent Horizon Aura */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 68% 36% at 50% -10%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 72%);
+}
+[data-theme="light"] body::before {
+  background: radial-gradient(ellipse 68% 34% at 50% -12%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+[data-theme="sepia"] body::after {
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+}
+
+/* 2. Tabular-Num Lock across all KPIs, Timers, & Scores */
+.kpi-val, .pomo-display, #dgTimer, #hudStreak, .mono, .stat-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Projected Tier-2 Cutoff Semi-Circular SVG Arc Gauge */
+.v78-t2-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v78-t2-arc {
+  flex-shrink: 0;
+  overflow: visible;
+  margin-top: 2px;
+}
+.v78-arc-track {
+  fill: none;
+  stroke: var(--border-glass, var(--border));
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+.v78-arc-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v78-arc-target {
+  fill: #10b981;
+  stroke: var(--bg-card);
+  stroke-width: 1.5;
+}
+
+/* 4. Spring-Gliding Active Pill Indicator */
+.v78-glide-host {
+  position: relative !important;
+}
+.v78-glide-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 18%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+.v78-glide-host > button {
+  position: relative;
+  z-index: 1;
+}
+.v78-glide-host > button.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 5. 144Hz GPU-Composited Question-Card Transition */
+@keyframes v78QEnter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.v78-q-enter {
+  animation: v78QEnter 165ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* 6. Timeline-Rail Editorial Step Solutions & Gradient-Spined Shortcut Card */
+.cgl-shortcut-card {
+  position: relative !important;
+  border-left: 3px solid var(--accent) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--bg-card)), var(--bg-card)) !important;
+}
+#dgSolutionBox .v78-step-rail {
+  position: relative;
+  padding-left: 28px;
+  margin: 8px 0;
+}
+#dgSolutionBox .v78-step-rail::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: color-mix(in srgb, var(--accent) 32%, var(--border));
+}
+#dgSolutionBox .v78-step-node {
+  position: relative;
+  padding: 6px 0;
+}
+#dgSolutionBox .v78-step-num {
+  position: absolute;
+  left: -28px;
+  top: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+[data-theme="dark"] #dgSolutionBox .v78-step-num {
+  color: #e0e7ff;
+}
+
+/* 7. Edge-Fade Scroll Masks & Ultra-Thin Scrollbars */
+.arena-subtabs,
+.arena-pill-bar,
+.v67-arena-rail {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+}
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-secondary) 24%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-secondary) 42%, transparent);
+}
+
+/* 8. Frosted Glass Toasts with Semantic Icons & Countdown Hairline */
+.toast.v78-toast {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 10px 14px 12px !important;
+  border-radius: 12px !important;
+  background: var(--bg-glass-strong, var(--bg-card)) !important;
+  border: 1px solid var(--border-glass, var(--border)) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.v78-toast-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.v78-toast-ok .v78-toast-ico { color: #10b981; }
+.v78-toast-warn .v78-toast-ico { color: #f59e0b; }
+.v78-toast-info .v78-toast-ico { color: var(--accent); }
+@keyframes v78ToastDrain {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+.v78-toast-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  transform-origin: left center;
+  background: var(--accent);
+  animation: v78ToastDrain 3.2s linear forwards;
+}
+.v78-toast-ok .v78-toast-bar { background: #10b981; }
+.v78-toast-warn .v78-toast-bar { background: #f59e0b; }
+
+/* 9. Editorial Serif Voice for Daily Quotes & Warm Sepia Reading Comfort */
+#hypeQuoteText,
+.hype-quote {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif !important;
+  font-style: italic;
+  letter-spacing: -0.005em;
+}
+[data-theme="sepia"] .q-stem {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif !important;
+  font-size: 17px !important;
+  line-height: 1.78 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v78-glide-pill, .v78-q-enter, .v78-arc-fill, .v78-toast-bar {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* === v79 SIGNATURE POLISH SUITE === */
+/* 1. Global 2px Daily-Goal Hairline */
+#v79DailyGoalRail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: color-mix(in srgb, var(--border-glass, rgba(255,255,255,0.1)) 45%, transparent);
+  z-index: 1200;
+  pointer-events: none;
+  overflow: hidden;
+}
+#v79DailyGoalFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent, #6366f1), color-mix(in srgb, var(--accent, #6366f1) 65%, #34d399));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+#v79DailyGoalRail.complete #v79DailyGoalFill {
+  background: linear-gradient(90deg, #10b981, var(--accent, #6366f1), #34d399);
+  background-size: 200% 100%;
+  animation: v79GoalShimmer 2.8s linear infinite;
+}
+@keyframes v79GoalShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* 2. Pointer & Stylo-Hover Border Spotlight (Hover-capable / Active Pen) */
+@media (hover: hover) {
+  .v79-spot-host {
+    position: relative;
+    isolation: isolate;
+  }
+  .v79-spot-host::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--v79-mx, -999px) var(--v79-my, -999px),
+      color-mix(in srgb, var(--accent, #6366f1) 52%, transparent),
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .v79-spot-host:hover::before {
+    opacity: 1;
+  }
+  [data-theme="light"] .v79-spot-host::before,
+  [data-theme="sepia"] .v79-spot-host::before {
+    background: radial-gradient(
+      240px circle at var(--v79-mx, -999px) var(--v79-my, -999px),
+      color-mix(in srgb, var(--accent, #4f46e5) 38%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+/* 3. Minimalist SVG Empty-State Art */
+.v79-empty-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 18px;
+  gap: 10px;
+  border: 1px dashed var(--border-glass);
+  border-radius: var(--radius-lg, 14px);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+}
+.v79-empty-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent, #6366f1) 10%, var(--bg-glass-strong, var(--bg-glass, #121216)));
+  border: 1px solid color-mix(in srgb, var(--accent, #6366f1) 22%, var(--border-glass));
+  color: var(--accent, #6366f1);
+}
+.v79-empty-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.v79-empty-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+/* 4. Mistake Vault 4-Dot SRS Maturity Indicator & Root-Cause Chips */
+.v79-srs-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  border: 1px solid var(--border-glass);
+  vertical-align: middle;
+}
+.v79-srs-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.v79-srs-dot.filled {
+  background: var(--accent, #6366f1);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent, #6366f1) 45%, transparent);
+}
+.v79-srs-dot.mastered {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.45);
+}
+.v79-srs-dot.due {
+  background: #f59e0b;
+  animation: v79DotPulse 1.6s ease-in-out infinite;
+}
+.v79-srs-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes v79DotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+.v79-rc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--v79-rc-col, #3b82f6) 35%, transparent);
+  background: color-mix(in srgb, var(--v79-rc-col, #3b82f6) 12%, transparent);
+  color: var(--v79-rc-col, #3b82f6);
+}
+
+/* 5. Mock Test Active-Question Glow & 2-Minute Timer Urgency Pulse */
+#rgPalette .pal-dot.current,
+#rgPalette .pal-dot.active {
+  position: relative;
+  z-index: 2;
+  border-color: var(--accent, #6366f1) !important;
+  box-shadow:
+    0 0 0 2px var(--bg-base, #09090b),
+    0 0 0 4px var(--accent, #6366f1),
+    0 0 12px color-mix(in srgb, var(--accent, #6366f1) 42%, transparent) !important;
+  transform: scale(1.06);
+}
+#rgTimerPill.v79-timer-urgent {
+  border-color: rgba(245, 158, 11, 0.72) !important;
+  color: #f59e0b !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+  animation: v79TimerPulseAmber 1.6s ease-in-out infinite;
+}
+#rgTimerPill.v79-timer-critical {
+  border-color: rgba(239, 68, 68, 0.85) !important;
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  animation: v79TimerPulseRed 1.05s ease-in-out infinite;
+}
+[data-theme="light"] #rgTimerPill.v79-timer-urgent,
+[data-theme="sepia"] #rgTimerPill.v79-timer-urgent {
+  color: #b45309 !important;
+}
+[data-theme="light"] #rgTimerPill.v79-timer-critical,
+[data-theme="sepia"] #rgTimerPill.v79-timer-critical {
+  color: #b91c1c !important;
+}
+@keyframes v79TimerPulseAmber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+@keyframes v79TimerPulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+}
+
+/* 6. Restrained Milestone Micro-Confetti Canvas */
+#v79ConfettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 7. '?' Keyboard Shortcut Cheat-Sheet Modal */
+#v79ShortcutBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#v79ShortcutBackdrop.open {
+  display: flex;
+}
+#v79ShortcutDialog {
+  width: min(640px, 94vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--bg-glass-strong, var(--bg-glass, #121216));
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  padding: 20px 22px;
+  color: var(--text-primary);
+}
+.v79-sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.v79-sc-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v79-sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.v79-sc-group {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.v79-sc-gtitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.v79-sc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12.5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-glass) 50%, transparent);
+}
+.v79-sc-row:last-child { border-bottom: none; }
+.v79-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-glass-strong, var(--bg-glass, #121216));
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  box-shadow: 0 1px 0 var(--border-glass);
+}
+
+/* 8. @media print Clean Revision Sheet Layout */
+@media print {
+  @page { margin: 14mm; }
+  body, html {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+  }
+  body::before, body::after,
+  .sidebar, .topbar, #v79DailyGoalRail, #v79ConfettiCanvas,
+  #v79ShortcutBackdrop, #v72AppearancePopover, #zenExitBar,
+  #scratchpadDrawer, #v77PracDock, #toastBox, .toast-container,
+  .nav-bar, .btn, button, select, .seg-group, .dash-subtabs {
+    display: none !important;
+  }
+  .app-shell, .main-content, .view-section.active {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .glass, .card, .quest-row, .kpi-box, #dgQuestionWrap, #dgSolutionBox, #v73MockScorecard {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+  .muted, .card-sub, .kpi-label {
+    color: #4b5563 !important;
+  }
+  .chip {
+    border: 1px solid #9ca3af !important;
+    color: #111827 !important;
+    background: #f9fafb !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #v79DailyGoalRail.complete #v79DailyGoalFill,
+  .v79-srs-dot.due,
+  #rgTimerPill.v79-timer-urgent,
+  #rgTimerPill.v79-timer-critical {
+    animation: none !important;
+  }
+}
+
+
+/* === v80 VISUAL & UX BUGFIXES === */
+/* Fix #v79ShortcutDialog solid opaque surface & airy backdrop in all 3 themes */
+#v79ShortcutDialog {
+  background: var(--bg-glass-strong, #121216) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong, var(--border-glass)) !important;
+}
+[data-theme="light"] #v79ShortcutBackdrop {
+  background: rgba(24, 24, 27, 0.30) !important;
+}
+[data-theme="light"] #v79ShortcutDialog {
+  background: #ffffff !important;
+  color: #09090b !important;
+  border-color: rgba(24, 24, 27, 0.14) !important;
+  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.16) !important;
+}
+[data-theme="sepia"] #v79ShortcutBackdrop {
+  background: rgba(52, 41, 28, 0.34) !important;
+}
+[data-theme="sepia"] #v79ShortcutDialog {
+  background: #fbf8f1 !important;
+  color: #231f1b !important;
+  border-color: rgba(35, 31, 27, 0.16) !important;
+  box-shadow: 0 24px 60px rgba(68, 52, 34, 0.20) !important;
+}
+[data-theme="light"] .v79-sc-group {
+  background: #f4f4f5 !important;
+}
+[data-theme="sepia"] .v79-sc-group {
+  background: #efe8da !important;
+}
+[data-theme="light"] .v79-kbd {
+  background: #ffffff !important;
+  color: #18181b !important;
+  border-color: rgba(24, 24, 27, 0.18) !important;
+}
+[data-theme="sepia"] .v79-kbd {
+  background: #fbf8f1 !important;
+  color: #231f1b !important;
+  border-color: rgba(68, 52, 34, 0.22) !important;
+}
+/* Ensure Light & Sepia page canvas never falls back to dark */
+html[data-theme="light"], html[data-theme="light"] body {
+  background: #fafafa !important;
+  color: #09090b !important;
+}
+html[data-theme="sepia"], html[data-theme="sepia"] body {
+  background: #f6f1e7 !important;
+  color: #231f1b !important;
+}
+/* Clean spacing between button text and whisper keycap (.v72-kbd) so 'Star PYQ' + 'S' never collide */
+.btn .v72-kbd, button .v72-kbd {
+  margin-left: 6px !important;
+}
+/* High-contrast empty-state & SRS dot polish for Light & Sepia */
+[data-theme="light"] .v79-empty-art {
+  background: #f8fafc !important;
+  border-color: rgba(24, 24, 27, 0.16) !important;
+}
+[data-theme="sepia"] .v79-empty-art {
+  background: rgba(239, 232, 218, 0.65) !important;
+  border-color: rgba(68, 52, 34, 0.20) !important;
+}
+[data-theme="light"] .v79-empty-emblem {
+  background: color-mix(in srgb, var(--accent, #4f46e5) 10%, #ffffff) !important;
+}
+[data-theme="sepia"] .v79-empty-emblem {
+  background: color-mix(in srgb, var(--accent, #4338ca) 10%, #fbf8f1) !important;
+}
+
 </style>
 </head>
 <body>
@@ -6869,9 +7792,18 @@ body.zen-mode #dgQuestionWrap {
           <div class="kpi-val" id="kpiSpeed">0.0s</div>
           <div class="kpi-sub">Target: ≤36s / Q</div>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Projected Tier-2</div>
-          <div class="kpi-val" id="kpiTier2">240 / 390</div>
+        <div class="kpi-box v78-t2-kpi">
+          <div class="v78-t2-top">
+            <div>
+              <div class="kpi-label">Projected Tier-2</div>
+              <div class="kpi-val" id="kpiTier2">240 / 390</div>
+            </div>
+            <svg class="v78-t2-arc" id="v78Tier2Arc" viewBox="0 0 72 42" width="70" height="40" aria-hidden="true">
+              <path class="v78-arc-track" d="M 8 36 A 28 28 0 0 1 64 36"></path>
+              <path class="v78-arc-fill" id="v78Tier2ArcFill" d="M 8 36 A 28 28 0 0 1 64 36" stroke-dasharray="87.96" stroke-dashoffset="33.8"></path>
+              <circle class="v78-arc-target" id="v78Tier2ArcTarget" cx="58" cy="19" r="2.6"></circle>
+            </svg>
+          </div>
           <div class="kpi-sub" id="kpiTopPost">Next Target: Excise (322)</div>
         </div>
         <div class="kpi-box">
@@ -6890,7 +7822,7 @@ body.zen-mode #dgQuestionWrap {
               <div class="card-sub">Finish these 4 small targets to keep your daily streak active.</div>
             </div>
             <span id="streakSafeChip" class="chip chip-ok">✓ On Track</span>
-            <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">⚠️ Missed-Day Catchup (3Q)</button>
+            <button id="launchPenaltyBtn" class="btn btn-danger btn-sm" style="display:none;">Missed-Day Catchup (3Q)</button>
           </div>
           <div id="dailyQuestList"></div>
           <div class="flex-between mt-12">
@@ -6908,14 +7840,20 @@ body.zen-mode #dgQuestionWrap {
             <span class="chip chip-ok" id="pomoTodayChip">0m Today</span>
           </div>
           <div class="flex-between" style="gap:12px;">
-            <div class="pomo-display" id="pomoClock">25:00</div>
+            <div class="v77-pomo-wrap">
+              <svg class="v77-pomo-ring" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+                <circle class="v77-pomo-track" cx="32" cy="32" r="27"></circle>
+                <circle class="v77-pomo-prog" id="v77PomoRingProg" cx="32" cy="32" r="27" stroke-dasharray="169.65" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="pomo-display" id="pomoClock">25:00</div>
+            </div>
             <div class="flex-row">
               <select id="pomoDurSel" class="select" style="width:auto;padding:7px 10px;">
                 <option value="25">25m Sprint</option>
                 <option value="50">50m Deep Block</option>
                 <option value="5">5m Break</option>
               </select>
-              <button id="pomoStartBtn" class="btn btn-primary btn-sm">▶ Start</button>
+              <button id="pomoStartBtn" class="btn btn-primary btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-play"/></svg> Start</button>
               <button id="pomoResetBtn" class="btn btn-sm">↻</button>
             </div>
           </div>
@@ -7019,7 +7957,7 @@ body.zen-mode #dgQuestionWrap {
             <label class="muted" for="examDateInput" style="font-size:12px;">Target Exam:</label>
             <input id="examDateInput" type="date" class="input" style="width:auto;padding:5px 9px;font-size:12.5px;">
             <span class="chip chip-warn" id="examCountdownChip">Set Date</span>
-            <span class="chip" id="offlineCacheChip">📲 Checking Cache…</span>
+            <span class="chip" id="offlineCacheChip">Checking Cache…</span>
             <button id="pwaInstallBtn" class="btn btn-primary btn-sm" style="display:none;"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-smartphone"/></svg> Install App</button>
             <button id="exportSaveBtn" class="btn btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-download"/></svg> Backup</button>
             <label class="btn btn-sm" style="cursor:pointer;"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-upload"/></svg> Restore <input id="importSaveInput" type="file" accept=".json" style="display:none;"></label>
@@ -7123,7 +8061,7 @@ body.zen-mode #dgQuestionWrap {
           <span class="chip" id="dgCompactSelection" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.4);color:var(--accent);font-weight:700;">Practicing</span>
         </div>
         <div class="flex-row" style="gap:6px;">
-          <button type="button" id="dgMemoryLockBtn" class="btn btn-sm" style="display:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.45);color:var(--accent-3);">🧠 2-Min Memory Lock (0)</button>
+          <button type="button" id="dgMemoryLockBtn" class="btn btn-sm" style="display:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.45);color:var(--accent-3);">2-Min Memory Lock (0)</button>
           <button type="button" id="dgChangeTopicBtn" class="btn btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg> Change Topic / Type</button>
           <button type="button" id="dgStopCompactBtn" class="btn btn-danger btn-sm" title="End today's practice and save your progress"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-stop"/></svg> End Practice</button>
         </div>
@@ -7375,14 +8313,14 @@ body.zen-mode #dgQuestionWrap {
           <select id="rgFormatSel" class="select" style="margin-top:8px;">
             <option value="T1">Tier-1 (4 × 15m · +2/-0.50)</option>
             <option value="T2">Tier-2 Paper I (M 30m, R 30m, E 40m, GA 20m, Comp 15m · +3/-1)</option>
-            <option value="T2_OFFICIAL">🏛️ Official Full Tier-2 (30M + 30R + 45E + 25GA + 20Comp · +3/-1)</option>
+            <option value="T2_OFFICIAL">Official Full Tier-2 (30M + 30R + 45E + 25GA + 20Comp · +3/-1)</option>
           </select>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Timer Mode</div>
           <select id="rgSpeedSel" class="select" style="margin-top:8px;">
-            <option value="accel">⚡ 3m/Sec Fast Drill (8 Qs/sec)</option>
-            <option value="full">🏛️ Full Official Timers (15 Qs/sec)</option>
+            <option value="accel">3m/Sec Fast Drill (8 Qs/sec)</option>
+            <option value="full">Full Official Timers (15 Qs/sec)</option>
           </select>
         </div>
         <div class="kpi-box">
@@ -7568,7 +8506,7 @@ body.zen-mode #dgQuestionWrap {
         </div>
         <select id="gymModeSel" class="select" style="width:auto;">
           <option value="mixed">Mixed Calculation Blitz</option>
-          <option value="slow">🎯 Slow Facts Only (Adaptive)</option>
+          <option value="slow">Slow Facts Only (Adaptive)</option>
           <option value="squares">Squares &amp; Cubes</option>
           <option value="frac">Fraction ↔ Percentage</option>
           <option value="mult">2-Digit × 2-Digit Speed</option>
@@ -8090,12 +9028,12 @@ body.zen-mode #dgQuestionWrap {
 
       <div class="ows-controls" id="owsSetupBar">
         <select id="owsDeckSel" class="select" style="width:auto;min-width:220px;" title="Select Blackbook OWS Deck">
-          <option value="daily" selected>🔥 Today's Daily Mix (Due + New)</option>
+          <option value="daily" selected>Today's Daily Mix (Due + New)</option>
           <option value="top200">⭐ Top 200 SSC Must-Do (High #R)</option>
-          <option value="ssc">📚 All SSC PYQ Bank (A1 + A2)</option>
-          <option value="spelling">🔤 Spelling PYQ Drill (* Marked)</option>
-          <option value="weak">🔄 Weak / Forgotten Words</option>
-          <option value="other">🏛️ Other Exams Bank (A4)</option>
+          <option value="ssc">All SSC PYQ Bank (A1 + A2)</option>
+          <option value="spelling">Spelling PYQ Drill (* Marked)</option>
+          <option value="weak">Weak / Forgotten Words</option>
+          <option value="other">Other Exams Bank (A4)</option>
         </select>
         <select id="owsModeSel" class="select" style="width:auto;min-width:190px;" title="Practice Mode">
           <option value="mcq" selected>🎯 4-Option SSC MCQ</option>
@@ -9154,10 +10092,30 @@ body.zen-mode #dgQuestionWrap {
 
   function toast(msg) {
     const el = document.createElement('div');
-    el.className = 'toast';
-    el.textContent = msg;
+    const txt = String(msg || '');
+    const isErr = /error|fail|no |empty|invalid|missing|blocked|wrong/i.test(txt);
+    const isOk = /saved|synced|complete|locked|ready|cleared|copied|success|done|added|updated|correct/i.test(txt);
+    const tone = isErr ? 'v78-toast-warn' : (isOk ? 'v78-toast-ok' : 'v78-toast-info');
+    const ico = isErr ? '#ico-alert' : (isOk ? '#ico-check' : '#ico-sparkles');
+    el.className = 'toast v78-toast ' + tone;
+    const row = document.createElement('div');
+    row.className = 'v78-toast-row';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ico ico-sm v78-toast-ico');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', ico);
+    svg.appendChild(use);
+    const span = document.createElement('span');
+    span.textContent = txt;
+    row.appendChild(svg);
+    row.appendChild(span);
+    const bar = document.createElement('div');
+    bar.className = 'v78-toast-bar';
+    el.appendChild(row);
+    el.appendChild(bar);
     $('toastStack').appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3200);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(6px) scale(0.98)'; setTimeout(() => el.remove(), 220); }, 3200);
   }
 
   function openModal(html) {
@@ -10867,7 +11825,7 @@ body.zen-mode #dgQuestionWrap {
           </div>
           <div class="flex-between">
             <button class="btn btn-sm" data-gmem="${g.id}">${done ? 'Unmark' : 'Mark Memorized'}</button>
-            <button class="btn btn-primary btn-sm" data-gdrill-s="${g.subject}" data-gdrill-p="${g.patternId}">⚔️ Drill Pattern</button>
+            <button class="btn btn-primary btn-sm" data-gdrill-s="${g.subject}" data-gdrill-p="${g.patternId}">Drill Pattern</button>
           </div>
         </div>
       `;
@@ -11631,7 +12589,7 @@ body.zen-mode #dgQuestionWrap {
         FALLBACK_GS_FEED.forEach(it => addFeedItemToGsBank(it, true));
       }
       saveState();
-      statusEl.textContent = '🟡 Offline Curated Feed';
+      statusEl.textContent = 'Offline Curated Feed';
       statusEl.className = 'chip chip-warn';
       renderLiveGsFeed();
       if (!silent) toast('Live API unavailable right now — using cached 2026 GS feed.');
@@ -16832,7 +17790,7 @@ create policy "Users manage own save" on public.hunter_saves
         stage.innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start;">
             <div class="glass-soft" style="padding:14px;text-align:center;">
-              <div class="flex-between mb-8"><span class="chip chip-ok">Total Budget: ₹${totalBudget.toLocaleString()} Cr</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">🔄 New Chart</button></div>
+              <div class="flex-between mb-8"><span class="chip chip-ok">Total Budget: ₹${totalBudget.toLocaleString()} Cr</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">New Chart</button></div>
               <svg viewBox="0 0 220 220" style="width:200px;height:200px;max-width:100%;">${slices}</svg>
               <div class="flex-row" style="justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;">
                 ${cats.map((c, i) => `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${colors[i]};margin-right:4px;"></span>${c}: <strong>${pcts[i]}%</strong></span>`).join('')}
@@ -16867,7 +17825,7 @@ create policy "Users manage own save" on public.hunter_saves
         stage.innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start;">
             <div class="glass-soft" style="padding:14px;text-align:center;">
-              <div class="flex-between mb-8"><span class="chip">🔵 Imports · 🟢 Exports (₹ Cr)</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">🔄 New Chart</button></div>
+              <div class="flex-between mb-8"><span class="chip">🔵 Imports · 🟢 Exports (₹ Cr)</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">New Chart</button></div>
               <svg viewBox="0 0 340 185" style="width:100%;max-width:360px;"><line x1="20" y1="155" x2="330" y2="155" stroke="var(--border-strong)" stroke-width="1.5"/>${bars}</svg>
             </div>
             <div>${qs.map((qObj, qi) => renderDiQCard(qObj, qi)).join('')}</div>
@@ -16888,7 +17846,7 @@ create policy "Users manage own save" on public.hunter_saves
         stage.innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start;">
             <div class="glass-soft" style="padding:14px;text-align:center;">
-              <div class="flex-between mb-8"><span class="chip chip-ok">Monthly Production (Units)</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">🔄 New Chart</button></div>
+              <div class="flex-between mb-8"><span class="chip chip-ok">Monthly Production (Units)</span><button type="button" class="btn btn-sm" onclick="window._refreshDi()">New Chart</button></div>
               <svg viewBox="0 0 340 180" style="width:100%;max-width:360px;">
                 <line x1="25" y1="150" x2="325" y2="150" stroke="var(--border-strong)" stroke-width="1.5"/>
                 <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="${poly}"/>
@@ -16960,7 +17918,7 @@ create policy "Users manage own save" on public.hunter_saves
         const opts = shuffle([chosen.opp, ...faces.filter(x => x !== chosen.opp && x !== chosen.ask).slice(0, 3)]).map(String);
         window._nvrOpts = opts;
         stage.innerHTML = `<div class="glass-soft" style="padding:16px;text-align:center;">
-          <div class="flex-between mb-8"><span class="chip chip-ok">Dice Opposite Face Rule</span><button type="button" class="btn btn-sm" onclick="window._refreshNvr()">🔄 New Dice</button></div>
+          <div class="flex-between mb-8"><span class="chip chip-ok">Dice Opposite Face Rule</span><button type="button" class="btn btn-sm" onclick="window._refreshNvr()">New Dice</button></div>
           <div class="flex-row" style="justify-content:center;gap:24px;margin:10px 0;">${drawDiceSvg(faces[0], faces[2], faces[1])}${drawDiceSvg(faces[0], faces[4], faces[3])}</div>
           <div style="font-size:16px;font-weight:700;margin:10px 0;">Two positions of the same dice are shown. Which number is opposite to <strong>${chosen.ask}</strong>?</div>
           <div class="flex-row" style="justify-content:center;gap:8px;">${opts.map((o, oi) => `<button type="button" class="btn" data-nvr-opt onclick="window._checkNvr(${oi})">${escapeHtmlSafe(o)}</button>`).join('')}</div>
@@ -17498,7 +18456,7 @@ create policy "Users manage own save" on public.hunter_saves
       if (!btn) return;
       if (dgSessionMisses.length >= 2) {
         btn.style.display = 'inline-flex';
-        btn.textContent = `🧠 2-Min Memory Lock (${dgSessionMisses.length})`;
+        btn.textContent = `2-Min Memory Lock (${dgSessionMisses.length})`;
       } else {
         btn.style.display = 'none';
       }
@@ -17507,11 +18465,11 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('dgMemoryLockBtn')) {
       $('dgMemoryLockBtn').addEventListener('click', () => {
         if (!dgSessionMisses.length) return;
-        const rematchItems = dgSessionMisses.splice(0, 10).map(x => ({ ...x, _adaptiveReason: '🧠 2-Min Memory Lock Rematch' }));
+        const rematchItems = dgSessionMisses.splice(0, 10).map(x => ({ ...x, _adaptiveReason: '2-Min Memory Lock Rematch' }));
         updateMemoryLockBtn();
         smartQueue = { active: true, mode: 'optimal25', items: rematchItems, idx: 0, hideTopic: false };
         dgState.mode = 'unlimited';
-        if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `🧠 2-Min Memory Lock (${rematchItems.length} Qs)`);
+        if (typeof setDungeonFocusMode === 'function') setDungeonFocusMode(true, `2-Min Memory Lock (${rematchItems.length} Qs)`);
         nextDungeonQuestion();
         toast(`<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-brain"/></svg> Memory Lock started — nail these ${rematchItems.length} slow/missed questions to lock them in!`);
       });
@@ -17646,10 +18604,10 @@ create policy "Users manage own save" on public.hunter_saves
       if (!pill) return;
       const totalCached = (window._cloudQuestions || []).length;
       const solvedCnt = Math.max(Object.keys(state.solvedById || {}).length, (state.answeredDbIds || []).length);
-      let cloudTag = ' · 💾 Local Only (Sign in for multi-device sync)';
+      let cloudTag = ' · Local Only (Sign in for multi-device sync)';
       if (cloud && cloud.accessToken && cloud.userId) {
-        if (navigator.onLine === false && _cloudDirty) cloudTag = ' · ⏳ Offline (Pending Sync)';
-        else if (navigator.onLine === false) cloudTag = ' · 📴 Offline Ready';
+        if (navigator.onLine === false && _cloudDirty) cloudTag = ' · Offline (Pending Sync)';
+        else if (navigator.onLine === false) cloudTag = ' · Offline Ready';
         else if (_cloudDirty) cloudTag = ' · ⏳ Pending Sync...';
         else cloudTag = ' · ☁️ Online Sync Active';
       }
@@ -18389,7 +19347,7 @@ create policy "Users manage own save" on public.hunter_saves
       if (!_pyqBtn) return;
       const on = !!state.pyqOnly;
       _pyqBtn.classList.toggle('btn-primary', on);
-      _pyqBtn.textContent = on ? '📘 Book PYQs Only ✓' : '📘 Book PYQs Only';
+      _pyqBtn.textContent = on ? 'Book PYQs Only ✓' : 'Book PYQs Only';
     }
     if (_pyqBtn) {
       _pyqBtn.addEventListener('click', () => {
@@ -19935,7 +20893,7 @@ create policy "Users manage own save" on public.hunter_saves
       pill.textContent = `☁️ Auto-Sync (${ts})`;
       pill.className = 'chip chip-ok';
     } else {
-      pill.textContent = '💾 Auto-Sync: Sign in to save online';
+      pill.textContent = 'Auto-Sync: Sign in to save online';
       pill.className = 'chip';
     }
   }
@@ -24301,5 +25259,868 @@ create policy "Users manage own save" on public.hunter_saves
   }
 })();
 </script>
+
+<script>
+(function(){
+  if (window.__v77VisualMasteryInit) return;
+  window.__v77VisualMasteryInit = true;
+
+  var DENSITY_KEY = 'cgl_v77_density';
+  var PAPER_KEY = 'cgl_v77_paper';
+
+  /* --- A. READING DENSITY (Compact / Cozy) IN APPEARANCE POPOVER --- */
+  function applyDensity(mode) {
+    var m = (mode === 'compact' || mode === 'cozy') ? mode : 'default';
+    if (m === 'default') document.documentElement.removeAttribute('data-density');
+    else document.documentElement.setAttribute('data-density', m);
+    try { localStorage.setItem(DENSITY_KEY, m); } catch (_) {}
+    document.querySelectorAll('[data-v77-density]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-v77-density') === m);
+    });
+  }
+  var savedDensity = 'default';
+  try { savedDensity = localStorage.getItem(DENSITY_KEY) || 'default'; } catch (_) {}
+  applyDensity(savedDensity);
+
+  function mountDensityControl() {
+    var pop = document.getElementById('v72AppearancePopover');
+    if (!pop || document.getElementById('v77DensitySection')) return;
+    var sec = document.createElement('div');
+    sec.id = 'v77DensitySection';
+    sec.className = 'v72-pop-section';
+    sec.innerHTML =
+      '<span class="v72-pop-label">Reading Density</span>' +
+      '<div class="v72-seg" role="group" aria-label="Reading Density">' +
+      '  <button type="button" class="v72-seg-btn" data-v77-density="compact">Compact</button>' +
+      '  <button type="button" class="v72-seg-btn" data-v77-density="default">Balanced</button>' +
+      '  <button type="button" class="v72-seg-btn" data-v77-density="cozy">Cozy</button>' +
+      '</div>';
+    pop.appendChild(sec);
+    sec.querySelectorAll('[data-v77-density]').forEach(function(btn) {
+      btn.addEventListener('click', function() { applyDensity(btn.getAttribute('data-v77-density')); });
+    });
+    applyDensity(savedDensity);
+  }
+  setTimeout(mountDensityControl, 350);
+  var apBtn = document.getElementById('v72AppearanceBtn');
+  if (apBtn) apBtn.addEventListener('click', function() { setTimeout(mountDensityControl, 30); });
+
+  /* --- B. ANIMATED SVG FOCUS TIMER RING --- */
+  function syncPomoRing() {
+    var clk = document.getElementById('pomoClock');
+    var prog = document.getElementById('v77PomoRingProg');
+    var sel = document.getElementById('pomoDurSel');
+    if (!clk || !prog) return;
+    var parts = (clk.textContent || '25:00').trim().split(':');
+    var mins = parseInt(parts[0], 10) || 0;
+    var secs = parseInt(parts[1], 10) || 0;
+    var rem = mins * 60 + secs;
+    var total = ((sel ? parseInt(sel.value, 10) : 25) || 25) * 60;
+    if (total <= 0) total = 1500;
+    var ratio = Math.max(0, Math.min(1, rem / total));
+    var circ = 169.65;
+    prog.setAttribute('stroke-dashoffset', (circ * (1 - ratio)).toFixed(2));
+    prog.classList.toggle('v77-warn', rem > 0 && rem <= 300);
+  }
+  var pomoClkEl = document.getElementById('pomoClock');
+  var pomoSelEl = document.getElementById('pomoDurSel');
+  if (pomoClkEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncPomoRing).observe(pomoClkEl, { childList: true, characterData: true, subtree: true });
+  }
+  if (pomoSelEl) pomoSelEl.addEventListener('change', syncPomoRing);
+  syncPomoRing();
+
+  /* --- C. CHAPTER MASTERY INTENSITY TILES --- */
+  function paintChapterHeatTiles() {
+    document.querySelectorAll('#dgChapterQuickChips button, #dgTopicBtns button').forEach(function(btn) {
+      var txt = btn.textContent || '';
+      var m = txt.match(/(\d+)\s*\/\s*(\d+)/);
+      if (!m) return;
+      var done = parseInt(m[1], 10) || 0;
+      var tot = parseInt(m[2], 10) || 1;
+      var pct = Math.min(100, Math.round((done / tot) * 100));
+      btn.classList.add('v77-ch-tile');
+      btn.style.setProperty('--v77-pct', pct + '%');
+      btn.classList.toggle('v77-heat-low', pct > 0 && pct < 40);
+      btn.classList.toggle('v77-heat-mid', pct >= 40 && pct < 80);
+      btn.classList.toggle('v77-heat-high', pct >= 80);
+    });
+  }
+  var chWrap = document.getElementById('dgChapterQuickChips') || document.getElementById('dgTopicBtns');
+  if (chWrap && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(paintChapterHeatTiles).observe(chWrap, { childList: true, subtree: true });
+  }
+  setTimeout(paintChapterHeatTiles, 500);
+
+  /* --- D. 5-SUBJECT SVG RADAR BALANCE CHART IN ANALYTICS --- */
+  function getSubjectStats() {
+    var subs = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+    var map = {};
+    subs.forEach(function(s) { map[s] = { ok: 0, tot: 0 }; });
+    try {
+      var raw = localStorage.getItem('arise_cgl_state_v3') || localStorage.getItem('arise_cgl_state_v2');
+      var st = raw ? JSON.parse(raw) : (window.state || {});
+      var ts = st.topicStats || {};
+      Object.keys(ts).forEach(function(k) {
+        var row = ts[k] || {};
+        var subj = row.subject || '';
+        if (!subj) {
+          if (/quant|percent|profit|algebra|trig|geom|mensur|ratio|time|number|si|ci/i.test(k)) subj = 'Quant';
+          else if (/reason|syllog|coding|series|analogy|blood|mirror|dice/i.test(k)) subj = 'Reasoning';
+          else if (/english|vocab|ows|idiom|grammar|cloze|rc|voice|narration|spell/i.test(k)) subj = 'English';
+          else if (/comp|cpu|network|excel|word|shortcut|os|cyber/i.test(k)) subj = 'Computer';
+          else subj = 'GS';
+        }
+        if (map[subj]) {
+          map[subj].ok += Number(row.correct || row.ok || 0);
+          map[subj].tot += Number(row.attempts || row.total || row.tot || 0);
+        }
+      });
+    } catch (_) {}
+    return subs.map(function(s) {
+      var d = map[s];
+      var acc = d.tot > 0 ? Math.round((d.ok / d.tot) * 100) : 0;
+      return { name: s, acc: acc, tot: d.tot };
+    });
+  }
+
+  function renderSubjectRadar() {
+    var panel = document.getElementById('dashPanel-analytics');
+    if (!panel) return;
+    var card = document.getElementById('v77SubjectRadarCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v77SubjectRadarCard';
+      card.className = 'glass card mb-16';
+      var hm = document.getElementById('v72HeatmapCard');
+      if (hm && hm.parentNode === panel) hm.insertAdjacentElement('afterend', card);
+      else panel.insertBefore(card, panel.firstChild);
+    }
+    var stats = getSubjectStats();
+    var cx = 105, cy = 105, maxR = 74;
+    var rings = [0.33, 0.66, 1].map(function(f) {
+      var pts = stats.map(function(_, i) {
+        var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+        return (cx + Math.cos(ang) * maxR * f).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * f).toFixed(1);
+      }).join(' ');
+      return '<polygon class="v77-radar-ring" points="' + pts + '"></polygon>';
+    }).join('');
+    var axes = stats.map(function(s, i) {
+      var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+      var x2 = (cx + Math.cos(ang) * maxR).toFixed(1);
+      var y2 = (cy + Math.sin(ang) * maxR).toFixed(1);
+      var lx = (cx + Math.cos(ang) * (maxR + 18)).toFixed(1);
+      var ly = (cy + Math.sin(ang) * (maxR + 15) + 3).toFixed(1);
+      return '<line class="v77-radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + x2 + '" y2="' + y2 + '"></line>' +
+             '<text class="v77-radar-lbl" x="' + lx + '" y="' + ly + '" text-anchor="middle">' + s.name + '</text>';
+    }).join('');
+    var polyPts = [];
+    var dots = stats.map(function(s, i) {
+      var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+      var r = Math.max(8, (s.acc / 100) * maxR);
+      var x = (cx + Math.cos(ang) * r).toFixed(1);
+      var y = (cy + Math.sin(ang) * r).toFixed(1);
+      polyPts.push(x + ',' + y);
+      return '<circle class="v77-radar-dot" cx="' + x + '" cy="' + y + '" r="3.5"></circle>';
+    }).join('');
+    var bars = stats.map(function(s) {
+      return '<div class="v77-rbar-row">' +
+        '<span>' + s.name + '</span>' +
+        '<div class="v77-rbar-track"><div class="v77-rbar-fill" style="width:' + s.acc + '%"></div></div>' +
+        '<span class="mono" style="text-align:right;font-weight:600;">' + (s.tot > 0 ? (s.acc + '%') : '—') + '</span>' +
+      '</div>';
+    }).join('');
+    card.innerHTML =
+      '<div class="card-header" style="margin-bottom:10px;">' +
+      '  <div><div class="card-title"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-pie"/></svg> 5-Subject Accuracy Balance</div>' +
+      '  <div class="card-sub">Live accuracy balance across Quant, Reasoning, English, GS &amp; Computer.</div></div>' +
+      '</div>' +
+      '<div class="v77-radar-layout">' +
+      '  <svg class="v77-radar-svg" viewBox="0 0 210 210" role="img" aria-label="5-Subject Accuracy Radar">' +
+           rings + axes + '<polygon class="v77-radar-poly" points="' + polyPts.join(' ') + '"></polygon>' + dots +
+      '  </svg>' +
+      '  <div class="v77-radar-bars">' + bars + '</div>' +
+      '</div>';
+  }
+  setTimeout(renderSubjectRadar, 550);
+  document.querySelectorAll('.dash-subtab-btn[data-dashview="analytics"]').forEach(function(b) {
+    b.addEventListener('click', function() { setTimeout(renderSubjectRadar, 80); });
+  });
+
+  /* --- E. ROUGH SHEET STUDIO TOOLBAR (Undo, Eraser, Dot/Grid/Blank Paper) --- */
+  function upgradeScratchpadTools() {
+    var penBar = document.getElementById('v73PenBar');
+    var canvas = document.getElementById('scratchCanvas');
+    if (!penBar || !canvas || document.getElementById('v77ScTools')) return;
+
+    var undoStack = [];
+    var eraserOn = false;
+    var papers = ['dot', 'grid', 'blank'];
+    var paperLabels = { dot: 'Dot', grid: 'Grid', blank: 'Blank' };
+    var paperIdx = 0;
+    try {
+      var sp = localStorage.getItem(PAPER_KEY);
+      if (papers.indexOf(sp) !== -1) paperIdx = papers.indexOf(sp);
+    } catch (_) {}
+
+    function applyPaper() {
+      var mode = papers[paperIdx];
+      canvas.classList.toggle('v77-paper-grid', mode === 'grid');
+      canvas.classList.toggle('v77-paper-blank', mode === 'blank');
+      var pb = document.getElementById('v77ScPaperBtn');
+      if (pb) pb.textContent = 'Paper: ' + paperLabels[mode];
+      try { localStorage.setItem(PAPER_KEY, mode); } catch (_) {}
+    }
+
+    var wrap = document.createElement('div');
+    wrap.id = 'v77ScTools';
+    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:5px;';
+    wrap.innerHTML =
+      '<button type="button" id="v77ScUndoBtn" class="v77-sc-tool-btn" title="Undo last stroke">Undo</button>' +
+      '<button type="button" id="v77ScEraserBtn" class="v77-sc-tool-btn" title="Toggle Eraser">Eraser</button>' +
+      '<button type="button" id="v77ScPaperBtn" class="v77-sc-tool-btn" title="Switch Paper Grid">Paper: Dot</button>';
+    penBar.appendChild(wrap);
+    applyPaper();
+
+    // Capture canvas snapshot before each stroke for Undo
+    canvas.addEventListener('pointerdown', function() {
+      try {
+        undoStack.push(canvas.toDataURL());
+        if (undoStack.length > 15) undoStack.shift();
+      } catch (_) {}
+      var ctx = canvas.getContext('2d');
+      if (ctx) {
+        if (eraserOn) {
+          ctx.globalCompositeOperation = 'destination-out';
+          canvas.dataset.v73PenWidth = '16';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+        }
+      }
+    }, true);
+
+    document.getElementById('v77ScUndoBtn').addEventListener('click', function() {
+      if (!undoStack.length) return;
+      var prev = undoStack.pop();
+      var ctx = canvas.getContext('2d');
+      var img = new Image();
+      img.onload = function() {
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        ctx.restore();
+      };
+      img.src = prev;
+    });
+
+    var erBtn = document.getElementById('v77ScEraserBtn');
+    erBtn.addEventListener('click', function() {
+      eraserOn = !eraserOn;
+      erBtn.classList.toggle('active', eraserOn);
+      var ctx = canvas.getContext('2d');
+      if (ctx) ctx.globalCompositeOperation = eraserOn ? 'destination-out' : 'source-over';
+      if (!eraserOn) canvas.dataset.v73PenWidth = '2.8';
+    });
+
+    // Clicking any pen color turns eraser off cleanly
+    document.querySelectorAll('#scratchpadDrawer [data-pen], #v73PenBar .v73-pen-pill').forEach(function(b) {
+      b.addEventListener('click', function() {
+        if (eraserOn) {
+          eraserOn = false;
+          erBtn.classList.remove('active');
+          var ctx = canvas.getContext('2d');
+          if (ctx) ctx.globalCompositeOperation = 'source-over';
+        }
+      });
+    });
+
+    document.getElementById('v77ScPaperBtn').addEventListener('click', function() {
+      paperIdx = (paperIdx + 1) % papers.length;
+      applyPaper();
+    });
+  }
+  setTimeout(upgradeScratchpadTools, 450);
+
+  /* --- F. STICKY BOTTOM ACTION BAR IN PRACTICE (TABLET & MOBILE) --- */
+  var dock = document.createElement('div');
+  dock.id = 'v77PracDock';
+  dock.setAttribute('aria-label', 'Quick Practice Actions');
+  dock.innerHTML =
+    '<button type="button" class="btn btn-sm" id="v77DockHint"><svg class="ico ico-sm"><use href="#ico-bulb"/></svg> Hint</button>' +
+    '<button type="button" class="btn btn-sm" id="v77DockScratch"><svg class="ico ico-sm"><use href="#ico-pen"/></svg> Sheet</button>' +
+    '<button type="button" class="btn btn-sm" id="v77DockStar"><svg class="ico ico-sm"><use href="#ico-star"/></svg> Star</button>' +
+    '<button type="button" class="btn btn-primary btn-sm" id="v77DockNext">Next →</button>';
+  document.body.appendChild(dock);
+
+  document.getElementById('v77DockHint').addEventListener('click', function() { var b = document.getElementById('dgHintBtn'); if (b) b.click(); });
+  document.getElementById('v77DockScratch').addEventListener('click', function() { var b = document.getElementById('dgScratchBtn'); if (b) b.click(); });
+  document.getElementById('v77DockStar').addEventListener('click', function() { var b = document.getElementById('dgBookmarkBtn'); if (b) b.click(); });
+  document.getElementById('v77DockNext').addEventListener('click', function() { var b = document.getElementById('dgNextBtn'); if (b) b.click(); });
+
+  function syncPracticeDock() {
+    var tab = document.getElementById('tab-dungeon');
+    var opts = document.querySelectorAll('#dgOpts button');
+    var active = !!(tab && tab.classList.contains('active') && opts.length > 0);
+    dock.classList.toggle('v77-dock-visible', active);
+  }
+  var dgOptsEl = document.getElementById('dgOpts');
+  if (dgOptsEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncPracticeDock).observe(dgOptsEl, { childList: true });
+  }
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    b.addEventListener('click', function() { setTimeout(syncPracticeDock, 80); });
+  });
+
+  /* --- G. STREAK 5x / 10x MICRO-PULSE --- */
+  var streakEl = document.getElementById('dgStreakPill');
+  if (streakEl && typeof MutationObserver !== 'undefined') {
+    var lastS = 0;
+    new MutationObserver(function() {
+      var m = (streakEl.textContent || '').match(/(\d+)/);
+      var n = m ? parseInt(m[1], 10) : 0;
+      if (n >= 5 && n % 5 === 0 && n !== lastS) {
+        lastS = n;
+        streakEl.classList.remove('v77-streak-pulse');
+        void streakEl.offsetWidth;
+        streakEl.classList.add('v77-streak-pulse');
+      }
+    }).observe(streakEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* --- H. POST-MOCK TIME-PER-QUESTION STRIP --- */
+  var rgRep = document.getElementById('rgReport');
+  if (rgRep && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function() {
+      var sc = document.getElementById('v73MockScorecard');
+      if (!sc || document.getElementById('v77MockTimeStrip')) return;
+      var times = [];
+      try {
+        var hist = (window.state && window.state.mockHistory) ? window.state.mockHistory : [];
+        var last = hist[hist.length - 1];
+        if (last && Array.isArray(last.qTimes)) times = last.qTimes;
+      } catch (_) {}
+      if (!times.length) return;
+      var wrap = document.createElement('div');
+      wrap.id = 'v77MockTimeStrip';
+      wrap.className = 'v77-time-strip-wrap';
+      var bars = times.slice(0, 100).map(function(sec, idx) {
+        var s = Math.max(1, Math.round(Number(sec) || 0));
+        var h = Math.max(25, Math.min(100, Math.round((s / 75) * 100)));
+        var cls = s > 60 ? 'v77-t-slow' : (s > 35 ? 'v77-t-mid' : '');
+        return '<span class="v77-time-bar ' + cls + '" style="height:' + h + '%" title="Q' + (idx + 1) + ': ' + s + 's"></span>';
+      }).join('');
+      wrap.innerHTML =
+        '<div class="v77-time-strip-head"><span>Time-Per-Question Pace Strip</span><span>Green &le;35s · Amber 36–60s · Red &gt;60s</span></div>' +
+        '<div class="v77-time-strip">' + bars + '</div>';
+      sc.appendChild(wrap);
+    }).observe(rgRep, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  if (window.__v78PremiumCraftInit) return;
+  window.__v78PremiumCraftInit = true;
+
+  /* --- A. SPRING-GLIDING ACTIVE PILL INDICATOR --- */
+  function attachGlidePill(container) {
+    if (!container || container.dataset.v78Glide) return;
+    container.dataset.v78Glide = '1';
+    container.classList.add('v78-glide-host');
+    var pill = document.createElement('span');
+    pill.className = 'v78-glide-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    container.insertBefore(pill, container.firstChild);
+
+    function positionPill() {
+      var active = container.querySelector('button.active');
+      if (!active) { pill.style.opacity = '0'; return; }
+      var cr = container.getBoundingClientRect();
+      var ar = active.getBoundingClientRect();
+      if (ar.width <= 0) { pill.style.opacity = '0'; return; }
+      pill.style.opacity = '1';
+      pill.style.width = ar.width.toFixed(1) + 'px';
+      pill.style.transform = 'translate3d(' + (ar.left - cr.left).toFixed(1) + 'px, 0, 0)';
+    }
+    container.addEventListener('click', function() { setTimeout(positionPill, 20); });
+    window.addEventListener('resize', function() { setTimeout(positionPill, 60); });
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(function() { requestAnimationFrame(positionPill); })
+        .observe(container, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    }
+    setTimeout(positionPill, 120);
+  }
+  document.querySelectorAll('.dash-subtabs, .seg-group').forEach(attachGlidePill);
+
+  /* --- B. PROJECTED TIER-2 CUTOFF ARC GAUGE SYNC --- */
+  function syncTier2Arc() {
+    var valEl = document.getElementById('kpiTier2');
+    var fill = document.getElementById('v78Tier2ArcFill');
+    var tgt = document.getElementById('v78Tier2ArcTarget');
+    var sub = document.getElementById('kpiTopPost');
+    if (!valEl || !fill) return;
+    var m = (valEl.textContent || '240 / 390').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
+    var score = m ? parseFloat(m[1]) : 240;
+    var maxS = m ? parseFloat(m[2]) : 390;
+    var pct = Math.max(0, Math.min(1, score / (maxS || 390)));
+    var arcLen = 87.96;
+    fill.setAttribute('stroke-dashoffset', (arcLen * (1 - pct)).toFixed(2));
+    if (tgt && sub) {
+      var tm = (sub.textContent || '').match(/\((\d+)\)/);
+      var targetVal = tm ? parseFloat(tm[1]) : 322;
+      var tp = Math.max(0, Math.min(1, targetVal / (maxS || 390)));
+      var ang = Math.PI * (1 - tp);
+      var tx = 36 + 28 * Math.cos(ang);
+      var ty = 36 - 28 * Math.sin(ang);
+      tgt.setAttribute('cx', tx.toFixed(1));
+      tgt.setAttribute('cy', ty.toFixed(1));
+    }
+  }
+  var t2El = document.getElementById('kpiTier2');
+  if (t2El && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncTier2Arc).observe(t2El, { childList: true, characterData: true, subtree: true });
+  }
+  syncTier2Arc();
+
+  /* --- C. 144Hz GPU-COMPOSITED QUESTION TRANSITION --- */
+  var qText = document.getElementById('dgQText');
+  var qWrap = document.getElementById('dgQuestionWrap');
+  if (qText && qWrap && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function() {
+      qWrap.classList.remove('v78-q-enter');
+      void qWrap.offsetWidth;
+      qWrap.classList.add('v78-q-enter');
+    }).observe(qText, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* --- D. ROLLING TABULAR-NUM KPI COUNTER ON DASHBOARD ENTRY --- */
+  function rollNumber(el) {
+    if (!el || el.dataset.v78Rolled === el.textContent) return;
+    var txt = (el.textContent || '').trim();
+    var m = txt.match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    var target = parseFloat(m[1]);
+    var suffix = m[2] || '';
+    if (!target || target <= 0) { el.dataset.v78Rolled = txt; return; }
+    var isFloat = m[1].indexOf('.') !== -1;
+    var start = performance.now();
+    var dur = 360;
+    function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var ease = 1 - Math.pow(1 - p, 3);
+      var cur = target * ease;
+      el.textContent = (isFloat ? cur.toFixed(1) : Math.round(cur)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else { el.textContent = txt; el.dataset.v78Rolled = txt; }
+    }
+    requestAnimationFrame(tick);
+  }
+  setTimeout(function() {
+    document.querySelectorAll('.kpi-val').forEach(rollNumber);
+  }, 420);
+})();
+</script>
+
+<script>
+/* === v79 SIGNATURE POLISH SUITE (v79-signature-polish) === */
+(function() {
+  if (window.__v79Init) return;
+  window.__v79Init = true;
+
+  var reducedMotion = function() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  /* --- 1. GLOBAL 2PX DAILY-GOAL HAIRLINE --- */
+  var goalRail = document.createElement('div');
+  goalRail.id = 'v79DailyGoalRail';
+  goalRail.setAttribute('aria-hidden', 'true');
+  goalRail.innerHTML = '<div id="v79DailyGoalFill"></div>';
+  document.body.appendChild(goalRail);
+  var goalFill = document.getElementById('v79DailyGoalFill');
+  var goalCelebrated = false;
+
+  function syncDailyGoalBar() {
+    if (!goalFill) return;
+    var pct = 0;
+    try {
+      var chip = document.getElementById('hypeTodayQsChip');
+      if (chip) {
+        var m = (chip.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) {
+          var solved = parseInt(m[1], 10) || 0;
+          var target = Math.max(1, parseInt(m[2], 10) || 25);
+          pct = Math.min(1, solved / target);
+        }
+      }
+      if (pct === 0 && typeof state !== 'undefined' && state) {
+        var s = Number(state.todaySolvedCount) || 0;
+        var t = Math.max(1, Number(state.dailyTarget) || 25);
+        pct = Math.min(1, s / t);
+      }
+    } catch (e) {}
+    goalFill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    if (pct >= 1) {
+      goalRail.classList.add('complete');
+      if (!goalCelebrated) {
+        goalCelebrated = true;
+        try {
+          var key = 'v79_goal_burst_' + new Date().toISOString().slice(0, 10);
+          if (!localStorage.getItem(key)) {
+            localStorage.setItem(key, '1');
+            window.v79BurstConfetti(window.innerWidth * 0.5, 48);
+          }
+        } catch (e) {}
+      }
+    } else {
+      goalRail.classList.remove('complete');
+    }
+  }
+  var hypeChip = document.getElementById('hypeTodayQsChip');
+  if (hypeChip && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncDailyGoalBar).observe(hypeChip, { childList: true, characterData: true, subtree: true });
+  }
+  setTimeout(syncDailyGoalBar, 350);
+
+  /* --- 2. POINTER & STYLO-HOVER BORDER SPOTLIGHT --- */
+  var spotSel = '.glass.card, .kpi-box, .srs-quick-card, .v77-ch-tile, .quest-row, .mode-card';
+  var spotPending = null;
+  document.addEventListener('pointermove', function(e) {
+    if (e.pointerType === 'touch') return;
+    var card = e.target && e.target.closest ? e.target.closest(spotSel) : null;
+    if (!card) return;
+    if (!card.classList.contains('v79-spot-host')) card.classList.add('v79-spot-host');
+    if (spotPending) return;
+    var cx = e.clientX, cy = e.clientY;
+    spotPending = requestAnimationFrame(function() {
+      spotPending = null;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--v79-mx', (cx - r.left).toFixed(1) + 'px');
+      card.style.setProperty('--v79-my', (cy - r.top).toFixed(1) + 'px');
+    });
+  }, { passive: true });
+
+  /* --- 3. RESTRAINED MILESTONE MICRO-CONFETTI --- */
+  window.v79BurstConfetti = function(originX, originY) {
+    if (reducedMotion()) return;
+    var canvas = document.getElementById('v79ConfettiCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'v79ConfettiCanvas';
+      document.body.appendChild(canvas);
+    }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#3b82f6';
+    var palette = [accent, '#10b981', '#f59e0b', '#e4e4e7'];
+    var ox = typeof originX === 'number' ? originX : w * 0.5;
+    var oy = typeof originY === 'number' ? originY : h * 0.35;
+    var particles = [];
+    for (var i = 0; i < 32; i++) {
+      var ang = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+      var spd = 3.2 + Math.random() * 5.4;
+      particles.push({
+        x: ox + (Math.random() - 0.5) * 32,
+        y: oy + (Math.random() - 0.5) * 16,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.5,
+        sz: 3.5 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.22,
+        col: palette[i % palette.length],
+        life: 1
+      });
+    }
+    var start = performance.now();
+    function frame(now) {
+      var elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.985;
+        p.rot += p.vr;
+        p.life = Math.max(0, 1 - elapsed / 1150);
+        if (p.life > 0.02) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = p.life * 0.88;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.sz * 0.5, -p.sz * 0.3, p.sz, p.sz * 0.6);
+          ctx.restore();
+        }
+      }
+      if (alive && elapsed < 1200) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  };
+
+  /* Trigger confetti on 10x streak milestone or Mock completion */
+  var lastBurstStreak = 0;
+  var streakEl = document.getElementById('dgStreakPill');
+  if (streakEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function() {
+      var m = (streakEl.textContent || '').match(/(\d+)/);
+      var n = m ? parseInt(m[1], 10) : 0;
+      if (n >= 10 && n % 10 === 0 && n !== lastBurstStreak) {
+        lastBurstStreak = n;
+        var r = streakEl.getBoundingClientRect();
+        window.v79BurstConfetti(r.left + r.width * 0.5, r.top + r.height * 0.5);
+      }
+    }).observe(streakEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* --- 4. MINIMALIST SVG EMPTY-STATE ART & MISTAKE VAULT 4-DOT SRS METER --- */
+  var EMPTY_SVGS = {
+    mistakes: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
+    starred: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/></svg>'
+  };
+
+  var RC_COLORS = {
+    'concept': '#8b5cf6',
+    'formula': '#3b82f6',
+    'silly': '#f59e0b',
+    'calculation': '#ef4444',
+    'speed': '#ec4899',
+    'trap': '#f97316'
+  };
+
+  function enhanceMistakeVault() {
+    var wrap = document.getElementById('shadowArmyList');
+    if (!wrap) return;
+    var rows = wrap.querySelectorAll('.quest-row');
+    if (!rows.length) {
+      if (!wrap.querySelector('.v79-empty-art') && /no saved mistakes/i.test(wrap.textContent || '')) {
+        wrap.innerHTML =
+          '<div class="v79-empty-art">' +
+            '<div class="v79-empty-emblem">' + EMPTY_SVGS.mistakes + '</div>' +
+            '<div class="v79-empty-title">Mistake Vault is Clear</div>' +
+            '<div class="v79-empty-sub">Missed questions from Topic Practice or Mock Tests will queue here for 24h / 12h spaced revision until mastered.</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="document.querySelector(\'[data-tab=\\\'dungeon\\\']\').click()">Start Topic Practice</button>' +
+          '</div>';
+      }
+      return;
+    }
+
+    var shadowsArr = (typeof state !== 'undefined' && state && Array.isArray(state.shadows)) ? state.shadows : [];
+    rows.forEach(function(row, idx) {
+      if (row.dataset.v79Enhanced === '1') return;
+      row.dataset.v79Enhanced = '1';
+
+      var s = shadowsArr[idx] || null;
+      var level = s ? Math.max(0, Math.min(4, Number(s.level) || 0)) : 1;
+      var isDue = s ? (level < 4 && Date.now() >= (s.nextReviewTs || 0)) : /due for revision/i.test(row.textContent || '');
+      var isMastered = level >= 4 || /mastered/i.test(row.textContent || '');
+
+      var chipRow = row.querySelector('.flex-row');
+      if (chipRow && !chipRow.querySelector('.v79-srs-dots')) {
+        var dotsHtml = '<span class="v79-srs-dots" title="SRS Maturity: Stage ' + level + ' of 4">';
+        for (var d = 1; d <= 4; d++) {
+          var cls = 'v79-srs-dot';
+          if (isMastered) cls += ' mastered';
+          else if (d <= level) cls += ' filled';
+          else if (d === level + 1 && isDue) cls += ' due';
+          dotsHtml += '<span class="' + cls + '"></span>';
+        }
+        dotsHtml += '<span class="v79-srs-lbl">' + level + '/4</span></span>';
+        chipRow.insertAdjacentHTML('beforeend', dotsHtml);
+
+        var tagText = s && (s.errorTag || s.rootCause) ? String(s.errorTag || s.rootCause) : '';
+        if (tagText) {
+          var low = tagText.toLowerCase();
+          var col = '#3b82f6';
+          Object.keys(RC_COLORS).forEach(function(k) { if (low.indexOf(k) !== -1) col = RC_COLORS[k]; });
+          chipRow.insertAdjacentHTML('beforeend', '<span class="v79-rc-chip" style="--v79-rc-col:' + col + '">' + tagText.replace(/[<>]/g, '') + '</span>');
+        }
+      }
+
+      /* Clean any legacy emoji on Revise button */
+      var revBtn = row.querySelector('[data-rebattle]');
+      if (revBtn && revBtn.textContent.indexOf('🔁') !== -1) {
+        revBtn.innerHTML = '<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-repeat"/></svg> Revise';
+      }
+    });
+  }
+
+  var shadowList = document.getElementById('shadowArmyList');
+  if (shadowList && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(enhanceMistakeVault).observe(shadowList, { childList: true });
+    setTimeout(enhanceMistakeVault, 300);
+  }
+
+  /* Enhance Starred PYQs empty state */
+  var starredCard = document.getElementById('starredVaultCard');
+  if (starredCard && typeof MutationObserver !== 'undefined') {
+    function enhanceStarredEmpty() {
+      var listEl = starredCard.querySelector('#starredVaultList, #starredList, .starred-list');
+      if (!listEl) return;
+      if (!listEl.querySelector('.quest-row, .v79-empty-art') && /no starred|bookmark/i.test(listEl.textContent || '')) {
+        listEl.innerHTML =
+          '<div class="v79-empty-art">' +
+            '<div class="v79-empty-emblem">' + EMPTY_SVGS.starred + '</div>' +
+            '<div class="v79-empty-title">No Bookmarked PYQs Yet</div>' +
+            '<div class="v79-empty-sub">Star tricky PYQs during Topic Practice to build your high-yield final-week revision sheet.</div>' +
+          '</div>';
+      }
+    }
+    new MutationObserver(enhanceStarredEmpty).observe(starredCard, { childList: true, subtree: true });
+    setTimeout(enhanceStarredEmpty, 400);
+  }
+
+  /* --- 5. MOCK TEST 2-MINUTE TIMER URGENCY PULSE --- */
+  var rgTimerEl = document.getElementById('rgTimerPill');
+  if (rgTimerEl && typeof MutationObserver !== 'undefined') {
+    function checkMockTimerUrgency() {
+      var m = (rgTimerEl.textContent || '').match(/(\d{1,2}):(\d{2})/);
+      if (!m) {
+        rgTimerEl.classList.remove('v79-timer-urgent', 'v79-timer-critical');
+        return;
+      }
+      var secs = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      rgTimerEl.classList.toggle('v79-timer-critical', secs > 0 && secs <= 30);
+      rgTimerEl.classList.toggle('v79-timer-urgent', secs > 30 && secs <= 120);
+    }
+    new MutationObserver(checkMockTimerUrgency).observe(rgTimerEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* --- 6. '?' KEYBOARD SHORTCUT CHEAT-SHEET MODAL --- */
+  var scBackdrop = document.createElement('div');
+  scBackdrop.id = 'v79ShortcutBackdrop';
+  scBackdrop.setAttribute('role', 'dialog');
+  scBackdrop.setAttribute('aria-modal', 'true');
+  scBackdrop.setAttribute('aria-label', 'Keyboard Shortcuts');
+  scBackdrop.innerHTML =
+    '<div id="v79ShortcutDialog">' +
+      '<div class="v79-sc-head">' +
+        '<div class="v79-sc-title">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>' +
+          'Keyboard Shortcuts' +
+        '</div>' +
+        '<button type="button" id="v79ShortcutCloseBtn" class="btn btn-sm" aria-label="Close shortcuts">Esc</button>' +
+      '</div>' +
+      '<div class="v79-sc-grid">' +
+        '<div class="v79-sc-group">' +
+          '<div class="v79-sc-gtitle">Practice &amp; Mock</div>' +
+          '<div class="v79-sc-row"><span>Select option A–D</span><span><span class="v79-kbd">1</span>–<span class="v79-kbd">4</span></span></div>' +
+          '<div class="v79-sc-row"><span>Next question</span><span class="v79-kbd">N</span></div>' +
+          '<div class="v79-sc-row"><span>Formula hint</span><span class="v79-kbd">H</span></div>' +
+          '<div class="v79-sc-row"><span>Bookmark PYQ</span><span class="v79-kbd">S</span></div>' +
+        '</div>' +
+        '<div class="v79-sc-group">' +
+          '<div class="v79-sc-gtitle">Focus &amp; Rough Sheet</div>' +
+          '<div class="v79-sc-row"><span>Toggle Zen Mode</span><span class="v79-kbd">Z</span></div>' +
+          '<div class="v79-sc-row"><span>Toggle Rough Sheet</span><span class="v79-kbd">R</span></div>' +
+          '<div class="v79-sc-row"><span>Print revision sheet</span><span><span class="v79-kbd">Ctrl</span>+<span class="v79-kbd">P</span></span></div>' +
+        '</div>' +
+        '<div class="v79-sc-group">' +
+          '<div class="v79-sc-gtitle">Navigation &amp; UI</div>' +
+          '<div class="v79-sc-row"><span>Command Palette</span><span><span class="v79-kbd">Ctrl</span>+<span class="v79-kbd">K</span></span></div>' +
+          '<div class="v79-sc-row"><span>Shortcut cheat-sheet</span><span class="v79-kbd">?</span></div>' +
+          '<div class="v79-sc-row"><span>Close modal / Exit Zen</span><span class="v79-kbd">Esc</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(scBackdrop);
+
+  function openShortcuts() { scBackdrop.classList.add('open'); }
+  function closeShortcuts() { scBackdrop.classList.remove('open'); }
+  window.v79ToggleShortcuts = function() { scBackdrop.classList.toggle('open'); };
+
+  scBackdrop.addEventListener('click', function(e) {
+    if (e.target === scBackdrop) closeShortcuts();
+  });
+  var scClose = document.getElementById('v79ShortcutCloseBtn');
+  if (scClose) scClose.addEventListener('click', closeShortcuts);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && scBackdrop.classList.contains('open')) {
+      e.stopImmediatePropagation();
+      closeShortcuts();
+      return;
+    }
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      scBackdrop.classList.toggle('open');
+    }
+  }, true);
+
+  /* Inject subtle 'Keyboard Shortcuts (?)' row inside Appearance Popover when opened */
+  var appBtn = document.getElementById('v72AppearanceBtn');
+  if (appBtn) {
+    appBtn.addEventListener('click', function() {
+      setTimeout(function() {
+        var pop = document.getElementById('v72AppearancePopover');
+        if (!pop || pop.querySelector('#v79PopShortcutsBtn')) return;
+        var row = document.createElement('div');
+        row.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid var(--border-glass);display:flex;justify-content:space-between;align-items:center;';
+        row.innerHTML = '<button type="button" id="v79PopShortcutsBtn" class="btn btn-sm" style="width:100%;justify-content:space-between;"><span>Keyboard Shortcuts</span><span class="v79-kbd">?</span></button>';
+        pop.appendChild(row);
+        var b = document.getElementById('v79PopShortcutsBtn');
+        if (b) b.addEventListener('click', function() {
+          pop.classList.remove('open');
+          pop.style.display = 'none';
+          openShortcuts();
+        });
+      }, 40);
+    });
+  }
+})();
+</script>
+
+
+<script>
+/* === v80 FUNCTIONAL & VISUAL BUGFIXES === */
+(function() {
+  if (window.__v80Init) return;
+  window.__v80Init = true;
+
+  /* 1. 'S' shortcut already wired natively to #dgStarBtn (avoid double-toggle) */
+
+  /* 2. Auto-close '?' Shortcut Modal when switching tabs */
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('.nav-btn[data-tab]')) {
+      var sc = document.getElementById('v79ShortcutBackdrop');
+      if (sc) sc.classList.remove('open');
+    }
+  });
+
+  /* 3. Strip any dynamically re-rendered legacy emojis on OWS select options & PYQ buttons */
+  var emojiStripRe = /^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+\s*/u;
+  function cleanDynamicEmojis(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('option, .btn, .chip, .stat-pill').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent && emojiStripRe.test(el.textContent.trim())) {
+        el.textContent = el.textContent.trim().replace(emojiStripRe, '');
+      }
+    });
+  }
+  setTimeout(function() { cleanDynamicEmojis(document); }, 500);
+  if (typeof MutationObserver !== 'undefined') {
+    ['tab-ows', 'tab-vault', 'tab-command'].forEach(function(tid) {
+      var sec = document.getElementById(tid);
+      if (sec) {
+        new MutationObserver(function() { cleanDynamicEmojis(sec); }).observe(sec, { childList: true, subtree: true });
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
