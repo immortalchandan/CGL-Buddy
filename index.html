@@ -3,6 +3,7 @@
 <head>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2318181b%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23312e81%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236366f1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M16%206.5L24.5%2023.5H20.8L16%2013.7L11.2%2023.5H7.5L16%206.5Z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12.2%2020.5H19.8L18.5%2018H13.5L12.2%2020.5Z%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224.2%22%20r%3D%221.4%22%20fill%3D%22%23a5b4fc%22%2F%3E%3C%2Fsvg%3E" />
   <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3681,6 +3682,2881 @@ select.select {
     transform: none !important;
   }
 }
+
+/* === v72_dashboard_dataviz.css === */
+/* ============================================================================
+ * CGL-Buddy v72 — Dashboard DataViz Enhancement Module (CSS)
+ * Self-contained, zero-regression styling for:
+ *   1. #v72HeatmapCard — 12-week (84-day) Study Activity Heatmap
+ *   2. .v72-ring-wrap / .v72-cmap-ring — Inline SVG Circular Progress Rings
+ *   3. #v72SparklineBadge — Compact 7-Day Accuracy / Activity Sparkline
+ *   4. Desktop (>= 1024px) Above-the-Fold Bento Hero Spacing
+ * Supports: [data-theme="dark"], [data-theme="light"], [data-theme="sepia"]
+ * ============================================================================ */
+
+:root {
+  --v72-hm-0: rgba(113, 113, 122, 0.18);
+  --v72-hm-1: rgba(16, 185, 129, 0.24);
+  --v72-hm-2: rgba(16, 185, 129, 0.48);
+  --v72-hm-3: rgba(16, 185, 129, 0.74);
+  --v72-hm-4: #10b981;
+  --v72-hm-border: rgba(255, 255, 255, 0.08);
+  --v72-ring-track: rgba(148, 163, 184, 0.22);
+  --v72-ring-accent: #38bdf8;
+  --v72-ring-ok: #34d399;
+  --v72-ring-warn: #fbbf24;
+  --v72-spark-stroke: #34d399;
+  --v72-spark-fill: rgba(52, 211, 153, 0.16);
+  --v72-spark-muted: rgba(161, 161, 170, 0.55);
+}
+
+[data-theme="dark"] {
+  --v72-hm-0: rgba(63, 63, 70, 0.46);
+  --v72-hm-1: #064e3b;
+  --v72-hm-2: #047857;
+  --v72-hm-3: #10b981;
+  --v72-hm-4: #34d399;
+  --v72-hm-border: rgba(255, 255, 255, 0.07);
+  --v72-ring-track: rgba(255, 255, 255, 0.11);
+  --v72-ring-accent: #38bdf8;
+  --v72-ring-ok: #34d399;
+  --v72-ring-warn: #fbbf24;
+  --v72-spark-stroke: #34d399;
+  --v72-spark-fill: rgba(52, 211, 153, 0.16);
+  --v72-spark-muted: rgba(161, 161, 170, 0.5);
+}
+
+[data-theme="light"] {
+  --v72-hm-0: #e4e4e7;
+  --v72-hm-1: #a7f3d0;
+  --v72-hm-2: #6ee7b7;
+  --v72-hm-3: #10b981;
+  --v72-hm-4: #047857;
+  --v72-hm-border: rgba(15, 23, 42, 0.07);
+  --v72-ring-track: rgba(15, 23, 42, 0.11);
+  --v72-ring-accent: #0284c7;
+  --v72-ring-ok: #059669;
+  --v72-ring-warn: #d97706;
+  --v72-spark-stroke: #059669;
+  --v72-spark-fill: rgba(5, 150, 105, 0.14);
+  --v72-spark-muted: rgba(100, 116, 139, 0.55);
+}
+
+[data-theme="sepia"] {
+  --v72-hm-0: #e5dccb;
+  --v72-hm-1: #cde2cf;
+  --v72-hm-2: #8ec39b;
+  --v72-hm-3: #3e8e62;
+  --v72-hm-4: #1e6041;
+  --v72-hm-border: rgba(67, 52, 34, 0.12);
+  --v72-ring-track: rgba(67, 52, 34, 0.14);
+  --v72-ring-accent: #9a5b25;
+  --v72-ring-ok: #2e7d52;
+  --v72-ring-warn: #b4690e;
+  --v72-spark-stroke: #2e7d52;
+  --v72-spark-fill: rgba(46, 125, 82, 0.16);
+  --v72-spark-muted: rgba(98, 82, 62, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+ * 1. 12-Week Study Activity Heatmap (#v72HeatmapCard)
+ * -------------------------------------------------------------------------- */
+#v72HeatmapCard {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg, 18px);
+}
+
+.v72-hm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.v72-hm-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v72-hm-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary, inherit);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: -0.01em;
+}
+
+.v72-hm-sub {
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.v72-hm-stats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v72-hm-pill {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono, monospace);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--chip-bg, rgba(56, 189, 248, 0.12));
+  color: var(--text-secondary, inherit);
+  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  white-space: nowrap;
+}
+
+.v72-hm-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.v72-hm-layout {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: max-content;
+}
+
+.v72-hm-days {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  gap: 4px;
+  padding-top: 16px;
+  font-size: 9.5px;
+  line-height: 11px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted, #94a3b8);
+  user-select: none;
+  text-align: right;
+  min-width: 22px;
+}
+
+.v72-hm-grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v72-hm-months {
+  display: grid;
+  grid-template-columns: repeat(12, 11px);
+  gap: 4px;
+  height: 12px;
+  font-size: 9.5px;
+  line-height: 12px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted, #94a3b8);
+  user-select: none;
+}
+
+.v72-hm-months span {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.v72-hm-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(12, 11px);
+  grid-template-rows: repeat(7, 11px);
+  gap: 4px;
+}
+
+.v72-hm-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--v72-hm-0);
+  border: 1px solid var(--v72-hm-border);
+  box-sizing: border-box;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  cursor: default;
+}
+
+.v72-hm-cell:hover {
+  transform: scale(1.28);
+  z-index: 2;
+  box-shadow: 0 0 0 1px var(--accent, #38bdf8);
+}
+
+.v72-hm-cell[data-level="0"] { background: var(--v72-hm-0); }
+.v72-hm-cell[data-level="1"] { background: var(--v72-hm-1); }
+.v72-hm-cell[data-level="2"] { background: var(--v72-hm-2); }
+.v72-hm-cell[data-level="3"] { background: var(--v72-hm-3); }
+.v72-hm-cell[data-level="4"] { background: var(--v72-hm-4); }
+
+.v72-hm-cell.is-today {
+  outline: 1.5px solid var(--accent, #38bdf8);
+  outline-offset: 1px;
+}
+
+.v72-hm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.v72-hm-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.v72-hm-legend .v72-hm-cell {
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Inline SVG Circular Progress Rings
+ * -------------------------------------------------------------------------- */
+.srs-quick-pill .v72-ring-wrap,
+.qeg-card .v72-ring-wrap {
+  margin-left: auto;
+  margin-right: 6px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  pointer-events: none;
+}
+
+.srs-quick-pill > div:first-child,
+.qeg-card > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.srs-quick-pill .srs-quick-chev,
+.qeg-card .srs-quick-chev {
+  flex: 0 0 auto;
+}
+
+.v72-ring-svg {
+  width: 32px;
+  height: 32px;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.v72-ring-track {
+  fill: none;
+  stroke: var(--v72-ring-track);
+  stroke-width: 3;
+}
+
+.v72-ring-fill {
+  fill: none;
+  stroke: var(--v72-ring-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
+}
+
+.v72-ring-wrap.is-complete .v72-ring-fill {
+  stroke: var(--v72-ring-ok);
+}
+
+.v72-ring-wrap.is-warm .v72-ring-fill {
+  stroke: var(--v72-ring-warn);
+}
+
+.v72-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5px;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-secondary, inherit);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Chapter Mastery Map Mini Rings (#dgChapterMapGrid .cmap-tile) */
+.v72-cmap-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.v72-cmap-ring {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.v72-cmap-ring svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.v72-cmap-ring .v72-ring-track {
+  stroke-width: 2.6;
+}
+
+.v72-cmap-ring .v72-ring-fill {
+  stroke-width: 2.6;
+}
+
+.v72-cmap-ring.is-strong .v72-ring-fill {
+  stroke: var(--v72-ring-ok);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Live 7-Day Accuracy / Activity Sparkline (#v72SparklineBadge)
+ * -------------------------------------------------------------------------- */
+#v72SparklineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: var(--chip-bg, rgba(56, 189, 248, 0.08));
+  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.1));
+  font-size: 11px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-secondary, inherit);
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+#v72SparklineBadge .v72-spark-svg {
+  width: 58px;
+  height: 18px;
+  display: block;
+  overflow: visible;
+}
+
+#v72SparklineBadge .v72-spark-line {
+  fill: none;
+  stroke: var(--v72-spark-stroke);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#v72SparklineBadge .v72-spark-line.is-baseline {
+  stroke: var(--v72-spark-muted);
+  stroke-dasharray: 2.5 2.5;
+  stroke-width: 1.4;
+}
+
+#v72SparklineBadge .v72-spark-area {
+  fill: var(--v72-spark-fill);
+}
+
+#v72SparklineBadge .v72-spark-dot {
+  fill: var(--v72-spark-stroke);
+}
+
+#v72SparklineBadge .v72-spark-meta {
+  font-weight: 600;
+  color: var(--text-secondary, inherit);
+}
+
+#v72SparklineBadge.is-empty .v72-spark-meta {
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Desktop (>= 1024px) Above-the-Fold Bento Hero Tightening
+ *    Lifts #launchOptimal25Btn cleanly higher without altering mobile UX
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  #dashPanel-today #dailyHypeCard {
+    padding: 10px 15px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #dashPanel-today #dailyHypeCard .hype-top {
+    margin-bottom: 4px !important;
+    align-items: center;
+  }
+
+  #dashPanel-today #dailyHypeCard .hype-quote {
+    margin: 0 0 6px 0 !important;
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+  }
+
+  #dashPanel-today #dashOwsDailyCard {
+    padding: 11px 15px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #dashPanel-today #dashOwsDailyCard .ows-dash-stats {
+    margin-top: 6px !important;
+    gap: 6px !important;
+  }
+
+  #dashPanel-today #dashSrsQuickStrip {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #dashPanel-today #dashSrsQuickStrip .srs-quick-pill {
+    padding: 8px 10px !important;
+  }
+
+  #dashPanel-today #personalCoachCard {
+    padding: 14px 18px !important;
+    margin-bottom: 12px !important;
+  }
+
+  #dashPanel-today #personalCoachCard .card-header {
+    margin-bottom: 10px !important;
+  }
+
+  #dashPanel-today #personalCoachCard .coach-cta-row {
+    margin-bottom: 12px !important;
+  }
+}
+
+/* === v72_stage_and_ows.css === */
+/* ============================================================================
+ * CGL-Buddy v72 — Question Stage Desktop Keycaps, Live Speed-Budget Pace Bar,
+ * and Blackbook OWS 3D-Flip Cards with Stacked Paper Depth & Swipe Feedback
+ * Themes: dark (default), light, [data-theme="sepia"]
+ * ============================================================================ */
+
+/* --------------------------------------------------------------------------
+ * 1. DESKTOP-ONLY WHISPER KEYCAPS (<kbd class="v72-kbd">)
+ *    Shown only on viewports >= 1024px so mobile buttons stay clean.
+ * -------------------------------------------------------------------------- */
+.v72-kbd {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  margin-left: 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.72;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom-width: 2px;
+  color: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: opacity 140ms ease, transform 120ms ease;
+}
+
+@media (min-width: 1024px) {
+  .v72-kbd {
+    display: inline-flex;
+  }
+}
+
+[data-theme="light"] .v72-kbd {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.18);
+  border-bottom-color: rgba(15, 23, 42, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #334155;
+}
+
+[data-theme="sepia"] .v72-kbd {
+  background: rgba(92, 64, 35, 0.08);
+  border-color: rgba(92, 64, 35, 0.24);
+  border-bottom-color: rgba(92, 64, 35, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.75);
+  color: #4a3520;
+}
+
+.btn-primary .v72-kbd,
+[data-theme="light"] .btn-primary .v72-kbd,
+[data-theme="sepia"] .btn-primary .v72-kbd {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.36);
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+button:hover .v72-kbd {
+  opacity: 0.98;
+}
+
+/* Tactile physical keycap micro-depth for existing #dgOpts .opt-key (A/B/C/D) */
+#dgOpts .opt-key {
+  border-bottom-width: 2px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.24) !important;
+  transition: transform 110ms ease, box-shadow 110ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+[data-theme="light"] #dgOpts .opt-key {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="sepia"] #dgOpts .opt-key {
+  background: #efe5cf !important;
+  border-color: rgba(92, 64, 35, 0.24) !important;
+  border-bottom-color: rgba(92, 64, 35, 0.36) !important;
+  color: #3f2d1b !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 236, 0.8),
+    0 1px 2px rgba(68, 46, 22, 0.12) !important;
+}
+
+#dgOpts .opt-btn:hover:not(:disabled) .opt-key {
+  transform: translateY(-0.5px);
+}
+
+#dgOpts .opt-btn:active:not(:disabled) .opt-key {
+  transform: translateY(1px);
+  border-bottom-width: 1px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. LIVE 3px SPEED-BUDGET PACE BAR (#v72PaceBarWrap / #v72PaceBarFill)
+ *    Directly above #dgQuestionWrap inside #tab-dungeon (35s exam budget).
+ * -------------------------------------------------------------------------- */
+#v72PaceBarWrap {
+  display: none;
+  width: 100%;
+  height: 3px;
+  margin: 4px 0 12px 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.18);
+  position: relative;
+}
+
+#v72PaceBarWrap.is-active {
+  display: block;
+}
+
+[data-theme="light"] #v72PaceBarWrap {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="sepia"] #v72PaceBarWrap {
+  background: rgba(92, 64, 35, 0.16);
+}
+
+#v72PaceBarFill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #10b981;
+  transition: width 120ms linear, background-color 260ms ease, box-shadow 260ms ease;
+  will-change: width;
+}
+
+#v72PaceBarFill[data-zone="emerald"] {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+}
+
+#v72PaceBarFill[data-zone="amber"] {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+#v72PaceBarFill[data-zone="rose"] {
+  background: #f43f5e;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. BLACKBOOK OWS STACKED PAPER DEPTH, 3D FLIP-REVEAL & MOBILE SWIPE
+ * -------------------------------------------------------------------------- */
+#owsStageArea {
+  position: relative;
+  isolation: isolate;
+  perspective: 1000px;
+}
+
+#owsStageArea.v72-has-ows-card,
+#owsStageArea:has(.ows-stage-card) {
+  padding-bottom: 14px;
+}
+
+/* Stacked paper offset cards behind .ows-stage-card */
+#owsStageArea.v72-has-ows-card::before,
+#owsStageArea:has(.ows-stage-card)::before,
+#owsStageArea.v72-has-ows-card::after,
+#owsStageArea:has(.ows-stage-card)::after {
+  content: "";
+  position: absolute;
+  border-radius: 16px;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.46);
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+#owsStageArea.v72-has-ows-card::before,
+#owsStageArea:has(.ows-stage-card)::before {
+  left: 8px;
+  right: 8px;
+  top: 6px;
+  bottom: 8px;
+  z-index: -1;
+  transform: translateY(2px);
+}
+
+#owsStageArea.v72-has-ows-card::after,
+#owsStageArea:has(.ows-stage-card)::after {
+  left: 16px;
+  right: 16px;
+  top: 12px;
+  bottom: 2px;
+  z-index: -2;
+  opacity: 0.7;
+  transform: translateY(4px);
+}
+
+[data-theme="light"] #owsStageArea.v72-has-ows-card::before,
+[data-theme="light"] #owsStageArea:has(.ows-stage-card)::before,
+[data-theme="light"] #owsStageArea.v72-has-ows-card::after,
+[data-theme="light"] #owsStageArea:has(.ows-stage-card)::after {
+  background: rgba(241, 245, 249, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="sepia"] #owsStageArea.v72-has-ows-card::before,
+[data-theme="sepia"] #owsStageArea:has(.ows-stage-card)::before,
+[data-theme="sepia"] #owsStageArea.v72-has-ows-card::after,
+[data-theme="sepia"] #owsStageArea:has(.ows-stage-card)::after {
+  background: rgba(235, 224, 200, 0.92);
+  border-color: rgba(92, 64, 35, 0.18);
+  box-shadow: 0 2px 6px rgba(68, 46, 22, 0.08);
+}
+
+#owsStageArea .ows-stage-card {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0;
+  touch-action: pan-y;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+[data-theme="sepia"] #owsStageArea .ows-stage-card {
+  background: #f5ebd6 !important;
+  border-color: rgba(92, 64, 35, 0.24) !important;
+  color: #362718;
+}
+
+[data-theme="sepia"] #owsStageArea .ows-phrase-box,
+[data-theme="sepia"] #owsStageArea .ows-reveal-box {
+  background: #ede0c4 !important;
+  border-color: rgba(92, 64, 35, 0.18) !important;
+}
+
+/* 3D Flip-Reveal animation when the answer panel appears */
+@keyframes v72CardFlipReveal {
+  0% {
+    opacity: 0.78;
+    transform: perspective(1000px) rotateY(-16deg) scale(0.985);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(4deg) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+}
+
+#owsStageArea .ows-stage-card.v72-flip-reveal {
+  animation: v72CardFlipReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#owsStageArea .ows-stage-card.v72-flip-reveal .ows-reveal-box {
+  animation: v72RevealFadeUp 260ms ease-out both;
+}
+
+@keyframes v72RevealFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Touch swipe edge feedback */
+#owsStageArea .ows-stage-card.v72-swiping {
+  transition: none !important;
+  cursor: grabbing;
+}
+
+#owsStageArea .ows-stage-card.v72-swipe-left {
+  border-color: rgba(244, 63, 94, 0.68) !important;
+  box-shadow:
+    inset -6px 0 18px -6px rgba(244, 63, 94, 0.42),
+    0 10px 24px rgba(244, 63, 94, 0.14) !important;
+}
+
+#owsStageArea .ows-stage-card.v72-swipe-right {
+  border-color: rgba(16, 185, 129, 0.68) !important;
+  box-shadow:
+    inset 6px 0 18px -6px rgba(16, 185, 129, 0.42),
+    0 10px 24px rgba(16, 185, 129, 0.14) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #v72PaceBarFill {
+    transition: none;
+  }
+  #owsStageArea .ows-stage-card.v72-flip-reveal,
+  #owsStageArea .ows-stage-card.v72-flip-reveal .ows-reveal-box {
+    animation: none !important;
+  }
+}
+
+/* === v72_appearance_and_polish.css === */
+/* =========================================================================
+ * CGL-Buddy v72 — Appearance, Warm Sepia, Reading Size, Skeletons & Empty States
+ * Self-contained enhancement stylesheet (zero external dependencies)
+ * ========================================================================= */
+
+/* -------------------------------------------------------------------------
+ * 1. WARM SEPIA THEME — WCAG AA/AAA VERIFIED TOKENS
+ * ------------------------------------------------------------------------- */
+[data-theme="sepia"] {
+  --bg: #f6f1e7;
+  --bg-base: #f6f1e7;
+  --bg-card: #fbf8f1;
+  --bg-elevated: rgba(251, 248, 241, 0.94);
+  --bg-glass: #fbf8f1;
+  --bg-glass-strong: rgba(251, 248, 241, 0.98);
+  --bg-glass-hover: #efe8da;
+  --bg-input: #efe8da;
+
+  --surface-1: #fbf8f1;
+  --surface-2: #efe8da;
+
+  --border: rgba(35, 31, 27, 0.12);
+  --border-glass: rgba(35, 31, 27, 0.12);
+  --border-strong: rgba(67, 56, 202, 0.34);
+
+  --specular: inset 0 1px 0 rgba(255, 252, 246, 0.92), inset 0 -1px 0 rgba(35, 31, 27, 0.05);
+  --shadow-glass: 0 14px 36px rgba(68, 52, 34, 0.09), 0 2px 8px rgba(35, 31, 27, 0.05);
+
+  --text: #231f1b;
+  --text-primary: #231f1b;
+  --text-secondary: #574f46;
+  --text-muted: #70665b;
+  --muted: #70665b;
+
+  --accent: #4338ca;
+  --accent-2: #3730a3;
+  --accent-3: #6d28d9;
+  --bg-sidebar: #efe8da;
+  --accent-strong: #3730a3;
+  --accent-soft: rgba(67, 56, 202, 0.10);
+  --accent-glow: rgba(67, 56, 202, 0.20);
+
+  --success: #065f46;
+  --warning: #92400e;
+  --danger: #9f1239;
+
+  --orb-1: rgba(217, 179, 130, 0.16);
+  --orb-2: rgba(168, 150, 128, 0.12);
+  --orb-3: rgba(67, 56, 202, 0.06);
+
+  --pill-bg: rgba(251, 248, 241, 0.92);
+  --pill-active: linear-gradient(135deg, rgba(67, 56, 202, 0.14), rgba(109, 40, 217, 0.12));
+  --chip-bg: rgba(67, 56, 202, 0.10);
+
+  color-scheme: light;
+}
+
+[data-theme="sepia"] body {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+[data-theme="sepia"] .glass,
+[data-theme="sepia"] .glass.card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-glass);
+}
+
+[data-theme="sepia"] .glass-soft {
+  background: rgba(239, 232, 218, 0.56);
+  border-color: var(--border);
+}
+
+[data-theme="sepia"] .main-nav-wrap,
+[data-theme="sepia"] .topbar {
+  background: rgba(251, 248, 241, 0.96);
+  border-color: var(--border);
+}
+
+[data-theme="sepia"] .modal-card {
+  background: #fbf8f1 !important;
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+[data-theme="sepia"] select option {
+  background: #fbf8f1;
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .btn-primary {
+  background: #4338ca;
+  border-color: #3730a3;
+  color: #ffffff;
+}
+
+[data-theme="sepia"] .btn-primary:hover:not(:disabled) {
+  background: #3730a3;
+}
+
+[data-theme="sepia"] .opt-btn {
+  background: #fbf8f1;
+  border-color: rgba(35, 31, 27, 0.14);
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .opt-btn:hover:not(:disabled) {
+  background: #f3ecde;
+  border-color: #4338ca;
+}
+
+[data-theme="sepia"] .opt-btn.selected {
+  background: rgba(67, 56, 202, 0.10);
+  border-color: #4338ca;
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .opt-btn.correct {
+  background: #e7f4ee;
+  border-color: #065f46;
+  color: #065f46;
+}
+
+[data-theme="sepia"] .opt-btn.wrong {
+  background: #fbe9ee;
+  border-color: #9f1239;
+  color: #9f1239;
+}
+
+[data-theme="sepia"] .opt-key {
+  background: #efe8da;
+  border-color: rgba(35, 31, 27, 0.14);
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .solution-box {
+  background: #efe8da;
+  border-left-color: #4338ca;
+  color: #574f46;
+}
+
+[data-theme="sepia"] .solution-box strong {
+  color: #231f1b;
+}
+
+/* Warm amber shortcut cards for Sepia */
+[data-theme="sepia"] .cgl-shortcut-card {
+  background: linear-gradient(135deg, #fdf4dc, #fbf2d4);
+  border: 1px solid rgba(180, 83, 9, 0.28);
+  border-left: 3px solid #b45309;
+}
+
+[data-theme="sepia"] .cgl-shortcut-head {
+  color: #92400e;
+}
+
+[data-theme="sepia"] .cgl-shortcut-pill {
+  background: rgba(180, 83, 9, 0.13);
+  color: #78350f;
+}
+
+[data-theme="sepia"] .cgl-shortcut-body {
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .cbt-badge.b-notvis,
+[data-theme="sepia"] .pal-dot.cbt-notvis {
+  background: #efe8da;
+  border-color: rgba(35, 31, 27, 0.16);
+  color: #574f46;
+}
+
+[data-theme="sepia"] .step-row.step-final .step-num {
+  color: #ffffff;
+}
+
+[data-theme="sepia"] .ows-opt-btn.correct {
+  background: #e7f4ee;
+  border-color: #065f46;
+  color: #065f46;
+}
+
+[data-theme="sepia"] .ows-opt-btn.wrong {
+  background: #fbe9ee;
+  border-color: #9f1239;
+  color: #9f1239;
+}
+
+[data-theme="sepia"] .ows-stage-card,
+[data-theme="sepia"] .qeg-card {
+  background: #fbf8f1;
+  border-color: var(--border);
+}
+
+[data-theme="sepia"] .ows-opt-btn,
+[data-theme="sepia"] .ows-spell-input,
+[data-theme="sepia"] .ows-bank-row,
+[data-theme="sepia"] .qeg-rule-chip {
+  background: #efe8da;
+  border-color: rgba(35, 31, 27, 0.13);
+  color: #231f1b;
+}
+
+[data-theme="sepia"] .hype-card,
+[data-theme="sepia"] .type-mastered-banner,
+[data-theme="sepia"] .cmap-tile {
+  background: #fbf8f1;
+  border-color: var(--border);
+}
+
+[data-theme="sepia"] ::selection {
+  background: rgba(67, 56, 202, 0.18);
+  color: #231f1b;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. QUESTION FONT SIZE SCALING (data-qsize="sm|md|lg")
+ *    Scales cleanly without clipping .math-frac or .math-sqrt
+ * ------------------------------------------------------------------------- */
+[data-qsize="sm"] .q-text,
+[data-qsize="sm"] .q-stem {
+  font-size: 14.5px;
+  line-height: 1.56;
+}
+
+[data-qsize="sm"] .opt-btn {
+  font-size: 13px;
+  line-height: 1.44;
+  padding: 11px 13px;
+}
+
+[data-qsize="sm"] .solution-box {
+  font-size: 12.5px !important;
+  line-height: 1.62 !important;
+}
+
+[data-qsize="sm"] .cgl-shortcut-body {
+  font-size: 12.5px;
+  line-height: 1.56;
+}
+
+[data-qsize="md"] .q-text,
+[data-qsize="md"] .q-stem {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+[data-qsize="md"] .opt-btn {
+  font-size: 14px;
+  line-height: 1.46;
+}
+
+[data-qsize="md"] .solution-box {
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+}
+
+[data-qsize="md"] .cgl-shortcut-body {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+[data-qsize="lg"] .q-text,
+[data-qsize="lg"] .q-stem {
+  font-size: 18.5px;
+  line-height: 1.68;
+}
+
+[data-qsize="lg"] .opt-btn {
+  font-size: 16px;
+  line-height: 1.54;
+  padding: 14px 17px;
+}
+
+[data-qsize="lg"] .solution-box {
+  font-size: 15.5px !important;
+  line-height: 1.72 !important;
+}
+
+[data-qsize="lg"] .cgl-shortcut-body {
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+/* Keep fractions and roots crisp & unclipped at every reading size */
+[data-qsize="sm"] .math-frac,
+[data-qsize="md"] .math-frac,
+[data-qsize="lg"] .math-frac {
+  font-size: 0.9em;
+  line-height: 1.18;
+  vertical-align: middle;
+  overflow: visible;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+[data-qsize="sm"] .math-sqrt,
+[data-qsize="md"] .math-sqrt,
+[data-qsize="lg"] .math-sqrt {
+  line-height: 1.28;
+  overflow: visible;
+  vertical-align: middle;
+}
+
+[data-qsize="lg"] .math-sqrt .sqrt-body {
+  padding: 3px 6px 2px;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. APPEARANCE BUTTON & FLOATING SHADCN-STYLE POPOVER
+ * ------------------------------------------------------------------------- */
+.v72-appearance-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.v72-appearance-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+  color: var(--accent);
+}
+
+.v72-appearance-popover {
+  position: fixed;
+  z-index: 9990;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-glass-strong, var(--bg-card));
+  border: 1px solid var(--border-glass, var(--border));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .v72-appearance-popover {
+  background: rgba(14, 14, 18, 0.96);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .v72-appearance-popover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="sepia"] .v72-appearance-popover {
+  background: #fbf8f1;
+  border-color: rgba(35, 31, 27, 0.14);
+  box-shadow: 0 18px 40px rgba(68, 52, 34, 0.16), 0 2px 8px rgba(35, 31, 27, 0.08);
+}
+
+.v72-appearance-popover.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.v72-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-glass, var(--border));
+}
+
+.v72-pop-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.v72-pop-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.v72-pop-section + .v72-pop-section {
+  margin-top: 12px;
+}
+
+.v72-pop-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.v72-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass, var(--border));
+}
+
+.v72-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 7px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.v72-seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.v72-seg-btn.active {
+  background: var(--bg-card, var(--bg-glass-strong));
+  color: var(--text-primary);
+  border-color: var(--border-glass, var(--border));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .v72-seg-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.36);
+  color: #f8fafc;
+}
+
+[data-theme="light"] .v72-seg-btn.active {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-theme="sepia"] .v72-seg-btn.active {
+  background: #fbf8f1;
+  border-color: rgba(67, 56, 202, 0.30);
+  color: #4338ca;
+}
+
+.v72-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.v72-swatch-dark { background: #09090b; }
+.v72-swatch-light { background: #f8fafc; }
+.v72-swatch-sepia { background: #e8dcc6; border-color: #b45309; }
+
+.v72-seg-btn:focus-visible,
+.v72-appearance-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+ * 4. SKELETON SHIMMERS (Dark, Light, Sepia)
+ * ------------------------------------------------------------------------- */
+@keyframes v72Shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.v72-skeleton {
+  display: block;
+  border-radius: 8px;
+  background-size: 200% 100%;
+  animation: v72Shimmer 1.45s ease-in-out infinite;
+}
+
+[data-theme="dark"] .v72-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+[data-theme="light"] .v72-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.06) 0%,
+    rgba(15, 23, 42, 0.12) 50%,
+    rgba(15, 23, 42, 0.06) 100%
+  );
+}
+
+[data-theme="sepia"] .v72-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgba(35, 31, 27, 0.06) 0%,
+    rgba(35, 31, 27, 0.13) 50%,
+    rgba(35, 31, 27, 0.06) 100%
+  );
+}
+
+.v72-skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.v72-skeleton-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v72-skeleton-line {
+  height: 13px;
+  width: 100%;
+}
+
+.v72-skeleton-line.w-90 { width: 90%; }
+.v72-skeleton-line.w-72 { width: 72%; }
+.v72-skeleton-line.w-48 { width: 48%; }
+.v72-skeleton-line.h-lg { height: 18px; }
+
+.v72-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .v72-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v72-skeleton-opt {
+  height: 44px;
+  border-radius: 12px;
+}
+
+/* -------------------------------------------------------------------------
+ * 5. MINIMAL LINE-ART EMPTY STATES
+ * ------------------------------------------------------------------------- */
+.v72-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-glass, var(--border));
+  background: var(--bg-input);
+  gap: 8px;
+  margin: 6px 0;
+}
+
+[data-theme="sepia"] .v72-empty-state {
+  background: rgba(239, 232, 218, 0.55);
+  border-color: rgba(35, 31, 27, 0.16);
+}
+
+.v72-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: var(--bg-card, var(--bg-glass-strong));
+  border: 1px solid var(--border-glass, var(--border));
+  margin-bottom: 2px;
+}
+
+.v72-empty-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v72-empty-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.v72-empty-sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+
+.v72-empty-action {
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v72-skeleton {
+    animation: none;
+  }
+  .v72-appearance-popover,
+  .v72-seg-btn {
+    transition: none;
+  }
+}
+
+/* === POLISH & BUGFIX LAYER (v73) === */
+
+/* 1. Brand Geometric Monogram Mark Reset */
+.sidebar-logo-sq {
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.brand-sigil {
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* 2. Sepia Theme Bleed-Through Fixes (sidebar, topbar, modals, cmdk, pace bar) */
+[data-theme="sepia"] .main-nav-wrap {
+  background: var(--bg-sidebar, #efe8da) !important;
+  border-color: var(--border-glass) !important;
+}
+[data-theme="sepia"] .topbar {
+  background: rgba(251, 248, 241, 0.96) !important;
+  border-color: var(--border-glass) !important;
+}
+[data-theme="sepia"] .modal-backdrop {
+  background: rgba(52, 41, 28, 0.34) !important;
+}
+[data-theme="sepia"] .cmdk-overlay {
+  background: rgba(52, 41, 28, 0.34) !important;
+}
+[data-theme="sepia"] .cmdk-dialog {
+  background: #fbf8f1 !important;
+  border-color: rgba(35, 31, 27, 0.16) !important;
+  box-shadow: 0 24px 64px rgba(68, 52, 34, 0.22) !important;
+}
+[data-theme="sepia"] .cmdk-input-row {
+  border-bottom-color: rgba(35, 31, 27, 0.12) !important;
+  color: #574f46 !important;
+}
+[data-theme="sepia"] .cmdk-footer {
+  background: #efe8da !important;
+  border-top-color: rgba(35, 31, 27, 0.12) !important;
+  color: #574f46 !important;
+}
+[data-theme="sepia"] #v72PaceBarWrap {
+  background: rgba(92, 64, 35, 0.18) !important;
+}
+
+/* 3. Narrow Mobile Sparkline Badge Spacing (<640px) */
+@media (max-width: 639px) {
+  #dailyHypeCard .hype-top {
+    gap: 6px;
+  }
+  #dailyHypeCard .hype-badges {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  #dailyHypeCard .hype-top-right {
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #v72SparklineBadge {
+    padding: 3px 7px 3px 6px;
+    gap: 5px;
+    font-size: 10.5px;
+  }
+  #v72SparklineBadge .v72-spark-svg {
+    width: 48px;
+    height: 16px;
+  }
+}
+
+/* 4. Quick-Sprint Cards (.srs-quick-pill) + SVG Ring Overflow Safety */
+.srs-quick-pill {
+  min-width: 0;
+  overflow: hidden;
+}
+.srs-quick-pill > div:first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+.srs-quick-title {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.srs-quick-sub {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+@media (max-width: 639px) {
+  .srs-quick-pill {
+    padding: 9px 9px !important;
+    gap: 6px !important;
+  }
+  .srs-quick-pill .v72-ring-wrap {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin-right: 2px;
+  }
+  .srs-quick-pill .v72-ring-svg {
+    width: 28px;
+    height: 28px;
+  }
+  .srs-quick-title {
+    font-size: 12px !important;
+  }
+  .srs-quick-sub {
+    font-size: 10.5px !important;
+  }
+}
+@media (max-width: 420px) {
+  .srs-quick-pill .srs-quick-chev {
+    display: none !important;
+  }
+}
+
+/* 5. Mobile Horizontal Overflow Protection (safe for .math-frac) */
+.q-stem,
+#dgSolutionBox,
+.solution-box,
+.cgl-shortcut-card,
+.cgl-shortcut-card .cgl-shortcut-body {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.math-frac,
+.math-frac *,
+.math-sqrt,
+.math-sqrt * {
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  white-space: nowrap;
+}
+/* === END POLISH & BUGFIX LAYER (v73) === */
+
+/* === v73_scorecard_and_scratchpad.css === */
+/* ============================================================================
+ * CGL-Buddy v73 — Visual Post-Mock Scorecard & Side-by-Side Dot-Grid Rough Sheet
+ * Self-contained, zero-regression enhancement module
+ * Supports: [data-theme="dark"], [data-theme="light"], [data-theme="sepia"]
+ * ============================================================================ */
+
+:root {
+  --v73-card-bg: rgba(15, 23, 42, 0.58);
+  --v73-card-border: rgba(255, 255, 255, 0.11);
+  --v73-surface: rgba(255, 255, 255, 0.04);
+  --v73-track: rgba(148, 163, 184, 0.22);
+  --v73-text: #f8fafc;
+  --v73-muted: #94a3b8;
+  --v73-accent: #38bdf8;
+  --v73-accent-2: #818cf8;
+  --v73-ok: #34d399;
+  --v73-ok-bg: rgba(52, 211, 153, 0.14);
+  --v73-ok-border: rgba(52, 211, 153, 0.42);
+  --v73-warn: #fbbf24;
+  --v73-warn-bg: rgba(251, 191, 36, 0.14);
+  --v73-warn-border: rgba(251, 191, 36, 0.42);
+  --v73-bad: #fb7185;
+  --v73-bad-bg: rgba(251, 113, 133, 0.14);
+  --v73-bad-border: rgba(251, 113, 133, 0.42);
+  --v73-drawer-bg: rgba(9, 13, 22, 0.86);
+  --v73-drawer-border: rgba(56, 189, 248, 0.28);
+  --v73-drawer-shadow: -16px 0 42px rgba(0, 0, 0, 0.52);
+  --v73-canvas-bg: #0b1120;
+  --v73-dot-color: rgba(148, 163, 184, 0.28);
+  --v73-pill-bg: rgba(255, 255, 255, 0.06);
+  --v73-pill-active-bg: rgba(56, 189, 248, 0.22);
+  --v73-pill-active-border: rgba(56, 189, 248, 0.65);
+}
+
+[data-theme="dark"] {
+  --v73-card-bg: rgba(12, 16, 26, 0.72);
+  --v73-card-border: rgba(255, 255, 255, 0.11);
+  --v73-surface: rgba(255, 255, 255, 0.035);
+  --v73-track: rgba(255, 255, 255, 0.12);
+  --v73-text: #f8fafc;
+  --v73-muted: #a1a1aa;
+  --v73-drawer-bg: rgba(10, 14, 24, 0.84);
+  --v73-drawer-border: rgba(56, 189, 248, 0.28);
+  --v73-canvas-bg: #0a0f1c;
+  --v73-dot-color: rgba(148, 163, 184, 0.26);
+  --v73-pill-bg: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] {
+  --v73-card-bg: rgba(255, 255, 255, 0.84);
+  --v73-card-border: rgba(15, 23, 42, 0.12);
+  --v73-surface: rgba(15, 23, 42, 0.03);
+  --v73-track: rgba(15, 23, 42, 0.10);
+  --v73-text: #0f172a;
+  --v73-muted: #64748b;
+  --v73-accent: #0284c7;
+  --v73-accent-2: #4f46e5;
+  --v73-ok: #059669;
+  --v73-ok-bg: rgba(5, 150, 105, 0.11);
+  --v73-ok-border: rgba(5, 150, 105, 0.36);
+  --v73-warn: #d97706;
+  --v73-warn-bg: rgba(217, 119, 6, 0.11);
+  --v73-warn-border: rgba(217, 119, 6, 0.36);
+  --v73-bad: #e11d48;
+  --v73-bad-bg: rgba(225, 29, 72, 0.10);
+  --v73-bad-border: rgba(225, 29, 72, 0.35);
+  --v73-drawer-bg: rgba(248, 250, 252, 0.88);
+  --v73-drawer-border: rgba(2, 132, 199, 0.25);
+  --v73-drawer-shadow: -14px 0 36px rgba(15, 23, 42, 0.14);
+  --v73-canvas-bg: #ffffff;
+  --v73-dot-color: rgba(100, 116, 139, 0.32);
+  --v73-pill-bg: rgba(15, 23, 42, 0.05);
+  --v73-pill-active-bg: rgba(2, 132, 199, 0.14);
+  --v73-pill-active-border: rgba(2, 132, 199, 0.55);
+}
+
+[data-theme="sepia"] {
+  --v73-card-bg: rgba(246, 238, 222, 0.90);
+  --v73-card-border: rgba(120, 90, 56, 0.20);
+  --v73-surface: rgba(120, 90, 56, 0.05);
+  --v73-track: rgba(120, 90, 56, 0.14);
+  --v73-text: #3b2f21;
+  --v73-muted: #6f5b44;
+  --v73-accent: #b45309;
+  --v73-accent-2: #9a3412;
+  --v73-ok: #15803d;
+  --v73-ok-bg: rgba(21, 128, 61, 0.11);
+  --v73-ok-border: rgba(21, 128, 61, 0.36);
+  --v73-warn: #b45309;
+  --v73-warn-bg: rgba(180, 83, 9, 0.12);
+  --v73-warn-border: rgba(180, 83, 9, 0.38);
+  --v73-bad: #be123c;
+  --v73-bad-bg: rgba(190, 18, 60, 0.10);
+  --v73-bad-border: rgba(190, 18, 60, 0.34);
+  --v73-drawer-bg: rgba(243, 233, 210, 0.92);
+  --v73-drawer-border: rgba(120, 90, 56, 0.28);
+  --v73-drawer-shadow: -14px 0 36px rgba(59, 47, 33, 0.18);
+  --v73-canvas-bg: #f8f0de;
+  --v73-dot-color: rgba(120, 90, 56, 0.28);
+  --v73-pill-bg: rgba(120, 90, 56, 0.08);
+  --v73-pill-active-bg: rgba(180, 83, 9, 0.16);
+  --v73-pill-active-border: rgba(180, 83, 9, 0.52);
+}
+
+/* ============================================================================
+ * 1. VISUAL POST-MOCK SCORECARD (#v73MockScorecard)
+ * ============================================================================ */
+#v73MockScorecard {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--v73-card-bg);
+  border: 1px solid var(--v73-card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--v73-text);
+}
+
+.v73-sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.v73-sc-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v73-sc-meta {
+  font-size: 11.5px;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.v73-sc-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .v73-sc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 1a. Radial SVG Score Gauge (112x112) */
+.v73-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--v73-surface);
+  border: 1px solid var(--v73-card-border);
+}
+
+.v73-gauge-box {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v73-gauge-svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
+}
+
+.v73-gauge-track {
+  fill: none;
+  stroke: var(--v73-track);
+  stroke-width: 9;
+}
+
+.v73-gauge-fill {
+  fill: none;
+  stroke: var(--v73-accent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
+}
+
+.v73-gauge-fill.is-ok { stroke: var(--v73-ok); }
+.v73-gauge-fill.is-warn { stroke: var(--v73-warn); }
+.v73-gauge-fill.is-bad { stroke: var(--v73-bad); }
+
+.v73-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.v73-gauge-score {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--v73-text);
+}
+
+.v73-gauge-max {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.v73-gauge-acc {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--v73-pill-bg);
+}
+
+/* 1b. Section-wise Accuracy & Score Bars */
+.v73-sec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.v73-sec-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 118px;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 540px) {
+  .v73-sec-row {
+    grid-template-columns: 88px 1fr 84px;
+    gap: 8px;
+  }
+}
+
+.v73-sec-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v73-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v73-bar-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--v73-track);
+  overflow: hidden;
+}
+
+.v73-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, var(--v73-accent), var(--v73-accent-2));
+}
+
+.v73-bar-fill.is-ok { background: linear-gradient(90deg, #10b981, #34d399); }
+.v73-bar-fill.is-warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.v73-bar-fill.is-bad { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+
+.v73-sec-stat {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v73-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.v73-sec-stat strong {
+  color: var(--v73-text);
+}
+
+.v73-sec-time-strip {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.v73-time-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--v73-surface);
+  border: 1px solid var(--v73-card-border);
+}
+
+/* 1c. Dream Post Cutoff Gap Bar */
+.v73-cutoff-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--v73-card-border);
+}
+
+.v73-cutoff-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.v73-cutoff-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v73-text);
+}
+
+.v73-cutoff-sub {
+  font-size: 11px;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.v73-gap-chip {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+.v73-gap-chip.is-surplus {
+  color: var(--v73-ok);
+  background: var(--v73-ok-bg);
+  border-color: var(--v73-ok-border);
+}
+
+.v73-gap-chip.is-close {
+  color: var(--v73-warn);
+  background: var(--v73-warn-bg);
+  border-color: var(--v73-warn-border);
+}
+
+.v73-gap-chip.is-gap {
+  color: var(--v73-bad);
+  background: var(--v73-bad-bg);
+  border-color: var(--v73-bad-border);
+}
+
+.v73-cutoff-track {
+  position: relative;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--v73-track);
+  overflow: visible;
+}
+
+.v73-cutoff-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v73-cutoff-fill.is-surplus { background: linear-gradient(90deg, #10b981, #34d399); }
+.v73-cutoff-fill.is-close { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.v73-cutoff-fill.is-gap { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+
+.v73-cutoff-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--v73-text);
+  box-shadow: 0 0 0 2px var(--v73-card-bg);
+  transform: translateX(-50%);
+}
+
+/* ============================================================================
+ * 2. SIDE-BY-SIDE DOT-GRID ROUGH SHEET DRAWER (#scratchpadDrawer)
+ * ============================================================================ */
+
+/* Desktop (>= 1024px): right-side frosted glass slide-over dock, non-blocking */
+@media (min-width: 1024px) {
+  #scratchpadDrawer.scratchpad-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 420px !important;
+    max-width: 420px !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    border-radius: 16px 0 0 16px !important;
+    background: var(--v73-drawer-bg) !important;
+    border: none !important;
+    border-left: 1px solid var(--v73-drawer-border) !important;
+    box-shadow: var(--v73-drawer-shadow) !important;
+    backdrop-filter: blur(18px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+    z-index: 950 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(104%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    visibility: hidden;
+  }
+
+  #scratchpadDrawer.scratchpad-drawer.open {
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+
+  #scratchpadDrawer.scratchpad-drawer #scratchCanvas {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 260px !important;
+  }
+}
+
+/* Mobile (< 1024px): clean full-width bottom/sheet overlay */
+@media (max-width: 1023.98px) {
+  #scratchpadDrawer.scratchpad-drawer {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    right: 8px !important;
+    left: 8px !important;
+    bottom: 12px !important;
+    border-radius: 14px !important;
+    background: var(--v73-drawer-bg) !important;
+    border: 1px solid var(--v73-drawer-border) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    z-index: 950 !important;
+  }
+
+  #scratchpadDrawer.scratchpad-drawer #scratchCanvas {
+    width: 100% !important;
+    height: 240px !important;
+  }
+}
+
+/* Dot-grid paper surface for #scratchCanvas (Dark / Light / Sepia tuned) */
+#scratchCanvas {
+  background-color: var(--v73-canvas-bg) !important;
+  background-image: radial-gradient(circle, var(--v73-dot-color) 1.15px, transparent 1.25px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  border: 1px solid var(--v73-card-border) !important;
+  border-radius: 12px !important;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Compact pen thickness toolbar injected cleanly inside #scratchpadDrawer */
+.v73-pen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.v73-pen-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--v73-pill-bg);
+  border: 1px solid var(--v73-card-border);
+}
+
+.v73-pen-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--v73-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 140ms ease;
+}
+
+.v73-pen-pill:hover {
+  color: var(--v73-text);
+}
+
+.v73-pen-pill.active {
+  background: var(--v73-pill-active-bg);
+  border-color: var(--v73-pill-active-border);
+  color: var(--v73-text);
+}
+
+.v73-pen-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.v73-pen-hint {
+  font-size: 10.5px;
+  color: var(--v73-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* === v73_studio_polish.css === */
+/* === v73_studio_polish.css === */
+/* =========================================================================
+ * CGL-Buddy v73 — Studio Polish Module
+ * 1. Curated 5-Swatch Accent Color Selector (Dark, Light, Sepia) — WCAG AA/AAA
+ * 2. Cursor-Follow Card Spotlight (Linear/Raycast effect, desktop fine pointer)
+ * 3. Optional Tactile Micro-Audio Toggle styling inside #v72AppearancePopover
+ * Self-contained, zero external dependencies, zero layout reflow
+ * ========================================================================= */
+
+/* -------------------------------------------------------------------------
+ * 1. ACCENT COLOR OVERRIDES (Dark, Light, Sepia) — WCAG AA/AAA VERIFIED
+ *    Contrast checked against:
+ *      Dark:  #09090b (--bg-base), #111114 (--bg-glass)
+ *      Light: #fafafa (--bg-base), #ffffff (--bg-glass)
+ *      Sepia: #f6f1e7 (--bg-base), #fbf8f1 (--bg-card)
+ * ------------------------------------------------------------------------- */
+
+/* --- INDIGO (Default: #6366f1 / #4f46e5) --- */
+:root,
+[data-theme="dark"][data-accent="indigo"] {
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-2: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-glow: rgba(99, 102, 241, 0.22);
+  --v73-accent-ink: #09090b;
+}
+
+[data-theme="light"][data-accent="indigo"] {
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-2: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.10);
+  --accent-glow: rgba(79, 70, 229, 0.18);
+  --v73-accent-ink: #ffffff;
+}
+
+[data-theme="sepia"][data-accent="indigo"] {
+  --accent: #4338ca;
+  --accent-strong: #3730a3;
+  --accent-2: #3730a3;
+  --accent-soft: rgba(67, 56, 202, 0.10);
+  --accent-glow: rgba(67, 56, 202, 0.20);
+  --v73-accent-ink: #ffffff;
+}
+
+/* --- EMERALD (#10b981 / #059669, deepened for AA/AAA on Light & Sepia) --- */
+[data-theme="dark"][data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-2: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-glow: rgba(16, 185, 129, 0.24);
+  --v73-accent-ink: #09090b;
+}
+
+[data-theme="light"][data-accent="emerald"] {
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-2: #065f46;
+  --accent-soft: rgba(5, 150, 105, 0.10);
+  --accent-glow: rgba(5, 150, 105, 0.18);
+  --v73-accent-ink: #ffffff;
+}
+
+[data-theme="sepia"][data-accent="emerald"] {
+  --accent: #065f46;
+  --accent-strong: #064e3b;
+  --accent-2: #064e3b;
+  --accent-soft: rgba(6, 95, 70, 0.11);
+  --accent-glow: rgba(6, 95, 70, 0.20);
+  --v73-accent-ink: #ffffff;
+}
+
+/* --- AMBER (#f59e0b / #d97706, deepened for AA/AAA on Light & Sepia) --- */
+[data-theme="dark"][data-accent="amber"] {
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --accent-2: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --accent-glow: rgba(245, 158, 11, 0.24);
+  --v73-accent-ink: #09090b;
+}
+
+[data-theme="light"][data-accent="amber"] {
+  --accent: #b45309;
+  --accent-strong: #92400e;
+  --accent-2: #92400e;
+  --accent-soft: rgba(217, 119, 6, 0.10);
+  --accent-glow: rgba(217, 119, 6, 0.18);
+  --v73-accent-ink: #ffffff;
+}
+
+[data-theme="sepia"][data-accent="amber"] {
+  --accent: #92400e;
+  --accent-strong: #78350f;
+  --accent-2: #78350f;
+  --accent-soft: rgba(146, 64, 14, 0.11);
+  --accent-glow: rgba(146, 64, 14, 0.20);
+  --v73-accent-ink: #ffffff;
+}
+
+/* --- ROSE (#f43f5e / #e11d48, deepened for AA/AAA on Light & Sepia) --- */
+[data-theme="dark"][data-accent="rose"] {
+  --accent: #fb7185;
+  --accent-strong: #f43f5e;
+  --accent-2: #f43f5e;
+  --accent-soft: rgba(244, 63, 94, 0.15);
+  --accent-glow: rgba(244, 63, 94, 0.24);
+  --v73-accent-ink: #09090b;
+}
+
+[data-theme="light"][data-accent="rose"] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-2: #9f1239;
+  --accent-soft: rgba(225, 29, 72, 0.09);
+  --accent-glow: rgba(225, 29, 72, 0.18);
+  --v73-accent-ink: #ffffff;
+}
+
+[data-theme="sepia"][data-accent="rose"] {
+  --accent: #9f1239;
+  --accent-strong: #881337;
+  --accent-2: #881337;
+  --accent-soft: rgba(159, 18, 57, 0.10);
+  --accent-glow: rgba(159, 18, 57, 0.20);
+  --v73-accent-ink: #ffffff;
+}
+
+/* --- ZINC (Ultra-minimal monochrome: #a1a1aa Dark / #27272a Light & Sepia) --- */
+[data-theme="dark"][data-accent="zinc"] {
+  --accent: #d4d4d8;
+  --accent-strong: #a1a1aa;
+  --accent-2: #a1a1aa;
+  --accent-soft: rgba(161, 161, 170, 0.14);
+  --accent-glow: rgba(161, 161, 170, 0.20);
+  --v73-accent-ink: #09090b;
+}
+
+[data-theme="light"][data-accent="zinc"] {
+  --accent: #27272a;
+  --accent-strong: #18181b;
+  --accent-2: #18181b;
+  --accent-soft: rgba(39, 39, 42, 0.08);
+  --accent-glow: rgba(39, 39, 42, 0.16);
+  --v73-accent-ink: #ffffff;
+}
+
+[data-theme="sepia"][data-accent="zinc"] {
+  --accent: #27272a;
+  --accent-strong: #18181b;
+  --accent-2: #18181b;
+  --accent-soft: rgba(39, 39, 42, 0.09);
+  --accent-glow: rgba(39, 39, 42, 0.16);
+  --v73-accent-ink: #ffffff;
+}
+
+/* Harmonize primary button foreground & sepia override with active accent */
+[data-accent] .btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--v73-accent-ink, #ffffff);
+  box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-accent][data-theme="dark"] .v72-seg-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  color: var(--text-primary);
+}
+
+[data-accent][data-theme="sepia"] .v72-seg-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Prevent popover clipping on short viewports after adding v73 rows */
+#v72AppearancePopover {
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. #v73AccentRow & TACTILE AUDIO TOGGLE INSIDE #v72AppearancePopover
+ * ------------------------------------------------------------------------- */
+#v73AccentRow.v73-accent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass, var(--border));
+}
+
+.v73-accent-swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--v73-swatch, #6366f1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.v73-accent-swatch[data-v73-accent="indigo"]  { --v73-swatch: #6366f1; }
+.v73-accent-swatch[data-v73-accent="emerald"] { --v73-swatch: #10b981; }
+.v73-accent-swatch[data-v73-accent="amber"]   { --v73-swatch: #f59e0b; }
+.v73-accent-swatch[data-v73-accent="rose"]    { --v73-swatch: #f43f5e; }
+.v73-accent-swatch[data-v73-accent="zinc"]    { --v73-swatch: #a1a1aa; }
+
+[data-theme="light"] .v73-accent-swatch[data-v73-accent="indigo"],
+[data-theme="sepia"] .v73-accent-swatch[data-v73-accent="indigo"]  { --v73-swatch: #4f46e5; }
+[data-theme="light"] .v73-accent-swatch[data-v73-accent="emerald"],
+[data-theme="sepia"] .v73-accent-swatch[data-v73-accent="emerald"] { --v73-swatch: #059669; }
+[data-theme="light"] .v73-accent-swatch[data-v73-accent="amber"],
+[data-theme="sepia"] .v73-accent-swatch[data-v73-accent="amber"]   { --v73-swatch: #d97706; }
+[data-theme="light"] .v73-accent-swatch[data-v73-accent="rose"],
+[data-theme="sepia"] .v73-accent-swatch[data-v73-accent="rose"]    { --v73-swatch: #e11d48; }
+[data-theme="light"] .v73-accent-swatch[data-v73-accent="zinc"],
+[data-theme="sepia"] .v73-accent-swatch[data-v73-accent="zinc"]    { --v73-swatch: #27272a; }
+
+.v73-accent-swatch:hover {
+  transform: scale(1.1);
+}
+
+.v73-accent-swatch.active {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--bg-card, var(--bg-glass-strong)), 0 0 0 4px var(--accent-glow);
+  transform: scale(1.06);
+}
+
+.v73-accent-swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.v73-sfx-seg {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. CURSOR-FOLLOW CARD BORDER SPOTLIGHT (Linear / Raycast Effect)
+ *    Desktop fine pointers only, zero layout reflow, respects reduced motion
+ * ------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .card,
+  #customPathSteps > .kpi-box,
+  .srs-quick-pill {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .card::after,
+  #customPathSteps > .kpi-box::after,
+  .srs-quick-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      var(--v73-spotlight, rgba(255, 255, 255, 0.045)),
+      transparent 70%
+    );
+    transition: opacity 180ms ease;
+  }
+
+  [data-theme="dark"] .card::after,
+  [data-theme="dark"] #customPathSteps > .kpi-box::after,
+  [data-theme="dark"] .srs-quick-pill::after {
+    --v73-spotlight: rgba(255, 255, 255, 0.045);
+  }
+
+  [data-theme="light"] .card::after,
+  [data-theme="light"] #customPathSteps > .kpi-box::after,
+  [data-theme="light"] .srs-quick-pill::after,
+  [data-theme="sepia"] .card::after,
+  [data-theme="sepia"] #customPathSteps > .kpi-box::after,
+  [data-theme="sepia"] .srs-quick-pill::after {
+    --v73-spotlight: rgba(99, 102, 241, 0.04);
+  }
+
+  .card:hover::after,
+  #customPathSteps > .kpi-box:hover::after,
+  .srs-quick-pill:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after,
+  #customPathSteps > .kpi-box::after,
+  .srs-quick-pill::after {
+    display: none !important;
+  }
+  .v73-accent-swatch {
+    transition: none !important;
+  }
+}
+
+/* === v74_e2e_visual_bugfixes.css === */
+/* 1. Appearance Popover breathing room & centered mobile sheet */
+.v72-appearance-popover {
+  width: 312px !important;
+}
+.v72-appearance-popover .v72-seg-btn {
+  padding: 7px 8px !important;
+  font-size: 12px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 640px) {
+  .v72-appearance-popover {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: 366px !important;
+    margin: 0 auto !important;
+    transform-origin: top center !important;
+  }
+}
+
+/* 2. High-contrast Primary Button & Keycap (N) in Sepia & Light modes */
+[data-theme="sepia"] .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px var(--accent-glow, rgba(99, 102, 241, 0.25)) !important;
+}
+[data-theme="sepia"] .btn-primary:hover {
+  filter: brightness(0.95);
+}
+[data-theme="sepia"] .btn-primary .v72-kbd,
+[data-theme="light"] .btn-primary .v72-kbd {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #ffffff !important;
+  opacity: 0.95 !important;
+}
+[data-theme="sepia"] .btn:not(.btn-primary) .v72-kbd,
+[data-theme="light"] .btn:not(.btn-primary) .v72-kbd {
+  background: rgba(24, 24, 27, 0.06) !important;
+  border-color: rgba(24, 24, 27, 0.2) !important;
+  color: var(--text-primary) !important;
+  opacity: 0.82 !important;
+}
+
+/* 3. Propagate 5 Accent Swatches across Tier toggle, Quant Book switcher, and active controls */
+.seg-group .seg-btn.active,
+.seg-group button.active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  color: var(--accent) !important;
+}
+[data-theme="dark"] .seg-group .seg-btn.active,
+[data-theme="dark"] .seg-group button.active {
+  color: #ffffff !important;
+}
+.quant-book-btn.active,
+.book-seg-btn.active,
+[data-quant-book].active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-card)) !important;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
+  color: var(--accent) !important;
+}
+[data-theme="dark"] .quant-book-btn.active,
+[data-theme="dark"] .book-seg-btn.active,
+[data-theme="dark"] [data-quant-book].active {
+  color: #ffffff !important;
+}
+
+/* 4. Theme-aware Rough Sheet pen swatches + clean mobile subtitle */
+.v74-pen-btn {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+}
+.v74-pen-btn.active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent) !important;
+}
+.v74-pen-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.v74-pen-blue { background: #38bdf8; }
+.v74-pen-neutral { background: #f8fafc; }
+.v74-pen-amber { background: #fbbf24; }
+[data-theme="light"] .v74-pen-blue,
+[data-theme="sepia"] .v74-pen-blue { background: #2563eb; border-color: rgba(0,0,0,0.12); }
+[data-theme="light"] .v74-pen-neutral,
+[data-theme="sepia"] .v74-pen-neutral { background: #18181b; border-color: rgba(0,0,0,0.18); }
+[data-theme="light"] .v74-pen-amber,
+[data-theme="sepia"] .v74-pen-amber { background: #d97706; border-color: rgba(0,0,0,0.12); }
+
+@media (max-width: 1140px) {
+  .v73-pen-hint {
+    font-size: 0 !important;
+  }
+  .v73-pen-hint::after {
+    content: "Dot-grid · Sheet";
+    font-size: 11px;
+  }
+}
+@media (max-width: 640px) {
+  /* Compact 2-row Phone Topbar (no stranded centered icon) */
+  .topbar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .topbar .hud-controls {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    row-gap: 6px !important;
+  }
+  .topbar .hud-controls .btn,
+  .topbar .hud-controls .stat-pill {
+    min-height: 32px !important;
+    height: 32px !important;
+    font-size: 12px !important;
+  }
+  .topbar .hud-controls #v72AppearanceBtn,
+  .topbar .hud-controls #themeToggleBtn,
+  .topbar .hud-controls #cmdkTriggerBtn {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+  }
+}
+
+/* === v75_tablet_responsive_and_bugfixes.css === */
+/* Global touch-friendly tap responsiveness on tablets & phones */
+@media (max-width: 1140px) {
+  button, .nav-btn, .opt-btn, .srs-quick-pill, .dash-subtab-btn {
+    touch-action: manipulation;
+  }
+  /* Balanced 2x2 Quick Sprint grid on all tablets (never squished into 5-line strips at 1024px) */
+  .srs-quick-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  /* Tablet Bottom Half-Sheet Rough Sheet so 100% of question + options stay readable above */
+  #scratchpadDrawer.scratchpad-drawer {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: min(370px, 46dvh) !important;
+    max-height: 48dvh !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--v73-drawer-border, var(--border-glass)) !important;
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28) !important;
+    transform: translateY(110%) !important;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 950 !important;
+  }
+  #scratchpadDrawer.scratchpad-drawer.open {
+    transform: translateY(0) !important;
+  }
+  #scratchpadDrawer.scratchpad-drawer #scratchCanvas {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 180px !important;
+  }
+}
+
+/* iPad Mini / Small Tablet Portrait (641px - 768px): Keep single-row topbar & clean button widths */
+@media (min-width: 641px) and (max-width: 768px) {
+  .topbar {
+    flex-wrap: nowrap !important;
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+  .topbar .hud-controls {
+    width: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .topbar .hud-controls .btn,
+  .topbar .hud-controls .stat-pill {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  #dashStartOptimalBtn,
+  .hero-cta-row .btn-primary {
+    width: auto !important;
+    align-self: flex-start !important;
+  }
+}
+
+/* Tablet Portrait & Landscape (769px - 1140px): First-Class 76px iPadOS Left Navigation Rail */
+@media (min-width: 769px) and (max-width: 1140px) {
+  .app-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 18px 40px 92px !important;
+  }
+  .main-nav-wrap {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 76px !important;
+    margin: 0 !important;
+    padding: 14px 8px !important;
+    background: var(--bg-sidebar, var(--bg-glass-strong)) !important;
+    border-right: 1px solid var(--border-glass) !important;
+    border-radius: 0 !important;
+    z-index: 60 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  .sidebar-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 2px 0 10px !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+    margin-bottom: 4px !important;
+  }
+  .sidebar-brand-row {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .sidebar-brand-mark {
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .sidebar-brand-txt,
+  #sidebarCollapseBtn,
+  #sidebarCmdkBtn {
+    display: none !important;
+  }
+  .main-nav .nav-btn .nav-lbl {
+    display: none !important;
+  }
+  .main-nav .nav-btn .nav-lbl-mob {
+    display: inline !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+  }
+  .main-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .main-nav .nav-btn {
+    position: relative !important;
+    width: 60px !important;
+    min-height: 54px !important;
+    padding: 7px 4px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border-radius: 12px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .main-nav .nav-btn .ico {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+  }
+  .main-nav .nav-btn .ows-badge,
+  .main-nav .nav-btn .nav-badge,
+  .main-nav .nav-btn #navOwsBadge {
+    position: absolute !important;
+    top: 4px !important;
+    right: 4px !important;
+    margin: 0 !important;
+    padding: 1px 5px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  /* Offset Bottom Rough Sheet past the 76px Tablet Rail */
+  #scratchpadDrawer.scratchpad-drawer {
+    left: 88px !important;
+    right: 16px !important;
+    bottom: 14px !important;
+  }
+  /* Single-row crisp Tablet Topbar */
+  .topbar {
+    flex-wrap: nowrap !important;
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+  .topbar .hud-controls {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .topbar .brand-sigil {
+    display: none !important;
+  }
+  #cmdkTriggerBtn {
+    display: inline-flex !important;
+  }
+  /* Comfortable 2-column A/B/C/D touch options on Tablet */
+  #dgOpts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #dgOpts .opt-btn {
+    min-height: 52px !important;
+    padding: 12px 14px !important;
+  }
+  /* Balanced Daily Plan step cards on Tablet Portrait & Landscape */
+  .plan-steps-grid,
+  .daily-loop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Tablet Portrait (769px - 900px): 2-col or clean stack for 3-step cards & hide long breadcrumb if tight */
+@media (min-width: 769px) and (max-width: 900px) {
+  #v67Breadcrumb {
+    display: none !important;
+  }
+  .plan-steps-grid,
+  .daily-loop-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* === v76_oneplus_pad3_and_zen_pro.css === */
+/* Safe-area & anti-overscroll polish for OxygenOS 15 / OnePlus Pad 3 (13.2" 7:5, 144Hz) */
+#scratchCanvas {
+  overscroll-behavior: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+/* Balanced mathematical centering on OnePlus Pad 3 Landscape (1600x1131) & wide monitors */
+@media (min-width: 1141px) {
+  .app-shell {
+    max-width: calc(1340px + var(--sidebar-w)) !important;
+    margin: 0 auto !important;
+  }
+  body.sidebar-collapsed .app-shell {
+    max-width: 1420px !important;
+  }
+}
+
+/* Zen Mode Pro: Dead-centered on OnePlus Pad 3 Portrait (1131x1600), tablets, phones & desktop */
+body.zen-mode .app-shell {
+  margin: 0 auto !important;
+  padding: max(20px, env(safe-area-inset-top)) 24px max(64px, env(safe-area-inset-bottom)) !important;
+  max-width: 860px !important;
+  transition: padding-right 220ms cubic-bezier(0.22, 1, 0.36, 1), max-width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.zen-mode #dgQuestionWrap {
+  max-width: 820px !important;
+}
+
+/* Zen Mode Exit & Quick Controls Bar */
+.zen-exit-bar {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.zen-status-lbl {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.zen-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Zen Mode + Bottom Rough Sheet on OnePlus Pad 3 Portrait (<= 1140px): Perfectly centered, zero rail gap! */
+@media (max-width: 1140px) {
+  body.zen-mode #scratchpadDrawer.scratchpad-drawer {
+    left: 16px !important;
+    right: 16px !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    max-width: 860px !important;
+    margin: 0 auto !important;
+  }
+  body.zen-mode.scratch-open .app-shell {
+    padding-bottom: calc(min(370px, 46dvh) + 40px) !important;
+  }
+}
+
+/* Zen Mode + Right Rough Sheet Split-Screen on OnePlus Pad 3 Landscape (1600x1131) & Desktop (>= 1141px) */
+@media (min-width: 1141px) {
+  body.zen-mode.scratch-open .app-shell {
+    max-width: 1320px !important;
+    padding-left: 36px !important;
+    padding-right: 456px !important;
+  }
+  body.zen-mode.scratch-open #dgQuestionWrap {
+    max-width: 820px !important;
+  }
+}
+
+/* 7:5 Portrait Reading Comfort on OnePlus Pad 3 (1131x1600) */
+@media (min-width: 960px) and (max-width: 1140px) and (orientation: portrait) {
+  .q-stem {
+    font-size: 17px !important;
+    line-height: 1.72 !important;
+  }
+  #dgOpts .opt-btn {
+    min-height: 56px !important;
+    font-size: 15px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3772,7 +6648,7 @@ select.select {
   <!-- CLEAN MINIMAL TOP BAR -->
   <header class="glass topbar">
     <div class="brand-cluster">
-      <div class="brand-sigil">A3</div>
+      <div class="brand-sigil" aria-label="ARISE CGL"><svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" style="display:block;border-radius:inherit;"><defs><linearGradient id="v73BrandGradTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#v73BrandGradTb)"/><path d="M16 6.5L24.5 23.5H20.8L16 13.7L11.2 23.5H7.5L16 6.5Z" fill="#ffffff"/><path d="M12.2 20.5H19.8L18.5 18H13.5L12.2 20.5Z" fill="#c7d2fe"/><circle cx="16" cy="24.2" r="1.4" fill="#a5b4fc"/></svg></div>
       <div>
         <div class="brand-title">ARISE CGL</div>
         <div class="hunter-line">
@@ -3809,8 +6685,12 @@ select.select {
 
   <!-- ZEN MODE EXIT BAR -->
   <div class="zen-exit-bar" id="zenExitBar">
-    <span><svg class="ico ico-sm" style="margin-right:6px;color:var(--accent)"><use href="#ico-zen"/></svg>Zen Focus Mode Active</span>
-    <button type="button" id="zenExitBtn" class="btn btn-sm"><svg class="ico ico-sm"><use href="#ico-x"/></svg> Exit Zen (Esc)</button>
+    <span class="zen-status-lbl"><svg class="ico ico-sm" style="margin-right:6px;color:var(--accent)"><use href="#ico-zen"/></svg>Zen Focus Mode</span>
+    <div class="zen-bar-actions">
+      <button type="button" id="zenScratchBtn" class="btn btn-sm" title="Toggle Rough Sheet"><svg class="ico ico-sm"><use href="#ico-pen"/></svg> Rough Sheet</button>
+      <button type="button" id="zenFullscreenBtn" class="btn btn-sm" title="Toggle Fullscreen"><svg class="ico ico-sm"><use href="#ico-monitor"/></svg> <span id="zenFsLabel">Full Screen</span></button>
+      <button type="button" id="zenExitBtn" class="btn btn-sm"><svg class="ico ico-sm"><use href="#ico-x"/></svg> Exit Zen</button>
+    </div>
   </div>
 
   <!-- MAIN NAVIGATION (LEFT SIDEBAR ON DESKTOP / BOTTOM DOCK ON MOBILE) -->
@@ -3818,7 +6698,7 @@ select.select {
     <div class="sidebar-head">
       <div class="sidebar-brand-row">
         <div class="sidebar-brand-mark">
-          <span class="sidebar-logo-sq">C3</span>
+          <span class="sidebar-logo-sq" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="display:block;border-radius:7px;"><defs><linearGradient id="v73BrandGradSb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#v73BrandGradSb)"/><path d="M16 6.5L24.5 23.5H20.8L16 13.7L11.2 23.5H7.5L16 6.5Z" fill="#ffffff"/><path d="M12.2 20.5H19.8L18.5 18H13.5L12.2 20.5Z" fill="#c7d2fe"/><circle cx="16" cy="24.2" r="1.4" fill="#a5b4fc"/></svg></span>
           <span class="sidebar-brand-txt">CGL-Buddy</span>
         </div>
         <button type="button" id="sidebarCollapseBtn" class="sidebar-collapse-btn" title="Toggle Sidebar ([)" aria-label="Toggle Sidebar">
@@ -4022,7 +6902,7 @@ select.select {
         <div class="glass card">
           <div class="card-header">
             <div>
-              <div class="card-title">⏳ Focus Study Timer</div>
+              <div class="card-title"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-hourglass"/></svg> Focus Study Timer</div>
               <div class="card-sub">Distraction-free 25m or 50m study blocks.</div>
             </div>
             <span class="chip chip-ok" id="pomoTodayChip">0m Today</span>
@@ -5292,9 +8172,9 @@ select.select {
   <div class="flex-between mb-12" style="margin-bottom:8px;">
     <strong style="font-size:13px;"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-pen"/></svg> Rough Sheet (Touch / Mouse)</strong>
     <div class="flex-row" style="gap:5px;">
-      <button class="btn btn-sm" data-pen="#38bdf8" style="padding:4px 8px;">🔵</button>
-      <button class="btn btn-sm" data-pen="#f8fafc" style="padding:4px 8px;">⚪</button>
-      <button class="btn btn-sm" data-pen="#fbbf24" style="padding:4px 8px;">🟡</button>
+      <button class="btn btn-sm v74-pen-btn active" data-pen="#38bdf8" data-pen-slot="blue" aria-label="Blue Ink" title="Blue Ink"><span class="v74-pen-dot v74-pen-blue"></span></button>
+      <button class="btn btn-sm v74-pen-btn" data-pen="#f8fafc" data-pen-slot="neutral" aria-label="Contrast Ink" title="Contrast Ink"><span class="v74-pen-dot v74-pen-neutral"></span></button>
+      <button class="btn btn-sm v74-pen-btn" data-pen="#fbbf24" data-pen-slot="amber" aria-label="Amber Ink" title="Amber Ink"><span class="v74-pen-dot v74-pen-amber"></span></button>
       <button class="btn btn-sm" id="scratchClearBtn" style="padding:4px 8px;">Clear</button>
       <button class="btn btn-sm" id="scratchCloseBtn" style="padding:4px 8px;" aria-label="Close"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-x"/></svg></button>
     </div>
@@ -8244,6 +11124,9 @@ select.select {
   }
 
   function switchTab(tab) {
+    if (typeof closeModal === 'function') closeModal();
+    const apPop = document.getElementById('v72AppearancePopover');
+    if (apPop) apPop.classList.remove('open');
     if (typeof stopGoldGateTimer === 'function') stopGoldGateTimer();
     if (tab !== 'arena') stopArenaTimers();
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -8419,7 +11302,7 @@ select.select {
       </div>
       <div class="flex-row" style="justify-content:flex-end;gap:8px;">
         <button type="button" class="btn" id="rgCancelLockBtn">Cancel</button>
-        <button type="button" class="btn btn-primary" id="rgConfirmLockBtn">${isFinal ? '✅ Submit Mock' : '🔒 Lock & Next'}</button>
+        <button type="button" class="btn btn-primary" id="rgConfirmLockBtn">${isFinal ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-check"/></svg> Submit Mock' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-lock"/></svg> Lock &amp; Next'}</button>
       </div>
     `);
     $('rgCancelLockBtn').addEventListener('click', closeModal);
@@ -9496,7 +12379,18 @@ ${a} × ${b} + ${c}`,
   $('rgScratchBtn').addEventListener('click', toggleScratchpad);
   $('scratchCloseBtn').addEventListener('click', () => scDrawer.classList.remove('open'));
   $('scratchClearBtn').addEventListener('click', () => scCtx.clearRect(0, 0, scCanvas.width, scCanvas.height));
-  scDrawer.querySelectorAll('[data-pen]').forEach(b => b.addEventListener('click', () => { scColor = b.dataset.pen; }));
+  function v74ResolvePenColor(slotOrHex) {
+    const t = document.documentElement.getAttribute('data-theme') || 'dark';
+    const isLight = (t === 'light' || t === 'sepia');
+    if (slotOrHex === 'blue' || slotOrHex === '#38bdf8' || slotOrHex === '#2563eb') return isLight ? '#2563eb' : '#38bdf8';
+    if (slotOrHex === 'neutral' || slotOrHex === '#f8fafc' || slotOrHex === '#18181b') return isLight ? '#18181b' : '#f8fafc';
+    if (slotOrHex === 'amber' || slotOrHex === '#fbbf24' || slotOrHex === '#d97706') return isLight ? '#d97706' : '#fbbf24';
+    return slotOrHex;
+  }
+  scDrawer.querySelectorAll('[data-pen]').forEach(b => b.addEventListener('click', () => {
+    scColor = v74ResolvePenColor(b.dataset.penSlot || b.dataset.pen);
+    scDrawer.querySelectorAll('[data-pen]').forEach(x => x.classList.toggle('active', x === b));
+  }));
 
   function getCanvasPos(e) {
     const rect = scCanvas.getBoundingClientRect();
@@ -9505,20 +12399,35 @@ ${a} × ${b} + ${c}`,
       y: (e.clientY - rect.top) * (scCanvas.height / rect.height)
     };
   }
+  let v76LastStylusTs = 0;
+  let v76ActivePointerId = null;
   scCanvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'pen') {
+      v76LastStylusTs = Date.now();
+    } else if (e.pointerType === 'touch' && (Date.now() - v76LastStylusTs) < 900) {
+      return; // Palm rejection while using OnePlus Stylo 2 / active stylus
+    }
+    e.preventDefault();
     scDrawing = true;
-    scCanvas.setPointerCapture(e.pointerId);
+    v76ActivePointerId = e.pointerId;
+    try { scCanvas.setPointerCapture(e.pointerId); } catch (_) {}
     const p = getCanvasPos(e);
     scCtx.beginPath();
     scCtx.moveTo(p.x, p.y);
   });
   scCanvas.addEventListener('pointermove', (e) => {
-    if (!scDrawing) return;
+    if (!scDrawing || (v76ActivePointerId !== null && e.pointerId !== v76ActivePointerId)) return;
+    if (e.pointerType === 'pen') v76LastStylusTs = Date.now();
+    else if (e.pointerType === 'touch' && (Date.now() - v76LastStylusTs) < 900) return;
+    e.preventDefault();
     const p = getCanvasPos(e);
+    const baseW = Number(scCanvas.dataset.v73PenWidth || 2.4);
+    const pressureMul = (e.pointerType === 'pen' && e.pressure > 0) ? (0.55 + Math.min(1, e.pressure) * 0.9) : 1;
     scCtx.lineTo(p.x, p.y);
-    scCtx.strokeStyle = scColor;
-    scCtx.lineWidth = 2.4;
+    scCtx.strokeStyle = typeof v74ResolvePenColor === 'function' ? v74ResolvePenColor(scColor) : scColor;
+    scCtx.lineWidth = Math.max(1.1, +(baseW * pressureMul).toFixed(2));
     scCtx.lineCap = 'round';
+    scCtx.lineJoin = 'round';
     scCtx.stroke();
   });
   if (scCanvas) { scCanvas.addEventListener('pointerup', () => { scDrawing = false; }); scCanvas.addEventListener('pointercancel', () => { scDrawing = false; }); }
@@ -18759,6 +21668,2636 @@ create policy "Users manage own save" on public.hunter_saves
     document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
     init();
+  }
+})();
+</script>
+
+<script>
+/* === v72_appearance_and_polish.js === */
+(function () {
+  'use strict';
+
+  /* =========================================================================
+   * CGL-Buddy v72 — Appearance & Reading Comfort + Skeletons & Empty States
+   * Self-contained, zero-regression enhancement module
+   * ========================================================================= */
+
+  const THEME_KEY = 'cgl_v72_theme';
+  const QSIZE_KEY = 'cgl_v72_qsize';
+  const BTN_ID = 'v72AppearanceBtn';
+  const POPOVER_ID = 'v72AppearancePopover';
+
+  const VALID_THEMES = ['dark', 'light', 'sepia'];
+  const VALID_QSIZES = ['sm', 'md', 'lg'];
+
+  const THEME_META_COLOR = {
+    dark: '#000000',
+    light: '#eef4ff',
+    sepia: '#f6f1e7'
+  };
+
+  let sepiaActive = false;
+  let internalThemeWrite = false;
+  let popoverOpen = false;
+  let observer = null;
+  let pendingEnhance = false;
+
+  /* -------------------------------------------------------------------------
+   * Safe localStorage helpers
+   * ------------------------------------------------------------------------- */
+  function readStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {
+      // Ignore quota / private mode failures
+    }
+  }
+
+  function getSavedTheme() {
+    const t = readStorage(THEME_KEY);
+    return VALID_THEMES.includes(t) ? t : null;
+  }
+
+  function getSavedQSize() {
+    const s = readStorage(QSIZE_KEY);
+    return VALID_QSIZES.includes(s) ? s : 'md';
+  }
+
+  function getCurrentTheme() {
+    const attr = document.documentElement.getAttribute('data-theme');
+    return VALID_THEMES.includes(attr) ? attr : 'dark';
+  }
+
+  function getCurrentQSize() {
+    const attr = document.documentElement.getAttribute('data-qsize');
+    return VALID_QSIZES.includes(attr) ? attr : 'md';
+  }
+
+  function updateMetaThemeColor(theme) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && THEME_META_COLOR[theme]) {
+      meta.setAttribute('content', THEME_META_COLOR[theme]);
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * Apply Theme & Font Size
+   * ------------------------------------------------------------------------- */
+  function applyQSize(size, persist) {
+    const safe = VALID_QSIZES.includes(size) ? size : 'md';
+    document.documentElement.setAttribute('data-qsize', safe);
+    if (persist) writeStorage(QSIZE_KEY, safe);
+    syncPopoverUI();
+  }
+
+  function applyTheme(theme, persist, fromNativeToggle) {
+    const safe = VALID_THEMES.includes(theme) ? theme : 'dark';
+    internalThemeWrite = true;
+    try {
+      if (safe === 'sepia') {
+        sepiaActive = true;
+        document.documentElement.setAttribute('data-theme', 'sepia');
+        updateMetaThemeColor('sepia');
+        if (persist) writeStorage(THEME_KEY, 'sepia');
+      } else {
+        sepiaActive = false;
+        if (!fromNativeToggle) {
+          // Sync cleanly with host app's #themeToggleBtn / state.theme
+          const nativeBtn = document.getElementById('themeToggleBtn');
+          if (nativeBtn) {
+            // If current attribute isn't the target, toggle once; check after
+            if (document.documentElement.getAttribute('data-theme') !== safe) {
+              nativeBtn.click();
+              if (document.documentElement.getAttribute('data-theme') !== safe) {
+                nativeBtn.click();
+              }
+            }
+          }
+          document.documentElement.setAttribute('data-theme', safe);
+        }
+        updateMetaThemeColor(safe);
+        if (persist) writeStorage(THEME_KEY, safe);
+      }
+    } finally {
+      internalThemeWrite = false;
+    }
+    syncPopoverUI();
+  }
+
+  /* -------------------------------------------------------------------------
+   * Crisp 1.5px stroke SVG icons
+   * ------------------------------------------------------------------------- */
+  const ICON_APPEARANCE = [
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+    '<path d="M12 22a10 10 0 1 1 8.66-5c-.55.96-1.66 1.5-2.77 1.5H16a2 2 0 0 0-2 2v.25c0 .7-.56 1.25-1.25 1.25H12Z"/>',
+    '<circle cx="7.5" cy="11.5" r="1"/>',
+    '<circle cx="10.5" cy="7.5" r="1"/>',
+    '<circle cx="15.5" cy="7.5" r="1"/>',
+    '<circle cx="17.5" cy="11.5" r="1"/>',
+    '</svg>'
+  ].join('');
+
+  const EMPTY_ICONS = {
+    mistakes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    history: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    bookmarks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>'
+  };
+
+  /* -------------------------------------------------------------------------
+   * Build & Mount Appearance Button + Popover
+   * ------------------------------------------------------------------------- */
+  function positionPopover() {
+    const btn = document.getElementById(BTN_ID);
+    const pop = document.getElementById(POPOVER_ID);
+    if (!btn || !pop) return;
+    const rect = btn.getBoundingClientRect();
+    const popWidth = Math.min(288, window.innerWidth - 24);
+    let left = rect.right - popWidth;
+    if (left < 12) left = 12;
+    if (left + popWidth > window.innerWidth - 12) {
+      left = Math.max(12, window.innerWidth - popWidth - 12);
+    }
+    const top = Math.min(rect.bottom + 8, window.innerHeight - 220);
+    pop.style.width = popWidth + 'px';
+    pop.style.left = left + 'px';
+    pop.style.top = Math.max(12, top) + 'px';
+  }
+
+  function setPopoverOpen(open) {
+    popoverOpen = Boolean(open);
+    const btn = document.getElementById(BTN_ID);
+    const pop = document.getElementById(POPOVER_ID);
+    if (btn) btn.setAttribute('aria-expanded', popoverOpen ? 'true' : 'false');
+    if (pop) {
+      if (popoverOpen) {
+        syncPopoverUI();
+        positionPopover();
+        pop.classList.add('open');
+        pop.setAttribute('aria-hidden', 'false');
+      } else {
+        pop.classList.remove('open');
+        pop.setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+
+  function syncPopoverUI() {
+    const pop = document.getElementById(POPOVER_ID);
+    if (!pop) return;
+    const curTheme = getCurrentTheme();
+    const curSize = getCurrentQSize();
+    pop.querySelectorAll('[data-v72-theme]').forEach(function (el) {
+      const active = el.getAttribute('data-v72-theme') === curTheme;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    pop.querySelectorAll('[data-v72-qsize]').forEach(function (el) {
+      const active = el.getAttribute('data-v72-qsize') === curSize;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function ensureControls() {
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const host = (themeBtn && themeBtn.parentElement) || document.querySelector('.topbar .hud-controls') || document.querySelector('.topbar');
+    if (!host) return;
+
+    if (!document.getElementById(BTN_ID)) {
+      const btn = document.createElement('button');
+      btn.id = BTN_ID;
+      btn.type = 'button';
+      btn.className = 'btn btn-sm v72-appearance-btn';
+      btn.title = 'Appearance & Reading Comfort';
+      btn.setAttribute('aria-label', 'Appearance and reading comfort');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', POPOVER_ID);
+      btn.innerHTML = ICON_APPEARANCE;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPopoverOpen(!popoverOpen);
+      });
+      if (themeBtn && themeBtn.parentElement === host) {
+        host.insertBefore(btn, themeBtn);
+      } else {
+        host.appendChild(btn);
+      }
+    }
+
+    if (!document.getElementById(POPOVER_ID)) {
+      const pop = document.createElement('div');
+      pop.id = POPOVER_ID;
+      pop.className = 'v72-appearance-popover';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', 'Appearance and reading comfort');
+      pop.setAttribute('aria-hidden', 'true');
+      pop.innerHTML = [
+        '<div class="v72-pop-head">',
+        '  <span class="v72-pop-title">Appearance</span>',
+        '  <span class="v72-pop-tag">Reading Comfort</span>',
+        '</div>',
+        '<div class="v72-pop-section">',
+        '  <span class="v72-pop-label">Theme Mode</span>',
+        '  <div class="v72-seg" role="group" aria-label="Theme Mode">',
+        '    <button type="button" class="v72-seg-btn" data-v72-theme="dark"><span class="v72-swatch v72-swatch-dark"></span>Dark</button>',
+        '    <button type="button" class="v72-seg-btn" data-v72-theme="light"><span class="v72-swatch v72-swatch-light"></span>Paper</button>',
+        '    <button type="button" class="v72-seg-btn" data-v72-theme="sepia"><span class="v72-swatch v72-swatch-sepia"></span>Sepia</button>',
+        '  </div>',
+        '</div>',
+        '<div class="v72-pop-section">',
+        '  <span class="v72-pop-label">Question Font Size</span>',
+        '  <div class="v72-seg" role="group" aria-label="Question Font Size">',
+        '    <button type="button" class="v72-seg-btn" data-v72-qsize="sm">S</button>',
+        '    <button type="button" class="v72-seg-btn" data-v72-qsize="md">M</button>',
+        '    <button type="button" class="v72-seg-btn" data-v72-qsize="lg">L</button>',
+        '  </div>',
+        '</div>'
+      ].join('');
+
+      pop.addEventListener('click', function (e) {
+        const themeTarget = e.target.closest('[data-v72-theme]');
+        if (themeTarget) {
+          applyTheme(themeTarget.getAttribute('data-v72-theme'), true, false);
+          return;
+        }
+        const sizeTarget = e.target.closest('[data-v72-qsize]');
+        if (sizeTarget) {
+          applyQSize(sizeTarget.getAttribute('data-v72-qsize'), true);
+        }
+      });
+
+      document.body.appendChild(pop);
+    }
+
+    // Keep synced when user clicks native #themeToggleBtn
+    if (themeBtn && !themeBtn.dataset.v72Bound) {
+      themeBtn.dataset.v72Bound = '1';
+      themeBtn.addEventListener('click', function () {
+        if (internalThemeWrite) return;
+        sepiaActive = false;
+        setTimeout(function () {
+          const next = getCurrentTheme();
+          if (next === 'dark' || next === 'light') {
+            writeStorage(THEME_KEY, next);
+            updateMetaThemeColor(next);
+          }
+          syncPopoverUI();
+        }, 0);
+      });
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * Skeleton Shimmer Enhancers (strictly loading placeholders only)
+   * ------------------------------------------------------------------------- */
+  function isLoadingPlaceholder(el) {
+    if (!el || el.querySelector('.v72-skeleton-wrap')) return false;
+    // Never overwrite real questions or populated list items
+    if (el.querySelector('.q-stem, .q-text, .opt-btn, .quest-row, .glass-soft, [data-rebattle]')) {
+      return false;
+    }
+    const text = (el.textContent || '').trim();
+    if (!text || text.length > 160) return false;
+    const hasMuted = Boolean(el.querySelector('.muted')) || el.classList.contains('muted');
+    if (!hasMuted) return false;
+    return /(loading|fetching|preparing|⏳)/i.test(text);
+  }
+
+  function buildSkeletonHtml(kind, labelText) {
+    const safeLabel = (labelText || 'Loading…').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (kind === 'question') {
+      return [
+        '<div class="v72-skeleton-wrap" aria-busy="true" aria-live="polite">',
+        '  <div class="v72-skeleton-label">' + safeLabel + '</div>',
+        '  <span class="v72-skeleton v72-skeleton-line h-lg w-90"></span>',
+        '  <span class="v72-skeleton v72-skeleton-line w-72"></span>',
+        '  <div class="v72-skeleton-grid">',
+        '    <span class="v72-skeleton v72-skeleton-opt"></span>',
+        '    <span class="v72-skeleton v72-skeleton-opt"></span>',
+        '    <span class="v72-skeleton v72-skeleton-opt"></span>',
+        '    <span class="v72-skeleton v72-skeleton-opt"></span>',
+        '  </div>',
+        '</div>'
+      ].join('');
+    }
+    return [
+      '<div class="v72-skeleton-wrap" aria-busy="true" aria-live="polite">',
+      '  <div class="v72-skeleton-label">' + safeLabel + '</div>',
+      '  <span class="v72-skeleton v72-skeleton-line h-lg w-90"></span>',
+      '  <span class="v72-skeleton v72-skeleton-line w-72"></span>',
+      '  <span class="v72-skeleton v72-skeleton-line w-48"></span>',
+      '</div>'
+    ].join('');
+  }
+
+  function enhanceLoadingStates() {
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    if (dgWrap && isLoadingPlaceholder(dgWrap)) {
+      const msg = (dgWrap.textContent || '').trim();
+      dgWrap.innerHTML = buildSkeletonHtml('question', msg);
+    }
+
+    ['vaultList', 'pyqListWrap'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && isLoadingPlaceholder(el)) {
+        const msg = (el.textContent || '').trim();
+        el.innerHTML = buildSkeletonHtml('list', msg);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+   * Minimal Line-Art Empty States (strictly never overwrites populated items)
+   * ------------------------------------------------------------------------- */
+  function hasPopulatedItems(container) {
+    return Boolean(container.querySelector(
+      '.quest-row, .glass-soft, .opt-btn, .q-stem, .q-text, [data-rebattle], [data-pyq-prac], .v72-empty-state, .v72-skeleton-wrap'
+    ));
+  }
+
+  function upgradeEmptyState(container, cfg) {
+    if (!container || hasPopulatedItems(container)) return;
+    const text = (container.textContent || '').trim();
+    if (!text) return;
+    if (!cfg.pattern.test(text)) return;
+
+    const existingBtn = container.querySelector('button');
+    const wrap = document.createElement('div');
+    wrap.className = 'v72-empty-state';
+    wrap.setAttribute('data-v72-enhanced', '1');
+    wrap.innerHTML = [
+      '<div class="v72-empty-icon">' + cfg.icon + '</div>',
+      '<div class="v72-empty-title">' + cfg.title + '</div>',
+      '<div class="v72-empty-sub">' + cfg.sub + '</div>'
+    ].join('');
+
+    if (existingBtn) {
+      const actionBox = document.createElement('div');
+      actionBox.className = 'v72-empty-action';
+      actionBox.appendChild(existingBtn.cloneNode(true));
+      // Preserve onclick attribute or forward click safely to original logic
+      const origOnclick = existingBtn.getAttribute('onclick');
+      if (origOnclick) {
+        actionBox.firstChild.setAttribute('onclick', origOnclick);
+      }
+      wrap.appendChild(actionBox);
+    }
+
+    container.innerHTML = '';
+    container.appendChild(wrap);
+  }
+
+  function enhanceEmptyStates() {
+    // Mistake Vault (#shadowArmyList in arise_cgl_v3.html, plus #shadowList alias)
+    ['shadowArmyList', 'shadowList'].forEach(function (id) {
+      upgradeEmptyState(document.getElementById(id), {
+        icon: EMPTY_ICONS.mistakes,
+        pattern: /no saved mistakes|no mistakes yet/i,
+        title: 'Mistake Vault is clear',
+        sub: 'When you miss a question in Topic Practice or Mock Tests, tap Save to Mistake Vault to review it with spaced repetition.'
+      });
+    });
+
+    // Bookmarked / Starred PYQs (#starredVaultList)
+    upgradeEmptyState(document.getElementById('starredVaultList'), {
+      icon: EMPTY_ICONS.bookmarks,
+      pattern: /no starred pyqs|no bookmarked/i,
+      title: 'No bookmarked PYQs yet',
+      sub: 'Star tricky questions during Topic Practice to keep them pinned here for final-week revision.'
+    });
+
+    // Mock History / Review empty fallback (#rgHistoryList alias & #rgReviewList)
+    ['rgHistoryList', 'rgReviewList'].forEach(function (id) {
+      upgradeEmptyState(document.getElementById(id), {
+        icon: EMPTY_ICONS.history,
+        pattern: /no questions in this filter|no mock|no attempts yet/i,
+        title: 'Nothing to review here yet',
+        sub: 'Switch the review filter above or complete a mock test to track accuracy, pacing, and skipped questions.'
+      });
+    });
+
+    // Vault PYQ search empty state (#pyqListWrap)
+    upgradeEmptyState(document.getElementById('pyqListWrap'), {
+      icon: EMPTY_ICONS.search,
+      pattern: /no questions match/i,
+      title: 'No matching PYQs found',
+      sub: 'Try broadening your subject, year, or keyword filters to explore the question bank.'
+    });
+  }
+
+  function runEnhancers() {
+    pendingEnhance = false;
+    enhanceLoadingStates();
+    enhanceEmptyStates();
+  }
+
+  function scheduleEnhance() {
+    if (pendingEnhance) return;
+    pendingEnhance = true;
+    window.requestAnimationFrame(runEnhancers);
+  }
+
+  /* -------------------------------------------------------------------------
+   * Observers & Global Dismissal
+   * ------------------------------------------------------------------------- */
+  function bindObservers() {
+    if (typeof MutationObserver !== 'function') return;
+
+    // Guard saved Warm Sepia if host renderHud() rewrites data-theme during boot
+    const rootObs = new MutationObserver(function () {
+      if (internalThemeWrite) return;
+      if (sepiaActive && document.documentElement.getAttribute('data-theme') !== 'sepia') {
+        internalThemeWrite = true;
+        document.documentElement.setAttribute('data-theme', 'sepia');
+        updateMetaThemeColor('sepia');
+        internalThemeWrite = false;
+      }
+      syncPopoverUI();
+    });
+    rootObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    observer = new MutationObserver(scheduleEnhance);
+    const watchIds = [
+      'dgQuestionWrap',
+      'vaultList',
+      'pyqListWrap',
+      'shadowArmyList',
+      'shadowList',
+      'starredVaultList',
+      'rgHistoryList',
+      'rgReviewList'
+    ];
+    watchIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el, { childList: true });
+    });
+  }
+
+  function bindGlobalEvents() {
+    document.addEventListener('click', function (e) {
+      if (!popoverOpen) return;
+      const pop = document.getElementById(POPOVER_ID);
+      const btn = document.getElementById(BTN_ID);
+      if (pop && pop.contains(e.target)) return;
+      if (btn && btn.contains(e.target)) return;
+      setPopoverOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popoverOpen) {
+        setPopoverOpen(false);
+        const btn = document.getElementById(BTN_ID);
+        if (btn) btn.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (popoverOpen) positionPopover();
+    }, { passive: true });
+  }
+
+  /* -------------------------------------------------------------------------
+   * Bootstrap
+   * ------------------------------------------------------------------------- */
+  function init() {
+    // 1. Apply persisted font size immediately
+    applyQSize(getSavedQSize(), false);
+
+    // 2. Apply persisted Warm Sepia immediately (host keeps dark/light otherwise)
+    const savedTheme = getSavedTheme();
+    if (savedTheme === 'sepia') {
+      applyTheme('sepia', false, false);
+    } else if (savedTheme === 'dark' || savedTheme === 'light') {
+      updateMetaThemeColor(getCurrentTheme());
+    }
+
+    // 3. Mount Appearance controls & observers
+    ensureControls();
+    syncPopoverUI();
+    runEnhancers();
+    bindObservers();
+    bindGlobalEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* === v72_dashboard_dataviz.js === */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'arise_cgl_system_v3_state';
+  var BACKUP_KEY = 'arise_cgl_system_v3_state_backup';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var DAYS_COUNT = 84; // 12 weeks x 7 days
+  var IST_OFFSET_MS = 5.5 * 3600 * 1000;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  var _refreshTimer = null;
+  var _isMutating = false;
+
+  function safeParse(str) {
+    if (!str || typeof str !== 'string') return null;
+    try {
+      var obj = JSON.parse(str);
+      return (obj && typeof obj === 'object') ? obj : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readState() {
+    try {
+      if (typeof window !== 'undefined' && window.state && typeof window.state === 'object') {
+        return window.state;
+      }
+    } catch (_) {}
+    try {
+      var primary = safeParse(window.localStorage.getItem(STORAGE_KEY));
+      if (primary) return primary;
+      var backup = safeParse(window.localStorage.getItem(BACKUP_KEY));
+      if (backup) return backup;
+    } catch (_) {}
+    return {};
+  }
+
+  function toIstDateStr(ms) {
+    var d = new Date((Number.isFinite(ms) ? ms : Date.now()) + IST_OFFSET_MS);
+    var y = d.getUTCFullYear();
+    var m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    var day = String(d.getUTCDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function parseDateKey(dateStr) {
+    if (typeof dateStr !== 'string') return null;
+    var m = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+
+  function formatTooltipDate(dateStr) {
+    var parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+    if (isNaN(d.getTime())) return dateStr;
+    return WEEKDAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+  }
+
+  function buildLastNDates(count) {
+    var nowMs = Date.now();
+    var dates = [];
+    for (var i = count - 1; i >= 0; i--) {
+      dates.push(toIstDateStr(nowMs - i * 86400000));
+    }
+    return dates;
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      var keys = Object.keys(attrs);
+      for (var i = 0; i < keys.length; i++) {
+        el.setAttribute(keys[i], String(attrs[keys[i]]));
+      }
+    }
+    return el;
+  }
+
+  function collectDailyActivity(st) {
+    var counts = Object.create(null);
+    var activeOnly = Object.create(null);
+    var accByDay = Object.create(null);
+    var todayKey = toIstDateStr(Date.now());
+
+    function addCount(key, amt) {
+      var k = parseDateKey(key);
+      if (!k) return;
+      var n = Number(amt) || 0;
+      if (n <= 0) return;
+      counts[k] = (counts[k] || 0) + n;
+    }
+
+    // 1. Exact per-question records from state.solvedById
+    if (st.solvedById && typeof st.solvedById === 'object') {
+      var ids = Object.keys(st.solvedById);
+      for (var i = 0; i < ids.length; i++) {
+        var rec = st.solvedById[ids[i]];
+        if (!rec || typeof rec !== 'object') continue;
+        var ts = Number(rec.ts);
+        if (!Number.isFinite(ts) || ts <= 0) continue;
+        var dk = toIstDateStr(ts);
+        counts[dk] = (counts[dk] || 0) + 1;
+        if (!accByDay[dk]) accByDay[dk] = { ok: 0, total: 0 };
+        accByDay[dk].total += 1;
+        if (Number(rec.ok) === 1 || rec.ok === true) accByDay[dk].ok += 1;
+      }
+    }
+
+    // 2. Ensure today reflects at least todaySolvedCount
+    var todaySolvedKey = parseDateKey(st.todaySolvedDate);
+    var todaySolvedCnt = Number(st.todaySolvedCount) || 0;
+    if (todaySolvedKey === todayKey && todaySolvedCnt > (counts[todayKey] || 0)) {
+      counts[todayKey] = todaySolvedCnt;
+    }
+
+    // 3. OWS daily activity
+    if (st.owsDaily && typeof st.owsDaily === 'object') {
+      var owsKey = parseDateKey(st.owsDaily.date || st.owsDaily.lastDoneDate);
+      var owsAmt = (Number(st.owsDaily.newDone) || 0) + (Number(st.owsDaily.revDone) || 0);
+      if (owsKey && owsAmt > 0) addCount(owsKey, owsAmt);
+    }
+
+    // 4. GS daily sprint
+    if (st.gsDailySprint && typeof st.gsDailySprint === 'object' && st.gsDailySprint.done) {
+      var gsKey = parseDateKey(st.gsDailySprint.date);
+      if (gsKey) addCount(gsKey, Number(st.gsDailySprint.total) || 10);
+    }
+
+    // 5. Mock history
+    if (Array.isArray(st.mockHistory)) {
+      for (var m = 0; m < st.mockHistory.length; m++) {
+        var mh = st.mockHistory[m];
+        if (!mh || typeof mh !== 'object') continue;
+        var mKey = null;
+        if (mh.date) mKey = parseDateKey(String(mh.date));
+        else if (Number.isFinite(Number(mh.ts || mh.at))) mKey = toIstDateStr(Number(mh.ts || mh.at));
+        if (mKey) addCount(mKey, Number(mh.total || mh.qCount || 25));
+      }
+    }
+
+    // 6. Active days fallback (mark at least level 1 if no exact Q count stored)
+    if (Array.isArray(st.activeDays)) {
+      for (var a = 0; a < st.activeDays.length; a++) {
+        var ad = parseDateKey(st.activeDays[a]);
+        if (ad) activeOnly[ad] = true;
+      }
+    }
+
+    return {
+      counts: counts,
+      activeOnly: activeOnly,
+      accByDay: accByDay,
+      todayKey: todayKey
+    };
+  }
+
+  function intensityLevel(count, isActiveOnly) {
+    if (count >= 40) return 4;
+    if (count >= 20) return 3;
+    if (count >= 8) return 2;
+    if (count >= 1 || isActiveOnly) return 1;
+    return 0;
+  }
+
+  // --------------------------------------------------------------------------
+  // 1. 12-Week Study Activity Heatmap (#v72HeatmapCard)
+  // --------------------------------------------------------------------------
+  function ensureHeatmapCard() {
+    var existing = document.getElementById('v72HeatmapCard');
+    if (existing) return existing;
+
+    var panel = document.getElementById('dashPanel-analytics');
+    if (!panel) return null;
+
+    var card = document.createElement('div');
+    card.id = 'v72HeatmapCard';
+    card.className = 'glass card mb-16';
+    card.setAttribute('aria-label', '12-Week Study Activity Heatmap');
+
+    var head = document.createElement('div');
+    head.className = 'v72-hm-head';
+
+    var titleWrap = document.createElement('div');
+    titleWrap.className = 'v72-hm-title-wrap';
+    var title = document.createElement('div');
+    title.className = 'v72-hm-title';
+    title.textContent = '12-Week Study Consistency';
+    var sub = document.createElement('div');
+    sub.className = 'v72-hm-sub';
+    sub.id = 'v72HeatmapSub';
+    sub.textContent = 'Last 84 days of practice, OWS reviews, sprints & mocks.';
+    titleWrap.appendChild(title);
+    titleWrap.appendChild(sub);
+
+    var stats = document.createElement('div');
+    stats.className = 'v72-hm-stats';
+    stats.id = 'v72HeatmapStats';
+    head.appendChild(titleWrap);
+    head.appendChild(stats);
+
+    var scroll = document.createElement('div');
+    scroll.className = 'v72-hm-scroll';
+    var layout = document.createElement('div');
+    layout.className = 'v72-hm-layout';
+
+    var daysCol = document.createElement('div');
+    daysCol.className = 'v72-hm-days';
+    daysCol.id = 'v72HeatmapDays';
+
+    var gridCol = document.createElement('div');
+    gridCol.className = 'v72-hm-grid-col';
+    var monthsRow = document.createElement('div');
+    monthsRow.className = 'v72-hm-months';
+    monthsRow.id = 'v72HeatmapMonths';
+    var grid = document.createElement('div');
+    grid.className = 'v72-hm-grid';
+    grid.id = 'v72HeatmapGrid';
+    gridCol.appendChild(monthsRow);
+    gridCol.appendChild(grid);
+
+    layout.appendChild(daysCol);
+    layout.appendChild(gridCol);
+    scroll.appendChild(layout);
+
+    var foot = document.createElement('div');
+    foot.className = 'v72-hm-foot';
+    var footNote = document.createElement('span');
+    footNote.id = 'v72HeatmapFootNote';
+    footNote.textContent = 'Hover any square for date & count.';
+
+    var legend = document.createElement('div');
+    legend.className = 'v72-hm-legend';
+    legend.setAttribute('aria-label', 'Activity intensity legend');
+    var lessLbl = document.createElement('span');
+    lessLbl.textContent = 'Less';
+    legend.appendChild(lessLbl);
+    for (var lvl = 0; lvl <= 4; lvl++) {
+      var swatch = document.createElement('span');
+      swatch.className = 'v72-hm-cell';
+      swatch.setAttribute('data-level', String(lvl));
+      legend.appendChild(swatch);
+    }
+    var moreLbl = document.createElement('span');
+    moreLbl.textContent = 'More';
+    legend.appendChild(moreLbl);
+
+    foot.appendChild(footNote);
+    foot.appendChild(legend);
+
+    card.appendChild(head);
+    card.appendChild(scroll);
+    card.appendChild(foot);
+
+    panel.insertBefore(card, panel.firstChild);
+    return card;
+  }
+
+  function renderHeatmap(st) {
+    var card = ensureHeatmapCard();
+    if (!card) return;
+
+    var grid = document.getElementById('v72HeatmapGrid');
+    var monthsRow = document.getElementById('v72HeatmapMonths');
+    var daysCol = document.getElementById('v72HeatmapDays');
+    var statsEl = document.getElementById('v72HeatmapStats');
+    var footNote = document.getElementById('v72HeatmapFootNote');
+    if (!grid || !monthsRow || !daysCol) return;
+
+    var data = collectDailyActivity(st);
+    var dates = buildLastNDates(DAYS_COUNT);
+
+    // Weekday labels aligned to the 7 rows starting with dates[0]'s weekday
+    var startParts = dates[0].split('-');
+    var startDate = new Date(Date.UTC(Number(startParts[0]), Number(startParts[1]) - 1, Number(startParts[2])));
+    var startDow = isNaN(startDate.getTime()) ? 0 : startDate.getUTCDay();
+
+    daysCol.innerHTML = '';
+    for (var r = 0; r < 7; r++) {
+      var lbl = document.createElement('span');
+      var dowIdx = (startDow + r) % 7;
+      lbl.textContent = (r === 1 || r === 3 || r === 5) ? WEEKDAYS[dowIdx].slice(0, 3) : '';
+      daysCol.appendChild(lbl);
+    }
+
+    // Month labels across 12 columns
+    monthsRow.innerHTML = '';
+    var lastMonth = -1;
+    var lastLabelW = -99;
+    var nextWkMonth0 = dates[7] ? Number(dates[7].split('-')[1]) - 1 : -1;
+    for (var w = 0; w < 12; w++) {
+      var wkDate = dates[w * 7];
+      var mEl = document.createElement('span');
+      if (wkDate) {
+        var mNum = Number(wkDate.split('-')[1]) - 1;
+        var crampedFirst = (w === 0 && nextWkMonth0 !== -1 && nextWkMonth0 !== mNum);
+        if (!crampedFirst && mNum !== lastMonth && mNum >= 0 && mNum < 12 && (w - lastLabelW) >= 2) {
+          mEl.textContent = MONTHS[mNum];
+          lastMonth = mNum;
+          lastLabelW = w;
+        }
+      }
+      monthsRow.appendChild(mEl);
+    }
+
+    // Grid cells
+    var totalQs = 0;
+    var activeDaysCount = 0;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < dates.length; i++) {
+      var ds = dates[i];
+      var cnt = data.counts[ds] || 0;
+      var isActOnly = !!data.activeOnly[ds] && cnt === 0;
+      var lvl = intensityLevel(cnt, isActOnly);
+      if (cnt > 0 || isActOnly) activeDaysCount++;
+      totalQs += cnt;
+
+      var cell = document.createElement('div');
+      cell.className = 'v72-hm-cell';
+      if (ds === data.todayKey) cell.className += ' is-today';
+      cell.setAttribute('data-level', String(lvl));
+      cell.setAttribute('data-date', ds);
+      cell.setAttribute('data-count', String(cnt));
+
+      var labelCount = cnt > 0 ? (cnt + ' Qs') : (isActOnly ? 'Active' : '0 Qs');
+      cell.title = formatTooltipDate(ds) + ' \u00b7 ' + labelCount;
+      cell.setAttribute('aria-label', cell.title);
+      frag.appendChild(cell);
+    }
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+
+    if (statsEl) {
+      var streak = Number(st.streak) || 0;
+      statsEl.innerHTML = '';
+      var pills = [
+        totalQs + ' Qs / 12w',
+        activeDaysCount + ' / 84 active days'
+      ];
+      if (streak > 0) pills.push(streak + 'd streak');
+      for (var p = 0; p < pills.length; p++) {
+        var pill = document.createElement('span');
+        pill.className = 'v72-hm-pill';
+        pill.textContent = pills[p];
+        statsEl.appendChild(pill);
+      }
+    }
+
+    if (footNote) {
+      footNote.textContent = totalQs > 0
+        ? 'Live IST activity from solved Qs, OWS reviews, sprints & mocks.'
+        : 'Solve your first question today to light up the 12-week grid.';
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. Inline SVG Circular Progress Rings
+  // --------------------------------------------------------------------------
+  function parseFractionPercent(text, cardId, st) {
+    var txt = String(text || '');
+    // Match patterns like "0 / 40", "12/40", "3 / 10"
+    var frac = txt.match(/(\d+)\s*\/\s*(\d+)/);
+    if (frac) {
+      var num = Number(frac[1]);
+      var den = Number(frac[2]);
+      if (den > 0) return Math.max(0, Math.min(100, Math.round((num / den) * 100)));
+    }
+    // GS Sprint fallback from state
+    if (cardId === 'dashQuickGsSprintBtn' && st && st.gsDailySprint) {
+      if (st.gsDailySprint.done) {
+        var tot = Number(st.gsDailySprint.total) || 10;
+        var sc = Number(st.gsDailySprint.score);
+        if (Number.isFinite(sc) && sc > 0) return Math.max(0, Math.min(100, Math.round((sc / tot) * 100)));
+        return 100;
+      }
+      return 0;
+    }
+    // Formula Reflex fallback: "Best Streak: X · 50 Qs"
+    if (cardId === 'dashQuickReflexBtn') {
+      var rs = (st && st.reflexStats) || {};
+      var totalMatch = txt.match(/(\d+)\s*Qs?/i);
+      var target = totalMatch ? Number(totalMatch[1]) : 50;
+      var attempted = Number(rs.totalAttempts) || 0;
+      var best = Number(rs.bestStreak) || 0;
+      var val = attempted > 0 ? attempted : best;
+      if (target > 0) return Math.max(0, Math.min(100, Math.round((val / target) * 100)));
+    }
+    var pctMatch = txt.match(/(\d{1,3})\s*%/);
+    if (pctMatch) return Math.max(0, Math.min(100, Number(pctMatch[1])));
+    return 0;
+  }
+
+  function buildRingSvg(pct, size, radius) {
+    var circumference = 2 * Math.PI * radius;
+    var offset = circumference * (1 - Math.max(0, Math.min(100, pct)) / 100);
+    var c = size / 2;
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + size + ' ' + size,
+      class: 'v72-ring-svg',
+      'aria-hidden': 'true'
+    });
+    svg.appendChild(svgEl('circle', {
+      cx: c,
+      cy: c,
+      r: radius,
+      class: 'v72-ring-track'
+    }));
+    svg.appendChild(svgEl('circle', {
+      cx: c,
+      cy: c,
+      r: radius,
+      class: 'v72-ring-fill',
+      'stroke-dasharray': circumference.toFixed(2),
+      'stroke-dashoffset': offset.toFixed(2)
+    }));
+    return svg;
+  }
+
+  function renderQuickRings(st) {
+    var cards = document.querySelectorAll('#dashSrsQuickStrip .srs-quick-pill, .srs-quick-pill, .qeg-card');
+    if (!cards || !cards.length) return;
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (!card || card.nodeType !== 1) continue;
+      var sub = card.querySelector('.srs-quick-sub') || card.querySelector('.qeg-sub');
+      var pct = parseFractionPercent(sub ? sub.textContent : card.textContent, card.id || '', st);
+
+      var wrap = card.querySelector('.v72-ring-wrap');
+      if (!wrap) {
+        wrap = document.createElement('span');
+        wrap.className = 'v72-ring-wrap';
+        wrap.setAttribute('aria-hidden', 'true');
+        var svg = buildRingSvg(pct, 32, 12.5);
+        var label = document.createElement('span');
+        label.className = 'v72-ring-label';
+        wrap.appendChild(svg);
+        wrap.appendChild(label);
+
+        var chev = card.querySelector('.srs-quick-chev');
+        if (chev && chev.parentNode === card) {
+          card.insertBefore(wrap, chev);
+        } else {
+          card.appendChild(wrap);
+        }
+      }
+
+      var circle = wrap.querySelector('.v72-ring-fill');
+      var lbl = wrap.querySelector('.v72-ring-label');
+      var circumference = 2 * Math.PI * 12.5;
+      if (circle) {
+        circle.setAttribute('stroke-dasharray', circumference.toFixed(2));
+        circle.setAttribute('stroke-dashoffset', (circumference * (1 - pct / 100)).toFixed(2));
+      }
+      if (lbl) lbl.textContent = pct + '%';
+      wrap.classList.toggle('is-complete', pct >= 80);
+      wrap.classList.toggle('is-warm', pct >= 35 && pct < 80);
+      wrap.setAttribute('data-pct', String(pct));
+    }
+  }
+
+  function renderChapterRings() {
+    var grid = document.getElementById('dgChapterMapGrid');
+    if (!grid) return;
+    var tiles = grid.querySelectorAll('.cmap-tile');
+    if (!tiles || !tiles.length) return;
+
+    for (var i = 0; i < tiles.length; i++) {
+      var tile = tiles[i];
+      var head = tile.querySelector('.cmap-head');
+      if (!head) continue;
+      var meta = tile.querySelector('.cmap-meta');
+      var metaText = meta ? meta.textContent : tile.textContent;
+      var m = metaText.match(/\((\d{1,3})%\)/);
+      var pct = m ? Math.max(0, Math.min(100, Number(m[1]))) : null;
+      if (pct === null) {
+        var frac = metaText.match(/(\d+)\s*\/\s*(\d+)/);
+        if (frac && Number(frac[2]) > 0) {
+          pct = Math.max(0, Math.min(100, Math.round((Number(frac[1]) / Number(frac[2])) * 100)));
+        }
+      }
+      if (pct === null) continue;
+
+      var ring = head.querySelector('.v72-cmap-ring');
+      if (!ring) {
+        ring = document.createElement('span');
+        ring.className = 'v72-cmap-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.appendChild(buildRingSvg(pct, 20, 7.5));
+        ring.title = pct + '% solved';
+
+        var chip = head.querySelector('.chip');
+        if (chip) {
+          var rightBox = document.createElement('span');
+          rightBox.className = 'v72-cmap-head-right';
+          head.insertBefore(rightBox, chip);
+          rightBox.appendChild(ring);
+          rightBox.appendChild(chip);
+        } else {
+          head.appendChild(ring);
+        }
+      } else {
+        var circle = ring.querySelector('.v72-ring-fill');
+        var circumference = 2 * Math.PI * 7.5;
+        if (circle) {
+          circle.setAttribute('stroke-dasharray', circumference.toFixed(2));
+          circle.setAttribute('stroke-dashoffset', (circumference * (1 - pct / 100)).toFixed(2));
+        }
+        ring.title = pct + '% solved';
+      }
+      ring.classList.toggle('is-strong', pct >= 80);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. Live 7-Day Accuracy / Activity Sparkline (#v72SparklineBadge)
+  // --------------------------------------------------------------------------
+  function buildSparklineSeries(st) {
+    // Prefer real accuracyHistory (>= 2 points)
+    if (Array.isArray(st.accuracyHistory) && st.accuracyHistory.length >= 2) {
+      var hist = st.accuracyHistory
+        .map(function (v) { return Number(v); })
+        .filter(function (v) { return Number.isFinite(v) && v >= 0 && v <= 100; })
+        .slice(-7);
+      if (hist.length >= 2) {
+        var latestAcc = Math.round(hist[hist.length - 1]);
+        return {
+          mode: 'acc',
+          values: hist,
+          label: '7d ' + latestAcc + '%',
+          title: 'Recent accuracy trend: ' + hist.map(function (v) { return Math.round(v) + '%'; }).join(' \u2192 ')
+        };
+      }
+    }
+
+    // Fallback to last 7 IST days of daily accuracy/activity from solvedById
+    var data = collectDailyActivity(st);
+    var days = buildLastNDates(7);
+    var hasAny = false;
+    var actValues = [];
+    var accValues = [];
+    var hasMultiAcc = 0;
+
+    for (var i = 0; i < days.length; i++) {
+      var dk = days[i];
+      var cnt = data.counts[dk] || 0;
+      if (cnt > 0) hasAny = true;
+      actValues.push(cnt);
+      var a = data.accByDay[dk];
+      if (a && a.total > 0) {
+        hasMultiAcc++;
+        accValues.push(Math.round((a.ok / a.total) * 100));
+      } else {
+        accValues.push(null);
+      }
+    }
+
+    if (hasMultiAcc >= 2) {
+      var lastValid = 0;
+      var filled = accValues.map(function (v) {
+        if (v !== null) { lastValid = v; return v; }
+        return lastValid;
+      });
+      var endAcc = filled[filled.length - 1];
+      return {
+        mode: 'acc',
+        values: filled,
+        label: '7d ' + endAcc + '%',
+        title: '7-day daily accuracy trend (' + hasMultiAcc + ' active days)'
+      };
+    }
+
+    if (hasAny) {
+      var sum = 0;
+      for (var s = 0; s < actValues.length; s++) sum += actValues[s];
+      return {
+        mode: 'act',
+        values: actValues,
+        label: '7d ' + sum + ' Qs',
+        title: '7-day activity: ' + actValues.join(', ') + ' Qs'
+      };
+    }
+
+    return {
+      mode: 'empty',
+      values: [],
+      label: '7d baseline',
+      title: 'No 7-day history yet — start practicing to plot your trend.'
+    };
+  }
+
+  function renderSparkline(st) {
+    var hypeCard = document.getElementById('dailyHypeCard');
+    if (!hypeCard) return;
+
+    var host = hypeCard.querySelector('.hype-top-right') || hypeCard.querySelector('.hype-top') || hypeCard.querySelector('.hype-bottom');
+    if (!host) return;
+
+    var badge = document.getElementById('v72SparklineBadge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'v72SparklineBadge';
+      host.appendChild(badge);
+    }
+
+    var series = buildSparklineSeries(st);
+    badge.classList.toggle('is-empty', series.mode === 'empty');
+    badge.title = series.title;
+    badge.setAttribute('aria-label', series.title);
+    badge.innerHTML = '';
+
+    var w = 58;
+    var h = 18;
+    var pad = 2;
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + w + ' ' + h,
+      class: 'v72-spark-svg',
+      'aria-hidden': 'true'
+    });
+
+    if (series.mode === 'empty' || series.values.length < 2) {
+      var baseY = h / 2;
+      svg.appendChild(svgEl('line', {
+        x1: pad,
+        y1: baseY,
+        x2: w - pad,
+        y2: baseY,
+        class: 'v72-spark-line is-baseline'
+      }));
+    } else {
+      var vals = series.values;
+      var min = Math.min.apply(null, vals);
+      var max = Math.max.apply(null, vals);
+      if (series.mode === 'acc') {
+        min = Math.min(min, 40);
+        max = Math.max(max, 100);
+      } else {
+        min = 0;
+        max = Math.max(max, 5);
+      }
+      var range = Math.max(1, max - min);
+      var pts = [];
+      for (var i = 0; i < vals.length; i++) {
+        var x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+        var y = (h - pad) - ((vals[i] - min) / range) * (h - pad * 2);
+        pts.push({ x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) });
+      }
+
+      var lineD = pts.map(function (pt, idx) {
+        return (idx === 0 ? 'M' : 'L') + pt.x + ' ' + pt.y;
+      }).join(' ');
+      var areaD = lineD + ' L' + pts[pts.length - 1].x + ' ' + (h - pad) + ' L' + pts[0].x + ' ' + (h - pad) + ' Z';
+
+      svg.appendChild(svgEl('path', { d: areaD, class: 'v72-spark-area' }));
+      svg.appendChild(svgEl('path', { d: lineD, class: 'v72-spark-line' }));
+      var lastPt = pts[pts.length - 1];
+      svg.appendChild(svgEl('circle', { cx: lastPt.x, cy: lastPt.y, r: 2.2, class: 'v72-spark-dot' }));
+    }
+
+    var meta = document.createElement('span');
+    meta.className = 'v72-spark-meta';
+    meta.textContent = series.label;
+
+    badge.appendChild(svg);
+    badge.appendChild(meta);
+  }
+
+  // --------------------------------------------------------------------------
+  // Orchestration & Lightweight Event Hooks (Zero Polling)
+  // --------------------------------------------------------------------------
+  function refresh() {
+    if (_isMutating) return;
+    _isMutating = true;
+    try {
+      var st = readState();
+      renderHeatmap(st);
+      renderQuickRings(st);
+      renderChapterRings();
+      renderSparkline(st);
+    } catch (_) {
+      // Never break host app
+    } finally {
+      _isMutating = false;
+    }
+  }
+
+  function scheduleRefresh() {
+    if (_refreshTimer) window.clearTimeout(_refreshTimer);
+    _refreshTimer = window.setTimeout(function () {
+      _refreshTimer = null;
+      refresh();
+    }, 60);
+  }
+
+  function bindObservers() {
+    // 1. Subtab & main nav click hook
+    document.addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('.dash-subtab-btn') || target.closest('.nav-btn')) {
+        scheduleRefresh();
+      }
+    }, { passive: true });
+
+    // 2. Cross-tab localStorage sync
+    window.addEventListener('storage', function (ev) {
+      if (!ev || ev.key === STORAGE_KEY || ev.key === BACKUP_KEY || ev.key === null) {
+        scheduleRefresh();
+      }
+    });
+
+    // 3. Lightweight MutationObserver on dynamic host containers (zero polling)
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(function () {
+        if (_isMutating) return;
+        scheduleRefresh();
+      });
+      var targets = [
+        document.getElementById('dgChapterMapGrid'),
+        document.getElementById('dashQuickEngPrepSub'),
+        document.getElementById('dashQuickStaticGkSub'),
+        document.getElementById('dashQuickGsSprintSub'),
+        document.getElementById('dashQuickReflexSub'),
+        document.getElementById('hypeStreakLabel'),
+        document.getElementById('dashPanel-analytics')
+      ];
+      for (var i = 0; i < targets.length; i++) {
+        if (!targets[i]) continue;
+        var isPanel = targets[i].id === 'dashPanel-analytics';
+        mo.observe(targets[i], {
+          childList: true,
+          characterData: !isPanel,
+          subtree: !isPanel,
+          attributes: isPanel,
+          attributeFilter: isPanel ? ['class'] : undefined
+        });
+      }
+    }
+  }
+
+  function init() {
+    refresh();
+    bindObservers();
+  }
+
+  // Expose safe read/refresh API
+  try {
+    window.v72DataViz = {
+      refresh: refresh,
+      renderHeatmap: function () { renderHeatmap(readState()); },
+      renderQuickRings: function () { renderQuickRings(readState()); },
+      renderChapterRings: renderChapterRings,
+      renderSparkline: function () { renderSparkline(readState()); }
+    };
+  } catch (_) {}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* === v72_stage_and_ows.js === */
+(function () {
+  'use strict';
+
+  if (window.__v72StageAndOwsLoaded) return;
+  window.__v72StageAndOwsLoaded = true;
+
+  var EXAM_BUDGET_SEC = 35;
+  var SWIPE_THRESHOLD_PX = 72;
+  var SWIPE_TINT_PX = 24;
+  var SWIPE_SLOP_PX = 10;
+  var SWIPE_ANGLE_RATIO = 1.4;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  /* --------------------------------------------------------------------------
+   * 1. QUESTION STAGE DESKTOP KEYCAPS (IDEMPOTENT)
+   * -------------------------------------------------------------------------- */
+  function ensureKeycap(btn, label) {
+    if (!btn) return;
+    if (btn.querySelector('.v72-kbd')) return;
+    var kbd = document.createElement('kbd');
+    kbd.className = 'v72-kbd';
+    kbd.setAttribute('aria-hidden', 'true');
+    kbd.textContent = label;
+    btn.appendChild(kbd);
+  }
+
+  function observeKeycapButton(id, label) {
+    var btn = byId(id);
+    if (!btn) return;
+    ensureKeycap(btn, label);
+    if (btn.__v72KbdObserver) return;
+    var obs = new MutationObserver(function () {
+      if (!btn.querySelector('.v72-kbd')) {
+        ensureKeycap(btn, label);
+      }
+    });
+    obs.observe(btn, { childList: true });
+    btn.__v72KbdObserver = obs;
+  }
+
+  function initKeycaps() {
+    observeKeycapButton('dgHintBtn', 'H');
+    observeKeycapButton('dgNextBtn', 'N');
+    observeKeycapButton('dgStarBtn', 'S');
+  }
+
+  /* --------------------------------------------------------------------------
+   * 2. LIVE 3px SPEED-BUDGET PACE BAR (35s EXAM BUDGET, ZERO setInterval)
+   * -------------------------------------------------------------------------- */
+  var paceWrap = null;
+  var paceFill = null;
+
+  function ensurePaceBar() {
+    var tab = byId('tab-dungeon');
+    var qWrap = byId('dgQuestionWrap');
+    if (!tab || !qWrap || !qWrap.parentNode) return false;
+
+    paceWrap = byId('v72PaceBarWrap');
+    if (!paceWrap) {
+      paceWrap = document.createElement('div');
+      paceWrap.id = 'v72PaceBarWrap';
+      paceWrap.setAttribute('role', 'progressbar');
+      paceWrap.setAttribute('aria-label', 'Question speed budget (35 seconds)');
+      paceWrap.setAttribute('aria-valuemin', '0');
+      paceWrap.setAttribute('aria-valuemax', String(EXAM_BUDGET_SEC));
+      paceWrap.setAttribute('aria-valuenow', '0');
+
+      paceFill = document.createElement('div');
+      paceFill.id = 'v72PaceBarFill';
+      paceFill.setAttribute('data-zone', 'emerald');
+      paceWrap.appendChild(paceFill);
+
+      qWrap.parentNode.insertBefore(paceWrap, qWrap);
+    } else {
+      paceFill = byId('v72PaceBarFill');
+    }
+    return Boolean(paceWrap && paceFill);
+  }
+
+  function isDungeonTabActive() {
+    var tab = byId('tab-dungeon');
+    if (!tab) return false;
+    return tab.classList.contains('active') || tab.offsetParent !== null;
+  }
+
+  function isQuestionActiveAndUnanswered() {
+    if (!isDungeonTabActive()) return false;
+    var qWrap = byId('dgQuestionWrap');
+    if (!qWrap) return false;
+    var opts = qWrap.querySelectorAll('#dgOpts .opt-btn');
+    if (!opts.length) return false;
+    for (var i = 0; i < opts.length; i++) {
+      if (
+        opts[i].disabled ||
+        opts[i].classList.contains('correct') ||
+        opts[i].classList.contains('wrong')
+      ) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function parseTimerSeconds() {
+    var timerEl = byId('dgTimer');
+    if (!timerEl) return null;
+    var raw = (timerEl.textContent || '').trim();
+    var m = raw.match(/(\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    var val = parseFloat(m[1]);
+    if (!isFinite(val) || val < 0) return null;
+
+    var chip = byId('dgPatternChip');
+    var chipText = chip ? (chip.textContent || '') : '';
+    if (/gold\s*gate/i.test(chipText)) {
+      return Math.max(0, EXAM_BUDGET_SEC - val);
+    }
+    return val;
+  }
+
+  function updatePaceBar() {
+    if (!paceWrap || !paceFill) {
+      if (!ensurePaceBar()) return;
+    }
+
+    if (!isQuestionActiveAndUnanswered()) {
+      paceWrap.classList.remove('is-active');
+      paceFill.style.width = '0%';
+      paceFill.setAttribute('data-zone', 'emerald');
+      paceWrap.setAttribute('aria-valuenow', '0');
+      return;
+    }
+
+    var elapsed = parseTimerSeconds();
+    if (elapsed === null) {
+      paceWrap.classList.remove('is-active');
+      return;
+    }
+
+    var ratio = elapsed / EXAM_BUDGET_SEC;
+    var pct = Math.min(100, Math.max(0, ratio * 100));
+    var zone = 'emerald';
+    if (ratio > 1) {
+      zone = 'rose';
+    } else if (ratio >= 0.75) {
+      zone = 'amber';
+    }
+
+    paceWrap.classList.add('is-active');
+    paceFill.style.width = pct.toFixed(1) + '%';
+    paceFill.setAttribute('data-zone', zone);
+    paceWrap.setAttribute('aria-valuenow', String(Math.min(EXAM_BUDGET_SEC, Math.round(elapsed))));
+  }
+
+  function initPaceBar() {
+    if (!ensurePaceBar()) return;
+
+    var timerEl = byId('dgTimer');
+    if (timerEl && !timerEl.__v72PaceObserver) {
+      var timerObs = new MutationObserver(updatePaceBar);
+      timerObs.observe(timerEl, { childList: true, characterData: true, subtree: true });
+      timerEl.__v72PaceObserver = timerObs;
+    }
+
+    var qWrap = byId('dgQuestionWrap');
+    if (qWrap && !qWrap.__v72PaceObserver) {
+      var qObs = new MutationObserver(updatePaceBar);
+      qObs.observe(qWrap, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'disabled']
+      });
+      qWrap.__v72PaceObserver = qObs;
+    }
+
+    var tab = byId('tab-dungeon');
+    if (tab && !tab.__v72PaceObserver) {
+      var tabObs = new MutationObserver(updatePaceBar);
+      tabObs.observe(tab, { attributes: true, attributeFilter: ['class', 'style'] });
+      tab.__v72PaceObserver = tabObs;
+    }
+
+    updatePaceBar();
+  }
+
+  /* --------------------------------------------------------------------------
+   * 3. BLACKBOOK OWS STACKED DEPTH, 3D FLIP-REVEAL & MOBILE TOUCH SWIPE
+   * -------------------------------------------------------------------------- */
+  var lastOwsCardKey = '';
+  var lastOwsRevealed = false;
+
+  function syncOwsStageState() {
+    var stage = byId('owsStageArea');
+    if (!stage) return;
+
+    var card = stage.querySelector('.ows-stage-card');
+    stage.classList.toggle('v72-has-ows-card', Boolean(card));
+    if (!card) {
+      lastOwsCardKey = '';
+      lastOwsRevealed = false;
+      return;
+    }
+
+    var phraseEl = card.querySelector('.ows-phrase-box');
+    var cardKey = phraseEl ? (phraseEl.textContent || '').trim() : '';
+    var revealed = Boolean(card.querySelector('.ows-reveal-box'));
+
+    var shouldFlip = revealed && (cardKey !== lastOwsCardKey || !lastOwsRevealed);
+    lastOwsCardKey = cardKey;
+    lastOwsRevealed = revealed;
+
+    if (shouldFlip && !card.classList.contains('v72-flip-reveal')) {
+      card.classList.add('v72-flip-reveal');
+      card.addEventListener(
+        'animationend',
+        function onEnd() {
+          card.classList.remove('v72-flip-reveal');
+        },
+        { once: true }
+      );
+    }
+  }
+
+  function findForgotButton(card) {
+    return card.querySelector('#owsRateForgot') || byId('owsRateForgot');
+  }
+
+  function findGoodButton(card) {
+    return (
+      card.querySelector('#owsRateGood') ||
+      byId('owsRateGood')
+    );
+  }
+
+  function initOwsStage() {
+    var stage = byId('owsStageArea');
+    if (!stage) return;
+
+    if (!stage.__v72OwsObserver) {
+      var obs = new MutationObserver(syncOwsStageState);
+      obs.observe(stage, { childList: true });
+      stage.__v72OwsObserver = obs;
+    }
+
+    if (!stage.__v72SwipeBound) {
+      stage.__v72SwipeBound = true;
+
+      var swipe = {
+        active: false,
+        card: null,
+        startX: 0,
+        startY: 0,
+        dx: 0,
+        axis: null
+      };
+
+      function resetSwipe(card) {
+        if (card) {
+          card.style.transform = '';
+          card.classList.remove('v72-swiping', 'v72-swipe-left', 'v72-swipe-right');
+        }
+        swipe.active = false;
+        swipe.card = null;
+        swipe.dx = 0;
+        swipe.axis = null;
+      }
+
+      stage.addEventListener(
+        'touchstart',
+        function (e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          var target = e.target;
+          if (!target || !target.closest) return;
+          if (target.closest('button, input, textarea, select, a')) return;
+
+          var card = target.closest('.ows-stage-card');
+          if (!card) return;
+          if (!card.querySelector('.ows-reveal-box')) return;
+          if (!findForgotButton(card) && !findGoodButton(card)) return;
+
+          var t = e.touches[0];
+          swipe.active = true;
+          swipe.card = card;
+          swipe.startX = t.clientX;
+          swipe.startY = t.clientY;
+          swipe.dx = 0;
+          swipe.axis = null;
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchmove',
+        function (e) {
+          if (!swipe.active || !swipe.card || !e.touches || e.touches.length !== 1) return;
+          var t = e.touches[0];
+          var dx = t.clientX - swipe.startX;
+          var dy = t.clientY - swipe.startY;
+          var absX = Math.abs(dx);
+          var absY = Math.abs(dy);
+
+          if (!swipe.axis) {
+            if (absX < SWIPE_SLOP_PX && absY < SWIPE_SLOP_PX) return;
+            if (absX > absY * SWIPE_ANGLE_RATIO) {
+              swipe.axis = 'x';
+              swipe.card.classList.add('v72-swiping');
+            } else {
+              resetSwipe(swipe.card);
+              return;
+            }
+          }
+
+          if (swipe.axis === 'x') {
+            if (e.cancelable) e.preventDefault();
+            swipe.dx = dx;
+            var deg = Math.max(-7, Math.min(7, dx * 0.035));
+            swipe.card.style.transform =
+              'translateX(' + (dx * 0.85).toFixed(1) + 'px) rotate(' + deg.toFixed(2) + 'deg)';
+            swipe.card.classList.toggle('v72-swipe-left', dx < -SWIPE_TINT_PX);
+            swipe.card.classList.toggle('v72-swipe-right', dx > SWIPE_TINT_PX);
+          }
+        },
+        { passive: false }
+      );
+
+      function finishSwipe() {
+        if (!swipe.active || !swipe.card) return;
+        var card = swipe.card;
+        var dx = swipe.dx;
+        var axis = swipe.axis;
+        resetSwipe(card);
+
+        if (axis !== 'x') return;
+        if (dx < -SWIPE_THRESHOLD_PX) {
+          var forgotBtn = findForgotButton(card);
+          if (forgotBtn) forgotBtn.click();
+        } else if (dx > SWIPE_THRESHOLD_PX) {
+          var goodBtn = findGoodButton(card);
+          if (goodBtn) goodBtn.click();
+        }
+      }
+
+      stage.addEventListener('touchend', finishSwipe, { passive: true });
+      stage.addEventListener('touchcancel', function () {
+        resetSwipe(swipe.card);
+      }, { passive: true });
+    }
+
+    syncOwsStageState();
+  }
+
+  /* --------------------------------------------------------------------------
+   * BOOTSTRAP
+   * -------------------------------------------------------------------------- */
+  function init() {
+    initKeycaps();
+    initPaceBar();
+    initOwsStage();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* === v73_scorecard_and_scratchpad.js === */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'arise_cgl_system_v3_state';
+  var PEN_KEY = 'cgl_v73_pen_width';
+  var SCORECARD_ID = 'v73MockScorecard';
+  var PEN_BAR_ID = 'v73PenBar';
+
+  var DREAM_POST_CUTOFFS = {
+    aso_mea: { name: 'ASO in MEA', cutoffs: { UR: 338, OBC: 330, EWS: 328, SC: 306, ST: 294 } },
+    iti:     { name: 'Income Tax Inspector', cutoffs: { UR: 332, OBC: 325, EWS: 323, SC: 302, ST: 290 } },
+    excise:  { name: 'Excise / GST Inspector', cutoffs: { UR: 322, OBC: 314, EWS: 313, SC: 292, ST: 280 } },
+    aao:     { name: 'AAO (Paper-III Track)', cutoffs: { UR: 315, OBC: 306, EWS: 305, SC: 284, ST: 272 } },
+    ta:      { name: 'Tax Assistant', cutoffs: { UR: 304, OBC: 296, EWS: 295, SC: 274, ST: 262 } }
+  };
+
+  var SECTION_ORDER = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+
+  var PEN_PRESETS = [
+    { key: 'thin', label: 'Thin', width: 1.5, dot: 4 },
+    { key: 'med',  label: 'Med',  width: 2.8, dot: 6 },
+    { key: 'bold', label: 'Bold', width: 5.2, dot: 9 }
+  ];
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function readAppState() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+      if (raw) return JSON.parse(raw) || {};
+    } catch (_) {}
+    if (window.state && typeof window.state === 'object') return window.state;
+    return {};
+  }
+
+  function normalizeSectionName(rawName) {
+    var s = String(rawName || '').trim().toLowerCase();
+    if (!s) return null;
+    if (s.indexOf('quant') !== -1 || s.indexOf('math') !== -1) return 'Quant';
+    if (s.indexOf('reason') !== -1 || s.indexOf('logic') !== -1 || s.indexOf('intel') !== -1) return 'Reasoning';
+    if (s.indexOf('eng') !== -1 || s.indexOf('vocab') !== -1 || s.indexOf('compreh') !== -1) return 'English';
+    if (s.indexOf('comp') !== -1) return 'Computer';
+    if (s.indexOf('gs') !== -1 || s.indexOf('ga') !== -1 || s.indexOf('general') !== -1 || s.indexOf('aware') !== -1) return 'GS';
+    return String(rawName).trim();
+  }
+
+  function parseReportData(rep) {
+    var sections = [];
+    var totalCorrect = 0;
+    var totalWrong = 0;
+    var totalSkipped = 0;
+    var totalScore = 0;
+    var maxScore = 0;
+
+    // 1. Parse rendered sectional breakdown table in #rgReport
+    var rows = rep.querySelectorAll('table tbody tr');
+    for (var i = 0; i < rows.length; i++) {
+      var cells = rows[i].querySelectorAll('td');
+      if (cells.length < 5) continue;
+      var secLabel = normalizeSectionName(cells[0].textContent);
+      if (!secLabel) continue;
+      var c = parseFloat(cells[1].textContent) || 0;
+      var w = parseFloat(cells[2].textContent) || 0;
+      var u = parseFloat(cells[3].textContent) || 0;
+      var scMatch = String(cells[4].textContent || '').match(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+      var sc = scMatch ? parseFloat(scMatch[1]) : 0;
+      var mx = scMatch ? parseFloat(scMatch[2]) : 0;
+      var attempted = c + w;
+      var acc = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      sections.push({
+        name: secLabel,
+        correct: c,
+        wrong: w,
+        skipped: u,
+        score: sc,
+        max: mx,
+        acc: acc
+      });
+
+      totalCorrect += c;
+      totalWrong += w;
+      totalSkipped += u;
+      totalScore += sc;
+      maxScore += mx;
+    }
+
+    // Order known CGL sections consistently, keeping any extras at the end
+    sections.sort(function (a, b) {
+      var ia = SECTION_ORDER.indexOf(a.name);
+      var ib = SECTION_ORDER.indexOf(b.name);
+      if (ia === -1 && ib === -1) return 0;
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+
+    // 2. Parse header Final Score fallback if table had no rows
+    if (!maxScore) {
+      var subEl = rep.querySelector('.card-sub');
+      if (subEl) {
+        var fm = String(subEl.textContent || '').match(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+        if (fm) {
+          totalScore = parseFloat(fm[1]) || 0;
+          maxScore = parseFloat(fm[2]) || 0;
+        }
+      }
+    }
+
+    // 3. Parse time KPI boxes from #rgReport if rendered
+    var timeStats = [];
+    var kpiBoxes = rep.querySelectorAll('.kpi-box');
+    for (var k = 0; k < kpiBoxes.length; k++) {
+      var lbl = (kpiBoxes[k].querySelector('.kpi-label') || {}).textContent || '';
+      var val = (kpiBoxes[k].querySelector('.kpi-val') || {}).textContent || '';
+      if (/time/i.test(lbl) && val.trim()) {
+        timeStats.push({ label: lbl.trim(), value: val.trim() });
+      }
+    }
+
+    // 4. Enrich with latest state.mockHistory[0] from storage
+    var appState = readAppState();
+    var latest = Array.isArray(appState.mockHistory) && appState.mockHistory.length
+      ? appState.mockHistory[0]
+      : null;
+
+    if (!maxScore && latest && typeof latest.rawScore === 'number') {
+      totalScore = latest.rawScore;
+      maxScore = latest.format === 'T1' ? 200 : 390;
+    }
+
+    var overallAttempted = totalCorrect + totalWrong;
+    var overallAcc = overallAttempted > 0 ? Math.round((totalCorrect / overallAttempted) * 100) : null;
+
+    return {
+      sections: sections,
+      totalCorrect: totalCorrect,
+      totalWrong: totalWrong,
+      totalSkipped: totalSkipped,
+      totalScore: totalScore,
+      maxScore: maxScore,
+      overallAcc: overallAcc,
+      timeStats: timeStats,
+      latest: latest,
+      appState: appState
+    };
+  }
+
+  function tierClass(pct) {
+    if (pct >= 75) return 'is-ok';
+    if (pct >= 50) return 'is-warn';
+    return 'is-bad';
+  }
+
+  function buildScorecardHtml(data) {
+    var score = Number(data.totalScore) || 0;
+    var max = Number(data.maxScore) || 0;
+    var ratio = max > 0 ? Math.max(0, Math.min(1, score / max)) : 0;
+    var pct = Math.round(ratio * 100);
+    var radius = 46;
+    var circ = 2 * Math.PI * radius;
+    var offset = circ * (1 - ratio);
+    var tone = tierClass(pct);
+    var accText = data.overallAcc !== null ? (data.overallAcc + '% acc') : (pct + '% score');
+
+    var formatBadge = '';
+    if (data.latest && data.latest.format) {
+      var fmt = String(data.latest.format);
+      formatBadge = fmt === 'T1' ? 'Tier-1' : (fmt === 'T2_OFFICIAL' ? 'Tier-2 Official' : 'Tier-2');
+    } else if (max > 0) {
+      formatBadge = max <= 200 ? 'Practice / T1' : 'Tier-2 Scale';
+    }
+
+    // Section rows (gracefully skip missing sections)
+    var secHtml = '';
+    if (data.sections.length) {
+      secHtml = data.sections.map(function (s) {
+        var fillW = Math.max(0, Math.min(100, s.acc));
+        var st = tierClass(s.acc);
+        var scStr = (s.score % 1 === 0 ? String(s.score) : s.score.toFixed(1));
+        return (
+          '<div class="v73-sec-row">' +
+            '<div class="v73-sec-name" title="' + escHtml(s.name) + '">' + escHtml(s.name) + '</div>' +
+            '<div class="v73-bar-track" aria-label="' + escHtml(s.name) + ' accuracy ' + s.acc + '%">' +
+              '<div class="v73-bar-fill ' + st + '" style="width:' + fillW + '%;"></div>' +
+            '</div>' +
+            '<div class="v73-sec-stat"><strong>' + s.acc + '%</strong> · ' + scStr + '/' + s.max + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    } else {
+      secHtml = '<div class="v73-sc-meta">Sectional breakdown will appear once a mock finishes.</div>';
+    }
+
+    var timeHtml = '';
+    if (data.timeStats.length) {
+      timeHtml = '<div class="v73-sec-time-strip">' +
+        data.timeStats.slice(0, 3).map(function (t) {
+          return '<span class="v73-time-pill">' + escHtml(t.label) + ': <strong>' + escHtml(t.value) + '</strong></span>';
+        }).join('') +
+      '</div>';
+    }
+
+    // Dream Post Cutoff Gap Bar
+    var appState = data.appState || {};
+    var selEl = document.getElementById('dreamPostSel');
+    var postKey = (selEl && selEl.value) || appState.dreamPost || 'excise';
+    var post = DREAM_POST_CUTOFFS[postKey] || DREAM_POST_CUTOFFS.excise;
+    var cat = appState.category || 'UR';
+    var cutoff = post.cutoffs[cat] || post.cutoffs.UR;
+    var isProjected = max > 0 && max < 300;
+    var compareScore = isProjected ? (score / max) * 390 : score;
+    var diff = compareScore - cutoff;
+    var diffAbs = Math.abs(diff).toFixed(1);
+    var gapCls = diff >= 0 ? 'is-surplus' : (diff >= -25 ? 'is-close' : 'is-gap');
+    var gapText = diff >= 0
+      ? ('+' + diffAbs + ' Surplus')
+      : ('−' + diffAbs + ' to Cutoff');
+
+    var scaleMax = Math.max(390, cutoff + 30, compareScore + 10);
+    var scorePct = Math.max(0, Math.min(100, (compareScore / scaleMax) * 100));
+    var markerPct = Math.max(4, Math.min(96, (cutoff / scaleMax) * 100));
+    var compareLabel = isProjected
+      ? ('Projected T2: ' + compareScore.toFixed(1) + ' / 390 (scaled from ' + score.toFixed(1) + '/' + max + ')')
+      : ('Mock Score: ' + score.toFixed(1) + ' / ' + (max || 390));
+
+    return (
+      '<div class="v73-sc-header">' +
+        '<div class="v73-sc-title">' +
+          '<span>Post-Mock Visual Scorecard</span>' +
+          (formatBadge ? '<span class="chip" style="font-size:10.5px;padding:2px 8px;">' + escHtml(formatBadge) + '</span>' : '') +
+        '</div>' +
+        '<div class="v73-sc-meta">' +
+          'C: ' + data.totalCorrect + ' · W: ' + data.totalWrong + ' · S: ' + data.totalSkipped +
+        '</div>' +
+      '</div>' +
+      '<div class="v73-sc-grid">' +
+        '<div class="v73-gauge-wrap">' +
+          '<div class="v73-gauge-box">' +
+            '<svg class="v73-gauge-svg" viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="Mock score ' + score.toFixed(2) + ' out of ' + max + '">' +
+              '<circle class="v73-gauge-track" cx="56" cy="56" r="' + radius + '"></circle>' +
+              '<circle class="v73-gauge-fill ' + tone + '" cx="56" cy="56" r="' + radius + '" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
+            '</svg>' +
+            '<div class="v73-gauge-center">' +
+              '<div class="v73-gauge-score">' + (score % 1 === 0 ? score : score.toFixed(1)) + '</div>' +
+              '<div class="v73-gauge-max">/ ' + (max || '—') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="v73-gauge-acc">' + escHtml(accText) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="v73-sec-list">' + secHtml + '</div>' +
+          timeHtml +
+        '</div>' +
+      '</div>' +
+      '<div class="v73-cutoff-box">' +
+        '<div class="v73-cutoff-top">' +
+          '<div>' +
+            '<div class="v73-cutoff-label">Dream Post Target: ' + escHtml(post.name) + ' (' + escHtml(cat) + ' Cutoff: ' + cutoff + ')</div>' +
+            '<div class="v73-cutoff-sub">' + escHtml(compareLabel) + '</div>' +
+          '</div>' +
+          '<span class="v73-gap-chip ' + gapCls + '">' + escHtml(gapText) + '</span>' +
+        '</div>' +
+        '<div class="v73-cutoff-track" role="progressbar" aria-valuenow="' + Math.round(compareScore) + '" aria-valuemin="0" aria-valuemax="' + Math.round(scaleMax) + '">' +
+          '<div class="v73-cutoff-fill ' + gapCls + '" style="width:' + scorePct.toFixed(1) + '%;"></div>' +
+          '<div class="v73-cutoff-marker" style="left:' + markerPct.toFixed(1) + '%;" title="Cutoff ' + cutoff + '"></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function enhanceMockReport() {
+    var rep = document.getElementById('rgReport');
+    if (!rep) return;
+    var visible = rep.style.display !== 'none' && rep.children.length > 0;
+    if (!visible) return;
+
+    var data = parseReportData(rep);
+    if (!data.maxScore && !data.sections.length) return;
+
+    var card = document.getElementById(SCORECARD_ID);
+    var html = buildScorecardHtml(data);
+    if (!card) {
+      card = document.createElement('div');
+      card.id = SCORECARD_ID;
+      card.setAttribute('aria-label', 'Visual Post-Mock Scorecard');
+      card.innerHTML = html;
+      rep.insertBefore(card, rep.firstChild);
+    } else if (card.getAttribute('data-v73-sig') !== html) {
+      card.innerHTML = html;
+    }
+    card.setAttribute('data-v73-sig', html);
+  }
+
+  function initScorecardObserver() {
+    var rep = document.getElementById('rgReport');
+    if (!rep) return;
+
+    var rafPending = false;
+    function schedule() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(function () {
+        rafPending = false;
+        enhanceMockReport();
+      });
+    }
+
+    if (typeof window.MutationObserver === 'function') {
+      var obs = new window.MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var t = mutations[i].target;
+          if (t && (t.id === SCORECARD_ID || (t.closest && t.closest('#' + SCORECARD_ID)))) continue;
+          schedule();
+          return;
+        }
+      });
+      obs.observe(rep, { attributes: true, attributeFilter: ['style', 'class'], childList: true });
+    }
+
+    var dreamSel = document.getElementById('dreamPostSel');
+    if (dreamSel) {
+      dreamSel.addEventListener('change', schedule);
+    }
+
+    enhanceMockReport();
+  }
+
+  /* ==========================================================================
+   * 2. SIDE-BY-SIDE DOT-GRID ROUGH SHEET DRAWER + PEN WIDTH + RESIZE SYNC
+   * ========================================================================== */
+  function getSavedPenWidth() {
+    try {
+      var saved = window.localStorage ? parseFloat(window.localStorage.getItem(PEN_KEY)) : NaN;
+      if (saved && isFinite(saved) && saved >= 0.8 && saved <= 12) return saved;
+    } catch (_) {}
+    return PEN_PRESETS[1].width; // Med default
+  }
+
+  function initScratchpadUpgrade() {
+    var drawer = document.getElementById('scratchpadDrawer');
+    var canvas = document.getElementById('scratchCanvas');
+    if (!drawer || !canvas || !canvas.getContext) return;
+
+    var ctx = canvas.getContext('2d');
+    var activePenWidth = getSavedPenWidth();
+
+    // Override lineWidth on this single canvas context instance so existing
+    // pointermove listener (which assigns scCtx.lineWidth = 2.4) respects
+    // Thin / Med / Bold pills without touching arise_cgl_v3.html.
+    try {
+      var protoDesc = Object.getOwnPropertyDescriptor(window.CanvasRenderingContext2D.prototype, 'lineWidth');
+      if (protoDesc && protoDesc.set && protoDesc.get) {
+        Object.defineProperty(ctx, 'lineWidth', {
+          configurable: true,
+          enumerable: true,
+          get: function () { return protoDesc.get.call(ctx); },
+          set: function () { protoDesc.set.call(ctx, activePenWidth); }
+        });
+        protoDesc.set.call(ctx, activePenWidth);
+      } else {
+        ctx.lineWidth = activePenWidth;
+      }
+    } catch (_) {
+      ctx.lineWidth = activePenWidth;
+    }
+
+    // Inject Thin / Med / Bold pills cleanly above canvas
+    if (!document.getElementById(PEN_BAR_ID)) {
+      var bar = document.createElement('div');
+      bar.id = PEN_BAR_ID;
+      bar.className = 'v73-pen-bar';
+
+      var group = document.createElement('div');
+      group.className = 'v73-pen-group';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', 'Pen thickness');
+
+      PEN_PRESETS.forEach(function (p) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v73-pen-pill' + (Math.abs(activePenWidth - p.width) < 0.25 ? ' active' : '');
+        btn.setAttribute('data-v73-width', String(p.width));
+        btn.innerHTML =
+          '<span class="v73-pen-dot" style="width:' + p.dot + 'px;height:' + p.dot + 'px;"></span>' +
+          '<span>' + escHtml(p.label) + '</span>';
+        btn.addEventListener('click', function () {
+          activePenWidth = p.width;
+          try { window.localStorage.setItem(PEN_KEY, String(p.width)); } catch (_) {}
+          var pills = group.querySelectorAll('.v73-pen-pill');
+          for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+          btn.classList.add('active');
+          ctx.lineWidth = p.width;
+        });
+        group.appendChild(btn);
+      });
+
+      var hint = document.createElement('span');
+      hint.className = 'v73-pen-hint';
+      hint.textContent = 'Dot-grid · Side dock';
+
+      bar.appendChild(group);
+      bar.appendChild(hint);
+      drawer.insertBefore(bar, canvas);
+    }
+
+    // Keep backing bitmap size synced to rendered CSS box on open/resize
+    // so pointer coordinates never drift or stretch.
+    function syncCanvasSize() {
+      if (!drawer.classList.contains('open')) return;
+      var rect = canvas.getBoundingClientRect();
+      var targetW = Math.round(rect.width);
+      var targetH = Math.round(rect.height);
+      if (targetW < 40 || targetH < 40) return;
+      if (canvas.width === targetW && canvas.height === targetH) return;
+
+      var backup = null;
+      if (canvas.width > 0 && canvas.height > 0) {
+        try {
+          backup = document.createElement('canvas');
+          backup.width = canvas.width;
+          backup.height = canvas.height;
+          backup.getContext('2d').drawImage(canvas, 0, 0);
+        } catch (_) { backup = null; }
+      }
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = activePenWidth;
+
+      if (backup) {
+        try {
+          ctx.drawImage(backup, 0, 0, backup.width, backup.height, 0, 0, targetW, targetH);
+        } catch (_) {}
+      }
+    }
+
+    // Observe drawer open state & window resize
+    if (typeof window.MutationObserver === 'function') {
+      var drawerObs = new window.MutationObserver(function () {
+        if (drawer.classList.contains('open')) {
+          window.requestAnimationFrame(syncCanvasSize);
+          window.setTimeout(syncCanvasSize, 260);
+        }
+      });
+      drawerObs.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncCanvasSize, 120);
+    });
+
+    ['dgScratchBtn', 'rgScratchBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () { window.setTimeout(syncCanvasSize, 60); });
+    });
+
+    if (drawer.classList.contains('open')) {
+      syncCanvasSize();
+    }
+  }
+
+  function init() {
+    initScorecardObserver();
+    initScratchpadUpgrade();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* === v73_studio_polish.js === */
+/* === v73_studio_polish.js === */
+(function () {
+  'use strict';
+
+  /* =========================================================================
+   * CGL-Buddy v73 — Studio Polish Module
+   * 1. Curated 5-Swatch Accent Color Selector (#v73AccentRow)
+   * 2. Cursor-Follow Card Border Spotlight (rAF-throttled, desktop only)
+   * 3. Optional Synthesized Tactile Micro-Audio (Web Audio API, muted default)
+   * Self-contained, zero-regression, zero external dependencies
+   * ========================================================================= */
+
+  const POPOVER_ID = 'v72AppearancePopover';
+  const ACCENT_ROW_ID = 'v73AccentRow';
+  const ACCENT_KEY = 'cgl_v73_accent';
+  const SFX_KEY = 'cgl_v73_sfx';
+  const VALID_ACCENTS = ['indigo', 'emerald', 'amber', 'rose', 'zinc'];
+  const ACCENT_LABELS = {
+    indigo: 'Indigo (Default)',
+    emerald: 'Emerald',
+    amber: 'Amber',
+    rose: 'Rose',
+    zinc: 'Zinc (Monochrome)'
+  };
+  const SPOTLIGHT_SELECTOR = '.card, #customPathSteps > .kpi-box, .srs-quick-pill';
+
+  /* -------------------------------------------------------------------------
+   * Safe localStorage helpers
+   * ------------------------------------------------------------------------- */
+  function readStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {
+      // Ignore private-mode / quota errors
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * 1. Accent Color Persistence & Popover Injection
+   * ------------------------------------------------------------------------- */
+  function getSavedAccent() {
+    const raw = readStorage(ACCENT_KEY);
+    return VALID_ACCENTS.includes(raw) ? raw : 'indigo';
+  }
+
+  function getSavedSfx() {
+    return readStorage(SFX_KEY) === 'on' ? 'on' : 'off';
+  }
+
+  function applyAccent(accent, persist) {
+    const safe = VALID_ACCENTS.includes(accent) ? accent : 'indigo';
+    document.documentElement.setAttribute('data-accent', safe);
+    if (persist) writeStorage(ACCENT_KEY, safe);
+    syncControlsUI();
+  }
+
+  function applySfx(mode, persist) {
+    const safe = mode === 'on' ? 'on' : 'off';
+    if (persist) writeStorage(SFX_KEY, safe);
+    sfxEnabled = safe === 'on';
+    syncControlsUI();
+  }
+
+  function syncControlsUI() {
+    const pop = document.getElementById(POPOVER_ID);
+    if (!pop) return;
+    const curAccent = document.documentElement.getAttribute('data-accent') || getSavedAccent();
+    pop.querySelectorAll('[data-v73-accent]').forEach(function (el) {
+      const active = el.getAttribute('data-v73-accent') === curAccent;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    const curSfx = sfxEnabled ? 'on' : 'off';
+    pop.querySelectorAll('[data-v73-sfx]').forEach(function (el) {
+      const active = el.getAttribute('data-v73-sfx') === curSfx;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function injectPopoverControls() {
+    const pop = document.getElementById(POPOVER_ID);
+    if (!pop || document.getElementById(ACCENT_ROW_ID)) return Boolean(pop);
+
+    // Accent Color section
+    const accentSection = document.createElement('div');
+    accentSection.className = 'v72-pop-section';
+    accentSection.innerHTML = [
+      '<span class="v72-pop-label">Accent Color</span>',
+      '<div id="' + ACCENT_ROW_ID + '" class="v73-accent-row" role="group" aria-label="Accent Color">',
+      VALID_ACCENTS.map(function (name) {
+        const label = ACCENT_LABELS[name];
+        return '<button type="button" class="v73-accent-swatch" data-v73-accent="' + name + '" title="' + label + '" aria-label="' + label + '" aria-pressed="false"></button>';
+      }).join(''),
+      '</div>'
+    ].join('');
+
+    // Tactile Sounds section
+    const sfxSection = document.createElement('div');
+    sfxSection.className = 'v72-pop-section';
+    sfxSection.innerHTML = [
+      '<span class="v72-pop-label">Tactile Sounds</span>',
+      '<div class="v72-seg v73-sfx-seg" role="group" aria-label="Tactile Sounds">',
+      '  <button type="button" class="v72-seg-btn" data-v73-sfx="off" aria-pressed="true">Off</button>',
+      '  <button type="button" class="v72-seg-btn" data-v73-sfx="on" aria-pressed="false">On</button>',
+      '</div>'
+    ].join('');
+
+    pop.appendChild(accentSection);
+    pop.appendChild(sfxSection);
+
+    pop.addEventListener('click', function (e) {
+      const swatch = e.target.closest('[data-v73-accent]');
+      if (swatch) {
+        applyAccent(swatch.getAttribute('data-v73-accent'), true);
+        playTick();
+        return;
+      }
+      const sfxBtn = e.target.closest('[data-v73-sfx]');
+      if (sfxBtn) {
+        const next = sfxBtn.getAttribute('data-v73-sfx');
+        applySfx(next, true);
+        if (next === 'on') playTick();
+      }
+    });
+
+    syncControlsUI();
+    return true;
+  }
+
+  /* -------------------------------------------------------------------------
+   * 2. Cursor-Follow Card Border Spotlight (Single rAF-throttled listener)
+   * ------------------------------------------------------------------------- */
+  function initSpotlight() {
+    let canHoverFine = false;
+    let reduceMotion = false;
+    try {
+      canHoverFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (_) {
+      return;
+    }
+    if (!canHoverFine || reduceMotion) return;
+
+    let rafId = 0;
+    let lastEvent = null;
+
+    function flush() {
+      rafId = 0;
+      const ev = lastEvent;
+      lastEvent = null;
+      if (!ev || !ev.target || typeof ev.target.closest !== 'function') return;
+      const card = ev.target.closest(SPOTLIGHT_SELECTOR);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - rect.left).toFixed(1) + 'px');
+      card.style.setProperty('--my', (ev.clientY - rect.top).toFixed(1) + 'px');
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      lastEvent = e;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(flush);
+      }
+    }, { passive: true });
+  }
+
+  /* -------------------------------------------------------------------------
+   * 3. Optional Synthesized Tactile Micro-Audio (Pure Web Audio API)
+   * ------------------------------------------------------------------------- */
+  let sfxEnabled = getSavedSfx() === 'on';
+  let audioCtx = null;
+  let lastOutcomeTs = 0;
+  const handledNodes = new WeakSet();
+
+  function getAudioContext() {
+    if (!sfxEnabled) return null;
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Crisp 18ms soft tick on .opt-btn click or tab switch
+  function playTick() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.018);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.02);
+    } catch (_) {
+      // Fail silently
+    }
+  }
+
+  // Gentle two-note sine chime when .opt-btn.correct appears
+  function playCorrectChime() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [587.33, 880.0].forEach(function (freq, idx) {
+        const start = now + idx * 0.07;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.05, start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.24);
+      });
+    } catch (_) {
+      // Fail silently
+    }
+  }
+
+  // Subtle muted low tap when .opt-btn.wrong appears
+  function playWrongTap() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } catch (_) {
+      // Fail silently
+    }
+  }
+
+  function triggerOutcomeSound(kind, el) {
+    if (!sfxEnabled || !el || handledNodes.has(el)) return;
+    handledNodes.add(el);
+    const nowMs = Date.now();
+    // Avoid double-chime when multiple .opt-btn elements update in the same tick
+    if (nowMs - lastOutcomeTs < 120) return;
+    lastOutcomeTs = nowMs;
+    if (kind === 'correct') {
+      playCorrectChime();
+    } else if (kind === 'wrong') {
+      playWrongTap();
+    }
+  }
+
+  function initAudioListeners() {
+    document.addEventListener('click', function (e) {
+      if (!sfxEnabled || !e.target || typeof e.target.closest !== 'function') return;
+      if (e.target.closest('.opt-btn') || e.target.closest('.nav-btn[data-tab]')) {
+        playTick();
+      }
+    }, { passive: true });
+
+    try {
+      if (!window.MutationObserver || !document.body) return;
+      const obs = new MutationObserver(function (mutations) {
+        if (!sfxEnabled) return;
+        for (let i = 0; i < mutations.length; i++) {
+          const m = mutations[i];
+          if (m.type === 'attributes' && m.attributeName === 'class') {
+            const el = m.target;
+            if (el && el.classList && el.classList.contains('opt-btn')) {
+              if (el.classList.contains('wrong')) {
+                triggerOutcomeSound('wrong', el);
+              } else if (el.classList.contains('correct')) {
+                triggerOutcomeSound('correct', el);
+              }
+            }
+          } else if (m.type === 'childList' && m.addedNodes.length) {
+            for (let j = 0; j < m.addedNodes.length; j++) {
+              const node = m.addedNodes[j];
+              if (!node || node.nodeType !== 1) continue;
+              if (node.classList.contains('opt-btn')) {
+                if (node.classList.contains('wrong')) triggerOutcomeSound('wrong', node);
+                else if (node.classList.contains('correct')) triggerOutcomeSound('correct', node);
+              }
+            }
+          }
+        }
+      });
+      obs.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class'],
+        childList: true,
+        subtree: true
+      });
+    } catch (_) {
+      // Fail silently
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+   * Bootstrap (safe regardless of script load timing)
+   * ------------------------------------------------------------------------- */
+  function waitAndInjectPopover() {
+    if (injectPopoverControls()) return;
+    let tries = 0;
+    const timer = window.setInterval(function () {
+      tries += 1;
+      if (injectPopoverControls() || tries >= 25) {
+        window.clearInterval(timer);
+      }
+    }, 150);
+  }
+
+  function init() {
+    applyAccent(getSavedAccent(), false);
+    waitAndInjectPopover();
+    initSpotlight();
+    initAudioListeners();
+  }
+
+  // Apply accent immediately to avoid flash of default color
+  applyAccent(getSavedAccent(), false);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  if (window.__v74EscBound) return;
+  window.__v74EscBound = true;
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    var conf = document.getElementById('ariseConfirmModal');
+    if (conf && conf.classList.contains('open')) return; // handled by confirm modal itself
+    var cmdk = document.getElementById('cmdkOverlay');
+    if (cmdk && cmdk.classList.contains('open')) { cmdk.classList.remove('open'); return; }
+    var ap = document.getElementById('v72AppearancePopover');
+    if (ap && ap.classList.contains('open')) { ap.classList.remove('open'); return; }
+    var mb = document.querySelector('.modal-backdrop.open');
+    if (mb) {
+      if (typeof closeModal === 'function') closeModal();
+      else mb.classList.remove('open');
+      return;
+    }
+    var sc = document.getElementById('scratchpadDrawer');
+    if (sc && sc.classList.contains('open')) { sc.classList.remove('open'); return; }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  if (window.__v75TabletInit) return;
+  window.__v75TabletInit = true;
+  // Keep #scratchCanvas backing dimensions crisp on tablet rotation or viewport resize
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      var drawer = document.getElementById('scratchpadDrawer');
+      var canvas = document.getElementById('scratchCanvas');
+      if (!drawer || !canvas || !drawer.classList.contains('open')) return;
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.max(240, Math.round(rect.width));
+      var h = Math.max(160, Math.round(rect.height));
+      if (Math.abs(canvas.width - w) > 8 || Math.abs(canvas.height - h) > 8) {
+        var snapshot = null;
+        try { snapshot = canvas.toDataURL(); } catch (e) {}
+        canvas.width = w;
+        canvas.height = h;
+        if (snapshot) {
+          var img = new Image();
+          img.onload = function() {
+            try { canvas.getContext('2d').drawImage(img, 0, 0); } catch (e) {}
+          };
+          img.src = snapshot;
+        }
+      }
+    }, 180);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  if (window.__v76Pad3ZenInit) return;
+  window.__v76Pad3ZenInit = true;
+
+  // Sync body.scratch-open whenever #scratchpadDrawer opens/closes (for Zen split-screen centering)
+  var drawer = document.getElementById('scratchpadDrawer');
+  function syncScratchBodyClass() {
+    var isOpen = !!(drawer && drawer.classList.contains('open'));
+    document.body.classList.toggle('scratch-open', isOpen);
+  }
+  if (drawer && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncScratchBodyClass).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    syncScratchBodyClass();
+  }
+
+  // Zen bar Rough Sheet toggle
+  var zenScratchBtn = document.getElementById('zenScratchBtn');
+  if (zenScratchBtn) {
+    zenScratchBtn.addEventListener('click', function() {
+      var dgSc = document.getElementById('dgScratchBtn');
+      if (dgSc) { dgSc.click(); return; }
+      if (drawer) drawer.classList.toggle('open');
+    });
+  }
+
+  // Zen bar Fullscreen toggle (hides OxygenOS browser bar on OnePlus Pad 3)
+  var zenFsBtn = document.getElementById('zenFullscreenBtn');
+  var zenFsLbl = document.getElementById('zenFsLabel');
+  function updateFsLabel() {
+    if (!zenFsLbl) return;
+    zenFsLbl.textContent = document.fullscreenElement ? 'Exit Full' : 'Full Screen';
+  }
+  if (zenFsBtn) {
+    zenFsBtn.addEventListener('click', function() {
+      try {
+        if (!document.fullscreenElement) {
+          var req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          if (req) Promise.resolve(req.call(document.documentElement)).catch(function(){});
+        } else {
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex) Promise.resolve(ex.call(document)).catch(function(){});
+        }
+      } catch (_) {}
+    });
+    document.addEventListener('fullscreenchange', updateFsLabel);
+    document.addEventListener('webkitfullscreenchange', updateFsLabel);
   }
 })();
 </script>

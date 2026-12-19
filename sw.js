@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v71-flagship-bugfix-polish';
+const CACHE = 'cgl-buddy-v76-pad3-zen';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
