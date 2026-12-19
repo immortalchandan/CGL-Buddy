@@ -1,0 +1,73 @@
+name: Auto-Sync SQL to Supabase & Cleanup
+
+on:
+  push:
+    paths:
+      - 'supabase_sync/*.sql'
+      - 'supabase_sync/*.sql.gz'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure PostgreSQL client (psql) is installed
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq postgresql-client
+          fi
+          psql --version
+
+      - name: Run pending SQL files against Supabase
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Missing SUPABASE_DB_URL secret in Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          shopt -s nullglob
+          FILES=(supabase_sync/*.sql supabase_sync/*.sql.gz)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No pending .sql or .sql.gz files in supabase_sync/. Nothing to run."
+            exit 0
+          fi
+
+          IFS=$'\n' SORTED=($(LC_ALL=C printf '%s\n' "${FILES[@]}" | sort))
+          unset IFS
+
+          for f in "${SORTED[@]}"; do
+            echo ">>> Executing $f ..."
+            if [[ "$f" == *.sql.gz ]]; then
+              gunzip -c "$f" | psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1
+            else
+              psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f "$f"
+            fi
+            echo ">>> SUCCESS: $f"
+          done
+
+      - name: Auto-delete synced files from GitHub
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          FILES=(supabase_sync/*.sql supabase_sync/*.sql.gz)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "Nothing to clean up."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f "${FILES[@]}"
+          git commit -m "chore: auto-synced to Supabase and deleted processed files [skip ci]"
+          git push
