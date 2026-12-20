@@ -7480,6 +7480,323 @@ html[data-theme="sepia"], html[data-theme="sepia"] body {
   background: color-mix(in srgb, var(--accent, #4338ca) 10%, #fbf8f1) !important;
 }
 
+
+/* === v81 QUESTION-SPECIFIC CGL SHORTCUT EXPLANATION === */
+.cgl-shortcut-why {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--accent, #6366f1) 26%, var(--border-glass));
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--text-secondary, var(--text-muted));
+}
+.cgl-shortcut-why-lbl {
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+[data-theme="light"] .cgl-shortcut-why {
+  border-top-color: rgba(180, 83, 9, 0.24);
+  color: #44403c;
+}
+[data-theme="light"] .cgl-shortcut-why-lbl {
+  color: #92400e;
+}
+[data-theme="sepia"] .cgl-shortcut-why {
+  border-top-color: rgba(146, 64, 14, 0.26);
+  color: #4a3520;
+}
+[data-theme="sepia"] .cgl-shortcut-why-lbl {
+  color: #78350f;
+}
+
+
+/* === v82 USER-SIDE READABILITY & UX POLISH === */
+/* 1. Move toast notifications to top-center (below topbar) so they NEVER cover 'Next Question ->' or bottom action bars */
+#toastStack, .toast-stack, #toastWrap, .toast-wrap, .toast-container, #v78ToastHost {
+  top: 64px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  align-items: center !important;
+  max-width: min(440px, 92vw) !important;
+  pointer-events: none !important;
+}
+#toastStack > *, .toast-stack > *, #toastWrap > *, .toast-wrap > *, .toast-container > * {
+  pointer-events: auto !important;
+}
+
+/* 2. Crisp high-contrast typography for CGL Shortcut 'Why it works here' across Dark, Light, and Sepia */
+.cgl-shortcut-why {
+  margin-top: 10px !important;
+  padding-top: 9px !important;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+  color: #d4d4d8 !important;
+}
+.cgl-shortcut-why-lbl {
+  color: #f4f4f5 !important;
+  font-weight: 600 !important;
+}
+[data-theme="light"] .cgl-shortcut-why {
+  color: #27272a !important;
+  border-top-color: rgba(180, 83, 9, 0.24) !important;
+}
+[data-theme="light"] .cgl-shortcut-why-lbl {
+  color: #92400e !important;
+}
+[data-theme="sepia"] .cgl-shortcut-why {
+  color: #2c241b !important;
+  border-top-color: rgba(146, 64, 14, 0.28) !important;
+}
+[data-theme="sepia"] .cgl-shortcut-why-lbl {
+  color: #78350f !important;
+}
+
+/* 3. Fix Sepia .cgl-shortcut-card & .cgl-shortcut-pill styling + remove double-border clash inside #dgSolutionBox */
+[data-theme="sepia"] .cgl-shortcut-card {
+  background: linear-gradient(135deg, #fdf5df, #faf0d2) !important;
+  border: 1px solid rgba(180, 83, 9, 0.28) !important;
+  border-left: 3px solid #b45309 !important;
+}
+[data-theme="sepia"] .cgl-shortcut-pill {
+  background: rgba(180, 83, 9, 0.14) !important;
+  border: 1px solid rgba(180, 83, 9, 0.28) !important;
+  color: #78350f !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+}
+[data-theme="dark"] .cgl-shortcut-card {
+  border-left-color: #f59e0b !important;
+}
+
+/* 4. Lift tiny 8.5px dashboard mini-ring labels (.v72-ring-label) to crisp readable 10.5px */
+.v72-ring-wrap {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+}
+.v72-ring-label {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 5. Lift muted text contrast slightly in Light & Sepia for long-session eye comfort */
+[data-theme="light"] {
+  --text-muted: #4b5563 !important;
+  --text-secondary: #374151 !important;
+}
+[data-theme="sepia"] {
+  --text-muted: #4f4438 !important;
+  --text-secondary: #3b3228 !important;
+}
+
+/* 6. Better vertical breathing room on stacked math fractions inside solutions & shortcut cards */
+.cgl-shortcut-body, #dgSolutionBox .step-text, #dgSolutionBox .v78-step-node {
+  line-height: 1.75 !important;
+}
+
+
+/* === v83 AESTHETIC STUDIO SUITE (v83-aesthetic-studio) === */
+/* 1. Textbook-Grade Math Typesetting */
+.math-frac {
+  font-family: "STIX Two Math", "Cambria Math", "Iowan Old Style", Georgia, serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  vertical-align: middle !important;
+  margin: 0 2px !important;
+}
+.math-frac .frac-num {
+  padding: 0 4px 1px !important;
+  border-bottom: 1.15px solid color-mix(in srgb, currentColor 74%, transparent) !important;
+  line-height: 1.18 !important;
+}
+.math-frac .frac-den {
+  padding: 1px 4px 0 !important;
+  line-height: 1.18 !important;
+}
+.sqrt-body {
+  font-family: "STIX Two Math", "Cambria Math", "Iowan Old Style", Georgia, serif !important;
+  border-top: 1.25px solid color-mix(in srgb, currentColor 80%, transparent) !important;
+  padding: 1px 5px 0 4px !important;
+  margin-left: -1px !important;
+}
+
+/* 2. 144Hz Staggered View Transitions */
+@keyframes v83CardRise {
+  from { opacity: 0; transform: translate3d(0, 5px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.v83-stagger-in {
+  animation: v83CardRise 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* 3. Specular Top-Edge Rim Lighting on Elevated Surfaces */
+[data-theme="dark"] .glass.card,
+[data-theme="dark"] .kpi-box,
+[data-theme="dark"] #v79ShortcutDialog,
+[data-theme="dark"] .modal-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085), 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+}
+[data-theme="light"] .glass.card,
+[data-theme="light"] .kpi-box,
+[data-theme="light"] #v79ShortcutDialog {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1px 3px rgba(9, 9, 11, 0.05), 0 4px 14px rgba(9, 9, 11, 0.03) !important;
+}
+[data-theme="sepia"] .glass.card,
+[data-theme="sepia"] .kpi-box,
+[data-theme="sepia"] #v79ShortcutDialog {
+  box-shadow: inset 0 1px 0 rgba(255, 251, 242, 0.92), 0 1px 3px rgba(68, 52, 34, 0.06), 0 4px 14px rgba(68, 52, 34, 0.04) !important;
+}
+.btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* 4. Tactile Option-Lock & Verdict Micro-Animations */
+.opt-btn {
+  transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 150ms ease, background 150ms ease, box-shadow 180ms ease !important;
+}
+.opt-btn:active:not(:disabled) {
+  transform: scale(0.992) !important;
+}
+.opt-btn.correct {
+  box-shadow: inset 3.5px 0 0 #10b981, inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.opt-btn.wrong {
+  box-shadow: inset 3.5px 0 0 #f43f5e, inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.v83-opt-mark {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-left: 8px;
+}
+.v83-opt-mark svg path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: v83StrokeDraw 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes v83StrokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 5. Editorial Quote Banner Watermark & Minimalist 7-Day Cadence Dots */
+.hype-card {
+  position: relative;
+  overflow: hidden;
+}
+.hype-card::after {
+  content: "\201C";
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 92px;
+  line-height: 1;
+  color: var(--text-primary);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+[data-theme="sepia"] .hype-card::after {
+  opacity: 0.075;
+}
+#v83CadenceStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 75%, transparent);
+  border: 1px solid var(--border-glass);
+  vertical-align: middle;
+}
+.v83-cad-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-muted) 26%, transparent);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.v83-cad-dot.on {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.45);
+}
+.v83-cad-dot.today {
+  outline: 1.5px solid var(--accent, #6366f1);
+  outline-offset: 1.5px;
+}
+
+/* 6. Zen Mode Study-Sheet Framing & Peripheral Vignette */
+body.zen-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 78% 78% at 50% 46%, transparent 58%, rgba(0, 0, 0, 0.24) 100%);
+}
+[data-theme="light"] body.zen-mode::after {
+  background: radial-gradient(ellipse 78% 78% at 50% 46%, transparent 62%, rgba(15, 23, 42, 0.06) 100%);
+}
+[data-theme="sepia"] body.zen-mode::after {
+  background: radial-gradient(ellipse 78% 78% at 50% 46%, transparent 62%, rgba(68, 52, 34, 0.09) 100%);
+}
+@media (min-width: 900px) {
+  body.zen-mode #dgQuestionWrap,
+  body.zen-mode #rgActive {
+    padding: 26px 30px !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--border-strong, var(--border-glass)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 54px rgba(0, 0, 0, 0.28) !important;
+  }
+  [data-theme="light"] body.zen-mode #dgQuestionWrap,
+  [data-theme="light"] body.zen-mode #rgActive {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 16px 46px rgba(15, 23, 42, 0.08) !important;
+  }
+  [data-theme="sepia"] body.zen-mode #dgQuestionWrap,
+  [data-theme="sepia"] body.zen-mode #rgActive {
+    box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.9), 0 16px 46px rgba(68, 52, 34, 0.11) !important;
+  }
+}
+
+/* 7. Subtle Section-Aware Ambient Horizon Tint */
+:root { --v83-aura-col: var(--accent, #6366f1); }
+html[data-active-tab="dungeon"] { --v83-aura-col: #64748b; }
+html[data-active-tab="redgate"] { --v83-aura-col: #6366f1; }
+html[data-active-tab="shadows"] { --v83-aura-col: #d97706; }
+html[data-active-tab="ows"]     { --v83-aura-col: #10b981; }
+html[data-active-tab="vault"]   { --v83-aura-col: #0ea5e9; }
+body::before {
+  background: radial-gradient(
+    ellipse 66% 32% at 50% -12%,
+    color-mix(in srgb, var(--v83-aura-col) 12%, transparent),
+    transparent 70%
+  ) !important;
+  transition: background 420ms ease;
+}
+[data-theme="light"] body::before,
+[data-theme="sepia"] body::before {
+  background: radial-gradient(
+    ellipse 66% 30% at 50% -12%,
+    color-mix(in srgb, var(--v83-aura-col) 7%, transparent),
+    transparent 70%
+  ) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v83-stagger-in,
+  .v83-opt-mark svg path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7905,12 +8222,12 @@ html[data-theme="sepia"], html[data-theme="sepia"] body {
       </div>
     </div>
 
+    </div>
+
     <!-- ==================== VIEW 3: ROADMAP & TARGET POST ==================== -->
     <div id="dashPanel-roadmap" class="dash-panel">
       <!-- TARGET POST SCORE TRACKER & DREAM-POST GAP -->
-            </div>
-
-<div class="glass card mb-16">
+      <div class="glass card mb-16">
         <div class="card-header">
           <div>
             <div class="card-title"><svg class="ico" aria-hidden="true"><use href="#ico-landmark"/></svg> Dream Post &amp; Score Gap Tracker</div>
@@ -10018,18 +10335,103 @@ html[data-theme="sepia"], html[data-theme="sepia"] body {
     window.extractCoreShortcutSteps = extractCoreShortcutSteps;
   }
 
+  function buildCglShortcutWhy(q, sc) {
+    if (!q) return '';
+    if (q.shortcutWhy && String(q.shortcutWhy).trim()) {
+      return String(q.shortcutWhy).trim();
+    }
+    const subjRaw = String(q.subject || 'Quant');
+    const subj = subjRaw.toLowerCase();
+    const topic = String(q.topic || q.pattern || subjRaw).replace(/^Pinnacle\s*·\s*/i, '').trim();
+    const rawAns = (Array.isArray(q.opts) && q.opts[q.ans] != null) ? String(q.opts[q.ans]) : '';
+    const ansText = sanitizePlainText(normalizeShortcutArrowsAndText(rawAns)).trim();
+    const scNorm = normalizeForCompare(sc || '');
+    const qPlain = sanitizePlainText(q.q || '').replace(/\s+/g, ' ').trim();
+    const nums = Array.from(new Set((qPlain.match(/\b\d+(?:[.,/]\d+)?%?/g) || []).filter(n => n.length <= 10))).slice(0, 4);
+    const ansShort = ansText && ansText.length <= 48 ? ansText : '';
+
+    // For Quant, synthesize a crisp question-specific explanation of WHY the shortcut saves time on THIS question (never copying Step 1 verbatim)
+    if (subj.includes('quant') || subj.includes('math')) {
+      const scLow = String(sc || '').toLowerCase();
+      if (scLow.includes('c&d') || scLow.includes('componendo')) {
+        return ansShort
+          ? `Recognizing the (√a + √b)/(√a − √b) = k form lets you jump straight to a/b = (k+1)²/(k−1)² instead of squaring twice, isolating ${ansShort} in two mental steps.`
+          : `Recognizing the Componendo & Dividendo symmetry eliminates radical squaring and isolates the ratio in one pass.`;
+      }
+      if (scLow.includes('ratio') || scLow.includes('alligation')) {
+        return ansShort
+          ? `Working directly in ${topic} ratios with (${nums.join(', ') || 'the given values'}) skips variable equations and lands on ${ansShort} in under 20s.`
+          : `Using direct ${topic} ratios avoids setting up full algebraic equations and cuts calculation steps in half.`;
+      }
+      if (nums.length >= 2 && ansShort) {
+        return `Plug this question's values (${nums.join(', ')}) straight into the ${topic} shortcut to bypass long intermediate algebra and reach ${ansShort} directly.`;
+      }
+      if (ansShort) {
+        return `Applies the core ${topic} relation directly to this question's condition, skipping multi-step expansion to isolate ${ansShort}.`;
+      }
+      return `Applies the core ${topic} identity directly to the given values so you skip long step-by-step algebra.`;
+    }
+
+    // For Reasoning / English / GS / Computer: extract a high-signal explanatory line from q.sol ONLY if it isn't identical to sc or Step 1 boilerplate
+    const solClean = sanitizePlainText(normalizeShortcutArrowsAndText(q.sol || ''));
+    if (solClean) {
+      const candidates = solClean
+        .split(/\n+|(?<=[.!?])\s+(?=[A-Z0-9√(])|;\s+/)
+        .map(s => stripLeadingBoilerplate(s).replace(/^[\s•\-–—·]+|[\s:;,.]+$/g, '').trim())
+        .filter(s => s.length >= 18 && s.length <= 190 && !isBoilerplateOnlyLine(s));
+      for (let i = 0; i < candidates.length; i++) {
+        const line = candidates[i];
+        const lNorm = normalizeForCompare(line);
+        if (!lNorm || (scNorm && (scNorm.includes(lNorm) || lNorm.includes(scNorm)))) continue;
+        const lToks = lNorm.split(/\s+/).filter(Boolean);
+        const sToks = new Set(scNorm.split(/\s+/).filter(Boolean));
+        const overlap = lToks.length ? lToks.filter(t => sToks.has(t)).length / lToks.length : 1;
+        if (overlap > 0.65) continue;
+        return line.length > 165 ? line.slice(0, 162).replace(/\s+\S*$/, '') + '…' : line;
+      }
+    }
+
+    if (subj.includes('reason')) {
+      return ansShort
+        ? `Verify this ${topic} rule directly on the prompt sequence to lock in ${ansShort} without checking every choice.`
+        : `Spot the single governing ${topic} rule first to eliminate distractors in under 15 seconds.`;
+    }
+    if (subj.includes('eng')) {
+      const quoted = (qPlain.match(/['"‘“]([^'"’”]{2,36})['"’”]/) || [])[1];
+      if (quoted && ansShort) {
+        return `Match "${quoted}" directly with the ${topic} grammar/vocab rule to confirm "${ansShort}" over close distractors.`;
+      }
+      return ansShort
+        ? `Apply this ${topic} trigger to the sentence structure to confirm "${ansShort}" cleanly on first read.`
+        : `Spot the ${topic} cue in the prompt first to narrow down the exact standard usage immediately.`;
+    }
+    if (subj.includes('comp')) {
+      return ansShort
+        ? `Direct ${topic} recall link: anchor this prompt's keyword straight to "${ansShort}" to avoid confusing similar terms.`
+        : `Anchor the prompt's technical keyword directly to the core ${topic} definition for instant elimination.`;
+    }
+    return ansShort
+      ? `High-yield ${topic} anchor: connect this prompt's key cue directly to "${ansShort}" for instant SSC CGL recall.`
+      : `Link the prompt's primary entity directly to this ${topic} fact to answer in under 10 seconds.`;
+  }
+
   function renderCglShortcutCard(q) {
     const sc = getCglShortcut(q);
     if (!sc) return '';
     const subj = String((q && q.subject) || 'Quant').toLowerCase();
     const isQuant = subj.includes('quant') || subj.includes('math');
     const pill = isQuant ? '15–30s Speed Method' : '8–15s Quick Trigger';
-    const bodyHtml = (typeof formatMathInline === 'function')
-      ? formatMathInline(sc)
+    const fmt = (txt) => (typeof formatMathInline === 'function')
+      ? formatMathInline(txt)
       : (typeof escapeHtmlSafe === 'function'
-          ? escapeHtmlSafe(sc).replace(/\n/g, '<br>')
-          : escapePlainHtml(sc).replace(/\n/g, '<br>'));
-    return `<div class="cgl-shortcut-card"><div class="cgl-shortcut-head"><span>⚡ CGL Exam Shortcut</span><span class="cgl-shortcut-pill">${pill}</span></div><div class="cgl-shortcut-body">${bodyHtml}</div></div><div class="cgl-sol-subhead">📐 Step-by-Step Solution</div>`;
+          ? escapeHtmlSafe(txt).replace(/\n/g, '<br>')
+          : escapePlainHtml(txt).replace(/\n/g, '<br>'));
+    const bodyHtml = fmt(sc);
+    const whyText = buildCglShortcutWhy(q, sc);
+    const whyHtml = whyText
+      ? `<div class="cgl-shortcut-why"><span class="cgl-shortcut-why-lbl">Why it works here:</span> <span class="cgl-shortcut-why-txt">${fmt(whyText)}</span></div>`
+      : '';
+    return `<div class="cgl-shortcut-card"><div class="cgl-shortcut-head"><span><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-speed"/></svg> CGL Exam Shortcut</span><span class="cgl-shortcut-pill">${pill}</span></div><div class="cgl-shortcut-body">${bodyHtml}</div>${whyHtml}</div><div class="cgl-sol-subhead">Step-by-Step Solution</div>`;
   }
 
   if (typeof window !== 'undefined') {
@@ -14076,21 +14478,34 @@ create policy "Users manage own save" on public.hunter_saves
     });
     merged.typeStepCount = mergedStep;
 
-    const mergedRetry = Object.assign({}, loc.typeRetryQueue || {});
-    Object.entries(rem.typeRetryQueue || {}).forEach(([tk, rList]) => {
-      if (!Array.isArray(rList)) return;
-      const lList = Array.isArray(mergedRetry[tk]) ? mergedRetry[tk] : [];
+    const mergedSolvedSet = new Set(Array.isArray(merged.answeredDbIds) ? merged.answeredDbIds : []);
+    const allRetryKeys = new Set([
+      ...Object.keys(loc.typeRetryQueue || {}),
+      ...Object.keys(rem.typeRetryQueue || {})
+    ]);
+    const mergedRetry = {};
+    allRetryKeys.forEach(tk => {
+      const lList = Array.isArray((loc.typeRetryQueue || {})[tk]) ? loc.typeRetryQueue[tk] : [];
+      const rList = Array.isArray((rem.typeRetryQueue || {})[tk]) ? rem.typeRetryQueue[tk] : [];
       const byQ = new Map();
       lList.concat(rList).forEach(item => {
         if (!item) return;
-        const qk = item.id || item._dbId || item.qKey;
-        if (!qk) return;
+        const qk = item.dbId || item.id || item._dbId || item.qKey;
+        if (!qk || mergedSolvedSet.has(qk)) return;
         const prev = byQ.get(qk);
-        if (!prev || Number(item.addedAt || item.ts || 0) >= Number(prev.addedAt || prev.ts || 0)) {
-          byQ.set(qk, item);
+        const itemTs = Number(item.dueAtTs || item.addedAt || item.ts || 0);
+        const prevTs = prev ? Number(prev.dueAtTs || prev.addedAt || prev.ts || 0) : -1;
+        if (!prev || itemTs >= prevTs) {
+          byQ.set(qk, Object.assign({}, item, {
+            dbId: qk,
+            wrongCount: Math.max(Number((prev && prev.wrongCount) || 0), Number(item.wrongCount || 1))
+          }));
+        } else {
+          prev.wrongCount = Math.max(Number(prev.wrongCount || 1), Number(item.wrongCount || 1));
         }
       });
-      mergedRetry[tk] = Array.from(byQ.values());
+      const vals = Array.from(byQ.values());
+      if (vals.length) mergedRetry[tk] = vals;
     });
     merged.typeRetryQueue = mergedRetry;
 
@@ -19606,9 +20021,10 @@ create policy "Users manage own save" on public.hunter_saves
       if (idx >= 0) {
         queue.splice(idx, 1);
         const rem = queue.length;
+        const okScope = (q && q._book === 'pinnacle') ? 'this Pinnacle chapter' : 'this Type';
         toast(rem > 0
-          ? `✅ Mistake conquered! ${rem} queued mistake${rem > 1 ? 's' : ''} left to master this Type.`
-          : `🔥 All queued mistakes cleared! Keep going to master this Type.`);
+          ? `Mistake cleared! ${rem} queued mistake${rem > 1 ? 's' : ''} left in ${okScope}.`
+          : `All queued mistakes cleared in ${okScope}!`);
       }
     } else {
       // Schedule this mistake after a wide gap (20 questions + 20 min cooldown)
@@ -19623,7 +20039,7 @@ create policy "Users manage own save" on public.hunter_saves
       } else {
         queue.push({ dbId: q._dbId, dueAfter: step + spacing, dueAtTs, wrongCount: 1 });
       }
-      toast(`🔁 Queued for later retry with shuffled options (${queue.length} mistake${queue.length > 1 ? 's' : ''} pending in this Type)`);
+      const scopeLbl = (q && q._book === 'pinnacle') ? 'this Pinnacle chapter' : 'this Type'; toast(`Queued for later retry with shuffled options (${queue.length} mistake${queue.length > 1 ? 's' : ''} pending in ${scopeLbl})`);
     }
 
     const st = getTypeMasteryStatus(q.subject, q.topic, q.patternId);
@@ -22025,11 +22441,76 @@ create policy "Users manage own save" on public.hunter_saves
       }
 
       pool.sort((a, b) => a._bookOrder - b._bookOrder);
+
+      // v81: Pinnacle Spaced Mistake Repeat (20 Qs + 20 min cooldown, strictly isolated to Pinnacle's pin_chXX_variety keys)
+      const nowTs = Date.now();
+      const lastQId = (typeof dgState !== 'undefined' && dgState && dgState.currentQ && dgState.currentQ._dbId != null)
+        ? dgState.currentQ._dbId : null;
+      const pinRetryEntries = [];
+      const pinRetryIdSet = new Set();
+      if ((mode === 'unsolved' || mode === 'all') && typeof getTypeRetryKey === 'function' && state && state.typeRetryQueue) {
+        const seenKeys = new Set();
+        for (let i = 0; i < pool.length; i++) {
+          const item = pool[i];
+          const tKey = getTypeRetryKey(item.subject || 'Quant', item.topic, item.patternId);
+          if (seenKeys.has(tKey)) continue;
+          seenKeys.add(tKey);
+          const rawArr = Array.isArray(state.typeRetryQueue[tKey]) ? state.typeRetryQueue[tKey] : [];
+          const activeArr = rawArr.filter(r => r && r.dbId != null && !solvedSet.has(r.dbId));
+          if (activeArr.length !== rawArr.length) state.typeRetryQueue[tKey] = activeArr;
+          const curStep = (state.typeStepCount && Number(state.typeStepCount[tKey])) || 0;
+          activeArr.forEach(r => {
+            pinRetryIdSet.add(r.dbId);
+            pinRetryEntries.push({ entry: r, curStep });
+          });
+        }
+
+        // 0a. Serve any due Pinnacle mistake whose BOTH 20-Q gap AND 20-min cooldown have elapsed
+        const duePin = pinRetryEntries
+          .filter(x => x.entry.dbId !== lastQId && (Number(x.entry.dueAfter) || 0) <= x.curStep && (Number(x.entry.dueAtTs) || 0) <= nowTs)
+          .sort((a, b) => (a.entry.dueAfter || 0) - (b.entry.dueAfter || 0))[0];
+        if (duePin) {
+          const dueQ = pool.find(x => x._dbId === duePin.entry.dbId);
+          if (dueQ) {
+            const baseRetry = {
+              ...dueQ,
+              pattern: 'Pinnacle · ' + dueQ.topic + ' (Variety Q.' + dueQ._qNum + ' · Mistake Retry)',
+              opts: dueQ.opts.slice(),
+              _isTypeRetry: true,
+              _retryWrongCount: duePin.entry.wrongCount || 1,
+              _retryPendingTotal: pinRetryEntries.length
+            };
+            return typeof shuffleRetryOptions === 'function' ? shuffleRetryOptions(baseRetry) : baseRetry;
+          }
+        }
+      }
+
       let picked = null;
       if (mode === 'unsolved') {
-        picked = pool.find(x => !solvedSet.has(x._dbId) && !window._seenCloudIds.has(x._dbId));
+        // 0b. Prefer fresh unsolved Pinnacle questions not cooling down in retry queue
+        picked = pool.find(x => !solvedSet.has(x._dbId) && !pinRetryIdSet.has(x._dbId) && !window._seenCloudIds.has(x._dbId));
         if (!picked) {
           pool.forEach(x => window._seenCloudIds.delete(x._dbId));
+          picked = pool.find(x => !solvedSet.has(x._dbId) && !pinRetryIdSet.has(x._dbId));
+        }
+        // 0c. If all fresh questions in this Pinnacle chapter are finished, resurface earliest queued mistake (avoiding immediate back-to-back repeat)
+        if (!picked && pinRetryEntries.length) {
+          const sortedPin = pinRetryEntries.slice().sort((a, b) => (a.entry.dueAtTs || a.entry.dueAfter || 0) - (b.entry.dueAtTs || b.entry.dueAfter || 0));
+          const nextPin = sortedPin.find(x => x.entry.dbId !== lastQId) || sortedPin[0];
+          const retryQ = nextPin ? pool.find(x => x._dbId === nextPin.entry.dbId) : null;
+          if (retryQ) {
+            const baseRetry = {
+              ...retryQ,
+              pattern: 'Pinnacle · ' + retryQ.topic + ' (Variety Q.' + retryQ._qNum + ' · Mistake Retry)',
+              opts: retryQ.opts.slice(),
+              _isTypeRetry: true,
+              _retryWrongCount: nextPin.entry.wrongCount || 1,
+              _retryPendingTotal: pinRetryEntries.length
+            };
+            return typeof shuffleRetryOptions === 'function' ? shuffleRetryOptions(baseRetry) : baseRetry;
+          }
+        }
+        if (!picked) {
           picked = pool.find(x => !solvedSet.has(x._dbId)) || pool[0];
         }
       } else {
@@ -26119,6 +26600,100 @@ create policy "Users manage own save" on public.hunter_saves
       }
     });
   }
+})();
+</script>
+
+
+<script>
+/* === v83 AESTHETIC STUDIO SUITE === */
+(function() {
+  if (window.__v83Init) return;
+  window.__v83Init = true;
+
+  var reducedMotion = function() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  /* 1. Section-Aware Ambient Tint + 144Hz Staggered View Entrance */
+  function onTabActivated(tabName) {
+    if (tabName) document.documentElement.setAttribute('data-active-tab', tabName);
+    if (reducedMotion()) return;
+    var sec = document.querySelector('.view-section.active');
+    if (!sec) return;
+    var cards = sec.querySelectorAll(':scope > .glass.card, :scope > div > .glass.card, .srs-quick-card');
+    cards.forEach(function(el, i) {
+      if (i > 7) return;
+      el.classList.remove('v83-stagger-in');
+      el.style.animationDelay = (i * 18) + 'ms';
+      void el.offsetWidth;
+      el.classList.add('v83-stagger-in');
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.nav-btn[data-tab]') : null;
+    if (btn) {
+      var t = btn.getAttribute('data-tab');
+      setTimeout(function() { onTabActivated(t); }, 10);
+    }
+  });
+  document.documentElement.setAttribute('data-active-tab', 'command');
+
+  /* 2. Animated SVG Check / Cross Stroke Draw-In on Option Lock */
+  var CHECK_SVG = '<span class="v83-opt-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>';
+  var CROSS_SVG = '<span class="v83-opt-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';
+
+  function syncOptVerdictMarks() {
+    var opts = document.getElementById('dgOpts');
+    if (!opts) return;
+    opts.querySelectorAll('.opt-btn').forEach(function(btn) {
+      var existing = btn.querySelector('.v83-opt-mark');
+      if (btn.classList.contains('correct')) {
+        if (!existing) btn.insertAdjacentHTML('beforeend', CHECK_SVG);
+      } else if (btn.classList.contains('wrong')) {
+        if (!existing) btn.insertAdjacentHTML('beforeend', CROSS_SVG);
+      } else if (existing) {
+        existing.remove();
+      }
+    });
+  }
+  var dgOpts = document.getElementById('dgOpts');
+  if (dgOpts && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncOptVerdictMarks).observe(dgOpts, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    dgOpts.addEventListener('click', function() { setTimeout(syncOptVerdictMarks, 35); });
+  }
+
+  /* 3. Minimalist 7-Day Consistency Cadence Dots in Daily Quote Banner */
+  function renderCadenceDots() {
+    var quote = document.getElementById('hypeQuoteText');
+    if (!quote || !quote.parentElement) return;
+    var host = quote.parentElement.querySelector('.hype-streak-line, #hypeStreakText, .hype-bottom');
+    var anchor = document.getElementById('hypeStreakText') || quote.parentElement.querySelector('[id*="Streak"]');
+    if (!anchor) return;
+    var strip = document.getElementById('v83CadenceStrip');
+    if (!strip) {
+      strip = document.createElement('span');
+      strip.id = 'v83CadenceStrip';
+      strip.setAttribute('title', 'Last 7 days study cadence');
+      anchor.insertAdjacentElement('afterend', strip);
+    }
+    var activeSet = new Set();
+    try {
+      var raw = JSON.parse(localStorage.getItem('arise_cgl_system_v3_state') || '{}');
+      if (Array.isArray(raw.activeDays)) raw.activeDays.forEach(function(d) { activeSet.add(String(d)); });
+    } catch (e) {}
+    var now = new Date();
+    var html = '';
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(now.getTime() - i * 86400000);
+      var iso = d.toISOString().slice(0, 10);
+      var isOn = activeSet.has(iso) || i === 0;
+      var cls = 'v83-cad-dot' + (isOn ? ' on' : '') + (i === 0 ? ' today' : '');
+      html += '<span class="' + cls + '" title="' + iso + '"></span>';
+    }
+    strip.innerHTML = html;
+  }
+  setTimeout(renderCadenceDots, 450);
 })();
 </script>
 
