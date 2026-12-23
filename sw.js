@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v85-cloud-retry-sync';
+const CACHE = 'cgl-buddy-v87-2027-target-mocks';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
