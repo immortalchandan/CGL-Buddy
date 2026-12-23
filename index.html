@@ -29577,7 +29577,58 @@ create policy "Users manage own save" on public.hunter_saves
       ]
     };
 
-    window.V86_MOCK_LIBRARY.push(t2_01, t2_02);
+        var t2_03 = {
+      id: 't2_2027_03',
+      title: '2027 Tier-2 Paper-I · Full Mock 03',
+      subtitle: '150 Qs · Sec-I (30Q+30R) · Sec-II (45E+25GA) · Sec-III (20 Comp) · +3 / -1',
+      year: 2027,
+      tier: 'Tier-2',
+      patternGroup: 'tier2',
+      badge: 'TIER-2 PAPER-I',
+      sections: [
+        { subject: 'Quant', title: 'Module I · Mathematical Abilities (30Q)', minutes: 30, questions: takeSlice(pools.Quant, 60, 30) },
+        { subject: 'Reasoning', title: 'Module II · Reasoning & GI (30Q)', minutes: 30, questions: takeSlice(pools.Reasoning, 60, 30) },
+        { subject: 'English', title: 'Sec-II Mod I · English Language & Comp (45Q)', minutes: 40, questions: takeSlice(pools.English, 90, 45) },
+        { subject: 'GA', title: 'Sec-II Mod II · General Awareness (25Q)', minutes: 20, questions: takeSlice(pools.GA, 50, 25) },
+        { subject: 'Computer', title: 'Sec-III · Computer Knowledge Qualifying (20Q)', minutes: 15, questions: takeSlice(pools.Computer, 40, 20) }
+      ]
+    };
+
+    var t2_04 = {
+      id: 't2_2027_04',
+      title: '2027 Tier-2 Paper-I · Full Mock 04',
+      subtitle: '150 Qs · Sec-I (30Q+30R) · Sec-II (45E+25GA) · Sec-III (20 Comp) · +3 / -1',
+      year: 2027,
+      tier: 'Tier-2',
+      patternGroup: 'tier2',
+      badge: 'TIER-2 PAPER-I',
+      sections: [
+        { subject: 'Quant', title: 'Module I · Mathematical Abilities (30Q)', minutes: 30, questions: takeSlice(pools.Quant, 90, 30) },
+        { subject: 'Reasoning', title: 'Module II · Reasoning & GI (30Q)', minutes: 30, questions: takeSlice(pools.Reasoning, 90, 30) },
+        { subject: 'English', title: 'Sec-II Mod I · English Language & Comp (45Q)', minutes: 40, questions: takeSlice(pools.English, 135, 45) },
+        { subject: 'GA', title: 'Sec-II Mod II · General Awareness (25Q)', minutes: 20, questions: takeSlice(pools.GA, 75, 25) },
+        { subject: 'Computer', title: 'Sec-III · Computer Knowledge Qualifying (20Q)', minutes: 15, questions: takeSlice(pools.Computer, 60, 20) }
+      ]
+    };
+
+    var t2_05 = {
+      id: 't2_2027_05',
+      title: '2027 Tier-2 Paper-I · Full Mock 05',
+      subtitle: '150 Qs · Sec-I (30Q+30R) · Sec-II (45E+25GA) · Sec-III (20 Comp) · +3 / -1',
+      year: 2027,
+      tier: 'Tier-2',
+      patternGroup: 'tier2',
+      badge: 'TIER-2 PAPER-I',
+      sections: [
+        { subject: 'Quant', title: 'Module I · Mathematical Abilities (30Q)', minutes: 30, questions: takeSlice(pools.Quant, 120, 30) },
+        { subject: 'Reasoning', title: 'Module II · Reasoning & GI (30Q)', minutes: 30, questions: takeSlice(pools.Reasoning, 120, 30) },
+        { subject: 'English', title: 'Sec-II Mod I · English Language & Comp (45Q)', minutes: 40, questions: takeSlice(pools.English, 180, 45) },
+        { subject: 'GA', title: 'Sec-II Mod II · General Awareness (25Q)', minutes: 20, questions: takeSlice(pools.GA, 100, 25) },
+        { subject: 'Computer', title: 'Sec-III · Computer Knowledge Qualifying (20Q)', minutes: 15, questions: takeSlice(pools.Computer, 80, 20) }
+      ]
+    };
+
+    window.V86_MOCK_LIBRARY.push(t2_01, t2_02, t2_03, t2_04, t2_05);
     if (typeof window.v86RenderMockLibrary === 'function') window.v86RenderMockLibrary();
   }
   setTimeout(registerTier2Mocks, 350);

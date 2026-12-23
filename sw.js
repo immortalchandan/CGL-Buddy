@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v98-mock-history-db-seed';
+const CACHE = 'cgl-buddy-v99-1100q-10t1-5t2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

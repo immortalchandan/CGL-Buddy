@@ -1,5 +1,5 @@
 {
-  "version": "v88",
+  "version": "v99",
   "papers": [
     {
       "id": "t1_2027_01",
@@ -44,7 +44,7 @@
     {
       "id": "t1_2027_03",
       "title": "2027 Target Tier-1 · Mock 03",
-      "file": "t1_2027_03.json",
+      "file": "mocks/t1_2027_03.json",
       "yearTag": "2027 Target",
       "patternGroup": "2027",
       "curatedCount": 100
@@ -52,10 +52,50 @@
     {
       "id": "t1_2027_04",
       "title": "2027 Target Tier-1 · Mock 04",
-      "file": "t1_2027_04.json",
+      "file": "mocks/t1_2027_04.json",
       "yearTag": "2027 Target",
       "patternGroup": "2027",
       "curatedCount": 100
+    },
+    {
+      "id": "t1_2027_05",
+      "title": "2027 Target Tier-1 · Mock 05",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Coordinate/Circle Quant, Voice/Narration English, Polity/History GS & Number Series/BODMAS Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_05.json"
+    },
+    {
+      "id": "t1_2027_06",
+      "title": "2027 Target Tier-1 · Mock 06",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — 3D Mensuration/Trig Quant, Grammar/OWS English, Geography/Science GS & Coding/Syllogism Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_06.json"
+    },
+    {
+      "id": "t1_2027_07",
+      "title": "2027 Target Tier-1 · Mock 07",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Arithmetic/Stats Quant, Idioms/Vocab English, Modern History/Economics GS & Blood Relations/Ranking Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_07.json"
+    },
+    {
+      "id": "t1_2027_08",
+      "title": "2027 Target Tier-1 · Mock 08",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Full-Syllabus 2027 Grand Test across all high-frequency Tier-1 chapters with shortcuts",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_08.json"
     }
   ]
 }
