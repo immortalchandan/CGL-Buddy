@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v99-1100q-10t1-5t2';
+const CACHE = 'cgl-buddy-v100-cloud-practice-tier2-sync';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

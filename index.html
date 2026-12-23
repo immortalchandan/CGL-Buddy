@@ -15376,6 +15376,7 @@ create policy "Users manage own save" on public.hunter_saves
     }
     const runPush = (async () => {
     try {
+      if (typeof window.__v100PackMockHistory === 'function') { state.v95MockAnalytics = window.__v100PackMockHistory(); }
       const payload = JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() });
       const opts = {
         method: 'POST',
@@ -15439,6 +15440,7 @@ create policy "Users manage own save" on public.hunter_saves
         const remoteTs = Number(remoteState._updatedAt || 0);
 
         state = mergeRemoteAndLocalState(state, remoteState);
+        if (typeof window.__v100MergeMockHistory === 'function' && remoteState && remoteState.v95MockAnalytics) { window.__v100MergeMockHistory(remoteState.v95MockAnalytics); }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         cloud.lastSyncTs = Date.now();
         saveCloudCfg();
@@ -15507,6 +15509,7 @@ create policy "Users manage own save" on public.hunter_saves
   }
 
   // Flush pending cloud progress immediately when closing/switching tabs, and pull fresh progress when returning
+  window.__v100TriggerCloudPush = function() { try { _cloudDirty = true; scheduleCloudPush(); } catch (e) {} };
   window.addEventListener('pagehide', () => {
     if (_cloudDirty && cloud.accessToken && cloud.userId) {
       pushStateToCloud(true, true);
@@ -18538,7 +18541,9 @@ create policy "Users manage own save" on public.hunter_saves
         ${starred.length ? starred.map((s, i) => `<div class="card"><span class="tag">${escapeHtmlSafe(s.subject)} · ${escapeHtmlSafe(s.pattern || s.topic)}</span><div><strong>Q${i+1}.</strong> ${escapeHtmlSafe(s.q)}</div><div class="ans">Ans: ${escapeHtmlSafe((s.opts||[])[s.ans] || '')}</div><div class="sol">${escapeHtmlSafe(s.sol || '')}</div></div>`).join('') : '<p>No starred questions yet.</p>'}
         <h2>3. Active Mistake Vault Items (${shadows.length})</h2>
         ${shadows.length ? shadows.map((s, i) => `<div class="card"><span class="tag">${escapeHtmlSafe(s.subject)} · ${escapeHtmlSafe(s.pattern)}</span><div><strong>M${i+1}.</strong> ${escapeHtmlSafe(s.q)}</div><div class="ans">Ans: ${escapeHtmlSafe((s.opts||[])[s.ans] || '')}</div><div class="sol">${escapeHtmlSafe(s.sol || '')}</div></div>`).join('') : '<p>No active mistakes pending — great work!</p>'}
-        </body></html>`);
+        
+
+</body></html>`);
       win.document.close();
     }
     if ($('exportLast15DaysBtn')) $('exportLast15DaysBtn').addEventListener('click', openLast15DaysSheet);
@@ -30344,6 +30349,440 @@ create policy "Users manage own save" on public.hunter_saves
 
   setTimeout(function() { renderMockHistory(); injectAnalyticsFullAnalysisBtns(); }, 600);
   setInterval(function() { injectAnalyticsFullAnalysisBtns(); }, 1500);
+})();
+</script>
+
+<style id="v100Style">
+.v100-sb-card{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.02);}
+.v100-sb-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+.v100-sb-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.v100-sb-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.35);}
+[data-theme="light"] .v100-sb-badge{color:#0369a1;background:rgba(14,165,233,.12);}
+.v100-ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;}
+.v100-ch-btn{text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.018);color:var(--text);cursor:pointer;transition:border-color .15s,transform .12s;}
+.v100-ch-btn:hover{border-color:rgba(99,102,241,.55);transform:translateY(-1px);}
+.v100-ch-name{font-size:13px;font-weight:650;margin-bottom:4px;line-height:1.3;}
+.v100-ch-meta{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;}
+.v100-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden;}
+.v100-bar-fill{height:100%;background:linear-gradient(90deg,#6366f1,#38bdf8);border-radius:99px;transition:width .2s;}
+.v100-player{border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(255,255,255,.018);}
+.v100-qstem{font-size:14.5px;line-height:1.6;white-space:pre-line;margin:12px 0 14px;}
+.v100-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.v100-opt{text-align:left;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--text);font-size:13px;line-height:1.45;cursor:pointer;transition:border-color .15s;}
+.v100-opt:hover:not(:disabled){border-color:rgba(99,102,241,.55);}
+.v100-opt.ok{border-color:#22c55e;background:rgba(34,197,94,.14);color:#4ade80;font-weight:600;}
+.v100-opt.bad{border-color:#ef4444;background:rgba(239,68,68,.14);color:#f87171;}
+[data-theme="light"] .v100-opt.ok{color:#15803d;}
+[data-theme="light"] .v100-opt.bad{color:#b91c1c;}
+.v100-sol{margin-top:12px;padding:11px 13px;border-radius:9px;border:1px solid rgba(56,189,248,.32);background:rgba(56,189,248,.07);font-size:12.8px;line-height:1.55;}
+@media (max-width: 720px){
+  .v100-opts{grid-template-columns:1fr;}
+  .v100-ch-grid{grid-template-columns:1fr;}
+}
+</style>
+<script id="v100Script">
+/* === v100: LIVE SUPABASE PRACTICE + TIER-2 HYDRATION + MOCK HISTORY CLOUD SYNC === */
+(function(){
+  var SB_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+  var SB_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  var CACHE_PREFIX = 'arise_cgl_v100_sb_bank_';
+  var PROG_KEY = 'arise_cgl_v100_sb_prog';
+  var MOCK_KEY = 'arise_cgl_v95_mock_analytics';
+  var memBank = {};
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveProg(p) {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (_) {}
+  }
+  function normRow(r, fallbackSubj) {
+    var opts = [];
+    try { opts = Array.isArray(r.opts) ? r.opts : JSON.parse(r.opts || '[]'); } catch (_) { opts = []; }
+    return {
+      id: 'sb_' + (r.id || Math.random().toString(36).slice(2, 9)),
+      _dbId: r.id,
+      subject: r.subject || fallbackSubj,
+      topic: String(r.topic || 'General').trim(),
+      pattern: String(r.pattern || r.topic || 'General').trim(),
+      patternId: String(r.pattern_id || 'sb_bank'),
+      year: Number(r.year) || 2027,
+      tier: String(r.tier || 'Tier-1'),
+      shift: String(r.shift || ''),
+      q: String(r.q || '').trim(),
+      opts: opts,
+      ans: Number(r.ans) || 0,
+      sol: String(r.sol || '').trim()
+    };
+  }
+
+  async function fetchSubjectFromSupabase(subject, forceRefresh) {
+    if (!forceRefresh && Array.isArray(memBank[subject]) && memBank[subject].length) {
+      return memBank[subject];
+    }
+    var cacheKey = CACHE_PREFIX + subject;
+    if (!forceRefresh) {
+      try {
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && Array.isArray(cached.rows) && cached.rows.length && (Date.now() - cached.ts) < 6 * 3600 * 1000) {
+          memBank[subject] = cached.rows;
+          return cached.rows;
+        }
+      } catch (_) {}
+    }
+
+    var all = [];
+    var pageSize = 1000;
+    var offset = 0;
+    try {
+      while (offset < 3000) {
+        var url = SB_URL + '/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,year,tier,shift,q,opts,ans,sol&subject=eq.' +
+          encodeURIComponent(subject) + '&order=id.asc&limit=' + pageSize + '&offset=' + offset;
+        var res = await fetch(url, {
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+        });
+        if (!res.ok) break;
+        var batch = await res.json();
+        if (!Array.isArray(batch) || !batch.length) break;
+        for (var i = 0; i < batch.length; i++) {
+          var row = normRow(batch[i], subject);
+          if (row.q && row.opts.length >= 2) all.push(row);
+        }
+        if (batch.length < pageSize) break;
+        offset += pageSize;
+      }
+    } catch (_) {}
+
+    if (all.length) {
+      memBank[subject] = all;
+      try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), rows: all })); } catch (_) {}
+      return all;
+    }
+    try {
+      var stale = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (stale && Array.isArray(stale.rows)) {
+        memBank[subject] = stale.rows;
+        return stale.rows;
+      }
+    } catch (_) {}
+    return [];
+  }
+  window.v100FetchSubjectBank = fetchSubjectFromSupabase;
+
+  /* --- 1. LIVE SUPABASE CHAPTER PRACTICE CARDS IN ENGLISH, REASONING, GS, COMPUTER --- */
+  var PANELS = [
+    { wrapId: 'v96EnglishTrackWrap', subject: 'English', title: 'Live Supabase English Bank (Chapter-Wise)', sub: 'Voice, Narration, Grammar Rules, Blackbook Vocab, OWS, Idioms & Spellings synced from Supabase.' },
+    { wrapId: 'v96ReasoningTrackWrap', subject: 'Reasoning', title: 'Live Supabase Reasoning Bank (Chapter-Wise)', sub: 'Number Series, Coding-Decoding, BODMAS, Syllogism, Blood Relations, Clocks & Analytical sets from Supabase.' },
+    { wrapId: 'v97GsTrackWrap', subject: 'GS', title: 'Live Supabase GA/GS Bank (Chapter-Wise)', sub: 'Polity, History, Geography, NCERT Science, Economics & Static GK (2027 multi-statement) from Supabase.' },
+    { wrapId: 'v97CompTrackWrap', subject: 'Computer', title: 'Live Supabase Tier-2 Computer Bank (Chapter-Wise)', sub: 'MS Excel 365, Word/PPT, Networking/OSI, Cybersecurity, Hardware/OS & Binary conversions from Supabase.' }
+  ];
+
+  var uiState = {};
+
+  function mountPracticeCard(cfg) {
+    var wrap = document.getElementById(cfg.wrapId);
+    if (!wrap) return;
+    var cardId = 'v100Card_' + cfg.subject;
+    var card = document.getElementById(cardId);
+    if (!card) {
+      card = document.createElement('div');
+      card.id = cardId;
+      card.className = 'v100-sb-card';
+      wrap.appendChild(card);
+    }
+    if (!uiState[cfg.subject]) {
+      uiState[cfg.subject] = { loaded: false, loading: false, rows: [], activeTopic: null, idx: 0, wrongOnly: false };
+    }
+    renderPracticeCard(cfg, card);
+    if (!uiState[cfg.subject].loaded && !uiState[cfg.subject].loading) {
+      uiState[cfg.subject].loading = true;
+      fetchSubjectFromSupabase(cfg.subject, false).then(function(rows) {
+        uiState[cfg.subject].rows = rows;
+        uiState[cfg.subject].loaded = true;
+        uiState[cfg.subject].loading = false;
+        var el = document.getElementById(cardId);
+        if (el) renderPracticeCard(cfg, el);
+      });
+    }
+  }
+
+  function renderPracticeCard(cfg, card) {
+    var st = uiState[cfg.subject];
+    var prog = loadProg();
+    var rows = st.rows || [];
+
+    var headHtml =
+      '<div class="v100-sb-head">' +
+        '<div>' +
+          '<div class="v100-sb-title">' + esc(cfg.title) + ' <span class="v100-sb-badge">' + (st.loaded ? (rows.length + ' Qs') : 'Loading…') + '</span></div>' +
+          '<div class="muted" style="font-size:12px;margin-top:3px;">' + esc(cfg.sub) + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+          (st.activeTopic ? '<button type="button" class="btn btn-sm" data-v100-back="' + cfg.subject + '">← All Chapters</button>' : '') +
+          '<button type="button" class="btn btn-sm" data-v100-sync="' + cfg.subject + '">Refresh Bank</button>' +
+        '</div>' +
+      '</div>';
+
+    if (!st.loaded) {
+      card.innerHTML = headHtml + '<div class="muted" style="font-size:12.5px;padding:8px 0;">Fetching chapter-wise questions from Supabase…</div>';
+      bindCardEvents(cfg, card);
+      return;
+    }
+    if (!rows.length) {
+      card.innerHTML = headHtml + '<div class="muted" style="font-size:12.5px;padding:8px 0;">No questions loaded yet (offline or empty bank). Click Refresh Bank once online.</div>';
+      bindCardEvents(cfg, card);
+      return;
+    }
+
+    if (!st.activeTopic) {
+      var groups = {};
+      rows.forEach(function(r) {
+        if (!groups[r.topic]) groups[r.topic] = [];
+        groups[r.topic].push(r);
+      });
+      var topics = Object.keys(groups).sort(function(a, b) { return groups[b].length - groups[a].length; });
+      var grid = topics.map(function(t) {
+        var list = groups[t];
+        var done = 0, ok = 0;
+        list.forEach(function(q) {
+          var p = prog[q.id];
+          if (p !== undefined) { done++; if (p === q.ans) ok++; }
+        });
+        var pct = list.length ? Math.round((done / list.length) * 100) : 0;
+        return '<button type="button" class="v100-ch-btn" data-v100-topic="' + esc(t) + '">' +
+          '<div class="v100-ch-name">' + esc(t) + '</div>' +
+          '<div class="v100-ch-meta"><span>' + list.length + ' Qs</span><span>' + done + '/' + list.length + (done ? (' · ' + Math.round((ok / done) * 100) + '% acc') : '') + '</span></div>' +
+          '<div class="v100-bar"><div class="v100-bar-fill" style="width:' + pct + '%;"></div></div>' +
+        '</button>';
+      }).join('');
+      card.innerHTML = headHtml + '<div class="v100-ch-grid">' + grid + '</div>';
+      bindCardEvents(cfg, card);
+      return;
+    }
+
+    var chapRows = rows.filter(function(r) { return r.topic === st.activeTopic; });
+    var wrongRows = chapRows.filter(function(r) { return prog[r.id] !== undefined && prog[r.id] !== r.ans; });
+    var list = st.wrongOnly ? wrongRows : chapRows;
+    if (!list.length) {
+      card.innerHTML = headHtml +
+        '<div class="v100-player">' +
+          '<div style="font-size:13.5px;margin-bottom:10px;">No wrong questions remaining in <strong>' + esc(st.activeTopic) + '</strong>.</div>' +
+          '<button type="button" class="btn btn-sm" data-v100-wrong="0">Show All Questions</button>' +
+        '</div>';
+      bindCardEvents(cfg, card);
+      return;
+    }
+    if (st.idx >= list.length) st.idx = 0;
+    if (st.idx < 0) st.idx = 0;
+    var cur = list[st.idx];
+    var chosen = prog[cur.id];
+    var answered = chosen !== undefined;
+
+    var optsHtml = cur.opts.map(function(o, oi) {
+      var cls = 'v100-opt';
+      if (answered) {
+        if (oi === cur.ans) cls += ' ok';
+        else if (oi === chosen) cls += ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-v100-opt="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
+        '<strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) +
+      '</button>';
+    }).join('');
+
+    card.innerHTML = headHtml +
+      '<div class="v100-player">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">' +
+          '<div><strong>' + esc(st.activeTopic) + '</strong> · Q ' + (st.idx + 1) + ' / ' + list.length + '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sm" data-v100-wrong="' + (st.wrongOnly ? '0' : '1') + '">' + (st.wrongOnly ? 'Showing Wrong Only' : ('Retry Wrong (' + wrongRows.length + ')')) + '</button>' +
+            (answered ? '<button type="button" class="btn btn-sm" data-v100-reset="1">Re-attempt Q</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="v100-qstem">' + esc(cur.q) + '</div>' +
+        '<div class="v100-opts">' + optsHtml + '</div>' +
+        (answered && cur.sol ? '<div class="v100-sol"><strong>Solution:</strong> ' + esc(cur.sol) + '</div>' : '') +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;">' +
+          '<button type="button" class="btn btn-sm" data-v100-nav="-1"' + (st.idx === 0 ? ' disabled' : '') + '>← Previous</button>' +
+          '<span class="muted" style="font-size:11.5px;">' + esc(cur.tier) + ' · ' + esc(cur.pattern) + '</span>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-v100-nav="1"' + (st.idx >= list.length - 1 ? ' disabled' : '') + '>Next →</button>' +
+        '</div>' +
+      '</div>';
+    bindCardEvents(cfg, card);
+  }
+
+  function bindCardEvents(cfg, card) {
+    var st = uiState[cfg.subject];
+    var syncBtn = card.querySelector('[data-v100-sync]');
+    if (syncBtn) syncBtn.onclick = function() {
+      st.loaded = false; st.loading = true;
+      renderPracticeCard(cfg, card);
+      fetchSubjectFromSupabase(cfg.subject, true).then(function(rows) {
+        st.rows = rows; st.loaded = true; st.loading = false;
+        renderPracticeCard(cfg, card);
+      });
+    };
+    var backBtn = card.querySelector('[data-v100-back]');
+    if (backBtn) backBtn.onclick = function() {
+      st.activeTopic = null; st.idx = 0; st.wrongOnly = false;
+      renderPracticeCard(cfg, card);
+    };
+    card.querySelectorAll('[data-v100-topic]').forEach(function(b) {
+      b.onclick = function() {
+        st.activeTopic = b.getAttribute('data-v100-topic');
+        st.idx = 0; st.wrongOnly = false;
+        renderPracticeCard(cfg, card);
+      };
+    });
+    var wrongBtn = card.querySelector('[data-v100-wrong]');
+    if (wrongBtn) wrongBtn.onclick = function() {
+      st.wrongOnly = wrongBtn.getAttribute('data-v100-wrong') === '1';
+      st.idx = 0;
+      renderPracticeCard(cfg, card);
+    };
+    var resetBtn = card.querySelector('[data-v100-reset]');
+    if (resetBtn) resetBtn.onclick = function() {
+      var prog = loadProg();
+      var chapRows = st.rows.filter(function(r) { return r.topic === st.activeTopic; });
+      var list = st.wrongOnly ? chapRows.filter(function(r) { return prog[r.id] !== undefined && prog[r.id] !== r.ans; }) : chapRows;
+      if (list[st.idx]) { delete prog[list[st.idx].id]; saveProg(prog); }
+      renderPracticeCard(cfg, card);
+    };
+    card.querySelectorAll('[data-v100-opt]').forEach(function(b) {
+      b.onclick = function() {
+        var oi = Number(b.getAttribute('data-v100-opt'));
+        var prog = loadProg();
+        var chapRows = st.rows.filter(function(r) { return r.topic === st.activeTopic; });
+        var list = st.wrongOnly ? chapRows.filter(function(r) { return prog[r.id] !== undefined && prog[r.id] !== r.ans; }) : chapRows;
+        if (list[st.idx]) { prog[list[st.idx].id] = oi; saveProg(prog); }
+        renderPracticeCard(cfg, card);
+      };
+    });
+    card.querySelectorAll('[data-v100-nav]').forEach(function(b) {
+      b.onclick = function() {
+        st.idx += Number(b.getAttribute('data-v100-nav'));
+        renderPracticeCard(cfg, card);
+      };
+    });
+  }
+
+  function mountAllPanels() {
+    PANELS.forEach(mountPracticeCard);
+  }
+  setTimeout(mountAllPanels, 450);
+  document.addEventListener('click', function() { setTimeout(mountAllPanels, 160); });
+
+  /* --- 2. TIER-2 PAPER-I NON-OVERLAPPING SUPABASE HYDRATION (MOCKS 01–05) --- */
+  async function hydrateTier2Paper(paper) {
+    var m = /^t2_2027_0(\d)$/.exec(String(paper && paper.id || ''));
+    if (!m || paper._v100Hydrated) return paper;
+    var slot = Math.max(0, Number(m[1]) - 1); // 0..4
+    try {
+      var results = await Promise.all([
+        fetchSubjectFromSupabase('Reasoning', false),
+        fetchSubjectFromSupabase('English', false),
+        fetchSubjectFromSupabase('GS', false),
+        fetchSubjectFromSupabase('Computer', false)
+      ]);
+      var reaPool = results[0], engPool = results[1], gsPool = results[2], cmpPool = results[3];
+      function sliceUnique(pool, start, count, fallback) {
+        if (!Array.isArray(pool) || pool.length < count) return fallback;
+        var out = [];
+        for (var i = 0; i < count; i++) {
+          var q = pool[(start + i) % pool.length];
+          out.push({
+            id: q.id + '_t2_' + slot + '_' + i,
+            subject: q.subject === 'GS' ? 'GA' : q.subject,
+            topic: q.topic,
+            pattern: q.pattern,
+            patternId: q.patternId,
+            q: q.q,
+            opts: q.opts,
+            ans: q.ans,
+            sol: q.sol
+          });
+        }
+        return out;
+      }
+      if (Array.isArray(paper.sections)) {
+        paper.sections.forEach(function(sec) {
+          if (/reason/i.test(sec.subject)) sec.questions = sliceUnique(reaPool, slot * 30, 30, sec.questions);
+          else if (/eng/i.test(sec.subject)) sec.questions = sliceUnique(engPool, slot * 45, 45, sec.questions);
+          else if (/ga|gs/i.test(sec.subject)) sec.questions = sliceUnique(gsPool, slot * 25, 25, sec.questions);
+          else if (/comp/i.test(sec.subject)) sec.questions = sliceUnique(cmpPool, slot * 20, 20, sec.questions);
+        });
+      }
+      paper._v100Hydrated = true;
+    } catch (_) {}
+    return paper;
+  }
+
+  function wrapTier2Launch() {
+    if (typeof window.__v86LaunchPaper !== 'function' || window.__v86LaunchPaper._v100Wrapped) return;
+    var origLaunch = window.__v86LaunchPaper;
+    window.__v86LaunchPaper = function(paper) {
+      if (paper && /^t2_2027_0\d$/.test(String(paper.id || '')) && !paper._v100Hydrated) {
+        hydrateTier2Paper(paper).then(function(hp) { origLaunch(hp); });
+        return;
+      }
+      return origLaunch(paper);
+    };
+    window.__v86LaunchPaper._v100Wrapped = true;
+  }
+  setTimeout(wrapTier2Launch, 500);
+  setTimeout(wrapTier2Launch, 1400);
+
+  /* --- 3. CROSS-DEVICE SUPABASE CLOUD SYNC FOR MOCK TEST HISTORY --- */
+  window.__v100PackMockHistory = function() {
+    try {
+      var raw = localStorage.getItem(MOCK_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.attempts)) return null;
+      return { attempts: parsed.attempts.slice(0, 25) };
+    } catch (_) { return null; }
+  };
+
+  window.__v100MergeMockHistory = function(remoteObj) {
+    try {
+      if (!remoteObj || !Array.isArray(remoteObj.attempts) || !remoteObj.attempts.length) return;
+      var localObj = {};
+      try { localObj = JSON.parse(localStorage.getItem(MOCK_KEY) || '{}') || {}; } catch (_) {}
+      var localList = Array.isArray(localObj.attempts) ? localObj.attempts : [];
+      var byKey = {};
+      function addAttempt(a) {
+        if (!a) return;
+        var k = String(a.id || (a.ts + '_' + (a.title || '')));
+        if (!byKey[k] || (Array.isArray(a.allItems) && a.allItems.length > ((byKey[k].allItems || []).length))) {
+          byKey[k] = a;
+        }
+      }
+      localList.forEach(addAttempt);
+      remoteObj.attempts.forEach(addAttempt);
+      var merged = Object.keys(byKey).map(function(k) { return byKey[k]; });
+      merged.sort(function(a, b) { return Number(b.ts || 0) - Number(a.ts || 0); });
+      localObj.attempts = merged.slice(0, 30);
+      localStorage.setItem(MOCK_KEY, JSON.stringify(localObj));
+      if (typeof window.v98RenderMockHistory === 'function') window.v98RenderMockHistory();
+      if (typeof window.v95RenderMockAnalytics === 'function') window.v95RenderMockAnalytics();
+    } catch (_) {}
+  };
+
+  // Auto-queue cloud push whenever a new mock attempt is written to MOCK_KEY
+  try {
+    var _origSetItem = Storage.prototype.setItem;
+    if (!_origSetItem._v100Hooked) {
+      Storage.prototype.setItem = function(k, v) {
+        _origSetItem.apply(this, arguments);
+        if (k === MOCK_KEY && typeof window.__v100TriggerCloudPush === 'function') {
+          setTimeout(window.__v100TriggerCloudPush, 400);
+        }
+      };
+      Storage.prototype.setItem._v100Hooked = true;
+    }
+  } catch (_) {}
 })();
 </script>
 
