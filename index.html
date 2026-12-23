@@ -8389,6 +8389,92 @@ body::before {
 .v101-bar-fill { height: 100%; border-radius: 999px; background: var(--accent, #6366f1); transition: width .25s ease; }
 </style>
 
+
+<style id="v102Styles">
+/* === v102: CLEAN MOCK HUB (DAILY FULL MOCK + CUSTOM MOCK BUILDER + COMPLETED HISTORY) === */
+#v91MockLibraryHost, #v101SectionalCard { display: none !important; }
+#v102MockHub { display: flex; flex-direction: column; gap: 16px; }
+.v102-hero {
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(15,23,42,0.02));
+}
+.v102-tier-seg {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-2, rgba(255,255,255,0.04));
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+}
+.v102-tier-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v102-tier-btn.active {
+  background: var(--accent, #6366f1);
+  color: #fff;
+}
+.v102-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.v102-field-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted, #94a3b8);
+  margin-bottom: 6px;
+  display: block;
+}
+.v102-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.v102-subj-chip {
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.v102-subj-chip.active {
+  background: var(--accent, #6366f1);
+  border-color: var(--accent, #6366f1);
+  color: #fff;
+}
+.v102-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, rgba(255,255,255,0.09));
+}
+.v102-hist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  background: var(--bg-2, rgba(255,255,255,0.025));
+}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -32074,6 +32160,568 @@ create policy "Users manage own save" on public.hunter_saves
     document.addEventListener('DOMContentLoaded', function() { setTimeout(initAllV101, 450); });
   } else {
     setTimeout(initAllV101, 450);
+  }
+})();
+</script>
+
+
+<script id="v102Script">
+/* === v102: DAILY FULL MOCK + CUSTOM MOCK BUILDER + COMPLETED MOCK HISTORY === */
+(function() {
+  if (window.__v102Init) return;
+  window.__v102Init = true;
+
+  var SB_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+  var SB_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  var MOCK_KEY = 'arise_cgl_v95_mock_analytics';
+  var MV_KEY = 'arise_cgl_v101_mistake_vault';
+  var V100_CACHE_PREFIX = 'arise_cgl_v100_sb_bank_';
+  var DAILY_KEY = 'arise_cgl_v102_daily_state';
+
+  var dailyTier = 'T1'; // 'T1' | 'T2'
+  var builderState = {
+    tier: 'T1',
+    subjects: ['Quant', 'Reasoning', 'English', 'GS'],
+    sourceMode: 'unseen', // 'unseen' | 'weak' | 'mixed'
+    perSubj: 25,
+    timerMode: 'auto' // 'auto' or minutes string
+  };
+  var cachedIndexPapers = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJSON(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }
+    catch (_) { return fb; }
+  }
+  function saveJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    if (typeof window.__v100TriggerCloudPush === 'function') {
+      clearTimeout(window.__v102PushTimer);
+      window.__v102PushTimer = setTimeout(window.__v100TriggerCloudPush, 500);
+    }
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function normSubj(s) {
+    var v = String(s || '').toLowerCase().trim();
+    if (v === 'gs' || v === 'ga' || v === 'gk' || v.indexOf('general awareness') !== -1) return 'GS';
+    if (v.indexOf('quant') !== -1 || v.indexOf('math') !== -1) return 'Quant';
+    if (v.indexOf('reason') !== -1 || v.indexOf('intell') !== -1) return 'Reasoning';
+    if (v.indexOf('eng') !== -1) return 'English';
+    if (v.indexOf('comp') !== -1) return 'Computer';
+    return s || 'Quant';
+  }
+  function getTodayIst() {
+    try {
+      var d = new Date(Date.now() + 330 * 60000);
+      return d.toISOString().slice(0, 10);
+    } catch (_) { return new Date().toISOString().slice(0, 10); }
+  }
+  function getDailyState() {
+    var s = loadJSON(DAILY_KEY, { t1Done: [], t2Done: [], t1AutoCount: 0, t2AutoCount: 0, lastDateT1: '', lastDateT2: '' });
+    if (!Array.isArray(s.t1Done)) s.t1Done = [];
+    if (!Array.isArray(s.t2Done)) s.t2Done = [];
+    return s;
+  }
+
+  // Piggyback v102 daily state onto v101 cloud pack/merge
+  var _origPack = window.__v101PackExtras;
+  window.__v101PackExtras = function() {
+    var base = typeof _origPack === 'function' ? (_origPack() || {}) : {};
+    base.v102Daily = getDailyState();
+    return base;
+  };
+  var _origMerge = window.__v101MergeExtras;
+  window.__v101MergeExtras = function(remote) {
+    if (typeof _origMerge === 'function') _origMerge(remote);
+    if (remote && remote.v102Daily) {
+      var l = getDailyState(), r = remote.v102Daily;
+      var t1Set = {};
+      (l.t1Done || []).concat(r.t1Done || []).forEach(function(id) { t1Set[id] = 1; });
+      var t2Set = {};
+      (l.t2Done || []).concat(r.t2Done || []).forEach(function(id) { t2Set[id] = 1; });
+      l.t1Done = Object.keys(t1Set);
+      l.t2Done = Object.keys(t2Set);
+      l.t1AutoCount = Math.max(Number(l.t1AutoCount || 0), Number(r.t1AutoCount || 0));
+      l.t2AutoCount = Math.max(Number(l.t2AutoCount || 0), Number(r.t2AutoCount || 0));
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(l)); } catch (_) {}
+      renderMockHub();
+    }
+  };
+
+  async function loadCuratedIndex() {
+    if (cachedIndexPapers) return cachedIndexPapers;
+    try {
+      var res = await fetch('mocks/index.json', { cache: 'no-cache' });
+      if (res.ok) {
+        var data = await res.json();
+        if (data && Array.isArray(data.papers)) {
+          cachedIndexPapers = data.papers;
+          return cachedIndexPapers;
+        }
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  async function fetchSubjectQuestions(subjKey, needCount, sourceMode) {
+    var dbSubj = subjKey === 'GA' ? 'GS' : subjKey;
+    var pool = [];
+
+    // 1. Weak & Mistake Priority mode: pull active mistakes first
+    if (sourceMode === 'weak') {
+      var mv = loadJSON(MV_KEY, { items: {} });
+      Object.keys(mv.items || {}).forEach(function(k) {
+        var it = mv.items[k];
+        if (it && !it.mastered && normSubj(it.subject) === normSubj(dbSubj) && it.q && Array.isArray(it.opts) && it.opts.length >= 2) {
+          pool.push({
+            _dbId: 'mv_' + it.id,
+            subject: dbSubj,
+            topic: it.topic || 'Mistake Review',
+            q: it.q,
+            opts: it.opts.slice(0, 4),
+            ans: Number(it.ans || 0),
+            sol: it.sol || ''
+          });
+        }
+      });
+    }
+
+    // 2. Live Supabase bank
+    var sbRows = [];
+    if (navigator.onLine) {
+      try {
+        var url = SB_URL + '/rest/v1/questions?select=id,subject,topic,pattern,q,opts,ans,sol,shift,diff&subject=eq.' +
+          encodeURIComponent(dbSubj) + '&order=id.asc&limit=600';
+        var res = await fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+        if (res.ok) {
+          var raw = await res.json();
+          if (Array.isArray(raw)) {
+            sbRows = raw.map(function(r) {
+              var opts = [];
+              try { opts = Array.isArray(r.opts) ? r.opts : JSON.parse(r.opts || '[]'); } catch (_) {}
+              return {
+                _dbId: 'sb_' + r.id,
+                subject: dbSubj,
+                topic: String(r.topic || 'General').trim(),
+                pattern: String(r.pattern || r.topic || 'General').trim(),
+                q: String(r.q || ''),
+                opts: opts,
+                ans: Number(r.ans || 0),
+                sol: String(r.sol || '')
+              };
+            }).filter(function(x) { return x.q && x.opts.length >= 2; });
+          }
+        }
+      } catch (_) {}
+    }
+
+    // 3. Offline fallback to v100 cache & window._cloudQuestions
+    if (!sbRows.length) {
+      var cached = loadJSON(V100_CACHE_PREFIX + dbSubj, null);
+      if (cached && Array.isArray(cached.rows) && cached.rows.length) sbRows = cached.rows;
+    }
+    if (!sbRows.length && Array.isArray(window._cloudQuestions)) {
+      sbRows = window._cloudQuestions.filter(function(q) { return normSubj(q.subject) === normSubj(dbSubj); });
+    }
+
+    // Filter out already seen in mock history if sourceMode === 'unseen'
+    var seenTexts = {};
+    if (sourceMode === 'unseen') {
+      var ms = loadJSON(MOCK_KEY, null);
+      ((ms && ms.attempts) || []).forEach(function(a) {
+        (a.allItems || []).forEach(function(it) {
+          if (it && it.q) seenTexts[String(it.q).slice(0, 90)] = 1;
+        });
+      });
+    }
+
+    var unseenRows = sbRows.filter(function(r) { return !seenTexts[String(r.q).slice(0, 90)]; });
+    var restRows = sbRows.filter(function(r) { return !!seenTexts[String(r.q).slice(0, 90)]; });
+    var ordered = sourceMode === 'unseen' ? shuffle(unseenRows).concat(shuffle(restRows)) : shuffle(sbRows);
+
+    var usedKey = {};
+    var finalQs = [];
+    pool.concat(ordered).forEach(function(q) {
+      if (finalQs.length >= needCount) return;
+      var k = String(q.q || '').slice(0, 90);
+      if (!k || usedKey[k]) return;
+      usedKey[k] = 1;
+      finalQs.push(q);
+    });
+    return finalQs;
+  }
+
+  async function launchDailyFullMock() {
+    if (typeof window.__v86LaunchPaper !== 'function') {
+      if (typeof toast === 'function') toast('Mock engine loading, please wait a second.');
+      return;
+    }
+    var ds = getDailyState();
+    var today = getTodayIst();
+
+    if (dailyTier === 'T1') {
+      var papers = await loadCuratedIndex();
+      var doneSet = {};
+      ds.t1Done.forEach(function(id) { doneSet[id] = 1; });
+      // Also mark any paper already in mock history as done
+      var ms = loadJSON(MOCK_KEY, null);
+      ((ms && ms.attempts) || []).forEach(function(a) {
+        if (a && a.paperId) doneSet[a.paperId] = 1;
+      });
+
+      var nextPaper = papers.find(function(p) { return !doneSet[p.id]; });
+      if (nextPaper && nextPaper.file) {
+        if (typeof toast === 'function') toast('Loading Daily Tier-1 Full Mock: ' + nextPaper.title + '...');
+        try {
+          var res = await fetch(nextPaper.file, { cache: 'no-cache' });
+          if (res.ok) {
+            var fullObj = await res.json();
+            if (ds.t1Done.indexOf(nextPaper.id) === -1) ds.t1Done.push(nextPaper.id);
+            ds.lastDateT1 = today;
+            saveJSON(DAILY_KEY, ds);
+            renderMockHub();
+            window.__v86LaunchPaper(fullObj);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      // Curated queue exhausted (or offline fetch failed) -> assemble fresh 100-Q Tier-1 mock from live bank
+      if (typeof toast === 'function') toast('Building fresh 100-Q Daily Tier-1 Full Mock from live bank...');
+      var secs = await Promise.all([
+        fetchSubjectQuestions('Quant', 25, 'unseen'),
+        fetchSubjectQuestions('Reasoning', 25, 'unseen'),
+        fetchSubjectQuestions('English', 25, 'unseen'),
+        fetchSubjectQuestions('GS', 25, 'unseen')
+      ]);
+      ds.t1AutoCount = Number(ds.t1AutoCount || 0) + 1;
+      ds.lastDateT1 = today;
+      saveJSON(DAILY_KEY, ds);
+      renderMockHub();
+      window.__v86LaunchPaper({
+        id: 'daily_t1_live_' + ds.t1AutoCount,
+        title: 'Daily Full Mock · Tier-1 #' + (ds.t1Done.length + ds.t1AutoCount),
+        tier: 'T1',
+        sections: [
+          { name: 'Quantitative Aptitude', subject: 'Quant', mins: 15, targetCount: 25, questions: secs[0] },
+          { name: 'General Intelligence & Reasoning', subject: 'Reasoning', mins: 15, targetCount: 25, questions: secs[1] },
+          { name: 'English Comprehension', subject: 'English', mins: 15, targetCount: 25, questions: secs[2] },
+          { name: 'General Awareness', subject: 'GS', mins: 15, targetCount: 25, questions: secs[3] }
+        ]
+      });
+      return;
+    }
+
+    // Tier-2 Paper-I Full Mock (150 Qs: 30Q + 30R + 45E + 25GS + 20Comp)
+    if (typeof toast === 'function') toast('Building fresh 150-Q Daily Tier-2 Paper-I Full Mock...');
+    var t2Secs = await Promise.all([
+      fetchSubjectQuestions('Quant', 30, 'unseen'),
+      fetchSubjectQuestions('Reasoning', 30, 'unseen'),
+      fetchSubjectQuestions('English', 45, 'unseen'),
+      fetchSubjectQuestions('GS', 25, 'unseen'),
+      fetchSubjectQuestions('Computer', 20, 'unseen')
+    ]);
+    ds.t2AutoCount = Number(ds.t2AutoCount || 0) + 1;
+    var t2Num = ds.t2Done.length + ds.t2AutoCount;
+    ds.lastDateT2 = today;
+    saveJSON(DAILY_KEY, ds);
+    renderMockHub();
+    window.__v86LaunchPaper({
+      id: 'daily_t2_paper1_' + t2Num,
+      title: 'Daily Full Mock · Tier-2 Paper-I #' + t2Num,
+      tier: 'T2',
+      sections: [
+        { name: 'Sec I · Mathematical Abilities', subject: 'Quant', mins: 30, targetCount: 30, questions: t2Secs[0] },
+        { name: 'Sec I · Reasoning & General Intelligence', subject: 'Reasoning', mins: 30, targetCount: 30, questions: t2Secs[1] },
+        { name: 'Sec II · English Language & Comprehension', subject: 'English', mins: 40, targetCount: 45, questions: t2Secs[2] },
+        { name: 'Sec II · General Awareness', subject: 'GS', mins: 20, targetCount: 25, questions: t2Secs[3] },
+        { name: 'Sec III · Computer Knowledge (Qualifying)', subject: 'Computer', mins: 15, targetCount: 20, questions: t2Secs[4] }
+      ]
+    });
+  }
+
+  function calcAutoMins(subjects, perSubj, tier) {
+    var pacePerQ = { Quant: 0.8, Reasoning: 0.65, English: 0.5, GS: 0.35, Computer: 0.5 };
+    var total = 0;
+    subjects.forEach(function(s) {
+      total += Math.max(5, Math.round((pacePerQ[s] || 0.6) * perSubj * (tier === 'T2' ? 1.15 : 1)));
+    });
+    return total;
+  }
+
+  async function launchCustomMock() {
+    if (!builderState.subjects.length) {
+      if (typeof toast === 'function') toast('Select at least one subject to build a custom mock.');
+      return;
+    }
+    if (typeof window.__v86LaunchPaper !== 'function') return;
+    var subs = builderState.subjects.slice();
+    var per = Number(builderState.perSubj || 25);
+    var totalQs = subs.length * per;
+    if (typeof toast === 'function') toast('Building Custom Mock (' + totalQs + ' Qs across ' + subs.join(', ') + ')...');
+
+    var pools = await Promise.all(subs.map(function(s) {
+      return fetchSubjectQuestions(s, per, builderState.sourceMode);
+    }));
+
+    var totalMins = builderState.timerMode === 'auto'
+      ? calcAutoMins(subs, per, builderState.tier)
+      : Number(builderState.timerMode || 30);
+    var minsPerSec = Math.max(4, Math.round(totalMins / subs.length));
+
+    var sections = subs.map(function(s, i) {
+      return {
+        name: s === 'GS' ? 'General Awareness' : s,
+        subject: s,
+        mins: minsPerSec,
+        targetCount: per,
+        questions: pools[i]
+      };
+    });
+
+    window.__v86LaunchPaper({
+      id: 'custom_' + builderState.tier.toLowerCase() + '_' + Date.now(),
+      title: 'Custom Mock · ' + subs.join(' + ') + ' (' + totalQs + 'Q)',
+      tier: builderState.tier,
+      mockKind: subs.length === 1 ? 'sectional' : 'custom',
+      sections: sections
+    });
+  }
+
+  function reattemptPastMock(attemptIdx) {
+    var ms = loadJSON(MOCK_KEY, null);
+    var attempts = (ms && Array.isArray(ms.attempts)) ? ms.attempts : [];
+    var att = attempts[attemptIdx];
+    if (!att || !Array.isArray(att.allItems) || !att.allItems.length) {
+      if (typeof toast === 'function') toast('Question details were not saved for this older mock.');
+      return;
+    }
+    var bySubj = {};
+    att.allItems.forEach(function(it) {
+      var s = normSubj(it.subject);
+      if (!bySubj[s]) bySubj[s] = [];
+      bySubj[s].push({
+        _dbId: it._dbId || ('re_' + Math.random().toString(36).slice(2, 8)),
+        subject: s,
+        topic: it.topic || 'General',
+        q: it.q,
+        opts: (it.opts || []).slice(0, 4),
+        ans: Number(it.ans || 0),
+        sol: it.sol || ''
+      });
+    });
+    var tier = Number(att.maxScore || 200) >= 350 ? 'T2' : 'T1';
+    var secs = Object.keys(bySubj).map(function(s) {
+      return {
+        name: s === 'GS' ? 'General Awareness' : s,
+        subject: s,
+        mins: Math.max(8, Math.round(bySubj[s].length * 0.65)),
+        targetCount: bySubj[s].length,
+        questions: bySubj[s]
+      };
+    });
+    window.__v86LaunchPaper({
+      id: 'reattempt_' + (att.id || Date.now()),
+      title: 'Re-attempt · ' + (att.title || 'Past Mock'),
+      tier: tier,
+      sections: secs
+    });
+  }
+
+  function renderMockHub() {
+    var lobby = document.getElementById('rgLobby');
+    if (!lobby) return;
+    var hub = document.getElementById('v102MockHub');
+    if (!hub) {
+      hub = document.createElement('div');
+      hub.id = 'v102MockHub';
+      lobby.insertBefore(hub, lobby.firstChild);
+    }
+
+    var ds = getDailyState();
+    var today = getTodayIst();
+    var ms = loadJSON(MOCK_KEY, null);
+    var attempts = (ms && Array.isArray(ms.attempts)) ? ms.attempts : [];
+    var curatedT1Count = (cachedIndexPapers && cachedIndexPapers.length) ? cachedIndexPapers.length : 16;
+    var doneT1 = ds.t1Done.length + Number(ds.t1AutoCount || 0);
+    var doneT2 = ds.t2Done.length + Number(ds.t2AutoCount || 0);
+    var doneToday = (dailyTier === 'T1' ? ds.lastDateT1 === today : ds.lastDateT2 === today);
+
+    var autoMins = calcAutoMins(builderState.subjects, builderState.perSubj, builderState.tier);
+    var totalCustomQs = builderState.subjects.length * builderState.perSubj;
+    var dispMins = builderState.timerMode === 'auto' ? autoMins : Number(builderState.timerMode);
+
+    var histHtml = '';
+    if (!attempts.length) {
+      histHtml = '<div style="padding:14px;color:var(--muted,#94a3b8);font-size:13px;text-align:center;">No completed mocks yet. Start your Daily Full Mock or build a Custom Mock above.</div>';
+    } else {
+      histHtml = attempts.slice().reverse().slice(0, 15).map(function(a, revIdx) {
+        var origIdx = attempts.length - 1 - revIdx;
+        var dt = a.ts ? new Date(a.ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+        var sc = Number(a.score || 0);
+        var mx = Number(a.maxScore || 200);
+        var pct = Math.round((sc / Math.max(1, mx)) * 100);
+        var canRe = Array.isArray(a.allItems) && a.allItems.length > 0;
+        return '<div class="v102-hist-row">' +
+          '<div>' +
+            '<div style="font-weight:700;font-size:14px;">' + esc(a.title || 'Mock Test') + '</div>' +
+            '<div style="font-size:12px;color:var(--muted,#94a3b8);margin-top:2px;">' +
+              (dt ? (dt + ' · ') : '') + 'Score: <strong>' + sc + ' / ' + mx + '</strong> (' + pct + '%)' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            (canRe ? ('<button type="button" class="btn btn-sm" data-v102-re="' + origIdx + '">Re-attempt</button>') : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    hub.innerHTML = '' +
+      /* CARD 1: DAILY FULL MOCK */
+      '<div class="glass card v102-hero">' +
+        '<div class="card-header" style="flex-wrap:wrap;gap:10px;">' +
+          '<div>' +
+            '<div class="card-title">Daily Full Mock</div>' +
+            '<div class="card-sub">Auto-queues your next unseen full-length SSC CGL paper — curated papers first, then fresh unseen papers from your live Supabase bank.</div>' +
+          '</div>' +
+          '<div class="v102-tier-seg">' +
+            '<button type="button" class="v102-tier-btn' + (dailyTier === 'T1' ? ' active' : '') + '" data-v102-dt="T1">Tier-1 (100 Qs · 60m)</button>' +
+            '<button type="button" class="v102-tier-btn' + (dailyTier === 'T2' ? ' active' : '') + '" data-v102-dt="T2">Tier-2 Paper-I (150 Qs · 135m)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v101-kpi-row">' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Format &amp; Marking</div><div class="v101-kpi-val" style="font-size:15px;">' + (dailyTier === 'T1' ? 'Tier-1 · +2 / -0.50' : 'Tier-2 · +3 / -1.00') + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Curated Pool Ready</div><div class="v101-kpi-val" style="font-size:15px;">' + (dailyTier === 'T1' ? (curatedT1Count + ' Papers + Live Bank') : '10 Papers + Live Bank') + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Completed</div><div class="v101-kpi-val" style="font-size:15px;">' + (dailyTier === 'T1' ? doneT1 : doneT2) + ' Full Mock' + ((dailyTier === 'T1' ? doneT1 : doneT2) === 1 ? '' : 's') + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Today\'s Status</div><div class="v101-kpi-val ' + (doneToday ? 'v101-badge-ok' : '') + '" style="font-size:15px;">' + (doneToday ? 'Completed Today' : 'Ready to Start') + '</div></div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px;">' +
+          '<span style="font-size:12.5px;color:var(--muted,#94a3b8);">Next in queue: <strong>' + (dailyTier === 'T1' ? ('Daily Tier-1 Full Mock #' + (doneT1 + 1)) : ('Daily Tier-2 Paper-I #' + (doneT2 + 1))) + '</strong></span>' +
+          '<button type="button" class="btn btn-primary" id="v102StartDailyBtn">Start Daily Full Mock →</button>' +
+        '</div>' +
+      '</div>' +
+
+      /* CARD 2: CUSTOM MOCK BUILDER */
+      '<div class="glass card">' +
+        '<div class="card-header">' +
+          '<div>' +
+            '<div class="card-title">Custom Mock Builder</div>' +
+            '<div class="card-sub">Create a focused single-subject sectional or multi-subject timed mock directly from your live question bank.</div>' +
+          '</div>' +
+          '<span class="chip">' + totalCustomQs + ' Qs · ' + dispMins + ' min</span>' +
+        '</div>' +
+        '<div>' +
+          '<span class="v102-field-lbl">1. Select Subjects (1 to 5)</span>' +
+          '<div class="v102-chip-row">' +
+            ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].map(function(s) {
+              var on = builderState.subjects.indexOf(s) !== -1;
+              return '<button type="button" class="v102-subj-chip' + (on ? ' active' : '') + '" data-v102-sub="' + s + '">' + (s === 'GS' ? 'General Awareness' : s) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="v102-builder-grid">' +
+          '<div>' +
+            '<label class="v102-field-lbl" for="v102TierSel">2. Marking Scheme</label>' +
+            '<select id="v102TierSel" class="select">' +
+              '<option value="T1"' + (builderState.tier === 'T1' ? ' selected' : '') + '>Tier-1 (+2 / -0.50)</option>' +
+              '<option value="T2"' + (builderState.tier === 'T2' ? ' selected' : '') + '>Tier-2 (+3 / -1.00)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label class="v102-field-lbl" for="v102PerSel">3. Questions per Subject</label>' +
+            '<select id="v102PerSel" class="select">' +
+              [10, 15, 20, 25, 30].map(function(n) {
+                return '<option value="' + n + '"' + (builderState.perSubj === n ? ' selected' : '') + '>' + n + ' Qs / subject (' + (n * builderState.subjects.length) + ' total)</option>';
+              }).join('') +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label class="v102-field-lbl" for="v102SrcSel">4. Question Priority</label>' +
+            '<select id="v102SrcSel" class="select">' +
+              '<option value="unseen"' + (builderState.sourceMode === 'unseen' ? ' selected' : '') + '>Unseen Questions First</option>' +
+              '<option value="weak"' + (builderState.sourceMode === 'weak' ? ' selected' : '') + '>Weak &amp; Mistake Vault First</option>' +
+              '<option value="mixed"' + (builderState.sourceMode === 'mixed' ? ' selected' : '') + '>Mixed Random</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label class="v102-field-lbl" for="v102TimeSel">5. Total Time Limit</label>' +
+            '<select id="v102TimeSel" class="select">' +
+              '<option value="auto"' + (builderState.timerMode === 'auto' ? ' selected' : '') + '>Auto SSC Pace (' + autoMins + ' min)</option>' +
+              [10, 15, 20, 30, 45, 60, 90].map(function(m) {
+                return '<option value="' + m + '"' + (String(builderState.timerMode) === String(m) ? ' selected' : '') + '>' + m + ' minutes</option>';
+              }).join('') +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v102-footer-bar">' +
+          '<span style="font-size:12.5px;color:var(--muted,#94a3b8);">Logs directly into Mock-Only Analytics &amp; Auto Mistake Vault.</span>' +
+          '<button type="button" class="btn btn-primary" id="v102LaunchCustomBtn"' + (builderState.subjects.length ? '' : ' disabled') + '>Launch Custom Mock (' + totalCustomQs + ' Qs)</button>' +
+        '</div>' +
+      '</div>' +
+
+      /* CARD 3: COMPLETED MOCK HISTORY */
+      '<div class="glass card">' +
+        '<div class="card-header">' +
+          '<div>' +
+            '<div class="card-title">Completed Mock History</div>' +
+            '<div class="card-sub">Only papers you have already attempted appear here for review or re-attempt.</div>' +
+          '</div>' +
+          '<span class="chip">' + attempts.length + ' Attempt' + (attempts.length === 1 ? '' : 's') + '</span>' +
+        '</div>' +
+        '<div class="v101-list">' + histHtml + '</div>' +
+      '</div>';
+
+    // Wire events
+    hub.querySelectorAll('[data-v102-dt]').forEach(function(b) {
+      b.addEventListener('click', function() { dailyTier = b.getAttribute('data-v102-dt'); renderMockHub(); });
+    });
+    hub.querySelector('#v102StartDailyBtn').addEventListener('click', launchDailyFullMock);
+    hub.querySelectorAll('[data-v102-sub]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var s = b.getAttribute('data-v102-sub');
+        var i = builderState.subjects.indexOf(s);
+        if (i === -1) builderState.subjects.push(s);
+        else builderState.subjects.splice(i, 1);
+        renderMockHub();
+      });
+    });
+    hub.querySelector('#v102TierSel').addEventListener('change', function(e) { builderState.tier = e.target.value; renderMockHub(); });
+    hub.querySelector('#v102PerSel').addEventListener('change', function(e) { builderState.perSubj = Number(e.target.value); renderMockHub(); });
+    hub.querySelector('#v102SrcSel').addEventListener('change', function(e) { builderState.sourceMode = e.target.value; renderMockHub(); });
+    hub.querySelector('#v102TimeSel').addEventListener('change', function(e) { builderState.timerMode = e.target.value; renderMockHub(); });
+    hub.querySelector('#v102LaunchCustomBtn').addEventListener('click', launchCustomMock);
+    hub.querySelectorAll('[data-v102-re]').forEach(function(b) {
+      b.addEventListener('click', function() { reattemptPastMock(Number(b.getAttribute('data-v102-re'))); });
+    });
+  }
+
+  window.__v102 = {
+    renderMockHub: renderMockHub,
+    calcAutoMins: calcAutoMins,
+    launchDailyFullMock: launchDailyFullMock,
+    launchCustomMock: launchCustomMock
+  };
+
+  function boot() {
+    loadCuratedIndex().then(renderMockHub);
+    renderMockHub();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boot, 500); });
+  } else {
+    setTimeout(boot, 500);
   }
 })();
 </script>

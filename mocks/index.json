@@ -1,5 +1,5 @@
 {
-  "version": "v99",
+  "version": "v102-16-tier1",
   "papers": [
     {
       "id": "t1_2027_01",
@@ -96,6 +96,66 @@
       "patternGroup": "2027",
       "curatedCount": 100,
       "file": "mocks/t1_2027_08.json"
+    },
+    {
+      "id": "t1_2027_09",
+      "title": "2027 Target Tier-1 · Mock 09",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Arithmetic Speed, Core Reasoning, Grammar & Static GK",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_09.json"
+    },
+    {
+      "id": "t1_2027_10",
+      "title": "2027 Target Tier-1 · Mock 10",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Advance Maths, Coding-Decoding, Cloze & Polity",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_10.json"
+    },
+    {
+      "id": "t1_2027_11",
+      "title": "2027 Target Tier-1 · Mock 11",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Ratio-Mixtures, Syllogism, Vocab & Modern History",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_11.json"
+    },
+    {
+      "id": "t1_2027_12",
+      "title": "2027 Target Tier-1 · Mock 12",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Geometry-Mensuration, Series, Idioms & Science",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_12.json"
+    },
+    {
+      "id": "t1_2027_13",
+      "title": "2027 Target Tier-1 · Mock 13",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — CI-SI & Algebra, Analogy, Voice-Narration & Economy",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_13.json"
+    },
+    {
+      "id": "t1_2027_14",
+      "title": "2027 Target Tier-1 · Mock 14",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Grand Full-Syllabus 2027 Tier-1 Exam Simulation",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_14.json"
     }
   ]
 }
