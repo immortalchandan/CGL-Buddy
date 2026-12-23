@@ -17714,17 +17714,19 @@ create policy "Users manage own save" on public.hunter_saves
     const subj = subject || 'Quant';
     if (lbl) lbl.textContent = `CHAPTERS · ${subj.toUpperCase()} (TAP ANY CHAPTER TO PRACTICE)`;
 
-    // Combine known catalog topics + any extra topics discovered live in Supabase
+    // Combine known catalog topics + extra Supabase topics (Quant/Aditya Ranjan stays strictly locked to its official catalog chapters)
     const baseList = (SUBJECT_TOPICS_CATALOG[subj] || []).slice();
     const seen = new Set(baseList.map(t => t.toLowerCase()));
-    (window._cloudQuestions || []).forEach(q => {
-      if (String(q.subject || '').toLowerCase() === subj.toLowerCase() && q.topic && q.topic !== 'General') {
-        if (!seen.has(q.topic.toLowerCase())) {
-          seen.add(q.topic.toLowerCase());
-          baseList.push(q.topic);
+    if (subj.toLowerCase() !== 'quant') {
+      (window._cloudQuestions || []).forEach(q => {
+        if (String(q.subject || '').toLowerCase() === subj.toLowerCase() && q.topic && q.topic !== 'General') {
+          if (!seen.has(q.topic.toLowerCase())) {
+            seen.add(q.topic.toLowerCase());
+            baseList.push(q.topic);
+          }
         }
-      }
-    });
+      });
+    }
 
     const chips = [
       `<button type="button" class="btn btn-sm ${!activeTopic ? 'btn-primary' : ''}" data-dg-topic="">All ${subj}</button>`,

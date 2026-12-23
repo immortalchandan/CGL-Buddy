@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v100-cloud-practice-tier2-sync';
+const CACHE = 'cgl-buddy-v100-1-clean-aditya-ranjan-26ch';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
