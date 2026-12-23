@@ -86,6 +86,10 @@ async function insertChunk(chunk, idx, totalChunks) {
 async function main() {
   const localQs = loadLocalQuestions();
   console.log(`Loaded ${localQs.length} unique questions from question_bank/*.json`);
+  if (localQs.length === 0) {
+    console.log('No JSON question files found in question_bank/. Nothing to upload.');
+    return;
+  }
   if (DRY_RUN) {
     const chunks = Math.ceil(localQs.length / CHUNK_SIZE);
     console.log(`[DRY RUN] Would upload ${localQs.length} questions in ${chunks} chunks of ${CHUNK_SIZE} to ${SUPABASE_URL}`);
