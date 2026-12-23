@@ -8275,6 +8275,120 @@ body::before {
   .v98-an-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 </style>
+
+<style id="v101Styles">
+/* === v101: SECTIONAL MOCKS, AUTO MISTAKE VAULT, POST-MOCK DEEP ANALYTICS, BLACKBOOK HUB === */
+.v101-card { margin-top: 16px; }
+.v101-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.v101-sec-item {
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.v101-sec-item:hover { border-color: var(--accent, #6366f1); transform: translateY(-1px); }
+.v101-sec-title { font-weight: 700; font-size: 14.5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.v101-sec-meta { font-size: 12px; color: var(--muted, #94a3b8); line-height: 1.45; }
+.v101-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.v101-kpi {
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  border: 1px solid var(--border, rgba(255,255,255,0.09));
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.v101-kpi-lbl { font-size: 11px; color: var(--muted, #94a3b8); text-transform: uppercase; letter-spacing: .04em; }
+.v101-kpi-val { font-size: 18px; font-weight: 700; margin-top: 3px; }
+.v101-pill-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.v101-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.v101-pill.active {
+  background: var(--accent, #6366f1);
+  border-color: var(--accent, #6366f1);
+  color: #fff;
+  font-weight: 600;
+}
+.v101-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.v101-row {
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--bg-2, rgba(255,255,255,0.025));
+}
+.v101-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 12px; color: var(--muted, #94a3b8); }
+.v101-q-text { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
+.v101-opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+.v101-opt-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.15));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  color: inherit;
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.v101-opt-btn.correct { border-color: #22c55e; background: rgba(34,197,94,0.14); }
+.v101-opt-btn.wrong { border-color: #ef4444; background: rgba(239,68,68,0.14); }
+.v101-sol {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(99,102,241,0.09);
+  border-left: 3px solid var(--accent, #6366f1);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.v101-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.v101-hub-tab {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v101-hub-tab.active {
+  background: var(--accent, #6366f1);
+  border-color: var(--accent, #6366f1);
+  color: #fff;
+}
+.v101-badge-ok { color: #22c55e; font-weight: 600; }
+.v101-badge-bad { color: #ef4444; font-weight: 600; }
+.v101-badge-warn { color: #f59e0b; font-weight: 600; }
+.v101-bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; margin-top: 6px; }
+.v101-bar-fill { height: 100%; border-radius: 999px; background: var(--accent, #6366f1); transition: width .25s ease; }
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -12202,7 +12316,7 @@ body::before {
     if (!paper || !Array.isArray(paper.sections) || !paper.sections.length) return;
     const fmt = (String(paper.tier || 'T1').toUpperCase().indexOf('2') !== -1) ? 'T2' : 'T1';
     const agiBonus = (state && state.stats && state.stats.AGI) ? (state.stats.AGI - 1) * 5 : 0;
-    const targetPerSec = 25;
+    const defaultTargetPerSec = 25;
     const selectedSections = singleSubject
       ? paper.sections.filter(s => String(s.subject || '').toLowerCase() === String(singleSubject).toLowerCase())
       : paper.sections;
@@ -12229,7 +12343,8 @@ body::before {
       rg.sections = selectedSections.map(sec => {
         const seen = new Set();
         const qs = [];
-        (sec.questions || []).slice(0, 25).forEach(q => {
+        const targetPerSec = Number(sec.targetCount || defaultTargetPerSec);
+        (sec.questions || []).slice(0, targetPerSec).forEach(q => {
           if (q._dbId) seen.add(q._dbId);
           qs.push({ ...q, opts: (q.opts || []).slice(), userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
         });
@@ -15376,7 +15491,7 @@ create policy "Users manage own save" on public.hunter_saves
     }
     const runPush = (async () => {
     try {
-      if (typeof window.__v100PackMockHistory === 'function') { state.v95MockAnalytics = window.__v100PackMockHistory(); }
+      if (typeof window.__v100PackMockHistory === 'function') { state.v95MockAnalytics = window.__v100PackMockHistory(); } if (typeof window.__v101PackExtras === 'function') { state.v101Extras = window.__v101PackExtras(); }
       const payload = JSON.stringify({ user_id: cloud.userId, state, updated_at: new Date().toISOString() });
       const opts = {
         method: 'POST',
@@ -15440,7 +15555,7 @@ create policy "Users manage own save" on public.hunter_saves
         const remoteTs = Number(remoteState._updatedAt || 0);
 
         state = mergeRemoteAndLocalState(state, remoteState);
-        if (typeof window.__v100MergeMockHistory === 'function' && remoteState && remoteState.v95MockAnalytics) { window.__v100MergeMockHistory(remoteState.v95MockAnalytics); }
+        if (typeof window.__v100MergeMockHistory === 'function' && remoteState && remoteState.v95MockAnalytics) { window.__v100MergeMockHistory(remoteState.v95MockAnalytics); } if (typeof window.__v101MergeExtras === 'function' && remoteState && remoteState.v101Extras) { window.__v101MergeExtras(remoteState.v101Extras); }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         cloud.lastSyncTs = Date.now();
         saveCloudCfg();
@@ -30785,6 +30900,1181 @@ create policy "Users manage own save" on public.hunter_saves
       Storage.prototype.setItem._v100Hooked = true;
     }
   } catch (_) {}
+})();
+</script>
+
+
+<script id="v101Script">
+/* === v101: TIMED SECTIONAL MOCKS + AUTO MISTAKE VAULT + POST-MOCK DEEP ANALYTICS + AUTO CLOUD SYNC + BLACKBOOK HUB === */
+(function() {
+  if (window.__v101Init) return;
+  window.__v101Init = true;
+
+  var SB_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+  var SB_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  var MOCK_KEY = 'arise_cgl_v95_mock_analytics';
+  var V100_PROG_KEY = 'arise_cgl_v100_sb_prog';
+  var V100_CACHE_PREFIX = 'arise_cgl_v100_sb_bank_';
+  var MV_KEY = 'arise_cgl_v101_mistake_vault';
+  var BB_KEY = 'arise_cgl_v101_blackbook_hub';
+  var SEC_CUR_KEY = 'arise_cgl_v101_sec_cursor';
+  var SB_COUNT_KEY = 'arise_cgl_v101_sb_total_count';
+
+  var IDIOMS_DATA = [["Achilles' heel", "A small but fatal weakness", "9R", "Poor time management was his Achilles' heel in Tier-1."], ["Albatross around one's neck", "A heavy burden of guilt or responsibility", "6R", "The old debt became an albatross around his neck."], ["At sixes and sevens", "In a state of total confusion or disorder", "11R", "After the sudden rule change, the office was at sixes and sevens."], ["At the eleventh hour", "At the very last possible moment", "12R", "She submitted the application at the eleventh hour."], ["Barking up the wrong tree", "Pursuing a mistaken or misguided course", "10R", "If you blame him for the leak, you are barking up the wrong tree."], ["Beat around the bush", "Avoid getting to the main point", "14R", "Stop beating around the bush and tell me the exact score."], ["Bite the bullet", "Endure a painful or difficult situation bravely", "11R", "He decided to bite the bullet and revise Geometry from scratch."], ["Blessing in disguise", "Something that seems bad at first but turns out good", "10R", "Missing that train was a blessing in disguise."], ["Bolt from the blue", "A sudden and completely unexpected shock", "13R", "His resignation came as a bolt from the blue."], ["Break the ice", "Initiate conversation in an awkward setting", "12R", "A light joke helped break the ice in the interview room."], ["Burn the midnight oil", "Study or work late into the night", "13R", "Aspirants burn the midnight oil in the final month before CGL."], ["By leaps and bounds", "Very rapidly; at a remarkable pace", "9R", "Her reading speed improved by leaps and bounds."], ["Call a spade a spade", "Speak plainly and bluntly without euphemism", "11R", "He is respected because he calls a spade a spade."], ["Carry the day", "Win a victory or succeed in an argument", "7R", "Her calm accuracy carried the day in Tier-2."], ["Cast pearls before swine", "Offer valuable things to people who cannot appreciate them", "8R", "Explaining subtle grammar to someone who won't listen is casting pearls before swine."], ["Catch-22 situation", "A no-win dilemma caused by contradictory rules", "6R", "Needing experience to get a job is a classic Catch-22."], ["Cock and bull story", "An absurd, fabricated, or unbelievable excuse", "10R", "Nobody believed his cock and bull story about the missed deadline."], ["Cold shoulder", "Deliberate unfriendly or dismissive treatment", "9R", "He gave his former rival the cold shoulder."], ["Cry over spilt milk", "Waste time regretting something that cannot be undone", "11R", "Forget that silly error and don't cry over spilt milk."], ["Cut corners", "Do something cheaply or carelessly to save time/effort", "9R", "Never cut corners on revision in the last two weeks."], ["Damocles' sword", "An imminent, ever-present danger or threat", "7R", "The negative marking hung like Damocles' sword over wild guesses."], ["Dark horse", "An unexpected winner or little-known contender", "10R", "He turned out to be the dark horse of the batch and topped the mock."], ["Donkey's years", "A very long time", "7R", "I haven't seen that question pattern in donkey's years."], ["Every cloud has a silver lining", "Every difficult situation has a hopeful aspect", "8R", "A low mock score exposes weak chapters—every cloud has a silver lining."], ["Face the music", "Accept the unpleasant consequences of one's actions", "12R", "He had to face the music after ignoring the audit warning."], ["Feather in one's cap", "A notable achievement to be proud of", "10R", "Clearing CGL in the first attempt is a real feather in her cap."], ["French leave", "Absence from work or duty without permission", "9R", "Taking French leave during peak hours cost him his bonus."], ["Gift of the gab", "Natural fluency and persuasiveness in speaking", "11R", "Her gift of the gab made the presentation effortless."], ["Go the extra mile", "Make a special additional effort to achieve something", "8R", "Toppers go the extra mile by logging every mock mistake."], ["Gordian knot", "An extremely difficult or intricate problem", "6R", "The new policy cut the Gordian knot of delayed approvals."], ["Halcyon days", "A period of peace, happiness, and prosperity in the past", "7R", "He fondly recalled the halcyon days of college."], ["Hit the nail on the head", "Identify or describe the exact cause or point", "13R", "Your diagnosis of the speed bottleneck hit the nail on the head."], ["Hobson's choice", "No real choice at all; take it or leave it", "10R", "With only one seat left, it was Hobson's choice."], ["In hot water", "In serious trouble or difficulty", "9R", "The contractor landed in hot water over missed quality checks."], ["In the doldrums", "In a state of stagnation, low spirits, or inactivity", "7R", "Sales remained in the doldrums all quarter."], ["Keep at bay", "Prevent a problem or threat from coming closer", "8R", "Daily practice keeps silly calculation errors at bay."], ["Keep one's fingers crossed", "Hope strongly for a good outcome", "7R", "Keep your fingers crossed for the final merit list."], ["Kick the bucket", "Die (informal idiom)", "9R", "The old laptop finally kicked the bucket last night."], ["Kill two birds with one stone", "Achieve two goals with a single action", "11R", "Reading editorials kills two birds with one stone: vocab and RC."], ["Leave no stone unturned", "Make every possible effort to achieve something", "12R", "She left no stone unturned in her Tier-2 preparation."], ["Let the cat out of the bag", "Accidentally reveal a secret", "12R", "He let the cat out of the bag about the surprise transfer."], ["Lion's share", "The largest or major portion of something", "10R", "Arithmetic takes the lion's share of Tier-1 Quant questions."], ["Make a mountain out of a molehill", "Exaggerate a minor issue into a huge problem", "9R", "Don't make a mountain out of a single mock dip."], ["Midas touch", "The ability to turn every venture into success", "7R", "Every book the author publishes sells out—he has the Midas touch."], ["Nip in the bud", "Stop a bad habit or problem at an early stage", "10R", "Nip guesswork in the bud before it ruins accuracy."], ["Once in a blue moon", "Very rarely; almost never", "14R", "Such an easy Trigonometry shift comes once in a blue moon."], ["Piece of cake", "A task that is very easy to accomplish", "13R", "After 200 drills, syllogisms felt like a piece of cake."], ["Pull someone's leg", "Tease or joke with someone playfully", "9R", "Relax, I was only pulling your leg about the date change."], ["Pyrrhic victory", "A victory won at too great a cost", "6R", "Solving one tough puzzle in 8 minutes is a Pyrrhic victory in CGL."], ["Red herring", "A misleading clue that distracts from the real issue", "8R", "The extra data in the DI table was just a red herring."], ["Sit on the fence", "Remain undecided or refuse to take a side", "10R", "You can't sit on the fence when only 30 seconds remain."], ["Spill the beans", "Reveal secret or confidential information", "12R", "Who spilled the beans about the new exam pattern?"], ["Steal someone's thunder", "Take credit or attention away from someone else", "8R", "His surprise announcement stole her thunder."], ["Swan song", "A final performance or achievement before retirement", "8R", "That century was the veteran cricketer's swan song."], ["Take with a grain of salt", "View a claim with skepticism rather than blind belief", "9R", "Take unverified cutoff rumors with a grain of salt."], ["Throw in the towel", "Admit defeat and give up", "11R", "Even after a tough Quant section, never throw in the towel."], ["Turn a deaf ear", "Deliberately ignore advice, warnings, or requests", "10R", "He turned a deaf ear to warnings about careless reading."], ["Under the weather", "Feeling slightly unwell or sick", "11R", "She took a light revision day because she was under the weather."], ["White elephant", "An expensive possession that is useless or costly to maintain", "11R", "The unused stadium became a white elephant for the city."], ["Wild goose chase", "A foolish, hopeless, or futile pursuit", "12R", "Chasing random unverified PDFs is a wild goose chase."]];
+  var SYN_ANT_DATA = [["Abandon", "Give up completely; desert", "Forsake, Relinquish, Desert", "Retain, Maintain, Keep", "11R"], ["Abate", "Become less intense or widespread", "Subside, Diminish, Lessen", "Intensify, Escalate, Augment", "10R"], ["Abhor", "Regard with extreme disgust and hatred", "Detest, Loathe, Despise", "Admire, Cherish, Adore", "9R"], ["Abridge", "Shorten a text without losing its sense", "Condense, Curtail, Truncate", "Expand, Lengthen, Elaborate", "8R"], ["Abstain", "Restrain oneself from doing something", "Refrain, Desist, Forbear", "Indulge, Participate, Persist", "9R"], ["Acumen", "Ability to make good judgments quickly", "Astuteness, Shrewdness, Insight", "Ignorance, Obtuseness, Stupidity", "8R"], ["Alleviate", "Make suffering or a problem less severe", "Mitigate, Assuage, Ease", "Aggravate, Exacerbate, Worsen", "10R"], ["Ambiguous", "Open to more than one interpretation", "Unclear, Vague, Equivocal", "Explicit, Clear, Unambiguous", "12R"], ["Ameliorate", "Make something bad or unsatisfactory better", "Improve, Enhance, Better", "Deteriorate, Worsen, Impair", "8R"], ["Amiable", "Having a friendly and pleasant manner", "Affable, Cordial, Genial", "Hostile, Aloof, Surly", "10R"], ["Animosity", "Strong hostility or resentment", "Enmity, Antagonism, Rancor", "Amity, Goodwill, Harmony", "9R"], ["Apathy", "Lack of interest, enthusiasm, or concern", "Indifference, Lethargy, Unconcern", "Enthusiasm, Zeal, Passion", "10R"], ["Appease", "Pacify or placate by acceding to demands", "Placate, Mollify, Conciliate", "Provoke, Agitate, Incense", "9R"], ["Arduous", "Involving strenuous effort; very difficult", "Grueling, Strenuous, Laborious", "Effortless, Easy, Facile", "11R"], ["Assiduous", "Showing great care and perseverance", "Diligent, Sedulous, Industrious", "Negligent, Lazy, Indolent", "8R"], ["Audacious", "Willing to take surprisingly bold risks", "Bold, Daring, Intrepid", "Timid, Cautious, Cowardly", "10R"], ["Austere", "Severe or strict in manner; plain without luxury", "Stern, Spartan, Ascetic", "Lavish, Ornate, Indulgent", "8R"], ["Avarice", "Extreme greed for wealth or material gain", "Greed, Cupidity, Rapacity", "Generosity, Benevolence, Altruism", "9R"], ["Banal", "So lacking in originality as to be boring", "Trite, Hackneyed, Mundane", "Original, Novel, Fresh", "7R"], ["Benevolent", "Well-meaning and kindly", "Charitable, Altruistic, Compassionate", "Malevolent, Cruel, Malicious", "12R"], ["Boisterous", "Noisy, energetic, and cheerful; rowdy", "Clamorous, Rowdy, Exuberant", "Quiet, Restrained, Placid", "9R"], ["Brevity", "Concise and exact use of words", "Conciseness, Succinctness, Terseness", "Verbosity, Prolixity, Lengthiness", "9R"], ["Candid", "Truthful and straightforward; frank", "Frank, Forthright, Outspoken", "Deceitful, Evasive, Guarded", "11R"], ["Capricious", "Given to sudden, unaccountable changes of mood", "Fickle, Whimsical, Mercurial", "Steadfast, Consistent, Stable", "10R"], ["Censure", "Express severe disapproval formally", "Reprimand, Condemn, Rebuke", "Praise, Commend, Extol", "10R"], ["Coerce", "Persuade an unwilling person by force or threats", "Compel, Pressurize, Intimidate", "Persuade, Encourage, Allow", "8R"], ["Cogent", "Clear, logical, and convincing", "Compelling, Persuasive, Forceful", "Unconvincing, Weak, Illogical", "7R"], ["Complacent", "Smugly satisfied with oneself, unaware of danger", "Smug, Self-satisfied, Unconcerned", "Vigilant, Dissatisfied, Ambitious", "8R"], ["Concise", "Giving a lot of information clearly in few words", "Succinct, Brief, Pithy", "Verbose, Wordy, Prolix", "11R"], ["Condone", "Accept or allow morally wrong behavior", "Overlook, Pardon, Excuse", "Condemn, Punish, Censure", "9R"], ["Copious", "Abundant in supply or quantity", "Abundant, Plentiful, Profuse", "Scarce, Meager, Sparse", "9R"], ["Corroborate", "Confirm or give support to a statement", "Verify, Substantiate, Validate", "Contradict, Refute, Disprove", "8R"], ["Credulous", "Too ready to believe things; gullible", "Gullible, Naive, Trusting", "Skeptical, Cynical, Suspicious", "9R"], ["Cursory", "Hasty and therefore not thorough or detailed", "Superficial, Perfunctory, Brief", "Thorough, Meticulous, Detailed", "8R"], ["Dauntless", "Showing fearlessness and determination", "Fearless, Intrepid, Undaunted", "Timid, Fearful, Cowardly", "8R"], ["Debacle", "A sudden and ignominious failure; fiasco", "Fiasco, Disaster, Catastrophe", "Triumph, Success, Victory", "8R"], ["Deference", "Polite submission and respect", "Respect, Reverence, Esteem", "Disrespect, Contempt, Defiance", "8R"], ["Deleterious", "Causing harm or damage", "Harmful, Detrimental, Pernicious", "Beneficial, Salutary, Helpful", "9R"], ["Despondent", "In low spirits from loss of hope or courage", "Dejected, Downcast, Forlorn", "Cheerful, Hopeful, Elated", "8R"], ["Diligent", "Having or showing care and conscientiousness", "Industrious, Assiduous, Persevering", "Lazy, Indolent, Negligent", "13R"], ["Disparage", "Regard or represent as being of little worth", "Belittle, Denigrate, Deprecate", "Praise, Extol, Acclaim", "9R"], ["Docile", "Ready to accept control or instruction; submissive", "Submissive, Compliant, Tractable", "Defiant, Rebellious, Obstinate", "9R"], ["Dubious", "Hesitating or doubting; not to be relied upon", "Doubtful, Uncertain, Suspicious", "Certain, Reliable, Definite", "10R"], ["Eccentric", "Unconventional and slightly strange", "Quirky, Unconventional, Bizarre", "Conventional, Ordinary, Normal", "9R"], ["Eloquent", "Fluent or persuasive in speaking or writing", "Articulate, Expressive, Persuasive", "Inarticulate, Halting, Tongue-tied", "10R"], ["Elusive", "Difficult to find, catch, or achieve", "Evasive, Slippery, Intangible", "Accessible, Clear, Tangible", "8R"], ["Emulate", "Match or surpass a person or achievement by imitation", "Imitate, Rival, Follow", "Neglect, Ignore, Abandon", "8R"], ["Enervate", "Cause someone to feel drained of energy", "Weaken, Exhaust, Debilitate", "Energize, Invigorate, Revitalize", "8R"], ["Enigmatic", "Difficult to interpret or understand; mysterious", "Mysterious, Cryptic, Puzzling", "Clear, Transparent, Obvious", "9R"], ["Ephemeral", "Lasting for a very short time", "Transient, Fleeting, Momentary", "Permanent, Enduring, Perpetual", "11R"], ["Equivocal", "Open to more than one interpretation; ambiguous", "Ambiguous, Vague, Evasive", "Clear, Explicit, Definite", "8R"], ["Erudite", "Having or showing great scholarly knowledge", "Scholarly, Learned, Educated", "Ignorant, Uneducated, Illiterate", "9R"], ["Esoteric", "Intended for or understood by only a small group", "Abstruse, Arcane, Obscure", "Common, Popular, Accessible", "7R"], ["Exacerbate", "Make a problem or bad feeling worse", "Aggravate, Worsen, Intensify", "Alleviate, Mitigate, Soothe", "9R"], ["Exonerate", "Absolve someone from blame for a fault or crime", "Acquit, Absolve, Vindicate", "Convict, Blame, Incriminate", "10R"], ["Expedite", "Make an action or process happen sooner", "Accelerate, Hasten, Facilitate", "Delay, Hinder, Impede", "9R"], ["Extol", "Praise enthusiastically", "Laud, Acclaim, Glorify", "Criticize, Condemn, Disparage", "8R"], ["Fastidious", "Very attentive to and concerned about accuracy", "Meticulous, Fussy, Scrupulous", "Careless, Sloppy, Indifferent", "9R"], ["Frugal", "Sparing or economical with money or food", "Thrifty, Economical, Provident", "Extravagant, Lavish, Wasteful", "11R"], ["Gregarious", "Fond of company; sociable", "Sociable, Outgoing, Convivial", "Introverted, Reclusive, Solitary", "11R"]];
+  var SPELLING_DATA = [["Accommodate", ["Acommodate", "Accomodate", "Acomodate"], "Double C, Double M (ac-com-mo-date)"], ["Bureaucracy", ["Bureacracy", "Beaurocracy", "Burocracy"], "Starts with 'Bureau' + 'cracy'"], ["Millennium", ["Milennium", "Millenium", "Milenium"], "Double L, Double N (mil-len-ni-um)"], ["Conscientious", ["Concientious", "Conscentious", "Consientious"], "Contains 'science' -> con + sci + en + tious"], ["Embarrassment", ["Embarassment", "Embarrasment", "Embarasment"], "Double R, Double S (em-bar-rass-ment)"], ["Entrepreneurship", ["Entreprenuership", "Enterpreneurship", "Entreprenurship"], "Entre-pre-neur-ship ('eu' not 'ue')"], ["Fluorescence", ["Flourescence", "Fluoresence", "Flouresence"], "Fluor (like fluoride) + escence"], ["Guarantee", ["Gaurantee", "Garantee", "Guarante"], "G-U-A-R-A-N-T-E-E (U before A)"], ["Hemorrhage", ["Hemorhage", "Haemorhage", "Hemorrage"], "Double R + H after R (hem-or-rhage)"], ["Hierarchy", ["Heirarchy", "Hierarcy", "Heirarcy"], "H-I-E-R (not 'heir') + archy"], ["Idiosyncrasy", ["Idiosyncracy", "Ideosyncrasy", "Idiosincrasy"], "Ends in -S-Y (not -cy)"], ["Surveillance", ["Surveilance", "Survellance", "Survaillance"], "Double L + 'ei' (sur-veil-lance)"], ["Maintenance", ["Maintainance", "Maintenence", "Maintanance"], "Main-TEN-ance (not 'tain')"], ["Mischievous", ["Mischievious", "Mischevous", "Mischeivous"], "Only 3 syllables: mis-chie-vous (no 'i' after v)"], ["Necessary", ["Neccessary", "Necesary", "Neccesary"], "One Collar (C), Two Sleeves (S)"], ["Occurrence", ["Occurence", "Ocurrence", "Occurrance"], "Double C, Double R, ends in -ence"], ["Parliament", ["Parlament", "Parliment", "Parliamant"], "Par-LIA-ment (silent 'i' after L)"], ["Perseverance", ["Perseverence", "Perserverance", "Persaverance"], "Per-severe + ance (no second 'r' before v)"], ["Pneumonia", ["Neumonia", "Pnuemonia", "Pneumonea"], "Silent P + 'eu' (pneu-mo-nia)"], ["Possession", ["Posession", "Possesion", "Posesion"], "Two pairs of double S (pos-ses-sion)"], ["Privilege", ["Privelege", "Priviledge", "Privilage"], "No 'd', ends in -i-lege"], ["Pronunciation", ["Pronounciation", "Pronunciaton", "Pronuncation"], "Pro-NUN-ciation (drops the 'o' from pronounce)"], ["Questionnaire", ["Questionaire", "Questionnare", "Questonnaire"], "Double N + -aire"], ["Receipt", ["Reciept", "Receit", "Recipt"], "I before E except after C + silent P"], ["Recommend", ["Reccomend", "Recomend", "Recommand"], "One C, Double M (re-com-mend)"], ["Liaison", ["Liason", "Liasion", "Laision"], "L-I-A-I-S-O-N (two 'i's around 'a')"], ["Renaissance", ["Renaisance", "Renaissence", "Renessance"], "Re-nais-sance (double S, ends in -ance)"], ["Restaurant", ["Restaraunt", "Resturant", "Restaurent"], "Rest-AU-rant (AU in middle, -ant at end)"], ["Rhythm", ["Rythm", "Rhythym", "Rhytm"], "Two H's, no standard vowels (R-H-Y-T-H-M)"], ["Sacrilegious", ["Sacreligious", "Sacrilegous", "Sacriligious"], "NOT from 'religious': sac-ri-LE-gious (I then E)"], ["Separate", ["Seperate", "Saperate", "Separete"], "There is 'A RAT' in sep-ARAT-e"], ["Sergeant", ["Sargeant", "Sergent", "Seargeant"], "S-E-R-G-E-A-N-T ('er' then 'ea')"], ["Silhouette", ["Silhoutte", "Sillhouette", "Silhouete"], "Sil-hou-ette (one L, double T)"], ["Sovereignty", ["Soverignty", "Sovereinty", "Sovreignty"], "Sovereign + ty (keeps silent G)"], ["Stationery", ["Stationary", "Stationeryy", "Stacionery"], "E for Envelopes/Paper (StationEry)"], ["Superintendent", ["Superintendant", "Superintindent", "Superintandent"], "Ends in -DENT (not -dant)"], ["Supersede", ["Supercede", "Supersceed", "Supersed"], "Only English word ending in -SEDE"], ["Threshold", ["Threshhold", "Thresold", "Thereshold"], "Only ONE 'h' in the middle (thresh-old)"], ["Tomorrow", ["Tommorrow", "Tomorow", "Tommorow"], "One M, Double R (to-mor-row)"], ["Twelfth", ["Twelth", "Twelveth", "Twefth"], "Keep the F: twel-F-th"], ["Tyranny", ["Tyrany", "Tyrrany", "Tirrany"], "One R, Double N (ty-ran-ny)"], ["Vacuum", ["Vaccum", "Vacum", "Vacume"], "One C, Double U (va-cu-um)"], ["Vengeance", ["Vengence", "Vengance", "Vengeanse"], "Keep the E before -ance (venge-ance)"], ["Acquaintance", ["Aquaintance", "Acquantance", "Acquaintence"], "AC-Q-U-A-I-N-T-ance"], ["Amateur", ["Amatuer", "Amature", "Ameteur"], "Ends in -EUR (ama-teur)"], ["Camouflage", ["Camoflage", "Camouflague", "Camaflage"], "Cam-OU-flage"], ["Cemetery", ["Cemetary", "Cemetry", "Cematary"], "All E's, no A (c-E-m-E-t-E-ry)"], ["Colonel", ["Kernal", "Colonal", "Colonell"], "Pronounced 'kernel', spelled C-O-L-O-N-E-L"], ["Etiquette", ["Etiquete", "Ettiquette", "Etiquitte"], "One T first, double T at end (e-ti-quette)"], ["Committee", ["Comittee", "Commitee", "Committe"], "Double M, Double T, Double E"]];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJSON(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }
+    catch (_) { return fb; }
+  }
+  function saveJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    queueCloudPush();
+  }
+  function queueCloudPush() {
+    if (typeof window.__v100TriggerCloudPush === 'function') {
+      clearTimeout(window.__v101PushTimer);
+      window.__v101PushTimer = setTimeout(window.__v100TriggerCloudPush, 600);
+    } else if (typeof pushStateToCloud === 'function') {
+      clearTimeout(window.__v101PushTimer);
+      window.__v101PushTimer = setTimeout(function() { try { pushStateToCloud(true); } catch (_) {} }, 600);
+    }
+  }
+  function normSubj(s) {
+    var v = String(s || '').toLowerCase().trim();
+    if (v === 'gs' || v === 'ga' || v === 'gk' || v.indexOf('general awareness') !== -1) return 'GS';
+    if (v.indexOf('quant') !== -1 || v.indexOf('math') !== -1) return 'Quant';
+    if (v.indexOf('reason') !== -1 || v.indexOf('intell') !== -1) return 'Reasoning';
+    if (v.indexOf('eng') !== -1) return 'English';
+    if (v.indexOf('comp') !== -1) return 'Computer';
+    return s || 'Quant';
+  }
+  function fmtSec(sec) {
+    sec = Math.max(0, Math.round(Number(sec || 0)));
+    var m = Math.floor(sec / 60), r = sec % 60;
+    return m > 0 ? (m + 'm ' + r + 's') : (r + 's');
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    s = String(s || '');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'q_' + (h >>> 0).toString(36);
+  }
+
+  /* ==================================================================
+     CLOUD SYNC PACK / MERGE FOR v100 PROG + v101 VAULT + BLACKBOOK HUB
+     ================================================================== */
+  window.__v101PackExtras = function() {
+    return {
+      v100Prog: loadJSON(V100_PROG_KEY, {}),
+      mistakeVault: loadJSON(MV_KEY, { items: {} }),
+      blackbookHub: loadJSON(BB_KEY, { idioms: {}, synant: {}, spelling: {} }),
+      secCursor: loadJSON(SEC_CUR_KEY, {})
+    };
+  };
+
+  window.__v101MergeExtras = function(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    // 1. Merge v100 chapter progress
+    if (remote.v100Prog && typeof remote.v100Prog === 'object') {
+      var lp = loadJSON(V100_PROG_KEY, {});
+      Object.keys(remote.v100Prog).forEach(function(id) {
+        var r = remote.v100Prog[id], l = lp[id];
+        if (!l || Number(r.ts || 0) > Number(l.ts || 0)) lp[id] = r;
+      });
+      try { localStorage.setItem(V100_PROG_KEY, JSON.stringify(lp)); } catch (_) {}
+    }
+    // 2. Merge Mistake Vault
+    if (remote.mistakeVault && remote.mistakeVault.items) {
+      var lv = loadJSON(MV_KEY, { items: {} });
+      if (!lv.items) lv.items = {};
+      Object.keys(remote.mistakeVault.items).forEach(function(id) {
+        var r = remote.mistakeVault.items[id], l = lv.items[id];
+        if (!l || Number(r.updatedAt || 0) > Number(l.updatedAt || 0)) lv.items[id] = r;
+      });
+      try { localStorage.setItem(MV_KEY, JSON.stringify(lv)); } catch (_) {}
+      renderAutoMistakeVault();
+    }
+    // 3. Merge Blackbook Hub
+    if (remote.blackbookHub && typeof remote.blackbookHub === 'object') {
+      var lb = loadJSON(BB_KEY, { idioms: {}, synant: {}, spelling: {} });
+      ['idioms', 'synant', 'spelling'].forEach(function(cat) {
+        if (!lb[cat]) lb[cat] = {};
+        var rc = remote.blackbookHub[cat] || {};
+        Object.keys(rc).forEach(function(k) {
+          var r = rc[k], l = lb[cat][k];
+          if (!l || Number(r.ts || 0) > Number(l.ts || 0)) lb[cat][k] = r;
+        });
+      });
+      try { localStorage.setItem(BB_KEY, JSON.stringify(lb)); } catch (_) {}
+      renderBlackbookHubPanel();
+    }
+    // 4. Merge Sectional cursors
+    if (remote.secCursor && typeof remote.secCursor === 'object') {
+      var lc = loadJSON(SEC_CUR_KEY, {});
+      Object.keys(remote.secCursor).forEach(function(s) {
+        lc[s] = Math.max(Number(lc[s] || 0), Number(remote.secCursor[s] || 0));
+      });
+      try { localStorage.setItem(SEC_CUR_KEY, JSON.stringify(lc)); } catch (_) {}
+      renderSectionalMocksCard();
+    }
+  };
+
+  /* ==================================================================
+     4. AUTOMATIC BACKGROUND CLOUD BANK SYNC (ZERO MANUAL BUTTON)
+     ================================================================== */
+  async function autoCheckSupabaseBankFreshness() {
+    if (!navigator.onLine) return;
+    try {
+      var res = await fetch(SB_URL + '/rest/v1/questions?select=id&limit=1', {
+        method: 'HEAD',
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY,
+          'Prefer': 'count=exact'
+        }
+      });
+      var cr = res.headers.get('content-range') || '';
+      var m = cr.match(/\/(\d+)$/);
+      if (!m) return;
+      var remoteCount = Number(m[1]);
+      var lastCount = Number(localStorage.getItem(SB_COUNT_KEY) || 0);
+      if (!remoteCount) return;
+      if (lastCount && remoteCount !== lastCount) {
+        // Supabase bank changed (new pack synced or rows cleaned) -> silently clear stale local caches
+        ['English', 'Reasoning', 'GS', 'Computer', 'Quant'].forEach(function(s) {
+          try { localStorage.removeItem(V100_CACHE_PREFIX + s); } catch (_) {}
+        });
+        // Refresh main app cloud questions silently if helper exists
+        if (typeof window.syncCloudQuestions === 'function') {
+          try { await window.syncCloudQuestions(true); } catch (_) {}
+        }
+        // Trigger v100 cards to refresh from live Supabase
+        if (typeof window.__v100RefreshAll === 'function') {
+          try { window.__v100RefreshAll(); } catch (_) {}
+        }
+      }
+      localStorage.setItem(SB_COUNT_KEY, String(remoteCount));
+    } catch (_) {}
+  }
+  window.addEventListener('online', function() { setTimeout(autoCheckSupabaseBankFreshness, 1200); });
+  setTimeout(autoCheckSupabaseBankFreshness, 2500);
+
+  /* ==================================================================
+     1. TIMED SECTIONAL MOCKS (TIER-1 & TIER-2 DRILLS)
+     ================================================================== */
+  var SECTIONAL_SPECS = [
+    { key: 'Quant',     dbSubj: 'Quant',     title: 'Quant Sectional',             tier: 'T1', count: 25, mins: 20, mark: '+2 / -0.50', desc: 'Arithmetic + Advance Maths speed drill from live bank.' },
+    { key: 'Reasoning', dbSubj: 'Reasoning', title: 'Reasoning Sectional',         tier: 'T1', count: 25, mins: 15, mark: '+2 / -0.50', desc: 'Series, Coding, Syllogism & Non-Verbal timed sprint.' },
+    { key: 'English',   dbSubj: 'English',   title: 'English Sectional',           tier: 'T1', count: 25, mins: 12, mark: '+2 / -0.50', desc: 'Grammar, Cloze, Vocab, Voice & Narration timed set.' },
+    { key: 'GS',        dbSubj: 'GS',        title: 'General Awareness Sectional', tier: 'T1', count: 25, mins: 8,  mark: '+2 / -0.50', desc: 'Polity, History, Science, Geography & Static GK sprint.' },
+    { key: 'Computer',  dbSubj: 'Computer',  title: 'Tier-2 Computer Sectional',   tier: 'T2', count: 20, mins: 10, mark: '+3 / -1.00', desc: 'Qualifying Paper-I Module-II: Networking, MS Office, OS & Cyber.' }
+  ];
+
+  async function fetchSubjectPool(dbSubj) {
+    var pool = [];
+    // 1. Try live Supabase first
+    if (navigator.onLine) {
+      try {
+        var url = SB_URL + '/rest/v1/questions?select=id,subject,topic,pattern,q,opts,ans,sol,shift,diff&subject=eq.' +
+          encodeURIComponent(dbSubj) + '&order=id.asc&limit=500';
+        var res = await fetch(url, {
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+        });
+        if (res.ok) {
+          var rows = await res.json();
+          if (Array.isArray(rows) && rows.length) {
+            pool = rows.map(function(r) {
+              var opts = [];
+              try { opts = Array.isArray(r.opts) ? r.opts : JSON.parse(r.opts || '[]'); } catch (_) {}
+              return {
+                _dbId: r.id,
+                id: 'sec_sb_' + r.id,
+                subject: dbSubj,
+                topic: String(r.topic || 'General').trim(),
+                pattern: String(r.pattern || r.topic || 'General').trim(),
+                q: String(r.q || ''),
+                opts: opts,
+                ans: Number(r.ans || 0),
+                sol: String(r.sol || ''),
+                shift: String(r.shift || ''),
+                diff: Number(r.diff || 2)
+              };
+            }).filter(function(x) { return x.q && x.opts.length >= 2; });
+          }
+        }
+      } catch (_) {}
+    }
+    // 2. Fallback to v100 cache or window._cloudQuestions
+    if (!pool.length) {
+      try {
+        var cached = JSON.parse(localStorage.getItem(V100_CACHE_PREFIX + dbSubj) || 'null');
+        if (cached && Array.isArray(cached.rows) && cached.rows.length) pool = cached.rows;
+      } catch (_) {}
+    }
+    if (!pool.length && Array.isArray(window._cloudQuestions)) {
+      pool = window._cloudQuestions.filter(function(q) {
+        return normSubj(q.subject) === normSubj(dbSubj);
+      });
+    }
+    return pool;
+  }
+
+  async function launchSectionalMock(specKey) {
+    var spec = SECTIONAL_SPECS.find(function(s) { return s.key === specKey; });
+    if (!spec) return;
+    if (typeof window.__v86LaunchPaper !== 'function') {
+      if (typeof toast === 'function') toast('Mock engine still loading, try again in a second.');
+      return;
+    }
+    if (typeof toast === 'function') toast('Building fresh ' + spec.title + ' (' + spec.count + ' Qs · ' + spec.mins + ' min)...');
+    var pool = await fetchSubjectPool(spec.dbSubj);
+    if (!pool.length) {
+      if (typeof toast === 'function') toast('No questions available offline for ' + spec.key + '. Connect to internet once.');
+      return;
+    }
+    var curMap = loadJSON(SEC_CUR_KEY, {});
+    var setNum = Number(curMap[spec.key] || 0) + 1;
+    var offset = ((setNum - 1) * spec.count) % pool.length;
+    var chosen = [];
+    for (var i = 0; i < Math.min(spec.count, pool.length); i++) {
+      chosen.push(pool[(offset + i) % pool.length]);
+    }
+    curMap[spec.key] = setNum;
+    saveJSON(SEC_CUR_KEY, curMap);
+    renderSectionalMocksCard();
+
+    var paper = {
+      id: 'v101_sec_' + spec.key.toLowerCase() + '_set' + setNum,
+      title: spec.title + ' · Set ' + setNum,
+      tier: spec.tier,
+      mockKind: 'sectional',
+      sections: [{
+        name: spec.title,
+        subject: spec.dbSubj,
+        mins: spec.mins,
+        targetCount: spec.count,
+        questions: chosen
+      }]
+    };
+    window.__v86LaunchPaper(paper);
+  }
+
+  function renderSectionalMocksCard() {
+    var lobby = document.getElementById('rgLobby');
+    if (!lobby) return;
+    var card = document.getElementById('v101SectionalCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v101SectionalCard';
+      card.className = 'glass card v101-card';
+      var host = document.getElementById('v91MockLibraryHost');
+      if (host && host.parentNode === lobby) {
+        host.insertAdjacentElement('afterend', card);
+      } else {
+        lobby.appendChild(card);
+      }
+    }
+    var curMap = loadJSON(SEC_CUR_KEY, {});
+    var html = '' +
+      '<div class="card-header">' +
+        '<div>' +
+          '<div class="card-title">Timed Sectional Mocks (Tier-1 &amp; Tier-2 Drills)</div>' +
+          '<div class="card-sub">Rotating non-overlapping sets pulled directly from your live Supabase bank. Scores log into Mock-Only Analytics.</div>' +
+        '</div>' +
+        '<span class="chip">5 Sectional Drills</span>' +
+      '</div>' +
+      '<div class="v101-sec-grid">';
+
+    SECTIONAL_SPECS.forEach(function(s) {
+      var doneSets = Number(curMap[s.key] || 0);
+      var nextSet = doneSets + 1;
+      html += '' +
+        '<div class="v101-sec-item">' +
+          '<div class="v101-sec-title">' +
+            '<span>' + esc(s.title) + '</span>' +
+            '<span class="chip" style="font-size:11px;">' + esc(s.tier) + '</span>' +
+          '</div>' +
+          '<div class="v101-sec-meta">' +
+            '<strong>' + s.count + ' Qs · ' + s.mins + ' min</strong> (' + esc(s.mark) + ')<br>' +
+            esc(s.desc) +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;">' +
+            '<span style="font-size:11.5px;color:var(--muted,#94a3b8);">' + (doneSets ? ('Completed: ' + doneSets + ' set' + (doneSets > 1 ? 's' : '')) : 'Fresh Set 1 ready') + '</span>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-v101-sec="' + esc(s.key) + '">Start Set ' + nextSet + '</button>' +
+          '</div>' +
+        '</div>';
+    });
+
+    html += '</div>';
+    card.innerHTML = html;
+    card.querySelectorAll('[data-v101-sec]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        launchSectionalMock(btn.getAttribute('data-v101-sec'));
+      });
+    });
+  }
+
+  /* ==================================================================
+     2. AUTO-CAPTURE MISTAKE VAULT (FROM MOCKS + LIVE CHAPTERS)
+     ================================================================== */
+  var mvFilterSubj = 'All';
+  var mvFilterSrc = 'all';
+  var mvDrill = null; // { queue: [], idx: 0, answered: false }
+
+  function upsertMistakeItem(item) {
+    if (!item || !item.q || !Array.isArray(item.opts) || item.opts.length < 2) return false;
+    var store = loadJSON(MV_KEY, { items: {} });
+    if (!store.items) store.items = {};
+    var key = item.id || hashStr(item.subject + '|' + item.q.slice(0, 140));
+    var prev = store.items[key];
+    var now = Date.now();
+    store.items[key] = {
+      id: key,
+      subject: normSubj(item.subject),
+      topic: String(item.topic || 'General').trim(),
+      source: String(item.source || 'Mock Test'),
+      sourceType: item.sourceType || 'mock', // 'mock' | 'chapter'
+      status: item.status || 'wrong', // 'wrong' | 'skipped'
+      q: String(item.q),
+      opts: item.opts.slice(0, 4),
+      ans: Number(item.ans || 0),
+      sol: String(item.sol || ''),
+      timeSpent: Number(item.timeSpent || 0),
+      streak: 0, // needs 2 consecutive right answers to master
+      mastered: false,
+      hits: prev ? (Number(prev.hits || 1) + 1) : 1,
+      updatedAt: now
+    };
+    saveJSON(MV_KEY, store);
+    return true;
+  }
+
+  function ingestLatestMockAttemptIntoVault() {
+    var mockStore = loadJSON(MOCK_KEY, null);
+    if (!mockStore || !Array.isArray(mockStore.attempts) || !mockStore.attempts.length) return;
+    var latest = mockStore.attempts[mockStore.attempts.length - 1];
+    if (!latest) return;
+    var items = Array.isArray(latest.allItems) && latest.allItems.length
+      ? latest.allItems
+      : (Array.isArray(latest.mistakes) ? latest.mistakes : []);
+    if (!items.length) return;
+    var store = loadJSON(MV_KEY, { items: {}, lastMockIngestId: '' });
+    var runKey = String(latest.id || latest.ts || '');
+    if (store.lastMockIngestId === runKey) return;
+    if (!store.items) store.items = {};
+    var added = 0;
+    items.forEach(function(it) {
+      var st = String(it.status || '').toLowerCase();
+      var isWrong = st === 'wrong' || (it.userAns != null && Number(it.userAns) !== Number(it.ans));
+      var isSkipped = st === 'skipped' || st === 'unanswered' || it.userAns == null;
+      if (!isWrong && !isSkipped) return;
+      if (!it.q || !Array.isArray(it.opts) || it.opts.length < 2) return;
+      var k = hashStr(normSubj(it.subject) + '|' + String(it.q).slice(0, 140));
+      var prev = store.items[k];
+      store.items[k] = {
+        id: k,
+        subject: normSubj(it.subject),
+        topic: String(it.topic || 'General').trim(),
+        source: String(latest.title || latest.paperTitle || 'Mock Test'),
+        sourceType: 'mock',
+        status: isWrong ? 'wrong' : 'skipped',
+        q: String(it.q),
+        opts: it.opts.slice(0, 4),
+        ans: Number(it.ans || 0),
+        sol: String(it.sol || ''),
+        timeSpent: Number(it.timeSpent || 0),
+        streak: 0,
+        mastered: false,
+        hits: prev ? (Number(prev.hits || 1) + 1) : 1,
+        updatedAt: Date.now()
+      };
+      added++;
+    });
+    store.lastMockIngestId = runKey;
+    if (added > 0) {
+      saveJSON(MV_KEY, store);
+      renderAutoMistakeVault();
+    } else {
+      try { localStorage.setItem(MV_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+  }
+
+  function ingestV100ChapterWrongIntoVault() {
+    var prog = loadJSON(V100_PROG_KEY, {});
+    var wrongIds = Object.keys(prog).filter(function(id) { return prog[id] && prog[id].ok === false; });
+    if (!wrongIds.length) return;
+    var store = loadJSON(MV_KEY, { items: {} });
+    if (!store.items) store.items = {};
+    var changed = false;
+    ['English', 'Reasoning', 'GS', 'Computer'].forEach(function(subj) {
+      var cached = loadJSON(V100_CACHE_PREFIX + subj, null);
+      var rows = (cached && Array.isArray(cached.rows)) ? cached.rows : [];
+      if (!rows.length) return;
+      var byId = {};
+      rows.forEach(function(r) { byId[r.id] = r; });
+      wrongIds.forEach(function(wid) {
+        var r = byId[wid];
+        if (!r || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) return;
+        var k = hashStr(normSubj(subj) + '|' + String(r.q).slice(0, 140));
+        var prev = store.items[k];
+        if (prev && Number(prev.updatedAt || 0) >= Number(prog[wid].ts || 0)) return;
+        store.items[k] = {
+          id: k,
+          subject: normSubj(subj),
+          topic: String(r.topic || 'General').trim(),
+          source: subj + ' · ' + String(r.topic || 'Chapter'),
+          sourceType: 'chapter',
+          status: 'wrong',
+          q: String(r.q),
+          opts: r.opts.slice(0, 4),
+          ans: Number(r.ans || 0),
+          sol: String(r.sol || ''),
+          timeSpent: 0,
+          streak: 0,
+          mastered: false,
+          hits: prev ? (Number(prev.hits || 1) + 1) : 1,
+          updatedAt: Number(prog[wid].ts || Date.now())
+        };
+        changed = true;
+      });
+    });
+    if (changed) {
+      saveJSON(MV_KEY, store);
+      renderAutoMistakeVault();
+    }
+  }
+
+  function getFilteredMistakes() {
+    var store = loadJSON(MV_KEY, { items: {} });
+    var all = Object.keys(store.items || {}).map(function(k) { return store.items[k]; });
+    var active = all.filter(function(x) { return x && !x.mastered; });
+    var filtered = active.filter(function(x) {
+      if (mvFilterSubj !== 'All' && normSubj(x.subject) !== mvFilterSubj) return false;
+      if (mvFilterSrc === 'mock' && x.sourceType !== 'mock') return false;
+      if (mvFilterSrc === 'chapter' && x.sourceType !== 'chapter') return false;
+      if (mvFilterSrc === 'wrong' && x.status !== 'wrong') return false;
+      if (mvFilterSrc === 'skipped' && x.status !== 'skipped') return false;
+      return true;
+    });
+    filtered.sort(function(a, b) { return Number(b.updatedAt || 0) - Number(a.updatedAt || 0); });
+    return { all: all, active: active, filtered: filtered };
+  }
+
+  function renderAutoMistakeVault() {
+    var tab = document.getElementById('tab-shadows');
+    if (!tab) return;
+    var wrap = tab.firstElementChild || tab;
+    var card = document.getElementById('v101AutoMistakeCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v101AutoMistakeCard';
+      card.className = 'glass card';
+      wrap.insertBefore(card, wrap.firstChild);
+    }
+
+    var res = getFilteredMistakes();
+    var fromMocks = res.active.filter(function(x) { return x.sourceType === 'mock'; }).length;
+    var fromChaps = res.active.filter(function(x) { return x.sourceType === 'chapter'; }).length;
+    var mastered = res.all.filter(function(x) { return x && x.mastered; }).length;
+
+    // Active Re-attempt Drill UI
+    if (mvDrill && mvDrill.queue.length) {
+      var cur = mvDrill.queue[mvDrill.idx];
+      if (!cur) {
+        mvDrill = null;
+        renderAutoMistakeVault();
+        return;
+      }
+      var optHtml = cur.opts.map(function(o, oi) {
+        var cls = 'v101-opt-btn';
+        if (mvDrill.answered) {
+          if (oi === cur.ans) cls += ' correct';
+          else if (oi === mvDrill.picked) cls += ' wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-v101-mv-opt="' + oi + '"' + (mvDrill.answered ? ' disabled' : '') + '>' +
+          '<strong>(' + String.fromCharCode(65 + oi) + ')</strong> ' + esc(o) + '</button>';
+      }).join('');
+
+      card.innerHTML = '' +
+        '<div class="card-header">' +
+          '<div>' +
+            '<div class="card-title">Re-attempt Mistakes (' + (mvDrill.idx + 1) + ' / ' + mvDrill.queue.length + ')</div>' +
+            '<div class="card-sub">' + esc(cur.subject) + ' · ' + esc(cur.topic) + ' · Source: ' + esc(cur.source) + ' · Mastery streak: ' + Number(cur.streak || 0) + '/2</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm" id="v101MvExitDrill">Exit Drill</button>' +
+        '</div>' +
+        '<div class="v101-q-text" style="font-size:15px;">' + esc(cur.q) + '</div>' +
+        '<div class="v101-opt-grid">' + optHtml + '</div>' +
+        (mvDrill.answered ? (
+          '<div class="v101-sol">' +
+            '<strong>' + (mvDrill.picked === cur.ans ? 'Correct — Mastery progress updated (' + Math.min(2, Number(cur.streak || 0) + 1) + '/2)' : 'Incorrect — Streak reset to 0/2') + '</strong><br>' +
+            (cur.sol ? esc(cur.sol) : ('Correct answer: (' + String.fromCharCode(65 + cur.ans) + ') ' + esc(cur.opts[cur.ans] || ''))) +
+          '</div>' +
+          '<div style="margin-top:12px;display:flex;justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="v101MvNextBtn">' + (mvDrill.idx + 1 < mvDrill.queue.length ? 'Next Mistake →' : 'Finish Drill') + '</button>' +
+          '</div>'
+        ) : '');
+
+      card.querySelector('#v101MvExitDrill').addEventListener('click', function() {
+        mvDrill = null;
+        renderAutoMistakeVault();
+      });
+      card.querySelectorAll('[data-v101-mv-opt]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var oi = Number(btn.getAttribute('data-v101-mv-opt'));
+          mvDrill.answered = true;
+          mvDrill.picked = oi;
+          var st = loadJSON(MV_KEY, { items: {} });
+          var rec = st.items && st.items[cur.id];
+          if (rec) {
+            if (oi === cur.ans) {
+              rec.streak = Number(rec.streak || 0) + 1;
+              if (rec.streak >= 2) rec.mastered = true;
+            } else {
+              rec.streak = 0;
+              rec.mastered = false;
+            }
+            rec.updatedAt = Date.now();
+            saveJSON(MV_KEY, st);
+          }
+          renderAutoMistakeVault();
+        });
+      });
+      var nextBtn = card.querySelector('#v101MvNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+          if (mvDrill.idx + 1 < mvDrill.queue.length) {
+            mvDrill.idx++;
+            mvDrill.answered = false;
+            mvDrill.picked = null;
+          } else {
+            mvDrill = null;
+          }
+          renderAutoMistakeVault();
+        });
+      }
+      return;
+    }
+
+    // Main Vault Dashboard UI
+    var subjs = ['All', 'Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+    var srcs = [
+      ['all', 'All Sources'],
+      ['mock', 'Mocks Only'],
+      ['chapter', 'Chapters Only'],
+      ['wrong', 'Wrong Only'],
+      ['skipped', 'Skipped Only']
+    ];
+
+    var rowsHtml = '';
+    if (!res.filtered.length) {
+      rowsHtml = '<div class="v101-row" style="color:var(--muted,#94a3b8);text-align:center;padding:22px;">' +
+        'No active mistakes in this filter. Wrong and skipped questions from Tier-1 Mocks, Tier-2 Mocks, Sectional Mocks, and Chapter Practice appear here automatically.' +
+        '</div>';
+    } else {
+      rowsHtml = res.filtered.slice(0, 40).map(function(m) {
+        return '<div class="v101-row">' +
+          '<div class="v101-row-head">' +
+            '<span><strong>' + esc(m.subject) + '</strong> · ' + esc(m.topic) + ' · <span class="' + (m.status === 'wrong' ? 'v101-badge-bad' : 'v101-badge-warn') + '">' + esc(m.status.toUpperCase()) + '</span></span>' +
+            '<span>' + esc(m.source) + (m.timeSpent ? (' · ' + fmtSec(m.timeSpent)) : '') + ' · Streak ' + Number(m.streak || 0) + '/2</span>' +
+          '</div>' +
+          '<div class="v101-q-text">' + esc(m.q.length > 220 ? (m.q.slice(0, 220) + '...') : m.q) + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-v101-mv-one="' + esc(m.id) + '">Re-attempt</button>' +
+            '<button type="button" class="btn btn-sm" data-v101-mv-done="' + esc(m.id) + '">Mark Mastered</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    card.innerHTML = '' +
+      '<div class="card-header">' +
+        '<div>' +
+          '<div class="card-title">Auto-Captured Mock &amp; Chapter Mistakes</div>' +
+          '<div class="card-sub">Every wrong or skipped question from Mocks &amp; Live Chapter Practice is logged here automatically. Solve twice in a row to master.</div>' +
+        '</div>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="v101MvStartBtn"' + (res.filtered.length ? '' : ' disabled') + '>Re-attempt Mistakes (' + res.filtered.length + ')</button>' +
+      '</div>' +
+      '<div class="v101-kpi-row">' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Active Queue</div><div class="v101-kpi-val">' + res.active.length + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">From Mocks</div><div class="v101-kpi-val">' + fromMocks + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">From Chapters</div><div class="v101-kpi-val">' + fromChaps + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Mastered (2/2)</div><div class="v101-kpi-val v101-badge-ok">' + mastered + '</div></div>' +
+      '</div>' +
+      '<div class="v101-pill-bar">' +
+        subjs.map(function(s) {
+          return '<button type="button" class="v101-pill' + (mvFilterSubj === s ? ' active' : '') + '" data-v101-mv-subj="' + s + '">' + s + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="v101-pill-bar">' +
+        srcs.map(function(pair) {
+          return '<button type="button" class="v101-pill' + (mvFilterSrc === pair[0] ? ' active' : '') + '" data-v101-mv-src="' + pair[0] + '">' + pair[1] + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="v101-list">' + rowsHtml + '</div>';
+
+    card.querySelector('#v101MvStartBtn').addEventListener('click', function() {
+      if (!res.filtered.length) return;
+      mvDrill = { queue: res.filtered.slice(0, 30), idx: 0, answered: false, picked: null };
+      renderAutoMistakeVault();
+    });
+    card.querySelectorAll('[data-v101-mv-subj]').forEach(function(b) {
+      b.addEventListener('click', function() { mvFilterSubj = b.getAttribute('data-v101-mv-subj'); renderAutoMistakeVault(); });
+    });
+    card.querySelectorAll('[data-v101-mv-src]').forEach(function(b) {
+      b.addEventListener('click', function() { mvFilterSrc = b.getAttribute('data-v101-mv-src'); renderAutoMistakeVault(); });
+    });
+    card.querySelectorAll('[data-v101-mv-one]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var id = b.getAttribute('data-v101-mv-one');
+        var item = res.filtered.find(function(x) { return x.id === id; });
+        if (item) {
+          mvDrill = { queue: [item], idx: 0, answered: false, picked: null };
+          renderAutoMistakeVault();
+        }
+      });
+    });
+    card.querySelectorAll('[data-v101-mv-done]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var id = b.getAttribute('data-v101-mv-done');
+        var st = loadJSON(MV_KEY, { items: {} });
+        if (st.items && st.items[id]) {
+          st.items[id].mastered = true;
+          st.items[id].streak = 2;
+          st.items[id].updatedAt = Date.now();
+          saveJSON(MV_KEY, st);
+          renderAutoMistakeVault();
+        }
+      });
+    });
+  }
+
+  /* ==================================================================
+     3. DEEPER POST-MOCK REVIEW & TIME-PER-QUESTION ANALYTICS
+     ================================================================== */
+  var postFilter = 'wrong';
+
+  function computeAttemptMetrics(attempt) {
+    var items = Array.isArray(attempt.allItems) ? attempt.allItems : [];
+    var totalT = 0, fastRight = 0, slowRight = 0, timeSinks = 0, wastedSec = 0;
+    var wrongList = [], skippedList = [], slowList = [], sinkList = [];
+    items.forEach(function(it) {
+      var t = Number(it.timeSpent || 0);
+      totalT += t;
+      var st = String(it.status || '').toLowerCase();
+      var isRight = st === 'correct' || (it.userAns != null && Number(it.userAns) === Number(it.ans));
+      var isWrong = st === 'wrong' || (it.userAns != null && Number(it.userAns) !== Number(it.ans));
+      var isSkip = !isRight && !isWrong;
+      if (isWrong) { wrongList.push(it); wastedSec += t; }
+      if (isSkip) { skippedList.push(it); wastedSec += t; }
+      if (t > 60) slowList.push(it);
+      if (isRight && t <= 30) fastRight++;
+      if (isRight && t > 60) slowRight++;
+      if ((isWrong || isSkip) && t > 60) { timeSinks++; sinkList.push(it); }
+    });
+    var avgSec = items.length ? Math.round(totalT / items.length) : 0;
+    var score = Number(attempt.score || 0);
+    var maxScore = Number(attempt.maxScore || 200);
+    var benchmark = maxScore >= 350 ? 325 : (maxScore >= 180 ? 145 : Math.round(maxScore * 0.8));
+    var benchLabel = maxScore >= 350 ? 'Tier-2 Safe Cutoff (325)' : (maxScore >= 180 ? 'Tier-1 Safe Cutoff (145)' : ('Sectional Target (' + benchmark + ')'));
+    return {
+      items: items, avgSec: avgSec, fastRight: fastRight, slowRight: slowRight,
+      timeSinks: timeSinks, wastedSec: wastedSec,
+      wrongList: wrongList, skippedList: skippedList, slowList: slowList, sinkList: sinkList,
+      score: score, maxScore: maxScore, benchmark: benchmark, benchLabel: benchLabel,
+      gap: +(score - benchmark).toFixed(1)
+    };
+  }
+
+  function renderPostMockDeepCard() {
+    var report = document.getElementById('rgReport');
+    if (!report || report.style.display === 'none') return;
+    var mockStore = loadJSON(MOCK_KEY, null);
+    if (!mockStore || !Array.isArray(mockStore.attempts) || !mockStore.attempts.length) return;
+    var latest = mockStore.attempts[mockStore.attempts.length - 1];
+    if (!latest || !Array.isArray(latest.allItems) || !latest.allItems.length) return;
+
+    var m = computeAttemptMetrics(latest);
+    var box = document.getElementById('v101PostMockDeepCard');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'v101PostMockDeepCard';
+      box.className = 'v101-row';
+      box.style.marginBottom = '16px';
+      report.insertBefore(box, report.firstChild);
+    }
+
+    var filterMap = {
+      all: m.items,
+      wrong: m.wrongList,
+      skipped: m.skippedList,
+      slow: m.slowList,
+      sinks: m.sinkList
+    };
+    var list = filterMap[postFilter] || m.wrongList;
+    var pct = Math.min(100, Math.max(0, Math.round((m.score / Math.max(1, m.maxScore)) * 100)));
+
+    var listHtml = !list.length
+      ? '<div style="padding:14px;color:var(--muted,#94a3b8);font-size:13px;">No questions match this filter.</div>'
+      : list.slice(0, 35).map(function(it, idx) {
+          var ua = it.userAns;
+          var isRight = ua != null && Number(ua) === Number(it.ans);
+          var tag = ua == null ? '<span class="v101-badge-warn">SKIPPED</span>' : (isRight ? '<span class="v101-badge-ok">CORRECT</span>' : '<span class="v101-badge-bad">WRONG</span>');
+          var tBadge = Number(it.timeSpent || 0) > 60 ? ('<span class="v101-badge-bad">' + fmtSec(it.timeSpent) + ' (Slow)</span>') : fmtSec(it.timeSpent);
+          return '<div class="v101-row">' +
+            '<div class="v101-row-head">' +
+              '<span>#' + (idx + 1) + ' · <strong>' + esc(normSubj(it.subject)) + '</strong> · ' + esc(it.topic || 'General') + ' · ' + tag + '</span>' +
+              '<span>Time: ' + tBadge + '</span>' +
+            '</div>' +
+            '<div class="v101-q-text">' + esc(it.q || '') + '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted,#94a3b8);">' +
+              'Your answer: <strong>' + (ua == null ? 'Not attempted' : ('(' + String.fromCharCode(65 + Number(ua)) + ') ' + esc((it.opts || [])[ua] || ''))) + '</strong>' +
+              ' &nbsp;|&nbsp; Correct: <strong class="v101-badge-ok">(' + String.fromCharCode(65 + Number(it.ans || 0)) + ') ' + esc((it.opts || [])[it.ans || 0] || '') + '</strong>' +
+            '</div>' +
+            (it.sol ? ('<div class="v101-sol">' + esc(it.sol) + '</div>') : '') +
+          '</div>';
+        }).join('');
+
+    box.innerHTML = '' +
+      '<div class="card-header" style="margin-bottom:8px;">' +
+        '<div>' +
+          '<div class="card-title">Deep Time &amp; Cutoff Analysis</div>' +
+          '<div class="card-sub">' + esc(m.benchLabel) + ': <strong class="' + (m.gap >= 0 ? 'v101-badge-ok' : 'v101-badge-bad') + '">' + (m.gap >= 0 ? ('+' + m.gap + ' above safe cutoff') : (m.gap + ' to safe cutoff')) + '</strong></div>' +
+        '</div>' +
+        '<span class="chip">' + m.score + ' / ' + m.maxScore + ' (' + pct + '%)</span>' +
+      '</div>' +
+      '<div class="v101-bar-track"><div class="v101-bar-fill" style="width:' + pct + '%;"></div></div>' +
+      '<div class="v101-kpi-row">' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Avg Time / Q</div><div class="v101-kpi-val">' + fmtSec(m.avgSec) + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Fast &amp; Right (&le;30s)</div><div class="v101-kpi-val v101-badge-ok">' + m.fastRight + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Time Sinks (&gt;60s Wrong/Skip)</div><div class="v101-kpi-val ' + (m.timeSinks ? 'v101-badge-bad' : 'v101-badge-ok') + '">' + m.timeSinks + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Time Lost (Wrong + Skip)</div><div class="v101-kpi-val">' + fmtSec(m.wastedSec) + '</div></div>' +
+      '</div>' +
+      '<div class="v101-pill-bar">' +
+        '<button type="button" class="v101-pill' + (postFilter === 'wrong' ? ' active' : '') + '" data-v101-pf="wrong">Wrong (' + m.wrongList.length + ')</button>' +
+        '<button type="button" class="v101-pill' + (postFilter === 'skipped' ? ' active' : '') + '" data-v101-pf="skipped">Skipped (' + m.skippedList.length + ')</button>' +
+        '<button type="button" class="v101-pill' + (postFilter === 'sinks' ? ' active' : '') + '" data-v101-pf="sinks">Time Sinks &gt;60s (' + m.sinkList.length + ')</button>' +
+        '<button type="button" class="v101-pill' + (postFilter === 'slow' ? ' active' : '') + '" data-v101-pf="slow">All Slow &gt;60s (' + m.slowList.length + ')</button>' +
+        '<button type="button" class="v101-pill' + (postFilter === 'all' ? ' active' : '') + '" data-v101-pf="all">All (' + m.items.length + ')</button>' +
+      '</div>' +
+      '<div class="v101-list">' + listHtml + '</div>';
+
+    box.querySelectorAll('[data-v101-pf]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        postFilter = b.getAttribute('data-v101-pf');
+        renderPostMockDeepCard();
+      });
+    });
+  }
+
+  function renderAnalyticsTimeSummary() {
+    var panel = document.getElementById('dashPanel-analytics');
+    if (!panel) return;
+    var mockStore = loadJSON(MOCK_KEY, null);
+    var attempts = (mockStore && Array.isArray(mockStore.attempts)) ? mockStore.attempts : [];
+    var card = document.getElementById('v101TimeAnalyticsCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v101TimeAnalyticsCard';
+      card.className = 'glass card v101-card';
+      var banner = document.getElementById('v95MockAnalyticsBanner');
+      if (banner && banner.parentNode === panel) banner.insertAdjacentElement('afterend', card);
+      else panel.insertBefore(card, panel.firstChild);
+    }
+    if (!attempts.length) {
+      card.innerHTML = '<div class="card-title">Time Efficiency &amp; Cutoff Readiness</div>' +
+        '<div class="card-sub" style="margin-top:4px;">Complete any Tier-1, Tier-2, or Sectional Mock to unlock Time-Sink tracking and cutoff benchmarks.</div>';
+      return;
+    }
+    var recent = attempts.slice(-10);
+    var sumAvg = 0, totalSinks = 0, totalFast = 0, counted = 0;
+    recent.forEach(function(a) {
+      if (!Array.isArray(a.allItems) || !a.allItems.length) return;
+      var m = computeAttemptMetrics(a);
+      sumAvg += m.avgSec;
+      totalSinks += m.timeSinks;
+      totalFast += m.fastRight;
+      counted++;
+    });
+    var latest = attempts[attempts.length - 1];
+    var lm = computeAttemptMetrics(latest);
+    card.innerHTML = '' +
+      '<div class="card-header" style="margin-bottom:4px;">' +
+        '<div>' +
+          '<div class="card-title">Time Efficiency &amp; Cutoff Readiness</div>' +
+          '<div class="card-sub">Aggregated across your last ' + recent.length + ' mock attempt' + (recent.length > 1 ? 's' : '') + ' · Latest: ' + esc(latest.title || 'Mock') + '</div>' +
+        '</div>' +
+        '<span class="chip">' + (lm.gap >= 0 ? ('+' + lm.gap + ' vs Cutoff') : (lm.gap + ' to Cutoff')) + '</span>' +
+      '</div>' +
+      '<div class="v101-kpi-row">' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Avg Pace / Q</div><div class="v101-kpi-val">' + (counted ? fmtSec(sumAvg / counted) : '—') + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Fast &amp; Right (&le;30s)</div><div class="v101-kpi-val v101-badge-ok">' + totalFast + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Total Time Sinks (&gt;60s)</div><div class="v101-kpi-val ' + (totalSinks ? 'v101-badge-bad' : 'v101-badge-ok') + '">' + totalSinks + '</div></div>' +
+        '<div class="v101-kpi"><div class="v101-kpi-lbl">Latest Benchmark</div><div class="v101-kpi-val">' + lm.score + ' / ' + lm.benchmark + '</div></div>' +
+      '</div>';
+  }
+
+  /* ==================================================================
+     5. FULL BLACKBOOK VOCAB HUB (OWS + IDIOMS + SYN/ANT + SPELLINGS)
+     ================================================================== */
+  var bbActiveTab = 'ows'; // 'ows' | 'idioms' | 'synant' | 'spelling'
+  var bbSearch = '';
+  var bbFilter = 'all'; // 'all' | 'due' | 'mastered'
+  var bbDrill = null;   // { cat, queue, idx, answered, picked, subMode }
+
+  function getBbStore() {
+    var s = loadJSON(BB_KEY, { idioms: {}, synant: {}, spelling: {} });
+    if (!s.idioms) s.idioms = {};
+    if (!s.synant) s.synant = {};
+    if (!s.spelling) s.spelling = {};
+    return s;
+  }
+
+  function recordBbResult(cat, idx, ok) {
+    var st = getBbStore();
+    var rec = st[cat][idx] || { box: 0, ts: 0 };
+    rec.box = ok ? Math.min(5, Number(rec.box || 0) + 1) : 0;
+    rec.ts = Date.now();
+    st[cat][idx] = rec;
+    saveJSON(BB_KEY, st);
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildBbMcq(cat, idx, subMode) {
+    if (cat === 'idioms') {
+      var row = IDIOMS_DATA[idx];
+      var distractors = shuffle(IDIOMS_DATA.filter(function(_, i) { return i !== idx; })).slice(0, 3).map(function(x) { return x[1]; });
+      var opts = shuffle([row[1]].concat(distractors));
+      return {
+        prompt: 'What is the meaning of the idiom: "' + row[0] + '"?',
+        meta: 'SSC CGL Repeated · ' + row[2],
+        opts: opts,
+        ans: opts.indexOf(row[1]),
+        sol: 'Example: ' + row[3]
+      };
+    }
+    if (cat === 'synant') {
+      var row2 = SYN_ANT_DATA[idx];
+      var isAnt = subMode === 'ant';
+      var correct = (isAnt ? row2[3] : row2[2]).split(',')[0].trim();
+      var pool = SYN_ANT_DATA.filter(function(_, i) { return i !== idx; }).map(function(x) {
+        return (isAnt ? x[3] : x[2]).split(',')[0].trim();
+      });
+      var opts2 = shuffle([correct].concat(shuffle(pool).slice(0, 3)));
+      return {
+        prompt: 'Select the most appropriate ' + (isAnt ? 'ANTONYM' : 'SYNONYM') + ' of: "' + row2[0] + '"',
+        meta: 'Meaning: ' + row2[1] + ' · ' + row2[4],
+        opts: opts2,
+        ans: opts2.indexOf(correct),
+        sol: 'Synonyms: ' + row2[2] + '  |  Antonyms: ' + row2[3]
+      };
+    }
+    // spelling
+    var row3 = SPELLING_DATA[idx];
+    var opts3 = shuffle([row3[0]].concat(row3[1]));
+    return {
+      prompt: 'Identify the CORRECTLY spelled word:',
+      meta: 'SSC CGL High-Frequency Spelling PYQ',
+      opts: opts3,
+      ans: opts3.indexOf(row3[0]),
+      sol: 'Memory Tip: ' + row3[2]
+    };
+  }
+
+  function mountBlackbookHubSwitcher() {
+    var tabOws = document.getElementById('tab-ows');
+    if (!tabOws) return;
+    if (!document.getElementById('v101BbHubBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'v101BbHubBar';
+      bar.className = 'v101-hub-tabs';
+      tabOws.insertBefore(bar, tabOws.firstChild);
+    }
+    if (!document.getElementById('v101BbHubPanel')) {
+      var panel = document.createElement('div');
+      panel.id = 'v101BbHubPanel';
+      panel.style.display = 'none';
+      var barEl = document.getElementById('v101BbHubBar');
+      barEl.insertAdjacentElement('afterend', panel);
+    }
+    renderBlackbookHubPanel();
+  }
+
+  function renderBlackbookHubPanel() {
+    var tabOws = document.getElementById('tab-ows');
+    var bar = document.getElementById('v101BbHubBar');
+    var panel = document.getElementById('v101BbHubPanel');
+    if (!tabOws || !bar || !panel) return;
+
+    var tabs = [
+      ['ows', 'One Word Substitution (2,033)'],
+      ['idioms', 'Idioms & Phrases (' + IDIOMS_DATA.length + ')'],
+      ['synant', 'Synonyms & Antonyms (' + SYN_ANT_DATA.length + ')'],
+      ['spelling', 'Spelling Errors (' + SPELLING_DATA.length + ')']
+    ];
+    bar.innerHTML = tabs.map(function(t) {
+      return '<button type="button" class="v101-hub-tab' + (bbActiveTab === t[0] ? ' active' : '') + '" data-v101-bb-tab="' + t[0] + '">' + esc(t[1]) + '</button>';
+    }).join('');
+    bar.querySelectorAll('[data-v101-bb-tab]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        bbActiveTab = b.getAttribute('data-v101-bb-tab');
+        bbDrill = null;
+        bbSearch = '';
+        renderBlackbookHubPanel();
+      });
+    });
+
+    // Toggle existing OWS children vs new hub panel
+    Array.prototype.forEach.call(tabOws.children, function(ch) {
+      if (ch.id === 'v101BbHubBar' || ch.id === 'v101BbHubPanel') return;
+      ch.style.display = (bbActiveTab === 'ows') ? '' : 'none';
+    });
+    if (bbActiveTab === 'ows') {
+      panel.style.display = 'none';
+      return;
+    }
+    panel.style.display = 'block';
+
+    var st = getBbStore();
+    var cat = bbActiveTab;
+    var dataset = cat === 'idioms' ? IDIOMS_DATA : (cat === 'synant' ? SYN_ANT_DATA : SPELLING_DATA);
+    var prog = st[cat] || {};
+    var masteredCnt = Object.keys(prog).filter(function(k) { return Number((prog[k] || {}).box || 0) >= 3; }).length;
+    var learningCnt = Object.keys(prog).filter(function(k) { var b = Number((prog[k] || {}).box || 0); return b > 0 && b < 3; }).length;
+
+    // Active Drill Stage
+    if (bbDrill && bbDrill.cat === cat) {
+      var curIdx = bbDrill.queue[bbDrill.idx];
+      var qObj = bbDrill.currentMcq || (bbDrill.currentMcq = buildBbMcq(cat, curIdx, bbDrill.subMode));
+      var optsHtml = qObj.opts.map(function(o, oi) {
+        var cls = 'v101-opt-btn';
+        if (bbDrill.answered) {
+          if (oi === qObj.ans) cls += ' correct';
+          else if (oi === bbDrill.picked) cls += ' wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-v101-bb-opt="' + oi + '"' + (bbDrill.answered ? ' disabled' : '') + '>' +
+          '<strong>(' + String.fromCharCode(65 + oi) + ')</strong> ' + esc(o) + '</button>';
+      }).join('');
+
+      panel.innerHTML = '' +
+        '<div class="glass card">' +
+          '<div class="card-header">' +
+            '<div>' +
+              '<div class="card-title">Blackbook Drill · Question ' + (bbDrill.idx + 1) + ' / ' + bbDrill.queue.length + '</div>' +
+              '<div class="card-sub">' + esc(qObj.meta) + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" id="v101BbExit">Exit Drill</button>' +
+          '</div>' +
+          '<div class="v101-q-text" style="font-size:16px;font-weight:600;">' + esc(qObj.prompt) + '</div>' +
+          '<div class="v101-opt-grid">' + optsHtml + '</div>' +
+          (bbDrill.answered ? (
+            '<div class="v101-sol">' +
+              '<strong>' + (bbDrill.picked === qObj.ans ? 'Correct! SRS box promoted.' : 'Incorrect — Reset to Box 0 for review.') + '</strong><br>' +
+              esc(qObj.sol) +
+            '</div>' +
+            '<div style="margin-top:12px;display:flex;justify-content:flex-end;">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="v101BbNext">' + (bbDrill.idx + 1 < bbDrill.queue.length ? 'Next Word →' : 'Finish Session') + '</button>' +
+            '</div>'
+          ) : '') +
+        '</div>';
+
+      panel.querySelector('#v101BbExit').addEventListener('click', function() { bbDrill = null; renderBlackbookHubPanel(); });
+      panel.querySelectorAll('[data-v101-bb-opt]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var oi = Number(b.getAttribute('data-v101-bb-opt'));
+          bbDrill.answered = true;
+          bbDrill.picked = oi;
+          recordBbResult(cat, curIdx, oi === qObj.ans);
+          renderBlackbookHubPanel();
+        });
+      });
+      var nb = panel.querySelector('#v101BbNext');
+      if (nb) {
+        nb.addEventListener('click', function() {
+          if (bbDrill.idx + 1 < bbDrill.queue.length) {
+            bbDrill.idx++;
+            bbDrill.answered = false;
+            bbDrill.picked = null;
+            bbDrill.currentMcq = null;
+          } else {
+            bbDrill = null;
+          }
+          renderBlackbookHubPanel();
+        });
+      }
+      return;
+    }
+
+    // Browse & Launch View
+    var titleMap = {
+      idioms: 'Blackbook Idioms & Phrases (Most-Repeated SSC CGL PYQs)',
+      synant: 'Blackbook Synonyms & Antonyms (Most-Repeated SSC CGL PYQs)',
+      spelling: 'Blackbook Spelling Errors (Most-Repeated SSC CGL Traps)'
+    };
+    var indices = dataset.map(function(_, i) { return i; }).filter(function(i) {
+      var box = Number((prog[i] || {}).box || 0);
+      if (bbFilter === 'due' && box >= 3) return false;
+      if (bbFilter === 'mastered' && box < 3) return false;
+      if (bbSearch) {
+        var hay = JSON.stringify(dataset[i]).toLowerCase();
+        if (hay.indexOf(bbSearch.toLowerCase()) === -1) return false;
+      }
+      return true;
+    });
+
+    var listHtml = indices.map(function(i) {
+      var r = dataset[i];
+      var box = Number((prog[i] || {}).box || 0);
+      var boxBadge = box >= 3 ? '<span class="v101-badge-ok">Mastered (Box ' + box + ')</span>' : ('<span>Box ' + box + '/3</span>');
+      if (cat === 'idioms') {
+        return '<div class="v101-row">' +
+          '<div class="v101-row-head"><span><strong>' + esc(r[0]) + '</strong> · ' + esc(r[2]) + '</span>' + boxBadge + '</div>' +
+          '<div class="v101-q-text" style="margin-bottom:4px;">' + esc(r[1]) + '</div>' +
+          '<div style="font-size:12px;color:var(--muted,#94a3b8);">Ex: ' + esc(r[3]) + '</div>' +
+        '</div>';
+      }
+      if (cat === 'synant') {
+        return '<div class="v101-row">' +
+          '<div class="v101-row-head"><span><strong>' + esc(r[0]) + '</strong> — ' + esc(r[1]) + ' · ' + esc(r[4]) + '</span>' + boxBadge + '</div>' +
+          '<div style="font-size:12.5px;"><strong>Syn:</strong> ' + esc(r[2]) + ' &nbsp;|&nbsp; <strong>Ant:</strong> ' + esc(r[3]) + '</div>' +
+        '</div>';
+      }
+      return '<div class="v101-row">' +
+        '<div class="v101-row-head"><span><strong>' + esc(r[0]) + '</strong></span>' + boxBadge + '</div>' +
+        '<div style="font-size:12.5px;color:var(--muted,#94a3b8);">Common traps: ' + esc(r[1].join(', ')) + ' &nbsp;|&nbsp; <strong>Tip:</strong> ' + esc(r[2]) + '</div>' +
+      '</div>';
+    }).join('');
+
+    panel.innerHTML = '' +
+      '<div class="glass card">' +
+        '<div class="card-header">' +
+          '<div>' +
+            '<div class="card-title">' + esc(titleMap[cat]) + '</div>' +
+            '<div class="card-sub">Solve correctly 3 times to mark Mastered. Progress syncs automatically across devices.</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="v101BbStartBtn">' + (cat === 'synant' ? 'Start Synonym Drill (15)' : 'Start MCQ Drill (15)') + '</button>' +
+            (cat === 'synant' ? '<button type="button" class="btn btn-sm" id="v101BbStartAntBtn">Start Antonym Drill (15)</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="v101-kpi-row">' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Total PYQs</div><div class="v101-kpi-val">' + dataset.length + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Learning</div><div class="v101-kpi-val">' + learningCnt + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Mastered</div><div class="v101-kpi-val v101-badge-ok">' + masteredCnt + '</div></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;">' +
+          '<input type="text" id="v101BbSearch" class="input" placeholder="Search..." value="' + esc(bbSearch) + '" style="width:220px;padding:7px 11px;font-size:13px;" />' +
+          '<button type="button" class="v101-pill' + (bbFilter === 'all' ? ' active' : '') + '" data-v101-bbf="all">All (' + dataset.length + ')</button>' +
+          '<button type="button" class="v101-pill' + (bbFilter === 'due' ? ' active' : '') + '" data-v101-bbf="due">Needs Practice (' + (dataset.length - masteredCnt) + ')</button>' +
+          '<button type="button" class="v101-pill' + (bbFilter === 'mastered' ? ' active' : '') + '" data-v101-bbf="mastered">Mastered (' + masteredCnt + ')</button>' +
+        '</div>' +
+        '<div class="v101-list">' + (listHtml || '<div class="v101-row" style="text-align:center;color:var(--muted,#94a3b8);">No matching entries.</div>') + '</div>' +
+      '</div>';
+
+    function startBbSession(subMode) {
+      var due = dataset.map(function(_, i) { return i; }).filter(function(i) { return Number((prog[i] || {}).box || 0) < 3; });
+      var pool = due.length ? due : dataset.map(function(_, i) { return i; });
+      bbDrill = { cat: cat, queue: shuffle(pool).slice(0, 15), idx: 0, answered: false, picked: null, subMode: subMode || 'syn', currentMcq: null };
+      renderBlackbookHubPanel();
+    }
+    panel.querySelector('#v101BbStartBtn').addEventListener('click', function() { startBbSession('syn'); });
+    var antBtn = panel.querySelector('#v101BbStartAntBtn');
+    if (antBtn) antBtn.addEventListener('click', function() { startBbSession('ant'); });
+    var searchInp = panel.querySelector('#v101BbSearch');
+    if (searchInp) {
+      searchInp.addEventListener('input', function() {
+        bbSearch = searchInp.value;
+        renderBlackbookHubPanel();
+        var el = document.getElementById('v101BbSearch');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+    panel.querySelectorAll('[data-v101-bbf]').forEach(function(b) {
+      b.addEventListener('click', function() { bbFilter = b.getAttribute('data-v101-bbf'); renderBlackbookHubPanel(); });
+    });
+  }
+
+  /* ==================================================================
+     STORAGE HOOKS & DOM OBSERVERS
+     ================================================================== */
+  try {
+    var _prevSet = Storage.prototype.setItem;
+    if (!_prevSet._v101Hooked) {
+      Storage.prototype.setItem = function(k, v) {
+        _prevSet.apply(this, arguments);
+        if (k === MOCK_KEY) {
+          setTimeout(function() {
+            ingestLatestMockAttemptIntoVault();
+            renderPostMockDeepCard();
+            renderAnalyticsTimeSummary();
+          }, 250);
+        } else if (k === V100_PROG_KEY) {
+          setTimeout(function() {
+            ingestV100ChapterWrongIntoVault();
+            queueCloudPush();
+          }, 250);
+        }
+      };
+      Storage.prototype.setItem._v101Hooked = true;
+    }
+  } catch (_) {}
+
+  function initAllV101() {
+    renderSectionalMocksCard();
+    ingestLatestMockAttemptIntoVault();
+    ingestV100ChapterWrongIntoVault();
+    renderAutoMistakeVault();
+    renderAnalyticsTimeSummary();
+    mountBlackbookHubSwitcher();
+    renderPostMockDeepCard();
+
+    var rep = document.getElementById('rgReport');
+    if (rep && !rep._v101Obs) {
+      rep._v101Obs = new MutationObserver(function() {
+        if (rep.style.display !== 'none' && !document.getElementById('v101PostMockDeepCard')) {
+          setTimeout(renderPostMockDeepCard, 120);
+        }
+      });
+      rep._v101Obs.observe(rep, { attributes: true, childList: true, attributeFilter: ['style'] });
+    }
+  }
+
+  // Expose helpers for testing & external refresh
+  window.__v101 = {
+    computeAttemptMetrics: computeAttemptMetrics,
+    buildBbMcq: buildBbMcq,
+    renderSectionalMocksCard: renderSectionalMocksCard,
+    renderAutoMistakeVault: renderAutoMistakeVault,
+    renderPostMockDeepCard: renderPostMockDeepCard,
+    renderBlackbookHubPanel: renderBlackbookHubPanel,
+    IDIOMS_COUNT: IDIOMS_DATA.length,
+    SYN_ANT_COUNT: SYN_ANT_DATA.length,
+    SPELLING_COUNT: SPELLING_DATA.length
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(initAllV101, 450); });
+  } else {
+    setTimeout(initAllV101, 450);
+  }
 })();
 </script>
 
