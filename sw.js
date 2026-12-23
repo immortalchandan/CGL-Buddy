@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v87-2027-target-mocks';
+const CACHE = 'cgl-buddy-v91-clean-2027-mocks';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
