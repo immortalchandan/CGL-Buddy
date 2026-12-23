@@ -8211,6 +8211,70 @@ body::before {
   .v96-skip-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 </style>
+<style id="v97Styles">
+/* V97 DEST Typing Simulator, Topper Gap Bar & Printable Mistake Sheet */
+.v97-dest-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.v97-dest-stat{border:1px solid var(--border);border-radius:9px;padding:9px 11px;background:rgba(255,255,255,.02);}
+.v97-dest-lbl{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.35px;}
+.v97-dest-val{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;}
+.v97-dest-prompt{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:rgba(255,255,255,.02);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.78;max-height:210px;overflow-y:auto;margin-bottom:10px;user-select:none;}
+.v97-ch-ok{color:#4ade80;}
+.v97-ch-err{color:#f87171;background:rgba(239,68,68,.22);border-radius:2px;}
+.v97-ch-cur{background:rgba(99,102,241,.42);color:#fff;border-radius:2px;}
+[data-theme="light"] .v97-ch-ok{color:#15803d;}
+[data-theme="light"] .v97-ch-err{color:#b91c1c;background:rgba(239,68,68,.18);}
+.v97-dest-input{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--border);background:var(--surface,rgba(0,0,0,.22));color:var(--text);padding:12px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;resize:vertical;outline:none;}
+.v97-dest-input:focus{border-color:#6366f1;box-shadow:0 0 0 2px rgba(99,102,241,.2);}
+.v97-dest-verdict{margin-top:10px;padding:11px 13px;border-radius:9px;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);font-size:12.5px;line-height:1.5;}
+.v97-dest-verdict.fail{border-color:rgba(239,68,68,.38);background:rgba(239,68,68,.09);}
+/* Daily Leaderboard Topper-vs-You Section Gap Bar */
+.v97-gap-wrap{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(99,102,241,.045);}
+.v97-gap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px;}
+.v97-gap-cell{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:rgba(255,255,255,.02);}
+.v97-gap-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 4px;position:relative;}
+.v97-gap-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#6366f1,#22c55e);}
+.v97-gap-top{position:absolute;top:0;bottom:0;width:2px;background:#f59e0b;}
+/* Printable Mistake Revision Sheet Modal */
+#v97MistakeSheetModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:20px;overflow-y:auto;}
+#v97MistakeSheetModal.open{display:block;}
+.v97-sheet-box{max-width:860px;margin:0 auto;background:var(--bg,#09090b);border:1px solid var(--border);border-radius:14px;padding:22px;color:var(--text);}
+.v97-sheet-item{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid;}
+@media (max-width: 820px){
+  .v97-dest-hud,.v97-gap-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media print{
+  body > *:not(#v97MistakeSheetModal){display:none!important;}
+  #v97MistakeSheetModal{position:static!important;background:#fff!important;padding:0!important;display:block!important;}
+  .v97-sheet-box{border:none!important;background:#fff!important;color:#111!important;max-width:none!important;padding:0!important;}
+  .v97-no-print{display:none!important;}
+  .v97-sheet-item{border:1px solid #ccc!important;color:#111!important;}
+}
+</style>
+<style id="v98Styles">
+/* V98 Mock Test History Card & Full Post-Test Re-Analysis Modal */
+#v98MockHistoryCard{margin-top:16px;}
+.v98-hist-list{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+.v98-hist-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.018);transition:border-color .15s;}
+.v98-hist-row:hover{border-color:rgba(99,102,241,.48);}
+.v98-kind-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border:1px solid rgba(99,102,241,.38);background:rgba(99,102,241,.12);color:#a5b4fc;margin-right:6px;}
+[data-theme="light"] .v98-kind-badge{color:#4338ca;}
+.v98-sec-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+.v98-sec-pill{font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--border);color:var(--muted);font-variant-numeric:tabular-nums;}
+#v98FullAnalysisModal{display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.76);backdrop-filter:blur(4px);padding:18px;overflow-y:auto;}
+#v98FullAnalysisModal.open{display:block;}
+.v98-modal-box{max-width:920px;margin:0 auto;background:var(--bg,#09090b);border:1px solid var(--border);border-radius:14px;padding:20px;color:var(--text);}
+.v98-an-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0;}
+.v98-an-kpi{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:rgba(255,255,255,.02);}
+.v98-an-qcard{border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:10px;background:rgba(255,255,255,.015);}
+.v98-an-opt{padding:7px 10px;border-radius:7px;border:1px solid var(--border);font-size:12.5px;line-height:1.4;}
+.v98-an-opt.is-right{border-color:#22c55e;background:rgba(34,197,94,.13);color:#4ade80;font-weight:600;}
+.v98-an-opt.is-wrong{border-color:#ef4444;background:rgba(239,68,68,.13);color:#f87171;}
+[data-theme="light"] .v98-an-opt.is-right{color:#15803d;}
+[data-theme="light"] .v98-an-opt.is-wrong{color:#b91c1c;}
+@media (max-width: 780px){
+  .v98-an-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -8875,6 +8939,36 @@ body::before {
         <span class="muted" id="v96ReasHint" style="font-size:11.5px;">Track A · Rule-wise Syllogism, Seating, Coded Blood, Inequalities, Dice &amp; Logic</span>
       </div>
       <div id="v96ReasoningWorkspace" class="v96-workspace"></div>
+<!-- V97_TRACKS_START -->
+      <!-- GA / GS TWO-TRACK SELECTOR (Static GK/NCERT Cards vs 2027 Multi-Statement & Match-the-Following) -->
+      <div id="v97GsTrackWrap" class="v96-track-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.35px;">GA / GS TRACK</span>
+          <div class="seg-group" id="v97GsSeg" style="margin:0;">
+            <button type="button" class="seg-btn active" data-v97-gs="static">Track A · Static GK &amp; NCERT (6 Ch)</button>
+            <button type="button" class="seg-btn" data-v97-gs="multi">Track B · 2027 Multi-Statement &amp; Match (24 Qs)</button>
+            <button type="button" class="seg-btn" data-v97-gs="standard">Standard Drill</button>
+          </div>
+        </div>
+        <span class="muted" id="v97GsHint" style="font-size:11.5px;">Track A · Parmar/NCERT High-Yield Revision Cards + Recall MCQs</span>
+      </div>
+      <div id="v97GsWorkspace" class="v96-workspace"></div>
+
+      <!-- COMPUTER & TIER-2 DEST TYPING TRACK SELECTOR -->
+      <div id="v97CompTrackWrap" class="v96-track-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.35px;">COMPUTER &amp; DEST</span>
+          <div class="seg-group" id="v97CompSeg" style="margin:0;">
+            <button type="button" class="seg-btn active" data-v97-comp="chapters">Track A · Tier-2 Chapters &amp; Cheat Sheets (5 Ch)</button>
+            <button type="button" class="seg-btn" data-v97-comp="dest">Track B · Tier-2 DEST Typing Test (2,000 KD · 15m)</button>
+            <button type="button" class="seg-btn" data-v97-comp="standard">Standard Drill</button>
+          </div>
+        </div>
+        <span class="muted" id="v97CompHint" style="font-size:11.5px;">Track A · Excel, Word/PPT, Networking/OSI, OS/Memory &amp; Cyber Security</span>
+      </div>
+      <div id="v97CompWorkspace" class="v96-workspace"></div>
+<!-- V97_TRACKS_END -->
+
 <!-- V96_TRACKS_END -->
 
       <div id="dgTopicChipsWrap" style="padding-top:8px;margin-bottom:8px;border-top:1px solid var(--border);">
@@ -27362,7 +27456,7 @@ create policy "Users manage own save" on public.hunter_saves
           '<div class="card-sub">Calibrated on actual Oct 2026 Eduquity/AI shifts (60%+ multi-statement GA, situational &amp; rule-check Reasoning, Coordinate/Circle Quant, long-stem English) under hard 15-min sectional locks.</div>' +
         '</div>' +
         '<div class="flex-row" style="gap:8px;flex-wrap:wrap;">' +
-          '<div class="seg-group" id="v87YearFilter"><button type="button" class="seg-btn active" data-yr="all">All (6)</button><button type="button" class="seg-btn" data-yr="2027">2027 Target (4)</button><button type="button" class="seg-btn" data-yr="2026">2026 Pattern (2)</button></div>' +
+          '<div class="seg-group" id="v87YearFilter"><button type="button" class="seg-btn active" data-yr="all">All (8)</button><button type="button" class="seg-btn" data-yr="2027">2027 Tier-1 (4)</button><button type="button" class="seg-btn" data-yr="tier2">Tier-2 Paper-I (2)</button><button type="button" class="seg-btn" data-yr="2026">2026 Pattern (2)</button></div>' +
         '</div>' +
       '</div>' +
       '<div id="v86MockGrid" class="v86-lib-grid"></div>';
@@ -27396,6 +27490,7 @@ create policy "Users manage own save" on public.hunter_saves
     } catch (e) { return {}; }
   }
 
+  window.v86RenderMockLibrary = renderMockLibrary;
   function renderMockLibrary() {
     ensureMockLibraryUI();
     var grid = document.getElementById('v86MockGrid');
@@ -27434,11 +27529,11 @@ create policy "Users manage own save" on public.hunter_saves
           '<div class="v86-mock-sub">' + (p.subtitle || '') + '</div>' +
         '</div>' +
         '<div class="v89-sec-row">' +
-          '<span class="v89-sec-lbl">Sectional (25Q·15m):</span>' +
+          '<span class="v89-sec-lbl">' + (String(p.tier || '').indexOf('2') !== -1 ? 'Sectional (Tier-2):' : 'Sectional (25Q·15m):') + '</span>' +
           secBtns +
         '</div>' +
         '<div class="v86-mock-foot">' +
-          '<span class="muted mono" style="font-size:11.5px;">100 Qs · 4×15m Lock · 200M</span>' +
+          '<span class="muted mono" style="font-size:11.5px;">' + (String(p.tier || '').indexOf('2') !== -1 ? '150 Qs · Tier-2 Paper-I · +3/-1' : '100 Qs · 4×15m Lock · 200M') + '</span>' +
           '<button type="button" class="btn btn-primary btn-sm v86-launch-mock-btn" data-paper-id="' + p.id + '">' + btnLbl + '</button>' +
         '</div>' +
       '</div>';
@@ -28478,7 +28573,7 @@ create policy "Users manage own save" on public.hunter_saves
     var data = loadMockAnalytics();
     var pos = (rg.format === 'T2') ? 3 : 2;
     var neg = (rg.format === 'T2') ? 1 : 0.5;
-    var totalScore = 0, maxScore = 0, totalC = 0, totalW = 0, totalU = 0, totalTime = 0, totalQs = 0, runWrongSec = 0, runSkippedSec = 0, runEgoTraps = [];
+    var totalScore = 0, maxScore = 0, totalC = 0, totalW = 0, totalU = 0, totalTime = 0, totalQs = 0, runWrongSec = 0, runSkippedSec = 0, runEgoTraps = [], runMistakes = [], runAllItems = [];
     var secBreakdown = {};
 
     rg.sections.forEach(function(sec) {
@@ -28499,11 +28594,24 @@ create policy "Users manage own save" on public.hunter_saves
         if (q.patternId && !tsObj.patternId) tsObj.patternId = q.patternId;
 
         var rawSec = Math.max(0, Number(q.timeSpent || 0));
+        var qStatus = (q.userAns === null || q.userAns === undefined) ? 'Skipped' : (q.userAns === q.ans ? 'Correct' : 'Wrong');
+        if (runAllItems.length < 160) {
+          runAllItems.push({
+            subject: sk, topic: topicName, patternId: q.patternId || '',
+            status: qStatus, sec: Math.round(rawSec), egoTrap: (qStatus !== 'Correct' && rawSec >= 45),
+            stem: String(q.stem || q.q || ''), opts: Array.isArray(q.opts) ? q.opts : [],
+            ans: q.ans, userAns: (q.userAns === undefined ? null : q.userAns),
+            exp: String(q.exp || q.explanation || q.sol || '')
+          });
+        }
         if (q.userAns === null || q.userAns === undefined) {
           scU++; totalU++;
           tsObj.unattempted++;
           runSkippedSec += rawSec;
-          if (rawSec >= 45) runEgoTraps.push({ subject: sk, topic: topicName, sec: Math.round(rawSec), status: 'Skipped' });
+          if (rawSec >= 45) {
+            runEgoTraps.push({ subject: sk, topic: topicName, sec: Math.round(rawSec), status: 'Skipped' });
+            if (runMistakes.length < 40) runMistakes.push({ subject: sk, topic: topicName, status: 'Ego-Trap Skipped', sec: Math.round(rawSec), stem: String(q.stem || q.q || ''), opts: Array.isArray(q.opts) ? q.opts : [], ans: q.ans, userAns: null, exp: String(q.exp || q.explanation || '') });
+          }
           data.mistakeReasons.skipped = (data.mistakeReasons.skipped || 0) + 1;
         } else if (q.userAns === q.ans) {
           scC++; totalC++;
@@ -28513,6 +28621,7 @@ create policy "Users manage own save" on public.hunter_saves
           tsObj.attempts++; tsObj.wrong++; tsObj.totalTime += ts;
           runWrongSec += rawSec;
           if (rawSec >= 45) runEgoTraps.push({ subject: sk, topic: topicName, sec: Math.round(rawSec), status: 'Wrong' });
+          if (runMistakes.length < 40) runMistakes.push({ subject: sk, topic: topicName, status: 'Wrong', sec: Math.round(rawSec), stem: String(q.stem || q.q || ''), opts: Array.isArray(q.opts) ? q.opts : [], ans: q.ans, userAns: q.userAns, exp: String(q.exp || q.explanation || '') });
           if (ts < 15) data.mistakeReasons.fastWrong = (data.mistakeReasons.fastWrong || 0) + 1;
           else if (ts > 45) data.mistakeReasons.slowWrong = (data.mistakeReasons.slowWrong || 0) + 1;
           else data.mistakeReasons.normalWrong = (data.mistakeReasons.normalWrong || 0) + 1;
@@ -28558,10 +28667,14 @@ create policy "Users manage own save" on public.hunter_saves
       correct: totalC,
       wrong: totalW,
       unattempted: totalU,
-      sections: secBreakdown, wrongSec: Math.round(runWrongSec), skippedSec: Math.round(runSkippedSec), egoTraps: runEgoTraps
+      sections: secBreakdown, wrongSec: Math.round(runWrongSec), skippedSec: Math.round(runSkippedSec), egoTraps: runEgoTraps, mistakeItems: runMistakes,
+      allItems: runAllItems,
+      mockKind: (/daily/i.test(String(rg.title || rg.id || '')) ? 'Daily' : (/custom/i.test(String(rg.title || rg.id || '')) ? 'Custom' : ((rg.sections || []).length === 1 ? 'Sectional' : 'Full')))
     });
     if (data.attempts.length > 50) data.attempts = data.attempts.slice(0, 50);
+    if (data.attempts.length > 40) data.attempts = data.attempts.slice(-40);
     saveMockAnalytics(data);
+    if (typeof window.__v98RenderMockHistory === 'function') window.__v98RenderMockHistory();
   }
 
   function ensureBannerDom() {
@@ -29348,6 +29461,838 @@ create policy "Users manage own save" on public.hunter_saves
   });
 
   setTimeout(renderSkippingCard, 700);
+})();
+</script>
+
+<div id="v97MistakeSheetModal" role="dialog" aria-modal="true" aria-label="Printable Mock Mistake Revision Sheet">
+  <div class="v97-sheet-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;">
+      <div>
+        <div id="v97SheetTitle" style="font-size:17px;font-weight:700;">Mock Mistake Revision Sheet</div>
+        <div id="v97SheetSub" class="muted" style="font-size:12px;margin-top:2px;">Wrong &amp; Ego-Trap questions bundled for quick offline revision</div>
+      </div>
+      <div class="v97-no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-primary" id="v97PrintSheetBtn">Print / Save PDF</button>
+        <button type="button" class="btn btn-sm" id="v97DownloadSheetBtn">Download HTML</button>
+        <button type="button" class="btn btn-sm" id="v97CloseSheetBtn">Close</button>
+      </div>
+    </div>
+    <div id="v97SheetBody"></div>
+  </div>
+</div><!-- /v97MistakeSheetModal -->
+
+<script id="v97EngineScript">
+(function() {
+  if (window.__v97Init) return;
+  window.__v97Init = true;
+
+  var GS = {"staticChapters": [{"id": "gs_pol", "title": "Polity · Articles & Amendments", "notes": ["Fundamental Rights (Part III, Art 12–35): Equality (14–18), Freedom (19–22), Against Exploitation (23–24), Religion (25–28), Cultural/Educational (29–30), Constitutional Remedies (Art 32 — Dr. Ambedkar's 'Heart & Soul').", "DPSPs (Part IV, Art 36–51, borrowed from Ireland): Uniform Civil Code (Art 44), Village Panchayats (Art 40), Equal Justice & Free Legal Aid (Art 39A — 42nd Amendment).", "Fundamental Duties (Part IVA, Art 51A): Added by 42nd Amendment (1976, Swaran Singh Committee, 10 duties); 11th duty added by 86th Amendment (2002).", "Key Constitutional Bodies: Election Commission (Art 324), UPSC (Art 315), CAG (Art 148), Finance Commission (Art 280), Attorney General (Art 76)."], "questions": [{"id": "gsp1", "stem": "Which Article of the Indian Constitution deals with the Uniform Civil Code for citizens?", "opts": ["Article 40", "Article 44", "Article 48", "Article 50"], "ans": 1, "exp": "Article 44 (Part IV, DPSP) directs the State to endeavor to secure a Uniform Civil Code throughout the territory of India."}, {"id": "gsp2", "stem": "The 11th Fundamental Duty (education for children aged 6–14 years) was inserted into Article 51A by which Constitutional Amendment?", "opts": ["42nd Amendment, 1976", "44th Amendment, 1978", "86th Amendment, 2002", "73rd Amendment, 1992"], "ans": 2, "exp": "The 86th Constitutional Amendment Act, 2002 added Art 21A (Fundamental Right) and the 11th Fundamental Duty under Art 51A(k)."}, {"id": "gsp3", "stem": "Under which Article is the Comptroller and Auditor General (CAG) of India appointed?", "opts": ["Article 76", "Article 148", "Article 280", "Article 324"], "ans": 1, "exp": "Article 148 provides for an independent office of the Comptroller and Auditor General (CAG) of India."}, {"id": "gsp4", "stem": "Which writ is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction?", "opts": ["Mandamus", "Prohibition", "Quo Warranto", "Habeas Corpus"], "ans": 1, "exp": "Prohibition ('to forbid') is issued by a higher court to a lower court/tribunal to stop it from exceeding its jurisdiction."}, {"id": "gsp5", "stem": "The Finance Commission of India is constituted by the President every five years under which Article?", "opts": ["Article 263", "Article 279A", "Article 280", "Article 312"], "ans": 2, "exp": "Article 280 empowers the President to constitute a Finance Commission every five years (Art 279A is GST Council)."}]}, {"id": "gs_hist", "title": "Modern History & Freedom Movements", "notes": ["1885: INC founded in Bombay (A.O. Hume; 1st President W.C. Bonnerjee). 1905: Partition of Bengal (Lord Curzon) -> Swadeshi Movement.", "1917: Champaran Satyagraha (1st Civil Disobedience by Gandhi); 1918: Ahmedabad Mill Strike (1st Hunger Strike) & Kheda Satyagraha.", "1920–22: Non-Cooperation Movement (withdrawn after Chauri Chaura, Feb 1922). 1929: Lahore Session (J.L. Nehru) -> Purna Swaraj.", "1930: Dandi March (12 Mar – 6 Apr, Civil Disobedience). 1942: Quit India Movement ('Do or Die', Gowalia Tank, Bombay)."], "questions": [{"id": "gsh1", "stem": "Who presided over the historic 1929 Lahore Session of the Indian National Congress where the 'Purna Swaraj' resolution was passed?", "opts": ["Subhas Chandra Bose", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Motilal Nehru"], "ans": 1, "exp": "Jawaharlal Nehru presided over the December 1929 Lahore Session, declaring Purna Swaraj (Complete Independence)."}, {"id": "gsh2", "stem": "Mahatma Gandhi withdrew the Non-Cooperation Movement in February 1922 following which incident?", "opts": ["Jallianwala Bagh Massacre", "Chauri Chaura incident", "Kakori Conspiracy", "Simon Commission arrival"], "ans": 1, "exp": "Following the violent Chauri Chaura incident in Gorakhpur district (UP) in February 1922, Gandhi suspended the Non-Cooperation Movement."}, {"id": "gsh3", "stem": "The Permanent Settlement (Zamindari System) of 1793 in Bengal was introduced by:", "opts": ["Lord Wellesley", "Lord Cornwallis", "Lord Dalhousie", "Warren Hastings"], "ans": 1, "exp": "Lord Cornwallis introduced the Permanent Settlement in 1793 in Bengal, Bihar, and Orissa."}, {"id": "gsh4", "stem": "Who founded the 'Satyashodhak Samaj' (Truth-Seekers' Society) in 1873 in Maharashtra?", "opts": ["Raja Ram Mohan Roy", "Jyotirao Phule", "Swami Dayanand Saraswati", "M.G. Ranade"], "ans": 1, "exp": "Jyotirao Phule founded Satyashodhak Samaj in Pune in 1873 to champion social equality and education for lower castes and women."}, {"id": "gsh5", "stem": "The Poona Pact (1932) was signed between Mahatma Gandhi and:", "opts": ["Lord Irwin", "Dr. B.R. Ambedkar", "Muhammad Ali Jinnah", "Subhas Chandra Bose"], "ans": 1, "exp": "The Poona Pact (Sept 1932) between Gandhi and Dr. B.R. Ambedkar replaced separate electorates for Depressed Classes with reserved seats in joint electorates."}]}, {"id": "gs_geo", "title": "Geography · Rivers, Passes & Parks", "notes": ["West-flowing Peninsular Rivers (estuaries, no deltas): Narmada (Amarkantak), Tapi (Multai), Mahi (crosses Tropic of Cancer TWICE), Sabarmati, Luni (inland drainage).", "Key Mountain Passes: Zoji La (Srinagar–Leh), Banihal (Jawahar Tunnel), Rohtang & Shipki La (Himachal), Lipulekh (Uttarakhand), Nathu La & Jelep La (Sikkim), Bomdi La (Arunachal).", "Tropic of Cancer (23.5°N) passes through 8 Indian states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram.", "Biosphere & Parks: Kaziranga (Assam, One-horned Rhino), Keibul Lamjao (Manipur, only floating National Park, Sangai deer), Dachigam (J&K, Hangul)."], "questions": [{"id": "gsg1", "stem": "Which Indian river crosses the Tropic of Cancer TWICE?", "opts": ["Narmada", "Mahi", "Chambal", "Godavari"], "ans": 1, "exp": "The Mahi River rises in Madhya Pradesh, flows into Rajasthan, and turns back into Gujarat, crossing the Tropic of Cancer twice."}, {"id": "gsg2", "stem": "Keibul Lamjao National Park, the world's only floating national park, is situated on which lake?", "opts": ["Chilika Lake", "Loktak Lake", "Wular Lake", "Pulicat Lake"], "ans": 1, "exp": "Keibul Lamjao National Park floats on phumdis (biomass) in Loktak Lake, Manipur, and is the habitat of the endangered Sangai deer."}, {"id": "gsg3", "stem": "Nathu La and Jelep La mountain passes are located in which Indian state?", "opts": ["Himachal Pradesh", "Uttarakhand", "Sikkim", "Arunachal Pradesh"], "ans": 2, "exp": "Both Nathu La and Jelep La are strategic Himalayan passes in Sikkim connecting India with Tibet."}, {"id": "gsg4", "stem": "Which of the following Peninsular rivers flows westward into the Arabian Sea through a rift valley?", "opts": ["Mahanadi", "Godavari", "Narmada", "Krishna"], "ans": 2, "exp": "Narmada (between Vindhya and Satpura ranges) and Tapi flow westward through rift valleys into the Arabian Sea."}, {"id": "gsg5", "stem": "The Tropic of Cancer does NOT pass through which of the following states?", "opts": ["Jharkhand", "Tripura", "Odisha", "Mizoram"], "ans": 2, "exp": "The 8 states are GJ, RJ, MP, CG, JH, WB, TR, MZ. Odisha lies south of the Tropic of Cancer."}]}, {"id": "gs_eco", "title": "Economy · RBI, Inflation & Plans", "notes": ["Five-Year Plans: 1st (1951–56, Harrod-Domar, Agriculture), 2nd (1956–61, P.C. Mahalanobis, Heavy Industries), 5th ('Garibi Hatao'), 12th (2012–17, last FYP before NITI Aayog).", "RBI Monetary Policy Tools: Repo Rate (RBI lends short-term to banks), Reverse Repo, CRR (cash kept with RBI, earns 0% interest), SLR (liquid assets kept by banks themselves).", "Inflation Control: To CURB inflation, RBI HIKES Repo Rate / CRR (tight/hawkish policy, absorbs liquidity). To boost growth, RBI CUTS Repo Rate (dovish policy).", "National Income: GNP = GDP + NFIA; NNP at Factor Cost = National Income; Base year for India's GDP (current series) = 2011–12."], "questions": [{"id": "gse1", "stem": "The Second Five-Year Plan (1956–1961), focusing on rapid industrialization, was based on which model?", "opts": ["Harrod-Domar Model", "P.C. Mahalanobis Model", "Gadgil Formula", "Lewis Dual-Sector Model"], "ans": 1, "exp": "The Second Five-Year Plan was designed on the P.C. Mahalanobis model emphasizing heavy and basic industries."}, {"id": "gse2", "stem": "When the RBI increases the Cash Reserve Ratio (CRR), what is the immediate impact on money supply in the economy?", "opts": ["Money supply increases", "Money supply decreases", "Commercial bank lending rises", "Inflation accelerates"], "ans": 1, "exp": "Higher CRR forces banks to park more cash with RBI, reducing lendable funds and shrinking money supply."}, {"id": "gse3", "stem": "Which metric is traditionally referred to as 'National Income' of a country?", "opts": ["GDP at Market Price", "GNP at Market Price", "NNP at Factor Cost", "NDP at Market Price"], "ans": 2, "exp": "Net National Product (NNP) at Factor Cost equals National Income (GNP minus depreciation, minus net indirect taxes)."}, {"id": "gse4", "stem": "What does 'Repo Rate' signify in Indian banking?", "opts": ["Rate at which banks lend to retail borrowers", "Rate at which RBI lends short-term funds to commercial banks against securities", "Percentage of deposits kept as gold", "Tax levied on bank profits"], "ans": 1, "exp": "Repo (Repurchase) Rate is the policy rate at which RBI lends short-term liquidity to commercial banks against government securities."}, {"id": "gse5", "stem": "The slogan 'Garibi Hatao' (Eradicate Poverty) was prominently associated with which Five-Year Plan?", "opts": ["Third Plan", "Fifth Plan", "Seventh Plan", "Tenth Plan"], "ans": 1, "exp": "'Garibi Hatao' and self-reliance were core themes of the Fifth Five-Year Plan (1974–78)."}]}, {"id": "gs_sci", "title": "General Science · High-Yield Concepts", "notes": ["Vitamins & Deficiencies: A (Retinol -> Night blindness), B1 (Thiamine -> Beriberi), B12 (Cyanocobalamin, Cobalt -> Pernicious anemia), C (Ascorbic acid -> Scurvy), D (Calciferol -> Rickets), K (Blood clotting).", "Physics SI Units: Force (Newton), Pressure (Pascal), Power (Watt), Electric Charge (Coulomb), Resistance (Ohm), Lens Power (Dioptre = 1/f in meters).", "Mirrors & Lenses: Concave mirror -> shaving/dentist/headlights; Convex mirror -> rear-view mirror (always virtual, erect, diminished). Myopia -> Concave lens; Hypermetropia -> Convex lens.", "Common Chemicals: Baking Soda (NaHCO3), Washing Soda (Na2CO3·10H2O), Bleaching Powder (CaOCl2), Plaster of Paris (CaSO4·1/2H2O)."], "questions": [{"id": "gss1", "stem": "Which vitamin is essential for blood clotting in the human body?", "opts": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], "ans": 3, "exp": "Vitamin K (Phylloquinone) is required for synthesizing prothrombin and other clotting factors in the liver."}, {"id": "gss2", "stem": "Which lens is prescribed to correct Myopia (short-sightedness)?", "opts": ["Convex lens", "Concave lens", "Cylindrical lens", "Bifocal lens"], "ans": 1, "exp": "In Myopia, the image forms in front of the retina; a diverging (concave) lens shifts focus back onto the retina."}, {"id": "gss3", "stem": "What is the chemical formula of Baking Soda?", "opts": ["Na2CO3", "NaHCO3", "CaOCl2", "NaOH"], "ans": 1, "exp": "Baking Soda is Sodium Bicarbonate (NaHCO3); Washing Soda is Na2CO3·10H2O."}, {"id": "gss4", "stem": "Which metal is present at the center of Vitamin B12 (Cyanocobalamin)?", "opts": ["Iron", "Magnesium", "Cobalt", "Zinc"], "ans": 2, "exp": "Cobalt is the central metal ion in Vitamin B12 (Iron is in Hemoglobin; Magnesium is in Chlorophyll)."}, {"id": "gss5", "stem": "Why is a convex mirror used as a rear-view mirror in vehicles?", "opts": ["It forms a magnified inverted image", "It always forms a virtual, erect, and diminished image with a wider field of view", "It focuses sunlight to a point", "It eliminates chromatic aberration"], "ans": 1, "exp": "Convex mirrors always form erect, diminished images and give drivers a much wider rear field of view."}]}, {"id": "gs_art", "title": "Art & Culture · Dances, Festivals & Gharanas", "notes": ["8 Classical Dances (Sangeet Natak Akademi): Bharatanatyam (TN), Kathak (North India/UP), Kathakali & Mohiniyattam (Kerala), Kuchipudi (AP), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam — Srimanta Sankardev).", "Iconic Maestros: Pt. Ravi Shankar (Sitar), Ustad Bismillah Khan (Shehnai), Ustad Zakir Hussain (Tabla), Pt. Shivkumar Sharma (Santoor), Pt. Hariprasad Chaurasia (Flute), Birju Maharaj (Kathak).", "Major Festivals: Hornbill (Nagaland), Losar (Ladakh/Arunachal), Pongal (TN), Onam (Kerala), Bihu (Assam), Sarhul (Jharkhand), Wangala (Meghalaya)."], "questions": [{"id": "gsa1", "stem": "Sattriya, recognized as a classical dance form in 2000, originated in the monasteries (Sattras) of which state?", "opts": ["Manipur", "Assam", "Odisha", "Tripura"], "ans": 1, "exp": "Sattriya was introduced in the 15th century by Vaishnava saint Srimanta Sankardev in Assam."}, {"id": "gsa2", "stem": "Pandit Shivkumar Sharma was a globally renowned maestro of which musical instrument?", "opts": ["Sarod", "Santoor", "Sitar", "Shehnai"], "ans": 1, "exp": "Padma Vibhushan Pt. Shivkumar Sharma popularized the Kashmiri Santoor on the classical concert stage."}, {"id": "gsa3", "stem": "The 'Hornbill Festival', known as the 'Festival of Festivals', is celebrated every December in:", "opts": ["Mizoram", "Nagaland", "Meghalaya", "Sikkim"], "ans": 1, "exp": "The Hornbill Festival is celebrated from Dec 1–10 at Kisama Heritage Village, Nagaland."}, {"id": "gsa4", "stem": "'Sarhul', a major spring festival celebrating the Sal tree and nature, is primarily celebrated in:", "opts": ["Jharkhand", "Kerala", "Punjab", "Rajasthan"], "ans": 0, "exp": "Sarhul is the premier tribal New Year and spring festival of Jharkhand (Oraon, Munda, and Ho communities)."}, {"id": "gsa5", "stem": "Which pair of classical dance and state is INCORRECTLY matched?", "opts": ["Kuchipudi — Andhra Pradesh", "Mohiniyattam — Kerala", "Kathakali — Tamil Nadu", "Odissi — Odisha"], "ans": 2, "exp": "Kathakali belongs to Kerala (along with Mohiniyattam); Tamil Nadu's classical dance is Bharatanatyam."}]}], "multiStatement": [{"id": "ms01", "tag": "Polity · Multi-Statement", "stem": "Consider the following statements regarding the Finance Commission of India:\n1. It is a quasi-judicial body constituted under Article 280.\n2. Its recommendations are strictly binding on the Union Government.\n3. It recommends the distribution of net proceeds of taxes between the Centre and States.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"], "ans": 1, "exp": "Statements 1 and 3 are correct. Statement 2 is incorrect: Finance Commission recommendations are advisory in nature, not legally binding."}, {"id": "ms02", "tag": "History · Chronology", "stem": "Arrange the following events of the Indian National Movement in chronological order:\n1. Gandhi-Irwin Pact\n2. Poona Pact\n3. Chauri Chaura Incident\n4. Quit India Movement", "opts": ["3 – 1 – 2 – 4", "1 – 3 – 2 – 4", "3 – 2 – 1 – 4", "2 – 3 – 1 – 4"], "ans": 0, "exp": "Chauri Chaura (Feb 1922) -> Gandhi-Irwin Pact (Mar 1931) -> Poona Pact (Sep 1932) -> Quit India Movement (Aug 1942)."}, {"id": "ms03", "tag": "Geography · Match-the-Following", "stem": "Match the River with its Origin:\nA. Godavari   1. Amarkantak Plateau\nB. Narmada    2. Trimbakeshwar (Nashik)\nC. Krishna    3. Mahabaleshwar\nD. Kaveri     4. Talakaveri (Brahmagiri)", "opts": ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"], "ans": 0, "exp": "Godavari -> Trimbakeshwar (2); Narmada -> Amarkantak (1); Krishna -> Mahabaleshwar (3); Kaveri -> Talakaveri (4)."}, {"id": "ms04", "tag": "Economy · Multi-Statement", "stem": "Consider the following statements regarding Repo Rate and Inflation:\n1. A hike in Repo Rate makes commercial borrowing costlier.\n2. Raising the Repo Rate is a tool of expansionary monetary policy.\n3. The Monetary Policy Committee (MPC) is chaired by the RBI Governor.\nWhich of the statements given above are correct?", "opts": ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 3 are correct. Raising Repo Rate is contractionary (tight) monetary policy used to curb inflation, so Statement 2 is false."}, {"id": "ms05", "tag": "Science · Multi-Statement", "stem": "Consider the following statements about human blood:\n1. Red Blood Cells (RBCs) in adult humans lack a nucleus.\n2. Hemoglobin contains Magnesium as its central metal atom.\n3. Platelets play a crucial role in blood clotting.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"], "ans": 1, "exp": "Statements 1 and 3 are correct. Hemoglobin contains IRON (not Magnesium; Magnesium is in Chlorophyll)."}, {"id": "ms06", "tag": "Polity · Match-the-Following", "stem": "Match the Constitutional Schedule with its Subject:\nA. 7th Schedule   1. Anti-Defection Law\nB. 8th Schedule   2. Division of Powers (Union/State/Concurrent)\nC. 10th Schedule  3. 22 Recognized Languages\nD. 11th Schedule  4. Panchayati Raj Powers", "opts": ["A-2, B-3, C-1, D-4", "A-3, B-2, C-1, D-4", "A-2, B-1, C-3, D-4", "A-4, B-3, C-1, D-2"], "ans": 0, "exp": "7th = Three Lists (2), 8th = 22 Languages (3), 10th = Anti-Defection (1), 11th = Panchayats (4)."}, {"id": "ms07", "tag": "Art & Culture · Multi-Statement", "stem": "Consider the following statements about Classical Dances of India:\n1. Sattriya is associated with the Vaishnava monasteries of Assam.\n2. Mohiniyattam is traditionally performed as a solo dance by women in Kerala.\n3. Kuchipudi originated in Tamil Nadu.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are correct. Kuchipudi originated in Andhra Pradesh (not Tamil Nadu)."}, {"id": "ms08", "tag": "Polity · Assertion-Reason", "stem": "Assertion (A): The Directive Principles of State Policy (DPSPs) are non-justiciable in nature.\nReason (R): Courts cannot enforce DPSPs directly if the State fails to implement them.\nChoose the correct option:", "opts": ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is NOT the correct explanation of A", "A is true, but R is false", "A is false, but R is true"], "ans": 0, "exp": "Under Article 37, DPSPs are non-justiciable specifically because they cannot be enforced by any court of law."}, {"id": "ms09", "tag": "Geography · Multi-Statement", "stem": "Consider the following statements about Indian Soils:\n1. Black (Regur) soil is ideal for cotton cultivation and retains moisture well.\n2. Laterite soil develops in areas of high temperature and heavy rainfall due to leaching.\n3. Alluvial soil covers the smallest area among Indian soil types.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are correct. Alluvial soil is the MOST widespread (~40% of India's land area), so Statement 3 is false."}, {"id": "ms10", "tag": "History · Match-the-Following", "stem": "Match the Social Reform Organization with its Founder:\nA. Brahmo Samaj        1. Swami Dayanand Saraswati\nB. Arya Samaj          2. Raja Ram Mohan Roy\nC. Ramakrishna Mission 3. Swami Vivekananda\nD. Prarthana Samaj     4. Atmaram Pandurang", "opts": ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"], "ans": 0, "exp": "Brahmo Samaj (Raja Ram Mohan Roy, 1828), Arya Samaj (Dayanand Saraswati, 1875), Ramakrishna Mission (Vivekananda, 1897), Prarthana Samaj (Atmaram Pandurang, 1867)."}, {"id": "ms11", "tag": "Science · Multi-Statement", "stem": "Consider the following statements regarding Sound and Light waves:\n1. Sound waves are longitudinal mechanical waves and cannot travel through a vacuum.\n2. Light waves are transverse electromagnetic waves and travel fastest in a vacuum.\n3. Sound travels faster in air than in steel.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are true. Sound travels much faster in solids (steel ~5000 m/s) than in air (~343 m/s), so 3 is false."}, {"id": "ms12", "tag": "Polity · Multi-Statement", "stem": "Consider the following statements regarding Money Bills (Article 110):\n1. A Money Bill can be introduced ONLY in the Lok Sabha with the prior recommendation of the President.\n2. The Rajya Sabha can amend or reject a Money Bill.\n3. The Speaker of the Lok Sabha certifies whether a bill is a Money Bill.\nWhich of the statements given above are correct?", "opts": ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 3 are correct. Rajya Sabha cannot amend or reject a Money Bill; it can only return it with recommendations within 14 days."}, {"id": "ms13", "tag": "Economy · Match-the-Following", "stem": "Match the Agricultural Revolution with its Produce:\nA. Yellow Revolution  1. Fish / Aquaculture\nB. Blue Revolution    2. Oilseeds\nC. Silver Revolution  3. Eggs / Poultry\nD. Golden Revolution  4. Horticulture & Honey", "opts": ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"], "ans": 0, "exp": "Yellow = Oilseeds (2), Blue = Fish (1), Silver = Eggs (3), Golden = Horticulture/Honey (4)."}, {"id": "ms14", "tag": "Geography · Multi-Statement", "stem": "Consider the following statements about the Western Ghats:\n1. They are older than the Himalayas and run continuously along the west coast.\n2. Anamudi is the highest peak of the Western Ghats.\n3. Their average elevation is lower than that of the Eastern Ghats.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are correct (Anamudi: 2,695 m in Kerala). Western Ghats are HIGHER (900–1600 m) than Eastern Ghats (~600 m), so 3 is false."}, {"id": "ms15", "tag": "History · Multi-Statement", "stem": "Consider the following statements about the Indus Valley Civilization:\n1. Lothal in Gujarat is famous for its tidal dockyard.\n2. Iron tools were widely used across Harappan cities.\n3. Great Bath was excavated at Mohenjo-daro.\nWhich of the statements given above are correct?", "opts": ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 3 are correct. Harappan civilization was a Bronze Age culture — Iron was NOT known to them (Statement 2 is false)."}, {"id": "ms16", "tag": "Science · Match-the-Following", "stem": "Match the Acid with its Natural Source:\nA. Formic Acid   1. Tamarind / Grapes\nB. Tartaric Acid 2. Ant sting\nC. Oxalic Acid   3. Tomato / Spinach\nD. Citric Acid   4. Lemon / Orange", "opts": ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"], "ans": 0, "exp": "Formic acid = Ant sting (2), Tartaric = Tamarind (1), Oxalic = Tomato/Spinach (3), Citric = Lemon (4)."}, {"id": "ms17", "tag": "Polity · Multi-Statement", "stem": "Consider the following statements about the President of India:\n1. Nominated members of Parliament participate in the President's election.\n2. Nominated members of Parliament participate in the President's impeachment.\n3. Elected MLAs of State Legislative Assemblies participate in the President's election.\nWhich of the statements given above are correct?", "opts": ["2 and 3 only", "1 and 2 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Nominated MPs do NOT vote in the Presidential election (only elected MPs & elected MLAs vote), but they DO participate in impeachment (2 and 3 correct)."}, {"id": "ms18", "tag": "Geography · Chronology (North to South)", "stem": "Arrange the following mountain ranges of India from NORTH to SOUTH:\n1. Satpura Range\n2. Vindhya Range\n3. Pir Panjal Range\n4. Nilgiri Hills", "opts": ["3 – 2 – 1 – 4", "2 – 3 – 1 – 4", "3 – 1 – 2 – 4", "1 – 2 – 3 – 4"], "ans": 0, "exp": "North to South: Pir Panjal (J&K/HP) -> Vindhya (MP) -> Satpura (MP/MH) -> Nilgiri Hills (TN/KL/KA)."}, {"id": "ms19", "tag": "Economy · Multi-Statement", "stem": "Consider the following statements about GST in India:\n1. It was introduced via the 101st Constitutional Amendment Act.\n2. The GST Council is chaired by the Prime Minister of India.\n3. GST is a destination-based indirect tax.\nWhich of the statements given above are correct?", "opts": ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 3 are correct. The GST Council (Art 279A) is chaired by the Union Finance Minister, not the Prime Minister."}, {"id": "ms20", "tag": "History · Multi-Statement", "stem": "Consider the following statements regarding the Government of India Act, 1935:\n1. It abolished dyarchy in the provinces and introduced provincial autonomy.\n2. It provided for the establishment of a Federal Court.\n3. It granted complete independence to British India.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are correct (Federal Court set up in 1937). Complete independence came with the Indian Independence Act, 1947."}, {"id": "ms21", "tag": "Science · Assertion-Reason", "stem": "Assertion (A): Concave mirrors are used in solar cookers and vehicle headlights.\nReason (R): A concave mirror converges parallel rays of light to its principal focus.\nChoose the correct option:", "opts": ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is NOT the correct explanation of A", "A is true, but R is false", "A is false, but R is true"], "ans": 0, "exp": "Concave mirrors converge parallel rays to the focus (solar cookers) and, conversely, project parallel beams from a bulb placed at the focus (headlights)."}, {"id": "ms22", "tag": "Polity · Multi-Statement", "stem": "Consider the following statements about Emergency Provisions in India:\n1. National Emergency is proclaimed under Article 352.\n2. Articles 20 and 21 can NEVER be suspended even during a National Emergency.\n3. Financial Emergency (Article 360) has been declared twice in India.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 0, "exp": "Statements 1 and 2 are correct (44th Amendment protected Art 20 & 21). Financial Emergency under Art 360 has NEVER been declared in India."}, {"id": "ms23", "tag": "Art & Culture · Match-the-Following", "stem": "Match the UNESCO World Heritage Site with its State:\nA. Rani ki Vav           1. Karnataka\nB. Hampi Group of Monuments 2. Gujarat\nC. Konark Sun Temple     3. Odisha\nD. Ellora Caves          4. Maharashtra", "opts": ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"], "ans": 0, "exp": "Rani ki Vav (Patan, Gujarat), Hampi (Karnataka), Konark Sun Temple (Odisha), Ellora Caves (Maharashtra)."}, {"id": "ms24", "tag": "Science · Multi-Statement", "stem": "Consider the following statements about Photosynthesis:\n1. Chlorophyll absorbs primarily red and blue wavelengths of light.\n2. Oxygen released during photosynthesis comes from the splitting of water (H2O) molecules.\n3. Stomata are responsible for gas exchange in plant leaves.\nWhich of the statements given above are correct?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "ans": 3, "exp": "All three statements are scientifically correct: chlorophyll absorbs red/blue (reflects green), O2 comes from photolysis of H2O, and stomata regulate CO2/O2 exchange."}]};
+  var COMP = {"chapters": [{"id": "cp_excel", "title": "MS Excel Formulas & Shortcuts", "notes": ["Cell References: Relative (A1), Absolute ($A$1), Mixed ($A1 or A$1). Press F4 in formula bar to toggle '$' locks.", "High-Yield Functions: =VLOOKUP(val, range, col, FALSE), =COUNT() counts numbers only, =COUNTA() counts all non-empty cells, =FLOOR(14,4)->12, =CEILING(14,4)->16, =MOD(17,5)->2.", "Must-Know Shortcuts: Ctrl + ; (Current Date), Ctrl + Shift + ; (Current Time), Alt + = (AutoSum), Shift + F11 (Insert New Worksheet), Ctrl + 1 (Format Cells)."], "questions": [{"id": "v97c01", "topic": "MS Excel", "stem": "In MS Excel 365, what does the formula =COUNTA(A1:A5) return if A1=10, A2='SSC', A3 is blank, A4=TRUE, A5=0?", "opts": ["2", "3", "4", "5"], "ans": 2, "exp": "COUNTA counts all non-empty cells (numbers, text, booleans, 0). Only A3 is blank, so it returns 4."}, {"id": "v97c02", "topic": "MS Excel", "stem": "Which keyboard shortcut inserts the current system DATE into an active MS Excel cell?", "opts": ["Ctrl + D", "Ctrl + ;", "Ctrl + Shift + ;", "Alt + D"], "ans": 1, "exp": "Ctrl + ; inserts the current date; Ctrl + Shift + ; inserts the current time."}, {"id": "v97c03", "topic": "MS Excel", "stem": "What is the output of the MS Excel formula =CEILING(23, 5) + FLOOR(23, 5)?", "opts": ["45", "46", "50", "40"], "ans": 0, "exp": "CEILING(23,5) rounds UP to nearest multiple of 5 (=25); FLOOR(23,5) rounds DOWN (=20). 25 + 20 = 45."}, {"id": "v97c04", "topic": "MS Excel", "stem": "Which key toggles between Relative, Absolute ($A$1), and Mixed cell references while editing a formula in MS Excel?", "opts": ["F2", "F4", "F7", "F9"], "ans": 1, "exp": "Pressing F4 cycles through A1 -> $A$1 -> A$1 -> $A1. (F2 enters cell edit mode.)"}, {"id": "v97c05", "topic": "MS Excel", "stem": "In MS Excel, which shortcut opens the 'Format Cells' dialog box?", "opts": ["Ctrl + 1", "Ctrl + F", "Alt + F1", "Shift + F3"], "ans": 0, "exp": "Ctrl + 1 opens the Format Cells dialog box directly."}, {"id": "v97c06", "topic": "MS Excel", "stem": "Which Excel error appears when a formula attempts to divide a number by zero or an empty cell?", "opts": ["#NAME?", "#VALUE!", "#DIV/0!", "#REF!"], "ans": 2, "exp": "#DIV/0! signals division by zero; #NAME? signals an unrecognized formula name; #REF! signals an invalid cell reference."}]}, {"id": "cp_word", "title": "MS Word & PowerPoint", "notes": ["MS Word Shortcuts: Ctrl + E (Center align), Ctrl + J (Justify), Ctrl + K (Insert Hyperlink), Ctrl + Shift + > (Increase font size), Shift + F3 (Change Case: UPPER/lower/Title), Ctrl + Enter (Page Break).", "MS Word Defaults (365): Default font Aptos/Calibri, file extension .docx (macro-enabled .docm), Mail Merge merges a Main Document with a Data Source.", "MS PowerPoint: F5 (Start slideshow from Slide 1), Shift + F5 (Start from current slide), Ctrl + M (Insert New Slide), Ctrl + D (Duplicate slide/object), B/W key (Black/White screen during slideshow)."], "questions": [{"id": "v97c07", "topic": "MS Word", "stem": "In MS Word, which shortcut cycles selected text through UPPERCASE, lowercase, and Capitalize Each Word?", "opts": ["Ctrl + F3", "Shift + F3", "Alt + F3", "Ctrl + Shift + C"], "ans": 1, "exp": "Shift + F3 toggles Change Case in MS Word."}, {"id": "v97c08", "topic": "MS Word", "stem": "Which keyboard shortcut inserts a manual Page Break at the cursor position in MS Word?", "opts": ["Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Ctrl + Shift + P"], "ans": 1, "exp": "Ctrl + Enter inserts a Page Break (Shift + Enter inserts a soft Line Break)."}, {"id": "v97c09", "topic": "MS PowerPoint", "stem": "In MS PowerPoint, which shortcut starts the slideshow from the CURRENT slide rather than Slide 1?", "opts": ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], "ans": 1, "exp": "F5 starts from Slide 1; Shift + F5 starts the presentation from the currently selected slide."}, {"id": "v97c10", "topic": "MS PowerPoint", "stem": "Which shortcut inserts a new slide into an active MS PowerPoint presentation?", "opts": ["Ctrl + N", "Ctrl + M", "Ctrl + S", "Alt + M"], "ans": 1, "exp": "Ctrl + M inserts a new slide (Ctrl + N creates a brand-new presentation file)."}, {"id": "v97c11", "topic": "MS Word", "stem": "In MS Word, what is the shortcut for 'Superscript' (e.g., x^2)?", "opts": ["Ctrl + =", "Ctrl + Shift + +", "Alt + =", "Ctrl + Alt + S"], "ans": 1, "exp": "Ctrl + Shift + + applies Superscript; Ctrl + = applies Subscript."}, {"id": "v97c12", "topic": "MS Word", "stem": "Which feature in MS Word lets you generate personalized letters for 500 recipients using one template and an Excel address list?", "opts": ["Track Changes", "Mail Merge", "Cross-Reference", "SmartArt"], "ans": 1, "exp": "Mail Merge combines a Main Document template with a Data Source (Excel/CSV) to batch-create personalized letters/labels."}]}, {"id": "cp_net", "title": "Networking, Ports & OSI/TCP-IP", "notes": ["7 OSI Layers (Bottom->Top): Physical (Bits/Hub), Data Link (Frames/Switch/MAC), Network (Packets/Router/IP), Transport (Segments/TCP-UDP), Session, Presentation (Encryption/Compression), Application (HTTP/SMTP/DNS).", "Key Port Numbers: HTTP (80), HTTPS (443), FTP (20/21), SSH (22), Telnet (23), SMTP (25 — sending mail), DNS (53), POP3 (110), IMAP (143).", "IPv4 = 32-bit (4 octets, 0–255); IPv6 = 128-bit (hexadecimal); MAC Address = 48-bit (6 bytes, burned into NIC)."], "questions": [{"id": "v97c13", "topic": "Networking", "stem": "Which layer of the OSI model is responsible for logical addressing (IP) and routing packets across networks?", "opts": ["Data Link Layer", "Network Layer", "Transport Layer", "Session Layer"], "ans": 1, "exp": "Layer 3 (Network Layer) handles IP addressing and routing via Routers."}, {"id": "v97c14", "topic": "Networking", "stem": "Which protocol is used specifically for SENDING outgoing emails from a mail client to a mail server?", "opts": ["POP3", "IMAP", "SMTP", "SNMP"], "ans": 2, "exp": "SMTP (Simple Mail Transfer Protocol, Port 25/587) sends emails; POP3 and IMAP retrieve emails."}, {"id": "v97c15", "topic": "Networking", "stem": "What is the standard bit length of an IPv6 address and a MAC address respectively?", "opts": ["32-bit and 48-bit", "128-bit and 48-bit", "64-bit and 32-bit", "128-bit and 64-bit"], "ans": 1, "exp": "IPv6 is 128-bit (IPv4 is 32-bit) and a hardware MAC address is 48-bit."}, {"id": "v97c16", "topic": "Networking", "stem": "Which port number is used by default for secure web browsing (HTTPS)?", "opts": ["21", "53", "80", "443"], "ans": 3, "exp": "HTTPS runs on Port 443 (HTTP is 80, DNS is 53, FTP is 21)."}, {"id": "v97c17", "topic": "Networking", "stem": "A Network Switch operates primarily at which layer of the OSI model using MAC addresses?", "opts": ["Physical Layer", "Data Link Layer", "Network Layer", "Application Layer"], "ans": 1, "exp": "Switches operate at Layer 2 (Data Link Layer) and forward frames using MAC address tables (Hubs operate at Layer 1)."}, {"id": "v97c18", "topic": "Networking", "stem": "Which protocol translates human-readable domain names (like ssc.gov.in) into numeric IP addresses?", "opts": ["DHCP", "DNS", "ARP", "ICMP"], "ans": 1, "exp": "DNS (Domain Name System, Port 53) resolves domain names into IP addresses."}]}, {"id": "cp_os", "title": "Operating Systems, CPU & Memory", "notes": ["Memory Hierarchy (Fastest -> Slowest): CPU Registers -> L1/L2/L3 Cache (SRAM) -> Main RAM (DRAM) -> SSD/HDD.", "Volatile vs Non-Volatile: RAM, Registers, Cache = Volatile (lose data on power off). ROM, EEPROM, Flash/SSD, HDD = Non-Volatile.", "CPU Components: ALU (Arithmetic & Logic), CU (Control Unit), Registers (PC = Program Counter holds next instruction address; MAR, MDR, IR). BIOS/UEFI runs POST on boot."], "questions": [{"id": "v97c19", "topic": "CPU & Memory", "stem": "Arrange the following computer memories from FASTEST to SLOWEST access speed:\n1. RAM (DRAM)   2. CPU Registers   3. Cache (SRAM)   4. SSD", "opts": ["2 -> 3 -> 1 -> 4", "3 -> 2 -> 1 -> 4", "2 -> 1 -> 3 -> 4", "1 -> 2 -> 3 -> 4"], "ans": 0, "exp": "Fastest to slowest: CPU Registers -> Cache (SRAM) -> Main Memory (DRAM) -> Secondary Storage (SSD)."}, {"id": "v97c20", "topic": "CPU & Memory", "stem": "Which CPU register stores the memory address of the NEXT instruction to be fetched and executed?", "opts": ["Accumulator (AC)", "Program Counter (PC)", "Instruction Register (IR)", "Memory Data Register (MDR)"], "ans": 1, "exp": "The Program Counter (PC) holds the address of the next instruction to execute."}, {"id": "v97c21", "topic": "Operating Systems", "stem": "What does POST stand for during the computer booting sequence?", "opts": ["Program Operating System Test", "Power-On Self-Test", "Peripheral Output System Transfer", "Primary OS Startup Task"], "ans": 1, "exp": "BIOS/UEFI executes Power-On Self-Test (POST) to verify RAM, CPU, and hardware before loading the OS."}, {"id": "v97c22", "topic": "CPU & Memory", "stem": "Which type of RAM uses flip-flops, does NOT need periodic refreshing, and is used to build CPU Cache?", "opts": ["DRAM", "SRAM", "SDRAM", "ROM"], "ans": 1, "exp": "Static RAM (SRAM) uses flip-flops, is faster, needs no refresh cycles, and is used for L1/L2/L3 Cache."}, {"id": "v97c23", "topic": "Operating Systems", "stem": "Using a portion of hard disk/SSD space as an extension of RAM when physical memory is full is called:", "opts": ["Spooling", "Virtual Memory (Paging)", "Multiplexing", "Caching"], "ans": 1, "exp": "Virtual Memory uses disk space (swap/page file) to extend available RAM for running processes."}, {"id": "v97c24", "topic": "CPU & Memory", "stem": "How many Gigabytes (GB) equal 1 Terabyte (TB) in standard binary computer memory notation?", "opts": ["512 GB", "1000 GB", "1024 GB", "2048 GB"], "ans": 2, "exp": "In binary storage (IEC/OS convention tested by SSC), 1 TB = 1024 GB (2^10 GB)."}]}, {"id": "cp_sec", "title": "Cyber Security, Malware & Shortcuts", "notes": ["Malware Types: Virus (needs host file/human action), Worm (self-replicates across networks without host), Trojan Horse (disguised as legitimate software), Ransomware (encrypts files & demands ransom), Spyware/Keylogger (secretly records keystrokes).", "Attacks: Phishing (fake emails/links), Vishing (voice call), Smishing (SMS), DDoS (flooding server with traffic from botnets), SQL Injection.", "Defenses: Firewall (filters incoming/outgoing network packets), Two-Factor Authentication (2FA), Digital Signature (authenticity & non-repudiation via asymmetric cryptography)."], "questions": [{"id": "v97c25", "topic": "Cyber Security", "stem": "Which type of malware disguises itself as a legitimate useful program to trick users into installing it, without self-replicating?", "opts": ["Worm", "Trojan Horse", "Rootkit", "Adware"], "ans": 1, "exp": "A Trojan Horse pretends to be benign software to gain entry, unlike a Worm which self-replicates across networks."}, {"id": "v97c26", "topic": "Cyber Security", "stem": "An attack in which a cybercriminal sends fraudulent SMS messages posing as a bank to steal OTPs is called:", "opts": ["Phishing", "Vishing", "Smishing", "Spoofing"], "ans": 2, "exp": "Smishing = SMS Phishing; Vishing = Voice/Phone Phishing; Phishing = Email/Web."}, {"id": "v97c27", "topic": "Cyber Security", "stem": "Which malware encrypts a victim's files and demands payment in cryptocurrency for the decryption key?", "opts": ["Spyware", "Ransomware", "Logic Bomb", "Botnet"], "ans": 1, "exp": "Ransomware locks/encrypts user data and demands a ransom for the decryption key."}, {"id": "v97c28", "topic": "Cyber Security", "stem": "What is the primary function of a Firewall in a computer network?", "opts": ["Speed up CPU clock cycles", "Monitor and filter incoming and outgoing network traffic based on security rules", "Compress large video files", "Defragment the hard drive"], "ans": 1, "exp": "A firewall acts as a barrier that inspects and filters network packets according to configured security rules."}, {"id": "v97c29", "topic": "Cyber Security", "stem": "Which type of attack overwhelms a website server with massive fake traffic from compromised devices so legitimate users cannot access it?", "opts": ["Man-in-the-Middle", "DDoS (Distributed Denial of Service)", "Brute Force", "Keylogging"], "ans": 1, "exp": "A Distributed Denial of Service (DDoS) attack floods a target server using a distributed botnet to exhaust its bandwidth/resources."}, {"id": "v97c30", "topic": "Cyber Security", "stem": "In asymmetric (public-key) cryptography, a sender creates a Digital Signature using their own:", "opts": ["Public Key", "Private Key", "MAC Address", "Session Cookie"], "ans": 1, "exp": "A Digital Signature is encrypted with the sender's Private Key and verified by anyone using the sender's Public Key."}]}], "destPassages": [{"id": "dest1", "title": "DEST Passage 01 · Digital Public Infrastructure & Governance (~2,000 Key Depressions)", "text": "India has emerged as a global pioneer in building population-scale Digital Public Infrastructure that transforms how citizens interact with government services and financial markets. Over the past decade, open and interoperable digital rails have lowered transaction costs, expanded formal banking to remote rural districts, and reduced leakages in welfare transfers. Instead of relying on closed proprietary platforms, public digital architecture enables startups, cooperative banks, and public departments to innovate on a shared foundation. Direct Benefit Transfers now credit scholarships, pensions, and agricultural subsidies straight into verified beneficiary accounts within seconds. At the same time, instant payment systems have brought street vendors, small artisans, and rural retailers into the formal credit economy by generating verifiable digital cash-flow histories. Policymakers emphasize that technological scale must always be paired with strong data governance, vernacular user interfaces, and accessible grievance redressal so first-time users feel confident online. Looking ahead, extending similar interoperable frameworks to healthcare records, logistics networks, and open digital commerce can further boost productivity across small and medium enterprises. Every civil servant entering public administration today works inside this digital ecosystem, where accuracy, speed, and ethical stewardship of citizen records directly determine the quality of governance delivered at the grassroots level. Careful verification of entries, disciplined adherence to statutory deadlines, and clear written communication remain indispensable skills even as automated dashboards handle routine calculations. By combining modern digital tools with transparent human accountability, public institutions can deliver faster, fairer, and more citizen-centric outcomes across every district of the country."}, {"id": "dest2", "title": "DEST Passage 02 · Clean Energy Transition & Sustainable Growth (~2,000 Key Depressions)", "text": "Balancing rapid economic growth with environmental stewardship represents one of the defining policy priorities of the twenty-first century. Across India, expanding solar parks, coastal wind corridors, and modernized transmission grids are steadily increasing the share of non-fossil electricity in the national energy mix. Falling solar module costs and competitive reverse auctions have made renewable power more affordable than newly commissioned thermal plants in several states. Beyond power generation, the clean transition is reshaping industrial policy through targeted incentives for domestic battery storage, green hydrogen electrolyzers, and electric public transport. Urban municipal corporations are gradually replacing aging diesel buses with quiet electric fleets while investing in suburban metro connectivity to reduce air pollution and commuter congestion. In rural regions, solar-powered irrigation pumps help farmers cut diesel expenses and irrigate crops during daytime hours without straining nocturnal grid supply. Yet energy planners caution that intermittent solar and wind generation requires parallel investments in pumped-hydro storage, grid-scale batteries, and smart load-forecasting software to maintain round-the-clock reliability. Upgrading distribution utilities so they remain financially healthy is equally vital for timely payments to power producers. International climate partnerships and green sovereign bonds are helping mobilize long-term low-cost capital for these infrastructure projects. Ultimately, a well-managed energy transition creates millions of skilled technical jobs in manufacturing, grid maintenance, and energy auditing while strengthening long-term energy security and reducing vulnerability to volatile global fuel imports."}, {"id": "dest3", "title": "DEST Passage 03 · Fiscal Prudence, Infrastructure & Public Administration (~2,000 Key Depressions)", "text": "Sound fiscal management provides the macroeconomic stability required for sustained private investment, low inflation, and steady job creation. In recent Union Budgets, fiscal strategy has focused on gradually narrowing the fiscal deficit while simultaneously raising the share of public capital expenditure directed toward highways, dedicated freight corridors, ports, and modern railway stations. Unlike short-term revenue spending, productive capital outlays carry a higher economic multiplier because improved logistics lower freight costs for manufacturers and farmers alike. The nationwide Goods and Services Tax has unified fragmented state-level levies into a single common market, simplifying interstate movement of goods and widening the formal tax base through electronic invoicing and data analytics. Improved tax compliance has given both the Union and State governments greater fiscal room to fund rural drinking water pipelines, affordable housing, and digital classrooms without triggering destabilizing borrowing costs. Transparent public procurement portals have further reduced administrative delays and opened government tenders to thousands of micro and small enterprises across smaller towns. Within public offices, structured record keeping, timely audit reconciliation, and precise data entry ensure that every rupee sanctioned by Parliament translates into verifiable assets on the ground. As India advances toward a larger and more globally integrated economy, disciplined fiscal institutions paired with responsive district-level administration will continue to anchor inclusive growth and strengthen public trust in democratic governance."}]};
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmtSec(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  /* 1. Append 30 new Computer scenario Qs into window.V91_COMPUTER_2027 (40 -> 70 Qs) */
+  (function expandComputerBank() {
+    if (!Array.isArray(window.V91_COMPUTER_2027)) window.V91_COMPUTER_2027 = [];
+    var existingIds = {};
+    window.V91_COMPUTER_2027.forEach(function(q) { if (q && q.id) existingIds[q.id] = true; });
+    COMP.chapters.forEach(function(ch) {
+      ch.questions.forEach(function(q) {
+        if (!existingIds[q.id]) {
+          window.V91_COMPUTER_2027.push({
+            id: q.id, subject: 'Computer', topic: q.topic || ch.title, pattern: ch.title,
+            stem: q.stem, opts: q.opts, ans: q.ans, exp: q.exp, tier: 'Tier-2'
+          });
+          existingIds[q.id] = true;
+        }
+      });
+    });
+  })();
+
+  /* 2. Register 2 Full Tier-2 Paper-I Mock Tests (150 Qs each, +3/-1 marking) */
+  function registerTier2Mocks() {
+    if (!Array.isArray(window.V86_MOCK_LIBRARY)) return;
+    if (window.V86_MOCK_LIBRARY.some(function(p) { return p && p.id === 't2_2027_01'; })) return;
+
+    var pools = { Quant: [], Reasoning: [], English: [], GA: [], Computer: (window.V91_COMPUTER_2027 || []).slice() };
+    window.V86_MOCK_LIBRARY.forEach(function(p) {
+      if (!p || !Array.isArray(p.sections)) return;
+      p.sections.forEach(function(sec) {
+        var s = String(sec.subject || '');
+        var key = /quant/i.test(s) ? 'Quant' : (/reason/i.test(s) ? 'Reasoning' : (/eng/i.test(s) ? 'English' : (/ga|gs/i.test(s) ? 'GA' : '')));
+        if (key && Array.isArray(sec.questions)) {
+          sec.questions.forEach(function(q) { pools[key].push(q); });
+        }
+      });
+    });
+
+    function takeSlice(arr, start, count) {
+      var out = [];
+      if (!arr.length) return out;
+      for (var i = 0; i < count; i++) {
+        var q = arr[(start + i) % arr.length];
+        out.push(Object.assign({}, q, { id: (q.id || 't2q') + '_t2_' + start + '_' + i }));
+      }
+      return out;
+    }
+
+    var t2_01 = {
+      id: 't2_2027_01',
+      title: '2027 Tier-2 Paper-I · Full Mock 01',
+      subtitle: '150 Qs · Sec-I (30Q+30R) · Sec-II (45E+25GA) · Sec-III (20 Comp) · +3 / -1',
+      year: 2027,
+      tier: 'Tier-2',
+      patternGroup: 'tier2',
+      badge: 'TIER-2 PAPER-I',
+      sections: [
+        { subject: 'Quant', title: 'Module I · Mathematical Abilities (30Q)', minutes: 30, questions: takeSlice(pools.Quant, 0, 30) },
+        { subject: 'Reasoning', title: 'Module II · Reasoning & GI (30Q)', minutes: 30, questions: takeSlice(pools.Reasoning, 0, 30) },
+        { subject: 'English', title: 'Sec-II Mod I · English Language & Comp (45Q)', minutes: 40, questions: takeSlice(pools.English, 0, 45) },
+        { subject: 'GA', title: 'Sec-II Mod II · General Awareness (25Q)', minutes: 20, questions: takeSlice(pools.GA, 0, 25) },
+        { subject: 'Computer', title: 'Sec-III · Computer Knowledge Qualifying (20Q)', minutes: 15, questions: takeSlice(pools.Computer, 0, 20) }
+      ]
+    };
+
+    var t2_02 = {
+      id: 't2_2027_02',
+      title: '2027 Tier-2 Paper-I · Full Mock 02',
+      subtitle: '150 Qs · Sec-I (30Q+30R) · Sec-II (45E+25GA) · Sec-III (20 Comp) · +3 / -1',
+      year: 2027,
+      tier: 'Tier-2',
+      patternGroup: 'tier2',
+      badge: 'TIER-2 PAPER-I',
+      sections: [
+        { subject: 'Quant', title: 'Module I · Mathematical Abilities (30Q)', minutes: 30, questions: takeSlice(pools.Quant, 30, 30) },
+        { subject: 'Reasoning', title: 'Module II · Reasoning & GI (30Q)', minutes: 30, questions: takeSlice(pools.Reasoning, 30, 30) },
+        { subject: 'English', title: 'Sec-II Mod I · English Language & Comp (45Q)', minutes: 40, questions: takeSlice(pools.English, 45, 45) },
+        { subject: 'GA', title: 'Sec-II Mod II · General Awareness (25Q)', minutes: 20, questions: takeSlice(pools.GA, 25, 25) },
+        { subject: 'Computer', title: 'Sec-III · Computer Knowledge Qualifying (20Q)', minutes: 15, questions: takeSlice(pools.Computer, 20, 20) }
+      ]
+    };
+
+    window.V86_MOCK_LIBRARY.push(t2_01, t2_02);
+    if (typeof window.v86RenderMockLibrary === 'function') window.v86RenderMockLibrary();
+  }
+  setTimeout(registerTier2Mocks, 350);
+
+  /* 3. GA/GS & Computer/DEST Track State */
+  var st = {
+    gsTrack: 'static',
+    gsChIdx: 0,
+    gsAns: {},
+    msIdx: 0,
+    msAns: {},
+    compTrack: 'chapters',
+    compChIdx: 0,
+    compAns: {},
+    destIdx: 0,
+    destRunning: false,
+    destDone: false,
+    destSecLeft: 900,
+    destTimer: null,
+    destTyped: '',
+    destKeystrokes: 0
+  };
+
+  function setStandardPracticeVisible(show) {
+    ['dgTopicChipsWrap', 'dgActive', 'dgLobby'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (!show) {
+        if (el.dataset.v97PrevDisp === undefined) el.dataset.v97PrevDisp = el.style.display || '';
+        el.style.display = 'none';
+      } else if (el.dataset.v97PrevDisp !== undefined) {
+        el.style.display = el.dataset.v97PrevDisp;
+        delete el.dataset.v97PrevDisp;
+      }
+    });
+  }
+
+  function syncV97Subjects(subj) {
+    var gsBar = document.getElementById('v97GsTrackWrap');
+    var gsWs = document.getElementById('v97GsWorkspace');
+    var cpBar = document.getElementById('v97CompTrackWrap');
+    var cpWs = document.getElementById('v97CompWorkspace');
+    if (!gsBar || !cpBar) return;
+
+    if (subj === 'GS') {
+      gsBar.classList.add('show');
+      cpBar.classList.remove('show');
+      cpWs.classList.remove('show');
+      var useGs = st.gsTrack !== 'standard';
+      gsWs.classList.toggle('show', useGs);
+      setStandardPracticeVisible(!useGs);
+      if (useGs) renderGsWorkspace();
+    } else if (subj === 'Computer') {
+      cpBar.classList.add('show');
+      gsBar.classList.remove('show');
+      gsWs.classList.remove('show');
+      var useCp = st.compTrack !== 'standard';
+      cpWs.classList.toggle('show', useCp);
+      setStandardPracticeVisible(!useCp);
+      if (useCp) renderCompWorkspace();
+    } else {
+      gsBar.classList.remove('show');
+      gsWs.classList.remove('show');
+      cpBar.classList.remove('show');
+      cpWs.classList.remove('show');
+      if (subj === 'Quant') setStandardPracticeVisible(true);
+    }
+  }
+
+  function renderGsWorkspace() {
+    var ws = document.getElementById('v97GsWorkspace');
+    if (!ws) return;
+    var hint = document.getElementById('v97GsHint');
+
+    if (st.gsTrack === 'static') {
+      if (hint) hint.textContent = 'Track A · Parmar/NCERT Static GK Revision Cards + 30 High-Yield Recall MCQs';
+      var ch = GS.staticChapters[st.gsChIdx] || GS.staticChapters[0];
+      var pills = GS.staticChapters.map(function(c, i) {
+        return '<button type="button" class="v96-chip ' + (i === st.gsChIdx ? 'active' : '') + '" data-v97-act="gsCh" data-idx="' + i + '">' + (i + 1) + '. ' + esc(c.title) + '</button>';
+      }).join('');
+      var notesHtml = '<div class="v96-rule-box"><div style="font-size:12px;font-weight:700;color:#818cf8;letter-spacing:.3px;">HIGH-YIELD REVISION NOTES · ' + esc(ch.title).toUpperCase() + '</div><ul>' +
+        ch.notes.map(function(n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+      var qsHtml = ch.questions.map(function(q, qi) {
+        var picked = st.gsAns[q.id];
+        var opts = q.opts.map(function(o, oi) {
+          var cls = 'v96-opt';
+          if (picked !== undefined) {
+            if (oi === q.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return '<button type="button" class="' + cls + '" data-v97-act="gsPick" data-qid="' + q.id + '" data-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+        }).join('');
+        var exp = picked !== undefined ? '<div class="v96-exp">' + esc(q.exp) + '</div>' : '';
+        return '<div class="v96-qcard"><div class="v96-qstem"><strong>Q' + (qi + 1) + '.</strong> ' + esc(q.stem) + '</div><div class="v96-opts">' + opts + '</div>' + exp + '</div>';
+      }).join('');
+      ws.innerHTML = '<div class="v96-pill-row">' + pills + '</div>' + notesHtml + qsHtml;
+    } else {
+      if (hint) hint.textContent = 'Track B · 24 Post-2025 Multi-Statement, Match-the-Following, Chronology & Assertion-Reason Qs';
+      var q = GS.multiStatement[st.msIdx] || GS.multiStatement[0];
+      var picked = st.msAns[q.id];
+      var pal = GS.multiStatement.map(function(item, i) {
+        var cls = 'v96-pal-btn' + (i === st.msIdx ? ' cur' : '') + (st.msAns[item.id] !== undefined ? ' ans' : '');
+        return '<button type="button" class="' + cls + '" data-v97-act="msJump" data-idx="' + i + '">' + (i + 1) + '</button>';
+      }).join('');
+      var opts = q.opts.map(function(o, oi) {
+        var cls = 'v96-opt';
+        if (picked !== undefined) {
+          if (oi === q.ans) cls += ' correct';
+          else if (oi === picked) cls += ' wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-v97-act="msPick" data-qid="' + q.id + '" data-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+      }).join('');
+      var exp = picked !== undefined ? '<div class="v96-exp">' + esc(q.exp) + '</div>' : '';
+      ws.innerHTML =
+        '<div class="v96-pal-grid">' + pal + '</div>' +
+        '<div class="v96-qcard">' +
+          '<div class="muted" style="font-size:11px;font-weight:700;margin-bottom:6px;">Q' + (st.msIdx + 1) + ' / ' + GS.multiStatement.length + ' · ' + esc(q.tag) + '</div>' +
+          '<div class="v96-qstem">' + esc(q.stem) + '</div>' +
+          '<div class="v96-opts">' + opts + '</div>' + exp +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+          '<button type="button" class="btn btn-sm" data-v97-act="msPrev">← Prev</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-v97-act="msNext">Next Statement Q →</button>' +
+        '</div>';
+    }
+  }
+
+  function stopDestTimer() {
+    if (st.destTimer) { clearInterval(st.destTimer); st.destTimer = null; }
+  }
+
+  function computeDestMetrics(targetText, typedText, elapsedSec) {
+    var target = String(targetText || '');
+    var typed = String(typedText || '');
+    var len = typed.length;
+    var errChars = 0;
+    for (var i = 0; i < len; i++) {
+      if (typed[i] !== target[i]) errChars++;
+    }
+    var mins = Math.max(elapsedSec / 60, 1 / 60);
+    var grossWpm = Math.round((len / 5) / mins);
+    var errPct = len > 0 ? Number(((errChars / len) * 100).toFixed(1)) : 0;
+    return { depressions: len, targetLen: target.length, errChars: errChars, errPct: errPct, wpm: grossWpm };
+  }
+
+  function updateDestLiveDom() {
+    var p = COMP.destPassages[st.destIdx] || COMP.destPassages[0];
+    var target = p.text;
+    var typed = st.destTyped;
+    var elapsed = 900 - st.destSecLeft;
+    var m = computeDestMetrics(target, typed, Math.max(1, elapsed));
+
+    var elKd = document.getElementById('v97DestKd');
+    var elWpm = document.getElementById('v97DestWpm');
+    var elErr = document.getElementById('v97DestErr');
+    var elTm = document.getElementById('v97DestTimer');
+    var elPrompt = document.getElementById('v97DestPrompt');
+
+    if (elKd) elKd.textContent = m.depressions + ' / ' + m.targetLen;
+    if (elWpm) elWpm.textContent = m.wpm + ' WPM';
+    if (elErr) elErr.textContent = m.errPct + '%';
+    if (elTm) elTm.textContent = fmtSec(st.destSecLeft);
+
+    if (elPrompt) {
+      var htmlOut = '';
+      for (var i = 0; i < target.length; i++) {
+        var ch = esc(target[i]);
+        if (i < typed.length) {
+          htmlOut += (typed[i] === target[i]) ? ('<span class="v97-ch-ok">' + ch + '</span>') : ('<span class="v97-ch-err">' + ch + '</span>');
+        } else if (i === typed.length) {
+          htmlOut += '<span class="v97-ch-cur">' + ch + '</span>';
+        } else {
+          htmlOut += ch;
+        }
+      }
+      elPrompt.innerHTML = htmlOut;
+    }
+  }
+
+  function renderCompWorkspace() {
+    var ws = document.getElementById('v97CompWorkspace');
+    if (!ws) return;
+    var hint = document.getElementById('v97CompHint');
+
+    if (st.compTrack === 'chapters') {
+      if (hint) hint.textContent = 'Track A · 5 Core Tier-2 Computer Chapters + 30 Scenario MCQs (70 Total Bank)';
+      var ch = COMP.chapters[st.compChIdx] || COMP.chapters[0];
+      var pills = COMP.chapters.map(function(c, i) {
+        return '<button type="button" class="v96-chip ' + (i === st.compChIdx ? 'active' : '') + '" data-v97-act="compCh" data-idx="' + i + '">' + (i + 1) + '. ' + esc(c.title) + '</button>';
+      }).join('');
+      var notesHtml = '<div class="v96-rule-box"><div style="font-size:12px;font-weight:700;color:#818cf8;letter-spacing:.3px;">CHEAT SHEET · ' + esc(ch.title).toUpperCase() + '</div><ul>' +
+        ch.notes.map(function(n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+      var qsHtml = ch.questions.map(function(q, qi) {
+        var picked = st.compAns[q.id];
+        var opts = q.opts.map(function(o, oi) {
+          var cls = 'v96-opt';
+          if (picked !== undefined) {
+            if (oi === q.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return '<button type="button" class="' + cls + '" data-v97-act="compPick" data-qid="' + q.id + '" data-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+        }).join('');
+        var exp = picked !== undefined ? '<div class="v96-exp">' + esc(q.exp) + '</div>' : '';
+        return '<div class="v96-qcard"><div class="v96-qstem"><strong>Q' + (qi + 1) + '.</strong> ' + esc(q.stem) + '</div><div class="v96-opts">' + opts + '</div>' + exp + '</div>';
+      }).join('');
+      ws.innerHTML = '<div class="v96-pill-row">' + pills + '</div>' + notesHtml + qsHtml;
+    } else {
+      if (hint) hint.textContent = 'Track B · Official SSC CGL Tier-2 DEST Simulator (2,000 Key Depressions · 15 Min · UR ≤20% Error)';
+      var p = COMP.destPassages[st.destIdx] || COMP.destPassages[0];
+      var pills = COMP.destPassages.map(function(item, i) {
+        return '<button type="button" class="v96-chip ' + (i === st.destIdx ? 'active' : '') + '" data-v97-act="destSet" data-idx="' + i + '">Passage ' + (i + 1) + '</button>';
+      }).join('');
+      var elapsed = 900 - st.destSecLeft;
+      var m = computeDestMetrics(p.text, st.destTyped, Math.max(1, elapsed));
+      var verdictHtml = '';
+      if (st.destDone) {
+        var passUr = m.errPct <= 20 && m.depressions >= 1600;
+        var passObc = m.errPct <= 25 && m.depressions >= 1600;
+        verdictHtml = '<div class="v97-dest-verdict ' + (passUr ? '' : 'fail') + '">' +
+          '<strong>DEST Result:</strong> ' + m.depressions + ' key depressions in ' + fmtSec(elapsed) + ' · <strong>' + m.wpm + ' WPM</strong> · <strong>' + m.errPct + '% Error</strong> (' + m.errChars + ' mismatched chars). ' +
+          (passUr ? '<strong style="color:#4ade80;">QUALIFIED (UR &le;20% / OBC &le;25% / SC-ST &le;30%)</strong>' : (passObc ? '<strong>QUALIFIED for OBC/EWS (&le;25%), UR needs &le;20% &amp; ~2000 KD.</strong>' : '<strong>Target not met yet — aim for 2,000 key depressions (~27 WPM) with &le;20% error.</strong>')) +
+        '</div>';
+      }
+
+      ws.innerHTML =
+        '<div class="v96-subhead">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + pills + '</div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button type="button" class="btn btn-sm" data-v97-act="destReset">Reset</button>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-v97-act="destFinish">Finish &amp; Grade</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v97-dest-hud">' +
+          '<div class="v97-dest-stat"><div class="v97-dest-lbl">Time Left</div><div class="v97-dest-val" id="v97DestTimer">' + fmtSec(st.destSecLeft) + '</div></div>' +
+          '<div class="v97-dest-stat"><div class="v97-dest-lbl">Key Depressions</div><div class="v97-dest-val" id="v97DestKd">' + m.depressions + ' / ' + m.targetLen + '</div></div>' +
+          '<div class="v97-dest-stat"><div class="v97-dest-lbl">Live Speed</div><div class="v97-dest-val" id="v97DestWpm">' + m.wpm + ' WPM</div></div>' +
+          '<div class="v97-dest-stat"><div class="v97-dest-lbl">Error % (UR &le;20%)</div><div class="v97-dest-val" id="v97DestErr">' + m.errPct + '%</div></div>' +
+        '</div>' +
+        '<div class="v97-dest-prompt" id="v97DestPrompt"></div>' +
+        '<textarea class="v97-dest-input" id="v97DestInput" placeholder="Start typing the passage above — the 15-minute DEST timer starts automatically on your first keystroke..." ' + (st.destDone ? 'disabled' : '') + '>' + esc(st.destTyped) + '</textarea>' +
+        verdictHtml;
+      updateDestLiveDom();
+    }
+  }
+
+  /* 4. Daily Leaderboard Topper-vs-You Section-Gap Bar */
+  function injectDailyGapBar() {
+    var board = document.getElementById('v93DailyBoard');
+    if (!board) return;
+    if (board.querySelector('#v97DailyGapBar')) return;
+    var rows = board.querySelectorAll('tbody tr');
+    if (!rows.length) return;
+
+    var parsed = [];
+    rows.forEach(function(tr) {
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 8) return;
+      var num = function(el) { var m = String(el.textContent || '').match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : 0; };
+      parsed.push({
+        isMe: tr.classList.contains('me') || /you/i.test(tds[1].textContent || ''),
+        total: num(tds[2]),
+        Q: num(tds[4]), R: num(tds[5]), E: num(tds[6]), G: num(tds[7])
+      });
+    });
+    if (!parsed.length) return;
+    var topN = Math.max(1, Math.ceil(parsed.length * 0.1));
+    var topSlice = parsed.slice(0, topN);
+    var avgTop = { Q: 0, R: 0, E: 0, G: 0 };
+    topSlice.forEach(function(r) { avgTop.Q += r.Q; avgTop.R += r.R; avgTop.E += r.E; avgTop.G += r.G; });
+    ['Q','R','E','G'].forEach(function(k) { avgTop[k] = Number((avgTop[k] / topSlice.length).toFixed(1)); });
+
+    var me = parsed.find(function(r) { return r.isMe; });
+    var secs = [
+      { k: 'Q', label: 'Quant' }, { k: 'R', label: 'Reasoning' },
+      { k: 'E', label: 'English' }, { k: 'G', label: 'GA' }
+    ];
+    var worstGap = null;
+    var cells = secs.map(function(s) {
+      var myVal = me ? me[s.k] : 0;
+      var topVal = avgTop[s.k];
+      var gap = Number((topVal - myVal).toFixed(1));
+      if (me && (!worstGap || gap > worstGap.gap)) worstGap = { label: s.label, gap: gap };
+      var myPct = Math.max(0, Math.min(100, (myVal / 50) * 100));
+      var topPct = Math.max(0, Math.min(100, (topVal / 50) * 100));
+      return '<div class="v97-gap-cell">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;"><span>' + s.label + '</span><span style="color:' + (gap > 5 ? '#f87171' : '#4ade80') + ';">' + (me ? (gap > 0 ? ('-' + gap) : ('+' + Math.abs(gap))) : ('Top ' + topVal)) + '</span></div>' +
+        '<div class="v97-gap-bar"><div class="v97-gap-fill" style="width:' + myPct + '%;"></div><div class="v97-gap-top" style="left:' + topPct + '%;" title="Top 10% Avg: ' + topVal + '/50"></div></div>' +
+        '<div class="muted" style="font-size:10.5px;">You: ' + (me ? myVal : '—') + ' · Top 10%: ' + topVal + '/50</div>' +
+      '</div>';
+    }).join('');
+
+    var bar = document.createElement('div');
+    bar.id = 'v97DailyGapBar';
+    bar.className = 'v97-gap-wrap';
+    bar.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
+        '<div style="font-size:12px;font-weight:700;">Top-10% vs. Your Section Gap</div>' +
+        '<div class="muted" style="font-size:11px;">' + (worstGap && worstGap.gap > 0 ? ('Biggest gap: <strong style="color:#f59e0b;">' + worstGap.label + ' (-' + worstGap.gap + ' marks)</strong>') : (me ? 'Matching or beating Top-10% pace!' : 'Attempt today\'s Daily Mock to compare your section gap')) + '</div>' +
+      '</div>' +
+      '<div class="v97-gap-grid">' + cells + '</div>';
+    board.appendChild(bar);
+  }
+
+  /* 5. Printable Mistake Revision Sheet */
+  function openMistakeSheet(attemptObj) {
+    var modal = document.getElementById('v97MistakeSheetModal');
+    if (!modal) return;
+    var titleEl = document.getElementById('v97SheetTitle');
+    var subEl = document.getElementById('v97SheetSub');
+    var bodyEl = document.getElementById('v97SheetBody');
+    var items = (attemptObj && Array.isArray(attemptObj.mistakeItems)) ? attemptObj.mistakeItems : [];
+    if (titleEl) titleEl.textContent = (attemptObj && attemptObj.title ? attemptObj.title : 'Mock Test') + ' · Mistake Revision Sheet';
+    if (subEl) subEl.textContent = (attemptObj ? (attemptObj.date + ' · Score ' + attemptObj.score + '/' + attemptObj.maxScore + ' · ') : '') + items.length + ' Wrong / Ego-Trap Question(s)';
+
+    if (!items.length) {
+      bodyEl.innerHTML = '<div class="muted" style="padding:18px;text-align:center;">No wrong or ego-trap questions were captured for this mock run. Complete a new mock to generate its printable mistake revision sheet.</div>';
+    } else {
+      bodyEl.innerHTML = items.map(function(it, idx) {
+        var correctTxt = (Array.isArray(it.opts) && it.opts[it.ans] !== undefined) ? it.opts[it.ans] : ('Option ' + String.fromCharCode(65 + Number(it.ans || 0)));
+        var yourTxt = (it.userAns === null || it.userAns === undefined) ? 'Skipped' : ((Array.isArray(it.opts) && it.opts[it.userAns] !== undefined) ? it.opts[it.userAns] : ('Option ' + String.fromCharCode(65 + Number(it.userAns))));
+        return '<div class="v97-sheet-item">' +
+          '<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;">' +
+            '<strong>#' + (idx + 1) + ' · ' + esc(it.subject) + ' · ' + esc(it.topic) + '</strong>' +
+            '<span style="color:#f87171;font-weight:600;">' + esc(it.status) + ' · ' + (it.sec || 0) + 's</span>' +
+          '</div>' +
+          '<div style="font-size:13px;line-height:1.5;margin-bottom:6px;white-space:pre-line;">' + esc(it.stem) + '</div>' +
+          '<div style="font-size:12px;"><strong>Your Answer:</strong> ' + esc(yourTxt) + ' &nbsp;|&nbsp; <strong style="color:#4ade80;">Correct:</strong> ' + esc(correctTxt) + '</div>' +
+          (it.exp ? '<div style="font-size:12px;margin-top:5px;opacity:.9;"><strong>Solution:</strong> ' + esc(it.exp) + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+    modal.classList.add('open');
+    window.__v97LastSheetHtml = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(titleEl.textContent) + '</title><style>body{font-family:Inter,system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111;} .v97-sheet-item{border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:10px;page-break-inside:avoid;}</style></head><body><h2>' + esc(titleEl.textContent) + '</h2><p>' + esc(subEl.textContent) + '</p>' + bodyEl.innerHTML + '</body></html>';
+  }
+  window.v97OpenMistakeSheet = openMistakeSheet;
+
+  function injectAnalyticsPrintButtons() {
+    var box = document.getElementById('adaptivePlanBox');
+    if (!box) return;
+    var store = null;
+    try { store = JSON.parse(localStorage.getItem('arise_cgl_v95_mock_analytics') || 'null'); } catch (_) {}
+    var attempts = (store && Array.isArray(store.attempts)) ? store.attempts.slice().reverse() : [];
+    var rows = box.querySelectorAll('.v95-run-row');
+    rows.forEach(function(row, idx) {
+      if (row.querySelector('.v97-print-btn')) return;
+      var att = attempts[idx];
+      if (!att) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm v97-print-btn';
+      btn.style.marginLeft = '8px';
+      btn.textContent = 'Mistake Sheet';
+      btn.addEventListener('click', function() { openMistakeSheet(att); });
+      row.appendChild(btn);
+    });
+  }
+
+  /* Observe Daily Board & Analytics updates cleanly */
+  setInterval(function() {
+    injectDailyGapBar();
+    injectAnalyticsPrintButtons();
+  }, 1200);
+
+  /* Event Delegation */
+  document.addEventListener('click', function(e) {
+    var subjBtn = e.target.closest('[data-qsubj-start]');
+    if (subjBtn) {
+      var s = subjBtn.getAttribute('data-qsubj-start');
+      setTimeout(function() { syncV97Subjects(s); }, 25);
+      return;
+    }
+    var gsSeg = e.target.closest('[data-v97-gs]');
+    if (gsSeg) {
+      st.gsTrack = gsSeg.getAttribute('data-v97-gs');
+      document.querySelectorAll('#v97GsSeg .seg-btn').forEach(function(b) { b.classList.toggle('active', b === gsSeg); });
+      syncV97Subjects('GS');
+      return;
+    }
+    var cpSeg = e.target.closest('[data-v97-comp]');
+    if (cpSeg) {
+      st.compTrack = cpSeg.getAttribute('data-v97-comp');
+      document.querySelectorAll('#v97CompSeg .seg-btn').forEach(function(b) { b.classList.toggle('active', b === cpSeg); });
+      syncV97Subjects('Computer');
+      return;
+    }
+    if (e.target.closest('#v97CloseSheetBtn') || e.target.id === 'v97MistakeSheetModal') {
+      document.getElementById('v97MistakeSheetModal')?.classList.remove('open');
+      return;
+    }
+    if (e.target.closest('#v97PrintSheetBtn')) {
+      window.print();
+      return;
+    }
+    if (e.target.closest('#v97DownloadSheetBtn')) {
+      try {
+        var blob = new Blob([window.__v97LastSheetHtml || ''], { type: 'text/html' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'cgl_buddy_mistake_sheet.html';
+        a.click();
+      } catch (_) {}
+      return;
+    }
+
+    var actEl = e.target.closest('[data-v97-act]');
+    if (!actEl) return;
+    var act = actEl.getAttribute('data-v97-act');
+    if (act === 'gsCh') { st.gsChIdx = Number(actEl.getAttribute('data-idx')); renderGsWorkspace(); }
+    else if (act === 'gsPick') { st.gsAns[actEl.getAttribute('data-qid')] = Number(actEl.getAttribute('data-oi')); renderGsWorkspace(); }
+    else if (act === 'msJump') { st.msIdx = Number(actEl.getAttribute('data-idx')); renderGsWorkspace(); }
+    else if (act === 'msPick') { st.msAns[actEl.getAttribute('data-qid')] = Number(actEl.getAttribute('data-oi')); renderGsWorkspace(); }
+    else if (act === 'msPrev') { st.msIdx = (st.msIdx - 1 + GS.multiStatement.length) % GS.multiStatement.length; renderGsWorkspace(); }
+    else if (act === 'msNext') { st.msIdx = (st.msIdx + 1) % GS.multiStatement.length; renderGsWorkspace(); }
+    else if (act === 'compCh') { st.compChIdx = Number(actEl.getAttribute('data-idx')); renderCompWorkspace(); }
+    else if (act === 'compPick') { st.compAns[actEl.getAttribute('data-qid')] = Number(actEl.getAttribute('data-oi')); renderCompWorkspace(); }
+    else if (act === 'destSet') {
+      stopDestTimer(); st.destIdx = Number(actEl.getAttribute('data-idx')); st.destTyped = ''; st.destSecLeft = 900; st.destRunning = false; st.destDone = false; renderCompWorkspace();
+    } else if (act === 'destReset') {
+      stopDestTimer(); st.destTyped = ''; st.destSecLeft = 900; st.destRunning = false; st.destDone = false; renderCompWorkspace();
+    } else if (act === 'destFinish') {
+      stopDestTimer(); st.destRunning = false; st.destDone = true; renderCompWorkspace();
+    }
+  });
+
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.id === 'v97DestInput') {
+      st.destTyped = e.target.value;
+      if (!st.destRunning && !st.destDone && st.destTyped.length > 0) {
+        st.destRunning = true;
+        st.destTimer = setInterval(function() {
+          if (!st.destRunning || st.destDone) { stopDestTimer(); return; }
+          st.destSecLeft--;
+          updateDestLiveDom();
+          if (st.destSecLeft <= 0) {
+            st.destDone = true; st.destRunning = false; stopDestTimer(); renderCompWorkspace();
+          }
+        }, 1000);
+      }
+      updateDestLiveDom();
+    }
+  });
+})();
+</script>
+
+<div id="v98FullAnalysisModal" role="dialog" aria-modal="true" aria-label="Full Post-Mock Analysis">
+  <div class="v98-modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <div>
+        <div id="v98AnTitle" style="font-size:17px;font-weight:700;">Mock Test Full Analysis</div>
+        <div id="v98AnSub" class="muted" style="font-size:12px;margin-top:2px;">Question-by-question review, timing &amp; same-type drill</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="v98AnPrintBtn">Print Mistake Sheet</button>
+        <button type="button" class="btn btn-sm btn-primary" id="v98AnCloseBtn">Close</button>
+      </div>
+    </div>
+    <div id="v98AnKpis" class="v98-an-kpis"></div>
+    <div id="v98AnSecBar" class="v98-sec-pills" style="margin-bottom:12px;"></div>
+    <div id="v98AnFilters" class="v96-pill-row"></div>
+    <div id="v98AnQuestions"></div>
+  </div>
+</div><!-- /v98FullAnalysisModal -->
+
+<script id="v98EngineScript">
+(function() {
+  if (window.__v98Init) return;
+  window.__v98Init = true;
+
+  var histFilter = 'All';
+  var activeAttempt = null;
+  var activeQFilter = 'All';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmtSec(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    var m = Math.floor(s / 60), r = s % 60;
+    return m > 0 ? (m + 'm ' + r + 's') : (r + 's');
+  }
+  function loadAttempts() {
+    try {
+      var raw = localStorage.getItem('arise_cgl_v95_mock_analytics');
+      var st = raw ? JSON.parse(raw) : null;
+      return (st && Array.isArray(st.attempts)) ? st.attempts : [];
+    } catch (_) { return []; }
+  }
+  function detectKind(a) {
+    if (a && a.mockKind) return a.mockKind;
+    var t = String((a && a.title) || '');
+    if (/daily/i.test(t)) return 'Daily';
+    if (/custom/i.test(t)) return 'Custom';
+    if (/sectional/i.test(t)) return 'Sectional';
+    return 'Full';
+  }
+
+  function openFullAnalysis(att) {
+    if (!att) return;
+    activeAttempt = att;
+    activeQFilter = 'All';
+    var modal = document.getElementById('v98FullAnalysisModal');
+    if (!modal) return;
+    var kind = detectKind(att);
+    document.getElementById('v98AnTitle').textContent = (att.title || 'Mock Test') + ' · Full Analysis';
+    document.getElementById('v98AnSub').textContent = kind + ' Mock · ' + (att.date || '') + ' · ' + (att.format || 'T1') + ' · Avg ' + (att.avgSec || 0) + 's/Q';
+
+    var leak = Number(att.wrongSec || 0) + Number(att.skippedSec || 0);
+    var egoCnt = (att.egoTraps || []).length;
+    document.getElementById('v98AnKpis').innerHTML =
+      '<div class="v98-an-kpi"><div class="v96-skip-lbl">Score</div><div class="v96-skip-val">' + att.score + ' / ' + att.maxScore + '</div><div class="v96-skip-sub">' + (att.scorePct || 0) + '% score</div></div>' +
+      '<div class="v98-an-kpi"><div class="v96-skip-lbl">Accuracy</div><div class="v96-skip-val">' + (att.accuracy || 0) + '%</div><div class="v96-skip-sub">' + (att.correct || 0) + 'R · ' + (att.wrong || 0) + 'W · ' + (att.unattempted || 0) + 'S</div></div>' +
+      '<div class="v98-an-kpi"><div class="v96-skip-lbl">Time Wasted (W+S)</div><div class="v96-skip-val">' + fmtSec(leak) + '</div><div class="v96-skip-sub">Wrong ' + fmtSec(att.wrongSec || 0) + ' · Skip ' + fmtSec(att.skippedSec || 0) + '</div></div>' +
+      '<div class="v98-an-kpi"><div class="v96-skip-lbl">Ego-Traps (&ge;45s)</div><div class="v96-skip-val">' + egoCnt + '</div><div class="v96-skip-sub">Stuck &amp; not correct</div></div>';
+
+    var secs = att.sections || {};
+    document.getElementById('v98AnSecBar').innerHTML = Object.keys(secs).map(function(sk) {
+      var s = secs[sk];
+      return '<span class="v98-sec-pill"><strong>' + esc(sk) + ':</strong> ' + s.score + '/' + s.max + ' (' + s.c + 'R/' + s.w + 'W/' + s.u + 'S · ' + (s.avgSec || 0) + 's/Q)</span>';
+    }).join('');
+
+    renderModalQuestions();
+    modal.classList.add('open');
+  }
+  window.v98OpenFullAnalysis = openFullAnalysis;
+
+  function renderModalQuestions() {
+    if (!activeAttempt) return;
+    var all = Array.isArray(activeAttempt.allItems) && activeAttempt.allItems.length
+      ? activeAttempt.allItems
+      : (Array.isArray(activeAttempt.mistakeItems) ? activeAttempt.mistakeItems : []);
+
+    var counts = { All: all.length, Wrong: 0, Skipped: 0, EgoTrap: 0, Correct: 0 };
+    all.forEach(function(it) {
+      if (it.status === 'Wrong') counts.Wrong++;
+      else if (it.status === 'Correct') counts.Correct++;
+      else counts.Skipped++;
+      if (it.egoTrap || (it.status !== 'Correct' && Number(it.sec || 0) >= 45)) counts.EgoTrap++;
+    });
+
+    var tabs = [
+      { k: 'All', lbl: 'All (' + counts.All + ')' },
+      { k: 'Wrong', lbl: 'Wrong (' + counts.Wrong + ')' },
+      { k: 'Skipped', lbl: 'Skipped (' + counts.Skipped + ')' },
+      { k: 'EgoTrap', lbl: 'Ego-Trap ≥45s (' + counts.EgoTrap + ')' },
+      { k: 'Correct', lbl: 'Correct (' + counts.Correct + ')' }
+    ];
+    document.getElementById('v98AnFilters').innerHTML = tabs.map(function(t) {
+      return '<button type="button" class="v96-chip ' + (activeQFilter === t.k ? 'active' : '') + '" data-v98-qf="' + t.k + '">' + t.lbl + '</button>';
+    }).join('');
+
+    var filtered = all.filter(function(it) {
+      if (activeQFilter === 'All') return true;
+      if (activeQFilter === 'Wrong') return it.status === 'Wrong';
+      if (activeQFilter === 'Correct') return it.status === 'Correct';
+      if (activeQFilter === 'Skipped') return it.status !== 'Wrong' && it.status !== 'Correct';
+      if (activeQFilter === 'EgoTrap') return it.egoTrap || (it.status !== 'Correct' && Number(it.sec || 0) >= 45);
+      return true;
+    });
+
+    var qBox = document.getElementById('v98AnQuestions');
+    if (!filtered.length) {
+      qBox.innerHTML = '<div class="muted" style="padding:18px;text-align:center;">' + (all.length ? 'No questions match this filter.' : 'Full question-by-question snapshot is recorded for all newly completed mocks.') + '</div>';
+      return;
+    }
+
+    qBox.innerHTML = filtered.map(function(it, idx) {
+      var badgeColor = it.status === 'Correct' ? '#4ade80' : (it.status === 'Wrong' ? '#f87171' : '#f59e0b');
+      var optsHtml = (Array.isArray(it.opts) ? it.opts : []).map(function(o, oi) {
+        var cls = 'v98-an-opt';
+        if (oi === it.ans) cls += ' is-right';
+        else if (it.userAns === oi) cls += ' is-wrong';
+        return '<div class="' + cls + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + (oi === it.ans ? ' ✓' : (it.userAns === oi ? ' ✗' : '')) + '</div>';
+      }).join('');
+      return '<div class="v98-an-qcard">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:11.5px;">' +
+          '<div><strong>Q' + (idx + 1) + '</strong> · ' + esc(it.subject) + ' · <span class="muted">' + esc(it.topic) + '</span></div>' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<span style="color:' + badgeColor + ';font-weight:700;">' + esc(it.status) + ' · ' + (it.sec || 0) + 's</span>' +
+            (it.status !== 'Correct' ? '<button type="button" class="btn btn-sm" data-v98-drill="' + idx + '">Drill Same Type</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:13.5px;line-height:1.55;margin-bottom:9px;white-space:pre-line;">' + esc(it.stem) + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">' + optsHtml + '</div>' +
+        (it.exp ? '<div class="v96-exp"><strong>Solution:</strong> ' + esc(it.exp) + '</div>' : '') +
+      '</div>';
+    }).join('');
+    window.__v98LastFiltered = filtered;
+  }
+
+  function ensureMockHistoryCard() {
+    var lobby = document.getElementById('rgLobby');
+    if (!lobby) return null;
+    var card = document.getElementById('v98MockHistoryCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v98MockHistoryCard';
+      card.className = 'glass card';
+      lobby.appendChild(card);
+    }
+    return card;
+  }
+
+  function renderMockHistory() {
+    var card = ensureMockHistoryCard();
+    if (!card) return;
+    var attempts = loadAttempts().slice().reverse();
+    var counts = { All: attempts.length, Daily: 0, Full: 0, Sectional: 0, Custom: 0 };
+    attempts.forEach(function(a) { var k = detectKind(a); if (counts[k] !== undefined) counts[k]++; });
+
+    var filtered = attempts.filter(function(a) { return histFilter === 'All' || detectKind(a) === histFilter; });
+    var pills = ['All', 'Daily', 'Full', 'Sectional', 'Custom'].map(function(k) {
+      var lbl = (k === 'Full' ? 'Full Mock' : k) + ' (' + counts[k] + ')';
+      return '<button type="button" class="v96-chip ' + (histFilter === k ? 'active' : '') + '" data-v98-hf="' + k + '">' + lbl + '</button>';
+    }).join('');
+
+    var listHtml = !filtered.length
+      ? '<div class="muted" style="font-size:12.5px;padding:14px 2px;">No completed mocks in this category yet. Finish any Daily, Full, Sectional, or Custom Mock and it will appear here permanently for full question-by-question re-analysis.</div>'
+      : '<div class="v98-hist-list">' + filtered.map(function(a, idx) {
+          var kind = detectKind(a);
+          var secs = a.sections || {};
+          var secPills = Object.keys(secs).map(function(sk) {
+            return '<span class="v98-sec-pill">' + esc(sk) + ': ' + secs[sk].score + '/' + secs[sk].max + '</span>';
+          }).join('');
+          return '<div class="v98-hist-row">' +
+            '<div style="min-width:240px;flex:1;">' +
+              '<div style="font-size:13.5px;font-weight:700;"><span class="v98-kind-badge">' + esc(kind) + '</span>' + esc(a.title || 'Mock Test') + '</div>' +
+              '<div class="muted" style="font-size:11.5px;margin-top:3px;">' + esc(a.date || '') + ' · ' + esc(a.format || 'T1') + ' · ' + (a.correct || 0) + 'R / ' + (a.wrong || 0) + 'W / ' + (a.unattempted || 0) + 'S · ' + (a.avgSec || 0) + 's/Q</div>' +
+              '<div class="v98-sec-pills">' + secPills + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+              '<div style="text-align:right;font-variant-numeric:tabular-nums;">' +
+                '<div style="font-size:15px;font-weight:700;">' + a.score + ' / ' + a.maxScore + '</div>' +
+                '<div class="muted" style="font-size:11px;">' + (a.scorePct || 0) + '% score · ' + (a.accuracy || 0) + '% acc</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="btn btn-sm btn-primary" data-v98-open="' + idx + '">Full Analysis</button>' +
+                '<button type="button" class="btn btn-sm" data-v98-sheet="' + idx + '">Mistake Sheet</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>';
+
+    card.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+        '<div><div class="card-title">Mock Test History &amp; Re-Analysis</div>' +
+        '<div class="card-sub">Every completed Daily, Full, Sectional, and Custom Mock saved with full question-by-question review.</div></div>' +
+        '<span class="chip">' + attempts.length + ' Saved</span>' +
+      '</div>' +
+      '<div class="v96-pill-row" style="margin-bottom:0;">' + pills + '</div>' +
+      listHtml;
+
+    window.__v98VisibleAttempts = filtered;
+  }
+  window.__v98RenderMockHistory = renderMockHistory;
+
+  /* Also add 'Full Analysis' button to Recent Mock Tests inside Dashboard -> Analytics */
+  function injectAnalyticsFullAnalysisBtns() {
+    var box = document.getElementById('adaptivePlanBox');
+    if (!box) return;
+    var attempts = loadAttempts().slice().reverse();
+    box.querySelectorAll('.v95-run-row').forEach(function(row, idx) {
+      if (row.querySelector('.v98-an-btn')) return;
+      var att = attempts[idx];
+      if (!att) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm btn-primary v98-an-btn';
+      btn.style.marginLeft = '6px';
+      btn.textContent = 'Full Analysis';
+      btn.addEventListener('click', function() { openFullAnalysis(att); });
+      row.appendChild(btn);
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    var hf = e.target.closest('[data-v98-hf]');
+    if (hf) { histFilter = hf.getAttribute('data-v98-hf'); renderMockHistory(); return; }
+    var op = e.target.closest('[data-v98-open]');
+    if (op) {
+      var att = (window.__v98VisibleAttempts || [])[Number(op.getAttribute('data-v98-open'))];
+      if (att) openFullAnalysis(att);
+      return;
+    }
+    var sh = e.target.closest('[data-v98-sheet]');
+    if (sh) {
+      var att2 = (window.__v98VisibleAttempts || [])[Number(sh.getAttribute('data-v98-sheet'))];
+      if (att2 && typeof window.v97OpenMistakeSheet === 'function') window.v97OpenMistakeSheet(att2);
+      return;
+    }
+    var qf = e.target.closest('[data-v98-qf]');
+    if (qf) { activeQFilter = qf.getAttribute('data-v98-qf'); renderModalQuestions(); return; }
+    var dr = e.target.closest('[data-v98-drill]');
+    if (dr) {
+      var item = (window.__v98LastFiltered || [])[Number(dr.getAttribute('data-v98-drill'))];
+      if (item && typeof window.v86StartTypeDrill === 'function') {
+        document.getElementById('v98FullAnalysisModal')?.classList.remove('open');
+        window.v86StartTypeDrill({ subject: item.subject, topic: item.topic, patternId: item.patternId, q: item.stem }, 5);
+      }
+      return;
+    }
+    if (e.target.closest('#v98AnCloseBtn') || e.target.id === 'v98FullAnalysisModal') {
+      document.getElementById('v98FullAnalysisModal')?.classList.remove('open');
+      return;
+    }
+    if (e.target.closest('#v98AnPrintBtn')) {
+      if (activeAttempt && typeof window.v97OpenMistakeSheet === 'function') {
+        document.getElementById('v98FullAnalysisModal')?.classList.remove('open');
+        window.v97OpenMistakeSheet(activeAttempt);
+      }
+      return;
+    }
+  });
+
+  setTimeout(function() { renderMockHistory(); injectAnalyticsFullAnalysisBtns(); }, 600);
+  setInterval(function() { injectAnalyticsFullAnalysisBtns(); }, 1500);
 })();
 </script>
 

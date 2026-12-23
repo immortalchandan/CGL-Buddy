@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v96-english-reasoning-skipping';
+const CACHE = 'cgl-buddy-v98-mock-history-db-seed';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
