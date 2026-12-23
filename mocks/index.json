@@ -1,0 +1,61 @@
+{
+  "version": "v88",
+  "papers": [
+    {
+      "id": "t1_2027_01",
+      "title": "2027 Target Tier-1 · Mock 01",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) calibrated on Oct 2026 Eduquity/AI shifts: multi-statement GA, situational & rule-check Reasoning, Coordinate/Circle Quant & long-stem English",
+      "tier": "T1",
+      "yearTag": "2027 Target · Post-2026 Analysis",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_01.json"
+    },
+    {
+      "id": "t1_2027_02",
+      "title": "2027 Target Tier-1 · Mock 02",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) high-variance Quant (Coordinate, Inradius, 3D, DI), analytical/exception Reasoning, multi-statement Polity/History/Science GA & contextual English",
+      "tier": "T1",
+      "yearTag": "2027 Target · High-Variance Shift",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_02.json"
+    },
+    {
+      "id": "t1_2026_01",
+      "file": "mocks/t1_2026_01.json",
+      "title": "2026 New-Pattern Tier-1 · Mock 01",
+      "subtitle": "Balanced 2026 Shift · Hard Sectional Locks · Statement GS & Long-Stem English",
+      "tier": "T1",
+      "era": "2026 New Pattern",
+      "difficulty": "Moderate",
+      "curatedCount": 40
+    },
+    {
+      "id": "t1_2026_02",
+      "file": "mocks/t1_2026_02.json",
+      "title": "2026 New-Pattern Tier-1 · Mock 02",
+      "subtitle": "Moderate-Hard 2026 Shift · Concept Quant, Analytical Puzzles & Multi-Statement GS",
+      "tier": "T1",
+      "era": "2026 New Pattern",
+      "difficulty": "Moderate-Hard",
+      "curatedCount": 40
+    },
+    {
+      "id": "t1_2027_03",
+      "title": "2027 Target Tier-1 · Mock 03",
+      "file": "t1_2027_03.json",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100
+    },
+    {
+      "id": "t1_2027_04",
+      "title": "2027 Target Tier-1 · Mock 04",
+      "file": "t1_2027_04.json",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100
+    }
+  ]
+}

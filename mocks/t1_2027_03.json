@@ -1,0 +1,1839 @@
+{
+  "id": "t1_2027_03",
+  "title": "2027 Target Tier-1 · Mock 03",
+  "subtitle": "100 Qs · Eduquity High-Variance Shift (Coordinate/3D Quant · Rule-Tree Reasoning · Long-Stem English · 64% Multi-Stmt GA)",
+  "tier": "Tier-1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_3_q1",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Coordinate Geometry",
+          "patternId": "coord_geom",
+          "q": "Find the area (in sq. units) of the triangle whose vertices are P(1, 4), Q(5, 8), and R(9, 2).",
+          "opts": [
+            "16",
+            "20",
+            "24",
+            "18"
+          ],
+          "ans": 1,
+          "shortcut": "Shoelace: 1/2 |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|",
+          "shortcutWhy": "Direct determinant formula avoids plotting.",
+          "sol": "Area = 1/2 |1(8-2) + 5(2-4) + 9(4-8)| = 1/2 |6 - 10 - 36| = 1/2(40) = 20 sq. units."
+        },
+        {
+          "_dbId": "m27_3_q2",
+          "subject": "Quant",
+          "topic": "Circles & Chords",
+          "pattern": "Circles & Chords",
+          "patternId": "circles_tangents",
+          "q": "Two concentric circles have radii 13 cm and 5 cm. Find the length of a chord of the larger circle that touches the smaller circle.",
+          "opts": [
+            "12 cm",
+            "20 cm",
+            "24 cm",
+            "26 cm"
+          ],
+          "ans": 2,
+          "shortcut": "Half-chord = sqrt(R^2 - r^2); full chord = 2 * half-chord",
+          "shortcutWhy": "Radius to point of tangency is perpendicular to the chord and bisects it.",
+          "sol": "Half-chord = sqrt(13^2 - 5^2) = sqrt(144) = 12 cm. Full chord = 2 × 12 = 24 cm."
+        },
+        {
+          "_dbId": "m27_3_q3",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Mensuration 3D",
+          "patternId": "mensuration_3d",
+          "q": "A solid metallic sphere of radius 6 cm is melted and recast into small spherical balls of radius 2 cm. How many such balls are formed?",
+          "opts": [
+            "9",
+            "18",
+            "27",
+            "36"
+          ],
+          "ans": 2,
+          "shortcut": "Number of spheres = (R / r)^3",
+          "shortcutWhy": "4/3 * pi cancels out in volume ratio.",
+          "sol": "Count = (6 / 2)^3 = 3^3 = 27 balls."
+        },
+        {
+          "_dbId": "m27_3_q4",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "Compound Interest",
+          "patternId": "ci_diff",
+          "q": "Find the difference between compound interest and simple interest on Rs. 10,000 at 10% per annum for 3 years.",
+          "opts": [
+            "Rs. 300",
+            "Rs. 310",
+            "Rs. 320",
+            "Rs. 331"
+          ],
+          "ans": 1,
+          "shortcut": "3-yr CI - SI = P * (r/100)^2 * (3 + r/100)",
+          "shortcutWhy": "Standard 3-year CI-SI identity gives instant answer.",
+          "sol": "Diff = 10000 × (0.1)^2 × (3.1) = 100 × 3.1 = Rs. 310."
+        },
+        {
+          "_dbId": "m27_3_q5",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Trigonometry",
+          "patternId": "trig_identities",
+          "q": "If sec θ + tan θ = 4, find the value of sin θ.",
+          "opts": [
+            "15/17",
+            "8/17",
+            "15/16",
+            "7/17"
+          ],
+          "ans": 0,
+          "shortcut": "sec θ - tan θ = 1/4 => sec θ = 17/8, tan θ = 15/8",
+          "shortcutWhy": "Reciprocal identity sec^2 - tan^2 = 1 solves in 2 lines.",
+          "sol": "sec θ + tan θ = 4 and sec θ - tan θ = 1/4. Adding gives 2 sec θ = 17/4 => sec θ = 17/8, tan θ = 15/8. Hence sin θ = tan θ / sec θ = 15/17."
+        },
+        {
+          "_dbId": "m27_3_q6",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Algebra",
+          "patternId": "algebra_identities",
+          "q": "If x + 1/x = 5, find the value of x^3 + 1/x^3.",
+          "opts": [
+            "105",
+            "110",
+            "115",
+            "125"
+          ],
+          "ans": 1,
+          "shortcut": "x^3 + 1/x^3 = k^3 - 3k",
+          "shortcutWhy": "Direct cubic identity avoids solving for x.",
+          "sol": "x^3 + 1/x^3 = 5^3 - 3(5) = 125 - 15 = 110."
+        },
+        {
+          "_dbId": "m27_3_q7",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Time & Work",
+          "patternId": "time_work",
+          "q": "A can finish a job in 12 days and B in 18 days. They work together for 4 days, after which A leaves. How many more days will B take to finish the remaining work?",
+          "opts": [
+            "6 days",
+            "8 days",
+            "9 days",
+            "10 days"
+          ],
+          "ans": 1,
+          "shortcut": "Total work = LCM(12,18) = 36 units; A=3/day, B=2/day",
+          "shortcutWhy": "LCM unit method eliminates fractions.",
+          "sol": "Total work = 36. In 4 days A+B do 4×(3+2) = 20 units. Remaining = 16 units. B alone takes 16 / 2 = 8 days."
+        },
+        {
+          "_dbId": "m27_3_q8",
+          "subject": "Quant",
+          "topic": "Boats & Streams",
+          "pattern": "Boats & Streams",
+          "patternId": "boats_streams",
+          "q": "A boat travels 36 km downstream in 3 hours and 24 km upstream in 4 hours. Find the speed of the stream.",
+          "opts": [
+            "2 km/h",
+            "3 km/h",
+            "4 km/h",
+            "6 km/h"
+          ],
+          "ans": 1,
+          "shortcut": "Stream = (Downstream - Upstream) / 2",
+          "shortcutWhy": "Direct difference of speeds divided by 2.",
+          "sol": "Downstream = 36/3 = 12 km/h; Upstream = 24/4 = 6 km/h. Stream speed = (12 - 6)/2 = 3 km/h."
+        },
+        {
+          "_dbId": "m27_3_q9",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "Profit & Loss",
+          "patternId": "profit_loss",
+          "q": "A trader marks an article 40% above cost price and allows a discount of 15%. Find his net profit percentage.",
+          "opts": [
+            "18%",
+            "19%",
+            "21%",
+            "25%"
+          ],
+          "ans": 1,
+          "shortcut": "Net % = a + b + ab/100 = 40 - 15 - 600/100",
+          "shortcutWhy": "Successive percentage formula works for markup + discount.",
+          "sol": "Net profit % = 40 - 15 - (40×15)/100 = 25 - 6 = 19%."
+        },
+        {
+          "_dbId": "m27_3_q10",
+          "subject": "Quant",
+          "topic": "Geometry - Triangles",
+          "pattern": "Geometry - Triangles",
+          "patternId": "triangles_sim",
+          "q": "In triangle ABC, DE is parallel to BC with D on AB and E on AC. If AD = 3 cm, DB = 6 cm, and area of triangle ADE = 12 sq. cm, find the area of trapezium DBCE.",
+          "opts": [
+            "84 sq. cm",
+            "96 sq. cm",
+            "108 sq. cm",
+            "72 sq. cm"
+          ],
+          "ans": 1,
+          "shortcut": "Area(ABC)/Area(ADE) = (AB/AD)^2 = (9/3)^2 = 9",
+          "shortcutWhy": "Similar triangles have areas in the square of side ratio.",
+          "sol": "AB = 3 + 6 = 9 cm. Area(ABC) = 12 × (9/3)^2 = 108 sq. cm. Area(trapezium DBCE) = 108 - 12 = 96 sq. cm."
+        },
+        {
+          "_dbId": "m27_3_q11",
+          "subject": "Quant",
+          "topic": "Mixtures & Alligation",
+          "pattern": "Mixtures & Alligation",
+          "patternId": "mixtures",
+          "q": "Two vessels contain milk and water in the ratios 5 : 3 and 7 : 9 respectively. If equal quantities from both vessels are mixed, what is the ratio of milk to water in the new mixture?",
+          "opts": [
+            "17 : 15",
+            "19 : 13",
+            "15 : 17",
+            "11 : 9"
+          ],
+          "ans": 0,
+          "shortcut": "Equalize total parts: 5:3 = 10:6 (total 16), add to 7:9 (total 16)",
+          "shortcutWhy": "Equalizing total volume parts allows direct addition.",
+          "sol": "Vessel 1: 10:6 (16 parts). Vessel 2: 7:9 (16 parts). Combined milk:water = (10+7):(6+9) = 17 : 15."
+        },
+        {
+          "_dbId": "m27_3_q12",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Number System",
+          "patternId": "divisibility",
+          "q": "If the 7-digit number 548x72y is divisible by 72, find the value of (3x + 2y) for the largest possible value of x.",
+          "opts": [
+            "18",
+            "22",
+            "26",
+            "30"
+          ],
+          "ans": 1,
+          "shortcut": "Divisible by 8 => 72y div by 8 => y=0 or 8; check sum mod 9",
+          "shortcutWhy": "Split 72 into coprime factors 8 and 9.",
+          "sol": "72 = 8 × 9. For 72y divisible by 8, y = 0 or 8. Sum of known digits = 5+4+8+7+2 = 26. For y=0: 26+x div by 9 => x=1. For y=8: 34+x div by 9 => x=2 (largest x). Thus 3x + 2y = 3(2) + 2(8) = 22."
+        },
+        {
+          "_dbId": "m27_3_q13",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Mensuration 3D",
+          "patternId": "mensuration_3d",
+          "q": "A right circular cylinder has base radius 7 cm and height 10 cm. Find its total surface area (take pi = 22/7).",
+          "opts": [
+            "440 sq. cm",
+            "616 sq. cm",
+            "748 sq. cm",
+            "880 sq. cm"
+          ],
+          "ans": 2,
+          "shortcut": "TSA = 2 * pi * r * (r + h)",
+          "shortcutWhy": "Use factorized TSA formula for single multiplication.",
+          "sol": "TSA = 2 × (22/7) × 7 × (7 + 10) = 44 × 17 = 748 sq. cm."
+        },
+        {
+          "_dbId": "m27_3_q14",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "Average",
+          "patternId": "average_shift",
+          "q": "The average weight of 15 students in a class is 48 kg. When the teacher's weight is included, the average increases by 2 kg. Find the teacher's weight.",
+          "opts": [
+            "76 kg",
+            "78 kg",
+            "80 kg",
+            "82 kg"
+          ],
+          "ans": 2,
+          "shortcut": "New member = Old avg + (New count × avg increase)",
+          "shortcutWhy": "Avoids multiplying large totals.",
+          "sol": "Teacher's weight = 48 + (16 × 2) = 48 + 32 = 80 kg."
+        },
+        {
+          "_dbId": "m27_3_q15",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Coordinate Geometry",
+          "patternId": "coord_geom",
+          "q": "Find the slope of a line perpendicular to the line 3x - 4y + 12 = 0.",
+          "opts": [
+            "3/4",
+            "-3/4",
+            "4/3",
+            "-4/3"
+          ],
+          "ans": 3,
+          "shortcut": "m1 = -A/B = 3/4 => perpendicular slope m2 = -1/m1",
+          "shortcutWhy": "Product of perpendicular slopes equals -1.",
+          "sol": "Rewriting: y = (3/4)x + 3, so m1 = 3/4. Perpendicular slope m2 = -4/3."
+        },
+        {
+          "_dbId": "m27_3_q16",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "Ratio & Proportion",
+          "patternId": "ratio_prop",
+          "q": "Find the third proportional to 12 and 30.",
+          "opts": [
+            "60",
+            "72",
+            "75",
+            "90"
+          ],
+          "ans": 2,
+          "shortcut": "Third proportional to a, b is b^2 / a",
+          "shortcutWhy": "Direct continued proportion formula.",
+          "sol": "c = 30^2 / 12 = 900 / 12 = 75."
+        },
+        {
+          "_dbId": "m27_3_q17",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "Data Interpretation",
+          "patternId": "di_table",
+          "q": "A company's quarterly revenues (in Rs. crore) are Q1: 120, Q2: 150, Q3: 180, Q4: 150. What percentage of the annual revenue was generated in Q3?",
+          "opts": [
+            "25%",
+            "28%",
+            "30%",
+            "32%"
+          ],
+          "ans": 2,
+          "shortcut": "Q3 share = 180 / (120+150+180+150) * 100",
+          "shortcutWhy": "Sum denominator cleanly to 600.",
+          "sol": "Total annual revenue = 120 + 150 + 180 + 150 = 600 crore. Q3 share = (180 / 600) × 100 = 30%."
+        },
+        {
+          "_dbId": "m27_3_q18",
+          "subject": "Quant",
+          "topic": "Speed, Time & Distance",
+          "pattern": "Speed, Time & Distance",
+          "patternId": "std_trains",
+          "q": "Two trains of lengths 160 m and 140 m run in opposite directions at 54 km/h and 36 km/h respectively. How long will they take to cross each other completely?",
+          "opts": [
+            "10 sec",
+            "12 sec",
+            "15 sec",
+            "18 sec"
+          ],
+          "ans": 1,
+          "shortcut": "Relative speed = (54+36) * 5/18 = 25 m/s; total dist = 300 m",
+          "shortcutWhy": "Convert km/h to m/s via × 5/18.",
+          "sol": "Total distance = 160 + 140 = 300 m. Relative speed = 90 × 5/18 = 25 m/s. Time = 300 / 25 = 12 sec."
+        },
+        {
+          "_dbId": "m27_3_q19",
+          "subject": "Quant",
+          "topic": "Heights & Distances",
+          "pattern": "Heights & Distances",
+          "patternId": "heights_dist",
+          "q": "From the top of a 60 m tall lighthouse, the angle of depression of a ship at sea is 30°. Find the horizontal distance of the ship from the base of the lighthouse.",
+          "opts": [
+            "20√3 m",
+            "30√3 m",
+            "60√3 m",
+            "120 m"
+          ],
+          "ans": 2,
+          "shortcut": "For 30°-60°-90°, side opposite 60° = sqrt(3) × side opposite 30°",
+          "shortcutWhy": "Ratio 1 : sqrt(3) : 2 solves without writing tan 30°.",
+          "sol": "tan 30° = 60 / d => 1/√3 = 60 / d => d = 60√3 m."
+        },
+        {
+          "_dbId": "m27_3_q20",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Percentage",
+          "patternId": "percentage_cons",
+          "q": "If the price of sugar rises by 25%, by what percentage must a household reduce its consumption so that expenditure remains unchanged?",
+          "opts": [
+            "15%",
+            "20%",
+            "25%",
+            "30%"
+          ],
+          "ans": 1,
+          "shortcut": "Price +1/4 => Consumption -1/5 = 20%",
+          "shortcutWhy": "Fraction shift +1/n => -1/(n+1).",
+          "sol": "Reduction % = (25 / 125) × 100 = 20%."
+        },
+        {
+          "_dbId": "m27_3_q21",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Algebra",
+          "patternId": "algebra_quad",
+          "q": "If a + b + c = 9 and ab + bc + ca = 26, find the value of a^2 + b^2 + c^2.",
+          "opts": [
+            "25",
+            "27",
+            "29",
+            "31"
+          ],
+          "ans": 2,
+          "shortcut": "a^2+b^2+c^2 = (a+b+c)^2 - 2(ab+bc+ca)",
+          "shortcutWhy": "Direct expansion identity.",
+          "sol": "a^2 + b^2 + c^2 = 9^2 - 2(26) = 81 - 52 = 29."
+        },
+        {
+          "_dbId": "m27_3_q22",
+          "subject": "Quant",
+          "topic": "Circles & Tangents",
+          "pattern": "Circles & Tangents",
+          "patternId": "circles_tangents",
+          "q": "From an external point P, tangents PA and PB are drawn to a circle with centre O. If angle APB = 50°, find angle OAB.",
+          "opts": [
+            "20°",
+            "25°",
+            "40°",
+            "50°"
+          ],
+          "ans": 1,
+          "shortcut": "Angle OAB = (1/2) × Angle APB",
+          "shortcutWhy": "Standard tangent-chord theorem identity.",
+          "sol": "Angle AOB = 180° - 50° = 130°. Since OA = OB, angle OAB = (180° - 130°)/2 = 25°."
+        },
+        {
+          "_dbId": "m27_3_q23",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "Pipes & Cisterns",
+          "patternId": "pipes_cisterns",
+          "q": "Pipe A can fill a tank in 15 hours, while Pipe B can empty the full tank in 20 hours. If both pipes are opened together, in how many hours will the tank be filled?",
+          "opts": [
+            "45 hours",
+            "50 hours",
+            "60 hours",
+            "75 hours"
+          ],
+          "ans": 2,
+          "shortcut": "Net rate = 1/15 - 1/20 = 1/60",
+          "shortcutWhy": "LCM(15,20)=60 => +4 - 3 = +1 unit/hr.",
+          "sol": "Tank capacity = 60 units. A fills 4/hr, B empties 3/hr. Net = 1 unit/hr => 60 hours."
+        },
+        {
+          "_dbId": "m27_3_q24",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "Mensuration 2D",
+          "patternId": "mensuration_2d",
+          "q": "The diagonals of a rhombus are 16 cm and 30 cm. Find its perimeter.",
+          "opts": [
+            "52 cm",
+            "60 cm",
+            "68 cm",
+            "72 cm"
+          ],
+          "ans": 2,
+          "shortcut": "Side = sqrt((d1/2)^2 + (d2/2)^2) = sqrt(8^2 + 15^2) = 17",
+          "shortcutWhy": "Pythagorean triple (8, 15, 17) gives side directly.",
+          "sol": "Half-diagonals are 8 cm and 15 cm. Side = sqrt(8^2 + 15^2) = 17 cm. Perimeter = 4 × 17 = 68 cm."
+        },
+        {
+          "_dbId": "m27_3_q25",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "pattern": "Partnership",
+          "patternId": "partnership",
+          "q": "A and B invest Rs. 40,000 and Rs. 60,000 respectively in a business. After 6 months, A withdraws half of his capital. At the end of 1 year, what is the ratio of A's profit to B's profit?",
+          "opts": [
+            "1 : 2",
+            "2 : 3",
+            "3 : 5",
+            "1 : 3"
+          ],
+          "ans": 0,
+          "shortcut": "A: 40×6 + 20×6 = 360; B: 60×12 = 720 => 1:2",
+          "shortcutWhy": "Drop common zeros to simplify capital-months.",
+          "sol": "A's share = 4×6 + 2×6 = 36. B's share = 6×12 = 72. Ratio A : B = 36 : 72 = 1 : 2."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_3_r1",
+          "subject": "Reasoning",
+          "topic": "Course of Action",
+          "pattern": "Course of Action",
+          "patternId": "course_of_action",
+          "q": "Statement: Several commuters report that the city's metro feeder buses frequently skip scheduled stops during evening rush hours.\nCourse of Action I: Install GPS tracking on feeder buses and publish live arrival times at stops.\nCourse of Action II: Permanently shut down all metro feeder bus routes immediately.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "shortcut": "Choose proportionate, constructive fixes over extreme shutdowns",
+          "shortcutWhy": "Eduquity situational logic rewards practical operational remedies.",
+          "sol": "GPS monitoring and live tracking directly solve skipped-stop accountability (I follows). Shutting down all feeder routes harms commuters disproportionately (II does not follow)."
+        },
+        {
+          "_dbId": "m27_3_r2",
+          "subject": "Reasoning",
+          "topic": "Operator-Swap Delta",
+          "pattern": "Operator-Swap Delta",
+          "patternId": "op_swap_delta",
+          "q": "In the expression 24 ÷ 6 × 4 + 10 - 8, if '÷' and '×' are interchanged, what is the change (New Value - Original Value)?",
+          "opts": [
+            "+16",
+            "+20",
+            "-20",
+            "+18"
+          ],
+          "ans": 1,
+          "shortcut": "Compute Original (18) and Swapped (36) separately, then subtract",
+          "shortcutWhy": "BODMAS order must be strictly preserved after swapping.",
+          "sol": "Original: (24 ÷ 6) × 4 + 10 - 8 = 16 + 2 = 18. Swapped: 24 × 6 ÷ 4 + 10 - 8 = 36 + 2 = 38. Change = 38 - 18 = +20."
+        },
+        {
+          "_dbId": "m27_3_r3",
+          "subject": "Reasoning",
+          "topic": "Mixed-Case Coding",
+          "pattern": "Mixed-Case Coding",
+          "patternId": "mixed_case_code",
+          "q": "In a code language, 'PLANET' is written as '16lAnE20'. Using the same rule, how is 'SILVER' written?",
+          "opts": [
+            "19iLvE18",
+            "19IlVe18",
+            "18iLvE19",
+            "19iLVr18"
+          ],
+          "ans": 0,
+          "shortcut": "1st & last letters -> alphabetical position; middle letters alternate lower/UPPER",
+          "shortcutWhy": "Check boundary encoding first, then alternating case pattern.",
+          "sol": "P=16, T=20; middle L-A-N-E becomes l-A-n-E. For SILVER: S=19, R=18; middle I-L-V-E becomes i-L-v-E => 19iLvE18."
+        },
+        {
+          "_dbId": "m27_3_r4",
+          "subject": "Reasoning",
+          "topic": "Greek-Symbol Analogy",
+          "pattern": "Greek-Symbol Analogy",
+          "patternId": "greek_analogy",
+          "q": "Select the term related to the third term in the same way the second term is related to the first:\nα2 : β8 :: γ3 : ?",
+          "opts": [
+            "δ9",
+            "δ27",
+            "ε27",
+            "δ18"
+          ],
+          "ans": 1,
+          "shortcut": "Greek letter shifts +1 (α->β, γ->δ); number is cubed (2->8, 3->27)",
+          "shortcutWhy": "Split symbolic analogies into letter step and numeric function.",
+          "sol": "α -> β (+1), 2^3 = 8. Similarly γ -> δ (+1), 3^3 = 27 => δ27."
+        },
+        {
+          "_dbId": "m27_3_r5",
+          "subject": "Reasoning",
+          "topic": "Eligibility Decision-Tree",
+          "pattern": "Eligibility Decision-Tree",
+          "patternId": "decision_tree",
+          "q": "Criteria for a Research Fellowship: (i) M.Sc. with ≥65% marks, (ii) Age ≤28 years, (iii) Qualified GATE.\nException: If (iii) is not met but candidate has ≥2 peer-reviewed publications, refer to Dean.\nRohan is 26, holds an M.Sc. with 72%, has not cleared GATE, and has 3 peer-reviewed publications. What is the decision?",
+          "opts": [
+            "Selected directly",
+            "Rejected",
+            "Referred to Dean",
+            "Data inadequate"
+          ],
+          "ans": 2,
+          "shortcut": "Check mandatory conditions first, then map failed criterion to exception",
+          "shortcutWhy": "Exception triggers cleanly when only (iii) fails and publications ≥ 2.",
+          "sol": "Rohan meets (i) 72% ≥ 65% and (ii) 26 ≤ 28, fails (iii) GATE, but has 3 ≥ 2 publications => Referred to Dean."
+        },
+        {
+          "_dbId": "m27_3_r6",
+          "subject": "Reasoning",
+          "topic": "3-Statement Syllogism",
+          "pattern": "3-Statement Syllogism",
+          "patternId": "syllogism_3",
+          "q": "Statements: All laptops are gadgets. Some gadgets are waterproof. No waterproof item is cheap.\nConclusions:\nI. Some gadgets are not cheap.\nII. Some laptops are waterproof.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither follows"
+          ],
+          "ans": 0,
+          "shortcut": "Gadgets overlapping Waterproof can never be Cheap => I definitely follows",
+          "shortcutWhy": "No direct link exists between Laptops and Waterproof.",
+          "sol": "Since some gadgets are waterproof and no waterproof item is cheap, those gadgets cannot be cheap (I follows). Laptops and waterproof have no guaranteed overlap (II does not follow)."
+        },
+        {
+          "_dbId": "m27_3_r7",
+          "subject": "Reasoning",
+          "topic": "Digit-Rule Consistency",
+          "pattern": "Digit-Rule Consistency",
+          "patternId": "digit_rule",
+          "q": "In a 4-digit code, the 1st digit is double the 4th digit, the 2nd digit is 3 more than the 4th digit, and the 3rd digit is the sum of the 1st and 4th digits. Which of the following satisfies all rules?",
+          "opts": [
+            "6593",
+            "4562",
+            "6693",
+            "8794"
+          ],
+          "ans": 2,
+          "shortcut": "Let 4th = d => digits are (2d)(d+3)(3d)(d); test d=3 -> 6693",
+          "shortcutWhy": "Express all positions in terms of d and plug d=1,2,3.",
+          "sol": "For d=3: 1st = 6, 2nd = 6, 3rd = 9, 4th = 3 => 6693."
+        },
+        {
+          "_dbId": "m27_3_r8",
+          "subject": "Reasoning",
+          "topic": "Dice Opposite Faces",
+          "pattern": "Dice Opposite Faces",
+          "patternId": "dice_opp",
+          "q": "Two positions of a standard 6-faced cube show (2, 4, 6) and (2, 5, 3). Which number is opposite to 4 if 2 is on the same face in both views and 4 & 5 occupy the same relative face?",
+          "opts": [
+            "3",
+            "5",
+            "6",
+            "1"
+          ],
+          "ans": 1,
+          "shortcut": "Common face (2) in identical position => corresponding faces are opposite",
+          "shortcutWhy": "Same-position common face rule gives instant opposite pairs.",
+          "sol": "Since 2 is in the same position in both views and 4 aligns with 5, 4 is opposite to 5."
+        },
+        {
+          "_dbId": "m27_3_r9",
+          "subject": "Reasoning",
+          "topic": "Coded Blood Relations",
+          "pattern": "Coded Blood Relations",
+          "patternId": "blood_rel",
+          "q": "If A # B means A is the father of B, A @ B means A is the sister of B, and A $ B means A is the mother of B, how is P related to S in 'P @ Q # R $ S'?",
+          "opts": [
+            "Maternal Aunt",
+            "Paternal Great-Aunt",
+            "Grandmother",
+            "Sister"
+          ],
+          "ans": 1,
+          "shortcut": "Trace generations: P(F) = sister of Q(M) = father of R(F) = mother of S",
+          "shortcutWhy": "P is S's maternal grandfather's sister -> Great-Aunt.",
+          "sol": "R is mother of S, Q is father of R (S's maternal grandfather), and P is sister of Q => P is S's Great-Aunt (Paternal Great-Aunt / Grand-aunt)."
+        },
+        {
+          "_dbId": "m27_3_r10",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series",
+          "patternId": "num_series",
+          "q": "Find the missing number in the series: 7, 15, 32, 67, 138, ?",
+          "opts": [
+            "279",
+            "281",
+            "283",
+            "277"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5",
+          "shortcutWhy": "Check doubling with incrementing offset.",
+          "sol": "7×2+1=15, 15×2+2=32, 32×2+3=67, 67×2+4=138, 138×2+5 = 281."
+        },
+        {
+          "_dbId": "m27_3_r11",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "Seating Arrangement",
+          "patternId": "seating_lin",
+          "q": "Six friends A, B, C, D, E, F sit in a row facing North. C sits second to the right of A. F sits at the extreme right end. B sits between A and C. E sits to the immediate left of F. Who sits immediately to the right of C?",
+          "opts": [
+            "D",
+            "E",
+            "B",
+            "A"
+          ],
+          "ans": 0,
+          "shortcut": "Fix F at pos 6, E at pos 5 => A(1), B(2), C(3), D(4), E(5), F(6)",
+          "shortcutWhy": "Anchor extreme-end clues first.",
+          "sol": "F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C."
+        },
+        {
+          "_dbId": "m27_3_r12",
+          "subject": "Reasoning",
+          "topic": "Calendar Logic",
+          "pattern": "Calendar Logic",
+          "patternId": "calendar",
+          "q": "If 15 August 2026 is a Saturday, what day of the week will 15 August 2028 be?",
+          "opts": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Sunday"
+          ],
+          "ans": 1,
+          "shortcut": "2027 (+1 odd day) + 2028 leap Feb (+2 odd days) = +3 days",
+          "shortcutWhy": "Count leap Feb 29 between the two dates.",
+          "sol": "2026 to 2027 adds 1 day (Sunday); 2027 to 2028 crosses Feb 29, 2028, adding 2 days => Tuesday."
+        },
+        {
+          "_dbId": "m27_3_r13",
+          "subject": "Reasoning",
+          "topic": "Clock Angle",
+          "pattern": "Clock Angle",
+          "patternId": "clock_angle",
+          "q": "What is the smaller angle between the hour hand and minute hand of a clock at 4:20?",
+          "opts": [
+            "0°",
+            "10°",
+            "15°",
+            "20°"
+          ],
+          "ans": 1,
+          "shortcut": "Angle = |30H - 5.5M| = |120 - 110| = 10°",
+          "shortcutWhy": "At 4:20, hour hand moves 20 × 0.5° = 10° past 4.",
+          "sol": "Angle = |30(4) - 5.5(20)| = |120 - 110| = 10°."
+        },
+        {
+          "_dbId": "m27_3_r14",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "Direction Sense",
+          "patternId": "direction_sense",
+          "q": "Meera walks 12 m North, turns right and walks 9 m, then turns right and walks 12 m, and finally turns left and walks 6 m. How far and in which direction is she from her starting point?",
+          "opts": [
+            "15 m East",
+            "15 m West",
+            "9 m East",
+            "21 m East"
+          ],
+          "ans": 0,
+          "shortcut": "North 12 cancels South 12; East = 9 + 6 = 15 m",
+          "shortcutWhy": "Track N/S and E/W components separately.",
+          "sol": "Net North-South = 12 - 12 = 0. Net East = 9 + 6 = 15 m East."
+        },
+        {
+          "_dbId": "m27_3_r15",
+          "subject": "Reasoning",
+          "topic": "Letter Cluster Odd-One",
+          "pattern": "Letter Cluster Odd-One",
+          "patternId": "odd_cluster",
+          "q": "Three of the following four letter-clusters follow a similar alphabetical gap pattern and one is different. Find the odd one out.",
+          "opts": [
+            "BDFH",
+            "MOQS",
+            "TVXZ",
+            "CEGK"
+          ],
+          "ans": 3,
+          "shortcut": "Check step differences: +2,+2,+2 vs +2,+2,+4",
+          "shortcutWhy": "Compare consecutive letter position gaps.",
+          "sol": "BDFH (+2,+2,+2), MOQS (+2,+2,+2), TVXZ (+2,+2,+2), whereas CEGK has G(7)->K(11) = +4."
+        },
+        {
+          "_dbId": "m27_3_r16",
+          "subject": "Reasoning",
+          "topic": "Number Analogy Set",
+          "pattern": "Number Analogy Set",
+          "patternId": "num_set",
+          "q": "Select the set in which the numbers are related in the same way as (6, 14, 30) and (8, 18, 38).",
+          "opts": [
+            "(5, 12, 26)",
+            "(7, 16, 36)",
+            "(9, 20, 44)",
+            "(4, 10, 24)"
+          ],
+          "ans": 0,
+          "shortcut": "Rule: b = 2a + 2, c = 2b + 2",
+          "shortcutWhy": "Verify both given sets before testing options.",
+          "sol": "6×2+2=14, 14×2+2=30; 8×2+2=18, 18×2+2=38. In (5, 12, 26): 5×2+2=12, 12×2+2=26."
+        },
+        {
+          "_dbId": "m27_3_r17",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "Ranking & Order",
+          "patternId": "ranking",
+          "q": "In a queue of 45 people, Ravi is 14th from the front and Sneha is 19th from the back. How many people stand between Ravi and Sneha?",
+          "opts": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "ans": 2,
+          "shortcut": "Non-overlapping: Between = Total - (Front + Back)",
+          "shortcutWhy": "Check if Front + Back < Total first.",
+          "sol": "14 + 19 = 33 < 45. People between them = 45 - 33 = 12."
+        },
+        {
+          "_dbId": "m27_3_r18",
+          "subject": "Reasoning",
+          "topic": "Mirror Image Time",
+          "pattern": "Mirror Image Time",
+          "patternId": "mirror_time",
+          "q": "A wall clock shows 8:35. What time will it appear to show in a vertical plane mirror?",
+          "opts": [
+            "3:25",
+            "4:25",
+            "3:35",
+            "2:25"
+          ],
+          "ans": 0,
+          "shortcut": "Subtract from 11:60 => 11:60 - 8:35 = 3:25",
+          "shortcutWhy": "11:60 rule works for all times between 1:00 and 11:59.",
+          "sol": "Mirror time = 11:60 - 8:35 = 3:25."
+        },
+        {
+          "_dbId": "m27_3_r19",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Logic",
+          "pattern": "Venn Diagram Logic",
+          "patternId": "venn_logic",
+          "q": "Which Venn relationship best represents: 'Doctors, Surgeons, Tennis Players'?",
+          "opts": [
+            "All Surgeons inside Doctors; Tennis Players intersects both",
+            "Three completely disjoint circles",
+            "Three concentric circles",
+            "Surgeons and Doctors disjoint; Tennis Players intersects both"
+          ],
+          "ans": 0,
+          "shortcut": "Every Surgeon is a Doctor; Tennis Players can be either or neither",
+          "shortcutWhy": "Check subset containment first.",
+          "sol": "All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors."
+        },
+        {
+          "_dbId": "m27_3_r20",
+          "subject": "Reasoning",
+          "topic": "Counting Triangles",
+          "pattern": "Counting Triangles",
+          "patternId": "count_fig",
+          "q": "How many triangles are formed in a square when both diagonals and one mid-segment connecting the midpoints of two opposite sides are drawn?",
+          "opts": [
+            "8",
+            "10",
+            "12",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "Base 2 diagonals = 8 triangles; mid-segment splits 2 opposite small triangles into 4 more => 8 + 4 = 12",
+          "shortcutWhy": "Add newly created triangles from the extra line systematically.",
+          "sol": "A square with both diagonals has 8 triangles (4 small + 4 half-square). Drawing one mid-segment through the center splits two opposite small triangles into 2+2 = 4 extra triangles => 12 total."
+        },
+        {
+          "_dbId": "m27_3_r21",
+          "subject": "Reasoning",
+          "topic": "Statement & Assumption",
+          "pattern": "Statement & Assumption",
+          "patternId": "stmt_assump",
+          "q": "Statement: 'Switch to LED streetlamps to cut municipal electricity bills by 40%.' — Civic Energy Advisory.\nAssumption I: Municipal corporations want to reduce electricity expenditure.\nAssumption II: LED streetlamps consume less power than existing streetlamps.",
+          "opts": [
+            "Only I is implicit",
+            "Only II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 2,
+          "shortcut": "Both the goal (saving cost) and the premise (lower consumption) underlie the appeal",
+          "shortcutWhy": "Test negation of each assumption against the statement.",
+          "sol": "The advisory assumes municipalities care about lowering bills (I) and that LEDs draw less electricity than current lamps (II). Both are implicit."
+        },
+        {
+          "_dbId": "m27_3_r22",
+          "subject": "Reasoning",
+          "topic": "Mathematical Inequality",
+          "pattern": "Mathematical Inequality",
+          "patternId": "inequality",
+          "q": "Statements: P > Q ≥ R = S < T ≤ U.\nConclusions:\nI. P > S\nII. U > R",
+          "opts": [
+            "Only I is true",
+            "Only II is true",
+            "Both I and II are true",
+            "Neither is true"
+          ],
+          "ans": 2,
+          "shortcut": "P > Q ≥ R = S => P > S; R = S < T ≤ U => R < U",
+          "shortcutWhy": "Strict inequality dominates weak inequality along a single direction.",
+          "sol": "From P > Q ≥ R = S, P > S is definitely true. From R = S < T ≤ U, U > R is definitely true. Both follow."
+        },
+        {
+          "_dbId": "m27_3_r23",
+          "subject": "Reasoning",
+          "topic": "Word Matrix / Dictionary",
+          "pattern": "Word Matrix / Dictionary",
+          "patternId": "dict_order",
+          "q": "Arrange in dictionary order: 1. Chronicle, 2. Chronic, 3. Chronology, 4. Chronometer, 5. Chromatic.",
+          "opts": [
+            "5, 2, 1, 3, 4",
+            "5, 1, 2, 3, 4",
+            "5, 2, 1, 4, 3",
+            "2, 5, 1, 3, 4"
+          ],
+          "ans": 0,
+          "shortcut": "Chroma(5) < Chronic(2) < Chronicle(1) < Chronol(3) < Chronom(4)",
+          "shortcutWhy": "Compare at the first differing letter (5th/8th).",
+          "sol": "Chromatic (5) -> Chronic (2) -> Chronicle (1) -> Chronology (3) -> Chronometer (4) => 5, 2, 1, 3, 4."
+        },
+        {
+          "_dbId": "m27_3_r24",
+          "subject": "Reasoning",
+          "topic": "Missing Number Grid",
+          "pattern": "Missing Number Grid",
+          "patternId": "missing_grid",
+          "q": "In a 3×3 grid, Row 1: (4, 7, 33), Row 2: (6, 5, 35), Row 3: (8, 9, ?). Find '?'.",
+          "opts": [
+            "71",
+            "77",
+            "80",
+            "81"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: Col3 = Col1 × Col2 + 5",
+          "shortcutWhy": "Check constant offset after product: ab + 5.",
+          "sol": "Row 1: 4×7 + 5 = 33. Row 2: 6×5 + 5 = 35. Row 3: 8×9 + 5 = 77."
+        },
+        {
+          "_dbId": "m27_3_r25",
+          "subject": "Reasoning",
+          "topic": "Syllogism - Possibility",
+          "pattern": "Syllogism - Possibility",
+          "patternId": "syllogism_poss",
+          "q": "Statements: Some rivers are canals. All canals are navigable.\nConclusions:\nI. Some rivers are navigable.\nII. All rivers being navigable is a possibility.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither follows"
+          ],
+          "ans": 2,
+          "shortcut": "Positive statements allow full containment as a valid possibility",
+          "shortcutWhy": "When no negative restriction exists, 'all A being B is a possibility' holds.",
+          "sol": "Some rivers are canals and all canals are navigable => some rivers are navigable (I follows). With no negative constraint, all rivers could be navigable (II follows)."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_3_e1",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'Scarcely had the auditors completed (A) / the preliminary verification of accounts (B) / than the regional branch submitted (C) / a revised balance sheet. (D)'",
+          "opts": [
+            "Scarcely had the auditors completed",
+            "the preliminary verification of accounts",
+            "than the regional branch submitted",
+            "a revised balance sheet"
+          ],
+          "ans": 2,
+          "shortcut": "Scarcely / Hardly pairs with 'when', never 'than'",
+          "shortcutWhy": "Correlative conjunction pair rule.",
+          "sol": "'Scarcely' takes 'when' (not 'than'). Segment C should be 'when the regional branch submitted'."
+        },
+        {
+          "_dbId": "m27_3_e2",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "Sentence Improvement",
+          "patternId": "sent_imp",
+          "q": "Improve the bracketed phrase: 'The newly appointed committee [is comprising of] twelve domain experts from across the country.'",
+          "opts": [
+            "comprises of",
+            "comprises",
+            "is comprised with",
+            "No improvement"
+          ],
+          "ans": 1,
+          "shortcut": "Active voice 'comprise' does NOT take 'of'",
+          "shortcutWhy": "Use 'comprises' or 'is composed of / consists of'.",
+          "sol": "'Comprise' already means 'consist of', so active 'comprises' is concise and grammatically correct."
+        },
+        {
+          "_dbId": "m27_3_e3",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "pattern": "Para-Jumble (PQRS)",
+          "patternId": "pqrs",
+          "q": "Arrange P, Q, R, S into a coherent paragraph:\nP. Consequently, coastal cities are investing heavily in mangrove restoration.\nQ. Rising sea levels have intensified storm surges along tropical coastlines.\nR. Unlike concrete seawalls, mangrove roots absorb wave energy while trapping sediment.\nS. This natural barrier lowers maintenance costs and revives local fisheries.",
+          "opts": [
+            "QPRS",
+            "QRPS",
+            "PQRS",
+            "QPSR"
+          ],
+          "ans": 0,
+          "shortcut": "Cause (Q) -> Response 'Consequently' (P) -> Mechanism (R) -> 'This natural barrier' (S)",
+          "shortcutWhy": "Link 'Consequently' and 'This natural barrier' to their antecedents.",
+          "sol": "Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS."
+        },
+        {
+          "_dbId": "m27_3_e4",
+          "subject": "English",
+          "topic": "Active / Passive Voice",
+          "pattern": "Active / Passive Voice",
+          "patternId": "voice",
+          "q": "Convert to Passive Voice: 'The archaeological team had unearthed three bronze seals before the monsoon arrived.'",
+          "opts": [
+            "Three bronze seals were unearthed by the archaeological team before the monsoon arrived.",
+            "Three bronze seals had been unearthed by the archaeological team before the monsoon arrived.",
+            "Three bronze seals have been unearthed by the archaeological team before the monsoon arrived.",
+            "Three bronze seals had unearthed by the archaeological team before the monsoon arrived."
+          ],
+          "ans": 1,
+          "shortcut": "Past Perfect Active (had + V3) -> Past Perfect Passive (had been + V3)",
+          "shortcutWhy": "Keep tense locked to Past Perfect.",
+          "sol": "'had unearthed' converts to 'had been unearthed' in passive voice."
+        },
+        {
+          "_dbId": "m27_3_e5",
+          "subject": "English",
+          "topic": "Direct / Indirect Narration",
+          "pattern": "Direct / Indirect Narration",
+          "patternId": "narration",
+          "q": "Convert to Indirect Speech: The supervisor said to the trainees, 'Do not leave the laboratory unattended while the centrifuge is running.'",
+          "opts": [
+            "The supervisor ordered the trainees that not to leave the laboratory unattended while the centrifuge was running.",
+            "The supervisor instructed the trainees not to leave the laboratory unattended while the centrifuge was running.",
+            "The supervisor instructed the trainees to not left the laboratory unattended while the centrifuge is running.",
+            "The supervisor asked the trainees do not leave the laboratory unattended while the centrifuge was running."
+          ],
+          "ans": 1,
+          "shortcut": "Negative imperative 'Do not + V1' -> 'not to + V1'; 'is' -> 'was'",
+          "shortcutWhy": "Backshift subordinate tense and use 'not to'.",
+          "sol": "Negative imperatives take 'not to + V1' and 'is running' backshifts to 'was running'."
+        },
+        {
+          "_dbId": "m27_3_e6",
+          "subject": "English",
+          "topic": "Synonym",
+          "pattern": "Synonym",
+          "patternId": "vocab_syn",
+          "q": "Select the most appropriate synonym of 'PRAGMATIC'.",
+          "opts": [
+            "Idealistic",
+            "Practical",
+            "Dogmatic",
+            "Erratic"
+          ],
+          "ans": 1,
+          "shortcut": "Pragmatic = dealing with things sensibly and realistically",
+          "shortcutWhy": "Contrast with idealistic/dogmatic.",
+          "sol": "'Pragmatic' means practical and focused on realistic outcomes."
+        },
+        {
+          "_dbId": "m27_3_e7",
+          "subject": "English",
+          "topic": "Antonym",
+          "pattern": "Antonym",
+          "patternId": "vocab_ant",
+          "q": "Select the most appropriate antonym of 'EPHEMERAL'.",
+          "opts": [
+            "Transient",
+            "Fleeting",
+            "Perpetual",
+            "Fragile"
+          ],
+          "ans": 2,
+          "shortcut": "Ephemeral = short-lived; Antonym = Perpetual (everlasting)",
+          "shortcutWhy": "Transient and fleeting are synonyms.",
+          "sol": "'Ephemeral' means lasting a very short time; its opposite is 'perpetual'."
+        },
+        {
+          "_dbId": "m27_3_e8",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "pattern": "One-Word Substitution",
+          "patternId": "ows",
+          "q": "One who is indifferent to pleasure or pain:",
+          "opts": [
+            "Cynic",
+            "Stoic",
+            "Ascetic",
+            "Altruist"
+          ],
+          "ans": 1,
+          "shortcut": "Stoic = endures pain or hardship without showing feelings",
+          "shortcutWhy": "High-frequency SSC OWS.",
+          "sol": "A 'stoic' remains calm and indifferent to both pleasure and pain."
+        },
+        {
+          "_dbId": "m27_3_e9",
+          "subject": "English",
+          "topic": "Idiom & Phrase",
+          "pattern": "Idiom & Phrase",
+          "patternId": "idiom",
+          "q": "Select the meaning of the idiom 'To burn the midnight oil':",
+          "opts": [
+            "To waste valuable resources",
+            "To work or study late into the night",
+            "To ignite a heated argument",
+            "To abandon a difficult project"
+          ],
+          "ans": 1,
+          "shortcut": "Midnight oil = working late by lamp light",
+          "shortcutWhy": "Classic SSC idiom.",
+          "sol": "'To burn the midnight oil' means to work or study diligently late into the night."
+        },
+        {
+          "_dbId": "m27_3_e10",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "Although the witness's testimony sounded persuasive initially, several factual inconsistencies soon ______ his credibility.",
+          "opts": [
+            "bolstered",
+            "undermined",
+            "validated",
+            "amplified"
+          ],
+          "ans": 1,
+          "shortcut": "'Although' signals contrast: persuasive initially vs weakened credibility",
+          "shortcutWhy": "Track concession markers ('Although').",
+          "sol": "'Undermined' means weakened gradually, matching the contrast set up by 'Although'."
+        },
+        {
+          "_dbId": "m27_3_e11",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'Each of the shortlisted candidates (A) / were asked to present (B) / a concise research proposal (C) / before the selection panel. (D)'",
+          "opts": [
+            "Each of the shortlisted candidates",
+            "were asked to present",
+            "a concise research proposal",
+            "before the selection panel"
+          ],
+          "ans": 1,
+          "shortcut": "'Each of + plural noun' takes a SINGULAR verb ('was')",
+          "shortcutWhy": "Subject is 'Each', not 'candidates'.",
+          "sol": "'Each' is singular, so segment B must be 'was asked to present'."
+        },
+        {
+          "_dbId": "m27_3_e12",
+          "subject": "English",
+          "topic": "Spelling Check",
+          "pattern": "Spelling Check",
+          "patternId": "spelling",
+          "q": "Select the INCORRECTLY spelt word:",
+          "opts": [
+            "Accommodate",
+            "Bureaucracy",
+            "Conscientious",
+            "Embarass"
+          ],
+          "ans": 3,
+          "shortcut": "Embarrass has double 'r' AND double 's'",
+          "shortcutWhy": "Double-letter traps are SSC staples.",
+          "sol": "'Embarass' is misspelt; the correct spelling is 'Embarrass'."
+        },
+        {
+          "_dbId": "m27_3_e13",
+          "subject": "English",
+          "topic": "Active / Passive Voice",
+          "pattern": "Active / Passive Voice",
+          "patternId": "voice",
+          "q": "Convert to Active Voice: 'By whom was this intricate mural painted?'",
+          "opts": [
+            "Who has painted this intricate mural?",
+            "Who painted this intricate mural?",
+            "Who was painting this intricate mural?",
+            "Whom did paint this intricate mural?"
+          ],
+          "ans": 1,
+          "shortcut": "'By whom + was + V3' -> 'Who + V2'",
+          "shortcutWhy": "Simple past passive reverts to simple past active.",
+          "sol": "'By whom was ... painted?' in simple past passive becomes 'Who painted this intricate mural?'"
+        },
+        {
+          "_dbId": "m27_3_e14",
+          "subject": "English",
+          "topic": "Synonym",
+          "pattern": "Synonym",
+          "patternId": "vocab_syn",
+          "q": "Select the most appropriate synonym of 'UBIQUITOUS'.",
+          "opts": [
+            "Scarce",
+            "Omnipresent",
+            "Obscure",
+            "Temporary"
+          ],
+          "ans": 1,
+          "shortcut": "Ubiquitous = present, appearing, or found everywhere",
+          "shortcutWhy": "Root 'ubique' = everywhere.",
+          "sol": "'Ubiquitous' means found everywhere, synonymous with 'omnipresent'."
+        },
+        {
+          "_dbId": "m27_3_e15",
+          "subject": "English",
+          "topic": "Antonym",
+          "pattern": "Antonym",
+          "patternId": "vocab_ant",
+          "q": "Select the most appropriate antonym of 'MITIGATE'.",
+          "opts": [
+            "Alleviate",
+            "Assuage",
+            "Aggravate",
+            "Temper"
+          ],
+          "ans": 2,
+          "shortcut": "Mitigate = make less severe; Aggravate = make worse",
+          "shortcutWhy": "Alleviate/Assuage/Temper are synonyms.",
+          "sol": "'Mitigate' reduces severity, while 'aggravate' intensifies a problem."
+        },
+        {
+          "_dbId": "m27_3_e16",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "Sentence Improvement",
+          "patternId": "sent_imp",
+          "q": "Improve the bracketed part: 'Had he checked the weather forecast earlier, he [would not have been caught] in the hailstorm.'",
+          "opts": [
+            "will not be caught",
+            "would not be caught",
+            "had not been caught",
+            "No improvement"
+          ],
+          "ans": 3,
+          "shortcut": "Type-3 Conditional: Had + V3, ... would have + V3",
+          "shortcutWhy": "Passive Type-3 conditional is already grammatically exact.",
+          "sol": "'Had he checked ... he would not have been caught' is a valid Type-3 conditional. No improvement needed."
+        },
+        {
+          "_dbId": "m27_3_e17",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "pattern": "One-Word Substitution",
+          "patternId": "ows",
+          "q": "A speech or presentation made without prior preparation:",
+          "opts": [
+            "Soliloquy",
+            "Extempore",
+            "Epilogue",
+            "Monologue"
+          ],
+          "ans": 1,
+          "shortcut": "Extempore = spoken or done without preparation",
+          "shortcutWhy": "Distinguish from soliloquy (speaking aloud to oneself).",
+          "sol": "'Extempore' (or impromptu) denotes a speech delivered without advance preparation."
+        },
+        {
+          "_dbId": "m27_3_e18",
+          "subject": "English",
+          "topic": "Idiom & Phrase",
+          "pattern": "Idiom & Phrase",
+          "patternId": "idiom",
+          "q": "Select the meaning of the idiom 'To throw down the gauntlet':",
+          "opts": [
+            "To surrender unconditionally",
+            "To issue a formal challenge",
+            "To hide an embarrassing mistake",
+            "To celebrate an unexpected victory"
+          ],
+          "ans": 1,
+          "shortcut": "Gauntlet = medieval glove thrown to challenge a rival",
+          "shortcutWhy": "Historical origin makes meaning unmistakable.",
+          "sol": "'To throw down the gauntlet' means to challenge someone to a contest or argument."
+        },
+        {
+          "_dbId": "m27_3_e19",
+          "subject": "English",
+          "topic": "Direct / Indirect Narration",
+          "pattern": "Direct / Indirect Narration",
+          "patternId": "narration",
+          "q": "Convert to Indirect Speech: Ananya said, 'What a breathtaking view the valley offers!'",
+          "opts": [
+            "Ananya exclaimed that the valley offered a very breathtaking view.",
+            "Ananya asked what a breathtaking view the valley offered.",
+            "Ananya exclaimed that what a breathtaking view the valley offers.",
+            "Ananya said that the valley is offering a breathtaking view."
+          ],
+          "ans": 0,
+          "shortcut": "Exclamatory 'What a...' -> 'exclaimed that ... very ...' + past tense",
+          "shortcutWhy": "Convert exclamatory word order to assertive order.",
+          "sol": "Exclamatory sentences become assertive clauses introduced by 'exclaimed that', with 'offers' backshifted to 'offered'."
+        },
+        {
+          "_dbId": "m27_3_e20",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "The diplomat's remarks were deliberately ______, allowing both delegations to claim progress without committing to concessions.",
+          "opts": [
+            "explicit",
+            "ambiguous",
+            "abrasive",
+            "redundant"
+          ],
+          "ans": 1,
+          "shortcut": "Both sides claiming progress -> intentionally open to multiple interpretations",
+          "shortcutWhy": "Match pragmatic context to 'ambiguous'.",
+          "sol": "'Ambiguous' means open to more than one interpretation, fitting diplomatic hedging."
+        },
+        {
+          "_dbId": "m27_3_e21",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'The new metro corridor (A) / is not only faster (B) / than the arterial highway (C) / and also more economical. (D)'",
+          "opts": [
+            "The new metro corridor",
+            "is not only faster",
+            "than the arterial highway",
+            "and also more economical"
+          ],
+          "ans": 3,
+          "shortcut": "'Not only' must pair with 'but also', not 'and also'",
+          "shortcutWhy": "Parallel correlative conjunction check.",
+          "sol": "Segment D should read 'but also more economical'."
+        },
+        {
+          "_dbId": "m27_3_e22",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "pattern": "Para-Jumble (PQRS)",
+          "patternId": "pqrs",
+          "q": "Arrange P, Q, R, S into a coherent sequence:\nP. Without clear metadata, however, researchers struggle to verify whether a dataset is representative.\nQ. Open government portals have dramatically expanded public access to raw statistics.\nR. Standardizing documentation schemas is therefore essential for trustworthy civic analytics.\nS. Analysts can now download census, transit, and air-quality logs in minutes.",
+          "opts": [
+            "QSPR",
+            "QPSR",
+            "SQPR",
+            "QRSP"
+          ],
+          "ans": 0,
+          "shortcut": "Opening (Q) -> Elaboration (S) -> Contrast 'however' (P) -> Conclusion 'therefore' (R)",
+          "shortcutWhy": "Follow discourse markers: however (contrast), therefore (conclusion).",
+          "sol": "Q introduces open portals, S gives examples, P introduces the metadata challenge ('however'), and R concludes ('therefore') => QSPR."
+        },
+        {
+          "_dbId": "m27_3_e23",
+          "subject": "English",
+          "topic": "Preposition Usage",
+          "pattern": "Preposition Usage",
+          "patternId": "preposition",
+          "q": "Fill in the blank: 'The revised policy is aimed ______ reducing turnaround time for passport renewals.'",
+          "opts": [
+            "to",
+            "at",
+            "for",
+            "with"
+          ],
+          "ans": 1,
+          "shortcut": "'Aimed at + V-ing' is the fixed collocation",
+          "shortcutWhy": "Fixed preposition + gerund rule.",
+          "sol": "Before a gerund ('reducing'), 'aimed' takes the preposition 'at'."
+        },
+        {
+          "_dbId": "m27_3_e24",
+          "subject": "English",
+          "topic": "Spelling Check",
+          "pattern": "Spelling Check",
+          "patternId": "spelling",
+          "q": "Select the CORRECTLY spelt word:",
+          "opts": [
+            "Maintainance",
+            "Millenium",
+            "Perseverance",
+            "Supercede"
+          ],
+          "ans": 2,
+          "shortcut": "Perseverance (a-n-c-e); others are Maintenance, Millennium, Supersede",
+          "shortcutWhy": "Verify each suffix carefully.",
+          "sol": "'Perseverance' is spelt correctly. The others should be Maintenance, Millennium, and Supersede."
+        },
+        {
+          "_dbId": "m27_3_e25",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "Because the bridge's steel girders showed signs of fatigue, engineers ordered an immediate ______ of heavy freight traffic.",
+          "opts": [
+            "resumption",
+            "diversion",
+            "expansion",
+            "incentive"
+          ],
+          "ans": 1,
+          "shortcut": "Structural fatigue requires routing traffic away -> diversion",
+          "shortcutWhy": "Context demands a safety action.",
+          "sol": "'Diversion' means redirecting traffic along an alternative route for safety."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_3_g1",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Finance Commission of India:\nStatement I: It is a quasi-judicial body constituted under Article 280 of the Constitution.\nStatement II: Its recommendations are legally binding on the Union Government.\nWhich of the above statements is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Art 280 = Finance Commission; recommendations are ADVISORY, not binding",
+          "shortcutWhy": "Classic Eduquity 2-statement Polity trap.",
+          "sol": "Statement I is correct (Article 280). Statement II is incorrect because Finance Commission recommendations are advisory in nature."
+        },
+        {
+          "_dbId": "m27_3_g2",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding India's Five-Year Plans:\nStatement I: The Second Five-Year Plan (1956–61) was based on the Mahalanobis model prioritizing heavy industries.\nStatement II: The Rolling Plan was introduced during 1978–80.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "2nd Plan = Mahalanobis (heavy industry); 1978-80 = Janata Govt Rolling Plan",
+          "shortcutWhy": "Five-Year Plans appeared repeatedly in 2026 Tier-1 shifts.",
+          "sol": "Both statements are correct: the 2nd FYP followed the P.C. Mahalanobis model, and the Rolling Plan operated during 1978–80."
+        },
+        {
+          "_dbId": "m27_3_g3",
+          "subject": "GA",
+          "topic": "Environment",
+          "pattern": "Environment",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Montreal Protocol and Kigali Amendment:\nStatement I: The Montreal Protocol (1987) targets substances that deplete the ozone layer.\nStatement II: The Kigali Amendment (2016) aims to phase down hydrofluorocarbons (HFCs).\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Montreal = ODS (CFCs); Kigali = HFCs (potent GHGs)",
+          "shortcutWhy": "High-frequency environmental treaty pairing.",
+          "sol": "Both statements are correct: Montreal Protocol phases out ODS, and Kigali Amendment phases down HFCs."
+        },
+        {
+          "_dbId": "m27_3_g4",
+          "subject": "GA",
+          "topic": "History - Medieval",
+          "pattern": "History - Medieval",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Vijayanagara Empire:\nStatement I: The Amara-nayaka system was a political-military innovation sharing features with the Delhi Sultanate's iqta system.\nStatement II: Krishnadevaraya belonged to the Sangama dynasty.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Amara-nayaka = Vijayanagara military commanders; Krishnadevaraya = TULU VA dynasty",
+          "shortcutWhy": "Dynasty swap is a classic SSC multi-statement trap.",
+          "sol": "Statement I is correct. Statement II is incorrect because Krishnadevaraya belonged to the Tuluva dynasty, not the Sangama dynasty."
+        },
+        {
+          "_dbId": "m27_3_g5",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Indian river systems:\n1. The Narmada flows westward through a rift valley between the Vindhya and Satpura ranges.\n2. The Godavari is the longest river of Peninsular India.\n3. The Mahanadi drains into the Arabian Sea.\nWhich of the statements given above are correct?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "shortcut": "Mahanadi flows EAST into the Bay of Bengal => eliminate 3",
+          "shortcutWhy": "3-statement elimination: spotting one false statement solves instantly.",
+          "sol": "Statements 1 and 2 are correct. Statement 3 is incorrect because the Mahanadi empties into the Bay of Bengal."
+        },
+        {
+          "_dbId": "m27_3_g6",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Constitutional Amendments:\nStatement I: The 42nd Amendment Act (1976) added the words 'Socialist', 'Secular', and 'Integrity' to the Preamble.\nStatement II: The 44th Amendment Act (1978) removed the Right to Property from Fundamental Rights and placed it under Article 300A.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "42nd = Mini Constitution (Preamble words); 44th = Art 300A legal right",
+          "shortcutWhy": "Both landmark amendments are verified staples.",
+          "sol": "Both statements are accurate."
+        },
+        {
+          "_dbId": "m27_3_g7",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "Art & Culture",
+          "patternId": "ga_static",
+          "q": "The traditional folk musical instrument 'Ravanahatha', a bowed string instrument, is primarily associated with which Indian state?",
+          "opts": [
+            "Assam",
+            "Rajasthan",
+            "Kerala",
+            "Manipur"
+          ],
+          "ans": 1,
+          "shortcut": "Ravanahatha = bowed fiddle of Rajasthan & Gujarat",
+          "shortcutWhy": "Folk instruments featured heavily in 2026 CGL GA.",
+          "sol": "Ravanahatha is an ancient bowed string instrument traditionally played by folk musicians (Bhopas) in Rajasthan."
+        },
+        {
+          "_dbId": "m27_3_g8",
+          "subject": "GA",
+          "topic": "Science - Biology",
+          "pattern": "Science - Biology",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding human blood components:\nStatement I: Mature human red blood cells (erythrocytes) lack a nucleus.\nStatement II: Platelets (thrombocytes) play a primary role in blood clotting.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Mammalian RBCs = enucleated (more Hb space); Platelets = clotting",
+          "shortcutWhy": "Direct NCERT Class 11 Biology facts.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_3_g9",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding RBI Monetary Policy tools:\nStatement I: An increase in the Cash Reserve Ratio (CRR) reduces the lendable liquidity available with commercial banks.\nStatement II: Repo rate is the rate at which the RBI borrows short-term funds from commercial banks.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Repo = RBI LENDS to banks; Reverse Repo = RBI absorbs/borrows",
+          "shortcutWhy": "Repo vs Reverse Repo swap is a frequent trap.",
+          "sol": "Statement I is correct. Statement II describes Reverse Repo, not Repo rate."
+        },
+        {
+          "_dbId": "m27_3_g10",
+          "subject": "GA",
+          "topic": "History - Modern",
+          "pattern": "History - Modern",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Indian National Movement:\n1. The Surat Split of the Indian National Congress occurred in 1907.\n2. The Lucknow Pact between the Congress and the Muslim League was signed in 1916.\n3. The Chauri Chaura incident led to the suspension of the Civil Disobedience Movement.\nWhich of the above statements are correct?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "shortcut": "Chauri Chaura (1922) ended Non-Cooperation Movement, NOT Civil Disobedience",
+          "shortcutWhy": "Verify movement names carefully.",
+          "sol": "Statements 1 and 2 are correct. Statement 3 is incorrect because Chauri Chaura (1922) halted the Non-Cooperation Movement."
+        },
+        {
+          "_dbId": "m27_3_g11",
+          "subject": "GA",
+          "topic": "Science - Physics",
+          "pattern": "Science - Physics",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding optical phenomena:\nStatement I: Optical fibres work on the principle of Total Internal Reflection (TIR).\nStatement II: A concave mirror always forms a virtual and diminished image regardless of object position.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "CONVEX mirror always forms virtual & diminished image, not concave",
+          "shortcutWhy": "Mirror type swap check.",
+          "sol": "Statement I is correct. Statement II is incorrect because it describes a convex mirror; a concave mirror forms real or virtual images depending on object distance."
+        },
+        {
+          "_dbId": "m27_3_g12",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_static",
+          "q": "Which of the following National Parks is famous as the only floating national park in the world, located on Loktak Lake?",
+          "opts": [
+            "Kaziranga National Park",
+            "Keibul Lamjao National Park",
+            "Namdapha National Park",
+            "Dachigam National Park"
+          ],
+          "ans": 1,
+          "shortcut": "Keibul Lamjao (Manipur) = floating phumdis + Sangai deer",
+          "shortcutWhy": "High-yield Northeast geography fact.",
+          "sol": "Keibul Lamjao National Park in Manipur floats on Loktak Lake and is the natural habitat of the brow-antlered Sangai deer."
+        },
+        {
+          "_dbId": "m27_3_g13",
+          "subject": "GA",
+          "topic": "Science - Chemistry",
+          "pattern": "Science - Chemistry",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding common chemical compounds:\nStatement I: Baking soda is chemically sodium hydrogen carbonate (NaHCO3).\nStatement II: Plaster of Paris is calcium sulphate hemihydrate (CaSO4·1/2H2O).\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Baking soda = NaHCO3; PoP = CaSO4·1/2H2O (Gypsum = 2H2O)",
+          "shortcutWhy": "Classic NCERT Class 10 Chemistry pairs.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_3_g14",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_static",
+          "q": "Under which Article of the Indian Constitution can the President promulgate an Ordinance when Parliament is not in session?",
+          "opts": [
+            "Article 110",
+            "Article 123",
+            "Article 143",
+            "Article 213"
+          ],
+          "ans": 1,
+          "shortcut": "President = 123; Governor = 213",
+          "shortcutWhy": "Easy digit transposition mnemonic (1-2-3 vs 2-1-3).",
+          "sol": "Article 123 empowers the President to promulgate Ordinances; Article 213 grants the corresponding power to State Governors."
+        },
+        {
+          "_dbId": "m27_3_g15",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "Art & Culture",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following pairs of Classical Dances and their origin states:\n1. Sattriya — Assam\n2. Mohiniyattam — Kerala\n3. Kuchipudi — Tamil Nadu\nWhich of the pairs given above are correctly matched?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "shortcut": "Kuchipudi belongs to Andhra Pradesh (Bharatanatyam = Tamil Nadu)",
+          "shortcutWhy": "Eliminate pair 3 immediately.",
+          "sol": "Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh."
+        },
+        {
+          "_dbId": "m27_3_g16",
+          "subject": "GA",
+          "topic": "History - Ancient",
+          "pattern": "History - Ancient",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Indus Valley Civilization:\nStatement I: Lothal in Gujarat is known for its brick dockyard structure.\nStatement II: The Great Bath was excavated at Harappa.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Great Bath = Mohenjo-daro, NOT Harappa",
+          "shortcutWhy": "Classic IVC site-artifact swap.",
+          "sol": "Statement I is correct (Lothal dockyard). Statement II is incorrect because the Great Bath was found at Mohenjo-daro."
+        },
+        {
+          "_dbId": "m27_3_g17",
+          "subject": "GA",
+          "topic": "Environment",
+          "pattern": "Environment",
+          "patternId": "ga_static",
+          "q": "Which of the following pollutants is NOT among the 8 pollutants tracked by India's National Air Quality Index (NAQI)?",
+          "opts": [
+            "PM2.5",
+            "Carbon Monoxide (CO)",
+            "Carbon Dioxide (CO2)",
+            "Ammonia (NH3)"
+          ],
+          "ans": 2,
+          "shortcut": "NAQI 8: PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb (NO CO2)",
+          "shortcutWhy": "Directly tested in Sept 2026 Tier-1 GA.",
+          "sol": "India's NAQI tracks 8 pollutants: PM10, PM2.5, NO2, SO2, CO, O3, NH3, and Pb. CO2 is not included."
+        },
+        {
+          "_dbId": "m27_3_g18",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_static",
+          "q": "In national income accounting, Net National Product (NNP) at Market Price equals Gross National Product (GNP) at Market Price minus:",
+          "opts": [
+            "Indirect Taxes",
+            "Depreciation",
+            "Net Factor Income from Abroad",
+            "Subsidies"
+          ],
+          "ans": 1,
+          "shortcut": "Gross - Depreciation = Net",
+          "shortcutWhy": "Core macroeconomics identity.",
+          "sol": "Subtracting depreciation (consumption of fixed capital) from Gross gives Net: NNP = GNP - Depreciation."
+        },
+        {
+          "_dbId": "m27_3_g19",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Fundamental Duties:\nStatement I: They were incorporated on the recommendation of the Swaran Singh Committee.\nStatement II: Currently, Part IV-A (Article 51A) lists 11 Fundamental Duties.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Swaran Singh Committee (42nd Amend, 10 duties) + 86th Amend (11th duty)",
+          "shortcutWhy": "Both facts are standard Polity staples.",
+          "sol": "Both statements are correct. The 11th duty (education for children aged 6–14) was added by the 86th Amendment Act, 2002."
+        },
+        {
+          "_dbId": "m27_3_g20",
+          "subject": "GA",
+          "topic": "Science - Biology",
+          "pattern": "Science - Biology",
+          "patternId": "ga_static",
+          "q": "Deficiency of which vitamin causes Pernicious Anaemia (megaloblastic anaemia with neurological symptoms)?",
+          "opts": [
+            "Vitamin B1",
+            "Vitamin B6",
+            "Vitamin B12",
+            "Vitamin K"
+          ],
+          "ans": 2,
+          "shortcut": "Vitamin B12 (Cyanocobalamin) -> Pernicious anaemia",
+          "shortcutWhy": "Vitamin deficiency table is an evergreen SSC staple.",
+          "sol": "Vitamin B12 (cobalamin) deficiency impairs RBC maturation and myelin synthesis, causing pernicious anaemia."
+        },
+        {
+          "_dbId": "m27_3_g21",
+          "subject": "GA",
+          "topic": "History - Medieval",
+          "pattern": "History - Medieval",
+          "patternId": "ga_static",
+          "q": "In the Mughal provincial administration, the head of provincial finance (revenue) who functioned independently of the Subedar was known as the:",
+          "opts": [
+            "Bakshi",
+            "Diwan",
+            "Faujdar",
+            "Kotwal"
+          ],
+          "ans": 1,
+          "shortcut": "Subedar = executive/military; Diwan = revenue/finance",
+          "shortcutWhy": "Mughal Suba administration was tested in 2026 CGL.",
+          "sol": "The provincial Diwan supervised revenue collection and expenditure directly under the central Diwan-i-Kul as a check on the Subedar."
+        },
+        {
+          "_dbId": "m27_3_g22",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Indian soils:\nStatement I: Black (Regur) soil is self-ploughing due to its high clay content and deep cracks during dry weather.\nStatement II: Laterite soil develops under intense leaching in areas with high temperature and heavy rainfall.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Regur = cotton/self-ploughing; Laterite = leached tropical soil",
+          "shortcutWhy": "Both NCERT Geography Class 11 soil statements are true.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_3_g23",
+          "subject": "GA",
+          "topic": "Sports & Awards",
+          "pattern": "Sports & Awards",
+          "patternId": "ga_static",
+          "q": "The 'Dronacharya Award' in India is conferred by the Ministry of Youth Affairs and Sports for outstanding achievement in:",
+          "opts": [
+            "Lifetime athletic performance",
+            "Sports coaching",
+            "Adventure sports",
+            "Sports journalism"
+          ],
+          "ans": 1,
+          "shortcut": "Dronacharya = Guru/Coach; Arjuna = Athlete",
+          "shortcutWhy": "Instituted in 1985 for coaches.",
+          "sol": "The Dronacharya Award honours eminent coaches who have produced medal winners at prestigious international events."
+        },
+        {
+          "_dbId": "m27_3_g24",
+          "subject": "GA",
+          "topic": "Science - Physics",
+          "pattern": "Science - Physics",
+          "patternId": "ga_static",
+          "q": "What is the SI unit of electrical capacitance?",
+          "opts": [
+            "Henry",
+            "Farad",
+            "Tesla",
+            "Weber"
+          ],
+          "ans": 1,
+          "shortcut": "Capacitance = Farad; Inductance = Henry; Magnetic Flux = Weber",
+          "shortcutWhy": "Keep EM units cleanly separated.",
+          "sol": "The SI unit of capacitance is the Farad (F), equal to 1 Coulomb per Volt."
+        },
+        {
+          "_dbId": "m27_3_g25",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Election Commission of India:\nStatement I: It is established under Article 324 of the Constitution.\nStatement II: It conducts elections to Panchayats and Municipalities in all states.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "ECI (Art 324) = Parliament, State Legislatures, President, VP; State Election Commission = Local bodies",
+          "shortcutWhy": "ECI vs State Election Commission distinction.",
+          "sol": "Statement I is correct. Statement II is incorrect because Panchayat and Municipal elections are conducted by State Election Commissions (Art 243K/243ZA)."
+        }
+      ]
+    }
+  ]
+}
