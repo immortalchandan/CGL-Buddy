@@ -1,6 +1,8 @@
-const CACHE = 'cgl-buddy-v115-pwa-resilience-bugfixes';
+const CACHE = 'cgl-buddy-v117-exam-safe-declutter';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
+// Exam-safe install: cache the new version in the background and STAY in 'waiting'
+// state so any user currently taking a mock/DEST/drill is NEVER interrupted mid-test.
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then(async (cache) => {
@@ -11,10 +13,11 @@ self.addEventListener('install', (e) => {
       await Promise.all(
         ['./manifest.json', './icon-192.png', './icon-512.png'].map(u => cache.add(u).catch(() => {}))
       );
-    }).then(() => self.skipWaiting())
+    })
   );
 });
 
+// Only activate immediately when the client explicitly confirms NO test is running
 self.addEventListener('message', (e) => {
   if (e.data && (e.data === 'SKIP_WAITING' || e.data.type === 'SKIP_WAITING')) {
     self.skipWaiting();

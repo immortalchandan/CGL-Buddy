@@ -38452,5 +38452,368 @@ html[data-theme="sepia"] .v116-lobby-strip {
 </script>
 <!-- V116_END -->
 
+<!-- V117_START -->
+<style id="v117-declutter-style">
+/* 1. Remove duplicate ARISE CGL / Aspirant brand block on desktop (sidebar already shows CGL-Buddy) */
+@media (min-width: 960px) {
+  .topbar .brand-block,
+  .topbar .brand,
+  header .brand-block {
+    display: none !important;
+  }
+}
+
+/* 2. Remove duplicate Today motivational quote / stale date / Lock In Today clutter card */
+#dashPanel-today .hype-card,
+#dashPanel-today .v117-hidden-clutter {
+  display: none !important;
+}
+
+/* 3. Non-blocking toast positioning (never covers topbar or question stems) */
+#toast, .toast {
+  top: auto !important;
+  bottom: 22px !important;
+  right: 22px !important;
+  left: auto !important;
+  transform: none !important;
+  max-width: 360px !important;
+  font-size: 12.5px !important;
+  pointer-events: auto;
+}
+@media (max-width: 720px) {
+  #toast, .toast {
+    bottom: 84px !important;
+    right: 12px !important;
+    left: 12px !important;
+    max-width: none !important;
+  }
+}
+
+/* 4. Collapsible Chapter Pill Wall in Topic Practice */
+.v117-chapters-collapsed {
+  max-height: 82px !important;
+  overflow: hidden !important;
+  position: relative;
+}
+.v117-chapters-collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.9));
+  pointer-events: none;
+}
+html[data-theme="light"] .v117-chapters-collapsed::after,
+html[data-theme="sepia"] .v117-chapters-collapsed::after {
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.92));
+}
+.v117-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(148, 163, 184, 0.1);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="light"] .v117-toggle-btn,
+html[data-theme="sepia"] .v117-toggle-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* 5. Collapsible Custom Mock Builder body */
+.v117-collapsed-body {
+  display: none !important;
+}
+
+/* 6. Exam-Safe Update Banner */
+#v117ExamSafeUpdateBar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  max-width: 420px;
+}
+#v117ExamSafeUpdateBar.show {
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  #v117ExamSafeUpdateBar {
+    bottom: 82px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
+
+/* 7. Calmer global spacing & cleaner card breathing room */
+.view-section > .card,
+.view-section > .glass.card,
+#dashPanel-today > .card,
+#dashPanel-today > .glass.card {
+  margin-bottom: 14px;
+}
+</style>
+
+<script id="v117-exam-safe-declutter-script">
+(function () {
+  'use strict';
+  if (window.__v117Installed) return;
+  window.__v117Installed = true;
+
+  /* =====================================================================
+   * 1. EXAM-SAFE ZERO-DISRUPTION LIVE UPDATE MANAGER
+   * ===================================================================== */
+  function isVisible(id) {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && el.offsetParent !== null;
+  }
+
+  function isCglTestActive() {
+    // Active full/sectional Mock CBT
+    if (isVisible('rgActive')) return true;
+    // Active Excel 365 Rapid Sprint
+    if (document.getElementById('v116ExTimer')) return true;
+    // Active Tier-2 Marathon
+    if (document.getElementById('v116AdvMarBtn')) return true;
+    // Active DEST Typing Test (non-empty input while DEST panel is open)
+    if (isVisible('arena-dest')) {
+      const inp = document.getElementById('destInput');
+      if (inp && inp.value && inp.value.trim().length > 0) return true;
+    }
+    return false;
+  }
+  window.isCglTestActive = isCglTestActive;
+
+  let deferredWorker = null;
+  let updateQueuedDuringTest = false;
+
+  function ensureUpdateBar() {
+    let bar = document.getElementById('v117ExamSafeUpdateBar');
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'v117ExamSafeUpdateBar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = `
+      <span id="v117UpdateMsg" style="font-weight:600;flex:1 1 200px;">New CGL-Buddy update ready</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="v117ApplyUpdateBtn" class="btn btn-primary btn-sm">Apply Update</button>
+        <button type="button" id="v117LaterUpdateBtn" class="btn btn-sm">Later</button>
+      </div>
+    `;
+    document.body.appendChild(bar);
+    document.getElementById('v117ApplyUpdateBtn').addEventListener('click', () => {
+      if (isCglTestActive()) {
+        const msg = document.getElementById('v117UpdateMsg');
+        if (msg) msg.textContent = 'Finish your active test first — update is safely queued.';
+        return;
+      }
+      if (deferredWorker) {
+        try { deferredWorker.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+      }
+      setTimeout(() => window.location.reload(), 180);
+    });
+    document.getElementById('v117LaterUpdateBtn').addEventListener('click', () => {
+      bar.classList.remove('show');
+    });
+    return bar;
+  }
+
+  function queueOrShowUpdate(worker, fromTestHold) {
+    if (worker) deferredWorker = worker;
+    // Always suppress legacy v112UpdateToast so there is never a duplicate popup
+    const legacy = document.getElementById('v112UpdateToast');
+    if (legacy) legacy.classList.remove('show');
+
+    if (isCglTestActive()) {
+      updateQueuedDuringTest = true;
+      window.__v117DeferredUpdate = { waiting: !!deferredWorker, heldDuringTest: true, ts: Date.now() };
+      const bar = document.getElementById('v117ExamSafeUpdateBar');
+      if (bar) bar.classList.remove('show');
+      return false;
+    }
+
+    const bar = ensureUpdateBar();
+    const msg = document.getElementById('v117UpdateMsg');
+    if (msg) {
+      msg.textContent = (fromTestHold || updateQueuedDuringTest)
+        ? 'App update ready (held safely during your test)'
+        : 'New CGL-Buddy update ready — reload when convenient';
+    }
+    bar.classList.add('show');
+    window.__v117DeferredUpdate = { waiting: !!deferredWorker, heldDuringTest: false, shown: true, ts: Date.now() };
+    return true;
+  }
+  window.__v117NotifyUpdateAvailable = (worker) => queueOrShowUpdate(worker, false);
+
+  function setupExamSafeSwGuard() {
+    // Also guard legacy #v112UpdateToast if it ever tries to open during a test
+    const legacy = document.getElementById('v112UpdateToast');
+    if (legacy) {
+      new MutationObserver(() => {
+        if (legacy.classList.contains('show')) {
+          legacy.classList.remove('show');
+          queueOrShowUpdate(deferredWorker, false);
+        }
+      }).observe(legacy, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.getRegistration().then((reg) => {
+        if (!reg) return;
+        if (reg.waiting) queueOrShowUpdate(reg.waiting, false);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              queueOrShowUpdate(nw, false);
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+
+    // Watch for test completion to release any held update cleanly
+    setInterval(() => {
+      if (updateQueuedDuringTest && !isCglTestActive()) {
+        const wasHeld = updateQueuedDuringTest;
+        updateQueuedDuringTest = false;
+        queueOrShowUpdate(deferredWorker, wasHeld);
+      }
+    }, 1500);
+  }
+
+  /* =====================================================================
+   * 2. LIVE MOCK RECOVERY CHECKPOINT (protects against OS tab kill)
+   * ===================================================================== */
+  function saveLiveMockCheckpoint() {
+    if (!isVisible('rgActive')) return;
+    try {
+      const sec = (document.getElementById('rgSecName') && document.getElementById('rgSecName').textContent) || '';
+      const qn = (document.getElementById('rgQNumChip') && document.getElementById('rgQNumChip').textContent) || '';
+      const timer = (document.getElementById('rgTimerPill') && document.getElementById('rgTimerPill').textContent) || '';
+      localStorage.setItem('cgl_v117_live_mock_backup', JSON.stringify({ sec, qn, timer, ts: Date.now() }));
+    } catch (_) {}
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#rgOpts .opt-btn, #rgNextBtn, #rgMarkBtn')) {
+      setTimeout(saveLiveMockCheckpoint, 80);
+    }
+  });
+
+  /* =====================================================================
+   * 3. WHOLE-APP CLUTTER-FREE VISUAL OVERHAUL
+   * ===================================================================== */
+  function declutterToday() {
+    // Hide the duplicate quote / stale Wed 23 Dec / Lock In Today card
+    const pledge = document.getElementById('hypePledgeBtn');
+    if (pledge) {
+      const card = pledge.closest('.card, .glass');
+      if (card) card.classList.add('v117-hidden-clutter');
+    }
+  }
+
+  function fixMocksLobbyAndDeclutter() {
+    const hub = document.getElementById('v102MockHub');
+    const strip = document.getElementById('v116LobbyStrip');
+    if (hub && strip && strip.parentNode !== hub) {
+      hub.insertBefore(strip, hub.firstChild);
+    }
+
+    // Make Custom Mock Builder collapsible inside #v102MockHub so Mocks Lobby stays calm
+    if (hub && !document.getElementById('v117CustomMockToggle')) {
+      const cards = Array.from(hub.children);
+      const customCard = cards.find((c) => /Custom Mock Builder/i.test(c.textContent || ''));
+      if (customCard) {
+        const children = Array.from(customCard.children);
+        if (children.length > 1) {
+          const header = children[0];
+          const bodyWrap = document.createElement('div');
+          bodyWrap.id = 'v117CustomMockBody';
+          bodyWrap.className = 'v117-collapsed-body';
+          children.slice(1).forEach((el) => bodyWrap.appendChild(el));
+          customCard.appendChild(bodyWrap);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'v117CustomMockToggle';
+          btn.className = 'v117-toggle-btn';
+          btn.textContent = 'Expand Custom Mock Builder ▾';
+          btn.addEventListener('click', () => {
+            const collapsed = bodyWrap.classList.toggle('v117-collapsed-body');
+            btn.textContent = collapsed ? 'Expand Custom Mock Builder ▾' : 'Hide Custom Mock Builder ▴';
+          });
+          header.appendChild(btn);
+        }
+      }
+    }
+  }
+
+  function declutterPractice() {
+    const dungeon = document.getElementById('tab-dungeon');
+    if (!dungeon) return;
+
+    // Collapse the 26-chapter pill wall to 2 compact rows by default with a clean toggle
+    const allQuantBtn = Array.from(dungeon.querySelectorAll('button')).find((b) => /All Quant/i.test(b.textContent || ''));
+    if (allQuantBtn && !document.getElementById('v117ChaptersToggle')) {
+      const pillContainer = allQuantBtn.parentElement;
+      if (pillContainer && pillContainer.children.length > 8) {
+        pillContainer.classList.add('v117-chapters-collapsed');
+        const tBtn = document.createElement('button');
+        tBtn.type = 'button';
+        tBtn.id = 'v117ChaptersToggle';
+        tBtn.className = 'v117-toggle-btn';
+        tBtn.textContent = 'Show all 26 chapters ▾';
+        tBtn.addEventListener('click', () => {
+          const isCollapsed = pillContainer.classList.toggle('v117-chapters-collapsed');
+          tBtn.textContent = isCollapsed ? 'Show all 26 chapters ▾' : 'Collapse chapters ▴';
+        });
+        pillContainer.parentNode.insertBefore(tBtn, pillContainer.nextSibling);
+      }
+    }
+  }
+
+  function initV117() {
+    setupExamSafeSwGuard();
+    declutterToday();
+    fixMocksLobbyAndDeclutter();
+    declutterPractice();
+    // Re-check Mocks Lobby once async mock library mounts
+    setTimeout(fixMocksLobbyAndDeclutter, 800);
+    setTimeout(declutterPractice, 800);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV117);
+  } else {
+    initV117();
+  }
+})();
+</script>
+<!-- V117_END -->
+
 </body>
 </html>
