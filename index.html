@@ -13251,6 +13251,7 @@ html, body {
     active: false, format: 'T1', sections: [], secIdx: 0, qIdx: 0,
     timeLeft: 180, timerId: null, frozenUntil: 0
   };
+  window.rg = rg;
 
   async function startRedGate() {
     const fmt = $('rgFormatSel').value;
@@ -38077,7 +38078,7 @@ html[data-theme="sepia"] .v116-lobby-strip {
 
   function startExcelSprint() {
     clearInterval(exState.timer);
-    exState = { active: true, idx: 0, cor: 0, wrg: 0, timer: null, left: 300, answered: false };
+    const shuf = EXCEL_BANK.map(item => { const pairs = item.opts.map((txt, oi) => ({ txt, ok: oi === item.ans })); for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; } return { q: item.q, opts: pairs.map(p => p.txt), ans: pairs.findIndex(p => p.ok), exp: item.exp };}); for (let i = shuf.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuf[i], shuf[j]] = [shuf[j], shuf[i]]; } exState = { active: true, idx: 0, cor: 0, wrg: 0, timer: null, left: 300, answered: false, deck: shuf };
     exState.timer = setInterval(() => {
       exState.left--;
       const tEl = document.getElementById('v116ExTimer');
@@ -38095,7 +38096,7 @@ html[data-theme="sepia"] .v116-lobby-strip {
     const stage = document.getElementById('v116ExcelStage');
     if (!stage) return;
     if (exState.idx >= EXCEL_BANK.length) return finishExcelSprint();
-    const item = EXCEL_BANK[exState.idx];
+    const item = (exState.deck || EXCEL_BANK)[exState.idx];
     const score = exState.cor * 3 - exState.wrg;
     const m = String(Math.floor(exState.left / 60)).padStart(2, '0');
     const s = String(exState.left % 60).padStart(2, '0');
@@ -38407,7 +38408,7 @@ html[data-theme="sepia"] .v116-lobby-strip {
     }
     const logDestRun = (tag) => {
       const wpm = parseFloat((document.getElementById('destWpm') && document.getElementById('destWpm').textContent) || '0') || 0;
-      const kd = parseInt((document.getElementById('destKeys') && document.getElementById('destKeys').textContent) || '0', 10) || 0;
+      const kd = parseInt((document.getElementById('destKeys') && document.getElementById('destKeys').textContent) || '0', 10) || 0; if (kd < 20) { if (typeof window.toast === 'function') window.toast('Type at least 20 key depressions before logging a DEST run.'); return; }
       const errTxt = (document.getElementById('destErr') && document.getElementById('destErr').textContent) || '0';
       const errPct = parseFloat(errTxt.replace('%', '')) || 0;
       const all = safeReadJSON('cgl_v116_marathon_logs_v1', []);
@@ -39591,6 +39592,516 @@ html[data-theme="sepia"] #v119ShortcutPop {
 })();
 </script>
 <!-- V120_END -->
+
+<!-- V121_START -->
+<style id="v121-page-audit-style">
+/* 1. Restore topbar brand name on desktop per user preference */
+@media (min-width: 960px) {
+  .topbar .brand-cluster {
+    display: flex !important;
+  }
+}
+
+/* 2. Mocks & CBT declutter: hide redundant pace chip & repetitive strikeout hint */
+#rgActive #rgQPaceChip,
+#rgActive #v116ElimHint {
+  display: none !important;
+}
+/* Hide duplicate legacy Custom Mock Builder outside #v102MockHub */
+#rgLobby > .glass.card.mt-16:has(#cmMaxHintChip) {
+  display: none !important;
+}
+
+/* 3. Dashboard: Ranchi Matrix sticky first column + 44px touch targets + Analytics jump bar */
+#v116RanchiMatrixCard .v116-table th:first-child,
+#v116RanchiMatrixCard .v116-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.96);
+}
+html[data-theme="light"] #v116RanchiMatrixCard .v116-table th:first-child,
+html[data-theme="light"] #v116RanchiMatrixCard .v116-table td:first-child,
+html[data-theme="sepia"] #v116RanchiMatrixCard .v116-table th:first-child,
+html[data-theme="sepia"] #v116RanchiMatrixCard .v116-table td:first-child {
+  background: #ffffff;
+}
+@media (max-width: 768px) {
+  #v116RanchiMatrixCard .v116-input {
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 960px) {
+  .v119-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+.v121-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 4. Topic Practice: Light/Sepia contrast fixes + Micro-HUD */
+html[data-theme="light"] .v106-trick-head,
+html[data-theme="sepia"] .v106-trick-head {
+  color: #b45309 !important;
+}
+html[data-theme="light"] .qeg-pill,
+html[data-theme="sepia"] .qeg-pill {
+  color: #0369a1 !important;
+}
+html[data-theme="light"] .qeg-rule-chip:hover,
+html[data-theme="light"] .qeg-rule-chip.active,
+html[data-theme="sepia"] .qeg-rule-chip:hover,
+html[data-theme="sepia"] .qeg-rule-chip.active {
+  color: #4f46e5 !important;
+}
+.v121-practice-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  font-size: 12px;
+}
+html[data-theme="light"] .v121-practice-hud,
+html[data-theme="sepia"] .v121-practice-hud {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #0f172a;
+}
+
+/* 5. Speed & Skills Pinned Tier-2 Qualifying Quick-Strip */
+.v121-arena-pin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.09);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  font-size: 12px;
+}
+html[data-theme="light"] .v121-arena-pin,
+html[data-theme="sepia"] .v121-arena-pin {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0f172a;
+}
+</style>
+
+<script id="v121-page-audit-script">
+(function () {
+  'use strict';
+  if (window.__v121Installed) return;
+  window.__v121Installed = true;
+
+  /* =====================================================================
+   * 1. MOCKS & CBT FIXES + KEYBOARD EXECUTION + RECOVERABLE MARKS AUDIT
+   * ===================================================================== */
+  function syncEduquityLiveCounters() {
+    const el = document.getElementById('v116EduquityCounters');
+    if (!el) return;
+    const palBtns = document.querySelectorAll('#rgPalette button, #rgPalette .pal-dot');
+    const total = palBtns.length || 25;
+    let ans = 0, mark = 0;
+    palBtns.forEach((b) => {
+      if (b.classList.contains('cbt-ans') || b.classList.contains('cbt-ansmark') || b.classList.contains('ans')) ans++;
+      if (b.classList.contains('cbt-mark') || b.classList.contains('cbt-ansmark') || b.classList.contains('mark')) mark++;
+    });
+    const rem = Math.max(0, total - ans);
+    el.innerHTML =
+      `<span class="v116-badge v116-badge-ok">Answered: ${ans}/${total}</span>` +
+      `<span class="v116-badge v116-badge-warn">Marked: ${mark}</span>` +
+      `<span class="v116-badge v116-badge-info">Left: ${rem}</span>`;
+
+    // Update Tier-1 (20%) vs Tier-2 (25%) break-even label dynamically
+    const markChip = (document.getElementById('rgMarkingChip') && document.getElementById('rgMarkingChip').textContent) || '';
+    const isT2 = markChip.includes('+3');
+    const confStrip = document.getElementById('v116ConfStrip');
+    if (confStrip) {
+      const note = confStrip.querySelector('span:last-child');
+      if (note) note.textContent = `Tracks +EV vs ${isT2 ? '25%' : '20%'} break-even`;
+    }
+
+    // Disable Time Freeze during Tier-1 4x15m Strict Lock
+    const freezeBtn = document.getElementById('rgFreezeBtn');
+    if (freezeBtn) {
+      freezeBtn.style.display = window.__v116StrictLockActive ? 'none' : '';
+    }
+  }
+  window.__v121SyncEduquityCounters = syncEduquityLiveCounters;
+
+  // Keyboard-first CBT shortcuts inside #rgActive (A/B/C/D, N/Enter, P, M, C, X)
+  document.addEventListener('keydown', (e) => {
+    const rgActive = document.getElementById('rgActive');
+    if (!rgActive || getComputedStyle(rgActive).display === 'none') return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'a' || k === 'b' || k === 'c' || k === 'd') {
+      const idx = 'abcd'.indexOf(k);
+      const opt = document.querySelector(`#rgOpts .opt-btn[data-ropt="${idx}"]`);
+      if (opt) { e.preventDefault(); opt.click(); }
+    } else if (k === 'n' || k === 'enter') {
+      const nxt = document.getElementById('rgNextBtn');
+      if (nxt) { e.preventDefault(); nxt.click(); }
+    } else if (k === 'p') {
+      const prv = document.getElementById('rgPrevBtn');
+      if (prv) { e.preventDefault(); prv.click(); }
+    } else if (k === 'm') {
+      const mrk = document.getElementById('rgMarkBtn');
+      if (mrk) { e.preventDefault(); mrk.click(); }
+    } else if (k === 'c') {
+      const clr = document.getElementById('rgClearBtn');
+      if (clr) { e.preventDefault(); clr.click(); }
+    } else if (k === 'x') {
+      const scr = document.getElementById('rgScratchBtn');
+      if (scr) { e.preventDefault(); scr.click(); }
+    }
+  });
+
+  // Post-Mock Recoverable Marks Breakdown inside #rgReport
+  function injectRecoverableMarksCard() {
+    const rep = document.getElementById('rgReport');
+    if (!rep || getComputedStyle(rep).display === 'none' || !rep.children.length) return;
+    if (document.getElementById('v121RecoverableCard')) return;
+    const rg = window.rg;
+    if (!rg || !Array.isArray(rg.sections)) return;
+    const isT2 = String(rg.format || '').startsWith('T2');
+    const pos = isT2 ? 3 : 2;
+    const neg = isT2 ? 1 : 0.5;
+    let silly = 0, sinks = 0, sinkSec = 0, hunchWrg = 0;
+    rg.sections.forEach((sec) => {
+      (sec.questions || []).forEach((q) => {
+        const ts = Number(q.timeSpent || 0);
+        const att = q.userAns !== null && q.userAns !== undefined && q.userAns !== -1;
+        const wrg = att && q.userAns !== q.ans;
+        if (wrg && (q._v116Conf === 'sure' || (ts > 0 && ts < 12))) silly++;
+        if (ts >= (isT2 ? 85 : 55) && (!att || wrg)) { sinks++; sinkSec += ts; }
+        if (wrg && q._v116Conf === 'hunch') hunchWrg++;
+      });
+    });
+    const card = document.createElement('div');
+    card.id = 'v121RecoverableCard';
+    card.className = 'v116-card';
+    card.innerHTML = `
+      <div class="v116-card-head">
+        <div>
+          <div class="v116-title">Recoverable Marks Audit</div>
+          <div class="v116-sub">Marks you can recover immediately on your next sitting without learning a single new chapter.</div>
+        </div>
+      </div>
+      <div class="v116-grid-4">
+        <div class="v116-kpi">
+          <div class="v116-kpi-lbl">Silly Errors (&lt;12s / Sure)</div>
+          <div class="v116-kpi-val">${silly} Qs</div>
+          <div class="v116-sub">Recoverable: +${(silly * (pos + neg)).toFixed(1)}M</div>
+        </div>
+        <div class="v116-kpi">
+          <div class="v116-kpi-lbl">Ego-Trap Time Sinks</div>
+          <div class="v116-kpi-val">${sinks} Qs</div>
+          <div class="v116-sub">${(sinkSec / 60).toFixed(1)} min burned</div>
+        </div>
+        <div class="v116-kpi">
+          <div class="v116-kpi-lbl">Wrong Hunches (Tag 3)</div>
+          <div class="v116-kpi-val">${hunchWrg} Qs</div>
+          <div class="v116-sub">Skipping saves +${(hunchWrg * neg).toFixed(1)}M</div>
+        </div>
+        <div class="v116-kpi">
+          <div class="v116-kpi-lbl">Total Easy Upside</div>
+          <div class="v116-kpi-val" style="color:#22c55e;">+${(silly * (pos + neg) + hunchWrg * neg).toFixed(1)}M</div>
+          <div class="v116-sub">Pure execution gain</div>
+        </div>
+      </div>
+    `;
+    rep.appendChild(card);
+  }
+
+  /* =====================================================================
+   * 2. DASHBOARD FIXES: IN-PLACE SLIDER UPDATES + DATE SYNC + JUMP BAR
+   * ===================================================================== */
+  function fixScoreSimulatorSliders() {
+    const card = document.getElementById('v119ScoreSimCard');
+    if (!card || card.dataset.v121Fixed === '1') return;
+    card.dataset.v121Fixed = '1';
+    let saved = { m: 74, r: 78, e: 118, g: 46 };
+    try {
+      const r = localStorage.getItem('cgl_v119_sim_scores_v1');
+      if (r) saved = JSON.parse(r);
+    } catch (_) {}
+
+    const targets = [
+      { name: 'TA (CBIC)', cut: 308 },
+      { name: 'Office Superintendent (CBDT)', cut: 317 },
+      { name: 'Central Excise Insp. (Ranchi Zone)', cut: 319 },
+      { name: 'ASO (CSS)', cut: 331 },
+      { name: 'Income Tax Inspector (CBDT)', cut: 342 }
+    ];
+
+    card.innerHTML = `
+      <div class="v116-card-head">
+        <div>
+          <div class="v116-title" id="v121SimTitle">Tier-2 Paper-I Score-to-Cutoff Simulator</div>
+          <div class="v116-sub" id="v121SimSub">Drag sliders smoothly to plan your exact marks per subject.</div>
+        </div>
+        <span class="v116-badge v116-badge-info" id="v121SimBadge" style="font-size:12px;padding:4px 10px;">Projected: 0 / 390</span>
+      </div>
+      <div class="v119-sim-grid">
+        <div>
+          ${[
+            ['m', 'Mathematics (30 Qs · Max 90)', 90],
+            ['r', 'Reasoning (30 Qs · Max 90)', 90],
+            ['e', 'English (45 Qs · Max 135)', 135],
+            ['g', 'General Awareness (25 Qs · Max 75)', 75]
+          ].map(([k, lbl, max]) => `
+            <div class="v119-slider-row">
+              <div class="v119-slider-head"><span>${lbl}</span><span id="v121Val_${k}">${saved[k]} / ${max}</span></div>
+              <input type="range" min="0" max="${max}" value="${saved[k]}" data-sk="${k}" id="v121Range_${k}">
+            </div>`).join('')}
+        </div>
+        <div class="v119-cutoff-list" id="v121CutoffList"></div>
+      </div>
+    `;
+
+    function updateInPlace() {
+      const total = saved.m + saved.r + saved.e + saved.g;
+      const gaps = [
+        { name: 'Maths', rem: 90 - saved.m },
+        { name: 'Reasoning', rem: 90 - saved.r },
+        { name: 'English', rem: 135 - saved.e },
+        { name: 'GA', rem: 75 - saved.g }
+      ].sort((a, b) => b.rem - a.rem);
+      const tEl = document.getElementById('v121SimTitle');
+      const sEl = document.getElementById('v121SimSub');
+      const bEl = document.getElementById('v121SimBadge');
+      const cEl = document.getElementById('v121CutoffList');
+      if (tEl) tEl.textContent = `Tier-2 Paper-I Score-to-Cutoff Simulator (${total} / 390)`;
+      if (sEl) sEl.innerHTML = `Drag sliders to plan exact marks per subject · Largest headroom: <strong>${gaps[0].name} (+${gaps[0].rem}M available)</strong>.`;
+      if (bEl) {
+        bEl.textContent = `Projected: ${total} / 390`;
+        bEl.className = 'v116-badge ' + (total >= 325 ? 'v116-badge-ok' : total >= 312 ? 'v116-badge-warn' : 'v116-badge-bad');
+      }
+      [['m', 90], ['r', 90], ['e', 135], ['g', 75]].forEach(([k, mx]) => {
+        const vEl = document.getElementById('v121Val_' + k);
+        if (vEl) vEl.textContent = `${saved[k]} / ${mx}`;
+      });
+      if (cEl) {
+        cEl.innerHTML = targets.map((t) => {
+          const diff = total - t.cut;
+          const badge = diff >= 6
+            ? `<span class="v116-badge v116-badge-ok">Safe (+${diff})</span>`
+            : diff >= 0
+              ? `<span class="v116-badge v116-badge-warn">Edge (+${diff})</span>`
+              : `<span class="v116-badge v116-badge-bad">Need ${Math.abs(diff)}M</span>`;
+          return `<div class="v119-cutoff-item"><span><strong>${t.name}</strong> <span style="opacity:0.7;">(${t.cut})</span></span>${badge}</div>`;
+        }).join('');
+      }
+    }
+
+    card.querySelectorAll('input[type="range"]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        saved[inp.dataset.sk] = Number(inp.value);
+        try { localStorage.setItem('cgl_v119_sim_scores_v1', JSON.stringify(saved)); } catch (_) {}
+        updateInPlace();
+      });
+    });
+    updateInPlace();
+  }
+
+  function syncExamDatesAndAnalyticsJump() {
+    const KEY = 'cgl_exam_date_v1';
+    const defDate = '2027-09-15';
+    let cur = localStorage.getItem(KEY) || defDate;
+    if (cur < '2026-12-25') cur = defDate;
+    const ids = ['v112TargetDateInput', 'examDateInput', 'targetExamDateInp'];
+    const applyDate = (val) => {
+      try { localStorage.setItem(KEY, val); } catch (_) {}
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+    };
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        if (!el.value || el.value < '2026-12-25') el.value = cur;
+        el.addEventListener('change', () => applyDate(el.value));
+      }
+    });
+
+    // Analytics Quick-Jump Bar
+    const an = document.getElementById('dashPanel-analytics');
+    if (an && !document.getElementById('v121AnalyticsJump')) {
+      const bar = document.createElement('div');
+      bar.id = 'v121AnalyticsJump';
+      bar.className = 'v121-jump-bar';
+      bar.innerHTML = `
+        <button type="button" class="btn btn-sm" data-jump="v119ScoreSimCard">Score Simulator (/390)</button>
+        <button type="button" class="btn btn-sm" data-jump="v116AnalyticsEvCard">Guessing EV &amp; Sync</button>
+        <button type="button" class="btn btn-sm" data-jump="v112MistakeNotebookCard">Mistake Notebook</button>
+      `;
+      an.insertBefore(bar, an.firstChild);
+      bar.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    // Remove fake 6% progress bar floor on #v119SmartHero when 0
+    document.querySelectorAll('#v119SmartHero .v119-pillar').forEach((p) => {
+      const txt = p.textContent || '';
+      const fill = p.querySelector('.v119-bar-fill');
+      if (fill && (txt.includes('0 /') || txt.includes('0 WPM'))) {
+        fill.style.width = '0%';
+      }
+    });
+  }
+
+  /* =====================================================================
+   * 3. TOPIC PRACTICE: DYNAMIC CHAPTER COLLAPSE + MICRO-HUD & ? KEYS
+   * ===================================================================== */
+  function enhanceTopicPractice() {
+    const stage = document.getElementById('dungeonStage');
+    if (stage && !document.getElementById('v121PracticeHud')) {
+      const hud = document.createElement('div');
+      hud.id = 'v121PracticeHud';
+      hud.className = 'v121-practice-hud';
+      hud.innerHTML = `
+        <span id="v121PracticeStats"><strong>Practice Flow:</strong> Keyboard ready — <code>A–D</code> Select · <code>Enter</code> Next · <code>H</code> Hint · <code>S</code> Star · <code>R</code> Rough Sheet</span>
+        <button type="button" id="v121PracticeKeysBtn" class="btn btn-sm" style="padding:2px 8px;font-size:11px;">Hide Tips</button>
+      `;
+      stage.insertBefore(hud, stage.firstChild);
+      document.getElementById('v121PracticeKeysBtn').addEventListener('click', () => {
+        const s = document.getElementById('v121PracticeStats');
+        const btn = document.getElementById('v121PracticeKeysBtn');
+        if (s && btn) {
+          const hide = s.style.display !== 'none';
+          s.style.display = hide ? 'none' : '';
+          btn.textContent = hide ? '? Keys' : 'Hide Tips';
+        }
+      });
+    }
+
+    // Make chapter toggle book-aware & auto-expand when searching chapters
+    const searchInp = document.getElementById('dgChapterSearchInput');
+    const toggleBtn = document.getElementById('v117ChaptersToggle');
+    if (searchInp && toggleBtn) {
+      searchInp.addEventListener('input', () => {
+        const pillWrap = toggleBtn.previousElementSibling;
+        if (!pillWrap) return;
+        if (searchInp.value.trim().length > 0) {
+          pillWrap.classList.remove('v117-chapters-collapsed');
+          toggleBtn.style.display = 'none';
+        } else {
+          const cnt = pillWrap.querySelectorAll('button').length;
+          toggleBtn.style.display = cnt > 8 ? 'inline-flex' : 'none';
+          toggleBtn.textContent = pillWrap.classList.contains('v117-chapters-collapsed')
+            ? `Show all ${cnt} chapters ▾`
+            : 'Collapse chapters ▴';
+        }
+      });
+    }
+  }
+
+  /* =====================================================================
+   * 4. SPEED & SKILLS / PYQs / OWS FIXES: PINNED T2 BAR + SHUFFLE + GUARD
+   * ===================================================================== */
+  function enhanceArenaAndOws() {
+    // Pinned Tier-2 Qualifying Quick-Jump Strip in #tab-arena
+    const arena = document.getElementById('tab-arena');
+    if (arena && !document.getElementById('v121ArenaPin')) {
+      const pin = document.createElement('div');
+      pin.id = 'v121ArenaPin';
+      pin.className = 'v121-arena-pin';
+      pin.innerHTML = `
+        <span><strong>Tier-2 Qualifying Fast Jump:</strong></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="v121PinDest">DEST Typing (15m)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="v121PinExcel">MS Excel 365 CKT Sprint</button>
+        </div>
+      `;
+      arena.insertBefore(pin, arena.firstChild);
+      document.getElementById('v121PinDest').addEventListener('click', () => {
+        document.querySelector('[data-subarena="dest"]')?.click();
+      });
+      document.getElementById('v121PinExcel').addEventListener('click', () => {
+        document.querySelector('[data-subarena="compcram"]')?.click();
+        setTimeout(() => document.getElementById('v116ExcelSprintCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+      });
+    }
+
+    // Remove developer placeholder card in #tab-ows ("Ready for Remaining Blackbook 2026 PDFs")
+    const ows = document.getElementById('tab-ows');
+    if (ows) {
+      Array.from(ows.querySelectorAll('.card, .glass, div')).forEach((el) => {
+        if (el.children.length <= 3 && /Ready for Remaining Blackbook 2026 PDFs/i.test(el.textContent || '')) {
+          el.style.display = 'none';
+        }
+      });
+    }
+
+    // Add 1-click Reset Filters button whenever #pyqListWrap shows empty state
+    const pyqWrap = document.getElementById('pyqListWrap');
+    if (pyqWrap) {
+      const addReset = () => {
+        if (/No matching PYQs found/i.test(pyqWrap.textContent || '') && !document.getElementById('v121PyqResetBtn')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'v121PyqResetBtn';
+          btn.className = 'btn btn-primary btn-sm';
+          btn.style.marginTop = '10px';
+          btn.textContent = 'Reset All Filters';
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#tab-vault input[type="search"], #tab-vault input[type="text"]').forEach((i) => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); });
+            document.querySelectorAll('#tab-vault select').forEach((s) => { s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true })); });
+          });
+          pyqWrap.appendChild(btn);
+        }
+      };
+      addReset();
+      new MutationObserver(addReset).observe(pyqWrap, { childList: true, subtree: true });
+    }
+  }
+
+  function initV121() {
+    fixScoreSimulatorSliders();
+    syncExamDatesAndAnalyticsJump();
+    enhanceTopicPractice();
+    enhanceArenaAndOws();
+
+    // Observe #rgPalette & #rgQStem so Eduquity counters stay 100% live
+    const pal = document.getElementById('rgPalette');
+    if (pal) {
+      new MutationObserver(() => syncEduquityLiveCounters()).observe(pal, { childList: true, subtree: true, attributes: true });
+    }
+    const rep = document.getElementById('rgReport');
+    if (rep) {
+      new MutationObserver(() => injectRecoverableMarksCard()).observe(rep, { childList: true, attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV121);
+  } else {
+    initV121();
+  }
+})();
+</script>
+<!-- V121_END -->
 
 </body>
 </html>
