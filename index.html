@@ -8645,6 +8645,44 @@ body::before {
 }
 </style>
 
+
+<style id="v107VisualPolishStyle">
+/* v107 Visual Inspection Polish */
+@media (min-width: 769px) {
+  #tab-arena .seg-group {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    row-gap: 6px !important;
+  }
+}
+#v101AutoMistakeCard .btn:disabled,
+#v102MockHub .btn:disabled,
+#v104DestCard .btn:disabled {
+  opacity: 0.68 !important;
+  color: #cbd5e1 !important;
+  background: rgba(148, 163, 184, 0.16) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  cursor: not-allowed !important;
+}
+[data-theme="light"] #v101AutoMistakeCard .btn:disabled,
+[data-theme="light"] #v102MockHub .btn:disabled,
+[data-theme="light"] #v104DestCard .btn:disabled {
+  color: #475569 !important;
+  background: rgba(15, 23, 42, 0.07) !important;
+}
+[data-theme="dark"] .v101-pill.active {
+  background: rgba(244, 244, 245, 0.92) !important;
+  border-color: rgba(244, 244, 245, 0.92) !important;
+  color: #09090b !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .v101-pill.active {
+  background: #18181b !important;
+  border-color: #18181b !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -27687,7 +27725,7 @@ create policy "Users manage own save" on public.hunter_saves
     ['tab-ows', 'tab-vault', 'tab-command'].forEach(function(tid) {
       var sec = document.getElementById(tid);
       if (sec) {
-        new MutationObserver(function() { cleanDynamicEmojis(sec); }).observe(sec, { childList: true, subtree: true });
+        var _v82T = null; new MutationObserver(function() { clearTimeout(_v82T); _v82T = setTimeout(function() { cleanDynamicEmojis(sec); }, 250); }).observe(sec, { childList: true, subtree: true });
       }
     });
   }
@@ -33488,32 +33526,55 @@ create policy "Users manage own save" on public.hunter_saves
   /* ==================================================================
      OBSERVERS & BOOT
      ================================================================== */
+  var _v104LastPalKey = '';
+  var _v104PalTimer = null;
+  function safeRenderTcsPalette() {
+    var act = document.getElementById('rgActive');
+    if (!act || act.style.display === 'none' || typeof window.rg === 'undefined' || !rg || !rg.active) return;
+    var sec = rg.sections && rg.sections[rg.secIdx];
+    if (!sec || !Array.isArray(sec.questions)) return;
+    var key = rg.secIdx + '|' + rg.qIdx + '|' + sec.questions.map(classifyTcsState).join('');
+    if (key === _v104LastPalKey && document.getElementById('v104TcsPaletteBar')) return;
+    _v104LastPalKey = key;
+    renderTcsPalette();
+  }
+
   function bootV104() {
     renderDailyStudyTarget();
     mountDestPassageHub();
-    renderTcsPalette();
+    safeRenderTcsPalette();
 
-    // Keep TCS palette synced during active mock
+    // Event-driven TCS palette sync (zero recursive MutationObserver storm)
     var act = document.getElementById('rgActive');
-    if (act && !act._v104Obs) {
-      act._v104Obs = new MutationObserver(function() {
-        if (act.style.display !== 'none') setTimeout(renderTcsPalette, 50);
+    if (act && !act._v104Bound) {
+      act._v104Bound = true;
+      act.addEventListener('click', function() {
+        clearTimeout(_v104PalTimer);
+        _v104PalTimer = setTimeout(safeRenderTcsPalette, 60);
       });
-      act._v104Obs.observe(act, { attributes: true, childList: true, subtree: true });
+      act._v104AttrObs = new MutationObserver(function() {
+        if (act.style.display !== 'none') {
+          clearTimeout(_v104PalTimer);
+          _v104PalTimer = setTimeout(safeRenderTcsPalette, 80);
+        }
+      });
+      act._v104AttrObs.observe(act, { attributes: true, attributeFilter: ['style'] });
     }
 
-    // Attach personal notes whenever Mistake Vault or Post-Mock Deep Review renders
-    ['v101AutoMistakeCard', 'v101PostMockDeepCard'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) attachPersonalNotesToRows(el);
-    });
-    var mo = new MutationObserver(function() {
+    // Targeted personal notes attachment on Mistake Vault & Post-Mock Review (no body observer)
+    function syncNotes() {
       var mv = document.getElementById('v101AutoMistakeCard');
       var pm = document.getElementById('v101PostMockDeepCard');
       if (mv) attachPersonalNotesToRows(mv);
       if (pm) attachPersonalNotesToRows(pm);
+    }
+    syncNotes();
+    document.addEventListener('click', function(e) {
+      var t = e.target;
+      if (t && t.closest && (t.closest('#tab-shadows') || t.closest('#rgReport') || t.closest('.nav-btn'))) {
+        setTimeout(syncNotes, 120);
+      }
     });
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
   }
 
   window.__v104 = {
@@ -33674,10 +33735,10 @@ create policy "Users manage own save" on public.hunter_saves
     if (!hub) return;
 
     // 1. Update Daily Mock curated pool count from live public.mock_papers
-    if (window.__v103 && typeof window.__v103.fetchDbCatalog === 'function') {
+    if (!_v105CountsDone && window.__v103 && typeof window.__v103.fetchDbCatalog === 'function') { _v105CountsDone = true;
       Promise.all([window.__v103.fetchDbCatalog('T1'), window.__v103.fetchDbCatalog('T2')]).then(function(res) {
-        var t1Len = (res[0] && res[0].length) ? res[0].length : 40;
-        var t2Len = (res[1] && res[1].length) ? res[1].length : 10;
+        var t1Len = (res[0] && res[0].length) ? res[0].length : 55;
+        var t2Len = (res[1] && res[1].length) ? res[1].length : 15;
         var activeTierBtn = hub.querySelector('.v102-tier-btn.active');
         var isT2 = activeTierBtn && activeTierBtn.getAttribute('data-v102-dt') === 'T2';
         hub.querySelectorAll('.v101-kpi').forEach(function(k) {
@@ -33695,7 +33756,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (srcSel && !srcSel.querySelector('option[value="curated_db"]')) {
       var opt = document.createElement('option');
       opt.value = 'curated_db';
-      opt.textContent = 'Curated Mock Papers Pool (50 DB Mocks)';
+      opt.textContent = 'Curated 70-Mock DB Pool';
       srcSel.insertBefore(opt, srcSel.firstChild);
       if (extraState.useCuratedDb) srcSel.value = 'curated_db';
     }
@@ -33861,11 +33922,28 @@ create policy "Users manage own save" on public.hunter_saves
     enhanceCustomMockBuilder: enhanceCustomMockBuilder
   };
 
+  var _v105Busy = false;
+  var _v105Timer = null;
+  var _v105CountsDone = false;
+  function safeEnhanceCustomBuilder() {
+    if (_v105Busy) return;
+    _v105Busy = true;
+    try { enhanceCustomMockBuilder(); } finally { _v105Busy = false; }
+  }
   function watchHub() {
-    enhanceCustomMockBuilder();
-    var mo = new MutationObserver(function() { enhanceCustomMockBuilder(); });
+    safeEnhanceCustomBuilder();
     var lobby = document.getElementById('rgLobby');
-    if (lobby) mo.observe(lobby, { childList: true, subtree: true });
+    if (lobby && !lobby._v105Bound) {
+      lobby._v105Bound = true;
+      lobby.addEventListener('click', function() {
+        clearTimeout(_v105Timer);
+        _v105Timer = setTimeout(safeEnhanceCustomBuilder, 80);
+      });
+      lobby.addEventListener('change', function() {
+        clearTimeout(_v105Timer);
+        _v105Timer = setTimeout(safeEnhanceCustomBuilder, 80);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -33884,7 +33962,7 @@ create policy "Users manage own save" on public.hunter_saves
   window.__v106Init = true;
 
   var QUANT_TRICKS = {"Percentage": [["Type 1: Fraction ↔ % Table", "1/6=16.67%, 1/7=14.28%, 1/8=12.5%, 1/9=11.11%, 1/11=9.09%, 1/12=8.33%, 3/8=37.5%, 5/8=62.5%", "Convert awkward decimals like 14.28% or 37.5% to fractions immediately instead of multiplying."], ["Type 2: Successive % Change", "Net % = a + b + (ab)/100  |  For 3+ changes, multiply ratio fractions: (100±a)/100 × (100±b)/100", "Use ratio scaling (e.g. 20%↑ = 5→6) whenever percentages are fractional like 16.67%."], ["Type 3: Expenditure Constant (AB Rule)", "If Price ↑ by +x/y, Consumption ↓ by −x/(y+x). If Price ↓ by −x/y, Consumption ↑ by +x/(y−x).", "Price ratio and Consumption ratio are exact reciprocals when Expenditure is fixed."], ["Type 4: Election & Valid Votes", "Chain method: Total × (1 − invalid%) × (Winner% − Loser%) = Margin", "Watch whether percentages are of 'Total Votes' or 'Valid Votes' — never add them blindly."], ["Type 5: Pass / Fail & Venn Diagram", "Pass% diff = Marks diff (e.g. (40%−30%) = 10% = 20+15 = 35 marks). Venn: n(A∪B) = n(A)+n(B)−n(A∩B).", "Always convert both fail-by and pass-by marks onto the same pass-line before taking the difference."]], "Profit & Loss": [["Type 1: Basic Ratio (CP → SP)", "Profit/Loss % is always on CP unless stated otherwise. 20% profit ⇒ CP:SP = 5:6.", "If profit is given on SP (e.g. 25% of SP = 1/4), then CP = 4−1 = 3 ⇒ Real Profit% = 1/3 = 33.33%."], ["Type 2: CP of A = SP of B", "Write CP/SP = B/A directly. Profit/Loss % = (A − B)/B × 100.", "Never assume ₹1 per item; flipping the numbers gives CP:SP in 2 seconds."], ["Type 3: Same SP (+x% & −x%)", "Net result is ALWAYS a Loss = x²/100 %. Actual Loss ₹ = (2·SP) / ((100/x)² − 1).", "Applies ONLY when Selling Prices are equal, not when Cost Prices are equal (equal CP = 0% net)."], ["Type 4: Dishonest Shopkeeper", "Multiply all dishonest ratios: (False Price/True Price) × (True Weight/False Weight).", "Put what the shopkeeper RECEIVES in numerator and what he GIVES from pocket in denominator."], ["Type 5: Cross-Product (CP & SP Changed)", "If CP↓a, SP↓b and profit% changes: set up CP1:SP1 and CP2:SP2 and use cross-multiplication.", "Cross-product avoids lengthy linear equations and solves in under 15 seconds."]], "Discount": [["Type 1: CP to MP Golden Ratio", "CP / MP = (100 − Discount%) / (100 + Profit%)", "Most repeated SSC CGL formula — gives MP directly from CP without calculating SP."], ["Type 2: Equivalent Single Discount", "For 2 discounts: D = d1 + d2 − (d1·d2)/100. For 3 discounts: use ratio chain (MP → SP).", "When discounts are 12.5%, 16.67%, etc., ratio chain (8→7, 6→5) beats the formula every time."], ["Type 3: Buy X Get Y Free", "Effective Discount % = [Y / (X + Y)] × 100", "Combine with cash discount by multiplying ratios: [X/(X+Y)] × [(100−d)/100]."], ["Type 4: Markup & Discount", "Net Profit% = M − D − (M·D)/100 (where M = markup% above CP).", "Treat Markup as +M and Discount as −D in the successive formula."]], "Simple Interest": [["Type 1: Direct Effective Rate", "SI% = R × T %. Amount% = (100 + RT)%. Principal = 100%.", "Avoid P·R·T/100 for comparisons; compare RT% directly."], ["Type 2: Sum Becomes N Times", "(n1 − 1) / T1 = (n2 − 1) / T2  |  Rate R = (n − 1) × 100 / T", "Remember SI grows linearly: doubling (n=2) adds +1P, tripling (n=3) adds +2P."], ["Type 3: Split Principal (Alligation)", "Put R1 and R2 on ends, overall effective rate R_avg in middle → ratio of principals.", "Use Alligation whenever a sum is split into two parts at different SI rates."], ["Type 4: Equal SI Installments", "Installment = (100 × Debt) / [100t + R·t(t−1)/2]", "Think of 100 as base installment: for 4 yrs at R%, total due = 100 + (100+R) + (100+2R) + (100+3R)."]], "Compound Interest": [["Type 1: Effective 2-Yr & 3-Yr Rate", "2 yrs: 2R + R²/100  |  3 yrs: 3R . 3R² . R³ (2 digits each block, e.g. 10% → 33.1%, 5% → 15.7625%)", "Memorize 3-yr rates for 5% (15.7625%), 10% (33.1%), and 20% (72.8%) — huge time saver."], ["Type 2: CI − SI Difference", "2 yrs: Diff = P(R/100)²  |  3 yrs: Diff = P(R/100)² × (300 + R)/100", "For 2 yrs, Ratio (CI−SI)/SI = R/200."], ["Type 3: Power / Doubling Rule", "If sum becomes k times in T yrs, it becomes k^n times in n·T yrs.", "CI grows geometrically (unlike SI's linear growth): equal time intervals have equal multiplication factors."], ["Type 4: Equal CI Installments", "If R = a/b, ratio per yr = b : (b+a). Scale powers (b², b(b+a)...) so installment column matches.", "For 2 equal installments at R%, P = I / (1+R/100) + I / (1+R/100)²."], ["Type 5: Half-Yearly / Quarterly", "Half-yearly: Rate = R/2, Time = 2T. Quarterly: Rate = R/4, Time = 4T.", "For 8-monthly compounding: Rate = R×(8/12), Time = T×(12/8)."]], "Ratio": [["Type 1: Merging Ratios (A:B, B:C, C:D)", "Use Z-method for A:B:C, or make common term equal via LCM.", "Check options first: verify just A:B and C:D in the options to eliminate 3 choices in 5 seconds."], ["Type 2: Cross-Product Method", "Initial A:B, change ±x, ±y, final C:D ⇒ |AD − BC| units = |Cy − Dx|.", "Best universal shortcut for Income-Expenditure, Ages, and Coin/Mixture shifts."], ["Type 3: Coins & Denomination Value", "Value Ratio = (Coin Count Ratio) × (Face Value of each coin).", "Check whether the total given is 'Total Rupees' or 'Total Number of Coins' before equating."], ["Type 4: Equal Sum / Constant Total", "When internal transfer happens between A & B, make (A+B) sum equal in both ratios.", "Internal transfers never change the sum of the two quantities."]], "Proportion": [["Type 1: Mean, Third & Fourth Proportional", "Mean = √(ab)  |  Third = b²/a  |  Fourth = bc/a", "Memorize all three — guaranteed 1 question in almost every Tier-1 shift."], ["Type 2: Number Added/Subtracted to Make Proportional", "If a,b,c,d become proportional on adding x: x = (bc − ad) / ((a + d) − (b + c))", "Use |a−b| and |c−d| ratio shortcut: multiply a by |c−d| and c by |a−b|, divide diff by ||a−b|−|c−d||."]], "Age": [["Type 1: Constant Age Difference", "Age gap between two people NEVER changes. Make (A−B) equal in past & future ratios.", "Once the difference is equalized, the unit jump directly equals the year jump."], ["Type 2: Cross-Product for Unequal Years", "If A is measured 5 yrs ago and B 3 yrs hence, align both to Present Age first.", "Always anchor ratios to the same reference year before subtracting."]], "Partnership": [["Type 1: Profit = Capital × Time", "P1 : P2 : P3 = C1·T1 : C2·T2 : C3·T3", "Cancel common zeroes from capitals immediately (e.g., ₹45,000 : ₹60,000 → 3 : 4)."], ["Type 2: Working Partner Salary", "Deduct working partner's % salary from Total Profit first, then split remainder by C×T.", "Check if the question asks for 'Total Share' (Salary + Profit) or 'Profit Share only'."]], "Mixture & Alligation": [["Type 1: Alligation Cross Rule", "Quantity Ratio = (Dearer − Mean) : (Mean − Cheaper). Always subtract smaller from larger.", "Alligation works on rates, averages, % concentrations, speeds, and profit% — not just liquids."], ["Type 2: Repeated Replacement Formula", "Final Pure Qty = Initial × (1 − x/V)^n (where x is replaced out of total volume V, n times).", "If different volumes x1, x2 are replaced: Initial × (1 − x1/V) × (1 − x2/V)."], ["Type 3: Single Component Added/Evaporated", "Make the UNCHANGED component equal in both ratios (e.g. if water is added, equalize milk).", "One LCM step solves 90% of milk-water addition questions without any variable x."]], "Average": [["Type 1: Deviation Method (Zero-Sum)", "Assume a neat base average; sum of deviations (+ and −) must equal 0.", "Saves massive multiplication on 6–10 large numbers."], ["Type 2: New Member / Replacement", "New Value = Old Avg ± (Total New Count × Change in Avg). Replacement: New = Old ± (n × Change).", "If avg increases when someone leaves, the person who left was BELOW average."], ["Type 3: Consecutive Series", "Avg of any AP = (First + Last)/2 = Middle term. First N odds = N; First N evens = N+1.", "Adding next k consecutive integers raises the average by k/2 (or k for even/odd series)."], ["Type 4: Bowling / Batting Average", "Use Alligation: Old Avg vs New Match Avg with Overall Avg in middle → ratio of innings/wickets.", "Remember for bowling, a LOWER average is better (runs/wickets)."]], "Time & Work": [["Type 1: LCM Efficiency Method", "Assume Total Work = LCM of days. Efficiency = Work / Days.", "Never use 1/A + 1/B fractions; LCM integers eliminate fraction errors completely."], ["Type 2: Leaving Before Completion", "If A leaves 'd' days before end, ADD A's d-days work to total work and divide by (A+B+C).", "Leaving after start → subtract their work; leaving before end → add their work."], ["Type 3: MDH Chain Rule", "(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2", "Keep Work (or Wages/Consumption) in the denominator, everything else in numerator."], ["Type 4: Alternate Days", "Calculate 2-day (or 3-day) cycle work first, jump to nearest multiple below Total Work, then finish day by day.", "Watch carefully who starts Day 1 — swapping A and B changes the final fractional day."]], "Pipe & Cistern": [["Type 1: Inlet (+) & Outlet (−)", "Take Total Capacity = LCM. Assign + efficiency to filling pipes and − to emptying leaks.", "Time to empty full tank due to leak = (A×B)/(B−A)."], ["Type 2: Alternate Opening with Leak", "Stop one full inlet cycle BEFORE capacity so you don't overshoot once the tank hits 100% full!", "Classic SSC trap: a full tank doesn't need the next emptying turn."]], "Time & Distance": [["Type 1: Unit Conversion & Ratio", "km/h → m/s: × 5/18  |  m/s → km/h: × 18/5. Constant Distance ⇒ Speed ∝ 1/Time.", "Memorize multiples of 18: 36→10, 54→15, 72→20, 90→25, 108→30 m/s."], ["Type 2: Early / Late Distance Formula", "D = [S1 · S2 / |S1 − S2|] × Δt (in hours).", "Opposite signs (late + early) → ADD minutes; same signs (late + late) → SUBTRACT minutes."], ["Type 3: Average Speed", "Equal distances: 2xy/(x+y). Unequal distances: Total Distance / Total Time.", "Never take (x+y)/2 unless the TIMES spent at both speeds are equal."], ["Type 4: Meeting After Crossing", "S1 / S2 = √(t2 / t1), and Meeting Time before crossing = √(t1 · t2).", "Direct 5-second formula whenever times AFTER meeting are given."]], "Race & Circular Motion": [["Type 1: Linear Race Head Start", "If A beats B by d meters in L-meter race: Speed A : Speed B = L : (L − d).", "Convert time-beat into distance-beat using B's speed: d = Speed_B × t."], ["Type 2: Circular Track Meetings", "First meeting anywhere: L / (S1 ± S2). First meeting at START: LCM(L/S1, L/S2).", "Number of distinct meeting points on track = |a ± b| where a:b is reduced speed ratio."]], "Train": [["Type 1: Length Covered", "Pole/Man = Train Length (L). Platform/Bridge/Train2 = L1 + L2.", "For a man sitting inside Train 2, only the length of the crossing train (L1) is counted."], ["Type 2: Relative Speed", "Opposite direction: S1 + S2. Same direction: |S1 − S2|.", "Always convert km/h to m/s first when train lengths are in meters."]], "Boat & Stream": [["Type 1: Downstream & Upstream Core", "D = B + S, U = B − S  ⇒  Boat B = (D+U)/2, Stream S = (D−U)/2.", "If boat takes k times longer upstream than downstream: B/S = (k + 1)/(k − 1)."], ["Type 2: Round-Trip Distance", "D = T × (B² − S²) / (2B) (where T is total round-trip time).", "Saves writing d/(B+S) + d/(B−S) = T every time."]], "Number System": [["Type 1: Divisibility Rules (7, 11, 13, 72, 88)", "72 → check 8 (last 3 digits) & 9 (digit sum). 88 → check 8 & 11 (alt digit sum diff = 0 or 11).", "Always check divisibility by 8 FIRST to fix the last digit, then 9 or 11 for the middle digit."], ["Type 2: Unit Digit Cyclicity", "0,1,5,6 → same digit. 4,9 → odd/even power. 2,3,7,8 → divide power by 4 (rem 0 ⇒ power 4).", "Only the last digit of the base matters for unit digit questions."], ["Type 3: Remainder Theorem & Totient", "Use negative remainders (e.g. 67^67 mod 68 = (−1)^67 = −1 ≡ 67). Euler: a^φ(n) ≡ 1 (mod n).", "Negative remainders turn huge powers into (+1) or (−1) instantly."], ["Type 4: Factors & Trailing Zeroes", "If N = p^a · q^b · r^c: Total factors = (a+1)(b+1)(c+1). Zeroes in N! = ⌊N/5⌋ + ⌊N/25⌋ + ...", "For sum of factors: [(p^(a+1)−1)/(p−1)] × ..."]], "LCM & HCF": [["Type 1: Fundamental Product", "LCM × HCF = First Number × Second Number. Numbers = H·a and H·b (a, b coprime).", "Number of valid pairs = count of coprime pairs (a, b) with a·b = LCM/HCF."], ["Type 2: Remainder Cases", "Same remainder r: LCM(a,b,c) + r. Constant diff k=(a−r1): LCM(a,b,c) − k.", "For greatest divisor leaving same unknown remainder: HCF(|a−b|, |b−c|, |c−a|)."]], "Simplification": [["Type 1: Infinite Nested Surds", "√(a + √(a+...)) where a = n(n+1): '+' gives n+1, '−' gives n. Product √(a√(a...)) = a.", "For finite n-times √(a√a...): a^((2^n − 1)/2^n)."], ["Type 2: Telescoping Fractions", "1/[n(n+d)] = (1/d)·[1/n − 1/(n+d)] ⇒ Sum = (1/d)·[1/First − 1/Last].", "Middle terms cancel out completely — just compute First and Last!"]], "Algebra": [["Type 1: x + 1/x Ladder", "x+1/x = k ⇒ x²+1/x² = k²−2, x³+1/x³ = k³−3k, x⁵+1/x⁵ = (sq)(cube) − k.", "If x + 1/x = 2 ⇒ x = 1; if −2 ⇒ x = −1; if 1 ⇒ x³ = −1; if √3 ⇒ x⁶ = −1."], ["Type 2: Value Putting & Symmetry", "If #equations < #variables, set extra variables to 0 or 1 (avoiding 0/0 denominator).", "Symmetry in a, b, c often lets you test a = b = c = 1 to eliminate 3 options in 10 seconds."], ["Type 3: Cubic Identity (a³+b³+c³−3abc)", "=(a+b+c)[(a−b)²+(b−c)²+(c−a)²]/2. If a+b+c = 0 OR a=b=c ⇒ a³+b³+c³ = 3abc.", "When a, b, c are close numbers (e.g. 998, 999, 1000), always use the ½[(a−b)²+...] form!"]], "Trigonometry": [["Type 1: Standard Angle Putting", "For identities with sin/cos use θ = 0° or 90°; for tan/cot/sec/cosec use θ = 45°.", "Never pick an angle that makes any denominator 0 or gives two identical option values."], ["Type 2: Complementary Pairs (A+B=90°)", "sin²A+sin²B = 1, cos²A+cos²B = 1, tanA·tanB = 1, cotA·cotB = 1.", "Pair terms from both ends of long trig series — each pair collapses to 1."], ["Type 3: Maxima & Minima", "a·sinθ + b·cosθ ∈ [−√(a²+b²), +√(a²+b²)]. a·tan²θ + b·cot²θ ≥ 2√(ab).", "For a·sin²θ + b·cos²θ: Max = max(a,b), Min = min(a,b)."]], "Height & Distance": [["Type 1: Golden Ratio Triangles", "30°−60°−90° ⇒ 1 : √3 : 2  |  45°−45°−90° ⇒ 1 : 1 : √2.", "Skip tan/sin equations — assign ratio units directly to the triangle sides."], ["Type 2: Double Elevation (30°→60° / 30°→45°)", "30°→60°: Shadow shift = 2 units, Height = √3 units ⇒ h = (d/2)√3. 30°→45°: d = h(√3 − 1).", "When angles are complementary (θ and 90°−θ) at distances a and b: Height = √(ab)."]], "Geometry": [["Type 1: Circle Chord & Tangent Theorems", "Intersecting chords: PA·PB = PC·PD. Tangent-Secant: PT² = PA·PB. Alternate Segment: ∠BAT = ∠ACB.", "Draw radius to tangent point immediately (always 90°) and look for Pythagorean triplets."], ["Type 2: Triangle Centers & Angle Rules", "Incenter ∠BIC = 90° + A/2. Excenter ∠BEC = 90° − A/2. Circumcenter ∠BOC = 2A. Orthocenter ∠BHC = 180° − A.", "Right triangle: Inradius r = (P+B−H)/2, Circumradius R = H/2."], ["Type 3: Similarity & Area Ratio", "If ΔABC ~ ΔDEF, Ratio of Areas = (Ratio of Sides)² = (Medians)² = (Perimeters)².", "Mass Point Geometry / Ceva's Theorem solves tricky median & side-division ratios fast."], ["Type 4: Regular Polygon", "Each Exterior = 360°/n, Interior = 180° − 360°/n, Diagonals = n(n−3)/2.", "Always find Exterior Angle first — it's one division instead of (n−2)180/n."]], "Co-ordinate Geometry": [["Type 1: Distance, Midpoint & Centroid", "d = √((x2−x1)²+(y2−y1)²). Midpoint = ((x1+x2)/2, (y1+y2)/2). Centroid = (Σx/3, Σy/3).", "Spot Pythagorean triplets in (Δx, Δy) to skip square roots."], ["Type 2: Slope & Perpendicular/Parallel", "Slope m = (y2−y1)/(x2−x1) = −a/b for ax+by+c=0. Parallel: m1=m2. Perpendicular: m1·m2 = −1.", "Reflection of (x,y) across x-axis → (x,−y); y-axis → (−x,y); line y=x → (y,x)."]], "Mensuration 2D & 3D": [["Type 1: 11-Divisibility Shortcut (π = 22/7)", "Any circle/cylinder/cone/sphere answer with π = 22/7 is almost always divisible by 11!", "Check 11-divisibility on options FIRST — eliminates 2–3 options in 3 seconds."], ["Type 2: Standard Circle Table (r = 7k)", "r = 7 ⇒ C = 44, Area = 154. Scale r by k ⇒ C scales by k, Area scales by k² (e.g. r=14 ⇒ A=616).", "Memorize r=7 (154), r=14 (616), r=21 (1386), r=3.5 (38.5)."], ["Type 3: Melting & Recasting", "Total Volume stays constant. Never multiply out π or 22/7 — cancel π from both sides first.", "For equal base & height: Cylinder : Hemisphere : Cone Volume = 3 : 2 : 1."], ["Type 4: Percentage Change in Area/Volume", "2D: 2x + x²/100. 3D Cube/Sphere: (1 + x/100)³ − 1 (e.g. 10%↑ ⇒ 33.1%↑ volume).", "Works for any similar scaling regardless of shape."]], "Statistics & Probability": [["Type 1: Empirical Mode Formula", "Mode = 3·Median − 2·Mean", "Most frequently asked Statistics 1-liner in SSC CGL Tier-2."], ["Type 2: Variance & Standard Deviation", "Variance = (SD)². Adding/subtracting constant k does NOT change SD; multiplying by k multiplies SD by |k|.", "Coefficient of Variation (CV) = (SD / Mean) × 100%."], ["Type 3: Complementary Probability", "P(at least one) = 1 − P(none).", "Always compute '1 − P(none)' for 'at least one' coin, dice, or card questions."]]};
-  var tricksExpanded = true;
+  var tricksExpanded = false;
   var tricksSearch = '';
   var activeChapter = 'Percentage';
   var liveReveal = false;
@@ -33941,14 +34019,20 @@ create policy "Users manage own save" on public.hunter_saves
     return activeChapter;
   }
 
-  function renderQuantTricksCard() {
+  var _v106LastCardKey = '';
+  function renderQuantTricksCard(force) {
     var host = document.getElementById('dgTopicChipsWrap');
     if (!host) return;
     var card = document.getElementById('v106QuantTricksCard');
-    if (!isQuantSelected()) {
-      if (card) card.style.display = 'none';
+    var quantOn = isQuantSelected();
+    if (!quantOn) {
+      if (card && card.style.display !== 'none') card.style.display = 'none';
+      _v106LastCardKey = 'hidden';
       return;
     }
+    var renderKey = activeChapter + '|' + (tricksExpanded ? '1' : '0') + '|' + tricksSearch;
+    if (!force && card && card.style.display !== 'none' && renderKey === _v106LastCardKey) return;
+    _v106LastCardKey = renderKey;
     if (!card) {
       card = document.createElement('div');
       card.id = 'v106QuantTricksCard';
@@ -34004,18 +34088,18 @@ create policy "Users manage own save" on public.hunter_saves
     card.querySelector('#v106ChSel').addEventListener('change', function(e) {
       activeChapter = e.target.value;
       tricksSearch = '';
-      renderQuantTricksCard();
+      renderQuantTricksCard(true);
     });
     var sInp = card.querySelector('#v106TrickSearch');
     sInp.addEventListener('input', function() {
       tricksSearch = sInp.value;
-      renderQuantTricksCard();
+      renderQuantTricksCard(true);
       var el = document.getElementById('v106TrickSearch');
       if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
     });
     card.querySelector('#v106ToggleTricks').addEventListener('click', function() {
       tricksExpanded = !tricksExpanded;
-      renderQuantTricksCard();
+      renderQuantTricksCard(true);
     });
   }
 
@@ -34084,7 +34168,7 @@ create policy "Users manage own save" on public.hunter_saves
   function upgradeCustomBuilder70() {
     var srcOpt = document.querySelector('#v102SrcSel option[value="curated_db"]');
     if (srcOpt && srcOpt.textContent.indexOf('70') === -1) {
-      srcOpt.textContent = 'Curated Mock Papers Pool (70 DB Mocks)';
+      srcOpt.textContent = 'Curated 70-Mock DB Pool';
     }
     var pBar = document.getElementById('v105PresetsBar');
     if (pBar && !pBar.querySelector('[data-v106-ex]')) {
@@ -34150,12 +34234,29 @@ create policy "Users manage own save" on public.hunter_saves
       });
     }
 
-    var mo = new MutationObserver(function() {
-      renderQuantTricksCard();
-      renderLiveQuestionTrickStrip();
-      upgradeCustomBuilder70();
+    // Event-driven updates ONLY (zero document.body MutationObserver)
+    var _v106EvtTimer = null;
+    document.addEventListener('click', function(e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#tab-dungeon') || t.closest('#rgLobby') || t.closest('.nav-btn')) {
+        clearTimeout(_v106EvtTimer);
+        _v106EvtTimer = setTimeout(function() {
+          detectActiveChapterFromBar();
+          renderQuantTricksCard();
+          renderLiveQuestionTrickStrip();
+          upgradeCustomBuilder70();
+        }, 90);
+      }
     });
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    // Also re-check live trick strip when question changes via keyboard (Enter/1-4/N)
+    document.addEventListener('keydown', function(e) {
+      var tab = document.getElementById('tab-dungeon');
+      if (tab && tab.classList.contains('active')) {
+        clearTimeout(_v106EvtTimer);
+        _v106EvtTimer = setTimeout(renderLiveQuestionTrickStrip, 120);
+      }
+    });
   }
 
   window.__v106 = {
