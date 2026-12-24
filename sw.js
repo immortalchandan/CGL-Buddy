@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v121-page-audit-overhaul';
+const CACHE = 'cgl-buddy-v122-round2-upgrades';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'

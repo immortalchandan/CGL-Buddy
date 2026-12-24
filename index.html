@@ -13252,8 +13252,13 @@ html, body {
     timeLeft: 180, timerId: null, frozenUntil: 0
   };
   window.rg = rg;
+  window.renderRedGateQ = function() { if (typeof renderRedGateQuestion === 'function') renderRedGateQuestion(); };
+  window.finishRedGatePublic = function() { if (typeof finishRedGate === 'function') finishRedGate(); };
+  window.launchRedGateSectionPublic = function(idx) { if (typeof launchRedGateSection === 'function') launchRedGateSection(idx); };
 
   async function startRedGate() {
+    rg.paperId = null;
+    if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     const fmt = $('rgFormatSel').value;
     const accel = $('rgSpeedSel').value === 'accel';
     const qPerSec = accel ? 8 : 25;
@@ -13403,12 +13408,21 @@ html, body {
     }
     renderRedGateQuestion();
 
+    rg.sectionEndAt = Date.now() + Math.max(1, rg.timeLeft) * 1000;
+    rg._lastTickAt = Date.now();
     rg.timerId = setInterval(() => {
-      if (Date.now() < rg.frozenUntil) return;
-      rg.timeLeft -= 1;
+      const nowTs = Date.now();
+      if (nowTs < rg.frozenUntil) {
+        rg.sectionEndAt = nowTs + Math.max(0, rg.timeLeft) * 1000;
+        rg._lastTickAt = nowTs;
+        return;
+      }
+      const deltaSec = Math.max(1, Math.round((nowTs - (rg._lastTickAt || nowTs)) / 1000));
+      rg._lastTickAt = nowTs;
+      rg.timeLeft = Math.max(0, Math.ceil((rg.sectionEndAt - nowTs) / 1000));
       const curQ = rg.sections[rg.secIdx] && rg.sections[rg.secIdx].questions[rg.qIdx];
       if (curQ) {
-        curQ.timeSpent = (curQ.timeSpent || 0) + 1;
+        curQ.timeSpent = (curQ.timeSpent || 0) + Math.min(deltaSec, 5);
         const pChip = $('rgQPaceChip');
         if (pChip) {
           pChip.textContent = curQ.timeSpent >= 55 ? `⚠️ Q: ${curQ.timeSpent}s (Skip & Mark?)` : `⏱️ Q: ${curQ.timeSpent}s`;
@@ -13534,11 +13548,12 @@ html, body {
         attempts: (prevRec.attempts || 0) + 1,
         lastAt: Date.now()
       };
-      if (typeof window.__v95OnMockFinished === 'function') { try { window.__v95OnMockFinished(rg); } catch(e) {} }
-    if (typeof window.__v93OnMockFinished === 'function') { try { window.__v93OnMockFinished(rg); } catch(e) {} }
-    saveState();
       if (typeof window.__v86RenderMockLibrary === 'function') setTimeout(window.__v86RenderMockLibrary, 80);
     }
+    if (typeof window.__v95OnMockFinished === 'function') { try { window.__v95OnMockFinished(rg); } catch(e) {} }
+    if (typeof window.__v93OnMockFinished === 'function') { try { window.__v93OnMockFinished(rg); } catch(e) {} }
+    try { localStorage.removeItem('cgl_v122_live_mock_state'); } catch(_) {}
+    saveState();
     const rep = $('rgReport');
     rep.style.display = 'block';
     rep.innerHTML = `
@@ -14021,8 +14036,9 @@ html, body {
       return;
     }
     const masteredCnt = state.shadows.filter(s => s.level >= 4).length;
-    const headerBar = masteredCnt > 0 ? `<div class="flex-between mb-8"><span class="muted" style="font-size:12px;">Showing up to 40 of ${state.shadows.length} mistakes</span><button type="button" id="clearMasteredShadowsBtn" class="btn btn-sm">🧹 Clear ${masteredCnt} Mastered</button></div>` : '';
-    wrap.innerHTML = headerBar + state.shadows.slice(0, 40).map(s => {
+    const shLim = window._v122ShadowLimit || 40;
+    const headerBar = `<div class="flex-between mb-8"><span class="muted" style="font-size:12px;">Showing ${Math.min(shLim, state.shadows.length)} of ${state.shadows.length} mistakes</span>${masteredCnt > 0 ? `<button type="button" id="clearMasteredShadowsBtn" class="btn btn-sm">Clear ${masteredCnt} Mastered</button>` : ''}</div>`;
+    wrap.innerHTML = headerBar + state.shadows.slice(0, shLim).map(s => {
       const due = s.level < 4 && Date.now() >= s.nextReviewTs;
       const statusChip = s.level >= 4 ? `<span class="chip chip-ok">Mastered ✓</span>`
         : (due ? `<span class="chip chip-bad">Due for Revision</span>` : `<span class="chip chip-warn">Stable · ${SHADOW_RANKS[s.level]}</span>`);
@@ -14040,6 +14056,13 @@ html, body {
         </div>
       `;
     }).join('');
+    if (state.shadows.length > shLim) {
+      const mBtn = document.createElement('button');
+      mBtn.type = 'button'; mBtn.className = 'btn btn-sm'; mBtn.style.marginTop = '8px';
+      mBtn.textContent = `Load More (${state.shadows.length - shLim} remaining)`;
+      mBtn.addEventListener('click', () => { window._v122ShadowLimit = shLim + 40; renderShadowArmy(); });
+      wrap.appendChild(mBtn);
+    }
     if ($('clearMasteredShadowsBtn')) {
       $('clearMasteredShadowsBtn').addEventListener('click', () => {
         state.shadows = state.shadows.filter(s => s.level < 4);
@@ -14361,7 +14384,15 @@ html, body {
   $('dgNextBtn').addEventListener('click', () => nextDungeonQuestion());
   $('dgHintBtn').addEventListener('click', () => {
     if (!dgState.currentQ) return;
-    dgState.hintStep = Math.min(3, (dgState.hintStep || 0) + 1);
+    const nextStep = Math.min(3, (dgState.hintStep || 0) + 1);
+    if (nextStep === 3 && !dgState.answered && !dgState._hint3Confirmed) {
+      dgState._hint3Confirmed = true;
+      $('dgHintBtn').innerHTML = `<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-bulb"/></svg> Reveal Full Solution? (Tap again)`;
+      toast('Tap Hint once more to reveal Step 3 full solution (marks question as Hint-Assisted).');
+      return;
+    }
+    dgState.hintStep = nextStep;
+    dgState.currentQ._usedHint = true;
     $('dgHintBtn').innerHTML = `<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-bulb"/></svg> Formula Hint (${dgState.hintStep}/3)`;
     const q = dgState.currentQ;
     const box = $('dgHintBox');
@@ -14399,12 +14430,21 @@ html, body {
     if (rg.qIdx + 1 < sec.questions.length) { rg.qIdx++; renderRedGateQuestion(); }
     else toast('End of section. Click Lock Section & Next when ready.');
   });
-  $('rgClearBtn').addEventListener('click', () => { rg.sections[rg.secIdx].questions[rg.qIdx].userAns = null; renderRedGateQuestion(); });
-  $('rgMarkBtn').addEventListener('click', () => {
+  $('rgClearBtn').addEventListener('click', () => {
+    const q = rg.sections[rg.secIdx] && rg.sections[rg.secIdx].questions[rg.qIdx];
+    if (!q) return;
+    q.userAns = null;
+    q._v116Conf = '';
+    if (typeof window.__v122ClearLiveConf === 'function') window.__v122ClearLiveConf();
+    renderRedGateQuestion();
+  });
+  $('rgMarkBtn').addEventListener('click', (ev) => {
     const sec = rg.sections[rg.secIdx];
-    const q = sec.questions[rg.qIdx];
-    q.marked = true;
-    if (rg.qIdx + 1 < sec.questions.length) rg.qIdx++;
+    const q = sec && sec.questions[rg.qIdx];
+    if (!q) return;
+    const wasMarked = !!q.marked;
+    q.marked = !wasMarked;
+    if (!wasMarked && !ev.shiftKey && rg.qIdx + 1 < sec.questions.length) rg.qIdx++;
     renderRedGateQuestion();
   });
   $('rgLockSecBtn').addEventListener('click', () => {
@@ -19578,7 +19618,8 @@ create policy "Users manage own save" on public.hunter_saves
         wrap.innerHTML = `<div class="flex-between" style="flex-wrap:wrap;gap:10px;padding:8px 0;"><div class="muted" style="font-size:13px;">No starred PYQs yet${filterSubj ? ` in ${filterSubj}` : ''}. Tap <strong>☆ Star PYQ</strong> on any tricky question during Topic Practice to save it here for final-week revision.</div><button type="button" class="btn btn-sm" onclick="document.querySelector('[data-tab=\'dungeon\']').click()">▶ Go to Topic Practice</button></div>`;
         return;
       }
-      wrap.innerHTML = list.slice(0, 80).map((item, idx) => `
+      const stLim = window._v122StarLimit || 80;
+      wrap.innerHTML = `<div class="muted" style="font-size:12px;margin-bottom:6px;">Showing ${Math.min(stLim, list.length)} of ${list.length} starred PYQs</div>` + list.slice(0, stLim).map((item, idx) => `
         <div class="glass-soft" style="padding:12px 14px;margin-bottom:8px;">
           <div class="flex-between" style="gap:8px;margin-bottom:6px;flex-wrap:wrap;">
             <div class="flex-row" style="gap:6px;"><span class="chip">${item.subject}${item.topic ? ' · ' + item.topic : ''}${item.pattern ? ' · ' + item.pattern : ''}</span>${(() => { const bm = typeof getBookQuestionMeta === 'function' ? getBookQuestionMeta(item) : null; return bm ? `<span class="chip chip-ok mono" style="font-size:11px;">${bm.badge}</span>` : ''; })()}</div>
@@ -20482,32 +20523,64 @@ create policy "Users manage own save" on public.hunter_saves
           outEl.innerHTML = '<span style="color:#fbbf24;">Type some text from the passage above first, then click Grade.</span>';
           return;
         }
+        // v122 LCS/DP alignment-aware DEST word diff + inline mistake heatmap
+        const normW = (w) => w.toLowerCase().replace(/[.,;:!?"'()-]/g, '');
+        const R = refWords.slice(0, Math.min(refWords.length, typedWords.length + 25));
+        const T = typedWords;
+        const m = R.length, n = T.length;
+        const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+        for (let i = 1; i <= m; i++) {
+          const rn = normW(R[i - 1]);
+          for (let j = 1; j <= n; j++) {
+            if (rn && rn === normW(T[j - 1])) dp[i][j] = dp[i - 1][j - 1] + 1;
+            else dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+          }
+        }
+        const ops = [];
+        let i = m, j = n;
+        while (i > 0 || j > 0) {
+          if (i > 0 && j > 0 && normW(R[i - 1]) === normW(T[j - 1])) {
+            ops.push({ type: R[i - 1] === T[j - 1] ? 'ok' : 'half', ref: R[i - 1], typed: T[j - 1] });
+            i--; j--;
+          } else if (i > 0 && (j === 0 || dp[i - 1][j] >= dp[i][j - 1])) {
+            ops.push({ type: 'omit', ref: R[i - 1], typed: '' });
+            i--;
+          } else {
+            ops.push({ type: 'extra', ref: '', typed: T[j - 1] });
+            j--;
+          }
+        }
+        ops.reverse();
+        // Trim trailing unattempted omissions beyond last matched word for fair partial-attempt grading,
+        // while still reporting omitted words count if user finished early.
+        let lastMatchedIdx = ops.length - 1;
+        while (lastMatchedIdx >= 0 && ops[lastMatchedIdx].type === 'omit') lastMatchedIdx--;
+        const activeOps = ops.slice(0, lastMatchedIdx + 1);
+        const trailingOmitted = Math.max(0, refWords.length - (m - (ops.length - 1 - lastMatchedIdx)));
         let fullMistakes = 0, halfMistakes = 0;
-        const compareLen = Math.min(refWords.length, typedWords.length);
-        for (let i = 0; i < compareLen; i++) {
-          const rw = refWords[i], tw = typedWords[i];
-          if (rw === tw) continue;
-          const rwNorm = rw.toLowerCase().replace(/[.,;:!?"'()-]/g, '');
-          const twNorm = tw.toLowerCase().replace(/[.,;:!?"'()-]/g, '');
-          if (rwNorm === twNorm) halfMistakes++; // Capitalization or punctuation only = Half Mistake
-          else fullMistakes++; // Wrong word / spelling = Full Mistake
-        }
-        if (typedWords.length < refWords.length) {
-          // Only count omitted words relative to typed window if user stopped early, or show total typed basis
-        }
+        const heatHtml = activeOps.slice(0, 180).map((op) => {
+          const esc = (s) => s.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]));
+          if (op.type === 'ok') return `<span style="color:#22c55e;">${esc(op.typed)}</span>`;
+          if (op.type === 'half') { halfMistakes++; return `<span style="background:rgba(245,158,11,0.22);color:#f59e0b;padding:0 3px;border-radius:3px;" title="Half mistake (case/punct): expected ${esc(op.ref)}">${esc(op.typed)}</span>`; }
+          if (op.type === 'omit') { fullMistakes++; return `<span style="background:rgba(239,68,68,0.22);color:#f87171;padding:0 3px;border-radius:3px;text-decoration:line-through;" title="Omitted word">${esc(op.ref)}</span>`; }
+          fullMistakes++;
+          return `<span style="background:rgba(239,68,68,0.22);color:#f87171;padding:0 3px;border-radius:3px;" title="Extra/wrong word">+${esc(op.typed)}</span>`;
+        }).join(' ');
         const totalErr = fullMistakes + 0.5 * halfMistakes;
         const errPct = ((totalErr / Math.max(1, typedWords.length)) * 100).toFixed(2);
         const cptPass = Number(errPct) <= 5.0;
         const destPass = Number(errPct) <= 20.0;
         outEl.innerHTML = `
           <div class="flex-row" style="flex-wrap:wrap;gap:8px;margin-top:4px;">
-            <span class="chip">Words Typed: <strong>${typedWords.length}</strong></span>
+            <span class="chip">Words Typed: <strong>${typedWords.length} / ${refWords.length}</strong></span>
             <span class="chip chip-bad">Full Mistakes: <strong>${fullMistakes}</strong></span>
             <span class="chip chip-warn">Half Mistakes: <strong>${halfMistakes}</strong></span>
+            ${trailingOmitted > 0 ? `<span class="chip">Remaining Unattempted: <strong>${trailingOmitted}w</strong></span>` : ''}
             <span class="chip ${cptPass ? 'chip-ok' : 'chip-warn'}">SSC Error %: <strong>${errPct}%</strong></span>
             <span class="chip ${cptPass ? 'chip-ok' : 'chip-bad'}">CPT (≤5%): <strong>${cptPass ? 'PASS' : 'FAIL'}</strong></span>
             <span class="chip ${destPass ? 'chip-ok' : 'chip-bad'}">DEST UR (≤20%): <strong>${destPass ? 'PASS' : 'FAIL'}</strong></span>
-          </div>`;
+          </div>
+          <div class="v122-dest-heat" style="margin-top:8px;padding:10px;border-radius:10px;background:rgba(15,23,42,0.45);border:1px solid var(--border);font-size:12.5px;line-height:1.7;max-height:160px;overflow:auto;">${heatHtml}</div>`;
       });
     }
 
@@ -22417,7 +22490,7 @@ create policy "Users manage own save" on public.hunter_saves
     const q = dgState && dgState.currentQ;
 
     // Blind Mode: hide Type badge & Book Q# until answered!
-    if (smartQueue && smartQueue.active && smartQueue.mode === 'blind_chapter' && q) {
+    if (smartQueue && smartQueue.active && (smartQueue.mode === 'blind_chapter' || smartQueue.mode === 'chapter_exam') && q) {
       if ($('dgPatternChip')) $('dgPatternChip').innerHTML = `<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-eye-off"/></svg> ${q.topic || q.subject} · Blind Mode (Identify Type First!)`;
       if ($('dgBookQNumChip')) $('dgBookQNumChip').style.display = 'none';
     }
@@ -23127,13 +23200,15 @@ create policy "Users manage own save" on public.hunter_saves
       if (flt === 'weak' && !(rec && ((rec.no || 0) > (rec.ok || 0) || (rec.b === 0 && (rec.no || 0) > 0)))) continue;
       if (q && word.toLowerCase().indexOf(q) === -1 && phrase.toLowerCase().indexOf(q) === -1) continue;
       matched.push(row);
-      if (matched.length >= 60) break;
     }
+    const _owsLim = window._v122OwsLimit || 60;
+    const _owsTotal = matched.length;
+    const _owsSlice = matched.slice(0, _owsLim);
     if (!matched.length) {
       list.innerHTML = '<div class="muted" style="padding:14px;text-align:center;">No Blackbook OWS entries match this filter.</div>';
       return;
     }
-    list.innerHTML = matched.map(row => {
+    list.innerHTML = `<div class="muted" style="font-size:12px;margin-bottom:6px;">Showing ${_owsSlice.length} of ${_owsTotal} matching Blackbook OWS entries</div>` + _owsSlice.map(row => {
       const [id, word, pos, phrase, rep, flags] = row;
       const rec = prog[id];
       const tags = [
@@ -23153,7 +23228,8 @@ create policy "Users manage own save" on public.hunter_saves
           </div>
           <button type="button" class="btn btn-sm" data-ows-drill="${id}">Drill</button>
         </div>`;
-    }).join('');
+    }).join('') + (_owsTotal > _owsLim ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="btn btn-sm" id="v122OwsMoreBtn">Load More (${_owsTotal - _owsLim} remaining)</button></div>` : '');
+    if (document.getElementById('v122OwsMoreBtn')) { document.getElementById('v122OwsMoreBtn').addEventListener('click', () => { window._v122OwsLimit = (_owsLim + 60); renderOwsBank(); }); }
     list.querySelectorAll('[data-ows-drill]').forEach(btn => {
       btn.addEventListener('click', () => {
         const wid = Number(btn.getAttribute('data-ows-drill'));
@@ -23622,23 +23698,32 @@ create policy "Users manage own save" on public.hunter_saves
   if ($('dgChapterExamBtn')) $('dgChapterExamBtn').addEventListener('click', async () => {
     const subj = (typeof dgState !== 'undefined' && dgState && dgState.subject) || 'Quant';
     const topic = (typeof dgState !== 'undefined' && dgState && dgState.topic) || 'Percentage';
-    const getPool = () => (window._cloudQuestions || []).filter(x =>
-      String(x.subject || '').toLowerCase() === subj.toLowerCase() &&
-      String(x.topic || '').toLowerCase() === topic.toLowerCase()
-    );
+    const isPinnacle = subj === 'Quant' && typeof dgState !== 'undefined' && dgState && dgState.quantBook === 'pinnacle';
+    const getPool = () => {
+      const src = isPinnacle ? (window.PINNACLE_VARIETY_BANK || []) : (window._cloudQuestions || []);
+      return src.filter(x =>
+        String(x.subject || 'Quant').toLowerCase() === subj.toLowerCase() &&
+        (!topic || topic === 'All' || String(x.topic || '').toLowerCase() === topic.toLowerCase())
+      );
+    };
     let pool = getPool();
-    if (!pool.length && typeof fetchTopicChunk === 'function') {
-      toast(`⏳ Loading ${topic} PYQs for 20Q Chapter Exam...`);
+    if (!pool.length && !isPinnacle && typeof fetchTopicChunk === 'function') {
+      toast(`Loading ${topic} PYQs for 20Q Chapter Exam...`);
       try { await fetchTopicChunk(subj, topic, 600); } catch (_) {}
       pool = getPool();
     }
     if (!pool.length) {
-      toast(`Connect online to load ${topic} PYQs from Supabase, then tap 🏁 20Q Chapter Exam.`);
+      toast(`No questions loaded for ${topic} (${isPinnacle ? 'Pinnacle' : 'Aditya Ranjan'}). Select a chapter or connect online.`);
       return;
     }
     const picked = qegShuffle(pool).slice(0, Math.min(20, pool.length));
     if (typeof smartQueue !== 'undefined') {
-      smartQueue = { active: true, mode: 'chapter_exam', items: picked.map(q => ({ ...q, _adaptiveReason: `🏁 20Q Chapter Final Exam: ${topic}` })), idx: 0, hideTopic: true };
+      smartQueue = {
+        active: true, mode: 'chapter_exam',
+        items: picked.map(q => ({ ...q, _adaptiveReason: `Timed 20Q Chapter Exam: ${topic} (${isPinnacle ? 'Pinnacle' : 'Aditya Ranjan'})` })),
+        idx: 0, hideTopic: true, startedAt: Date.now(), limitSec: picked.length * 45,
+        book: isPinnacle ? 'pinnacle' : 'aditya', subj, topic, correct: 0, wrong: 0, missedPatterns: {}
+      };
     }
     if (typeof dgState !== 'undefined') {
       dgState.active = true;
@@ -23647,32 +23732,35 @@ create policy "Users manage own save" on public.hunter_saves
       dgState.patternId = null;
       dgState.mode = 'endless';
     }
-    if (!state.chapterExams) state.chapterExams = {};
-    const k = `${subj.toLowerCase()}::${topic.toLowerCase()}`;
-    const prev = state.chapterExams[k] || { attempts: 0, bestPct: 0, lastAt: 0 };
-    state.chapterExams[k] = { attempts: (prev.attempts || 0) + 1, bestPct: prev.bestPct || 0, lastAt: Date.now() };
-    saveState();
+    if (typeof window.__v122StartChapterExamTimer === 'function') window.__v122StartChapterExamTimer(picked.length * 45, topic);
     if (typeof nextDungeonQuestion === 'function') nextDungeonQuestion();
-    toast(`🏁 20Q Chapter Final Exam started for ${topic} (labels hidden, shuffled)!`);
+    toast(`Timed ${picked.length}Q Chapter Exam started for ${topic} (Type labels hidden)!`);
   });
 
   if ($('dgEgoTrapBtn')) $('dgEgoTrapBtn').addEventListener('click', () => {
     const ids = Object.keys(state.egoTraps || {});
     if (!ids.length) {
-      toast('🎯 Zero >60s Ego-Traps logged yet! Any missed question over 60s auto-saves here.');
+      toast('Zero >60s Ego-Traps logged yet. Any missed question over 60s auto-saves here.');
       return;
     }
-    const pool = (window._cloudQuestions || []).filter(x => x._dbId != null && state.egoTraps[String(x._dbId)]);
+    const allSrc = [].concat(window._cloudQuestions || [], window.PINNACLE_VARIETY_BANK || []);
+    const seen = new Set();
+    const pool = allSrc.filter(x => {
+      if (x._dbId == null || !state.egoTraps[String(x._dbId)]) return false;
+      if (seen.has(String(x._dbId))) return false;
+      seen.add(String(x._dbId));
+      return true;
+    });
     if (!pool.length) {
-      toast(`${ids.length} Ego-Trap(s) saved online — load their chapters to drill them.`);
+      toast(`${ids.length} Ego-Trap(s) saved — load their chapters to drill them.`);
       return;
     }
     if (typeof smartQueue !== 'undefined') {
-      smartQueue = { active: true, mode: 'egotrap', items: qegShuffle(pool).map(q => ({ ...q, _adaptiveReason: '⏭ Ego-Trap: Spot & Skip or Solve in 25s' })), idx: 0, hideTopic: true };
+      smartQueue = { active: true, mode: 'egotrap', items: qegShuffle(pool).map(q => ({ ...q, _adaptiveReason: 'Ego-Trap: Spot & Skip or Solve in 25s' })), idx: 0, hideTopic: true };
     }
     if (typeof dgState !== 'undefined') dgState.active = true;
     if (typeof nextDungeonQuestion === 'function') nextDungeonQuestion();
-    toast(`⏭ Ego-Trap Trainer started (${pool.length} recurring >60s traps)!`);
+    toast(`Ego-Trap Trainer started (${pool.length} recurring >60s traps)!`);
   });
 
   // Wrap recordAttempt to auto-log >60s missed Quant questions as Ego-Traps & show English Rule bar
@@ -27880,7 +27968,7 @@ create policy "Users manage own save" on public.hunter_saves
 
   document.getElementById('v77DockHint').addEventListener('click', function() { var b = document.getElementById('dgHintBtn'); if (b) b.click(); });
   document.getElementById('v77DockScratch').addEventListener('click', function() { var b = document.getElementById('dgScratchBtn'); if (b) b.click(); });
-  document.getElementById('v77DockStar').addEventListener('click', function() { var b = document.getElementById('dgBookmarkBtn'); if (b) b.click(); });
+  document.getElementById('v77DockStar').addEventListener('click', function() { var b = document.getElementById('dgStarBtn') || document.getElementById('dgBookmarkBtn'); if (b) b.click(); });
   document.getElementById('v77DockNext').addEventListener('click', function() { var b = document.getElementById('dgNextBtn'); if (b) b.click(); });
 
   function syncPracticeDock() {
@@ -27889,16 +27977,16 @@ create policy "Users manage own save" on public.hunter_saves
     var active = !!(tab && tab.classList.contains('active') && opts.length > 0);
     dock.classList.toggle('v77-dock-visible', active);
   }
-  var dgOptsEl = document.getElementById('dgOpts');
-  if (dgOptsEl && typeof MutationObserver !== 'undefined') {
-    new MutationObserver(syncPracticeDock).observe(dgOptsEl, { childList: true });
+  var dgWrapEl = document.getElementById('dgQuestionWrap') || document.getElementById('dungeonStage');
+  if (dgWrapEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncPracticeDock).observe(dgWrapEl, { childList: true, subtree: true });
   }
   document.querySelectorAll('.nav-btn').forEach(function(b) {
     b.addEventListener('click', function() { setTimeout(syncPracticeDock, 80); });
   });
 
   /* --- G. STREAK 5x / 10x MICRO-PULSE --- */
-  var streakEl = document.getElementById('dgStreakPill');
+  var streakEl = document.getElementById('dgStreak') || document.getElementById('dgStreakPill');
   if (streakEl && typeof MutationObserver !== 'undefined') {
     var lastS = 0;
     new MutationObserver(function() {
@@ -33929,18 +34017,25 @@ create policy "Users manage own save" on public.hunter_saves
     });
   }
 
-  var roughCtx = null, roughDrawing = false, roughColor = '#f8fafc', roughEraser = false;
+  var roughCtx = null, roughDrawing = false, roughColor = '#f8fafc', roughEraser = false, roughLastPenTs = 0;
   function resizeRoughCanvas() {
     var c = document.getElementById('v104RoughCanvas');
     if (!c) return;
     var rect = c.getBoundingClientRect();
-    if (!rect.width) return;
+    if (!rect.width || !rect.height) return;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (c.width !== Math.round(rect.width * dpr)) {
-      c.width = Math.round(rect.width * dpr);
-      c.height = Math.round(rect.height * dpr);
+    var nw = Math.round(rect.width * dpr), nh = Math.round(rect.height * dpr);
+    if (c.width !== nw || c.height !== nh) {
+      var snap = null;
+      if (c.width > 0 && c.height > 0) {
+        snap = document.createElement('canvas');
+        snap.width = c.width; snap.height = c.height;
+        snap.getContext('2d').drawImage(c, 0, 0);
+      }
+      c.width = nw; c.height = nh;
       roughCtx = c.getContext('2d');
-      roughCtx.scale(dpr, dpr);
+      if (snap) roughCtx.drawImage(snap, 0, 0, nw, nh);
+      roughCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       roughCtx.lineCap = 'round';
       roughCtx.lineJoin = 'round';
     }
@@ -33970,15 +34065,18 @@ create policy "Users manage own save" on public.hunter_saves
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
     canvas.addEventListener('pointerdown', function(e) {
+      if (e.pointerType === 'pen') roughLastPenTs = Date.now();
+      else if (e.pointerType === 'touch' && Date.now() - roughLastPenTs < 900) return;
       resizeRoughCanvas();
       if (!roughCtx) return;
       roughDrawing = true;
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       var p = getPos(e);
+      roughCtx.globalCompositeOperation = roughEraser ? 'destination-out' : 'source-over';
       roughCtx.beginPath();
       roughCtx.moveTo(p.x, p.y);
-      roughCtx.strokeStyle = roughEraser ? '#0b1120' : roughColor;
-      roughCtx.lineWidth = roughEraser ? 18 : 2.2;
+      roughCtx.strokeStyle = roughEraser ? 'rgba(0,0,0,1)' : roughColor;
+      roughCtx.lineWidth = roughEraser ? 20 : 2.2;
     });
     canvas.addEventListener('pointermove', function(e) {
       if (!roughDrawing || !roughCtx) return;
@@ -37384,8 +37482,11 @@ html[data-theme="sepia"] .v116-lobby-strip {
   const IDB_NAME = 'cgl_buddy_idb_v1';
   const IDB_STORE = 'kv_store';
   const COLD_KEYS = [
-    'v95_mock_analytics_v1',
-    'cgl_v112_mistakes_v1',
+    'arise_cgl_v95_mock_analytics',
+    'arise_cgl_v101_mistake_vault',
+    'v112_mistake_notes',
+    'v112_vocab_srs',
+    'arise_cgl_v96_vocab_srs',
     'cgl_v116_conf_audit_v1',
     'cgl_v116_marathon_logs_v1',
     'cgl_v116_ranchi_vac_v1',
@@ -37785,16 +37886,17 @@ html[data-theme="sepia"] .v116-lobby-strip {
   function toggleOptionStrike(btn) {
     if (!btn) return;
     const idx = Number(btn.dataset.ropt);
-    const struck = btn.classList.toggle('v116-struck');
-    if (navigator.vibrate) {
-      try { navigator.vibrate(18); } catch (_) {}
-    }
+    const isNowStruck = !(btn.classList.contains('v116-struck') || btn.classList.contains('eliminated'));
+    btn.classList.toggle('v116-struck', isNowStruck);
+    btn.classList.toggle('eliminated', isNowStruck);
+    btn.classList.remove('v110-struck');
+    if (navigator.vibrate) { try { navigator.vibrate(18); } catch (_) {} }
     const rg = window.rg;
     if (rg && rg.sections && rg.sections[rg.secIdx] && !Number.isNaN(idx)) {
       const q = rg.sections[rg.secIdx].questions[rg.qIdx];
       if (q) {
         if (!Array.isArray(q.eliminated)) q.eliminated = [];
-        if (struck) {
+        if (isNowStruck) {
           if (!q.eliminated.includes(idx)) q.eliminated.push(idx);
         } else {
           q.eliminated = q.eliminated.filter((x) => x !== idx);
@@ -37836,6 +37938,13 @@ html[data-theme="sepia"] .v116-lobby-strip {
    * 3. Confidence-Tagged Guessing Audit (EV vs 25% Break-Even)
    * ===================================================================== */
   const sessionConfMap = {};
+  window.__v122ResetMockSession = function() {
+    Object.keys(sessionConfMap).forEach((k) => delete sessionConfMap[k]);
+  };
+  window.__v122ClearLiveConf = function() {
+    delete sessionConfMap[getLiveQKey()];
+    syncConfidenceUI();
+  };
   function getLiveQKey() {
     const sec = (document.getElementById('rgSecName') && document.getElementById('rgSecName').textContent || 'S1').trim();
     const qn = (document.getElementById('rgQNumChip') && document.getElementById('rgQNumChip').textContent || 'Q1').trim();
@@ -37867,6 +37976,8 @@ html[data-theme="sepia"] .v116-lobby-strip {
   }
 
   document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('appModal');
+    if (modal && (modal.classList.contains('open') || getComputedStyle(modal).display !== 'none')) return;
     const rgActive = document.getElementById('rgActive');
     if (!rgActive || rgActive.style.display === 'none') return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -38080,6 +38191,10 @@ html[data-theme="sepia"] .v116-lobby-strip {
     clearInterval(exState.timer);
     const shuf = EXCEL_BANK.map(item => { const pairs = item.opts.map((txt, oi) => ({ txt, ok: oi === item.ans })); for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; } return { q: item.q, opts: pairs.map(p => p.txt), ans: pairs.findIndex(p => p.ok), exp: item.exp };}); for (let i = shuf.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuf[i], shuf[j]] = [shuf[j], shuf[i]]; } exState = { active: true, idx: 0, cor: 0, wrg: 0, timer: null, left: 300, answered: false, deck: shuf };
     exState.timer = setInterval(() => {
+      const arena = document.getElementById('tab-arena');
+      const comp = document.getElementById('subarena-compcram');
+      const visible = arena && arena.classList.contains('active') && (!comp || getComputedStyle(comp).display !== 'none');
+      if (!visible) return;
       exState.left--;
       const tEl = document.getElementById('v116ExTimer');
       if (tEl) {
@@ -38192,14 +38307,15 @@ html[data-theme="sepia"] .v116-lobby-strip {
   };
 
   function estimateRecentTier2Avg() {
-    const data = safeReadJSON('v95_mock_analytics_v1', null);
-    if (data && Array.isArray(data.runs)) {
-      const t2 = data.runs.filter((r) => String(r.format || '').startsWith('T2')).slice(-5);
-      if (t2.length) {
-        const sum = t2.reduce((a, r) => a + Number(r.score || 0), 0);
-        return Math.round(sum / t2.length);
-      }
+    const data = safeReadJSON('arise_cgl_v95_mock_analytics', null);
+    const list = (data && Array.isArray(data.attempts)) ? data.attempts : [];
+    const t2 = list.filter((r) => String(r.format || r.tier || '').toUpperCase().includes('T2') || Number(r.maxScore || 0) >= 300).slice(-5);
+    if (t2.length) {
+      const sum = t2.reduce((a, r) => a + Number(r.score || r.totalScore || 0), 0);
+      return Math.round(sum / t2.length);
     }
+    const sim = safeReadJSON('cgl_v119_sim_scores_v1', null);
+    if (sim && typeof sim.m === 'number') return sim.m + sim.r + sim.e + sim.g;
     return 318;
   }
 
@@ -38787,10 +38903,16 @@ html[data-theme="sepia"] .v117-toggle-btn {
         tBtn.type = 'button';
         tBtn.id = 'v117ChaptersToggle';
         tBtn.className = 'v117-toggle-btn';
-        tBtn.textContent = 'Show all 26 chapters ▾';
+        const syncLbl = () => {
+          const cnt = pillContainer.querySelectorAll('button').length;
+          tBtn.textContent = pillContainer.classList.contains('v117-chapters-collapsed')
+            ? `Show all ${cnt} chapters ▾`
+            : 'Collapse chapters ▴';
+        };
+        syncLbl();
         tBtn.addEventListener('click', () => {
-          const isCollapsed = pillContainer.classList.toggle('v117-chapters-collapsed');
-          tBtn.textContent = isCollapsed ? 'Show all 26 chapters ▾' : 'Collapse chapters ▴';
+          pillContainer.classList.toggle('v117-chapters-collapsed');
+          syncLbl();
         });
         pillContainer.parentNode.insertBefore(tBtn, pillContainer.nextSibling);
       }
@@ -39154,19 +39276,24 @@ html[data-theme="sepia"] #v119ShortcutPop {
     const today = document.getElementById('dashPanel-today');
     if (!today || document.getElementById('v119SmartHero')) return;
 
-    const mockData = readJSON('v95_mock_analytics_v1', { runs: [] });
-    const runs = Array.isArray(mockData.runs) ? mockData.runs : [];
+    const mockData = readJSON('arise_cgl_v95_mock_analytics', { attempts: [] });
+    const runs = Array.isArray(mockData.attempts) ? mockData.attempts : [];
     const excelBest = readJSON('cgl_v116_excel_sprint_v1', { bestScore: 0 });
     const destLogs = readJSON('cgl_v116_marathon_logs_v1', []);
-    const mistakes = readJSON('cgl_v112_mistakes_v1', []);
+    const mNotes = readJSON('v112_mistake_notes', []);
+    const mVault = readJSON('arise_cgl_v101_mistake_vault', []);
+    const shCnt = (window.state && Array.isArray(window.state.shadows)) ? window.state.shadows.filter(s => s.level < 4).length : 0;
+    const mistakes = Array.isArray(mNotes) ? mNotes : (Array.isArray(mVault) ? mVault : []);
+    const activeMistakesCount = Math.max(mistakes.length, shCnt);
 
-    // Compute realistic pillar readiness %
+    // Compute realistic pillar readiness % (real 0% floor, accurate /60 CKT scale)
     const mockPct = Math.min(100, Math.round((runs.length / 20) * 100));
-    const cktPct = Math.min(100, Math.round(((excelBest.bestScore || 0) / 36) * 100));
+    const cktPct = Math.min(100, Math.round(((excelBest.bestScore || 0) / 60) * 100));
     const destBestWpm = destLogs.reduce((m, x) => Math.max(m, Number(x.wpm || 0)), 0);
     const destPct = Math.min(100, Math.round((destBestWpm / 30) * 100));
-    const vocabState = readJSON('cgl_v112_vocab_srs_v1', {});
-    const vocabCount = Object.keys(vocabState || {}).length;
+    const vocab1 = readJSON('v112_vocab_srs', {});
+    const vocab2 = readJSON('arise_cgl_v96_vocab_srs', {});
+    const vocabCount = Math.max(Object.keys(vocab1 || {}).length, Object.keys(vocab2 || {}).length);
     const vocabPct = Math.min(100, Math.round((vocabCount / 86) * 100));
 
     // Pick highest-ROI single next action
@@ -39178,8 +39305,8 @@ html[data-theme="sepia"] #v119ShortcutPop {
       setTimeout(() => document.getElementById('v116LaunchT1StrictBtn')?.click(), 220);
     };
 
-    if (mistakes.length >= 5) {
-      actionTitle = `Clear ${mistakes.length} Active Mistake Notes (High-ROI Recovery)`;
+    if (activeMistakesCount >= 5) {
+      actionTitle = `Clear ${activeMistakesCount} Active Mistakes (High-ROI Recovery)`;
       actionSub = 'Fixing repeat errors recovers +8 to +15 marks faster than learning new chapters.';
       actionCta = 'Review Mistakes →';
       onAction = () => document.querySelector('[data-tab="shadows"]')?.click();
@@ -39207,19 +39334,19 @@ html[data-theme="sepia"] #v119ShortcutPop {
       <div class="v119-pillars">
         <div class="v119-pillar">
           <div class="v119-pillar-head"><span>Mocks Logged</span><span>${runs.length} / 20</span></div>
-          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${Math.max(6, mockPct)}%;background:#6366f1;"></div></div>
+          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${mockPct}%;background:#6366f1;"></div></div>
         </div>
         <div class="v119-pillar">
           <div class="v119-pillar-head"><span>Vocab SRS</span><span>${vocabCount} / 86</span></div>
-          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${Math.max(6, vocabPct)}%;background:#0ea5e9;"></div></div>
+          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${vocabPct}%;background:#0ea5e9;"></div></div>
         </div>
         <div class="v119-pillar">
           <div class="v119-pillar-head"><span>CKT Excel Gate</span><span>${excelBest.bestScore || 0} / 60</span></div>
-          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${Math.max(6, cktPct)}%;background:#22c55e;"></div></div>
+          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${cktPct}%;background:#22c55e;"></div></div>
         </div>
         <div class="v119-pillar">
           <div class="v119-pillar-head"><span>DEST Speed</span><span>${destBestWpm ? destBestWpm.toFixed(0) + ' WPM' : '0 WPM'}</span></div>
-          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${Math.max(6, destPct)}%;background:#f59e0b;"></div></div>
+          <div class="v119-bar-bg"><div class="v119-bar-fill" style="width:${destPct}%;background:#f59e0b;"></div></div>
         </div>
       </div>
     `;
@@ -39621,10 +39748,12 @@ html[data-theme="sepia"] #v119ShortcutPop {
   background: rgba(15, 23, 42, 0.96);
 }
 html[data-theme="light"] #v116RanchiMatrixCard .v116-table th:first-child,
-html[data-theme="light"] #v116RanchiMatrixCard .v116-table td:first-child,
+html[data-theme="light"] #v116RanchiMatrixCard .v116-table td:first-child {
+  background: #ffffff;
+}
 html[data-theme="sepia"] #v116RanchiMatrixCard .v116-table th:first-child,
 html[data-theme="sepia"] #v116RanchiMatrixCard .v116-table td:first-child {
-  background: #ffffff;
+  background: #f5ebd6;
 }
 @media (max-width: 768px) {
   #v116RanchiMatrixCard .v116-input {
@@ -39745,6 +39874,8 @@ html[data-theme="sepia"] .v121-arena-pin {
 
   // Keyboard-first CBT shortcuts inside #rgActive (A/B/C/D, N/Enter, P, M, C, X)
   document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('appModal');
+    if (modal && (modal.classList.contains('open') || getComputedStyle(modal).display !== 'none')) return;
     const rgActive = document.getElementById('rgActive');
     if (!rgActive || getComputedStyle(rgActive).display === 'none') return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -39789,9 +39920,9 @@ html[data-theme="sepia"] .v121-arena-pin {
         const ts = Number(q.timeSpent || 0);
         const att = q.userAns !== null && q.userAns !== undefined && q.userAns !== -1;
         const wrg = att && q.userAns !== q.ans;
-        if (wrg && (q._v116Conf === 'sure' || (ts > 0 && ts < 12))) silly++;
-        if (ts >= (isT2 ? 85 : 55) && (!att || wrg)) { sinks++; sinkSec += ts; }
         if (wrg && q._v116Conf === 'hunch') hunchWrg++;
+        else if (wrg && (q._v116Conf === 'sure' || (ts > 0 && ts < 12))) silly++;
+        if (ts >= (isT2 ? 85 : 55) && (!att || wrg)) { sinks++; sinkSec += ts; }
       });
     });
     const card = document.createElement('div');
@@ -40044,11 +40175,11 @@ html[data-theme="sepia"] .v121-arena-pin {
       });
     }
 
-    // Remove developer placeholder card in #tab-ows ("Ready for Remaining Blackbook 2026 PDFs")
+    // Remove ONLY the developer placeholder card in #tab-ows (never its parent split container)
     const ows = document.getElementById('tab-ows');
     if (ows) {
-      Array.from(ows.querySelectorAll('.card, .glass, div')).forEach((el) => {
-        if (el.children.length <= 3 && /Ready for Remaining Blackbook 2026 PDFs/i.test(el.textContent || '')) {
+      Array.from(ows.querySelectorAll('.qeg-card, .card, .glass')).forEach((el) => {
+        if (!el.querySelector('#engRuleSummaryBox') && /Ready for Remaining Blackbook 2026 PDFs/i.test(el.textContent || '')) {
           el.style.display = 'none';
         }
       });
@@ -40066,8 +40197,9 @@ html[data-theme="sepia"] .v121-arena-pin {
           btn.style.marginTop = '10px';
           btn.textContent = 'Reset All Filters';
           btn.addEventListener('click', () => {
-            document.querySelectorAll('#tab-vault input[type="search"], #tab-vault input[type="text"]').forEach((i) => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); });
-            document.querySelectorAll('#tab-vault select').forEach((s) => { s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true })); });
+            window._pyqVaultLimit = 40;
+            document.querySelectorAll('#vault-pyq input').forEach((i) => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); });
+            document.querySelectorAll('#vault-pyq select').forEach((s) => { s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true })); });
           });
           pyqWrap.appendChild(btn);
         }
@@ -40102,6 +40234,715 @@ html[data-theme="sepia"] .v121-arena-pin {
 })();
 </script>
 <!-- V121_END -->
+
+
+<!-- ===================== CGL-BUDDY v122 ROUND-2 UPGRADES ===================== -->
+<style id="v122-upgrades-style">
+/* 1. Sepia Theme Polish */
+html[data-theme="sepia"] #v119SmartHero,
+html[data-theme="sepia"] .v121-practice-hud,
+html[data-theme="sepia"] .v121-arena-pin {
+  background: #f5ebd6 !important;
+  border-color: #d6c5a3 !important;
+  color: #2b2118 !important;
+}
+html[data-theme="sepia"] .v119-pillar,
+html[data-theme="sepia"] .v119-cutoff-item,
+html[data-theme="sepia"] .v122-card {
+  background: #faf3e4 !important;
+  border-color: #dfd1b4 !important;
+  color: #2b2118 !important;
+}
+
+/* 2. Dashboard Declutter: hide overlapping legacy planner/cutoff duplicates */
+#dashPanel-today #v104DailyPlanCard,
+#dashPanel-today #v112DailyPlannerCard,
+#dashPanel-roadmap .card:has(#postCutoffTrackerBody) {
+  display: none !important;
+}
+.v122-collapsed-log {
+  display: none !important;
+}
+
+/* 3. Unify duplicate top TCS palette bar on desktop; keep clean mobile toggle */
+#v104TcsPaletteBar {
+  display: none !important;
+}
+@media (max-width: 899px) {
+  #rgActive .rg-split {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #rgActive .rg-palette-card.v122-mob-hidden {
+    display: none !important;
+  }
+  #v122MobPalBar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: sticky;
+    bottom: 6px;
+    z-index: 45;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #f8fafc;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+}
+@media (min-width: 900px) {
+  #v122MobPalBar {
+    display: none !important;
+  }
+}
+
+/* 4. v122 Cards, Strips & Tags */
+.v122-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+@media (max-width: 760px) {
+  .v122-strip { grid-template-columns: 1fr; }
+}
+.v122-strip-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+html[data-theme="light"] .v122-strip-box { background: #f8fafc; }
+html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #dfd1b4; }
+.v122-err-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  font-size: 12px;
+}
+.v122-resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  font-size: 13px;
+}
+</style>
+
+<script id="v122-upgrades-script">
+(function () {
+  'use strict';
+  if (window.__v122Installed) return;
+  window.__v122Installed = true;
+
+  const readJ = (k, fb) => {
+    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; }
+  };
+
+  /* =====================================================================
+   * 1. UNIFIED DASHBOARD DATA BUS + TIER-2 ONE-EXAM-DAY STRIP + ROI TABLE
+   * ===================================================================== */
+  window.CGL_RANCHI_CUTOFFS = {
+    'TA (CBIC)': 308,
+    'Office Superintendent (CBDT)': 317,
+    'Central Excise Insp. (Ranchi Zone)': 319,
+    'ASO (CSS)': 331,
+    'Income Tax Inspector (CBDT)': 342
+  };
+
+  window.__cglDashSnapshot = function () {
+    const mData = readJ('arise_cgl_v95_mock_analytics', { attempts: [] });
+    const attempts = Array.isArray(mData.attempts) ? mData.attempts : [];
+    const excel = readJ('cgl_v116_excel_sprint_v1', { bestScore: 0 });
+    const destLogs = readJ('cgl_v116_marathon_logs_v1', []);
+    const sim = readJ('cgl_v119_sim_scores_v1', { m: 74, r: 78, e: 118, g: 46 });
+    const simTotal = (sim.m || 0) + (sim.r || 0) + (sim.e || 0) + (sim.g || 0);
+    const dueShadows = (window.state && Array.isArray(window.state.shadows))
+      ? window.state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length : 0;
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const owsProg = readJ('cgl_ows_progress_v1', {});
+    const dueOws = Object.values(owsProg || {}).filter(r => r && r.due && r.due <= todayStr).length;
+    const bestWpm = destLogs.reduce((m, x) => Math.max(m, Number(x.wpm || 0)), 0);
+    const bestDestErr = destLogs.length ? Math.min(...destLogs.map(x => Number(x.errPct ?? 99))) : null;
+    return { attempts, excelBest: excel.bestScore || 0, bestWpm, bestDestErr, sim, simTotal, dueShadows, dueOws };
+  };
+
+  function mountDashboardV122() {
+    const snap = window.__cglDashSnapshot();
+
+    // A. Tier-2 One-Exam-Day Readiness Strip under #v119SmartHero
+    const hero = document.getElementById('v119SmartHero');
+    if (hero && !document.getElementById('v122ExamDayStrip')) {
+      const targetPost = localStorage.getItem('cgl_v122_target_post') || 'Central Excise Insp. (Ranchi Zone)';
+      const cut = window.CGL_RANCHI_CUTOFFS[targetPost] || 319;
+      const examDate = localStorage.getItem('cgl_exam_date_v1') || '2027-09-15';
+      const daysLeft = Math.max(1, Math.ceil((new Date(examDate + 'T09:00:00').getTime() - Date.now()) / 86400000));
+      const gap = Math.max(0, cut - snap.simTotal);
+      const gainPerWeek = (gap / Math.max(1, daysLeft / 7)).toFixed(1);
+      const cktOk = snap.excelBest >= 24;
+      const destOk = snap.bestWpm >= 27 && (snap.bestDestErr === null || snap.bestDestErr <= 5);
+      const weakest = snap.dueShadows > 0
+        ? { label: `Revise ${snap.dueShadows} Due Mistakes`, fn: () => document.querySelector('[data-tab="shadows"]')?.click() }
+        : snap.dueOws > 0
+          ? { label: `Review ${snap.dueOws} Due Blackbook OWS`, fn: () => document.querySelector('[data-tab="ows"]')?.click() }
+          : { label: 'Run 10-Q Weakest Topic Drill', fn: () => document.querySelector('[data-tab="dungeon"]')?.click() };
+
+      const strip = document.createElement('div');
+      strip.id = 'v122ExamDayStrip';
+      strip.className = 'v122-strip';
+      strip.innerHTML = `
+        <div class="v122-strip-box">
+          <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Ranchi / ER Target Pace</div>
+          <div style="font-weight:700;margin-top:3px;">${daysLeft} days left · ${targetPost.split(' (')[0]} (${cut})</div>
+          <div style="margin-top:3px;opacity:0.85;">${gap > 0 ? `Gap: ${gap}M · Need +${gainPerWeek}M / week` : `Projected ${snap.simTotal}/390 — Safe (+${snap.simTotal - cut}M)`}</div>
+        </div>
+        <div class="v122-strip-box">
+          <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Paper-I Qualifying Gates (UR)</div>
+          <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="v116-badge ${cktOk ? 'v116-badge-ok' : 'v116-badge-warn'}">CKT Excel: ${snap.excelBest}/60 (≥24)</span>
+            <span class="v116-badge ${destOk ? 'v116-badge-ok' : 'v116-badge-warn'}">DEST: ${snap.bestWpm ? snap.bestWpm.toFixed(0) + ' WPM' : 'Not logged'}</span>
+          </div>
+        </div>
+        <div class="v122-strip-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Next Unfinished Block</div>
+            <div style="font-weight:700;margin-top:3px;">${weakest.label}</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="v122ResumeBlockBtn">Resume →</button>
+        </div>
+      `;
+      hero.insertAdjacentElement('afterend', strip);
+      document.getElementById('v122ResumeBlockBtn').addEventListener('click', weakest.fn);
+    }
+
+    // B. Sync Score Simulator sliders live to #projectedScoreInput & Ranchi Matrix
+    const simCard = document.getElementById('v119ScoreSimCard');
+    if (simCard && !simCard.dataset.v122Synced) {
+      simCard.dataset.v122Synced = '1';
+      simCard.addEventListener('input', () => {
+        const s = window.__cglDashSnapshot();
+        const projInp = document.getElementById('projectedScoreInput');
+        if (projInp) {
+          projInp.value = String(s.simTotal);
+          projInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    }
+
+    // C. Subject-Wise Marks-Per-Minute ROI Card on Analytics + Collapse legacy secondary log cards
+    const an = document.getElementById('dashPanel-analytics');
+    if (an && !document.getElementById('v122SubjectRoiCard')) {
+      const subjs = ['Quant', 'Reasoning', 'English', 'GS'];
+      const stats = {};
+      subjs.forEach(s => { stats[s] = { cor: 0, wrg: 0, att: 0, sec: 0, traps: 0, marks: 0 }; });
+      snap.attempts.forEach((a) => {
+        (a.sections || []).forEach((sec) => {
+          const nm = String(sec.name || sec.subject || '');
+          const key = /quant|math/i.test(nm) ? 'Quant' : /reason|intel/i.test(nm) ? 'Reasoning' : /eng/i.test(nm) ? 'English' : /gs|general|aware/i.test(nm) ? 'GS' : null;
+          if (!key) return;
+          const st = stats[key];
+          st.cor += Number(sec.correct || 0);
+          st.wrg += Number(sec.wrong || 0);
+          st.att += Number(sec.correct || 0) + Number(sec.wrong || 0);
+          st.sec += Number(sec.timeSpent || sec.totalSec || 0);
+          st.traps += Number(sec.egoTraps || 0);
+          st.marks += Number(sec.score || 0);
+        });
+      });
+
+      let weakestSubj = 'Quant', lowestRoi = Infinity;
+      const rowsHtml = subjs.map((s) => {
+        const st = stats[s];
+        const avgSec = st.att ? Math.round(st.sec / st.att) : 0;
+        const acc = st.att ? Math.round((st.cor / st.att) * 100) : 0;
+        const mins = st.sec / 60;
+        const mpm = mins > 0 ? (st.marks / mins) : 0;
+        if (st.att > 0 && mpm < lowestRoi) { lowestRoi = mpm; weakestSubj = s; }
+        return `<tr>
+          <td><strong>${s}</strong></td>
+          <td>${st.att ? avgSec + 's' : '—'}</td>
+          <td>${st.att ? acc + '%' : '—'}</td>
+          <td><strong>${mins > 0 ? mpm.toFixed(2) : '—'}</strong></td>
+          <td>${st.traps}</td>
+          <td><button type="button" class="btn btn-sm" data-v122-drill="${s}">10-Q Drill</button></td>
+        </tr>`;
+      }).join('');
+
+      const roi = document.createElement('div');
+      roi.id = 'v122SubjectRoiCard';
+      roi.className = 'v116-card v122-card';
+      roi.innerHTML = `
+        <div class="v116-card-head">
+          <div>
+            <div class="v116-title">Subject-Wise Marks-Per-Minute ROI</div>
+            <div class="v116-sub">Aggregated across ${snap.attempts.length} logged mock(s). Focus drills on your lowest Marks/Min subject.</div>
+          </div>
+          <button type="button" class="btn btn-sm" id="v122ToggleLegacyLogsBtn">Show Detailed Logs ▾</button>
+        </div>
+        <div class="table-wrap">
+          <table class="v116-table">
+            <thead><tr><th>Subject</th><th>Avg Sec/Q</th><th>Accuracy</th><th>Marks / Min</th><th>Ego-Traps</th><th>Action</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      const jump = document.getElementById('v121AnalyticsJump');
+      if (jump) {
+        jump.insertAdjacentElement('afterend', roi);
+        if (!jump.querySelector('[data-jump="v122SubjectRoiCard"]')) {
+          const jb = document.createElement('button');
+          jb.type = 'button'; jb.className = 'btn btn-sm'; jb.dataset.jump = 'v122SubjectRoiCard';
+          jb.textContent = 'Subject ROI Table';
+          jb.addEventListener('click', () => roi.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          jump.insertBefore(jb, jump.firstChild);
+        }
+      } else {
+        an.insertBefore(roi, an.firstChild);
+      }
+
+      roi.querySelectorAll('[data-v122-drill]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const subj = b.dataset.v122Drill;
+          document.querySelector('[data-tab="dungeon"]')?.click();
+          setTimeout(() => {
+            const sBtn = document.querySelector(`[data-dgsubj="${subj}"]`);
+            if (sBtn) sBtn.click();
+          }, 120);
+        });
+      });
+
+      // Collapse secondary legacy Analytics log cards by default
+      const legacyIds = ['v72HeatmapCard', 'v96SkippingCard', 'v101TimeAnalyticsCard'];
+      legacyIds.forEach(id => document.getElementById(id)?.classList.add('v122-collapsed-log'));
+      let logsOpen = false;
+      document.getElementById('v122ToggleLegacyLogsBtn').addEventListener('click', (e) => {
+        logsOpen = !logsOpen;
+        legacyIds.forEach(id => document.getElementById(id)?.classList.toggle('v122-collapsed-log', !logsOpen));
+        e.target.textContent = logsOpen ? 'Hide Detailed Logs ▴' : 'Show Detailed Logs ▾';
+      });
+    }
+  }
+
+  /* =====================================================================
+   * 2. TOPIC PRACTICE: CLEAN VS HINT-ASSISTED + TIMED EXAM + ERROR TAGS
+   * ===================================================================== */
+  let chExamTimer = null;
+  window.__v122StartChapterExamTimer = function (secTotal, topic) {
+    clearInterval(chExamTimer);
+    const endAt = Date.now() + secTotal * 1000;
+    const hud = document.getElementById('v121PracticeStats');
+    chExamTimer = setInterval(() => {
+      if (!window.smartQueue || !window.smartQueue.active || window.smartQueue.mode !== 'chapter_exam') {
+        clearInterval(chExamTimer);
+        return;
+      }
+      const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      if (hud) hud.innerHTML = `<strong>Chapter Exam (${topic}):</strong> ⏱ ${m}:${s} left · Q ${window.smartQueue.idx}/${window.smartQueue.items.length} · Type labels hidden`;
+      if (left <= 0) {
+        clearInterval(chExamTimer);
+        if (typeof window.toast === 'function') window.toast(`Chapter Exam time's up for ${topic}!`);
+      }
+    }, 1000);
+  };
+
+  function enhancePracticeV122() {
+    // Add Clean vs Hint-Assisted badge + Rough Sheet "Clear on Next Q" toggle in Practice HUD
+    const hud = document.getElementById('v121PracticeHud');
+    if (hud && !document.getElementById('v122CleanAccChip')) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+      wrap.innerHTML = `
+        <span id="v122CleanAccChip" class="v116-badge v116-badge-ok">Clean Acc: —</span>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;cursor:pointer;">
+          <input type="checkbox" id="v122AutoClearRough" ${localStorage.getItem('cgl_v122_autoclear_rough') === '1' ? 'checked' : ''}>
+          Clear Rough Sheet on Next Q
+        </label>
+      `;
+      hud.appendChild(wrap);
+      document.getElementById('v122AutoClearRough').addEventListener('change', (e) => {
+        try { localStorage.setItem('cgl_v122_autoclear_rough', e.target.checked ? '1' : '0'); } catch (_) {}
+      });
+    }
+
+    // Clear scratchpad on Next Q if toggle enabled
+    const nextBtn = document.getElementById('dgNextBtn');
+    if (nextBtn && !nextBtn.dataset.v122Wired) {
+      nextBtn.dataset.v122Wired = '1';
+      nextBtn.addEventListener('click', () => {
+        if (window.dgState) window.dgState._hint3Confirmed = false;
+        if (localStorage.getItem('cgl_v122_autoclear_rough') === '1') {
+          const clr = document.getElementById('scratchClearBtn') || document.getElementById('v104RoughClearBtn');
+          if (clr) clr.click();
+        }
+      });
+    }
+
+    // Track Clean vs Hint-Assisted accuracy & inject 1-key Wrong-Answer Error Cause bar
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    if (dgWrap && !dgWrap.dataset.v122Obs) {
+      dgWrap.dataset.v122Obs = '1';
+      const stats = readJ('cgl_v122_clean_acc_v1', { cleanOk: 0, cleanTot: 0, hintOk: 0, hintTot: 0 });
+      const syncChip = () => {
+        const el = document.getElementById('v122CleanAccChip');
+        if (!el) return;
+        const cPct = stats.cleanTot ? Math.round((stats.cleanOk / stats.cleanTot) * 100) + '%' : '—';
+        el.textContent = `Clean: ${cPct} (${stats.cleanTot}) · Hint: ${stats.hintTot}`;
+      };
+      syncChip();
+
+      new MutationObserver(() => {
+        const solBox = document.getElementById('dgSolBox');
+        const wrongBtn = dgWrap.querySelector('#dgOpts .opt-btn.wrong');
+        const rightBtn = dgWrap.querySelector('#dgOpts .opt-btn.correct');
+        const q = window.dgState && window.dgState.currentQ;
+        if (q && (wrongBtn || rightBtn) && !q._v122Counted) {
+          q._v122Counted = true;
+          const isOk = !wrongBtn && !!rightBtn;
+          if (q._usedHint) { stats.hintTot++; if (isOk) stats.hintOk++; }
+          else { stats.cleanTot++; if (isOk) stats.cleanOk++; }
+          try { localStorage.setItem('cgl_v122_clean_acc_v1', JSON.stringify(stats)); } catch (_) {}
+          syncChip();
+        }
+        if (wrongBtn && solBox && !document.getElementById('v122ErrCauseBar')) {
+          const bar = document.createElement('div');
+          bar.id = 'v122ErrCauseBar';
+          bar.className = 'v122-err-bar';
+          bar.innerHTML = `
+            <strong>Why missed?</strong>
+            <button type="button" class="btn btn-sm" data-cause="Method">[1] Method</button>
+            <button type="button" class="btn btn-sm" data-cause="Calculation">[2] Calc</button>
+            <button type="button" class="btn btn-sm" data-cause="Misread">[3] Misread</button>
+            <button type="button" class="btn btn-sm" data-cause="Time Pressure">[4] Time</button>
+          `;
+          solBox.insertAdjacentElement('beforebegin', bar);
+          bar.querySelectorAll('button').forEach((b) => {
+            b.addEventListener('click', () => {
+              const c = b.dataset.cause;
+              if (window.state && window.state.mistakeTypes) {
+                window.state.mistakeTypes[c] = (window.state.mistakeTypes[c] || 0) + 1;
+                if (typeof window.saveState === 'function') window.saveState();
+              }
+              bar.innerHTML = `<span style="color:#22c55e;">✓ Logged error cause: <strong>${c}</strong></span>`;
+            });
+          });
+        }
+      }).observe(dgWrap, { childList: true, subtree: true });
+
+      // 1-4 hotkeys when wrong-answer error bar is visible
+      document.addEventListener('keydown', (e) => {
+        const bar = document.getElementById('v122ErrCauseBar');
+        if (!bar) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const map = { '1': 'Method', '2': 'Calculation', '3': 'Misread', '4': 'Time Pressure' };
+        if (map[e.key]) {
+          const b = bar.querySelector(`[data-cause="${map[e.key]}"]`);
+          if (b) { e.preventDefault(); b.click(); }
+        }
+      });
+    }
+  }
+
+  /* =====================================================================
+   * 3. MOCKS & CBT: AUTO-SAVE RESUME + MOBILE PALETTE + REPORT RE-ATTEMPT
+   * ===================================================================== */
+  const LIVE_MOCK_KEY = 'cgl_v122_live_mock_state';
+
+  function startMockAutoSave() {
+    setInterval(() => {
+      const rg = window.rg;
+      if (!rg || !rg.active || !Array.isArray(rg.sections) || !rg.sections.length) return;
+      try {
+        const snap = {
+          savedAt: Date.now(),
+          format: rg.format,
+          paperId: rg.paperId || null,
+          secIdx: rg.secIdx,
+          qIdx: rg.qIdx,
+          timeLeft: rg.timeLeft,
+          sectionEndAt: rg.sectionEndAt || (Date.now() + rg.timeLeft * 1000),
+          sections: rg.sections
+        };
+        localStorage.setItem(LIVE_MOCK_KEY, JSON.stringify(snap));
+      } catch (_) {}
+    }, 5000);
+  }
+
+  function mountMockResumeBanner() {
+    const lobby = document.getElementById('rgLobby');
+    if (!lobby || document.getElementById('v122MockResumeBanner')) return;
+    const snap = readJ(LIVE_MOCK_KEY, null);
+    if (!snap || !Array.isArray(snap.sections) || !snap.sections.length) return;
+    const remSec = Math.max(0, Math.ceil(((snap.sectionEndAt || 0) - Date.now()) / 1000));
+    const m = String(Math.floor(remSec / 60)).padStart(2, '0');
+    const s = String(remSec % 60).padStart(2, '0');
+    const b = document.createElement('div');
+    b.id = 'v122MockResumeBanner';
+    b.className = 'v122-resume-banner';
+    b.innerHTML = `
+      <div>
+        <strong>Unfinished Mock Sitting Detected (${snap.format || 'T1'})</strong>
+        <div style="font-size:12px;opacity:0.85;">Section ${snap.secIdx + 1}/${snap.sections.length} · Q ${snap.qIdx + 1} · ${remSec > 0 ? m + ':' + s + ' remaining' : 'Section timer expired'}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="v122ResumeMockBtn">Resume Sitting</button>
+        <button type="button" class="btn btn-sm" id="v122DiscardMockBtn">Discard</button>
+      </div>
+    `;
+    lobby.insertBefore(b, lobby.firstChild);
+    document.getElementById('v122DiscardMockBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(LIVE_MOCK_KEY); } catch (_) {}
+      b.remove();
+    });
+    document.getElementById('v122ResumeMockBtn').addEventListener('click', () => {
+      const rg = window.rg;
+      if (!rg) return;
+      rg.format = snap.format || 'T1';
+      rg.paperId = snap.paperId || null;
+      rg.sections = snap.sections;
+      rg.secIdx = snap.secIdx || 0;
+      rg.qIdx = snap.qIdx || 0;
+      rg.active = true;
+      lobby.style.display = 'none';
+      const act = document.getElementById('rgActive');
+      if (act) act.style.display = 'block';
+      if (typeof window.launchRedGateSectionPublic === 'function') {
+        window.launchRedGateSectionPublic(rg.secIdx);
+        rg.qIdx = snap.qIdx || 0;
+        if (remSec > 0) {
+          rg.timeLeft = remSec;
+          rg.sectionEndAt = Date.now() + remSec * 1000;
+        }
+        if (typeof window.renderRedGateQ === 'function') window.renderRedGateQ();
+      }
+      b.remove();
+    });
+  }
+
+  function mountMobilePaletteToggle() {
+    const act = document.getElementById('rgActive');
+    if (!act || document.getElementById('v122MobPalBar')) return;
+    const palCard = act.querySelector('#rgPalette')?.closest('.card, .glass, div');
+    if (palCard) {
+      palCard.classList.add('rg-palette-card', 'v122-mob-hidden');
+      const bar = document.createElement('div');
+      bar.id = 'v122MobPalBar';
+      bar.innerHTML = `<span id="v122MobPalStat">Palette</span><button type="button" class="btn btn-sm" id="v122MobPalBtn">Show Palette ▾</button>`;
+      act.appendChild(bar);
+      document.getElementById('v122MobPalBtn').addEventListener('click', (e) => {
+        const hidden = palCard.classList.toggle('v122-mob-hidden');
+        e.target.textContent = hidden ? 'Show Palette ▾' : 'Hide Palette ▴';
+        if (!hidden) palCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+  }
+
+  function enhancePostMockReport() {
+    const rep = document.getElementById('rgReport');
+    if (!rep || getComputedStyle(rep).display === 'none') return;
+    const bar = document.getElementById('rgRevFilterBar');
+    if (!bar || bar.dataset.v122Enhanced === '1') return;
+    bar.dataset.v122Enhanced = '1';
+
+    const rg = window.rg;
+    if (!rg || !Array.isArray(rg.sections)) return;
+    const isT2 = String(rg.format || '').startsWith('T2');
+    const slowThresh = isT2 ? 85 : 55;
+
+    // Add Slow + Hunch-Wrong filters + Section dropdown + Re-attempt Filtered Qs button
+    const extra = document.createElement('div');
+    extra.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;width:100%;';
+    extra.innerHTML = `
+      <button type="button" class="btn btn-sm" id="v122FiltSlow">Slow (&gt;${slowThresh}s)</button>
+      <button type="button" class="btn btn-sm" id="v122FiltHunch">Hunch Wrong</button>
+      <select id="v122FiltSec" class="input" style="width:auto;padding:4px 8px;font-size:12px;">
+        <option value="all">All Sections</option>
+        ${rg.sections.map((s, i) => `<option value="${i}">${s.name}</option>`).join('')}
+      </select>
+      <button type="button" class="btn btn-primary btn-sm" id="v122ReattemptFilteredBtn">Re-attempt Wrong &amp; Slow (Timed)</button>
+    `;
+    bar.parentElement.insertAdjacentElement('afterend', extra);
+
+    const renderCustomList = (predicate, label) => {
+      const box = document.getElementById('rgReviewList');
+      if (!box) return;
+      const secSel = document.getElementById('v122FiltSec')?.value || 'all';
+      const items = [];
+      rg.sections.forEach((sec, si) => {
+        if (secSel !== 'all' && String(si) !== secSel) return;
+        (sec.questions || []).forEach((q, qi) => {
+          if (predicate(q)) items.push({ secName: sec.name, qi: qi + 1, q });
+        });
+      });
+      if (!items.length) {
+        box.innerHTML = `<div class="muted" style="padding:10px 0;">No questions matched "${label}".</div>`;
+        return;
+      }
+      box.innerHTML = items.map(it => {
+        const q = it.q;
+        return `<div class="glass-soft" style="padding:10px 12px;margin-bottom:8px;">
+          <div style="font-size:11.5px;opacity:0.8;margin-bottom:4px;">${it.secName} · Q${it.qi} · ${q.timeSpent || 0}s ${q._v116Conf ? '· Tag: ' + q._v116Conf : ''}</div>
+          <div style="font-weight:600;margin-bottom:4px;">${q.q}</div>
+          <div style="font-size:12px;color:var(--success);">Correct: <strong>${'ABCD'[q.ans]}) ${(q.opts || [])[q.ans] || ''}</strong></div>
+        </div>`;
+      }).join('');
+    };
+
+    document.getElementById('v122FiltSlow').addEventListener('click', () => {
+      renderCustomList(q => (q.timeSpent || 0) >= slowThresh, `Slow (>${slowThresh}s)`);
+    });
+    document.getElementById('v122FiltHunch').addEventListener('click', () => {
+      renderCustomList(q => q._v116Conf === 'hunch' && q.userAns !== null && q.userAns !== q.ans, 'Hunch Wrong');
+    });
+    document.getElementById('v122FiltSec').addEventListener('change', () => {
+      const secSel = document.getElementById('v122FiltSec').value;
+      if (secSel === 'all') { bar.querySelector('[data-rgrev="all"]')?.click(); return; }
+      renderCustomList(() => true, 'Section');
+    });
+    document.getElementById('v122ReattemptFilteredBtn').addEventListener('click', () => {
+      const targetQs = [];
+      rg.sections.forEach((sec) => {
+        (sec.questions || []).forEach((q) => {
+          const wrg = q.userAns !== null && q.userAns !== q.ans;
+          const slow = (q.timeSpent || 0) >= slowThresh;
+          if (wrg || slow) {
+            targetQs.push({ ...q, userAns: null, marked: false, eliminated: [], timeSpent: 0, _v116Conf: '' });
+          }
+        });
+      });
+      if (!targetQs.length) {
+        if (typeof window.toast === 'function') window.toast('Zero wrong or slow questions to re-attempt!');
+        return;
+      }
+      rg.paperId = null; // Never overwrite original library paper score
+      rg.sections = [{ name: `Targeted Re-attempt (${targetQs.length} Qs)`, subject: 'Mixed', mins: Math.max(5, Math.ceil(targetQs.length * 0.75)), questions: targetQs }];
+      rg.secIdx = 0; rg.qIdx = 0; rg.active = true;
+      rep.style.display = 'none';
+      const act = document.getElementById('rgActive');
+      if (act) act.style.display = 'block';
+      if (typeof window.launchRedGateSectionPublic === 'function') window.launchRedGateSectionPublic(0);
+    });
+  }
+
+  /* =====================================================================
+   * 4. UNIFIED "DUE TODAY" MIXED REVISION + GRIMOIRE EMPTY + RAPID KEYS
+   * ===================================================================== */
+  function enhanceRevisionAndVaultV122() {
+    // A. Unified "Due Today" Cross-Tab Revision Card on #tab-shadows (Mistakes)
+    const shTab = document.getElementById('tab-shadows');
+    if (shTab && !document.getElementById('v122DueTodayCard')) {
+      const snap = window.__cglDashSnapshot();
+      const card = document.createElement('div');
+      card.id = 'v122DueTodayCard';
+      card.className = 'v116-card v122-card';
+      card.style.marginBottom = '12px';
+      card.innerHTML = `
+        <div class="v116-card-head">
+          <div>
+            <div class="v116-title">Due Today — Cross-Tab Revision Queue</div>
+            <div class="v116-sub">Due Mistakes: <strong>${snap.dueShadows}</strong> · Due Blackbook OWS: <strong>${snap.dueOws}</strong> · Chain them in one 10-minute sprint.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="v122StartMixedRevBtn">Start 10-Min Mixed Revision</button>
+        </div>
+      `;
+      shTab.insertBefore(card, shTab.firstChild);
+      document.getElementById('v122StartMixedRevBtn').addEventListener('click', () => {
+        if (snap.dueShadows > 0) {
+          document.getElementById('battleDueShadowBtn')?.click();
+        } else if (snap.dueOws > 0) {
+          document.querySelector('[data-tab="ows"]')?.click();
+          setTimeout(() => document.getElementById('owsStartReviewBtn')?.click(), 180);
+        } else {
+          if (typeof window.toast === 'function') window.toast('All due Mistakes & OWS are caught up! Opening PYQ Vault.');
+          document.querySelector('[data-tab="vault"]')?.click();
+        }
+      });
+    }
+
+    // B. Guard #battleDueShadowBtn from falling back to already-mastered item when 0 due
+    const bDue = document.getElementById('battleDueShadowBtn');
+    if (bDue && !bDue.dataset.v122Guarded) {
+      bDue.dataset.v122Guarded = '1';
+      bDue.addEventListener('click', (e) => {
+        const list = (window.state && Array.isArray(window.state.shadows)) ? window.state.shadows : [];
+        const hasDue = list.some(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0));
+        if (!hasDue) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          if (typeof window.toast === 'function') window.toast('All saved mistakes are up to date (0 due right now).');
+        }
+      }, true);
+    }
+
+    // C. Reset PYQ pagination limit on filter change & add empty state for #grimoireGrid
+    document.querySelectorAll('#vault-pyq input, #vault-pyq select').forEach((el) => {
+      el.addEventListener('input', () => { window._pyqVaultLimit = 40; });
+      el.addEventListener('change', () => { window._pyqVaultLimit = 40; });
+    });
+    const grim = document.getElementById('grimoireGrid');
+    if (grim && !grim.dataset.v122Obs) {
+      grim.dataset.v122Obs = '1';
+      const checkEmpty = () => {
+        if (!grim.children.length && !grim.textContent.trim()) {
+          grim.innerHTML = '<div class="muted" style="padding:14px;text-align:center;">No formula or note cards match your current filter.</div>';
+        }
+      };
+      checkEmpty();
+      new MutationObserver(checkEmpty).observe(grim, { childList: true });
+    }
+
+    // D. Keyboard-first rapid review in OWS & PYQ Vault (J/K scroll items, Space toggle details)
+    document.addEventListener('keydown', (e) => {
+      const owsActive = document.getElementById('tab-ows')?.classList.contains('active');
+      const vaultActive = document.getElementById('tab-vault')?.classList.contains('active');
+      if (!owsActive && !vaultActive) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'j' || e.key === 'k') {
+        window.scrollBy({ top: e.key === 'j' ? 220 : -220, behavior: 'smooth' });
+      }
+    });
+  }
+
+  function initV122() {
+    mountDashboardV122();
+    enhancePracticeV122();
+    startMockAutoSave();
+    mountMockResumeBanner();
+    mountMobilePaletteToggle();
+    enhanceRevisionAndVaultV122();
+
+    const rep = document.getElementById('rgReport');
+    if (rep) {
+      new MutationObserver(() => enhancePostMockReport()).observe(rep, { childList: true, attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initV122, 420));
+  } else {
+    setTimeout(initV122, 420);
+  }
+})();
+</script>
 
 </body>
 </html>
