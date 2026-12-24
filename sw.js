@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v112-speedmath-vocab-notes-planner';
+const CACHE = 'cgl-buddy-v113-visual-fixes-130-mocks';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
