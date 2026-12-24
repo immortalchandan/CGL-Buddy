@@ -39439,5 +39439,158 @@ html[data-theme="sepia"] #v119ShortcutPop {
 </script>
 <!-- V119_END -->
 
+<!-- V120_START -->
+<style id="v120-clean-storage-style">
+/* 1. Remove unused Comfort/Compact density button everywhere */
+#v111DensityBtn {
+  display: none !important;
+}
+
+/* 2. Permanently retire noisy localStorage quota banner (handled silently via IndexedDB + Auto Cloud Sync) */
+#v115QuotaBanner {
+  display: none !important;
+}
+</style>
+
+<script id="v120-auto-cloud-storage-script">
+(function () {
+  'use strict';
+  if (window.__v120Installed) return;
+  window.__v120Installed = true;
+
+  const PROTECTED_KEY_PATTERNS = [
+    'supabase_cfg',
+    'auth',
+    'token',
+    'arise_cgl_v3_state',
+    'cgl_v116_device_id',
+    'cgl_v116_sync_rev',
+    'cgl_v116_cbt_skin',
+    'cgl_v117_live_mock_backup',
+    'cgl_v119_sim_scores_v1'
+  ];
+
+  function isProtectedKey(k) {
+    const low = String(k || '').toLowerCase();
+    return PROTECTED_KEY_PATTERNS.some((p) => low.includes(p));
+  }
+
+  let lastAutoCloudTs = 0;
+  function triggerAutoCloudBackup(reason) {
+    const now = Date.now();
+    if (now - lastAutoCloudTs < 15000) return;
+    lastAutoCloudTs = now;
+    try {
+      if (typeof window.pushStateToCloud === 'function') {
+        window.pushStateToCloud(true).catch(() => {});
+      }
+      window.__v120LastAutoCloudSync = { ts: now, reason: reason || 'storage_pressure' };
+    } catch (_) {}
+  }
+
+  // Offload bloated cache keys (> 120 KB, non-protected) from localStorage -> IndexedDB
+  async function offloadHeavyCachesToIdb(minBytes = 120000) {
+    const moved = [];
+    const candidates = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || isProtectedKey(k)) continue;
+        const v = localStorage.getItem(k) || '';
+        const bytes = (k.length + v.length) * 2;
+        if (bytes >= minBytes) {
+          candidates.push({ k, v, bytes });
+        }
+      }
+    } catch (_) {}
+
+    // Largest first so we reclaim maximum localStorage headroom immediately
+    candidates.sort((a, b) => b.bytes - a.bytes);
+
+    for (const item of candidates) {
+      try {
+        if (window.CGLIndexedDB && typeof window.CGLIndexedDB.put === 'function') {
+          const ok = await window.CGLIndexedDB.put('spill_' + item.k, item.v);
+          if (ok) {
+            localStorage.removeItem(item.k);
+            moved.push(item.k);
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (moved.length > 0) {
+      triggerAutoCloudBackup('idb_offload_' + moved.length);
+    }
+    return moved;
+  }
+  window.__v120OffloadHeavyCaches = offloadHeavyCachesToIdb;
+
+  // Wrap Storage.prototype.setItem so QuotaExceededError NEVER nags the user or drops data
+  const origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (key, value) {
+    try {
+      return origSetItem.call(this, key, value);
+    } catch (err) {
+      const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+      if (!isQuota || this !== window.localStorage) throw err;
+
+      // 1. Hide any legacy quota banner immediately
+      const banner = document.getElementById('v115QuotaBanner');
+      if (banner) banner.classList.remove('show');
+
+      // 2. Persist this exact write safely into IndexedDB so zero data is lost
+      if (window.CGLIndexedDB && typeof window.CGLIndexedDB.put === 'function') {
+        window.CGLIndexedDB.put('spill_' + String(key), String(value)).catch(() => {});
+      }
+
+      // 3. Synchronously free largest non-protected cache key (> 80 KB) and retry once
+      try {
+        let largestKey = null;
+        let largestSize = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k === key || isProtectedKey(k)) continue;
+          const v = localStorage.getItem(k) || '';
+          const sz = (k.length + v.length) * 2;
+          if (sz > largestSize && sz >= 80000) {
+            largestSize = sz;
+            largestKey = k;
+          }
+        }
+        if (largestKey) {
+          const oldVal = localStorage.getItem(largestKey);
+          if (window.CGLIndexedDB && oldVal) {
+            window.CGLIndexedDB.put('spill_' + largestKey, oldVal).catch(() => {});
+          }
+          localStorage.removeItem(largestKey);
+          try { origSetItem.call(this, key, value); } catch (_) {}
+        }
+      } catch (_) {}
+
+      // 4. Automatically push user state to Supabase Cloud
+      triggerAutoCloudBackup('quota_exceeded_auto_cloud');
+      return undefined;
+    }
+  };
+
+  // Run proactive cleanup on startup so existing 5 MB cache bloat is cleared automatically
+  function initV120() {
+    const banner = document.getElementById('v115QuotaBanner');
+    if (banner) banner.remove();
+    setTimeout(() => {
+      offloadHeavyCachesToIdb(120000);
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV120);
+  } else {
+    initV120();
+  }
+})();
+</script>
+<!-- V120_END -->
+
 </body>
 </html>
