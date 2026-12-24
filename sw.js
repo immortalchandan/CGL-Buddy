@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v118-whole-app-polish';
+const CACHE = 'cgl-buddy-v119-user-pov-intelligence';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'
