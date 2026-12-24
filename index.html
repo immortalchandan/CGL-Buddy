@@ -8475,6 +8475,133 @@ body::before {
 }
 </style>
 
+
+<style id="v104Styles">
+/* === v104: TCS iON PALETTE + SPLIT ROUGH PAD + 15 DEST PASSAGES + DAILY STUDY TARGET + PERSONAL Q NOTES === */
+.v104-tcs-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  margin-bottom: 12px;
+}
+.v104-tcs-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; align-items: center; }
+.v104-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px;
+  font-weight: 700; font-size: 11px; margin-right: 4px;
+}
+.v104-st-nv { background: #334155; color: #e2e8f0; border: 1px solid #475569; }
+.v104-st-na { background: #dc2626; color: #fff; border-radius: 6px 6px 2px 2px; }
+.v104-st-ans { background: #16a34a; color: #fff; border-radius: 2px 2px 8px 8px; }
+.v104-st-mrk { background: #7c3aed; color: #fff; border-radius: 999px; }
+.v104-st-am { background: #7c3aed; color: #fff; border-radius: 999px; box-shadow: inset 0 -3px 0 #22c55e; }
+.v104-pal-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 112px; overflow-y: auto; }
+.v104-pal-btn {
+  width: 30px; height: 30px; border: none; font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; transition: transform .1s;
+}
+.v104-pal-btn.cur { outline: 2px solid #f59e0b; outline-offset: 1px; transform: scale(1.06); }
+
+/* Landscape Split Rough Pad (OnePlus Pad 3 & Desktop) */
+#rgActive.v104-split-on {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 899px) {
+  #rgActive.v104-split-on { grid-template-columns: 1fr; }
+}
+#v104SplitRoughPad {
+  display: none;
+  position: sticky;
+  top: 12px;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  border-radius: 14px;
+  background: var(--bg-1, #0f172a);
+  padding: 10px;
+}
+#rgActive.v104-split-on #v104SplitRoughPad { display: flex; flex-direction: column; gap: 8px; }
+#v104RoughCanvas {
+  width: 100%;
+  height: 440px;
+  border-radius: 10px;
+  background: #0b1120;
+  border: 1px dashed rgba(148,163,184,0.3);
+  touch-action: none;
+  cursor: crosshair;
+}
+.v104-rough-tools { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v104-ink-btn { width: 22px; height: 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+.v104-ink-btn.active { border-color: #fff; transform: scale(1.12); }
+
+/* DEST Passage Selector & Evaluator */
+#v104DestBar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  padding: 12px; border-radius: 12px; border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--bg-2, rgba(255,255,255,0.03)); margin-bottom: 12px;
+}
+#v104DestScoreBox {
+  margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  font-size: 13px; line-height: 1.5;
+}
+
+/* Auto Daily Study Target */
+.v104-task-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.v104-task-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  background: var(--bg-2, rgba(255,255,255,0.025));
+}
+.v104-task-row.done { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); }
+.v104-task-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.v104-task-check { width: 18px; height: 18px; accent-color: #22c55e; cursor: pointer; }
+
+/* Personal 1-Line Shortcut Note */
+.v104-note-box {
+  margin-top: 8px; padding: 8px 10px; border-radius: 9px;
+  border: 1px dashed rgba(245,158,11,0.45);
+  background: rgba(245,158,11,0.07);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px;
+}
+.v104-note-inp {
+  flex: 1; min-width: 180px; background: transparent; border: none; color: inherit;
+  font-size: 12.5px; outline: none;
+}
+</style>
+
+
+<style id="v105Styles">
+/* === v105: CUSTOM MOCK BUILDER PRO (PRESETS, CURATED MOCK POOL, CHAPTER FOCUS, DIFFICULTY) === */
+.v105-presets {
+  display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px;
+}
+.v105-preset-btn {
+  padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  color: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.v105-preset-btn:hover { border-color: var(--accent, #6366f1); color: #fff; background: rgba(99,102,241,0.18); }
+.v105-extra-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+.v105-topic-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.v105-topic-pill {
+  padding: 4px 9px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
+  border: 1px solid var(--border, rgba(255,255,255,0.12)); background: transparent; color: var(--muted, #94a3b8);
+}
+.v105-topic-pill.active { background: rgba(99,102,241,0.22); border-color: var(--accent, #6366f1); color: #fff; }
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -32847,6 +32974,862 @@ create policy "Users manage own save" on public.hunter_saves
   }, 750);
 
   window.__v103 = { fetchDbCatalog: fetchDbCatalog, fetchSingleDbPaper: fetchSingleDbPaper };
+})();
+</script>
+
+
+<script id="v104Script">
+/* === v104: TCS iON 5-STATE PALETTE + PAD 3 SPLIT ROUGH PAD + 15 DEST PASSAGES + DAILY TARGET + PERSONAL Q NOTES === */
+(function() {
+  if (window.__v104Init) return;
+  window.__v104Init = true;
+
+  var DEST_PASSAGES_V104 = [["01 · Digital Public Infrastructure in India", "India's digital public infrastructure has transformed how citizens access banking, identity verification, and public welfare services across urban and rural regions. Built on open, interoperable standards rather than closed proprietary silos, platforms such as Aadhaar, Unified Payments Interface, and DigiLocker allow millions of small merchants and households to participate in the formal economy at near-zero transaction cost. Every month, billions of instant payments are settled securely through mobile phones, reducing dependence on cash and bringing unprecedented transparency to direct benefit transfers. Government subsidies for cooking fuel, fertilizer, scholarships, and rural employment wages now reach beneficiary bank accounts directly, minimizing leakages and administrative delays that once weakened welfare delivery. Beyond financial inclusion, open digital networks for health records, commerce, and education are helping smaller towns bridge long-standing service gaps. Students can verify academic certificates online in seconds, while patients can share diagnostic histories safely across hospitals with explicit consent. Policymakers around the world increasingly study this modular architecture because it balances public oversight with private sector innovation. Startups and established banks alike build user-friendly applications on top of shared public rails, lowering entry barriers and encouraging healthy competition. As connectivity expands deeper into remote districts through optical fiber and affordable wireless networks, safeguarding data privacy, strengthening cyber resilience, and promoting digital literacy remain essential priorities. Sustained investment in server reliability, multilingual interfaces, and citizen grievance redressal ensures that technological progress translates into genuine everyday convenience for every section of society."], ["02 · Renewable Energy Transition and Grid Stability", "India's rapid expansion of solar and wind power generation marks one of the most ambitious clean energy transitions in the world. Over the past decade, falling photovoltaic module costs, transparent reverse auctions, and large-scale solar parks have enabled renewable capacity to grow faster than conventional thermal additions. States with abundant sunshine and coastal wind corridors now supply clean electricity not only to local industries but also to distant demand centers through high-voltage green energy corridors. However, integrating a high share of variable renewable power introduces fresh engineering and operational challenges for national grid managers. Unlike coal or nuclear stations that deliver steady baseload output throughout the day, solar generation peaks around midday and drops sharply at sunset, precisely when residential lighting and cooling demand climbs. To preserve frequency stability and prevent curtailment, utilities are investing in pumped hydro storage, grid-scale lithium-ion batteries, and smart forecasting tools powered by satellite weather models. Hybrid projects that pair wind turbines with solar panels at the same substation further smooth daily generation curves while maximizing transmission line utilization. Equally important is the financial health of state electricity distribution companies, which must modernize metering, reduce technical losses, and honor power purchase agreements on schedule. Meanwhile, green hydrogen missions aim to decarbonize heavy sectors such as steel, fertilizers, and long-haul transport where direct electrification remains difficult. Achieving energy security alongside climate commitments requires steady domestic manufacturing of solar cells, electrolyzers, and power electronics supported by skilled technical manpower."], ["03 · Cooperative Federalism and Fiscal Architecture", "Cooperative federalism forms a foundational pillar of India's constitutional design, balancing strong national coordination with meaningful autonomy for state governments. In a country of vast linguistic, geographic, and economic diversity, uniform policies drafted solely at the center rarely address local realities effectively. The Constitution therefore divides legislative responsibilities across the Union, State, and Concurrent Lists while creating institutional mechanisms for dialogue and dispute resolution. Among the most significant economic milestones in recent decades was the introduction of the Goods and Services Tax, which unified a fragmented web of state and central levies into a single national market. Decisions on tax rates, exemptions, and compliance rules are taken collectively by the GST Council, where both the Union government and every state hold representation. Parallel to this, the Finance Commission periodically recommends how divisible central tax revenues should be shared horizontally and vertically so that fiscally weaker states can still invest in schools, clinics, and rural roads. Effective cooperative federalism also depends on timely sharing of data, transparent grant formulas, and respect for local self-government bodies under the seventy-third and seventy-fourth constitutional amendments. Municipal corporations and gram panchayats stand closest to citizens, yet their ability to deliver clean drinking water, waste management, and primary sanitation depends heavily on predictable funding and trained staff. When Union ministries, state administrations, and local councils align their priorities around measurable public outcomes, national development becomes both faster and more equitable across all regions."], ["04 · Space Exploration and Indigenous Launch Vehicles", "The Indian Space Research Organisation has earned global admiration for achieving complex scientific milestones with remarkable cost efficiency and engineering discipline. From modest beginnings launching sounding rockets from coastal fishing villages, the national space program steadily mastered satellite design, cryogenic propulsion, and precision interplanetary navigation. Missions to the Moon and Mars demonstrated that frugal innovation, rigorous ground testing, and modular spacecraft design can rival far larger budgets. Practical applications have always remained at the heart of India's space strategy rather than prestige alone. Earth observation satellites monitor crop acreage, groundwater depletion, forest cover, and coastal erosion, giving planners accurate seasonal intelligence. Meteorological satellites provide early cyclone tracking along the Bay of Bengal and Arabian Sea, enabling timely evacuations that have saved thousands of lives over the past two decades. Communication satellites extend telemedicine, distance learning, and disaster-recovery links to Himalayan valleys and island territories where terrestrial cables are difficult to maintain. In recent years, structural reforms have opened the space sector to private startups and academic consortia through dedicated regulatory and promotional bodies. Young Indian companies are now building small launch vehicles, optical payloads, and satellite analytics platforms for agriculture, maritime safety, and urban mapping. Upcoming human spaceflight preparations and deep-space observatories will further push domestic capabilities in life-support engineering, materials science, and autonomous navigation, inspiring a new generation of scientists and engineers across the nation."], ["05 · Urban Mobility and Sustainable Public Transit", "Rapid urbanization across Indian metropolitan and tier-two cities has placed immense pressure on road networks, air quality, and daily commuting times. Expanding flyovers and widening highways offers only temporary relief because additional road space quickly attracts more private cars and two-wheelers, reproducing congestion within a few years. Urban transport planners therefore emphasize moving people efficiently rather than moving vehicles. High-capacity metro rail networks, modern electric bus fleets, and dedicated commuter rail corridors can carry tens of thousands of passengers per hour using a fraction of the land and energy consumed by private automobiles. Yet rail lines alone cannot solve urban congestion unless last-mile connectivity is seamless, safe, and affordable. Commuters willingly leave personal vehicles at home when shaded footpaths, protected cycling lanes, feeder shuttles, and unified smart payment cards link neighborhoods smoothly to transit stations. Transit-oriented development around metro hubs also encourages compact, mixed-use neighborhoods where workplaces, shops, and housing sit within comfortable walking distance. Deploying zero-emission electric buses backed by depot charging infrastructure simultaneously cuts particulate pollution and lowers municipal fuel expenditure. Intelligent traffic management systems using real-time sensors and adaptive signals further reduce idling at busy junctions. Ultimately, designing cities around safe pedestrians and dependable public transit improves economic productivity, lowers household transport bills, and creates healthier, more livable urban neighborhoods for commuters of every age."], ["06 · Agricultural Modernization and Climate Resilience", "Agriculture continues to support the livelihoods of nearly half of India's workforce while ensuring national food security for over a billion citizens. Although record harvests of rice, wheat, pulses, and horticultural crops demonstrate the resilience of Indian farmers, changing monsoon patterns, rising summer temperatures, and declining groundwater levels demand a decisive shift toward climate-smart farming. Traditional flood irrigation wastes substantial volumes of water in semi-arid basins, making micro-irrigation techniques such as drip and sprinkler systems vital for sustaining yields per drop. Soil health cards and precision nutrient management help cultivators avoid excessive chemical fertilizer use, lowering input costs while preserving long-term soil fertility. Equally important is crop diversification toward millets, oilseeds, and high-value vegetables that require less water and fetch steadier market returns. Post-harvest infrastructure remains a critical bottleneck: expanding cold storage chains, village-level grading centers, and rural warehousing prevents distress sales immediately after harvest and reduces perishable wastage. Electronic national agricultural markets and farmer producer organizations strengthen collective bargaining power, enabling smallholders to connect directly with bulk buyers and food processors. Agricultural universities and extension networks play an indispensable role in delivering drought-tolerant seed varieties, localized weather advisories, and affordable farm mechanization services on a custom-hiring basis. Combining scientific agronomy with dependable crop insurance and transparent procurement builds a resilient rural economy capable of thriving amid climatic uncertainty."], ["07 · Preventive Healthcare and Primary Medical Access", "Strengthening primary healthcare is the most cost-effective strategy for improving national life expectancy and protecting families from catastrophic medical expenses. While tertiary hospitals and specialty institutes perform complex surgeries and advanced oncology treatments, the vast majority of everyday illnesses can be prevented or managed early at neighborhood health and wellness centers. Routine screening for hypertension, diabetes, anemia, and maternal complications detects silent risks years before they trigger costly hospital emergencies. Expanding immunization coverage, clean drinking water supply, and community nutrition programs directly reduces childhood stunting and infectious disease burdens across rural blocks. Digital telemedicine consultations now allow doctors stationed at district hospitals to guide community health officers in remote villages, cutting unnecessary travel time and expenses for elderly patients. At the same time, public health insurance schemes cushion low-income households against sudden surgical bills that previously pushed millions back into poverty. Affordable generic medicines distributed through dedicated pharmacy outlets significantly lower monthly outlays for chronic patients who require lifelong medication. Training more nurses, paramedics, and laboratory technicians alongside expanding medical college seats is essential to close regional staffing disparities. Public awareness campaigns promoting balanced diets, physical activity, and tobacco cessation complement clinical services by tackling lifestyle disorders at their root. A balanced health system treats prevention and primary care not as secondary priorities, but as the sturdy foundation of national well-being."], ["08 · Financial Inclusion and Household Savings", "Broad-based financial inclusion empowers ordinary households to save securely, withstand unexpected income shocks, and invest steadily in education or small enterprises. Opening basic zero-balance bank accounts for previously unbanked citizens was only the first milestone; true inclusion occurs when families actively use formal savings, affordable credit, micro-insurance, and pension instruments. Banking correspondents equipped with handheld biometric devices have extended routine deposit and withdrawal services to remote villages located far from brick-and-mortar branches. When small vendors and artisans build digital payment histories, lenders can assess creditworthiness using verified cash-flow records rather than demanding heavy physical collateral. This shift reduces reliance on informal moneylenders who charge prohibitive interest rates that trap borrowers in recurring debt cycles. Simultaneously, rising participation by retail investors in systematic mutual fund plans and sovereign savings schemes reflects growing financial awareness among salaried and self-employed citizens alike. However, rapid digitization also exposes first-time users to phishing messages, fake loan applications, and misleading investment promises. Regulators, banks, and schools must therefore work together to expand practical financial literacy covering compound interest, emergency funds, insurance coverage, and fraud reporting procedures. Transparent grievance mechanisms and swift reversal of unauthorized transactions reinforce public trust in formal finance. When every household enjoys safe, understandable, and fairly priced financial tools, domestic savings channel productively into long-term national infrastructure and job creation."], ["09 · Cybersecurity Hygiene and Digital Trust", "As banking, governance, healthcare, and industrial operations migrate onto interconnected cloud networks, cybersecurity has evolved from a niche technical concern into a core pillar of national security and economic stability. Cybercriminals routinely target both large organizations and individual citizens through social engineering, credential stuffing, ransomware, and spoofed customer-support calls. Even sophisticated firewalls can be bypassed if an employee clicks a deceptive attachment or reuses a weak password across multiple accounts. Building resilient digital trust therefore requires combining strong engineering defenses with disciplined human habits. Multi-factor authentication, timely software patching, encrypted backups, and zero-trust network segmentation dramatically limit the blast radius of any intrusion attempt. Critical infrastructure sectors such as power grids, railways, aviation, and payment clearinghouses conduct periodic red-team drills and maintain rapid incident-response teams to detect anomalies before services are disrupted. For everyday users, simple hygiene practices—verifying website domains carefully, never sharing one-time passcodes, keeping mobile operating systems updated, and reviewing app permissions—prevent the vast majority of financial frauds. Dedicated cybercrime helplines and online reporting portals enable victims to freeze fraudulent transfers quickly when reported within the golden hour. Universities and industry bodies are also scaling specialized training in ethical hacking, cloud security, and digital forensics to meet soaring global demand for skilled defenders. Protecting digital ecosystems ensures that innovation continues smoothly without eroding citizen confidence."], ["10 · Civil Services Ethics and Citizen-Centric Governance", "An impartial, competent, and empathetic civil service provides administrative continuity and institutional fairness in a vibrant parliamentary democracy. Every day, public officers implement welfare schemes, manage district law and order, collect public revenues, and coordinate emergency relief during floods or droughts. Technical mastery of statutes and financial rules is indispensable, yet rules alone never guarantee ethical governance unless guided by integrity, objectivity, and genuine concern for the last citizen in the queue. Citizen-centric administration simplifies complex paperwork, publishes clear service timelines, and treats public grievance redressal as a core duty rather than a routine formality. When land records, building permits, and welfare entitlements are processed through transparent digital workflows with time-bound tracking, discretionary delays and petty corruption decline sharply. Equally vital is institutional courage: officers must offer honest, evidence-based policy advice to elected leaders while executing lawful decisions with professionalism and political neutrality. Continuous capacity building through mid-career training in data analytics, project management, and public finance helps administrators keep pace with rapidly changing economic and technological realities. Regular field visits remain irreplaceable because statistical dashboards rarely capture subtle ground-level obstacles faced by daily wage workers, students, or small farmers. Upholding constitutional values of equality, accountability, and compassion turns public office into an instrument of lasting social trust and national progress."], ["11 · Semiconductor Manufacturing and Electronics Supply Chains", "Semiconductor chips serve as the invisible nervous system of modern civilization, powering smartphones, medical scanners, automobiles, satellites, and defense radar networks. Recent global supply disruptions underscored the strategic vulnerability of relying heavily on a handful of overseas fabrication hubs for essential microelectronics. In response, India has launched comprehensive initiatives to cultivate a domestic semiconductor ecosystem spanning chip design, wafer fabrication, assembly, testing, and packaging. India already possesses a formidable talent pool of electronics engineers who contribute to cutting-edge processor architectures for leading global firms. Expanding from design services into physical manufacturing requires massive long-term capital investment, ultra-pure water supply, uninterrupted power quality, and specialized chemical logistics. Assembly and testing facilities offer a practical early runway, generating skilled manufacturing jobs while building supplier reliability for larger fabrication plants. Parallel incentives for domestic electronics assembly have already boosted local production of mobile handsets, telecom equipment, and display modules, reducing import dependence and raising high-value exports. Academic partnerships between engineering institutes and industry labs are modernizing curricula in VLSI design, photonics, and embedded firmware so graduates arrive industry-ready. Strengthening precision manufacturing capabilities not only insulates critical national sectors against geopolitical supply shocks but also positions India as a trusted partner in diversified global technology value chains over the coming decades."], ["12 · River Conservation and Urban Water Security", "Healthy rivers sustain agriculture, drinking water systems, fisheries, and cultural heritage across the Indian subcontinent, yet decades of rapid industrial growth and unplanned urban expansion have severely strained many river basins. Untreated municipal sewage, industrial effluents, and solid waste dumping degrade dissolved oxygen levels and endanger aquatic biodiversity downstream. Restoring river ecosystems requires moving beyond sporadic cleanup drives toward sustained basin-wide management. Constructing modern sewage treatment plants with verified operational monitoring ensures that domestic wastewater is treated and reused for landscaping, cooling towers, and industrial processes rather than discharged raw into natural channels. Equally vital is maintaining ecological river flow by preventing illegal floodplain encroachment and reviving tributary streams, ponds, and wetlands that naturally recharge aquifers during the monsoon. Within growing cities, mandatory rainwater harvesting, leak detection in municipal pipelines, and lake rejuvenation reduce dependence on distant water transfers and depleting borewells. Real-time water quality sensors mounted along key river stretches publish transparent data on biochemical oxygen demand and heavy metals, strengthening regulatory enforcement against polluting units. Community participation—engaging local schools, resident associations, and riverside farmers in afforestation and waste segregation—keeps restoration efforts durable long after infrastructure projects are commissioned. Securing clean, dependable water for future generations demands treating every drop as a finite shared asset managed with scientific rigor."], ["13 · National Education Reforms and Foundational Literacy", "The true measure of an education system lies not merely in school enrollment statistics, but in whether every child acquires strong foundational literacy, numeracy, and independent reasoning skills during the early years. Research consistently demonstrates that students who fall behind in basic reading comprehension and arithmetic by grade three struggle to catch up in higher classes, leading to rote memorization and exam anxiety. Modern education reforms therefore prioritize early childhood care, interactive multilingual learning in mother tongues, and competency-based assessments that test conceptual understanding rather than mechanical recall. At the secondary and university levels, breaking rigid walls between science, humanities, and vocational training allows learners to combine analytical depth with practical employability skills. Well-equipped laboratories, digital libraries, and hands-on internships help graduates transition smoothly into evolving fields such as data science, renewable engineering, biotechnology, and healthcare management. Above all, no policy reform can succeed without empowering teachers through continuous mentoring, reduced non-teaching clerical burdens, and supportive classroom resources. Expanding scholarship support and high-speed campus connectivity ensures that talented students from rural districts and modest backgrounds compete on equal footing with peers in major metropolitan centers. Investing patiently in teacher quality, curiosity-driven classrooms, and lifelong learning builds the human capital that powers sustained economic growth and social mobility."], ["14 · Logistics Efficiency and National Infrastructure Corridors", "Efficient logistics acts as the lifeblood of a competitive manufacturing and export economy. When freight moves slowly across congested highways or waits days at fragmented rail-port interchanges, high transport costs erode the price competitiveness of domestic factories and raise everyday retail prices for consumers. Integrated multimodal infrastructure planning addresses this bottleneck by connecting expressways, dedicated freight rail corridors, inland waterways, coastal shipping, and air cargo hubs through unified digital platforms. Dedicated freight corridors allow heavy double-stack container trains to run on predictable timetables without clashing with passenger services, slashing transit times between northern industrial clusters and western ports by half. Automated electronic toll collection has drastically reduced highway queue delays and diesel wastage at state borders, while digital waybills streamline customs and tax verification along interstate routes. Modern logistics parks equipped with mechanized warehousing, cold chains, and container handling yards allow small and medium enterprises to consolidate shipments economically. Using geospatial mapping during project planning prevents costly utility clashes and accelerates environmental and land-use coordination across ministries. Lowering national logistics costs as a share of gross domestic product unlocks private factory investment in smaller towns, creates millions of skilled supply-chain jobs, and strengthens India's standing in global merchandise trade."], ["15 · Disaster Preparedness and Community Resilience", "India's diverse geography—spanning active Himalayan seismic zones, long cyclonic coastlines, flood-prone river plains, and drought-sensitive plateaus—makes proactive disaster risk reduction an urgent national priority. Over the past two decades, disaster management has shifted decisively from post-event relief distribution toward early warning, scientific preparedness, and resilient infrastructure design. Advanced Doppler weather radars, ocean buoys, and satellite imaging now forecast cyclone landfalls and intense rainfall hours or days in advance, giving state authorities precious time to issue multilingual mobile alerts and open sturdy cyclone shelters. Trained national and state disaster response forces conduct regular mock drills alongside local police, firefighters, and community volunteers so evacuation routes and medical triage protocols work smoothly under pressure. Equally crucial is enforcing earthquake-resistant building codes, protecting coastal mangroves that dampen storm surges, and maintaining clear urban stormwater drains before every monsoon season. Schools and colleges play a vital role by teaching practical first-aid, fire safety, and emergency communication habits to young citizens. Post-disaster recovery frameworks increasingly emphasize building back stronger—elevating rural transformers, reinforcing school roofs, and insuring vulnerable livelihoods—so recurring weather extremes do not repeatedly wipe out years of household progress. Combining accurate forecasting technology with well-trained local communities saves lives and preserves economic stability in an era of intensifying climate extremes."]];
+  var NOTES_KEY = 'arise_cgl_v104_q_notes';
+  var PLAN_KEY = 'arise_cgl_v104_daily_plan';
+  var MOCK_KEY = 'arise_cgl_v95_mock_analytics';
+  var MV_KEY = 'arise_cgl_v101_mistake_vault';
+  var DAILY_KEY = 'arise_cgl_v102_daily_state';
+  var BB_KEY = 'arise_cgl_v101_blackbook_hub';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJSON(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }
+    catch (_) { return fb; }
+  }
+  function saveJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    if (typeof window.__v100TriggerCloudPush === 'function') {
+      clearTimeout(window.__v104PushTimer);
+      window.__v104PushTimer = setTimeout(window.__v100TriggerCloudPush, 500);
+    }
+  }
+  function todayIst() {
+    try { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
+  }
+  function qHash(txt) {
+    var h = 2166136261, s = String(txt || '').trim().slice(0, 140);
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'qn_' + (h >>> 0).toString(36);
+  }
+
+  // Hook v104 notes & daily plan into cross-device cloud sync
+  var _prevPack = window.__v101PackExtras;
+  window.__v101PackExtras = function() {
+    var base = typeof _prevPack === 'function' ? (_prevPack() || {}) : {};
+    base.v104Notes = loadJSON(NOTES_KEY, {});
+    base.v104Plan = loadJSON(PLAN_KEY, {});
+    return base;
+  };
+  var _prevMerge = window.__v101MergeExtras;
+  window.__v101MergeExtras = function(remote) {
+    if (typeof _prevMerge === 'function') _prevMerge(remote);
+    if (remote && remote.v104Notes) {
+      var ln = loadJSON(NOTES_KEY, {});
+      Object.keys(remote.v104Notes).forEach(function(k) {
+        var r = remote.v104Notes[k], l = ln[k];
+        if (!l || Number(r.ts || 0) > Number(l.ts || 0)) ln[k] = r;
+      });
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(ln)); } catch (_) {}
+    }
+    if (remote && remote.v104Plan && remote.v104Plan.date === todayIst()) {
+      var lp = loadJSON(PLAN_KEY, { date: todayIst(), checks: {} });
+      if (lp.date !== todayIst()) lp = { date: todayIst(), checks: {} };
+      Object.keys(remote.v104Plan.checks || {}).forEach(function(k) {
+        if (remote.v104Plan.checks[k]) lp.checks[k] = true;
+      });
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(lp)); } catch (_) {}
+      renderDailyStudyTarget();
+    }
+  };
+
+  /* ==================================================================
+     1. TCS iON 5-STATE PALETTE + ONEPLUS PAD 3 SPLIT-SCREEN ROUGH PAD
+     ================================================================== */
+  function classifyTcsState(q) {
+    var hasAns = q && q.userAns !== null && q.userAns !== undefined;
+    var mrk = !!(q && q.marked);
+    var vis = !!(q && q.visited);
+    if (hasAns && mrk) return 'am';
+    if (mrk) return 'mrk';
+    if (hasAns) return 'ans';
+    if (vis) return 'na';
+    return 'nv';
+  }
+
+  function renderTcsPalette() {
+    var act = document.getElementById('rgActive');
+    if (!act || act.style.display === 'none' || typeof window.rg === 'undefined' || !rg || !rg.active) return;
+    var sec = rg.sections && rg.sections[rg.secIdx];
+    if (!sec || !Array.isArray(sec.questions)) return;
+
+    // Ensure main column wrapper when split pad is mounted
+    var mainWrap = document.getElementById('v104RgMainCol');
+    if (!mainWrap) {
+      mainWrap = document.createElement('div');
+      mainWrap.id = 'v104RgMainCol';
+      while (act.firstChild) mainWrap.appendChild(act.firstChild);
+      act.appendChild(mainWrap);
+      mountSplitRoughPad(act);
+    }
+
+    // Add Split Rough Pad toggle button to top header if missing
+    var headerRight = mainWrap.querySelector('.flex-between .flex-row:last-child');
+    if (headerRight && !document.getElementById('v104SplitToggleBtn')) {
+      var tbtn = document.createElement('button');
+      tbtn.type = 'button';
+      tbtn.id = 'v104SplitToggleBtn';
+      tbtn.className = 'btn btn-sm';
+      tbtn.textContent = 'Split Rough Pad';
+      tbtn.addEventListener('click', function() {
+        var on = act.classList.toggle('v104-split-on');
+        tbtn.classList.toggle('btn-primary', on);
+        if (on) setTimeout(resizeRoughCanvas, 60);
+      });
+      headerRight.insertBefore(tbtn, headerRight.firstChild);
+    }
+
+    var bar = document.getElementById('v104TcsPaletteBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v104TcsPaletteBar';
+      bar.className = 'v104-tcs-bar';
+      var firstCard = mainWrap.firstElementChild;
+      if (firstCard) firstCard.insertAdjacentElement('afterend', bar);
+      else mainWrap.appendChild(bar);
+    }
+
+    var counts = { nv: 0, na: 0, ans: 0, mrk: 0, am: 0 };
+    var btnsHtml = sec.questions.map(function(q, idx) {
+      var st = classifyTcsState(q);
+      counts[st]++;
+      return '<button type="button" class="v104-pal-btn v104-st-' + st + (idx === rg.qIdx ? ' cur' : '') + '" data-v104-qi="' + idx + '">' + (idx + 1) + '</button>';
+    }).join('');
+
+    bar.innerHTML = '' +
+      '<div class="v104-tcs-legend">' +
+        '<span><span class="v104-dot v104-st-ans">' + counts.ans + '</span>Answered</span>' +
+        '<span><span class="v104-dot v104-st-na">' + counts.na + '</span>Not Answered</span>' +
+        '<span><span class="v104-dot v104-st-nv">' + counts.nv + '</span>Not Visited</span>' +
+        '<span><span class="v104-dot v104-st-mrk">' + counts.mrk + '</span>Marked</span>' +
+        '<span><span class="v104-dot v104-st-am">' + counts.am + '</span>Ans &amp; Marked</span>' +
+      '</div>' +
+      '<div class="v104-pal-grid">' + btnsHtml + '</div>';
+
+    bar.querySelectorAll('[data-v104-qi]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var idx = Number(b.getAttribute('data-v104-qi'));
+        if (typeof window.renderRedGateQ === 'function') {
+          rg.qIdx = idx;
+          window.renderRedGateQ();
+          setTimeout(renderTcsPalette, 40);
+        }
+      });
+    });
+  }
+
+  var roughCtx = null, roughDrawing = false, roughColor = '#f8fafc', roughEraser = false;
+  function resizeRoughCanvas() {
+    var c = document.getElementById('v104RoughCanvas');
+    if (!c) return;
+    var rect = c.getBoundingClientRect();
+    if (!rect.width) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (c.width !== Math.round(rect.width * dpr)) {
+      c.width = Math.round(rect.width * dpr);
+      c.height = Math.round(rect.height * dpr);
+      roughCtx = c.getContext('2d');
+      roughCtx.scale(dpr, dpr);
+      roughCtx.lineCap = 'round';
+      roughCtx.lineJoin = 'round';
+    }
+  }
+
+  function mountSplitRoughPad(act) {
+    if (document.getElementById('v104SplitRoughPad')) return;
+    var pad = document.createElement('div');
+    pad.id = 'v104SplitRoughPad';
+    pad.innerHTML = '' +
+      '<div class="v104-rough-tools">' +
+        '<strong style="font-size:13px;">Rough Pad (Stylus / Touch)</strong>' +
+        '<div style="display:flex;gap:6px;align-items:center;">' +
+          '<button type="button" class="v104-ink-btn active" style="background:#f8fafc;" data-v104-ink="#f8fafc" title="White"></button>' +
+          '<button type="button" class="v104-ink-btn" style="background:#38bdf8;" data-v104-ink="#38bdf8" title="Cyan"></button>' +
+          '<button type="button" class="v104-ink-btn" style="background:#facc15;" data-v104-ink="#facc15" title="Yellow"></button>' +
+          '<button type="button" class="btn btn-sm" id="v104RoughEraseBtn">Eraser</button>' +
+          '<button type="button" class="btn btn-sm" id="v104RoughClearBtn">Clear</button>' +
+        '</div>' +
+      '</div>' +
+      '<canvas id="v104RoughCanvas"></canvas>';
+    act.appendChild(pad);
+
+    var canvas = pad.querySelector('#v104RoughCanvas');
+    function getPos(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', function(e) {
+      resizeRoughCanvas();
+      if (!roughCtx) return;
+      roughDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      var p = getPos(e);
+      roughCtx.beginPath();
+      roughCtx.moveTo(p.x, p.y);
+      roughCtx.strokeStyle = roughEraser ? '#0b1120' : roughColor;
+      roughCtx.lineWidth = roughEraser ? 18 : 2.2;
+    });
+    canvas.addEventListener('pointermove', function(e) {
+      if (!roughDrawing || !roughCtx) return;
+      var p = getPos(e);
+      roughCtx.lineTo(p.x, p.y);
+      roughCtx.stroke();
+    });
+    canvas.addEventListener('pointerup', function() { roughDrawing = false; });
+    canvas.addEventListener('pointercancel', function() { roughDrawing = false; });
+
+    pad.querySelectorAll('[data-v104-ink]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        roughEraser = false;
+        roughColor = b.getAttribute('data-v104-ink');
+        pad.querySelectorAll('[data-v104-ink]').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        pad.querySelector('#v104RoughEraseBtn').classList.remove('btn-primary');
+      });
+    });
+    pad.querySelector('#v104RoughEraseBtn').addEventListener('click', function(e) {
+      roughEraser = !roughEraser;
+      e.target.classList.toggle('btn-primary', roughEraser);
+    });
+    pad.querySelector('#v104RoughClearBtn').addEventListener('click', function() {
+      resizeRoughCanvas();
+      if (roughCtx) roughCtx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  }
+
+  /* ==================================================================
+     2. 15 FULL 2,000-KEYSTROKE DEST PASSAGES + OFFICIAL SSC ERROR %
+     ================================================================== */
+  function evalSscDestError(refText, typedText, category) {
+    var refWords = String(refText || '').trim().split(/\s+/).filter(Boolean);
+    var typWords = String(typedText || '').trim().split(/\s+/).filter(Boolean);
+    var full = 0, half = 0;
+    var n = Math.max(refWords.length, typWords.length);
+    for (var i = 0; i < n; i++) {
+      var rw = refWords[i] || '', tw = typWords[i] || '';
+      if (rw === tw) continue;
+      if (!rw || !tw) { full++; continue; }
+      // Half mistake: case-only or punctuation-only difference
+      if (rw.toLowerCase() === tw.toLowerCase() || rw.replace(/[^\w]/g,'') === tw.replace(/[^\w]/g,'')) {
+        half++;
+      } else {
+        full++;
+      }
+    }
+    var denom = Math.max(1, refWords.length);
+    var errPct = +(((full + 0.5 * half) / denom) * 100).toFixed(2);
+    var limit = category === 'SC_ST' ? 30 : (category === 'OBC_EWS' ? 25 : 20);
+    var keystrokes = String(typedText || '').length;
+    return {
+      full: full, half: half, totalWords: refWords.length, typedWords: typWords.length,
+      keystrokes: keystrokes, errPct: errPct, limit: limit, passed: errPct <= limit && keystrokes >= 1400
+    };
+  }
+
+  function mountDestPassageHub() {
+    var disp = document.getElementById('destPassageDisplay');
+    if (!disp || document.getElementById('v104DestBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'v104DestBar';
+    bar.innerHTML = '' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        '<select id="v104DestSel" class="select" style="width:auto;min-width:250px;">' +
+          DEST_PASSAGES_V104.map(function(p, idx) {
+            return '<option value="' + idx + '">' + esc(p[0]) + ' (' + p[1].length + ' KD)</option>';
+          }).join('') +
+        '</select>' +
+        '<select id="v104DestCat" class="select" style="width:auto;">' +
+          '<option value="UR">UR Cutoff (&le;20% Error)</option>' +
+          '<option value="OBC_EWS">OBC / EWS (&le;25% Error)</option>' +
+          '<option value="SC_ST">SC / ST / PwD (&le;30% Error)</option>' +
+        '</select>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-primary btn-sm" id="v104DestLoadBtn">Load 2,000-KD Passage</button>' +
+        '<button type="button" class="btn btn-sm" id="v104DestEvalBtn">Check SSC Error %</button>' +
+      '</div>';
+    disp.insertAdjacentElement('beforebegin', bar);
+
+    var scoreBox = document.createElement('div');
+    scoreBox.id = 'v104DestScoreBox';
+    scoreBox.style.display = 'none';
+    var inp = document.getElementById('destInput');
+    if (inp) inp.insertAdjacentElement('afterend', scoreBox);
+
+    function loadSelectedPassage() {
+      var idx = Number(document.getElementById('v104DestSel').value || 0);
+      var p = DEST_PASSAGES_V104[idx];
+      if (!p) return;
+      disp.textContent = p[1];
+      disp.setAttribute('data-v104-ref', p[1]);
+      if (inp) { inp.value = ''; inp.focus(); }
+      scoreBox.style.display = 'none';
+      if (typeof toast === 'function') toast('Loaded ' + p[0] + ' (' + p[1].length + ' key depressions).');
+    }
+    bar.querySelector('#v104DestLoadBtn').addEventListener('click', loadSelectedPassage);
+    bar.querySelector('#v104DestEvalBtn').addEventListener('click', function() {
+      var ref = disp.getAttribute('data-v104-ref') || disp.textContent || '';
+      var typed = inp ? inp.value : '';
+      var cat = document.getElementById('v104DestCat').value;
+      var ev = evalSscDestError(ref, typed, cat);
+      scoreBox.style.display = 'block';
+      scoreBox.innerHTML = '' +
+        '<strong>SSC Official DEST Evaluation:</strong> ' +
+        '<span class="' + (ev.passed ? 'v101-badge-ok' : 'v101-badge-bad') + '">' + (ev.passed ? 'QUALIFIED' : 'NEEDS IMPROVEMENT') + '</span>' +
+        ' &nbsp;|&nbsp; Error %: <strong>' + ev.errPct + '%</strong> (Limit: &le;' + ev.limit + '%)' +
+        '<br>Full Mistakes: <strong>' + ev.full + '</strong> · Half Mistakes: <strong>' + ev.half + '</strong> · Key Depressions Typed: <strong>' + ev.keystrokes + '</strong> / ' + ref.length;
+      if (ev.passed) markDailyTaskDone('dest');
+    });
+  }
+
+  /* ==================================================================
+     3. AUTO-GENERATED DAILY STUDY TARGET (DASHBOARD)
+     ================================================================== */
+  function getPlanState() {
+    var t = todayIst();
+    var p = loadJSON(PLAN_KEY, { date: t, checks: {} });
+    if (p.date !== t) p = { date: t, checks: {} };
+    if (!p.checks) p.checks = {};
+    return p;
+  }
+  function markDailyTaskDone(id) {
+    var p = getPlanState();
+    p.checks[id] = true;
+    saveJSON(PLAN_KEY, p);
+    renderDailyStudyTarget();
+  }
+  function detectWeakestTopic() {
+    var ms = loadJSON(MOCK_KEY, null);
+    var stats = (ms && ms.topicStats) ? ms.topicStats : {};
+    var worst = null, worstAcc = 101;
+    Object.keys(stats).forEach(function(k) {
+      var s = stats[k];
+      if (!s || Number(s.tot || 0) < 2) return;
+      var acc = Math.round((Number(s.ok || 0) / Number(s.tot)) * 100);
+      if (acc < worstAcc) { worstAcc = acc; worst = k + ' (' + acc + '% acc)'; }
+    });
+    return worst || 'Quant / Reasoning Weakest Chapter';
+  }
+  function jumpToTab(tabName) {
+    var btn = document.querySelector('[data-tab="' + tabName + '"], [data-view="' + tabName + '"], [data-nav="' + tabName + '"]');
+    if (btn) btn.click();
+  }
+
+  function renderDailyStudyTarget() {
+    var todayPanel = document.getElementById('dashPanel-today') || document.getElementById('tab-command');
+    if (!todayPanel) return;
+    var card = document.getElementById('v104DailyPlanCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v104DailyPlanCard';
+      card.className = 'glass card mb-16';
+      todayPanel.insertBefore(card, todayPanel.firstChild);
+    }
+
+    var p = getPlanState();
+    var t = todayIst();
+    var ds = loadJSON(DAILY_KEY, {});
+    var mv = loadJSON(MV_KEY, { items: {} });
+    var activeMistakes = Object.keys(mv.items || {}).filter(function(k) { return mv.items[k] && !mv.items[k].mastered; }).length;
+    var bb = loadJSON(BB_KEY, { idioms: {}, synant: {}, spelling: {} });
+    var bbToday = 0;
+    var dayStart = new Date(t + 'T00:00:00+05:30').getTime();
+    ['idioms', 'synant', 'spelling'].forEach(function(c) {
+      Object.keys(bb[c] || {}).forEach(function(k) {
+        if (Number((bb[c][k] || {}).ts || 0) >= dayStart) bbToday++;
+      });
+    });
+
+    var autoMockDone = (ds.lastDateT1 === t || ds.lastDateT2 === t);
+    var autoBbDone = bbToday >= 15;
+    var tasks = [
+      { id: 'mock',  label: '1 Daily Full Mock (Tier-1 or Tier-2)', sub: autoMockDone ? 'Completed today' : 'Auto-queued in Mock Tests', done: !!(p.checks.mock || autoMockDone), tab: 'redgate' },
+      { id: 'weak',  label: '25-Q Targeted Practice: ' + detectWeakestTopic(), sub: 'Auto-picked from Mock-Only Analytics', done: !!p.checks.weak, tab: 'dungeon' },
+      { id: 'mv',    label: 'Clear 15 Mistakes from Mistake Vault', sub: activeMistakes + ' active mistakes waiting', done: !!p.checks.mv, tab: 'shadows' },
+      { id: 'vocab', label: 'Blackbook Vocab Hub (15 Words / Idioms / Spellings)', sub: bbToday + ' / 15 practiced today', done: !!(p.checks.vocab || autoBbDone), tab: 'ows' },
+      { id: 'dest',  label: '1 Tier-2 DEST Typing Passage (2,000 Keystrokes · 15 min)', sub: 'Target ≤20% error (UR) in Speed & Skills', done: !!p.checks.dest, tab: 'arena' }
+    ];
+
+    var doneCnt = tasks.filter(function(x) { return x.done; }).length;
+    var pct = Math.round((doneCnt / tasks.length) * 100);
+
+    card.innerHTML = '' +
+      '<div class="card-header" style="margin-bottom:6px;">' +
+        '<div>' +
+          '<div class="card-title">Today\'s Study Target (' + esc(t) + ')</div>' +
+          '<div class="card-sub">Auto-generated from your Mock-Only Analytics &amp; Mistake Vault. Resets every morning IST.</div>' +
+        '</div>' +
+        '<span class="chip">' + doneCnt + ' / ' + tasks.length + ' Done (' + pct + '%)</span>' +
+      '</div>' +
+      '<div class="v101-bar-track"><div class="v101-bar-fill" style="width:' + pct + '%;"></div></div>' +
+      '<div class="v104-task-list">' +
+        tasks.map(function(tk) {
+          return '<div class="v104-task-row' + (tk.done ? ' done' : '') + '">' +
+            '<label class="v104-task-left">' +
+              '<input type="checkbox" class="v104-task-check" data-v104-tk="' + tk.id + '"' + (tk.done ? ' checked' : '') + ' />' +
+              '<div>' +
+                '<div style="font-weight:600;font-size:13.5px;' + (tk.done ? 'text-decoration:line-through;opacity:0.75;' : '') + '">' + esc(tk.label) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted,#94a3b8);">' + esc(tk.sub) + '</div>' +
+              '</div>' +
+            '</label>' +
+            '<button type="button" class="btn btn-sm" data-v104-go="' + tk.tab + '">Open</button>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+
+    card.querySelectorAll('[data-v104-tk]').forEach(function(cb) {
+      cb.addEventListener('change', function() {
+        var st = getPlanState();
+        st.checks[cb.getAttribute('data-v104-tk')] = cb.checked;
+        saveJSON(PLAN_KEY, st);
+        renderDailyStudyTarget();
+      });
+    });
+    card.querySelectorAll('[data-v104-go]').forEach(function(b) {
+      b.addEventListener('click', function() { jumpToTab(b.getAttribute('data-v104-go')); });
+    });
+  }
+
+  /* ==================================================================
+     4. PERSONAL 1-LINE SHORTCUT NOTES ON QUESTIONS (MISTAKE VAULT + REVIEW)
+     ================================================================== */
+  function attachPersonalNotesToRows(container) {
+    if (!container) return;
+    var notes = loadJSON(NOTES_KEY, {});
+    container.querySelectorAll('.v101-row').forEach(function(row) {
+      if (row.querySelector('.v104-note-box')) return;
+      var qEl = row.querySelector('.v101-q-text');
+      if (!qEl || !qEl.textContent || qEl.textContent.trim().length < 12) return;
+      var key = qHash(qEl.textContent);
+      var existing = (notes[key] && notes[key].text) ? notes[key].text : '';
+
+      var box = document.createElement('div');
+      box.className = 'v104-note-box';
+      box.innerHTML = '' +
+        '<strong style="color:#f59e0b;">My Note:</strong>' +
+        '<input type="text" class="v104-note-inp" placeholder="Add a 1-line shortcut, formula, or trap reminder..." value="' + esc(existing) + '" />' +
+        '<button type="button" class="btn btn-sm" style="padding:4px 9px;font-size:11.5px;">Save</button>';
+      row.appendChild(box);
+
+      var inp = box.querySelector('.v104-note-inp');
+      var saveBtn = box.querySelector('button');
+      function doSave() {
+        var all = loadJSON(NOTES_KEY, {});
+        var val = inp.value.trim();
+        if (val) all[key] = { text: val, ts: Date.now() };
+        else delete all[key];
+        saveJSON(NOTES_KEY, all);
+        saveBtn.textContent = 'Saved';
+        setTimeout(function() { saveBtn.textContent = 'Save'; }, 1000);
+      }
+      saveBtn.addEventListener('click', doSave);
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') doSave(); });
+    });
+  }
+
+  /* ==================================================================
+     OBSERVERS & BOOT
+     ================================================================== */
+  function bootV104() {
+    renderDailyStudyTarget();
+    mountDestPassageHub();
+    renderTcsPalette();
+
+    // Keep TCS palette synced during active mock
+    var act = document.getElementById('rgActive');
+    if (act && !act._v104Obs) {
+      act._v104Obs = new MutationObserver(function() {
+        if (act.style.display !== 'none') setTimeout(renderTcsPalette, 50);
+      });
+      act._v104Obs.observe(act, { attributes: true, childList: true, subtree: true });
+    }
+
+    // Attach personal notes whenever Mistake Vault or Post-Mock Deep Review renders
+    ['v101AutoMistakeCard', 'v101PostMockDeepCard'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) attachPersonalNotesToRows(el);
+    });
+    var mo = new MutationObserver(function() {
+      var mv = document.getElementById('v101AutoMistakeCard');
+      var pm = document.getElementById('v101PostMockDeepCard');
+      if (mv) attachPersonalNotesToRows(mv);
+      if (pm) attachPersonalNotesToRows(pm);
+    });
+    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.__v104 = {
+    DEST_COUNT: DEST_PASSAGES_V104.length,
+    evalSscDestError: evalSscDestError,
+    classifyTcsState: classifyTcsState,
+    renderDailyStudyTarget: renderDailyStudyTarget,
+    renderTcsPalette: renderTcsPalette
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(bootV104, 650); });
+  } else {
+    setTimeout(bootV104, 650);
+  }
+})();
+</script>
+
+
+<script id="v105Script">
+/* === v105: CUSTOM MOCK BUILDER PRO + 50-PAPER DB POOL INTEGRATION === */
+(function() {
+  if (window.__v105Init) return;
+  window.__v105Init = true;
+
+  var SB_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+  var SB_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  var MV_KEY = 'arise_cgl_v101_mistake_vault';
+  var V100_CACHE_PREFIX = 'arise_cgl_v100_sb_bank_';
+
+  var extraState = {
+    topicFilter: '',
+    difficulty: 'all', // 'all' | 'hard' | 'easy'
+    useCuratedDb: true // include public.mock_papers pool when building custom mocks
+  };
+
+  var PRESETS = [
+    { label: 'Quant + Reasoning Speed (50Q · 35m)', tier: 'T1', subs: ['Quant', 'Reasoning'], per: 25, timer: '35', src: 'curated_db' },
+    { label: 'English + GS Booster (50Q · 20m)', tier: 'T1', subs: ['English', 'GS'], per: 25, timer: '20', src: 'curated_db' },
+    { label: 'Tier-2 Computer Qualifying (20Q · 10m)', tier: 'T2', subs: ['Computer'], per: 20, timer: '10', src: 'curated_db' },
+    { label: 'Weakest Areas Recovery (40Q · 30m)', tier: 'T1', subs: ['Quant', 'Reasoning', 'English', 'GS'], per: 10, timer: '30', src: 'weak' },
+    { label: 'Full Tier-1 Custom (100Q · 60m)', tier: 'T1', subs: ['Quant', 'Reasoning', 'English', 'GS'], per: 25, timer: '60', src: 'curated_db' }
+  ];
+
+  var QUICK_TOPICS = ['Percentage', 'Profit & Loss', 'Algebra', 'Trigonometry', 'Geometry', 'Mensuration', 'Number Series', 'Coding-Decoding', 'One Word', 'Polity', 'History'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJSON(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }
+    catch (_) { return fb; }
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function normSubj(s) {
+    var v = String(s || '').toLowerCase().trim();
+    if (v === 'gs' || v === 'ga' || v === 'gk' || v.indexOf('general awareness') !== -1) return 'GS';
+    if (v.indexOf('quant') !== -1 || v.indexOf('math') !== -1) return 'Quant';
+    if (v.indexOf('reason') !== -1 || v.indexOf('intell') !== -1) return 'Reasoning';
+    if (v.indexOf('eng') !== -1) return 'English';
+    if (v.indexOf('comp') !== -1) return 'Computer';
+    return s || 'Quant';
+  }
+
+  async function fetchFromCuratedMockPapers(subjects, perSubj, tierHint) {
+    if (!navigator.onLine) return {};
+    var bySubj = {};
+    subjects.forEach(function(s) { bySubj[s] = []; });
+    try {
+      // Sample 4 random curated papers from public.mock_papers (fast, ~280 KB total)
+      var listUrl = SB_URL + '/rest/v1/mock_papers?select=id,tier&order=order_idx.asc';
+      var listRes = await fetch(listUrl, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+      if (!listRes.ok) return bySubj;
+      var meta = await listRes.json();
+      if (!Array.isArray(meta) || !meta.length) return bySubj;
+      var needComp = subjects.indexOf('Computer') !== -1;
+      var preferred = meta.filter(function(m) { return needComp ? m.tier === 'T2' : true; });
+      var pickedIds = shuffle(preferred.length ? preferred : meta).slice(0, 4).map(function(m) { return m.id; });
+      var qUrl = SB_URL + '/rest/v1/mock_papers?select=id,sections&id=in.(' + pickedIds.map(encodeURIComponent).join(',') + ')';
+      var qRes = await fetch(qUrl, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+      if (!qRes.ok) return bySubj;
+      var papers = await qRes.json();
+      (papers || []).forEach(function(p) {
+        (p.sections || []).forEach(function(sec) {
+          var ns = normSubj(sec.subject);
+          if (bySubj[ns]) {
+            (sec.questions || []).forEach(function(q) {
+              if (q && q.q && Array.isArray(q.opts) && q.opts.length >= 2) {
+                bySubj[ns].push(Object.assign({}, q, { subject: ns }));
+              }
+            });
+          }
+        });
+      });
+    } catch (_) {}
+    return bySubj;
+  }
+
+  async function fetchFromQuestionsBank(subj, limit) {
+    var dbSubj = subj === 'GA' ? 'GS' : subj;
+    var rows = [];
+    if (navigator.onLine) {
+      try {
+        var url = SB_URL + '/rest/v1/questions?select=id,subject,topic,pattern,q,opts,ans,sol,diff&subject=eq.' +
+          encodeURIComponent(dbSubj) + '&order=id.asc&limit=' + (limit || 400);
+        var res = await fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+        if (res.ok) {
+          var raw = await res.json();
+          rows = (raw || []).map(function(r) {
+            var opts = [];
+            try { opts = Array.isArray(r.opts) ? r.opts : JSON.parse(r.opts || '[]'); } catch (_) {}
+            return { _dbId: 'sb_' + r.id, subject: dbSubj, topic: String(r.topic || 'General'), q: String(r.q || ''), opts: opts, ans: Number(r.ans || 0), sol: String(r.sol || ''), diff: Number(r.diff || 2) };
+          }).filter(function(x) { return x.q && x.opts.length >= 2; });
+        }
+      } catch (_) {}
+    }
+    if (!rows.length) {
+      var cached = loadJSON(V100_CACHE_PREFIX + dbSubj, null);
+      if (cached && Array.isArray(cached.rows)) rows = cached.rows;
+    }
+    if (!rows.length && Array.isArray(window._cloudQuestions)) {
+      rows = window._cloudQuestions.filter(function(q) { return normSubj(q.subject) === normSubj(dbSubj); });
+    }
+    return rows;
+  }
+
+  function applyTopicAndDiffFilters(pool, topicStr, diffMode) {
+    var out = pool.slice();
+    var terms = String(topicStr || '').split(',').map(function(t) { return t.trim().toLowerCase(); }).filter(Boolean);
+    if (terms.length) {
+      var matched = out.filter(function(q) {
+        var hay = (String(q.topic || '') + ' ' + String(q.pattern || '') + ' ' + String(q.q || '')).toLowerCase();
+        return terms.some(function(t) { return hay.indexOf(t) !== -1; });
+      });
+      if (matched.length >= 4) out = matched;
+    }
+    if (diffMode === 'hard') {
+      var hard = out.filter(function(q) { return Number(q.diff || 2) >= 2; });
+      if (hard.length >= 4) out = hard;
+    } else if (diffMode === 'easy') {
+      var easy = out.filter(function(q) { return Number(q.diff || 2) <= 2; });
+      if (easy.length >= 4) out = easy;
+    }
+    return out;
+  }
+
+  function enhanceCustomMockBuilder() {
+    var hub = document.getElementById('v102MockHub');
+    if (!hub) return;
+
+    // 1. Update Daily Mock curated pool count from live public.mock_papers
+    if (window.__v103 && typeof window.__v103.fetchDbCatalog === 'function') {
+      Promise.all([window.__v103.fetchDbCatalog('T1'), window.__v103.fetchDbCatalog('T2')]).then(function(res) {
+        var t1Len = (res[0] && res[0].length) ? res[0].length : 40;
+        var t2Len = (res[1] && res[1].length) ? res[1].length : 10;
+        var activeTierBtn = hub.querySelector('.v102-tier-btn.active');
+        var isT2 = activeTierBtn && activeTierBtn.getAttribute('data-v102-dt') === 'T2';
+        hub.querySelectorAll('.v101-kpi').forEach(function(k) {
+          var lbl = k.querySelector('.v101-kpi-lbl');
+          var val = k.querySelector('.v101-kpi-val');
+          if (lbl && val && lbl.textContent.indexOf('Curated Pool') !== -1) {
+            val.textContent = (isT2 ? t2Len : t1Len) + ' DB Papers + Live Bank';
+          }
+        });
+      });
+    }
+
+    // 2. Inject "Curated Mock Papers Pool (50 DB Mocks)" into Question Priority select
+    var srcSel = document.getElementById('v102SrcSel');
+    if (srcSel && !srcSel.querySelector('option[value="curated_db"]')) {
+      var opt = document.createElement('option');
+      opt.value = 'curated_db';
+      opt.textContent = 'Curated Mock Papers Pool (50 DB Mocks)';
+      srcSel.insertBefore(opt, srcSel.firstChild);
+      if (extraState.useCuratedDb) srcSel.value = 'curated_db';
+    }
+
+    // 3. Inject Quick Presets bar + Chapter Focus & Difficulty controls into Custom Mock Builder card
+    var cards = hub.querySelectorAll(':scope > .glass.card');
+    var builderCard = cards[1];
+    if (!builderCard || builderCard.querySelector('#v105PresetsBar')) return;
+
+    var header = builderCard.querySelector('.card-header');
+    var presetBar = document.createElement('div');
+    presetBar.id = 'v105PresetsBar';
+    presetBar.className = 'v105-presets';
+    presetBar.innerHTML = PRESETS.map(function(p, idx) {
+      return '<button type="button" class="v105-preset-btn" data-v105-pre="' + idx + '">' + esc(p.label) + '</button>';
+    }).join('');
+    if (header) header.insertAdjacentElement('afterend', presetBar);
+
+    presetBar.querySelectorAll('[data-v105-pre]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var pr = PRESETS[Number(b.getAttribute('data-v105-pre'))];
+        if (!pr) return;
+        // Toggle subject chips in v102 DOM to match preset
+        builderCard.querySelectorAll('[data-v102-sub]').forEach(function(chip) {
+          var s = chip.getAttribute('data-v102-sub');
+          var shouldBeOn = pr.subs.indexOf(s) !== -1;
+          var isOn = chip.classList.contains('active');
+          if (shouldBeOn !== isOn) chip.click();
+        });
+        setTimeout(function() {
+          var tSel = document.getElementById('v102TierSel');
+          var pSel = document.getElementById('v102PerSel');
+          var sSel = document.getElementById('v102SrcSel');
+          var tmSel = document.getElementById('v102TimeSel');
+          if (tSel) { tSel.value = pr.tier; tSel.dispatchEvent(new Event('change')); }
+          setTimeout(function() {
+            var p2 = document.getElementById('v102PerSel');
+            var s2 = document.getElementById('v102SrcSel');
+            var tm2 = document.getElementById('v102TimeSel');
+            if (p2) { p2.value = String(pr.per); p2.dispatchEvent(new Event('change')); }
+            setTimeout(function() {
+              var s3 = document.getElementById('v102SrcSel');
+              var tm3 = document.getElementById('v102TimeSel');
+              if (tm3) { tm3.value = String(pr.timer); tm3.dispatchEvent(new Event('change')); }
+              if (s3) {
+                if (pr.src === 'curated_db') extraState.useCuratedDb = true;
+                s3.value = pr.src;
+              }
+            }, 30);
+          }, 30);
+        }, 30);
+      });
+    });
+
+    var footer = builderCard.querySelector('.v102-footer-bar');
+    var extraWrap = document.createElement('div');
+    extraWrap.className = 'v105-extra-grid';
+    extraWrap.innerHTML = '' +
+      '<div>' +
+        '<label class="v102-field-lbl" for="v105TopicInp">6. Chapter / Topic Focus (Optional)</label>' +
+        '<input type="text" id="v105TopicInp" class="input" placeholder="e.g. Trigonometry, Geometry, Polity" value="' + esc(extraState.topicFilter) + '" style="width:100%;padding:8px 11px;font-size:13px;" />' +
+        '<div class="v105-topic-pills">' +
+          QUICK_TOPICS.map(function(tp) {
+            var active = extraState.topicFilter.toLowerCase().indexOf(tp.toLowerCase()) !== -1;
+            return '<button type="button" class="v105-topic-pill' + (active ? ' active' : '') + '" data-v105-tp="' + esc(tp) + '">' + esc(tp) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div>' +
+        '<label class="v102-field-lbl" for="v105DiffSel">7. Difficulty Calibration</label>' +
+        '<select id="v105DiffSel" class="select">' +
+          '<option value="all"' + (extraState.difficulty === 'all' ? ' selected' : '') + '>Balanced Exam Mix (All Levels)</option>' +
+          '<option value="hard"' + (extraState.difficulty === 'hard' ? ' selected' : '') + '>Cutoff Push (Moderate – Hard)</option>' +
+          '<option value="easy"' + (extraState.difficulty === 'easy' ? ' selected' : '') + '>Speed Warmup (Easy – Moderate)</option>' +
+        '</select>' +
+      '</div>';
+    if (footer) footer.insertAdjacentElement('beforebegin', extraWrap);
+
+    var topicInp = extraWrap.querySelector('#v105TopicInp');
+    topicInp.addEventListener('input', function() { extraState.topicFilter = topicInp.value; });
+    extraWrap.querySelectorAll('[data-v105-tp]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var tp = b.getAttribute('data-v105-tp');
+        var parts = extraState.topicFilter.split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+        var idx = parts.findIndex(function(x) { return x.toLowerCase() === tp.toLowerCase(); });
+        if (idx === -1) parts.push(tp);
+        else parts.splice(idx, 1);
+        extraState.topicFilter = parts.join(', ');
+        topicInp.value = extraState.topicFilter;
+        b.classList.toggle('active', idx === -1);
+      });
+    });
+    extraWrap.querySelector('#v105DiffSel').addEventListener('change', function(e) {
+      extraState.difficulty = e.target.value;
+    });
+
+    // 4. Intercept Custom Mock Launch when Curated DB Pool, Topic Filter, or Difficulty is active
+    var launchBtn = document.getElementById('v102LaunchCustomBtn');
+    if (launchBtn && !launchBtn._v105Hooked) {
+      launchBtn._v105Hooked = true;
+      launchBtn.addEventListener('click', async function(e) {
+        var srcVal = (document.getElementById('v102SrcSel') || {}).value || 'curated_db';
+        var useV105 = (srcVal === 'curated_db' || !!extraState.topicFilter.trim() || extraState.difficulty !== 'all');
+        if (!useV105) return; // let v102 handle standard launch
+
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        if (typeof window.__v86LaunchPaper !== 'function') return;
+
+        var subs = [];
+        builderCard.querySelectorAll('[data-v102-sub].active').forEach(function(c) { subs.push(c.getAttribute('data-v102-sub')); });
+        if (!subs.length) return;
+        var tier = (document.getElementById('v102TierSel') || {}).value || 'T1';
+        var per = Number((document.getElementById('v102PerSel') || {}).value || 25);
+        var timerVal = (document.getElementById('v102TimeSel') || {}).value || 'auto';
+        var totalMins = timerVal === 'auto'
+          ? (window.__v102 ? window.__v102.calcAutoMins(subs, per, tier) : subs.length * 15)
+          : Number(timerVal);
+        var minsPerSec = Math.max(4, Math.round(totalMins / subs.length));
+
+        if (typeof toast === 'function') toast('Building Custom Mock from 50 Curated DB Mocks + Live Bank...');
+
+        var curatedPools = (srcVal === 'curated_db') ? await fetchFromCuratedMockPapers(subs, per, tier) : {};
+        var sections = [];
+        for (var i = 0; i < subs.length; i++) {
+          var s = subs[i];
+          var pool = (curatedPools[s] || []).slice();
+          if (pool.length < per || extraState.topicFilter.trim()) {
+            var bankRows = await fetchFromQuestionsBank(s, 500);
+            pool = pool.concat(bankRows);
+          }
+          // Deduplicate & apply topic + difficulty filters
+          var seen = {}, dedup = [];
+          pool.forEach(function(q) {
+            var k = String(q.q || '').slice(0, 90);
+            if (k && !seen[k]) { seen[k] = 1; dedup.push(q); }
+          });
+          var filtered = applyTopicAndDiffFilters(dedup, extraState.topicFilter, extraState.difficulty);
+          sections.push({
+            name: s === 'GS' ? 'General Awareness' : s,
+            subject: s,
+            mins: minsPerSec,
+            targetCount: per,
+            questions: shuffle(filtered).slice(0, per)
+          });
+        }
+
+        var tag = extraState.topicFilter.trim() ? (' · ' + extraState.topicFilter.trim().slice(0, 26)) : '';
+        window.__v86LaunchPaper({
+          id: 'custom_pro_' + tier.toLowerCase() + '_' + Date.now(),
+          title: 'Custom Mock · ' + subs.join(' + ') + tag,
+          tier: tier,
+          mockKind: subs.length === 1 ? 'sectional' : 'custom',
+          sections: sections
+        });
+      }, true);
+    }
+  }
+
+  window.__v105 = {
+    PRESETS_COUNT: PRESETS.length,
+    applyTopicAndDiffFilters: applyTopicAndDiffFilters,
+    enhanceCustomMockBuilder: enhanceCustomMockBuilder
+  };
+
+  function watchHub() {
+    enhanceCustomMockBuilder();
+    var mo = new MutationObserver(function() { enhanceCustomMockBuilder(); });
+    var lobby = document.getElementById('rgLobby');
+    if (lobby) mo.observe(lobby, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(watchHub, 700); });
+  } else {
+    setTimeout(watchHub, 700);
+  }
 })();
 </script>
 
