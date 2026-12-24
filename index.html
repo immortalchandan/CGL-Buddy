@@ -8862,6 +8862,209 @@ body::before {
 }
 </style>
 
+<style id="v112UpgradesStyle">
+/* === v112 UPGRADES: SPEED MATH, VOCAB SRS, MISTAKE NOTEBOOK, PLANNER, UPDATE TOAST === */
+.v112-card {
+  background: var(--surface-1, rgba(255,255,255,0.03));
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.1));
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+  contain: layout style;
+}
+.v112-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.v112-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary, #f1f5f9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v112-sub {
+  font-size: 12.5px;
+  color: var(--text-muted, #94a3b8);
+  margin-top: 2px;
+}
+.v112-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.v112-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.14));
+  background: transparent;
+  color: var(--text-primary, #e2e8f0);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s, border-color 0.15s;
+}
+.v112-pill.active, .v112-pill:hover {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #ffffff;
+}
+.v112-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.15));
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  color: var(--text-primary, #f1f5f9);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.v112-btn-primary {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #ffffff;
+}
+.v112-input, .v112-select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.16));
+  background: var(--surface-2, rgba(15,23,42,0.4));
+  color: var(--text-primary, #f1f5f9);
+  font-size: 13.5px;
+  outline: none;
+}
+.v112-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.v112-item {
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.1));
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface-2, rgba(255,255,255,0.025));
+  contain: layout style;
+}
+.v112-formula-expr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent, #60a5fa);
+  background: rgba(59,130,246,0.09);
+  padding: 6px 9px;
+  border-radius: 8px;
+  margin: 6px 0;
+  word-break: break-word;
+}
+.v112-num {
+  font-variant-numeric: tabular-nums;
+}
+.v112-drill-box {
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.12));
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  background: var(--surface-2, rgba(255,255,255,0.025));
+}
+.v112-drill-q {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary, #f8fafc);
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.v112-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.v112-opt-btn {
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.15));
+  background: var(--surface-1, rgba(255,255,255,0.04));
+  color: var(--text-primary, #f1f5f9);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.v112-opt-btn.ok {
+  border-color: #22c55e;
+  background: rgba(34,197,94,0.16);
+}
+.v112-opt-btn.bad {
+  border-color: #ef4444;
+  background: rgba(239,68,68,0.16);
+}
+.v112-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.1));
+  background: var(--surface-2, rgba(255,255,255,0.025));
+  margin-bottom: 8px;
+}
+.v112-plan-row.done {
+  opacity: 0.65;
+}
+.v112-plan-row.done .v112-plan-lbl {
+  text-decoration: line-through;
+}
+.v112-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.14);
+  color: var(--accent, #60a5fa);
+}
+.v112-tag.silly { background: rgba(245,158,11,0.16); color: #f59e0b; }
+.v112-tag.concept { background: rgba(239,68,68,0.16); color: #ef4444; }
+.v112-tag.timetrap { background: rgba(168,85,247,0.16); color: #a855f7; }
+.v112-tag.guess { background: rgba(148,163,184,0.18); color: var(--text-muted, #94a3b8); }
+#v112UpdateToast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #181a1e;
+  color: #f8fafc;
+  border: 1px solid rgba(59,130,246,0.55);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+#v112UpdateToast.show {
+  display: flex;
+}
+@media (max-width: 640px) {
+  .v112-opt-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -35530,5 +35733,838 @@ create policy "Users manage own save" on public.hunter_saves
 })();
 </script>
 
+<script id="v112UpgradesScript">
+(function() {
+  'use strict';
+  if (window.__v112Mounted) return;
+  window.__v112Mounted = true;
+
+  const STATE_KEY = 'arise_cgl_system_v3_state';
+  const FORMULAS = [{"cat": "Geometry", "title": "Secant–Tangent Theorem", "formula": "PT² = PA × PB", "tip": "When tangent PT and secant PAB are drawn from external point P to a circle. Very frequent in Tier-2."}, {"cat": "Geometry", "title": "Intersecting Chords (Internal / External)", "formula": "PA × PB = PC × PD", "tip": "Holds for both internal intersection and external secant intersection."}, {"cat": "Geometry", "title": "Angle Bisector Theorem (Internal)", "formula": "AB / AC = BD / DC", "tip": "Length of angle bisector AD = √(AB·AC − BD·DC)."}, {"cat": "Geometry", "title": "Apollonius Theorem (Median Length)", "formula": "AB² + AC² = 2(AD² + BD²)", "tip": "Directly gives median AD when all 3 sides are known; avoids cosine rule."}, {"cat": "Geometry", "title": "Right Triangle Inradius & Circumradius", "formula": "r = (a + b − c) / 2  |  R = c / 2", "tip": "Area = r × s = (a·b)/2; distance between circumcenter and orthocenter = 0 (orthocenter is right vertex)."}, {"cat": "Geometry", "title": "Equilateral Triangle Radii", "formula": "h = (√3/2)a  |  r = a/(2√3)  |  R = a/√3", "tip": "Ratio r : R : h = 1 : 2 : 3; Area ratio of incircle to circumcircle = 1 : 4."}, {"cat": "Geometry", "title": "Distance Between Circumcenter & Incenter", "formula": "d = √(R² − 2Rr)", "tip": "Euler's formula for any triangle. Instant 5-second answer in Tier-2."}, {"cat": "Geometry", "title": "Direct & Transverse Common Tangents", "formula": "DCT = √(d² − (R−r)²)  |  TCT = √(d² − (R+r)²)", "tip": "If circles touch externally (d = R+r), then DCT = 2√(Rr)."}, {"cat": "Geometry", "title": "Regular Polygon Interior & Diagonals", "formula": "Each Int. ∠ = (n−2)×180°/n  |  Diagonals = n(n−3)/2", "tip": "Sum of all exterior angles is ALWAYS 360°; Exterior ∠ = 360°/n."}, {"cat": "Trigonometry", "title": "Sec–Tan & Cosec–Cot Reciprocal Pair", "formula": "secθ + tanθ = k  ⇒  secθ − tanθ = 1/k", "tip": "Add/subtract to get secθ = (k²+1)/(2k) and tanθ = (k²−1)/(2k) in 5 seconds."}, {"cat": "Trigonometry", "title": "Max & Min of a·sinθ + b·cosθ", "formula": "Max = +√(a² + b²)  |  Min = −√(a² + b²)", "tip": "For a·sin²θ + b·cos²θ: Max = max(a,b), Min = min(a,b)."}, {"cat": "Trigonometry", "title": "Min Value of a·tan²θ + b·cot²θ", "formula": "Min = 2√(ab)  (also for a·sin²θ + b·csc²θ when a≥b)", "tip": "By AM ≥ GM. For a·sec²θ + b·csc²θ, Min = (√a + √b)²."}, {"cat": "Trigonometry", "title": "Triple-Angle Identity Shortcut", "formula": "sinθ·sin(60°−θ)·sin(60°+θ) = (1/4)sin3θ", "tip": "Same (1/4)cos3θ for cos; for tan it is tan3θ (no 1/4 factor!)."}, {"cat": "Trigonometry", "title": "Complementary Pairs (A + B = 90°)", "formula": "sin²A + sin²B = 1  |  tanA·tanB = 1", "tip": "Pair terms from ends in long series like sin²1° + sin²3° + ... + sin²89°."}, {"cat": "Algebra", "title": "Reciprocal Power Ladder (x + 1/x = k)", "formula": "x²+1/x² = k²−2  |  x³+1/x³ = k³−3k", "tip": "For x⁵+1/x⁵ = (x²+1/x²)(x³+1/x³) − (x+1/x)."}, {"cat": "Algebra", "title": "Minus Reciprocal Ladder (x − 1/x = k)", "formula": "x²+1/x² = k²+2  |  x³−1/x³ = k³+3k", "tip": "Sign flips: x − 1/x = √(k² − 4) when x + 1/x = k."}, {"cat": "Algebra", "title": "Cubic Identity (a³ + b³ + c³ − 3abc)", "formula": "= (a+b+c)[(a+b+c)² − 3(ab+bc+ca)] = ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²]", "tip": "When a, b, c are in AP with diff d, value = 9·b·d² (huge Tier-2 time saver!)."}, {"cat": "Algebra", "title": "Special Cases: x + 1/x = ±1 or ±√3", "formula": "x+1/x = 1 ⇒ x³ = −1  |  x+1/x = √3 ⇒ x⁶ = −1", "tip": "If x + 1/x = −1, then x³ = +1. Group terms in powers of 3 or 6."}, {"cat": "Mensuration 3D", "title": "Frustum of a Cone", "formula": "V = (1/3)πh(R²+r²+Rr)  |  CSA = πl(R+r)", "tip": "Slant height l = √(h² + (R−r)²). TSA = CSA + π(R² + r²)."}, {"cat": "Mensuration 3D", "title": "Right Prism & Right Pyramid", "formula": "Prism V = BaseArea×h  |  Pyramid V = (1/3)BaseArea×h", "tip": "Prism LSA = Perimeter×h; Pyramid LSA = (1/2)×Perimeter×SlantHeight."}, {"cat": "Mensuration 3D", "title": "Sphere, Hemisphere & Hollow Shell", "formula": "Sphere V = (4/3)πr³, TSA = 4πr²  |  Hemi TSA = 3πr²", "tip": "Cutting a sphere into 2 hemispheres adds 2πr² new area (+50%)."}, {"cat": "Mensuration 3D", "title": "Cuboid Diagonal & Surface Relation", "formula": "(l + b + h)² = d² + TSA", "tip": "When l+b+h and diagonal d are given, TSA = (l+b+h)² − d² directly!"}, {"cat": "Number System", "title": "Euler's Totient Remainder Shortcut", "formula": "a^φ(n) ≡ 1 (mod n) when gcd(a,n) = 1", "tip": "For prime p, φ(p) = p−1 (Fermat). φ(10)=4, φ(12)=4, φ(100)=40."}, {"cat": "Number System", "title": "Number & Sum of Factors of N = pᵃqᵇ", "formula": "Count = (a+1)(b+1)  |  Product of factors = N^(Count/2)", "tip": "Odd factors: drop the 2ᵃ term; Even factors: a(b+1)."}, {"cat": "Number System", "title": "Divisibility by 7, 11, 13 (1001 Rule)", "formula": "7 × 11 × 13 = 1001  ⇒  abcabc is always divisible by 7, 11, 13", "tip": "Split 6-digit number into two 3-digit blocks and take their difference."}, {"cat": "Time/Speed/Work", "title": "Successive % Change & Effective Rate", "formula": "Net % = x + y + (xy / 100)", "tip": "For 3 equal changes of r%, use fraction multiplier (1 + r/100)³."}, {"cat": "Time/Speed/Work", "title": "CI − SI Difference (2 yrs & 3 yrs)", "formula": "2 yrs: P(r/100)²  |  3 yrs: P(r/100)²(3 + r/100)", "tip": "Memorize as ratio: 3-yr diff / 2-yr diff = 3 + r/100."}, {"cat": "Time/Speed/Work", "title": "Meeting-After-Crossing Time Formula", "formula": "v₁ / v₂ = √(t₂ / t₁)  |  Meeting time = √(t₁ × t₂)", "tip": "When A and B start simultaneously, cross each other, and take t₁, t₂ to reach opposite ends."}];
+  const VOCAB = [{"cat": "Idioms", "word": "Bite the bullet", "meaning": "To face a difficult or unpleasant situation with courage", "cue": "Soldiers biting a lead bullet during surgery without anesthesia", "ex": "She decided to bite the bullet and take the Tier-2 mock daily.", "opts": ["Face a hard situation bravely", "Avoid a difficult task", "Speak rudely to someone", "Waste ammunition"]}, {"cat": "Idioms", "word": "Burn the midnight oil", "meaning": "To work or study late into the night", "cue": "Old oil lamps kept burning past midnight", "ex": "Aspirants burn the midnight oil in the final month.", "opts": ["Study or work late at night", "Waste fuel carelessly", "Start a heated argument", "Wake up very early"]}, {"cat": "Idioms", "word": "Cry over spilt milk", "meaning": "To regret something that cannot be undone", "cue": "Spilt milk cannot be put back into the glass", "ex": "Don't cry over spilt milk after one low mock score.", "opts": ["Regret an irreversible past loss", "Complain about food", "Celebrate a minor victory", "Blame others unfairly"]}, {"cat": "Idioms", "word": "A bolt from the blue", "meaning": "A sudden, completely unexpected event or shock", "cue": "Lightning striking from a clear blue sky", "ex": "The sudden exam pattern tweak came as a bolt from the blue.", "opts": ["A sudden unexpected shock", "A planned celebration", "A heavy thunderstorm", "A fortunate coincidence"]}, {"cat": "Idioms", "word": "At the eleventh hour", "meaning": "At the very last possible moment", "cue": "11th hour right before the 12 o'clock deadline", "ex": "He submitted the SSC form at the eleventh hour.", "opts": ["At the last possible moment", "Well ahead of schedule", "At midnight exactly", "After the deadline passed"]}, {"cat": "Idioms", "word": "By leaps and bounds", "meaning": "Very rapidly; with remarkably fast progress", "cue": "Jumping forward in huge strides", "ex": "Her calculation speed improved by leaps and bounds.", "opts": ["Very rapidly", "Slowly and steadily", "With repeated setbacks", "By pure luck"]}, {"cat": "Idioms", "word": "Call a spade a spade", "meaning": "To speak plainly and directly without sugarcoating", "cue": "Naming a plain garden tool plainly", "ex": "Good mentors call a spade a spade when reviewing mocks.", "opts": ["Speak plainly and bluntly", "Use flowery language", "Hide the truth politely", "Argue over minor tools"]}, {"cat": "Idioms", "word": "Cast pearls before swine", "meaning": "To offer valuable things to people who cannot appreciate them", "cue": "Pigs don't understand the value of pearls", "ex": "Explaining subtle logic to an uninterested crowd is casting pearls before swine.", "opts": ["Offer value to the unappreciative", "Spend lavishly on friends", "Hide wealth from thieves", "Donate generously"]}, {"cat": "Idioms", "word": "Cut corners", "meaning": "To do something cheaply or carelessly to save time/effort", "cue": "Taking a sloppy diagonal shortcut around a corner", "ex": "Never cut corners on Tier-2 Computer Knowledge prep.", "opts": ["Do something poorly to save effort", "Trim expenses wisely", "Take the scenic route", "Finish with extra polish"]}, {"cat": "Idioms", "word": "Devil's advocate", "meaning": "One who argues the opposite side to test an idea", "cue": "Historically appointed to challenge a canonization claim", "ex": "Let me play devil's advocate on your skipping strategy.", "opts": ["Argue the opposing view to test logic", "Support an evil cause", "Refuse to take any side", "Give legal advice"]}, {"cat": "Idioms", "word": "Eat humble pie", "meaning": "To admit one's mistake and apologize humbly", "cue": "From 'umble pie' (low-status offal pie)", "ex": "He had to eat humble pie after his overconfident guess failed.", "opts": ["Admit a mistake humbly", "Enjoy a simple meal", "Refuse to apologize", "Boast after winning"]}, {"cat": "Idioms", "word": "Feather one's own nest", "meaning": "To enrich oneself selfishly, often dishonestly", "cue": "Birds lining their own nest comfortably first", "ex": "The official was caught feathering his own nest.", "opts": ["Enrich oneself selfishly", "Build a cozy home", "Help colleagues succeed", "Save money frugally"]}, {"cat": "Idioms", "word": "Gift of the gab", "meaning": "The natural ability to speak fluently and persuasively", "cue": "'Gab' = chatter/speech", "ex": "Her gift of the gab won over the interview panel.", "opts": ["Fluency and eloquence in speech", "A generous birthday present", "Ability to keep secrets", "Skill in writing poetry"]}, {"cat": "Idioms", "word": "Hit the nail on the head", "meaning": "To identify or describe something with exact accuracy", "cue": "Striking the exact center of a nail head", "ex": "Your ego-trap analysis hit the nail on the head.", "opts": ["Be exactly right about something", "Cause accidental injury", "Work very hard manually", "Miss the main point"]}, {"cat": "Idioms", "word": "In the doldrums", "meaning": "In a state of depression, stagnation, or low spirits", "cue": "Equatorial ocean belt where sailing ships get stuck with no wind", "ex": "His prep was in the doldrums until he fixed his schedule.", "opts": ["In low spirits or stagnation", "At peak momentum", "In furious anger", "In great financial debt"]}, {"cat": "Idioms", "word": "Keep at arm's length", "meaning": "To maintain a safe distance; avoid close familiarity", "cue": "Holding someone one arm away", "ex": "Keep distracting group chats at arm's length before exams.", "opts": ["Maintain distance and avoid closeness", "Welcome warmly", "Measure accurately", "Defend physically"]}, {"cat": "Idioms", "word": "Leave no stone unturned", "meaning": "To try every possible method to achieve a goal", "cue": "Searching under every rock for hidden treasure", "ex": "She left no stone unturned in preparing for Ranchi posting.", "opts": ["Try every possible avenue", "Leave work unfinished", "Avoid difficult tasks", "Follow a single rigid plan"]}, {"cat": "Idioms", "word": "Once in a blue moon", "meaning": "Very rarely", "cue": "Two full moons in one calendar month happen rarely", "ex": "He misses his daily mock once in a blue moon.", "opts": ["Very rarely", "Every full moon", "Regularly", "Never at all"]}, {"cat": "Idioms", "word": "Pull someone's leg", "meaning": "To tease or joke with someone playfully", "cue": "Playful tripping prank", "ex": "Relax, I was only pulling your leg about the cutoff.", "opts": ["Tease someone playfully", "Help someone climb up", "Betray a close friend", "Delay someone's departure"]}, {"cat": "Idioms", "word": "Read between the lines", "meaning": "To understand the hidden or implied meaning", "cue": "Hidden ink written between printed lines", "ex": "In inference RC questions, always read between the lines.", "opts": ["Understand the implied meaning", "Skip paragraphs quickly", "Read aloud carefully", "Memorize exact wording"]}, {"cat": "Idioms", "word": "Spill the beans", "meaning": "To reveal a secret, often accidentally", "cue": "Ancient Greek voting jar of beans knocked over early", "ex": "Don't spill the beans about the surprise.", "opts": ["Reveal a secret", "Make a mess while cooking", "Waste valuable resources", "Cancel a plan"]}, {"cat": "Idioms", "word": "Take with a grain of salt", "meaning": "To view a claim with skepticism; not accept it literally", "cue": "Pliny's antidote recipe with a pinch of salt", "ex": "Take viral exam-cutoff rumors with a grain of salt.", "opts": ["Accept with skepticism", "Believe completely", "Reject angrily", "Add extra flavor"]}, {"cat": "Idioms", "word": "Through thick and thin", "meaning": "Under all circumstances, good or bad", "cue": "Walking through dense (thick) and sparse (thin) forest", "ex": "Consistent habits carry you through thick and thin.", "opts": ["Through all difficulties and good times", "Only during easy times", "Gradually over years", "With mixed results"]}, {"cat": "Idioms", "word": "Throw in the towel", "meaning": "To admit defeat and give up", "cue": "Boxing corner throwing a towel into the ring to stop a bout", "ex": "Never throw in the towel after one tough Reasoning set.", "opts": ["Give up and admit defeat", "Start a new competition", "Clean up a mess", "Challenge an opponent"]}, {"cat": "Idioms", "word": "Under the weather", "meaning": "Feeling slightly ill or unwell", "cue": "Sailors going below deck away from harsh weather", "ex": "He skipped the evening sprint as he felt under the weather.", "opts": ["Feeling unwell", "Caught in heavy rain", "Extremely energetic", "Working outdoors"]}, {"cat": "Idioms", "word": "A wild goose chase", "meaning": "A futile, hopeless search or pursuit", "cue": "Chasing wild geese that keep flying off", "ex": "Hunting for leaked papers online is a wild goose chase.", "opts": ["A futile and hopeless pursuit", "An exciting adventure", "A profitable venture", "A fast sprint"]}, {"cat": "Idioms", "word": "Beat around the bush", "meaning": "To avoid getting directly to the main point", "cue": "Hunters beating bushes around the game instead of striking it", "ex": "Stop beating around the bush and state the exact error.", "opts": ["Avoid coming to the point", "Search thoroughly", "Speak very bluntly", "Waste physical energy"]}, {"cat": "Idioms", "word": "Break the ice", "meaning": "To initiate conversation and ease social awkwardness", "cue": "Icebreaker ships clearing frozen harbors", "ex": "A quick joke helped break the ice in the study group.", "opts": ["Ease awkwardness and start talking", "End a friendship abruptly", "Shatter someone's confidence", "Cool down an argument"]}, {"cat": "Idioms", "word": "Crocodile tears", "meaning": "False, insincere display of sorrow", "cue": "Myth that crocodiles weep while eating prey", "ex": "His apology was nothing but crocodile tears.", "opts": ["Fake, insincere sorrow", "Deep genuine grief", "Tears of extreme joy", "Sudden panic"]}, {"cat": "Idioms", "word": "Hobson's choice", "meaning": "No real choice at all (take what is offered or nothing)", "cue": "Thomas Hobson forced renters to take the horse nearest the door", "ex": "Accepting the single available slot was Hobson's choice.", "opts": ["No real choice at all", "An abundance of great options", "A risky gamble", "A wise compromise"]}, {"cat": "Synonyms", "word": "ABSTEMIOUS", "meaning": "Moderate or sparing, especially in eating and drinking", "cue": "ab- (away) + temetum (strong drink) — think 'abstain'", "ex": "An abstemious routine keeps focus sharp.", "opts": ["Temperate / Moderate", "Gluttonous", "Careless", "Extravagant"]}, {"cat": "Synonyms", "word": "ALACRITY", "meaning": "Brisk and cheerful readiness; eagerness", "cue": "Latin 'alacer' = lively, eager", "ex": "She accepted the Tier-2 challenge with alacrity.", "opts": ["Eagerness / Readiness", "Reluctance", "Laziness", "Hostility"]}, {"cat": "Synonyms", "word": "AMELIORATE", "meaning": "To make something bad or unsatisfactory better", "cue": "Latin 'melior' = better", "ex": "Targeted error-tagging ameliorates recurring mistakes.", "opts": ["Improve / Mitigate", "Worsen", "Postpone", "Abandon"]}, {"cat": "Synonyms", "word": "CAPRICIOUS", "meaning": "Given to sudden, unpredictable changes of mood or behavior", "cue": "Italian 'capra' (goat) — jumping unpredictably like a goat", "ex": "Normalisation can feel capricious without strong raw marks.", "opts": ["Fickle / Whimsical", "Steadfast", "Predictable", "Logical"]}, {"cat": "Synonyms", "word": "COGENT", "meaning": "Clear, logical, and convincing", "cue": "co- (together) + agere (drive) — drives the point home", "ex": "He gave a cogent explanation for skipping lengthy DI sets.", "opts": ["Convincing / Compelling", "Vague", "Weak", "Irrelevant"]}, {"cat": "Synonyms", "word": "DELETERIOUS", "meaning": "Causing harm or damage", "cue": "Greek 'deleisthai' = to hurt; think 'delete' health", "ex": "Sleep deprivation has a deleterious effect on Quant accuracy.", "opts": ["Harmful / Detrimental", "Beneficial", "Harmless", "Temporary"]}, {"cat": "Synonyms", "word": "EPHEMERAL", "meaning": "Lasting for a very short time", "cue": "Greek 'epi-' + 'hemera' (day) — lasting only a day", "ex": "Exam-day panic is ephemeral once you settle into Q1–Q5.", "opts": ["Transient / Short-lived", "Permanent", "Ancient", "Enduring"]}, {"cat": "Synonyms", "word": "FASTIDIOUS", "meaning": "Very attentive to and concerned about accuracy and detail", "cue": "Think 'fussy + meticulous'", "ex": "Be fastidious about decimal places in Mensuration.", "opts": ["Meticulous / Scrupulous", "Careless", "Hasty", "Indifferent"]}, {"cat": "Synonyms", "word": "GARRULOUS", "meaning": "Excessively talkative, especially on trivial matters", "cue": "Latin 'garrire' = to chatter", "ex": "A garrulous neighbor broke his study rhythm.", "opts": ["Loquacious / Talkative", "Taciturn", "Reticent", "Concise"]}, {"cat": "Synonyms", "word": "INTRANSIGENT", "meaning": "Unwilling to change one's views or compromise", "cue": "in- (not) + transigere (come to an agreement)", "ex": "An intransigent stance stalls negotiations.", "opts": ["Stubborn / Unyielding", "Flexible", "Compliant", "Lenient"]}, {"cat": "Synonyms", "word": "LACONIC", "meaning": "Using very few words; concise to the point of seeming terse", "cue": "From Laconia (Sparta), famous for ultra-short replies", "ex": "His laconic formula notes fit on a single page.", "opts": ["Concise / Terse", "Verbose", "Rambling", "Flowery"]}, {"cat": "Synonyms", "word": "MAGNANIMOUS", "meaning": "Generous or forgiving, especially toward a rival", "cue": "magna (great) + animus (soul/spirit)", "ex": "She was magnanimous in sharing her curated GS notes.", "opts": ["Generous / Noble", "Petty", "Vindictive", "Selfish"]}, {"cat": "Synonyms", "word": "OBSEQUIOUS", "meaning": "Obedient or attentive to an excessive or servile degree", "cue": "ob- + sequi (follow) — fawning follower", "ex": "He disliked obsequious flattery.", "opts": ["Servile / Sycophantic", "Assertive", "Defiant", "Independent"]}, {"cat": "Synonyms", "word": "OSTENTATIOUS", "meaning": "Characterized by vulgar or pretentious display to impress", "cue": "Latin 'ostendere' = to show off", "ex": "Avoid ostentatious claims and focus on mock percentiles.", "opts": ["Showy / Pretentious", "Modest", "Plain", "Humble"]}, {"cat": "Synonyms", "word": "PERNICIOUS", "meaning": "Having a harmful effect, especially in a gradual or subtle way", "cue": "per- (thoroughly) + nex (death/ruin)", "ex": "Ego-traps are a pernicious drain on mock scores.", "opts": ["Destructive / Noxious", "Helpful", "Benign", "Mild"]}, {"cat": "Synonyms", "word": "PERSPICACIOUS", "meaning": "Having a ready insight into and understanding of things", "cue": "per- (through) + specere (look) — sees right through", "ex": "A perspicacious reader spots the tone of an RC passage fast.", "opts": ["Astute / Shrewd", "Obtuse", "Naive", "Confused"]}, {"cat": "Synonyms", "word": "PRAGMATIC", "meaning": "Dealing with things sensibly and realistically", "cue": "Greek 'pragma' = deed/practical matter", "ex": "Skipping a 3-minute puzzle is the pragmatic choice.", "opts": ["Practical / Realistic", "Idealistic", "Impractical", "Fanciful"]}, {"cat": "Synonyms", "word": "RECALCITRANT", "meaning": "Having an obstinately uncooperative attitude toward authority", "cue": "re- (back) + calcitrare (kick with heels like a mule)", "ex": "The committee struggled with recalcitrant members.", "opts": ["Defiant / Unruly", "Obedient", "Docile", "Cooperative"]}, {"cat": "Synonyms", "word": "SAGACIOUS", "meaning": "Having or showing keen mental discernment and good judgment", "cue": "Think 'sage' (wise person)", "ex": "A sagacious revision plan prioritizes high-weightage chapters.", "opts": ["Wise / Discerning", "Foolish", "Reckless", "Ignorant"]}, {"cat": "Synonyms", "word": "TACITURN", "meaning": "Reserved or uncommunicative in speech; saying little", "cue": "Latin 'tacere' = to be silent (like 'tacit')", "ex": "Though taciturn in class, his mock ranks topped the batch.", "opts": ["Reticent / Reserved", "Talkative", "Boisterous", "Chatty"]}, {"cat": "Synonyms", "word": "UBIQUITOUS", "meaning": "Present, appearing, or found everywhere", "cue": "Latin 'ubique' = everywhere", "ex": "Percentage-fraction shortcuts are ubiquitous in SSC Quant.", "opts": ["Omnipresent / Pervasive", "Rare", "Scarce", "Localized"]}, {"cat": "Synonyms", "word": "VENERABLE", "meaning": "Accorded a great deal of respect, especially due to age or wisdom", "cue": "Latin 'venerari' = to revere", "ex": "The venerable scholar authored standard reference texts.", "opts": ["Revered / Esteemed", "Despised", "Trivial", "Youthful"]}, {"cat": "Antonyms", "word": "ACRIMONIOUS (Antonym)", "meaning": "Opposite of angry and bitter → Amiable / Cordial", "cue": "acri- = sharp/bitter (like acrid)", "ex": "The debate ended on an amiable rather than acrimonious note.", "opts": ["Amiable / Cordial", "Bitter", "Hostile", "Caustic"]}, {"cat": "Antonyms", "word": "ALTRUISTIC (Antonym)", "meaning": "Opposite of selfless concern for others → Selfish / Egoistic", "cue": "alter = other (living for others)", "ex": "His motives were purely egoistic, not altruistic.", "opts": ["Selfish / Egoistic", "Benevolent", "Charitable", "Humane"]}, {"cat": "Antonyms", "word": "AUDACIOUS (Antonym)", "meaning": "Opposite of bold/daring → Timid / Cowardly", "cue": "audere = to dare", "ex": "A timid strategy rarely clears Tier-2 cutoffs.", "opts": ["Timid / Cowardly", "Bold", "Fearless", "Intrepid"]}, {"cat": "Antonyms", "word": "BENEVOLENT (Antonym)", "meaning": "Opposite of well-meaning and kindly → Malevolent", "cue": "bene- (good) vs male- (bad)", "ex": "The ruler shifted from benevolent to malevolent.", "opts": ["Malevolent / Cruel", "Generous", "Kind", "Compassionate"]}, {"cat": "Antonyms", "word": "CANDID (Antonym)", "meaning": "Opposite of truthful and straightforward → Devious / Evasive", "cue": "Latin 'candidus' = white, pure, open", "ex": "Give a candid review, not an evasive excuse.", "opts": ["Devious / Evasive", "Frank", "Honest", "Outspoken"]}, {"cat": "Antonyms", "word": "DILIGENT (Antonym)", "meaning": "Opposite of hardworking and careful → Indolent / Negligent", "cue": "diligere = to value highly & take pains", "ex": "Indolent habits erode months of diligent prep.", "opts": ["Indolent / Lazy", "Assiduous", "Industrious", "Thorough"]}, {"cat": "Antonyms", "word": "ENERVATE (Antonym)", "meaning": "Opposite of drain of energy → Invigorate / Energize", "cue": "e- (out of) + nervus (sinew/strength) — NOT energize!", "ex": "A short walk can invigorate rather than enervate you.", "opts": ["Invigorate / Strengthen", "Weaken", "Exhaust", "Debilitate"]}, {"cat": "Antonyms", "word": "FRUGAL (Antonym)", "meaning": "Opposite of sparing/economical → Extravagant / Prodigal", "cue": "frux = fruit/value — using resources wisely", "ex": "Be frugal with time in Section I, not extravagant.", "opts": ["Extravagant / Prodigal", "Thrifty", "Economical", "Prudent"]}, {"cat": "Antonyms", "word": "GREGARIOUS (Antonym)", "meaning": "Opposite of fond of company → Reclusive / Introverted", "cue": "grex = flock/herd", "ex": "He turned reclusive during the final exam month.", "opts": ["Reclusive / Solitary", "Sociable", "Outgoing", "Convivial"]}, {"cat": "Antonyms", "word": "MITIGATE (Antonym)", "meaning": "Opposite of make less severe → Aggravate / Exacerbate", "cue": "mitis = mild/soft", "ex": "Guessing blindly aggravates negative marks instead of mitigating them.", "opts": ["Aggravate / Exacerbate", "Alleviate", "Lessen", "Assuage"]}, {"cat": "Antonyms", "word": "MUNDANE (Antonym)", "meaning": "Opposite of dull/ordinary → Extraordinary / Exciting", "cue": "mundus = worldly/everyday", "ex": "Turning mundane tables into rapid drills boosts speed.", "opts": ["Extraordinary / Exciting", "Ordinary", "Banal", "Prosaic"]}, {"cat": "Antonyms", "word": "OBSCURE (Antonym)", "meaning": "Opposite of unclear/unknown → Lucid / Renowned", "cue": "obscurus = dark, covered over", "ex": "The lucid proof cleared up an obscure theorem.", "opts": ["Lucid / Clear", "Vague", "Ambiguous", "Hidden"]}, {"cat": "Antonyms", "word": "PARSIMONIOUS (Antonym)", "meaning": "Opposite of extremely unwilling to spend → Generous / Lavish", "cue": "parsimonia = extreme thrift/stinginess", "ex": "A lavish budget replaced the parsimonious plan.", "opts": ["Generous / Lavish", "Stingy", "Miserly", "Frugal"]}, {"cat": "Antonyms", "word": "PLACID (Antonym)", "meaning": "Opposite of calm and peaceful → Turbulent / Agitated", "cue": "placere = to please/soothe", "ex": "Stay placid even when a mock paper turns turbulent.", "opts": ["Turbulent / Agitated", "Serene", "Tranquil", "Calm"]}, {"cat": "Antonyms", "word": "PROLIFIC (Antonym)", "meaning": "Opposite of producing abundantly → Barren / Unproductive", "cue": "proles = offspring", "ex": "A barren week followed his prolific streak.", "opts": ["Barren / Unproductive", "Fertile", "Abundant", "Productive"]}, {"cat": "Antonyms", "word": "SANGUINE (Antonym)", "meaning": "Opposite of optimistic/hopeful → Pessimistic / Gloomy", "cue": "sanguis = warm blood (cheerful temperament)", "ex": "Stay sanguine rather than pessimistic before results.", "opts": ["Pessimistic / Gloomy", "Optimistic", "Hopeful", "Confident"]}, {"cat": "Antonyms", "word": "SPURIOUS (Antonym)", "meaning": "Opposite of fake/not genuine → Authentic / Genuine", "cue": "spurius = false/illegitimate", "ex": "Always verify authentic SSC notices over spurious forwards.", "opts": ["Authentic / Genuine", "Counterfeit", "Bogus", "False"]}, {"cat": "Antonyms", "word": "VERBOSE (Antonym)", "meaning": "Opposite of using more words than needed → Concise / Succinct", "cue": "verbum = word (wordy)", "ex": "Keep shortcut notes concise, never verbose.", "opts": ["Concise / Succinct", "Wordy", "Prolix", "Long-winded"]}, {"cat": "Confusing", "word": "AFFECT vs EFFECT", "meaning": "Affect (verb) = influence; Effect (noun) = result (verb = bring about)", "cue": "A = Action (verb), E = End result (noun)", "ex": "Sleep affects speed; the effect is higher accuracy.", "opts": ["Affect = influence (v); Effect = result (n)", "Affect = result (n); Effect = influence (v)", "Both are strictly nouns", "Both mean the exact same thing"]}, {"cat": "Confusing", "word": "COMPLEMENT vs COMPLIMENT", "meaning": "Complement = completes/enhances; Compliment = praise", "cue": "ComplEment = complEte; ComplIment = I praise you", "ex": "Speed math complements Quant; she received a compliment.", "opts": ["Complement = complete; Compliment = praise", "Complement = praise; Compliment = complete", "Both mean free gift", "Complement = criticize"]}, {"cat": "Confusing", "word": "ELICIT vs ILLICIT", "meaning": "Elicit = draw out a response; Illicit = illegal/forbidden", "cue": "IL-licit = IL-legal", "ex": "The question elicited a sharp reply; illicit trade was banned.", "opts": ["Elicit = draw out; Illicit = illegal", "Elicit = illegal; Illicit = draw out", "Elicit = hide; Illicit = permit", "Both mean unlawful"]}, {"cat": "Confusing", "word": "EMINENT vs IMMINENT", "meaning": "Eminent = famous & respected; Imminent = about to happen soon", "cue": "Eminent = Elevated status; Imminent = Immediate", "ex": "An eminent economist warned of an imminent rate hike.", "opts": ["Eminent = renowned; Imminent = about to happen", "Eminent = soon; Imminent = famous", "Eminent = minor; Imminent = distant", "Both mean famous"]}, {"cat": "Confusing", "word": "PRINCIPAL vs PRINCIPLE", "meaning": "Principal = head/main/sum of money; Principle = fundamental rule/belief", "cue": "PrinciPAL = school head (pal); PrincipLE = ruLE", "ex": "Calculate CI on the principal using the basic principle.", "opts": ["Principal = head/main sum; Principle = rule", "Principal = rule; Principle = school head", "Both mean interest rate", "Principle = main sum"]}, {"cat": "Confusing", "word": "STATIONARY vs STATIONERY", "meaning": "Stationary = not moving; Stationery = paper, pens & office supplies", "cue": "StationEry = Envelopes & pEns; StationAry = At rest", "ex": "The train was stationary while he bought stationery.", "opts": ["Stationary = still; Stationery = writing supplies", "Stationary = pens; Stationery = still", "Both mean motionless", "Stationery = railway station"]}, {"cat": "Confusing", "word": "DISCREET vs DISCRETE", "meaning": "Discreet = careful/tactful in speech; Discrete = separate/distinct", "cue": "DiscrEte has E's separated by T (separate!)", "ex": "Keep mock scores discreet; treat each section as discrete.", "opts": ["Discreet = tactful; Discrete = separate", "Discreet = separate; Discrete = tactful", "Both mean secret", "Discrete = careless"]}, {"cat": "Confusing", "word": "DISINTERESTED vs UNINTERESTED", "meaning": "Disinterested = impartial/unbiased; Uninterested = bored/not caring", "cue": "A judge must be DISinterested (fair), never UNinterested!", "ex": "A disinterested umpire gave a fair verdict.", "opts": ["Disinterested = impartial; Uninterested = bored", "Disinterested = bored; Uninterested = fair", "Both mean enthusiastic", "Disinterested = biased"]}, {"cat": "Confusing", "word": "ALLUSION vs ILLUSION", "meaning": "Allusion = indirect reference; Illusion = false perception/mirage", "cue": "ALlusion = subtle reference; ILlusion = optical trick", "ex": "The essay made an allusion to history, not an illusion.", "opts": ["Allusion = indirect reference; Illusion = mirage", "Allusion = mirage; Illusion = reference", "Both mean magic trick", "Allusion = direct quote"]}, {"cat": "Confusing", "word": "CENSURE vs CENSOR", "meaning": "Censure = strong formal criticism; Censor = suppress/edit content", "cue": "CensUre = rebUke; CensOr = cut Out", "ex": "The board censured the delay; the film board censored a scene.", "opts": ["Censure = criticize strongly; Censor = suppress", "Censure = suppress; Censor = praise", "Both mean applaud", "Censure = count population"]}, {"cat": "Confusing", "word": "CONTINUAL vs CONTINUOUS", "meaning": "Continual = recurring frequently with breaks; Continuous = uninterrupted", "cue": "ContinuOUs = non-stOp uninterrupted", "ex": "Continual notifications broke his continuous 60-min focus.", "opts": ["Continual = recurring; Continuous = uninterrupted", "Continual = uninterrupted; Continuous = occasional", "Both mean stopped", "Continuous = sporadic"]}, {"cat": "Confusing", "word": "INGENIOUS vs INGENUOUS", "meaning": "Ingenious = clever/inventive; Ingenuous = innocent/naive/candid", "cue": "InGENIous = GENIus; IngenUous = innocent/open", "ex": "An ingenious shortcut vs an ingenuous beginner.", "opts": ["Ingenious = clever; Ingenuous = innocent/naive", "Ingenious = naive; Ingenuous = clever", "Both mean dishonest", "Ingenuous = cunning"]}, {"cat": "Confusing", "word": "PERSECUTE vs PROSECUTE", "meaning": "Persecute = harass/oppress unfairly; Prosecute = bring legal charges", "cue": "PROsecute = legal PROceeding in court", "ex": "Courts prosecute fraud; tyrants persecute dissent.", "opts": ["Persecute = oppress; Prosecute = take legal action", "Persecute = sue in court; Prosecute = harass", "Both mean forgive", "Prosecute = reward"]}, {"cat": "Confusing", "word": "PRESCRIBE vs PROSCRIBE", "meaning": "Prescribe = recommend/authorize; Proscribe = forbid/ban officially", "cue": "PROscribe = PROhibit!", "ex": "Doctors prescribe medicine; rules proscribe calculators.", "opts": ["Prescribe = recommend; Proscribe = forbid", "Prescribe = forbid; Proscribe = recommend", "Both mean write down", "Proscribe = approve"]}, {"cat": "Confusing", "word": "COUNCIL vs COUNSEL", "meaning": "Council = assembly/committee; Counsel = advice or legal advisor", "cue": "CounSEL = adVice/lawyEr; CounCIL = Committee", "ex": "The council sought legal counsel.", "opts": ["Council = committee; Counsel = advice/advisor", "Council = advice; Counsel = committee", "Both mean meeting", "Counsel = cancel"]}, {"cat": "Confusing", "word": "VENAL vs VENIAL", "meaning": "Venal = corrupt/open to bribery; Venial = minor/forgivable (sin/error)", "cue": "VeniAL = triviAL (minor); Venal = for sale (corrupt)", "ex": "A venial typo is forgivable; a venal officer is not.", "opts": ["Venal = corrupt; Venial = minor/forgivable", "Venal = forgivable; Venial = corrupt", "Both mean poisonous", "Venial = fatal"]}];
+
+  function loadJ(k, fb) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
+  }
+  function saveJ(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+  function readAppState() {
+    try {
+      if (window.state && typeof window.state === 'object') return window.state;
+      const raw = localStorage.getItem(STATE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function syncIntoAppState(field, val) {
+    try {
+      const st = readAppState();
+      st[field] = val;
+      st._updatedAt = Date.now();
+      if (window.state && typeof window.state === 'object') window.state[field] = val;
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // =========================================================================
+  // 1. SPEED MATH & QUANT FORMULA GYM (mounted inside #arena-calcgym)
+  // =========================================================================
+  function mountSpeedMathGym() {
+    const host = document.getElementById('arena-calcgym');
+    if (!host || document.getElementById('v112SpeedMathCard')) return;
+
+    const card = document.createElement('div');
+    card.id = 'v112SpeedMathCard';
+    card.className = 'v112-card';
+    card.innerHTML = `
+      <div class="v112-head">
+        <div>
+          <div class="v112-title">Speed Math 60s Drill &amp; Quant Formula Vault</div>
+          <div class="v112-sub">Rapid mental recall (squares, cubes, reciprocals, triplets, DI approx) + searchable Tier-1/Tier-2 formula bank.</div>
+        </div>
+        <div class="v112-pills">
+          <button type="button" class="v112-pill active" data-v112-sm-mode="drill">60s Rapid Drill</button>
+          <button type="button" class="v112-pill" data-v112-sm-mode="vault">Formula Vault (${FORMULAS.length})</button>
+        </div>
+      </div>
+      <div id="v112SmDrillPane">
+        <div class="v112-pills" style="margin-bottom:10px;">
+          <button type="button" class="v112-pill active" data-v112-sm-cat="All">All Mix</button>
+          <button type="button" class="v112-pill" data-v112-sm-cat="Squares">Squares 11–40</button>
+          <button type="button" class="v112-pill" data-v112-sm-cat="Cubes">Cubes 2–20</button>
+          <button type="button" class="v112-pill" data-v112-sm-cat="Fractions">% ↔ Fraction</button>
+          <button type="button" class="v112-pill" data-v112-sm-cat="Triplets">Triplets</button>
+          <button type="button" class="v112-pill" data-v112-sm-cat="DI">DI Approx</button>
+        </div>
+        <div class="v112-drill-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;" class="v112-num">
+            <span>Time: <strong id="v112SmTime">60s</strong></span>
+            <span>Score: <strong id="v112SmScore">0</strong> | Streak: <strong id="v112SmStreak">0</strong></span>
+            <span>Best: <strong id="v112SmBest">0</strong> Qs/min</span>
+          </div>
+          <div class="v112-drill-q" id="v112SmQ">Press Start for a 60-Second Sprint</div>
+          <div id="v112SmOpts" class="v112-opt-grid"></div>
+          <div id="v112SmFeedback" class="v112-sub" style="margin-top:10px;min-height:18px;"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="v112-btn v112-btn-primary" id="v112SmStartBtn">Start 60s Sprint</button>
+            <button type="button" class="v112-btn" id="v112SmStopBtn" style="display:none;">Stop</button>
+          </div>
+        </div>
+      </div>
+      <div id="v112SmVaultPane" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <input type="search" id="v112FormulaSearch" class="v112-input" placeholder="Search formula (e.g. frustum, secant, Euler, CI)..." style="flex:1;min-width:200px;">
+          <select id="v112FormulaCat" class="v112-select">
+            <option value="All">All Chapters</option>
+            <option value="Geometry">Geometry</option>
+            <option value="Trigonometry">Trigonometry</option>
+            <option value="Algebra">Algebra</option>
+            <option value="Mensuration 3D">Mensuration 3D</option>
+            <option value="Number System">Number System</option>
+            <option value="Time/Speed/Work">Time / Speed / Work</option>
+          </select>
+        </div>
+        <div id="v112FormulaGrid" class="v112-grid"></div>
+      </div>
+    `;
+    host.appendChild(card);
+
+    let smCat = 'All', smTimer = null, smLeft = 60, smScore = 0, smStreak = 0, smCurrent = null;
+    const bestKey = 'v112_speedmath_best';
+    const bestEl = document.getElementById('v112SmBest');
+    bestEl.textContent = String(loadJ(bestKey, 0));
+
+    const FRAC_PAIRS = [
+      ['1/6', '16.67%'], ['1/7', '14.28%'], ['1/8', '12.5%'], ['1/9', '11.11%'],
+      ['1/11', '9.09%'], ['1/12', '8.33%'], ['1/13', '7.69%'], ['1/14', '7.14%'],
+      ['1/15', '6.67%'], ['1/16', '6.25%'], ['3/8', '37.5%'], ['5/8', '62.5%'],
+      ['7/8', '87.5%'], ['5/6', '83.33%'], ['2/7', '28.57%'], ['4/7', '57.14%'], ['3/7', '42.85%']
+    ];
+    const TRIPLETS = [
+      [3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[11,60,61],[12,35,37],[20,21,29],[16,63,65],[28,45,53]
+    ];
+
+    function genQuestion() {
+      const cats = smCat === 'All' ? ['Squares','Cubes','Fractions','Triplets','DI'] : [smCat];
+      const pick = cats[Math.floor(Math.random() * cats.length)];
+      let q = '', ans = '', tip = '', distractors = [];
+      if (pick === 'Squares') {
+        const n = 11 + Math.floor(Math.random() * 30);
+        const v = n * n;
+        q = `${n}² = ?`; ans = String(v);
+        tip = `${n}² = ${v}`;
+        distractors = [String(v + 10), String(v - 10), String((n + 1) * (n - 1)), String(v + 20), String(v - 4)];
+      } else if (pick === 'Cubes') {
+        const n = 2 + Math.floor(Math.random() * 19);
+        const v = n * n * n;
+        q = `${n}³ = ?`; ans = String(v);
+        tip = `${n}³ = ${v}`;
+        distractors = [String(v + n), String(v - n), String(v + 100), String(Math.max(1, v - 100)), String(v + 20)];
+      } else if (pick === 'Fractions') {
+        const pair = FRAC_PAIRS[Math.floor(Math.random() * FRAC_PAIRS.length)];
+        const askPct = Math.random() < 0.5;
+        q = askPct ? `${pair[0]} in % = ?` : `${pair[1]} as fraction = ?`;
+        ans = askPct ? pair[1] : pair[0];
+        tip = `${pair[0]} = ${pair[1]}`;
+        distractors = FRAC_PAIRS.filter(p => p[0] !== pair[0]).sort(() => Math.random() - 0.5).slice(0, 3).map(p => askPct ? p[1] : p[0]);
+      } else if (pick === 'Triplets') {
+        const t = TRIPLETS[Math.floor(Math.random() * TRIPLETS.length)];
+        q = `Right triangle legs ${t[0]}, ${t[1]} → Hypotenuse?`;
+        ans = String(t[2]);
+        tip = `Triplet: (${t[0]}, ${t[1]}, ${t[2]})`;
+        distractors = [String(t[2] + 2), String(t[2] - 2), String(t[2] + 4), String(t[2] - 1)];
+      } else {
+        const pct = [12.5, 16.67, 25, 33.33, 37.5, 62.5, 14.28][Math.floor(Math.random() * 7)];
+        const multMap = {12.5: 8, 16.67: 6, 25: 4, 33.33: 3, 37.5: 8, 62.5: 8, 14.28: 7};
+        const numMap = {12.5: 1, 16.67: 1, 25: 1, 33.33: 1, 37.5: 3, 62.5: 5, 14.28: 1};
+        const base = multMap[pct] * (15 + Math.floor(Math.random() * 45));
+        const val = Math.round((base * numMap[pct]) / multMap[pct]);
+        q = `${pct}% of ${base} ≈ ?`;
+        ans = String(val);
+        tip = `Use ${numMap[pct]}/${multMap[pct]} × ${base} = ${val}`;
+        distractors = [String(val + 12), String(Math.max(1, val - 12)), String(val + 24), String(Math.max(1, val - 8))];
+      }
+      const uniq = [ans];
+      for (const d of distractors) { if (uniq.length < 4 && !uniq.includes(d)) uniq.push(d); }
+      while (uniq.length < 4) uniq.push(String(Number(ans) ? Number(ans) + uniq.length * 7 : 'None'));
+      uniq.sort(() => Math.random() - 0.5);
+      return { q, ans, tip, opts: uniq };
+    }
+
+    function renderNextQ() {
+      smCurrent = genQuestion();
+      document.getElementById('v112SmQ').textContent = smCurrent.q;
+      const optsEl = document.getElementById('v112SmOpts');
+      optsEl.innerHTML = smCurrent.opts.map(o =>
+        `<button type="button" class="v112-opt-btn v112-num" data-ans="${esc(o)}">${esc(o)}</button>`
+      ).join('');
+      optsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!smTimer) return;
+          const picked = btn.getAttribute('data-ans');
+          const fb = document.getElementById('v112SmFeedback');
+          if (picked === smCurrent.ans) {
+            smScore++; smStreak++;
+            btn.classList.add('ok');
+            fb.textContent = 'Correct · ' + smCurrent.tip;
+          } else {
+            smStreak = 0;
+            btn.classList.add('bad');
+            fb.textContent = 'Answer: ' + smCurrent.ans + ' (' + smCurrent.tip + ')';
+          }
+          document.getElementById('v112SmScore').textContent = String(smScore);
+          document.getElementById('v112SmStreak').textContent = String(smStreak);
+          setTimeout(() => { if (smTimer) renderNextQ(); }, 180);
+        });
+      });
+    }
+
+    function stopSprint() {
+      if (smTimer) { clearInterval(smTimer); smTimer = null; }
+      document.getElementById('v112SmStartBtn').style.display = 'inline-flex';
+      document.getElementById('v112SmStopBtn').style.display = 'none';
+      const prevBest = loadJ(bestKey, 0);
+      if (smScore > prevBest) {
+        saveJ(bestKey, smScore);
+        bestEl.textContent = String(smScore);
+      }
+    }
+
+    document.getElementById('v112SmStartBtn').addEventListener('click', () => {
+      stopSprint();
+      smLeft = 60; smScore = 0; smStreak = 0;
+      document.getElementById('v112SmTime').textContent = '60s';
+      document.getElementById('v112SmScore').textContent = '0';
+      document.getElementById('v112SmStreak').textContent = '0';
+      document.getElementById('v112SmFeedback').textContent = '';
+      document.getElementById('v112SmStartBtn').style.display = 'none';
+      document.getElementById('v112SmStopBtn').style.display = 'inline-flex';
+      renderNextQ();
+      smTimer = setInterval(() => {
+        smLeft--;
+        document.getElementById('v112SmTime').textContent = smLeft + 's';
+        if (smLeft <= 0) {
+          stopSprint();
+          document.getElementById('v112SmQ').textContent = `Sprint Complete: ${smScore} correct in 60s`;
+          document.getElementById('v112SmOpts').innerHTML = '';
+        }
+      }, 1000);
+    });
+    document.getElementById('v112SmStopBtn').addEventListener('click', stopSprint);
+
+    card.querySelectorAll('[data-v112-sm-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('[data-v112-sm-cat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        smCat = btn.getAttribute('data-v112-sm-cat');
+        if (smTimer) renderNextQ();
+      });
+    });
+
+    function renderFormulas() {
+      const q = (document.getElementById('v112FormulaSearch').value || '').toLowerCase().trim();
+      const c = document.getElementById('v112FormulaCat').value;
+      const list = FORMULAS.filter(f => (c === 'All' || f.cat === c) && (!q || (f.title + ' ' + f.formula + ' ' + f.tip + ' ' + f.cat).toLowerCase().includes(q)));
+      document.getElementById('v112FormulaGrid').innerHTML = list.map(f => `
+        <div class="v112-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:var(--text-primary,#f1f5f9);">${esc(f.title)}</strong>
+            <span class="v112-tag">${esc(f.cat)}</span>
+          </div>
+          <div class="v112-formula-expr">${esc(f.formula)}</div>
+          <div class="v112-sub">${esc(f.tip)}</div>
+        </div>
+      `).join('') || '<div class="v112-sub">No matching formulas found.</div>';
+    }
+    document.getElementById('v112FormulaSearch').addEventListener('input', renderFormulas);
+    document.getElementById('v112FormulaCat').addEventListener('change', renderFormulas);
+    renderFormulas();
+
+    card.querySelectorAll('[data-v112-sm-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('[data-v112-sm-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = btn.getAttribute('data-v112-sm-mode');
+        document.getElementById('v112SmDrillPane').style.display = m === 'drill' ? 'block' : 'none';
+        document.getElementById('v112SmVaultPane').style.display = m === 'vault' ? 'block' : 'none';
+        if (m !== 'drill') stopSprint();
+      });
+    });
+  }
+
+  // =========================================================================
+  // 2. HIGH-FREQUENCY SSC VOCABULARY VAULT WITH 48H SRS (inside #tab-ows)
+  // =========================================================================
+  function mountVocabVault() {
+    const tab = document.getElementById('tab-ows');
+    if (!tab || document.getElementById('v112VocabCard')) return;
+
+    const SRS_KEY = 'v112_vocab_srs';
+    function getSrs() { return loadJ(SRS_KEY, {}); }
+    function setSrs(data) { saveJ(SRS_KEY, data); syncIntoAppState('v112VocabSRS', data); }
+
+    const wrap = document.createElement('div');
+    wrap.id = 'v112VocabCard';
+    wrap.className = 'v112-card';
+    wrap.style.marginBottom = '16px';
+    wrap.innerHTML = `
+      <div class="v112-head">
+        <div>
+          <div class="v112-title">High-Frequency SSC Vocab Vault — Idioms, Syn/Ant &amp; Confusing Words (48h SRS)</div>
+          <div class="v112-sub">${VOCAB.length} exam-tested PYQ entries with root cues, 4-option elimination quiz &amp; automatic 48-hour spaced repetition.</div>
+        </div>
+        <div class="v112-pills">
+          <button type="button" class="v112-pill active" data-v112-vm="quiz">Elimination Quiz</button>
+          <button type="button" class="v112-pill" data-v112-vm="cards">Flashcards &amp; Cues</button>
+        </div>
+      </div>
+      <div class="v112-pills" style="margin-bottom:12px;">
+        <button type="button" class="v112-pill active" data-v112-vc="All">All (${VOCAB.length})</button>
+        <button type="button" class="v112-pill" data-v112-vc="Due" id="v112VocabDueBtn">Due SRS (0)</button>
+        <button type="button" class="v112-pill" data-v112-vc="Idioms">Idioms</button>
+        <button type="button" class="v112-pill" data-v112-vc="Synonyms">Synonyms</button>
+        <button type="button" class="v112-pill" data-v112-vc="Antonyms">Antonyms</button>
+        <button type="button" class="v112-pill" data-v112-vc="Confusing">Confusing Words</button>
+      </div>
+      <div id="v112VocabQuizPane" class="v112-drill-box" style="text-align:left;"></div>
+      <div id="v112VocabCardsPane" style="display:none;">
+        <input type="search" id="v112VocabSearch" class="v112-input" placeholder="Search word, idiom, or root cue..." style="width:100%;margin-bottom:10px;">
+        <div id="v112VocabGrid" class="v112-grid"></div>
+      </div>
+    `;
+    tab.insertBefore(wrap, tab.firstChild);
+
+    let vCat = 'All', vMode = 'quiz', qIdx = 0;
+
+    function getDueList() {
+      const srs = getSrs(), now = Date.now();
+      return VOCAB.filter(v => srs[v.word] && srs[v.word].due <= now);
+    }
+    function updateDuePill() {
+      const due = getDueList().length;
+      const btn = document.getElementById('v112VocabDueBtn');
+      if (btn) btn.textContent = `Due SRS (${due})`;
+    }
+    function filteredList() {
+      if (vCat === 'Due') return getDueList();
+      if (vCat === 'All') return VOCAB;
+      return VOCAB.filter(v => v.cat === vCat);
+    }
+
+    function recordSrs(word, correct) {
+      const srs = getSrs();
+      const prev = srs[word] || { streak: 0, due: 0 };
+      const now = Date.now();
+      if (correct) {
+        const st = prev.streak + 1;
+        const hrs = st === 1 ? 48 : st === 2 ? 120 : 336;
+        srs[word] = { streak: st, due: now + hrs * 3600 * 1000 };
+      } else {
+        srs[word] = { streak: 0, due: now + 12 * 3600 * 1000 };
+      }
+      setSrs(srs);
+      updateDuePill();
+    }
+
+    function renderQuiz() {
+      const list = filteredList();
+      const pane = document.getElementById('v112VocabQuizPane');
+      if (!list.length) {
+        pane.innerHTML = `<div style="text-align:center;padding:12px;"><strong>No cards due right now!</strong><div class="v112-sub">Switch to All or another category to practice new words.</div></div>`;
+        return;
+      }
+      const item = list[qIdx % list.length];
+      const correctOpt = item.opts[0];
+      const shuffled = item.opts.slice().sort(() => Math.random() - 0.5);
+      pane.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <span class="v112-tag">${esc(item.cat)}</span>
+          <span class="v112-sub v112-num">Card ${(qIdx % list.length) + 1} / ${list.length}</span>
+        </div>
+        <div style="font-size:20px;font-weight:800;color:var(--text-primary,#f8fafc);margin:6px 0;">${esc(item.word)}</div>
+        <div class="v112-opt-grid">
+          ${shuffled.map(o => `<button type="button" class="v112-opt-btn" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}
+        </div>
+        <div id="v112VocabReveal" style="display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(59,130,246,0.08);">
+          <div style="font-size:13px;color:var(--text-primary,#f1f5f9);"><strong>Meaning:</strong> ${esc(item.meaning)}</div>
+          <div class="v112-sub" style="margin-top:4px;"><strong>Root / Cue:</strong> ${esc(item.cue)}</div>
+          <div class="v112-sub" style="margin-top:4px;"><em>${esc(item.ex)}</em></div>
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="v112-btn v112-btn-primary" id="v112VocabNextBtn">Next Card →</button>
+        </div>
+      `;
+      let answered = false;
+      pane.querySelectorAll('.v112-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const ok = btn.getAttribute('data-opt') === correctOpt;
+          btn.classList.add(ok ? 'ok' : 'bad');
+          if (!ok) {
+            pane.querySelectorAll('.v112-opt-btn').forEach(b => {
+              if (b.getAttribute('data-opt') === correctOpt) b.classList.add('ok');
+            });
+          }
+          recordSrs(item.word, ok);
+          document.getElementById('v112VocabReveal').style.display = 'block';
+        });
+      });
+      document.getElementById('v112VocabNextBtn').addEventListener('click', () => {
+        qIdx++;
+        renderQuiz();
+      });
+    }
+
+    function renderCards() {
+      const q = (document.getElementById('v112VocabSearch').value || '').toLowerCase().trim();
+      const list = filteredList().filter(v => !q || (v.word + ' ' + v.meaning + ' ' + v.cue).toLowerCase().includes(q));
+      document.getElementById('v112VocabGrid').innerHTML = list.map(v => `
+        <div class="v112-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:14px;color:var(--text-primary,#f8fafc);">${esc(v.word)}</strong>
+            <span class="v112-tag">${esc(v.cat)}</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-primary,#e2e8f0);margin:6px 0;">${esc(v.meaning)}</div>
+          <div class="v112-sub"><strong>Cue:</strong> ${esc(v.cue)}</div>
+        </div>
+      `).join('') || '<div class="v112-sub">No matching entries.</div>';
+    }
+
+    wrap.querySelectorAll('[data-v112-vc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wrap.querySelectorAll('[data-v112-vc]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        vCat = btn.getAttribute('data-v112-vc');
+        qIdx = 0;
+        if (vMode === 'quiz') renderQuiz(); else renderCards();
+      });
+    });
+    wrap.querySelectorAll('[data-v112-vm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wrap.querySelectorAll('[data-v112-vm]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        vMode = btn.getAttribute('data-v112-vm');
+        document.getElementById('v112VocabQuizPane').style.display = vMode === 'quiz' ? 'block' : 'none';
+        document.getElementById('v112VocabCardsPane').style.display = vMode === 'cards' ? 'block' : 'none';
+        if (vMode === 'quiz') renderQuiz(); else renderCards();
+      });
+    });
+    document.getElementById('v112VocabSearch').addEventListener('input', renderCards);
+    updateDuePill();
+    renderQuiz();
+  }
+
+  // =========================================================================
+  // 3. PERSONAL MISTAKE NOTEBOOK & SHORTCUT NOTES (inside #dashPanel-analytics)
+  // =========================================================================
+  function mountMistakeNotebook() {
+    const host = document.getElementById('dashPanel-analytics');
+    if (!host || document.getElementById('v112MistakeNotebookCard')) return;
+
+    const NOTES_KEY = 'v112_mistake_notes';
+    function getNotes() {
+      const local = loadJ(NOTES_KEY, null);
+      if (Array.isArray(local)) return local;
+      const st = readAppState();
+      return Array.isArray(st.v112Notes) ? st.v112Notes : [];
+    }
+    function setNotes(arr) {
+      saveJ(NOTES_KEY, arr);
+      syncIntoAppState('v112Notes', arr);
+    }
+
+    const card = document.createElement('div');
+    card.id = 'v112MistakeNotebookCard';
+    card.className = 'v112-card';
+    card.innerHTML = `
+      <div class="v112-head">
+        <div>
+          <div class="v112-title">Personal Mistake Notebook &amp; Shortcut Notes</div>
+          <div class="v112-sub">Log tricky questions with 1-line shortcuts, tag by error type, auto-sync to your cloud state &amp; print filtered revision sheets.</div>
+        </div>
+        <div class="v112-pills">
+          <button type="button" class="v112-btn" id="v112NotesPrintBtn">Print Revision Sheet</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+        <select id="v112NoteSubj" class="v112-select">
+          <option value="Quant">Quant</option>
+          <option value="Reasoning">Reasoning</option>
+          <option value="English">English</option>
+          <option value="GS">GS / Static</option>
+          <option value="Computer">Computer (CKT)</option>
+        </select>
+        <select id="v112NoteErr" class="v112-select">
+          <option value="Concept">Concept Gap</option>
+          <option value="Silly">Silly Mistake</option>
+          <option value="Time Trap">Time Trap (&gt;75s)</option>
+          <option value="Guess">Wild Guess</option>
+        </select>
+        <input type="text" id="v112NoteRef" class="v112-input" placeholder="Question / Topic (e.g. T2 Mock 4 Q19)">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <input type="text" id="v112NoteText" class="v112-input" placeholder="1-line shortcut or fix to remember..." style="flex:1;min-width:220px;">
+        <button type="button" class="v112-btn v112-btn-primary" id="v112NoteAddBtn">+ Save Note</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <select id="v112NoteFilterSubj" class="v112-select">
+          <option value="All">All Subjects</option>
+          <option value="Quant">Quant</option>
+          <option value="Reasoning">Reasoning</option>
+          <option value="English">English</option>
+          <option value="GS">GS / Static</option>
+          <option value="Computer">Computer (CKT)</option>
+        </select>
+        <select id="v112NoteFilterErr" class="v112-select">
+          <option value="All">All Error Types</option>
+          <option value="Concept">Concept Gap</option>
+          <option value="Silly">Silly Mistake</option>
+          <option value="Time Trap">Time Trap</option>
+          <option value="Guess">Wild Guess</option>
+        </select>
+        <button type="button" class="v112-pill" id="v112NoteStarOnly">★ Starred Only</button>
+        <input type="search" id="v112NoteSearch" class="v112-input" placeholder="Filter notes..." style="flex:1;min-width:150px;">
+      </div>
+      <div id="v112NotesList" class="v112-grid"></div>
+    `;
+
+    const anchor = document.getElementById('v101AutoMistakeCard');
+    if (anchor && anchor.parentNode === host) {
+      anchor.insertAdjacentElement('afterend', card);
+    } else {
+      host.appendChild(card);
+    }
+
+    let starOnly = false;
+    function getFilteredNotes() {
+      const fSubj = document.getElementById('v112NoteFilterSubj').value;
+      const fErr = document.getElementById('v112NoteFilterErr').value;
+      const q = (document.getElementById('v112NoteSearch').value || '').toLowerCase().trim();
+      return getNotes().filter(n =>
+        (fSubj === 'All' || n.subj === fSubj) &&
+        (fErr === 'All' || n.err === fErr) &&
+        (!starOnly || n.star) &&
+        (!q || (n.ref + ' ' + n.note + ' ' + n.subj).toLowerCase().includes(q))
+      );
+    }
+
+    function errCls(err) {
+      if (err === 'Silly') return 'silly';
+      if (err === 'Concept') return 'concept';
+      if (err === 'Time Trap') return 'timetrap';
+      return 'guess';
+    }
+
+    function renderNotes() {
+      const list = getFilteredNotes();
+      const box = document.getElementById('v112NotesList');
+      if (!list.length) {
+        box.innerHTML = '<div class="v112-sub">No saved notes yet. Add a 1-line shortcut above after reviewing any mock or practice question.</div>';
+        return;
+      }
+      box.innerHTML = list.map(n => `
+        <div class="v112-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+            <div>
+              <span class="v112-tag">${esc(n.subj)}</span>
+              <span class="v112-tag ${errCls(n.err)}">${esc(n.err)}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="v112-pill" data-star-id="${esc(n.id)}" style="min-height:30px;padding:2px 8px;">${n.star ? '★' : '☆'}</button>
+              <button type="button" class="v112-pill" data-del-id="${esc(n.id)}" style="min-height:30px;padding:2px 8px;">✕</button>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-primary,#f8fafc);">${esc(n.ref || 'General Shortcut')}</div>
+          <div style="font-size:13px;color:var(--text-primary,#e2e8f0);margin-top:4px;">${esc(n.note)}</div>
+          <div class="v112-sub" style="margin-top:6px;font-size:11px;">${esc(n.date || '')}</div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-star-id]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-star-id');
+          const all = getNotes().map(x => x.id === id ? Object.assign({}, x, { star: !x.star }) : x);
+          setNotes(all);
+          renderNotes();
+        });
+      });
+      box.querySelectorAll('[data-del-id]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-del-id');
+          setNotes(getNotes().filter(x => x.id !== id));
+          renderNotes();
+        });
+      });
+    }
+
+    document.getElementById('v112NoteAddBtn').addEventListener('click', () => {
+      const noteEl = document.getElementById('v112NoteText');
+      const refEl = document.getElementById('v112NoteRef');
+      const note = (noteEl.value || '').trim();
+      if (!note) return;
+      const all = getNotes();
+      all.unshift({
+        id: 'n_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        subj: document.getElementById('v112NoteSubj').value,
+        err: document.getElementById('v112NoteErr').value,
+        ref: (refEl.value || '').trim(),
+        note,
+        star: false,
+        date: todayKey()
+      });
+      setNotes(all);
+      noteEl.value = '';
+      refEl.value = '';
+      renderNotes();
+    });
+
+    ['v112NoteFilterSubj', 'v112NoteFilterErr'].forEach(id => document.getElementById(id).addEventListener('change', renderNotes));
+    document.getElementById('v112NoteSearch').addEventListener('input', renderNotes);
+    document.getElementById('v112NoteStarOnly').addEventListener('click', (e) => {
+      starOnly = !starOnly;
+      e.currentTarget.classList.toggle('active', starOnly);
+      renderNotes();
+    });
+
+    document.getElementById('v112NotesPrintBtn').addEventListener('click', () => {
+      const list = getFilteredNotes();
+      const w = window.open('', '_blank', 'width=820,height=900');
+      if (!w) return;
+      w.document.write(`<!doctype html><html><head><title>CGL-Buddy Revision Notes</title><style>
+        body{font-family:system-ui,-apple-system,sans-serif;color:#111;padding:24px;line-height:1.45}
+        h1{font-size:20px;margin:0 0 4px} .sub{color:#555;font-size:12px;margin-bottom:16px}
+        table{width:100%;border-collapse:collapse;font-size:13px}
+        th,td{border:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}
+        th{background:#f3f4f6}
+      </style></head><body>
+        <h1>CGL-Buddy — Personal Mistake &amp; Shortcut Revision Sheet</h1>
+        <div class="sub">Generated ${todayKey()} · ${list.length} notes</div>
+        <table><thead><tr><th>Subject</th><th>Error</th><th>Topic / Ref</th><th>Shortcut / Fix</th></tr></thead><tbody>
+        ${list.map(n => `<tr><td>${esc(n.subj)}</td><td>${esc(n.err)}</td><td>${esc(n.ref)}</td><td>${esc(n.note)}</td></tr>`).join('')}
+        </tbody></table>
+        <script>window.print();<\/script>
+      </body></html>`);
+      w.document.close();
+    });
+
+    renderNotes();
+  }
+
+  // =========================================================================
+  // 4. ADAPTIVE DAILY STUDY PLANNER & EXAM COUNTDOWN (inside #dashPanel-today)
+  // =========================================================================
+  function mountDailyPlanner() {
+    const host = document.getElementById('dashPanel-today');
+    if (!host || document.getElementById('v112DailyPlannerCard')) return;
+
+    const PLAN_KEY = 'v112_daily_planner';
+    function getPlanState() {
+      const st = loadJ(PLAN_KEY, { targetDate: '2026-09-15', doneByDay: {} });
+      if (!st.targetDate) st.targetDate = '2026-09-15';
+      if (!st.doneByDay) st.doneByDay = {};
+      return st;
+    }
+    function savePlanState(p) {
+      saveJ(PLAN_KEY, p);
+      syncIntoAppState('v112Planner', p);
+    }
+
+    function detectWeakSubject() {
+      const st = readAppState();
+      const hist = Array.isArray(st.mockHistory) ? st.mockHistory : [];
+      if (!hist.length) return 'Quant & Reasoning';
+      const sums = { Quant: [0,0], Reasoning: [0,0], English: [0,0], GS: [0,0] };
+      hist.slice(-5).forEach(m => {
+        const sec = m.sections || m.sectionScores || {};
+        Object.keys(sums).forEach(k => {
+          if (sec[k] && typeof sec[k].acc === 'number') { sums[k][0] += sec[k].acc; sums[k][1]++; }
+        });
+      });
+      let worst = 'Quant', worstVal = 101;
+      Object.keys(sums).forEach(k => {
+        if (sums[k][1] > 0) {
+          const avg = sums[k][0] / sums[k][1];
+          if (avg < worstVal) { worstVal = avg; worst = k; }
+        }
+      });
+      return worst;
+    }
+
+    const card = document.createElement('div');
+    card.id = 'v112DailyPlannerCard';
+    card.className = 'v112-card';
+    card.style.marginBottom = '16px';
+    card.innerHTML = `
+      <div class="v112-head">
+        <div>
+          <div class="v112-title">Adaptive Daily Study Planner &amp; Exam Countdown</div>
+          <div class="v112-sub" id="v112PlanSub">Tailored daily blocks synced to your target date and recent mock performance.</div>
+        </div>
+        <div class="v112-pills">
+          <span class="v112-tag v112-num" id="v112DaysLeftBadge">-- days left</span>
+          <input type="date" id="v112TargetDateInput" class="v112-input" style="min-height:36px;padding:4px 8px;font-size:12.5px;" title="Target Exam Date">
+        </div>
+      </div>
+      <div id="v112PlanRows"></div>
+    `;
+    const hype = document.getElementById('dailyHypeCard');
+    if (hype && hype.parentNode === host) {
+      hype.insertAdjacentElement('afterend', card);
+    } else {
+      host.insertBefore(card, host.firstChild);
+    }
+
+    function jumpTo(tabName) {
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (btn) btn.click();
+    }
+
+    function renderPlanner() {
+      const p = getPlanState();
+      const dtInput = document.getElementById('v112TargetDateInput');
+      dtInput.value = p.targetDate;
+      const diffMs = new Date(p.targetDate + 'T09:00:00').getTime() - Date.now();
+      const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+      const phase = daysLeft <= 30 ? 'Final 30-Day Sprint' : daysLeft <= 90 ? 'Mock & Accuracy Ramp-Up' : 'Core Mastery Phase';
+      document.getElementById('v112DaysLeftBadge').textContent = `${daysLeft} days · ${phase}`;
+
+      const weak = detectWeakSubject();
+      const day = todayKey();
+      const doneMap = p.doneByDay[day] || {};
+
+      const tasks = [
+        { id: 'mock', title: '1 Daily Full Mock + Full Post-Test Re-Analysis', meta: '60–120 min · Strict CBT Mode', tab: 'redgate' },
+        { id: 'weak', title: `Targeted Weak-Area Fix: ${weak} (25–30 Qs)`, meta: 'Auto-picked from recent mock trends', tab: 'dungeon' },
+        { id: 'speed', title: 'Speed Math 60s Sprint + Formula Vault Check', meta: '10 min · Calculation Gym', tab: 'arena' },
+        { id: 'vocab', title: 'SSC Vocab SRS Due Cards + Tier-2 RC / Grammar', meta: '20 min · Vocab Vault', tab: 'ows' },
+        { id: 'dest', title: 'DEST 15-Min Typing Audit + Computer CKT 10 Qs', meta: '20 min · Gate 2 & Gate 3 Safety', tab: 'arena' }
+      ];
+
+      const completedCount = tasks.filter(t => doneMap[t.id]).length;
+      document.getElementById('v112PlanSub').textContent = `${completedCount}/${tasks.length} blocks completed today · Focus priority: ${weak}`;
+
+      const rowsEl = document.getElementById('v112PlanRows');
+      rowsEl.innerHTML = tasks.map(t => {
+        const isDone = !!doneMap[t.id];
+        return `
+          <div class="v112-plan-row ${isDone ? 'done' : ''}">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
+              <input type="checkbox" data-plan-chk="${t.id}" ${isDone ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--accent,#3b82f6);">
+              <div>
+                <div class="v112-plan-lbl" style="font-size:13.5px;font-weight:600;color:var(--text-primary,#f1f5f9);">${esc(t.title)}</div>
+                <div class="v112-sub">${esc(t.meta)}</div>
+              </div>
+            </label>
+            <button type="button" class="v112-pill" data-plan-jump="${t.tab}">Open</button>
+          </div>
+        `;
+      }).join('');
+
+      rowsEl.querySelectorAll('[data-plan-chk]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const st = getPlanState();
+          if (!st.doneByDay[day]) st.doneByDay[day] = {};
+          st.doneByDay[day][chk.getAttribute('data-plan-chk')] = chk.checked;
+          savePlanState(st);
+          renderPlanner();
+        });
+      });
+      rowsEl.querySelectorAll('[data-plan-jump]').forEach(btn => {
+        btn.addEventListener('click', () => jumpTo(btn.getAttribute('data-plan-jump')));
+      });
+    }
+
+    document.getElementById('v112TargetDateInput').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const st = getPlanState();
+      st.targetDate = e.target.value;
+      savePlanState(st);
+      renderPlanner();
+    });
+
+    renderPlanner();
+  }
+
+  // =========================================================================
+  // 5. PWA AUTO-UPDATE BANNER (ZERO-STALE CACHE ON TABLET & DESKTOP)
+  // =========================================================================
+  function mountPwaUpdateToast() {
+    if (document.getElementById('v112UpdateToast')) return;
+    const toast = document.createElement('div');
+    toast.id = 'v112UpdateToast';
+    toast.innerHTML = `
+      <span>New CGL-Buddy update ready</span>
+      <button type="button" class="v112-btn v112-btn-primary" id="v112ReloadBtn" style="min-height:36px;padding:6px 12px;">Tap to refresh</button>
+      <button type="button" class="v112-pill" id="v112DismissToast" style="min-height:32px;padding:4px 8px;">✕</button>
+    `;
+    document.body.appendChild(toast);
+
+    let waitingWorker = null;
+    function showToast(w) {
+      waitingWorker = w || waitingWorker;
+      toast.classList.add('show');
+    }
+    document.getElementById('v112ReloadBtn').addEventListener('click', () => {
+      if (waitingWorker) {
+        try { waitingWorker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+      }
+      window.location.reload();
+    });
+    document.getElementById('v112DismissToast').addEventListener('click', () => {
+      toast.classList.remove('show');
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      navigator.serviceWorker.getRegistration().then(reg => {
+        if (!reg) return;
+        if (reg.waiting) showToast(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              showToast(nw);
+            }
+          });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      }).catch(() => {});
+
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded) return;
+        reloaded = true;
+        showToast(null);
+      });
+    }
+  }
+
+  function initAll() {
+    mountSpeedMathGym();
+    mountVocabVault();
+    mountMistakeNotebook();
+    mountDailyPlanner();
+    mountPwaUpdateToast();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,10 +1,16 @@
-const CACHE = 'cgl-buddy-v111-ckt-reasoning-grammar-zen';
+const CACHE = 'cgl-buddy-v112-speedmath-vocab-notes-planner';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (e) => {
@@ -22,7 +28,6 @@ self.addEventListener('fetch', (e) => {
 
   const isNav = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isNav) {
-    // Network-First for HTML so deployed GitHub Pages updates appear immediately on first load
     e.respondWith(
       fetch(e.request).then(res => {
         if (res && res.ok) {
