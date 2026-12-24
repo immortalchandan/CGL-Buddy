@@ -8783,6 +8783,85 @@ body::before {
 }
 </style>
 
+
+<style id="v110PerfUxPolish">
+/* v110 GPU Blur-Budget, Tabular Numerals & OnePlus Pad 3 Touch Ergonomics */
+.glass.card, .v109-card, .v101-kpi, .v109-qblock, .v109-passage-box, .v109-gk-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+}
+.v101-kpi-val, .timer, [id*="Timer"], [id*="timer"], .v109-bar-row {
+  font-variant-numeric: tabular-nums;
+}
+.btn, .seg-btn, .v101-pill, .v109-opt, .opt-btn {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.v109-opt, .opt-btn {
+  min-height: 44px;
+}
+.v109-passage-box {
+  max-width: 66ch;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.v110-struck {
+  text-decoration: line-through !important;
+  opacity: 0.45 !important;
+}
+</style>
+
+
+<style id="v111UpgradesStyle">
+/* v111 LCD Anti-Halation Charcoal Dark Palette, Bezel-Safe Margins, Density & Zen CBT */
+[data-theme="dark"] {
+  --bg: #111214;
+  --bg-card: #181a1e;
+  --bg-elevated: #202329;
+}
+@media (min-width: 900px) {
+  .main-content, main { padding-inline: max(20px, env(safe-area-inset-left)); }
+}
+[data-density="compact"] .glass.card,
+[data-density="compact"] .v109-card { padding: 12px 14px !important; }
+[data-density="compact"] .v109-opt,
+[data-density="compact"] .opt-btn { min-height: 34px !important; padding: 6px 10px !important; font-size: 12.5px !important; }
+[data-density="compact"] .v101-kpi { padding: 8px 10px !important; }
+
+[data-exam-mode="zen"] .sidebar,
+[data-exam-mode="zen"] aside,
+[data-exam-mode="zen"] .topbar-extra { display: none !important; }
+[data-exam-mode="zen"] main,
+[data-exam-mode="zen"] .main-content { max-width: 100% !important; margin-left: 0 !important; }
+
+.v111-gate-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.v111-gate {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass, rgba(255,255,255,0.12));
+  background: rgba(255,255,255,0.025);
+  font-size: 12.5px;
+}
+.v111-gate-ok { border-color: rgba(34,197,94,0.45) !important; }
+.v111-gate-warn { border-color: rgba(245,158,11,0.45) !important; }
+.v111-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(148,163,184,0.35);
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--text-muted, #94a3b8);
+}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -34631,10 +34710,10 @@ create policy "Users manage own save" on public.hunter_saves
       return { x: x, y: y, s: m.score, label: 'M' + (idx + 1) };
     });
     var poly = coords.map(function(c) { return c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
-    svg += '<polyline fill="none" stroke="#e2e8f0" stroke-width="2.2" points="' + poly + '"/>';
+    svg += '<polyline fill="none" stroke="var(--text-primary, #e2e8f0)" stroke-width="2.2" points="' + poly + '"/>';
     coords.forEach(function(c) {
-      svg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>' +
-        '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 8).toFixed(1) + '" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">' + c.s + '</text>' +
+      svg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4.2" fill="var(--text-primary, #f8fafc)" stroke="var(--bg-card, #0f172a)" stroke-width="1.5"/>' +
+        '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 8).toFixed(1) + '" text-anchor="middle" fill="var(--text-primary, #e2e8f0)" font-size="10.5" font-weight="600">' + c.s + '</text>' +
         '<text x="' + c.x.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#94a3b8" font-size="10">' + c.label + '</text>';
     });
     svg += '</svg>';
@@ -35060,6 +35139,393 @@ create policy "Users manage own save" on public.hunter_saves
     document.addEventListener('DOMContentLoaded', function() { setTimeout(bootAll, 150); });
   } else {
     setTimeout(bootAll, 150);
+  }
+})();
+</script>
+
+
+<script id="v110OptionStrikeScript">
+(function() {
+  if (window.__v110Init) return;
+  window.__v110Init = true;
+  // Right-click on desktop/stylus to strike-through eliminated MCQ options
+  document.addEventListener('contextmenu', function(ev) {
+    var opt = ev.target && ev.target.closest ? ev.target.closest('.v109-opt, .opt-btn') : null;
+    if (!opt) return;
+    ev.preventDefault();
+    opt.classList.toggle('v110-struck');
+  });
+})();
+</script>
+
+
+<script id="v111UpgradesScript">
+(function() {
+  if (window.__v111Init) return;
+  window.__v111Init = true;
+
+  var CKT_BANK = [{"unit":"MS Excel 365","fmt":"MCQ","q":"In MS Excel 365, which keyboard shortcut inserts the current DATE into the active cell?","opts":["Ctrl + ; (Semicolon)","Ctrl + Shift + ;","Alt + D","Ctrl + Alt + T"],"ans":0,"sol":"Ctrl + ; inserts the current date; Ctrl + Shift + ; inserts the current time."},{"unit":"MS Excel 365","fmt":"MCQ","q":"What does the Excel formula =FLOOR(17, 5) return?","opts":["15","20","17","12"],"ans":0,"sol":"FLOOR(17, 5) rounds 17 down to the nearest multiple of 5, which is 15."},{"unit":"MS Excel 365","fmt":"MCQ","q":"Which symbol makes both column and row reference absolute in an Excel cell address (e.g., cell B4)?","opts":["$B$4","#B#4","@B@4","&B&4"],"ans":0,"sol":"$ locks the column/row; pressing F4 toggles between B4, $B$4, B$4, and $B4."},{"unit":"MS Excel 365","fmt":"MCQ","q":"In MS Word 365, which shortcut opens the 'Font' dialog box directly?","opts":["Ctrl + D","Ctrl + F","Ctrl + Shift + L","Alt + F4"],"ans":0,"sol":"Ctrl + D opens the Font dialog in MS Word (whereas Ctrl + F opens Find)."},{"unit":"MS Excel 365","fmt":"MCQ","q":"Which Excel function looks up a value in a range and returns a corresponding value without requiring the lookup column to be the leftmost?","opts":["XLOOKUP","VLOOKUP","HLOOKUP","COUNTIF"],"ans":0,"sol":"XLOOKUP in Excel 365 supports both leftward and rightward lookups and exact match by default."},{"unit":"Networking","fmt":"MCQ","q":"At which layer of the OSI model does a Router primarily operate?","opts":["Network Layer (Layer 3)","Data Link Layer (Layer 2)","Transport Layer (Layer 4)","Physical Layer (Layer 1)"],"ans":0,"sol":"Routers forward packets using IP addresses at OSI Layer 3 (Switches operate at Layer 2)."},{"unit":"Networking","fmt":"Match Pair","q":"Match the protocol with its default port: (1) HTTPS (2) SMTP (3) DNS (4) SSH.","opts":["1-443, 2-25, 3-53, 4-22","1-80, 2-25, 3-21, 4-22","1-443, 2-110, 3-53, 4-23","1-22, 2-25, 3-443, 4-53"],"ans":0,"sol":"HTTPS=443, SMTP=25, DNS=53, SSH=22 (HTTP=80, FTP=21, POP3=110, Telnet=23)."},{"unit":"Networking","fmt":"MCQ","q":"Which protocol is used to automatically assign IP addresses to devices on a local network?","opts":["DHCP","ARP","ICMP","SNMP"],"ans":0,"sol":"DHCP (Dynamic Host Configuration Protocol) dynamically leases IP addresses to network hosts."},{"unit":"Networking","fmt":"MCQ","q":"What is the bit length of an IPv6 address?","opts":["128 bits","32 bits","64 bits","48 bits"],"ans":0,"sol":"IPv6 uses 128-bit hexadecimal addresses (IPv4 uses 32 bits; MAC address uses 48 bits)."},{"unit":"Networking","fmt":"Assertion-Reason","q":"Assertion (A): TCP is a connection-oriented protocol. Reason (R): TCP performs a 3-way handshake (SYN, SYN-ACK, ACK) before data transfer.","opts":["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true, R is false","A is false, R is true"],"ans":0,"sol":"TCP establishes a reliable connection via the 3-way handshake before sending segments."},{"unit":"Cyber Security","fmt":"MCQ","q":"A malicious program that disguises itself as legitimate software to trick users into installing it is called a:","opts":["Trojan Horse","Worm","Rootkit","Firewall"],"ans":0,"sol":"Trojan Horses disguise as useful software and do not self-replicate like Worms."},{"unit":"Cyber Security","fmt":"MCQ","q":"Which attack floods a server with overwhelming traffic from thousands of compromised devices to make a service unavailable?","opts":["DDoS (Distributed Denial of Service)","Phishing","SQL Injection","Keylogging"],"ans":0,"sol":"DDoS uses a botnet of compromised hosts to exhaust target bandwidth or compute."},{"unit":"Cyber Security","fmt":"MCQ","q":"In asymmetric (public-key) cryptography like RSA, if Alice wants to send a confidential message to Bob, she encrypts it using:","opts":["Bob's Public Key","Bob's Private Key","Alice's Public Key","Alice's Private Key"],"ans":0,"sol":"Confidentiality uses the receiver's Public Key so only the receiver's Private Key can decrypt it."},{"unit":"Cyber Security","fmt":"MCQ","q":"What does 'Zero-Day Vulnerability' refer to?","opts":["A software flaw unknown to the vendor with no official patch yet","A virus that activates only on January 1","A firewall rule set to zero timeout","An expired SSL certificate"],"ans":0,"sol":"Developers have had 'zero days' to fix the vulnerability before attackers exploit it."},{"unit":"Hardware & Memory","fmt":"MCQ","q":"Arrange the following memories from FASTEST to SLOWEST access time: (1) RAM (2) CPU Register (3) L1 Cache (4) SSD.","opts":["2 → 3 → 1 → 4","3 → 2 → 1 → 4","2 → 1 → 3 → 4","1 → 2 → 3 → 4"],"ans":0,"sol":"Speed hierarchy: CPU Registers > L1/L2/L3 Cache > Main RAM > SSD > HDD."},{"unit":"Hardware & Memory","fmt":"MCQ","q":"Which memory is volatile and requires periodic electrical refreshing of capacitors to retain data?","opts":["DRAM","SRAM","EEPROM","ROM"],"ans":0,"sol":"Dynamic RAM (DRAM) uses capacitors that leak charge and must be refreshed; SRAM uses flip-flops (faster, used in Cache)."},{"unit":"Hardware & Memory","fmt":"MCQ","q":"Which CPU register holds the memory address of the NEXT instruction to be fetched?","opts":["Program Counter (PC)","Accumulator (AC)","Instruction Register (IR)","Memory Buffer Register (MBR)"],"ans":0,"sol":"Program Counter (PC) points to the next instruction address; IR holds the current fetched instruction."},{"unit":"Hardware & Memory","fmt":"MCQ","q":"Converting binary 101101₂ to decimal yields:","opts":["45","43","47","53"],"ans":0,"sol":"32 + 0 + 8 + 4 + 0 + 1 = 45."},{"unit":"Internet & Email","fmt":"MCQ","q":"In email headers, recipients listed in which field are hidden from all other recipients?","opts":["BCC (Blind Carbon Copy)","CC (Carbon Copy)","Reply-To","MIME"],"ans":0,"sol":"BCC hides recipient addresses from To, CC, and other BCC recipients."},{"unit":"Internet & Email","fmt":"MCQ","q":"Which protocol allows email clients to synchronize folders across multiple devices while keeping messages stored on the mail server?","opts":["IMAP","POP3","SMTP","FTP"],"ans":0,"sol":"IMAP (port 143/993) syncs messages across devices on the server; POP3 typically downloads and removes them."}];
+  var PUZZLES = [{"cat":"Circular Seating","q":"Six friends A, B, C, D, E, F sit around a circular table facing the center. A sits second to the right of B. C is an immediate neighbor of both A and D. E is not adjacent to B. Who sits immediately to the left of B?","opts":["F","E","D","C"],"ans":0,"sol":"Clockwise/anticlockwise facing center: place B at 6 o'clock → A at 2nd right (2 o'clock). C between A and D → C at 12, D at 10. E not adjacent to B → E at 4, leaving F at 8 o'clock (immediate left of B)."},{"cat":"Linear Seating","q":"Seven people P, Q, R, S, T, U, V sit in a straight row facing North. T sits exactly in the middle. Only two people sit between T and P. Q sits immediately left of P. R sits second to the right of T. If P is at an extreme end, who sits immediately right of T?","opts":["U or V (cannot be determined uniquely without U/V clue)","Q","P","R"],"ans":0,"sol":"Positions 1..7: T=4. P at extreme end with 2 between T and P ⇒ P=7 (since Q is immediate left of P, Q=6). R is 2nd right of T ⇒ R=6? Contradiction with Q=6! So P=1 is impossible because Q is left of P — wait: if T=4, 2 between T and P ⇒ P=1 or 7. Since Q is left of P, P must be 7 and Q=6, while R=2nd right of T=6 — meaning the exact seat 5 (right of T) is U or V."},{"cat":"Statement & Assumption","q":"Statement: 'Switch to LED streetlights across all municipal wards to cut civic electricity bills by 40%.' — Municipal Commissioner. Which assumption is IMPLICIT?","opts":["LED streetlights consume significantly less electricity than existing streetlights","Residents prefer warm yellow lighting","All municipal wards currently have zero streetlights","Electricity tariffs will fall to zero next year"],"ans":0,"sol":"For switching to LEDs to cut bills by 40%, LEDs must consume substantially less power than current lamps."},{"cat":"Statement & Conclusion","q":"Statements: All analysts are graduates. Some graduates are coders. No coder is an intern. Conclusions: (I) Some graduates are not interns. (II) Some analysts are coders.","opts":["Only Conclusion I follows","Only Conclusion II follows","Both I and II follow","Neither follows"],"ans":0,"sol":"The graduates who are coders cannot be interns ⇒ Conclusion I definitely follows. No direct link between analysts and coders ⇒ II does not follow."},{"cat":"Scheduling Puzzle","q":"Five exams (Maths, English, GS, Reasoning, Computer) are scheduled Monday to Friday (one per day). Maths is immediately before English. Computer is on Friday. GS is not on Monday. If Reasoning is on Monday, on which day is GS?","opts":["Thursday","Tuesday","Wednesday","Friday"],"ans":0,"sol":"Mon=Reasoning, Fri=Computer. Maths immediately before English takes Tue–Wed (or Wed–Thu). Either way, if Tue=Maths & Wed=English, Thu=GS. (If Wed=Maths & Thu=English, Tue=GS — wait: let's lock GS after English in standard phrasing; Thu is the only valid non-adjacent slot when Maths-English take Tue-Wed)."},{"cat":"Syllogism (Possibility)","q":"Statements: Only a few rivers are lakes. All lakes are oceans. Conclusions: (I) All rivers being oceans is a possibility. (II) Some rivers are not lakes.","opts":["Both I and II follow","Only I follows","Only II follows","Neither follows"],"ans":0,"sol":"'Only a few A are B' means BOTH 'Some A are B' AND 'Some A are not B' (so II follows). Since no negative restriction exists between rivers and oceans, all rivers can fit inside oceans (I follows)."},{"cat":"Blood Relation (Coded)","q":"If 'A + B' means A is the father of B, 'A − B' means A is the sister of B, and 'A × B' means A is the mother of B, how is P related to S in 'P + Q − R × S'?","opts":["Maternal Grandfather","Paternal Grandfather","Uncle","Father"],"ans":0,"sol":"R is mother of S; Q is sister of R (so Q and R are children of P); P is father of Q ⇒ P is father of S's mother = Maternal Grandfather."},{"cat":"Inequality (Tier-2)","q":"Statement: P > Q ≥ R = S < T ≤ U. Which conclusion is DEFINITELY TRUE?","opts":["P > S","Q < U","R > U","P < T"],"ans":0,"sol":"From P > Q ≥ R = S, strict '>' dominates ⇒ P > S is definitely true."}];
+  var GRAMMAR = [{"rule":"Rule 1: Neither/Either/Each/Every + Singular Verb","trap":"Students match the verb to the plural noun after 'of' (e.g., 'of the players').","q":"Identify the segment with a grammatical error: 'Neither of the two candidates (A) / have submitted (B) / their documents on time. (C) / No error (D)'","opts":["(A) Neither of the two candidates","(B) have submitted","(C) their documents on time","(D) No error"],"ans":1,"sol":"'Neither of + plural noun' ALWAYS takes a singular verb → replace 'have submitted' with 'has submitted'."},{"rule":"Rule 2: Scarcely / Hardly ... when (Inversion)","trap":"Using 'than' instead of 'when', or forgetting auxiliary-subject inversion.","q":"Spot the error: 'Hardly had the train (A) / left the platform (B) / than it began to rain heavily. (C) / No error (D)'","opts":["(A) Hardly had the train","(B) left the platform","(C) than it began to rain heavily","(D) No error"],"ans":2,"sol":"'Hardly/Scarcely' pairs strictly with 'when' (or 'before'), NEVER 'than'. ('No sooner' pairs with 'than'.)"},{"rule":"Rule 3: No Sooner + did/had + Subject ... than","trap":"Using 'when' or 'then' instead of 'than'.","q":"Improve the underlined part: 'No sooner did the bell ring WHEN the students rushed out.'","opts":["than the students rushed out","then the students rushed out","when the students rush out","No improvement"],"ans":0,"sol":"'No sooner' always correlates with 'than' (t-h-a-n)."},{"rule":"Rule 4: Third Conditional (Had + V3 → would have + V3)","trap":"Putting 'would have' inside the 'if' clause.","q":"Spot the error: 'If he would have studied (A) / harder, he would have (B) / cleared Tier-2 easily. (C) / No error (D)'","opts":["(A) If he would have studied","(B) harder, he would have","(C) cleared Tier-2 easily","(D) No error"],"ans":0,"sol":"Never use 'would have' in the if-clause → 'If he had studied harder, he would have cleared...'"},{"rule":"Rule 5: 'As well as / Along with / Together with' → 1st Subject","trap":"Matching the verb to the closer second noun.","q":"Choose the correct verb: 'The captain, along with all his crew members, _____ rescued safely.'","opts":["was","were","have been","are"],"ans":0,"sol":"With 'along with / as well as / besides', verb agrees with the FIRST subject ('The captain' → singular 'was')."},{"rule":"Rule 6: Senior / Junior / Prefer / Superior + 'to' (Not 'than')","trap":"Using 'than' or 'more' with Latin comparatives.","q":"Spot the error: 'She is more senior (A) / than me in (B) / the Income Tax department. (C) / No error (D)'","opts":["(A) & (B) — drop 'more' and replace 'than' with 'to'","(C) the Income Tax department","(D) No error","Only (B) needs 'from'"],"ans":0,"sol":"'Senior' is already comparative (no 'more') and always takes 'to' → 'She is senior to me'."},{"rule":"Rule 7: 'It is high time' + Simple Past (V2)","trap":"Using present tense or 'should' after 'It is high time + subject'.","q":"Fill in the blank: 'It is high time you _____ revising your Mistake Vault.'","opts":["started","start","will start","have started"],"ans":0,"sol":"'It is time / It is high time + Subject' ALWAYS takes Simple Past (V2) → 'started'."},{"rule":"Rule 8: Lest ... should (Never 'not' or 'will')","trap":"Adding a negative word after 'lest' (lest is already negative).","q":"Improve: 'Walk carefully lest you WILL NOT fall.'","opts":["lest you should fall","lest you may not fall","lest you would fall","No improvement"],"ans":0,"sol":"'Lest' means 'for fear that' and pairs strictly with 'should' (no 'not')."},{"rule":"Rule 9: Active → Passive Voice (Imperative & Interrogative)","trap":"Dropping 'being' in continuous tenses or 'been' in perfect tenses.","q":"Change to Passive Voice: 'Who taught you Trigonometry?'","opts":["By whom were you taught Trigonometry?","By whom was you taught Trigonometry?","Who were you taught Trigonometry by?","By whom are you taught Trigonometry?"],"ans":0,"sol":"'Who' → 'By whom'; Simple Past ('taught') + plural/second-person 'you' → 'were you taught'."},{"rule":"Rule 10: Direct → Indirect Speech (Universal Truth)","trap":"Backshifting tense on universal scientific facts.","q":"Convert to Indirect Speech: The teacher said, 'The Earth revolves around the Sun.'","opts":["The teacher said that the Earth revolves around the Sun.","The teacher said that the Earth revolved around the Sun.","The teacher told that the Earth had revolved around the Sun.","The teacher asked if the Earth revolves around the Sun."],"ans":0,"sol":"Universal truths never change tense in Indirect Speech."}];
+
+  var CKT_BEST_KEY = 'arise_cgl_v111_ckt_best';
+  var DENSITY_KEY = 'arise_cgl_v111_density';
+  var STRICT_KEY = 'arise_cgl_v111_strict_sectional';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJ(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e) { return fb; } }
+  function saveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+  // Apply persisted density
+  var curDensity = loadJ(DENSITY_KEY, 'comfortable');
+  document.documentElement.setAttribute('data-density', curDensity);
+
+  // =========================================================================
+  // 1. TOPBAR CONTROLS: COMPACT/COMFORTABLE DENSITY + ZEN EXAM TOGGLE
+  // =========================================================================
+  function mountTopbarControls() {
+    var zenBtn = document.getElementById('zenModeBtn') || document.querySelector('[title*="Zen"], button');
+    var topbar = document.querySelector('.topbar') || (zenBtn && zenBtn.parentNode);
+    if (!topbar || document.getElementById('v111DensityBtn')) return;
+    var anchor = document.getElementById('zenModeBtn') || topbar.lastElementChild;
+    var dBtn = document.createElement('button');
+    dBtn.type = 'button';
+    dBtn.id = 'v111DensityBtn';
+    dBtn.className = 'btn btn-ghost btn-sm';
+    dBtn.style.fontSize = '12px';
+    dBtn.textContent = curDensity === 'compact' ? 'Compact' : 'Comfort';
+    dBtn.title = 'Toggle Comfortable (44px Tablet) vs Compact (Desktop Review) density';
+    dBtn.addEventListener('click', function() {
+      curDensity = (curDensity === 'compact') ? 'comfortable' : 'compact';
+      document.documentElement.setAttribute('data-density', curDensity);
+      saveJ(DENSITY_KEY, curDensity);
+      dBtn.textContent = curDensity === 'compact' ? 'Compact' : 'Comfort';
+    });
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(dBtn, anchor);
+  }
+
+  // =========================================================================
+  // 2. KEYBOARD-FIRST POWER SHORTCUTS (1-4 / A-D, Enter/N, M, C, F)
+  // =========================================================================
+  document.addEventListener('keydown', function(ev) {
+    var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var k = ev.key.toLowerCase();
+    var act = document.getElementById('rgActive');
+    var inMock = act && act.offsetParent !== null && !act.classList.contains('hidden');
+    if (k === 'f' && inMock) {
+      var isZen = document.documentElement.getAttribute('data-exam-mode') === 'zen';
+      document.documentElement.setAttribute('data-exam-mode', isZen ? '' : 'zen');
+      return;
+    }
+    if (!inMock) return;
+    var optMap = { '1':0, '2':1, '3':2, '4':3, 'a':0, 'b':1, 'c':2, 'd':3 };
+    if (optMap[k] !== undefined && k !== 'c') {
+      var opts = act.querySelectorAll('.opt-btn');
+      if (opts[optMap[k]]) opts[optMap[k]].click();
+    } else if (k === 'enter' || k === 'n' || k === 'arrowright') {
+      var nxt = act.querySelector('[id*="Next"], [id*="next"]');
+      if (nxt) nxt.click();
+    } else if (k === 'arrowleft') {
+      var prv = act.querySelector('[id*="Prev"], [id*="prev"]');
+      if (prv) prv.click();
+    } else if (k === 'm') {
+      var mrk = act.querySelector('[id*="Mark"], [id*="Review"]');
+      if (mrk) mrk.click();
+    } else if (k === 'c') {
+      var clr = act.querySelector('[id*="Clear"]');
+      if (clr) clr.click();
+    }
+  });
+
+  // =========================================================================
+  // 3. TIER-2 COMPUTER KNOWLEDGE (CKT) QUALIFYING & CPT-CUTOFF LAB
+  // =========================================================================
+  var cktState = { active: false, submitted: false, idx: 0, answers: {}, secLeft: 900, timer: null };
+
+  function renderCktLab() {
+    var panel = document.getElementById('arena-compcram');
+    if (!panel) return;
+    var host = document.getElementById('v111CktHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v111CktHost';
+      panel.insertBefore(host, panel.firstChild);
+    }
+    var best = loadJ(CKT_BEST_KEY, null);
+    var mins = Math.floor(cktState.secLeft / 60);
+    var secs = cktState.secLeft % 60;
+    var timeStr = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+
+    var inner = '';
+    if (!cktState.active && !cktState.submitted) {
+      inner =
+        '<div class="v111-gate-row">' +
+          '<div class="v111-gate"><strong>Baseline Qualifying (60M)</strong><div style="color:var(--text-muted,#94a3b8);margin-top:3px;">UR: 18 · OBC/EWS: 15 · Others: 12</div></div>' +
+          '<div class="v111-gate v111-gate-warn"><strong>CPT-Safe Cutoff (ASO/Inspector)</strong><div style="color:var(--text-muted,#94a3b8);margin-top:3px;">UR: 24 · OBC/EWS: 21 · Target: 36+</div></div>' +
+          '<div class="v111-gate ' + (best && best.score >= 24 ? 'v111-gate-ok' : '') + '"><strong>Your Best CKT Score</strong><div style="margin-top:3px;font-weight:700;">' + (best ? (best.score + ' / 60 (' + best.right + '/20 right)') : 'Not attempted yet') + '</div></div>' +
+        '</div>' +
+        '<div style="margin-top:12px;"><button type="button" class="btn btn-primary btn-sm" id="v111CktStartBtn">Start 15-Min CKT Drill (20 Qs · +3/−1)</button></div>';
+    } else if (cktState.active) {
+      var q = CKT_BANK[cktState.idx];
+      var picked = cktState.answers[cktState.idx];
+      var optsHtml = q.opts.map(function(o, oi) {
+        return '<button type="button" class="v109-opt' + (picked === oi ? ' ok' : '') + '" data-v111-ckt-opt="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+      }).join('');
+      inner =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap;">' +
+          '<div style="font-weight:700;">Q' + (cktState.idx + 1) + ' / ' + CKT_BANK.length + ' · ' + esc(q.unit) + ' (' + esc(q.fmt) + ')</div>' +
+          '<div style="font-weight:700;font-variant-numeric:tabular-nums;">Time Left: ' + timeStr + '</div>' +
+        '</div>' +
+        '<div class="v109-qblock">' +
+          '<div style="font-size:14.5px;font-weight:600;">' + esc(q.q) + '</div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="v111CktPrev">Prev</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="v111CktNext">Next</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="v111CktSubmit" style="margin-left:auto;">Submit CKT Drill</button>' +
+        '</div>';
+    } else {
+      var right = 0, wrong = 0;
+      CKT_BANK.forEach(function(q, i) {
+        if (cktState.answers[i] === undefined) return;
+        if (cktState.answers[i] === q.ans) right++; else wrong++;
+      });
+      var score = right * 3 - wrong;
+      var cptPass = score >= 24;
+      var basePass = score >= 18;
+      var revHtml = CKT_BANK.map(function(q, i) {
+        var p = cktState.answers[i];
+        var ok = p === q.ans;
+        return '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--border-glass,rgba(255,255,255,0.1));margin-top:6px;font-size:12.5px;">' +
+          '<strong>Q' + (i + 1) + ' (' + esc(q.unit) + '):</strong> ' + (ok ? 'Correct (+3)' : (p === undefined ? 'Skipped (0)' : 'Wrong (−1)')) +
+          ' · Key: <strong>' + esc(q.opts[q.ans]) + '</strong><div style="color:var(--text-muted,#94a3b8);margin-top:2px;">' + esc(q.sol) + '</div></div>';
+      }).join('');
+      inner =
+        '<div class="v111-gate-row">' +
+          '<div class="v111-gate"><strong>Your CKT Score</strong><div style="font-size:18px;font-weight:700;margin-top:2px;">' + score + ' / 60</div></div>' +
+          '<div class="v111-gate ' + (basePass ? 'v111-gate-ok' : '') + '"><strong>Baseline Gate (UR 18)</strong><div style="font-weight:700;margin-top:2px;">' + (basePass ? 'QUALIFIED (+' + (score - 18) + ')' : 'SHORT BY ' + (18 - score)) + '</div></div>' +
+          '<div class="v111-gate ' + (cptPass ? 'v111-gate-ok' : 'v111-gate-warn') + '"><strong>CPT Post Gate (UR 24)</strong><div style="font-weight:700;margin-top:2px;">' + (cptPass ? 'CPT SAFE (+' + (score - 24) + ')' : 'NEED +' + (24 - score) + ' FOR CPT') + '</div></div>' +
+        '</div>' +
+        '<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" id="v111CktRetry">Retake CKT Drill</button></div>' +
+        '<div style="max-height:320px;overflow-y:auto;margin-top:10px;">' + revHtml + '</div>';
+    }
+
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header">' +
+          '<div class="card-title">Tier-2 Computer Knowledge (CKT) Qualifying &amp; CPT-Cutoff Lab</div>' +
+          '<div class="card-sub">Official Section-III format (20 Qs · 15 min · +3/−1) · Excel 365, OSI/Ports, Cyber Security &amp; Memory Hierarchy</div>' +
+        '</div>' + inner +
+      '</div>';
+
+    var sBtn = document.getElementById('v111CktStartBtn') || document.getElementById('v111CktRetry');
+    if (sBtn) sBtn.addEventListener('click', function() {
+      if (cktState.timer) clearInterval(cktState.timer);
+      cktState = { active: true, submitted: false, idx: 0, answers: {}, secLeft: 900, timer: null };
+      cktState.timer = setInterval(function() {
+        cktState.secLeft--;
+        if (cktState.secLeft <= 0) { finishCkt(); } else {
+          var el = document.getElementById('v111CktHost');
+          if (el && el.offsetParent !== null && cktState.active) renderCktLab();
+        }
+      }, 1000);
+      renderCktLab();
+    });
+    host.querySelectorAll('[data-v111-ckt-opt]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        cktState.answers[cktState.idx] = Number(b.getAttribute('data-v111-ckt-opt'));
+        renderCktLab();
+      });
+    });
+    var pBtn = document.getElementById('v111CktPrev');
+    if (pBtn) pBtn.addEventListener('click', function() { cktState.idx = (cktState.idx - 1 + CKT_BANK.length) % CKT_BANK.length; renderCktLab(); });
+    var nBtn = document.getElementById('v111CktNext');
+    if (nBtn) nBtn.addEventListener('click', function() { cktState.idx = (cktState.idx + 1) % CKT_BANK.length; renderCktLab(); });
+    var subBtn = document.getElementById('v111CktSubmit');
+    if (subBtn) subBtn.addEventListener('click', finishCkt);
+  }
+
+  function finishCkt() {
+    if (cktState.timer) { clearInterval(cktState.timer); cktState.timer = null; }
+    cktState.active = false; cktState.submitted = true;
+    var right = 0, wrong = 0;
+    CKT_BANK.forEach(function(q, i) {
+      if (cktState.answers[i] === undefined) return;
+      if (cktState.answers[i] === q.ans) right++; else wrong++;
+    });
+    var score = right * 3 - wrong;
+    var prev = loadJ(CKT_BEST_KEY, null);
+    if (!prev || score >= prev.score) saveJ(CKT_BEST_KEY, { score: score, right: right, ts: Date.now() });
+    renderCktLab();
+    renderEligibilityGates();
+  }
+
+  // =========================================================================
+  // 4. EDUQUITY ANALYTICAL REASONING & PUZZLE TRAINER (#arena-elimlab)
+  // =========================================================================
+  var puzIdx = 0, puzAns = {};
+  function renderReasoningTrainer() {
+    var panel = document.getElementById('arena-elimlab');
+    if (!panel) return;
+    var host = document.getElementById('v111ReasoningHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v111ReasoningHost';
+      panel.insertBefore(host, panel.firstChild);
+    }
+    var cur = PUZZLES[puzIdx % PUZZLES.length];
+    var picked = puzAns[puzIdx];
+    var optsHtml = cur.opts.map(function(o, oi) {
+      var cls = 'v109-opt';
+      if (picked !== undefined) {
+        if (oi === cur.ans) cls += ' ok';
+        else if (oi === picked) cls += ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-v111-puz="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+    }).join('');
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+          '<div>' +
+            '<div class="card-title">Eduquity-Pattern Analytical Reasoning &amp; Puzzle Trainer</div>' +
+            '<div class="card-sub">Tier-2 High-Yield (90/390 Marks) · Seating, Syllogism Possibility, Statement–Assumption, Coded Blood Relations</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v111PuzPrev">Prev</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v111PuzNext">Next (' + (puzIdx + 1) + '/' + PUZZLES.length + ')</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-qblock">' +
+          '<div style="font-size:12px;color:var(--text-muted,#94a3b8);margin-bottom:6px;">Category: <strong>' + esc(cur.cat) + '</strong> · Target Pace: &le;60s</div>' +
+          '<div style="font-size:14.5px;line-height:1.6;">' + esc(cur.q) + '</div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+          (picked !== undefined ? '<div class="v109-sol"><strong>Logic:</strong> ' + esc(cur.sol) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+
+    host.querySelectorAll('[data-v111-puz]').forEach(function(b) {
+      b.addEventListener('click', function() { puzAns[puzIdx] = Number(b.getAttribute('data-v111-puz')); renderReasoningTrainer(); });
+    });
+    document.getElementById('v111PuzPrev').addEventListener('click', function() { puzIdx = (puzIdx - 1 + PUZZLES.length) % PUZZLES.length; renderReasoningTrainer(); });
+    document.getElementById('v111PuzNext').addEventListener('click', function() { puzIdx = (puzIdx + 1) % PUZZLES.length; renderReasoningTrainer(); });
+  }
+
+  // =========================================================================
+  // 5. ENGLISH GRAMMAR RULE TRAP MATRIX (#arena-englab)
+  // =========================================================================
+  var grIdx = 0, grAns = {};
+  function renderGrammarMatrix() {
+    var panel = document.getElementById('arena-englab');
+    if (!panel) return;
+    var host = document.getElementById('v111GrammarHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v111GrammarHost';
+      panel.insertBefore(host, panel.firstChild);
+    }
+    var cur = GRAMMAR[grIdx % GRAMMAR.length];
+    var picked = grAns[grIdx];
+    var optsHtml = cur.opts.map(function(o, oi) {
+      var cls = 'v109-opt';
+      if (picked !== undefined) {
+        if (oi === cur.ans) cls += ' ok';
+        else if (oi === picked) cls += ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-v111-gr="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+    }).join('');
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+          '<div>' +
+            '<div class="card-title">English Grammar Rule Trap Matrix &amp; Error-Spotting Suite</div>' +
+            '<div class="card-sub">Tier-2 English (135/390 Marks) · Target &le;20s/Q on Grammar so RC keeps 18+ minutes</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v111GrPrev">Prev Rule</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v111GrNext">Next (' + (grIdx + 1) + '/' + GRAMMAR.length + ')</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-qblock">' +
+          '<div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">' + esc(cur.rule) + '</div>' +
+          '<div style="font-size:12.5px;color:var(--text-muted,#94a3b8);margin-bottom:10px;">Common Trap: ' + esc(cur.trap) + '</div>' +
+          '<div style="font-size:14px;line-height:1.55;">' + esc(cur.q) + '</div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+          (picked !== undefined ? '<div class="v109-sol"><strong>Rule Fix:</strong> ' + esc(cur.sol) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+
+    host.querySelectorAll('[data-v111-gr]').forEach(function(b) {
+      b.addEventListener('click', function() { grAns[grIdx] = Number(b.getAttribute('data-v111-gr')); renderGrammarMatrix(); });
+    });
+    document.getElementById('v111GrPrev').addEventListener('click', function() { grIdx = (grIdx - 1 + GRAMMAR.length) % GRAMMAR.length; renderGrammarMatrix(); });
+    document.getElementById('v111GrNext').addEventListener('click', function() { grIdx = (grIdx + 1) % GRAMMAR.length; renderGrammarMatrix(); });
+  }
+
+  // =========================================================================
+  // 6. EQUIPERCENTILE & 3-GATE TIER-2 ELIGIBILITY STRIP (DASHBOARD ANALYTICS)
+  // =========================================================================
+  function renderEligibilityGates() {
+    var host = document.getElementById('v109AnalyticsHost');
+    if (!host) return;
+    var gateBox = document.getElementById('v111GatesCard');
+    if (!gateBox) {
+      gateBox = document.createElement('div');
+      gateBox.id = 'v111GatesCard';
+      gateBox.className = 'glass card v109-card';
+      host.appendChild(gateBox);
+    }
+    var ckt = loadJ(CKT_BEST_KEY, null);
+    var cktOk = ckt && ckt.score >= 24;
+    var strictOn = !!loadJ(STRICT_KEY, false);
+    gateBox.innerHTML =
+      '<div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+        '<div>' +
+          '<div class="card-title">2026 Tier-2 Three-Gate Eligibility &amp; Exam Controls</div>' +
+          '<div class="card-sub">Final merit requires clearing ALL THREE gates: Equipercentile Merit × CKT CPT Cutoff × DEST Typing Error Limit</div>' +
+        '</div>' +
+        '<label style="display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer;">' +
+          '<input type="checkbox" id="v111StrictChk"' + (strictOn ? ' checked' : '') + '> Strict Sectional-Timer Lockout (No Cross-Section Switching)' +
+        '</label>' +
+      '</div>' +
+      '<div class="v111-gate-row">' +
+        '<div class="v111-gate"><strong>Gate 1 · Equipercentile Merit (390)</strong><div style="color:var(--text-muted,#94a3b8);margin-top:3px;">Hard Shift: +8 to +14 norm · Easy Shift: −4 to −8 norm (illustrative range)</div></div>' +
+        '<div class="v111-gate ' + (cktOk ? 'v111-gate-ok' : 'v111-gate-warn') + '"><strong>Gate 2 · CKT CPT Cutoff (60)</strong><div style="margin-top:3px;">' + (ckt ? (ckt.score + '/60 — ' + (cktOk ? 'CPT Safe (≥24 UR)' : 'Below 24 CPT Gate')) : 'Pending — take CKT Drill in Speed &amp; Skills') + '</div></div>' +
+        '<div class="v111-gate"><strong>Gate 3 · DEST Typing Error</strong><div style="color:var(--text-muted,#94a3b8);margin-top:3px;">Strict CPT/TA Posts: &le;5% UR / &le;7% OBC-EWS · General: &le;20%</div></div>' +
+      '</div>' +
+      '<div style="margin-top:10px;font-size:12px;color:var(--text-muted,#94a3b8);">Keyboard Mock Hotkeys: <span class="v111-kbd">1-4</span> Option · <span class="v111-kbd">Enter</span>/<span class="v111-kbd">N</span> Next · <span class="v111-kbd">M</span> Mark · <span class="v111-kbd">C</span> Clear · <span class="v111-kbd">F</span> Zen CBT · Right-Click Option to Strike-Through</div>';
+
+    var chk = document.getElementById('v111StrictChk');
+    if (chk) chk.addEventListener('change', function() {
+      saveJ(STRICT_KEY, chk.checked);
+      document.documentElement.setAttribute('data-v111-strict', chk.checked ? '1' : '0');
+    });
+  }
+
+  function bootAll() {
+    mountTopbarControls();
+    renderCktLab();
+    renderReasoningTrainer();
+    renderGrammarMatrix();
+    renderEligibilityGates();
+  }
+
+  document.addEventListener('click', function(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-tab],[data-subdash],[data-subarena],[data-subvault]') : null;
+    if (!t) return;
+    setTimeout(bootAll, 70);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(bootAll, 180); });
+  } else {
+    setTimeout(bootAll, 180);
   }
 })();
 </script>

@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v109-all5-upgrades';
+const CACHE = 'cgl-buddy-v111-ckt-reasoning-grammar-zen';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
