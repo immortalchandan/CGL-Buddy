@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v100-1-clean-aditya-ranjan-26ch';
+const CACHE = 'cgl-buddy-v109-all5-upgrades';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

@@ -8683,6 +8683,106 @@ body::before {
   font-weight: 700 !important;
 }
 </style>
+
+
+
+
+<style id="v109UpgradeStyle">
+/* v109 All-5 Upgrades — Clean Monochrome Dark/Light Glass + Tablet Landscape */
+.v109-card { margin-bottom: 16px; }
+.v109-rc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .v109-rc-split { grid-template-columns: 1fr; }
+}
+.v109-passage-box {
+  position: sticky;
+  top: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass, rgba(255,255,255,0.12));
+  background: rgba(255,255,255,0.03);
+  line-height: 1.72;
+  font-size: 14.5px;
+  max-height: 540px;
+  overflow-y: auto;
+}
+[data-theme="light"] .v109-passage-box { background: rgba(15,23,42,0.03); }
+.v109-blank {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 2px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px dashed rgba(148,163,184,0.6);
+  background: rgba(148,163,184,0.12);
+}
+.v109-blank.filled { border-style: solid; border-color: #22c55e; background: rgba(34,197,94,0.15); }
+.v109-qblock {
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass, rgba(255,255,255,0.1));
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 10px;
+}
+.v109-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) { .v109-opt-grid { grid-template-columns: 1fr; } }
+.v109-opt {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass, rgba(255,255,255,0.14));
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.v109-opt:hover { background: rgba(148,163,184,0.12); }
+.v109-opt.ok { background: rgba(34,197,94,0.18) !important; border-color: #22c55e !important; font-weight: 600; }
+.v109-opt.bad { background: rgba(239,68,68,0.18) !important; border-color: #ef4444 !important; }
+.v109-sol { margin-top: 7px; font-size: 12.5px; color: var(--text-muted, #94a3b8); line-height: 1.5; }
+.v109-bar-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 125px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+}
+.v109-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.16);
+  overflow: hidden;
+  position: relative;
+}
+.v109-bar-fill { height: 100%; border-radius: 999px; }
+.v109-gk-card {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass, rgba(255,255,255,0.12));
+  background: rgba(255,255,255,0.03);
+  margin-top: 10px;
+}
+.v109-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -33737,8 +33837,8 @@ create policy "Users manage own save" on public.hunter_saves
     // 1. Update Daily Mock curated pool count from live public.mock_papers
     if (!_v105CountsDone && window.__v103 && typeof window.__v103.fetchDbCatalog === 'function') { _v105CountsDone = true;
       Promise.all([window.__v103.fetchDbCatalog('T1'), window.__v103.fetchDbCatalog('T2')]).then(function(res) {
-        var t1Len = (res[0] && res[0].length) ? res[0].length : 55;
-        var t2Len = (res[1] && res[1].length) ? res[1].length : 15;
+        var t1Len = (res[0] && res[0].length) ? res[0].length : 75;
+        var t2Len = (res[1] && res[1].length) ? res[1].length : 25;
         var activeTierBtn = hub.querySelector('.v102-tier-btn.active');
         var isT2 = activeTierBtn && activeTierBtn.getAttribute('data-v102-dt') === 'T2';
         hub.querySelectorAll('.v101-kpi').forEach(function(k) {
@@ -33756,7 +33856,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (srcSel && !srcSel.querySelector('option[value="curated_db"]')) {
       var opt = document.createElement('option');
       opt.value = 'curated_db';
-      opt.textContent = 'Curated 70-Mock DB Pool';
+      opt.textContent = 'Curated 100-Mock DB Pool';
       srcSel.insertBefore(opt, srcSel.firstChild);
       if (extraState.useCuratedDb) srcSel.value = 'curated_db';
     }
@@ -34167,8 +34267,8 @@ create policy "Users manage own save" on public.hunter_saves
   /* Upgrade Custom Mock Builder labels & add 3 extra presets for the 70-Mock DB Pool */
   function upgradeCustomBuilder70() {
     var srcOpt = document.querySelector('#v102SrcSel option[value="curated_db"]');
-    if (srcOpt && srcOpt.textContent.indexOf('70') === -1) {
-      srcOpt.textContent = 'Curated 70-Mock DB Pool';
+    if (srcOpt && srcOpt.textContent.indexOf('100') === -1) {
+      srcOpt.textContent = 'Curated 100-Mock DB Pool';
     }
     var pBar = document.getElementById('v105PresetsBar');
     if (pBar && !pBar.querySelector('[data-v106-ex]')) {
@@ -34270,6 +34370,696 @@ create policy "Users manage own save" on public.hunter_saves
     document.addEventListener('DOMContentLoaded', function() { setTimeout(bootV106, 750); });
   } else {
     setTimeout(bootV106, 750);
+  }
+})();
+</script>
+
+
+
+
+
+<script id="v109UpgradeScript">
+(function() {
+  if (window.__v109Init) return;
+  window.__v109Init = true;
+
+  var RC_PASSAGES = [{"id":"rc1","title":"Digital Public Infrastructure & Financial Inclusion","tag":"Economy · Tier-2","text":"India's Digital Public Infrastructure (DPI) — anchored by Aadhaar, UPI, and the Account Aggregator framework — has compressed what traditionally took decades of financial inclusion into less than a decade. By treating identity and instant payments as open, interoperable public rails rather than proprietary walled gardens, the architecture lowered transaction costs to near zero. Small street vendors, migrant workers, and rural artisans who once depended entirely on informal cash credit now generate verifiable digital cash-flow trails. Yet economists caution that infrastructure alone does not guarantee equitable credit access; digital literacy, grievance redressal, and protection against predatory lending apps remain decisive bottlenecks.","qs":[{"q":"What is the primary reason DPI lowered transaction costs according to the passage?","opts":["Open, interoperable public rails instead of proprietary systems","Complete elimination of commercial banks","Mandatory cash bans in rural markets","Subsidized smartphones for all vendors"],"ans":0,"sol":"The passage states that treating identity and payments as 'open, interoperable public rails rather than proprietary walled gardens' lowered costs."},{"q":"How do street vendors benefit from UPI cash-flow trails?","opts":["They avoid paying any taxes","They build verifiable records useful for formal credit","They receive automatic government grants","They no longer need bank accounts"],"ans":1,"sol":"Verifiable digital cash-flow trails help informal workers transition toward formal credit assessment."},{"q":"Which word best describes the author's tone in the final sentence?","opts":["Dismissive","Cautiously analytical","Sarcastic","Euphoric"],"ans":1,"sol":"The author acknowledges DPI's success while highlighting remaining bottlenecks (literacy, grievance redressal, predatory apps)."},{"q":"Which of the following is NOT listed as a remaining bottleneck?","opts":["Digital literacy","Grievance redressal","Predatory lending apps","Lack of internet undersea cables"],"ans":3,"sol":"Undersea cables are never mentioned; the other three are explicitly named."}]},{"id":"rc2","title":"Urban Heat Islands & Sponge Cities","tag":"Environment · Tier-2","text":"Rapid concrete expansion across Indian metropolitan areas has intensified the Urban Heat Island (UHI) effect, causing city centers to record nighttime temperatures up to 4°C warmer than surrounding rural belts. Impervious asphalt surfaces absorb solar radiation all day and simultaneously block rainwater percolation, creating a paradox of severe summer heatwaves followed by flash monsoon floods. Urban planners increasingly advocate the 'sponge city' model: restoring urban lakes, mandating permeable pavements, and expanding native tree canopies. Unlike expensive concrete storm drains that merely push runoff downstream, ecological buffers cool ambient air through evapotranspiration while replenishing depleted urban aquifers.","qs":[{"q":"What paradox is caused by impervious concrete and asphalt surfaces?","opts":["High winter snowfall and dry monsoons","Intense summer heatwaves alongside flash monsoon flooding","Excessive groundwater recharge with low humidity","Lower daytime temperatures and warmer winters"],"ans":1,"sol":"Impervious surfaces both trap heat (heatwaves) and block percolation (flash floods)."},{"q":"How do ecological buffers differ from concrete storm drains?","opts":["They push runoff downstream faster","They cool air via evapotranspiration and recharge aquifers","They cost significantly more to maintain","They eliminate the need for urban roads"],"ans":1,"sol":"The final sentence contrasts concrete drains (which only push runoff) with ecological buffers (evapotranspiration + aquifer recharge)."},{"q":"In the context of the passage, 'impervious' most nearly means:","opts":["Not allowing fluid to pass through","Extremely fragile","Naturally porous","Reflective of moonlight"],"ans":0,"sol":"'Impervious' means incapable of being penetrated by water/rainwater."},{"q":"Nighttime temperatures in concrete city centers can exceed rural surroundings by up to:","opts":["1°C","2°C","4°C","8°C"],"ans":2,"sol":"Explicitly stated in sentence 1: 'up to 4°C warmer than surrounding rural belts'."}]},{"id":"rc3","title":"The Economics of Attention & Deep Work","tag":"Society · Tier-2","text":"In an economy saturated with algorithmic feeds and instant notifications, cognitive focus has become a scarcer asset than information itself. Neuroscientists describe 'attention residue' — the measurable drop in analytical performance that persists for several minutes after a person briefly checks a message and returns to a complex task. Organizations that reward immediate chat replies inadvertently penalize deep problem-solving, pushing employees into perpetual shallow responsiveness. Teams that institute protected, asynchronous focus blocks consistently report fewer errors and faster completion of high-value projects than those operating in always-on communication cultures.","qs":[{"q":"What is 'attention residue' as defined in the passage?","opts":["A permanent loss of memory from aging","Lingering drop in analytical focus after switching to a brief interruption","The habit of reading books before sleep","Fatigue caused by physical labor"],"ans":1,"sol":"Attention residue is the drop in analytical performance that persists after briefly checking a message."},{"q":"Why do some organizations unintentionally discourage deep problem-solving?","opts":["By rewarding immediate replies in chat tools","By banning all emails","By offering flexible holidays","By hiring too many researchers"],"ans":0,"sol":"Rewarding immediate chat replies pushes staff into 'perpetual shallow responsiveness'."},{"q":"What is the main theme of the passage?","opts":["Algorithms should be banned worldwide","Sustained focus is a scarce economic advantage undermined by constant interruptions","Chat applications have improved accuracy across all teams","Information scarcity is the biggest modern hurdle"],"ans":1,"sol":"The central argument is that deep focus is scarce and harmed by always-on interruptions."},{"q":"Which intervention improved project quality according to the passage?","opts":["Longer daily meetings","Protected, asynchronous focus blocks","Mandatory weekend shifts","Real-time screen monitoring"],"ans":1,"sol":"Teams with protected, asynchronous focus blocks reported fewer errors and faster delivery."}]},{"id":"rc4","title":"India's Semiconductor & Manufacturing Push","tag":"Tech & Policy · Tier-2","text":"Global supply-chain disruptions during the early 2020s exposed the strategic vulnerability of concentrating semiconductor fabrication in a handful of East Asian hubs. In response, India launched capital-incentive schemes targeting assembly, testing, marking, and packaging (ATMP) units alongside mature-node fabrication plants. While cutting-edge sub-3nm lithography requires tens of billions of dollars and decades of ecosystem maturity, mature nodes (28nm to 65nm) power over 70% of automotive controllers, telecom hardware, and power electronics. Focusing initially on ATMP and mature nodes allows domestic engineers to build supply-chain depth while serving immediate domestic electronics demand.","qs":[{"q":"Why is focusing on 28nm–65nm mature nodes a pragmatic first step for India?","opts":["They require zero capital investment","They power over 70% of automotive, telecom, and power electronics","Sub-3nm chips are no longer used anywhere","They do not require cleanroom facilities"],"ans":1,"sol":"Mature nodes serve over 70% of automotive, telecom, and power electronics demand."},{"q":"What does ATMP stand for in the passage?","opts":["Advanced Thermal Micro-Processing","Assembly, Testing, Marking, and Packaging","Automated Transistor Manufacturing Plant","Applied Telecom Module Protocol"],"ans":1,"sol":"Explicitly expanded in sentence 2."},{"q":"What triggered renewed global urgency around semiconductor diversification?","opts":["Declining smartphone sales","Supply-chain disruptions in the early 2020s","Shortage of copper mines in Europe","Ban on cloud computing"],"ans":1,"sol":"Sentence 1 cites 'Global supply-chain disruptions during the early 2020s'."},{"q":"The word 'vulnerability' in the passage is closest in meaning to:","opts":["Resilience","Susceptibility to harm or disruption","Profitability","Indifference"],"ans":1,"sol":"Vulnerability means exposure/susceptibility to risk or disruption."}]},{"id":"rc5","title":"Millet Revival & Climate-Resilient Agriculture","tag":"Agriculture · Tier-2","text":"Before the Green Revolution prioritized high-yielding wheat and rice varieties, millets such as jowar, bajra, and ragi formed the nutritional backbone of dryland Indian diets. Unlike paddy, which demands intensive irrigation and chemical inputs, millets thrive on minimal rainfall, tolerate high heat, and remain naturally rich in iron, calcium, and dietary fiber. Following the International Year of Millets, urban demand for millet-based foods surged, yet farmers still face a critical hurdle: inconsistent procurement prices and limited local processing mills. Expanding decentralized dehulling units and integrating millets into public distribution systems could simultaneously strengthen rural incomes and water security.","qs":[{"q":"Why are millets considered climate-resilient compared to paddy?","opts":["They grow only in snow-fed valleys","They thrive on minimal rainfall and tolerate high heat","They require twice as much fertilizer","They mature only once every three years"],"ans":1,"sol":"Sentence 2 notes millets thrive on minimal rainfall and tolerate high heat."},{"q":"What bottleneck still limits farmers despite rising urban demand for millets?","opts":["Lack of nutritional value","Inconsistent procurement prices and scarce local processing mills","Ban on millet exports","Excessive monsoon rainfall"],"ans":1,"sol":"Explicitly stated: 'inconsistent procurement prices and limited local processing mills'."},{"q":"Which solution is suggested to boost both rural income and water security?","opts":["Decentralized dehulling units and PDS integration","Replacing all forests with wheat farms","Subsidizing deep borewells for paddy","Importing processed grains"],"ans":0,"sol":"The closing sentence recommends decentralized dehulling units and public distribution system integration."},{"q":"Which crop is NOT mentioned as a millet in the passage?","opts":["Jowar","Bajra","Ragi","Barley"],"ans":3,"sol":"Jowar, bajra, and ragi are named; barley is not."}]},{"id":"rc6","title":"Autonomous Space Missions & Cost Efficiency","tag":"Science · Tier-2","text":"India's space programme has earned global admiration not merely for planetary milestones like Chandrayaan-3's lunar south-pole landing, but for achieving them at a fraction of typical international budgets. Engineers rely on gravity-assist orbital maneuvers — looping around Earth to build velocity rather than burning massive fuel reserves on a direct trajectory — trading extra travel days for dramatic payload savings. With private Indian space startups now building modular launch vehicles and Earth-observation microsatellites, the sector is shifting from a state-only scientific endeavour to a commercial ecosystem serving agriculture, disaster warning, and maritime tracking.","qs":[{"q":"How do gravity-assist orbital maneuvers reduce mission cost?","opts":["By eliminating solar panels","By building velocity through Earth loops instead of burning massive fuel","By launching from submarines","By skipping ground telemetry"],"ans":1,"sol":"Looping around Earth builds velocity without heavy fuel reserves, saving payload mass and cost."},{"q":"What trade-off does a gravity-assist trajectory involve?","opts":["Lower accuracy","Additional travel days","Zero payload capacity","Higher launch noise"],"ans":1,"sol":"Sentence 2 notes 'trading extra travel days for dramatic payload savings'."},{"q":"How is India's space sector evolving according to the final sentence?","opts":["Becoming strictly military","Transitioning toward a commercial ecosystem with private startups","Shutting down satellite launches","Focusing solely on manned tourism"],"ans":1,"sol":"Private startups are shifting it from a state-only endeavour to a commercial ecosystem."},{"q":"Which commercial application is NOT mentioned?","opts":["Agriculture","Disaster warning","Maritime tracking","Deep-sea oil refining"],"ans":3,"sol":"Agriculture, disaster warning, and maritime tracking are listed."}]}];
+  var CLOZE_TESTS = [{"id":"cl1","title":"Cloze Test 1 · Sustainable Urban Mobility","segments":["Expanding public metro networks is essential, yet last-mile connectivity often "," whether commuters abandon private vehicles. When feeder buses are irregular and footpaths remain ",", even well-funded rail corridors operate below capacity. Cities that "," shaded walkways, dedicated cycling lanes, and unified smart-card ticketing witness a steady "," in daily ridership while simultaneously "," vehicular emissions."],"blanks":[{"opts":["determines","ignores","prevents","delays"],"ans":0,"sol":"'Determines' fits contextually — last-mile connectivity decides commuter choice."},{"opts":["spacious","encroached","illuminated","elevated"],"ans":1,"sol":"'Encroached' matches irregular feeder buses as a negative barrier."},{"opts":["dismantle","integrate","postpone","forbid"],"ans":1,"sol":"'Integrate' means combining walkways, cycling lanes, and ticketing."},{"opts":["collapse","surge","stagnation","deficit"],"ans":1,"sol":"Better connectivity leads to a steady 'surge' in ridership."},{"opts":["multiplying","curbing","subsidizing","ignoring"],"ans":1,"sol":"'Curbing' means reducing/controlling vehicular emissions."}]},{"id":"cl2","title":"Cloze Test 2 · The Discipline of Mock Analysis","segments":["Taking dozens of mock tests without thorough post-test analysis rarely "," a candidate's percentile. The real breakthrough occurs when aspirants categorize every mistake into conceptual gaps, calculation slips, or "," time allocation. Spending three minutes on a single tricky geometry problem can "," five easy marks elsewhere in the paper. Top rankers treat every mock not as a "," of self-worth, but as a diagnostic map that "," exactly what to revise next."],"blanks":[{"opts":["elevates","diminishes","replaces","conceals"],"ans":0,"sol":"'Elevates' (improves/raises) fits 'a candidate's percentile'."},{"opts":["prudent","flawed","generous","punctual"],"ans":1,"sol":"'Flawed time allocation' parallels conceptual gaps and calculation slips."},{"opts":["jeopardize","guarantee","reward","simplify"],"ans":0,"sol":"'Jeopardize' means put at risk."},{"opts":["verdict","shortcut","syllabus","discount"],"ans":0,"sol":"'Verdict of self-worth' contrasts with 'diagnostic map'."},{"opts":["obscures","pinpoints","erases","imitates"],"ans":1,"sol":"'Pinpoints' means identifies with precision."}]},{"id":"cl3","title":"Cloze Test 3 · Microplastics in Freshwater","segments":["Recent hydrological surveys have detected microscopic plastic fibers even in remote Himalayan streams, "," that pollution is no longer confined to coastal oceans. Synthetic textiles shed thousands of tiny strands during every domestic wash cycle, "," conventional filtration plants with ease. Once ingested by aquatic organisms, these particles "," up the food chain and carry absorbed chemical toxins. Researchers urge manufacturers to "," microfiber-catching filters in washing machines and shift toward "," natural fabrics."],"blanks":[{"opts":["disproving","confirming","denying","forgetting"],"ans":1,"sol":"'Confirming' logically follows evidence found in remote streams."},{"opts":["bypassing","repairing","halting","funding"],"ans":0,"sol":"'Bypassing' means slipping past filtration plants."},{"opts":["evaporate","accumulate","dissolve","retreat"],"ans":1,"sol":"'Accumulate up the food chain' is the standard ecological phrasing."},{"opts":["remove","mandate","abandon","ban"],"ans":1,"sol":"'Mandate' (require) fits urging adoption of filters."},{"opts":["biodegradable","radioactive","inflammable","metallic"],"ans":0,"sol":"'Biodegradable natural fabrics' contrasts with synthetic plastics."}]},{"id":"cl4","title":"Cloze Test 4 · Preventive Healthcare","segments":["Modern medicine has made extraordinary strides in emergency surgery, yet public health experts emphasize that "," care remains far more cost-effective than late-stage treatment. Routine screening for hypertension and diabetes can "," silent complications years before hospitalization becomes unavoidable. However, preventive clinics often suffer from low "," because asymptomatic citizens rarely prioritize check-ups. Community health workers play a "," role in bridging this trust gap through door-to-door "," and timely referrals."],"blanks":[{"opts":["preventive","cosmetic","expensive","experimental"],"ans":0,"sol":"Contrasts directly with 'late-stage treatment'."},{"opts":["accelerate","detect","trigger","conceal"],"ans":1,"sol":"Routine screening helps 'detect' silent complications early."},{"opts":["turnout","prices","gravity","speed"],"ans":0,"sol":"'Low turnout' means few people visiting clinics."},{"opts":["trivial","pivotal","hostile","redundant"],"ans":1,"sol":"'Pivotal' means crucially important."},{"opts":["litigation","outreach","taxation","isolation"],"ans":1,"sol":"'Door-to-door outreach' is the standard public-health phrase."}]},{"id":"cl5","title":"Cloze Test 5 · Heritage Conservation","segments":["Restoring centuries-old stepwells requires more than fresh mortar; it demands "," to traditional lime-plaster techniques that allow stone walls to breathe. Modern Portland cement traps moisture inside ancient masonry, "," salt crystallization and gradual flaking. When local artisans are trained alongside conservation architects, heritage sites "," both structural authenticity and community pride. Revitalized stepwells across Gujarat and Rajasthan have even "," as neighborhood rainwater reservoirs during "," summers."],"blanks":[{"opts":["indifference","adherence","opposition","hostility"],"ans":1,"sol":"'Adherence to' means faithful following of traditional techniques."},{"opts":["preventing","accelerating","curing","calming"],"ans":1,"sol":"Trapped moisture accelerates salt damage and flaking."},{"opts":["lose","regain","forfeit","avoid"],"ans":1,"sol":"'Regain' fits restoring authenticity and pride."},{"opts":["doubled","failed","vanished","refused"],"ans":0,"sol":"'Doubled as' means served a second useful function."},{"opts":["parched","flooded","freezing","humid"],"ans":0,"sol":"'Parched summers' means extremely dry summers."}]}];
+  var PQRS_SETS = [{"id":"pq1","tag":"Chronology + Pronoun","lines":{"P":"This sudden drop in temperature forced many coastal communities to migrate inland.","Q":"Around 4,200 years ago, an abrupt shift in ocean currents altered global monsoon patterns.","R":"Archaeological excavations in those inland basins still reveal rapid, unplanned settlements.","S":"Consequently, several river-valley agricultural hubs experienced decades of severe drought."},"opts":["Q S P R","P Q R S","Q P S R","S Q P R"],"ans":0,"sol":"Q introduces the event (4,200 yrs ago) → S ('Consequently' links to monsoon shift) → P ('This sudden drop... migrate inland') → R ('those inland basins' links directly to P)."},{"id":"pq2","tag":"Definition → Contrast","lines":{"P":"However, excessive reliance on such models without human oversight can amplify subtle biases.","Q":"Predictive analytics helps hospitals forecast patient surges days before wards reach capacity.","R":"Therefore, medical boards insist on treating algorithmic scores as advisory aids rather than final verdicts.","S":"By analyzing seasonal admission logs, administrators can schedule nurses and oxygen supplies efficiently."},"opts":["Q S P R","P Q S R","Q P R S","S Q P R"],"ans":0,"sol":"Q defines predictive analytics → S elaborates how it works → P ('However, such models') introduces risk → R ('Therefore') gives the policy conclusion."},{"id":"pq3","tag":"Cause → Effect","lines":{"P":"As a result, battery recycling startups are rapidly expanding hydrometallurgical recovery plants.","Q":"Electric vehicle adoption has tripled global demand for lithium, cobalt, and nickel.","R":"These facilities extract over 95% of critical metals from spent cells with far lower carbon footprints.","S":"Mining new ore deposits alone cannot scale fast enough to satisfy this surge sustainably."},"opts":["Q S P R","Q P S R","S Q P R","P Q R S"],"ans":0,"sol":"Q sets demand → S ('this surge') shows mining limits → P ('As a result') introduces recycling plants → R ('These facilities') describes them."},{"id":"pq4","tag":"Topic → Example","lines":{"P":"For instance, bees can detect faint electrical fields around flowers that have recently been visited.","Q":"Animal sensory worlds extend far beyond the narrow spectrum perceptible to human eyes and ears.","R":"This subtle cue saves them valuable flight energy by preventing wasted visits to depleted blossoms.","S":"Migratory birds similarly sense Earth's magnetic inclination to navigate thousands of kilometers across oceans."},"opts":["Q P R S","P Q S R","Q S P R","R Q P S"],"ans":0,"sol":"Q states general claim → P ('For instance, bees') gives example 1 → R ('This subtle cue') explains bees' benefit → S ('similarly') adds example 2."},{"id":"pq5","tag":"Problem → Solution","lines":{"P":"To counter this loss, several states have introduced cold-storage hubs directly at village farm gates.","Q":"Nearly a quarter of perishable fruits and vegetables spoil before reaching urban retail markets.","R":"Farmers can now hold produce for weeks and sell when wholesale prices stabilize.","S":"The primary culprit is the absence of pre-cooling immediately after harvest."},"opts":["Q S P R","Q P S R","S Q P R","P S Q R"],"ans":0,"sol":"Q states spoilage problem → S identifies root cause → P ('To counter this loss') gives solution → R shows farmer benefit."},{"id":"pq6","tag":"Historical Sequence","lines":{"P":"Within a decade, standardized shipping containers slashed port loading times from days to hours.","Q":"Before the mid-twentieth century, cargo was hoisted onto ships piece by piece in wooden crates.","R":"This dramatic efficiency gain laid the logistical foundation for modern globalized supply chains.","S":"In 1956, entrepreneur Malcolm McLean demonstrated that sealed steel boxes could move seamlessly from trucks to vessels."},"opts":["Q S P R","S Q P R","Q P S R","P Q S R"],"ans":0,"sol":"Q (Before mid-20th c.) → S (1956 innovation) → P (Within a decade) → R (This efficiency gain)."},{"id":"pq7","tag":"Concept → Implication","lines":{"P":"Consequently, learners who test themselves frequently retain twice as much as those who merely re-read notes.","Q":"Cognitive psychologists call this phenomenon the 'testing effect' or active retrieval practice.","R":"Passive highlighting creates an illusion of mastery because familiar text feels easy to recognize.","S":"In contrast, forcing the brain to pull an answer from memory strengthens neural pathways."},"opts":["R S Q P","Q R S P","R Q S P","P R S Q"],"ans":0,"sol":"R introduces passive highlighting → S ('In contrast') introduces active retrieval → Q ('this phenomenon') names it → P ('Consequently') gives the outcome."},{"id":"pq8","tag":"Policy → Outcome","lines":{"P":"Such transparency has sharply reduced disputes over land titles in rural districts.","Q":"Digitizing cadastral maps using drone surveys has transformed rural property governance.","R":"Previously, faded paper registries made verifying ownership boundaries slow and error-prone.","S":"Property cards generated from these high-resolution surveys also enable villagers to access formal bank loans."},"opts":["Q R P S","R Q P S","Q P R S","P Q R S"],"ans":0,"sol":"Q introduces drone digitization → R ('Previously') contrasts old paper registries → P ('Such transparency') notes fewer disputes → S ('also enable') adds bank-loan benefit."}];
+  var STATIC_GK = {"Polity Articles & Amendments":[["Article 14","Equality before law and equal protection of laws (borrowed from UK & USA)."],["Article 17","Abolition of Untouchability — absolute fundamental right, punishable by law."],["Article 21A","Right to free & compulsory education (6–14 yrs) — added by 86th Amendment, 2002."],["Article 32","Right to Constitutional Remedies (5 Writs); Dr. B.R. Ambedkar called it 'Heart & Soul'."],["Article 40","Organization of Village Panchayats (DPSP — Gandhian principle)."],["Article 44","Uniform Civil Code (UCC) for citizens throughout India (DPSP)."],["Article 51A","Fundamental Duties (Part IV-A) — added by 42nd Amendment, 1976 (Swaran Singh Committee)."],["Article 72","Pardoning power of the President (Governor's similar power is under Article 161)."],["Article 110","Definition of Money Bill — Speaker of Lok Sabha has final authority to certify it."],["Article 123","Ordinance-making power of the President (Governor: Article 213)."],["Article 280","Finance Commission — constituted every 5 years by the President."],["Article 324","Election Commission of India — superintendence, direction & control of elections."],["42nd Amendment (1976)","'Mini-Constitution' — added Socialist, Secular, Integrity to Preamble & Fundamental Duties."],["44th Amendment (1978)","Moved Right to Property from Fundamental Right (Art 31) to Legal Right (Art 300A)."],["61st Amendment (1989)","Lowered voting age from 21 years to 18 years (Article 326)."],["73rd & 74th Amendments (1992)","Constitutional status to Panchayati Raj (11th Schedule) & Municipalities (12th Schedule)."],["101st Amendment (2016)","Introduced Goods and Services Tax (GST) & GST Council (Article 279A)."],["106th Amendment (2023)","Nari Shakti Vandan Adhiniyam — 33% reservation for women in Lok Sabha & State Assemblies."]],"Classical Dances & Music":[["Bharatanatyam (Tamil Nadu)","Oldest classical dance; exponents: Rukmini Devi Arundale, Alarmel Valli, Padma Subrahmanyam."],["Kathak (Uttar Pradesh)","Lucknow, Jaipur & Banaras gharanas; Birju Maharaj, Sitara Devi, Shovana Narayan."],["Kathakali (Kerala)","Elaborate makeup & headgear; Kalamandalam Gopi, Guru Kunchu Kurup."],["Mohiniyattam (Kerala)","Lasya (graceful feminine) style; Sunanda Nair, Kalamandalam Kshemavathy."],["Kuchipudi (Andhra Pradesh)","Brass plate (Tarangam) dance; Yamini Krishnamurthy, Raja & Radha Reddy."],["Odissi (Odisha)","Tribhanga posture; Kelucharan Mohapatra, Sonal Mansingh, Sanjukta Panigrahi."],["Manipuri (Manipur)","Ras Leela theme; Jhaveri Sisters (Darshana, Nayana, Ranjana, Suverna)."],["Sattriya (Assam)","Introduced by 15th-century Vaishnava saint Srimanta Sankardev; recognized in 2000."],["Tabla Maestros","Ustad Zakir Hussain, Ustad Alla Rakha, Pandit Kishan Maharaj, Pandit Swapan Chaudhuri."],["Sitar & Sarod Maestros","Sitar: Pt. Ravi Shankar, Ustad Vilayat Khan | Sarod: Ustad Amjad Ali Khan, Ustad Ali Akbar Khan."],["Flute & Shehnai Maestros","Flute: Pt. Hariprasad Chaurasia, Pannalal Ghosh | Shehnai: Ustad Bismillah Khan (Bharat Ratna 2001)."],["Santoor & Violin","Santoor: Pt. Shivkumar Sharma, Bhajan Sopori | Violin: L. Subramaniam, Dr. N. Rajam."]],"Census 2011 & Five-Year Plans":[["Census 2011 Motto & Commissioner","Motto: 'Our Census, Our Future' | Registrar General: C. Chandramouli (15th Census overall)."],["Overall Literacy Rate (2011)","74.04% (Male: 82.14%, Female: 65.46%). Highest: Kerala (94%), Lowest: Bihar (61.8%)."],["Sex Ratio (2011)","943 females per 1,000 males. Highest State: Kerala (1,084), Lowest State: Haryana (879)."],["Population Density (2011)","382 persons/sq km. Highest State: Bihar (1,106), Lowest State: Arunachal Pradesh (17)."],["1st Five-Year Plan (1951–56)","Harrod-Domar Model; focus on Agriculture, Irrigation & Bhakra-Nangal / Hirakud dams."],["2nd Five-Year Plan (1956–61)","P.C. Mahalanobis Model; focus on Rapid Industrialization (Bhilai, Durgapur, Rourkela steel plants)."],["3rd Plan & Plan Holiday","Gadgil Yojana (1961–66) hit by wars & drought → Plan Holiday (1966–69) + Green Revolution launch."],["5th Five-Year Plan (1974–78)","'Garibi Hatao' & Self-Reliance (D.P. Dhar); terminated 1 year early by Janata Govt (Rolling Plan)."],["8th Five-Year Plan (1992–97)","Post-1991 LPG Reforms (Rao-Manmohan); focus on Human Resource Development & WTO entry."],["12th Five-Year Plan (2012–17)","Last FYP ('Faster, More Inclusive and Sustainable Growth'); replaced by NITI Aayog (Jan 1, 2015)."]],"Modern History & Movement":[["Battle of Plassey (1757) & Buxar (1764)","Plassey: Robert Clive vs Siraj-ud-Daulah | Buxar: Hector Munro vs Mir Qasim, Shuja-ud-Daulah & Shah Alam II."],["Permanent Settlement (1793)","Introduced by Lord Cornwallis in Bengal, Bihar & Odisha (Zamindari system)."],["Indian National Congress (1885)","Founded by A.O. Hume in Bombay; 1st President: W.C. Bonnerjee (72 delegates)."],["Partition of Bengal (1905)","Announced by Lord Curzon → triggered Swadeshi & Boycott Movement; annulled in 1911."],["Champaran Satyagraha (1917)","Mahatma Gandhi's first Satyagraha in India against the Tinkathia indigo system in Bihar."],["Non-Cooperation Movement (1920–22)","Withdrawn after Chauri Chaura incident (Feb 1922, Gorakhpur)."],["Lahore Session of INC (1929)","Presided by Jawaharlal Nehru; passed 'Purna Swaraj' resolution & celebrated Jan 26, 1930."],["Dandi March (Mar 12 – Apr 6, 1930)","78 followers walked 240 miles from Sabarmati to Dandi, launching Civil Disobedience Movement."],["Poona Pact (1932)","Signed between Mahatma Gandhi & Dr. B.R. Ambedkar in Yerwada Jail (reserved seats instead of separate electorates)."],["Quit India Movement (Aug 8, 1942)","Gowalia Tank Maidan, Bombay — Gandhi gave the slogan 'Do or Die'."]],"General Science High-Yield":[["SI Units Frequently Asked","Force: Newton | Pressure: Pascal | Power: Watt | Resistance: Ohm | Magnetic Flux: Weber | Lens Power: Dioptre."],["Common Chemical Formulas","Washing Soda: Na₂CO₃·10H₂O | Baking Soda: NaHCO₃ | Bleaching Powder: CaOCl₂ | Plaster of Paris: CaSO₄·½H₂O."],["Vitamins & Deficiency Diseases","Vit A: Night blindness | B1: Beriberi | C: Scurvy | D: Rickets | K: Delayed blood clotting."],["pH Values (SSC Repeaters)","Human Blood: 7.35–7.45 | Gastric Juice: ~1.2–2.0 | Milk: 6.5 | Pure Water: 7.0 | Milk of Magnesia: 10.5."],["Cell Organelles","Powerhouse: Mitochondria | Protein factory: Ribosome | Suicidal bag: Lysosome | Control center: Nucleus."],["Mirrors & Lenses Uses","Concave Mirror: Shaving/headlights/dentist | Convex Mirror: Vehicle rear-view | Myopia: Concave lens | Hypermetropia: Convex lens."],["Alloys Composition","Brass: Cu+Zn | Bronze: Cu+Sn | Solder: Pb+Sn | Stainless Steel: Fe+Cr+Ni+C | German Silver: Cu+Zn+Ni (0% Ag!)."],["Blood Groups & Universal","Universal Donor: O− (O negative) | Universal Recipient: AB+ | Discovered by Karl Landsteiner."]],"2025-2026 Current Affairs & Schemes":[["16th Finance Commission","Chaired by Dr. Arvind Panagariya; covers 5-year award period starting April 1, 2026 (2026–2031)."],["PM Surya Ghar: Muft Bijli Yojana","Provides up to 300 units free electricity/month to 1 crore households via subsidized rooftop solar."],["PM Vishwakarma Yojana","Collateral-free credit (₹1L + ₹2L at 5%), toolkit incentive (₹15,000) & skill training for 18 traditional artisan trades."],["Unified Pension Scheme (UPS)","Assured pension of 50% of average basic pay (last 12 months) for central govt employees with ≥25 yrs service."],["One Nation One Subscription (ONOS)","Nationwide access to 13,000+ international scholarly journals for all public higher education & R&D institutions."],["ISRO SpaDeX Mission","India became the 4th country (after USA, Russia, China) to achieve autonomous space docking in orbit."],["Bharat Ratna 2024 Recipients","Karpoori Thakur, L.K. Advani, P.V. Narasimha Rao, Chaudhary Charan Singh, Dr. M.S. Swaminathan."],["G20 & BRICS Hosting","G20: Brazil (2024) → South Africa (2025) → USA (2026) | BRICS expanded with Egypt, Ethiopia, Iran, UAE & Indonesia."]]};
+
+  var TELE_KEY = 'arise_cgl_v109_mock_telemetry';
+  var GK_MEM_KEY = 'arise_cgl_v109_gk_mastered';
+  var CAT_KEY = 'arise_cgl_v109_cutoff_cat';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function loadJSON(k, fb) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e) { return fb; }
+  }
+  function saveJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+  }
+
+  // =========================================================================
+  // UPGRADE 5: 1-CLICK PRINTABLE WEEKLY REVISION SHEET
+  // =========================================================================
+  function openPrintableRevisionSheet() {
+    var mv = loadJSON('arise_cgl_v101_mistake_vault', {});
+    var mvItems = Object.values(mv || {}).filter(function(x) { return x && !x.mastered; });
+    var qNotes = loadJSON('arise_cgl_v104_q_notes', {});
+    var noteEntries = Object.entries(qNotes || {}).filter(function(kv) { return kv[1] && String(kv[1]).trim(); });
+    var tele = loadJSON(TELE_KEY, []);
+    var trapMap = {};
+    tele.forEach(function(m) {
+      (m.egoTraps || []).forEach(function(t) {
+        var k = (t.subject || 'General') + ' — ' + (t.topic || 'Mixed');
+        trapMap[k] = (trapMap[k] || 0) + 1;
+      });
+    });
+    var topTraps = Object.entries(trapMap).sort(function(a,b) { return b[1] - a[1]; }).slice(0, 8);
+    var today = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+
+    var html = '<!doctype html><html><head><meta charset="utf-8"><title>CGL-Buddy Weekly Revision Sheet (' + today + ')</title>' +
+      '<style>' +
+      'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;max-width:820px;margin:20px auto;padding:0 16px;font-size:13px;line-height:1.5;}' +
+      'h1{font-size:20px;margin:0 0 4px;} h2{font-size:15px;margin:20px 0 8px;border-bottom:2px solid #111;padding-bottom:3px;}' +
+      '.meta{color:#555;font-size:12px;margin-bottom:16px;} .card{border:1px solid #ccc;border-radius:6px;padding:10px 12px;margin-bottom:9px;page-break-inside:avoid;}' +
+      '.tag{display:inline-block;font-size:11px;font-weight:700;background:#eef2f7;padding:2px 7px;border-radius:4px;margin-bottom:4px;}' +
+      '.ans{font-weight:700;color:#0f5132;margin-top:4px;} .sol{color:#333;font-size:12px;margin-top:3px;}' +
+      '.btn-bar{margin-bottom:14px;} button{padding:7px 14px;font-weight:600;cursor:pointer;}' +
+      '@media print{ .btn-bar{display:none;} body{margin:0;max-width:none;} }' +
+      '</style></head><body>' +
+      '<div class="btn-bar"><button onclick="window.print()">Print / Save as PDF</button></div>' +
+      '<h1>CGL-Buddy · Weekly Revision Sheet</h1>' +
+      '<div class="meta">Generated on ' + esc(today) + ' · Active Mistakes: ' + mvItems.length + ' · Personal Shortcuts: ' + noteEntries.length + '</div>';
+
+    html += '<h2>1. Active Mistake Vault (' + mvItems.length + ' Questions)</h2>';
+    if (!mvItems.length) {
+      html += '<p style="color:#555;">No active mistakes in queue — great job! Wrong or skipped mock/chapter questions appear here automatically.</p>';
+    } else {
+      mvItems.slice(0, 60).forEach(function(item, i) {
+        var ansTxt = (item.opts && item.opts[item.ans] != null) ? item.opts[item.ans] : ('Option ' + (Number(item.ans) + 1));
+        html += '<div class="card">' +
+          '<div class="tag">#' + (i + 1) + ' · ' + esc(item.subject || '') + ' · ' + esc(item.topic || 'General') + '</div>' +
+          '<div><strong>Q:</strong> ' + esc(item.q || '') + '</div>' +
+          '<div class="ans">Answer: ' + esc(ansTxt) + '</div>' +
+          (item.sol ? '<div class="sol">Solution: ' + esc(item.sol) + '</div>' : '') +
+        '</div>';
+      });
+    }
+
+    html += '<h2>2. Personal 1-Line Shortcut Notes (' + noteEntries.length + ')</h2>';
+    if (!noteEntries.length) {
+      html += '<p style="color:#555;">No personal 1-line notes saved yet. Add quick shortcuts on any question card during practice.</p>';
+    } else {
+      noteEntries.forEach(function(kv, i) {
+        html += '<div class="card"><strong>Note #' + (i + 1) + ' (' + esc(kv[0]) + '):</strong> ' + esc(kv[1]) + '</div>';
+      });
+    }
+
+    if (topTraps.length) {
+      html += '<h2>3. Top Ego-Trap Chapters (&gt;75s Wrong/Skip in Mocks)</h2><ul>';
+      topTraps.forEach(function(kv) {
+        html += '<li><strong>' + esc(kv[0]) + '</strong> — ' + kv[1] + ' slow wrong/skipped questions</li>';
+      });
+      html += '</ul>';
+    }
+
+    html += '</body></html>';
+    var w = window.open('', '_blank', 'width=900,height=750');
+    if (w) {
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      setTimeout(function() { try { w.print(); } catch(e) {} }, 250);
+    } else {
+      alert('Popup blocked — please allow popups for CGL-Buddy to open the printable revision sheet.');
+    }
+  }
+  window.v109PrintRevisionSheet = openPrintableRevisionSheet;
+
+  function attachPrintBtnToMistakeVault() {
+    var btn = document.getElementById('v101MvStartBtn');
+    if (!btn || document.getElementById('v109PrintMvBtn')) return;
+    var pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.id = 'v109PrintMvBtn';
+    pBtn.className = 'btn btn-ghost btn-sm';
+    pBtn.style.marginLeft = '8px';
+    pBtn.textContent = 'Print Revision Sheet';
+    pBtn.addEventListener('click', openPrintableRevisionSheet);
+    btn.parentNode.insertBefore(pBtn, btn.nextSibling);
+  }
+
+  // =========================================================================
+  // MOCK TELEMETRY CAPTURE (HOOKS finishRedGate — ZERO MUTATION OBSERVERS)
+  // =========================================================================
+  function hookMockTelemetry() {
+    if (typeof window.finishRedGate !== 'function' || window.finishRedGate.__v109Wrapped) return;
+    var orig = window.finishRedGate;
+    var wrapped = function() {
+      try {
+        var rg = window.rg;
+        if (rg && Array.isArray(rg.questions) && rg.questions.length) {
+          var isT2 = (rg.format === 'T2' || rg.questions.length > 105);
+          var pos = isT2 ? 3 : 2, neg = isT2 ? 1 : 0.5;
+          var secTime = {}, egoTraps = [], score = 0;
+          rg.questions.forEach(function(q, idx) {
+            var subj = q.subject || 'General';
+            var t = (rg.times && rg.times[idx]) ? Number(rg.times[idx]) : 0;
+            secTime[subj] = (secTime[subj] || 0) + t;
+            var ans = rg.answers ? rg.answers[idx] : undefined;
+            var right = (ans !== undefined && ans !== null && Number(ans) === Number(q.ans));
+            if (right) score += pos;
+            else if (ans !== undefined && ans !== null) score -= neg;
+            if (!right && t > 75) {
+              egoTraps.push({
+                subject: subj,
+                topic: q.topic || q.pattern || 'General',
+                sec: Math.round(t),
+                status: (ans === undefined || ans === null) ? 'Skipped' : 'Wrong',
+                q: String(q.q || '').slice(0, 110)
+              });
+            }
+          });
+          var tele = loadJSON(TELE_KEY, []);
+          tele.unshift({
+            ts: Date.now(),
+            tier: isT2 ? 'T2' : 'T1',
+            title: rg.title || (isT2 ? 'Tier-2 Full Mock' : 'Tier-1 Full Mock'),
+            score: Math.round(score * 100) / 100,
+            maxScore: isT2 ? 390 : 200,
+            secTime: secTime,
+            egoTraps: egoTraps
+          });
+          saveJSON(TELE_KEY, tele.slice(0, 25));
+        }
+      } catch(e) {}
+      var res = orig.apply(this, arguments);
+      setTimeout(renderAnalyticsUpgrades, 180);
+      return res;
+    };
+    wrapped.__v109Wrapped = true;
+    window.finishRedGate = wrapped;
+  }
+
+  // =========================================================================
+  // UPGRADES 2 & 3: MOCK SCORE TREND, POST PREDICTOR & EGO-TRAP ANALYZER
+  // =========================================================================
+  var CUTOFFS = {
+    T1: { UR: 150, OBC: 145, EWS: 143, SC: 126, ST: 118 },
+    T2: { UR: 325, OBC: 315, EWS: 312, SC: 288, ST: 272 }
+  };
+  var BUDGETS = {
+    T1: [
+      { subj: 'Reasoning', targetMin: 12 },
+      { subj: 'English', targetMin: 10 },
+      { subj: 'GA', targetMin: 5 },
+      { subj: 'Quant', targetMin: 33 }
+    ],
+    T2: [
+      { subj: 'Quant', targetMin: 30 },
+      { subj: 'Reasoning', targetMin: 30 },
+      { subj: 'English', targetMin: 40 },
+      { subj: 'GA', targetMin: 20 },
+      { subj: 'Computer', targetMin: 15 }
+    ]
+  };
+  var analyticsTier = 'T1';
+  var analyticsCat = loadJSON(CAT_KEY, 'UR');
+
+  function getMergedMocks(tier) {
+    var tele = loadJSON(TELE_KEY, []).filter(function(x) { return x.tier === tier; });
+    if (tele.length) return tele;
+    var hist = (window.state && Array.isArray(window.state.mockHistory)) ? window.state.mockHistory : [];
+    return hist.filter(function(m) {
+      var isT2 = (m.format === 'T2' || m.format === 'tier2');
+      return tier === 'T2' ? isT2 : !isT2;
+    }).map(function(m, i) {
+      return {
+        ts: m.ts || Date.now(),
+        tier: tier,
+        title: (tier === 'T2' ? 'Tier-2 Mock #' : 'Tier-1 Mock #') + (i + 1),
+        score: Number(m.rawScore || 0),
+        maxScore: tier === 'T2' ? 390 : 200,
+        secTime: {},
+        egoTraps: m.egoCount ? [{ subject: 'Mixed', topic: m.skipRule || 'Slow Wrong', sec: 80, status: 'Wrong', q: m.egoCount + ' ego-trap question(s) detected' }] : []
+      };
+    });
+  }
+
+  function predictPost(tier, avg, cat) {
+    var cut = (CUTOFFS[tier] && CUTOFFS[tier][cat]) || (tier === 'T2' ? 325 : 150);
+    if (tier === 'T2') {
+      if (avg >= cut + 12) return { band: 'ASO CSS / MEA / Income Tax Inspector (Home-Posting Zone)', cls: 'v101-badge-ok' };
+      if (avg >= cut) return { band: 'GST & Central Excise Inspector / Preventive Officer', cls: 'v101-badge-ok' };
+      if (avg >= cut - 15) return { band: 'Divisional Accountant / Auditor (Borderline Merit)', cls: '' };
+      return { band: 'Need +' + Math.ceil(cut - avg) + ' marks to cross ' + cat + ' safe cutoff (' + cut + '/390)', cls: 'v101-badge-bad' };
+    } else {
+      if (avg >= cut + 10) return { band: 'Safe Tier-1 Clear (Top-10% Buffer)', cls: 'v101-badge-ok' };
+      if (avg >= cut) return { band: 'Tier-1 Clearing Zone (' + cat + ' Cutoff ~' + cut + '/200)', cls: 'v101-badge-ok' };
+      return { band: 'Need +' + Math.ceil(cut - avg) + ' marks to reach ' + cat + ' safe cutoff (' + cut + '/200)', cls: 'v101-badge-bad' };
+    }
+  }
+
+  function buildTrendSvg(mocks, tier, cat) {
+    var maxS = tier === 'T2' ? 390 : 200;
+    var cut = (CUTOFFS[tier] && CUTOFFS[tier][cat]) || (tier === 'T2' ? 325 : 150);
+    var pts = mocks.slice(0, 10).reverse();
+    var w = 640, h = 170, padL = 38, padR = 16, padT = 16, padB = 26;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    var yOf = function(v) { return padT + plotH - (Math.max(0, Math.min(maxS, v)) / maxS) * plotH; };
+    var cutY = yOf(cut);
+
+    var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" aria-label="Mock Score Trend">' +
+      '<line x1="' + padL + '" y1="' + cutY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + cutY.toFixed(1) + '" stroke="#22c55e" stroke-dasharray="5,4" stroke-width="1.5"/>' +
+      '<text x="' + (w - padR) + '" y="' + (cutY - 5).toFixed(1) + '" text-anchor="end" fill="#22c55e" font-size="10.5" font-weight="600">' + cat + ' Target Cutoff: ' + cut + '</text>' +
+      '<line x1="' + padL + '" y1="' + (h - padB) + '" x2="' + (w - padR) + '" y2="' + (h - padB) + '" stroke="rgba(148,163,184,0.35)"/>';
+
+    if (!pts.length) {
+      svg += '<text x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle" fill="#94a3b8" font-size="12.5">Complete your first ' + tier + ' full mock to plot your score trend &amp; post prediction</text></svg>';
+      return svg;
+    }
+
+    var coords = pts.map(function(m, idx) {
+      var x = pts.length === 1 ? (padL + plotW / 2) : (padL + (idx / (pts.length - 1)) * plotW);
+      var y = yOf(m.score);
+      return { x: x, y: y, s: m.score, label: 'M' + (idx + 1) };
+    });
+    var poly = coords.map(function(c) { return c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
+    svg += '<polyline fill="none" stroke="#e2e8f0" stroke-width="2.2" points="' + poly + '"/>';
+    coords.forEach(function(c) {
+      svg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>' +
+        '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 8).toFixed(1) + '" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">' + c.s + '</text>' +
+        '<text x="' + c.x.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#94a3b8" font-size="10">' + c.label + '</text>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  function renderAnalyticsUpgrades() {
+    var panel = document.getElementById('dashPanel-analytics');
+    if (!panel) return;
+    var host = document.getElementById('v109AnalyticsHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v109AnalyticsHost';
+      panel.insertBefore(host, panel.firstChild);
+    }
+
+    var mocks = getMergedMocks(analyticsTier);
+    var last5 = mocks.slice(0, 5);
+    var avg = last5.length ? Math.round((last5.reduce(function(a,b){ return a + Number(b.score || 0); }, 0) / last5.length) * 10) / 10 : 0;
+    var best = mocks.length ? Math.max.apply(null, mocks.map(function(m){ return Number(m.score || 0); })) : 0;
+    var pred = last5.length ? predictPost(analyticsTier, avg, analyticsCat) : { band: 'Take a full mock to unlock post prediction', cls: '' };
+
+    // Aggregate Ego-Traps (>75s wrong/skip) & Section Time Budget
+    var traps = [], totalTrapSec = 0, secTotals = {}, secMockCount = 0;
+    mocks.slice(0, 10).forEach(function(m) {
+      (m.egoTraps || []).forEach(function(t) { traps.push(t); totalTrapSec += Number(t.sec || 0); });
+      var st = m.secTime || {};
+      if (Object.keys(st).length) {
+        secMockCount++;
+        Object.keys(st).forEach(function(s) {
+          var key = (s === 'GS' || s === 'General Awareness') ? 'GA' : s;
+          secTotals[key] = (secTotals[key] || 0) + Number(st[s] || 0);
+        });
+      }
+    });
+
+    var budgetHtml = BUDGETS[analyticsTier].map(function(b) {
+      var avgMin = secMockCount ? Math.round((secTotals[b.subj] || 0) / secMockCount / 6) / 10 : null;
+      var pct = avgMin !== null ? Math.min(100, Math.round((avgMin / (b.targetMin * 1.4)) * 100)) : 0;
+      var over = avgMin !== null && avgMin > b.targetMin + 1;
+      var col = over ? '#ef4444' : '#22c55e';
+      var txt = avgMin !== null ? (avgMin + 'm / ' + b.targetMin + 'm target') : ('Target: ' + b.targetMin + 'm');
+      return '<div class="v109-bar-row">' +
+        '<div><strong>' + b.subj + '</strong></div>' +
+        '<div class="v109-bar-track"><div class="v109-bar-fill" style="width:' + (avgMin !== null ? Math.max(6, pct) : 0) + '%;background:' + col + ';"></div></div>' +
+        '<div style="text-align:right;color:' + (over ? '#f87171' : 'var(--text-muted,#94a3b8)') + ';">' + txt + '</div>' +
+      '</div>';
+    }).join('');
+
+    var trapListHtml = traps.length ? traps.slice(0, 5).map(function(t) {
+      return '<div style="padding:7px 10px;border-radius:8px;border:1px solid var(--border-glass,rgba(255,255,255,0.1));margin-top:6px;font-size:12.5px;">' +
+        '<strong>' + esc(t.subject) + ' · ' + esc(t.topic) + '</strong> (' + t.sec + 's · ' + esc(t.status) + ') — ' + esc(t.q) +
+      '</div>';
+    }).join('') : '<div style="font-size:12.5px;color:var(--text-muted,#94a3b8);margin-top:6px;">No &gt;75s ego-traps logged yet. Any mock question where you spend over 75 seconds and still miss or skip is automatically flagged here.</div>';
+
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">' +
+          '<div>' +
+            '<div class="card-title">Mock Score Trend &amp; Cutoff / Post Predictor</div>' +
+            '<div class="card-sub">Mock-Only Analytics · Rolling last-10 mock trajectory vs. SSC CGL cutoffs</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+            '<button type="button" class="v101-pill' + (analyticsTier === 'T1' ? ' active' : '') + '" data-v109-tier="T1">Tier-1 (200)</button>' +
+            '<button type="button" class="v101-pill' + (analyticsTier === 'T2' ? ' active' : '') + '" data-v109-tier="T2">Tier-2 (390)</button>' +
+            '<select id="v109CatSel" class="input" style="padding:5px 9px;font-size:12.5px;width:auto;">' +
+              ['UR','OBC','EWS','SC','ST'].map(function(c){ return '<option value="' + c + '"' + (c === analyticsCat ? ' selected' : '') + '>' + c + '</option>'; }).join('') +
+            '</select>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v109AnalyticsPrintBtn">Print Revision Sheet</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-kpi-grid">' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Rolling 5-Mock Avg</div><div class="v101-kpi-val">' + (last5.length ? (avg + ' / ' + (analyticsTier === 'T2' ? 390 : 200)) : '—') + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Best Mock Score</div><div class="v101-kpi-val">' + (mocks.length ? best : '—') + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Projected Band (' + analyticsCat + ')</div><div class="v101-kpi-val ' + pred.cls + '" style="font-size:13.5px;line-height:1.3;">' + esc(pred.band) + '</div></div>' +
+        '</div>' +
+        '<div style="margin-top:8px;">' + buildTrendSvg(mocks, analyticsTier, analyticsCat) + '</div>' +
+      '</div>' +
+      '<div class="glass card v109-card">' +
+        '<div class="card-header">' +
+          '<div class="card-title">Skip-Too-Late (&ldquo;Ego-Trap&rdquo;) &amp; Section Time-Budget Analyzer</div>' +
+          '<div class="card-sub">Compares your section pacing against topper target splits and isolates &gt;75s wrong/skipped time sinks</div>' +
+        '</div>' +
+        '<div class="v109-kpi-grid">' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Ego-Traps (&gt;75s Missed)</div><div class="v101-kpi-val ' + (traps.length ? 'v101-badge-bad' : 'v101-badge-ok') + '">' + traps.length + '</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Time Lost on Ego-Traps</div><div class="v101-kpi-val">' + Math.round(totalTrapSec / 6) / 10 + ' min</div></div>' +
+          '<div class="v101-kpi"><div class="v101-kpi-lbl">Timed Mocks Analyzed</div><div class="v101-kpi-val">' + secMockCount + '</div></div>' +
+        '</div>' +
+        '<div style="margin-top:10px;">' + budgetHtml + '</div>' +
+        '<div style="margin-top:12px;"><strong style="font-size:12.5px;">Recent Ego-Trap Questions (&gt;75s Wrong/Skip)</strong>' + trapListHtml + '</div>' +
+      '</div>';
+
+    host.querySelectorAll('[data-v109-tier]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        analyticsTier = b.getAttribute('data-v109-tier');
+        renderAnalyticsUpgrades();
+      });
+    });
+    var catSel = document.getElementById('v109CatSel');
+    if (catSel) {
+      catSel.addEventListener('change', function() {
+        analyticsCat = catSel.value;
+        saveJSON(CAT_KEY, analyticsCat);
+        renderAnalyticsUpgrades();
+      });
+    }
+    var pBtn = document.getElementById('v109AnalyticsPrintBtn');
+    if (pBtn) pBtn.addEventListener('click', openPrintableRevisionSheet);
+  }
+
+  // =========================================================================
+  // UPGRADE 1: TIER-2 ENGLISH COMPREHENSION SUITE (SIDE-BY-SIDE RC + CLOZE + PQRS)
+  // =========================================================================
+  var engMode = 'rc'; // 'rc' | 'cloze' | 'pqrs'
+  var engIdx = { rc: 0, cloze: 0, pqrs: 0 };
+  var engAnswers = {};
+
+  function renderEngSuite() {
+    var panel = document.getElementById('arena-rcsuite');
+    if (!panel) return;
+    var host = document.getElementById('v109EngSuiteHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v109EngSuiteHost';
+      panel.insertBefore(host, panel.firstChild);
+    }
+
+    var bodyHtml = '';
+    if (engMode === 'rc') {
+      var p = RC_PASSAGES[engIdx.rc % RC_PASSAGES.length];
+      var qsHtml = p.qs.map(function(q, qi) {
+        var key = p.id + '_' + qi;
+        var picked = engAnswers[key];
+        var optsHtml = q.opts.map(function(o, oi) {
+          var cls = 'v109-opt';
+          if (picked !== undefined) {
+            if (oi === q.ans) cls += ' ok';
+            else if (oi === picked) cls += ' bad';
+          }
+          return '<button type="button" class="' + cls + '" data-v109-ans="' + key + '" data-v109-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+        }).join('');
+        return '<div class="v109-qblock">' +
+          '<div style="font-weight:600;font-size:13.5px;">Q' + (qi + 1) + '. ' + esc(q.q) + '</div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+          (picked !== undefined ? '<div class="v109-sol">' + esc(q.sol) + '</div>' : '') +
+        '</div>';
+      }).join('');
+
+      bodyHtml =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap;">' +
+          '<div style="font-weight:700;font-size:14.5px;">Passage ' + (engIdx.rc + 1) + ' / ' + RC_PASSAGES.length + ' · ' + esc(p.title) + ' <span style="font-weight:400;font-size:12px;color:var(--text-muted,#94a3b8);">(' + esc(p.tag) + ')</span></div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="-1">Prev Passage</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="1">Next Passage</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-rc-split">' +
+          '<div class="v109-passage-box"><div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted,#94a3b8);margin-bottom:8px;">Reading Passage</div>' + esc(p.text) + '</div>' +
+          '<div>' + qsHtml + '</div>' +
+        '</div>';
+    } else if (engMode === 'cloze') {
+      var cl = CLOZE_TESTS[engIdx.cloze % CLOZE_TESTS.length];
+      var paraHtml = '';
+      for (var i = 0; i < cl.segments.length; i++) {
+        paraHtml += esc(cl.segments[i]);
+        if (i < cl.blanks.length) {
+          var bkey = cl.id + '_' + i;
+          var bp = engAnswers[bkey];
+          var filledTxt = bp !== undefined ? cl.blanks[i].opts[bp] : ('Blank ' + (i + 1));
+          paraHtml += '<span class="v109-blank' + (bp !== undefined ? ' filled' : '') + '">[' + (i + 1) + ': ' + esc(filledTxt) + ']</span>';
+        }
+      }
+      var blanksHtml = cl.blanks.map(function(b, bi) {
+        var key = cl.id + '_' + bi;
+        var picked = engAnswers[key];
+        var optsHtml = b.opts.map(function(o, oi) {
+          var cls = 'v109-opt';
+          if (picked !== undefined) {
+            if (oi === b.ans) cls += ' ok';
+            else if (oi === picked) cls += ' bad';
+          }
+          return '<button type="button" class="' + cls + '" data-v109-ans="' + key + '" data-v109-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+        }).join('');
+        return '<div class="v109-qblock">' +
+          '<div style="font-weight:600;font-size:13px;">Blank (' + (bi + 1) + ')</div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+          (picked !== undefined ? '<div class="v109-sol">' + esc(b.sol) + '</div>' : '') +
+        '</div>';
+      }).join('');
+
+      bodyHtml =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap;">' +
+          '<div style="font-weight:700;font-size:14.5px;">' + esc(cl.title) + ' (' + (engIdx.cloze + 1) + ' / ' + CLOZE_TESTS.length + ')</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="-1">Prev Cloze</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="1">Next Cloze</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-rc-split">' +
+          '<div class="v109-passage-box"><div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted,#94a3b8);margin-bottom:8px;">Live Cloze Passage</div>' + paraHtml + '</div>' +
+          '<div>' + blanksHtml + '</div>' +
+        '</div>';
+    } else {
+      var pq = PQRS_SETS[engIdx.pqrs % PQRS_SETS.length];
+      var key = pq.id;
+      var picked = engAnswers[key];
+      var linesHtml = ['P','Q','R','S'].map(function(k) {
+        return '<div style="margin-bottom:9px;"><strong>' + k + '.</strong> ' + esc(pq.lines[k]) + '</div>';
+      }).join('');
+      var optsHtml = pq.opts.map(function(o, oi) {
+        var cls = 'v109-opt';
+        if (picked !== undefined) {
+          if (oi === pq.ans) cls += ' ok';
+          else if (oi === picked) cls += ' bad';
+        }
+        return '<button type="button" class="' + cls + '" data-v109-ans="' + key + '" data-v109-oi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+      }).join('');
+
+      bodyHtml =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap;">' +
+          '<div style="font-weight:700;font-size:14.5px;">PQRS Parajumble ' + (engIdx.pqrs + 1) + ' / ' + PQRS_SETS.length + ' · <span style="font-weight:400;font-size:12px;color:var(--text-muted,#94a3b8);">' + esc(pq.tag) + '</span></div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="-1">Prev PQRS</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-v109-nav="1">Next PQRS</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v109-rc-split">' +
+          '<div class="v109-passage-box">' + linesHtml + '</div>' +
+          '<div class="v109-qblock">' +
+            '<div style="font-weight:600;font-size:13.5px;">Select the logical sequence:</div>' +
+            '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+            (picked !== undefined ? '<div class="v109-sol"><strong>Connector Clue:</strong> ' + esc(pq.sol) + '</div>' : '') +
+          '</div>' +
+        '</div>';
+    }
+
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">' +
+          '<div>' +
+            '<div class="card-title">Tier-2 English Comprehension Suite (Side-by-Side Landscape)</div>' +
+            '<div class="card-sub">6 Full RC Passages · 5 Live Cloze Tests · 8 PQRS Parajumbles — optimized for OnePlus Pad 3 &amp; Desktop</div>' +
+          '</div>' +
+          '<div class="v101-pill-bar" style="margin:0;">' +
+            '<button type="button" class="v101-pill' + (engMode === 'rc' ? ' active' : '') + '" data-v109-emode="rc">Reading Comprehension (' + RC_PASSAGES.length + ')</button>' +
+            '<button type="button" class="v101-pill' + (engMode === 'cloze' ? ' active' : '') + '" data-v109-emode="cloze">Cloze Tests (' + CLOZE_TESTS.length + ')</button>' +
+            '<button type="button" class="v101-pill' + (engMode === 'pqrs' ? ' active' : '') + '" data-v109-emode="pqrs">PQRS Parajumbles (' + PQRS_SETS.length + ')</button>' +
+          '</div>' +
+        '</div>' +
+        bodyHtml +
+      '</div>';
+
+    host.querySelectorAll('[data-v109-emode]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        engMode = b.getAttribute('data-v109-emode');
+        renderEngSuite();
+      });
+    });
+    host.querySelectorAll('[data-v109-nav]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var delta = Number(b.getAttribute('data-v109-nav'));
+        var len = engMode === 'rc' ? RC_PASSAGES.length : (engMode === 'cloze' ? CLOZE_TESTS.length : PQRS_SETS.length);
+        engIdx[engMode] = (engIdx[engMode] + delta + len) % len;
+        renderEngSuite();
+      });
+    });
+    host.querySelectorAll('[data-v109-ans]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var k = b.getAttribute('data-v109-ans');
+        var oi = Number(b.getAttribute('data-v109-oi'));
+        engAnswers[k] = oi;
+        renderEngSuite();
+      });
+    });
+  }
+
+  // =========================================================================
+  // UPGRADE 4: HIGH-YIELD STATIC GK & 2025-2026 CURRENT AFFAIRS DECK
+  // =========================================================================
+  var gkCats = Object.keys(STATIC_GK);
+  var gkCat = gkCats[0];
+  var gkMode = 'cards'; // 'cards' | 'quiz'
+  var gkCardIdx = 0;
+  var gkRevealed = false;
+  var gkMastered = loadJSON(GK_MEM_KEY, {});
+  var gkQuizPicked = {};
+
+  function renderStaticGkDeck() {
+    var tab = document.getElementById('vault-livegs') || document.getElementById('tab-vault');
+    if (!tab) return;
+    var host = document.getElementById('v109StaticGkHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v109StaticGkHost';
+      tab.insertBefore(host, tab.firstChild);
+    }
+
+    var items = STATIC_GK[gkCat] || [];
+    var totalAll = gkCats.reduce(function(acc, c) { return acc + STATIC_GK[c].length; }, 0);
+    var masteredCount = Object.keys(gkMastered).filter(function(k) { return gkMastered[k]; }).length;
+    var catPills = gkCats.map(function(c) {
+      return '<button type="button" class="v101-pill' + (c === gkCat ? ' active' : '') + '" data-v109-gcat="' + esc(c) + '">' + esc(c) + ' (' + STATIC_GK[c].length + ')</button>';
+    }).join('');
+
+    var contentHtml = '';
+    if (gkMode === 'cards') {
+      var cur = items[gkCardIdx % items.length];
+      var cid = gkCat + '::' + cur[0];
+      var isMem = !!gkMastered[cid];
+      contentHtml =
+        '<div class="v109-gk-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted,#94a3b8);margin-bottom:8px;">' +
+            '<span>Card ' + ((gkCardIdx % items.length) + 1) + ' / ' + items.length + ' · ' + esc(gkCat) + '</span>' +
+            '<span>' + (isMem ? 'Mastered' : 'In Review') + '</span>' +
+          '</div>' +
+          '<div style="font-size:18px;font-weight:700;margin-bottom:12px;">' + esc(cur[0]) + '</div>' +
+          (gkRevealed
+            ? '<div style="font-size:14.5px;line-height:1.6;padding:12px;border-radius:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);margin-bottom:12px;">' + esc(cur[1]) + '</div>'
+            : '<button type="button" class="btn btn-primary btn-sm" id="v109GkRevealBtn">Reveal Answer</button>') +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v109GkPrevBtn">Prev</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v109GkGotBtn">Got It (Mark Mastered)</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="v109GkNextBtn">Next Card</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      // Rapid-Fire MCQ Quiz from selected category
+      contentHtml = items.slice(0, 6).map(function(it, idx) {
+        var qk = gkCat + '_q_' + idx;
+        var picked = gkQuizPicked[qk];
+        var dists = [];
+        for (var j = 1; j < items.length && dists.length < 3; j++) {
+          dists.push(items[(idx + j * 2) % items.length][1]);
+        }
+        var opts = [it[1]].concat(dists);
+        // Deterministic shuffle by idx
+        var shift = (idx * 3 + 1) % 4;
+        var rotated = opts.slice(shift).concat(opts.slice(0, shift));
+        var ansIdx = rotated.indexOf(it[1]);
+        var optsHtml = rotated.map(function(o, oi) {
+          var cls = 'v109-opt';
+          if (picked !== undefined) {
+            if (oi === ansIdx) cls += ' ok';
+            else if (oi === picked) cls += ' bad';
+          }
+          return '<button type="button" class="' + cls + '" data-v109-gans="' + esc(qk) + '" data-v109-goi="' + oi + '"><strong>' + String.fromCharCode(65 + oi) + '.</strong> ' + esc(o) + '</button>';
+        }).join('');
+        return '<div class="v109-qblock">' +
+          '<div style="font-weight:600;font-size:13.5px;">Q' + (idx + 1) + '. Identify the correct exam fact for: <u>' + esc(it[0]) + '</u></div>' +
+          '<div class="v109-opt-grid">' + optsHtml + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    host.innerHTML =
+      '<div class="glass card v109-card">' +
+        '<div class="card-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">' +
+          '<div>' +
+            '<div class="card-title">High-Yield Static GK &amp; 2025–2026 Current Affairs Deck</div>' +
+            '<div class="card-sub">' + totalAll + ' SSC-repeat active-recall cards · Mastered: ' + masteredCount + ' / ' + totalAll + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="v101-pill' + (gkMode === 'cards' ? ' active' : '') + '" data-v109-gmode="cards">Flashcards</button>' +
+            '<button type="button" class="v101-pill' + (gkMode === 'quiz' ? ' active' : '') + '" data-v109-gmode="quiz">Rapid-Fire MCQ Quiz</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v101-pill-bar">' + catPills + '</div>' +
+        contentHtml +
+      '</div>';
+
+    host.querySelectorAll('[data-v109-gcat]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        gkCat = b.getAttribute('data-v109-gcat');
+        gkCardIdx = 0; gkRevealed = false;
+        renderStaticGkDeck();
+      });
+    });
+    host.querySelectorAll('[data-v109-gmode]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        gkMode = b.getAttribute('data-v109-gmode');
+        renderStaticGkDeck();
+      });
+    });
+    var rev = document.getElementById('v109GkRevealBtn');
+    if (rev) rev.addEventListener('click', function() { gkRevealed = true; renderStaticGkDeck(); });
+    var prev = document.getElementById('v109GkPrevBtn');
+    if (prev) prev.addEventListener('click', function() { gkCardIdx = (gkCardIdx - 1 + items.length) % items.length; gkRevealed = false; renderStaticGkDeck(); });
+    var next = document.getElementById('v109GkNextBtn');
+    if (next) next.addEventListener('click', function() { gkCardIdx = (gkCardIdx + 1) % items.length; gkRevealed = false; renderStaticGkDeck(); });
+    var got = document.getElementById('v109GkGotBtn');
+    if (got) got.addEventListener('click', function() {
+      var cur = items[gkCardIdx % items.length];
+      gkMastered[gkCat + '::' + cur[0]] = true;
+      saveJSON(GK_MEM_KEY, gkMastered);
+      gkCardIdx = (gkCardIdx + 1) % items.length;
+      gkRevealed = false;
+      renderStaticGkDeck();
+    });
+    host.querySelectorAll('[data-v109-gans]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        gkQuizPicked[b.getAttribute('data-v109-gans')] = Number(b.getAttribute('data-v109-goi'));
+        renderStaticGkDeck();
+      });
+    });
+  }
+
+  // Event-driven initialization — ZERO MutationObservers!
+  function bootAll() {
+    hookMockTelemetry();
+    renderAnalyticsUpgrades();
+    renderEngSuite();
+    renderStaticGkDeck();
+    attachPrintBtnToMistakeVault();
+  }
+
+  document.addEventListener('click', function(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-tab],[data-subdash],[data-subarena],[data-subvault]') : null;
+    if (!t) return;
+    setTimeout(bootAll, 60);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(bootAll, 150); });
+  } else {
+    setTimeout(bootAll, 150);
   }
 })();
 </script>
