@@ -32726,5 +32726,129 @@ create policy "Users manage own save" on public.hunter_saves
 })();
 </script>
 
+
+<script id="v103Script">
+/* === v103: ON-DEMAND SUPABASE public.mock_papers LOADER FOR DAILY FULL MOCK === */
+(function() {
+  if (window.__v103Init) return;
+  window.__v103Init = true;
+
+  var SB_URL = 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+  var SB_KEY = 'sb_publishable_h4atRENLErYpJGUK8Nb1dg_2i8BSNcP';
+  var MOCK_KEY = 'arise_cgl_v95_mock_analytics';
+  var DAILY_KEY = 'arise_cgl_v102_daily_state';
+  var dbCatalog = { T1: null, T2: null };
+
+  function loadJSON(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }
+    catch (_) { return fb; }
+  }
+  function saveJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    if (typeof window.__v100TriggerCloudPush === 'function') {
+      clearTimeout(window.__v103PushTimer);
+      window.__v103PushTimer = setTimeout(window.__v100TriggerCloudPush, 500);
+    }
+  }
+  function getTodayIst() {
+    try { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
+  }
+  function getDailyState() {
+    var s = loadJSON(DAILY_KEY, { t1Done: [], t2Done: [], t1AutoCount: 0, t2AutoCount: 0, lastDateT1: '', lastDateT2: '' });
+    if (!Array.isArray(s.t1Done)) s.t1Done = [];
+    if (!Array.isArray(s.t2Done)) s.t2Done = [];
+    return s;
+  }
+
+  async function fetchDbCatalog(tier) {
+    if (dbCatalog[tier]) return dbCatalog[tier];
+    if (!navigator.onLine) return [];
+    try {
+      var url = SB_URL + '/rest/v1/mock_papers?select=id,title,tier,order_idx,curated_count&tier=eq.' +
+        encodeURIComponent(tier) + '&order=order_idx.asc';
+      var res = await fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+      if (res.ok) {
+        var rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          dbCatalog[tier] = rows;
+          return rows;
+        }
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  async function fetchSingleDbPaper(paperId) {
+    if (!navigator.onLine) return null;
+    try {
+      var url = SB_URL + '/rest/v1/mock_papers?select=id,title,subtitle,tier,curated_count,sections&id=eq.' +
+        encodeURIComponent(paperId) + '&limit=1';
+      var res = await fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+      if (res.ok) {
+        var rows = await res.json();
+        if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].sections)) {
+          return rows[0];
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // Upgrade the Start Daily Full Mock button click handler to query public.mock_papers first
+  function bindDbDailyInterceptor() {
+    var hub = document.getElementById('v102MockHub');
+    if (!hub || hub._v103Bound) return;
+    hub._v103Bound = true;
+    hub.addEventListener('click', async function(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('#v102StartDailyBtn') : null;
+      if (!btn) return;
+      var activeTierBtn = hub.querySelector('.v102-tier-btn.active');
+      var tier = activeTierBtn ? activeTierBtn.getAttribute('data-v102-dt') : 'T1';
+      var list = await fetchDbCatalog(tier);
+      if (!list.length) return; // Fall through seamlessly to v102 local/live fallback
+
+      var ds = getDailyState();
+      var doneArr = tier === 'T2' ? ds.t2Done : ds.t1Done;
+      var doneSet = {};
+      doneArr.forEach(function(id) { doneSet[id] = 1; });
+      var ms = loadJSON(MOCK_KEY, null);
+      ((ms && ms.attempts) || []).forEach(function(a) {
+        if (a && a.paperId) doneSet[a.paperId] = 1;
+      });
+
+      var nextMeta = list.find(function(p) { return !doneSet[p.id]; });
+      if (!nextMeta) return; // All DB curated papers completed -> fall through to v102 live bank auto-generator
+
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      if (typeof toast === 'function') toast('Loading ' + nextMeta.title + ' from Supabase...');
+      var paper = await fetchSingleDbPaper(nextMeta.id);
+      if (!paper || typeof window.__v86LaunchPaper !== 'function') {
+        if (window.__v102 && typeof window.__v102.launchDailyFullMock === 'function') {
+          window.__v102.launchDailyFullMock();
+        }
+        return;
+      }
+      if (doneArr.indexOf(paper.id) === -1) doneArr.push(paper.id);
+      if (tier === 'T2') ds.lastDateT2 = getTodayIst();
+      else ds.lastDateT1 = getTodayIst();
+      saveJSON(DAILY_KEY, ds);
+      if (window.__v102 && typeof window.__v102.renderMockHub === 'function') window.__v102.renderMockHub();
+      window.__v86LaunchPaper(paper);
+    }, true);
+  }
+
+  // Prefetch lightweight metadata counts on load so Daily Mock card stays snappy
+  setTimeout(function() {
+    bindDbDailyInterceptor();
+    fetchDbCatalog('T1');
+    fetchDbCatalog('T2');
+  }, 750);
+
+  window.__v103 = { fetchDbCatalog: fetchDbCatalog, fetchSingleDbPaper: fetchSingleDbPaper };
+})();
+</script>
+
 </body>
 </html>
