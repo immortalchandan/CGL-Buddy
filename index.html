@@ -38815,5 +38815,128 @@ html[data-theme="sepia"] .v117-toggle-btn {
 </script>
 <!-- V117_END -->
 
+<!-- V118_START -->
+<style id="v118-polish-style">
+/* 1. Hide duplicate ARISE CGL / Aspirant brand-cluster in desktop topbar */
+@media (min-width: 960px) {
+  .topbar .brand-cluster {
+    display: none !important;
+  }
+}
+
+/* 2. Speed & Skills: single-row clean scrollable pill strip instead of 2-row 14-button wall */
+#tab-arena > .flex-between > .seg-group {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  gap: 6px !important;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+#tab-arena > .flex-between > .seg-group .seg-btn {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+/* 3. Compact Quant Shortcut Tricks box in Topic Practice */
+#tab-dungeon .v118-tricks-compact {
+  padding: 10px 14px !important;
+}
+#tab-dungeon .v118-tricks-compact .card-sub {
+  display: none !important;
+}
+
+/* 4. Subtle scrollbar & crisp spacing polish */
+.v118-collapse-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  margin-top: 12px;
+}
+html[data-theme="light"] .v118-collapse-row,
+html[data-theme="sepia"] .v118-collapse-row {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+</style>
+
+<script id="v118-polish-script">
+(function () {
+  'use strict';
+  if (window.__v118Installed) return;
+  window.__v118Installed = true;
+
+  function fixOwsOrder() {
+    const owsTab = document.getElementById('tab-ows');
+    const vocabCard = document.getElementById('v112VocabCard');
+    if (!owsTab || !vocabCard) return;
+    // Move High-Frequency Vocab Vault BELOW the primary Blackbook 2026 OWS card
+    const mainOws = Array.from(owsTab.children).find(
+      (el) => el !== vocabCard && /Blackbook 2026\s*[—-]\s*One Word Substitution/i.test(el.textContent || '')
+    );
+    if (mainOws && vocabCard.compareDocumentPosition(mainOws) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      mainOws.parentNode.insertBefore(vocabCard, mainOws.nextSibling);
+    }
+  }
+
+  function declutterMistakeVault() {
+    const tab = document.getElementById('tab-shadows');
+    if (!tab || document.getElementById('v118LegacyMistakesToggle')) return;
+    const cards = Array.from(tab.querySelectorAll('.card, .glass.card'));
+    const legacyCard = cards.find((c) => /Mistake Vault & Spaced Revision/i.test(c.textContent || ''));
+    if (legacyCard && cards.length >= 2) {
+      legacyCard.style.display = 'none';
+      const bar = document.createElement('div');
+      bar.className = 'v118-collapse-row';
+      bar.innerHTML = `
+        <div style="font-size:13px;font-weight:600;opacity:0.85;">Spaced Revision Queue &amp; Last-Day Sheet</div>
+        <button type="button" id="v118LegacyMistakesToggle" class="v117-toggle-btn" style="margin-top:0;">Show Spaced Revision ▾</button>
+      `;
+      legacyCard.parentNode.insertBefore(bar, legacyCard);
+      document.getElementById('v118LegacyMistakesToggle').addEventListener('click', (e) => {
+        const hidden = legacyCard.style.display === 'none';
+        legacyCard.style.display = hidden ? '' : 'none';
+        e.target.textContent = hidden ? 'Hide Spaced Revision ▴' : 'Show Spaced Revision ▾';
+      });
+    }
+  }
+
+  function compactQuantTricks() {
+    const dungeon = document.getElementById('tab-dungeon');
+    if (!dungeon) return;
+    const trickCards = Array.from(dungeon.querySelectorAll('.card, .glass')).filter(
+      (el) => /Quant Type-Wise Shortcut Tricks/i.test(el.textContent || '') && el.id !== 'dgSetupCard'
+    );
+    trickCards.forEach((c) => c.classList.add('v118-tricks-compact'));
+  }
+
+  function initV118() {
+    fixOwsOrder();
+    declutterMistakeVault();
+    compactQuantTricks();
+    setTimeout(() => {
+      fixOwsOrder();
+      declutterMistakeVault();
+      compactQuantTricks();
+    }, 800);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV118);
+  } else {
+    initV118();
+  }
+})();
+</script>
+<!-- V118_END -->
+
 </body>
 </html>

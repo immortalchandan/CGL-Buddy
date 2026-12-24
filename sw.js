@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v117-exam-safe-declutter';
+const CACHE = 'cgl-buddy-v118-whole-app-polish';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'
