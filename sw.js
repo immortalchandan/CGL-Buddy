@@ -1,14 +1,22 @@
-const CACHE = 'cgl-buddy-v114-polish-170-mocks';
+const CACHE = 'cgl-buddy-v115-pwa-resilience-bugfixes';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(async (cache) => {
+      try {
+        const res = await fetch(new Request('./index.html', { cache: 'no-cache' }));
+        if (res && res.ok) await cache.put('./index.html', res);
+      } catch (_) {}
+      await Promise.all(
+        ['./manifest.json', './icon-192.png', './icon-512.png'].map(u => cache.add(u).catch(() => {}))
+      );
+    }).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'SKIP_WAITING') {
+  if (e.data && (e.data === 'SKIP_WAITING' || e.data.type === 'SKIP_WAITING')) {
     self.skipWaiting();
   }
 });
@@ -25,11 +33,12 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.hostname.endsWith('.supabase.co') || url.pathname.endsWith('/sw.js')) return;
 
   const isNav = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isNav) {
     e.respondWith(
-      fetch(e.request).then(res => {
+      fetch(new Request('./index.html', { cache: 'no-cache' })).then(res => {
         if (res && res.ok) {
           const clone = res.clone();
           caches.open(CACHE).then(c => c.put('./index.html', clone)).catch(() => {});

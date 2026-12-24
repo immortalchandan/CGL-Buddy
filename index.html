@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <title>ARISE CGL — Adaptive SSC CGL Prep</title>
@@ -9372,6 +9372,31 @@ body.light-theme .v112-sub {
   }
 }
 </style>
+<style id="v115ResilienceStyle">
+html, body {
+  overscroll-behavior-y: none !important;
+}
+#v115QuotaBanner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 92vw;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #7f1d1d;
+  color: #fef2f2;
+  border: 1px solid #ef4444;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  font-size: 13px;
+  font-weight: 600;
+}
+#v115QuotaBanner.show { display: flex; }
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -18268,7 +18293,7 @@ create policy "Users manage own save" on public.hunter_saves
   let deferredInstallPrompt = null;
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -36943,6 +36968,127 @@ create policy "Users manage own save" on public.hunter_saves
     document.addEventListener('DOMContentLoaded', () => setTimeout(runFixes, 80));
   } else {
     setTimeout(runFixes, 80);
+  }
+})();
+</script>
+<script id="v115ResilienceScript">
+(function() {
+  'use strict';
+  if (window.__v115Mounted) return;
+  window.__v115Mounted = true;
+
+  // 1. Detect if a timed mock / CBT session is currently active
+  function isExamCurrentlyActive() {
+    const cbt = document.getElementById('cbtOverlay') || document.querySelector('.cbt-overlay.open, .cbt-active, #rgActiveWrap');
+    if (cbt && getComputedStyle(cbt).display !== 'none' && cbt.offsetHeight > 100) return true;
+    const rg = document.getElementById('tab-redgate');
+    if (rg && rg.classList.contains('active')) {
+      const timer = document.querySelector('#rgTimer, #cbtTimer, .cbt-timer');
+      if (timer && timer.offsetParent !== null && /\d{2}:\d{2}/.test(timer.textContent || '')) return true;
+    }
+    return false;
+  }
+
+  // 2. Screen Wake Lock (keeps OnePlus Pad 3 / phone awake during active mocks & RC reading)
+  let wakeLock = null;
+  async function syncWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    const active = isExamCurrentlyActive();
+    if (active && document.visibilityState === 'visible') {
+      if (!wakeLock) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => { wakeLock = null; });
+        } catch (e) {}
+      }
+    } else if (!active && wakeLock) {
+      try { await wakeLock.release(); } catch (e) {}
+      wakeLock = null;
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncWakeLock();
+  });
+  setInterval(syncWakeLock, 15000);
+
+  // 3. Accidental Refresh (beforeunload) & Android Back-Gesture (popstate) Guard during active mocks
+  window.addEventListener('beforeunload', (e) => {
+    if (isExamCurrentlyActive()) {
+      e.preventDefault();
+      e.returnValue = true;
+    }
+  });
+  let guardPushed = false;
+  document.addEventListener('click', () => {
+    setTimeout(() => {
+      if (isExamCurrentlyActive() && !guardPushed) {
+        try { history.pushState({ v115ExamGuard: true }, ''); guardPushed = true; } catch (e) {}
+      } else if (!isExamCurrentlyActive()) {
+        guardPushed = false;
+      }
+    }, 300);
+  }, true);
+  window.addEventListener('popstate', () => {
+    if (isExamCurrentlyActive()) {
+      const leave = window.confirm('A timed mock test is currently in progress. Leave and risk losing active progress?');
+      if (!leave) {
+        try { history.pushState({ v115ExamGuard: true }, ''); } catch (e) {}
+      } else {
+        guardPushed = false;
+      }
+    }
+  });
+
+  // 4. Visible QuotaExceededError Guard (prevents silent localStorage data loss at 5 MiB cap)
+  function showQuotaWarning() {
+    let banner = document.getElementById('v115QuotaBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'v115QuotaBanner';
+      banner.innerHTML = '<span>Browser storage is nearly full (5 MB limit). Export a backup or clear old cache to avoid losing progress.</span>' +
+        '<button type="button" style="background:#fff;color:#7f1d1d;border:none;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;" onclick="this.parentElement.classList.remove(\'show\')">Dismiss</button>';
+      document.body.appendChild(banner);
+    }
+    banner.classList.add('show');
+  }
+  try {
+    const origSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(k, v) {
+      try {
+        return origSetItem.call(this, k, v);
+      } catch (err) {
+        if (err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014)) {
+          showQuotaWarning();
+        }
+        throw err;
+      }
+    };
+  } catch (e) {}
+
+  // 5. Fix stale negative countdown (`D-53 · Excise Inspector`) in #hypeExamCountdownChip
+  function syncHypeCountdown() {
+    const chip = document.getElementById('hypeExamCountdownChip');
+    if (!chip) return;
+    const txt = chip.textContent || '';
+    if (/D-\d+/i.test(txt)) {
+      let target = '2027-09-15';
+      try {
+        const pl = JSON.parse(localStorage.getItem('v112_daily_planner') || '{}');
+        if (pl && pl.targetDate && new Date(pl.targetDate).getTime() > Date.now()) target = pl.targetDate;
+      } catch (e) {}
+      const days = Math.max(0, Math.ceil((new Date(target + 'T09:00:00').getTime() - Date.now()) / 86400000));
+      const suffix = txt.includes('·') ? txt.slice(txt.indexOf('·')) : ' · SSC CGL 2027';
+      const svg = chip.querySelector('svg');
+      chip.textContent = '';
+      if (svg) chip.appendChild(svg);
+      chip.appendChild(document.createTextNode(` ${days}d left ${suffix}`));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(syncHypeCountdown, 150));
+  } else {
+    setTimeout(syncHypeCountdown, 150);
   }
 })();
 </script>
