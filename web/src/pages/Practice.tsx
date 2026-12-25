@@ -779,7 +779,7 @@ export function PracticePage() {
     const isFast = isCorrect && elapsed <= 25;
 
     return (
-      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'} ${picked !== null ? 'pb-14 lg:pb-0' : ''}`}>
+      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'}`}>
         {/* Slim Active Bar */}
         <div className="flex items-center justify-between gap-2">
           <button
@@ -1135,6 +1135,16 @@ export function PracticePage() {
                     onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
                     className="input-studio w-full px-3 py-2 text-xs"
                   />
+                  <div className="flex justify-end pt-1 lg:hidden">
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
+                    >
+                      {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -1152,20 +1162,6 @@ export function PracticePage() {
             <span>Enter / → Next</span>
           </div>
         </section>
-
-        {/* Mobile Sticky Next Action Bar (skips scrolling past long solutions) */}
-        {picked !== null && (
-          <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex justify-end px-4 lg:hidden">
-            <button
-              type="button"
-              onClick={handleNext}
-              className="btn-cta pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold shadow-lg"
-            >
-              {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        )}
       </div>
     );
   }

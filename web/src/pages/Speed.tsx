@@ -355,7 +355,7 @@ export function SpeedPage() {
   const calcAcc = attempted > 0 ? Math.round((score / attempted) * 100) : 0;
 
   return (
-    <div className="page-enter space-y-4">
+    <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight">Speed &amp; Skills</h1>
@@ -507,7 +507,7 @@ export function SpeedPage() {
                   value={inp}
                   onChange={(e) => setInp(e.target.value)}
                   placeholder="Type answer & press Enter"
-                  className="input-studio mx-auto block w-full max-w-xs py-3 text-center text-lg font-bold tabular-nums"
+                  className="input-studio no-spinner mx-auto block w-full max-w-xs py-3 text-center text-lg font-bold tabular-nums"
                 />
                 <div className="flex items-center justify-center gap-3 text-xs">
                   {combo >= 2 && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>{combo} streak!</span>}
