@@ -55,12 +55,14 @@ export function PracticePage() {
     solvedById = {},
     starredIds = [],
     flaggedIds = [],
+    questionNotes = {},
     quantBook = 'aditya',
     setQuantBook,
     chapterResume,
     setChapterResume,
     recordAnswer,
     tagMistake,
+    setQuestionNote,
     toggleStarId,
     toggleFlagId,
   } = useAppStore();
@@ -68,11 +70,13 @@ export function PracticePage() {
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
+  const [masteryFilter, setMasteryFilter] = useState<'all' | 'active' | 'mastered' | 'untouched'>('all');
   const [setSize, setSetSize] = useState<10 | 20 | 0>(10);
   const [queueMode, setQueueMode] = useState<'unseen' | 'serial' | 'wrong'>('unseen');
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
+  const [showKeys, setShowKeys] = useState(false);
   const deepLinkHandledRef = useRef<string>('');
 
   // Active session state
@@ -274,7 +278,18 @@ export function PracticePage() {
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
   }, [subject, isAditya, isPinnacle, pinnacle, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
 
-  const visibleChapters = showAllChapters || chapterQuery.trim() ? chapters : chapters.slice(0, 8);
+  // Filter chapters by mastery status
+  const filteredChapters = useMemo(() => {
+    if (masteryFilter === 'all') return chapters;
+    return chapters.filter((c) => {
+      const pct = (c.solved / Math.max(1, c.total)) * 100;
+      if (masteryFilter === 'mastered') return pct >= 80;
+      if (masteryFilter === 'active') return c.solved > 0 && pct < 80;
+      return c.solved === 0;
+    });
+  }, [chapters, masteryFilter]);
+
+  const visibleChapters = showAllChapters || chapterQuery.trim() || masteryFilter !== 'all' ? filteredChapters : filteredChapters.slice(0, 8);
   const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingCounts;
 
   function beginQueue(
@@ -653,8 +668,34 @@ export function PracticePage() {
                   aria-hidden="true"
                 />
               </button>
+              <button
+                type="button"
+                onClick={() => setShowKeys((v) => !v)}
+                className="btn-subtle hidden h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold sm:inline-flex"
+                aria-label="Toggle keyboard shortcuts"
+                title="Keyboard shortcuts (?)"
+              >
+                ?
+              </button>
             </div>
           </div>
+
+          {showKeys && (
+            <div
+              className="flex flex-wrap gap-2 rounded-lg border px-3 py-1.5 text-[11px]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
+            >
+              <span><kbd className="font-semibold">1–4 / A–D</kbd> Answer</span>
+              <span>·</span>
+              <span><kbd className="font-semibold">Enter / N</kbd> Next</span>
+              <span>·</span>
+              <span><kbd className="font-semibold">H</kbd> Hint</span>
+              <span>·</span>
+              <span><kbd className="font-semibold">S</kbd> Star</span>
+              <span>·</span>
+              <span><kbd className="font-semibold">Ctrl+K</kbd> Jump</span>
+            </div>
+          )}
 
           {showHint && currentQ.shortcut && picked === null && (
             <div
@@ -786,6 +827,15 @@ export function PracticePage() {
                       {renderMathText(currentQ.sol)}
                     </div>
                   )}
+                  <input
+                    type="text"
+                    maxLength={240}
+                    aria-label="Personal note for this question"
+                    placeholder="My note / trick (autosyncs)…"
+                    value={questionNotes[currentQ.id] ?? ''}
+                    onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
+                    className="input-studio mt-1 w-full px-2.5 py-1.5 text-[11.5px]"
+                  />
                 </div>
               )}
             </div>
@@ -1038,21 +1088,49 @@ export function PracticePage() {
           </div>
         )}
 
-        {/* Search Chapters */}
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
-            style={{ color: 'var(--text-muted)' }}
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            aria-label="Filter chapters"
-            placeholder="Filter chapters…"
-            value={chapterQuery}
-            onChange={(e) => setChapterQuery(e.target.value)}
-            className="input-studio w-full py-2 pl-9 pr-3 text-xs sm:max-w-xs"
-          />
+        {/* Search & Mastery Filters */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+              style={{ color: 'var(--text-muted)' }}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label="Filter chapters"
+              placeholder="Filter chapters…"
+              value={chapterQuery}
+              onChange={(e) => setChapterQuery(e.target.value)}
+              className="input-studio w-full py-2 pl-9 pr-3 text-xs"
+            />
+          </div>
+          <div
+            className="inline-flex rounded-lg border p-0.5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            role="group"
+            aria-label="Chapter mastery filter"
+          >
+            {([
+              ['all', 'All'],
+              ['active', 'In Progress'],
+              ['mastered', 'Mastered'],
+              ['untouched', 'New'],
+            ] as const).map(([m, lbl]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMasteryFilter(m)}
+                className="rounded-md px-2 py-1 text-[11px] font-semibold"
+                style={{
+                  backgroundColor: masteryFilter === m ? 'var(--surface)' : 'transparent',
+                  color: masteryFilter === m ? 'var(--text)' : 'var(--text-secondary)',
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Chapter Grid */}

@@ -31,6 +31,8 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   quantBook: 'aditya',
   chapterResume: null,
   dailyActivity: {},
+  focusedMinutesByDate: {},
+  questionNotes: {},
   flaggedIds: [],
   _updatedAt: 0,
   shadows: [],
@@ -73,6 +75,12 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : null,
     dailyActivity:
       parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+    focusedMinutesByDate:
+      parsed.focusedMinutesByDate && typeof parsed.focusedMinutesByDate === 'object'
+        ? parsed.focusedMinutesByDate
+        : {},
+    questionNotes:
+      parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
     flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds.map(String) : [],
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
@@ -194,6 +202,13 @@ export function mergeStates(
     dailyActivity[d] = Math.max(Number(dailyActivity[d]) || 0, Number(c) || 0);
   }
 
+  const focusedMinutesByDate = { ...(local.focusedMinutesByDate ?? {}) };
+  for (const [d, m] of Object.entries(rem.focusedMinutesByDate ?? {})) {
+    focusedMinutesByDate[d] = Math.max(Number(focusedMinutesByDate[d]) || 0, Number(m) || 0);
+  }
+
+  const questionNotes = { ...(local.questionNotes ?? {}), ...(rem.questionNotes ?? {}) };
+
   const mockMap = new Map<string, LegacyCompatibleState['mockHistory'][number]>();
   for (const m of [...local.mockHistory, ...rem.mockHistory]) {
     const key = `${m.id ?? ''}-${m.date ?? ''}-${m.rawScore ?? ''}`;
@@ -237,6 +252,8 @@ export function mergeStates(
     streakFreezeCount: Math.max(local.streakFreezeCount ?? 0, rem.streakFreezeCount ?? 0),
     owsProgress,
     dailyActivity,
+    focusedMinutesByDate,
+    questionNotes,
     mockHistory,
     chapterResume,
     _updatedAt: Math.max(local._updatedAt ?? 0, rem._updatedAt ?? 0, Date.now()),
@@ -287,6 +304,8 @@ interface AppStore extends LegacyCompatibleState {
     mistakeTag?: MistakeTag;
   }) => void;
   tagMistake: (id: string, tag: MistakeTag) => void;
+  setQuestionNote: (id: string, note: string) => void;
+  addFocusedMinutes: (mins: number) => void;
   toggleStarId: (id: string, snapshot?: StarredSnapshot) => void;
   toggleFlagId: (id: string) => void;
   setTargetTier2Cutoff: (score: number) => void;
@@ -431,6 +450,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
       quantBook: st.quantBook,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
+      focusedMinutesByDate: st.focusedMinutesByDate,
+      questionNotes: st.questionNotes,
       flaggedIds: st.flaggedIds,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
@@ -576,6 +597,24 @@ export const useAppStore = create<AppStore>((set, get) => ({
     };
     writeLegacyPatch(patch, true);
     set(patch);
+  },
+
+  setQuestionNote: (id, note) => {
+    const clean = note.slice(0, 240);
+    const next = { ...(get().questionNotes ?? {}) };
+    if (clean.trim()) next[id] = clean;
+    else delete next[id];
+    writeLegacyPatch({ questionNotes: next }, true);
+    set({ questionNotes: next });
+  },
+
+  addFocusedMinutes: (mins) => {
+    const add = Math.max(1, Math.round(mins));
+    const today = getIstDateStr();
+    const cur = get().focusedMinutesByDate ?? {};
+    const next = { ...cur, [today]: (Number(cur[today]) || 0) + add };
+    writeLegacyPatch({ focusedMinutesByDate: next }, true);
+    set({ focusedMinutesByDate: next });
   },
 
   toggleStarId: (id, snapshot) => {

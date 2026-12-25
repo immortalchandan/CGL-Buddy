@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react';
+import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { useAppStore } from '@/store/useAppStore';
+
+export function FocusTimer() {
+  const { addFocusedMinutes } = useAppStore();
+  const [open, setOpen] = useState(false);
+  const [preset, setPreset] = useState<25 | 50>(25);
+  const [secsLeft, setSecsLeft] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => {
+      setSecsLeft((s) => {
+        if (s <= 1) {
+          setRunning(false);
+          addFocusedMinutes(preset);
+          return preset * 60;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [running, preset, addFocusedMinutes]);
+
+  const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
+  const ss = String(secsLeft % 60).padStart(2, '0');
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold tabular-nums"
+        aria-label="Focus timer"
+        title="Pomodoro Focus Timer"
+        style={running ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
+      >
+        <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className={running ? 'inline' : 'hidden xl:inline'}>
+          {running ? `${mm}:${ss}` : `${preset}m`}
+        </span>
+      </button>
+
+      {open && (
+        <div
+          className="studio-card absolute right-0 top-10 z-40 w-56 space-y-3 p-3.5 text-xs"
+          role="dialog"
+          aria-label="Focus timer controls"
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-bold">Focus Timer</span>
+            <div className="inline-flex rounded-md border p-0.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+              {([25, 50] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setRunning(false);
+                    setPreset(m);
+                    setSecsLeft(m * 60);
+                  }}
+                  className="rounded px-2 py-0.5 text-[11px] font-semibold"
+                  style={{
+                    backgroundColor: preset === m ? 'var(--surface)' : 'transparent',
+                    color: preset === m ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {m}m
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="tabular-nums text-center text-2xl font-bold tracking-tight">
+            {mm}:{ss}
+          </div>
+
+          <div className="flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setRunning((r) => !r)}
+              className="btn-cta inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              {running ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
+              {running ? 'Pause' : 'Start'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setRunning(false);
+                setSecsLeft(preset * 60);
+              }}
+              className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
+              aria-label="Reset timer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <p className="text-center text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+            Completed sessions auto-log to your Dashboard.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

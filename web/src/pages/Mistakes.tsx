@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Check, Trash2 } from 'lucide-react';
+import { Check, FileDown, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
+import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
@@ -33,11 +34,15 @@ export function MistakesPage() {
     shadows,
     starredIds = [],
     starredMap = {},
+    questionNotes = {},
+    hunterName,
     reviewShadow,
     tagMistake,
+    setQuestionNote,
     removeShadow,
     toggleStarId,
   } = useAppStore();
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('');
@@ -197,9 +202,27 @@ export function MistakesPage() {
                     ))}
                   </select>
                 </div>
-                <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
-                  {filtered.length} saved
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {filtered.length} saved
+                  </span>
+                  <button
+                    type="button"
+                    disabled={exportingPdf || shadows.length === 0}
+                    onClick={async () => {
+                      setExportingPdf(true);
+                      try {
+                        await exportMistakesRevisionPdf(filtered, questionNotes, hunterName);
+                      } finally {
+                        setExportingPdf(false);
+                      }
+                    }}
+                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                  >
+                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    {exportingPdf ? 'Building…' : 'Export Revision PDF'}
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-2.5">
@@ -284,6 +307,18 @@ export function MistakesPage() {
                                 </button>
                               );
                             })}
+                          </div>
+
+                          <div>
+                            <input
+                              type="text"
+                              maxLength={240}
+                              aria-label="Personal note for this question"
+                              placeholder="My note / shortcut trick…"
+                              value={questionNotes[s.id] ?? ''}
+                              onChange={(e) => setQuestionNote(s.id, e.target.value)}
+                              className="input-studio w-full px-2.5 py-1.5 text-[11.5px]"
+                            />
                           </div>
 
                           {Array.isArray(s.opts) &&

@@ -33,6 +33,7 @@ export function Dashboard() {
     owsProgress,
     solvedById = {},
     dailyActivity = {},
+    focusedMinutesByDate = {},
     chapterResume,
     dailyHours,
     setDailyHours,
@@ -99,6 +100,25 @@ export function Dashboard() {
   }, [dailyActivity, todayStr, solvedToday]);
 
   const maxDayCount = Math.max(10, ...heatmapDays.map((d) => d.count));
+
+  // Weekly performance summary (last 7 IST days)
+  const weeklySummary = useMemo(() => {
+    const weekSet = new Set(Array.from({ length: 7 }, (_, i) => getIstDateStr(-i)));
+    const qCount = heatmapDays.slice(-7).reduce((s, d) => s + d.count, 0);
+    const focusMins = Array.from(weekSet).reduce((s, d) => s + (Number(focusedMinutesByDate[d]) || 0), 0);
+    const mockCount = mockHistory.filter((m) => weekSet.has(String(m.date ?? '').slice(0, 10))).length;
+    const cutoffTs = Date.now() - 7 * 86400000;
+    let wkTot = 0;
+    let wkOk = 0;
+    for (const rec of Object.values(solvedById)) {
+      if ((Number(rec?.ts) || 0) >= cutoffTs) {
+        wkTot += 1;
+        if (rec.ok === true || rec.ok === 1) wkOk += 1;
+      }
+    }
+    const acc = wkTot > 0 ? Math.round((wkOk / wkTot) * 100) : 0;
+    return { qCount, focusMins, mockCount, acc };
+  }, [heatmapDays, focusedMinutesByDate, mockHistory, solvedById]);
 
   const steps = [
     {
@@ -442,6 +462,16 @@ export function Dashboard() {
                     />
                   );
                 })}
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t pt-2 text-[11px] tabular-nums" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+                <span>
+                  This week: <strong style={{ color: 'var(--text)' }}>{weeklySummary.qCount} Qs</strong>
+                  {weeklySummary.acc > 0 ? ` · ${weeklySummary.acc}% acc` : ''}
+                  {weeklySummary.mockCount > 0 ? ` · ${weeklySummary.mockCount} mock${weeklySummary.mockCount > 1 ? 's' : ''}` : ''}
+                </span>
+                {weeklySummary.focusMins > 0 && (
+                  <span style={{ color: 'var(--accent)' }}>{weeklySummary.focusMins}m focused</span>
+                )}
               </div>
             </div>
           </section>

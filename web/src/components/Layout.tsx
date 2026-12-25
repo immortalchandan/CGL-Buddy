@@ -16,6 +16,8 @@ import {
   User,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
+import { FocusTimer } from '@/components/FocusTimer';
+import { getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
 type NavItem = {
@@ -76,9 +78,15 @@ export function Layout() {
     hunterName,
     session,
     syncStatus,
+    shadows,
+    owsProgress = {},
     setAuthOpen,
   } = useAppStore();
   const [cmdOpen, setCmdOpen] = useState(false);
+  const todayStr = getIstDateStr();
+  const dueMistakes = shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length;
+  const dueOws = Object.values(owsProgress).filter((r) => r?.due && r.due <= todayStr).length;
+  const badgeFor = (to: string) => (to === '/mistakes' ? dueMistakes : to === '/ows' ? dueOws : 0);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -155,22 +163,33 @@ export function Layout() {
           >
             Build &amp; Revise
           </div>
-          {BUILD_NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-colors"
-              style={({ isActive }) => ({
-                backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
-                color: isActive ? 'var(--text)' : 'var(--text-secondary)',
-                fontWeight: isActive ? 600 : 500,
-                boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
-              })}
-            >
-              <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
-            </NavLink>
-          ))}
+          {BUILD_NAV.map((item) => {
+            const count = badgeFor(item.to);
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-colors"
+                style={({ isActive }) => ({
+                  backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
+                  color: isActive ? 'var(--text)' : 'var(--text-secondary)',
+                  fontWeight: isActive ? 600 : 500,
+                  boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
+                })}
+              >
+                <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                {count > 0 && (
+                  <span
+                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                  >
+                    {count > 99 ? '99+' : count}
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <button
@@ -217,6 +236,8 @@ export function Layout() {
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden md:inline" style={{ color: 'var(--text-muted)' }}>Ctrl+K</span>
             </button>
+
+            <FocusTimer />
 
             <div
               className="hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums sm:inline-flex"
@@ -295,22 +316,33 @@ export function Layout() {
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         aria-label="Mobile Navigation"
       >
-        {ALL_NAV.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.end}
-            className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-medium transition-colors"
-            style={({ isActive }) => ({
-              backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
-              color: isActive ? 'var(--text)' : 'var(--text-muted)',
-              fontWeight: isActive ? 600 : 500,
-            })}
-          >
-            <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="truncate">{item.mob}</span>
-          </NavLink>
-        ))}
+        {ALL_NAV.map((item) => {
+          const count = badgeFor(item.to);
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className="relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-medium transition-colors"
+              style={({ isActive }) => ({
+                backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
+                color: isActive ? 'var(--text)' : 'var(--text-muted)',
+                fontWeight: isActive ? 600 : 500,
+              })}
+            >
+              <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {count > 0 && (
+                <span
+                  className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-bold leading-[14px]"
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
+                >
+                  {count > 9 ? '9+' : count}
+                </span>
+              )}
+              <span className="truncate">{item.mob}</span>
+            </NavLink>
+          );
+        })}
       </nav>
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
     </div>

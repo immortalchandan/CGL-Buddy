@@ -69,6 +69,8 @@ export interface LegacyCompatibleState {
   quantBook?: 'aditya' | 'pinnacle';
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
+  focusedMinutesByDate?: Record<string, number>;
+  questionNotes?: Record<string, string>;
   flaggedIds?: string[];
   _updatedAt?: number;
   shadows: ShadowEntry[];
