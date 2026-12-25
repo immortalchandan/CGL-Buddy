@@ -17,15 +17,23 @@ const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 async function fetchMissingStarred(ids: string[]): Promise<StarredSnapshot[]> {
   const numeric = ids.filter((id) => /^\d+$/.test(id)).slice(0, 60);
   if (!numeric.length) return [];
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,year,q,opts,ans,sol,shortcut&id=in.(${numeric.join(',')})`,
-    {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    }
-  );
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), 12_000);
+  let res: Response;
+  try {
+    res = await fetch(
+      `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,year,q,opts,ans,sol,shortcut&id=in.(${numeric.join(',')})`,
+      {
+        signal: ctrl.signal,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        },
+      }
+    );
+  } finally {
+    window.clearTimeout(timer);
+  }
   if (!res.ok) return [];
   const rows = (await res.json()) as Array<StarredSnapshot & { id: string | number }>;
   return (Array.isArray(rows) ? rows : []).map((r) => ({ ...r, id: String(r.id) }));

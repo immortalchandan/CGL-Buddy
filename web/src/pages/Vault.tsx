@@ -44,11 +44,15 @@ async function loadGsNews(): Promise<GsNewsItem[]> {
     const dd = String(d.getDate()).padStart(2, '0');
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 3500);
-    const liveRes = await fetch(
-      `https://api.wikimedia.org/feed/v1/wikipedia/en/featured/${d.getFullYear()}/${mm}/${dd}`,
-      { signal: ctrl.signal }
-    );
-    window.clearTimeout(timer);
+    let liveRes: Response;
+    try {
+      liveRes = await fetch(
+        `https://api.wikimedia.org/feed/v1/wikipedia/en/featured/${d.getFullYear()}/${mm}/${dd}`,
+        { signal: ctrl.signal }
+      );
+    } finally {
+      window.clearTimeout(timer);
+    }
     if (liveRes.ok) {
       const data = (await liveRes.json()) as {
         news?: Array<{ story?: string; links?: Array<{ titles?: { normalized?: string }; content_urls?: { desktop?: { page?: string } } }> }>;

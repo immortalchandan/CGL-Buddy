@@ -106,14 +106,18 @@ async function fetchLeaderboard(
   }
 
   let remoteRows: LeaderboardRow[] = [];
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), 10_000);
   try {
     let res = await fetch(url, {
       cache: 'no-store',
+      signal: ctrl.signal,
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${bearer}` },
     });
     if (res.status === 401 && bearer !== SUPABASE_ANON_KEY) {
       res = await fetch(url, {
         cache: 'no-store',
+        signal: ctrl.signal,
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
       });
     }
@@ -123,6 +127,8 @@ async function fetchLeaderboard(
     }
   } catch {
     // offline fallback still shows local rows
+  } finally {
+    window.clearTimeout(timer);
   }
   return mergeLbRows(remoteRows, localRows);
 }
