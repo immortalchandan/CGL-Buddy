@@ -115,6 +115,35 @@ interface AppStore extends LegacyCompatibleState {
     sec: number;
   }) => void;
   toggleStarId: (id: string) => void;
+  saveMockAttempt: (attempt: {
+    id: string;
+    title: string;
+    tier: TierMode;
+    rawScore: number;
+    maxScore: number;
+    accuracy: number;
+    avgSec: number;
+    correct: number;
+    wrong: number;
+    skipped: number;
+    sections: Array<{
+      name: string;
+      subject: string;
+      correct: number;
+      wrong: number;
+      skipped: number;
+      total: number;
+    }>;
+    wrongQuestions: Array<{
+      id: string;
+      subject: string;
+      topic: string;
+      q: string;
+      opts: string[];
+      ans: number;
+      sol: string;
+    }>;
+  }) => void;
 }
 
 const initial = readLegacyState();
@@ -235,5 +264,53 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
     writeLegacyPatch({ starredIds: next });
     set({ starredIds: next });
+  },
+
+  saveMockAttempt: (a) => {
+    const st = get();
+    const today = getIstDateStr();
+    const now = Date.now();
+    const entry = {
+      id: a.id,
+      date: today,
+      title: a.title,
+      tier: a.tier,
+      rawScore: Math.round(a.rawScore * 100) / 100,
+      maxScore: a.maxScore,
+      accuracy: a.accuracy,
+      avgSec: a.avgSec,
+      correct: a.correct,
+      wrong: a.wrong,
+      skipped: a.skipped,
+      sections: a.sections,
+    };
+    const nextHistory = [entry, ...st.mockHistory].slice(0, 50);
+    const estTier2 = Math.round((Math.max(0, a.rawScore) / Math.max(1, a.maxScore)) * 390);
+    const nextProj = Math.max(st.projectedTier2 || 0, estTier2);
+
+    const existingIds = new Set(st.shadows.map((s) => s.id));
+    const addedShadows = a.wrongQuestions
+      .filter((w) => w.id && !existingIds.has(w.id))
+      .map((w) => ({
+        id: w.id,
+        q: w.q,
+        opts: w.opts,
+        ans: w.ans,
+        sol: w.sol,
+        subject: w.subject,
+        pattern: w.topic,
+        level: 0,
+        createdTs: now,
+        nextReviewTs: now + 8 * 3600 * 1000,
+      }));
+    const nextShadows = [...addedShadows, ...st.shadows];
+
+    const patch: Partial<LegacyCompatibleState> = {
+      mockHistory: nextHistory,
+      projectedTier2: nextProj,
+      shadows: nextShadows,
+    };
+    writeLegacyPatch(patch);
+    set(patch);
   },
 }));

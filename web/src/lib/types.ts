@@ -29,7 +29,27 @@ export interface LegacyCompatibleState {
   }>;
   solvedById?: Record<string, { ok: boolean; ts: number; sec?: number }>;
   starredIds?: string[];
-  mockHistory: Array<{ date?: string; rawScore?: number; maxScore?: number; title?: string }>;
+  mockHistory: Array<{
+    id?: string;
+    date?: string;
+    rawScore?: number;
+    maxScore?: number;
+    accuracy?: number;
+    avgSec?: number;
+    correct?: number;
+    wrong?: number;
+    skipped?: number;
+    tier?: TierMode;
+    title?: string;
+    sections?: Array<{
+      name: string;
+      subject: string;
+      correct: number;
+      wrong: number;
+      skipped: number;
+      total: number;
+    }>;
+  }>;
   patternStats: Record<string, { mastered?: boolean }>;
   owsProgress?: Record<string, { due?: string }>;
 }

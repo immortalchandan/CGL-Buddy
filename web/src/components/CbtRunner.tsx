@@ -1,0 +1,528 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Grid3X3, X } from 'lucide-react';
+import type { BuiltMockPaper } from '@/lib/mockBuilder';
+
+export interface CbtResultItem {
+  sectionName: string;
+  subject: string;
+  question: BuiltMockPaper['sections'][number]['questions'][number];
+  userAns: number | null;
+  timeSpent: number;
+}
+
+export interface CbtFinishedPayload {
+  paper: BuiltMockPaper;
+  items: CbtResultItem[];
+  rawScore: number;
+  maxScore: number;
+  correct: number;
+  wrong: number;
+  skipped: number;
+  accuracy: number;
+  avgSec: number;
+  sectionSummaries: Array<{
+    name: string;
+    subject: string;
+    correct: number;
+    wrong: number;
+    skipped: number;
+    total: number;
+  }>;
+}
+
+type PalState = 'not_visited' | 'not_answered' | 'answered' | 'marked' | 'answered_marked';
+
+interface Props {
+  paper: BuiltMockPaper;
+  candidateName: string;
+  onFinish: (result: CbtFinishedPayload) => void;
+  onExit: () => void;
+}
+
+function fmtClock(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+export function CbtRunner({ paper, candidateName, onFinish, onExit }: Props) {
+  const isTcs = paper.tier === 'T2';
+  const [secIdx, setSecIdx] = useState(0);
+  const [qIdx, setQIdx] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(() => (paper.sections[0]?.mins ?? 15) * 60);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [mobPaletteOpen, setMobPaletteOpen] = useState(false);
+
+  // Per-section state maps
+  const [answers, setAnswers] = useState<Array<Array<number | null>>>(() =>
+    paper.sections.map((s) => s.questions.map(() => null))
+  );
+  const [visited, setVisited] = useState<Array<boolean[]>>(() =>
+    paper.sections.map((s, si) => s.questions.map((_, qi) => si === 0 && qi === 0))
+  );
+  const [marked, setMarked] = useState<Array<boolean[]>>(() =>
+    paper.sections.map((s) => s.questions.map(() => false))
+  );
+  const timeSpentRef = useRef<number[][]>(paper.sections.map((s) => s.questions.map(() => 0)));
+  const qEnterRef = useRef<number>(Date.now());
+  const finishedRef = useRef(false);
+
+  const curSec = paper.sections[secIdx];
+  const curQ = curSec?.questions[qIdx];
+  const isLastSec = secIdx >= paper.sections.length - 1;
+
+  const commitElapsed = useCallback(() => {
+    const dt = (Date.now() - qEnterRef.current) / 1000;
+    if (dt > 0 && timeSpentRef.current[secIdx] && timeSpentRef.current[secIdx][qIdx] !== undefined) {
+      timeSpentRef.current[secIdx][qIdx] += Math.min(300, dt);
+    }
+    qEnterRef.current = Date.now();
+  }, [secIdx, qIdx]);
+
+  const finishExam = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    commitElapsed();
+
+    const items: CbtResultItem[] = [];
+    let correct = 0;
+    let wrong = 0;
+    let skipped = 0;
+    let totalTime = 0;
+
+    const sectionSummaries = paper.sections.map((sec, si) => {
+      let sc = 0;
+      let sw = 0;
+      let sk = 0;
+      sec.questions.forEach((q, qi) => {
+        const ua = answers[si]?.[qi] ?? null;
+        const ts = timeSpentRef.current[si]?.[qi] ?? 0;
+        totalTime += ts;
+        if (ua === null) {
+          sk++;
+          skipped++;
+        } else if (ua === q.ans) {
+          sc++;
+          correct++;
+        } else {
+          sw++;
+          wrong++;
+        }
+        items.push({ sectionName: sec.name, subject: sec.subject, question: q, userAns: ua, timeSpent: ts });
+      });
+      return { name: sec.name, subject: sec.subject, correct: sc, wrong: sw, skipped: sk, total: sec.questions.length };
+    });
+
+    const attempted = correct + wrong;
+    const rawScore = correct * paper.pos - wrong * paper.neg;
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    const avgSec = attempted > 0 ? Math.round((totalTime / attempted) * 10) / 10 : 0;
+
+    onFinish({
+      paper,
+      items,
+      rawScore,
+      maxScore: paper.maxScore,
+      correct,
+      wrong,
+      skipped,
+      accuracy,
+      avgSec,
+      sectionSummaries,
+    });
+  }, [answers, commitElapsed, onFinish, paper]);
+
+  const advanceSectionOrSubmit = useCallback(() => {
+    setConfirmOpen(false);
+    if (secIdx >= paper.sections.length - 1) {
+      finishExam();
+      return;
+    }
+    commitElapsed();
+    const nextSec = secIdx + 1;
+    setSecIdx(nextSec);
+    setQIdx(0);
+    setTimeLeft((paper.sections[nextSec]?.mins ?? 15) * 60);
+    setVisited((prev) =>
+      prev.map((row, si) => (si === nextSec ? row.map((v, qi) => (qi === 0 ? true : v)) : row))
+    );
+    qEnterRef.current = Date.now();
+  }, [commitElapsed, finishExam, paper.sections, secIdx]);
+
+  // Countdown timer (strict hard sectional lock)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          window.setTimeout(advanceSectionOrSubmit, 0);
+          return 0;
+        }
+        return t - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [advanceSectionOrSubmit]);
+
+  const goToQuestion = useCallback(
+    (nextIdx: number) => {
+      if (!curSec || nextIdx < 0 || nextIdx >= curSec.questions.length) return;
+      commitElapsed();
+      setQIdx(nextIdx);
+      setVisited((prev) =>
+        prev.map((row, si) => (si === secIdx ? row.map((v, qi) => (qi === nextIdx ? true : v)) : row))
+      );
+      setMobPaletteOpen(false);
+    },
+    [commitElapsed, curSec, secIdx]
+  );
+
+  const selectOption = useCallback(
+    (oi: number) => {
+      setAnswers((prev) =>
+        prev.map((row, si) => (si === secIdx ? row.map((a, qi) => (qi === qIdx ? oi : a)) : row))
+      );
+    },
+    [secIdx, qIdx]
+  );
+
+  const clearResponse = useCallback(() => {
+    setAnswers((prev) =>
+      prev.map((row, si) => (si === secIdx ? row.map((a, qi) => (qi === qIdx ? null : a)) : row))
+    );
+  }, [secIdx, qIdx]);
+
+  const markAndNext = useCallback(() => {
+    setMarked((prev) =>
+      prev.map((row, si) => (si === secIdx ? row.map((m, qi) => (qi === qIdx ? true : m)) : row))
+    );
+    if (curSec && qIdx + 1 < curSec.questions.length) goToQuestion(qIdx + 1);
+  }, [curSec, goToQuestion, qIdx, secIdx]);
+
+  const saveAndNext = useCallback(() => {
+    setMarked((prev) =>
+      prev.map((row, si) => (si === secIdx ? row.map((m, qi) => (qi === qIdx ? false : m)) : row))
+    );
+    if (curSec && qIdx + 1 < curSec.questions.length) goToQuestion(qIdx + 1);
+  }, [curSec, goToQuestion, qIdx, secIdx]);
+
+  // Authentic CBT Keyboard Shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (confirmOpen) {
+        if (e.key === 'Escape') setConfirmOpen(false);
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === '1' || k === 'a') selectOption(0);
+      else if (k === '2' || k === 'b') selectOption(1);
+      else if (k === '3') selectOption(2);
+      else if (k === '4' || k === 'd') selectOption(3);
+      else if (k === 'c') clearResponse();
+      else if (k === 'm') markAndNext();
+      else if (e.key === 'ArrowRight' || k === 'n') saveAndNext();
+      else if (e.key === 'ArrowLeft' || k === 'p') goToQuestion(qIdx - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [clearResponse, confirmOpen, goToQuestion, markAndNext, qIdx, saveAndNext, selectOption]);
+
+  const getPalState = (si: number, qi: number): PalState => {
+    const ans = answers[si]?.[qi] !== null && answers[si]?.[qi] !== undefined;
+    const mk = marked[si]?.[qi];
+    const vis = visited[si]?.[qi];
+    if (ans && mk) return 'answered_marked';
+    if (mk) return 'marked';
+    if (ans) return 'answered';
+    if (vis) return 'not_answered';
+    return 'not_visited';
+  };
+
+  const secCounts = { answered: 0, not_answered: 0, marked: 0, answered_marked: 0, not_visited: 0 };
+  curSec?.questions.forEach((_, qi) => {
+    secCounts[getPalState(secIdx, qi)]++;
+  });
+
+  const palStyle = (st: PalState): React.CSSProperties => {
+    if (st === 'answered') return { backgroundColor: '#15803d', color: '#fff', borderColor: '#166534' };
+    if (st === 'not_answered') return { backgroundColor: '#dc2626', color: '#fff', borderColor: '#b91c1c' };
+    if (st === 'marked') return { backgroundColor: '#7e22ce', color: '#fff', borderColor: '#6b21a8', borderRadius: '999px' };
+    if (st === 'answered_marked')
+      return { backgroundColor: '#7e22ce', color: '#fff', borderColor: '#15803d', borderWidth: '2px', borderRadius: '999px' };
+    return { backgroundColor: '#f1f5f9', color: '#0f172a', borderColor: '#cbd5e1' };
+  };
+
+  const paletteContent = (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700">
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-green-700 text-[10px] font-bold text-white">
+            {secCounts.answered}
+          </span>
+          Answered
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-red-600 text-[10px] font-bold text-white">
+            {secCounts.not_answered}
+          </span>
+          Not Answered
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-700 text-[10px] font-bold text-white">
+            {secCounts.marked}
+          </span>
+          Marked
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-900">
+            {secCounts.not_visited}
+          </span>
+          Not Visited
+        </div>
+      </div>
+
+      <div>
+        <div className="mb-2 text-xs font-bold text-slate-800">Question Palette</div>
+        <div className="grid grid-cols-5 gap-1.5">
+          {curSec?.questions.map((_, qi) => {
+            const st = getPalState(secIdx, qi);
+            const active = qi === qIdx;
+            return (
+              <button
+                key={qi}
+                type="button"
+                onClick={() => goToQuestion(qi)}
+                className="flex h-9 w-full items-center justify-center rounded border text-xs font-bold tabular-nums"
+                style={{
+                  ...palStyle(st),
+                  boxShadow: active ? '0 0 0 2px #0f172a' : 'none',
+                }}
+              >
+                {qi + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setConfirmOpen(true)}
+        className="w-full rounded bg-green-700 py-2.5 text-xs font-bold text-white hover:bg-green-800"
+      >
+        {isLastSec ? 'Submit Test' : 'Submit Section & Next'}
+      </button>
+    </div>
+  );
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden text-slate-900"
+      style={{ backgroundColor: isTcs ? '#e5edf5' : '#f3f5f8', colorScheme: 'light' }}
+    >
+      {/* Authentic Vendor Header Bar */}
+      <div
+        className="flex items-center justify-between gap-2 px-4 py-2.5 text-white"
+        style={{
+          background: isTcs ? 'linear-gradient(90deg,#2b579a,#1e4e8c)' : '#0f294a',
+          borderBottom: isTcs ? '3px solid #153a6b' : '3px solid #1d4ed8',
+        }}
+      >
+        <div className="min-w-0">
+          <div className="truncate text-xs font-bold sm:text-sm">
+            {isTcs ? 'TCS iON CBT · SSC CGL Tier-2' : 'Eduquity CBT · SSC CGL Tier-1'}
+          </div>
+          <div className="truncate text-[11px] opacity-90">{paper.title}</div>
+        </div>
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="hidden text-xs opacity-90 sm:inline">Candidate: {candidateName}</span>
+          <button
+            type="button"
+            onClick={onExit}
+            className="rounded border border-white/30 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/10"
+          >
+            Exit
+          </button>
+        </div>
+      </div>
+
+      {/* Section & Timer Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-white px-4 py-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm font-bold text-slate-900">
+            Section {secIdx + 1}/{paper.sections.length}: {curSec?.name}
+          </span>
+          <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
+            +{paper.pos} / −{paper.neg}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span
+            className="rounded px-3 py-1 font-mono text-sm font-bold tabular-nums text-white"
+            style={{ backgroundColor: timeLeft < 120 ? '#dc2626' : isTcs ? '#1e4e8c' : '#0f172a' }}
+          >
+            Time Left: {fmtClock(timeLeft)}
+          </span>
+          <button
+            type="button"
+            onClick={() => setMobPaletteOpen(true)}
+            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 lg:hidden"
+          >
+            <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
+            Palette
+          </button>
+        </div>
+      </div>
+
+      {/* Main 2-Column Exam Surface */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden p-3 lg:grid-cols-[minmax(0,1fr)_280px]">
+        {/* Question Pane */}
+        <div className="flex min-h-0 flex-col rounded border border-slate-300 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700">
+            <span>Question No. {qIdx + 1}</span>
+            <span>Marks: +{paper.pos}, −{paper.neg}</span>
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+            <p className="mb-5 text-[15px] font-medium leading-relaxed text-slate-900 sm:text-base">
+              {curQ?.q}
+            </p>
+            <div className="space-y-2.5">
+              {curQ?.opts.map((opt, oi) => {
+                const selected = answers[secIdx]?.[qIdx] === oi;
+                return (
+                  <label
+                    key={oi}
+                    className="flex cursor-pointer items-center gap-3 rounded border px-3.5 py-2.5 text-sm transition-colors"
+                    style={{
+                      borderColor: selected ? (isTcs ? '#1e4e8c' : '#1d4ed8') : '#cbd5e1',
+                      backgroundColor: selected ? '#eff6ff' : '#ffffff',
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name={`cbt_q_${secIdx}_${qIdx}`}
+                      checked={selected}
+                      onChange={() => selectOption(oi)}
+                      className="h-4 w-4 accent-blue-700"
+                    />
+                    <span className="font-medium text-slate-900">{opt}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Standard Authentic Bottom Action Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={markAndNext}
+                className="rounded border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-900 hover:bg-purple-100"
+              >
+                Mark for Review &amp; Next
+              </button>
+              <button
+                type="button"
+                onClick={clearResponse}
+                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              >
+                Clear Response
+              </button>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={qIdx === 0}
+                onClick={() => goToQuestion(qIdx - 1)}
+                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={saveAndNext}
+                className="rounded bg-blue-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-800"
+              >
+                {qIdx + 1 >= (curSec?.questions.length ?? 0) ? 'Save' : 'Save & Next'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Right Palette */}
+        <aside className="hidden overflow-y-auto rounded border border-slate-300 bg-white p-4 lg:block">
+          {paletteContent}
+        </aside>
+      </div>
+
+      {/* Mobile Palette Drawer */}
+      {mobPaletteOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-black/50 lg:hidden"
+          onClick={() => setMobPaletteOpen(false)}
+        >
+          <div
+            className="max-h-[80vh] w-full overflow-y-auto rounded-t-xl bg-white p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-sm font-bold text-slate-900">Section Palette</span>
+              <button type="button" onClick={() => setMobPaletteOpen(false)} aria-label="Close palette">
+                <X className="h-5 w-5 text-slate-700" />
+              </button>
+            </div>
+            {paletteContent}
+          </div>
+        </div>
+      )}
+
+      {/* Submit Confirmation Modal */}
+      {confirmOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5">
+            <h2 className="text-base font-bold text-slate-900">
+              {isLastSec ? 'Submit Test?' : 'Submit Section & Move Next?'}
+            </h2>
+            <p className="text-xs text-slate-600">
+              {isLastSec
+                ? 'Once submitted, your score and rank will be calculated immediately.'
+                : 'You cannot return to this section once submitted.'}
+            </p>
+            <div className="grid grid-cols-3 gap-2 text-center text-xs">
+              <div className="rounded border border-slate-200 bg-slate-50 p-2">
+                <div className="font-bold text-green-700">{secCounts.answered + secCounts.answered_marked}</div>
+                <div className="text-slate-600">Answered</div>
+              </div>
+              <div className="rounded border border-slate-200 bg-slate-50 p-2">
+                <div className="font-bold text-red-600">{secCounts.not_answered}</div>
+                <div className="text-slate-600">Skipped</div>
+              </div>
+              <div className="rounded border border-slate-200 bg-slate-50 p-2">
+                <div className="font-bold text-purple-700">{secCounts.marked}</div>
+                <div className="text-slate-600">Marked</div>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmOpen(false)}
+                className="rounded border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-800"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={advanceSectionOrSubmit}
+                className="rounded bg-green-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-green-800"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
