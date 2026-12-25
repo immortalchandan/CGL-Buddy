@@ -221,6 +221,7 @@ export function PracticePage() {
   useEffect(() => {
     if (!active || summaryOpen || !currentQ) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       const k = e.key.toLowerCase();

@@ -223,6 +223,7 @@ export function SpeedPage() {
   const [lastMsg, setLastMsg] = useState<string | null>(null);
   const [pulseState, setPulseState] = useState<'none' | 'ok' | 'err'>('none');
   const inputRef = useRef<HTMLInputElement>(null);
+  const pulseTimerRef = useRef<number | null>(null);
 
   // DEST Exam Mode state
   const [passageIdx, setPassageIdx] = useState(0);
@@ -236,38 +237,48 @@ export function SpeedPage() {
   const passage = DEST_PASSAGES[passageIdx];
 
   useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
-          setRunning(false);
-          setScore((sc) => {
-            setGymBestQpm(sc);
-            setModeBests(saveModeBest(drillMode, sc));
-            return sc;
-          });
-          return 0;
-        }
-        return t - 1;
-      });
+      setTimeLeft((t) => Math.max(0, t - 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [running, setGymBestQpm, drillMode]);
+  }, [running]);
+
+  useEffect(() => {
+    if (!running || timeLeft > 0) return;
+    setRunning(false);
+    setGymBestQpm(score);
+    setModeBests(saveModeBest(drillMode, score));
+  }, [running, timeLeft, score, drillMode, setGymBestQpm]);
 
   useEffect(() => {
     if (!destRunning || destFinished) return;
     const id = window.setInterval(() => {
-      setDestTimeLeft((t) => {
-        if (t <= 1) {
-          setDestRunning(false);
-          setDestFinished(true);
-          return 0;
-        }
-        return t - 1;
-      });
+      setDestTimeLeft((t) => Math.max(0, t - 1));
     }, 1000);
     return () => window.clearInterval(id);
   }, [destRunning, destFinished]);
+
+  useEffect(() => {
+    if (!destRunning || destFinished || destTimeLeft > 0) return;
+    setDestRunning(false);
+    setDestFinished(true);
+  }, [destRunning, destFinished, destTimeLeft]);
+
+  function flashPulse(kind: 'ok' | 'err') {
+    setPulseState(kind);
+    if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+    pulseTimerRef.current = window.setTimeout(() => {
+      setPulseState('none');
+      pulseTimerRef.current = null;
+    }, 360);
+  }
 
   function startBlitz() {
     setScore(0);
@@ -288,13 +299,12 @@ export function SpeedPage() {
       setScore((s) => s + 1);
       setCombo((c) => c + 1);
       setLastMsg('Correct!');
-      setPulseState('ok');
+      flashPulse('ok');
     } else {
       setCombo(0);
       setLastMsg(`Missed (ans: ${curQ.opts[curQ.answer]})`);
-      setPulseState('err');
+      flashPulse('err');
     }
-    window.setTimeout(() => setPulseState('none'), 360);
     setCurQ(genMathQ(drillMode));
   }
 
@@ -309,13 +319,12 @@ export function SpeedPage() {
       setScore((s) => s + 1);
       setCombo((c) => c + 1);
       setLastMsg('Correct!');
-      setPulseState('ok');
+      flashPulse('ok');
     } else {
       setCombo(0);
       setLastMsg(`Missed (ans: ${curQ.answer})`);
-      setPulseState('err');
+      flashPulse('err');
     }
-    window.setTimeout(() => setPulseState('none'), 360);
     setInp('');
     setCurQ(genMathQ(drillMode));
   }

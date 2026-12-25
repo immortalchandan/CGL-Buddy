@@ -18,6 +18,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     if (open) {
@@ -30,6 +31,11 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   useEffect(() => {
     setActiveIdx(0);
   }, [query]);
+
+  useEffect(() => {
+    if (!open) return;
+    itemRefs.current[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  }, [open, activeIdx]);
 
   useEffect(() => {
     if (!open) return;
@@ -133,6 +139,9 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               return (
                 <button
                   key={it.id}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
                   type="button"
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => {

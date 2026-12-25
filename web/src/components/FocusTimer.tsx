@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { emitToast } from '@/components/ToastHost';
 import { useAppStore } from '@/store/useAppStore';
 
 export function FocusTimer() {
@@ -29,17 +30,18 @@ export function FocusTimer() {
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
-      setSecsLeft((s) => {
-        if (s <= 1) {
-          setRunning(false);
-          addFocusedMinutes(preset);
-          return preset * 60;
-        }
-        return s - 1;
-      });
+      setSecsLeft((s) => Math.max(0, s - 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [running, preset, addFocusedMinutes]);
+  }, [running]);
+
+  useEffect(() => {
+    if (!running || secsLeft > 0) return;
+    setRunning(false);
+    setSecsLeft(preset * 60);
+    addFocusedMinutes(preset);
+    emitToast(`${preset}m focus session logged`, 'success');
+  }, [running, secsLeft, preset, addFocusedMinutes]);
 
   const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
   const ss = String(secsLeft % 60).padStart(2, '0');

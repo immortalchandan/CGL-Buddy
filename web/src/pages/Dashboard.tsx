@@ -605,7 +605,7 @@ export function Dashboard() {
                       onFocus={() => setHoverHeatDay(d)}
                       onBlur={() => setHoverHeatDay(null)}
                       onClick={() => setSelectedHeatDate((prev) => (prev === d.date ? null : d.date))}
-                      className="h-4 rounded-[5px] transition-transform hover:scale-110 focus:outline-none"
+                      className="h-4 rounded-[5px] transition-transform hover:scale-110"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,

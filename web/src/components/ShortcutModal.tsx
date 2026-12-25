@@ -14,8 +14,17 @@ const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string
     title: 'Topic Practice',
     rows: [
       ['A / B / C / D', 'Pick option (or 1–4)'],
+      ['H / S', 'Toggle hint / star Q'],
       ['Right-click', 'Eliminate / restore option'],
       ['Enter / →', 'Next question'],
+    ],
+  },
+  {
+    title: 'Mock CBT Exam',
+    rows: [
+      ['1–4 / A,B,D', 'Pick option'],
+      ['C / M', 'Clear / Mark & Next'],
+      ['← / → (P / N)', 'Prev / Save & Next'],
     ],
   },
   {
@@ -87,13 +96,16 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {GROUPS.map((g) => (
-            <div key={g.title} className="studio-subcard space-y-2 p-3">
+            <div
+              key={g.title}
+              className={`studio-subcard space-y-2 p-3 ${g.title === 'Global' ? 'sm:col-span-2' : ''}`}
+            >
               <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                 {g.title}
               </div>
-              <div className="space-y-1.5">
+              <div className={g.title === 'Global' ? 'grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-3' : 'space-y-1.5'}>
                 {g.rows.map(([keys, desc]) => (
                   <div key={keys} className="flex items-center justify-between gap-2 text-xs">
                     <span style={{ color: 'var(--text-secondary)' }}>{desc}</span>

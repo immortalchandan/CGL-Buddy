@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Info, AlertCircle } from 'lucide-react';
 
 export type ToastTone = 'info' | 'success' | 'warning';
@@ -20,6 +20,7 @@ export function emitToast(message: string, tone: ToastTone = 'info') {
 
 export function ToastHost() {
   const [items, setItems] = useState<ToastItem[]>([]);
+  const timersRef = useRef<number[]>([]);
 
   useEffect(() => {
     const onToast = (e: Event) => {
@@ -27,12 +28,18 @@ export function ToastHost() {
       if (!detail?.message) return;
       const id = nextId++;
       setItems((prev) => [...prev.slice(-2), { id, message: detail.message, tone: detail.tone ?? 'info' }]);
-      window.setTimeout(() => {
+      const tid = window.setTimeout(() => {
         setItems((prev) => prev.filter((x) => x.id !== id));
+        timersRef.current = timersRef.current.filter((t) => t !== tid);
       }, 2800);
+      timersRef.current.push(tid);
     };
     window.addEventListener(EVENT_NAME, onToast);
-    return () => window.removeEventListener(EVENT_NAME, onToast);
+    return () => {
+      window.removeEventListener(EVENT_NAME, onToast);
+      timersRef.current.forEach((t) => window.clearTimeout(t));
+      timersRef.current = [];
+    };
   }, []);
 
   if (!items.length) return null;

@@ -120,11 +120,12 @@ export function Layout() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('[data-cbt-active]')) return;
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((v) => !v);
-      } else if (e.key === '?' && tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.metaKey && !e.ctrlKey) {
+      } else if (e.key === '?' && tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setKeysOpen((v) => !v);
       }

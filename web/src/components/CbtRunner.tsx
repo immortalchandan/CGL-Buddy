@@ -77,14 +77,18 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     try {
       if (!document.fullscreenElement) {
         void document.documentElement.requestFullscreen?.();
-        setIsFullscreen(true);
       } else {
         void document.exitFullscreen?.();
-        setIsFullscreen(false);
       }
     } catch {
       // ignore unsupported fullscreen
     }
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
   // Per-section state maps
@@ -284,6 +288,9 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   // Authentic CBT Keyboard Shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (confirmOpen) {
         if (e.key === 'Escape') setConfirmOpen(false);
         return;
@@ -392,6 +399,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
 
   return (
     <div
+      data-cbt-active="true"
       className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col overflow-hidden text-slate-900"
       style={{ backgroundColor: isTcs ? '#e5edf5' : '#f3f5f8', colorScheme: 'light' }}
     >
@@ -658,8 +666,8 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 <div className="text-slate-600">Answered</div>
               </div>
               <div className="rounded border border-slate-200 bg-slate-50 p-2">
-                <div className="font-bold text-red-600">{secCounts.not_answered}</div>
-                <div className="text-slate-600">Skipped</div>
+                <div className="font-bold text-red-600">{secCounts.not_answered + secCounts.not_visited}</div>
+                <div className="text-slate-600">Unanswered</div>
               </div>
               <div className="rounded border border-slate-200 bg-slate-50 p-2">
                 <div className="font-bold text-purple-700">{secCounts.marked}</div>
