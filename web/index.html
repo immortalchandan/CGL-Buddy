@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="CGL-Buddy: Calm, fast SSC CGL Tier-1 & Tier-2 exam preparation with daily ranked mocks, topic practice, spaced mistake revision, and Blackbook OWS." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>CGL-Buddy — SSC CGL Prep</title>
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('arise_cgl_system_v3_state');
+          var st = raw ? JSON.parse(raw) : null;
+          var t = (st && (st.theme === 'light' || st.theme === 'sepia' || st.theme === 'dark'))
+            ? st.theme
+            : (localStorage.getItem('cgl_theme') || 'dark');
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.backgroundColor =
+            t === 'light' ? '#f5f6f8' : t === 'sepia' ? '#f4efe4' : '#0d1117';
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

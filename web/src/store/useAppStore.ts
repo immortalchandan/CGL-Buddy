@@ -1,0 +1,692 @@
+import { create } from 'zustand';
+import {
+  type ChapterResumeState,
+  type DailyHours,
+  type LegacyCompatibleState,
+  type MistakeTag,
+  type ThemeMode,
+  type TierMode,
+  getIstDateStr,
+} from '@/lib/types';
+
+export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
+const HRS_KEY = 'cgl_buddy_daily_hours_v135';
+const TIP_KEY = 'cgl_v139_tip_dismissed';
+
+const DEFAULT_STATE: LegacyCompatibleState = {
+  theme: 'dark',
+  tierMode: 'T1',
+  hunterName: 'Aspirant',
+  streak: 1,
+  totalSolved: 0,
+  totalCorrect: 0,
+  totalTimeSec: 0,
+  todaySolvedDate: getIstDateStr(),
+  todaySolvedCount: 0,
+  projectedTier2: 0,
+  targetExamDate: '2027-09-15',
+  quantBook: 'aditya',
+  chapterResume: null,
+  dailyActivity: {},
+  _updatedAt: 0,
+  shadows: [],
+  solvedById: {},
+  starredIds: [],
+  mockHistory: [],
+  patternStats: {},
+  owsProgress: {},
+  gymBestQpm: 0,
+};
+
+function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
+  const merged: LegacyCompatibleState = {
+    ...DEFAULT_STATE,
+    theme: parsed.theme === 'light' || parsed.theme === 'sepia' ? parsed.theme : 'dark',
+    tierMode: parsed.tierMode === 'T2' ? 'T2' : 'T1',
+    hunterName:
+      typeof parsed.hunterName === 'string' && parsed.hunterName.trim().length >= 2
+        ? parsed.hunterName.trim().slice(0, 24)
+        : 'Aspirant',
+    streak: Math.max(0, Number(parsed.streak) || 1),
+    totalSolved: Math.max(0, Number(parsed.totalSolved) || 0),
+    totalCorrect: Math.max(0, Number(parsed.totalCorrect) || 0),
+    totalTimeSec: Math.max(0, Number(parsed.totalTimeSec) || 0),
+    todaySolvedDate:
+      typeof parsed.todaySolvedDate === 'string' ? parsed.todaySolvedDate : getIstDateStr(),
+    todaySolvedCount: Math.max(0, Number(parsed.todaySolvedCount) || 0),
+    projectedTier2: Math.max(0, Number(parsed.projectedTier2) || 0),
+    targetExamDate:
+      typeof parsed.targetExamDate === 'string' && parsed.targetExamDate !== '2027-02-15'
+        ? parsed.targetExamDate
+        : '2027-09-15',
+    quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
+    chapterResume:
+      parsed.chapterResume && typeof parsed.chapterResume === 'object' && parsed.chapterResume.topic
+        ? parsed.chapterResume
+        : null,
+    dailyActivity:
+      parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+    _updatedAt: Number(parsed._updatedAt) || 0,
+    shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
+    solvedById:
+      parsed.solvedById && typeof parsed.solvedById === 'object' ? parsed.solvedById : {},
+    starredIds: Array.isArray(parsed.starredIds) ? parsed.starredIds.map(String) : [],
+    mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
+    patternStats:
+      parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
+    owsProgress:
+      parsed.owsProgress && typeof parsed.owsProgress === 'object' ? parsed.owsProgress : {},
+    gymBestQpm: Math.max(0, Number(parsed.gymBestQpm) || 0),
+  };
+  return merged;
+}
+
+function readLegacyState(): LegacyCompatibleState {
+  try {
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    return sanitizeState(JSON.parse(raw) as Partial<LegacyCompatibleState>);
+  } catch {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+function readDailyHours(): DailyHours {
+  try {
+    const h = Number(localStorage.getItem(HRS_KEY) || 4);
+    if (h === 2 || h === 4 || h === 6) return h;
+  } catch {
+    // ignore
+  }
+  return 4;
+}
+
+function applyThemeToDom(theme: ThemeMode) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.backgroundColor =
+    theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute(
+      'content',
+      theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117'
+    );
+  }
+}
+
+let cloudPushTimer: number | null = null;
+let cloudPushCallback: (() => void) | null = null;
+
+export function registerCloudPushHandler(fn: () => void) {
+  cloudPushCallback = fn;
+}
+
+function scheduleCloudPush() {
+  if (!cloudPushCallback) return;
+  if (cloudPushTimer !== null) window.clearTimeout(cloudPushTimer);
+  cloudPushTimer = window.setTimeout(() => {
+    cloudPushTimer = null;
+    cloudPushCallback?.();
+  }, 1500);
+}
+
+function writeLegacyPatch(patch: Partial<LegacyCompatibleState>, syncCloud = false) {
+  try {
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    const cur = raw ? JSON.parse(raw) : {};
+    const stamped = syncCloud ? { ...patch, _updatedAt: Date.now() } : patch;
+    localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify({ ...cur, ...stamped }));
+  } catch {
+    // ignore quota errors
+  }
+  if (syncCloud) scheduleCloudPush();
+}
+
+export function mergeStates(
+  local: LegacyCompatibleState,
+  remote: Partial<LegacyCompatibleState>
+): LegacyCompatibleState {
+  const rem = sanitizeState(remote);
+  const newer = (rem._updatedAt ?? 0) >= (local._updatedAt ?? 0) ? rem : local;
+
+  const solvedById = { ...(local.solvedById ?? {}) };
+  for (const [k, v] of Object.entries(rem.solvedById ?? {})) {
+    if (!v) continue;
+    const prev = solvedById[k];
+    if (!prev || (Number(v.ts) || 0) >= (Number(prev.ts) || 0)) {
+      solvedById[k] = v;
+    }
+  }
+
+  const shadowMap = new Map<string, LegacyCompatibleState['shadows'][number]>();
+  for (const s of [...local.shadows, ...rem.shadows]) {
+    if (!s?.id) continue;
+    const prev = shadowMap.get(s.id);
+    if (!prev || (Number(s.fixStreak) || 0) >= (Number(prev.fixStreak) || 0)) {
+      shadowMap.set(s.id, s);
+    }
+  }
+
+  const starredSet = new Set([...(local.starredIds ?? []), ...(rem.starredIds ?? [])]);
+
+  const owsProgress = { ...(local.owsProgress ?? {}) };
+  for (const [k, v] of Object.entries(rem.owsProgress ?? {})) {
+    const prev = owsProgress[k];
+    if (!prev || (Number(v?.reps) || 0) >= (Number(prev.reps) || 0)) {
+      owsProgress[k] = v;
+    }
+  }
+
+  const dailyActivity = { ...(local.dailyActivity ?? {}) };
+  for (const [d, c] of Object.entries(rem.dailyActivity ?? {})) {
+    dailyActivity[d] = Math.max(Number(dailyActivity[d]) || 0, Number(c) || 0);
+  }
+
+  const mockMap = new Map<string, LegacyCompatibleState['mockHistory'][number]>();
+  for (const m of [...local.mockHistory, ...rem.mockHistory]) {
+    const key = `${m.id ?? ''}-${m.date ?? ''}-${m.rawScore ?? ''}`;
+    mockMap.set(key, m);
+  }
+  const mockHistory = Array.from(mockMap.values())
+    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')))
+    .slice(0, 60);
+
+  const chapterResume =
+    (rem.chapterResume?.updatedAt ?? 0) >= (local.chapterResume?.updatedAt ?? 0)
+      ? rem.chapterResume ?? local.chapterResume ?? null
+      : local.chapterResume ?? rem.chapterResume ?? null;
+
+  const totalSolved = Math.max(
+    local.totalSolved,
+    rem.totalSolved,
+    Object.keys(solvedById).length
+  );
+  const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect);
+
+  return sanitizeState({
+    ...newer,
+    hunterName:
+      newer.hunterName !== 'Aspirant'
+        ? newer.hunterName
+        : local.hunterName !== 'Aspirant'
+          ? local.hunterName
+          : rem.hunterName,
+    streak: Math.max(local.streak, rem.streak),
+    totalSolved,
+    totalCorrect,
+    totalTimeSec: Math.max(local.totalTimeSec, rem.totalTimeSec),
+    projectedTier2: Math.max(local.projectedTier2, rem.projectedTier2),
+    gymBestQpm: Math.max(local.gymBestQpm ?? 0, rem.gymBestQpm ?? 0),
+    solvedById,
+    shadows: Array.from(shadowMap.values()),
+    starredIds: Array.from(starredSet),
+    owsProgress,
+    dailyActivity,
+    mockHistory,
+    chapterResume,
+    _updatedAt: Math.max(local._updatedAt ?? 0, rem._updatedAt ?? 0, Date.now()),
+  });
+}
+
+export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
+
+interface AuthSessionInfo {
+  userId: string;
+  email: string;
+}
+
+interface AppStore extends LegacyCompatibleState {
+  dailyHours: DailyHours;
+  tipDismissed: boolean;
+  authOpen: boolean;
+  usernamePromptOpen: boolean;
+  session: AuthSessionInfo | null;
+  syncStatus: CloudSyncStatus;
+  lastSyncTs: number | null;
+  setTheme: (theme: ThemeMode) => void;
+  cycleTheme: () => void;
+  setTierMode: (tier: TierMode) => void;
+  setDailyHours: (hours: DailyHours) => void;
+  setQuantBook: (book: 'aditya' | 'pinnacle') => void;
+  setChapterResume: (resume: ChapterResumeState | null) => void;
+  setUsername: (name: string) => void;
+  dismissTip: () => void;
+  setAuthOpen: (open: boolean) => void;
+  setUsernamePromptOpen: (open: boolean) => void;
+  setSession: (session: AuthSessionInfo | null) => void;
+  setSyncMeta: (status: CloudSyncStatus, ts?: number | null) => void;
+  applyMergedState: (merged: LegacyCompatibleState) => void;
+  getSerializableState: () => LegacyCompatibleState;
+  exportBackupJson: () => string;
+  importBackupJson: (raw: string) => { ok: boolean; message: string };
+  recordAnswer: (payload: {
+    id: string;
+    subject: string;
+    topic: string;
+    q: string;
+    opts: string[];
+    ans: number;
+    sol: string;
+    correct: boolean;
+    sec: number;
+    mistakeTag?: MistakeTag;
+  }) => void;
+  tagMistake: (id: string, tag: MistakeTag) => void;
+  toggleStarId: (id: string) => void;
+  saveMockAttempt: (attempt: {
+    id: string;
+    title: string;
+    tier: TierMode;
+    rawScore: number;
+    maxScore: number;
+    accuracy: number;
+    avgSec: number;
+    correct: number;
+    wrong: number;
+    skipped: number;
+    sections: Array<{
+      name: string;
+      subject: string;
+      correct: number;
+      wrong: number;
+      skipped: number;
+      total: number;
+    }>;
+    wrongQuestions: Array<{
+      id: string;
+      subject: string;
+      topic: string;
+      q: string;
+      opts: string[];
+      ans: number;
+      sol: string;
+    }>;
+  }) => void;
+  recordOwsReview: (wordId: string, rating: 'forgot' | 'hard' | 'good') => void;
+  reviewShadow: (id: string, correct: boolean) => { cleared: boolean; fixStreak: number };
+  promoteShadow: (id: string) => void;
+  removeShadow: (id: string) => void;
+  setGymBestQpm: (qpm: number) => void;
+}
+
+const initial = readLegacyState();
+applyThemeToDom(initial.theme);
+
+export const useAppStore = create<AppStore>((set, get) => ({
+  ...initial,
+  dailyHours: readDailyHours(),
+  tipDismissed: (() => {
+    try {
+      return localStorage.getItem(TIP_KEY) === '1';
+    } catch {
+      return false;
+    }
+  })(),
+  authOpen: false,
+  usernamePromptOpen: false,
+  session: null,
+  syncStatus: 'idle',
+  lastSyncTs: null,
+
+  setTheme: (theme) => {
+    applyThemeToDom(theme);
+    writeLegacyPatch({ theme });
+    set({ theme });
+  },
+
+  cycleTheme: () => {
+    const cur = get().theme;
+    const next: ThemeMode = cur === 'dark' ? 'light' : cur === 'light' ? 'sepia' : 'dark';
+    get().setTheme(next);
+  },
+
+  setTierMode: (tierMode) => {
+    writeLegacyPatch({ tierMode });
+    set({ tierMode });
+  },
+
+  setDailyHours: (dailyHours) => {
+    try {
+      localStorage.setItem(HRS_KEY, String(dailyHours));
+    } catch {
+      // ignore
+    }
+    set({ dailyHours });
+  },
+
+  setQuantBook: (quantBook) => {
+    writeLegacyPatch({ quantBook });
+    set({ quantBook });
+  },
+
+  setChapterResume: (chapterResume) => {
+    writeLegacyPatch({ chapterResume }, true);
+    set({ chapterResume });
+  },
+
+  setUsername: (raw) => {
+    const clean = raw.trim().slice(0, 24);
+    if (clean.length < 2) return;
+    writeLegacyPatch({ hunterName: clean }, true);
+    set({ hunterName: clean });
+  },
+
+  dismissTip: () => {
+    try {
+      localStorage.setItem(TIP_KEY, '1');
+    } catch {
+      // ignore
+    }
+    set({ tipDismissed: true });
+  },
+
+  setAuthOpen: (authOpen) => set({ authOpen }),
+  setUsernamePromptOpen: (usernamePromptOpen) => set({ usernamePromptOpen }),
+  setSession: (session) => set({ session }),
+  setSyncMeta: (syncStatus, ts) =>
+    set((s) => ({ syncStatus, lastSyncTs: ts !== undefined ? ts : s.lastSyncTs })),
+
+  applyMergedState: (merged) => {
+    try {
+      const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      const cur = raw ? JSON.parse(raw) : {};
+      localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify({ ...cur, ...merged }));
+    } catch {
+      // ignore
+    }
+    set({ ...merged });
+  },
+
+  getSerializableState: () => {
+    const st = get();
+    return sanitizeState({
+      theme: st.theme,
+      tierMode: st.tierMode,
+      hunterName: st.hunterName,
+      streak: st.streak,
+      totalSolved: st.totalSolved,
+      totalCorrect: st.totalCorrect,
+      totalTimeSec: st.totalTimeSec,
+      todaySolvedDate: st.todaySolvedDate,
+      todaySolvedCount: st.todaySolvedCount,
+      projectedTier2: st.projectedTier2,
+      targetExamDate: st.targetExamDate,
+      quantBook: st.quantBook,
+      chapterResume: st.chapterResume,
+      dailyActivity: st.dailyActivity,
+      _updatedAt: st._updatedAt || Date.now(),
+      shadows: st.shadows,
+      solvedById: st.solvedById,
+      starredIds: st.starredIds,
+      mockHistory: st.mockHistory,
+      patternStats: st.patternStats,
+      owsProgress: st.owsProgress,
+      gymBestQpm: st.gymBestQpm,
+    });
+  },
+
+  exportBackupJson: () => {
+    const payload = {
+      app: 'CGL-Buddy',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      state: get().getSerializableState(),
+    };
+    return JSON.stringify(payload, null, 2);
+  },
+
+  importBackupJson: (raw) => {
+    try {
+      const parsed = JSON.parse(raw) as { state?: Partial<LegacyCompatibleState> } & Partial<LegacyCompatibleState>;
+      const candidate = parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+      if (typeof candidate !== 'object' || candidate === null) {
+        return { ok: false, message: 'Invalid backup file format.' };
+      }
+      const merged = mergeStates(get().getSerializableState(), candidate);
+      get().applyMergedState(merged);
+      scheduleCloudPush();
+      return {
+        ok: true,
+        message: `Imported! Total solved: ${merged.totalSolved}, Mistakes: ${merged.shadows.length}, Mocks: ${merged.mockHistory.length}.`,
+      };
+    } catch {
+      return { ok: false, message: 'Could not parse JSON backup file.' };
+    }
+  },
+
+  recordAnswer: (p) => {
+    const st = get();
+    const today = getIstDateStr();
+    const now = Date.now();
+    const nextSolved = st.totalSolved + 1;
+    const nextCorrect = st.totalCorrect + (p.correct ? 1 : 0);
+    const nextTime = st.totalTimeSec + Math.max(0.5, Math.min(300, p.sec));
+    const nextTodayCount = st.todaySolvedDate === today ? st.todaySolvedCount + 1 : 1;
+    const prevRec = st.solvedById?.[p.id];
+    const prevStreak = prevRec?.fixStreak ?? 0;
+    const nextFixStreak = !p.correct ? 0 : prevRec?.needFix || prevRec?.ok === false || prevRec?.ok === 0 ? prevStreak + 1 : 0;
+    const nextNeedFix = !p.correct ? true : (prevRec?.needFix ? nextFixStreak < 2 : false);
+
+    // Update streak if first solve today after yesterday
+    const yesterday = getIstDateStr(-1);
+    let nextStreak = st.streak || 1;
+    if (st.todaySolvedDate !== today) {
+      nextStreak = st.todaySolvedDate === yesterday ? nextStreak + 1 : 1;
+    }
+
+    const nextDailyActivity = {
+      ...(st.dailyActivity ?? {}),
+      [today]: ((st.dailyActivity ?? {})[today] ?? 0) + 1,
+    };
+
+    const nextSolvedById = {
+      ...(st.solvedById ?? {}),
+      [p.id]: {
+        ok: p.correct,
+        ts: now,
+        sec: Math.round(p.sec * 10) / 10,
+        subject: p.subject,
+        topic: p.topic,
+        needFix: nextNeedFix,
+        fixStreak: nextFixStreak,
+        mistakeTag: p.mistakeTag ?? prevRec?.mistakeTag,
+      },
+    };
+
+    let nextShadows = st.shadows;
+    if (!p.correct && !st.shadows.some((s) => s.id === p.id)) {
+      nextShadows = [
+        {
+          id: p.id,
+          q: p.q,
+          opts: p.opts,
+          ans: p.ans,
+          sol: p.sol,
+          subject: p.subject,
+          pattern: p.topic,
+          level: 0,
+          fixStreak: 0,
+          mistakeTag: p.mistakeTag,
+          createdTs: now,
+          nextReviewTs: now + 8 * 3600 * 1000,
+        },
+        ...st.shadows,
+      ];
+    }
+
+    const patch: Partial<LegacyCompatibleState> = {
+      streak: nextStreak,
+      totalSolved: nextSolved,
+      totalCorrect: nextCorrect,
+      totalTimeSec: nextTime,
+      todaySolvedDate: today,
+      todaySolvedCount: nextTodayCount,
+      dailyActivity: nextDailyActivity,
+      solvedById: nextSolvedById,
+      shadows: nextShadows,
+      _updatedAt: now,
+    };
+    writeLegacyPatch(patch, true);
+    set(patch);
+  },
+
+  tagMistake: (id, tag) => {
+    const st = get();
+    const nextShadows = st.shadows.map((s) => (s.id === id ? { ...s, mistakeTag: tag } : s));
+    const prevRec = st.solvedById?.[id];
+    const nextSolvedById = prevRec
+      ? { ...(st.solvedById ?? {}), [id]: { ...prevRec, mistakeTag: tag } }
+      : st.solvedById;
+    const patch: Partial<LegacyCompatibleState> = {
+      shadows: nextShadows,
+      solvedById: nextSolvedById,
+      _updatedAt: Date.now(),
+    };
+    writeLegacyPatch(patch, true);
+    set(patch);
+  },
+
+  toggleStarId: (id) => {
+    const cur = get().starredIds ?? [];
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
+    writeLegacyPatch({ starredIds: next }, true);
+    set({ starredIds: next });
+  },
+
+  saveMockAttempt: (a) => {
+    const st = get();
+    const today = getIstDateStr();
+    const now = Date.now();
+    const entry = {
+      id: a.id,
+      date: today,
+      title: a.title,
+      tier: a.tier,
+      rawScore: Math.round(a.rawScore * 100) / 100,
+      maxScore: a.maxScore,
+      accuracy: a.accuracy,
+      avgSec: a.avgSec,
+      correct: a.correct,
+      wrong: a.wrong,
+      skipped: a.skipped,
+      sections: a.sections,
+    };
+    const nextHistory = [entry, ...st.mockHistory].slice(0, 60);
+    const estTier2 = Math.round((Math.max(0, a.rawScore) / Math.max(1, a.maxScore)) * 390);
+    const nextProj = Math.max(st.projectedTier2 || 0, estTier2);
+
+    const existingIds = new Set(st.shadows.map((s) => s.id));
+    const addedShadows = a.wrongQuestions
+      .filter((w) => w.id && !existingIds.has(w.id))
+      .map((w) => ({
+        id: w.id,
+        q: w.q,
+        opts: w.opts,
+        ans: w.ans,
+        sol: w.sol,
+        subject: w.subject,
+        pattern: w.topic,
+        level: 0,
+        fixStreak: 0,
+        createdTs: now,
+        nextReviewTs: now + 8 * 3600 * 1000,
+      }));
+    const nextShadows = [...addedShadows, ...st.shadows];
+
+    const patch: Partial<LegacyCompatibleState> = {
+      mockHistory: nextHistory,
+      projectedTier2: nextProj,
+      shadows: nextShadows,
+      _updatedAt: now,
+    };
+    writeLegacyPatch(patch, true);
+    set(patch);
+  },
+
+  recordOwsReview: (wordId, rating) => {
+    const cur = get().owsProgress ?? {};
+    const prev = cur[wordId] ?? { box: 1, reps: 0 };
+    const box =
+      rating === 'forgot'
+        ? 1
+        : rating === 'hard'
+          ? Math.max(1, prev.box ?? 1)
+          : Math.min(5, (prev.box ?? 1) + 1);
+    const days = rating === 'forgot' ? 0 : rating === 'hard' ? 1 : [1, 2, 4, 8, 16][box - 1] ?? 16;
+    const nextDue = getIstDateStr(days);
+    const nextOws = { ...cur, [wordId]: { box, due: nextDue, reps: (prev.reps ?? 0) + 1 } };
+    writeLegacyPatch({ owsProgress: nextOws }, true);
+    set({ owsProgress: nextOws });
+  },
+
+  reviewShadow: (id, correct) => {
+    const now = Date.now();
+    const st = get();
+    let cleared = false;
+    let nextStreak = 0;
+
+    if (correct) {
+      const target = st.shadows.find((s) => s.id === id);
+      nextStreak = (target?.fixStreak ?? 0) + 1;
+      if (nextStreak >= 2) {
+        cleared = true;
+        const nextShadows = st.shadows.filter((s) => s.id !== id);
+        const prevRec = st.solvedById?.[id];
+        const nextSolvedById = prevRec
+          ? { ...(st.solvedById ?? {}), [id]: { ...prevRec, needFix: false, fixStreak: 2, ts: now } }
+          : st.solvedById;
+        writeLegacyPatch({ shadows: nextShadows, solvedById: nextSolvedById }, true);
+        set({ shadows: nextShadows, solvedById: nextSolvedById });
+      } else {
+        const nextShadows = st.shadows.map((s) =>
+          s.id === id
+            ? {
+                ...s,
+                fixStreak: nextStreak,
+                level: Math.min(4, (s.level ?? 0) + 1),
+                nextReviewTs: now + 24 * 3600 * 1000,
+              }
+            : s
+        );
+        writeLegacyPatch({ shadows: nextShadows }, true);
+        set({ shadows: nextShadows });
+      }
+    } else {
+      const nextShadows = st.shadows.map((s) =>
+        s.id === id ? { ...s, fixStreak: 0, level: 0, nextReviewTs: now + 8 * 3600 * 1000 } : s
+      );
+      writeLegacyPatch({ shadows: nextShadows }, true);
+      set({ shadows: nextShadows });
+    }
+    return { cleared, fixStreak: nextStreak };
+  },
+
+  promoteShadow: (id) => {
+    const now = Date.now();
+    const next = get().shadows.map((s) =>
+      s.id === id
+        ? {
+            ...s,
+            level: Math.min(4, (s.level ?? 0) + 1),
+            nextReviewTs: now + 24 * 3600 * 1000 * Math.pow(2, s.level ?? 0),
+          }
+        : s
+    );
+    writeLegacyPatch({ shadows: next }, true);
+    set({ shadows: next });
+  },
+
+  removeShadow: (id) => {
+    const next = get().shadows.filter((s) => s.id !== id);
+    writeLegacyPatch({ shadows: next }, true);
+    set({ shadows: next });
+  },
+
+  setGymBestQpm: (qpm) => {
+    const cur = get().gymBestQpm ?? 0;
+    if (qpm > cur) {
+      writeLegacyPatch({ gymBestQpm: qpm }, true);
+      set({ gymBestQpm: qpm });
+    }
+  },
+}));

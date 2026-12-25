@@ -1,0 +1,701 @@
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ArrowLeft, CheckCircle2, Play, RefreshCw, XCircle } from 'lucide-react';
+import { CbtRunner, type CbtFinishedPayload } from '@/components/CbtRunner';
+import {
+  type BuiltMockPaper,
+  buildCustomMockPaper,
+  buildDailyRankedPaper,
+  loadCuratedPaper,
+  loadMockIndex,
+} from '@/lib/mockBuilder';
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from '@/lib/supabase';
+import { useAppStore } from '@/store/useAppStore';
+import {
+  type DailyMode,
+  type LeaderboardRow,
+  getIstDateStr,
+  getPaperSpec,
+} from '@/lib/types';
+
+async function fetchLeaderboard(weekId: string): Promise<LeaderboardRow[]> {
+  const url = `${SUPABASE_URL}/rest/v1/mock_attempts?week_id=eq.${encodeURIComponent(weekId)}&select=user_id,display_name,score,max_score,accuracy,avg_sec,format,created_at&order=score.desc,accuracy.desc&limit=100`;
+  const res = await fetch(url, {
+    cache: 'no-store',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    },
+  });
+  if (!res.ok) throw new Error(`Leaderboard fetch failed (${res.status})`);
+  const data = (await res.json()) as LeaderboardRow[];
+  return Array.isArray(data) ? data : [];
+}
+
+const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+
+export function Mocks() {
+  const qc = useQueryClient();
+  const { tierMode, hunterName, session, mockHistory, saveMockAttempt } = useAppStore();
+
+  const [mode, setMode] = useState<DailyMode>('FULL');
+  const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
+  const [tab, setTab] = useState<'daily' | 'queue' | 'custom' | 'history'>('daily');
+
+  // Custom Mock Builder state
+  const [customSubjs, setCustomSubjs] = useState<string[]>(['Quant', 'Reasoning']);
+  const [perSubj, setPerSubj] = useState<number>(15);
+  const [minsPerSubj, setMinsPerSubj] = useState<number>(15);
+
+  // Active CBT & Report state
+  const [activePaper, setActivePaper] = useState<BuiltMockPaper | null>(null);
+  const [report, setReport] = useState<CbtFinishedPayload | null>(null);
+  const [launching, setLaunching] = useState(false);
+  const [launchError, setLaunchError] = useState<string | null>(null);
+
+  const spec = getPaperSpec(mode, tierMode);
+  const weekId = `DAILY-${dateStr}-${tierMode}-${mode}`;
+  const dates = Array.from({ length: 14 }, (_, i) => getIstDateStr(-i));
+
+  const { data: rows = [], isFetching, isError, dataUpdatedAt, refetch } = useQuery({
+    queryKey: ['daily-lb', weekId],
+    queryFn: () => fetchLeaderboard(weekId),
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+  });
+
+  const { data: mockIndex = [], isLoading: loadingIndex } = useQuery({
+    queryKey: ['mock-index'],
+    queryFn: loadMockIndex,
+    enabled: tab === 'queue',
+    staleTime: Infinity,
+  });
+
+  const myRow = rows.find((r) => r.display_name === hunterName);
+  const updatedText = dataUpdatedAt
+    ? `Updated ${new Date(dataUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+    : 'Live ranking';
+
+  async function launchDaily() {
+    setLaunching(true);
+    setLaunchError(null);
+    try {
+      const paper = await buildDailyRankedPaper(dateStr, mode, tierMode);
+      setActivePaper(paper);
+    } catch (err) {
+      setLaunchError(err instanceof Error ? err.message : 'Failed to build paper.');
+    } finally {
+      setLaunching(false);
+    }
+  }
+
+  async function handleFinishMock(res: CbtFinishedPayload) {
+    setActivePaper(null);
+    setReport(res);
+
+    saveMockAttempt({
+      id: res.paper.id,
+      title: res.paper.title,
+      tier: res.paper.tier,
+      rawScore: res.rawScore,
+      maxScore: res.maxScore,
+      accuracy: res.accuracy,
+      avgSec: res.avgSec,
+      correct: res.correct,
+      wrong: res.wrong,
+      skipped: res.skipped,
+      sections: res.sectionSummaries,
+      wrongQuestions: res.items
+        .filter((it) => it.userAns !== null && it.userAns !== it.question.ans)
+        .map((it) => ({
+          id: it.question.id,
+          subject: it.subject,
+          topic: it.question.topic,
+          q: it.question.q,
+          opts: it.question.opts,
+          ans: it.question.ans,
+          sol: it.question.sol,
+        })),
+    });
+
+    // Submit score to Supabase Leaderboard if Daily Ranked Paper & signed in
+    if (res.paper.dailyMeta && session) {
+      try {
+        const { data: authData } = await supabase.auth.getSession();
+        const token = authData.session?.access_token;
+        if (token) {
+          await fetch(`${SUPABASE_URL}/rest/v1/mock_attempts`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${token}`,
+              Prefer: 'return=minimal',
+            },
+            body: JSON.stringify({
+              week_id: res.paper.dailyMeta.weekId,
+              user_id: session.userId,
+              display_name: hunterName || 'Aspirant',
+              score: Math.round(res.rawScore * 100) / 100,
+              max_score: res.maxScore,
+              accuracy: res.accuracy,
+              avg_sec: res.avgSec,
+              format: `${res.paper.dailyMeta.tier}_${res.paper.dailyMeta.mode}_DAILY`,
+            }),
+          });
+          qc.invalidateQueries({ queryKey: ['daily-lb', res.paper.dailyMeta.weekId] });
+        }
+      } catch {
+        // non-blocking
+      }
+    }
+  }
+
+  // ---------------- ACTIVE CBT FULL-SCREEN ----------------
+  if (activePaper) {
+    return (
+      <CbtRunner
+        paper={activePaper}
+        candidateName={hunterName}
+        onFinish={handleFinishMock}
+        onExit={() => setActivePaper(null)}
+      />
+    );
+  }
+
+  // ---------------- POST-MOCK REPORT VIEW ----------------
+  if (report) {
+    const pct = Math.round((Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * 100);
+    return (
+      <div className="page-enter space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setReport(null)}
+            className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to Mock Tests
+          </button>
+          <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+            {report.paper.title}
+          </span>
+        </div>
+
+        <section className="studio-card space-y-4 p-5 sm:p-6">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              Mock Report
+            </div>
+            <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight">
+              {report.rawScore.toFixed(2)} / {report.maxScore} ({pct}%)
+            </h1>
+            <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+              {report.correct} Correct · {report.wrong} Wrong · {report.skipped} Skipped · {report.accuracy}% Accuracy · {report.avgSec}s/Q
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {report.sectionSummaries.map((s) => (
+              <div key={s.name} className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                <div className="truncate text-xs font-semibold">{s.name}</div>
+                <div className="tabular-nums mt-1 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                  ✓ {s.correct} · ✕ {s.wrong} · ○ {s.skipped}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="studio-card space-y-3 p-5 sm:p-6">
+          <h2 className="text-sm font-bold">Question Review</h2>
+          <div className="space-y-3">
+            {report.items.slice(0, 40).map((it, idx) => {
+              const ok = it.userAns === it.question.ans;
+              const skipped = it.userAns === null;
+              return (
+                <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <span className="font-bold">Q{idx + 1} · {it.question.topic}</span>
+                    <span
+                      className="inline-flex items-center gap-1 font-semibold"
+                      style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
+                    >
+                      {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
+                    </span>
+                  </div>
+                  <p className="mb-2 text-[13px] font-medium leading-relaxed">{it.question.q}</p>
+                  <div className="space-y-0.5 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
+                    <div>Correct: <strong style={{ color: 'var(--success)' }}>{it.question.opts[it.question.ans]}</strong></div>
+                    {!skipped && !ok && (
+                      <div>Your pick: <strong style={{ color: 'var(--danger)' }}>{it.question.opts[it.userAns!]}</strong></div>
+                    )}
+                    {it.question.sol && <div className="mt-1 whitespace-pre-line opacity-90">{it.question.sol}</div>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // ---------------- LOBBY VIEW ----------------
+  return (
+    <div className="page-enter space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-bold tracking-tight">Mock Tests</h1>
+        <div
+          className="inline-flex flex-wrap gap-1 rounded-xl border p-1"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+          role="tablist"
+          aria-label="Mock Tests sections"
+        >
+          {([
+            ['daily', 'Daily Papers'],
+            ['queue', 'Full Queue'],
+            ['custom', 'Custom Mock'],
+            ['history', 'History'],
+          ] as const).map(([key, lbl]) => {
+            const active = tab === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(key)}
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+                style={{
+                  backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
+                  color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                }}
+              >
+                {lbl}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {launchError && (
+        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-400">
+          {launchError}
+        </div>
+      )}
+
+      {tab === 'daily' && (
+        <section className="studio-card space-y-4 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold tracking-tight">Daily Ranked Papers</h2>
+              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                {spec.subtitle} · Same paper for all users on {dateStr}
+              </p>
+            </div>
+            <select
+              value={dateStr}
+              onChange={(e) => setDateStr(e.target.value)}
+              aria-label="Select daily paper date"
+              className="input-studio px-3 py-1.5 text-xs font-medium"
+            >
+              {dates.map((d, i) => (
+                <option key={d} value={d}>
+                  {i === 0 ? `Today (${d})` : i === 1 ? `Yesterday (${d})` : d}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              className="inline-flex rounded-xl border p-1"
+              style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)' }}
+              role="tablist"
+              aria-label="Daily paper mode"
+            >
+              {([
+                ['FULL', 'Full Mock'],
+                ['QUANT', 'Daily Quant'],
+                ['REASONING', 'Daily Reasoning'],
+              ] as const).map(([m, label]) => {
+                const active = mode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setMode(m)}
+                    className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+                    style={{
+                      backgroundColor: active ? 'var(--surface)' : 'transparent',
+                      color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              disabled={launching}
+              onClick={launchDaily}
+              className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-50"
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              {launching ? 'Loading Paper…' : `Start ${spec.shortLabel} (${spec.totalQs} Qs · ${spec.mins}m)`}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your Rank</div>
+              <div className="tabular-nums mt-0.5 text-sm font-bold">
+                {myRow ? `#${rows.indexOf(myRow) + 1}` : 'Not attempted'}
+              </div>
+            </div>
+            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your Score</div>
+              <div className="tabular-nums mt-0.5 text-sm font-bold">
+                {myRow ? `${Number(myRow.score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
+              </div>
+            </div>
+            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Top Score</div>
+              <div className="tabular-nums mt-0.5 text-sm font-bold">
+                {rows[0] ? `${Number(rows[0].score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
+              </div>
+            </div>
+            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Ranked Takers</div>
+              <div className="tabular-nums mt-0.5 text-sm font-bold">{rows.length}</div>
+            </div>
+          </div>
+
+          <div className="rounded-xl border p-4" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold">Live Leaderboard</h3>
+                <p className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  {isFetching ? 'Refreshing…' : isError ? 'Offline · retry shortly' : updatedText}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
+                Refresh
+              </button>
+            </div>
+
+            {rows.length === 0 ? (
+              <p className="py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                No ranked attempts yet for {dateStr} · {spec.shortLabel}. Be the first!
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead style={{ color: 'var(--text-muted)' }}>
+                    <tr className="border-b" style={{ borderColor: 'var(--border)' }}>
+                      <th className="py-2 pr-3 font-semibold">Rank</th>
+                      <th className="py-2 pr-3 font-semibold">Aspirant</th>
+                      <th className="py-2 pr-3 font-semibold">Score</th>
+                      <th className="py-2 pr-3 font-semibold">Acc</th>
+                      <th className="py-2 font-semibold">Avg/Q</th>
+                    </tr>
+                  </thead>
+                  <tbody className="tabular-nums">
+                    {rows.slice(0, 20).map((r, i) => (
+                      <tr key={`${r.user_id ?? r.display_name}-${i}`} className="border-b last:border-0" style={{ borderColor: 'var(--border)' }}>
+                        <td className="py-2 pr-3 font-semibold">#{i + 1}</td>
+                        <td className="py-2 pr-3">{r.display_name || 'Aspirant'}</td>
+                        <td className="py-2 pr-3 font-semibold">
+                          {Number(r.score).toFixed(2)} / {r.max_score}
+                        </td>
+                        <td className="py-2 pr-3">{Math.round(r.accuracy || 0)}%</td>
+                        <td className="py-2">{Math.round(r.avg_sec || 0)}s</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {tab === 'queue' && (
+        <section className="studio-card space-y-3 p-5 sm:p-6">
+          <div>
+            <h2 className="text-base font-bold">Full Paper Library</h2>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Authentic Tier-1 full mocks (4×15m hard sectional locks, Eduquity CBT surface).
+            </p>
+          </div>
+          {loadingIndex ? (
+            <div className="h-24 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+          ) : (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {mockIndex.map((entry) => (
+                <div
+                  key={entry.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border p-3.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-[13.5px] font-semibold">{entry.title}</div>
+                    <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
+                      {entry.curatedCount ?? 100} Qs · {entry.yearTag || 'Tier-1'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={launching}
+                    onClick={async () => {
+                      setLaunching(true);
+                      try {
+                        setActivePaper(await loadCuratedPaper(entry));
+                      } catch {
+                        setLaunchError('Failed to load mock paper.');
+                      } finally {
+                        setLaunching(false);
+                      }
+                    }}
+                    className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  >
+                    Start
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === 'custom' && (
+        <section className="studio-card space-y-4 p-5 sm:p-6">
+          <div>
+            <h2 className="text-base font-bold">Custom Mock Builder</h2>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Build a focused sectional or mixed timed mock in 10 seconds.
+            </p>
+          </div>
+
+          <div>
+            <div className="mb-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+              1. Subjects
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {CUSTOM_SUBJECTS.map((s) => {
+                const on = customSubjs.includes(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() =>
+                      setCustomSubjs((prev) =>
+                        on ? (prev.length > 1 ? prev.filter((x) => x !== s) : prev) : [...prev, s]
+                      )
+                    }
+                    className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
+                    style={{
+                      backgroundColor: on ? 'var(--cta-bg)' : 'var(--bg)',
+                      color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                      borderColor: on ? 'transparent' : 'var(--border)',
+                    }}
+                  >
+                    {s === 'GS' ? 'General Awareness' : s}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="v2-cust-qs" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                2. Questions per Subject
+              </label>
+              <select
+                id="v2-cust-qs"
+                value={perSubj}
+                onChange={(e) => setPerSubj(Number(e.target.value))}
+                className="input-studio w-full px-3 py-2 text-xs"
+              >
+                {[10, 15, 20, 25].map((n) => (
+                  <option key={n} value={n}>{n} Qs / subject ({n * customSubjs.length} total)</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="v2-cust-mins" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                3. Minutes per Subject
+              </label>
+              <select
+                id="v2-cust-mins"
+                value={minsPerSubj}
+                onChange={(e) => setMinsPerSubj(Number(e.target.value))}
+                className="input-studio w-full px-3 py-2 text-xs"
+              >
+                {[10, 15, 20, 30].map((n) => (
+                  <option key={n} value={n}>{n} min / section ({n * customSubjs.length}m total)</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled={launching}
+              onClick={async () => {
+                setLaunching(true);
+                setLaunchError(null);
+                try {
+                  setActivePaper(
+                    await buildCustomMockPaper({
+                      subjects: customSubjs,
+                      perSubject: perSubj,
+                      tier: tierMode,
+                      minsPerSubject: minsPerSubj,
+                    })
+                  );
+                } catch {
+                  setLaunchError('Could not build custom mock.');
+                } finally {
+                  setLaunching(false);
+                }
+              }}
+              className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              {launching ? 'Building…' : `Launch Custom Mock (${perSubj * customSubjs.length} Qs)`}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {tab === 'history' && (
+        <section className="studio-card space-y-4 p-5 sm:p-6">
+          <h2 className="text-base font-bold">Attempt History &amp; Trends</h2>
+          {mockHistory.length === 0 ? (
+            <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+              No completed mocks yet. Launch a Daily Paper or Custom Mock to record your first benchmark.
+            </p>
+          ) : (() => {
+            const recent = [...mockHistory].slice(0, 10).reverse();
+            const avgAcc = Math.round(recent.reduce((s, h) => s + (Number(h.accuracy) || 0), 0) / recent.length);
+            const avgSec = (recent.reduce((s, h) => s + (Number(h.avgSec) || 0), 0) / recent.length).toFixed(1);
+            const bestPct = Math.round(
+              Math.max(...recent.map((h) => ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100))
+            );
+            const subjMap = new Map<string, { right: number; wrong: number }>();
+            for (const h of mockHistory) {
+              for (const sec of h.sections ?? []) {
+                const cur = subjMap.get(sec.subject) ?? { right: 0, wrong: 0 };
+                cur.right += sec.correct;
+                cur.wrong += sec.wrong;
+                subjMap.set(sec.subject, cur);
+              }
+            }
+            const subjBars = Array.from(subjMap.entries()).map(([subject, v]) => ({
+              subject,
+              acc: v.right + v.wrong > 0 ? Math.round((v.right / (v.right + v.wrong)) * 100) : 0,
+            }));
+
+            // Sparkline points (normalized % score)
+            const pts = recent
+              .map((h, i) => {
+                const x = recent.length === 1 ? 150 : (i / (recent.length - 1)) * 280 + 10;
+                const pct = Math.max(0, Math.min(100, ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100));
+                const y = 60 - (pct / 100) * 48;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              })
+              .join(' ');
+
+            return (
+              <>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best Score %</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
+                  </div>
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Accuracy</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
+                  </div>
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Pace</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
+                  </div>
+                </div>
+
+                {recent.length >= 2 && (
+                  <div className="rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="mb-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Score Trend (Last {recent.length} Mocks)
+                    </div>
+                    <svg viewBox="0 0 300 68" className="h-16 w-full" aria-label="Mock score trend chart">
+                      <polyline
+                        fill="none"
+                        stroke="var(--accent)"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        points={pts}
+                      />
+                    </svg>
+                  </div>
+                )}
+
+                {subjBars.length > 0 && (
+                  <div className="space-y-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Subject Accuracy Across Mocks
+                    </div>
+                    {subjBars.map((b) => (
+                      <div key={b.subject} className="space-y-1 text-xs">
+                        <div className="flex justify-between tabular-nums">
+                          <span className="font-medium">{b.subject}</span>
+                          <span style={{ color: 'var(--text-secondary)' }}>{b.acc}%</span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div className="h-full rounded-full" style={{ width: `${b.acc}%`, backgroundColor: 'var(--accent)' }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  {mockHistory.map((h, i) => (
+                    <div
+                      key={`${h.id ?? h.title}-${i}`}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                    >
+                      <div>
+                        <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
+                        <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                          {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                        </div>
+                      </div>
+                      <div className="tabular-nums text-sm font-bold">
+                        {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
+        </section>
+      )}
+    </div>
+  );
+}

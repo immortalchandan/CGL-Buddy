@@ -1,0 +1,308 @@
+import { fetchSubjectQuestions, loadPinnacleBank } from './banks';
+import { type DailyMode, type TierMode, getPaperSpec } from './types';
+
+export interface MockQuestion {
+  id: string;
+  subject: string;
+  topic: string;
+  q: string;
+  opts: string[];
+  ans: number;
+  sol: string;
+  shortcut?: string;
+}
+
+export interface MockSection {
+  name: string;
+  subject: string;
+  mins: number;
+  questions: MockQuestion[];
+}
+
+export interface BuiltMockPaper {
+  id: string;
+  title: string;
+  tier: TierMode;
+  pos: number;
+  neg: number;
+  maxScore: number;
+  dailyMeta?: { date: string; mode: DailyMode; tier: TierMode; weekId: string };
+  sections: MockSection[];
+}
+
+export interface MockIndexEntry {
+  id: string;
+  title: string;
+  subtitle?: string;
+  tier?: TierMode;
+  yearTag?: string;
+  file: string;
+  curatedCount?: number;
+}
+
+let cachedIndex: MockIndexEntry[] | null = null;
+
+export async function loadMockIndex(): Promise<MockIndexEntry[]> {
+  if (cachedIndex) return cachedIndex;
+  const res = await fetch('./mocks/index.json');
+  if (!res.ok) throw new Error(`Could not load mock index (${res.status})`);
+  const data = (await res.json()) as { papers?: MockIndexEntry[] };
+  cachedIndex = Array.isArray(data.papers) ? data.papers : [];
+  return cachedIndex;
+}
+
+function normQuestion(raw: Record<string, unknown>, fallbackSubj: string, idx: number): MockQuestion | null {
+  const q = String(raw.q ?? '').trim();
+  const opts = Array.isArray(raw.opts) ? raw.opts.map(String) : [];
+  if (!q || opts.length < 2) return null;
+  return {
+    id: String(raw._dbId ?? raw.id ?? `${fallbackSubj}_${idx}`),
+    subject: String(raw.subject ?? fallbackSubj),
+    topic: String(raw.topic ?? raw.pattern ?? fallbackSubj),
+    q,
+    opts,
+    ans: Number(raw.ans) || 0,
+    sol: String(raw.sol ?? ''),
+    shortcut: raw.shortcut ? String(raw.shortcut) : undefined,
+  };
+}
+
+export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMockPaper> {
+  const res = await fetch(`./${entry.file}`);
+  if (!res.ok) throw new Error(`Failed to load paper (${res.status})`);
+  const json = (await res.json()) as {
+    id: string;
+    title: string;
+    tier?: TierMode;
+    sections?: Array<{ name: string; subject: string; questions?: Array<Record<string, unknown>> }>;
+  };
+  const tier: TierMode = json.tier === 'T2' ? 'T2' : 'T1';
+  const pos = tier === 'T2' ? 3 : 2;
+  const neg = tier === 'T2' ? 1 : 0.5;
+  const sections: MockSection[] = (json.sections ?? []).map((sec) => {
+    const questions = (sec.questions ?? [])
+      .map((q, i) => normQuestion(q, sec.subject, i))
+      .filter((x): x is MockQuestion => x !== null);
+    return {
+      name: sec.name,
+      subject: sec.subject,
+      mins: tier === 'T1' ? 15 : 30,
+      questions,
+    };
+  });
+  const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  return {
+    id: json.id || entry.id,
+    title: json.title || entry.title,
+    tier,
+    pos,
+    neg,
+    maxScore: totalQs * pos,
+    sections,
+  };
+}
+
+/** Deterministic seeded PRNG so every user on the same date gets the exact same paper */
+function hashSeed(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededShuffle<T>(arr: T[], seedStr: string): T[] {
+  const copy = arr.slice();
+  let s = hashSeed(seedStr) || 1;
+  for (let i = copy.length - 1; i > 0; i--) {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export async function buildDailyRankedPaper(
+  dateStr: string,
+  mode: DailyMode,
+  tier: TierMode
+): Promise<BuiltMockPaper> {
+  const spec = getPaperSpec(mode, tier);
+  const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
+  const index = await loadMockIndex();
+  const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100);
+  const pickIdx = fullPapers.length ? hashSeed(`${dateStr}|${tier}`) % fullPapers.length : 0;
+  const chosenEntry = fullPapers[pickIdx] ?? index[0];
+  const basePaper = await loadCuratedPaper(chosenEntry);
+
+  const bySubj: Record<string, MockQuestion[]> = { Quant: [], Reasoning: [], English: [], GA: [], Computer: [] };
+  basePaper.sections.forEach((sec) => {
+    const key = sec.subject === 'GS' ? 'GA' : sec.subject;
+    if (bySubj[key]) bySubj[key].push(...sec.questions);
+  });
+
+  // Top up Quant/Reasoning for Tier-2 (30 Qs) from Pinnacle if needed
+  if (mode === 'QUANT' || tier === 'T2') {
+    try {
+      const pin = await loadPinnacleBank();
+      const extra = seededShuffle(pin.questions, `${weekId}|pin`).map<MockQuestion>((p) => ({
+        id: p.id,
+        subject: 'Quant',
+        topic: p.topic,
+        q: p.q,
+        opts: p.opts,
+        ans: p.ans,
+        sol: p.sol,
+        shortcut: p.shortcut,
+      }));
+      const seen = new Set(bySubj.Quant.map((q) => q.q));
+      extra.forEach((q) => {
+        if (!seen.has(q.q)) {
+          seen.add(q.q);
+          bySubj.Quant.push(q);
+        }
+      });
+    } catch {
+      // ignore if offline
+    }
+  }
+
+  let sections: MockSection[];
+  if (mode === 'QUANT') {
+    sections = [
+      {
+        name: tier === 'T2' ? 'Mathematical Abilities' : 'Quantitative Aptitude',
+        subject: 'Quant',
+        mins: spec.mins,
+        questions: seededShuffle(bySubj.Quant, `${weekId}|Q`).slice(0, spec.totalQs),
+      },
+    ];
+  } else if (mode === 'REASONING') {
+    sections = [
+      {
+        name: tier === 'T2' ? 'Reasoning & General Intelligence' : 'General Intelligence & Reasoning',
+        subject: 'Reasoning',
+        mins: spec.mins,
+        questions: seededShuffle(bySubj.Reasoning, `${weekId}|R`).slice(0, spec.totalQs),
+      },
+    ];
+  } else if (tier === 'T2') {
+    // Attempt to pull Computer Qs from Supabase if online
+    try {
+      const compQs = await fetchSubjectQuestions('Computer', 25);
+      bySubj.Computer = compQs.map((q) => ({
+        id: q.id,
+        subject: 'Computer',
+        topic: q.topic,
+        q: q.q,
+        opts: q.opts,
+        ans: q.ans,
+        sol: q.sol,
+      }));
+    } catch {
+      // fallback gracefully
+    }
+    sections = [
+      { name: 'Sec I · Quant', subject: 'Quant', mins: 30, questions: seededShuffle(bySubj.Quant, `${weekId}|Q`).slice(0, 30) },
+      { name: 'Sec I · Reasoning', subject: 'Reasoning', mins: 30, questions: seededShuffle(bySubj.Reasoning, `${weekId}|R`).slice(0, 30) },
+      { name: 'Sec II · English', subject: 'English', mins: 40, questions: seededShuffle(bySubj.English, `${weekId}|E`).slice(0, 45) },
+      { name: 'Sec II · General Awareness', subject: 'GA', mins: 20, questions: seededShuffle(bySubj.GA, `${weekId}|G`).slice(0, 25) },
+      ...(bySubj.Computer.length
+        ? [{ name: 'Sec III · Computer', subject: 'Computer', mins: 15, questions: bySubj.Computer.slice(0, 20) }]
+        : []),
+    ];
+  } else {
+    sections = [
+      { name: 'Quantitative Aptitude', subject: 'Quant', mins: 15, questions: seededShuffle(bySubj.Quant, `${weekId}|Q`).slice(0, 25) },
+      { name: 'General Intelligence & Reasoning', subject: 'Reasoning', mins: 15, questions: seededShuffle(bySubj.Reasoning, `${weekId}|R`).slice(0, 25) },
+      { name: 'English Comprehension', subject: 'English', mins: 15, questions: seededShuffle(bySubj.English, `${weekId}|E`).slice(0, 25) },
+      { name: 'General Awareness', subject: 'GA', mins: 15, questions: seededShuffle(bySubj.GA, `${weekId}|G`).slice(0, 25) },
+    ];
+  }
+
+  const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  return {
+    id: weekId,
+    title: `${spec.title} · ${dateStr}`,
+    tier,
+    pos: spec.pos,
+    neg: spec.neg,
+    maxScore: totalQs * spec.pos,
+    dailyMeta: { date: dateStr, mode, tier, weekId },
+    sections,
+  };
+}
+
+export async function buildCustomMockPaper(opts: {
+  subjects: string[];
+  perSubject: number;
+  tier: TierMode;
+  minsPerSubject: number;
+}): Promise<BuiltMockPaper> {
+  const index = await loadMockIndex();
+  const base = await loadCuratedPaper(index[0]);
+  const pos = opts.tier === 'T2' ? 3 : 2;
+  const neg = opts.tier === 'T2' ? 1 : 0.5;
+  const seed = `CUSTOM-${Date.now()}`;
+  const sections: MockSection[] = [];
+
+  for (const subj of opts.subjects) {
+    let pool: MockQuestion[] = [];
+    if (subj === 'Quant') {
+      try {
+        const pin = await loadPinnacleBank();
+        pool = pin.questions.map((p) => ({
+          id: p.id,
+          subject: 'Quant',
+          topic: p.topic,
+          q: p.q,
+          opts: p.opts,
+          ans: p.ans,
+          sol: p.sol,
+          shortcut: p.shortcut,
+        }));
+      } catch {
+        pool = base.sections.find((s) => s.subject === 'Quant')?.questions ?? [];
+      }
+    } else if (subj === 'Computer') {
+      try {
+        const comp = await fetchSubjectQuestions('Computer', Math.max(20, opts.perSubject));
+        pool = comp.map((c) => ({
+          id: c.id,
+          subject: 'Computer',
+          topic: c.topic,
+          q: c.q,
+          opts: c.opts,
+          ans: c.ans,
+          sol: c.sol,
+        }));
+      } catch {
+        pool = [];
+      }
+    } else {
+      const key = subj === 'GS' ? 'GA' : subj;
+      pool = base.sections.find((s) => s.subject === key || s.subject === subj)?.questions ?? [];
+    }
+    const chosen = seededShuffle(pool, `${seed}|${subj}`).slice(0, opts.perSubject);
+    if (chosen.length > 0) {
+      sections.push({
+        name: subj === 'GS' ? 'General Awareness' : subj,
+        subject: subj,
+        mins: opts.minsPerSubject,
+        questions: chosen,
+      });
+    }
+  }
+
+  const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  return {
+    id: seed,
+    title: `Custom Mock (${opts.subjects.join(', ')})`,
+    tier: opts.tier,
+    pos,
+    neg,
+    maxScore: totalQs * pos,
+    sections,
+  };
+}

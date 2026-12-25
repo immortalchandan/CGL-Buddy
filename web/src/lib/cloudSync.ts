@@ -1,0 +1,125 @@
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase';
+import { type LegacyCompatibleState } from './types';
+import { mergeStates, useAppStore } from '@/store/useAppStore';
+
+let initialPullDone = false;
+let lastKnownRemoteSolved = 0;
+let pushInFlight = false;
+let pullInFlight = false;
+
+async function getAuthHeaders(): Promise<{ token: string; userId: string } | null> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  const userId = data.session?.user?.id;
+  if (!token || !userId) return null;
+  return { token, userId };
+}
+
+/** Pulls user progress from Supabase `hunter_saves` (shared table with legacy v143b) and merges safely. */
+export async function pullCloudProgress(): Promise<boolean> {
+  if (pullInFlight) return false;
+  const auth = await getAuthHeaders();
+  if (!auth) return false;
+
+  pullInFlight = true;
+  useAppStore.getState().setSyncMeta('syncing');
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/hunter_saves?user_id=eq.${encodeURIComponent(auth.userId)}&select=state,updated_at`,
+      {
+        cache: 'no-store',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${auth.token}`,
+        },
+      }
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = (await res.json()) as Array<{ state?: Partial<LegacyCompatibleState> }>;
+    initialPullDone = true;
+
+    if (Array.isArray(rows) && rows.length > 0 && rows[0].state) {
+      const remote = rows[0].state;
+      const remoteCount =
+        Object.keys(remote.solvedById ?? {}).length +
+        Object.keys(remote.owsProgress ?? {}).length +
+        (Number(remote.totalSolved) || 0);
+      lastKnownRemoteSolved = Math.max(lastKnownRemoteSolved, remoteCount);
+
+      const local = useAppStore.getState().getSerializableState();
+      const localCount =
+        Object.keys(local.solvedById ?? {}).length +
+        Object.keys(local.owsProgress ?? {}).length +
+        (Number(local.totalSolved) || 0);
+
+      const merged = mergeStates(local, remote);
+      useAppStore.getState().applyMergedState(merged);
+
+      // Push merged result back if local device had progress missing on remote
+      if (localCount > remoteCount || (local._updatedAt ?? 0) > (remote._updatedAt ?? 0)) {
+        await pushCloudProgress(true);
+      }
+    }
+    useAppStore.getState().setSyncMeta('synced', Date.now());
+    return true;
+  } catch {
+    useAppStore.getState().setSyncMeta('error');
+    return false;
+  } finally {
+    pullInFlight = false;
+  }
+}
+
+/** Pushes local state safely to Supabase `hunter_saves`. Blocks empty-state overwrites. */
+export async function pushCloudProgress(silent = true): Promise<boolean> {
+  if (pushInFlight) return false;
+  const auth = await getAuthHeaders();
+  if (!auth) return false;
+  if (silent && !initialPullDone) {
+    return pullCloudProgress();
+  }
+
+  const state = useAppStore.getState().getSerializableState();
+  const localSolved =
+    Math.max(
+      state.totalSolved,
+      Object.keys(state.solvedById ?? {}).length,
+      Object.keys(state.owsProgress ?? {}).length
+    );
+  if (localSolved === 0 && (state.starredIds?.length ?? 0) === 0 && lastKnownRemoteSolved > 0) {
+    return pullCloudProgress();
+  }
+
+  pushInFlight = true;
+  useAppStore.getState().setSyncMeta('syncing');
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/hunter_saves`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${auth.token}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates',
+      },
+      body: JSON.stringify({
+        user_id: auth.userId,
+        state,
+        updated_at: new Date().toISOString(),
+      }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    lastKnownRemoteSolved = Math.max(lastKnownRemoteSolved, localSolved);
+    useAppStore.getState().setSyncMeta('synced', Date.now());
+    return true;
+  } catch {
+    useAppStore.getState().setSyncMeta('error');
+    return false;
+  } finally {
+    pushInFlight = false;
+  }
+}
+
+export function resetCloudSyncGuard() {
+  initialPullDone = false;
+  lastKnownRemoteSolved = 0;
+}

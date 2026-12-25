@@ -1,0 +1,1839 @@
+{
+  "id": "t1_2027_04",
+  "title": "2027 Target Tier-1 · Mock 04",
+  "subtitle": "100 Qs · 2027 Hard-Shift Simulation (Mensuration/Geometry Quant · Logic-Matrix Reasoning · Voice/Cloze English · Multi-Stmt GA)",
+  "tier": "Tier-1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_4_q1",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Coordinate Geometry",
+          "patternId": "coord_geom",
+          "q": "Find the coordinates of the point that divides the line segment joining A(2, -3) and B(7, 7) internally in the ratio 2 : 3.",
+          "opts": [
+            "(4, 1)",
+            "(5, 3)",
+            "(4, 2)",
+            "(3, 1)"
+          ],
+          "ans": 0,
+          "shortcut": "Section formula: ((m*x2 + n*x1)/(m+n), (m*y2 + n*y1)/(m+n))",
+          "shortcutWhy": "Weighted average of endpoints.",
+          "sol": "x = (2×7 + 3×2)/5 = 20/5 = 4; y = (2×7 + 3×(-3))/5 = 5/5 = 1 => (4, 1)."
+        },
+        {
+          "_dbId": "m27_4_q2",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Mensuration 3D",
+          "patternId": "mensuration_3d",
+          "q": "A right circular cone has base radius 7 cm and slant height 25 cm. Find its volume (take pi = 22/7).",
+          "opts": [
+            "1232 cu. cm",
+            "1144 cu. cm",
+            "1320 cu. cm",
+            "1408 cu. cm"
+          ],
+          "ans": 0,
+          "shortcut": "Triple (7, 24, 25) => h = 24; V = 1/3 * (22/7) * 49 * 24",
+          "shortcutWhy": "Pythagorean triple gives height immediately.",
+          "sol": "h = sqrt(25^2 - 7^2) = 24 cm. Volume = (1/3) × (22/7) × 7 × 7 × 24 = 22 × 7 × 8 = 1232 cu. cm."
+        },
+        {
+          "_dbId": "m27_4_q3",
+          "subject": "Quant",
+          "topic": "Circles & Chords",
+          "pattern": "Circles & Chords",
+          "patternId": "circles_tangents",
+          "q": "Two chords AB and CD of a circle intersect internally at point P. If AP = 6 cm, PB = 8 cm, and CP = 4 cm, find the length of PD.",
+          "opts": [
+            "10 cm",
+            "12 cm",
+            "14 cm",
+            "16 cm"
+          ],
+          "ans": 1,
+          "shortcut": "Intersecting chords theorem: AP × PB = CP × PD",
+          "shortcutWhy": "Direct product equality.",
+          "sol": "6 × 8 = 4 × PD => PD = 48 / 4 = 12 cm."
+        },
+        {
+          "_dbId": "m27_4_q4",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Trigonometry",
+          "patternId": "trig_identities",
+          "q": "If sin θ + cos θ = 7/5, find the value of sin θ · cos θ.",
+          "opts": [
+            "12/25",
+            "24/25",
+            "7/25",
+            "11/25"
+          ],
+          "ans": 0,
+          "shortcut": "Square both sides: 1 + 2 sin θ cos θ = 49/25",
+          "shortcutWhy": "Uses sin^2 + cos^2 = 1 cleanly.",
+          "sol": "(sin θ + cos θ)^2 = 49/25 => 1 + 2 sin θ cos θ = 49/25 => 2 sin θ cos θ = 24/25 => sin θ cos θ = 12/25."
+        },
+        {
+          "_dbId": "m27_4_q5",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Algebra",
+          "patternId": "algebra_identities",
+          "q": "If x - 1/x = 4, find the value of x^2 + 1/x^2.",
+          "opts": [
+            "14",
+            "16",
+            "18",
+            "20"
+          ],
+          "ans": 2,
+          "shortcut": "x^2 + 1/x^2 = k^2 + 2",
+          "shortcutWhy": "Sign flips from - to + when squaring.",
+          "sol": "x^2 + 1/x^2 = 4^2 + 2 = 16 + 2 = 18."
+        },
+        {
+          "_dbId": "m27_4_q6",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "Simple & Compound Interest",
+          "patternId": "ci_diff",
+          "q": "A sum of money doubles itself in 6 years at compound interest compounded annually. In how many years will it become 8 times itself at the same rate?",
+          "opts": [
+            "12 years",
+            "18 years",
+            "24 years",
+            "36 years"
+          ],
+          "ans": 1,
+          "shortcut": "8 = 2^3 => Time = 3 × 6 = 18 years",
+          "shortcutWhy": "Exponential growth multiplies time by the power.",
+          "sol": "2^1 in 6 yrs => 2^3 (8 times) takes 3 × 6 = 18 years."
+        },
+        {
+          "_dbId": "m27_4_q7",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "Profit & Loss",
+          "patternId": "profit_loss",
+          "q": "A shopkeeper sells two articles for Rs. 2,400 each, gaining 20% on one and losing 20% on the other. Find his overall percentage gain or loss.",
+          "opts": [
+            "No profit, no loss",
+            "4% loss",
+            "4% gain",
+            "2% loss"
+          ],
+          "ans": 1,
+          "shortcut": "Same SP with +x% and -x% => always (x^2 / 100)% loss",
+          "shortcutWhy": "Zero calculation needed beyond 20^2 / 100.",
+          "sol": "Overall loss % = 20^2 / 100 = 4% loss."
+        },
+        {
+          "_dbId": "m27_4_q8",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Time & Work",
+          "patternId": "time_work",
+          "q": "18 men can complete a road repair in 15 days working 8 hours a day. How many men are needed to complete the same work in 12 days working 9 hours a day?",
+          "opts": [
+            "18",
+            "20",
+            "22",
+            "24"
+          ],
+          "ans": 1,
+          "shortcut": "M1 D1 H1 = M2 D2 H2 => 18 × 15 × 8 = M2 × 12 × 9",
+          "shortcutWhy": "Chain rule cancels cleanly.",
+          "sol": "M2 = (18 × 15 × 8) / (12 × 9) = 2160 / 108 = 20 men."
+        },
+        {
+          "_dbId": "m27_4_q9",
+          "subject": "Quant",
+          "topic": "Geometry - Polygons",
+          "pattern": "Geometry - Polygons",
+          "patternId": "polygons",
+          "q": "Each interior angle of a regular polygon is 150°. How many sides does the polygon have?",
+          "opts": [
+            "10",
+            "12",
+            "15",
+            "18"
+          ],
+          "ans": 1,
+          "shortcut": "Exterior angle = 180° - 150° = 30°; n = 360° / 30°",
+          "shortcutWhy": "Always convert to exterior angle first.",
+          "sol": "Exterior angle = 30°. Number of sides n = 360 / 30 = 12."
+        },
+        {
+          "_dbId": "m27_4_q10",
+          "subject": "Quant",
+          "topic": "Speed, Time & Distance",
+          "pattern": "Speed, Time & Distance",
+          "patternId": "std_avg",
+          "q": "A car covers the first half of a journey at 40 km/h and the second half at 60 km/h. Find the average speed for the entire journey.",
+          "opts": [
+            "48 km/h",
+            "50 km/h",
+            "52 km/h",
+            "45 km/h"
+          ],
+          "ans": 0,
+          "shortcut": "Equal distances => Harmonic mean = 2xy / (x+y)",
+          "shortcutWhy": "Never take arithmetic mean for equal distances.",
+          "sol": "Avg speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h."
+        },
+        {
+          "_dbId": "m27_4_q11",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Number System",
+          "patternId": "lcm_hcf",
+          "q": "The HCF and LCM of two numbers are 12 and 180 respectively. If one of the numbers is 36, find the other number.",
+          "opts": [
+            "48",
+            "54",
+            "60",
+            "72"
+          ],
+          "ans": 2,
+          "shortcut": "First × Second = HCF × LCM",
+          "shortcutWhy": "Direct product identity.",
+          "sol": "Other number = (12 × 180) / 36 = 60."
+        },
+        {
+          "_dbId": "m27_4_q12",
+          "subject": "Quant",
+          "topic": "Mixtures & Alligation",
+          "pattern": "Mixtures & Alligation",
+          "patternId": "mixtures",
+          "q": "In what ratio must tea costing Rs. 240/kg be mixed with tea costing Rs. 300/kg so that the mixture is worth Rs. 260/kg?",
+          "opts": [
+            "1 : 2",
+            "2 : 1",
+            "3 : 2",
+            "2 : 3"
+          ],
+          "ans": 1,
+          "shortcut": "Alligation cross: (300 - 260) : (260 - 240) = 40 : 20",
+          "shortcutWhy": "Alligation solves in 5 seconds.",
+          "sol": "Ratio = (300 - 260) : (260 - 240) = 40 : 20 = 2 : 1."
+        },
+        {
+          "_dbId": "m27_4_q13",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Mensuration 3D",
+          "patternId": "mensuration_3d",
+          "q": "A solid hemisphere has radius 7 cm. Find its total surface area (take pi = 22/7).",
+          "opts": [
+            "308 sq. cm",
+            "462 sq. cm",
+            "616 sq. cm",
+            "154 sq. cm"
+          ],
+          "ans": 1,
+          "shortcut": "TSA of solid hemisphere = 3 × pi × r^2 (CSA 2πr^2 + base πr^2)",
+          "shortcutWhy": "Do not forget the flat circular base.",
+          "sol": "TSA = 3 × (22/7) × 7 × 7 = 3 × 154 = 462 sq. cm."
+        },
+        {
+          "_dbId": "m27_4_q14",
+          "subject": "Quant",
+          "topic": "Ratio & Ages",
+          "pattern": "Ratio & Ages",
+          "patternId": "ages_ratio",
+          "q": "The present ages of Ravi and Kiran are in the ratio 4 : 5. After 6 years, the ratio becomes 5 : 6. Find Ravi's present age.",
+          "opts": [
+            "20 years",
+            "24 years",
+            "28 years",
+            "30 years"
+          ],
+          "ans": 1,
+          "shortcut": "Both parts increase by +1 unit = 6 years => Ravi = 4 × 6",
+          "shortcutWhy": "Equal ratio shift maps directly to years.",
+          "sol": "Ratio shifts from 4:5 to 5:6 (+1 unit each) in 6 years. 1 unit = 6 yrs => Ravi = 4 × 6 = 24 years."
+        },
+        {
+          "_dbId": "m27_4_q15",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "Data Interpretation",
+          "patternId": "di_table",
+          "q": "In a factory, 40% of workers are in Assembly, 35% in Packaging, and the remaining 150 workers are in Quality Control. Find the total number of workers.",
+          "opts": [
+            "500",
+            "600",
+            "650",
+            "750"
+          ],
+          "ans": 1,
+          "shortcut": "Remaining % = 100 - 75 = 25% = 150 => 100% = 600",
+          "shortcutWhy": "Multiply by 4 directly.",
+          "sol": "Quality Control = 100% - (40% + 35%) = 25% = 150 workers. Total = 150 × 4 = 600."
+        },
+        {
+          "_dbId": "m27_4_q16",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Coordinate Geometry",
+          "patternId": "coord_geom",
+          "q": "Find the distance between the points M(-3, 4) and N(5, -2).",
+          "opts": [
+            "8",
+            "10",
+            "12",
+            "14"
+          ],
+          "ans": 1,
+          "shortcut": "dx = 8, dy = 6 => Pythagorean triple (6, 8, 10)",
+          "shortcutWhy": "Recognize 6-8-10 triple immediately.",
+          "sol": "d = sqrt((5 - (-3))^2 + (-2 - 4)^2) = sqrt(64 + 36) = sqrt(100) = 10 units."
+        },
+        {
+          "_dbId": "m27_4_q17",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "Discount",
+          "patternId": "discount_succ",
+          "q": "Find the single equivalent discount for two successive discounts of 20% and 10%.",
+          "opts": [
+            "26%",
+            "28%",
+            "30%",
+            "32%"
+          ],
+          "ans": 1,
+          "shortcut": "D = d1 + d2 - (d1*d2)/100 = 20 + 10 - 2",
+          "shortcutWhy": "Direct successive discount formula.",
+          "sol": "Equivalent discount = 20 + 10 - (20×10)/100 = 30 - 2 = 28%."
+        },
+        {
+          "_dbId": "m27_4_q18",
+          "subject": "Quant",
+          "topic": "Geometry - Triangles",
+          "pattern": "Geometry - Triangles",
+          "patternId": "triangles_sim",
+          "q": "The sides of a triangle are 9 cm, 12 cm, and 15 cm. Find the radius of its circumcircle.",
+          "opts": [
+            "6 cm",
+            "7.5 cm",
+            "9 cm",
+            "4.5 cm"
+          ],
+          "ans": 1,
+          "shortcut": "9-12-15 is a right triangle => Circumradius R = Hypotenuse / 2",
+          "shortcutWhy": "Right triangle circumcenter lies at midpoint of hypotenuse.",
+          "sol": "Since 9^2 + 12^2 = 15^2, it is a right triangle. Circumradius = 15 / 2 = 7.5 cm."
+        },
+        {
+          "_dbId": "m27_4_q19",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Trigonometry",
+          "patternId": "trig_identities",
+          "q": "Evaluate: (sin 30° + cos 60°) / (tan 45° + sec 60°).",
+          "opts": [
+            "1/3",
+            "2/3",
+            "1/2",
+            "3/4"
+          ],
+          "ans": 0,
+          "shortcut": "(1/2 + 1/2) / (1 + 2) = 1 / 3",
+          "shortcutWhy": "Direct standard angle substitution.",
+          "sol": "Numerator = 0.5 + 0.5 = 1. Denominator = 1 + 2 = 3. Value = 1/3."
+        },
+        {
+          "_dbId": "m27_4_q20",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Percentage",
+          "patternId": "percentage_elec",
+          "q": "In an election between two candidates, the winner received 58% of the total valid votes and won by a margin of 3,200 votes. Find the total number of valid votes.",
+          "opts": [
+            "16,000",
+            "18,000",
+            "20,000",
+            "24,000"
+          ],
+          "ans": 2,
+          "shortcut": "Margin = 58% - 42% = 16% = 3,200 => 1% = 200",
+          "shortcutWhy": "Margin % = 2 × (Winner% - 50%).",
+          "sol": "Loser got 42%. Margin = 58% - 42% = 16% = 3,200 => Total valid votes = 3200 / 0.16 = 20,000."
+        },
+        {
+          "_dbId": "m27_4_q21",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Algebra",
+          "patternId": "algebra_linear",
+          "q": "If 3x + 2y = 19 and 2x - y = 8, find the value of (x + y).",
+          "opts": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "ans": 1,
+          "shortcut": "Double eq2: 4x - 2y = 16; add to eq1 => 7x = 35 => x = 5, y = 2",
+          "shortcutWhy": "Eliminate y in one addition.",
+          "sol": "Adding (3x + 2y = 19) and (4x - 2y = 16) gives 7x = 35 => x = 5. Then y = 2(5) - 8 = 2. So x + y = 7."
+        },
+        {
+          "_dbId": "m27_4_q22",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "Mensuration 2D",
+          "patternId": "mensuration_2d",
+          "q": "The circumference of a circle is 88 cm. Find the area of a quadrant of this circle (take pi = 22/7).",
+          "opts": [
+            "154 sq. cm",
+            "308 sq. cm",
+            "77 sq. cm",
+            "616 sq. cm"
+          ],
+          "ans": 0,
+          "shortcut": "C = 88 => r = 14; Quadrant area = (1/4) × 616 = 154",
+          "shortcutWhy": "Memorize r=7 (C=44, A=154) and r=14 (C=88, A=616).",
+          "sol": "2 × (22/7) × r = 88 => r = 14 cm. Full area = (22/7) × 196 = 616 sq. cm. Quadrant = 616 / 4 = 154 sq. cm."
+        },
+        {
+          "_dbId": "m27_4_q23",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Number System",
+          "patternId": "rem_theorem",
+          "q": "What is the remainder when (7^25 + 1) is divided by 6?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "4"
+          ],
+          "ans": 2,
+          "shortcut": "7 ≡ 1 (mod 6) => 1^25 + 1 = 2",
+          "shortcutWhy": "Modular congruence simplifies high powers instantly.",
+          "sol": "Since 7 leaves remainder 1 when divided by 6, 7^25 ≡ 1^25 = 1 (mod 6). Thus 7^25 + 1 ≡ 2 (mod 6)."
+        },
+        {
+          "_dbId": "m27_4_q24",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "Average",
+          "patternId": "average_shift",
+          "q": "The average of 5 consecutive even numbers is 34. Find the largest of these numbers.",
+          "opts": [
+            "36",
+            "38",
+            "40",
+            "42"
+          ],
+          "ans": 1,
+          "shortcut": "For odd count of consecutive AP terms, middle term = average (34)",
+          "shortcutWhy": "Step +2 twice from the middle term.",
+          "sol": "Middle (3rd) number = 34. The 5 numbers are 30, 32, 34, 36, 38. Largest = 38."
+        },
+        {
+          "_dbId": "m27_4_q25",
+          "subject": "Quant",
+          "topic": "Boats & Streams",
+          "pattern": "Boats & Streams",
+          "patternId": "boats_streams",
+          "q": "A swimmer's speed in still water is 9 km/h and the river flows at 3 km/h. How much total time will he take to swim 24 km downstream and return to the starting point?",
+          "opts": [
+            "4 hours",
+            "5 hours",
+            "6 hours",
+            "7 hours"
+          ],
+          "ans": 2,
+          "shortcut": "Down = 12 km/h (2h); Up = 6 km/h (4h) => Total = 6h",
+          "shortcutWhy": "Compute each leg separately.",
+          "sol": "Downstream time = 24 / (9+3) = 2 h. Upstream time = 24 / (9-3) = 4 h. Total = 6 hours."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_4_r1",
+          "subject": "Reasoning",
+          "topic": "Course of Action",
+          "pattern": "Course of Action",
+          "patternId": "course_of_action",
+          "q": "Statement: A sudden spike in dengue cases has been reported across three low-lying residential wards after heavy rains.\nCourse of Action I: Conduct fogging drives and clear stagnant water in the affected wards immediately.\nCourse of Action II: Launch a door-to-door awareness campaign on preventing water accumulation in coolers and flowerpots.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither follows"
+          ],
+          "ans": 2,
+          "shortcut": "Immediate vector control (I) + preventive community action (II) complement each other",
+          "shortcutWhy": "Both actions are practical and directly address the root cause.",
+          "sol": "Both emergency vector control (I) and public prevention awareness (II) are proportionate, effective courses of action."
+        },
+        {
+          "_dbId": "m27_4_r2",
+          "subject": "Reasoning",
+          "topic": "Operator-Swap Delta",
+          "pattern": "Operator-Swap Delta",
+          "patternId": "op_swap_delta",
+          "q": "In the expression 30 - 12 ÷ 3 + 5 × 2, if '-' and '+' are interchanged, what is the value of the new expression?",
+          "opts": [
+            "36",
+            "32",
+            "24",
+            "40"
+          ],
+          "ans": 2,
+          "shortcut": "New: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24",
+          "shortcutWhy": "Apply BODMAS strictly after swapping.",
+          "sol": "Swapping - and + gives: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24."
+        },
+        {
+          "_dbId": "m27_4_r3",
+          "subject": "Reasoning",
+          "topic": "Mixed-Case Coding",
+          "pattern": "Mixed-Case Coding",
+          "patternId": "mixed_case_code",
+          "q": "In a code language, 'BRIDGE' is coded as '2rIdG5'. How will 'CASTLE' be coded in that language?",
+          "opts": [
+            "3aStL5",
+            "3AsTl5",
+            "3aStE5",
+            "4aStL5"
+          ],
+          "ans": 0,
+          "shortcut": "First & last letter -> alphabet index; inner letters alternate lower/UPPER",
+          "shortcutWhy": "C=3, E=5; inner A-S-T-L -> a-S-t-L.",
+          "sol": "B=2, E=5, inner R-I-D-G -> r-I-d-G. Similarly C=3, E=5, inner A-S-T-L -> a-S-t-L => 3aStL5."
+        },
+        {
+          "_dbId": "m27_4_r4",
+          "subject": "Reasoning",
+          "topic": "Greek-Symbol Analogy",
+          "pattern": "Greek-Symbol Analogy",
+          "patternId": "greek_analogy",
+          "q": "Complete the symbolic analogy:\nΔ4 : Θ16 :: Λ5 : ?",
+          "opts": [
+            "Π25",
+            "Ο25",
+            "Π20",
+            "Σ25"
+          ],
+          "ans": 0,
+          "shortcut": "Greek index +4 (Δ=4->Θ=8, Λ=11->Π=15? Wait: Δ(4)->Θ(8) is +4; Λ(11)+5=Π(16)); number is squared (4->16, 5->25)",
+          "shortcutWhy": "Check letter step and square function cleanly.",
+          "sol": "In the Greek alphabet, Δ->Θ skips 3 letters (Ε,Ζ,Η); similarly Λ->Π skips 3 letters (Μ,Ν,Ξ) and 5^2 = 25 => Π25."
+        },
+        {
+          "_dbId": "m27_4_r5",
+          "subject": "Reasoning",
+          "topic": "Eligibility Decision-Tree",
+          "pattern": "Eligibility Decision-Tree",
+          "patternId": "decision_tree",
+          "q": "Loan Approval Rules: (i) Credit score ≥720, (ii) Stable income ≥Rs. 50,000/month, (iii) Existing EMI ≤40% of income.\nException: If (i) is between 680 and 719, escalate to Branch Manager provided (ii) and (iii) are met.\nKavita has credit score 705, earns Rs. 65,000/month, and has existing EMI of Rs. 15,000/month. What is the decision?",
+          "opts": [
+            "Approved automatically",
+            "Rejected",
+            "Escalated to Branch Manager",
+            "Data inadequate"
+          ],
+          "ans": 2,
+          "shortcut": "Check EMI ratio: 15k/65k = 23% ≤ 40%; score 705 triggers exception",
+          "shortcutWhy": "Verify all conditions before applying the exception.",
+          "sol": "Kavita meets (ii) 65k ≥ 50k and (iii) 15k/65k ≈ 23.1% ≤ 40%, while score 705 lies in 680–719 => Escalated to Branch Manager."
+        },
+        {
+          "_dbId": "m27_4_r6",
+          "subject": "Reasoning",
+          "topic": "3-Statement Syllogism",
+          "pattern": "3-Statement Syllogism",
+          "patternId": "syllogism_3",
+          "q": "Statements: All engineers are analytical. Some analytical people are musicians. No musician is impatient.\nConclusions:\nI. Some analytical people are not impatient.\nII. No engineer is impatient.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither follows"
+          ],
+          "ans": 0,
+          "shortcut": "Analytical people who are musicians cannot be impatient => I follows",
+          "shortcutWhy": "Engineers have no definite link to musicians/impatient.",
+          "sol": "The analytical people who are musicians cannot be impatient (I follows). II does not definitely follow."
+        },
+        {
+          "_dbId": "m27_4_r7",
+          "subject": "Reasoning",
+          "topic": "Digit-Rule Consistency",
+          "pattern": "Digit-Rule Consistency",
+          "patternId": "digit_rule",
+          "q": "A 4-digit PIN satisfies: (a) Sum of all four digits is 16, (b) 1st digit = 3rd digit, (c) 4th digit is twice the 2nd digit. Which PIN satisfies all rules?",
+          "opts": [
+            "5254",
+            "4346",
+            "3438",
+            "5353"
+          ],
+          "ans": 0,
+          "shortcut": "Test 5254: sum=5+2+5+4=16, 1st=3rd=5, 4th(4)=2×2nd(2)",
+          "shortcutWhy": "Check sum=16 first to eliminate 3 options instantly.",
+          "sol": "5+2+5+4 = 16, 1st = 3rd = 5, and 4 = 2 × 2 => 5254."
+        },
+        {
+          "_dbId": "m27_4_r8",
+          "subject": "Reasoning",
+          "topic": "Dice Opposite Faces",
+          "pattern": "Dice Opposite Faces",
+          "patternId": "dice_opp",
+          "q": "An open dice net forms a vertical strip of 4 faces (1, 2, 3, 4 from top to bottom) with face 5 attached to the left of 2 and face 6 attached to the right of 2. Which face is opposite to 1?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "ans": 1,
+          "shortcut": "Alternate faces in a straight strip are opposite: 1↔3, 2↔4, 5↔6",
+          "shortcutWhy": "Standard net folding rule.",
+          "sol": "In a 4-face linear strip (1-2-3-4), alternate faces fold opposite each other: 1 is opposite to 3."
+        },
+        {
+          "_dbId": "m27_4_r9",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "Blood Relations",
+          "patternId": "blood_rel",
+          "q": "Pointing to a photograph of a man, Priya said, 'His mother is the only daughter of my mother.' How is the man related to Priya?",
+          "opts": [
+            "Brother",
+            "Nephew",
+            "Son",
+            "Uncle"
+          ],
+          "ans": 2,
+          "shortcut": "'Only daughter of my mother' = Priya herself",
+          "shortcutWhy": "Collapse the self-referential phrase first.",
+          "sol": "The only daughter of Priya's mother is Priya. So Priya is the man's mother => the man is Priya's Son."
+        },
+        {
+          "_dbId": "m27_4_r10",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series",
+          "patternId": "num_series",
+          "q": "Find the missing number: 3, 10, 29, 66, 127, ?",
+          "opts": [
+            "216",
+            "218",
+            "220",
+            "214"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: n^3 + 2 for n = 1, 2, 3, 4, 5, 6",
+          "shortcutWhy": "Check proximity to perfect cubes (1, 8, 27, 64, 125, 216).",
+          "sol": "1^3+2=3, 2^3+2=10, 3^3+2=29, 4^3+2=66, 5^3+2=127, 6^3+2 = 218."
+        },
+        {
+          "_dbId": "m27_4_r11",
+          "subject": "Reasoning",
+          "topic": "Circular Seating",
+          "pattern": "Circular Seating",
+          "patternId": "seating_circ",
+          "q": "Six people P, Q, R, S, T, U sit around a circular table facing the centre. P is opposite to S. Q is to the immediate right of P. T is to the immediate left of S. U is opposite to Q. Who sits to the immediate left of P?",
+          "opts": [
+            "R",
+            "T",
+            "U",
+            "S"
+          ],
+          "ans": 0,
+          "shortcut": "Clockwise from P(12): P -> U? Wait: immediate right of P facing centre is counter-clockwise! Check: P(6 o'clock) => right=4, left=8; S(12) => left=2, right=10",
+          "shortcutWhy": "Place P at 6 o'clock so your own left/right matches P's.",
+          "sol": "Place P at 6 o'clock (facing centre): immediate right is 4 o'clock (Q), opposite Q is 10 o'clock (U). S is at 12 o'clock; S's immediate left is 2 o'clock (T). The only seat left is 8 o'clock (immediate left of P) => R."
+        },
+        {
+          "_dbId": "m27_4_r12",
+          "subject": "Reasoning",
+          "topic": "Calendar Logic",
+          "pattern": "Calendar Logic",
+          "patternId": "calendar",
+          "q": "How many odd days are there in 100 consecutive ordinary/calendar years starting from 1901 to 2000?",
+          "opts": [
+            "0",
+            "5",
+            "6",
+            "1"
+          ],
+          "ans": 2,
+          "shortcut": "1901–2000 has 25 leap years (2000 is divisible by 400): 100 + 25 = 125; wait 125 mod 7 = 6!",
+          "shortcutWhy": "Check leap year count carefully: 1904..2000 = 25 leap years.",
+          "sol": "From 1901 to 2000 there are 25 leap years (since 2000 is a century leap year). Total odd days = (100 + 25) mod 7 = 125 mod 7 = 6."
+        },
+        {
+          "_dbId": "m27_4_r13",
+          "subject": "Reasoning",
+          "topic": "Clock Hands",
+          "pattern": "Clock Hands",
+          "patternId": "clock_angle",
+          "q": "How many times in 24 hours do the hour hand and minute hand of a clock coincide (overlap)?",
+          "opts": [
+            "20",
+            "22",
+            "24",
+            "44"
+          ],
+          "ans": 1,
+          "shortcut": "11 times in 12 hours => 22 times in 24 hours",
+          "shortcutWhy": "Between 11 and 1 they coincide only once (at 12:00).",
+          "sol": "The hands coincide 11 times every 12 hours, so 22 times in a 24-hour day."
+        },
+        {
+          "_dbId": "m27_4_r14",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "Direction Sense",
+          "patternId": "direction_sense",
+          "q": "Arjun starts from point X and walks 8 km South, then turns left and walks 6 km. What is the shortest distance from X to his final position?",
+          "opts": [
+            "10 km",
+            "12 km",
+            "14 km",
+            "9 km"
+          ],
+          "ans": 0,
+          "shortcut": "Right triangle with legs 8 and 6 => hypotenuse 10",
+          "shortcutWhy": "Pythagorean triple (6, 8, 10).",
+          "sol": "Shortest distance = sqrt(8^2 + 6^2) = sqrt(100) = 10 km."
+        },
+        {
+          "_dbId": "m27_4_r15",
+          "subject": "Reasoning",
+          "topic": "Coding - Letter Shift",
+          "pattern": "Coding - Letter Shift",
+          "patternId": "letter_shift",
+          "q": "If 'MENTOR' is coded as 'NVMGLI' in a certain code, how is 'SYSTEM' coded?",
+          "opts": [
+            "HBHGVN",
+            "HBGVHN",
+            "HBGVGN",
+            "HAGVHN"
+          ],
+          "ans": 0,
+          "shortcut": "Wait: M(13)+N(14)=27, E(5)+V(22)=27, N(14)+M(13)=27 -> Opposite letter pairs!",
+          "shortcutWhy": "Sum of opposite letter positions = 27 (A↔Z, M↔N).",
+          "sol": "Each letter is replaced by its opposite pair (sum 27): S↔H, Y↔B, S↔H, T↔G, E↔V, M↔N => HBHGVN."
+        },
+        {
+          "_dbId": "m27_4_r16",
+          "subject": "Reasoning",
+          "topic": "Number Analogy Set",
+          "pattern": "Number Analogy Set",
+          "patternId": "num_set",
+          "q": "Select the set related in the same way as (4, 12, 48) and (5, 15, 75).",
+          "opts": [
+            "(6, 18, 108)",
+            "(7, 21, 126)",
+            "(3, 9, 36)",
+            "(8, 24, 144)"
+          ],
+          "ans": 0,
+          "shortcut": "Pattern: b = 3a, c = a × b = 3a^2",
+          "shortcutWhy": "Verify on both given sets: 4×12=48, 5×15=75.",
+          "sol": "Second = 3 × First; Third = First × Second. For (6, 18, 108): 6×3=18 and 6×18=108."
+        },
+        {
+          "_dbId": "m27_4_r17",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "Ranking & Order",
+          "patternId": "ranking",
+          "q": "In a row of students, Aman is 12th from the left and Vijay is 17th from the right. When they interchange their positions, Aman becomes 20th from the left. How many students are in the row?",
+          "opts": [
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "ans": 1,
+          "shortcut": "Total = New position of A + Old position of B - 1 = 20 + 17 - 1",
+          "shortcutWhy": "Classic interchange shortcut.",
+          "sol": "After interchange, Aman occupies Vijay's seat (20th from left and 17th from right). Total = 20 + 17 - 1 = 36."
+        },
+        {
+          "_dbId": "m27_4_r18",
+          "subject": "Reasoning",
+          "topic": "Mathematical Inequality",
+          "pattern": "Mathematical Inequality",
+          "patternId": "inequality",
+          "q": "Statements: A ≥ B > C = D; E < C ≤ F.\nConclusions:\nI. A > E\nII. F ≥ D",
+          "opts": [
+            "Only I is true",
+            "Only II is true",
+            "Both I and II are true",
+            "Neither is true"
+          ],
+          "ans": 2,
+          "shortcut": "A ≥ B > C > E => A > E; D = C ≤ F => F ≥ D",
+          "shortcutWhy": "Combine via common bridge C.",
+          "sol": "A ≥ B > C > E proves A > E. D = C ≤ F proves F ≥ D. Both conclusions are true."
+        },
+        {
+          "_dbId": "m27_4_r19",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Logic",
+          "pattern": "Venn Diagram Logic",
+          "patternId": "venn_logic",
+          "q": "Which relationship best represents: 'Mammals, Whales, Reptiles'?",
+          "opts": [
+            "Whales inside Mammals; Reptiles completely separate",
+            "Three intersecting circles",
+            "Whales inside Reptiles; Mammals separate",
+            "Three separate circles"
+          ],
+          "ans": 0,
+          "shortcut": "Whales are marine mammals; Reptiles are a distinct vertebrate class",
+          "shortcutWhy": "Biological classification check.",
+          "sol": "All Whales are Mammals (subset), while Reptiles are disjoint from Mammals."
+        },
+        {
+          "_dbId": "m27_4_r20",
+          "subject": "Reasoning",
+          "topic": "Counting Squares",
+          "pattern": "Counting Squares",
+          "patternId": "count_fig",
+          "q": "How many total squares of all sizes exist in a standard 3 × 3 grid?",
+          "opts": [
+            "9",
+            "12",
+            "14",
+            "15"
+          ],
+          "ans": 2,
+          "shortcut": "Sum of squares: 1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14",
+          "shortcutWhy": "Formula for n×n grid = n(n+1)(2n+1)/6.",
+          "sol": "Total squares = 3^2 (1×1) + 2^2 (2×2) + 1^2 (3×3) = 9 + 4 + 1 = 14."
+        },
+        {
+          "_dbId": "m27_4_r21",
+          "subject": "Reasoning",
+          "topic": "Statement & Conclusion",
+          "pattern": "Statement & Conclusion",
+          "patternId": "stmt_conc",
+          "q": "Statement: Only candidates with a valid medical fitness certificate are permitted to participate in the high-altitude marathon.\nConclusion I: Anyone running in the high-altitude marathon holds a valid medical fitness certificate.\nConclusion II: Every person with a valid medical fitness certificate will participate in the marathon.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "ans": 0,
+          "shortcut": "'Only A are B' means 'All B are A' (NOT 'All A are B')",
+          "shortcutWhy": "Standard 'Only' conversion rule.",
+          "sol": "'Only valid-certificate holders may participate' implies every participant has one (I follows), not that every holder participates (II does not follow)."
+        },
+        {
+          "_dbId": "m27_4_r22",
+          "subject": "Reasoning",
+          "topic": "Water Image / Reflection",
+          "pattern": "Water Image / Reflection",
+          "patternId": "water_img",
+          "q": "Which of the following capital English letters looks IDENTICAL in a horizontal water reflection?",
+          "opts": [
+            "A",
+            "H",
+            "M",
+            "W"
+          ],
+          "ans": 1,
+          "shortcut": "Horizontal symmetry letters: B, C, D, E, H, I, K, O, X",
+          "shortcutWhy": "Flip vertically across a horizontal axis.",
+          "sol": "H has horizontal symmetry, so its water image is identical. A, M, and W invert vertically."
+        },
+        {
+          "_dbId": "m27_4_r23",
+          "subject": "Reasoning",
+          "topic": "Word Analogy",
+          "pattern": "Word Analogy",
+          "patternId": "word_analogy",
+          "q": "Seismograph : Earthquake :: Anemometer : ?",
+          "opts": [
+            "Atmospheric Pressure",
+            "Wind Speed",
+            "Humidity",
+            "Rainfall"
+          ],
+          "ans": 1,
+          "shortcut": "Anemometer measures wind speed; Barometer = pressure; Hygrometer = humidity",
+          "shortcutWhy": "Instrument-quantity pairing.",
+          "sol": "A seismograph records earthquakes; an anemometer measures wind speed."
+        },
+        {
+          "_dbId": "m27_4_r24",
+          "subject": "Reasoning",
+          "topic": "Missing Number Grid",
+          "pattern": "Missing Number Grid",
+          "patternId": "missing_grid",
+          "q": "In a 3×3 grid, Row 1: (3, 4, 25), Row 2: (5, 12, 169), Row 3: (6, 8, ?). Find '?'.",
+          "opts": [
+            "64",
+            "84",
+            "100",
+            "144"
+          ],
+          "ans": 2,
+          "shortcut": "Pattern: Col3 = Col1^2 + Col2^2",
+          "shortcutWhy": "Recognize sum of squares: 9+16=25, 25+144=169.",
+          "sol": "Row 3: 6^2 + 8^2 = 36 + 64 = 100."
+        },
+        {
+          "_dbId": "m27_4_r25",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "pattern": "Letter Series",
+          "patternId": "letter_series",
+          "q": "Find the missing cluster: ACE, FHJ, KMO, PRT, ?",
+          "opts": [
+            "UWY",
+            "UVX",
+            "UXZ",
+            "VXZ"
+          ],
+          "ans": 0,
+          "shortcut": "Each letter advances +5 across clusters: P+5=U, R+5=W, T+5=Y",
+          "shortcutWhy": "Track first letters: A(1), F(6), K(11), P(16), U(21).",
+          "sol": "Every position increases by +5: P(16)+5=U(21), R(18)+5=W(23), T(20)+5=Y(25) => UWY."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_4_e1",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'No sooner did the keynote speaker (A) / stepped onto the auditorium stage (B) / than the entire audience erupted (C) / into thunderous applause. (D)'",
+          "opts": [
+            "No sooner did the keynote speaker",
+            "stepped onto the auditorium stage",
+            "than the entire audience erupted",
+            "into thunderous applause"
+          ],
+          "ans": 1,
+          "shortcut": "'Did' is always followed by base verb V1 ('step'), never V2 ('stepped')",
+          "shortcutWhy": "Auxiliary 'did' already carries past tense.",
+          "sol": "After 'did', use the base form 'step' instead of 'stepped'."
+        },
+        {
+          "_dbId": "m27_4_e2",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "Sentence Improvement",
+          "patternId": "sent_imp",
+          "q": "Improve the bracketed phrase: 'The director insisted [that the draft report is] circulated before Friday's board meeting.'",
+          "opts": [
+            "that the draft report be",
+            "that the draft report was",
+            "for the draft report to be",
+            "No improvement"
+          ],
+          "ans": 0,
+          "shortcut": "Mandative subjunctive after 'insist/recommend/demand' uses base 'be'",
+          "shortcutWhy": "Formal SSC CGL Tier-1/2 subjunctive pattern.",
+          "sol": "Verbs of demand/insistence take the subjunctive base form: 'insisted that the draft report be circulated'."
+        },
+        {
+          "_dbId": "m27_4_e3",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "pattern": "Para-Jumble (PQRS)",
+          "patternId": "pqrs",
+          "q": "Arrange P, Q, R, S into a coherent paragraph:\nP. Yet even a slight calibration drift can skew satellite rainfall estimates by 20 percent.\nQ. Modern weather forecasting depends heavily on microwave sensors aboard polar-orbiting satellites.\nR. To counter this, meteorological agencies cross-check orbital data against ground rain gauges.\nS. These instruments measure atmospheric moisture continuously across oceans where no stations exist.",
+          "opts": [
+            "QSPR",
+            "QPSR",
+            "SQPR",
+            "QRSP"
+          ],
+          "ans": 0,
+          "shortcut": "Intro (Q) -> 'These instruments' (S) -> Contrast 'Yet' (P) -> Remedy 'To counter this' (R)",
+          "shortcutWhy": "Pronoun chains ('These instruments', 'To counter this') lock the order.",
+          "sol": "Q introduces microwave sensors, S refers to 'These instruments', P raises the drift problem ('Yet'), and R offers the solution ('To counter this') => QSPR."
+        },
+        {
+          "_dbId": "m27_4_e4",
+          "subject": "English",
+          "topic": "Active / Passive Voice",
+          "pattern": "Active / Passive Voice",
+          "patternId": "voice",
+          "q": "Convert to Passive Voice: 'Someone has already tampered with the security seal on the ballot box.'",
+          "opts": [
+            "The security seal on the ballot box was already tampered with.",
+            "The security seal on the ballot box has already been tampered with.",
+            "The security seal on the ballot box had already been tampered with.",
+            "The security seal on the ballot box is already tampered with."
+          ],
+          "ans": 1,
+          "shortcut": "Present Perfect Active (has + V3) -> Present Perfect Passive (has been + V3); keep preposition 'with'",
+          "shortcutWhy": "Never drop the phrasal preposition 'with'.",
+          "sol": "'has already tampered with' converts to 'has already been tampered with'."
+        },
+        {
+          "_dbId": "m27_4_e5",
+          "subject": "English",
+          "topic": "Direct / Indirect Narration",
+          "pattern": "Direct / Indirect Narration",
+          "patternId": "narration",
+          "q": "Convert to Indirect Speech: He said to me, 'Have you submitted the quarterly audit report yet?'",
+          "opts": [
+            "He asked me that if I had submitted the quarterly audit report yet.",
+            "He asked me whether I had submitted the quarterly audit report yet.",
+            "He asked me whether I have submitted the quarterly audit report yet.",
+            "He told me if I submitted the quarterly audit report yet."
+          ],
+          "ans": 1,
+          "shortcut": "Yes/No question -> 'if/whether' (never 'that if'); Present Perfect -> Past Perfect",
+          "shortcutWhy": "Backshift 'have submitted' to 'had submitted'.",
+          "sol": "Yes/No interrogatives use 'whether/if' without 'that', and 'have submitted' backshifts to 'had submitted'."
+        },
+        {
+          "_dbId": "m27_4_e6",
+          "subject": "English",
+          "topic": "Synonym",
+          "pattern": "Synonym",
+          "patternId": "vocab_syn",
+          "q": "Select the most appropriate synonym of 'METICULOUS'.",
+          "opts": [
+            "Careless",
+            "Fastidious",
+            "Reckless",
+            "Hasty"
+          ],
+          "ans": 1,
+          "shortcut": "Meticulous = showing great attention to detail",
+          "shortcutWhy": "Fastidious shares the precision meaning.",
+          "sol": "'Meticulous' means extremely careful and precise, closest to 'fastidious'."
+        },
+        {
+          "_dbId": "m27_4_e7",
+          "subject": "English",
+          "topic": "Antonym",
+          "pattern": "Antonym",
+          "patternId": "vocab_ant",
+          "q": "Select the most appropriate antonym of 'CANDID'.",
+          "opts": [
+            "Frank",
+            "Outspoken",
+            "Devious",
+            "Sincere"
+          ],
+          "ans": 2,
+          "shortcut": "Candid = truthful & straightforward; Antonym = Devious",
+          "shortcutWhy": "Frank/Outspoken/Sincere are all synonyms.",
+          "sol": "'Candid' means open and honest; its opposite is 'devious'."
+        },
+        {
+          "_dbId": "m27_4_e8",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "pattern": "One-Word Substitution",
+          "patternId": "ows",
+          "q": "A person who collects or studies postage stamps:",
+          "opts": [
+            "Numismatist",
+            "Philatelist",
+            "Archivist",
+            "Cartographer"
+          ],
+          "ans": 1,
+          "shortcut": "Philatelist = stamps; Numismatist = coins",
+          "shortcutWhy": "High-frequency SSC OWS distinction.",
+          "sol": "A 'philatelist' collects or studies stamps; a 'numismatist' studies coins."
+        },
+        {
+          "_dbId": "m27_4_e9",
+          "subject": "English",
+          "topic": "Idiom & Phrase",
+          "pattern": "Idiom & Phrase",
+          "patternId": "idiom",
+          "q": "Select the meaning of the idiom 'To sit on the fence':",
+          "opts": [
+            "To take a bold stand",
+            "To remain neutral and avoid taking a side",
+            "To guard property carefully",
+            "To miss an easy opportunity"
+          ],
+          "ans": 1,
+          "shortcut": "On the fence = neither on one side nor the other",
+          "shortcutWhy": "Visual metaphor makes it instant.",
+          "sol": "'To sit on the fence' means to delay making a decision or avoid choosing sides."
+        },
+        {
+          "_dbId": "m27_4_e10",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "Despite facing severe funding cuts, the community library remained ______ in its mission to provide free digital literacy classes.",
+          "opts": [
+            "vacillating",
+            "steadfast",
+            "indifferent",
+            "reluctant"
+          ],
+          "ans": 1,
+          "shortcut": "'Despite' signals contrast: funding cuts vs unwavering commitment",
+          "shortcutWhy": "Pick positive resilience word.",
+          "sol": "'Steadfast' means resolutely firm and unwavering, fitting the contrast after 'Despite'."
+        },
+        {
+          "_dbId": "m27_4_e11",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'The CEO, along with her senior advisors, (A) / are attending the global summit (B) / on sustainable manufacturing (C) / in Geneva next week. (D)'",
+          "opts": [
+            "The CEO, along with her senior advisors,",
+            "are attending the global summit",
+            "on sustainable manufacturing",
+            "in Geneva next week"
+          ],
+          "ans": 1,
+          "shortcut": "Subject joined by 'along with' agrees with the FIRST subject ('The CEO' -> singular 'is')",
+          "shortcutWhy": "Parenthetical 'along with' never makes a singular subject plural.",
+          "sol": "'The CEO' is singular, so segment B should be 'is attending the global summit'."
+        },
+        {
+          "_dbId": "m27_4_e12",
+          "subject": "English",
+          "topic": "Spelling Check",
+          "pattern": "Spelling Check",
+          "patternId": "spelling",
+          "q": "Select the INCORRECTLY spelt word:",
+          "opts": [
+            "Questionnaire",
+            "Surveillance",
+            "Pronounciation",
+            "Vacuum"
+          ],
+          "ans": 2,
+          "shortcut": "Pronunciation (NO 'o' after 'n' — pronounce -> pronunciation)",
+          "shortcutWhy": "Classic SSC spelling trap.",
+          "sol": "'Pronounciation' is incorrect; the right spelling is 'Pronunciation'."
+        },
+        {
+          "_dbId": "m27_4_e13",
+          "subject": "English",
+          "topic": "Active / Passive Voice",
+          "pattern": "Active / Passive Voice",
+          "patternId": "voice",
+          "q": "Convert to Passive Voice: 'They will announce the shortlisted fellowships tomorrow morning.'",
+          "opts": [
+            "The shortlisted fellowships will announce tomorrow morning.",
+            "The shortlisted fellowships will be announced tomorrow morning.",
+            "The shortlisted fellowships would be announced tomorrow morning.",
+            "The shortlisted fellowships are being announced tomorrow morning."
+          ],
+          "ans": 1,
+          "shortcut": "Simple Future (will + V1) -> will be + V3",
+          "shortcutWhy": "Agent 'by them' is omitted when generic.",
+          "sol": "'will announce' becomes 'will be announced' in passive voice."
+        },
+        {
+          "_dbId": "m27_4_e14",
+          "subject": "English",
+          "topic": "Synonym",
+          "pattern": "Synonym",
+          "patternId": "vocab_syn",
+          "q": "Select the most appropriate synonym of 'TENACIOUS'.",
+          "opts": [
+            "Yielding",
+            "Persistent",
+            "Timid",
+            "Fickle"
+          ],
+          "ans": 1,
+          "shortcut": "Tenacious = holding firmly, not giving up easily",
+          "shortcutWhy": "Persistent matches directly.",
+          "sol": "'Tenacious' means determined and persistent."
+        },
+        {
+          "_dbId": "m27_4_e15",
+          "subject": "English",
+          "topic": "Antonym",
+          "pattern": "Antonym",
+          "patternId": "vocab_ant",
+          "q": "Select the most appropriate antonym of 'FRUGAL'.",
+          "opts": [
+            "Thrifty",
+            "Economical",
+            "Extravagant",
+            "Prudent"
+          ],
+          "ans": 2,
+          "shortcut": "Frugal = economical; Antonym = Extravagant (wasteful)",
+          "shortcutWhy": "Thrifty/Economical/Prudent are synonyms.",
+          "sol": "'Frugal' means sparing with money; its antonym is 'extravagant'."
+        },
+        {
+          "_dbId": "m27_4_e16",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "Sentence Improvement",
+          "patternId": "sent_imp",
+          "q": "Improve the bracketed phrase: 'She is senior [than me] by four years in the civil service.'",
+          "opts": [
+            "to me",
+            "from me",
+            "over me",
+            "No improvement"
+          ],
+          "ans": 0,
+          "shortcut": "Latin comparatives (senior, junior, superior, inferior, prior) take 'to', never 'than'",
+          "shortcutWhy": "Top-10 SSC grammar rule.",
+          "sol": "'Senior' takes the preposition 'to': 'senior to me'."
+        },
+        {
+          "_dbId": "m27_4_e17",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "pattern": "One-Word Substitution",
+          "patternId": "ows",
+          "q": "Incapable of being corrected or reformed:",
+          "opts": [
+            "Infallible",
+            "Incorrigible",
+            "Inevitable",
+            "Inaudible"
+          ],
+          "ans": 1,
+          "shortcut": "In-corrig-ible = cannot be corrected",
+          "shortcutWhy": "Distinguish from infallible (never makes mistakes).",
+          "sol": "'Incorrigible' describes a person or habit that cannot be corrected or improved."
+        },
+        {
+          "_dbId": "m27_4_e18",
+          "subject": "English",
+          "topic": "Idiom & Phrase",
+          "pattern": "Idiom & Phrase",
+          "patternId": "idiom",
+          "q": "Select the meaning of the idiom 'To cut corners':",
+          "opts": [
+            "To take a scenic route",
+            "To do something cheaply or carelessly to save time or money",
+            "To negotiate a fair compromise",
+            "To complete a task ahead of schedule"
+          ],
+          "ans": 1,
+          "shortcut": "Cutting corners = sacrificing quality for speed/cost",
+          "shortcutWhy": "Everyday idiom tested frequently.",
+          "sol": "'To cut corners' means to skip essential steps or lower quality to save time or expense."
+        },
+        {
+          "_dbId": "m27_4_e19",
+          "subject": "English",
+          "topic": "Direct / Indirect Narration",
+          "pattern": "Direct / Indirect Narration",
+          "patternId": "narration",
+          "q": "Convert to Indirect Speech: The teacher said, 'The Earth revolves around the Sun.'",
+          "opts": [
+            "The teacher said that the Earth revolved around the Sun.",
+            "The teacher said that the Earth revolves around the Sun.",
+            "The teacher told that the Earth is revolving around the Sun.",
+            "The teacher asked that the Earth revolves around the Sun."
+          ],
+          "ans": 1,
+          "shortcut": "Universal truths DO NOT backshift tense in indirect speech",
+          "shortcutWhy": "Keep present simple 'revolves'.",
+          "sol": "Universal scientific facts retain the present simple tense in indirect speech."
+        },
+        {
+          "_dbId": "m27_4_e20",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "The forensic audit uncovered a ______ network of shell companies designed to conceal offshore transfers.",
+          "opts": [
+            "transparent",
+            "clandestine",
+            "benign",
+            "trivial"
+          ],
+          "ans": 1,
+          "shortcut": "Designed to conceal -> secret / clandestine",
+          "shortcutWhy": "Context clue 'conceal' locks 'clandestine'.",
+          "sol": "'Clandestine' means kept secret or done illicitly, fitting the concealment context."
+        },
+        {
+          "_dbId": "m27_4_e21",
+          "subject": "English",
+          "topic": "Error Detection",
+          "pattern": "Error Detection",
+          "patternId": "error_det",
+          "q": "Identify the segment with a grammatical error: 'Unless you do not submit (A) / the signed indemnity form, (B) / your reimbursement claim (C) / cannot be processed. (D)'",
+          "opts": [
+            "Unless you do not submit",
+            "the signed indemnity form,",
+            "your reimbursement claim",
+            "cannot be processed"
+          ],
+          "ans": 0,
+          "shortcut": "'Unless' already means 'if not' — never add 'do not' inside the unless-clause",
+          "shortcutWhy": "Avoid double negative with 'unless/until'.",
+          "sol": "Segment A should be 'Unless you submit'."
+        },
+        {
+          "_dbId": "m27_4_e22",
+          "subject": "English",
+          "topic": "Preposition Usage",
+          "pattern": "Preposition Usage",
+          "patternId": "preposition",
+          "q": "Fill in the blank: 'The appellate tribunal acquitted the former officer ______ all charges of procedural misconduct.'",
+          "opts": [
+            "from",
+            "of",
+            "with",
+            "against"
+          ],
+          "ans": 1,
+          "shortcut": "'Acquit someone OF a charge' is the fixed legal collocation",
+          "shortcutWhy": "Fixed preposition rule.",
+          "sol": "The verb 'acquit' is followed by 'of' (acquitted of all charges)."
+        },
+        {
+          "_dbId": "m27_4_e23",
+          "subject": "English",
+          "topic": "Spelling Check",
+          "pattern": "Spelling Check",
+          "patternId": "spelling",
+          "q": "Select the CORRECTLY spelt word:",
+          "opts": [
+            "Occurence",
+            "Definatly",
+            "Privilege",
+            "Seperate"
+          ],
+          "ans": 2,
+          "shortcut": "Privilege (i-l-e-g-e); others are Occurrence, Definitely, Separate",
+          "shortcutWhy": "High-yield SSC spelling check.",
+          "sol": "'Privilege' is correctly spelt. The others should be Occurrence, Definitely, and Separate."
+        },
+        {
+          "_dbId": "m27_4_e24",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "pattern": "Para-Jumble (PQRS)",
+          "patternId": "pqrs",
+          "q": "Arrange P, Q, R, S into a coherent paragraph:\nP. Over time, this shift reduced urban commute stress and lowered peak-hour traffic congestion.\nQ. Several mid-sized cities recently piloted staggered office timings across public departments.\nR. Employees could choose start windows between 8:00 a.m. and 10:30 a.m. without losing total hours.\nS.Encouraged by these results, private IT parks are now adopting similar flexible schedules.",
+          "opts": [
+            "QRPS",
+            "QPRS",
+            "RQPS",
+            "QSPR"
+          ],
+          "ans": 0,
+          "shortcut": "Pilot launch (Q) -> Details (R) -> Outcome 'this shift' (P) -> Expansion 'these results' (S)",
+          "shortcutWhy": "Follow chronological cause-and-effect.",
+          "sol": "Q introduces the pilot, R explains the mechanism, P states the outcome, and S shows broader adoption => QRPS."
+        },
+        {
+          "_dbId": "m27_4_e25",
+          "subject": "English",
+          "topic": "Contextual Filler",
+          "pattern": "Contextual Filler",
+          "patternId": "cloze_filler",
+          "q": "The committee's findings were so ______ that even the staunchest critics withdrew their objections.",
+          "opts": [
+            "dubious",
+            "compelling",
+            "vague",
+            "tentative"
+          ],
+          "ans": 1,
+          "shortcut": "Convinced even staunchest critics -> compelling",
+          "shortcutWhy": "Result clause requires a strong persuasive adjective.",
+          "sol": "'Compelling' means powerfully convincing, explaining why critics withdrew objections."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "m27_4_g1",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Money Bills in the Indian Parliament:\nStatement I: A Money Bill can be introduced only in the Lok Sabha with the prior recommendation of the President.\nStatement II: The Rajya Sabha can amend or reject a Money Bill within 30 days.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Rajya Sabha cannot amend/reject a Money Bill and has only 14 days",
+          "shortcutWhy": "Article 110 & 109 core Parliament rule.",
+          "sol": "Statement I is correct. Statement II is incorrect because the Rajya Sabha can only make recommendations within 14 days and cannot reject or amend a Money Bill."
+        },
+        {
+          "_dbId": "m27_4_g2",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the 1991 Economic Reforms (LPG) in India:\nStatement I: Industrial licensing was abolished for almost all industries except a short list of strategic/hazardous sectors.\nStatement II: The rupee was devalued in July 1991 to address the Balance of Payments crisis.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "1991 New Industrial Policy + July 1991 two-step Rupee devaluation",
+          "shortcutWhy": "1991 LPG reforms were directly tested in 2026 CGL.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g3",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Western Ghats and Eastern Ghats:\nStatement I: Anamudi in Kerala is the highest peak of the Western Ghats and Peninsular India.\nStatement II: The Eastern Ghats form a continuous, unbroken mountain wall along the Bay of Bengal.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Western Ghats = continuous; Eastern Ghats = discontinuous, dissected by rivers",
+          "shortcutWhy": "Classic NCERT Physical Geography comparison.",
+          "sol": "Statement I is correct (Anamudi, 2,695 m). Statement II is incorrect because the Eastern Ghats are discontinuous and cut by major east-flowing rivers."
+        },
+        {
+          "_dbId": "m27_4_g4",
+          "subject": "GA",
+          "topic": "History - Modern",
+          "pattern": "History - Modern",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Revolt of 1857:\n1. Begum Hazrat Mahal led the uprising in Awadh (Lucknow).\n2. Kunwar Singh led the rebellion in Bihar (Jagdishpur).\n3. The Government of India Act, 1858 transferred administration from the East India Company to the British Crown.\nWhich of the above statements are correct?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "shortcut": "All three 1857 facts are accurately matched",
+          "shortcutWhy": "High-yield Modern History trio.",
+          "sol": "All three statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g5",
+          "subject": "GA",
+          "topic": "Environment",
+          "pattern": "Environment",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Ramsar Wetlands:\nStatement I: The Ramsar Convention (1971) is an international treaty for the conservation and wise use of wetlands.\nStatement II: Chilika Lake (Odisha) and Keoladeo National Park (Rajasthan) were India's first Ramsar sites (1981).\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Ramsar 1971 (Iran); India's first two (1981) = Chilika & Keoladeo",
+          "shortcutWhy": "Core static environment pairing.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g6",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding the Comptroller and Auditor General (CAG) of India:\nStatement I: The CAG is appointed by the President under Article 148.\nStatement II: The CAG holds office for 6 years or until attaining the age of 65 years, whichever is earlier.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Art 148 = CAG; tenure = 6 yrs or 65 yrs age",
+          "shortcutWhy": "Standard constitutional body profile.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g7",
+          "subject": "GA",
+          "topic": "Science - Biology",
+          "pattern": "Science - Biology",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding photosynthesis:\nStatement I: The light-dependent reactions occur in the thylakoid membranes of chloroplasts.\nStatement II: Oxygen released during photosynthesis comes from the splitting (photolysis) of water molecules.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Light reaction = thylakoid (photolysis of H2O -> O2); Calvin cycle = stroma",
+          "shortcutWhy": "NCERT Biology core mechanism.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g8",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "Art & Culture",
+          "patternId": "ga_static",
+          "q": "The Sun Temple at Konark in Odisha, a UNESCO World Heritage Site built in the 13th century, was commissioned by which Eastern Ganga ruler?",
+          "opts": [
+            "Rajaraja Chola I",
+            "Narasimhadeva I",
+            "Anantavarman Chodaganga",
+            "Pulakeshin II"
+          ],
+          "ans": 1,
+          "shortcut": "Konark Sun Temple = Narasimhadeva I (c. 1250 CE); Jagannath Puri = Anantavarman",
+          "shortcutWhy": "Keep Odisha temple patrons distinct.",
+          "sol": "King Narasimhadeva I of the Eastern Ganga dynasty commissioned the Konark Sun Temple in the 13th century."
+        },
+        {
+          "_dbId": "m27_4_g9",
+          "subject": "GA",
+          "topic": "Science - Chemistry",
+          "pattern": "Science - Chemistry",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding pH and acids:\nStatement I: A solution with pH 3 is ten times more acidic (higher H+ concentration) than a solution with pH 4.\nStatement II: Pure distilled water at 25°C has a pH of 7.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "pH is logarithmic (base 10): each unit = 10x H+ concentration",
+          "shortcutWhy": "Core Chemistry scale rule.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g10",
+          "subject": "GA",
+          "topic": "History - Ancient",
+          "pattern": "History - Ancient",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Mauryan History:\nStatement I: Megasthenes, the Greek ambassador of Seleucus Nicator, wrote 'Indica' during Chandragupta Maurya's reign.\nStatement II: Ashoka's Major Rock Edict XIII mentions the Kalinga War and his subsequent remorse.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "Megasthenes -> Indica (Chandragupta); Rock Edict XIII -> Kalinga War",
+          "shortcutWhy": "Evergreen Mauryan facts.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g11",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_static",
+          "q": "Which curve graphically illustrates the inverse short-run relationship between the rate of unemployment and the rate of inflation?",
+          "opts": [
+            "Lorenz Curve",
+            "Laffer Curve",
+            "Phillips Curve",
+            "Engel Curve"
+          ],
+          "ans": 2,
+          "shortcut": "Phillips = Inflation vs Unemployment; Lorenz = Inequality; Laffer = Tax rate vs Revenue",
+          "shortcutWhy": "Keep the 4 classic economic curves sharp.",
+          "sol": "The Phillips Curve shows the short-run inverse trade-off between unemployment and inflation."
+        },
+        {
+          "_dbId": "m27_4_g12",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding India's Tropic of Cancer (23°30' N):\nStatement I: It passes through 8 Indian states.\nStatement II: It passes through Odisha and Bihar.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "8 states: GJ, RJ, MP, CG, JH, WB, TR, MZ (NOT Odisha or Bihar)",
+          "shortcutWhy": "Verify state list west-to-east.",
+          "sol": "Statement I is correct (8 states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram). Statement II is incorrect."
+        },
+        {
+          "_dbId": "m27_4_g13",
+          "subject": "GA",
+          "topic": "Science - Physics",
+          "pattern": "Science - Physics",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding sound waves:\nStatement I: Sound waves in air are longitudinal mechanical waves.\nStatement II: Sound travels faster in vacuum than in steel.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Sound CANNOT travel in vacuum; speed: Solids > Liquids > Gases",
+          "shortcutWhy": "Mechanical waves require a medium.",
+          "sol": "Statement I is correct. Statement II is incorrect because sound cannot propagate through vacuum and travels fastest in solids like steel."
+        },
+        {
+          "_dbId": "m27_4_g14",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_static",
+          "q": "Which Schedule of the Indian Constitution contains provisions relating to disqualification of legislators on grounds of defection (Anti-Defection Law)?",
+          "opts": [
+            "Eighth Schedule",
+            "Ninth Schedule",
+            "Tenth Schedule",
+            "Eleventh Schedule"
+          ],
+          "ans": 2,
+          "shortcut": "10th Schedule = 52nd Amendment (1985) Anti-Defection",
+          "shortcutWhy": "8th=Languages, 9th=Land reforms, 10th=Defection, 11th=Panchayats.",
+          "sol": "The Tenth Schedule, added by the 52nd Amendment Act of 1985, lays down the Anti-Defection Law."
+        },
+        {
+          "_dbId": "m27_4_g15",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "Art & Culture",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following pairs of Indian Folk Dances and States:\n1. Bihu — Assam\n2. Lavani — Maharashtra\n3. Garba — Gujarat\nWhich of the pairs given above are correctly matched?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "shortcut": "All three folk dances match their home states",
+          "shortcutWhy": "Quick verification of regional folk forms.",
+          "sol": "All three pairs (Bihu–Assam, Lavani–Maharashtra, Garba–Gujarat) are correctly matched."
+        },
+        {
+          "_dbId": "m27_4_g16",
+          "subject": "GA",
+          "topic": "History - Medieval",
+          "pattern": "History - Medieval",
+          "patternId": "ga_static",
+          "q": "Who among the following Delhi Sultans introduced the market control policy (price regulation) and the system of 'Dagh' (branding of horses) and 'Chehra' (descriptive roll of soldiers)?",
+          "opts": [
+            "Iltutmish",
+            "Ghiyasuddin Balban",
+            "Alauddin Khalji",
+            "Muhammad bin Tughlaq"
+          ],
+          "ans": 2,
+          "shortcut": "Alauddin Khalji = Market reforms + Dagh & Chehra",
+          "shortcutWhy": "Core Delhi Sultanate administrative reform.",
+          "sol": "Alauddin Khalji instituted strict market price controls and military reforms including Dagh and Chehra."
+        },
+        {
+          "_dbId": "m27_4_g17",
+          "subject": "GA",
+          "topic": "Science - Biology",
+          "pattern": "Science - Biology",
+          "patternId": "ga_static",
+          "q": "Which hormone secreted by the pancreas stimulates the uptake of glucose by cells, thereby lowering blood glucose levels?",
+          "opts": [
+            "Glucagon",
+            "Insulin",
+            "Adrenaline",
+            "Thyroxine"
+          ],
+          "ans": 1,
+          "shortcut": "Beta cells -> Insulin (lowers glucose); Alpha cells -> Glucagon (raises glucose)",
+          "shortcutWhy": "Pancreatic Islets of Langerhans pair.",
+          "sol": "Insulin, secreted by pancreatic beta cells, lowers blood glucose levels; glucagon has the opposite effect."
+        },
+        {
+          "_dbId": "m27_4_g18",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "Geography",
+          "patternId": "ga_static",
+          "q": "Which strait separates the Andaman Islands from the Nicobar Islands?",
+          "opts": [
+            "Palk Strait",
+            "Ten Degree Channel",
+            "Eight Degree Channel",
+            "Duncan Passage"
+          ],
+          "ans": 1,
+          "shortcut": "10° Channel = Andaman & Nicobar; 8° = Minicoy & Maldives; 9° = Minicoy & Lakshadweep",
+          "shortcutWhy": "Degree-channel ladder (8-9-10).",
+          "sol": "The Ten Degree Channel (along 10° N latitude) separates Little Andaman from Car Nicobar."
+        },
+        {
+          "_dbId": "m27_4_g19",
+          "subject": "GA",
+          "topic": "Economy",
+          "pattern": "Economy",
+          "patternId": "ga_multi_stmt",
+          "q": "Consider the following statements regarding Goods and Services Tax (GST) in India:\nStatement I: GST was introduced through the 101st Constitutional Amendment Act.\nStatement II: The GST Council is chaired by the Union Finance Minister.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 2,
+          "shortcut": "101st Amendment (Art 279A) = GST Council chaired by Union FM",
+          "shortcutWhy": "Core indirect tax governance facts.",
+          "sol": "Both statements are correct."
+        },
+        {
+          "_dbId": "m27_4_g20",
+          "subject": "GA",
+          "topic": "Science - Chemistry",
+          "pattern": "Science - Chemistry",
+          "patternId": "ga_static",
+          "q": "Which alloy is composed primarily of Copper (Cu) and Tin (Sn)?",
+          "opts": [
+            "Brass",
+            "Bronze",
+            "Solder",
+            "Nichrome"
+          ],
+          "ans": 1,
+          "shortcut": "Bronze = Cu + Sn; Brass = Cu + Zn; Solder = Pb + Sn",
+          "shortcutWhy": "Mnemonic: BraSS has Z (Zn? No: BroNze has N -> Sn).",
+          "sol": "Bronze is an alloy of Copper and Tin, whereas Brass is Copper and Zinc."
+        },
+        {
+          "_dbId": "m27_4_g21",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity",
+          "patternId": "ga_static",
+          "q": "Under Article 32 of the Indian Constitution, which writ is issued by a court to a public official asking them to perform their official duties that they have failed or refused to perform?",
+          "opts": [
+            "Habeas Corpus",
+            "Mandamus",
+            "Quo Warranto",
+            "Certiorari"
+          ],
+          "ans": 1,
+          "shortcut": "Mandamus = 'We command' (perform public duty)",
+          "shortcutWhy": "5 Writs: Habeas (body), Mandamus (command), Prohibition (forbid), Certiorari (quash), Quo Warranto (by what authority).",
+          "sol": "Mandamus ('we command') directs a public authority to perform a mandatory public duty."
+        },
+        {
+          "_dbId": "m27_4_g22",
+          "subject": "GA",
+          "topic": "Environment",
+          "pattern": "Environment",
+          "patternId": "ga_static",
+          "q": "The 'Project Tiger' conservation programme was launched in India in which year?",
+          "opts": [
+            "1972",
+            "1973",
+            "1975",
+            "1980"
+          ],
+          "ans": 1,
+          "shortcut": "Wildlife Protection Act = 1972; Project Tiger = April 1973 (Jim Corbett)",
+          "shortcutWhy": "Do not confuse 1972 Act with 1973 Project Tiger.",
+          "sol": "Project Tiger was launched on 1 April 1973 from Jim Corbett National Park."
+        },
+        {
+          "_dbId": "m27_4_g23",
+          "subject": "GA",
+          "topic": "Sports & Awards",
+          "pattern": "Sports & Awards",
+          "patternId": "ga_static",
+          "q": "The Thomas Cup is an international team championship associated with which sport?",
+          "opts": [
+            "Table Tennis",
+            "Badminton (Men's)",
+            "Lawn Tennis",
+            "Hockey"
+          ],
+          "ans": 1,
+          "shortcut": "Thomas Cup = Men's Badminton; Uber Cup = Women's Badminton",
+          "shortcutWhy": "Classic sports trophy pair.",
+          "sol": "The Thomas Cup is the premier international men's team badminton championship (Uber Cup is the women's counterpart)."
+        },
+        {
+          "_dbId": "m27_4_g24",
+          "subject": "GA",
+          "topic": "History - Modern",
+          "pattern": "History - Modern",
+          "patternId": "ga_static",
+          "q": "Who founded the 'Satyashodhak Samaj' (Truth-Seekers' Society) in Pune in 1873 to champion social equality and education for marginalized communities?",
+          "opts": [
+            "Swami Dayananda Saraswati",
+            "Jyotirao Phule",
+            "Gopal Krishna Gokhale",
+            "Mahadev Govind Ranade"
+          ],
+          "ans": 1,
+          "shortcut": "Satyashodhak Samaj (1873) + Gulamgiri = Jyotirao Phule",
+          "shortcutWhy": "Core 19th-century social reform movement.",
+          "sol": "Mahatma Jyotirao Phule founded the Satyashodhak Samaj in 1873 in Pune."
+        },
+        {
+          "_dbId": "m27_4_g25",
+          "subject": "GA",
+          "topic": "Science - Physics",
+          "pattern": "Science - Physics",
+          "patternId": "ga_static",
+          "q": "Which physical law states that the buoyant force acting on a submerged body equals the weight of the fluid displaced by the body?",
+          "opts": [
+            "Pascal's Law",
+            "Archimedes' Principle",
+            "Bernoulli's Principle",
+            "Boyle's Law"
+          ],
+          "ans": 1,
+          "shortcut": "Buoyancy = displaced fluid weight -> Archimedes' Principle",
+          "shortcutWhy": "Core fluid mechanics principle.",
+          "sol": "Archimedes' Principle states that upward buoyant force equals the weight of the displaced fluid."
+        }
+      ]
+    }
+  ]
+}

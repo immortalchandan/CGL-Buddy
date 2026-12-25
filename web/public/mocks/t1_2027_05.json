@@ -1,0 +1,1839 @@
+{
+  "id": "t1_2027_05",
+  "title": "2027 Target Tier-1 · Mock 05",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — Coordinate/Circle Quant, Voice/Narration English, Polity/History GS & Number Series/BODMAS Reasoning",
+  "tier": "T1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_05_q1",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Distance Formula",
+          "patternId": "q27_m5_01",
+          "q": "Find the distance between points A(2, -3) and B(8, 5).",
+          "opts": [
+            "10 units",
+            "12 units",
+            "9 units",
+            "14 units"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (6,8,10) → 10",
+          "shortcutWhy": "Distance Formula",
+          "sol": "d = √((8-2)² + (5--3)²) = √(6² + 8²) = 10 units."
+        },
+        {
+          "_dbId": "t1_2027_05_q2",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Centroid of Triangle",
+          "patternId": "q27_m5_02",
+          "q": "Find the centroid of a triangle with vertices (3, 4), (9, -2), and (6, 10).",
+          "opts": [
+            "(7, 4)",
+            "(6, 4)",
+            "(6, 6)",
+            "(5, 5)"
+          ],
+          "ans": 1,
+          "shortcut": "Average of coordinates = (6, 4)",
+          "shortcutWhy": "Centroid of Triangle",
+          "sol": "Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3) = (6, 4)."
+        },
+        {
+          "_dbId": "t1_2027_05_q3",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Reciprocal Identity",
+          "patternId": "q27_m5_03",
+          "q": "If x + 1/x = 6, find the value of x² + 1/x².",
+          "opts": [
+            "38",
+            "36",
+            "34",
+            "32"
+          ],
+          "ans": 2,
+          "shortcut": "k² − 2 = 34",
+          "shortcutWhy": "Reciprocal Identity",
+          "sol": "x² + 1/x² = k² − 2 = 6² − 2 = 34."
+        },
+        {
+          "_dbId": "t1_2027_05_q4",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Cubic Reciprocal",
+          "patternId": "q27_m5_04",
+          "q": "If a + 1/a = 4, what is the value of a³ + 1/a³?",
+          "opts": [
+            "76",
+            "60",
+            "46",
+            "52"
+          ],
+          "ans": 3,
+          "shortcut": "k³ − 3k = 52",
+          "shortcutWhy": "Cubic Reciprocal",
+          "sol": "a³ + 1/a³ = k³ − 3k = 4³ − 3(4) = 52."
+        },
+        {
+          "_dbId": "t1_2027_05_q5",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Three-Variable Square Identity",
+          "patternId": "q27_m5_05",
+          "q": "If a + b + c = 12 and ab + bc + ca = 41, find a² + b² + c².",
+          "opts": [
+            "62",
+            "226",
+            "103",
+            "70"
+          ],
+          "ans": 0,
+          "shortcut": "12² − 2(41) = 62",
+          "shortcutWhy": "Three-Variable Square Identity",
+          "sol": "a² + b² + c² = (a+b+c)² − 2(ab+bc+ca) = 144 − 82 = 62."
+        },
+        {
+          "_dbId": "t1_2027_05_q6",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Inradius of Right Triangle",
+          "patternId": "q27_m5_06",
+          "q": "A right-angled triangle has sides 6 cm, 8 cm, and 10 cm. Find the radius of its incircle.",
+          "opts": [
+            "3 cm",
+            "2 cm",
+            "4 cm",
+            "5 cm"
+          ],
+          "ans": 1,
+          "shortcut": "r = (a+b−c)/2 = 2 cm",
+          "shortcutWhy": "Inradius of Right Triangle",
+          "sol": "Inradius r = (a + b − c)/2 = (6 + 8 − 10)/2 = 2 cm."
+        },
+        {
+          "_dbId": "t1_2027_05_q7",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Circle Tangent Length",
+          "patternId": "q27_m5_07",
+          "q": "From an external point P at a distance of 13 cm from the center of a circle of radius 5 cm, a tangent PT is drawn. Find the length of PT.",
+          "opts": [
+            "10 cm",
+            "14 cm",
+            "12 cm",
+            "8 cm"
+          ],
+          "ans": 2,
+          "shortcut": "√(13²−5²) = 12 cm",
+          "shortcutWhy": "Circle Tangent Length",
+          "sol": "PT = √(OP² − r²) = √(13² − 5²) = 12 cm."
+        },
+        {
+          "_dbId": "t1_2027_05_q8",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Regular Polygon Angle",
+          "patternId": "q27_m5_08",
+          "q": "What is the measure of each interior angle of a regular 8-sided polygon?",
+          "opts": [
+            "125°",
+            "145°",
+            "45°",
+            "135°"
+          ],
+          "ans": 3,
+          "shortcut": "180° − 360°/8 = 135°",
+          "shortcutWhy": "Regular Polygon Angle",
+          "sol": "Exterior angle = 360°/8 = 45°. Interior angle = 180° − 45° = 135°."
+        },
+        {
+          "_dbId": "t1_2027_05_q9",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cylinder Volume",
+          "patternId": "q27_m5_09",
+          "q": "Find the volume of a right circular cylinder of radius 7 cm and height 10 cm (use π = 22/7).",
+          "opts": [
+            "1540 cm³",
+            "1694 cm³",
+            "1386 cm³",
+            "3080 cm³"
+          ],
+          "ans": 0,
+          "shortcut": "πr²h = 1540 cm³",
+          "shortcutWhy": "Cylinder Volume",
+          "sol": "V = πr²h = (22/7) × 7 × 7 × 10 = 1540 cm³."
+        },
+        {
+          "_dbId": "t1_2027_05_q10",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cone Surface Area",
+          "patternId": "q27_m5_10",
+          "q": "Find the curved surface area of a right circular cone of radius 7 cm and height 24 cm (π = 22/7).",
+          "opts": [
+            "660 cm²",
+            "550 cm²",
+            "440 cm²",
+            "770 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "Slant height l = √(7²+24²) = 25 cm",
+          "shortcutWhy": "Cone Surface Area",
+          "sol": "Slant height l = √(7²+24²) = 25 cm. CSA = πrl = (22/7)×7×25 = 550 cm²."
+        },
+        {
+          "_dbId": "t1_2027_05_q11",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Sphere Recasting",
+          "patternId": "q27_m5_11",
+          "q": "A solid metallic sphere of radius 6 cm is melted and recast into small identical spheres of radius 2 cm. How many small spheres are formed?",
+          "opts": [
+            "13",
+            "9",
+            "27",
+            "35"
+          ],
+          "ans": 2,
+          "shortcut": "(R/r)³ = 27",
+          "shortcutWhy": "Sphere Recasting",
+          "sol": "Number of spheres = (R/r)³ = (6/2)³ = 27."
+        },
+        {
+          "_dbId": "t1_2027_05_q12",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Sec-Tan Reciprocal",
+          "patternId": "q27_m5_12",
+          "q": "If sec θ + tan θ = 3, find the value of sec θ.",
+          "opts": [
+            "8/6",
+            "10/3",
+            "3/10",
+            "10/6"
+          ],
+          "ans": 3,
+          "shortcut": "sec θ = (p²+1)/(2p) = 10/6",
+          "shortcutWhy": "Sec-Tan Reciprocal",
+          "sol": "sec θ − tan θ = 1/3. Adding both: 2 sec θ = 3 + 1/3 = 10/3 → sec θ = 10/6."
+        },
+        {
+          "_dbId": "t1_2027_05_q13",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Standard Angle Values",
+          "patternId": "q27_m5_13",
+          "q": "Evaluate: sin 30° + cos 60° + tan 45°",
+          "opts": [
+            "2",
+            "1",
+            "1.5",
+            "2.5"
+          ],
+          "ans": 0,
+          "shortcut": "1/2 + 1/2 + 1 = 2.",
+          "shortcutWhy": "Standard Angle Values",
+          "sol": "1/2 + 1/2 + 1 = 2."
+        },
+        {
+          "_dbId": "t1_2027_05_q14",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Successive Percentage",
+          "patternId": "q27_m5_14",
+          "q": "The price of an article is first increased by 20% and then decreased by 10%. Find the net percentage change.",
+          "opts": [
+            "10% increase",
+            "8% increase",
+            "6% increase",
+            "4% decrease"
+          ],
+          "ans": 1,
+          "shortcut": "x+y+xy/100 = 8% increase",
+          "shortcutWhy": "Successive Percentage",
+          "sol": "Net % = x + y + xy/100 = 20 + (-10) + (20×-10)/100 = 8% (increase)."
+        },
+        {
+          "_dbId": "t1_2027_05_q15",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "CP-MP Ratio Formula",
+          "patternId": "q27_m5_15",
+          "q": "A shopkeeper buys an item for ₹800. At what price should he mark it so that after allowing a 20% discount, he still earns a 20% profit?",
+          "opts": [
+            "₹1300",
+            "₹1100",
+            "₹1200",
+            "₹1350"
+          ],
+          "ans": 2,
+          "shortcut": "MP = CP × 120/80 = ₹1200",
+          "shortcutWhy": "CP-MP Ratio Formula",
+          "sol": "MP/CP = (100 + Profit%)/(100 − Discount%) = 120/80 → MP = ₹1200."
+        },
+        {
+          "_dbId": "t1_2027_05_q16",
+          "subject": "Quant",
+          "topic": "CI & SI",
+          "pattern": "2-Year CI-SI Difference",
+          "patternId": "q27_m5_16",
+          "q": "Find the difference between Compound Interest and Simple Interest on ₹5000 at 10% per annum for 2 years.",
+          "opts": [
+            "₹60",
+            "₹100",
+            "₹45",
+            "₹50"
+          ],
+          "ans": 3,
+          "shortcut": "P(R/100)² = ₹50",
+          "shortcutWhy": "2-Year CI-SI Difference",
+          "sol": "CI − SI (2 yrs) = P × (R/100)² = 5000 × (10/100)² = ₹50."
+        },
+        {
+          "_dbId": "t1_2027_05_q17",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Combined Efficiency",
+          "patternId": "q27_m5_17",
+          "q": "A can complete a piece of work in 12 days and B can complete the same work in 24 days. In how many days can A and B complete it working together?",
+          "opts": [
+            "8 days",
+            "10 days",
+            "6 days",
+            "12 days"
+          ],
+          "ans": 0,
+          "shortcut": "ab/(a+b) = 8 days",
+          "shortcutWhy": "Combined Efficiency",
+          "sol": "Combined time = (A×B)/(A+B) = (12×24)/(36) = 8 days."
+        },
+        {
+          "_dbId": "t1_2027_05_q18",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "Inlet-Outlet Net Rate",
+          "patternId": "q27_m5_18",
+          "q": "Pipe A can fill a tank in 10 hours while leak B can empty the full tank in 15 hours. If both are open together, in how many hours will the tank be filled?",
+          "opts": [
+            "35 hours",
+            "30 hours",
+            "25 hours",
+            "40 hours"
+          ],
+          "ans": 1,
+          "shortcut": "ab/(b−a) = 30 hrs",
+          "shortcutWhy": "Inlet-Outlet Net Rate",
+          "sol": "Time = (A×B)/(B−A) = (10×15)/(5) = 30 hours."
+        },
+        {
+          "_dbId": "t1_2027_05_q19",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Harmonic Mean Avg Speed",
+          "patternId": "q27_m5_19",
+          "q": "A car travels from City P to City Q at 40 km/h and returns along the same route at 60 km/h. What is its average speed for the entire journey?",
+          "opts": [
+            "50 km/h",
+            "52 km/h",
+            "48 km/h",
+            "44 km/h"
+          ],
+          "ans": 2,
+          "shortcut": "2uv/(u+v) = 48 km/h",
+          "shortcutWhy": "Harmonic Mean Avg Speed",
+          "sol": "Average Speed = 2uv/(u+v) = 2×40×60/(100) = 48 km/h."
+        },
+        {
+          "_dbId": "t1_2027_05_q20",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Train Crossing Platform",
+          "patternId": "q27_m5_20",
+          "q": "A train 150 m long running at 72 km/h crosses a 250 m long platform. How many seconds does it take?",
+          "opts": [
+            "24 sec",
+            "16 sec",
+            "28 sec",
+            "20 sec"
+          ],
+          "ans": 3,
+          "shortcut": "(150+250)/20 = 20 sec",
+          "shortcutWhy": "Train Crossing Platform",
+          "sol": "Speed = 72×(5/18) = 20 m/s. Total distance = 150+250 = 400 m. Time = 400/20 = 20 sec."
+        },
+        {
+          "_dbId": "t1_2027_05_q21",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "Ratio Division",
+          "patternId": "q27_m5_21",
+          "q": "A sum of ₹4500 is divided among A, B, and C in the ratio 2 : 3 : 5. Find B's share.",
+          "opts": [
+            "₹1350",
+            "₹1650",
+            "₹1050",
+            "₹2250"
+          ],
+          "ans": 0,
+          "shortcut": "3/10 of ₹4500 = ₹1350",
+          "shortcutWhy": "Ratio Division",
+          "sol": "B's share = 4500 × 3/10 = ₹1350."
+        },
+        {
+          "_dbId": "t1_2027_05_q22",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "Adding Water Ratio",
+          "patternId": "q27_m5_22",
+          "q": "A 60-litre mixture contains milk and water in the ratio 3 : 2. If 12 litres of water is added, what is the new ratio of milk to water?",
+          "opts": [
+            "3 : 3",
+            "1 : 1",
+            "2 : 1",
+            "2 : 3"
+          ],
+          "ans": 1,
+          "shortcut": "36:36 = 1 : 1",
+          "shortcutWhy": "Adding Water Ratio",
+          "sol": "Milk = 36 L, Initial Water = 24 L → New Water = 36 L. Ratio = 36:36 = 1 : 1."
+        },
+        {
+          "_dbId": "t1_2027_05_q23",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Divisibility by 9",
+          "patternId": "q27_m5_23",
+          "q": "If the 5-digit number 73*54 is completely divisible by 9, what digit replaces '*'?",
+          "opts": [
+            "1",
+            "3",
+            "8",
+            "5"
+          ],
+          "ans": 2,
+          "shortcut": "Digit sum mod 9 → * = 8",
+          "shortcutWhy": "Divisibility by 9",
+          "sol": "Sum of known digits = 19. Next multiple of 9 is 27 → * = 8."
+        },
+        {
+          "_dbId": "t1_2027_05_q24",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "HCF × LCM Identity",
+          "patternId": "q27_m5_24",
+          "q": "The HCF and LCM of two numbers are 12 and 360 respectively. If one number is 60, find the other number.",
+          "opts": [
+            "84",
+            "60",
+            "96",
+            "72"
+          ],
+          "ans": 3,
+          "shortcut": "(12×360)/60 = 72",
+          "shortcutWhy": "HCF × LCM Identity",
+          "sol": "Other number = (HCF × LCM) / First = (12 × 360) / 60 = 72."
+        },
+        {
+          "_dbId": "t1_2027_05_q25",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "Empirical Mean-Median-Mode",
+          "patternId": "q27_m5_25",
+          "q": "For a moderately skewed distribution, if the Mean is 24 and the Median is 26, find the empirical Mode.",
+          "opts": [
+            "30",
+            "32",
+            "28",
+            "34"
+          ],
+          "ans": 0,
+          "shortcut": "3×26 − 2×24 = 30",
+          "shortcutWhy": "Empirical Mean-Median-Mode",
+          "sol": "Mode = 3(Median) − 2(Mean) = 3(26) − 2(24) = 30."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_05_r1",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_01",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n5, 8, 13, 20, 31, ?",
+          "opts": [
+            "46",
+            "44",
+            "42",
+            "48"
+          ],
+          "ans": 1,
+          "shortcut": "Consecutive prime differences (+3, +5, +7, +11, +13).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+3, +5, +7, +11, +13)."
+        },
+        {
+          "_dbId": "t1_2027_05_r2",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_02",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n12, 17, 24, 35, 48, ?",
+          "opts": [
+            "67",
+            "63",
+            "65",
+            "69"
+          ],
+          "ans": 2,
+          "shortcut": "Consecutive prime differences (+5, +7, +11, +13, +17).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+5, +7, +11, +13, +17)."
+        },
+        {
+          "_dbId": "t1_2027_05_r3",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_03",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n19, 26, 37, 50, 67, ?",
+          "opts": [
+            "88",
+            "84",
+            "90",
+            "86"
+          ],
+          "ans": 3,
+          "shortcut": "Consecutive prime differences (+7, +11, +13, +17, +19).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+7, +11, +13, +17, +19)."
+        },
+        {
+          "_dbId": "t1_2027_05_r4",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_04",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n28, 39, 52, 69, 88, ?",
+          "opts": [
+            "111",
+            "113",
+            "109",
+            "115"
+          ],
+          "ans": 0,
+          "shortcut": "Consecutive prime differences (+11, +13, +17, +19, +23).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+11, +13, +17, +19, +23)."
+        },
+        {
+          "_dbId": "t1_2027_05_r5",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_05",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n41, 54, 71, 90, 113, ?",
+          "opts": [
+            "144",
+            "142",
+            "140",
+            "146"
+          ],
+          "ans": 1,
+          "shortcut": "Consecutive prime differences (+13, +17, +19, +23, +29).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+13, +17, +19, +23, +29)."
+        },
+        {
+          "_dbId": "t1_2027_05_r6",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_06",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n53, 70, 89, 112, 141, ?",
+          "opts": [
+            "174",
+            "170",
+            "172",
+            "176"
+          ],
+          "ans": 2,
+          "shortcut": "Consecutive prime differences (+17, +19, +23, +29, +31).",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Consecutive prime differences (+17, +19, +23, +29, +31)."
+        },
+        {
+          "_dbId": "t1_2027_05_r7",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_07",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n5, 10, 17, 26, 37, ?",
+          "opts": [
+            "52",
+            "48",
+            "54",
+            "50"
+          ],
+          "ans": 3,
+          "shortcut": "Pattern: n² + 1 for n = 2..7. Next = 7² + 1 = 50.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² + 1 for n = 2..7. Next = 7² + 1 = 50."
+        },
+        {
+          "_dbId": "t1_2027_05_r8",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_08",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n8, 15, 24, 35, 48, ?",
+          "opts": [
+            "63",
+            "65",
+            "61",
+            "67"
+          ],
+          "ans": 0,
+          "shortcut": "Pattern: n² - 1 for n = 3..8. Next = 8² - 1 = 63.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² - 1 for n = 3..8. Next = 8² - 1 = 63."
+        },
+        {
+          "_dbId": "t1_2027_05_r9",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_09",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n18, 27, 38, 51, 66, ?",
+          "opts": [
+            "85",
+            "83",
+            "81",
+            "87"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: n² + 2 for n = 4..9. Next = 9² + 2 = 83.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² + 2 for n = 4..9. Next = 9² + 2 = 83."
+        },
+        {
+          "_dbId": "t1_2027_05_r10",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_10",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n23, 34, 47, 62, 79, ?",
+          "opts": [
+            "100",
+            "96",
+            "98",
+            "102"
+          ],
+          "ans": 2,
+          "shortcut": "Pattern: n² - 2 for n = 5..10. Next = 10² - 2 = 98.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² - 2 for n = 5..10. Next = 10² - 2 = 98."
+        },
+        {
+          "_dbId": "t1_2027_05_r11",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_11",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n39, 52, 67, 84, 103, ?",
+          "opts": [
+            "126",
+            "122",
+            "128",
+            "124"
+          ],
+          "ans": 3,
+          "shortcut": "Pattern: n² + 3 for n = 6..11. Next = 11² + 3 = 124.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² + 3 for n = 6..11. Next = 11² + 3 = 124."
+        },
+        {
+          "_dbId": "t1_2027_05_r12",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_12",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n46, 61, 78, 97, 118, ?",
+          "opts": [
+            "141",
+            "143",
+            "139",
+            "145"
+          ],
+          "ans": 0,
+          "shortcut": "Pattern: n² - 3 for n = 7..12. Next = 12² - 3 = 141.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² - 3 for n = 7..12. Next = 12² - 3 = 141."
+        },
+        {
+          "_dbId": "t1_2027_05_r13",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_13",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n69, 86, 105, 126, 149, ?",
+          "opts": [
+            "176",
+            "174",
+            "172",
+            "178"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: n² + 5 for n = 8..13. Next = 13² + 5 = 174.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² + 5 for n = 8..13. Next = 13² + 5 = 174."
+        },
+        {
+          "_dbId": "t1_2027_05_r14",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_14",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n77, 96, 117, 140, 165, ?",
+          "opts": [
+            "194",
+            "190",
+            "192",
+            "196"
+          ],
+          "ans": 2,
+          "shortcut": "Pattern: n² - 4 for n = 9..14. Next = 14² - 4 = 192.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n² - 4 for n = 9..14. Next = 14² - 4 = 192."
+        },
+        {
+          "_dbId": "t1_2027_05_r15",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_15",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n2, 10, 30, 68, 130, ?",
+          "opts": [
+            "224",
+            "220",
+            "226",
+            "222"
+          ],
+          "ans": 3,
+          "shortcut": "Pattern: n³ + n for n = 1..6. Next = 222.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ + n for n = 1..6. Next = 222."
+        },
+        {
+          "_dbId": "t1_2027_05_r16",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_16",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n6, 24, 60, 120, 210, ?",
+          "opts": [
+            "336",
+            "338",
+            "334",
+            "340"
+          ],
+          "ans": 0,
+          "shortcut": "Pattern: n³ - n for n = 2..7. Next = 336.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ - n for n = 2..7. Next = 336."
+        },
+        {
+          "_dbId": "t1_2027_05_r17",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_17",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n9, 28, 65, 126, 217, ?",
+          "opts": [
+            "346",
+            "344",
+            "342",
+            "348"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern: n³ + 1 for n = 2..7. Next = 344.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ + 1 for n = 2..7. Next = 344."
+        },
+        {
+          "_dbId": "t1_2027_05_r18",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_18",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n26, 63, 124, 215, 342, ?",
+          "opts": [
+            "513",
+            "509",
+            "511",
+            "515"
+          ],
+          "ans": 2,
+          "shortcut": "Pattern: n³ - 1 for n = 3..8. Next = 511.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ - 1 for n = 3..8. Next = 511."
+        },
+        {
+          "_dbId": "t1_2027_05_r19",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_19",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n2, 12, 36, 80, 150, ?",
+          "opts": [
+            "254",
+            "250",
+            "256",
+            "252"
+          ],
+          "ans": 3,
+          "shortcut": "Pattern: n³ + n² for n = 1..6. Next = 252.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ + n² for n = 1..6. Next = 252."
+        },
+        {
+          "_dbId": "t1_2027_05_r20",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_20",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n30, 68, 130, 222, 350, ?",
+          "opts": [
+            "520",
+            "522",
+            "518",
+            "524"
+          ],
+          "ans": 0,
+          "shortcut": "Pattern: n³ + n for n = 3..8. Next = 520.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Pattern: n³ + n for n = 3..8. Next = 520."
+        },
+        {
+          "_dbId": "t1_2027_05_r21",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_21",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n3, 7, 15, 31, 63, ?",
+          "opts": [
+            "129",
+            "127",
+            "125",
+            "131"
+          ],
+          "ans": 1,
+          "shortcut": "Each term = previous × 2 + 1. Next = 63×2 + 1 = 127.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Each term = previous × 2 + 1. Next = 63×2 + 1 = 127."
+        },
+        {
+          "_dbId": "t1_2027_05_r22",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_22",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n4, 7, 13, 25, 49, ?",
+          "opts": [
+            "99",
+            "95",
+            "97",
+            "101"
+          ],
+          "ans": 2,
+          "shortcut": "Each term = previous × 2 - 1. Next = 49×2 - 1 = 97.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Each term = previous × 2 - 1. Next = 49×2 - 1 = 97."
+        },
+        {
+          "_dbId": "t1_2027_05_r23",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_23",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n5, 13, 29, 61, 125, ?",
+          "opts": [
+            "255",
+            "251",
+            "257",
+            "253"
+          ],
+          "ans": 3,
+          "shortcut": "Each term = previous × 2 + 3. Next = 125×2 + 3 = 253.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Each term = previous × 2 + 3. Next = 125×2 + 3 = 253."
+        },
+        {
+          "_dbId": "t1_2027_05_r24",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_24",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n2, 7, 22, 67, 202, ?",
+          "opts": [
+            "607",
+            "609",
+            "605",
+            "611"
+          ],
+          "ans": 0,
+          "shortcut": "Each term = previous × 3 + 1. Next = 202×3 + 1 = 607.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Each term = previous × 3 + 1. Next = 202×3 + 1 = 607."
+        },
+        {
+          "_dbId": "t1_2027_05_r25",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "Number Series Trap",
+          "patternId": "rea_ns_25",
+          "q": "Select the number that can replace the question mark (?) in the following series:\n3, 7, 19, 55, 163, ?",
+          "opts": [
+            "489",
+            "487",
+            "485",
+            "491"
+          ],
+          "ans": 1,
+          "shortcut": "Each term = previous × 3 - 2. Next = 163×3 - 2 = 487.",
+          "shortcutWhy": "Number Series Trap",
+          "sol": "Each term = previous × 3 - 2. Next = 163×3 - 2 = 487."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_05_e1",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_01",
+          "q": "Select the correct passive form of the given sentence:\n\"The committee approved the revised syllabus yesterday.\"",
+          "opts": [
+            "The revised syllabus is approved by the committee yesterday.",
+            "The revised syllabus was approved by the committee yesterday.",
+            "The revised syllabus had been approved by the committee yesterday.",
+            "The revised syllabus was being approved by the committee yesterday."
+          ],
+          "ans": 1,
+          "shortcut": "Simple Past (V2) → was/were + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Past (V2) → was/were + V3. Correct passive: The revised syllabus was approved by the committee yesterday."
+        },
+        {
+          "_dbId": "t1_2027_05_e2",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_02",
+          "q": "Select the correct passive form of the given sentence:\n\"The technician is repairing the server right now.\"",
+          "opts": [
+            "The server was being repaired by the technician right now.",
+            "The server has been repaired by the technician right now.",
+            "The server is being repaired by the technician right now.",
+            "The server is repaired by the technician right now."
+          ],
+          "ans": 2,
+          "shortcut": "Present Continuous (is/am/are + V-ing) → is/am/are + being + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Present Continuous (is/am/are + V-ing) → is/am/are + being + V3. Correct passive: The server is being repaired by the technician right now."
+        },
+        {
+          "_dbId": "t1_2027_05_e3",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_03",
+          "q": "Select the correct passive form of the given sentence:\n\"She has completed all fifty geometry questions.\"",
+          "opts": [
+            "All fifty geometry questions has been completed by her.",
+            "All fifty geometry questions were completed by her.",
+            "All fifty geometry questions had been completed by her.",
+            "All fifty geometry questions have been completed by her."
+          ],
+          "ans": 3,
+          "shortcut": "Present Perfect (has/have + V3) → has/have + been + V3 (plural subject takes 'have').",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Present Perfect (has/have + V3) → has/have + been + V3 (plural subject takes 'have'). Correct passive: All fifty geometry questions have been completed by her."
+        },
+        {
+          "_dbId": "t1_2027_05_e4",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_04",
+          "q": "Select the correct passive form of the given sentence:\n\"Who wrote this classical treatise on economics?\"",
+          "opts": [
+            "By whom was this classical treatise on economics written?",
+            "By whom this classical treatise on economics was written?",
+            "Who was this classical treatise on economics written by?",
+            "By whom is this classical treatise on economics written?"
+          ],
+          "ans": 0,
+          "shortcut": "Interrogative 'Who' + V2 → 'By whom + was/were + subject + V3?'",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Interrogative 'Who' + V2 → 'By whom + was/were + subject + V3?' Correct passive: By whom was this classical treatise on economics written?"
+        },
+        {
+          "_dbId": "t1_2027_05_e5",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_05",
+          "q": "Select the correct passive form of the given sentence:\n\"Open the verification portal immediately.\"",
+          "opts": [
+            "The verification portal should opened immediately.",
+            "Let the verification portal be opened immediately.",
+            "Let the verification portal is opened immediately.",
+            "You are requested to opened the verification portal immediately."
+          ],
+          "ans": 1,
+          "shortcut": "Imperative (V1 + object) → 'Let + object + be + V3'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Imperative (V1 + object) → 'Let + object + be + V3'. Correct passive: Let the verification portal be opened immediately."
+        },
+        {
+          "_dbId": "t1_2027_05_e6",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_06",
+          "q": "Select the correct passive form of the given sentence:\n\"Do not touch the live electric cables.\"",
+          "opts": [
+            "Let not the live electric cables touched.",
+            "The live electric cables are not touched.",
+            "Let the live electric cables not be touched.",
+            "Let the live electric cables be not touch."
+          ],
+          "ans": 2,
+          "shortcut": "Negative imperative → 'Let + object + not + be + V3'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Negative imperative → 'Let + object + not + be + V3'. Correct passive: Let the live electric cables not be touched."
+        },
+        {
+          "_dbId": "t1_2027_05_e7",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_07",
+          "q": "Select the correct passive form of the given sentence:\n\"The manager will announce the final shortlist tomorrow.\"",
+          "opts": [
+            "The final shortlist would be announced by the manager tomorrow.",
+            "The final shortlist will have been announced by the manager tomorrow.",
+            "The final shortlist is announced by the manager tomorrow.",
+            "The final shortlist will be announced by the manager tomorrow."
+          ],
+          "ans": 3,
+          "shortcut": "Simple Future (will + V1) → will + be + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Future (will + V1) → will + be + V3. Correct passive: The final shortlist will be announced by the manager tomorrow."
+        },
+        {
+          "_dbId": "t1_2027_05_e8",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_08",
+          "q": "Select the correct passive form of the given sentence:\n\"Someone had stolen the rare manuscript before dawn.\"",
+          "opts": [
+            "The rare manuscript had been stolen before dawn.",
+            "The rare manuscript was stolen before dawn.",
+            "The rare manuscript has been stolen before dawn.",
+            "The rare manuscript had stolen before dawn."
+          ],
+          "ans": 0,
+          "shortcut": "Past Perfect (had + V3) → had + been + V3 (vague agent 'someone' omitted).",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Past Perfect (had + V3) → had + been + V3 (vague agent 'someone' omitted). Correct passive: The rare manuscript had been stolen before dawn."
+        },
+        {
+          "_dbId": "t1_2027_05_e9",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_09",
+          "q": "Select the correct passive form of the given sentence:\n\"They were painting the auditorium walls all afternoon.\"",
+          "opts": [
+            "The auditorium walls were painted all afternoon.",
+            "The auditorium walls were being painted all afternoon.",
+            "The auditorium walls had been painted all afternoon.",
+            "The auditorium walls are being painted all afternoon."
+          ],
+          "ans": 1,
+          "shortcut": "Past Continuous (was/were + V-ing) → was/were + being + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Past Continuous (was/were + V-ing) → was/were + being + V3. Correct passive: The auditorium walls were being painted all afternoon."
+        },
+        {
+          "_dbId": "t1_2027_05_e10",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_10",
+          "q": "Select the correct passive form of the given sentence:\n\"One must follow all examination guidelines strictly.\"",
+          "opts": [
+            "All examination guidelines must have been followed strictly.",
+            "All examination guidelines must be follow strictly.",
+            "All examination guidelines must be followed strictly.",
+            "All examination guidelines should be followed by one strictly."
+          ],
+          "ans": 2,
+          "shortcut": "Modal (must + V1) → must + be + V3 ('by one' omitted).",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Modal (must + V1) → must + be + V3 ('by one' omitted). Correct passive: All examination guidelines must be followed strictly."
+        },
+        {
+          "_dbId": "t1_2027_05_e11",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_11",
+          "q": "Select the correct passive form of the given sentence:\n\"The principal gave the topper a gold medal.\"",
+          "opts": [
+            "The topper is given a gold medal by the principal.",
+            "A gold medal had been given to the topper by the principal.",
+            "The topper was being given a gold medal by the principal.",
+            "The topper was given a gold medal by the principal."
+          ],
+          "ans": 3,
+          "shortcut": "Double-object Simple Past → Indirect object + was/were + V3 + direct object.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Double-object Simple Past → Indirect object + was/were + V3 + direct object. Correct passive: The topper was given a gold medal by the principal."
+        },
+        {
+          "_dbId": "t1_2027_05_e12",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_12",
+          "q": "Select the correct passive form of the given sentence:\n\"People speak Bengali widely in West Bengal.\"",
+          "opts": [
+            "Bengali is widely spoken in West Bengal.",
+            "Bengali was widely spoken in West Bengal.",
+            "Bengali is being widely spoken in West Bengal.",
+            "Bengali has been widely spoken in West Bengal."
+          ],
+          "ans": 0,
+          "shortcut": "Simple Present (V1) → is/am/are + V3 ('by people' omitted).",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Present (V1) → is/am/are + V3 ('by people' omitted). Correct passive: Bengali is widely spoken in West Bengal."
+        },
+        {
+          "_dbId": "t1_2027_05_e13",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_13",
+          "q": "Select the correct passive form of the given sentence:\n\"Did the invigilator check every admit card?\"",
+          "opts": [
+            "Were every admit card checked by the invigilator?",
+            "Was every admit card checked by the invigilator?",
+            "Had every admit card been checked by the invigilator?",
+            "Is every admit card checked by the invigilator?"
+          ],
+          "ans": 1,
+          "shortcut": "Interrogative Simple Past ('Did') → Was/Were + singular subject + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Interrogative Simple Past ('Did') → Was/Were + singular subject + V3. Correct passive: Was every admit card checked by the invigilator?"
+        },
+        {
+          "_dbId": "t1_2027_05_e14",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_14",
+          "q": "Select the correct passive form of the given sentence:\n\"By next month, the engineers will have finished the bridge.\"",
+          "opts": [
+            "By next month, the bridge will be finished by the engineers.",
+            "By next month, the bridge would have been finished by the engineers.",
+            "By next month, the bridge will have been finished by the engineers.",
+            "By next month, the bridge has been finished by the engineers."
+          ],
+          "ans": 2,
+          "shortcut": "Future Perfect (will have + V3) → will have + been + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Future Perfect (will have + V3) → will have + been + V3. Correct passive: By next month, the bridge will have been finished by the engineers."
+        },
+        {
+          "_dbId": "t1_2027_05_e15",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_15",
+          "q": "Select the correct passive form of the given sentence:\n\"I know his elder brother very well.\"",
+          "opts": [
+            "His elder brother is known by me very well.",
+            "His elder brother was known to me very well.",
+            "His elder brother is being known to me very well.",
+            "His elder brother is known to me very well."
+          ],
+          "ans": 3,
+          "shortcut": "Fixed preposition: 'known' takes 'to' in passive voice, never 'by'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Fixed preposition: 'known' takes 'to' in passive voice, never 'by'. Correct passive: His elder brother is known to me very well."
+        },
+        {
+          "_dbId": "t1_2027_05_e16",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_16",
+          "q": "Select the correct passive form of the given sentence:\n\"Her sudden resignation surprised everyone in the office.\"",
+          "opts": [
+            "Everyone in the office was surprised at her sudden resignation.",
+            "Everyone in the office was surprised by her sudden resignation.",
+            "Everyone in the office is surprised at her sudden resignation.",
+            "Everyone in the office had been surprised at her sudden resignation."
+          ],
+          "ans": 0,
+          "shortcut": "Fixed preposition: 'surprised' takes 'at' (not 'by') in standard SSC passive voice.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Fixed preposition: 'surprised' takes 'at' (not 'by') in standard SSC passive voice. Correct passive: Everyone in the office was surprised at her sudden resignation."
+        },
+        {
+          "_dbId": "t1_2027_05_e17",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_17",
+          "q": "Select the correct passive form of the given sentence:\n\"This jar contains pure Himalayan honey.\"",
+          "opts": [
+            "Pure Himalayan honey is contained by this jar.",
+            "Pure Himalayan honey is contained in this jar.",
+            "Pure Himalayan honey was contained in this jar.",
+            "Pure Himalayan honey is being contained in this jar."
+          ],
+          "ans": 1,
+          "shortcut": "Fixed preposition: 'contained' takes 'in', never 'by'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Fixed preposition: 'contained' takes 'in', never 'by'. Correct passive: Pure Himalayan honey is contained in this jar."
+        },
+        {
+          "_dbId": "t1_2027_05_e18",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_18",
+          "q": "Select the correct passive form of the given sentence:\n\"The loud noise alarmed the sleeping passengers.\"",
+          "opts": [
+            "The sleeping passengers were alarmed by the loud noise.",
+            "The sleeping passengers are alarmed at the loud noise.",
+            "The sleeping passengers were alarmed at the loud noise.",
+            "The sleeping passengers had been alarmed at the loud noise."
+          ],
+          "ans": 2,
+          "shortcut": "Fixed preposition: 'alarmed' takes 'at' in passive voice.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Fixed preposition: 'alarmed' takes 'at' in passive voice. Correct passive: The sleeping passengers were alarmed at the loud noise."
+        },
+        {
+          "_dbId": "t1_2027_05_e19",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_19",
+          "q": "Select the correct passive form of the given sentence:\n\"Your consistent progress pleases your mentor.\"",
+          "opts": [
+            "Your mentor is pleased by your consistent progress.",
+            "Your mentor was pleased with your consistent progress.",
+            "Your mentor is being pleased with your consistent progress.",
+            "Your mentor is pleased with your consistent progress."
+          ],
+          "ans": 3,
+          "shortcut": "Fixed preposition: 'pleased' takes 'with' in passive voice.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Fixed preposition: 'pleased' takes 'with' in passive voice. Correct passive: Your mentor is pleased with your consistent progress."
+        },
+        {
+          "_dbId": "t1_2027_05_e20",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_20",
+          "q": "Select the correct passive form of the given sentence:\n\"Please submit the signed declaration before Friday.\"",
+          "opts": [
+            "You are requested to submit the signed declaration before Friday.",
+            "Let the signed declaration be submitted please before Friday.",
+            "You are ordered to submit the signed declaration before Friday.",
+            "The signed declaration is requested to be submitted before Friday."
+          ],
+          "ans": 0,
+          "shortcut": "'Please + V1' → 'You are requested to + V1'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "'Please + V1' → 'You are requested to + V1'. Correct passive: You are requested to submit the signed declaration before Friday."
+        },
+        {
+          "_dbId": "t1_2027_05_e21",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_21",
+          "q": "Select the correct passive form of the given sentence:\n\"The chef tasted the soup before serving.\"",
+          "opts": [
+            "The soup tasted by the chef before serving.",
+            "The soup was tasted by the chef before serving.",
+            "The soup is tasted by the chef before serving.",
+            "The soup had been tasted by the chef before serving."
+          ],
+          "ans": 1,
+          "shortcut": "Simple Past transitive 'tasted' → was + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Past transitive 'tasted' → was + V3. Correct passive: The soup was tasted by the chef before serving."
+        },
+        {
+          "_dbId": "t1_2027_05_e22",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_22",
+          "q": "Select the correct passive form of the given sentence:\n\"Honey tastes sweet.\"",
+          "opts": [
+            "Honey was sweet when tasted.",
+            "Honey is tasted sweet by everyone.",
+            "Honey is sweet when it is tasted.",
+            "Sweet is tasted by honey."
+          ],
+          "ans": 2,
+          "shortcut": "Quasi-passive verb (Subject + verb + adjective) → Subject + is/are + adj + when it is + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Quasi-passive verb (Subject + verb + adjective) → Subject + is/are + adj + when it is + V3. Correct passive: Honey is sweet when it is tasted."
+        },
+        {
+          "_dbId": "t1_2027_05_e23",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_23",
+          "q": "Select the correct passive form of the given sentence:\n\"The rose smells fragrant.\"",
+          "opts": [
+            "The rose was fragrant when smelt.",
+            "Fragrant is smelt by the rose.",
+            "The rose is being smelt fragrant.",
+            "The rose is fragrant when it is smelt."
+          ],
+          "ans": 3,
+          "shortcut": "Quasi-passive verb → 'is fragrant when it is smelt'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Quasi-passive verb → 'is fragrant when it is smelt'. Correct passive: The rose is fragrant when it is smelt."
+        },
+        {
+          "_dbId": "t1_2027_05_e24",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_24",
+          "q": "Select the correct passive form of the given sentence:\n\"It is time to close the registration window.\"",
+          "opts": [
+            "It is time for the registration window to be closed.",
+            "It is time that the registration window is closed.",
+            "It is time for closing the registration window.",
+            "It is time the registration window was closed."
+          ],
+          "ans": 0,
+          "shortcut": "'It is time to + V1 + obj' → 'It is time for + obj + to be + V3'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "'It is time to + V1 + obj' → 'It is time for + obj + to be + V3'. Correct passive: It is time for the registration window to be closed."
+        },
+        {
+          "_dbId": "t1_2027_05_e25",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_25",
+          "q": "Select the correct passive form of the given sentence:\n\"We expect good news from the board.\"",
+          "opts": [
+            "Good news are expected from the board.",
+            "Good news is expected from the board.",
+            "Good news was expected from the board.",
+            "Good news is being expected from the board."
+          ],
+          "ans": 1,
+          "shortcut": "'News' is singular uncountable → takes 'is expected'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "'News' is singular uncountable → takes 'is expected'. Correct passive: Good news is expected from the board."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_05_g1",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_01",
+          "q": "Which Article of the Indian Constitution abolishes 'Untouchability' and forbids its practice in any form?",
+          "opts": [
+            "Article 15",
+            "Article 16",
+            "Article 17",
+            "Article 18"
+          ],
+          "ans": 2,
+          "shortcut": "Article 17 abolishes untouchability and makes its enforcement a punishable offence",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 17 abolishes untouchability and makes its enforcement a punishable offence."
+        },
+        {
+          "_dbId": "t1_2027_05_g2",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_02",
+          "q": "Which Constitutional Amendment lowered the voting age from 21 years to 18 years?",
+          "opts": [
+            "42nd Amendment (1976)",
+            "44th Amendment (1978)",
+            "61st Amendment (1989)",
+            "73rd Amendment (1992)"
+          ],
+          "ans": 2,
+          "shortcut": "The 61st Constitutional Amendment Act (1988, effective 1989) amended Article 326 to lower voting age to 18",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 61st Constitutional Amendment Act (1988, effective 1989) amended Article 326 to lower voting age to 18."
+        },
+        {
+          "_dbId": "t1_2027_05_g3",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_04",
+          "q": "Under which Article can the President of India promulgate an Ordinance when Parliament is not in session?",
+          "opts": [
+            "Article 110",
+            "Article 123",
+            "Article 143",
+            "Article 213"
+          ],
+          "ans": 1,
+          "shortcut": "Article 123 empowers the President to promulgate ordinances (Article 213 is for Governors)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 123 empowers the President to promulgate ordinances (Article 213 is for Governors)."
+        },
+        {
+          "_dbId": "t1_2027_05_g4",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_05",
+          "q": "Which Schedule of the Indian Constitution contains provisions regarding disqualification on grounds of defection (Anti-Defection Law)?",
+          "opts": [
+            "Eighth Schedule",
+            "Ninth Schedule",
+            "Tenth Schedule",
+            "Eleventh Schedule"
+          ],
+          "ans": 2,
+          "shortcut": "The Tenth Schedule was added by the 52nd Amendment Act, 1985",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The Tenth Schedule was added by the 52nd Amendment Act, 1985."
+        },
+        {
+          "_dbId": "t1_2027_05_g5",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_06",
+          "q": "Consider the following statements regarding the Finance Commission of India:\nStatement I: It is constituted by the President every five years under Article 280.\nStatement II: Its recommendations are legally binding on the Union Government.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Statement I is correct (Article 280)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Statement I is correct (Article 280). Statement II is incorrect: recommendations of the Finance Commission are advisory in nature, not binding."
+        },
+        {
+          "_dbId": "t1_2027_05_g6",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_07",
+          "q": "Which Article guarantees the Right to Constitutional Remedies, called the 'Heart and Soul of the Constitution' by Dr. B.R. Ambedkar?",
+          "opts": [
+            "Article 14",
+            "Article 19",
+            "Article 21",
+            "Article 32"
+          ],
+          "ans": 3,
+          "shortcut": "Article 32 provides the right to move the Supreme Court directly for enforcement of Fundamental Rights",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 32 provides the right to move the Supreme Court directly for enforcement of Fundamental Rights."
+        },
+        {
+          "_dbId": "t1_2027_05_g7",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_08",
+          "q": "The concept of Directive Principles of State Policy (DPSP) in the Indian Constitution was borrowed from which country?",
+          "opts": [
+            "United Kingdom",
+            "Ireland",
+            "Canada",
+            "Australia"
+          ],
+          "ans": 1,
+          "shortcut": "DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937)."
+        },
+        {
+          "_dbId": "t1_2027_05_g8",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_09",
+          "q": "Which Constitutional Amendment added the words 'Socialist', 'Secular', and 'Integrity' to the Preamble?",
+          "opts": [
+            "24th Amendment",
+            "42nd Amendment",
+            "44th Amendment",
+            "86th Amendment"
+          ],
+          "ans": 1,
+          "shortcut": "The 42nd Constitutional Amendment Act, 1976 ('Mini-Constitution') amended the Preamble",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 42nd Constitutional Amendment Act, 1976 ('Mini-Constitution') amended the Preamble."
+        },
+        {
+          "_dbId": "t1_2027_05_g9",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_10",
+          "q": "Fundamental Duties (Part IVA, Article 51A) were incorporated on the recommendation of which committee?",
+          "opts": [
+            "Sarkaria Commission",
+            "Swaran Singh Committee",
+            "Balwant Rai Mehta Committee",
+            "Punchhi Commission"
+          ],
+          "ans": 1,
+          "shortcut": "The Swaran Singh Committee recommended Fundamental Duties, added by the 42nd Amendment (1976)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The Swaran Singh Committee recommended Fundamental Duties, added by the 42nd Amendment (1976)."
+        },
+        {
+          "_dbId": "t1_2027_05_g10",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_11",
+          "q": "Which Article deals with the Uniform Civil Code (UCC) for citizens throughout the territory of India?",
+          "opts": [
+            "Article 40",
+            "Article 43",
+            "Article 44",
+            "Article 48"
+          ],
+          "ans": 2,
+          "shortcut": "Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code."
+        },
+        {
+          "_dbId": "t1_2027_05_g11",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_12",
+          "q": "Who presides over a Joint Sitting of both Houses of Parliament under Article 108?",
+          "opts": [
+            "President of India",
+            "Vice-President of India",
+            "Speaker of the Lok Sabha",
+            "Prime Minister"
+          ],
+          "ans": 2,
+          "shortcut": "The President summons a joint sitting, and the Speaker of the Lok Sabha presides over it (Article 118)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The President summons a joint sitting, and the Speaker of the Lok Sabha presides over it (Article 118)."
+        },
+        {
+          "_dbId": "t1_2027_05_g12",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_13",
+          "q": "Which Article empowers the Supreme Court to issue writs for enforcement of Fundamental Rights, while Article 226 empowers High Courts?",
+          "opts": [
+            "Article 32",
+            "Article 131",
+            "Article 136",
+            "Article 142"
+          ],
+          "ans": 0,
+          "shortcut": "Article 32 (SC) and Article 226 (HC) govern writ jurisdiction; HC writ jurisdiction is wider as it covers legal rights too",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 32 (SC) and Article 226 (HC) govern writ jurisdiction; HC writ jurisdiction is wider as it covers legal rights too."
+        },
+        {
+          "_dbId": "t1_2027_05_g13",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_14",
+          "q": "The 73rd Constitutional Amendment Act (1992) added which Schedule to the Constitution?",
+          "opts": [
+            "Ninth Schedule",
+            "Tenth Schedule",
+            "Eleventh Schedule",
+            "Twelfth Schedule"
+          ],
+          "ans": 2,
+          "shortcut": "The 73rd Amendment added Part IX and the Eleventh Schedule (29 functional items for Panchayats)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 73rd Amendment added Part IX and the Eleventh Schedule (29 functional items for Panchayats)."
+        },
+        {
+          "_dbId": "t1_2027_05_g14",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_15",
+          "q": "The 74th Constitutional Amendment Act (1992) relates to Municipalities and added which Schedule?",
+          "opts": [
+            "Tenth Schedule",
+            "Eleventh Schedule",
+            "Twelfth Schedule",
+            "Eighth Schedule"
+          ],
+          "ans": 2,
+          "shortcut": "The 74th Amendment added Part IXA and the Twelfth Schedule (18 items for Municipalities)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 74th Amendment added Part IXA and the Twelfth Schedule (18 items for Municipalities)."
+        },
+        {
+          "_dbId": "t1_2027_05_g15",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_16",
+          "q": "Which Constitutional Amendment made Elementary Education (age 6–14) a Fundamental Right under Article 21A?",
+          "opts": [
+            "84th Amendment",
+            "86th Amendment",
+            "91st Amendment",
+            "97th Amendment"
+          ],
+          "ans": 1,
+          "shortcut": "The 86th Amendment Act (2002) inserted Article 21A and the 11th Fundamental Duty under Article 51A(k)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 86th Amendment Act (2002) inserted Article 21A and the 11th Fundamental Duty under Article 51A(k)."
+        },
+        {
+          "_dbId": "t1_2027_05_g16",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_17",
+          "q": "Which Article deals with the Comptroller and Auditor General (CAG) of India?",
+          "opts": [
+            "Article 76",
+            "Article 148",
+            "Article 280",
+            "Article 324"
+          ],
+          "ans": 1,
+          "shortcut": "Article 148 establishes the independent office of the CAG of India",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 148 establishes the independent office of the CAG of India."
+        },
+        {
+          "_dbId": "t1_2027_05_g17",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_18",
+          "q": "Who is the highest law officer of the Government of India under Article 76?",
+          "opts": [
+            "Solicitor General of India",
+            "Chief Justice of India",
+            "Attorney General of India",
+            "Advocate General"
+          ],
+          "ans": 2,
+          "shortcut": "The Attorney General of India (Article 76) is the highest law officer of the Union",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The Attorney General of India (Article 76) is the highest law officer of the Union."
+        },
+        {
+          "_dbId": "t1_2027_05_g18",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_19",
+          "q": "Which Article establishes the Election Commission of India?",
+          "opts": [
+            "Article 315",
+            "Article 324",
+            "Article 338",
+            "Article 352"
+          ],
+          "ans": 1,
+          "shortcut": "Article 324 vests superintendence, direction, and control of elections in the Election Commission",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 324 vests superintendence, direction, and control of elections in the Election Commission."
+        },
+        {
+          "_dbId": "t1_2027_05_g19",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_20",
+          "q": "Consider the following statements regarding Fundamental Rights:\nStatement I: Articles 20 and 21 cannot be suspended even during a National Emergency.\nStatement II: Article 19 is automatically suspended when National Emergency is declared on the ground of armed rebellion.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Statement I is correct (44th Amendment)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Statement I is correct (44th Amendment). Statement II is incorrect: Article 19 is automatically suspended only on war or external aggression, NOT armed rebellion (Article 358)."
+        },
+        {
+          "_dbId": "t1_2027_05_g20",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_21",
+          "q": "Which Constitutional Amendment introduced the Goods and Services Tax (GST) in India?",
+          "opts": [
+            "100th Amendment",
+            "101st Amendment",
+            "102nd Amendment",
+            "103rd Amendment"
+          ],
+          "ans": 1,
+          "shortcut": "The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council)",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council)."
+        },
+        {
+          "_dbId": "t1_2027_05_g21",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_22",
+          "q": "Which Constitutional Amendment provided 10% reservation for Economically Weaker Sections (EWS)?",
+          "opts": [
+            "101st Amendment",
+            "102nd Amendment",
+            "103rd Amendment",
+            "104th Amendment"
+          ],
+          "ans": 2,
+          "shortcut": "The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation."
+        },
+        {
+          "_dbId": "t1_2027_05_g22",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_23",
+          "q": "Which Article empowers the President to seek the advisory opinion of the Supreme Court?",
+          "opts": [
+            "Article 124",
+            "Article 131",
+            "Article 143",
+            "Article 145"
+          ],
+          "ans": 2,
+          "shortcut": "Article 143 provides the Advisory Jurisdiction of the Supreme Court",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 143 provides the Advisory Jurisdiction of the Supreme Court."
+        },
+        {
+          "_dbId": "t1_2027_05_g23",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_24",
+          "q": "Which Article deals with the Abolition of Titles (except military and academic distinctions)?",
+          "opts": [
+            "Article 15",
+            "Article 16",
+            "Article 17",
+            "Article 18"
+          ],
+          "ans": 3,
+          "shortcut": "Article 18 abolishes titles except military or academic distinctions",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 18 abolishes titles except military or academic distinctions."
+        },
+        {
+          "_dbId": "t1_2027_05_g24",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_25",
+          "q": "The Ninth Schedule was added to the Constitution by which Amendment?",
+          "opts": [
+            "1st Amendment (1951)",
+            "7th Amendment (1956)",
+            "24th Amendment (1971)",
+            "42nd Amendment (1976)"
+          ],
+          "ans": 0,
+          "shortcut": "The 1st Constitutional Amendment Act (1951) added the Ninth Schedule to protect land reform laws",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 1st Constitutional Amendment Act (1951) added the Ninth Schedule to protect land reform laws."
+        },
+        {
+          "_dbId": "t1_2027_05_g25",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_26",
+          "q": "Under which Article can Parliament amend the Constitution?",
+          "opts": [
+            "Article 356",
+            "Article 360",
+            "Article 368",
+            "Article 370"
+          ],
+          "ans": 2,
+          "shortcut": "Article 368 (Part XX) lays down the procedure for constitutional amendments",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 368 (Part XX) lays down the procedure for constitutional amendments."
+        }
+      ]
+    }
+  ]
+}

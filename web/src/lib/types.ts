@@ -1,0 +1,198 @@
+export type ThemeMode = 'dark' | 'light' | 'sepia';
+export type TierMode = 'T1' | 'T2';
+export type DailyMode = 'FULL' | 'QUANT' | 'REASONING';
+export type DailyHours = 2 | 4 | 6;
+export type MistakeTag = 'Silly' | 'Formula' | 'Concept' | 'Time';
+
+export interface ChapterResumeState {
+  subject: 'Quant' | 'Reasoning' | 'English' | 'GS' | 'Computer';
+  quantBook?: 'aditya' | 'pinnacle';
+  topic: string;
+  pattern?: string;
+  lastQNum?: number;
+  updatedAt: number;
+}
+
+export interface ShadowEntry {
+  id: string;
+  level: number;
+  nextReviewTs?: number;
+  q?: string;
+  opts?: string[];
+  ans?: number;
+  sol?: string;
+  subject?: string;
+  pattern?: string;
+  createdTs?: number;
+  mistakeTag?: MistakeTag;
+  fixStreak?: number;
+}
+
+export interface SolvedRecord {
+  ok: boolean | number;
+  ts: number;
+  sec?: number;
+  subject?: string;
+  topic?: string;
+  pid?: string;
+  needFix?: boolean;
+  fixStreak?: number;
+  mistakeTag?: MistakeTag;
+}
+
+export interface LegacyCompatibleState {
+  theme: ThemeMode;
+  tierMode: TierMode;
+  hunterName: string;
+  streak: number;
+  totalSolved: number;
+  totalCorrect: number;
+  totalTimeSec: number;
+  todaySolvedDate: string;
+  todaySolvedCount: number;
+  projectedTier2: number;
+  targetExamDate: string;
+  quantBook?: 'aditya' | 'pinnacle';
+  chapterResume?: ChapterResumeState | null;
+  dailyActivity?: Record<string, number>;
+  _updatedAt?: number;
+  shadows: ShadowEntry[];
+  solvedById?: Record<string, SolvedRecord>;
+  starredIds?: string[];
+  mockHistory: Array<{
+    id?: string;
+    date?: string;
+    rawScore?: number;
+    maxScore?: number;
+    accuracy?: number;
+    avgSec?: number;
+    correct?: number;
+    wrong?: number;
+    skipped?: number;
+    tier?: TierMode;
+    title?: string;
+    sections?: Array<{
+      name: string;
+      subject: string;
+      correct: number;
+      wrong: number;
+      skipped: number;
+      total: number;
+    }>;
+  }>;
+  patternStats: Record<string, { mastered?: boolean }>;
+  owsProgress?: Record<string, { due?: string; box?: number; reps?: number }>;
+  gymBestQpm?: number;
+}
+
+export interface LeaderboardRow {
+  user_id: string | null;
+  display_name: string;
+  score: number;
+  max_score: number;
+  accuracy: number;
+  avg_sec: number;
+  format: string;
+  created_at: string;
+}
+
+export interface DailyPaperSpec {
+  mode: DailyMode;
+  tier: TierMode;
+  title: string;
+  shortLabel: string;
+  totalQs: number;
+  mins: number;
+  pos: number;
+  neg: number;
+  maxScore: number;
+  subtitle: string;
+}
+
+export function getIstDateStr(offsetDays = 0): string {
+  const ist = new Date(Date.now() + 19800000 + offsetDays * 86400000);
+  return ist.toISOString().slice(0, 10);
+}
+
+export function getPaperSpec(mode: DailyMode, tier: TierMode): DailyPaperSpec {
+  const isT2 = tier === 'T2';
+  if (mode === 'QUANT') {
+    return isT2
+      ? {
+          mode,
+          tier,
+          title: 'Daily Tier-2 Quant',
+          shortLabel: 'Quant',
+          totalQs: 30,
+          mins: 30,
+          pos: 3,
+          neg: 1,
+          maxScore: 90,
+          subtitle: '30 Qs · 30 min · +3 / −1',
+        }
+      : {
+          mode,
+          tier,
+          title: 'Daily Tier-1 Quant',
+          shortLabel: 'Quant',
+          totalQs: 25,
+          mins: 15,
+          pos: 2,
+          neg: 0.5,
+          maxScore: 50,
+          subtitle: '25 Qs · 15 min · +2 / −0.5',
+        };
+  }
+  if (mode === 'REASONING') {
+    return isT2
+      ? {
+          mode,
+          tier,
+          title: 'Daily Tier-2 Reasoning',
+          shortLabel: 'Reasoning',
+          totalQs: 30,
+          mins: 30,
+          pos: 3,
+          neg: 1,
+          maxScore: 90,
+          subtitle: '30 Qs · 30 min · +3 / −1',
+        }
+      : {
+          mode,
+          tier,
+          title: 'Daily Tier-1 Reasoning',
+          shortLabel: 'Reasoning',
+          totalQs: 25,
+          mins: 15,
+          pos: 2,
+          neg: 0.5,
+          maxScore: 50,
+          subtitle: '25 Qs · 15 min · +2 / −0.5',
+        };
+  }
+  return isT2
+    ? {
+        mode,
+        tier,
+        title: 'Daily Tier-2 Full Mock',
+        shortLabel: 'Full Mock',
+        totalQs: 150,
+        mins: 135,
+        pos: 3,
+        neg: 1,
+        maxScore: 390,
+        subtitle: '150 Qs · Official Tier-2 sectional timing · +3 / −1',
+      }
+    : {
+        mode,
+        tier,
+        title: 'Daily Tier-1 Full Mock',
+        shortLabel: 'Full Mock',
+        totalQs: 100,
+        mins: 60,
+        pos: 2,
+        neg: 0.5,
+        maxScore: 200,
+        subtitle: '100 Qs · 4×15 min sectional locks · +2 / −0.5',
+      };
+}

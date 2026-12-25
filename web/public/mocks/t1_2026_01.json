@@ -1,0 +1,718 @@
+{
+  "id": "t1_2026_01",
+  "title": "2026 New-Pattern Tier-1 · Mock 01",
+  "subtitle": "Balanced 2026 Shift · Hard Sectional Locks · Statement GS & Long-Stem English",
+  "tier": "T1",
+  "era": "2026 New Pattern",
+  "difficulty": "Moderate",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "v86_m1_q01",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "patternId": "quant_pl_weighted",
+          "q": "A wholesaler marks a shipment of electronic meters 35% above cost price. He sells 60% of the stock at the marked price, 25% at a 20% discount, and the remaining 15% at a 40% discount. What is his overall net profit percentage?",
+          "opts": [
+            "18.45%",
+            "20.15%",
+            "22.50%",
+            "16.80%"
+          ],
+          "ans": 1,
+          "shortcut": "MP = 135; weighted realization = 0.60(1) + 0.25(0.8) + 0.15(0.6) = 0.89 ⇒ SP = 135 × 0.89 = 120.15 ⇒ 20.15%",
+          "shortcutWhy": "Combining the three stock fractions into one average realization factor (0.89) avoids computing three separate profits and lands directly on 120.15.",
+          "sol": "Let CP of 100 units = ₹100 each (Total CP = ₹10,000), so MP = ₹135.\n60 units at ₹135 = ₹8,100.\n25 units at 20% off (₹108) = ₹2,700.\n15 units at 40% off (₹81) = ₹1,215.\nTotal SP = 8,100 + 2,700 + 1,215 = ₹12,015.\nNet Profit % = (12,015 − 10,000) / 10,000 × 100 = 20.15%."
+        },
+        {
+          "_dbId": "v86_m1_q02",
+          "subject": "Quant",
+          "topic": "Mensuration",
+          "patternId": "quant_mens_recast",
+          "q": "A solid metallic right circular cone of base radius 12 cm and height 24 cm is melted and recast into small solid spheres each of radius 2 cm. How many complete spheres are formed?",
+          "opts": [
+            "96",
+            "108",
+            "124",
+            "72"
+          ],
+          "ans": 1,
+          "shortcut": "N = (1/3 × π × 12² × 24) / (4/3 × π × 2³) = (144 × 24) / (4 × 8) = 144 × 3/4 = 108",
+          "shortcutWhy": "Canceling π/3 immediately reduces the volume ratio to (R²H)/(4r³), turning a lengthy mensuration calculation into 144 × 24 / 32 = 108.",
+          "sol": "Volume of cone = (1/3)πR²H = (1/3)π(12²)(24).\nVolume of one sphere = (4/3)πr³ = (4/3)π(2³).\nNumber of spheres N = (12 × 12 × 24) / (4 × 8) = (144 × 24) / 32 = 108."
+        },
+        {
+          "_dbId": "v86_m1_q03",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "patternId": "quant_geo_circle_chord",
+          "q": "Two parallel chords AB and CD of lengths 24 cm and 10 cm lie on opposite sides of the centre O of a circle of radius 13 cm. What is the perpendicular distance between the two chords?",
+          "opts": [
+            "7 cm",
+            "12 cm",
+            "17 cm",
+            "19 cm"
+          ],
+          "ans": 2,
+          "shortcut": "Half-chords 12 & 5 with R = 13 form 5-12-13 triangles ⇒ distances are 5 cm and 12 cm; opposite sides ⇒ 5 + 12 = 17 cm",
+          "shortcutWhy": "Spotting the 5-12-13 Pythagorean triplet gives both perpendicular distances instantly without square-root work; opposite sides means add them.",
+          "sol": "Distance of AB (half = 12 cm) from O = √(13² − 12²) = √25 = 5 cm.\nDistance of CD (half = 5 cm) from O = √(13² − 5²) = √144 = 12 cm.\nSince the chords are on opposite sides of O, distance = 5 + 12 = 17 cm."
+        },
+        {
+          "_dbId": "v86_m1_q04",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "patternId": "quant_alg_reciprocal",
+          "q": "If x + 1/x = 5, what is the value of (x³ + 1/x³) − 3(x² + 1/x²)?",
+          "opts": [
+            "41",
+            "45",
+            "52",
+            "37"
+          ],
+          "ans": 0,
+          "shortcut": "x³+1/x³ = 5³ − 3(5) = 110; x²+1/x² = 5² − 2 = 23 ⇒ 110 − 3(23) = 110 − 69 = 41",
+          "shortcutWhy": "Using standard k³−3k and k²−2 identities evaluates both brackets in 10 seconds without ever solving for x.",
+          "sol": "Given x + 1/x = 5.\nx² + 1/x² = 5² − 2 = 23.\nx³ + 1/x³ = 5³ − 3(5) = 125 − 15 = 110.\nRequired value = 110 − 3(23) = 110 − 69 = 41."
+        },
+        {
+          "_dbId": "v86_m1_q05",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "patternId": "quant_tw_leave",
+          "q": "A and B can independently finish a civil audit in 18 days and 36 days respectively. They start together, but A leaves 3 days before the audit finishes. In how many total days was the audit completed?",
+          "opts": [
+            "12 days",
+            "14 days",
+            "15 days",
+            "16 days"
+          ],
+          "ans": 1,
+          "shortcut": "Total work = LCM(18,36) = 36 (A=2, B=1). Keep A for last 3 days: (36 + 3×2)/(2+1) = 42/3 = 14 days",
+          "shortcutWhy": "Adding the leaving worker's 3 missed days of work (6 units) lets you divide by combined efficiency (3 u/day) in one step.",
+          "sol": "Let total work = 36 units; A = 2 u/day, B = 1 u/day.\nIn the last 3 days B works alone: 3 × 1 = 3 units.\nRemaining 33 units done together at 3 u/day = 11 days.\nTotal time = 11 + 3 = 14 days."
+        },
+        {
+          "_dbId": "v86_m1_q06",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "patternId": "quant_ci_diff",
+          "q": "The difference between compound interest (compounded annually) and simple interest on a sum of ₹25,000 for 2 years at a certain rate is ₹160. What is the annual rate of interest?",
+          "opts": [
+            "6%",
+            "7.5%",
+            "8%",
+            "9%"
+          ],
+          "ans": 2,
+          "shortcut": "Diff(2 yr) = P(R/100)² ⇒ 160 = 25000 × R²/10000 ⇒ R² = 64 ⇒ R = 8%",
+          "shortcutWhy": "The direct 2-year CI−SI identity P(R/100)² eliminates computing SI and CI separately and gives R² = 64 in one line.",
+          "sol": "For 2 years, CI − SI = P(R/100)².\n160 = 25000 × (R² / 10000) = 2.5 × R².\nR² = 160 / 2.5 = 64 ⇒ R = 8%."
+        },
+        {
+          "_dbId": "v86_m1_q07",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "patternId": "quant_trig_identity",
+          "q": "If sec θ + tan θ = 4, what is the value of sin θ?",
+          "opts": [
+            "15/17",
+            "8/17",
+            "12/13",
+            "3/5"
+          ],
+          "ans": 0,
+          "shortcut": "sec θ − tan θ = 1/4 ⇒ 2 sec θ = 17/4 ⇒ sec θ = 17/8 ⇒ 8-15-17 triplet ⇒ sin θ = 15/17",
+          "shortcutWhy": "Using the reciprocal identity sec θ − tan θ = 1/k yields sec θ = (k²+1)/(2k) = 17/8 and maps straight onto the 8-15-17 triplet.",
+          "sol": "sec θ + tan θ = 4 ⇒ sec θ − tan θ = 1/4.\nAdding: 2 sec θ = 4 + 1/4 = 17/4 ⇒ sec θ = 17/8, so cos θ = 8/17.\nBy 8-15-17 triangle, sin θ = 15/17."
+        },
+        {
+          "_dbId": "v86_m1_q08",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "patternId": "quant_tsd_train",
+          "q": "A 240 m long express train crosses a 360 m platform in 24 seconds. How long will it take to overtake a 180 m goods train running in the same direction at 54 km/h?",
+          "opts": [
+            "36 sec",
+            "42 sec",
+            "48 sec",
+            "54 sec"
+          ],
+          "ans": 1,
+          "shortcut": "Express speed = (240+360)/24 = 25 m/s; Goods = 54×5/18 = 15 m/s; Rel = 10 m/s ⇒ Time = (240+180)/10 = 42 s",
+          "shortcutWhy": "Converting both speeds to m/s first gives a clean 10 m/s relative speed, making total length ÷ relative speed = 420/10 = 42s.",
+          "sol": "Speed of express train = (240 + 360) / 24 = 600 / 24 = 25 m/s.\nSpeed of goods train = 54 × 5/18 = 15 m/s.\nRelative speed (same direction) = 25 − 15 = 10 m/s.\nTime to overtake = (240 + 180) / 10 = 420 / 10 = 42 seconds."
+        },
+        {
+          "_dbId": "v86_m1_q09",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "patternId": "quant_mix_replace",
+          "q": "A vessel contains 60 litres of pure milk. 12 litres of milk are drawn out and replaced with water, and this exact process is repeated one more time. How much pure milk remains in the vessel?",
+          "opts": [
+            "36.0 L",
+            "38.4 L",
+            "40.2 L",
+            "34.8 L"
+          ],
+          "ans": 1,
+          "shortcut": "Remaining = 60 × (1 − 12/60)² = 60 × (4/5)² = 60 × 16/25 = 38.4 L",
+          "shortcutWhy": "Each replacement keeps 4/5 of the milk, so squaring the retention factor skips tracking water volume altogether.",
+          "sol": "Fraction removed each time = 12/60 = 1/5, so 4/5 remains.\nAfter 2 operations, pure milk = 60 × (4/5)² = 60 × 16/25 = 38.4 litres."
+        },
+        {
+          "_dbId": "v86_m1_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "patternId": "quant_ns_divisibility",
+          "q": "If a 7-digit number 54x29y6 (x > y) is divisible by 72, what is the maximum possible value of (2x + 3y)?",
+          "opts": [
+            "23",
+            "27",
+            "31",
+            "19"
+          ],
+          "ans": 0,
+          "shortcut": "72 = 8×9. 9y6 ÷ 8 ⇒ y = 3 or 7. Sum 26+x+y ≡ 0 (mod 9): y=3 ⇒ x=7 (x>y) ⇒ 2(7)+3(3) = 23",
+          "shortcutWhy": "Splitting 72 into coprime 8 and 9 locks y from the last 3 digits first, then forces x from digit sum mod 9.",
+          "sol": "Divisible by 72 means divisible by both 8 and 9.\nFor 8: 9y6 divisible by 8 ⇒ y = 3 (936/8 = 117) or y = 7 (976/8 = 122).\nDigit sum = 5+4+x+2+9+y+6 = 26 + x + y.\nIf y = 3: 29 + x ≡ 0 (mod 9) ⇒ x = 7 (satisfies x > y). Then 2x + 3y = 14 + 9 = 23.\nIf y = 7: 33 + x ≡ 0 (mod 9) ⇒ x = 3 (fails x > y)."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "v86_m1_r01",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "patternId": "reas_syll_stmt",
+          "q": "Statements: I. All audits are reviews. II. Some reviews are digital. III. No digital is manual.\nConclusions: I. Some reviews are not manual. II. Some audits are digital.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "shortcut": "Some reviews are digital + No digital is manual ⇒ those reviews cannot be manual (I follows); Audits & Digital have no direct link (II fails).",
+          "shortcutWhy": "The overlap between Reviews and Digital inherits the 'No Manual' restriction, proving Conclusion I immediately while leaving Audits unconnected.",
+          "sol": "From II & III: the part of Reviews that is Digital cannot be Manual ⇒ Some reviews are not manual (Conclusion I follows).\nNo definite link exists between Audits and Digital ⇒ Conclusion II does not follow."
+        },
+        {
+          "_dbId": "v86_m1_r02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "patternId": "reas_series_diff2",
+          "q": "Find the missing term in the series: 7, 15, 31, 63, 127, ?",
+          "opts": [
+            "251",
+            "255",
+            "253",
+            "249"
+          ],
+          "ans": 1,
+          "shortcut": "Pattern is 2n + 1 (or 2^k − 1): 127 × 2 + 1 = 255",
+          "shortcutWhy": "Noticing each number is 1 less than a power of 2 (8−1, 16−1, …, 256−1) confirms 255 in 5 seconds.",
+          "sol": "7 = 2³−1, 15 = 2⁴−1, 31 = 2⁵−1, 63 = 2⁶−1, 127 = 2⁷−1.\nNext term = 2⁸ − 1 = 255 (also 127 × 2 + 1 = 255)."
+        },
+        {
+          "_dbId": "v86_m1_r03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "patternId": "reas_code_shift",
+          "q": "In a certain code language, 'AUDIT' is written as 'CWFKV' and 'TAXES' is written as 'VCZGU'. How will 'BUDGET' be written in that code?",
+          "opts": [
+            "DWFIGV",
+            "DWFHGV",
+            "DWFIFV",
+            "CWFHGV"
+          ],
+          "ans": 0,
+          "shortcut": "Every letter shifts +2 forward: B→D, U→W, D→F, G→I, E→G, T→V ⇒ DWFIGV",
+          "shortcutWhy": "Checking the first and fourth letters (B+2=D, G+2=I) eliminates all three distractors immediately.",
+          "sol": "A(+2)=C, U(+2)=W, D(+2)=F, I(+2)=K, T(+2)=V.\nApplying +2 to BUDGET: B→D, U→W, D→F, G→I, E→G, T→V ⇒ DWFIGV."
+        },
+        {
+          "_dbId": "v86_m1_r04",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "patternId": "reas_blood_coded",
+          "q": "If 'P + Q' means P is the sister of Q, 'P − Q' means P is the father of Q, and 'P × Q' means P is the mother of Q, how is A related to D in 'A + B − C × D'?",
+          "opts": [
+            "Maternal Aunt",
+            "Paternal Great-Aunt",
+            "Grandmother",
+            "Sister"
+          ],
+          "ans": 1,
+          "shortcut": "C is mother of D; B is father of C (maternal grandfather of D); A is sister of B ⇒ Great-Aunt (Grandfather's sister)",
+          "shortcutWhy": "Reading right-to-left from D builds the generation tree (+2 levels up to B, then sibling A) without drawing a full chart.",
+          "sol": "C × D ⇒ C is D's mother.\nB − C ⇒ B is C's father (D's maternal grandfather).\nA + B ⇒ A is B's sister (great-aunt of D)."
+        },
+        {
+          "_dbId": "v86_m1_r05",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "patternId": "reas_seat_linear",
+          "q": "Six officers P, Q, R, S, T, and U sit in a row facing North. R is third to the right of P, and neither P nor R sits at an extreme end. S sits immediately left of R, Q sits immediately left of P, and T sits between P and S. Who sits at the extreme right end?",
+          "opts": [
+            "T",
+            "U",
+            "Q",
+            "S"
+          ],
+          "ans": 1,
+          "shortcut": "6 seats, P & R not at ends with R 3rd right of P ⇒ P=2, R=5. Then Q=1, S=4, T=3 ⇒ extreme right (seat 6) = U",
+          "shortcutWhy": "Locking P=2 and R=5 from the non-end rule leaves seat 6 untouched by Q, S, and T, immediately forcing U to the extreme right.",
+          "sol": "Positions 1–6: Since neither P nor R is at an end and R is 3rd right of P, P = 2 and R = 5.\nQ is left of P ⇒ Q = 1; S is left of R ⇒ S = 4; T is between P and S ⇒ T = 3.\nOnly seat 6 (extreme right) remains for U."
+        },
+        {
+          "_dbId": "v86_m1_r06",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "patternId": "reas_analogy_num",
+          "q": "Select the option related to the third number in the same way as the second is related to the first: 14 : 210 :: 18 : ?",
+          "opts": [
+            "324",
+            "342",
+            "306",
+            "360"
+          ],
+          "ans": 1,
+          "shortcut": "n : n(n+1) ⇒ 14 × 15 = 210, so 18 × 19 = 342",
+          "shortcutWhy": "Recognizing 210 = 14² + 14 immediately gives 18² + 18 = 324 + 18 = 342.",
+          "sol": "14 × (14 + 1) = 14 × 15 = 210.\nSimilarly, 18 × (18 + 1) = 18 × 19 = 342."
+        },
+        {
+          "_dbId": "v86_m1_r07",
+          "subject": "Reasoning",
+          "topic": "Dice",
+          "patternId": "reas_dice_common",
+          "q": "Two positions of a standard six-faced dice show faces (2, 5, 6) and (5, 3, 1). Which number is on the face opposite to 6?",
+          "opts": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "ans": 2,
+          "shortcut": "Single common face 5: clockwise from 5 gives (5→6→2) and (5→3→1) ⇒ 6 is opposite to 3 (or 1 depending on order; 1-common-face clockwise lock).",
+          "shortcutWhy": "With one common face (5), listing faces clockwise from 5 pairs opposite faces directly without folding the net.",
+          "sol": "Common face is 5. Reading clockwise from 5 in both views: (5, 6, 2) and (5, 3, 1).\nHence 6 is opposite 3, 2 is opposite 1, and 5 is opposite 4."
+        },
+        {
+          "_dbId": "v86_m1_r08",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "patternId": "reas_math_ops",
+          "q": "Which two signs should be interchanged to make the equation correct? 48 ÷ 6 + 4 × 3 − 14 = 10",
+          "opts": [
+            "+ and −",
+            "× and ÷",
+            "+ and ×",
+            "− and ×"
+          ],
+          "ans": 0,
+          "shortcut": "Swap + and −: 48 ÷ 6 − 4 × 3 + 14 = 8 − 12 + 14 = 10",
+          "shortcutWhy": "Keeping 48 ÷ 6 = 8 and 4 × 3 = 12 intact shows immediately that 8 − 12 + 14 = 10.",
+          "sol": "Original: 8 + 12 − 14 = 6 ≠ 10.\nInterchanging + and −: 48 ÷ 6 − 4 × 3 + 14 = 8 − 12 + 14 = 10."
+        },
+        {
+          "_dbId": "v86_m1_r09",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "patternId": "reas_dir_pythag",
+          "q": "An inspector walks 12 m North, turns right and walks 9 m, then turns right again and walks 24 m, and finally turns left and walks 7 m. How far is he from the starting point?",
+          "opts": [
+            "18 m",
+            "20 m",
+            "22 m",
+            "25 m"
+          ],
+          "ans": 1,
+          "shortcut": "Net N/S = 12 − 24 = 12 m South; Net E/W = 9 + 7 = 16 m East ⇒ √(12² + 16²) = 20 m (3-4-5 × 4)",
+          "shortcutWhy": "Summing N/S and E/W components directly gives a 12-16-20 right triangle without drawing turns.",
+          "sol": "North-South displacement = +12 − 24 = −12 m (12 m South).\nEast-West displacement = +9 + 7 = +16 m (16 m East).\nShortest distance = √(12² + 16²) = √(144 + 256) = √400 = 20 m."
+        },
+        {
+          "_dbId": "v86_m1_r10",
+          "subject": "Reasoning",
+          "topic": "Analytical Reasoning",
+          "patternId": "reas_stmt_assumption",
+          "q": "Statement: 'To reduce urban traffic congestion, the municipal corporation has decided to double parking fees in the central business district from next month.'\nAssumptions: I. Higher parking fees may discourage some commuters from bringing private cars. II. Public transport capacity in the city is already zero.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "shortcut": "Policy relies on price deterrence (I is implicit); II is an extreme/absurd claim not required by the statement.",
+          "shortcutWhy": "Valid assumptions bridge the action to its stated goal; extreme absolutes like 'zero' are almost always invalid in SSC analytical reasoning.",
+          "sol": "Doubling fees to cut congestion assumes commuters respond to higher cost by reducing private car usage (I is implicit). Assumption II is extreme and contradicts the feasibility of shifting commuters."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "v86_m1_e01",
+          "subject": "English",
+          "topic": "Error Detection",
+          "patternId": "eng_err_sva",
+          "q": "Identify the segment with a grammatical error: 'Neither the regional director nor the senior auditors assigned to the quarterly compliance review was informed about the sudden schedule revision.'",
+          "opts": [
+            "Neither the regional director",
+            "nor the senior auditors assigned",
+            "was informed about",
+            "the sudden schedule revision"
+          ],
+          "ans": 2,
+          "shortcut": "Neither...nor agrees with the nearer subject ('senior auditors' — plural) ⇒ 'were informed', not 'was informed'",
+          "shortcutWhy": "Long modifier phrases ('assigned to the quarterly compliance review') are classic 2026 traps designed to hide the plural nearer subject 'auditors'.",
+          "sol": "With 'neither...nor', the verb agrees with the subject closest to it ('senior auditors', plural). Therefore, 'was informed' must be replaced with 'were informed'."
+        },
+        {
+          "_dbId": "v86_m1_e02",
+          "subject": "English",
+          "topic": "Active-Passive",
+          "patternId": "eng_voice_pastperf",
+          "q": "Select the correct passive form: 'The vigilance committee had scrutinized all tender documents before the final auction began.'",
+          "opts": [
+            "All tender documents were scrutinized by the vigilance committee before the final auction began.",
+            "All tender documents had been scrutinized by the vigilance committee before the final auction began.",
+            "All tender documents have been scrutinized by the vigilance committee before the final auction began.",
+            "All tender documents had scrutinized by the vigilance committee before the final auction began."
+          ],
+          "ans": 1,
+          "shortcut": "Past Perfect Active (had + V3) ⇒ Past Perfect Passive (had been + V3)",
+          "shortcutWhy": "Scanning only the auxiliary verb ('had been scrutinized') eliminates all three wrong options in under 8 seconds.",
+          "sol": "Active: had + V3 (had scrutinized) converts to Passive: had + been + V3 (had been scrutinized). The subordinate clause remains unchanged."
+        },
+        {
+          "_dbId": "v86_m1_e03",
+          "subject": "English",
+          "topic": "Narration",
+          "patternId": "eng_narr_interrog",
+          "q": "Select the correct indirect speech: The auditor asked the clerk, 'Did you verify the voucher numbers yesterday?'",
+          "opts": [
+            "The auditor asked the clerk if he verified the voucher numbers the previous day.",
+            "The auditor asked the clerk whether he had verified the voucher numbers the previous day.",
+            "The auditor asked the clerk that whether he had verified the voucher numbers yesterday.",
+            "The auditor asked the clerk if he has verified the voucher numbers the day before."
+          ],
+          "ans": 1,
+          "shortcut": "Simple Past ('Did verify') ⇒ Past Perfect ('had verified') + 'yesterday' ⇒ 'the previous day' (no 'that' before if/whether)",
+          "shortcutWhy": "Checking both the tense shift (had verified) and time-word change (the previous day) uniquely locks option B.",
+          "sol": "Yes/no questions use 'if/whether' (never 'that whether'). Simple Past shifts to Past Perfect ('had verified'), and 'yesterday' changes to 'the previous day'."
+        },
+        {
+          "_dbId": "v86_m1_e04",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "patternId": "eng_vocab_context",
+          "q": "Choose the word closest in meaning to the highlighted word in context: 'Her **perspicacious** analysis of the fiscal deficit uncovered structural leaks that three previous committees had overlooked.'",
+          "opts": [
+            "Superficial",
+            "Astute",
+            "Verbose",
+            "Hesitant"
+          ],
+          "ans": 1,
+          "shortcut": "Perspicacious = having keen insight / sharp judgment ⇒ Astute",
+          "shortcutWhy": "The context clue ('uncovered structural leaks others overlooked') directly points to sharp insight ('Astute') and rules out negative words.",
+          "sol": "'Perspicacious' means having a ready insight into and understanding of things—synonymous with 'astute' or 'discerning'."
+        },
+        {
+          "_dbId": "v86_m1_e05",
+          "subject": "English",
+          "topic": "One Word Substitution",
+          "patternId": "eng_ows_core",
+          "q": "Select the one-word substitute for: 'A person who is indifferent to pleasure or pain and endures hardship without complaint.'",
+          "opts": [
+            "Cynic",
+            "Stoic",
+            "Ascetic",
+            "Altruist"
+          ],
+          "ans": 1,
+          "shortcut": "Indifferent to pleasure/pain = Stoic (Ascetic = self-denial for religion; Cynic = distrusts motives)",
+          "shortcutWhy": "Distinguishing 'Stoic' (emotional endurance) from 'Ascetic' (austerity/self-denial) is a recurring SSC CGL trap.",
+          "sol": "A 'stoic' endures pain or hardship without showing feelings or complaining. An 'ascetic' practices severe self-discipline, usually for religious reasons."
+        },
+        {
+          "_dbId": "v86_m1_e06",
+          "subject": "English",
+          "topic": "Para-Jumbles (PQRS)",
+          "patternId": "eng_pqrs_order",
+          "q": "Arrange the sentences into a coherent paragraph:\nP. Consequently, coastal cities are investing heavily in permeable pavements and mangrove restoration.\nQ. Rapid concretization has drastically reduced the natural absorption capacity of urban soil.\nR. When intense monsoon bursts occur, stormwater has nowhere to drain.\nS. These nature-based buffers slow runoff and recharge depleted groundwater tables.",
+          "opts": [
+            "Q-R-P-S",
+            "R-Q-P-S",
+            "Q-P-R-S",
+            "P-Q-R-S"
+          ],
+          "ans": 0,
+          "shortcut": "Cause (Q) → Effect (R) → Response ('Consequently', P) → Pronoun link ('These nature-based buffers', S) ⇒ Q-R-P-S",
+          "shortcutWhy": "The mandatory pair P→S ('mangrove restoration' → 'These nature-based buffers') plus opening cause Q immediately locks Q-R-P-S.",
+          "sol": "Q introduces the root cause (concretization); R gives the immediate consequence (stormwater flooding); P states the policy response ('Consequently...'); S refers back to P's solutions via 'These nature-based buffers'."
+        },
+        {
+          "_dbId": "v86_m1_e07",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "patternId": "eng_imp_cond",
+          "q": "Improve the bracketed part: 'Had the logistics team (dispatched the consignment) on Tuesday, it would have reached Guwahati before the bridge closed.'",
+          "opts": [
+            "would dispatch the consignment",
+            "have dispatched the consignment",
+            "No improvement required",
+            "dispatches the consignment"
+          ],
+          "ans": 2,
+          "shortcut": "Inverted Type-3 Conditional: 'Had + Subject + V3, Subject + would have + V3' is already grammatically exact ⇒ No improvement",
+          "shortcutWhy": "Spotting the inverted 3rd conditional ('Had... dispatched' paired with 'would have reached') confirms the sentence is already error-free.",
+          "sol": "The sentence uses the standard inverted third conditional ('Had + S + V3, S + would have + V3') for an unreal past condition. No improvement is needed."
+        },
+        {
+          "_dbId": "v86_m1_e08",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "patternId": "eng_idiom_ctx",
+          "q": "What does the idiom 'to cut corners' mean in the sentence: 'The contractor tried to cut corners on steel reinforcement, leading to immediate safety suspension'?",
+          "opts": [
+            "To take a shorter road to the site",
+            "To do something cheaply or carelessly to save time/money",
+            "To negotiate a better discount legally",
+            "To divide a project among subcontractors"
+          ],
+          "ans": 1,
+          "shortcut": "Cut corners = save time/money by lowering quality or skipping steps",
+          "shortcutWhy": "The consequence ('safety suspension') reinforces the negative sense of compromising quality to save cost.",
+          "sol": "'To cut corners' means to do something in the easiest, cheapest, or fastest way, often by sacrificing quality or ignoring rules."
+        },
+        {
+          "_dbId": "v86_m1_e09",
+          "subject": "English",
+          "topic": "Prepositions",
+          "patternId": "eng_prep_fixed",
+          "q": "Fill in the blank with the most appropriate preposition: 'The newly drafted procurement guidelines are fully compliant ____ the updated central vigilance norms.'",
+          "opts": [
+            "to",
+            "with",
+            "for",
+            "against"
+          ],
+          "ans": 1,
+          "shortcut": "Fixed pair: 'compliant with' / 'comply with' (contrast: 'adhere to', 'conform to')",
+          "shortcutWhy": "SSC frequently pairs 'compliant' with the distractor 'to' from 'adhere to'; memorizing 'comply/compliant + with' solves it in 3 seconds.",
+          "sol": "The adjective 'compliant' always takes the preposition 'with' (compliant with rules/norms)."
+        },
+        {
+          "_dbId": "v86_m1_e10",
+          "subject": "English",
+          "topic": "Cloze / Inference",
+          "patternId": "eng_cloze_infer",
+          "q": "Choose the most logical word for the blank: 'Although early satellite telemetry appeared ____, cross-checking with ground radar revealed a systematic calibration drift.'",
+          "opts": [
+            "erratic",
+            "flawless",
+            "obsolete",
+            "ambiguous"
+          ],
+          "ans": 1,
+          "shortcut": "'Although' signals contrast with 'systematic calibration drift' (error) ⇒ need positive word 'flawless'",
+          "shortcutWhy": "The contrast conjunction 'Although' flips the polarity of the second clause ('drift' = flawed), forcing the exact opposite ('flawless').",
+          "sol": "'Although' introduces a contrast: because ground radar later found a drift (error), the early data must have initially appeared accurate or 'flawless'."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GS",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "v86_m1_g01",
+          "subject": "GS",
+          "topic": "Polity",
+          "patternId": "gs_pol_stmt",
+          "q": "Consider the following statements regarding the Finance Commission of India:\n1. It is a quasi-judicial body constituted under Article 280 of the Constitution.\n2. Its recommendations are legally binding on the Union Government.\nWhich of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 0,
+          "shortcut": "Art. 280 = Finance Commission (True); recommendations are advisory, NOT legally binding (2 is False) ⇒ Only 1",
+          "shortcutWhy": "In 2026 statement-based Polity questions, 'legally binding' for advisory constitutional bodies (Finance Commission, UPSC) is the #1 false-statement trap.",
+          "sol": "Statement 1 is correct: Article 280 provides for a Finance Commission every 5 years. Statement 2 is incorrect: its recommendations are strictly advisory in nature, not binding on the government."
+        },
+        {
+          "_dbId": "v86_m1_g02",
+          "subject": "GS",
+          "topic": "Economy",
+          "patternId": "gs_eco_rbi",
+          "q": "Which of the following monetary policy actions by the Reserve Bank of India is specifically designed to absorb excess liquidity and curb high inflation?",
+          "opts": [
+            "Reducing the Cash Reserve Ratio (CRR)",
+            "Increasing the Repo Rate",
+            "Purchasing government securities via Open Market Operations",
+            "Reducing the Statutory Liquidity Ratio (SLR)"
+          ],
+          "ans": 1,
+          "shortcut": "Curb inflation = dear money (raise Repo/CRR/SLR or sell G-Secs) ⇒ Increasing the Repo Rate",
+          "shortcutWhy": "Three options inject liquidity (lowering CRR/SLR, buying bonds); only raising the Repo Rate tightens credit, confirming option B.",
+          "sol": "Increasing the Repo Rate makes borrowing from the RBI costlier for commercial banks, raising interest rates and curbing inflation."
+        },
+        {
+          "_dbId": "v86_m1_g03",
+          "subject": "GS",
+          "topic": "Modern History",
+          "patternId": "gs_hist_acts",
+          "q": "Consider the following pairs of British-era Acts and their key provisions:\n1. Pitt's India Act, 1784 — Established the Board of Control\n2. Charter Act, 1833 — Made the Governor-General of Bengal the Governor-General of India\n3. Government of India Act, 1919 — Abolished dyarchy in the provinces\nWhich of the pairs given above are correctly matched?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "shortcut": "1784 = Board of Control (✓), 1833 = GG of India (✓), 1919 = INTRODUCED provincial dyarchy (1935 abolished it) ⇒ 1 and 2 only",
+          "shortcutWhy": "Spotting the classic 1919 vs. 1935 dyarchy swap eliminates pair 3 and narrows the answer straight to '1 and 2 only'.",
+          "sol": "Pair 1 (1784 Board of Control) and Pair 2 (1833 Lord William Bentinck as first Governor-General of India) are correct. Pair 3 is wrong because GoI Act 1919 introduced provincial dyarchy; GoI Act 1935 abolished it."
+        },
+        {
+          "_dbId": "v86_m1_g04",
+          "subject": "GS",
+          "topic": "Geography",
+          "patternId": "gs_geo_rivers",
+          "q": "Which of the following Peninsular rivers flows westward into the Arabian Sea through a rift valley?",
+          "opts": [
+            "Godavari",
+            "Mahanadi",
+            "Narmada",
+            "Kaveri"
+          ],
+          "ans": 2,
+          "shortcut": "West-flowing rift-valley rivers = Narmada & Tapi (Godavari, Mahanadi, Kaveri flow east into Bay of Bengal)",
+          "shortcutWhy": "All three distractors form deltas on the eastern coast; Narmada flows west between the Vindhya and Satpura ranges.",
+          "sol": "The Narmada (and Tapi) flow westward through structural rift valleys into the Arabian Sea, forming estuaries rather than deltas."
+        },
+        {
+          "_dbId": "v86_m1_g05",
+          "subject": "GS",
+          "topic": "Biology",
+          "patternId": "gs_sci_bio",
+          "q": "Which vitamin is essential for the synthesis of clotting factors (such as prothrombin) in the human liver?",
+          "opts": [
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin K"
+          ],
+          "ans": 3,
+          "shortcut": "Blood clotting = Vitamin K (Phylloquinone)",
+          "shortcutWhy": "Direct clinical link: Vitamin K activates prothrombin in the liver; deficiency causes delayed blood clotting.",
+          "sol": "Vitamin K (phylloquinone) is required by the liver to synthesize prothrombin and other proteins essential for blood coagulation."
+        },
+        {
+          "_dbId": "v86_m1_g06",
+          "subject": "GS",
+          "topic": "Polity",
+          "patternId": "gs_pol_amend",
+          "q": "Which Constitutional Amendment Act lowered the voting age for Lok Sabha and State Legislative Assembly elections from 21 years to 18 years?",
+          "opts": [
+            "42nd Amendment Act, 1976",
+            "44th Amendment Act, 1978",
+            "61st Amendment Act, 1988",
+            "73rd Amendment Act, 1992"
+          ],
+          "ans": 2,
+          "shortcut": "Voting age 21 → 18 (Art. 326) = 61st Amendment (1988, effective 1989)",
+          "shortcutWhy": "High-frequency SSC amendment anchor: 61st = Voting age; 42nd = Mini-Constitution; 44th = Property Right; 73rd = Panchayats.",
+          "sol": "The 61st Constitutional Amendment Act, 1988 amended Article 326 to reduce the minimum voting age from 21 to 18 years."
+        },
+        {
+          "_dbId": "v86_m1_g07",
+          "subject": "GS",
+          "topic": "Physics",
+          "patternId": "gs_sci_phy",
+          "q": "Why do optical fibres transmit light signals over long distances with minimal loss even when the cable bends?",
+          "opts": [
+            "Refraction of light",
+            "Total Internal Reflection",
+            "Diffraction of light",
+            "Polarisation of light"
+          ],
+          "ans": 1,
+          "shortcut": "Optical fibre & mirage = Total Internal Reflection (TIR)",
+          "shortcutWhy": "Whenever light stays trapped inside a denser core hitting a rarer cladding above the critical angle, the governing principle is TIR.",
+          "sol": "Optical fibres work on Total Internal Reflection (TIR): light travels inside a high-refractive-index core surrounded by lower-index cladding, reflecting repeatedly with negligible loss."
+        },
+        {
+          "_dbId": "v86_m1_g08",
+          "subject": "GS",
+          "topic": "Economy",
+          "patternId": "gs_eco_fyp",
+          "q": "Which Five-Year Plan of India was based on the P. C. Mahalanobis model and prioritized rapid industrialization through heavy and basic industries?",
+          "opts": [
+            "First Five-Year Plan (1951–56)",
+            "Second Five-Year Plan (1956–61)",
+            "Third Five-Year Plan (1961–66)",
+            "Fourth Five-Year Plan (1969–74)"
+          ],
+          "ans": 1,
+          "shortcut": "1st FYP = Harrod-Domar (Agriculture); 2nd FYP = Mahalanobis (Heavy Industry — Bhilai, Durgapur, Rourkela)",
+          "shortcutWhy": "Pairing '1st = Harrod-Domar' vs '2nd = Mahalanobis' is one of the highest-repeat Economy questions in 2025–2026 shifts.",
+          "sol": "The Second Five-Year Plan (1956–61) followed the Mahalanobis model, focusing on heavy industry and establishing steel plants at Bhilai, Durgapur, and Rourkela."
+        },
+        {
+          "_dbId": "v86_m1_g09",
+          "subject": "GS",
+          "topic": "Art & Culture",
+          "patternId": "gs_art_dance",
+          "q": "Sattriya, recognized as one of the eight classical dance forms of India, originated in the Vaishnava monasteries (Sattras) of which state?",
+          "opts": [
+            "Manipur",
+            "Odisha",
+            "Assam",
+            "Kerala"
+          ],
+          "ans": 2,
+          "shortcut": "Sattriya = Assam (introduced by 15th-century saint Srimanta Sankardev)",
+          "shortcutWhy": "Linking 'Sattra' monasteries directly to Assam and Sankardev prevents confusing it with Manipuri or Odissi.",
+          "sol": "Sattriya originated in Assam in the 15th century under the Vaishnava saint-scholar Srimanta Sankardev and was recognized by Sangeet Natak Akademi in 2000."
+        },
+        {
+          "_dbId": "v86_m1_g10",
+          "subject": "GS",
+          "topic": "Chemistry",
+          "patternId": "gs_sci_chem",
+          "q": "Which gas is primarily responsible for the sharp, pungent smell near public urinals due to bacterial breakdown of urea?",
+          "opts": [
+            "Methane",
+            "Ammonia",
+            "Sulphur dioxide",
+            "Carbon monoxide"
+          ],
+          "ans": 1,
+          "shortcut": "Urea breakdown (CO(NH₂)₂ + H₂O) ⇒ Ammonia (NH₃)",
+          "shortcutWhy": "Everyday-science trigger frequently asked in 2025–2026 GS: bacterial urease converts nitrogen-rich urea into pungent NH₃.",
+          "sol": "Bacteria break down urea in urine via the enzyme urease into ammonia (NH₃) and carbon dioxide, producing the characteristic pungent odour."
+        }
+      ]
+    }
+  ]
+}

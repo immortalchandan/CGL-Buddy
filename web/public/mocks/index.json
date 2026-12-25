@@ -1,0 +1,161 @@
+{
+  "version": "v102-16-tier1",
+  "papers": [
+    {
+      "id": "t1_2027_01",
+      "title": "2027 Target Tier-1 · Mock 01",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) calibrated on Oct 2026 Eduquity/AI shifts: multi-statement GA, situational & rule-check Reasoning, Coordinate/Circle Quant & long-stem English",
+      "tier": "T1",
+      "yearTag": "2027 Target · Post-2026 Analysis",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_01.json"
+    },
+    {
+      "id": "t1_2027_02",
+      "title": "2027 Target Tier-1 · Mock 02",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) high-variance Quant (Coordinate, Inradius, 3D, DI), analytical/exception Reasoning, multi-statement Polity/History/Science GA & contextual English",
+      "tier": "T1",
+      "yearTag": "2027 Target · High-Variance Shift",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_02.json"
+    },
+    {
+      "id": "t1_2026_01",
+      "file": "mocks/t1_2026_01.json",
+      "title": "2026 New-Pattern Tier-1 · Mock 01",
+      "subtitle": "Balanced 2026 Shift · Hard Sectional Locks · Statement GS & Long-Stem English",
+      "tier": "T1",
+      "era": "2026 New Pattern",
+      "difficulty": "Moderate",
+      "curatedCount": 40
+    },
+    {
+      "id": "t1_2026_02",
+      "file": "mocks/t1_2026_02.json",
+      "title": "2026 New-Pattern Tier-1 · Mock 02",
+      "subtitle": "Moderate-Hard 2026 Shift · Concept Quant, Analytical Puzzles & Multi-Statement GS",
+      "tier": "T1",
+      "era": "2026 New Pattern",
+      "difficulty": "Moderate-Hard",
+      "curatedCount": 40
+    },
+    {
+      "id": "t1_2027_03",
+      "title": "2027 Target Tier-1 · Mock 03",
+      "file": "mocks/t1_2027_03.json",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100
+    },
+    {
+      "id": "t1_2027_04",
+      "title": "2027 Target Tier-1 · Mock 04",
+      "file": "mocks/t1_2027_04.json",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100
+    },
+    {
+      "id": "t1_2027_05",
+      "title": "2027 Target Tier-1 · Mock 05",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Coordinate/Circle Quant, Voice/Narration English, Polity/History GS & Number Series/BODMAS Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_05.json"
+    },
+    {
+      "id": "t1_2027_06",
+      "title": "2027 Target Tier-1 · Mock 06",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — 3D Mensuration/Trig Quant, Grammar/OWS English, Geography/Science GS & Coding/Syllogism Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_06.json"
+    },
+    {
+      "id": "t1_2027_07",
+      "title": "2027 Target Tier-1 · Mock 07",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Arithmetic/Stats Quant, Idioms/Vocab English, Modern History/Economics GS & Blood Relations/Ranking Reasoning",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_07.json"
+    },
+    {
+      "id": "t1_2027_08",
+      "title": "2027 Target Tier-1 · Mock 08",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Full-Syllabus 2027 Grand Test across all high-frequency Tier-1 chapters with shortcuts",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_08.json"
+    },
+    {
+      "id": "t1_2027_09",
+      "title": "2027 Target Tier-1 · Mock 09",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Arithmetic Speed, Core Reasoning, Grammar & Static GK",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_09.json"
+    },
+    {
+      "id": "t1_2027_10",
+      "title": "2027 Target Tier-1 · Mock 10",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Advance Maths, Coding-Decoding, Cloze & Polity",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_10.json"
+    },
+    {
+      "id": "t1_2027_11",
+      "title": "2027 Target Tier-1 · Mock 11",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Ratio-Mixtures, Syllogism, Vocab & Modern History",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_11.json"
+    },
+    {
+      "id": "t1_2027_12",
+      "title": "2027 Target Tier-1 · Mock 12",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Geometry-Mensuration, Series, Idioms & Science",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_12.json"
+    },
+    {
+      "id": "t1_2027_13",
+      "title": "2027 Target Tier-1 · Mock 13",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — CI-SI & Algebra, Analogy, Voice-Narration & Economy",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_13.json"
+    },
+    {
+      "id": "t1_2027_14",
+      "title": "2027 Target Tier-1 · Mock 14",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Grand Full-Syllabus 2027 Tier-1 Exam Simulation",
+      "tier": "T1",
+      "yearTag": "2027 Target",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_14.json"
+    }
+  ]
+}
