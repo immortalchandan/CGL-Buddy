@@ -844,21 +844,20 @@
           "_dbId": "t1_2027_14_e1"
         },
         {
+          "id": "eq27_en_027",
           "subject": "English",
-          "topic": "One-Word Substitution",
-          "pattern": "Blackbook OWS",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nA person who is easily deceived or tricked",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Someone has stolen my bicycle from the station stand.'",
           "opts": [
-            "Credible",
-            "Gullible",
-            "Plausible",
-            "Shrewd"
+            "My bicycle had been stolen from the station stand.",
+            "My bicycle was stolen from the station stand.",
+            "My bicycle is being stolen from the station stand.",
+            "My bicycle has been stolen from the station stand."
           ],
-          "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Gullible: A person who is easily deceived or tricked.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Gullible.",
-          "shortcut": "Gullible = A person who is easily deceived or tricked",
-          "shortcutWhy": "One-Word Substitution",
-          "_dbId": "t1_2027_14_e2"
+          "ans": 3,
+          "shortcut": "Perfect → add 'BEEN' + V3.",
+          "sol": "Concept: Present perfect passive.\nStep-by-Step: has/have + V3 → has/have + BEEN + V3. Indefinite agent 'someone' is omitted.\nExam Shortcut: Perfect → add 'BEEN' + V3.\nCommon Trap: Changing 'has' to past 'was'."
         },
         {
           "subject": "English",
@@ -1184,21 +1183,20 @@
           "_dbId": "t1_2027_14_e21"
         },
         {
+          "id": "eq27_en_028",
           "subject": "English",
-          "topic": "Idioms & Phrases",
-          "pattern": "Blackbook Idioms",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Crocodile tears\"",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Who painted this magnificent mural?'",
           "opts": [
-            "Deep genuine sorrow",
-            "Sudden outburst of anger",
-            "Tears of joy",
-            "Insincere or hypocritical display of grief"
+            "By whom is this magnificent mural painted?",
+            "Who was painted this magnificent mural?",
+            "Whom was this magnificent mural painted by?",
+            "By whom was this magnificent mural painted?"
           ],
           "ans": 3,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Crocodile tears\" means: Insincere or hypocritical display of grief.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Insincere or hypocritical display of grief.",
-          "shortcut": "Crocodile tears = Insincere or hypocritical display of grief",
-          "shortcutWhy": "Idioms & Phrases",
-          "_dbId": "t1_2027_14_e22"
+          "shortcut": "Who → By whom + was/were.",
+          "sol": "Concept: Interrogative 'Who' passive.\nStep-by-Step: 'Who' → 'By whom + aux verb + obj + V3?'. Past simple 'painted' uses 'was'.\nExam Shortcut: Who → By whom + was/were.\nCommon Trap: Keeping present tense 'is'."
         },
         {
           "subject": "English",
@@ -1235,21 +1233,20 @@
           "_dbId": "t1_2027_14_e24"
         },
         {
+          "id": "eq27_en_029",
           "subject": "English",
-          "topic": "Idioms & Phrases",
-          "pattern": "Blackbook Idioms",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Face the music\"",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Close the main gate before sunset.'",
           "opts": [
-            "Attend a live concert",
-            "Ignore harsh criticism",
-            "Accept the unpleasant consequences of one's actions",
-            "Celebrate an easy win"
+            "The main gate was closed before sunset.",
+            "The main gate should closed before sunset.",
+            "Let the main gate be closed before sunset.",
+            "Let the main gate closed before sunset."
           ],
           "ans": 2,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Face the music\" means: Accept the unpleasant consequences of one's actions.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Accept the unpleasant consequences of one's actions.",
-          "shortcut": "Face the music = Accept the unpleasant consequences of one's actions",
-          "shortcutWhy": "Idioms & Phrases",
-          "_dbId": "t1_2027_14_e25"
+          "shortcut": "Command → Let + obj + be + V3.",
+          "sol": "Concept: Imperative passive.\nStep-by-Step: Command V1 + Object → 'Let + Object + be + V3'.\nExam Shortcut: Command → Let + obj + be + V3.\nCommon Trap: Forgetting 'be' before V3."
         }
       ]
     },
@@ -1463,21 +1460,20 @@
           "_dbId": "t1_2027_14_g12"
         },
         {
+          "id": "eq27_ga_027",
           "subject": "GA",
-          "topic": "General Science",
-          "pattern": "Science Core",
-          "q": "Which bacteria helps in nitrogen fixation in the root nodules of leguminous plants?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Which Governor-General introduced the 'Subsidiary Alliance' system to bring Indian princely states under British control?",
           "opts": [
-            "Lactobacillus",
-            "Rhizobium",
-            "E. coli",
-            "Streptococcus"
+            "Lord Dalhousie",
+            "Lord Cornwallis",
+            "Warren Hastings",
+            "Lord Wellesley"
           ],
-          "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Rhizobium converts atmospheric N2 into usable ammonia in legume root nodules.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Rhizobium.",
-          "shortcut": "Rhizobium converts atmospheric N2 into usable ammonia in legume root nodules",
-          "shortcutWhy": "General Science",
-          "_dbId": "t1_2027_14_g13"
+          "ans": 3,
+          "shortcut": "Wellesley = Subsidiary Alliance; Dalhousie = Lapse.",
+          "sol": "Concept: British expansion policies.\nStep-by-Step: Lord Wellesley used Subsidiary Alliance (first accepted by the Nizam of Hyderabad in 1798). Dalhousie used Doctrine of Lapse.\nExam Shortcut: Wellesley = Subsidiary Alliance; Dalhousie = Lapse.\nCommon Trap: Swapping Wellesley and Dalhousie."
         },
         {
           "subject": "GA",

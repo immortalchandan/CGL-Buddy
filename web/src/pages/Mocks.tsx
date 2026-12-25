@@ -997,7 +997,7 @@ export function Mocks() {
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                18 Tier-1 papers (100 Qs · 4×15m) + 1 Tier-2 Full Paper I (150 Qs · 30+30+40+20+15m). All papers include full 4-part detailed solutions.
+                21 Tier-1 papers (100 Qs · 4×15m) + 2 Tier-2 Full Papers (150 Qs · 30+30+40+20+15m). All papers are 100% unique with 4-part detailed solutions.
               </p>
             </div>
             <div

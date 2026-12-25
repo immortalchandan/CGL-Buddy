@@ -895,21 +895,20 @@
           "_dbId": "t1_2027_12_e4"
         },
         {
+          "id": "eq27_en_022",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "pattern": "Grammar Rules",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nI prefer tea (A) / more than coffee (B) / during late-night (C) / revision sessions. (D)",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'He is one of those players (A) / who always gives (B) / his best on field (C) / No error (D).'",
           "opts": [
-            "I prefer tea",
-            "during late-night",
-            "revision sessions.",
-            "more than coffee"
+            "(C)",
+            "(B) — gives → give",
+            "(D)",
+            "(A)"
           ],
-          "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Prefer' already implies comparison and takes 'to': 'prefer tea to coffee'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) more than coffee.",
-          "shortcut": "'Prefer' already implies comparison and takes 'to'",
-          "shortcutWhy": "Error Spotting & Grammar",
-          "_dbId": "t1_2027_12_e5"
+          "ans": 1,
+          "shortcut": "One of those [plural] who → PLURAL verb.",
+          "sol": "Concept: Relative pronoun antecedent.\nStep-by-Step: 'Who' refers to the plural antecedent 'those players', so the verb is plural ('give').\nExam Shortcut: One of those [plural] who → PLURAL verb.\nCommon Trap: Confusing with 'One of my friends works'."
         },
         {
           "subject": "English",
@@ -980,21 +979,20 @@
           "_dbId": "t1_2027_12_e9"
         },
         {
+          "id": "eq27_en_023",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "pattern": "Grammar Rules",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe majority of (A) / the questions was (B) / directly based on (C) / NCERT Class 9–10 concepts. (D)",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'I wish I was (A) / fluent enough to deliver (B) / the speech extempore (C) / No error (D).'",
           "opts": [
-            "the questions was",
-            "The majority of",
-            "directly based on",
-            "NCERT Class 9–10 concepts."
+            "(C)",
+            "(A) — was → were",
+            "(B)",
+            "(D)"
           ],
-          "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'The majority of + plural noun' takes a plural verb ('were').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) the questions was.",
-          "shortcut": "'The majority of + plural noun' takes a plural verb ('were').",
-          "shortcutWhy": "Error Spotting & Grammar",
-          "_dbId": "t1_2027_12_e10"
+          "ans": 1,
+          "shortcut": "Wish / As if → WERE.",
+          "sol": "Concept: Subjunctive mood for unreal wishes.\nStep-by-Step: After 'I wish' / 'As if' expressing an unreal present state, use 'were' for all subjects.\nExam Shortcut: Wish / As if → WERE.\nCommon Trap: Using indicative 'was'."
         },
         {
           "subject": "English",
@@ -1116,21 +1114,20 @@
           "_dbId": "t1_2027_12_e17"
         },
         {
+          "id": "eq27_en_024",
           "subject": "English",
-          "topic": "One-Word Substitution",
-          "pattern": "Blackbook OWS",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nOne who doubts the sincerity of human motives",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'The jury was unanimous (A) / in their verdict (B) / after three hours (C) / No error (D).'",
           "opts": [
-            "Stoic",
-            "Optimist",
-            "Philanthropist",
-            "Cynic"
+            "(B) — their → its",
+            "(A)",
+            "(C)",
+            "(D)"
           ],
-          "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Cynic: One who doubts the sincerity of human motives.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Cynic.",
-          "shortcut": "Cynic = One who doubts the sincerity of human motives",
-          "shortcutWhy": "One-Word Substitution",
-          "_dbId": "t1_2027_12_e18"
+          "ans": 0,
+          "shortcut": "United jury → was / its.",
+          "sol": "Concept: Collective noun pronoun consistency.\nStep-by-Step: Since 'was unanimous' treats the jury as one united body, the pronoun must be singular ('its').\nExam Shortcut: United jury → was / its.\nCommon Trap: Mixing singular verb with plural pronoun 'their'."
         },
         {
           "subject": "English",
@@ -1310,21 +1307,20 @@
           "_dbId": "t1_2027_12_g3"
         },
         {
+          "id": "eq27_ga_026",
           "subject": "GA",
-          "topic": "Geography & Environment",
-          "pattern": "Geo & Env Core",
-          "q": "Which wetland convention was signed in Iran in 1971 for conservation of wetlands of international importance?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Who authored the famous book 'Poverty and Un-British Rule in India' proposing the Drain of Wealth theory?",
           "opts": [
-            "Bonn Convention",
-            "Ramsar Convention",
-            "Basel Convention",
-            "Stockholm Convention"
+            "R.C. Dutt",
+            "Dadabhai Naoroji",
+            "Mahadev Govind Ranade",
+            "G.V. Joshi"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Ramsar Convention (2 Feb 1971, Ramsar, Iran); World Wetlands Day is observed on 2 February.\nExam Shortcut: Ramsar Convention (2 Feb 1971, Ramsar, Iran); World Wetlands Day is observed on 2 February\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Ramsar Convention.",
-          "shortcut": "Ramsar Convention (2 Feb 1971, Ramsar, Iran); World Wetlands Day is observed on 2 February",
-          "shortcutWhy": "Geography & Environment",
-          "_dbId": "t1_2027_12_g4"
+          "shortcut": "Drain Theory = Naoroji.",
+          "sol": "Concept: Economic nationalism in British India.\nStep-by-Step: Dadabhai Naoroji (Grand Old Man of India) quantified colonial drain of Indian wealth to Britain in 1901.\nExam Shortcut: Drain Theory = Naoroji.\nCommon Trap: R.C. Dutt wrote 'The Economic History of India'."
         },
         {
           "subject": "GA",

@@ -562,21 +562,20 @@
           "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. AIR = 28 × 2 = 56.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (B) 56."
         },
         {
-          "id": "t2m1_r_36456",
+          "id": "eq27_rmir_15",
           "subject": "Reasoning",
-          "topic": "Coded Blood Relations",
-          "year": 2027,
-          "shift": "Type-Wise Track",
-          "q": "Pointing to a photograph, Rohan said, 'She is the only daughter of the father of my mother.' How is the woman in the photograph related to Rohan?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 7:20. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Aunt",
-            "Mother",
-            "Sister",
-            "Cousin"
+            "4:50",
+            "5:40",
+            "4:40",
+            "3:40"
           ],
-          "ans": 1,
-          "shortcut": "Decode backwards from the speaker ('my'), marking generations vertically with (+/−).",
-          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: Father of Rohan's mother = Maternal grandfather. His ONLY daughter = Rohan's mother.\nExam Shortcut: Decode backwards from the speaker ('my'), marking generations vertically with (+/−).\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (B) Mother."
+          "ans": 2,
+          "shortcut": "11:60 − 7:20 = 4:40.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 7:20 = 4:40.\nExam Shortcut: 11:60 − 7:20 = 4:40.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37740",
@@ -613,21 +612,20 @@
           "sol": "Concept: Reasoning — Dice, Cube & Mirror/Folding (SSC CGL 2025/26 pattern).\nStep-by-Step: n = 5. Zero faces painted = (n - 2)^3 = 3^3 = 27.\nExam Shortcut: Write positions/clues clearly on rough paper and eliminate invalid options one by one.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) 27."
         },
         {
-          "id": "t2m1_r_36805",
+          "id": "eq27_rmir_16",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "In a code language, 'AUDIT' is coded as '3-23-6-11-22' (each letter's alphabet rank + 2). How is 'BANK' coded?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 6:40. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "4-3-16-13",
-            "3-2-15-12",
-            "4-3-15-13",
-            "4-4-16-13"
+            "5:20",
+            "5:30",
+            "6:20",
+            "4:20"
           ],
           "ans": 0,
-          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: B(2)+2=4, A(1)+2=3, N(14)+2=16, K(11)+2=13 -> 4-3-16-13.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) 4-3-16-13."
+          "shortcut": "11:60 − 6:40 = 5:20.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 6:40 = 5:20.\nExam Shortcut: 11:60 − 6:40 = 5:20.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37831",
@@ -647,21 +645,20 @@
           "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 144 ÷ 12 × 5 + 17 − 11 = 12 × 5 + 17 − 11 = 60 + 17 − 11 = 66.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (C) 66."
         },
         {
-          "id": "t2m1_r_36816",
+          "id": "eq27_rmir_17",
           "subject": "Reasoning",
-          "topic": "Word Analogy",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Select the related pair: Seismograph : Earthquake :: Anemometer : ?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 5:55. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Humidity",
-            "Wind Speed",
-            "Rainfall",
-            "Ocean Depth"
+            "6:05",
+            "5:05",
+            "7:05",
+            "6:15"
           ],
-          "ans": 1,
-          "shortcut": "Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.",
-          "sol": "Concept: Reasoning — Word Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: A seismograph measures earthquakes; an anemometer measures wind speed.\nExam Shortcut: Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.\nCommon Trap: Matching only 1 pair loosely without verifying the exact rule on both halves. Correct answer: (B) Wind Speed."
+          "ans": 0,
+          "shortcut": "11:60 − 5:55 = 6:05.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 5:55 = 6:05.\nExam Shortcut: 11:60 − 5:55 = 6:05.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37759",
@@ -783,38 +780,36 @@
           "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 84 ÷ 7 × 3 + 25 − 12 = 12 × 3 + 25 − 12 = 36 + 25 − 12 = 49.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) 49."
         },
         {
-          "id": "t2m1_r_36700",
+          "id": "eq27_rmir_18",
           "subject": "Reasoning",
-          "topic": "Analogy",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 01",
-          "q": "Select the option related to the third term in the same way as the second term is related to the first: α1 : β4 :: γ9 : ?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 4:20. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "δ12",
-            "δ16",
-            "ε16",
-            "δ25"
+            "6:40",
+            "8:40",
+            "7:50",
+            "7:40"
           ],
-          "ans": 1,
-          "shortcut": "Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.",
-          "sol": "Concept: Reasoning — Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Greek letters advance by 1: α -> β, so γ -> δ. Numbers are consecutive squares: 1² -> 2², so 3² (9) -> 4² (16). Answer: δ16.\nExam Shortcut: Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.\nCommon Trap: Matching only 1 pair loosely without verifying the exact rule on both halves. Correct answer: (B) δ16."
+          "ans": 3,
+          "shortcut": "11:60 − 4:20 = 7:40.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 4:20 = 7:40.\nExam Shortcut: 11:60 − 4:20 = 7:40.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
-          "id": "t2m1_r_37007",
+          "id": "eq27_rmir_19",
           "subject": "Reasoning",
-          "topic": "Statement & Conclusion",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Statement: Only candidates with a valid medical fitness certificate are permitted to participate in the high-altitude marathon.\nConclusion I: Anyone running in the high-altitude marathon holds a valid medical fitness certificate.\nConclusion II: Every person with a valid medical fitness certificate will participate in the marathon.",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 3:35. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Only I follows",
-            "Only II follows",
-            "Both follow",
-            "Neither follows"
+            "9:25",
+            "8:35",
+            "8:25",
+            "7:25"
           ],
-          "ans": 0,
-          "shortcut": "Eliminate extreme options ('only', 'never', 'permanently', 'all') and unstated groups.",
-          "sol": "Concept: Reasoning — Statement & Conclusion (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only valid-certificate holders may participate' implies every participant has one (I follows), not that every holder participates (II does not follow).\nExam Shortcut: Eliminate extreme options ('only', 'never', 'permanently', 'all') and unstated groups.\nCommon Trap: Letting outside opinion override what the statement explicitly proves. Correct answer: (A) Only I follows."
+          "ans": 2,
+          "shortcut": "11:60 − 3:35 = 8:25.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 3:35 = 8:25.\nExam Shortcut: 11:60 − 3:35 = 8:25.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37757",
@@ -970,21 +965,20 @@
           "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: The gender of Z and W is not given, so W can be either son-in-law or daughter-in-law.\nExam Shortcut: Decode backwards from the speaker ('my'), marking generations vertically with (+/−).\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (C) Either son-in-law or daughter-in-law."
         },
         {
-          "id": "t2m1_r_36907",
+          "id": "eq27_rmir_20",
           "subject": "Reasoning",
-          "topic": "Venn Diagram Logic",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Which Venn relationship best represents: 'Doctors, Surgeons, Tennis Players'?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 2:50. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "All Surgeons inside Doctors; Tennis Players intersects both",
-            "Three completely disjoint circles",
-            "Three concentric circles",
-            "Surgeons and Doctors disjoint; Tennis Players intersects both"
+            "9:10",
+            "9:20",
+            "10:10",
+            "8:10"
           ],
           "ans": 0,
-          "shortcut": "Write positions/clues clearly on rough paper and eliminate invalid options one by one.",
-          "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors.\nExam Shortcut: Write positions/clues clearly on rough paper and eliminate invalid options one by one.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) All Surgeons inside Doctors; Tennis Players intersects both."
+          "shortcut": "11:60 − 2:50 = 9:10.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 2:50 = 9:10.\nExam Shortcut: 11:60 − 2:50 = 9:10.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37705",
@@ -1004,21 +998,20 @@
           "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each term = previous × 2 + 2. Next = 126×2 + 2 = 254.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (D) 254."
         },
         {
-          "id": "t2m1_r_36899",
+          "id": "eq27_rmir_21",
           "subject": "Reasoning",
-          "topic": "Seating Arrangement",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Six friends A, B, C, D, E, F sit in a row facing North. C sits second to the right of A. F sits at the extreme right end. B sits between A and C. E sits to the immediate left of F. Who sits immediately to the right of C?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 1:25. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "D",
-            "E",
-            "B",
-            "A"
+            "10:45",
+            "9:35",
+            "11:35",
+            "10:35"
           ],
-          "ans": 0,
-          "shortcut": "Lock fixed end/opposite seats first; facing centre means Right = anticlockwise.",
-          "sol": "Concept: Reasoning — Seating Arrangement (SSC CGL 2025/26 pattern).\nStep-by-Step: F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C.\nExam Shortcut: Lock fixed end/opposite seats first; facing centre means Right = anticlockwise.\nCommon Trap: Reversing left and right when switching from North-facing to South-facing clues. Correct answer: (A) D."
+          "ans": 3,
+          "shortcut": "11:60 − 1:25 = 10:35.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 1:25 = 10:35.\nExam Shortcut: 11:60 − 1:25 = 10:35.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "id": "t2m1_r_37922",
@@ -1045,225 +1038,212 @@
       "mins": 40,
       "questions": [
         {
-          "id": "t2m1_e_37300",
+          "id": "eq27_en_032",
           "subject": "English",
-          "topic": "Idioms & Phrases",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Bury the hatchet\"",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The professor gave every trainee a printed handbook.'",
           "opts": [
-            "Hide a dangerous weapon",
-            "End a quarrel and make peace",
-            "Start a bitter rivalry",
-            "Postpone a meeting"
-          ],
-          "ans": 1,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Bury the hatchet\" means: End a quarrel and make peace.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) End a quarrel and make peace."
-        },
-        {
-          "id": "t2m1_e_37307",
-          "subject": "English",
-          "topic": "Idioms & Phrases",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Devil's advocate\"",
-          "opts": [
-            "Someone who argues an opposing view to test an idea",
-            "A corrupt lawyer",
-            "A loyal supporter",
-            "A silent observer"
-          ],
-          "ans": 0,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Devil's advocate\" means: Someone who argues an opposing view to test an idea.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) Someone who argues an opposing view to test an idea."
-        },
-        {
-          "id": "t2m1_e_37158",
-          "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nPriya said, \"I was reading the newspaper when the bell rang.\"",
-          "opts": [
-            "Priya said that she had been reading the newspaper when the bell rang.",
-            "Priya said that she was reading the newspaper when the bell had rung.",
-            "Priya said that she has been reading the newspaper when the bell rang.",
-            "Priya said that she read the newspaper when the bell rang."
-          ],
-          "ans": 0,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Past Continuous → Past Perfect Continuous in indirect speech. Correct indirect: Priya said that she had been reading the newspaper when the bell rang.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) Priya said that she had been reading the newspaper when the bell rang.."
-        },
-        {
-          "id": "t2m1_e_37215",
-          "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nShe gave me (A) / a very useful (B) / advice about solving (C) / cloze passages quickly. (D)",
-          "opts": [
-            "She gave me",
-            "advice about solving",
-            "cloze passages quickly.",
-            "a very useful"
+            "Every trainee is given a printed handbook by the professor.",
+            "Every trainee had been given a printed handbook by the professor.",
+            "A printed handbook gives every trainee by the professor.",
+            "Every trainee was given a printed handbook by the professor."
           ],
           "ans": 3,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Advice' is uncountable—never use 'a/an' directly before it ('a piece of useful advice' or 'very useful advice').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) a very useful."
+          "shortcut": "Past simple → was/were + V3.",
+          "sol": "Concept: Ditransitive verb passive (past simple).\nStep-by-Step: V2 'gave' → 'was/were + given'. Either indirect or direct object can become subject.\nExam Shortcut: Past simple → was/were + V3.\nCommon Trap: Changing past 'gave' to present 'is given'."
         },
         {
-          "id": "t2m1_e_37173",
+          "id": "eq27_en_033",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nNitin said, \"I used to wake up at five every morning.\"",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'We must preserve endangered wetlands for future generations.'",
           "opts": [
-            "Nitin said that he had used to wake up at five every morning.",
-            "Nitin said that he uses to wake up at five every morning.",
-            "Nitin said that he would used to wake up at five every morning.",
-            "Nitin said that he used to wake up at five every morning."
+            "Endangered wetlands are preserved for future generations.",
+            "Endangered wetlands must have been preserved for future generations.",
+            "Endangered wetlands should preserve for future generations.",
+            "Endangered wetlands must be preserved for future generations."
           ],
           "ans": 3,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'used to' does not change in indirect speech. Correct indirect: Nitin said that he used to wake up at five every morning.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) Nitin said that he used to wake up at five every morning.."
+          "shortcut": "Keep exact modal + BE + V3.",
+          "sol": "Concept: Modal verb passive.\nStep-by-Step: must + V1 → must + BE + V3.\nExam Shortcut: Keep exact modal + BE + V3.\nCommon Trap: Altering 'must' to 'should' or 'must have been'."
         },
         {
-          "id": "t2m1_e_37270",
+          "id": "eq27_en_034",
           "subject": "English",
-          "topic": "One-Word Substitution",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nSomething that is certain to happen and cannot be avoided",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the active voice: 'The faulty transformer had already been replaced by the crew.'",
           "opts": [
-            "Imminent",
-            "Inevitable",
-            "Invincible",
-            "Irrevocable"
-          ],
-          "ans": 1,
-          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Inevitable: Something that is certain to happen and cannot be avoided.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (B) Inevitable."
-        },
-        {
-          "id": "t2m1_e_36916",
-          "subject": "English",
-          "topic": "Para-Jumble (PQRS)",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Arrange P, Q, R, S into a coherent paragraph:\nP. Consequently, coastal cities are investing heavily in mangrove restoration.\nQ. Rising sea levels have intensified storm surges along tropical coastlines.\nR. Unlike concrete seawalls, mangrove roots absorb wave energy while trapping sediment.\nS. This natural barrier lowers maintenance costs and revives local fisheries.",
-          "opts": [
-            "QPRS",
-            "QRPS",
-            "PQRS",
-            "QPSR"
-          ],
-          "ans": 0,
-          "shortcut": "Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.",
-          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS.\nExam Shortcut: Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) QPRS."
-        },
-        {
-          "id": "t2m1_e_36726",
-          "subject": "English",
-          "topic": "Idioms and Phrases",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 01",
-          "q": "Select the most appropriate meaning of the idiom: 'The newly launched commuter rail line proved to be a **white elephant** for the cash-strapped municipality.'",
-          "opts": [
-            "A rare heritage landmark that attracts tourism",
-            "A costly possession whose maintenance outweighs its usefulness",
-            "An unexpectedly fast and profitable public project",
-            "A temporary measure adopted during emergencies"
-          ],
-          "ans": 1,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms and Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: Idiom 'white elephant' refers to a burdensome, expensive possession that costs more to maintain than the benefit it provides.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) A costly possession whose maintenance outweighs its usefulness."
-        },
-        {
-          "id": "t2m1_e_37155",
-          "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nThe manager said to the staff, \"We should reduce turnaround time.\"",
-          "opts": [
-            "The manager told the staff that we should reduce turnaround time.",
-            "The manager told the staff that they should reduce turnaround time.",
-            "The manager said to the staff that they would reduce turnaround time.",
-            "The manager told to the staff that they should reduce turnaround time."
-          ],
-          "ans": 1,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'said to' → 'told' (no 'to'); 'should' stays 'should'; 'we' → 'they'. Correct indirect: The manager told the staff that they should reduce turnaround time.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) The manager told the staff that they should reduce turnaround time.."
-        },
-        {
-          "id": "t2m1_e_36931",
-          "subject": "English",
-          "topic": "Idiom & Phrase",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Select the meaning of the idiom 'To throw down the gauntlet':",
-          "opts": [
-            "To surrender unconditionally",
-            "To issue a formal challenge",
-            "To hide an embarrassing mistake",
-            "To celebrate an unexpected victory"
-          ],
-          "ans": 1,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idiom & Phrase (SSC CGL 2025/26 pattern).\nStep-by-Step: 'To throw down the gauntlet' means to challenge someone to a contest or argument.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) To issue a formal challenge."
-        },
-        {
-          "id": "t2m1_e_37210",
-          "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nI have been knowing (A) / my study partner (B) / since our first (C) / year of college. (D)",
-          "opts": [
-            "my study partner",
-            "since our first",
-            "I have been knowing",
-            "year of college."
+            "The crew has already replaced the faulty transformer.",
+            "The crew was already replacing the faulty transformer.",
+            "The crew had already replaced the faulty transformer.",
+            "The crew already replaced the faulty transformer."
           ],
           "ans": 2,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Stative verb 'know' is not used in continuous tenses → 'I have known'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) I have been knowing."
+          "shortcut": "Remove 'been', keep 'had'.",
+          "sol": "Concept: Past perfect passive → active.\nStep-by-Step: had + been + V3 → had + V3.\nExam Shortcut: Remove 'been', keep 'had'.\nCommon Trap: Shifting 'had' to 'has'."
         },
         {
-          "id": "t2m1_e_37248",
+          "id": "eq27_en_035",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nNeither the director (A) / nor the secretary (B) / were present at (C) / the emergency briefing. (D)",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Do the guards check every visitor's pass?'",
           "opts": [
-            "were present at",
-            "Neither the director",
-            "nor the secretary",
-            "the emergency briefing."
+            "Are every visitor's pass checked by the guards?",
+            "Is every visitor's pass checked by the guards?",
+            "Does every visitor's pass checked by the guards?",
+            "Was every visitor's pass checked by the guards?"
           ],
-          "ans": 0,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Both subjects are singular → singular verb 'was present at'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) were present at."
+          "ans": 1,
+          "shortcut": "Do/Does → Is/Am/Are + V3.",
+          "sol": "Concept: Present simple interrogative passive.\nStep-by-Step: Singular subject 'every visitor's pass' takes 'Is + V3'.\nExam Shortcut: Do/Does → Is/Am/Are + V3.\nCommon Trap: Pluralizing 'Are' because of 'guards'."
         },
         {
-          "id": "t2m1_e_37200",
+          "id": "eq27_en_036",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nI am looking forward (A) / to meet the newly (B) / appointed regional director (C) / next Monday morning. (D)",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'He knows the exact solution to this puzzle.'",
           "opts": [
-            "to meet the newly",
-            "I am looking forward",
-            "appointed regional director",
-            "next Monday morning."
+            "The exact solution to this puzzle is known by him.",
+            "The exact solution to this puzzle was known by him.",
+            "The exact solution to this puzzle is known to him.",
+            "The exact solution to this puzzle is knowing to him."
+          ],
+          "ans": 2,
+          "shortcut": "Known TO; Interested IN; Surprised AT.",
+          "sol": "Concept: Non-'by' passive preposition.\nStep-by-Step: 'Know' takes 'to' (not 'by') in passive voice: 'known to him'.\nExam Shortcut: Known TO; Interested IN; Surprised AT.\nCommon Trap: Using 'by him' after 'known'."
+        },
+        {
+          "id": "eq27_en_037",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The heavy rain surprised all the tourists.'",
+          "opts": [
+            "All the tourists were surprised at the heavy rain.",
+            "All the tourists had been surprised at the heavy rain.",
+            "All the tourists were surprising at the heavy rain.",
+            "All the tourists are surprised by the heavy rain."
           ],
           "ans": 0,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) to meet the newly."
+          "shortcut": "Surprised AT + past 'were'.",
+          "sol": "Concept: Past simple + fixed preposition.\nStep-by-Step: 'Surprised' takes 'at' (not 'by') for events/situations.\nExam Shortcut: Surprised AT + past 'were'.\nCommon Trap: Keeping present tense 'are'."
+        },
+        {
+          "id": "eq27_en_038",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Nobody can solve this riddle in five seconds.'",
+          "opts": [
+            "This riddle could not be solved in five seconds.",
+            "This riddle cannot be solved in five seconds.",
+            "This riddle cannot solve in five seconds.",
+            "This riddle can be solved in five seconds."
+          ],
+          "ans": 1,
+          "shortcut": "Nobody can → cannot be + V3.",
+          "sol": "Concept: Negative indefinite subject passive.\nStep-by-Step: 'Nobody can' transforms into 'cannot be + V3' to preserve negation.\nExam Shortcut: Nobody can → cannot be + V3.\nCommon Trap: Dropping 'not' flips the meaning!"
+        },
+        {
+          "id": "eq27_en_039",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'She bought two silk sarees from Varanasi.'",
+          "opts": [
+            "Two silk sarees was bought by her from Varanasi.",
+            "Two silk sarees are bought by her from Varanasi.",
+            "Two silk sarees had been bought by her from Varanasi.",
+            "Two silk sarees were bought by her from Varanasi."
+          ],
+          "ans": 3,
+          "shortcut": "Past simple plural → were + V3.",
+          "sol": "Concept: Past simple passive with plural object.\nStep-by-Step: Plural 'sarees' requires 'were + bought'.\nExam Shortcut: Past simple plural → were + V3.\nCommon Trap: Using singular 'was'."
+        },
+        {
+          "id": "eq27_en_040",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the active voice: 'A new metro corridor is being constructed by the agency.'",
+          "opts": [
+            "The agency has constructed a new metro corridor.",
+            "The agency constructs a new metro corridor.",
+            "The agency was constructing a new metro corridor.",
+            "The agency is constructing a new metro corridor."
+          ],
+          "ans": 3,
+          "shortcut": "Drop 'being', restore V-ing.",
+          "sol": "Concept: Present continuous passive → active.\nStep-by-Step: is being + V3 → is + V-ing.\nExam Shortcut: Drop 'being', restore V-ing.\nCommon Trap: Changing tense to simple present."
+        },
+        {
+          "id": "eq27_en_041",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Please keep your mobile phone on silent mode.'",
+          "opts": [
+            "Your mobile phone must be kept on silent mode.",
+            "You were requested to keep your mobile phone on silent mode.",
+            "Let your mobile phone be requested silent mode.",
+            "You are requested to keep your mobile phone on silent mode."
+          ],
+          "ans": 3,
+          "shortcut": "Please → You are requested to.",
+          "sol": "Concept: Polite request imperative.\nStep-by-Step: 'Please + V1' changes to 'You are requested to + V1'.\nExam Shortcut: Please → You are requested to.\nCommon Trap: Using past 'were requested'."
+        },
+        {
+          "id": "eq27_en_042",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'Did they deliver the parcel on Tuesday?'",
+          "opts": [
+            "Had the parcel been delivered on Tuesday?",
+            "Was the parcel delivered on Tuesday?",
+            "Were the parcel delivered on Tuesday?",
+            "Is the parcel delivered on Tuesday?"
+          ],
+          "ans": 1,
+          "shortcut": "Did → Was/Were + V3.",
+          "sol": "Concept: Past simple yes/no question.\nStep-by-Step: Did + V1 → Was/Were + obj + V3? ('parcel' is singular → Was).\nExam Shortcut: Did → Was/Were + V3.\nCommon Trap: Using 'Is' (present)."
+        },
+        {
+          "id": "eq27_en_043",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The manager has cancelled all Friday meetings.'",
+          "opts": [
+            "All Friday meetings are cancelled by the manager.",
+            "All Friday meetings were cancelled by the manager.",
+            "All Friday meetings have been cancelled by the manager.",
+            "All Friday meetings has been cancelled by the manager."
+          ],
+          "ans": 2,
+          "shortcut": "Plural obj → HAVE been + V3.",
+          "sol": "Concept: Present perfect plural passive.\nStep-by-Step: Plural 'meetings' shifts 'has' → 'have been + V3'.\nExam Shortcut: Plural obj → HAVE been + V3.\nCommon Trap: Leaving singular 'has'."
+        },
+        {
+          "id": "eq27_en_044",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The storm damaged fifty houses along the coast.'",
+          "opts": [
+            "Fifty houses along the coast were damaged by the storm.",
+            "Fifty houses along the coast have been damaged by the storm.",
+            "Fifty houses along the coast are damaged by the storm.",
+            "Fifty houses along the coast was damaged by the storm."
+          ],
+          "ans": 0,
+          "shortcut": "V2 → were + V3.",
+          "sol": "Concept: Past simple passive.\nStep-by-Step: Past 'damaged' → 'were damaged'.\nExam Shortcut: V2 → were + V3.\nCommon Trap: Using 'are' instead of 'were'."
         },
         {
           "id": "t2m1_e_37351",
@@ -1283,55 +1263,52 @@
           "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Sagacious = having keen mental discernment and good judgment (wise).\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Wise."
         },
         {
-          "id": "t2m1_e_36831",
+          "id": "eq27_en_045",
           "subject": "English",
-          "topic": "Vocabulary",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Select the closest synonym of the highlighted word: 'The economist offered a **pragmatic** roadmap that balanced fiscal discipline with infrastructure spending.'",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the active voice: 'The anthem will be sung by the choir at noon.'",
           "opts": [
-            "Idealistic",
-            "Practical",
-            "Reckless",
-            "Theoretical"
+            "The choir would sing the anthem at noon.",
+            "The choir sings the anthem at noon.",
+            "The choir is singing the anthem at noon.",
+            "The choir will sing the anthem at noon."
           ],
-          "ans": 1,
-          "shortcut": "Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.",
-          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Pragmatic' means practical and focused on realistic results rather than pure theory.\nExam Shortcut: Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Practical."
+          "ans": 3,
+          "shortcut": "Drop 'be', keep 'will'.",
+          "sol": "Concept: Future simple passive → active.\nStep-by-Step: will be + V3 → will + V1.\nExam Shortcut: Drop 'be', keep 'will'.\nCommon Trap: Using 'would'."
         },
         {
-          "id": "t2m1_e_37198",
+          "id": "eq27_en_046",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nHe prevented his teammate (A) / to make a hasty (B) / guess in the (C) / final two minutes. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: He said to me, 'Where do you live?'",
           "opts": [
-            "He prevented his teammate",
-            "guess in the",
-            "to make a hasty",
-            "final two minutes."
+            "He asked me where I lived.",
+            "He told me where I lived.",
+            "He asked me where I live.",
+            "He asked me where did I live."
           ],
-          "ans": 2,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed structure: 'prevent someone FROM + V-ing' ('from making').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) to make a hasty."
+          "ans": 0,
+          "shortcut": "WH + Subject + Past Verb (no 'did').",
+          "sol": "Concept: Interrogative WH-question backshift.\nStep-by-Step: Keep WH-word, drop 'do/did', convert to assertive order (S + V) and backshift present → past.\nExam Shortcut: WH + Subject + Past Verb (no 'did').\nCommon Trap: Keeping question word order 'where did I live'."
         },
         {
-          "id": "t2m1_e_36823",
+          "id": "eq27_en_047",
           "subject": "English",
-          "topic": "Vocabulary",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Select the closest synonym of the highlighted word: 'The audit team found **discrepancies** between the warehouse dispatch register and the invoiced quantities.'",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: She said, 'I am preparing for the Tier-2 exam now.'",
           "opts": [
-            "Agreements",
-            "Inconsistencies",
-            "Endorsements",
-            "Certainties"
+            "She said that she is preparing for the Tier-2 exam now.",
+            "She said that she had prepared for the Tier-2 exam then.",
+            "She said that she was preparing for the Tier-2 exam now.",
+            "She said that she was preparing for the Tier-2 exam then."
           ],
-          "ans": 1,
-          "shortcut": "Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.",
-          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Discrepancies' are differences or mismatches between figures that should agree, making 'Inconsistencies' the exact synonym.\nExam Shortcut: Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Inconsistencies."
+          "ans": 3,
+          "shortcut": "now→then, am/is→was.",
+          "sol": "Concept: Present continuous backshift + time adverb.\nStep-by-Step: 'am preparing' → 'was preparing', 'now' → 'then'.\nExam Shortcut: now→then, am/is→was.\nCommon Trap: Forgetting to change 'now' to 'then'."
         },
         {
           "id": "t2m1_e_37349",
@@ -1351,55 +1328,52 @@
           "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Nefarious = wicked or criminal.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Wicked."
         },
         {
-          "id": "t2m1_e_37299",
+          "id": "eq27_en_048",
           "subject": "English",
-          "topic": "Idioms & Phrases",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Burn one's bridges\"",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: The doctor said to the patient, 'Do not skip your evening dose.'",
           "opts": [
-            "Destroy any chance of returning to an earlier state",
-            "Build a new alliance",
-            "Cross a difficult river",
-            "Save money cautiously"
+            "The doctor told the patient do not skip his evening dose.",
+            "The doctor asked the patient did not skip his evening dose.",
+            "The doctor advised the patient to not skip his evening dose.",
+            "The doctor advised the patient not to skip his evening dose."
           ],
-          "ans": 0,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Burn one's bridges\" means: Destroy any chance of returning to an earlier state.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) Destroy any chance of returning to an earlier state."
+          "ans": 3,
+          "shortcut": "Don't → NOT TO (before 'to').",
+          "sol": "Concept: Negative imperative narration.\nStep-by-Step: 'Do not + V1' → 'advised/ordered + obj + NOT TO + V1'.\nExam Shortcut: Don't → NOT TO (before 'to').\nCommon Trap: Writing 'to not' or keeping 'do not'."
         },
         {
-          "id": "t2m1_e_37192",
+          "id": "eq27_en_049",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nHe congratulated me (A) / for securing an (B) / all-India rank within (C) / the top hundred. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Riya said, 'I finished the project yesterday.'",
           "opts": [
-            "for securing an",
-            "He congratulated me",
-            "all-India rank within",
-            "the top hundred."
+            "Riya said that she had finished the project yesterday.",
+            "Riya said that she finished the project yesterday.",
+            "Riya said that she had finished the project the previous day.",
+            "Riya said that she has finished the project the previous day."
           ],
-          "ans": 0,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed preposition: 'congratulate someone ON something', never 'for'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) for securing an."
+          "ans": 2,
+          "shortcut": "V2 → had+V3; yesterday → previous day.",
+          "sol": "Concept: Past simple backshift.\nStep-by-Step: V2 → had + V3; 'yesterday' → 'the previous day'.\nExam Shortcut: V2 → had+V3; yesterday → previous day.\nCommon Trap: Leaving 'yesterday' unchanged."
         },
         {
-          "id": "t2m1_e_37221",
+          "id": "eq27_en_050",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe train had left (A) / the platform before (B) / we had reached (C) / the railway station. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: He said to her, 'Have you booked the tickets?'",
           "opts": [
-            "The train had left",
-            "we had reached",
-            "the platform before",
-            "the railway station."
+            "He asked her if she has booked the tickets.",
+            "He asked her if she had booked the tickets.",
+            "He asked her had she booked the tickets.",
+            "He told her that she had booked the tickets."
           ],
           "ans": 1,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Two past actions: earlier action takes Past Perfect ('had left'), later action takes Simple Past ('reached').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (B) we had reached."
+          "shortcut": "Yes/No Q → if/whether + S + had.",
+          "sol": "Concept: Yes/No question narration.\nStep-by-Step: Use 'if/whether', assertive order (S + V), and backshift 'have' → 'had'.\nExam Shortcut: Yes/No Q → if/whether + S + had.\nCommon Trap: Keeping inverted 'had she'."
         },
         {
           "id": "t2m1_e_37313",
@@ -1419,38 +1393,36 @@
           "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Herculean task\" means: A job requiring enormous strength or effort.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (C) A job requiring enormous strength or effort."
         },
         {
-          "id": "t2m1_e_37187",
+          "id": "eq27_en_051",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nAlthough he worked (A) / tirelessly for months, (B) / but he could not (C) / clear the typing cutoff. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: The captain exclaimed, 'Hurrah! We have won the championship!'",
           "opts": [
-            "Although he worked",
-            "tirelessly for months,",
-            "clear the typing cutoff.",
-            "but he could not"
-          ],
-          "ans": 3,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Although/Though' pairs with 'yet' or a comma—never with 'but'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) but he could not."
-        },
-        {
-          "id": "t2m1_e_37031",
-          "subject": "English",
-          "topic": "Error Detection",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Identify the segment with a grammatical error: 'Unless you do not submit (A) / the signed indemnity form, (B) / your reimbursement claim (C) / cannot be processed. (D)'",
-          "opts": [
-            "Unless you do not submit",
-            "the signed indemnity form,",
-            "your reimbursement claim",
-            "cannot be processed"
+            "The captain exclaimed with joy that they had won the championship.",
+            "The captain said with joy that they have won the championship.",
+            "The captain exclaimed with sorrow that they had won the championship.",
+            "The captain exclaimed with joy that we had won the championship."
           ],
           "ans": 0,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: Segment A should be 'Unless you submit'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) Unless you do not submit."
+          "shortcut": "Hurrah = joy; Alas = sorrow.",
+          "sol": "Concept: Exclamatory sentence narration.\nStep-by-Step: 'Hurrah!' → 'exclaimed with joy'; 'we have won' → 'they had won'.\nExam Shortcut: Hurrah = joy; Alas = sorrow.\nCommon Trap: Keeping 'have won' or 'we'."
+        },
+        {
+          "id": "eq27_en_052",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Mother said, 'Honesty is the best policy.'",
+          "opts": [
+            "Mother said that honesty was the best policy.",
+            "Mother asked if honesty is the best policy.",
+            "Mother said that honesty is the best policy.",
+            "Mother told that honesty is the best policy."
+          ],
+          "ans": 2,
+          "shortcut": "Universal truth = NO tense change.",
+          "sol": "Concept: Universal truth / proverb.\nStep-by-Step: Proverbs and universal facts do NOT backshift tense even after 'said'.\nExam Shortcut: Universal truth = NO tense change.\nCommon Trap: Backshifting 'is' → 'was'."
         },
         {
           "id": "t2m1_e_37359",
@@ -1470,157 +1442,148 @@
           "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Hostile is Friendly.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Friendly."
         },
         {
-          "id": "t2m1_e_37186",
+          "id": "eq27_en_053",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe furnitures in (A) / the newly renovated (B) / reading room look (C) / sleek and durable. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: The coach said to us, 'Practice hard every morning.'",
           "opts": [
-            "the newly renovated",
-            "reading room look",
-            "The furnitures in",
-            "sleek and durable."
+            "The coach said us to practice hard every morning.",
+            "The coach told us that practice hard every morning.",
+            "The coach asked us if we practiced hard every morning.",
+            "The coach urged us to practice hard every morning."
           ],
-          "ans": 2,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Furniture' is an uncountable noun (never 'furnitures') and takes singular verb 'looks'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) The furnitures in."
+          "ans": 3,
+          "shortcut": "Command/advice → to + V1.",
+          "sol": "Concept: Positive imperative narration.\nStep-by-Step: Imperative → reporting verb + object + 'to' + V1.\nExam Shortcut: Command/advice → to + V1.\nCommon Trap: Adding 'that' before imperative."
         },
         {
-          "id": "t2m1_e_37026",
+          "id": "eq27_en_054",
           "subject": "English",
-          "topic": "Sentence Improvement",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Improve the bracketed phrase: 'She is senior [than me] by four years in the civil service.'",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: He said, 'I will submit the report tomorrow.'",
           "opts": [
-            "to me",
-            "from me",
-            "over me",
-            "No improvement"
-          ],
-          "ans": 0,
-          "shortcut": "Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Senior' takes the preposition 'to': 'senior to me'.\nExam Shortcut: Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (A) to me."
-        },
-        {
-          "id": "t2m1_e_37071",
-          "subject": "English",
-          "topic": "Active & Passive Voice",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct passive form of the given sentence:\n\"People speak Bengali widely in West Bengal.\"",
-          "opts": [
-            "Bengali is widely spoken in West Bengal.",
-            "Bengali was widely spoken in West Bengal.",
-            "Bengali is being widely spoken in West Bengal.",
-            "Bengali has been widely spoken in West Bengal."
-          ],
-          "ans": 0,
-          "shortcut": "Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Present (V1) → is/am/are + V3 ('by people' omitted). Correct passive: Bengali is widely spoken in West Bengal.\nExam Shortcut: Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').\nCommon Trap: Shifting tense to past simple (that happens only in Narration, not Voice!). Correct answer: (A) Bengali is widely spoken in West Bengal.."
-        },
-        {
-          "id": "t2m1_e_36920",
-          "subject": "English",
-          "topic": "Antonym",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Select the most appropriate antonym of 'EPHEMERAL'.",
-          "opts": [
-            "Transient",
-            "Fleeting",
-            "Perpetual",
-            "Fragile"
-          ],
-          "ans": 2,
-          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
-          "sol": "Concept: English — Antonym (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Ephemeral' means lasting a very short time; its opposite is 'perpetual'.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Perpetual."
-        },
-        {
-          "id": "t2m1_e_37014",
-          "subject": "English",
-          "topic": "Para-Jumble (PQRS)",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Arrange P, Q, R, S into a coherent paragraph:\nP. Yet even a slight calibration drift can skew satellite rainfall estimates by 20 percent.\nQ. Modern weather forecasting depends heavily on microwave sensors aboard polar-orbiting satellites.\nR. To counter this, meteorological agencies cross-check orbital data against ground rain gauges.\nS. These instruments measure atmospheric moisture continuously across oceans where no stations exist.",
-          "opts": [
-            "QSPR",
-            "QPSR",
-            "SQPR",
-            "QRSP"
-          ],
-          "ans": 0,
-          "shortcut": "Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.",
-          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces microwave sensors, S refers to 'These instruments', P raises the drift problem ('Yet'), and R offers the solution ('To counter this') => QSPR.\nExam Shortcut: Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) QSPR."
-        },
-        {
-          "id": "t2m1_e_37134",
-          "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nRohan said, \"Let us start a daily mock group.\"",
-          "opts": [
-            "Rohan proposed that they should start a daily mock group.",
-            "Rohan proposed that let them start a daily mock group.",
-            "Rohan ordered that they should start a daily mock group.",
-            "Rohan said to start a daily mock group."
-          ],
-          "ans": 0,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Let us...' → 'proposed/suggested that + they/we + should + V1'. Correct indirect: Rohan proposed that they should start a daily mock group.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) Rohan proposed that they should start a daily mock group.."
-        },
-        {
-          "id": "t2m1_e_36830",
-          "subject": "English",
-          "topic": "Sentence Improvement",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Choose the best improvement for the bracketed phrase: 'She is senior [than me] by three years in the revenue cadre.'",
-          "opts": [
-            "from me",
-            "to me",
-            "over me",
-            "No improvement"
+            "He said that he will submit the report tomorrow.",
+            "He said that he would submit the report the next day.",
+            "He said that he could submit the report the next day.",
+            "He said that he would submit the report tomorrow."
           ],
           "ans": 1,
-          "shortcut": "Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: Adjectives ending in '-ior' (senior, junior, superior, inferior) take 'to' rather than 'than': 'senior to me'.\nExam Shortcut: Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (B) to me."
+          "shortcut": "will→would; tomorrow→next day.",
+          "sol": "Concept: Future backshift.\nStep-by-Step: 'will' → 'would'; 'tomorrow' → 'the next day / the following day'.\nExam Shortcut: will→would; tomorrow→next day.\nCommon Trap: Leaving 'will' or 'tomorrow'."
         },
         {
-          "id": "t2m1_e_37100",
+          "id": "eq27_en_055",
           "subject": "English",
-          "topic": "Active & Passive Voice",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct passive form of the given sentence:\n\"We ought to respect senior citizens.\"",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Priya says, 'I love classical music.'",
           "opts": [
-            "Senior citizens ought to have been respected.",
-            "Senior citizens ought to be respected.",
-            "Senior citizens should be respected by us.",
-            "Senior citizens ought be respected."
+            "Priya says that she loved classical music.",
+            "Priya says that she loves classical music.",
+            "Priya says that I love classical music.",
+            "Priya said that she loves classical music."
           ],
           "ans": 1,
-          "shortcut": "Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Modal 'ought to + V1' → 'ought to be + V3'. Correct passive: Senior citizens ought to be respected.\nExam Shortcut: Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').\nCommon Trap: Shifting tense to past simple (that happens only in Narration, not Voice!). Correct answer: (B) Senior citizens ought to be respected.."
+          "shortcut": "Says/will say → KEEP tense.",
+          "sol": "Concept: Present reporting verb.\nStep-by-Step: When the reporting verb is in present ('says') or future ('will say'), do NOT backshift the quoted tense.\nExam Shortcut: Says/will say → KEEP tense.\nCommon Trap: Reflexively changing 'love' to 'loved'."
         },
         {
-          "id": "t2m1_e_37171",
+          "id": "eq27_en_056",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nShe said, \"I will be waiting at the library gate.\"",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: The guide said to the visitors, 'Do not touch the ancient frescoes.'",
           "opts": [
-            "She said that she will be waiting at the library gate.",
-            "She said that she would be waiting at the library gate.",
-            "She said that she was waiting at the library gate.",
-            "She said that she would have been waiting at the library gate."
+            "The guide warned the visitors not to touch the ancient frescoes.",
+            "The guide asked the visitors not touching the ancient frescoes.",
+            "The guide said the visitors do not touch the ancient frescoes.",
+            "The guide warned the visitors to not touching the ancient frescoes."
+          ],
+          "ans": 0,
+          "shortcut": "not to + V1.",
+          "sol": "Concept: Negative warning narration.\nStep-by-Step: Negative command → 'warned + obj + not to + V1'.\nExam Shortcut: not to + V1.\nCommon Trap: Using gerund 'touching'."
+        },
+        {
+          "id": "eq27_en_057",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Amit said, 'Alas! I have lost my passport.'",
+          "opts": [
+            "Amit exclaimed with sorrow that he has lost his passport.",
+            "Amit exclaimed with joy that he had lost his passport.",
+            "Amit said that alas he lost his passport.",
+            "Amit exclaimed with sorrow that he had lost his passport."
+          ],
+          "ans": 3,
+          "shortcut": "Alas → sorrow + had V3.",
+          "sol": "Concept: Exclamatory sorrow narration.\nStep-by-Step: 'Alas!' → 'exclaimed with sorrow'; backshift 'have lost' → 'had lost'.\nExam Shortcut: Alas → sorrow + had V3.\nCommon Trap: Keeping 'has lost'."
+        },
+        {
+          "id": "eq27_en_058",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: She asked me, 'Can you lend me your notes tonight?'",
+          "opts": [
+            "She asked me could I lend her my notes that night.",
+            "She asked me if I could lend her my notes that night.",
+            "She told me if I could lend her my notes that night.",
+            "She asked me if I can lend her my notes tonight."
           ],
           "ans": 1,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Future Continuous ('will be + V-ing') → 'would be + V-ing'. Correct indirect: She said that she would be waiting at the library gate.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) She said that she would be waiting at the library gate.."
+          "shortcut": "can→could; tonight→that night.",
+          "sol": "Concept: Modal question backshift.\nStep-by-Step: 'Can' → 'could', 'tonight' → 'that night', yes/no → 'if + S + V'.\nExam Shortcut: can→could; tonight→that night.\nCommon Trap: Forgetting 'that night'."
+        },
+        {
+          "id": "eq27_en_059",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: He said, 'May God bless you with success!'",
+          "opts": [
+            "He prayed that God might bless me with success.",
+            "He prayed that God may bless me with success.",
+            "He told that God might bless me with success.",
+            "He asked if God might bless me with success."
+          ],
+          "ans": 0,
+          "shortcut": "May → might (optative).",
+          "sol": "Concept: Optative sentence narration.\nStep-by-Step: Wishes/prayers use 'prayed/wished that' + 'may' → 'might'.\nExam Shortcut: May → might (optative).\nCommon Trap: Keeping 'may' unchanged."
+        },
+        {
+          "id": "eq27_en_060",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: The clerk said, 'Water boils at 100°C.'",
+          "opts": [
+            "The clerk said that water has boiled at 100°C.",
+            "The clerk said that water boiled at 100°C.",
+            "The clerk asked if water boils at 100°C.",
+            "The clerk said that water boils at 100°C."
+          ],
+          "ans": 3,
+          "shortcut": "Scientific fact → NO backshift.",
+          "sol": "Concept: Scientific fact narration.\nStep-by-Step: Scientific laws stay in simple present inside indirect speech.\nExam Shortcut: Scientific fact → NO backshift.\nCommon Trap: Changing 'boils' to 'boiled'."
+        },
+        {
+          "id": "eq27_en_061",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Rohan said to me, 'Let us start the revision session.'",
+          "opts": [
+            "Rohan told to me that let us start the revision session.",
+            "Rohan ordered me to start the revision session.",
+            "Rohan asked me that we started the revision session.",
+            "Rohan suggested to me that we should start the revision session."
+          ],
+          "ans": 3,
+          "shortcut": "Let us → suggested that ... should.",
+          "sol": "Concept: 'Let us' proposal narration.\nStep-by-Step: 'Let us' → 'suggested/proposed (to + obj) that we/they should + V1'.\nExam Shortcut: Let us → suggested that ... should.\nCommon Trap: Dropping 'to' after 'suggested' with an object."
         },
         {
           "id": "t2m1_e_37369",
@@ -1640,157 +1603,148 @@
           "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Transient (short-lived) is Permanent.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Permanent."
         },
         {
-          "id": "t2m1_e_37125",
+          "id": "eq27_en_062",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nAnil said, \"I bought a new tablet yesterday.\"",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: Meera said, 'I had already seen that film two years ago.'",
           "opts": [
-            "Anil said that he bought a new tablet the previous day.",
-            "Anil said that he had bought a new tablet yesterday.",
-            "Anil said that he has bought a new tablet the previous day.",
-            "Anil said that he had bought a new tablet the previous day."
+            "Meera said that she had already seen that film two years ago.",
+            "Meera said that she has already seen that film two years ago.",
+            "Meera said that she saw that film two years before.",
+            "Meera said that she had already seen that film two years before."
           ],
           "ans": 3,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Past → Past Perfect; 'yesterday' → 'the previous day'. Correct indirect: Anil said that he had bought a new tablet the previous day.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) Anil said that he had bought a new tablet the previous day.."
+          "shortcut": "ago → before; had V3 stays.",
+          "sol": "Concept: Past perfect narration.\nStep-by-Step: 'had + V3' stays 'had + V3', while 'ago' changes to 'before'.\nExam Shortcut: ago → before; had V3 stays.\nCommon Trap: Leaving 'ago' unchanged."
         },
         {
-          "id": "t2m1_e_37209",
+          "id": "eq27_en_063",
           "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe jury was divided (A) / in its opinion (B) / regarding the controversial (C) / bonus question. (D)",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Convert to indirect speech: He said to them, 'Are you attending the seminar today?'",
           "opts": [
-            "The jury was divided",
-            "in its opinion",
-            "regarding the controversial",
-            "bonus question."
-          ],
-          "ans": 1,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: When a collective noun is divided in opinion, it takes plural verb & pronoun ('were divided in their opinions').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (B) in its opinion."
-        },
-        {
-          "id": "t2m1_e_37297",
-          "subject": "English",
-          "topic": "Idioms & Phrases",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Blow one's own trumpet\"",
-          "opts": [
-            "Play a musical instrument",
-            "Warn people of danger",
-            "Boast about one's own achievements",
-            "Praise a colleague"
-          ],
-          "ans": 2,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Blow one's own trumpet\" means: Boast about one's own achievements.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (C) Boast about one's own achievements."
-        },
-        {
-          "id": "t2m1_e_37288",
-          "subject": "English",
-          "topic": "One-Word Substitution",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nFear of confined or enclosed spaces",
-          "opts": [
-            "Agoraphobia",
-            "Acrophobia",
-            "Hydrophobia",
-            "Claustrophobia"
-          ],
-          "ans": 3,
-          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Claustrophobia: Fear of confined or enclosed spaces.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (D) Claustrophobia."
-        },
-        {
-          "id": "t2m1_e_37152",
-          "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nShe said, \"I wish I were an Income Tax Inspector.\"",
-          "opts": [
-            "She said that she wishes she were an Income Tax Inspector.",
-            "She wished that she is an Income Tax Inspector.",
-            "She wished that she were an Income Tax Inspector.",
-            "She said that she had wished she was an Income Tax Inspector."
-          ],
-          "ans": 2,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Unreal subjunctive 'were' remains unchanged in indirect speech. Correct indirect: She wished that she were an Income Tax Inspector.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (C) She wished that she were an Income Tax Inspector.."
-        },
-        {
-          "id": "t2m1_e_37271",
-          "subject": "English",
-          "topic": "One-Word Substitution",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nA decision or order that cannot be changed or reversed",
-          "opts": [
-            "Irreparable",
-            "Inevitable",
-            "Irrevocable",
-            "Infallible"
-          ],
-          "ans": 2,
-          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Irrevocable: A decision or order that cannot be changed or reversed.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (C) Irrevocable."
-        },
-        {
-          "id": "t2m1_e_37235",
-          "subject": "English",
-          "topic": "Error Spotting & Grammar",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Identify the segment in the sentence that contains a grammatical error:\nYou had better (A) / to revise all (B) / 120 grammar rules (C) / before Sunday's test. (D)",
-          "opts": [
-            "You had better",
-            "120 grammar rules",
-            "before Sunday's test.",
-            "to revise all"
-          ],
-          "ans": 3,
-          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Had better' is always followed by bare infinitive V1 (no 'to'): 'had better revise'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) to revise all."
-        },
-        {
-          "id": "t2m1_e_37303",
-          "subject": "English",
-          "topic": "Idioms & Phrases",
-          "year": 2027,
-          "shift": "English Vocab Expansion",
-          "q": "Select the most appropriate meaning of the given idiom:\n\"Close shave\"",
-          "opts": [
-            "A narrow escape from danger or failure",
-            "A neat haircut",
-            "A financial loss",
-            "A minor disagreement"
+            "He asked them if they were attending the seminar that day.",
+            "He asked them were they attending the seminar today.",
+            "He told them if they were attending the seminar that day.",
+            "He asked them if they are attending the seminar that day."
           ],
           "ans": 0,
-          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Close shave\" means: A narrow escape from danger or failure.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) A narrow escape from danger or failure."
+          "shortcut": "today → that day.",
+          "sol": "Concept: Present continuous question narration.\nStep-by-Step: 'are attending' → 'were attending', 'today' → 'that day'.\nExam Shortcut: today → that day.\nCommon Trap: Keeping inverted 'were they'."
         },
         {
-          "id": "t2m1_e_37145",
+          "id": "eq27_en_064",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "year": 2027,
-          "shift": "English Mastery Pack",
-          "q": "Select the correct indirect form of the given sentence:\nThe guard said to the visitors, \"Keep your bags outside the hall.\"",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who is fluent in many languages.'",
           "opts": [
-            "The guard instructed the visitors to keep your bags outside the hall.",
-            "The guard instructed the visitors that keep their bags outside the hall.",
-            "The guard instructed to the visitors to keep their bags outside the hall.",
-            "The guard instructed the visitors to keep their bags outside the hall."
+            "Polyglot",
+            "Pedant",
+            "Monoglot",
+            "Stoic"
           ],
-          "ans": 3,
-          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'. Correct indirect: The guard instructed the visitors to keep their bags outside the hall.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) The guard instructed the visitors to keep their bags outside the hall.."
+          "ans": 0,
+          "shortcut": "poly + glot = many tongues.",
+          "sol": "Concept: Root words: poly (many) + glot (tongue).\nStep-by-Step: Polyglot = speaks many languages. Pedant = obsessed with minor rules.\nExam Shortcut: poly + glot = many tongues.\nCommon Trap: Confusing with 'Philologist' (scholar of language history)."
+        },
+        {
+          "id": "eq27_en_065",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'Government by the wealthy class.'",
+          "opts": [
+            "Oligarchy",
+            "Theocracy",
+            "Plutocracy",
+            "Autocracy"
+          ],
+          "ans": 2,
+          "shortcut": "Pluto = wealth (like Pluto/Plutus).",
+          "sol": "Concept: Forms of government.\nStep-by-Step: Plutocracy = wealthy; Oligarchy = few; Theocracy = religious leaders; Autocracy = one absolute ruler.\nExam Shortcut: Pluto = wealth (like Pluto/Plutus).\nCommon Trap: Mixing up Oligarchy (few) and Plutocracy (rich)."
+        },
+        {
+          "id": "eq27_en_066",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A speech delivered without any prior preparation.'",
+          "opts": [
+            "Eulogy",
+            "Extempore",
+            "Epitaph",
+            "Soliloquy"
+          ],
+          "ans": 1,
+          "shortcut": "Extempore = on the spot.",
+          "sol": "Concept: Speech & writing terms.\nStep-by-Step: Extempore = impromptu speech; Soliloquy = speaking alone to oneself; Eulogy = praise speech (often at a funeral); Epitaph = tomb inscription.\nExam Shortcut: Extempore = on the spot.\nCommon Trap: Confusing Eulogy (speech) with Epitaph (engraving)."
+        },
+        {
+          "id": "eq27_en_067",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'One who can use both hands with equal skill.'",
+          "opts": [
+            "Altruist",
+            "Ambiguous",
+            "Ambidextrous",
+            "Amphibious"
+          ],
+          "ans": 2,
+          "shortcut": "ambi (both) + dexter (right/skill).",
+          "sol": "Concept: Root 'ambi' = both.\nStep-by-Step: Ambidextrous = both hands equally skilled. Ambiguous = unclear/double meaning.\nExam Shortcut: ambi (both) + dexter (right/skill).\nCommon Trap: Picking Ambiguous."
+        },
+        {
+          "id": "eq27_en_068",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who walks in his sleep.'",
+          "opts": [
+            "Somniloquist",
+            "Somnambulist",
+            "Insomniac",
+            "Teetotaller"
+          ],
+          "ans": 1,
+          "shortcut": "ambul = walk; loqu = talk.",
+          "sol": "Concept: Root 'somn' = sleep.\nStep-by-Step: Somnambulist = sleep-walker (ambul = walk); Somniloquist = sleep-talker (loqu = speak); Insomniac = cannot sleep.\nExam Shortcut: ambul = walk; loqu = talk.\nCommon Trap: Swapping Somnambulist and Somniloquist."
+        },
+        {
+          "id": "eq27_en_069",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A remedy believed to cure all diseases or solve all problems.'",
+          "opts": [
+            "Placebo",
+            "Panacea",
+            "Elixir",
+            "Antidote"
+          ],
+          "ans": 1,
+          "shortcut": "pan (all) = Panacea.",
+          "sol": "Concept: Medical & literary terms.\nStep-by-Step: Panacea ('pan' = all) = universal cure. Antidote counters a specific poison. Placebo is an inactive dummy pill.\nExam Shortcut: pan (all) = Panacea.\nCommon Trap: Picking Antidote (poison-specific)."
+        },
+        {
+          "id": "eq27_en_070",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'An intense, irrational fear of enclosed or tight spaces.'",
+          "opts": [
+            "Xenophobia",
+            "Acrophobia",
+            "Claustrophobia",
+            "Agoraphobia"
+          ],
+          "ans": 2,
+          "shortcut": "Claustro = closed; Acro = height.",
+          "sol": "Concept: Phobias vocabulary.\nStep-by-Step: Claustrophobia = closed spaces; Agoraphobia = open/crowded spaces; Acrophobia = heights; Xenophobia = strangers/foreigners.\nExam Shortcut: Claustro = closed; Acro = height.\nCommon Trap: Confusing Claustrophobia with Agoraphobia."
         },
         {
           "id": "t2m1_e_37327",
@@ -1851,191 +1805,180 @@
           "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: Co-authored by Dr. A.P.J. Abdul Kalam and Arun Tiwari.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (B) Dr. A.P.J. Abdul Kalam."
         },
         {
-          "id": "t2m1_g_37487",
+          "id": "eq27_ga_029",
           "subject": "GA",
-          "topic": "History",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "In which year was the Partition of Bengal annulled at the Delhi Durbar?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "The Satyashodhak Samaj (Truth-Seekers' Society) was founded in 1873 in Maharashtra by:",
           "opts": [
-            "1905",
-            "1909",
-            "1911",
-            "1916"
-          ],
-          "ans": 2,
-          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) 1911."
-        },
-        {
-          "id": "t2m1_g_36853",
-          "subject": "GA",
-          "topic": "History",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Consider the following statements regarding the Indus Valley Civilization:\n1. Lothal in Gujarat is renowned for its ancient brick dockyard.\n2. The Great Bath was excavated at Mohenjo-daro.\n3. Kalibangan in Rajasthan shows evidence of ploughed agricultural fields.\nWhich of the statements given above are correct?",
-          "opts": [
-            "1 and 2 only",
-            "2 and 3 only",
-            "1 and 3 only",
-            "1, 2 and 3"
-          ],
-          "ans": 3,
-          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: All three statements are correct regarding Lothal, Mohenjo-daro, and Kalibangan.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (D) 1, 2 and 3."
-        },
-        {
-          "id": "t2m1_g_37050",
-          "subject": "GA",
-          "topic": "History - Medieval",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Who among the following Delhi Sultans introduced the market control policy (price regulation) and the system of 'Dagh' (branding of horses) and 'Chehra' (descriptive roll of soldiers)?",
-          "opts": [
-            "Iltutmish",
-            "Ghiyasuddin Balban",
-            "Alauddin Khalji",
-            "Muhammad bin Tughlaq"
-          ],
-          "ans": 2,
-          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
-          "sol": "Concept: GA — History - Medieval (SSC CGL 2025/26 pattern).\nStep-by-Step: Alauddin Khalji instituted strict market price controls and military reforms including Dagh and Chehra.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) Alauddin Khalji."
-        },
-        {
-          "id": "t2m1_g_37575",
-          "subject": "GA",
-          "topic": "General Science",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Brass is an alloy of which two metals?",
-          "opts": [
-            "Copper and Tin",
-            "Copper and Zinc",
-            "Iron and Chromium",
-            "Lead and Tin"
-          ],
-          "ans": 1,
-          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Copper and Zinc."
-        },
-        {
-          "id": "t2m1_g_37517",
-          "subject": "GA",
-          "topic": "Geography & Environment",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Which of the following is a COLD ocean current?",
-          "opts": [
-            "Gulf Stream",
-            "Kuroshio Current",
-            "Humboldt (Peru) Current",
-            "Agulhas Current"
-          ],
-          "ans": 2,
-          "shortcut": "Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).",
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Humboldt (Peru), Benguela, Labrador, and Canary are cold currents; Gulf Stream & Kuroshio are warm.\nExam Shortcut: Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (C) Humboldt (Peru) Current."
-        },
-        {
-          "id": "t2m1_g_36951",
-          "subject": "GA",
-          "topic": "Art & Culture",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 03",
-          "q": "Consider the following pairs of Classical Dances and their origin states:\n1. Sattriya — Assam\n2. Mohiniyattam — Kerala\n3. Kuchipudi — Tamil Nadu\nWhich of the pairs given above are correctly matched?",
-          "opts": [
-            "1 and 2 only",
-            "2 and 3 only",
-            "1 and 3 only",
-            "1, 2 and 3"
+            "Jyotirao Phule",
+            "Raja Ram Mohan Roy",
+            "Atmaram Pandurang",
+            "Swami Dayananda Saraswati"
           ],
           "ans": 0,
-          "shortcut": "Use elimination on obviously mismatched years, states, Articles, or scientific terms.",
-          "sol": "Concept: GA — Art & Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh.\nExam Shortcut: Use elimination on obviously mismatched years, states, Articles, or scientific terms.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (A) 1 and 2 only."
+          "shortcut": "Phule = Satyashodhak + Gulamgiri.",
+          "sol": "Concept: 19th-century social reform movements.\nStep-by-Step: Jyotirao Phule founded Satyashodhak Samaj in Pune (1873) and authored 'Gulamgiri'.\nExam Shortcut: Phule = Satyashodhak + Gulamgiri.\nCommon Trap: Atmaram Pandurang founded Prarthana Samaj."
         },
         {
-          "id": "t2m1_g_37605",
+          "id": "eq27_ga_030",
           "subject": "GA",
-          "topic": "General Science",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Which hormone is known as the 'Fight or Flight' hormone?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Who led the famous Bardoli Satyagraha of 1928, after which the women of Bardoli gave him the title 'Sardar'?",
           "opts": [
-            "Thyroxine",
-            "Adrenaline (Epinephrine)",
-            "Melatonin",
-            "Oxytocin"
-          ],
-          "ans": 1,
-          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Secreted by the adrenal medulla during stress or emergency.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Adrenaline (Epinephrine)."
-        },
-        {
-          "id": "t2m1_g_37599",
-          "subject": "GA",
-          "topic": "General Science",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Which instrument measures atmospheric pressure?",
-          "opts": [
-            "Hygrometer",
-            "Barometer",
-            "Anemometer",
-            "Lactometer"
-          ],
-          "ans": 1,
-          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Barometer."
-        },
-        {
-          "id": "t2m1_g_37404",
-          "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "How many members can the President nominate to the Rajya Sabha from Literature, Science, Art, and Social Service?",
-          "opts": [
-            "2",
-            "6",
-            "12",
-            "14"
+            "Jawaharlal Nehru",
+            "Rajendra Prasad",
+            "Vallabhbhai Patel",
+            "Mahatma Gandhi"
           ],
           "ans": 2,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Under Article 80(3), the President nominates 12 members to the Rajya Sabha.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) 12."
+          "shortcut": "1928 Bardoli = Sardar Patel.",
+          "sol": "Concept: Peasant movements of the freedom struggle.\nStep-by-Step: Vallabhbhai Patel successfully opposed an unfair 22% land-revenue hike in Bardoli, Gujarat.\nExam Shortcut: 1928 Bardoli = Sardar Patel.\nCommon Trap: Champaran (1917) & Kheda (1918) were led by Gandhi."
         },
         {
-          "id": "t2m1_g_36765",
+          "id": "eq27_ga_031",
           "subject": "GA",
-          "topic": "Economics",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 01",
-          "q": "In national income accounting, Net National Product at Factor Cost (NNP at FC) is commonly known as:",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "Which Mauryan edict explicitly describes Emperor Ashoka's remorse after the Kalinga War (261 BCE) and his turn toward Dhamma?",
           "opts": [
-            "Gross Domestic Product",
-            "Personal Disposable Income",
-            "National Income",
-            "Per Capita Income"
-          ],
-          "ans": 2,
-          "shortcut": "Use elimination on obviously mismatched years, states, Articles, or scientific terms.",
-          "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: Net National Product at Factor Cost (NNP_FC) represents total factor income earned by normal residents and is defined as National Income.\nExam Shortcut: Use elimination on obviously mismatched years, states, Articles, or scientific terms.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (C) National Income."
-        },
-        {
-          "id": "t2m1_g_37623",
-          "subject": "GA",
-          "topic": "General Science",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Which organelle is responsible for protein synthesis inside a cell?",
-          "opts": [
-            "Lysosome",
-            "Ribosome",
-            "Vacuole",
-            "Centrosome"
+            "Pillar Edict II",
+            "Major Rock Edict XIII",
+            "Major Rock Edict I",
+            "Major Rock Edict VII"
           ],
           "ans": 1,
-          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Ribosomes (found free or on Rough ER) are the protein factories of the cell.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Ribosome."
+          "shortcut": "XIII (13) = Kalinga War.",
+          "sol": "Concept: Ashokan inscriptions.\nStep-by-Step: Major Rock Edict XIII is the longest major rock edict and details the conquest of Kalinga and casualties.\nExam Shortcut: XIII (13) = Kalinga War.\nCommon Trap: Edict I bans animal slaughter; Edict XIII = Kalinga."
+        },
+        {
+          "id": "eq27_ga_032",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "Which Harappan site in Gujarat is uniquely famous for its ancient tidal dockyard connected to the Sabarmati/Bhogavo channel?",
+          "opts": [
+            "Rakhigarhi",
+            "Dholavira",
+            "Lothal",
+            "Kalibangan"
+          ],
+          "ans": 2,
+          "shortcut": "Lothal = Dockyard; Dholavira = 3-part city & reservoirs.",
+          "sol": "Concept: Indus Valley Civilization sites.\nStep-by-Step: Lothal (excavated by S.R. Rao) featured a brick dockyard, bead-making factory, and fire altars.\nExam Shortcut: Lothal = Dockyard; Dholavira = 3-part city & reservoirs.\nCommon Trap: Kalibangan (Rajasthan) is known for ploughed fields."
+        },
+        {
+          "id": "eq27_ga_033",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "Who was the court poet of King Harshavardhana who authored 'Harshacharita' and 'Kadambari'?",
+          "opts": [
+            "Bhavabhuti",
+            "Kalidasa",
+            "Banabhatta",
+            "Ravikirti"
+          ],
+          "ans": 2,
+          "shortcut": "Bana = Harsha; Ravikirti = Pulakeshin II.",
+          "sol": "Concept: Classical Sanskrit literature.\nStep-by-Step: Banabhatta wrote Harshacharita (biography of Harsha) in prose. Ravikirti wrote the Aihole inscription for Pulakeshin II.\nExam Shortcut: Bana = Harsha; Ravikirti = Pulakeshin II.\nCommon Trap: Kalidasa belonged to Chandragupta II's Gupta court."
+        },
+        {
+          "id": "eq27_ga_034",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "The 'Aihole Inscription' (Karnataka), praising Chalukya king Pulakeshin II's victory over Harshavardhana on the Narmada, was composed by:",
+          "opts": [
+            "Ravikirti",
+            "Harishena",
+            "Banabhatta",
+            "Kautilya"
+          ],
+          "ans": 0,
+          "shortcut": "Aihole = Ravikirti; Prayag = Harishena.",
+          "sol": "Concept: Ancient epigraphy.\nStep-by-Step: Composed in Sanskrit by Jain poet Ravikirti. Harishena composed the Prayag Prashasti (Allahabad Pillar) for Samudragupta.\nExam Shortcut: Aihole = Ravikirti; Prayag = Harishena.\nCommon Trap: Mixing up Harishena and Ravikirti."
+        },
+        {
+          "id": "eq27_ga_035",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "In which Buddhist Council was Buddhism split into the Hinayana and Mahayana sects?",
+          "opts": [
+            "Fourth Buddhist Council",
+            "Third Buddhist Council",
+            "First Buddhist Council",
+            "Second Buddhist Council"
+          ],
+          "ans": 0,
+          "shortcut": "4th = Kashmir/Kanishka = Hinayana/Mahayana.",
+          "sol": "Concept: Buddhist Councils timeline.\nStep-by-Step: Held in Kundalvana (Kashmir) under Kanishka, presided over by Vasumitra (deputy Ashvaghosha).\nExam Shortcut: 4th = Kashmir/Kanishka = Hinayana/Mahayana.\nCommon Trap: 2nd Council split Sthaviravadins & Mahasanghikas."
+        },
+        {
+          "id": "eq27_ga_036",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "pattern": "2027 Eduquity · Medieval History",
+          "q": "Who introduced the 'Iqta' system of land-revenue assignment and completed the construction of the Qutb Minar?",
+          "opts": [
+            "Balban",
+            "Qutb-ud-din Aibak",
+            "Iltutmish",
+            "Alauddin Khilji"
+          ],
+          "ans": 2,
+          "shortcut": "Iltutmish = Iqta + Tanka/Jital + Chahalgani.",
+          "sol": "Concept: Delhi Sultanate administration.\nStep-by-Step: Iltutmish formalized Iqta assignments, issued silver Tanka & copper Jital coins, and completed the Qutb Minar.\nExam Shortcut: Iltutmish = Iqta + Tanka/Jital + Chahalgani.\nCommon Trap: Aibak only started the Qutb Minar."
+        },
+        {
+          "id": "eq27_ga_037",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "pattern": "2027 Eduquity · Medieval History",
+          "q": "Which Delhi Sultan introduced 'Dagh' (branding of horses) and 'Chehra/Huliya' (descriptive roll of soldiers) along with strict market control?",
+          "opts": [
+            "Alauddin Khilji",
+            "Firoz Shah Tughlaq",
+            "Sikandar Lodi",
+            "Muhammad bin Tughlaq"
+          ],
+          "ans": 0,
+          "shortcut": "AK = Dagh + Chehra + Market control.",
+          "sol": "Concept: Khilji military & market reforms.\nStep-by-Step: Alauddin Khilji created Diwan-i-Riyasat and Shahna-i-Mandi to curb inflation and maintain a huge standing army.\nExam Shortcut: AK = Dagh + Chehra + Market control.\nCommon Trap: Token currency was Muhammad bin Tughlaq's failed reform."
+        },
+        {
+          "id": "eq27_ga_038",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "pattern": "2027 Eduquity · Medieval History",
+          "q": "The Battle of Talikota (1565), which dealt a decisive blow to the Vijayanagara Empire, was fought against a coalition of:",
+          "opts": [
+            "Deccan Sultanates",
+            "Portuguese Navy",
+            "Mughal Empire",
+            "Maratha Confederacy"
+          ],
+          "ans": 0,
+          "shortcut": "1565 Talikota = end of Vijayanagara's peak.",
+          "sol": "Concept: South Indian medieval history.\nStep-by-Step: Bijapur, Ahmadnagar, Golconda, and Bidar defeated Rama Raya of Vijayanagara in 1565.\nExam Shortcut: 1565 Talikota = end of Vijayanagara's peak.\nCommon Trap: First Battle of Panipat (1526) involved Mughals."
+        },
+        {
+          "id": "eq27_ga_039",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "pattern": "2027 Eduquity · Medieval History",
+          "q": "Who established the 'Ashtapradhan' (eight-minister council) to administer the Maratha kingdom?",
+          "opts": [
+            "Peshwa Baji Rao I",
+            "Madhav Rao",
+            "Sambhaji",
+            "Chhatrapati Shivaji Maharaj"
+          ],
+          "ans": 3,
+          "shortcut": "Ashtapradhan = Shivaji; Ashtadiggajas = Krishnadevaraya.",
+          "sol": "Concept: Maratha administration.\nStep-by-Step: Ashtapradhan included Peshwa (PM), Amatya (Finance), Sumant (Foreign Affairs), Senapati (Army), etc.\nExam Shortcut: Ashtapradhan = Shivaji; Ashtadiggajas = Krishnadevaraya.\nCommon Trap: Don't confuse Ashtapradhan with Krishnadevaraya's 8 poets (Ashtadiggajas)."
         },
         {
           "id": "t2m1_g_37632",
@@ -2055,157 +1998,148 @@
           "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: SEBI (established 1988, statutory status 1992) regulates stock markets; IRDAI = Insurance; PFRDA = Pensions.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (C) SEBI."
         },
         {
-          "id": "t2m1_g_37545",
+          "id": "eq27_ga_040",
           "subject": "GA",
-          "topic": "Geography & Environment",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Which crop is a classic Kharif crop sown with the onset of the Southwest Monsoon?",
+          "topic": "Medieval History",
+          "pattern": "2027 Eduquity · Medieval History",
+          "q": "Which traveller from Morocco visited India during the reign of Muhammad bin Tughlaq and wrote 'Rihla'?",
           "opts": [
-            "Wheat",
-            "Mustard",
-            "Paddy (Rice)",
-            "Gram"
+            "Al-Biruni",
+            "Abdur Razzaq",
+            "Ibn Battuta",
+            "Nicolo Conti"
           ],
           "ans": 2,
-          "shortcut": "Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).",
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Kharif (June–Oct): Rice, Maize, Cotton, Jowar, Bajra. Rabi (Oct–March): Wheat, Barley, Mustard, Gram.\nExam Shortcut: Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (C) Paddy (Rice)."
+          "shortcut": "Ibn Battuta → Rihla (MBT); Al-Biruni → Kitab-ul-Hind.",
+          "sol": "Concept: Foreign travellers in India.\nStep-by-Step: Ibn Battuta arrived in 1333, served as Qazi of Delhi, and authored 'Rihla'. Al-Biruni came with Mahmud of Ghazni.\nExam Shortcut: Ibn Battuta → Rihla (MBT); Al-Biruni → Kitab-ul-Hind.\nCommon Trap: Nicolo Conti visited Vijayanagara (Deva Raya I)."
         },
         {
-          "id": "t2m1_g_37386",
+          "id": "eq27_ga_041",
           "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Who presides over a Joint Sitting of both Houses of Parliament under Article 108?",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which Indian river forms the famous Dhuandhar Falls near Bhedaghat in Madhya Pradesh?",
           "opts": [
-            "President of India",
-            "Vice-President of India",
-            "Speaker of the Lok Sabha",
-            "Prime Minister"
-          ],
-          "ans": 2,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The President summons a joint sitting, and the Speaker of the Lok Sabha presides over it (Article 118).\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Speaker of the Lok Sabha."
-        },
-        {
-          "id": "t2m1_g_37036",
-          "subject": "GA",
-          "topic": "Economy",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 04",
-          "q": "Consider the following statements regarding the 1991 Economic Reforms (LPG) in India:\nStatement I: Industrial licensing was abolished for almost all industries except a short list of strategic/hazardous sectors.\nStatement II: The rupee was devalued in July 1991 to address the Balance of Payments crisis.\nWhich of the above is/are correct?",
-          "opts": [
-            "Only I",
-            "Only II",
-            "Both I and II",
-            "Neither I nor II"
-          ],
-          "ans": 2,
-          "shortcut": "Separate RBI tools (CRR/SLR/Repo/Reverse Repo) and GDP bridges (G−Dep=N, D+NFIA=N, MP−NIT=FC).",
-          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct.\nExam Shortcut: Separate RBI tools (CRR/SLR/Repo/Reverse Repo) and GDP bridges (G−Dep=N, D+NFIA=N, MP−NIT=FC).\nCommon Trap: Confusing Fiscal Deficit (excl. borrowings) with Revenue Deficit or WPI vs CPI-C. Correct answer: (C) Both I and II."
-        },
-        {
-          "id": "t2m1_g_36843",
-          "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "2027 Target Tier-1 · Mock 02",
-          "q": "Consider the following statements regarding constitutional bodies and schedules:\nStatement I: Article 280 provides for the constitution of a Finance Commission by the President every five years or earlier.\nStatement II: The Fourth Schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha to States and Union Territories.\nWhich of the above is/are correct?",
-          "opts": [
-            "Only Statement I",
-            "Only Statement II",
-            "Both Statement I and Statement II",
-            "Neither Statement I nor Statement II"
-          ],
-          "ans": 2,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 280 mandates the Finance Commission, and the Fourth Schedule specifies Rajya Sabha seat allocation.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Both Statement I and Statement II."
-        },
-        {
-          "id": "t2m1_g_37609",
-          "subject": "GA",
-          "topic": "General Science",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "What is the chemical formula of Heavy Water used as a moderator in nuclear reactors?",
-          "opts": [
-            "H2O2",
-            "D2O",
-            "T2O",
-            "H2SO4"
-          ],
-          "ans": 1,
-          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Heavy Water = Deuterium Oxide (D2O).\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) D2O."
-        },
-        {
-          "id": "t2m1_g_37413",
-          "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "The concept of 'Judicial Review' in India is borrowed from which Constitution?",
-          "opts": [
-            "United Kingdom",
-            "United States of America",
-            "Japan",
-            "Germany"
-          ],
-          "ans": 1,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Judicial Review and Fundamental Rights were borrowed from the US Constitution.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (B) United States of America."
-        },
-        {
-          "id": "t2m1_g_37394",
-          "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "Consider the following statements regarding Fundamental Rights:\nStatement I: Articles 20 and 21 cannot be suspended even during a National Emergency.\nStatement II: Article 19 is automatically suspended when National Emergency is declared on the ground of armed rebellion.\nWhich of the above is/are correct?",
-          "opts": [
-            "Only I",
-            "Only II",
-            "Both I and II",
-            "Neither I nor II"
+            "Narmada",
+            "Tapi",
+            "Mahanadi",
+            "Chambal"
           ],
           "ans": 0,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (44th Amendment). Statement II is incorrect: Article 19 is automatically suspended only on war or external aggression, NOT armed rebellion (Article 358).\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (A) Only I."
+          "shortcut": "Narmada = Rift valley + Dhuandhar + Sardar Sarovar.",
+          "sol": "Concept: Peninsular rivers and landforms.\nStep-by-Step: The Narmada flows west through a rift valley between Vindhya and Satpura ranges and plunges over marble rocks at Bhedaghat.\nExam Shortcut: Narmada = Rift valley + Dhuandhar + Sardar Sarovar.\nCommon Trap: Chambal is famous for badland ravines, not Dhuandhar."
         },
         {
-          "id": "t2m1_g_37480",
+          "id": "eq27_ga_042",
           "subject": "GA",
-          "topic": "History",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "The Poona Pact (1932) was signed between Mahatma Gandhi and whom?",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which mountain pass connects Srinagar (Jammu & Kashmir) with Leh (Ladakh) on NH-1?",
           "opts": [
-            "Muhammad Ali Jinnah",
-            "Dr. B.R. Ambedkar",
-            "Lord Irwin",
-            "Subhas Chandra Bose"
+            "Banihal Pass",
+            "Shipki La",
+            "Nathu La",
+            "Zoji La"
           ],
-          "ans": 1,
-          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (B) Dr. B.R. Ambedkar."
+          "ans": 3,
+          "shortcut": "Zoji La = Srinagar–Leh.",
+          "sol": "Concept: Important Himalayan passes.\nStep-by-Step: Zoji La sits on the Great Himalayan range connecting Kashmir Valley with Ladakh. Shipki La is in Himachal; Nathu La is in Sikkim.\nExam Shortcut: Zoji La = Srinagar–Leh.\nCommon Trap: Banihal connects Jammu with Srinagar."
         },
         {
-          "id": "t2m1_g_37399",
+          "id": "eq27_ga_043",
           "subject": "GA",
-          "topic": "Polity",
-          "year": 2027,
-          "shift": "GS Mastery Pack",
-          "q": "The Ninth Schedule was added to the Constitution by which Amendment?",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which of the following pairs of Indian rivers are the two largest WEST-flowing peninsular rivers draining into the Arabian Sea?",
           "opts": [
-            "1st Amendment (1951)",
-            "7th Amendment (1956)",
-            "24th Amendment (1971)",
-            "42nd Amendment (1976)"
+            "Kaveri and Vaigai",
+            "Mahanadi and Subarnarekha",
+            "Narmada and Tapi",
+            "Godavari and Krishna"
+          ],
+          "ans": 2,
+          "shortcut": "West-flowing estuaries = Narmada & Tapi.",
+          "sol": "Concept: Indian drainage divide.\nStep-by-Step: Narmada and Tapi flow westward through rift valleys and form estuaries (not deltas) at the Arabian Sea.\nExam Shortcut: West-flowing estuaries = Narmada & Tapi.\nCommon Trap: East-flowing rivers (Godavari, Krishna, Kaveri) form deltas."
+        },
+        {
+          "id": "eq27_ga_044",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "What is the local name for the pre-monsoon thundershowers that aid the early ripening of mangoes in Kerala and Karnataka?",
+          "opts": [
+            "Mango Showers",
+            "Nor'westers (Kalbaishakhi)",
+            "Loo",
+            "Western Disturbances"
           ],
           "ans": 0,
-          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The 1st Constitutional Amendment Act (1951) added the Ninth Schedule to protect land reform laws.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (A) 1st Amendment (1951)."
+          "shortcut": "Kerala/Karnataka = Mango; Bengal/Assam = Kalbaishakhi.",
+          "sol": "Concept: Indian climate & seasonal winds.\nStep-by-Step: Pre-monsoon convection showers are called Mango Showers in Kerala/Karnataka, Cherry Blossom in Karnataka (coffee), and Kalbaishakhi in Bengal/Assam.\nExam Shortcut: Kerala/Karnataka = Mango; Bengal/Assam = Kalbaishakhi.\nCommon Trap: Loo is the hot, dry summer wind of the northern plains."
+        },
+        {
+          "id": "eq27_ga_045",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Regur soil, famous for its moisture-retention and high suitability for cotton cultivation in the Deccan Trap, is also known as:",
+          "opts": [
+            "Alluvial Soil",
+            "Laterite Soil",
+            "Red Soil",
+            "Black Soil"
+          ],
+          "ans": 3,
+          "shortcut": "Regur = Black = Cotton (Deccan lava).",
+          "sol": "Concept: Soil types of India.\nStep-by-Step: Black (Regur) soil forms from weathered basaltic lava, swells when wet, and cracks deeply when dry ('self-ploughing').\nExam Shortcut: Regur = Black = Cotton (Deccan lava).\nCommon Trap: Laterite soil suits tea, coffee, and cashew nuts."
+        },
+        {
+          "id": "eq27_ga_046",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which longitudinal meridian is adopted as the Indian Standard Time (IST = UTC + 5:30)?",
+          "opts": [
+            "77°30' E",
+            "85°30' E",
+            "82°30' E",
+            "80°00' E"
+          ],
+          "ans": 2,
+          "shortcut": "82.5° E → 5 states (UMCOA).",
+          "sol": "Concept: Indian latitudinal & longitudinal grid.\nStep-by-Step: The 82°30' E meridian passes through Mirzapur (UP) and crosses 5 states: UP, MP, Chhattisgarh, Odisha, Andhra Pradesh.\nExam Shortcut: 82.5° E → 5 states (UMCOA).\nCommon Trap: Every 15° = 1 hour ⇒ 82.5° ÷ 15 = 5.5 hours."
+        },
+        {
+          "id": "eq27_ga_047",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which Strait separates India (Tamil Nadu) from Sri Lanka along the Palk Bay?",
+          "opts": [
+            "Bering Strait",
+            "Palk Strait",
+            "Malacca Strait",
+            "Hormuz Strait"
+          ],
+          "ans": 1,
+          "shortcut": "India–SL = Palk Strait; Andaman–Nicobar = 10° Channel.",
+          "sol": "Concept: India's maritime borders.\nStep-by-Step: Palk Strait and Gulf of Mannar separate India from Sri Lanka. Ten Degree Channel separates Andaman from Nicobar.\nExam Shortcut: India–SL = Palk Strait; Andaman–Nicobar = 10° Channel.\nCommon Trap: Malacca Strait connects Andaman Sea and South China Sea."
+        },
+        {
+          "id": "eq27_ga_048",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which is the largest brackish-water lagoon in India, located in Odisha?",
+          "opts": [
+            "Wular Lake",
+            "Vembanad Lake",
+            "Chilika Lake",
+            "Pulicat Lake"
+          ],
+          "ans": 2,
+          "shortcut": "Chilika = Brackish lagoon (Odisha); Wular = Freshwater (J&K).",
+          "sol": "Concept: Indian lakes and wetlands.\nStep-by-Step: Chilika Lake (India's first Ramsar site, 1981) is Asia's largest brackish-water lagoon. Wular is India's largest freshwater lake.\nExam Shortcut: Chilika = Brackish lagoon (Odisha); Wular = Freshwater (J&K).\nCommon Trap: Vembanad is Kerala's longest lake."
         },
         {
           "id": "t2m1_g_37633",

@@ -827,21 +827,20 @@
       "mins": 15,
       "questions": [
         {
+          "id": "eq27_en_019",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "q": "Select the correct indirect form of the given sentence:\nHe said, \"If I had more time, I would attempt all mocks.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'He prevented the toddler (A) / to touch (B) / the hot iron plate (C) / No error (D).'",
           "opts": [
-            "He said that if he has more time, he would attempt all mocks.",
-            "He said that if he had more time, he will attempt all mocks.",
-            "He said that if he had more time, he would attempt all mocks.",
-            "He said that if he had had more time, he would attempt all mocks."
+            "(A)",
+            "(C)",
+            "(D)",
+            "(B) — to touch → from touching"
           ],
-          "ans": 2,
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech. Correct indirect: He said that if he had more time, he would attempt all mocks.\nExam Shortcut: Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) He said that if he had more time, he would attempt all mocks..",
-          "shortcut": "Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech.",
-          "shortcutWhy": "Direct & Indirect Narration",
-          "_dbId": "t1_2027_09_e1"
+          "ans": 3,
+          "shortcut": "Prevent + obj + FROM + V-ing.",
+          "sol": "Concept: Verb + object + from + V-ing.\nStep-by-Step: 'Prevent', 'prohibit', 'refrain', and 'debar' take 'from + V-ing'.\nExam Shortcut: Prevent + obj + FROM + V-ing.\nCommon Trap: Using infinitive 'to touch'."
         },
         {
           "subject": "English",
@@ -878,21 +877,20 @@
           "_dbId": "t1_2027_09_e3"
         },
         {
+          "id": "eq27_en_020",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "q": "Select the correct indirect form of the given sentence:\nDeepak said, \"I shall certainly clear Tier-2 this year.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Not only the students (A) / but also the principal (B) / were surprised by the announcement (C) / No error (D).'",
           "opts": [
-            "Deepak said that he should certainly clear Tier-2 this year.",
-            "Deepak said that he would certainly clear Tier-2 that year.",
-            "Deepak said that he shall certainly clear Tier-2 that year.",
-            "Deepak said that he will certainly clear Tier-2 that year."
+            "(B)",
+            "(C) — were → was",
+            "(A)",
+            "(D)"
           ],
           "ans": 1,
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'. Correct indirect: Deepak said that he would certainly clear Tier-2 that year.\nExam Shortcut: First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Deepak said that he would certainly clear Tier-2 that year..",
-          "shortcut": "First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'.",
-          "shortcutWhy": "Direct & Indirect Narration",
-          "_dbId": "t1_2027_09_e4"
+          "shortcut": "Not only…but also → NEAREST subject.",
+          "sol": "Concept: Proximity rule for Not only…but also.\nStep-by-Step: Verb matches the nearer subject ('the principal' = singular → 'was').\nExam Shortcut: Not only…but also → NEAREST subject.\nCommon Trap: Matching the first plural noun."
         },
         {
           "subject": "English",
@@ -929,21 +927,20 @@
           "_dbId": "t1_2027_09_e6"
         },
         {
+          "id": "eq27_en_021",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "q": "Select the correct indirect form of the given sentence:\nShe said, \"Thank you for sharing the revision notes.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'She has been working (A) / in this ministry (B) / since five years (C) / No error (D).'",
           "opts": [
-            "She thanked me for sharing the revision notes.",
-            "She said thank you to me for sharing the revision notes.",
-            "She thanked to me for sharing the revision notes.",
-            "She told thank you for sharing the revision notes."
+            "(D)",
+            "(B)",
+            "(A)",
+            "(C) — since → for"
           ],
-          "ans": 0,
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Thank you' → 'thanked + object + for ...'. Correct indirect: She thanked me for sharing the revision notes.\nExam Shortcut: 'Thank you' → 'thanked + object + for ...'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) She thanked me for sharing the revision notes..",
-          "shortcut": "'Thank you' → 'thanked + object + for ...'.",
-          "shortcutWhy": "Direct & Indirect Narration",
-          "_dbId": "t1_2027_09_e7"
+          "ans": 3,
+          "shortcut": "Duration → FOR; Start point → SINCE.",
+          "sol": "Concept: Since vs For.\nStep-by-Step: Use 'for' with a duration ('five years'); use 'since' with a starting point ('2021', 'Monday').\nExam Shortcut: Duration → FOR; Start point → SINCE.\nCommon Trap: Using 'since' with counted years."
         },
         {
           "subject": "English",
@@ -1293,21 +1290,20 @@
           "_dbId": "t1_2027_09_g2"
         },
         {
+          "id": "eq27_ga_020",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "q": "Which Act introduced 'Dyarchy' in the provinces of British India?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Under the 73rd Constitutional Amendment Act, what fraction of seats in Panchayati Raj institutions is reserved for women?",
           "opts": [
-            "Indian Councils Act 1909",
-            "Government of India Act 1919",
-            "Government of India Act 1935",
-            "Indian Independence Act 1947"
+            "One-fifth (1/5)",
+            "One-half (1/2)",
+            "One-third (1/3)",
+            "One-fourth (1/4)"
           ],
-          "ans": 1,
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy.\nExam Shortcut: The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Government of India Act 1919.",
-          "shortcut": "The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy",
-          "shortcutWhy": "History",
-          "_dbId": "t1_2027_09_g3"
+          "ans": 2,
+          "shortcut": "Constitution = 1/3 minimum.",
+          "sol": "Concept: Constitutional local-self government.\nStep-by-Step: Article 243D mandates at least one-third reservation for women (several states voluntarily raised it to 50%).\nExam Shortcut: Constitution = 1/3 minimum.\nCommon Trap: Confusing the constitutional floor (1/3) with state-specific 50%."
         },
         {
           "subject": "GA",
@@ -1361,21 +1357,20 @@
           "_dbId": "t1_2027_09_g6"
         },
         {
+          "id": "eq27_ga_021",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "q": "Who founded the 'Forward Bloc' in 1939 after resigning as INC President?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Which Pact signed in September 1932 replaced separate electorates for Depressed Classes with reserved seats in joint electorates?",
           "opts": [
-            "Bhagat Singh",
-            "Subhas Chandra Bose",
-            "Jayaprakash Narayan",
-            "C.R. Das"
+            "Simla Agreement",
+            "Gandhi-Irwin Pact",
+            "Poona Pact",
+            "Lucknow Pact"
           ],
-          "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Subhas Chandra Bose.",
-          "shortcut": "Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis",
-          "shortcutWhy": "History",
-          "_dbId": "t1_2027_09_g7"
+          "ans": 2,
+          "shortcut": "1932 Poona = Ambedkar–Gandhi reserved seats.",
+          "sol": "Concept: Indian National Movement milestone.\nStep-by-Step: Signed at Yerawada Central Jail between Dr. B.R. Ambedkar and Madan Mohan Malaviya (representing Gandhi) in 1932.\nExam Shortcut: 1932 Poona = Ambedkar–Gandhi reserved seats.\nCommon Trap: Lucknow Pact (1916) was between Congress and Muslim League."
         },
         {
           "subject": "GA",

@@ -863,22 +863,20 @@
           "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Exclamatory 'What a + adj + noun' → 'exclaimed that it was a very + adj + noun'. Correct indirect: Neha exclaimed that it was a very challenging reasoning puzzle.\nExam Shortcut: Exclamatory 'What a + adj + noun' → 'exclaimed that it was a very + adj + noun'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) Neha exclaimed that it was a very challenging reasoning puzzle.."
         },
         {
-          "_dbId": "t1_2027_08_e3",
+          "id": "eq27_en_017",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "patternId": "eng_narr_18",
-          "q": "Select the correct indirect form of the given sentence:\nHe said, \"I have been preparing for CGL since January.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'This novel is more preferable (A) / than the thriller we read (B) / last weekend (C) / No error (D).'",
           "opts": [
-            "He said that he has been preparing for CGL since January.",
-            "He said that he was preparing for CGL since January.",
-            "He said that he had prepared for CGL since January.",
-            "He said that he had been preparing for CGL since January."
+            "(C)",
+            "(A) — drop 'more' (& than→to)",
+            "(D)",
+            "(B)"
           ],
-          "ans": 3,
-          "shortcut": "Present Perfect Continuous → Past Perfect Continuous.",
-          "shortcutWhy": "Narration Transformation",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Present Perfect Continuous → Past Perfect Continuous. Correct indirect: He said that he had been preparing for CGL since January.\nExam Shortcut: Present Perfect Continuous → Past Perfect Continuous.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) He said that he had been preparing for CGL since January.."
+          "ans": 1,
+          "shortcut": "Preferable TO (never 'more preferable than').",
+          "sol": "Concept: Absolute comparative 'preferable'.\nStep-by-Step: 'Preferable' is already comparative — never use 'more' with it, and pair with 'to'.\nExam Shortcut: Preferable TO (never 'more preferable than').\nCommon Trap: Double comparative 'more preferable'."
         },
         {
           "_dbId": "t1_2027_08_e4",
@@ -1025,22 +1023,20 @@
           "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'. Correct indirect: The guard instructed the visitors to keep their bags outside the hall.\nExam Shortcut: Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) The guard instructed the visitors to keep their bags outside the hall.."
         },
         {
-          "_dbId": "t1_2027_08_e12",
+          "id": "eq27_en_018",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "patternId": "eng_narr_27",
-          "q": "Select the correct indirect form of the given sentence:\nArjun said, \"I had already solved this paper before.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Ten kilometres are (A) / too long a distance (B) / to cover on foot (C) / No error (D).'",
           "opts": [
-            "Arjun said that he had already solved that paper before.",
-            "Arjun said that he has already solved that paper before.",
-            "Arjun said that he had already solved this paper before.",
-            "Arjun said that he already solved that paper before."
+            "(D)",
+            "(C)",
+            "(A) — are → is",
+            "(B)"
           ],
-          "ans": 0,
-          "shortcut": "Past Perfect remains Past Perfect; 'this' → 'that'.",
-          "shortcutWhy": "Narration Transformation",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Past Perfect remains Past Perfect; 'this' → 'that'. Correct indirect: Arjun said that he had already solved that paper before.\nExam Shortcut: Past Perfect remains Past Perfect; 'this' → 'that'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Arjun said that he had already solved that paper before.."
+          "ans": 2,
+          "shortcut": "10 km / ₹5000 / 3 hrs = Singular.",
+          "sol": "Concept: Unit measurement as singular whole.\nStep-by-Step: Distances, sums of money, and periods of time as a single unit take singular verbs.\nExam Shortcut: 10 km / ₹5000 / 3 hrs = Singular.\nCommon Trap: Plural verb agreeing with 'kilometres'."
         },
         {
           "_dbId": "t1_2027_08_e13",
@@ -1464,40 +1460,36 @@
           "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Akbar abolished Pilgrimage Tax (1563) and Jizya (1564); he founded Din-i-Ilahi in 1582.\nExam Shortcut: Akbar abolished Pilgrimage Tax (1563) and Jizya (1564); he founded Din-i-Ilahi in 1582\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) 1564."
         },
         {
-          "_dbId": "t1_2027_08_g11",
+          "id": "eq27_ga_015",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "patternId": "gs_his_23",
-          "q": "Which Mughal emperor's reign is considered the 'Golden Age of Mughal Painting'?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which Amendment Act added the Tenth Schedule (Anti-Defection Law) to the Constitution of India?",
           "opts": [
-            "Akbar",
-            "Jahangir",
-            "Shah Jahan",
-            "Aurangzeb"
+            "52nd Amendment Act, 1985",
+            "61st Amendment Act, 1988",
+            "74th Amendment Act, 1992",
+            "84th Amendment Act, 2001"
           ],
-          "ans": 1,
-          "shortcut": "Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture",
-          "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture.\nExam Shortcut: Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Jahangir."
+          "ans": 0,
+          "shortcut": "52nd = 10th Schedule (Defection).",
+          "sol": "Concept: Anti-defection framework.\nStep-by-Step: 52nd Amendment (1985) inserted the Tenth Schedule to curb political defections; later tightened by 91st Amendment (2003).\nExam Shortcut: 52nd = 10th Schedule (Defection).\nCommon Trap: Confusing 52nd (anti-defection) with 73rd/74th (local bodies)."
         },
         {
-          "_dbId": "t1_2027_08_g12",
+          "id": "eq27_ga_016",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "patternId": "gs_his_24",
-          "q": "The Treaty of Purandar (1665) was signed between Chhatrapati Shivaji Maharaj and whom?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "What is the minimum age required to be elected as a member of the Rajya Sabha?",
           "opts": [
-            "Shaista Khan",
-            "Raja Jai Singh I",
-            "Afzal Khan",
-            "Aurangzeb personally"
+            "25 years",
+            "21 years",
+            "35 years",
+            "30 years"
           ],
-          "ans": 1,
-          "shortcut": "Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665",
-          "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665.\nExam Shortcut: Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Raja Jai Singh I."
+          "ans": 3,
+          "shortcut": "21 → 25 → 30 → 35 ladder.",
+          "sol": "Concept: Constitutional age qualifications.\nStep-by-Step: Panchayat: 21; Lok Sabha/MLA: 25; Rajya Sabha/MLC: 30; President/VP/Governor: 35.\nExam Shortcut: 21 → 25 → 30 → 35 ladder.\nCommon Trap: Picking 25 (Lok Sabha) or 35 (President)."
         },
         {
           "_dbId": "t1_2027_08_g13",
@@ -1626,22 +1618,20 @@
           "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Raja Ram Mohan Roy."
         },
         {
-          "_dbId": "t1_2027_08_g20",
+          "id": "eq27_ga_017",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "patternId": "gs_his_32",
-          "q": "Who founded the Arya Samaj in Bombay in 1875 and gave the slogan 'Go back to the Vedas'?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "The idea of the Concurrent List and Joint Sitting of Parliament in the Indian Constitution was borrowed from which country?",
           "opts": [
-            "Swami Vivekananda",
-            "Swami Dayananda Saraswati",
-            "Atmaram Pandurang",
-            "Jyotirao Phule"
+            "Australia",
+            "Canada",
+            "United States",
+            "Ireland"
           ],
-          "ans": 1,
-          "shortcut": "Swami Dayananda Saraswati founded Arya Samaj (1875) and wrote Satyarth Prakash",
-          "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Swami Dayananda Saraswati founded Arya Samaj (1875) and wrote Satyarth Prakash.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Swami Dayananda Saraswati."
+          "ans": 0,
+          "shortcut": "AUS = Concurrent + Joint Sitting.",
+          "sol": "Concept: Borrowed features of Indian Constitution.\nStep-by-Step: Australia contributed Concurrent List, freedom of trade/commerce, and Article 108 Joint Sitting.\nExam Shortcut: AUS = Concurrent + Joint Sitting.\nCommon Trap: Canada gave Federation with strong Centre & residuary powers."
         },
         {
           "_dbId": "t1_2027_08_g21",
@@ -1680,22 +1670,20 @@
           "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Lord Dufferin was Viceroy; A.O. Hume founded INC and W.C. Bonnerjee was its first President.\nExam Shortcut: Lord Dufferin was Viceroy; A\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Lord Dufferin."
         },
         {
-          "_dbId": "t1_2027_08_g23",
+          "id": "eq27_ga_018",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "patternId": "gs_his_35",
-          "q": "Who presided over the historic 1907 Surat Session of INC where the Moderate–Extremist split occurred?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Who presides over a Joint Sitting of the two Houses of Parliament called under Article 108?",
           "opts": [
-            "Dadabhai Naoroji",
-            "Rash Behari Ghosh",
-            "Bal Gangadhar Tilak",
-            "Gopal Krishna Gokhale"
+            "Prime Minister of India",
+            "Vice-President of India",
+            "Speaker of the Lok Sabha",
+            "President of India"
           ],
-          "ans": 1,
-          "shortcut": "Rash Behari Ghosh presided over the 1907 Surat Session",
-          "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Rash Behari Ghosh presided over the 1907 Surat Session.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Rash Behari Ghosh."
+          "ans": 2,
+          "shortcut": "Summon = President; Preside = LS Speaker.",
+          "sol": "Concept: Joint Sitting procedure (Article 118(4)).\nStep-by-Step: The President summons the Joint Sitting, but the Lok Sabha Speaker presides (followed by Deputy Speaker, then RS Deputy Chairman).\nExam Shortcut: Summon = President; Preside = LS Speaker.\nCommon Trap: Vice-President (RS Chairman) NEVER presides over a Joint Sitting."
         },
         {
           "_dbId": "t1_2027_08_g24",

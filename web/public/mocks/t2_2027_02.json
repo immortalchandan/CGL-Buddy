@@ -1,0 +1,2442 @@
+{
+  "id": "t2_2027_02",
+  "title": "2027 AI New-Pattern Tier-2 · Full Paper II",
+  "tier": "T2",
+  "sections": [
+    {
+      "name": "Sec I · Mathematical Abilities",
+      "subject": "Quant",
+      "mins": 30,
+      "questions": [
+        {
+          "id": "t2p2_q01",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Tier-2 · Intercept Triangle Area",
+          "q": "What is the area (in sq. units) of the triangle enclosed by the line 3x + 4y = 24 and the two coordinate axes?",
+          "opts": [
+            "24",
+            "12",
+            "18",
+            "48"
+          ],
+          "ans": 0,
+          "shortcut": "Intercepts x=8, y=6 ⇒ Area = ½×8×6 = 24.",
+          "sol": "Concept: Find x-intercept (set y=0) and y-intercept (set x=0).\nStep-by-Step: x-intercept = 24/3 = 8; y-intercept = 24/4 = 6. Right triangle area = ½×8×6 = 24 sq. units.\nExam Shortcut: Intercepts x=8, y=6 ⇒ Area = ½×8×6 = 24.\nCommon Trap: Forgetting ½ yields 48."
+        },
+        {
+          "id": "t2p2_q02",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Tier-2 · Cyclic Quadrilateral",
+          "q": "ABCD is a cyclic quadrilateral whose diagonals intersect at E. If ∠DBC = 55° and ∠BAC = 45°, find ∠BCD.",
+          "opts": [
+            "70°",
+            "90°",
+            "100°",
+            "80°"
+          ],
+          "ans": 3,
+          "shortcut": "∠DAC = ∠DBC = 55° ⇒ ∠BAD = 100° ⇒ ∠BCD = 180°−100° = 80°.",
+          "sol": "Concept: Angles subtended by the same chord are equal; opposite angles of a cyclic quad sum to 180°.\nStep-by-Step: Chord DC gives ∠DAC = ∠DBC = 55°. So ∠BAD = 45°+55° = 100°. Opposite ∠BCD = 180°−100° = 80°.\nExam Shortcut: ∠DAC = ∠DBC = 55° ⇒ ∠BAD = 100° ⇒ ∠BCD = 180°−100° = 80°.\nCommon Trap: Subtracting only one sub-angle gives 125° or 135°."
+        },
+        {
+          "id": "t2p2_q03",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Tier-2 · Median & Centroid",
+          "q": "In △XYZ, the median XM of length 18 cm intersects the other medians at centroid G. What is the distance from vertex X to centroid G?",
+          "opts": [
+            "6 cm",
+            "9 cm",
+            "12 cm",
+            "15 cm"
+          ],
+          "ans": 2,
+          "shortcut": "Centroid divides every median in ratio 2:1 from vertex ⇒ (2/3)×18 = 12 cm.",
+          "sol": "Concept: XG : GM = 2 : 1 (longer segment touches the vertex).\nStep-by-Step: XG = (2/3) × 18 = 12 cm; GM = 6 cm.\nExam Shortcut: Centroid divides every median in ratio 2:1 from vertex ⇒ (2/3)×18 = 12 cm.\nCommon Trap: Answering 6 cm gives GM (midpoint side) instead of XG."
+        },
+        {
+          "id": "t2p2_q04",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Flagship · 3D Solids",
+          "q": "A frustum of a cone has radii 8 cm and 4 cm with vertical height 6 cm. Find its volume in terms of π.",
+          "opts": [
+            "192π cm³",
+            "256π cm³",
+            "168π cm³",
+            "224π cm³"
+          ],
+          "ans": 3,
+          "shortcut": "V = ⅓πh(R²+r²+Rr) = 2π(64+16+32) = 224π.",
+          "sol": "Concept: Frustum volume = (1/3)πh(R² + r² + Rr).\nStep-by-Step: (1/3)×π×6×(64 + 16 + 32) = 2π × 112 = 224π cm³.\nExam Shortcut: V = ⅓πh(R²+r²+Rr) = 2π(64+16+32) = 224π.\nCommon Trap: Omitting the cross-term Rr gives 160π cm³."
+        },
+        {
+          "id": "t2p2_q05",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Flagship · 2D Area",
+          "q": "What is the area of a regular hexagon whose side length is 8 cm?",
+          "opts": [
+            "64√3 cm²",
+            "128√3 cm²",
+            "48√3 cm²",
+            "96√3 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "6 × (√3/4)s² = 6×16√3 = 96√3 cm².",
+          "sol": "Concept: A regular hexagon comprises 6 congruent equilateral triangles.\nStep-by-Step: Area = (3√3/2) × 8² = 3√3 × 32 = 96√3 cm².\nExam Shortcut: 6 × (√3/4)s² = 6×16√3 = 96√3 cm².\nCommon Trap: Using formula for 1 equilateral triangle gives only 1/6 of area."
+        },
+        {
+          "id": "t2p2_q06",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Flagship · Trig Execution",
+          "q": "Evaluate: (sin 30° + cos 60° + tan 45°) / (sec 60° + cosec 30°).",
+          "opts": [
+            "1/4",
+            "1/2",
+            "1",
+            "3/4"
+          ],
+          "ans": 1,
+          "shortcut": "(½ + ½ + 1) / (2 + 2) = 2/4 = 1/2.",
+          "sol": "Concept: Substitute exact standard trig values.\nStep-by-Step: Numerator = 0.5 + 0.5 + 1 = 2. Denominator = 2 + 2 = 4. Ratio = 2/4 = 1/2.\nExam Shortcut: (½ + ½ + 1) / (2 + 2) = 2/4 = 1/2.\nCommon Trap: Writing sec 60° = 1/2 instead of 2."
+        },
+        {
+          "id": "t2p2_q07",
+          "subject": "Quant",
+          "topic": "Height & Distance",
+          "pattern": "2027 Flagship · Elevation & Ratios",
+          "q": "A kite flies at a vertical height of 45√3 m with its taut string inclined at 60° to the ground. Find the length of the string.",
+          "opts": [
+            "90√3 m",
+            "45 m",
+            "60 m",
+            "90 m"
+          ],
+          "ans": 3,
+          "shortcut": "L = 45√3 / sin 60° = 45√3 / (√3/2) = 90 m.",
+          "sol": "Concept: Hypotenuse L = height / sin θ.\nStep-by-Step: L = 45√3 × 2/√3 = 90 m.\nExam Shortcut: L = 45√3 / sin 60° = 45√3 / (√3/2) = 90 m.\nCommon Trap: Multiplying by sin 60° instead of dividing."
+        },
+        {
+          "id": "t2p2_q08",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Flagship · Algebraic Identity",
+          "q": "If p + q = 10 and pq = 21, find the value of (p³ + q³).",
+          "opts": [
+            "1000",
+            "430",
+            "630",
+            "370"
+          ],
+          "ans": 3,
+          "shortcut": "(p+q)[(p+q)² − 3pq] = 10×(100−63) = 370.",
+          "sol": "Concept: p³+q³ = (p+q)³ − 3pq(p+q).\nStep-by-Step: 10³ − 3(21)(10) = 1000 − 630 = 370.\nExam Shortcut: (p+q)[(p+q)² − 3pq] = 10×(100−63) = 370.\nCommon Trap: Using p²+q² gives 580 instead of 370."
+        },
+        {
+          "id": "t2p2_q09",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Flagship · Unit Digit",
+          "q": "What is the unit digit of the product (137^26 × 248^21)?",
+          "opts": [
+            "6",
+            "8",
+            "2",
+            "4"
+          ],
+          "ans": 2,
+          "shortcut": "7^2×8^1 ends in 2.",
+          "sol": "Concept: Last digits 2, 3, 7, 8 repeat in cycles of 4.\nStep-by-Step: 7^26 ends in 9; 8^21 ends in 8. Product ends in 2.\nExam Shortcut: 7^2×8^1 ends in 2.\nCommon Trap: When exponent mod 4 = 0, use power 4 (not 0)."
+        },
+        {
+          "id": "t2p2_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Flagship · Negative Remainder",
+          "q": "Find the remainder when (96^95 + 21) is divided by 97.",
+          "opts": [
+            "22",
+            "19",
+            "20",
+            "21"
+          ],
+          "ans": 2,
+          "shortcut": "96 ≡ −1 (mod 97) ⇒ rem = 20.",
+          "sol": "Concept: Replace base (d−1) by (−1) modulo d.\nStep-by-Step: Since 95 is odd, (−1)^95 = −1. Add 21 ⇒ 20.\nExam Shortcut: 96 ≡ −1 (mod 97) ⇒ rem = 20.\nCommon Trap: Never leave a negative remainder."
+        },
+        {
+          "id": "t2p2_q11",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Flagship · Product Rule",
+          "q": "The HCF and LCM of two numbers are 22 and 440 respectively. If one of the numbers is 110, find the other number.",
+          "opts": [
+            "132",
+            "88",
+            "66",
+            "110"
+          ],
+          "ans": 1,
+          "shortcut": "Second = (HCF×LCM)/First = 9680/110 = 88.",
+          "sol": "Concept: Product of two positive integers equals HCF × LCM.\nStep-by-Step: (22 × 440) / 110 = 88.\nExam Shortcut: Second = (HCF×LCM)/First = 9680/110 = 88.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the identity."
+        },
+        {
+          "id": "t2p2_q12",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Flagship · Pass/Fail Marks",
+          "q": "A candidate scoring 36% fails an exam by 50 marks, while another scoring 51% gets 55 marks above the passing threshold. What are the maximum marks of the exam?",
+          "opts": [
+            "650",
+            "700",
+            "800",
+            "750"
+          ],
+          "ans": 1,
+          "shortcut": "15% = 105 marks ⇒ 100% = 700.",
+          "sol": "Concept: Equate percentage difference directly to total marks gap (below + above pass mark).\nStep-by-Step: (51% − 36%) = 15% = 50 + 55 = 105 marks ⇒ 100% = 700.\nExam Shortcut: 15% = 105 marks ⇒ 100% = 700.\nCommon Trap: Subtracting marks instead of adding puts both scores on the wrong side."
+        },
+        {
+          "id": "t2p2_q13",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Flagship · CP of A = SP of B",
+          "q": "If the cost price of 35 notebooks equals the selling price of 28 notebooks, what is the exact profit percentage?",
+          "opts": [
+            "25%",
+            "20%",
+            "30%",
+            "21%"
+          ],
+          "ans": 0,
+          "shortcut": "Profit% = (35−28)/28×100 = 25%.",
+          "sol": "Concept: CP×A = SP×B ⇒ SP/CP = A/B directly.\nStep-by-Step: SP:CP = 35:28. Profit% = (7/28)×100 = 25%.\nExam Shortcut: Profit% = (35−28)/28×100 = 25%.\nCommon Trap: Dividing by A instead of B computes profit on SP."
+        },
+        {
+          "id": "t2p2_q14",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Flagship · Triple Successive Disc",
+          "q": "What single equivalent discount is equal to three successive discounts of 20%, 20%, and 15%?",
+          "opts": [
+            "48.6%",
+            "55%",
+            "42.6%",
+            "45.6%"
+          ],
+          "ans": 3,
+          "shortcut": "Paid = 80%×80%×85% ⇒ Disc = 45.6%.",
+          "sol": "Concept: Chain paid-ratios rather than adding discount rates.\nStep-by-Step: Final fraction paid = 0.5440. Single discount = 45.6%.\nExam Shortcut: Paid = 80%×80%×85% ⇒ Disc = 45.6%.\nCommon Trap: Simply summing rates ignores compounding bases."
+        },
+        {
+          "id": "t2p2_q15",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Flagship · Split Principal",
+          "q": "A total sum of ₹12000 is lent in two parts — one at 8% p.a. and the other at 14% p.a. simple interest. If the total annual interest earned is ₹1200, how much was lent at 8%?",
+          "opts": [
+            "₹4000",
+            "₹8000",
+            "₹8500",
+            "₹7500"
+          ],
+          "ans": 1,
+          "shortcut": "Alligation: R_avg = 10% ⇒ ratio 2:1 ⇒ ₹8000.",
+          "sol": "Concept: Compute overall effective rate and apply Alligation against r₁ and r₂.\nStep-by-Step: Overall rate = 10%. Ratio of parts = (14−avg):(avg−8) = 2:1. Part at 8% = ₹8000.\nExam Shortcut: Alligation: R_avg = 10% ⇒ ratio 2:1 ⇒ ₹8000.\nCommon Trap: Remember the left part of Alligation corresponds to r₁ (8%)."
+        },
+        {
+          "id": "t2p2_q16",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Flagship · Equal CI Installments",
+          "q": "A loan of ₹576 is repaid in 2 equal annual installments at 25% p.a. compounded annually. What is the amount of each annual installment?",
+          "opts": [
+            "₹360",
+            "₹400",
+            "₹288",
+            "₹450"
+          ],
+          "ans": 1,
+          "shortcut": "Ratio 4:5 & 16:25 ⇒ P=36u, I=25u ⇒ ₹400.",
+          "sol": "Concept: Equalize the installment column across year-1 and year-2 ratio rows.\nStep-by-Step: Total principal units = 20 + 16 = 36u = ₹576. 1u = ₹16. Installment = 25u = ₹400.\nExam Shortcut: Ratio 4:5 & 16:25 ⇒ P=36u, I=25u ⇒ ₹400.\nCommon Trap: Forgetting to scale Year 1 by the installment factor leaves unequal payments."
+        },
+        {
+          "id": "t2p2_q17",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Flagship · Coins & Value",
+          "q": "A bag contains ₹1, 50-paise, and 25-paise coins in the ratio 2 : 3 : 4. If the total value of coins is ₹225, how many 50-paise coins are in the bag?",
+          "opts": [
+            "165",
+            "150",
+            "100",
+            "200"
+          ],
+          "ans": 1,
+          "shortcut": "Value ratio = 2 : 1.5 : 1 = 4.5u = ₹225 ⇒ 1u=50 ⇒ 50p=150.",
+          "sol": "Concept: Multiply coin-count ratio by face value (in ₹) before equating to total rupees.\nStep-by-Step: Value = 2(1) + 3(0.5) + 4(0.25) = 4.5 units = ₹225 ⇒ u = 50. Count of 50p coins = 3×50 = 150.\nExam Shortcut: Value ratio = 2 : 1.5 : 1 = 4.5u = ₹225 ⇒ 1u=50 ⇒ 50p=150.\nCommon Trap: Equating raw count sum (2+3+4=9) to ₹ instead of coin values."
+        },
+        {
+          "id": "t2p2_q18",
+          "subject": "Quant",
+          "topic": "Age",
+          "pattern": "2027 Flagship · Constant Age Gap",
+          "q": "Five years ago, the ages of A and B were in the ratio 2 : 1. Currently, A is 12 years older than B. What is A's present age?",
+          "opts": [
+            "17 years",
+            "29 years",
+            "24 years",
+            "34 years"
+          ],
+          "ans": 1,
+          "shortcut": "Age gap never changes: 2−1 = 1u = 12 ⇒ A was 24, now 29.",
+          "sol": "Concept: The difference between two people's ages stays constant across all years.\nStep-by-Step: Difference 1 unit = 12 yrs. Five years ago A = 2×12 = 24 yrs. Present age of A = 24+5 = 29 yrs.\nExam Shortcut: Age gap never changes: 2−1 = 1u = 12 ⇒ A was 24, now 29.\nCommon Trap: Stopping at 24 gives A's age 5 years ago."
+        },
+        {
+          "id": "t2p2_q19",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "pattern": "2027 Flagship · Capital × Time",
+          "q": "A invests ₹8000 for 9 months while B joins with ₹10000 for 12 months. If their total annual profit is ₹16000, what is A's share of the profit?",
+          "opts": [
+            "₹6600",
+            "₹7200",
+            "₹5400",
+            "₹6000"
+          ],
+          "ans": 3,
+          "shortcut": "Profit ratio = (8000×9):(10000×12) ⇒ A = ₹6000.",
+          "sol": "Concept: Profit splits in direct ratio of (Capital × Time).\nStep-by-Step: A:B = 72000 : 120000. A's share = ₹16000 × 72000/192000 = ₹6000.\nExam Shortcut: Profit ratio = (8000×9):(10000×12) ⇒ A = ₹6000.\nCommon Trap: Splitting strictly by capital ratio ignores B's 12-month tenure."
+        },
+        {
+          "id": "t2p2_q20",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Flagship · Alligation Ratio",
+          "q": "In what ratio must rice costing ₹52/kg be mixed with rice costing ₹72/kg so that the mixture is worth ₹60/kg?",
+          "opts": [
+            "4 : 3",
+            "1 : 2",
+            "3 : 2",
+            "2 : 3"
+          ],
+          "ans": 2,
+          "shortcut": "(72−60) : (60−52) = 12 : 8 = 3 : 2.",
+          "sol": "Concept: Quantity ratio = (Dearer − Mean) : (Mean − Cheaper).\nStep-by-Step: (72 − 60) : (60 − 52) = 12 : 8 = 3 : 2.\nExam Shortcut: (72−60) : (60−52) = 12 : 8 = 3 : 2.\nCommon Trap: Reversing to 2 : 3 mixes more expensive rice than needed."
+        },
+        {
+          "id": "t2p2_q21",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Flagship · MDH Chain Rule",
+          "q": "If 20 workers working 9 hours a day finish a project in 12 days, how many days will 24 workers working 9 hours a day take to finish the exact same project?",
+          "opts": [
+            "8 days",
+            "13 days",
+            "15 days",
+            "10 days"
+          ],
+          "ans": 3,
+          "shortcut": "M₁D₁H₁ = M₂D₂H₂ ⇒ 2160/216 = 10 days.",
+          "sol": "Concept: Total man-hours required remains constant.\nStep-by-Step: D₂ = (20 × 12 × 9) / (24 × 9) = 10 days.\nExam Shortcut: M₁D₁H₁ = M₂D₂H₂ ⇒ 2160/216 = 10 days.\nCommon Trap: Treating workers directly proportional instead of inversely proportional."
+        },
+        {
+          "id": "t2p2_q22",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Flagship · Opposite Trains",
+          "q": "Two trains of lengths 220 m and 200 m run towards each other on parallel tracks at 54 km/h and 90 km/h. How many seconds do they take to completely cross each other?",
+          "opts": [
+            "-42 s",
+            "7.5 s",
+            "14.5 s",
+            "10.5 s"
+          ],
+          "ans": 3,
+          "shortcut": "Total L=420 m, Rel speed=40 m/s ⇒ 10.5 s.",
+          "sol": "Concept: Opposite direction ADDS speeds; crossing distance = L₁ + L₂.\nStep-by-Step: Speed = (54+90)×5/18 = 40 m/s. Time = 420/40 = 10.5 s.\nExam Shortcut: Total L=420 m, Rel speed=40 m/s ⇒ 10.5 s.\nCommon Trap: Forgetting ×5/18 leaves units mismatched (m vs km/h)."
+        },
+        {
+          "id": "t2p2_q23",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Flagship · Variance of Data",
+          "q": "Find the population variance of the dataset: {8, 10, 14, 18, 20}.",
+          "opts": [
+            "20.8",
+            "20",
+            "12",
+            "14"
+          ],
+          "ans": 0,
+          "shortcut": "Mean=14; Variance = Σ(x−mean)²/n.",
+          "sol": "Concept: Population variance is the mean of squared deviations from the mean.\nStep-by-Step: Mean = 14. Squared deviations sum = 104. Divide by 5 = 20.8.\nExam Shortcut: Mean=14; Variance = Σ(x−mean)²/n.\nCommon Trap: Taking the square root yields SD instead of Variance."
+        },
+        {
+          "id": "t2p2_q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Flagship · Quarterly DI Table",
+          "q": "Study quarterly sales (units):\nQ1: Store C = 330, Store D = 260\nQ2: Store C = 360, Store D = 340\nQ3: Store C = 480, Store D = 330\nWhat is the difference between the average quarterly sales of Store C and Store D?",
+          "opts": [
+            "70",
+            "80",
+            "95",
+            "240"
+          ],
+          "ans": 1,
+          "shortcut": "Avg diff = (Sum C − Sum D)/3 = 240/3 = 80.",
+          "sol": "Concept: Divide total difference by 3 instead of computing each average separately.\nStep-by-Step: Total C = 1170, Total D = 930. Diff/3 = 240/3 = 80.\nExam Shortcut: Avg diff = (Sum C − Sum D)/3 = 240/3 = 80.\nCommon Trap: Giving total difference ignores the word 'average'."
+        },
+        {
+          "id": "t2p2_q25",
+          "subject": "Quant",
+          "topic": "Multi-Statement Check",
+          "pattern": "2027 Flagship · Dual Statement",
+          "q": "Consider the statements:\nStatement I: For equal principal and rate, 3-yr CI is always greater than 3-yr SI.\nStatement II: The reciprocal of 0 is 0.\nWhich is/are correct?",
+          "opts": [
+            "Only Statement II",
+            "Neither Statement I nor Statement II",
+            "Only Statement I",
+            "Both Statement I and Statement II"
+          ],
+          "ans": 2,
+          "shortcut": "Evaluate each statement independently.",
+          "sol": "Concept: Dual-statement verification checks conceptual accuracy.\nStep-by-Step: Compounding stacks extra interest each year. Division by 0 is undefined.\nExam Shortcut: Evaluate each statement independently.\nCommon Trap: Assuming both share the same truth value loses easy marks."
+        },
+        {
+          "id": "t2p2_q26",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Tier-2 · Euler Totient Remainder",
+          "q": "What is the remainder when 3^60 is divided by 7?",
+          "opts": [
+            "6",
+            "1",
+            "2",
+            "4"
+          ],
+          "ans": 1,
+          "shortcut": "Fermat: 3⁶ ≡ 1 (mod 7) ⇒ (3⁶)¹⁰ ≡ 1.",
+          "sol": "Concept: By Fermat's Little Theorem, a^(p−1) ≡ 1 (mod p) for prime p ∤ a.\nStep-by-Step: 3⁶ ≡ 1 (mod 7), and 60 is a multiple of 6 ⇒ 1.\nExam Shortcut: Fermat: 3⁶ ≡ 1 (mod 7) ⇒ (3⁶)¹⁰ ≡ 1.\nCommon Trap: Expanding 3^60 directly is unnecessary."
+        },
+        {
+          "id": "t2p2_q27",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Tier-2 · Quadratic Roots",
+          "q": "If α and β are the roots of 2x² − 7x + 5 = 0, find the value of (1/α + 1/β).",
+          "opts": [
+            "7/5",
+            "5/7",
+            "2/5",
+            "7/2"
+          ],
+          "ans": 0,
+          "shortcut": "Sum/Product = (−b/a)/(c/a) = −b/c = 7/5.",
+          "sol": "Concept: 1/α + 1/β = (α + β) / (αβ) = (−b) / c.\nStep-by-Step: Sum = 7/2, Product = 5/2 ⇒ Ratio = 7/5.\nExam Shortcut: Sum/Product = (−b/a)/(c/a) = −b/c = 7/5.\nCommon Trap: Using b/c gives −7/5 with the wrong sign."
+        },
+        {
+          "id": "t2p2_q28",
+          "subject": "Quant",
+          "topic": "Time & Distance",
+          "pattern": "2027 Tier-2 · Average Speed",
+          "q": "A cyclist travels from A to B at 18 km/h and returns from B to A at 36 km/h. Find his average speed for the entire round trip.",
+          "opts": [
+            "27 km/h",
+            "25 km/h",
+            "22 km/h",
+            "24 km/h"
+          ],
+          "ans": 3,
+          "shortcut": "Harmonic mean: 2xy/(x+y) = 2×18×36/54 = 24 km/h.",
+          "sol": "Concept: For equal distances, average speed is the harmonic mean 2xy/(x+y).\nStep-by-Step: 2×18×36 / (18+36) = 1296 / 54 = 24 km/h.\nExam Shortcut: Harmonic mean: 2xy/(x+y) = 2×18×36/54 = 24 km/h.\nCommon Trap: Arithmetic mean 27 km/h is ALWAYS wrong for unequal times."
+        },
+        {
+          "id": "t2p2_q29",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Tier-2 · Hollow Cylinder",
+          "q": "A metallic hollow pipe of length 10 cm has outer radius 5 cm and inner radius 4 cm. Find the volume of metal used in terms of π.",
+          "opts": [
+            "100π cm³",
+            "160π cm³",
+            "90π cm³",
+            "180π cm³"
+          ],
+          "ans": 2,
+          "shortcut": "π(R²−r²)h = π(25−16)×10 = 90π cm³.",
+          "sol": "Concept: Hollow cylinder volume = π(R² − r²)h.\nStep-by-Step: π(5² − 4²) × 10 = π × 9 × 10 = 90π cm³.\nExam Shortcut: π(R²−r²)h = π(25−16)×10 = 90π cm³.\nCommon Trap: Squaring (R−r)² gives only 10π cm³."
+        },
+        {
+          "id": "t2p2_q30",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Tier-2 · Height & Double Angle",
+          "q": "If cos A = 5/13 (A acute), what is the exact value of sin 2A?",
+          "opts": [
+            "60/169",
+            "24/13",
+            "119/169",
+            "120/169"
+          ],
+          "ans": 3,
+          "shortcut": "sin A = 12/13 ⇒ sin 2A = 2×(12/13)×(5/13) = 120/169.",
+          "sol": "Concept: Double-angle formula: sin 2A = 2 sin A cos A.\nStep-by-Step: By triplet (5,12,13), sin A = 12/13. sin 2A = 2×12×5/169 = 120/169.\nExam Shortcut: sin A = 12/13 ⇒ sin 2A = 2×(12/13)×(5/13) = 120/169.\nCommon Trap: Using cos 2A formula gives 119/169."
+        }
+      ]
+    },
+    {
+      "name": "Sec I · Reasoning & General Intelligence",
+      "subject": "Reasoning",
+      "mins": 30,
+      "questions": [
+        {
+          "id": "t2_2027_02_r01",
+          "subject": "Reasoning",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Course of Action",
+          "q": "Statement: Evening rush queues at two airport security lanes slowed after three walk-through scanners malfunctioned.\nCourses of Action:\nI. Deploy reserve scanners and technicians immediately while routing passengers across working lanes.\nII. Skip all security screening during peak departure hours.\nWhich course(s) follow?",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Both I and II follow"
+          ],
+          "ans": 0,
+          "shortcut": "Pick proportionate fixes; drop extreme bans.",
+          "sol": "Concept: Valid action solves root cause safely.\nStep-by-Step: Operational redundancy fixes delays without compromising aviation safety.\nExam Shortcut: Pick proportionate fixes; drop extreme bans.\nCommon Trap: Extreme shutdowns are never valid."
+        },
+        {
+          "id": "t2_2027_02_r02",
+          "subject": "Reasoning",
+          "topic": "Statement & Assumptions",
+          "pattern": "2027 Eduquity · Statement & Assumptions",
+          "q": "Statement: 'Switch off idle monitors after 6 PM to lower office electricity costs.' — facilities circular.\nAssumptions:\nI. Idle monitors consume measurable electricity.\nII. Employees use computers after 6 PM.\nWhich assumption(s) are implicit?",
+          "opts": [
+            "Both I and II are implicit",
+            "Only II is implicit",
+            "Only I is implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 2,
+          "shortcut": "Find the unstated premise required for the sentence.",
+          "sol": "Concept: Stay strictly anchored to speaker intent.\nStep-by-Step: Circular specifically targets idle monitors left on.\nExam Shortcut: Find the unstated premise required for the sentence.\nCommon Trap: Reject unsupported extreme claims."
+        },
+        {
+          "id": "t2_2027_02_r03",
+          "subject": "Reasoning",
+          "topic": "Statement & Conclusions",
+          "pattern": "2027 Eduquity · Statement & Conclusions",
+          "q": "Statements: Only candidates with above 80% attendance received hall tickets. Ananya received a hall ticket.\nConclusions:\nI. Ananya had above 80% attendance.\nII. Every student above 80% attendance scored top rank.\nWhich conclusion(s) follow?",
+          "opts": [
+            "Both I and II follow",
+            "Neither I nor II follows",
+            "Only II follows",
+            "Only I follows"
+          ],
+          "ans": 3,
+          "shortcut": "Accept ONLY conclusions 100% forced by text.",
+          "sol": "Concept: Avoid invalid converses and outside assumptions.\nStep-by-Step: 'Only A → B' guarantees B implies A.\nExam Shortcut: Accept ONLY conclusions 100% forced by text.\nCommon Trap: 'All A are B' ≠ 'All B are A'."
+        },
+        {
+          "id": "t2_2027_02_r04",
+          "subject": "Reasoning",
+          "topic": "Assertion & Reason",
+          "pattern": "2027 Eduquity · Assertion & Reason",
+          "q": "Assertion (A): Mercury stays solid at normal room temperature (25°C).\nReason (R): Mercury is a metallic element used in clinical thermometers.\nSelect the correct answer:",
+          "opts": [
+            "A is false, but R is true",
+            "Both A and R are true, and R explains A",
+            "A is true, but R is false",
+            "Both A and R are true, but R does not explain A"
+          ],
+          "ans": 0,
+          "shortcut": "Verify A, verify R, then test 'A BECAUSE R'.",
+          "sol": "Concept: Independent truth check then causation check.\nStep-by-Step: Mercury is LIQUID at room temperature (~−39°C melting point).\nExam Shortcut: Verify A, verify R, then test 'A BECAUSE R'.\nCommon Trap: True+True without causation is option 2."
+        },
+        {
+          "id": "t2_2027_02_r05",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Syllogism",
+          "q": "Statements: No star is a comet. All comets are icy bodies. Some icy bodies are moons.\nConclusions:\nI. Some icy bodies are not stars.   II. No moon is a star.\nChoose the correct option:",
+          "opts": [
+            "Both I and II follow",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Only I follows"
+          ],
+          "ans": 3,
+          "shortcut": "Break any claim with a minimal counter-diagram.",
+          "sol": "Concept: Subset & disjoint rings strictly.\nStep-by-Step: Comets inside icy bodies cannot be stars; moon-star indefinite.\nExam Shortcut: Break any claim with a minimal counter-diagram.\nCommon Trap: Don't force optional overlaps."
+        },
+        {
+          "id": "t2_2027_02_r06",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Blood Relations",
+          "q": "X ! Y = brother of; X = Y = father of; X ~ Y = wife of. In 'T ! U = V ~ W', how is T related to V?",
+          "opts": [
+            "Father",
+            "Grandfather",
+            "Paternal Uncle",
+            "Brother-in-law"
+          ],
+          "ans": 2,
+          "shortcut": "Draw generation tree (+/− for gender).",
+          "sol": "Concept: Resolve links strictly left-to-right.\nStep-by-Step: T is brother of U (V's father) ⇒ Paternal Uncle.\nExam Shortcut: Draw generation tree (+/− for gender).\nCommon Trap: Never guess unstated genders."
+        },
+        {
+          "id": "t2_2027_02_r07",
+          "subject": "Reasoning",
+          "topic": "Inequalities",
+          "pattern": "2027 Eduquity · Inequalities",
+          "q": "Statement: K > L = M < N ≤ O\nConclusions:\nI. K > O\nII. M < O\nWhich conclusion(s) are definitely true?",
+          "opts": [
+            "Only II is true",
+            "Both I and II are true",
+            "Only I is true",
+            "Neither I nor II is true"
+          ],
+          "ans": 0,
+          "shortcut": "Opposing signs (> then <) break any definite link.",
+          "sol": "Concept: Follow strict/non-strict sign hierarchy.\nStep-by-Step: Opposing signs between K and O; consistent '<' from M to O.\nExam Shortcut: Opposing signs (> then <) break any definite link.\nCommon Trap: Don't mix '>' with '≥'."
+        },
+        {
+          "id": "t2_2027_02_r08",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Six friends (Tanvi, Utkarsh, Vidhi, Waseem, Yash, Zoya) sit in a circle facing the centre. Utkarsh is immediately left of Tanvi. Vidhi is immediately left of Utkarsh. Waseem sits opposite Tanvi. Yash sits immediately right of Zoya. Who sits opposite Vidhi?",
+          "opts": [
+            "Utkarsh",
+            "Yash",
+            "Zoya",
+            "Tanvi"
+          ],
+          "ans": 2,
+          "shortcut": "6-seat opposite = +3 clockwise ⇒ Zoya.",
+          "sol": "Concept: Facing centre: Left = clockwise.\nStep-by-Step: Order CW: Tanvi → Utkarsh → Vidhi → Waseem → Yash → Zoya. Opposite Vidhi is Zoya.\nExam Shortcut: 6-seat opposite = +3 clockwise ⇒ Zoya.\nCommon Trap: Reversing Left/Right rotates the answer."
+        },
+        {
+          "id": "t2_2027_02_r09",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Six people (Tarun, Uma, Vivek, Winnie, Yogesh, Zara) sit in a row facing North (left pos 1 → right pos 6). Tarun is at pos 1. Zara is at pos 6. Yogesh sits immediately left of Zara. Vivek sits exactly between Uma and Winnie. Who sits at position 4 from the left?",
+          "opts": [
+            "Yogesh",
+            "Uma",
+            "Vivek",
+            "Winnie"
+          ],
+          "ans": 3,
+          "shortcut": "Row: Tarun, Uma, Vivek, Winnie, Yogesh, Zara ⇒ pos 4 = Winnie.",
+          "sol": "Concept: Lock boundary ends first, then middle block.\nStep-by-Step: Exact order (1→6): Tarun, Uma, Vivek, Winnie, Yogesh, Zara. Pos 4 is Winnie.\nExam Shortcut: Row: Tarun, Uma, Vivek, Winnie, Yogesh, Zara ⇒ pos 4 = Winnie.\nCommon Trap: Counting from right end gives pos 3."
+        },
+        {
+          "id": "t2_2027_02_r10",
+          "subject": "Reasoning",
+          "topic": "Floor Puzzle",
+          "pattern": "2027 Eduquity · Floor Puzzle",
+          "q": "Five employees live on floors 1 (ground) to 5 (top). Wasim is on floor 5 and Sagar is on floor 1. Umesh lives directly above Tanu and directly below Veena. Who lives on floor 4?",
+          "opts": [
+            "Umesh",
+            "Wasim",
+            "Veena",
+            "Tanu"
+          ],
+          "ans": 2,
+          "shortcut": "Stack 1→5: Sagar, Tanu, Umesh, Veena, Wasim ⇒ floor 4 = Veena.",
+          "sol": "Concept: Anchor top/bottom floors then slide consecutive triple.\nStep-by-Step: Floors 1→5: Sagar, Tanu, Umesh, Veena, Wasim. Floor 4 is Veena.\nExam Shortcut: Stack 1→5: Sagar, Tanu, Umesh, Veena, Wasim ⇒ floor 4 = Veena.\nCommon Trap: Starting numbering from top flips result."
+        },
+        {
+          "id": "t2_2027_02_r11",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Select the number that replaces (?) in the series:\n1, 4, 13, 40, 121, ?",
+          "opts": [
+            "364",
+            "363",
+            "366",
+            "361"
+          ],
+          "ans": 0,
+          "shortcut": "×3 + 1 each step ⇒ 121×3+1 = 364.",
+          "sol": "Concept: Test ratio/doubling or second differences.\nStep-by-Step: ×3 + 1 each step ⇒ 121×3+1 = 364. ⇒ 364.\nExam Shortcut: ×3 + 1 each step ⇒ 121×3+1 = 364.\nCommon Trap: Check all 5 terms before locking rule."
+        },
+        {
+          "id": "t2_2027_02_r12",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Pick the triad obeying the same rule as:\n(3, 4, 21) and (5, 2, 21)",
+          "opts": [
+            "(6, 3, 42)",
+            "(6, 3, 45)",
+            "(6, 3, 39)",
+            "(6, 3, 48)"
+          ],
+          "ans": 1,
+          "shortcut": "a² + 3b = c",
+          "sol": "Concept: Verify formula on both example triads.\nStep-by-Step: Rule a² + 3b = c matches (6, 3, 45).\nExam Shortcut: a² + 3b = c\nCommon Trap: Partial rule matching one triad fails."
+        },
+        {
+          "id": "t2_2027_02_r13",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If 'PEN' is coded as 46, how is 'GUARD' coded using the exact same rule?",
+          "opts": [
+            "81",
+            "91",
+            "88",
+            "84"
+          ],
+          "ans": 3,
+          "shortcut": "sum(Z=1..A=26) ⇒ 84.",
+          "sol": "Concept: Check letter sum, reverse sum, and length offset.\nStep-by-Step: Applying sum(Z=1..A=26) to 'GUARD' yields 84.\nExam Shortcut: sum(Z=1..A=26) ⇒ 84.\nCommon Trap: Confusing 27−p with 26−p shifts by word length."
+        },
+        {
+          "id": "t2_2027_02_r14",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the matrix:\n4  6  26\n5  3  19\n7  4  ?",
+          "opts": [
+            "24",
+            "32",
+            "29",
+            "26"
+          ],
+          "ans": 3,
+          "shortcut": "2·col1 + 3·col2 = col3",
+          "sol": "Concept: Verify candidate row rule across rows 1 & 2 first.\nStep-by-Step: 2·col1 + 3·col2 = col3 ⇒ Row 3 = 26.\nExam Shortcut: 2·col1 + 3·col2 = col3\nCommon Trap: Testing only Row 1 gives false patterns."
+        },
+        {
+          "id": "t2_2027_02_r15",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Dice & Cubes",
+          "q": "A standard six-faced cube shows (5, 6, 1) clockwise in View 1, and (5, 2, 3) clockwise in View 2. Which number is opposite 1?",
+          "opts": [
+            "5",
+            "2",
+            "3",
+            "4"
+          ],
+          "ans": 2,
+          "shortcut": "Common 5 CW aligns 1 ↔ 3.",
+          "sol": "Concept: List both views clockwise starting from the common face.\nStep-by-Step: View 1: 5→6→1; View 2: 5→2→3 ⇒ 1 opposite 3.\nExam Shortcut: Common 5 CW aligns 1 ↔ 3.\nCommon Trap: Mixing CW and CCW reverses the pair."
+        },
+        {
+          "id": "t2_2027_02_r16",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A surveyor drives 9 km South, turns right and drives 12 km West. What is her shortest distance from the starting point?",
+          "opts": [
+            "18 km",
+            "13 km",
+            "15 km",
+            "21 km"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (9,12,15) ⇒ 15 km.",
+          "sol": "Concept: Shortest distance = straight-line hypotenuse.\nStep-by-Step: √(9² + 12²) = 15 km.\nExam Shortcut: Triplet (9,12,15) ⇒ 15 km.\nCommon Trap: Adding segments gives path length, not displacement."
+        },
+        {
+          "id": "t2_2027_02_r17",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a line of books, Vol-4 ranks 13th from the left and 22th from the right. How many books are in the line?",
+          "opts": [
+            "33",
+            "36",
+            "35",
+            "34"
+          ],
+          "ans": 3,
+          "shortcut": "L + R − 1 = 34.",
+          "sol": "Concept: Subtract 1 to avoid double-counting the shared item.\nStep-by-Step: 13 + 22 − 1 = 34.\nExam Shortcut: L + R − 1 = 34.\nCommon Trap: Forgetting −1 gives off-by-one."
+        },
+        {
+          "id": "t2_2027_02_r18",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What day of the week falls on 02 October 2028?",
+          "opts": [
+            "Monday",
+            "Thursday",
+            "Saturday",
+            "Wednesday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Monday.",
+          "sol": "Concept: Count odd days from nearest anchor year.\nStep-by-Step: Mod-7 odd-day total strictly yields Monday.\nExam Shortcut: Odd days mod 7 ⇒ Monday.\nCommon Trap: Remember leap years add +2 odd days."
+        },
+        {
+          "id": "t2_2027_02_r19",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "What is the smaller angle between clock hands at 10:30?",
+          "opts": [
+            "135°",
+            "165°",
+            "145°",
+            "155°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(10)−5.5(30)| = 135°.",
+          "sol": "Concept: Relative hand speed = 5.5°/min.\nStep-by-Step: |300 − 165| = 135°.\nExam Shortcut: |30(10)−5.5(30)| = 135°.\nCommon Trap: Forgetting hour-hand drift loses 0.5°/min."
+        },
+        {
+          "id": "t2_2027_02_r20",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "A clock shows 11:35 when viewed directly. What time appears in a vertical mirror?",
+          "opts": [
+            "12:40",
+            "12:25",
+            "11:25",
+            "1:25"
+          ],
+          "ans": 1,
+          "shortcut": "11:60 − 11:35 = 12:25.",
+          "sol": "Concept: Vertical mirror reflects around 12:00.\nStep-by-Step: 11:60 − 11:35 = 12:25.\nExam Shortcut: 11:60 − 11:35 = 12:25.\nCommon Trap: Borrowing 1 hour = 60 min properly."
+        },
+        {
+          "id": "t2_2027_02_r21",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In 42 ÷ 7 + 5 × 4 − 6, if '+' and '×' are swapped, compute (New Value − Original Value).",
+          "opts": [
+            "-8",
+            "+14",
+            "+8",
+            "+2"
+          ],
+          "ans": 2,
+          "shortcut": "Orig=20, New=28 ⇒ +8.",
+          "sol": "Concept: Strict BODMAS evaluation before & after swap.\nStep-by-Step: 28 − (20) = +8.\nExam Shortcut: Orig=20, New=28 ⇒ +8.\nCommon Trap: Flipping New − Original to Original − New."
+        },
+        {
+          "id": "t2_2027_02_r22",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "Of 160 candidates, 100 passed Quant, 85 passed Reasoning, and 10 failed both. How many passed ONLY Quant?",
+          "opts": [
+            "50",
+            "35",
+            "65",
+            "77"
+          ],
+          "ans": 2,
+          "shortcut": "Both=35 ⇒ Only Quant=65.",
+          "sol": "Concept: n(A∪B) = n(A)+n(B)−n(A∩B).\nStep-by-Step: Union=150, Both=35, Only Quant=100−35=65.\nExam Shortcut: Both=35 ⇒ Only Quant=65.\nCommon Trap: Stopping at overlap gives Both instead of Only."
+        },
+        {
+          "id": "t2_2027_02_r23",
+          "subject": "Reasoning",
+          "topic": "Number Rule Check",
+          "pattern": "2027 Eduquity · Number Rule Check",
+          "q": "A valid 6-digit entry code requires: middle two digits form a multiple of 11. Which code is VALID?",
+          "opts": [
+            "345512",
+            "123456",
+            "234618",
+            "562934"
+          ],
+          "ans": 0,
+          "shortcut": "Only 345512 passes every constraint.",
+          "sol": "Concept: Eliminate candidates failing the strictest rule first.\nStep-by-Step: Testing all 4 options shows only 345512 obeys 'middle two digits form a multiple of 11'.\nExam Shortcut: Only 345512 passes every constraint.\nCommon Trap: Partial checks miss the second condition."
+        },
+        {
+          "id": "t2_2027_02_r24",
+          "subject": "Reasoning",
+          "topic": "Dictionary Order",
+          "pattern": "2027 Eduquity · Dictionary Order",
+          "q": "Arrange in English dictionary order and pick the FOURTH word:\n1. Machine  2. Magenta  3. Magnet  4. Magnify  5. Mahogany",
+          "opts": [
+            "Magenta",
+            "Mahogany",
+            "Magnet",
+            "Magnify"
+          ],
+          "ans": 3,
+          "shortcut": "4th = Magnify.",
+          "sol": "Concept: Sort left-to-right at the first differing letter.\nStep-by-Step: Order: Machine → Magenta → Magnet → Magnify → Mahogany.\nExam Shortcut: 4th = Magnify.\nCommon Trap: Confusing 3rd and 4th ranks."
+        },
+        {
+          "id": "t2_2027_02_r25",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Three clusters (BDI, DFM, GIN, LNS) share the same cyclic gap rule. Select the odd one out.",
+          "opts": [
+            "GIN",
+            "BDI",
+            "DFM",
+            "LNS"
+          ],
+          "ans": 2,
+          "shortcut": "3 use (+2,+5); DFM breaks step 2.",
+          "sol": "Concept: Convert letters to 1–26 positions.\nStep-by-Step: Only DFM uses (+2,+7).\nExam Shortcut: 3 use (+2,+5); DFM breaks step 2.\nCommon Trap: Wrap past Z cyclically."
+        },
+        {
+          "id": "t2_2027_02_r26",
+          "subject": "Reasoning",
+          "topic": "Word Analogy",
+          "pattern": "2027 Eduquity · Word Analogy",
+          "q": "Select the pair expressing the same relationship as 'SCALPEL : SURGEON':",
+          "opts": [
+            "HAMMER : NAIL",
+            "BRUSH : CANVAS",
+            "CHISEL : SCULPTOR",
+            "BOOK : LIBRARY"
+          ],
+          "ans": 2,
+          "shortcut": "Tool : Professional user.",
+          "sol": "Concept: Map exact functional relation before scanning options.\nStep-by-Step: A surgeon uses a scalpel; a sculptor uses a chisel.\nExam Shortcut: Tool : Professional user.\nCommon Trap: Tool-to-target (hammer:nail) differs from tool-to-user."
+        },
+        {
+          "id": "t2_2027_02_r27",
+          "subject": "Reasoning",
+          "topic": "Missing Letter Series",
+          "pattern": "2027 Eduquity · Missing Letter Series",
+          "q": "Identify the missing letter cluster: ACE, GIK, MOQ, ?",
+          "opts": [
+            "TVX",
+            "STV",
+            "SUW",
+            "RTV"
+          ],
+          "ans": 2,
+          "shortcut": "Each letter jumps +6 positions.",
+          "sol": "Concept: Check column-wise positional steps.\nStep-by-Step: A(+6)→G(+6)→M(+6)→S; C→I→O→U; E→K→Q→W ⇒ SUW.\nExam Shortcut: Each letter jumps +6 positions.\nCommon Trap: Checking within-cluster gap alone gives false options."
+        },
+        {
+          "id": "t2_2027_02_r28",
+          "subject": "Reasoning",
+          "topic": "Logical Order",
+          "pattern": "2027 Eduquity · Logical Order",
+          "q": "Arrange meaningfully from smallest to largest: 1. District  2. Village  3. State  4. Taluka  5. Country",
+          "opts": [
+            "2, 1, 4, 3, 5",
+            "2, 4, 3, 1, 5",
+            "4, 2, 1, 3, 5",
+            "2, 4, 1, 3, 5"
+          ],
+          "ans": 3,
+          "shortcut": "Village → Taluka → District → State → Country.",
+          "sol": "Concept: Order administrative hierarchy strictly bottom-up.\nStep-by-Step: 2 (Village) < 4 (Taluka) < 1 (District) < 3 (State) < 5 (Country).\nExam Shortcut: Village → Taluka → District → State → Country.\nCommon Trap: Swapping Taluka and District."
+        },
+        {
+          "id": "t2_2027_02_r29",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If a clock shows 4:20, what approximate time appears in its HORIZONTAL water reflection?",
+          "opts": [
+            "7:40",
+            "1:10",
+            "8:40",
+            "2:10"
+          ],
+          "ans": 3,
+          "shortcut": "Water image: 18:30 − HH:MM (or 17:90).",
+          "sol": "Concept: Horizontal reflection flips around 6:00/12:00 axis (18:30 rule).\nStep-by-Step: 18:30 − 4:20 = 14:10 = 2:10.\nExam Shortcut: Water image: 18:30 − HH:MM (or 17:90).\nCommon Trap: Using mirror rule 11:60 gives 7:40."
+        },
+        {
+          "id": "t2_2027_02_r30",
+          "subject": "Reasoning",
+          "topic": "Statement & Inference",
+          "pattern": "2027 Eduquity · Statement & Inference",
+          "q": "Statement: Over 75% of top finishers completed at least 20 full-length timed mocks.\nWhich inference is MOST reasonable?",
+          "opts": [
+            "Reading theory textbooks is useless",
+            "Only taking 20 mocks guarantees rank 1",
+            "Timed mock practice correlates strongly with stronger exam readiness",
+            "No candidate can pass without exactly 20 mocks"
+          ],
+          "ans": 2,
+          "shortcut": "Strong correlation ≠ absolute guarantee.",
+          "sol": "Concept: Avoid extreme words ('only', 'guarantees', 'useless').\nStep-by-Step: Over 75% frequency supports a strong positive correlation with readiness, not an absolute guarantee.\nExam Shortcut: Strong correlation ≠ absolute guarantee.\nCommon Trap: Picking options containing 'only' or 'no candidate' overclaims beyond the premise."
+        }
+      ]
+    },
+    {
+      "name": "Sec II · English Language & Comprehension",
+      "subject": "English",
+      "mins": 40,
+      "questions": [
+        {
+          "id": "eq27_en_197",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best word: 'The CEO's ________ remarks calmed nervous investors within minutes.'",
+          "opts": [
+            "hostile",
+            "reassuring",
+            "alarming",
+            "ambiguous"
+          ],
+          "ans": 1,
+          "shortcut": "Context: calmed → reassuring.",
+          "sol": "Concept: Tone match.\nStep-by-Step: Calmed investors → reassuring tone.\nExam Shortcut: Context: calmed → reassuring.\nCommon Trap: Picking negative tone words."
+        },
+        {
+          "id": "eq27_en_071",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who hates humankind in general.'",
+          "opts": [
+            "Misanthrope",
+            "Cynic",
+            "Misogynist",
+            "Philanthropist"
+          ],
+          "ans": 0,
+          "shortcut": "mis + anthrop = hates mankind.",
+          "sol": "Concept: Roots: mis (hate) + anthrop (mankind).\nStep-by-Step: Misanthrope hates humanity; Philanthropist loves/helps humanity; Misogynist hates women.\nExam Shortcut: mis + anthrop = hates mankind.\nCommon Trap: Swapping misanthrope and misogynist."
+        },
+        {
+          "id": "eq27_en_180",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Pull someone's leg'?",
+          "opts": [
+            "Physically trip someone",
+            "Help someone climb higher",
+            "Tease or joke with someone playfully",
+            "Betray a close ally"
+          ],
+          "ans": 2,
+          "shortcut": "Pull leg = joke.",
+          "sol": "Concept: Humour idioms.\nStep-by-Step: Light-hearted teasing or harmless trick.\nExam Shortcut: Pull leg = joke.\nCommon Trap: Thinking it means harming."
+        },
+        {
+          "id": "eq27_en_110",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'MITIGATE':",
+          "opts": [
+            "Provoke",
+            "Intensify",
+            "Neglect",
+            "Alleviate"
+          ],
+          "ans": 3,
+          "shortcut": "Mitigate = Mild/Lessen.",
+          "sol": "Concept: Policy & exam verbs.\nStep-by-Step: Mitigate = make less severe, serious, or painful.\nExam Shortcut: Mitigate = Mild/Lessen.\nCommon Trap: Picking 'intensify' (antonym)."
+        },
+        {
+          "id": "eq27_en_176",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A list of books available in a library or collection.'",
+          "opts": [
+            "Anthology",
+            "Glossary",
+            "Catalogue",
+            "Index"
+          ],
+          "ans": 2,
+          "shortcut": "Catalogue = inventory list.",
+          "sol": "Concept: Book terminology.\nStep-by-Step: Catalogue = list of items/books; Anthology = collection of poems/stories; Glossary = word definitions.\nExam Shortcut: Catalogue = inventory list.\nCommon Trap: Confusing with Anthology."
+        },
+        {
+          "id": "eq27_en_076",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'Something that is no longer in use or out of date.'",
+          "opts": [
+            "Contemporary",
+            "Obsolete",
+            "Ephemeral",
+            "Redundant"
+          ],
+          "ans": 1,
+          "shortcut": "Obsolete = out of service.",
+          "sol": "Concept: Time & relevance words.\nStep-by-Step: Obsolete = outdated; Ephemeral = short-lived; Redundant = unnecessary extra.\nExam Shortcut: Obsolete = out of service.\nCommon Trap: Confusing with Ephemeral (brief lifespan)."
+        },
+        {
+          "id": "eq27_en_113",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'TENACIOUS':",
+          "opts": [
+            "Indifferent",
+            "Hesitant",
+            "Persistent",
+            "Fragile"
+          ],
+          "ans": 2,
+          "shortcut": "Tenacious = Won't let go.",
+          "sol": "Concept: Character adjectives.\nStep-by-Step: Tenacious = holding firmly to a purpose or grip; determined.\nExam Shortcut: Tenacious = Won't let go.\nCommon Trap: Picking 'hesitant'."
+        },
+        {
+          "id": "eq27_en_104",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'PRAGMATIC':",
+          "opts": [
+            "Idealistic",
+            "Theoretical",
+            "Practical",
+            "Reckless"
+          ],
+          "ans": 2,
+          "shortcut": "Pragmatic = Practical.",
+          "sol": "Concept: SSC Tier-1/2 core vocab.\nStep-by-Step: Pragmatic = dealing with things sensibly and realistically. Antonym: idealistic/impractical.\nExam Shortcut: Pragmatic = Practical.\nCommon Trap: Confusing with 'dogmatic' (rigid)."
+        },
+        {
+          "id": "eq27_en_121",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "Select the most appropriate ANTONYM of 'BOISTEROUS':",
+          "opts": [
+            "Calm",
+            "Noisy",
+            "Rowdy",
+            "Energetic"
+          ],
+          "ans": 0,
+          "shortcut": "Boisterous ↔ Calm.",
+          "sol": "Concept: Behaviour antonyms.\nStep-by-Step: Boisterous = noisy, energetic, cheerful. Opposite: calm/tranquil.\nExam Shortcut: Boisterous ↔ Calm.\nCommon Trap: Picking 'rowdy' (synonym)."
+        },
+        {
+          "id": "eq27_en_095",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Let the cat out of the bag'?",
+          "opts": [
+            "Start a rumour deliberately",
+            "Release a pet outdoors",
+            "Reveal a secret carelessly",
+            "Solve a tricky puzzle"
+          ],
+          "ans": 2,
+          "shortcut": "Cat out = secret out.",
+          "sol": "Concept: Classic SSC idiom.\nStep-by-Step: Sharing concealed facts unintentionally.\nExam Shortcut: Cat out = secret out.\nCommon Trap: Same family as 'spill the beans'."
+        },
+        {
+          "id": "eq27_en_234",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who compiles dictionaries.'",
+          "opts": [
+            "Lexicographer",
+            "Bibliographer",
+            "Choreographer",
+            "Biographer"
+          ],
+          "ans": 0,
+          "shortcut": "Lexi = words/dictionary.",
+          "sol": "Concept: '-grapher' roots.\nStep-by-Step: Lexicon (words) + graph (write) = Lexicographer.\nExam Shortcut: Lexi = words/dictionary.\nCommon Trap: Confusing with Bibliographer (book lists)."
+        },
+        {
+          "id": "eq27_en_074",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'Killing of a king.'",
+          "opts": [
+            "Patricide",
+            "Homicide",
+            "Regicide",
+            "Genocide"
+          ],
+          "ans": 2,
+          "shortcut": "regi (regal/royal) = king.",
+          "sol": "Concept: '-cide' (killing) roots.\nStep-by-Step: Regicide = king; Patricide = father; Matricide = mother; Fratricide = brother; Genocide = entire group/race.\nExam Shortcut: regi (regal/royal) = king.\nCommon Trap: Picking Homicide (any person)."
+        },
+        {
+          "id": "eq27_en_101",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Cry over spilt milk'?",
+          "opts": [
+            "Blame others for a tiny flaw",
+            "Regret or complain about a past loss that cannot be undone",
+            "Prepare for a coming disaster",
+            "Seek compensation legally"
+          ],
+          "ans": 1,
+          "shortcut": "Spilt milk = useless regret.",
+          "sol": "Concept: Regret idioms.\nStep-by-Step: Wasting emotion on an irreversible past mistake.\nExam Shortcut: Spilt milk = useless regret.\nCommon Trap: Thinking it means carelessness."
+        },
+        {
+          "id": "eq27_en_173",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "Select the most appropriate ANTONYM of 'OBSCURE':",
+          "opts": [
+            "Cryptic",
+            "Vague",
+            "Clear",
+            "Ambiguous"
+          ],
+          "ans": 2,
+          "shortcut": "Obscure ↔ Clear.",
+          "sol": "Concept: Meaning antonyms.\nStep-by-Step: Obscure/cryptic = unclear or hidden. Opposite: clear/lucid/explicit.\nExam Shortcut: Obscure ↔ Clear.\nCommon Trap: Picking 'cryptic' (synonym)."
+        },
+        {
+          "id": "eq27_en_089",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Spill the beans'?",
+          "opts": [
+            "Cook a hurried meal",
+            "Waste valuable time",
+            "Make a mess in the office",
+            "Accidentally or prematurely reveal a secret"
+          ],
+          "ans": 3,
+          "shortcut": "Beans out = secret leaked.",
+          "sol": "Concept: Secrets & gossip idioms.\nStep-by-Step: From ancient Greek voting with coloured beans knocked out of a jar.\nExam Shortcut: Beans out = secret leaked.\nCommon Trap: Literal cooking meaning."
+        },
+        {
+          "id": "eq27_en_183",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Cost an arm and a leg'?",
+          "opts": [
+            "Require zero effort",
+            "Be extremely expensive",
+            "Be surprisingly cheap",
+            "Cause severe injury"
+          ],
+          "ans": 1,
+          "shortcut": "Arm + leg = super costly.",
+          "sol": "Concept: Price idioms.\nStep-by-Step: Exorbitant cost.\nExam Shortcut: Arm + leg = super costly.\nCommon Trap: Literal injury meaning."
+        },
+        {
+          "id": "eq27_en_216",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "pattern": "2027 Eduquity · Reading Comprehension",
+          "q": "From the same passage: The tone of the passage is best described as:",
+          "opts": [
+            "Hostile to technology",
+            "Sarcastic and dismissive",
+            "Balanced and analytical",
+            "Overly emotional"
+          ],
+          "ans": 2,
+          "shortcut": "Pros + 'Yet' caveats → Balanced.",
+          "sol": "Concept: Author's tone identification.\nStep-by-Step: Credits both achievements and practical limitations calmly.\nExam Shortcut: Pros + 'Yet' caveats → Balanced.\nCommon Trap: Picking extreme emotional labels."
+        },
+        {
+          "id": "eq27_en_112",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'LUCID':",
+          "opts": [
+            "Hostile",
+            "Clear",
+            "Obscure",
+            "Complex"
+          ],
+          "ans": 1,
+          "shortcut": "Lucid = Light/Clear.",
+          "sol": "Concept: Expression descriptors.\nStep-by-Step: Lucid = expressed clearly; easy to understand.\nExam Shortcut: Lucid = Light/Clear.\nCommon Trap: Picking 'obscure' (antonym)."
+        },
+        {
+          "id": "eq27_en_138",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best word: 'The committee reached a ________ decision after four hours of debate.'",
+          "opts": [
+            "anonymous",
+            "unanimous",
+            "autonomous",
+            "ambiguous"
+          ],
+          "ans": 1,
+          "shortcut": "uni (one) + anim (mind) = Unanimous.",
+          "sol": "Concept: Precise vocabulary.\nStep-by-Step: Unanimous = agreed by everyone; Anonymous = unnamed; Autonomous = self-governing.\nExam Shortcut: uni (one) + anim (mind) = Unanimous.\nCommon Trap: Confusing unanimous with anonymous."
+        },
+        {
+          "id": "eq27_en_193",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best word: 'The desert oasis offered ________ water to exhausted travellers.'",
+          "opts": [
+            "portable",
+            "potable",
+            "potent",
+            "probable"
+          ],
+          "ans": 1,
+          "shortcut": "Potable = drinkable; Portable = carryable.",
+          "sol": "Concept: Potable vs Portable.\nStep-by-Step: Potable = safe to drink; Portable = easy to carry.\nExam Shortcut: Potable = drinkable; Portable = carryable.\nCommon Trap: Swapping potable and portable."
+        },
+        {
+          "id": "eq27_en_231",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "Select the most appropriate ANTONYM of 'EXACERBATE':",
+          "opts": [
+            "Alleviate",
+            "Worsen",
+            "Intensify",
+            "Aggravate"
+          ],
+          "ans": 0,
+          "shortcut": "Exacerbate ↔ Alleviate.",
+          "sol": "Concept: Problem-level verbs.\nStep-by-Step: Exacerbate = make worse. Opposite: alleviate/mitigate/soothe.\nExam Shortcut: Exacerbate ↔ Alleviate.\nCommon Trap: Picking 'aggravate' (synonym)."
+        },
+        {
+          "id": "eq27_en_079",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who steals books or is obsessively fond of books.'",
+          "opts": [
+            "Bibliophobe",
+            "Philatelist",
+            "Bibliophile (fond of books)",
+            "Misogamist"
+          ],
+          "ans": 2,
+          "shortcut": "biblio + phile = book lover.",
+          "sol": "Concept: Root 'biblio' = book.\nStep-by-Step: Wait — clarify exact prompt: 'lover of books' = Bibliophile; 'stamp collector' = Philatelist.\nExam Shortcut: biblio + phile = book lover.\nCommon Trap: Confusing Philatelist (stamps) with Bibliophile."
+        },
+        {
+          "id": "eq27_en_201",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'Each boy and each girl [were] awarded a certificate.'",
+          "opts": [
+            "are",
+            "have been",
+            "were being",
+            "was"
+          ],
+          "ans": 3,
+          "shortcut": "Each…and each → SINGULAR.",
+          "sol": "Concept: Distributive singular rule.\nStep-by-Step: 'Each X and each Y' always takes a singular verb ('was').\nExam Shortcut: Each…and each → SINGULAR.\nCommon Trap: Using plural 'were'."
+        },
+        {
+          "id": "eq27_en_120",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "Select the most appropriate ANTONYM of 'GREGARIOUS':",
+          "opts": [
+            "Outgoing",
+            "Solitary",
+            "Sociable",
+            "Convivial"
+          ],
+          "ans": 1,
+          "shortcut": "Gregarious ↔ Solitary.",
+          "sol": "Concept: Social-habit antonyms.\nStep-by-Step: Gregarious = fond of company. Opposite: solitary/reclusive.\nExam Shortcut: Gregarious ↔ Solitary.\nCommon Trap: Picking 'convivial' (synonym)."
+        },
+        {
+          "id": "eq27_en_102",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Go the extra mile'?",
+          "opts": [
+            "Travel across neighbouring states",
+            "Prolong a simple task needlessly",
+            "Ignore instructions deliberately",
+            "Make more effort than is normally expected"
+          ],
+          "ans": 3,
+          "shortcut": "Extra mile = extra effort.",
+          "sol": "Concept: Effort idioms.\nStep-by-Step: Exceeding baseline expectations willingly.\nExam Shortcut: Extra mile = extra effort.\nCommon Trap: Thinking it means wasting time."
+        },
+        {
+          "id": "eq27_en_196",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best preposition: 'She is immune ________ criticism and stays focused on results.'",
+          "opts": [
+            "to",
+            "with",
+            "from",
+            "against"
+          ],
+          "ans": 0,
+          "shortcut": "Immune TO.",
+          "sol": "Concept: Fixed adjective preposition.\nStep-by-Step: Immune TO; Vulnerable TO; Indifferent TO.\nExam Shortcut: Immune TO.\nCommon Trap: Writing 'from'."
+        },
+        {
+          "id": "eq27_en_223",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'FASTIDIOUS':",
+          "opts": [
+            "Meticulous",
+            "Casual",
+            "Indifferent",
+            "Sloppy"
+          ],
+          "ans": 0,
+          "shortcut": "Fastidious = Fussy & exact.",
+          "sol": "Concept: High-frequency SSC adjective.\nStep-by-Step: Fastidious = very attentive to detail and cleanliness; fussy/meticulous.\nExam Shortcut: Fastidious = Fussy & exact.\nCommon Trap: Picking 'casual' (antonym)."
+        },
+        {
+          "id": "eq27_en_226",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'LETHARGIC':",
+          "opts": [
+            "Sluggish",
+            "Alert",
+            "Vigorous",
+            "Prompt"
+          ],
+          "ans": 0,
+          "shortcut": "Lethargic = Lazy/Sluggish.",
+          "sol": "Concept: Energy adjectives.\nStep-by-Step: Lethargic = lacking energy and enthusiasm; drowsy/sluggish.\nExam Shortcut: Lethargic = Lazy/Sluggish.\nCommon Trap: Picking 'vigorous' (antonym)."
+        },
+        {
+          "id": "eq27_en_238",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'At the eleventh hour'?",
+          "opts": [
+            "Far ahead of schedule",
+            "Exactly at midnight",
+            "At the very last possible moment",
+            "During a short lunch break"
+          ],
+          "ans": 2,
+          "shortcut": "11th hour = last minute.",
+          "sol": "Concept: Time idioms.\nStep-by-Step: Doing something right before the final deadline.\nExam Shortcut: 11th hour = last minute.\nCommon Trap: Literal clock reading."
+        },
+        {
+          "id": "eq27_en_155",
+          "subject": "English",
+          "topic": "Para-jumble (PQRS)",
+          "pattern": "2027 Eduquity · Para-jumble (PQRS)",
+          "q": "Arrange into a coherent paragraph:\nP. Instead, consistency over months builds lasting recall.\nQ. Many aspirants attempt to cram an entire syllabus the night before an exam.\nR. Spaced revision converts fragile short-term memory into exam-ready fluency.\nS. However, fatigue quickly erodes accuracy under timed conditions.",
+          "opts": [
+            "SQPR",
+            "QSPR",
+            "QSRP",
+            "PQRS"
+          ],
+          "ans": 1,
+          "shortcut": "Claim → However → Instead → Proof.",
+          "sol": "Concept: Contrast connector 'However' / 'Instead'.\nStep-by-Step: Q (cramming) → S ('However', drawback) → P ('Instead', contrast) → R (mechanism).\nExam Shortcut: Claim → However → Instead → Proof.\nCommon Trap: Putting 'Instead' before the rejected habit."
+        },
+        {
+          "id": "eq27_en_146",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'He is looking forward [to meet] his former mentors.'",
+          "opts": [
+            "for meeting",
+            "to meeting",
+            "to met",
+            "to have met"
+          ],
+          "ans": 1,
+          "shortcut": "Look forward TO + V-ing.",
+          "sol": "Concept: Gerund after 'to' phrasal verbs.\nStep-by-Step: 'Look forward to', 'accustomed to', 'used to' take V-ing (gerund).\nExam Shortcut: Look forward TO + V-ing.\nCommon Trap: Putting bare V1 after 'to'."
+        },
+        {
+          "id": "eq27_en_211",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "pattern": "2027 Eduquity · Cloze Test",
+          "q": "Cloze (4/5): 'Young earners who begin compounding investments early gain a decisive __(4)__ over those who start a decade later.' Fill (4):",
+          "opts": [
+            "delay",
+            "defect",
+            "obstacle",
+            "advantage"
+          ],
+          "ans": 3,
+          "shortcut": "Early start → advantage.",
+          "sol": "Concept: Cause-effect logic.\nStep-by-Step: Starting early builds a compounding edge/advantage.\nExam Shortcut: Early start → advantage.\nCommon Trap: Picking negative nouns."
+        },
+        {
+          "id": "eq27_en_227",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "Select the most appropriate SYNONYM of 'CORROBORATE':",
+          "opts": [
+            "Fabricate",
+            "Cancel",
+            "Confirm",
+            "Contradict"
+          ],
+          "ans": 2,
+          "shortcut": "Corroborate = Confirm.",
+          "sol": "Concept: Evidence verbs.\nStep-by-Step: Corroborate = confirm or support with evidence.\nExam Shortcut: Corroborate = Confirm.\nCommon Trap: Picking 'contradict' (antonym)."
+        },
+        {
+          "id": "eq27_en_094",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Call it a day'?",
+          "opts": [
+            "Decide to stop working on something for the rest of the day",
+            "Celebrate a festival early",
+            "Argue with a coworker",
+            "Postpone a meeting indefinitely"
+          ],
+          "ans": 0,
+          "shortcut": "Call it a day = wrap up.",
+          "sol": "Concept: Workday idioms.\nStep-by-Step: Wrapping up the day's effort.\nExam Shortcut: Call it a day = wrap up.\nCommon Trap: Thinking it means naming a holiday."
+        },
+        {
+          "id": "eq27_en_147",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'She is [more wiser] than her younger brother.'",
+          "opts": [
+            "wise",
+            "more wise",
+            "wiser",
+            "most wiser"
+          ],
+          "ans": 2,
+          "shortcut": "Drop 'more' before '-er'.",
+          "sol": "Concept: Double comparative error.\nStep-by-Step: Never combine 'more' with an '-er' comparative.\nExam Shortcut: Drop 'more' before '-er'.\nCommon Trap: Double comparative."
+        },
+        {
+          "id": "eq27_en_091",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Sit on the fence'?",
+          "opts": [
+            "Take a bold risk",
+            "Watch over a neighbour's property",
+            "Wait eagerly for good news",
+            "Remain neutral and avoid taking a side in a dispute"
+          ],
+          "ans": 3,
+          "shortcut": "On fence = undecided.",
+          "sol": "Concept: Decision-making idioms.\nStep-by-Step: Neither in field A nor field B — refusing to commit.\nExam Shortcut: On fence = undecided.\nCommon Trap: Thinking it means being alert."
+        },
+        {
+          "id": "eq27_en_087",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'A blessing in disguise'?",
+          "opts": [
+            "A deceptive trap",
+            "Something that seems bad at first but turns out beneficial",
+            "An unexpected financial loss",
+            "A secret gift from a friend"
+          ],
+          "ans": 1,
+          "shortcut": "Disguise = hidden good.",
+          "sol": "Concept: Classic English idiom.\nStep-by-Step: A setback that later leads to a better outcome.\nExam Shortcut: Disguise = hidden good.\nCommon Trap: Thinking it means a deceptive enemy."
+        },
+        {
+          "id": "eq27_en_220",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "pattern": "2027 Eduquity · Reading Comprehension",
+          "q": "From the mangrove passage: What unintended consequence follows replacing mangroves with concrete seawalls?",
+          "opts": [
+            "Immediate increase in carbon capture",
+            "Stronger root stabilization",
+            "Faster erosion downstream",
+            "Complete elimination of cyclones"
+          ],
+          "ans": 2,
+          "shortcut": "Track 'often accelerates...'.",
+          "sol": "Concept: Cause-effect comprehension.\nStep-by-Step: Last sentence: 'accelerates erosion downstream'.\nExam Shortcut: Track 'often accelerates...'.\nCommon Trap: Assuming seawalls are strictly superior."
+        },
+        {
+          "id": "eq27_en_181",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "What is the meaning of the idiom 'Keep at arm's length'?",
+          "opts": [
+            "Defend oneself fiercely",
+            "Support someone unconditionally",
+            "Measure something roughly",
+            "Avoid becoming too friendly or closely involved"
+          ],
+          "ans": 3,
+          "shortcut": "Arm's length = safe distance.",
+          "sol": "Concept: Distance idioms.\nStep-by-Step: Maintaining polite distance.\nExam Shortcut: Arm's length = safe distance.\nCommon Trap: Literal measurement meaning."
+        },
+        {
+          "id": "eq27_en_140",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best word: 'The judge dismissed the petition due to a lack of ________ evidence.'",
+          "opts": [
+            "incredible",
+            "credulous",
+            "creepy",
+            "credible"
+          ],
+          "ans": 3,
+          "shortcut": "Credible = trustworthy fact; Credulous = gullible person.",
+          "sol": "Concept: Credible vs Credulous.\nStep-by-Step: Credible = believable/reliable (evidence); Credulous = gullible (person).\nExam Shortcut: Credible = trustworthy fact; Credulous = gullible person.\nCommon Trap: Swapping credible and credulous."
+        },
+        {
+          "id": "eq27_en_149",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'It is high time we [start] preparing seriously.'",
+          "opts": [
+            "will start",
+            "started",
+            "are starting",
+            "have started"
+          ],
+          "ans": 1,
+          "shortcut": "High time + S + V2.",
+          "sol": "Concept: 'It is high time' rule.\nStep-by-Step: 'It is high/about time + Subject' ALWAYS takes Simple Past (V2) to signal urgency.\nExam Shortcut: High time + S + V2.\nCommon Trap: Using present 'start' or future 'will start'."
+        },
+        {
+          "id": "eq27_en_251",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'He speaks English (A) / more fluently (B) / than any student in class (C) / No error (D).'",
+          "opts": [
+            "(B)",
+            "(D)",
+            "(C) — any → any other",
+            "(A)"
+          ],
+          "ans": 2,
+          "shortcut": "Any OTHER in same group.",
+          "sol": "Concept: Exclusive comparative rule.\nStep-by-Step: A person cannot outperform himself — add 'other': 'than any other student'.\nExam Shortcut: Any OTHER in same group.\nCommon Trap: Omitting 'other'."
+        },
+        {
+          "id": "eq27_en_151",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'The teacher made the class [to rewrite] the essay.'",
+          "opts": [
+            "rewrite",
+            "for rewriting",
+            "rewritten",
+            "rewriting"
+          ],
+          "ans": 0,
+          "shortcut": "Active make → bare V1.",
+          "sol": "Concept: Causative verb 'make'.\nStep-by-Step: Active 'make + object' takes a BARE infinitive (V1, no 'to'). Passive uses 'made to + V1'.\nExam Shortcut: Active make → bare V1.\nCommon Trap: Adding 'to' after active 'made'."
+        },
+        {
+          "id": "eq27_en_081",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A person who believes that God does not exist.'",
+          "opts": [
+            "Theist",
+            "Atheist",
+            "Pantheist",
+            "Agnostic"
+          ],
+          "ans": 1,
+          "shortcut": "a- (no) + theos (God).",
+          "sol": "Concept: Belief systems.\nStep-by-Step: Atheist denies God's existence; Agnostic believes existence is unknowable; Theist believes in God.\nExam Shortcut: a- (no) + theos (God).\nCommon Trap: Mixing up Atheist and Agnostic."
+        },
+        {
+          "id": "eq27_en_072",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "Select the one-word substitute for: 'A handwritten manuscript or document.'",
+          "opts": [
+            "Calligraphy",
+            "Manuscript",
+            "Epistle",
+            "Facsimile"
+          ],
+          "ans": 1,
+          "shortcut": "manu = hand.",
+          "sol": "Concept: Writing & records.\nStep-by-Step: 'Manu' (hand) + 'script' (write). Facsimile = exact copy; Calligraphy = decorative writing.\nExam Shortcut: manu = hand.\nCommon Trap: Picking Calligraphy (artistic style)."
+        }
+      ]
+    },
+    {
+      "name": "Sec II · General Awareness",
+      "subject": "GA",
+      "mins": 20,
+      "questions": [
+        {
+          "id": "eq27_ga_049",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which layer of Earth's atmosphere contains the ozone layer that absorbs harmful UV-B radiation?",
+          "opts": [
+            "Troposphere",
+            "Mesosphere",
+            "Thermosphere",
+            "Stratosphere"
+          ],
+          "ans": 3,
+          "shortcut": "Weather = Troposphere; Ozone = Stratosphere; Meteors = Mesosphere.",
+          "sol": "Concept: Atmospheric stratification.\nStep-by-Step: Roughly 90% of atmospheric ozone resides in the lower Stratosphere (15–35 km altitude).\nExam Shortcut: Weather = Troposphere; Ozone = Stratosphere; Meteors = Mesosphere.\nCommon Trap: Temperature falls with height in Troposphere, rises in Stratosphere."
+        },
+        {
+          "id": "eq27_ga_140",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "If the RBI increases the Cash Reserve Ratio (CRR) for commercial banks, what is the immediate effect on money supply in the economy?",
+          "opts": [
+            "Money supply increases rapidly",
+            "Money supply decreases (credit tightens)",
+            "No impact on bank lending",
+            "Interest rates fall to zero"
+          ],
+          "ans": 1,
+          "shortcut": "CRR ↑ ⇒ Lendable Cash ↓ ⇒ Liquidity ↓.",
+          "sol": "Concept: Quantitative credit control.\nStep-by-Step: Higher CRR locks more cash idle with RBI, reducing banks' lendable deposits and lowering the money multiplier.\nExam Shortcut: CRR ↑ ⇒ Lendable Cash ↓ ⇒ Liquidity ↓.\nCommon Trap: Confusing CRR cut (expansion) with CRR hike (tightening)."
+        },
+        {
+          "id": "eq27_ga_087",
+          "subject": "GA",
+          "topic": "Institutions & Sports",
+          "pattern": "2027 Eduquity · Institutions & Sports",
+          "q": "The Dadasaheb Phalke Award is India's highest honour presented annually in the field of:",
+          "opts": [
+            "Cinema",
+            "Literature",
+            "Classical Music",
+            "Sports Coaching"
+          ],
+          "ans": 0,
+          "shortcut": "Phalke = Cinema; Jnanpith = Literature; Dronacharya = Coaches.",
+          "sol": "Concept: National awards & honours.\nStep-by-Step: Instituted in 1969 in memory of Dadasaheb Phalke (director of 'Raja Harishchandra', 1913). Jnanpith is for Literature; Dronacharya is for coaches.\nExam Shortcut: Phalke = Cinema; Jnanpith = Literature; Dronacharya = Coaches.\nCommon Trap: Picking Literature (Jnanpith/Sahitya Akademi)."
+        },
+        {
+          "id": "eq27_ga_097",
+          "subject": "GA",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Which act of British Parliament ended the East India Company's trade monopoly in India (except tea and trade with China)?",
+          "opts": [
+            "Charter Act of 1813",
+            "Charter Act of 1833",
+            "Regulating Act of 1773",
+            "Government of India Act 1858"
+          ],
+          "ans": 0,
+          "shortcut": "1813 = ended except tea/China; 1833 = ended ALL.",
+          "sol": "Concept: Constitutional evolution under Company rule.\nStep-by-Step: Charter Act 1813 ended general monopoly & allocated ₹1 lakh for education; Charter Act 1833 ended tea/China monopoly too.\nExam Shortcut: 1813 = ended except tea/China; 1833 = ended ALL.\nCommon Trap: 1833 also made Bentinck first Governor-General of India."
+        },
+        {
+          "id": "eq27_ga_061",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "Which index is officially used by the RBI's Monetary Policy Committee (MPC) to target inflation at 4% (±2%) in India?",
+          "opts": [
+            "GDP Deflator",
+            "Wholesale Price Index (WPI)",
+            "Producer Price Index (PPI)",
+            "Consumer Price Index (CPI - Combined)"
+          ],
+          "ans": 3,
+          "shortcut": "MPC target = CPI-Combined (4% ± 2%).",
+          "sol": "Concept: Inflation targeting under Urjit Patel Committee (2016).\nStep-by-Step: India targets CPI-Combined headline inflation (2%–6% band), published monthly by NSO.\nExam Shortcut: MPC target = CPI-Combined (4% ± 2%).\nCommon Trap: WPI excludes services and is published by DPIIT."
+        },
+        {
+          "id": "eq27_ga_163",
+          "subject": "GA",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Who chaired the Drafting Committee of the Constituent Assembly of India?",
+          "opts": [
+            "Jawaharlal Nehru",
+            "Dr. Rajendra Prasad",
+            "Sardar Vallabhbhai Patel",
+            "Dr. B.R. Ambedkar"
+          ],
+          "ans": 3,
+          "shortcut": "Drafting = Ambedkar; President = Rajendra Prasad.",
+          "sol": "Concept: Making of the Constitution.\nStep-by-Step: Rajendra Prasad was President of the Assembly; Dr. B.R. Ambedkar chaired the 7-member Drafting Committee; B.N. Rau was Constitutional Advisor.\nExam Shortcut: Drafting = Ambedkar; President = Rajendra Prasad.\nCommon Trap: Confusing Assembly President with Drafting Chair."
+        },
+        {
+          "id": "eq27_ga_148",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "Which process prevents iron sheets from rusting by coating them with a thin protective layer of ZINC?",
+          "opts": [
+            "Hydrogenation",
+            "Calcination",
+            "Vulcanization",
+            "Galvanization"
+          ],
+          "ans": 3,
+          "shortcut": "Zinc on iron = Galvanization; Sulphur in rubber = Vulcanization.",
+          "sol": "Concept: Metallurgy & corrosion control.\nStep-by-Step: Zinc acts as a sacrificial anode protecting iron from oxidation. Vulcanization strengthens rubber with sulphur.\nExam Shortcut: Zinc on iron = Galvanization; Sulphur in rubber = Vulcanization.\nCommon Trap: Mixing up Galvanization with Vulcanization."
+        },
+        {
+          "id": "eq27_ga_136",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which imaginary latitude line separates North and South Korea?",
+          "opts": [
+            "24th Parallel",
+            "49th Parallel",
+            "17th Parallel",
+            "38th Parallel"
+          ],
+          "ans": 3,
+          "shortcut": "38 = Korea; 49 = US–Canada.",
+          "sol": "Concept: Important international boundary lines.\nStep-by-Step: 38th Parallel = Koreas; 49th Parallel = USA–Canada; Radcliffe = India–Pakistan; McMahon = India–China.\nExam Shortcut: 38 = Korea; 49 = US–Canada.\nCommon Trap: Durand Line separates Pakistan and Afghanistan."
+        },
+        {
+          "id": "eq27_ga_106",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "Which noble gas is filled inside electric incandescent bulbs and welding arcs to create an inert atmosphere?",
+          "opts": [
+            "Argon",
+            "Neon",
+            "Helium",
+            "Radon"
+          ],
+          "ans": 0,
+          "shortcut": "Bulbs = Argon; Signs = Neon; Balloons = Helium.",
+          "sol": "Concept: Group 18 noble gases.\nStep-by-Step: Argon (~0.93% of air) prevents hot tungsten filaments from oxidizing. Neon lights glow red-orange; Radon is radioactive.\nExam Shortcut: Bulbs = Argon; Signs = Neon; Balloons = Helium.\nCommon Trap: He is lighter than air but expensive for standard bulbs."
+        },
+        {
+          "id": "eq27_ga_064",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "In national income accounting, Net National Product at Factor Cost (NNP at FC) is conventionally termed as:",
+          "opts": [
+            "National Income",
+            "Gross Domestic Product",
+            "Nominal GDP",
+            "Personal Disposable Income"
+          ],
+          "ans": 0,
+          "shortcut": "National Income = NNP at Factor Cost.",
+          "sol": "Concept: Macroeconomic aggregates.\nStep-by-Step: NNP(FC) = GNP(MP) − Depreciation − Net Indirect Taxes = National Income.\nExam Shortcut: National Income = NNP at Factor Cost.\nCommon Trap: GDP counts output within borders regardless of nationality."
+        },
+        {
+          "id": "eq27_ga_100",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "2027 Eduquity · Art & Culture",
+          "q": "Who painted the iconic masterpiece 'Bharat Mata' (1905) associated with the Swadeshi Movement?",
+          "opts": [
+            "Nandalal Bose",
+            "Raja Ravi Varma",
+            "Abanindranath Tagore",
+            "Jamini Roy"
+          ],
+          "ans": 2,
+          "shortcut": "1905 Bharat Mata = Abanindranath Tagore.",
+          "sol": "Concept: Modern Indian painting.\nStep-by-Step: Abanindranath Tagore founded the Bengal School of Art and painted Bharat Mata in wash technique in 1905.\nExam Shortcut: 1905 Bharat Mata = Abanindranath Tagore.\nCommon Trap: Nandalal Bose illustrated the original Constitution."
+        },
+        {
+          "id": "eq27_ga_133",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which tributary joins the Ganga from the RIGHT bank at Prayagraj (Allahabad)?",
+          "opts": [
+            "Gandak",
+            "Yamuna",
+            "Ghaghara",
+            "Gomti"
+          ],
+          "ans": 1,
+          "shortcut": "Right = Yamuna, Son; Left = G-G-G-K.",
+          "sol": "Concept: Ganga drainage system.\nStep-by-Step: Yamuna and Son are major right-bank tributaries of Ganga. Gomti, Ghaghara, Gandak, and Kosi join from the LEFT bank.\nExam Shortcut: Right = Yamuna, Son; Left = G-G-G-K.\nCommon Trap: Gomti originates near Pilibhit (plains), left bank."
+        },
+        {
+          "id": "eq27_ga_160",
+          "subject": "GA",
+          "topic": "Science & Tech",
+          "pattern": "2027 Eduquity · Science & Tech",
+          "q": "Which Indian satellite observatory launched in September 2023 studies the Sun's corona and solar winds from Lagrange Point L1?",
+          "opts": [
+            "Chandrayaan-3",
+            "Cartosat-3",
+            "AstroSat",
+            "Aditya-L1"
+          ],
+          "ans": 3,
+          "shortcut": "Sun + L1 = Aditya-L1.",
+          "sol": "Concept: ISRO missions.\nStep-by-Step: Aditya-L1 orbits ~1.5 million km sunward at L1 for uninterrupted solar observation.\nExam Shortcut: Sun + L1 = Aditya-L1.\nCommon Trap: AstroSat (2015) is a multi-wavelength space telescope."
+        },
+        {
+          "id": "eq27_ga_068",
+          "subject": "GA",
+          "topic": "Biology",
+          "pattern": "2027 Eduquity · Biology",
+          "q": "Which fat-soluble vitamin is essential for blood clotting and is synthesized partly by gut bacteria?",
+          "opts": [
+            "Vitamin K",
+            "Vitamin B12",
+            "Vitamin D",
+            "Vitamin C"
+          ],
+          "ans": 0,
+          "shortcut": "Fat-soluble: K-E-D-A. K = Klotting!",
+          "sol": "Concept: Vitamins & deficiency diseases.\nStep-by-Step: Vitamins A, D, E, K are fat-soluble. Vitamin K activates prothrombin/clotting factors; deficiency causes prolonged bleeding.\nExam Shortcut: Fat-soluble: K-E-D-A. K = Klotting!\nCommon Trap: Vitamin C (ascorbic acid) is water-soluble (scurvy)."
+        },
+        {
+          "id": "eq27_ga_075",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "Which type of mirror is universally used as a rear-view mirror in vehicles because it gives an erect, diminished image with a wide field of view?",
+          "opts": [
+            "Convex mirror",
+            "Concave mirror",
+            "Cylindrical lens",
+            "Plane mirror"
+          ],
+          "ans": 0,
+          "shortcut": "Rear-view = Convex (wide!); Headlight = Concave.",
+          "sol": "Concept: Spherical mirrors.\nStep-by-Step: Convex mirrors diverge rays, producing upright, smaller images covering wide road angles. Concave mirrors are used in headlights/dentist mirrors.\nExam Shortcut: Rear-view = Convex (wide!); Headlight = Concave.\nCommon Trap: Objects in convex mirrors are closer than they appear."
+        },
+        {
+          "id": "eq27_ga_144",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "Which account in the Balance of Payments (BoP) records visible goods trade (exports minus imports), services, and remittances?",
+          "opts": [
+            "Capital Account",
+            "Fiscal Account",
+            "Current Account",
+            "Forex Reserve Account"
+          ],
+          "ans": 2,
+          "shortcut": "Goods/Services/Remittances = Current; FDI/FPI = Capital.",
+          "sol": "Concept: External sector BoP structure.\nStep-by-Step: Current Account = Trade + Invisibles (services, income, remittances). Capital Account = FDI, FPI, external loans.\nExam Shortcut: Goods/Services/Remittances = Current; FDI/FPI = Capital.\nCommon Trap: FDI belongs strictly to the Capital/Financial Account."
+        },
+        {
+          "id": "eq27_ga_095",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "What does 'Stagflation' describe in macroeconomics?",
+          "opts": [
+            "Budget surplus with low taxes",
+            "Falling prices with rising employment",
+            "High inflation combined with stagnant growth and high unemployment",
+            "Rapid growth with zero inflation"
+          ],
+          "ans": 2,
+          "shortcut": "Stagnation + Inflation = Stagflation.",
+          "sol": "Concept: Macroeconomic cycles.\nStep-by-Step: Stagflation breaks the usual Phillips trade-off: inflation stays high while real output stalls.\nExam Shortcut: Stagnation + Inflation = Stagflation.\nCommon Trap: Deflation means falling general price levels."
+        },
+        {
+          "id": "eq27_ga_076",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "Sound waves in air are classified as:",
+          "opts": [
+            "Transverse mechanical waves",
+            "Longitudinal electromagnetic waves",
+            "Longitudinal mechanical waves",
+            "Transverse electromagnetic waves"
+          ],
+          "ans": 2,
+          "shortcut": "Sound = Longitudinal + Mechanical.",
+          "sol": "Concept: Wave physics.\nStep-by-Step: Air particles vibrate parallel to wave propagation (compressions/rarefactions). Light is transverse electromagnetic.\nExam Shortcut: Sound = Longitudinal + Mechanical.\nCommon Trap: EM waves can travel in vacuum; sound cannot."
+        },
+        {
+          "id": "eq27_ga_152",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "Which defect of vision lets a person see nearby objects clearly but causes distant objects to appear blurry, corrected using a CONCAVE lens?",
+          "opts": [
+            "Presbyopia",
+            "Myopia (Nearsightedness)",
+            "Cataract",
+            "Hypermetropia (Farsightedness)"
+          ],
+          "ans": 1,
+          "shortcut": "Myopia = Near clear = Concave.",
+          "sol": "Concept: Human eye optics.\nStep-by-Step: In Myopia the image forms in front of the retina → diverging Concave lens fixes it. Hypermetropia uses Convex lens.\nExam Shortcut: Myopia = Near clear = Concave.\nCommon Trap: Hypermetropia needs a Convex lens."
+        },
+        {
+          "id": "eq27_ga_054",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which Indian biosphere reserve is famous as the world's only floating national park (Keibul Lamjao) inside Loktak Lake?",
+          "opts": [
+            "Kaziranga (Assam)",
+            "Sundarbans (West Bengal)",
+            "Loktak / Keibul Lamjao (Manipur)",
+            "Pachmarhi (MP)"
+          ],
+          "ans": 2,
+          "shortcut": "Floating park + Phumdis + Sangai = Manipur.",
+          "sol": "Concept: Protected areas and biodiversity.\nStep-by-Step: Keibul Lamjao floats on organic biomass islands called 'phumdis' in Manipur's Loktak Lake — home of the Sangai (brow-antlered deer).\nExam Shortcut: Floating park + Phumdis + Sangai = Manipur.\nCommon Trap: Kaziranga is known for the one-horned rhinoceros."
+        },
+        {
+          "id": "eq27_ga_096",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "Which element has the highest electronegativity on the Pauling scale?",
+          "opts": [
+            "Oxygen",
+            "Nitrogen",
+            "Fluorine",
+            "Chlorine"
+          ],
+          "ans": 2,
+          "shortcut": "EN peak = Fluorine; EA peak = Chlorine.",
+          "sol": "Concept: Periodic table trends.\nStep-by-Step: Electronegativity rises left→right and bottom→top, peaking at Fluorine (3.98). Chlorine has highest electron affinity.\nExam Shortcut: EN peak = Fluorine; EA peak = Chlorine.\nCommon Trap: Don't confuse electronegativity (F) with electron affinity (Cl)."
+        },
+        {
+          "id": "eq27_ga_083",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "2027 Eduquity · Art & Culture",
+          "q": "The Sun Temple at Konark (Odisha), designed as a colossal stone chariot of Surya, was built in the 13th century by which ruler?",
+          "opts": [
+            "Narasimhadeva I",
+            "Krishnadevaraya",
+            "Ashoka",
+            "Rajaraja Chola I"
+          ],
+          "ans": 0,
+          "shortcut": "Konark = Black Pagoda = Narasimhadeva I.",
+          "sol": "Concept: Indian temple architecture.\nStep-by-Step: Built by King Narasimhadeva I of the Eastern Ganga dynasty in Kalinga architectural style (UNESCO site).\nExam Shortcut: Konark = Black Pagoda = Narasimhadeva I.\nCommon Trap: Rajaraja Chola I built Brihadisvara Temple (Thanjavur)."
+        },
+        {
+          "id": "eq27_ga_081",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "2027 Eduquity · Art & Culture",
+          "q": "Bharatanatyam is the classical dance form originating in which Indian state?",
+          "opts": [
+            "Tamil Nadu",
+            "Odisha",
+            "Kerala",
+            "Andhra Pradesh"
+          ],
+          "ans": 0,
+          "shortcut": "TN=Bharatanatyam, KL=Kathakali/Mohini, AP=Kuchipudi.",
+          "sol": "Concept: Sangeet Natak Akademi's 8 classical dances.\nStep-by-Step: Tamil Nadu: Bharatanatyam; Kerala: Kathakali & Mohiniyattam; AP: Kuchipudi; Odisha: Odissi; Assam: Sattriya.\nExam Shortcut: TN=Bharatanatyam, KL=Kathakali/Mohini, AP=Kuchipudi.\nCommon Trap: Mixing up Bharatanatyam with Kuchipudi."
+        },
+        {
+          "id": "eq27_ga_091",
+          "subject": "GA",
+          "topic": "Science & Tech",
+          "pattern": "2027 Eduquity · Science & Tech",
+          "q": "Which ISRO mission made India the first nation to land softly near the lunar south pole (August 2023)?",
+          "opts": [
+            "Chandrayaan-2",
+            "Aditya-L1",
+            "Mangalyaan",
+            "Chandrayaan-3"
+          ],
+          "ans": 3,
+          "shortcut": "Aug 23 = National Space Day (Chandrayaan-3).",
+          "sol": "Concept: Landmark Indian space missions.\nStep-by-Step: Chandrayaan-3's Vikram lander touched down at Shiv Shakti Point on 23 August 2023 (National Space Day).\nExam Shortcut: Aug 23 = National Space Day (Chandrayaan-3).\nCommon Trap: Aditya-L1 studies the Sun from Lagrange Point L1."
+        },
+        {
+          "id": "eq27_ga_149",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "Which acid is naturally present in sour milk and curd?",
+          "opts": [
+            "Lactic acid",
+            "Oxalic acid",
+            "Acetic acid",
+            "Citric acid"
+          ],
+          "ans": 0,
+          "shortcut": "Curd = Lactic; Vinegar = Acetic; Ant = Formic.",
+          "sol": "Concept: Common organic acids.\nStep-by-Step: Curd = Lactic; Lemon/orange = Citric; Vinegar = Acetic; Tomato/spinach = Oxalic; Ant sting = Formic (methanoic).\nExam Shortcut: Curd = Lactic; Vinegar = Acetic; Ant = Formic.\nCommon Trap: Tartaric acid is found in tamarind and grapes."
+        }
+      ]
+    },
+    {
+      "name": "Sec III · Computer Knowledge",
+      "subject": "Computer",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "eq27_c_001",
+          "subject": "Computer",
+          "topic": "MS Excel",
+          "pattern": "2027 Tier-2 · MS Excel",
+          "q": "In MS Excel, which formula counts only the cells in range A1:A20 that contain numeric values greater than 50?",
+          "opts": [
+            "=COUNTIF(A1:A20, \">50\")",
+            "=SUMIF(A1:A20, \">50\")",
+            "=COUNT(A1:A20, \">50\")",
+            "=COUNTA(A1:A20, \">50\")"
+          ],
+          "ans": 0,
+          "shortcut": "Count with condition → COUNTIF.",
+          "sol": "Concept: Excel conditional functions.\nStep-by-Step: COUNTIF(range, criteria) counts cells meeting one condition; SUMIF adds them.\nExam Shortcut: Count with condition → COUNTIF.\nCommon Trap: COUNT ignores criteria strings."
+        },
+        {
+          "id": "eq27_c_003",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which port number is used by default for secure HTTPS web traffic?",
+          "opts": [
+            "80",
+            "25",
+            "21",
+            "443"
+          ],
+          "ans": 3,
+          "shortcut": "HTTP 80 → HTTPS 443.",
+          "sol": "Concept: Standard TCP/UDP ports.\nStep-by-Step: HTTP = 80, HTTPS = 443, FTP = 21, SSH = 22, SMTP = 25, DNS = 53.\nExam Shortcut: HTTP 80 → HTTPS 443.\nCommon Trap: Port 25 is SMTP email transfer."
+        },
+        {
+          "id": "eq27_c_004",
+          "subject": "Computer",
+          "topic": "Memory & Storage",
+          "pattern": "2027 Tier-2 · Memory & Storage",
+          "q": "Arrange the following computer memory types in DESCENDING order of access speed (fastest to slowest):",
+          "opts": [
+            "CPU Registers > RAM > Cache > SSD",
+            "RAM > Cache > CPU Registers > SSD",
+            "CPU Registers > Cache > RAM > SSD",
+            "Cache > CPU Registers > RAM > SSD"
+          ],
+          "ans": 2,
+          "shortcut": "Speed ladder: R-C-R-S.",
+          "sol": "Concept: Memory hierarchy.\nStep-by-Step: Closer to the ALU = faster & costlier: Registers → L1/L2/L3 Cache → DRAM (RAM) → NVMe/SSD → HDD.\nExam Shortcut: Speed ladder: R-C-R-S.\nCommon Trap: Placing Cache above CPU Registers."
+        },
+        {
+          "id": "eq27_c_005",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "Which type of malware disguises itself as legitimate useful software to trick users into installing it, without self-replicating?",
+          "opts": [
+            "Spyware",
+            "Worm",
+            "Trojan Horse",
+            "Rootkit"
+          ],
+          "ans": 2,
+          "shortcut": "Trojan = Disguise, no self-replication.",
+          "sol": "Concept: Malware taxonomy.\nStep-by-Step: Viruses attach to hosts; Worms self-replicate across networks; Trojans masquerade as genuine apps.\nExam Shortcut: Trojan = Disguise, no self-replication.\nCommon Trap: Worms spread automatically without disguising."
+        },
+        {
+          "id": "eq27_c_006",
+          "subject": "Computer",
+          "topic": "MS Word & Shortcuts",
+          "pattern": "2027 Tier-2 · MS Word & Shortcuts",
+          "q": "Which keyboard shortcut in MS Word / PowerPoint opens the 'Replace' tab of the Find and Replace dialog box?",
+          "opts": [
+            "Ctrl + F",
+            "Ctrl + G",
+            "Ctrl + R",
+            "Ctrl + H"
+          ],
+          "ans": 3,
+          "shortcut": "H = Replace (F=Find, G=Go To, H=Replace!).",
+          "sol": "Concept: Essential Office shortcuts.\nStep-by-Step: Ctrl+F = Find; Ctrl+H = Replace; Ctrl+G = Go To; Ctrl+R = Right Align.\nExam Shortcut: H = Replace (F=Find, G=Go To, H=Replace!).\nCommon Trap: Ctrl+R right-aligns text in Word."
+        },
+        {
+          "id": "eq27_c_007",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which protocol automatically assigns dynamic IP addresses, subnet masks, and gateway info to devices joining a LAN?",
+          "opts": [
+            "DHCP",
+            "DNS",
+            "ARP",
+            "SMTP"
+          ],
+          "ans": 0,
+          "shortcut": "Auto IP = DHCP; Name→IP = DNS.",
+          "sol": "Concept: LAN configuration protocols.\nStep-by-Step: DHCP (Dynamic Host Configuration Protocol) leases IP addresses; DNS maps domain names to IPs; ARP maps IP to MAC.\nExam Shortcut: Auto IP = DHCP; Name→IP = DNS.\nCommon Trap: Confusing DHCP with DNS."
+        },
+        {
+          "id": "eq27_c_008",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "Which fraudulent attack sends deceptive emails imitating trusted banks or agencies to steal passwords or card details?",
+          "opts": [
+            "Brute Force",
+            "Keylogging",
+            "Phishing",
+            "DDoS"
+          ],
+          "ans": 2,
+          "shortcut": "Fake email/link = Phishing.",
+          "sol": "Concept: Social engineering attacks.\nStep-by-Step: Phishing uses spoofed messages/links to harvest credentials. DDoS floods servers with traffic.\nExam Shortcut: Fake email/link = Phishing.\nCommon Trap: DDoS targets availability, not credential theft."
+        },
+        {
+          "id": "eq27_c_009",
+          "subject": "Computer",
+          "topic": "MS Excel",
+          "pattern": "2027 Tier-2 · MS Excel",
+          "q": "What is the purpose of prefixing a column and row with dollar signs like '$B$5' inside an Excel formula?",
+          "opts": [
+            "Converts the cell value to US Dollars",
+            "Absolute cell reference (locks row & column when copied)",
+            "Marks the cell as read-only",
+            "Multiplies the cell by 100"
+          ],
+          "ans": 1,
+          "shortcut": "$ = Anchor/Lock reference.",
+          "sol": "Concept: Cell referencing modes.\nStep-by-Step: Relative (B5) shifts on fill; Absolute ($B$5) stays locked; Mixed ($B5 / B$5) locks one axis.\nExam Shortcut: $ = Anchor/Lock reference.\nCommon Trap: Assuming $ formats currency inside formulas."
+        },
+        {
+          "id": "eq27_c_010",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "In Windows OS, which shortcut immediately locks the computer screen without shutting it down?",
+          "opts": [
+            "Win + L",
+            "Win + M",
+            "Alt + F4",
+            "Ctrl + Alt + D"
+          ],
+          "ans": 0,
+          "shortcut": "L = Lock; D = Desktop; E = Explorer.",
+          "sol": "Concept: Windows productivity shortcuts.\nStep-by-Step: Win+L locks session; Win+D shows Desktop; Win+M minimizes windows; Win+E opens File Explorer.\nExam Shortcut: L = Lock; D = Desktop; E = Explorer.\nCommon Trap: Alt+F4 closes the active app."
+        },
+        {
+          "id": "eq27_c_011",
+          "subject": "Computer",
+          "topic": "Computer Architecture",
+          "pattern": "2027 Tier-2 · Computer Architecture",
+          "q": "Which component inside the CPU coordinates instruction fetching, decoding, and generates timing/control signals?",
+          "opts": [
+            "SMPS",
+            "Control Unit (CU)",
+            "Arithmetic Logic Unit (ALU)",
+            "ROM"
+          ],
+          "ans": 1,
+          "shortcut": "CU = Traffic controller; ALU = Calculator.",
+          "sol": "Concept: CPU building blocks.\nStep-by-Step: CU directs data flow across registers/ALU/memory; ALU performs math & logic comparisons.\nExam Shortcut: CU = Traffic controller; ALU = Calculator.\nCommon Trap: SMPS is the power supply unit."
+        },
+        {
+          "id": "eq27_c_012",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "How many bits are contained in an IPv4 address versus an IPv6 address?",
+          "opts": [
+            "IPv4: 64 bits, IPv6: 128 bits",
+            "IPv4: 32 bits, IPv6: 128 bits",
+            "IPv4: 32 bits, IPv6: 64 bits",
+            "IPv4: 16 bits, IPv6: 64 bits"
+          ],
+          "ans": 1,
+          "shortcut": "32 vs 128 (×4 jump!).",
+          "sol": "Concept: Internet addressing standards.\nStep-by-Step: IPv4 uses 4 octets (32 bits); IPv6 uses 8 groups of 4 hex digits (128 bits).\nExam Shortcut: 32 vs 128 (×4 jump!).\nCommon Trap: Writing 64 bits for IPv6."
+        },
+        {
+          "id": "eq27_c_013",
+          "subject": "Computer",
+          "topic": "Email & Internet",
+          "pattern": "2027 Tier-2 · Email & Internet",
+          "q": "In an email header, which field lets you send a copy to recipients whose addresses remain HIDDEN from all other recipients?",
+          "opts": [
+            "CC (Carbon Copy)",
+            "To",
+            "Reply-To",
+            "BCC (Blind Carbon Copy)"
+          ],
+          "ans": 3,
+          "shortcut": "B = Blind = Hidden.",
+          "sol": "Concept: Email etiquette & protocols.\nStep-by-Step: CC recipients are visible to everyone; BCC recipients stay invisible to To/CC/other BCCs.\nExam Shortcut: B = Blind = Hidden.\nCommon Trap: Using CC leaks everyone's email address."
+        },
+        {
+          "id": "eq27_c_014",
+          "subject": "Computer",
+          "topic": "Memory & Storage",
+          "pattern": "2027 Tier-2 · Memory & Storage",
+          "q": "Which type of non-volatile memory can be electrically erased and reprogrammed in blocks (used in USB drives and SSDs)?",
+          "opts": [
+            "DRAM",
+            "Flash Memory (EEPROM variant)",
+            "SRAM",
+            "ROM (Masked)"
+          ],
+          "ans": 1,
+          "shortcut": "USB/SSD = Flash (non-volatile).",
+          "sol": "Concept: Volatile vs non-volatile memory.\nStep-by-Step: SRAM/DRAM lose data on power-off (volatile). Flash memory retains data without power.\nExam Shortcut: USB/SSD = Flash (non-volatile).\nCommon Trap: DRAM is main volatile system RAM."
+        },
+        {
+          "id": "eq27_c_015",
+          "subject": "Computer",
+          "topic": "MS PowerPoint",
+          "pattern": "2027 Tier-2 · MS PowerPoint",
+          "q": "Which function key starts a PowerPoint slideshow directly FROM THE BEGINNING (Slide 1)?",
+          "opts": [
+            "Shift + F5",
+            "F7",
+            "F5",
+            "F12"
+          ],
+          "ans": 2,
+          "shortcut": "F5 = Start; Shift+F5 = Current slide.",
+          "sol": "Concept: PowerPoint shortcuts.\nStep-by-Step: F5 = from Slide 1; Shift+F5 = from current slide; F7 = Spell check; F12 = Save As.\nExam Shortcut: F5 = Start; Shift+F5 = Current slide.\nCommon Trap: Using Shift+F5 starts midway."
+        },
+        {
+          "id": "eq27_c_016",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which network device operates at Layer 2 (Data Link) to forward frames only to the intended destination MAC port?",
+          "opts": [
+            "Hub",
+            "Switch",
+            "Repeater",
+            "Modem"
+          ],
+          "ans": 1,
+          "shortcut": "Hub = Dumb broadcast; Switch = Smart MAC.",
+          "sol": "Concept: Network hardware.\nStep-by-Step: Hub broadcasts blindly to all ports (Layer 1); Switch learns MAC addresses and forwards selectively (Layer 2).\nExam Shortcut: Hub = Dumb broadcast; Switch = Smart MAC.\nCommon Trap: Routers work at Layer 3 using IP addresses."
+        },
+        {
+          "id": "eq27_c_017",
+          "subject": "Computer",
+          "topic": "Computer Basics",
+          "pattern": "2027 Tier-2 · Computer Basics",
+          "q": "What is the hexadecimal equivalent of the decimal number 255?",
+          "opts": [
+            "FF",
+            "EE",
+            "100",
+            "FE"
+          ],
+          "ans": 0,
+          "shortcut": "255 = 0xFF (max byte!).",
+          "sol": "Concept: Number system conversions.\nStep-by-Step: 255 = 15×16 + 15 = FF (maximum value of one 8-bit byte: 11111111₂).\nExam Shortcut: 255 = 0xFF (max byte!).\nCommon Trap: Writing 100 (which equals 256 in hex)."
+        },
+        {
+          "id": "eq27_c_018",
+          "subject": "Computer",
+          "topic": "DBMS",
+          "pattern": "2027 Tier-2 · DBMS",
+          "q": "In a relational database table, a column (or set of columns) that uniquely identifies each row and cannot contain NULL values is a:",
+          "opts": [
+            "Candidate Alias",
+            "Composite Index",
+            "Primary Key",
+            "Foreign Key"
+          ],
+          "ans": 2,
+          "shortcut": "Primary = Unique + NOT NULL.",
+          "sol": "Concept: Database keys.\nStep-by-Step: Primary Key enforces entity integrity (UNIQUE + NOT NULL). Foreign Key links to a Primary Key in another table.\nExam Shortcut: Primary = Unique + NOT NULL.\nCommon Trap: Foreign keys can repeat and allow NULL."
+        },
+        {
+          "id": "eq27_c_019",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "What does the padlock icon + 'https://' in a web browser primarily guarantee?",
+          "opts": [
+            "Zero cookies are stored",
+            "Encrypted communication between browser and server via TLS/SSL",
+            "The website runs on Linux",
+            "The website has zero ads"
+          ],
+          "ans": 1,
+          "shortcut": "HTTPS = TLS encrypted transit.",
+          "sol": "Concept: Web transport security.\nStep-by-Step: TLS/SSL encrypts data in transit against eavesdropping/tampering and validates server certificate.\nExam Shortcut: HTTPS = TLS encrypted transit.\nCommon Trap: HTTPS does not prove a website's content is honest."
+        },
+        {
+          "id": "eq27_c_020",
+          "subject": "Computer",
+          "topic": "MS Excel",
+          "pattern": "2027 Tier-2 · MS Excel",
+          "q": "What error message appears in MS Excel when a formula tries to divide a number by zero or an empty cell?",
+          "opts": [
+            "#DIV/0!",
+            "#VALUE!",
+            "#REF!",
+            "#NAME?"
+          ],
+          "ans": 0,
+          "shortcut": "Divide zero → #DIV/0!.",
+          "sol": "Concept: Excel formula errors.\nStep-by-Step: #DIV/0! = divide by 0; #NAME? = typo in function name; #REF! = deleted cell reference; #VALUE! = wrong data type.\nExam Shortcut: Divide zero → #DIV/0!.\nCommon Trap: Confusing #NAME? with #VALUE!."
+        },
+        {
+          "id": "eq27_c_021",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "Which type of software acts as a bridge translating high-level source code into machine code LINE BY LINE at runtime?",
+          "opts": [
+            "Linker",
+            "Interpreter",
+            "Assembler",
+            "Compiler"
+          ],
+          "ans": 1,
+          "shortcut": "Interpreter = line-by-line; Compiler = whole file.",
+          "sol": "Concept: Language translators.\nStep-by-Step: Interpreter executes line by line (e.g. Python); Compiler translates the entire program ahead of time (e.g. C/C++).\nExam Shortcut: Interpreter = line-by-line; Compiler = whole file.\nCommon Trap: Assembler translates assembly language only."
+        }
+      ]
+    }
+  ]
+}

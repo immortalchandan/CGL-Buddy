@@ -1280,21 +1280,20 @@
           "sol": "Concept: Break English words into Greek roots: 'phil-' = love, 'anthrop-' = human/mankind, 'mis-' = hate.\nStep-by-Step: Step 1: 'Phil' (love) + 'anthrop' (mankind) + '-ist' (person) = Philanthropist.\nStep 2: Compare distractors: Misanthrope (hates mankind), Misogynist (hates women), Mercenary (works only for pay).\nExam Shortcut: Roots: PHIL = love | MIS = hate | ANTHROP = human.\nCommon Trap: Confusing 'Misanthrope' (hater of humans) with 'Philanthropist' (lover of humans)."
         },
         {
-          "id": "ai27_m15_e25",
+          "id": "eq27_en_030",
           "subject": "English",
-          "topic": "Spelling",
-          "difficulty": "Easy",
-          "pattern": "2027 AI New Pattern · Spelling",
-          "q": "Select the CORRECTLY spelt word:",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The jury will announce the final verdict tomorrow.'",
           "opts": [
-            "Bureaucrasy",
-            "Bureaucracy",
-            "Bureucracy",
-            "Bureacuracy"
+            "The final verdict will be announced by the jury tomorrow.",
+            "The final verdict would be announced by the jury tomorrow.",
+            "The final verdict is announced by the jury tomorrow.",
+            "The final verdict will have been announced by the jury tomorrow."
           ],
-          "ans": 1,
-          "shortcut": "Anchor on the familiar word 'bureau' + 'cracy' (like democracy).",
-          "sol": "Concept: Split tricky French-origin words into syllables to lock vowels: 'Bu-reau-cra-cy'.\nStep-by-Step: Step 1: 'Bureau' (desk/office) = b-u-r-e-a-u.\nStep 2: '-cracy' (rule/system, as in democracy) = c-r-a-c-y.\nStep 3: Combine: Bureaucracy.\nExam Shortcut: Anchor on the familiar word 'bureau' + 'cracy' (like democracy).\nCommon Trap: Dropping the 'a' in 'bureau' or spelling '-cracy' as '-crasy'."
+          "ans": 0,
+          "shortcut": "Modal/will → modal + BE + V3.",
+          "sol": "Concept: Future simple passive.\nStep-by-Step: will + V1 → will + BE + V3.\nExam Shortcut: Modal/will → modal + BE + V3.\nCommon Trap: Switching 'will' to 'would'."
         }
       ]
     },

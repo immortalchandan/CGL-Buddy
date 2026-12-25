@@ -1,5 +1,5 @@
 {
-  "version": "v151-eduquity-500",
+  "version": "v152-dedup-23papers",
   "papers": [
     {
       "id": "t2_2027_01",
@@ -10,6 +10,16 @@
       "patternGroup": "2027-T2",
       "curatedCount": 150,
       "file": "mocks/t2_2027_01.json"
+    },
+    {
+      "id": "t2_2027_02",
+      "title": "2027 AI New-Pattern Tier-2 · Full Paper II",
+      "subtitle": "Official 150-Q Tier-2 Paper II — 100% unique Qs (0 Pinnacle reuse, 0 duplicates) + 4-part detailed solutions",
+      "tier": "T2",
+      "yearTag": "Tier-2 Official Blueprint · 150 Qs",
+      "patternGroup": "2027-T2",
+      "curatedCount": 150,
+      "file": "mocks/t2_2027_02.json"
     },
     {
       "id": "t1_2027_15",
@@ -30,6 +40,36 @@
       "patternGroup": "2027",
       "curatedCount": 100,
       "file": "mocks/t1_2027_16.json"
+    },
+    {
+      "id": "t1_2027_17",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 03",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) 2025/26 Eduquity new pattern — 100% unique Qs + 4-part detailed solutions",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_17.json"
+    },
+    {
+      "id": "t1_2027_18",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 04",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) 2025/26 Eduquity new pattern — 100% unique Qs + 4-part detailed solutions",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_18.json"
+    },
+    {
+      "id": "t1_2027_19",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 05",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) 2025/26 Eduquity new pattern — 100% unique Qs + 4-part detailed solutions",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_19.json"
     },
     {
       "id": "t1_2027_01",

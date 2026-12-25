@@ -506,22 +506,20 @@
           "sol": "Concept: Reasoning — Operator-Swap Delta. Read carefully before computing or eliminating options.\nStep-by-Step: Swapping - and + gives: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 24."
         },
         {
-          "_dbId": "m27_4_r3",
+          "id": "eq27_rmir_12",
           "subject": "Reasoning",
-          "topic": "Mixed-Case Coding",
-          "pattern": "Mixed-Case Coding",
-          "patternId": "mixed_case_code",
-          "q": "In a code language, 'BRIDGE' is coded as '2rIdG5'. How will 'CASTLE' be coded in that language?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 10:40. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "3aStL5",
-            "3AsTl5",
-            "3aStE5",
-            "4aStL5"
+            "1:30",
+            "12:20",
+            "2:20",
+            "1:20"
           ],
-          "ans": 0,
-          "shortcut": "First & last letter -> alphabet index; inner letters alternate lower/UPPER",
-          "shortcutWhy": "C=3, E=5; inner A-S-T-L -> a-S-t-L.",
-          "sol": "Concept: Reasoning — Mixed-Case Coding (SSC CGL 2025/26 pattern).\nStep-by-Step: B=2, E=5, inner R-I-D-G -> r-I-d-G. Similarly C=3, E=5, inner A-S-T-L -> a-S-t-L => 3aStL5.\nExam Shortcut: First & last letter -> alphabet index; inner letters alternate lower/UPPER\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 3aStL5."
+          "ans": 3,
+          "shortcut": "11:60 − 10:40 = 1:20.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 10:40 = 1:20.\nExam Shortcut: 11:60 − 10:40 = 1:20.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_4_r4",
@@ -776,40 +774,36 @@
           "sol": "Concept: Reasoning — Ranking & Order (SSC CGL 2025/26 pattern).\nStep-by-Step: After interchange, Aman occupies Vijay's seat (20th from left and 17th from right). Total = 20 + 17 - 1 = 36.\nExam Shortcut: Total = New position of A + Old position of B - 1 = 20 + 17 - 1\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) 36."
         },
         {
-          "_dbId": "m27_4_r18",
+          "id": "eq27_rmir_13",
           "subject": "Reasoning",
-          "topic": "Mathematical Inequality",
-          "pattern": "Mathematical Inequality",
-          "patternId": "inequality",
-          "q": "Statements: A ≥ B > C = D; E < C ≤ F.\nConclusions:\nI. A > E\nII. F ≥ D",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 9:50. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Only I is true",
-            "Only II is true",
-            "Both I and II are true",
-            "Neither is true"
+            "3:10",
+            "2:10",
+            "2:20",
+            "1:10"
           ],
-          "ans": 2,
-          "shortcut": "A ≥ B > C > E => A > E; D = C ≤ F => F ≥ D",
-          "shortcutWhy": "Combine via common bridge C.",
-          "sol": "Concept: Reasoning — Mathematical Inequality. Read carefully before computing or eliminating options.\nStep-by-Step: A ≥ B > C > E proves A > E. D = C ≤ F proves F ≥ D. Both conclusions are true.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II are true."
+          "ans": 1,
+          "shortcut": "11:60 − 9:50 = 2:10.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 9:50 = 2:10.\nExam Shortcut: 11:60 − 9:50 = 2:10.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
-          "_dbId": "m27_4_r19",
+          "id": "eq27_rmir_14",
           "subject": "Reasoning",
-          "topic": "Venn Diagram Logic",
-          "pattern": "Venn Diagram Logic",
-          "patternId": "venn_logic",
-          "q": "Which relationship best represents: 'Mammals, Whales, Reptiles'?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 8:10. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Whales inside Mammals; Reptiles completely separate",
-            "Three intersecting circles",
-            "Whales inside Reptiles; Mammals separate",
-            "Three separate circles"
+            "3:50",
+            "2:50",
+            "3:00",
+            "4:50"
           ],
           "ans": 0,
-          "shortcut": "Whales are marine mammals; Reptiles are a distinct vertebrate class",
-          "shortcutWhy": "Biological classification check.",
-          "sol": "Concept: Reasoning — Venn Diagram Logic. Read carefully before computing or eliminating options.\nStep-by-Step: All Whales are Mammals (subset), while Reptiles are disjoint from Mammals.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Whales inside Mammals; Reptiles completely separate."
+          "shortcut": "11:60 − 8:10 = 3:50.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 8:10 = 3:50.\nExam Shortcut: 11:60 − 8:10 = 3:50.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_4_r20",
@@ -927,22 +921,20 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "m27_4_e1",
+          "id": "eq27_en_008",
           "subject": "English",
-          "topic": "Error Detection",
-          "pattern": "Error Detection",
-          "patternId": "error_det",
-          "q": "Identify the segment with a grammatical error: 'No sooner did the keynote speaker (A) / stepped onto the auditorium stage (B) / than the entire audience erupted (C) / into thunderous applause. (D)'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'The luggage were packed (A) / neatly inside the car trunk (B) / before dawn (C) / No error (D).'",
           "opts": [
-            "No sooner did the keynote speaker",
-            "stepped onto the auditorium stage",
-            "than the entire audience erupted",
-            "into thunderous applause"
+            "(D)",
+            "(A) — were → was",
+            "(C)",
+            "(B)"
           ],
           "ans": 1,
-          "shortcut": "'Did' is always followed by base verb V1 ('step'), never V2 ('stepped')",
-          "shortcutWhy": "Auxiliary 'did' already carries past tense.",
-          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: After 'did', use the base form 'step' instead of 'stepped'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) stepped onto the auditorium stage."
+          "shortcut": "Luggage/Furniture/Advice → singular verb.",
+          "sol": "Concept: Uncountable nouns.\nStep-by-Step: Luggage, baggage, furniture, advice, information, scenery are singular uncountable nouns taking 'was/is'.\nExam Shortcut: Luggage/Furniture/Advice → singular verb.\nCommon Trap: Treating collective everyday goods as plural."
         },
         {
           "_dbId": "m27_4_e2",
@@ -1125,22 +1117,20 @@
           "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: 'The CEO' is singular, so segment B should be 'is attending the global summit'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) are attending the global summit."
         },
         {
-          "_dbId": "m27_4_e12",
+          "id": "eq27_en_009",
           "subject": "English",
-          "topic": "Spelling Check",
-          "pattern": "Spelling Check",
-          "patternId": "spelling",
-          "q": "Select the INCORRECTLY spelt word:",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'She insisted to pay (A) / for the entire dinner (B) / despite our protests (C) / No error (D).'",
           "opts": [
-            "Questionnaire",
-            "Surveillance",
-            "Pronounciation",
-            "Vacuum"
+            "(B)",
+            "(D)",
+            "(A) — to pay → on paying",
+            "(C)"
           ],
           "ans": 2,
-          "shortcut": "Pronunciation (NO 'o' after 'n' — pronounce -> pronunciation)",
-          "shortcutWhy": "Classic SSC spelling trap.",
-          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Pronounciation' is incorrect; the right spelling is 'Pronunciation'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Pronounciation."
+          "shortcut": "Insist ON + V-ing.",
+          "sol": "Concept: Fixed preposition + gerund.\nStep-by-Step: 'Insist' takes the fixed preposition 'on' followed by a gerund (V-ing): 'insisted on paying'.\nExam Shortcut: Insist ON + V-ing.\nCommon Trap: Using infinitive 'to pay' after 'insist'."
         },
         {
           "_dbId": "m27_4_e13",
@@ -1251,22 +1241,20 @@
           "sol": "Concept: English — Idiom & Phrase (SSC CGL 2025/26 pattern).\nStep-by-Step: 'To cut corners' means to skip essential steps or lower quality to save time or expense.\nExam Shortcut: Cutting corners = sacrificing quality for speed/cost\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) To do something cheaply or carelessly to save time or money."
         },
         {
-          "_dbId": "m27_4_e19",
+          "id": "eq27_en_010",
           "subject": "English",
-          "topic": "Direct / Indirect Narration",
-          "pattern": "Direct / Indirect Narration",
-          "patternId": "narration",
-          "q": "Convert to Indirect Speech: The teacher said, 'The Earth revolves around the Sun.'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Although he ran fastly (A) / he missed the early shuttle (B) / by two minutes (C) / No error (D).'",
           "opts": [
-            "The teacher said that the Earth revolved around the Sun.",
-            "The teacher said that the Earth revolves around the Sun.",
-            "The teacher told that the Earth is revolving around the Sun.",
-            "The teacher asked that the Earth revolves around the Sun."
+            "(B)",
+            "(D)",
+            "(A) — fastly → fast",
+            "(C)"
           ],
-          "ans": 1,
-          "shortcut": "Universal truths DO NOT backshift tense in indirect speech",
-          "shortcutWhy": "Keep present simple 'revolves'.",
-          "sol": "Concept: English — Direct / Indirect Narration. Read carefully before computing or eliminating options.\nStep-by-Step: Universal scientific facts retain the present simple tense in indirect speech.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) The teacher said that the Earth revolves around the Sun.."
+          "ans": 2,
+          "shortcut": "Fastly ❌ → Fast ✅.",
+          "sol": "Concept: Flat adverbs.\nStep-by-Step: 'Fast' is both an adjective and an adverb; 'fastly' is not a standard English word.\nExam Shortcut: Fastly ❌ → Fast ✅.\nCommon Trap: Adding '-ly' blindly to every adverb."
         },
         {
           "_dbId": "m27_4_e20",
@@ -1323,22 +1311,20 @@
           "sol": "Concept: English — Preposition Usage. Read carefully before computing or eliminating options.\nStep-by-Step: The verb 'acquit' is followed by 'of' (acquitted of all charges).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) of."
         },
         {
-          "_dbId": "m27_4_e23",
+          "id": "eq27_en_011",
           "subject": "English",
-          "topic": "Spelling Check",
-          "pattern": "Spelling Check",
-          "patternId": "spelling",
-          "q": "Select the CORRECTLY spelt word:",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Had I known about the detour (A) / I would take (B) / the coastal highway (C) / No error (D).'",
           "opts": [
-            "Occurence",
-            "Definatly",
-            "Privilege",
-            "Seperate"
+            "(C)",
+            "(B) — would take → would have taken",
+            "(D)",
+            "(A)"
           ],
-          "ans": 2,
-          "shortcut": "Privilege (i-l-e-g-e); others are Occurrence, Definitely, Separate",
-          "shortcutWhy": "High-yield SSC spelling check.",
-          "sol": "Concept: English — Spelling Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Privilege' is correctly spelt. The others should be Occurrence, Definitely, and Separate.\nExam Shortcut: Privilege (i-l-e-g-e); others are Occurrence, Definitely, Separate\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) Privilege."
+          "ans": 1,
+          "shortcut": "Had + V3 → would have + V3.",
+          "sol": "Concept: Third conditional sentence.\nStep-by-Step: Inverted past perfect ('Had + S + V3') pairs with 'would have + V3'.\nExam Shortcut: Had + V3 → would have + V3.\nCommon Trap: Using 'would + V1' (2nd conditional)."
         },
         {
           "_dbId": "m27_4_e24",

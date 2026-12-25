@@ -899,22 +899,20 @@
           "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Modal 'can + V1' → 'can be + V3' (do NOT change 'can' to 'could' in Voice!). Correct passive: Complex trigonometric equations can be solved by her in seconds.\nExam Shortcut: Modal 'can + V1' → 'can be + V3' (do NOT change 'can' to 'could' in Voice!).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Complex trigonometric equations can be solved by her in seconds.."
         },
         {
-          "_dbId": "t1_2027_06_e5",
+          "id": "eq27_en_014",
           "subject": "English",
-          "topic": "Active & Passive Voice",
-          "pattern": "Voice Transformation",
-          "patternId": "eng_voice_30",
-          "q": "Select the correct passive form of the given sentence:\n\"Have you verified the biometric attendance log?\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Walk carefully lest (A) / you should not slip (B) / on the wet marble (C) / No error (D).'",
           "opts": [
-            "Have the biometric attendance log been verified by you?",
-            "Was the biometric attendance log verified by you?",
-            "Has the biometric attendance log been verified by you?",
-            "Had the biometric attendance log been verified by you?"
+            "(D)",
+            "(A)",
+            "(B) — remove 'not'",
+            "(C)"
           ],
           "ans": 2,
-          "shortcut": "Present Perfect interrogative → Has/Have + object + been + V3 (singular 'log' takes 'Has').",
-          "shortcutWhy": "Voice Transformation",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Present Perfect interrogative → Has/Have + object + been + V3 (singular 'log' takes 'Has'). Correct passive: Has the biometric attendance log been verified by you?\nExam Shortcut: Present Perfect interrogative → Has/Have + object + been + V3 (singular 'log' takes 'Has').\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) Has the biometric attendance log been verified by you?."
+          "shortcut": "Lest + S + should (no 'not'!).",
+          "sol": "Concept: 'Lest…should' rule.\nStep-by-Step: 'Lest' means 'for fear that'; it takes 'should' and NEVER 'not'.\nExam Shortcut: Lest + S + should (no 'not'!).\nCommon Trap: Adding negative 'not' after 'lest'."
         },
         {
           "_dbId": "t1_2027_06_e6",
@@ -953,22 +951,20 @@
           "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Factitive verb ('elect') retains its complement after passive V3. Correct passive: Ramesh was elected captain of the debate squad.\nExam Shortcut: Factitive verb ('elect') retains its complement after passive V3.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Ramesh was elected captain of the debate squad.."
         },
         {
-          "_dbId": "t1_2027_06_e8",
+          "id": "eq27_en_015",
           "subject": "English",
-          "topic": "Active & Passive Voice",
-          "pattern": "Voice Transformation",
-          "patternId": "eng_voice_33",
-          "q": "Select the correct passive form of the given sentence:\n\"I remember my grandfather taking me to the library.\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'He returned back (A) / from Bengaluru yesterday (B) / after the conference (C) / No error (D).'",
           "opts": [
-            "I remember to be taken to the library by my grandfather.",
-            "I remember being taken to the library by my grandfather.",
-            "My grandfather is remembered taking me to the library.",
-            "I was remembered being taken to the library by my grandfather."
+            "(B)",
+            "(A) — remove 'back'",
+            "(D)",
+            "(C)"
           ],
           "ans": 1,
-          "shortcut": "Gerund passive: 'V-ing' → 'being + V3'.",
-          "shortcutWhy": "Voice Transformation",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Gerund passive: 'V-ing' → 'being + V3'. Correct passive: I remember being taken to the library by my grandfather.\nExam Shortcut: Gerund passive: 'V-ing' → 'being + V3'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) I remember being taken to the library by my grandfather.."
+          "shortcut": "Return = come back (drop 'back').",
+          "sol": "Concept: Redundancy / superfluous words.\nStep-by-Step: 'Return' already means 'come back'; avoid 'return back', 'repeat again', 'revert back'.\nExam Shortcut: Return = come back (drop 'back').\nCommon Trap: Redundant adverb pairs."
         },
         {
           "_dbId": "t1_2027_06_e9",
@@ -1446,22 +1442,20 @@
           "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Balwant Rai Mehta Committee (1957) recommended the 3-tier system; Ashok Mehta (1977) recommended 2-tier.\nExam Shortcut: Balwant Rai Mehta Committee (1957) recommended the 3-tier system; Ashok Mehta (1977) recommended 2-tier\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Balwant Rai Mehta Committee."
         },
         {
-          "_dbId": "t1_2027_06_g10",
+          "id": "eq27_ga_010",
           "subject": "GA",
-          "topic": "Polity",
-          "pattern": "Polity & Constitution",
-          "patternId": "gs_pol_36",
-          "q": "Consider the following statements regarding the Vice-President of India:\nStatement I: The Vice-President is the ex-officio Chairman of the Rajya Sabha.\nStatement II: Only elected members of Parliament participate in the election of the Vice-President.\nWhich of the above is/are correct?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "The Comptroller and Auditor General (CAG) of India holds office for what maximum tenure?",
           "opts": [
-            "Only I",
-            "Only II",
-            "Both I and II",
-            "Neither I nor II"
+            "6 years or up to 62 years",
+            "6 years or up to 65 years of age, whichever is earlier",
+            "5 years or up to 62 years",
+            "5 years or up to 65 years"
           ],
-          "ans": 0,
-          "shortcut": "Statement I is correct (Article 64)",
-          "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 64). Statement II is incorrect: BOTH elected and nominated members of Parliament vote in the Vice-President's election.\nExam Shortcut: Statement I is correct (Article 64)\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
+          "ans": 1,
+          "shortcut": "CAG = 6/65 (same as CEC & UPSC).",
+          "sol": "Concept: Constitutional watchdog under Article 148.\nStep-by-Step: CAG, UPSC Chairman, and CEC all share the 6 years / 65 years retirement rule.\nExam Shortcut: CAG = 6/65 (same as CEC & UPSC).\nCommon Trap: High Court judges retire at 62, not CAG."
         },
         {
           "_dbId": "t1_2027_06_g11",
@@ -1644,22 +1638,20 @@
           "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Mnemonic 'AMTM': Assam, Meghalaya, Tripura, and Mizoram.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Assam, Meghalaya, Tripura, Mizoram."
         },
         {
-          "_dbId": "t1_2027_06_g21",
+          "id": "eq27_ga_011",
           "subject": "GA",
-          "topic": "Polity",
-          "pattern": "Polity & Constitution",
-          "patternId": "gs_pol_47",
-          "q": "Who was the Chairman of the Drafting Committee of the Constituent Assembly?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which body recommends the distribution of net tax proceeds between the Centre and States and also grants-in-aid under Article 275?",
           "opts": [
-            "Dr. Rajendra Prasad",
-            "Jawaharlal Nehru",
-            "Dr. B.R. Ambedkar",
-            "Sardar Vallabhbhai Patel"
+            "GST Council",
+            "NITI Aayog",
+            "Monetary Policy Committee",
+            "Finance Commission"
           ],
-          "ans": 2,
-          "shortcut": "Dr",
-          "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Dr. B.R. Ambedkar chaired the 7-member Drafting Committee formed on 29 August 1947.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Dr. B.R. Ambedkar."
+          "ans": 3,
+          "shortcut": "Art 280 body = Finance Commission.",
+          "sol": "Concept: Centre-State financial relations.\nStep-by-Step: Finance Commission recommends both tax devolution (Article 270) and statutory grants-in-aid (Article 275).\nExam Shortcut: Art 280 body = Finance Commission.\nCommon Trap: NITI Aayog is an extra-constitutional think tank."
         },
         {
           "_dbId": "t1_2027_06_g22",

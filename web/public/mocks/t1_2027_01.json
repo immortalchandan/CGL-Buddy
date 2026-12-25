@@ -650,22 +650,20 @@
           "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Pattern: next = previous × 2 + step (1, 2, 3, 4, 5). Thus 106 × 2 + 5 = 212 + 5 = 217.\nExam Shortcut: When terms roughly double each step, test ×2 + n.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) 217."
         },
         {
-          "_dbId": "m27_1_r11",
+          "id": "eq27_rmir_01",
           "subject": "Reasoning",
-          "topic": "Letter Series",
-          "pattern": "Letter Series",
-          "patternId": "letter_series",
-          "q": "Select the cluster that replaces the question mark: BDF, GIK, LNP, QSU, ?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 8:25. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "VXZ",
-            "VWZ",
-            "UWY",
-            "WYA"
+            "3:35",
+            "3:45",
+            "4:35",
+            "2:35"
           ],
           "ans": 0,
-          "shortcut": "Track only the 1st letter (+5 each step): B(2) -> G(7) -> L(12) -> Q(17) -> V(22).",
-          "shortcutWhy": "Only option A starts with V (VXZ, internal +2 steps: V-X-Z).",
-          "sol": "Concept: Reasoning — Letter Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each position advances by +5: B(2)+5=G(7)+5=L(12)+5=Q(17)+5=V(22). Internal gaps are +2, giving VXZ.\nExam Shortcut: Track only the 1st letter (+5 each step): B(2) -> G(7) -> L(12) -> Q(17) -> V(22).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) VXZ."
+          "shortcut": "11:60 − 8:25 = 3:35.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 8:25 = 3:35.\nExam Shortcut: 11:60 − 8:25 = 3:35.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_1_r12",
@@ -902,22 +900,20 @@
           "sol": "Concept: Reasoning — Dictionary Order (SSC CGL 2025/26 pattern).\nStep-by-Step: Comparing the 4th letter after 'Man': Man-a-ger (3), Man-d-ate (1), Man-i-fest (2), Man-n-er (4), Man-t-le (5).\nExam Shortcut: All start with 'Man'—compare only the 4th letter: a(3), d(1), i(2), n(4), t(5).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 3, 1, 2, 4, 5."
         },
         {
-          "_dbId": "m27_1_r25",
+          "id": "eq27_rmir_02",
           "subject": "Reasoning",
-          "topic": "Number Analogy",
-          "pattern": "Number Analogy",
-          "patternId": "num_analogy",
-          "q": "Select the option related to the third number in the same way as the second is related to the first: 13 : 172 :: 17 : ?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 9:15. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "289",
-            "292",
-            "295",
-            "301"
+            "2:55",
+            "2:45",
+            "1:45",
+            "3:45"
           ],
           "ans": 1,
-          "shortcut": "Compare 172 with 13² (169): it is n² + 3.",
-          "shortcutWhy": "17² + 3 = 289 + 3 = 292.",
-          "sol": "Concept: Reasoning — Number Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Pattern: n -> n² + 3. Since 13² + 3 = 172, 17² + 3 = 289 + 3 = 292.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 292."
+          "shortcut": "11:60 − 9:15 = 2:45.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 9:15 = 2:45.\nExam Shortcut: 11:60 − 9:15 = 2:45.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         }
       ]
     },
@@ -927,22 +923,20 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "m27_1_e1",
+          "id": "eq27_en_001",
           "subject": "English",
-          "topic": "Error Detection",
-          "pattern": "Error Detection",
-          "patternId": "error_det",
-          "q": "Identify the segment with a grammatical error: 'Neither the regional director nor the senior engineers working on the coastal metro corridor was aware that the revised safety protocol had already been circulated yesterday.'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Hardly had the whistle blew (A) / when the runners dashed (B) / off their blocks (C) / No error (D).'",
           "opts": [
-            "Neither the regional director",
-            "nor the senior engineers working on the coastal metro corridor",
-            "was aware that the revised safety protocol",
-            "had already been circulated yesterday."
+            "(A) — blew → blown",
+            "(D)",
+            "(B)",
+            "(C)"
           ],
-          "ans": 2,
-          "shortcut": "In 'Neither A nor B', the verb always agrees with the nearer subject B.",
-          "shortcutWhy": "The nearer subject 'the senior engineers' is plural, so 'was aware' must be 'were aware'.",
-          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: With 'neither...nor', verb agreement follows the closer noun ('the senior engineers' — plural). Hence 'was aware' should be 'were aware'.\nExam Shortcut: In 'Neither A nor B', the verb always agrees with the nearer subject B.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) was aware that the revised safety protocol."
+          "ans": 0,
+          "shortcut": "Hardly had + V3 ... when + V2.",
+          "sol": "Concept: Past perfect after 'Hardly had'.\nStep-by-Step: With 'had' always use the past participle (V3): blow → blew → blown.\nExam Shortcut: Hardly had + V3 ... when + V2.\nCommon Trap: Mistaking V2 'blew' for V3 'blown'."
         },
         {
           "_dbId": "m27_1_e2",
@@ -999,22 +993,20 @@
           "sol": "Concept: English — Active and Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Active 'has uncovered' (Present Perfect) becomes passive 'has been uncovered' without changing tense.\nExam Shortcut: Present Perfect Active ('has/have + V3') ALWAYS converts to 'has/have + been + V3'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) An intact Mauryan brick granary has been uncovered near the riverbed by the archaeological survey team.."
         },
         {
-          "_dbId": "m27_1_e5",
+          "id": "eq27_en_002",
           "subject": "English",
-          "topic": "Narration",
-          "pattern": "Narration",
-          "patternId": "narration",
-          "q": "Select the correct indirect speech: The examiner said to the candidates, 'Do not turn the booklet page until the bell rings.'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Each of the shortlisted candidates (A) / have been sent (B) / an email confirmation (C) / No error (D).'",
           "opts": [
-            "The examiner instructed the candidates not to turn the booklet page until the bell rang.",
-            "The examiner instructed the candidates to not turned the booklet page until the bell rings.",
-            "The examiner told to the candidates that do not turn the booklet page until the bell rang.",
-            "The examiner asked the candidates whether they turn the booklet page until the bell rang."
+            "(C)",
+            "(B) — have → has",
+            "(D)",
+            "(A)"
           ],
-          "ans": 0,
-          "shortcut": "Negative imperative ('Do not + V1') changes to 'not to + V1', and reporting verb in past backshifts 'rings' -> 'rang'.",
-          "shortcutWhy": "Only option A uses both 'not to turn' and the past backshift 'rang' cleanly.",
-          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative 'Do not turn' becomes 'instructed ... not to turn', and present simple 'rings' backshifts to past simple 'rang'.\nExam Shortcut: Negative imperative ('Do not + V1') changes to 'not to + V1', and reporting verb in past backshifts 'rings' -> 'rang'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) The examiner instructed the candidates not to turn the booklet page until the bell rang.."
+          "ans": 1,
+          "shortcut": "Each/Every/Either/Neither = Singular verb.",
+          "sol": "Concept: Subject-verb agreement with 'Each of'.\nStep-by-Step: 'Each of + plural noun' takes a SINGULAR verb ('has').\nExam Shortcut: Each/Every/Either/Neither = Singular verb.\nCommon Trap: Matching verb to adjacent plural noun 'candidates'."
         },
         {
           "_dbId": "m27_1_e6",
@@ -1071,22 +1063,20 @@
           "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Esoteric' means intended for or likely to be understood by only a small number of people with specialized knowledge.\nExam Shortcut: Root 'eso-' means 'inner/within'—intended for an inner circle.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Esoteric."
         },
         {
-          "_dbId": "m27_1_e9",
+          "id": "eq27_en_003",
           "subject": "English",
-          "topic": "Sentence Improvement",
-          "pattern": "Sentence Improvement",
-          "patternId": "sent_imp",
-          "q": "Select the most appropriate option to fill the blank: 'The central bank's revised liquidity framework is aimed at insulating rural cooperatives ___ sudden interest-rate shocks.'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Neither the manager nor (A) / his deputies was present (B) / at the briefing (C) / No error (D).'",
           "opts": [
-            "with",
-            "against",
-            "from",
-            "into"
+            "(D)",
+            "(A)",
+            "(B) — was → were",
+            "(C)"
           ],
           "ans": 2,
-          "shortcut": "Fixed collocation: 'insulate [someone/something] FROM [harm/shock]'.",
-          "shortcutWhy": "'Insulate' pairs idiomatically with 'from' when shielding against an external shock.",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: The standard prepositional collocation is 'insulate X from Y' (protect X from experiencing Y).\nExam Shortcut: Fixed collocation: 'insulate [someone/something] FROM [harm/shock]'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) from."
+          "shortcut": "Neither…nor → match NEAREST noun.",
+          "sol": "Concept: Proximity rule for Neither…nor.\nStep-by-Step: The verb agrees with the CLOSER subject ('deputies' = plural → 'were').\nExam Shortcut: Neither…nor → match NEAREST noun.\nCommon Trap: Defaulting to singular for all 'neither' sentences."
         },
         {
           "_dbId": "m27_1_e10",
@@ -1233,22 +1223,20 @@
           "sol": "Concept: English — Idioms and Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: The idiom 'hit the nail on the head' means to describe exactly what is causing a situation or problem.\nExam Shortcut: 'Hit the nail on the head' = pinpoint the exact core truth.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Identified the exact cause or truth accurately."
         },
         {
-          "_dbId": "m27_1_e18",
+          "id": "eq27_en_004",
           "subject": "English",
-          "topic": "One Word Substitution",
-          "pattern": "One Word Substitution",
-          "patternId": "ows",
-          "q": "Select the one-word substitute for: 'A person who is indifferent to pleasure or pain and endures hardship without complaint.'",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Unless you do not revise (A) / these formulas daily (B) / your speed will stall (C) / No error (D).'",
           "opts": [
-            "Stoic",
-            "Cynic",
-            "Skeptic",
-            "Ascetic"
+            "(B)",
+            "(C)",
+            "(A) — remove 'do not'",
+            "(D)"
           ],
-          "ans": 0,
-          "shortcut": "Stoic = unmoved by pleasure or pain; Cynic = distrusts motives; Skeptic = doubts claims; Ascetic = severe self-discipline.",
-          "shortcutWhy": "The exact classical definition of 'Stoic' is indifference to pleasure or pain.",
-          "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: A 'Stoic' is a person who can endure pain or hardship without showing feelings or complaining.\nExam Shortcut: Stoic = unmoved by pleasure or pain; Cynic = distrusts motives; Skeptic = doubts claims; Ascetic = severe self-discipline.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Stoic."
+          "ans": 2,
+          "shortcut": "Unless / Until / Lest = NO 'not'.",
+          "sol": "Concept: Double negative with 'Unless'.\nStep-by-Step: 'Unless' already means 'if not', so adding 'do not' creates an error. Say 'Unless you revise'.\nExam Shortcut: Unless / Until / Lest = NO 'not'.\nCommon Trap: Treating 'unless' as neutral 'if'."
         },
         {
           "_dbId": "m27_1_e19",
@@ -1582,22 +1570,20 @@
           "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 324). Statement II is incorrect because Panchayat and Municipal elections are conducted by separate State Election Commissions.\nExam Shortcut: Classic Polity distinction: ECI handles Parliament/State/President/VP; State Election Commissions (Art 243K/243ZA) handle Panchayats & Municipalities.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
-          "_dbId": "m27_1_g12",
+          "id": "eq27_ga_001",
           "subject": "GA",
-          "topic": "Geography",
-          "pattern": "Geography",
-          "patternId": "ga_multi_stmt",
-          "q": "Consider the following statements regarding Indian soils:\nStatement I: Black soil (Regur) is rich in clay, retains moisture well, and is ideal for cotton cultivation in the Deccan Trap.\nStatement II: Laterite soil develops under high temperature and heavy rainfall with intense leaching.\nWhich of the above is/are correct?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which Article of the Indian Constitution empowers the President to promulgate ordinances when Parliament is not in session?",
           "opts": [
-            "Only Statement I",
-            "Only Statement II",
-            "Both Statement I and Statement II",
-            "Neither Statement I nor Statement II"
+            "Article 110",
+            "Article 213",
+            "Article 143",
+            "Article 123"
           ],
-          "ans": 2,
-          "shortcut": "Verify both NCERT soil anchors: Regur = Deccan basalt/cotton/moisture retention; Laterite = high heat + heavy rain + leaching.",
-          "shortcutWhy": "Both soil-formation and crop/climate properties are exact.",
-          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Regur (black) soil is self-ploughing and ideal for cotton; laterite soil forms through intense leaching in hot, wet tropical regions.\nExam Shortcut: Verify both NCERT soil anchors: Regur = Deccan basalt/cotton/moisture retention; Laterite = high heat + heavy rain + leaching.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both Statement I and Statement II."
+          "ans": 3,
+          "shortcut": "1-2-3 = President; 2-1-3 = Governor.",
+          "sol": "Concept: Legislative powers of the President.\nStep-by-Step: Article 123 covers Union ordinances; Article 213 covers Governor's ordinances for States.\nExam Shortcut: 1-2-3 = President; 2-1-3 = Governor.\nCommon Trap: Confusing Union (123) with State (213) ordinance power."
         },
         {
           "_dbId": "m27_1_g13",
@@ -1690,22 +1676,20 @@
           "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The 61st Constitutional Amendment Act, 1988 amended Article 326 to reduce the voting age from 21 to 18 years.\nExam Shortcut: 61st Amendment (1988, effective 1989) amended Article 326 to lower voting age from 21 to 18.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) 61st Amendment Act, 1988."
         },
         {
-          "_dbId": "m27_1_g18",
+          "id": "eq27_ga_002",
           "subject": "GA",
-          "topic": "Geography",
-          "pattern": "Geography",
-          "patternId": "ga_geography",
-          "q": "Which Indian state has the longest mainland coastline?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Under the 91st Constitutional Amendment Act (2003), the total number of Ministers (including the PM) in the Union Council of Ministers cannot exceed what percentage of Lok Sabha strength?",
           "opts": [
-            "Tamil Nadu",
-            "Andhra Pradesh",
-            "Maharashtra",
-            "Gujarat"
+            "15%",
+            "20%",
+            "12%",
+            "10%"
           ],
-          "ans": 3,
-          "shortcut": "Coastal length order (mainland): Gujarat > Andhra Pradesh > Tamil Nadu > Maharashtra.",
-          "shortcutWhy": "Gujarat's deeply indented Kutch and Kathiawar peninsulas give it the longest mainland coastline.",
-          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Gujarat has the longest coastline among Indian states (~1,214.7 km / ~1,600 km under updated surveys), followed by Andhra Pradesh and Tamil Nadu.\nExam Shortcut: Coastal length order (mainland): Gujarat > Andhra Pradesh > Tamil Nadu > Maharashtra.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (D) Gujarat."
+          "ans": 0,
+          "shortcut": "91st Amend → 15% cap (Delhi 10%).",
+          "sol": "Concept: Anti-defection and cabinet size cap.\nStep-by-Step: 91st Amendment added Article 75(1A) capping Council size at 15% of Lok Sabha (and 12 minimum for States, Delhi capped at 10%).\nExam Shortcut: 91st Amend → 15% cap (Delhi 10%).\nCommon Trap: Picking 10% applies only to Delhi Legislative Assembly."
         },
         {
           "_dbId": "m27_1_g19",
@@ -1726,22 +1710,20 @@
           "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Vishakhadatta wrote the Sanskrit political play 'Mudrarakshasa' centered on Chanakya and Chandragupta Maurya.\nExam Shortcut: Author-book lock: Vishakhadatta = Mudrarakshasa; Shudraka = Mrichchhakatika; Banabhatta = Harshacharita.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Vishakhadatta."
         },
         {
-          "_dbId": "m27_1_g20",
+          "id": "eq27_ga_003",
           "subject": "GA",
-          "topic": "General Science",
-          "pattern": "General Science",
-          "patternId": "ga_science",
-          "q": "What is the SI unit of electrical resistance?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which writ is issued by a higher court to a lower court or tribunal forbidding it from exceeding its jurisdiction?",
           "opts": [
-            "Volt",
-            "Ampere",
-            "Ohm",
-            "Watt"
+            "Mandamus",
+            "Quo Warranto",
+            "Prohibition",
+            "Certiorari"
           ],
           "ans": 2,
-          "shortcut": "Ohm's Law: R = V / I -> Volt per Ampere = Ohm (Ω).",
-          "shortcutWhy": "Resistance is measured in Ohms (Volt = potential, Ampere = current, Watt = power).",
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: The SI unit of electrical resistance is the Ohm (Ω).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Ohm."
+          "shortcut": "Prohibition = prevent; Certiorari = quash.",
+          "sol": "Concept: Constitutional remedies under Articles 32 & 226.\nStep-by-Step: Prohibition stops pending proceedings ('prevent'); Certiorari quashes an already passed order ('cure').\nExam Shortcut: Prohibition = prevent; Certiorari = quash.\nCommon Trap: Mixing up Prohibition (ongoing) with Certiorari (post-order)."
         },
         {
           "_dbId": "m27_1_g21",

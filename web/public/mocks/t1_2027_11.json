@@ -1361,21 +1361,20 @@
           "_dbId": "t1_2027_11_g6"
         },
         {
+          "id": "eq27_ga_025",
           "subject": "GA",
-          "topic": "Geography & Environment",
-          "pattern": "Geo & Env Core",
-          "q": "Marble is a metamorphic rock formed from which parent sedimentary rock?",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "At which session of the Indian National Congress was the resolution for 'Purna Swaraj' (Complete Independence) passed in December 1929?",
           "opts": [
-            "Sandstone",
-            "Limestone",
-            "Shale",
-            "Coal"
+            "Calcutta Session",
+            "Tripuri Session",
+            "Karachi Session",
+            "Lahore Session"
           ],
-          "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Limestone → Marble; Sandstone → Quartzite; Shale → Slate.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Limestone.",
-          "shortcut": "Limestone → Marble; Sandstone → Quartzite; Shale → Slate",
-          "shortcutWhy": "Geography & Environment",
-          "_dbId": "t1_2027_11_g7"
+          "ans": 3,
+          "shortcut": "1929 Lahore = Nehru + Purna Swaraj.",
+          "sol": "Concept: National Movement resolutions.\nStep-by-Step: Presided over by Jawaharlal Nehru on the banks of the Ravi River, fixing 26 January 1930 as Independence Day.\nExam Shortcut: 1929 Lahore = Nehru + Purna Swaraj.\nCommon Trap: Karachi (1931) adopted Fundamental Rights resolution under Patel."
         },
         {
           "subject": "GA",

@@ -878,38 +878,36 @@
           "_dbId": "t1_2027_13_e3"
         },
         {
+          "id": "eq27_en_025",
           "subject": "English",
-          "topic": "One-Word Substitution",
-          "pattern": "Blackbook OWS",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nAbsence of government and absolute disorder",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Supposing if it rains (A) / tomorrow evening, we shall shift (B) / the event indoors (C) / No error (D).'",
           "opts": [
-            "Autocracy",
-            "Despotism",
-            "Anarchy",
-            "Feudalism"
+            "(D)",
+            "(B)",
+            "(A) — remove 'if'",
+            "(C)"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Anarchy: Absence of government and absolute disorder.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Anarchy.",
-          "shortcut": "Anarchy = Absence of government and absolute disorder",
-          "shortcutWhy": "One-Word Substitution",
-          "_dbId": "t1_2027_13_e4"
+          "shortcut": "Supposing OR If (never both).",
+          "sol": "Concept: Redundancy with 'Supposing'.\nStep-by-Step: 'Supposing' and 'if' express the same condition; use one, never both together.\nExam Shortcut: Supposing OR If (never both).\nCommon Trap: Stacking conditional markers."
         },
         {
+          "id": "eq27_en_026",
           "subject": "English",
-          "topic": "One-Word Substitution",
-          "pattern": "Blackbook OWS",
-          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nA person who walks in sleep",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Choose the passive voice: 'The auditor is examining the quarterly ledger right now.'",
           "opts": [
-            "Somniloquist",
-            "Insomniac",
-            "Egotist",
-            "Somnambulist"
+            "The quarterly ledger has been examined by the auditor right now.",
+            "The quarterly ledger was examined by the auditor right now.",
+            "The quarterly ledger is examined by the auditor right now.",
+            "The quarterly ledger is being examined by the auditor right now."
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Somnambulist: A person who walks in sleep.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Somnambulist.",
-          "shortcut": "Somnambulist = A person who walks in sleep",
-          "shortcutWhy": "One-Word Substitution",
-          "_dbId": "t1_2027_13_e5"
+          "shortcut": "Continuous → always add 'BEING'.",
+          "sol": "Concept: Present continuous passive.\nStep-by-Step: is/am/are + V-ing → is/am/are + BEING + V3.\nExam Shortcut: Continuous → always add 'BEING'.\nCommon Trap: Dropping 'being' changes tense to simple present."
         },
         {
           "subject": "English",

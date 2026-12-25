@@ -1205,22 +1205,20 @@
           "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Can' → 'could'; assertive word order after 'if'. Correct indirect: Vikram asked me if I could lend him my geometry notes.\nExam Shortcut: 'Can' → 'could'; assertive word order after 'if'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Vikram asked me if I could lend him my geometry notes.."
         },
         {
-          "_dbId": "t1_2027_07_e22",
+          "id": "eq27_en_016",
           "subject": "English",
-          "topic": "Direct & Indirect Narration",
-          "pattern": "Narration Transformation",
-          "patternId": "eng_narr_12",
-          "q": "Select the correct indirect form of the given sentence:\nThe grandmother said to me, \"May God bless you with success!\"",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Between you and I (A) / the deadline looks tight (B) / for final submission (C) / No error (D).'",
           "opts": [
-            "The grandmother prayed that God may bless me with success.",
-            "The grandmother prayed that God might bless me with success.",
-            "The grandmother told me that God might bless me with success.",
-            "The grandmother wished me that God blessed me with success."
+            "(B)",
+            "(D)",
+            "(C)",
+            "(A) — I → me"
           ],
-          "ans": 1,
-          "shortcut": "Optative sentence ('May God...') → 'prayed that + subject + might + V1'.",
-          "shortcutWhy": "Narration Transformation",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Optative sentence ('May God...') → 'prayed that + subject + might + V1'. Correct indirect: The grandmother prayed that God might bless me with success.\nExam Shortcut: Optative sentence ('May God...') → 'prayed that + subject + might + V1'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) The grandmother prayed that God might bless me with success.."
+          "ans": 3,
+          "shortcut": "Between + objective case (me).",
+          "sol": "Concept: Objective case after prepositions.\nStep-by-Step: Prepositions ('between', 'for', 'with') take object pronouns ('me', 'him', 'her', 'them').\nExam Shortcut: Between + objective case (me).\nCommon Trap: Hypercorrecting to 'Between you and I'."
         },
         {
           "_dbId": "t1_2027_07_e23",
@@ -1428,22 +1426,20 @@
           "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 51 directs the State to promote international peace and respect international law.\nExam Shortcut: Article 51 directs the State to promote international peace and respect international law\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (D) Article 51."
         },
         {
-          "_dbId": "t1_2027_07_g9",
+          "id": "eq27_ga_012",
           "subject": "GA",
-          "topic": "Polity",
-          "pattern": "Polity & Constitution",
-          "patternId": "gs_pol_61",
-          "q": "Which Part of the Indian Constitution deals with Citizenship?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Consider the following statements regarding Money Bills:\nI. A Money Bill can only be introduced in the Lok Sabha on the President's recommendation.\nII. The Rajya Sabha must return a Money Bill within 14 days.\nWhich is/are correct?",
           "opts": [
-            "Part I",
-            "Part II",
-            "Part III",
-            "Part IV"
+            "Only II",
+            "Both I and II",
+            "Only I",
+            "Neither I nor II"
           ],
           "ans": 1,
-          "shortcut": "Part II (Articles 5–11) deals with Citizenship",
-          "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Part II (Articles 5–11) deals with Citizenship.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Part II."
+          "shortcut": "Lok Sabha exclusive + 14-day RS clock.",
+          "sol": "Concept: Money Bill procedure (Articles 109–110).\nStep-by-Step: Money Bills originate strictly in Lok Sabha; Rajya Sabha can only suggest amendments and must return within 14 days.\nExam Shortcut: Lok Sabha exclusive + 14-day RS clock.\nCommon Trap: Confusing 14 days (Money Bill) with 6 months (Ordinary Bill deadlock)."
         },
         {
           "_dbId": "t1_2027_07_g10",
@@ -1464,22 +1460,20 @@
           "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 3 deals with internal reorganization of existing states; Article 2 deals with admission/establishment of new states outside India.\nExam Shortcut: Article 3 deals with internal reorganization of existing states; Article 2 deals with admission/establishment of new states outside India\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Article 3."
         },
         {
-          "_dbId": "t1_2027_07_g11",
+          "id": "eq27_ga_013",
           "subject": "GA",
-          "topic": "Polity",
-          "pattern": "Polity & Constitution",
-          "patternId": "gs_pol_63",
-          "q": "What is the retirement age of a Judge of a High Court in India?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "The Fundamental Duties were incorporated into Part IVA (Article 51A) on the recommendation of which committee?",
           "opts": [
-            "60 years",
-            "62 years",
-            "65 years",
-            "67 years"
+            "Swaran Singh Committee",
+            "Sarkaria Commission",
+            "Balwant Rai Mehta Committee",
+            "Punchhi Commission"
           ],
-          "ans": 1,
-          "shortcut": "High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years",
-          "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years.\nExam Shortcut: High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) 62 years."
+          "ans": 0,
+          "shortcut": "Swaran Singh = Duties; Sarkaria = Centre-State.",
+          "sol": "Concept: Fundamental Duties genesis.\nStep-by-Step: 42nd Amendment (1976) added 10 Fundamental Duties following the Swaran Singh Committee; 86th Amendment (2002) added the 11th.\nExam Shortcut: Swaran Singh = Duties; Sarkaria = Centre-State.\nCommon Trap: Balwant Rai Mehta recommended 3-tier Panchayati Raj."
         },
         {
           "_dbId": "t1_2027_07_g12",
@@ -1608,22 +1602,20 @@
           "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Kanishka convened the 4th Buddhist Council at Kundalvana (Kashmir), presided over by Vasumitra.\nExam Shortcut: Kanishka convened the 4th Buddhist Council at Kundalvana (Kashmir), presided over by Vasumitra\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (D) Kanishka."
         },
         {
-          "_dbId": "t1_2027_07_g19",
+          "id": "eq27_ga_014",
           "subject": "GA",
-          "topic": "History",
-          "pattern": "History Core",
-          "patternId": "gs_his_06",
-          "q": "Who authored 'Indica', an account of Mauryan administration and society?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which Article provides for the separation of the Judiciary from the Executive in the public services of the State?",
           "opts": [
-            "Kautilya",
-            "Megasthenes",
-            "Fa-Hien",
-            "Hiuen Tsang"
+            "Article 48A",
+            "Article 40",
+            "Article 44",
+            "Article 50"
           ],
-          "ans": 1,
-          "shortcut": "Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica",
-          "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica.\nExam Shortcut: Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Megasthenes."
+          "ans": 3,
+          "shortcut": "50 = 50-50 split (Judiciary & Executive).",
+          "sol": "Concept: Directive Principles of State Policy (DPSP).\nStep-by-Step: Article 50 directs 50–50 separation of Judiciary from Executive. Art 40 = Panchayats; Art 44 = UCC.\nExam Shortcut: 50 = 50-50 split (Judiciary & Executive).\nCommon Trap: Article 44 is Uniform Civil Code, not judicial separation."
         },
         {
           "_dbId": "t1_2027_07_g20",

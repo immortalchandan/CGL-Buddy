@@ -470,22 +470,20 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "m27_2_r1",
+          "id": "eq27_rmir_03",
           "subject": "Reasoning",
-          "topic": "Course of Action",
-          "pattern": "Course of Action",
-          "patternId": "course_of_action",
-          "q": "A regional cooperative bank's internal audit detects repeated unauthorized small-value transfers from dormant customer accounts over the past two weeks. What should the branch manager do FIRST?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 7:45. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Freeze the affected accounts, preserve audit logs, and escalate immediately to the fraud-risk and cyber cell",
-            "Quietly reverse the entries without informing headquarters to avoid panic",
-            "Close the entire branch for a month and suspend all customer withdrawals",
-            "Wait until a dormant account holder files a written complaint"
+            "3:15",
+            "5:15",
+            "4:25",
+            "4:15"
           ],
-          "ans": 0,
-          "shortcut": "In financial-incident reasoning, prioritize containment + evidence preservation + mandatory escalation.",
-          "shortcutWhy": "Freezing affected accounts stops further loss while preserving logs enables forensic recovery; hiding (B) or waiting (D) breaches compliance.",
-          "sol": "Concept: Reasoning — Course of Action (SSC CGL 2025/26 pattern).\nStep-by-Step: Option A contains ongoing losses, preserves forensic evidence, and triggers proper institutional escalation. Options B, C, and D are either non-compliant, disproportionate, or negligent.\nExam Shortcut: In financial-incident reasoning, prioritize containment + evidence preservation + mandatory escalation.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) Freeze the affected accounts, preserve audit logs, and escalate immediately to the fraud-risk and cyber cell."
+          "ans": 3,
+          "shortcut": "11:60 − 7:45 = 4:15.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 7:45 = 4:15.\nExam Shortcut: 11:60 − 7:45 = 4:15.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_2_r2",
@@ -506,22 +504,20 @@
           "sol": "Concept: Reasoning — Number Rule Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 671442: 6×7=42 (valid); 849032: 8×4=32 (valid); 963254: 9×6=54 (valid); 782558: 7×8=56 ≠ 58 (invalid).\nExam Shortcut: Ignore the two middle digits—just check (d1 × d2) == (d5d6).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) 782558."
         },
         {
-          "_dbId": "m27_2_r3",
+          "id": "eq27_rmir_04",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Mathematical Operations",
-          "patternId": "math_ops",
-          "q": "If Y = 48 ÷ 8 + 12 × 3 - 4, what is the new value of Y when '÷' and '×' are interchanged?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 10:20. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "384",
-            "386",
-            "388",
-            "390"
+            "12:40",
+            "2:40",
+            "1:40",
+            "1:50"
           ],
-          "ans": 0,
-          "shortcut": "Swap only ÷ and ×, then apply BODMAS: (48 × 8) + (12 ÷ 3) - 4.",
-          "shortcutWhy": "48 × 8 = 384, and +4 - 4 cancel to zero, giving 384 immediately.",
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: After interchanging ÷ and ×: Y = 48 × 8 + 12 ÷ 3 - 4 = 384 + 4 - 4 = 384.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 384."
+          "ans": 2,
+          "shortcut": "11:60 − 10:20 = 1:40.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 10:20 = 1:40.\nExam Shortcut: 11:60 − 10:20 = 1:40.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_2_r4",
@@ -560,40 +556,36 @@
           "sol": "Concept: Reasoning — Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: A theodolite is an instrument used by a surveyor; similarly, a barometer is used by a meteorologist to measure atmospheric pressure.\nExam Shortcut: Match instrument to its primary specialist: Theodolite measures angles for Surveyors; Barometer measures atmospheric pressure for Meteorologists.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Meteorologist."
         },
         {
-          "_dbId": "m27_2_r6",
+          "id": "eq27_rmir_05",
           "subject": "Reasoning",
-          "topic": "Dice and Cube",
-          "pattern": "Dice and Cube",
-          "patternId": "dice",
-          "q": "Two views of a single cube are given: View 1 shows Top=4, Front=2, Right=6; View 2 shows Top=4, Front=5, Right=1. Which number lies on the face opposite to 6?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 4:50. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "1",
-            "2",
-            "3",
-            "5"
+            "6:10",
+            "8:10",
+            "7:20",
+            "7:10"
           ],
-          "ans": 0,
-          "shortcut": "When the common face (4) sits on the SAME position (Top) in both views, Front pairs with Front and Right pairs with Right!",
-          "shortcutWhy": "Both views have 4 on Top, so Right face 6 is directly opposite Right face 1 (and Front 2 is opposite Front 5).",
-          "sol": "Concept: Reasoning — Dice and Cube (SSC CGL 2025/26 pattern).\nStep-by-Step: Since 4 occupies the Top face in both views, moving clockwise from 4 gives (6 -> 2) in View 1 and (1 -> 5) in View 2. Wait: actually same position means opposite faces! Let's verify clockwise: Top=4, looking from top: Front=2, Right=6 (clockwise: 4 -> 6 -> 2); View 2: Front=5, Right=1 (clockwise: 4 -> 1 -> 5). So 6 is opposite 1, 2 is opposite 5, and 4 is opposite 3.\nExam Shortcut: When the common face (4) sits on the SAME position (Top) in both views, Front pairs with Front and Right pairs with Right!\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 1."
+          "ans": 3,
+          "shortcut": "11:60 − 4:50 = 7:10.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 4:50 = 7:10.\nExam Shortcut: 11:60 − 4:50 = 7:10.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
-          "_dbId": "m27_2_r7",
+          "id": "eq27_rmir_06",
           "subject": "Reasoning",
-          "topic": "Syllogism",
-          "pattern": "Syllogism",
-          "patternId": "syllogism",
-          "q": "Statements: All routers are modems. Some modems are switches. No switch is a cable.\nConclusions: I. Some modems are not cables. II. All routers being switches is a possibility.",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 3:10. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Only I follows",
-            "Only II follows",
-            "Both I and II follow",
-            "Neither I nor II follows"
+            "8:00",
+            "9:50",
+            "7:50",
+            "8:50"
           ],
-          "ans": 2,
-          "shortcut": "The part of modems that overlaps switches can NEVER be cables (proving I); routers and switches have no negative restriction (proving possibility II).",
-          "shortcutWhy": "Both I (definite) and II (unrestricted possibility) hold simultaneously.",
-          "sol": "Concept: Reasoning — Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: The modems that are switches cannot be cables, so 'Some modems are not cables' (I) definitely follows. Since there is no negative link between routers and switches, 'All routers being switches' (II) is a valid possibility.\nExam Shortcut: The part of modems that overlaps switches can NEVER be cables (proving I); routers and switches have no negative restriction (proving possibility II).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Both I and II follow."
+          "ans": 3,
+          "shortcut": "11:60 − 3:10 = 8:50.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 3:10 = 8:50.\nExam Shortcut: 11:60 − 3:10 = 8:50.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_2_r8",
@@ -722,22 +714,20 @@
           "sol": "Concept: Reasoning — Order and Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: From the clues: S > P > R > Q > T. The second heaviest book is P.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) P."
         },
         {
-          "_dbId": "m27_2_r15",
+          "id": "eq27_rmir_07",
           "subject": "Reasoning",
-          "topic": "Venn Diagram",
-          "pattern": "Venn Diagram",
-          "patternId": "venn",
-          "q": "Which relationship best represents: 'Doctors, Surgeons, Pilots'?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 2:35. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "All Surgeons are Doctors, while Pilots form a separate circle",
-            "Three completely overlapping circles",
-            "Three completely disjoint circles",
-            "All Pilots are Doctors, and Surgeons are separate"
+            "9:35",
+            "8:25",
+            "10:25",
+            "9:25"
           ],
-          "ans": 0,
-          "shortcut": "Check subset first: every Surgeon is a Doctor (inner circle inside outer circle); Pilots are a distinct profession.",
-          "shortcutWhy": "Surgeons ⊂ Doctors, and Pilots are disjoint -> Option A.",
-          "sol": "Concept: Reasoning — Venn Diagram (SSC CGL 2025/26 pattern).\nStep-by-Step: All surgeons are doctors (subset), whereas pilots belong to a separate profession circle.\nExam Shortcut: Check subset first: every Surgeon is a Doctor (inner circle inside outer circle); Pilots are a distinct profession.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) All Surgeons are Doctors, while Pilots form a separate circle."
+          "ans": 3,
+          "shortcut": "11:60 − 2:35 = 9:25.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 2:35 = 9:25.\nExam Shortcut: 11:60 − 2:35 = 9:25.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_2_r16",
@@ -758,22 +748,20 @@
           "sol": "Concept: Reasoning — Odd One Out (SSC CGL 2025/26 pattern).\nStep-by-Step: ACEG, MOQS, and PRTV each follow +2 between consecutive letters, whereas HJLM ends with L->M (+1).\nExam Shortcut: Check consecutive letter gaps: three clusters advance uniformly by +2, one breaks at the end.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) HJLM."
         },
         {
-          "_dbId": "m27_2_r17",
+          "id": "eq27_rmir_08",
           "subject": "Reasoning",
-          "topic": "Calendar",
-          "pattern": "Calendar",
-          "patternId": "calendar",
-          "q": "What day of the week was 1 January 2026 if 1 January 2027 is a Friday?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 1:40. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
+            "10:20",
+            "10:30",
+            "11:20",
+            "9:20"
           ],
-          "ans": 1,
-          "shortcut": "Moving backward 1 ordinary year (2026 is not a leap year) subtracts 1 day.",
-          "shortcutWhy": "Friday - 1 = Thursday (1 Jan 2026 was Thursday).",
-          "sol": "Concept: Reasoning — Calendar (SSC CGL 2025/26 pattern).\nStep-by-Step: 2026 is a non-leap year (365 days = 52 weeks + 1 odd day). Stepping back from Friday gives Thursday.\nExam Shortcut: Moving backward 1 ordinary year (2026 is not a leap year) subtracts 1 day.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Thursday."
+          "ans": 0,
+          "shortcut": "11:60 − 1:40 = 10:20.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 1:40 = 10:20.\nExam Shortcut: 11:60 − 1:40 = 10:20.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_2_r18",
@@ -902,22 +890,20 @@
           "sol": "Concept: Reasoning — Word Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: A seismograph measures earthquakes; an anemometer measures wind speed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Wind Speed."
         },
         {
-          "_dbId": "m27_2_r25",
+          "id": "eq27_rmir_09",
           "subject": "Reasoning",
-          "topic": "Dictionary Order",
-          "pattern": "Dictionary Order",
-          "patternId": "dict_order",
-          "q": "Which word comes THIRD when arranged in dictionary order? 1. Pristine  2. Priority  3. Prism  4. Private  5. Privilege",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 6:15. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "Priority",
-            "Prism",
-            "Pristine",
-            "Privilege"
+            "5:45",
+            "5:55",
+            "6:45",
+            "4:45"
           ],
-          "ans": 2,
-          "shortcut": "All start with 'Pri'—compare the 4th letter: o(Priority), s(Prism, Pristine), v(Private, Privilege).",
-          "shortcutWhy": "Order: Priority (1st), Prism (2nd), Pristine (3rd), Private (4th), Privilege (5th) -> Pristine is 3rd.",
-          "sol": "Concept: Reasoning — Dictionary Order (SSC CGL 2025/26 pattern).\nStep-by-Step: Alphabetical order: 1. Priority, 2. Prism, 3. Pristine, 4. Private, 5. Privilege. The third word is Pristine.\nExam Shortcut: All start with 'Pri'—compare the 4th letter: o(Priority), s(Prism, Pristine), v(Private, Privilege).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Pristine."
+          "ans": 0,
+          "shortcut": "11:60 − 6:15 = 5:45.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 6:15 = 5:45.\nExam Shortcut: 11:60 − 6:15 = 5:45.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         }
       ]
     },
@@ -1125,22 +1111,20 @@
           "sol": "Concept: English — Cloze Test. Read carefully before computing or eliminating options.\nStep-by-Step: 'Bolster' means to support or strengthen, fitting upgraded early-warning systems.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) bolster."
         },
         {
-          "_dbId": "m27_2_e12",
+          "id": "eq27_en_005",
           "subject": "English",
-          "topic": "Spelling Check",
-          "pattern": "Spelling Check",
-          "patternId": "spelling",
-          "q": "Identify the INCORRECTLY spelt word:",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'He is senior than (A) / all other engineers (B) / in this division (C) / No error (D).'",
           "opts": [
-            "Millennium",
-            "Questionnaire",
-            "Rhythm",
-            "Occurence"
+            "(A) — than → to",
+            "(C)",
+            "(B)",
+            "(D)"
           ],
-          "ans": 3,
-          "shortcut": "Double-consonant rule: 'Occur' + '-ence' doubles the 'r' -> 'Occurrence' (two c's, two r's).",
-          "shortcutWhy": "'Occurence' is missing the second 'r'; correct spelling is 'Occurrence'.",
-          "sol": "Concept: English — Spelling Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Occurrence' requires double 'c' and double 'r'. Millennium, Questionnaire, and Rhythm are correct.\nExam Shortcut: Double-consonant rule: 'Occur' + '-ence' doubles the 'r' -> 'Occurrence' (two c's, two r's).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) Occurence."
+          "ans": 0,
+          "shortcut": "-ior adjectives + prefer → TO.",
+          "sol": "Concept: Latin comparative adjectives.\nStep-by-Step: Senior, junior, superior, inferior, prior, prefer take 'to', never 'than'.\nExam Shortcut: -ior adjectives + prefer → TO.\nCommon Trap: Applying regular '-er than' rule."
         },
         {
           "_dbId": "m27_2_e13",
@@ -1341,22 +1325,20 @@
           "sol": "Concept: English — Cloze Test. Read carefully before computing or eliminating options.\nStep-by-Step: 'Indispensable' means essential or impossible to do without.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) indispensable."
         },
         {
-          "_dbId": "m27_2_e24",
+          "id": "eq27_en_006",
           "subject": "English",
-          "topic": "Spelling Check",
-          "pattern": "Spelling Check",
-          "patternId": "spelling",
-          "q": "Select the CORRECTLY spelt word:",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'One of my closest friend (A) / works at the Reserve Bank (B) / in Mumbai (C) / No error (D).'",
           "opts": [
-            "Embarass",
-            "Embarrass",
-            "Embaras",
-            "Embarras"
+            "(B)",
+            "(A) — friend → friends",
+            "(C)",
+            "(D)"
           ],
           "ans": 1,
-          "shortcut": "Double-letter pair lock: 'Embarrass' has TWO r's AND TWO s's (like 'Accommodate' has 2 c's, 2 m's).",
-          "shortcutWhy": "Match double 'r' + double 's' -> 'Embarrass'.",
-          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Embarrass' is spelt with two r's and two s's.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Embarrass."
+          "shortcut": "One of + Plural Noun + Singular Verb.",
+          "sol": "Concept: 'One of + plural noun + singular verb'.\nStep-by-Step: You pick ONE out of MANY, so the noun must be plural ('friends'), while the verb stays singular ('works').\nExam Shortcut: One of + Plural Noun + Singular Verb.\nCommon Trap: Forgetting plural 's' on the noun."
         },
         {
           "_dbId": "m27_2_e25",
@@ -1636,22 +1618,20 @@
           "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 112). Statement II is incorrect because creating physical assets is Capital Expenditure, whereas Revenue Expenditure covers routine operational costs.\nExam Shortcut: Asset creation (highways, ports, railways) = CAPITAL expenditure, NOT revenue expenditure (salaries, pensions, subsidies).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
-          "_dbId": "m27_2_g15",
+          "id": "eq27_ga_004",
           "subject": "GA",
-          "topic": "General Science",
-          "pattern": "General Science",
-          "patternId": "ga_multi_stmt",
-          "q": "Consider the following statements regarding Chemistry in everyday life:\nStatement I: Washing soda is chemically sodium carbonate decahydrate (Na2CO3·10H2O).\nStatement II: Baking soda is chemically sodium hydrogen carbonate (NaHCO3).\nWhich of the above is/are correct?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "The Finance Commission of India is a constitutional body constituted every five years by the President under which Article?",
           "opts": [
-            "Only Statement I",
-            "Only Statement II",
-            "Both Statement I and Statement II",
-            "Neither Statement I nor Statement II"
+            "Article 324",
+            "Article 280",
+            "Article 315",
+            "Article 263"
           ],
-          "ans": 2,
-          "shortcut": "Memory lock: Baking soda has 'H' (NaHCO3 — Bi-carbonate = Baking); Washing soda = Na2CO3·10H2O.",
-          "shortcutWhy": "Both chemical names and formulas are exact.",
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct: Washing soda is Na2CO3·10H2O and Baking soda is NaHCO3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both Statement I and Statement II."
+          "ans": 1,
+          "shortcut": "280 = Finance; 315 = UPSC; 324 = ECI; 263 = Inter-State Council.",
+          "sol": "Concept: Fiscal federalism under the Constitution.\nStep-by-Step: Article 280 mandates the Finance Commission to recommend vertical & horizontal tax devolution.\nExam Shortcut: 280 = Finance; 315 = UPSC; 324 = ECI; 263 = Inter-State Council.\nCommon Trap: Confusing Finance Commission (280) with GST Council (279A)."
         },
         {
           "_dbId": "m27_2_g16",
@@ -1708,22 +1688,20 @@
           "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: The Troposphere is the lowest atmospheric layer where almost all weather events occur.\nExam Shortcut: Troposphere = lowest layer (all weather); Stratosphere = ozone & jet cruising; Mesosphere = meteors burn.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Troposphere."
         },
         {
-          "_dbId": "m27_2_g19",
+          "id": "eq27_ga_006",
           "subject": "GA",
-          "topic": "General Science",
-          "pattern": "General Science",
-          "patternId": "ga_science",
-          "q": "Which metal is liquid at standard room temperature?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "In the Indian Constitution, 'Protection of Interests of Minorities' (cultural and educational rights) is guaranteed under which pair of Articles?",
           "opts": [
-            "Gallium",
-            "Mercury",
-            "Sodium",
-            "Cesium"
+            "Articles 25 and 28",
+            "Articles 19 and 22",
+            "Articles 29 and 30",
+            "Articles 15 and 16"
           ],
-          "ans": 1,
-          "shortcut": "Mercury (Hg) is the only metal liquid at standard 20–25°C room temperature (Bromine is the liquid non-metal).",
-          "shortcutWhy": "Mercury melts at -38.8°C, making it liquid at room temperature (Gallium melts at ~29.8°C).",
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Mercury (Hg) is the metal that remains liquid at standard room temperature.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Mercury."
+          "ans": 2,
+          "shortcut": "29–30 = Minorities; 25–28 = Religion.",
+          "sol": "Concept: Fundamental Rights — Cultural & Educational.\nStep-by-Step: Article 29 protects distinct language/script/culture; Article 30 grants minorities the right to establish and administer educational institutions.\nExam Shortcut: 29–30 = Minorities; 25–28 = Religion.\nCommon Trap: Confusing religious freedom (25–28) with minority educational rights (29–30)."
         },
         {
           "_dbId": "m27_2_g20",

@@ -776,22 +776,20 @@
           "sol": "Concept: Reasoning — Ranking & Order. Read carefully before computing or eliminating options.\nStep-by-Step: 14 + 19 = 33 < 45. People between them = 45 - 33 = 12.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 12."
         },
         {
-          "_dbId": "m27_3_r18",
+          "id": "eq27_rmir_10",
           "subject": "Reasoning",
-          "topic": "Mirror Image Time",
-          "pattern": "Mirror Image Time",
-          "patternId": "mirror_time",
-          "q": "A wall clock shows 8:35. What time will it appear to show in a vertical plane mirror?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 5:25. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "3:25",
-            "4:25",
-            "3:35",
-            "2:25"
+            "6:35",
+            "7:35",
+            "6:45",
+            "5:35"
           ],
           "ans": 0,
-          "shortcut": "Subtract from 11:60 => 11:60 - 8:35 = 3:25",
-          "shortcutWhy": "11:60 rule works for all times between 1:00 and 11:59.",
-          "sol": "Concept: Reasoning — Mirror Image Time. Read carefully before computing or eliminating options.\nStep-by-Step: Mirror time = 11:60 - 8:35 = 3:25.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3:25."
+          "shortcut": "11:60 − 5:25 = 6:35.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 5:25 = 6:35.\nExam Shortcut: 11:60 − 5:25 = 6:35.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_3_r19",
@@ -812,22 +810,20 @@
           "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors.\nExam Shortcut: Every Surgeon is a Doctor; Tennis Players can be either or neither\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) All Surgeons inside Doctors; Tennis Players intersects both."
         },
         {
-          "_dbId": "m27_3_r20",
+          "id": "eq27_rmir_11",
           "subject": "Reasoning",
-          "topic": "Counting Triangles",
-          "pattern": "Counting Triangles",
-          "patternId": "count_fig",
-          "q": "How many triangles are formed in a square when both diagonals and one mid-segment connecting the midpoints of two opposite sides are drawn?",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Mirror Clock",
+          "q": "An analog wall clock displays 11:10. What time will it appear to show when viewed in a vertical plane mirror?",
           "opts": [
-            "8",
-            "10",
-            "12",
-            "14"
+            "1:50",
+            "11:50",
+            "12:00",
+            "12:50"
           ],
-          "ans": 2,
-          "shortcut": "Base 2 diagonals = 8 triangles; mid-segment splits 2 opposite small triangles into 4 more => 8 + 4 = 12",
-          "shortcutWhy": "Add newly created triangles from the extra line systematically.",
-          "sol": "Concept: Reasoning — Counting Triangles (SSC CGL 2025/26 pattern).\nStep-by-Step: A square with both diagonals has 8 triangles (4 small + 4 half-square). Drawing one mid-segment through the center splits two opposite small triangles into 2+2 = 4 extra triangles => 12 total.\nExam Shortcut: Base 2 diagonals = 8 triangles; mid-segment splits 2 opposite small triangles into 4 more => 8 + 4 = 12\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) 12."
+          "ans": 3,
+          "shortcut": "11:60 − 11:10 = 12:50.",
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 11:10 = 12:50.\nExam Shortcut: 11:60 − 11:10 = 12:50.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_3_r21",
@@ -1341,22 +1337,20 @@
           "sol": "Concept: English — Preposition Usage. Read carefully before computing or eliminating options.\nStep-by-Step: Before a gerund ('reducing'), 'aimed' takes the preposition 'at'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) at."
         },
         {
-          "_dbId": "m27_3_e24",
+          "id": "eq27_en_007",
           "subject": "English",
-          "topic": "Spelling Check",
-          "pattern": "Spelling Check",
-          "patternId": "spelling",
-          "q": "Select the CORRECTLY spelt word:",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Scarcely had we stepped out (A) / than the thunderstorm began (B) / pouring heavily (C) / No error (D).'",
           "opts": [
-            "Maintainance",
-            "Millenium",
-            "Perseverance",
-            "Supercede"
+            "(D)",
+            "(C)",
+            "(A)",
+            "(B) — than → when"
           ],
-          "ans": 2,
-          "shortcut": "Perseverance (a-n-c-e); others are Maintenance, Millennium, Supersede",
-          "shortcutWhy": "Verify each suffix carefully.",
-          "sol": "Concept: English — Spelling Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Perseverance' is spelt correctly. The others should be Maintenance, Millennium, and Supersede.\nExam Shortcut: Perseverance (a-n-c-e); others are Maintenance, Millennium, Supersede\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) Perseverance."
+          "ans": 3,
+          "shortcut": "Hardly/Scarcely → when; No sooner → than.",
+          "sol": "Concept: Correlative conjunction pairs.\nStep-by-Step: Hardly/Scarcely pairs with 'when/before'; 'No sooner' pairs with 'than'.\nExam Shortcut: Hardly/Scarcely → when; No sooner → than.\nCommon Trap: Mixing up 'when' and 'than'."
         },
         {
           "_dbId": "m27_3_e25",
@@ -1582,22 +1576,20 @@
           "sol": "Concept: GA — Science - Physics (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect because it describes a convex mirror; a concave mirror forms real or virtual images depending on object distance.\nExam Shortcut: CONVEX mirror always forms virtual & diminished image, not concave\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         },
         {
-          "_dbId": "m27_3_g12",
+          "id": "eq27_ga_007",
           "subject": "GA",
-          "topic": "Geography",
-          "pattern": "Geography",
-          "patternId": "ga_static",
-          "q": "Which of the following National Parks is famous as the only floating national park in the world, located on Loktak Lake?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "The term 'Socialist', 'Secular', and 'Integrity' were added to the Preamble by which Amendment Act?",
           "opts": [
-            "Kaziranga National Park",
-            "Keibul Lamjao National Park",
-            "Namdapha National Park",
-            "Dachigam National Park"
+            "24th Amendment Act, 1971",
+            "44th Amendment Act, 1978",
+            "42nd Amendment Act, 1976",
+            "52nd Amendment Act, 1985"
           ],
-          "ans": 1,
-          "shortcut": "Keibul Lamjao (Manipur) = floating phumdis + Sangai deer",
-          "shortcutWhy": "High-yield Northeast geography fact.",
-          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Keibul Lamjao National Park in Manipur floats on Loktak Lake and is the natural habitat of the brow-antlered Sangai deer.\nExam Shortcut: Keibul Lamjao (Manipur) = floating phumdis + Sangai deer\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Keibul Lamjao National Park."
+          "ans": 2,
+          "shortcut": "SSI = Socialist, Secular, Integrity (42nd, 1976).",
+          "sol": "Concept: Preamble amendment history.\nStep-by-Step: The 42nd Amendment (1976) is the ONLY amendment ever made to the Preamble, inserting those three words.\nExam Shortcut: SSI = Socialist, Secular, Integrity (42nd, 1976).\nCommon Trap: Selecting 44th Amendment (which removed Right to Property from Fundamental Rights)."
         },
         {
           "_dbId": "m27_3_g13",
@@ -1618,22 +1610,20 @@
           "sol": "Concept: GA — Science - Chemistry. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
-          "_dbId": "m27_3_g14",
+          "id": "eq27_ga_008",
           "subject": "GA",
-          "topic": "Polity",
-          "pattern": "Polity",
-          "patternId": "ga_static",
-          "q": "Under which Article of the Indian Constitution can the President promulgate an Ordinance when Parliament is not in session?",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Which Schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha to States and Union Territories?",
           "opts": [
-            "Article 110",
-            "Article 123",
-            "Article 143",
-            "Article 213"
+            "Seventh Schedule",
+            "Fourth Schedule",
+            "Third Schedule",
+            "Fifth Schedule"
           ],
           "ans": 1,
-          "shortcut": "President = 123; Governor = 213",
-          "shortcutWhy": "Easy digit transposition mnemonic (1-2-3 vs 2-1-3).",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 123 empowers the President to promulgate Ordinances; Article 213 grants the corresponding power to State Governors.\nExam Shortcut: President = 123; Governor = 213\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Article 123."
+          "shortcut": "TEARS OF OLD PM: 4th R = Rajya Sabha seats.",
+          "sol": "Concept: Schedules of the Constitution.\nStep-by-Step: Fourth Schedule allocates Rajya Sabha seats based on population. Seventh Schedule holds Union/State/Concurrent lists.\nExam Shortcut: TEARS OF OLD PM: 4th R = Rajya Sabha seats.\nCommon Trap: Confusing 4th (RS seats) with 3rd (Oaths & Affirmations)."
         },
         {
           "_dbId": "m27_3_g15",
