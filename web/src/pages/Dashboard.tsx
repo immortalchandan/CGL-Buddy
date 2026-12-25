@@ -187,6 +187,21 @@ export function Dashboard() {
 
   const activeHeatDay = hoverHeatDay ?? heatmapDays.find((x) => x.date === selectedHeatDate) ?? null;
 
+  // Mock score delta vs previous attempt + personal best indicator
+  const mockTrendBadge = useMemo(() => {
+    if (mockHistory.length < 2) return null;
+    const latest = mockHistory[0];
+    const prev = mockHistory[1];
+    const lPct = ((Number(latest?.rawScore) || 0) / Math.max(1, Number(latest?.maxScore) || 200)) * 100;
+    const pPct = ((Number(prev?.rawScore) || 0) / Math.max(1, Number(prev?.maxScore) || 200)) * 100;
+    const maxPct = Math.max(
+      ...mockHistory.map((m) => ((Number(m?.rawScore) || 0) / Math.max(1, Number(m?.maxScore) || 200)) * 100)
+    );
+    const diff = Math.round(lPct - pPct);
+    const isPb = lPct >= maxPct - 0.1;
+    return { diff, isPb };
+  }, [mockHistory]);
+
   // Weekly performance summary (last 7 IST days)
   const weeklySummary = useMemo(() => {
     const weekSet = new Set(Array.from({ length: 7 }, (_, i) => getIstDateStr(-i)));
@@ -273,12 +288,23 @@ export function Dashboard() {
             <strong style={{ color: 'var(--text)' }}>{daysLeft}d</strong> to exam
           </span>
           <span
-            className="studio-card tabular-nums rounded-full px-3 py-1 text-xs font-semibold"
+            className="studio-card inline-flex items-center gap-2 tabular-nums rounded-full px-3 py-1 text-xs font-semibold"
             style={{ color: 'var(--text-secondary)' }}
             title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
           >
-            <strong style={{ color: 'var(--text)' }}>{streak}d</strong> streak
-            {streakFreezeCount > 0 ? ` · ${streakFreezeCount}❄` : ''}
+            <span>
+              <strong style={{ color: 'var(--text)' }}>{streak}d</strong> streak
+              {streakFreezeCount > 0 ? ` · ${streakFreezeCount}❄` : ''}
+            </span>
+            <span className="hidden items-center gap-0.5 sm:inline-flex" aria-hidden="true">
+              {heatmapDays.slice(-7).map((d) => (
+                <span
+                  key={d.date}
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: d.count > 0 ? 'var(--accent)' : 'var(--border-strong)', opacity: d.count > 0 ? 1 : 0.45 }}
+                />
+              ))}
+            </span>
           </span>
           <span
             className="studio-card rounded-full px-3 py-1 text-xs font-semibold"
@@ -770,8 +796,21 @@ export function Dashboard() {
                   </button>
                 )}
               </div>
-              <div className="font-display tabular-nums mt-1 text-xl font-bold">
-                {hasMock ? `${projectedTier2} / 390` : '— / 390'}
+              <div className="font-display tabular-nums mt-1 flex flex-wrap items-center gap-1.5 text-xl font-bold">
+                <span>{hasMock ? `${projectedTier2} / 390` : '— / 390'}</span>
+                {mockTrendBadge && (
+                  <span
+                    className="rounded-full px-1.5 py-0.5 font-sans text-[9.5px] font-bold tabular-nums"
+                    style={{
+                      backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
+                      color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',
+                    }}
+                  >
+                    {mockTrendBadge.isPb
+                      ? 'PB'
+                      : `${mockTrendBadge.diff >= 0 ? '+' : ''}${mockTrendBadge.diff}% vs last`}
+                  </span>
+                )}
               </div>
               <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                 <div

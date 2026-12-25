@@ -593,9 +593,46 @@ export function SpeedPage() {
 
           <div
             className="rounded-xl border p-4 font-mono text-[13px] leading-relaxed"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-muted)' }}
+            aria-label="DEST reference passage with live character accuracy"
           >
-            {passage.text}
+            {passage.text.split('').map((ch, i) => {
+              if (i < typed.length) {
+                const ok = typed[i] === ch;
+                return (
+                  <span
+                    key={i}
+                    style={
+                      ok
+                        ? { color: 'var(--text)' }
+                        : {
+                            color: 'var(--danger)',
+                            backgroundColor: 'var(--danger-bg)',
+                            textDecoration: 'underline',
+                            borderRadius: '2px',
+                          }
+                    }
+                  >
+                    {ch}
+                  </span>
+                );
+              }
+              if (i === typed.length && typed.length > 0 && !destFinished) {
+                return (
+                  <span
+                    key={i}
+                    style={{
+                      color: 'var(--text)',
+                      borderBottom: '2px solid var(--accent)',
+                      backgroundColor: 'var(--accent-bg)',
+                    }}
+                  >
+                    {ch}
+                  </span>
+                );
+              }
+              return ch;
+            })}
           </div>
 
           <textarea

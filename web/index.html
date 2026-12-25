@@ -23,6 +23,8 @@
           document.documentElement.style.backgroundColor = bg;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', bg);
+          var acc = localStorage.getItem('cgl_accent');
+          if (acc === 'emerald' || acc === 'slate') document.documentElement.setAttribute('data-accent', acc);
         } catch (_) {}
       })();
     </script>

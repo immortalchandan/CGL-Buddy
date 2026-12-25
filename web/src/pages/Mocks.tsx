@@ -1312,7 +1312,7 @@ export function Mocks() {
                   return (
                     <div
                       key={entry.id}
-                      className="studio-subcard studio-card-interactive flex flex-col justify-between gap-2.5 p-3.5"
+                      className="studio-subcard studio-card-interactive flex min-h-[104px] flex-col justify-between gap-2.5 p-3.5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">

@@ -27,6 +27,28 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [accent, setAccent] = useState<'indigo' | 'emerald' | 'slate'>(() => {
+    try {
+      const a = localStorage.getItem('cgl_accent');
+      return a === 'emerald' || a === 'slate' ? a : 'indigo';
+    } catch {
+      return 'indigo';
+    }
+  });
+  const applyAccent = (next: 'indigo' | 'emerald' | 'slate') => {
+    setAccent(next);
+    try {
+      if (next === 'indigo') {
+        document.documentElement.removeAttribute('data-accent');
+        localStorage.removeItem('cgl_accent');
+      } else {
+        document.documentElement.setAttribute('data-accent', next);
+        localStorage.setItem('cgl_accent', next);
+      }
+    } catch {
+      // ignore
+    }
+  };
   const isOnline = useOnlineStatus();
 
   // Sync Supabase auth session once + prompt existing users missing username + pull cloud save
@@ -374,6 +396,32 @@ export function AuthModal() {
                         style={{ backgroundColor: swatchBg, borderColor: swatchInk }}
                         aria-hidden="true"
                       />
+                      {lbl}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
+                {([
+                  ['indigo', 'Indigo', '#818cf8'],
+                  ['emerald', 'Emerald', '#10b981'],
+                  ['slate', 'Slate', '#64748b'],
+                ] as const).map(([val, lbl, dot]) => {
+                  const active = accent === val;
+                  return (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => applyAccent(val)}
+                      aria-pressed={active}
+                      className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
+                      style={{
+                        borderColor: active ? 'var(--accent)' : 'var(--border)',
+                        backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                        color: active ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: dot }} aria-hidden="true" />
                       {lbl}
                     </button>
                   );
