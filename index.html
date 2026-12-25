@@ -9489,7 +9489,7 @@ html, body {
   <!-- CLEAN MINIMAL TOP BAR -->
   <header class="glass topbar">
     <div class="brand-cluster">
-      <div class="brand-sigil" aria-label="ARISE CGL"><svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" style="display:block;border-radius:inherit;"><defs><linearGradient id="v73BrandGradTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#v73BrandGradTb)"/><path d="M16 6.5L24.5 23.5H20.8L16 13.7L11.2 23.5H7.5L16 6.5Z" fill="#ffffff"/><path d="M12.2 20.5H19.8L18.5 18H13.5L12.2 20.5Z" fill="#c7d2fe"/><circle cx="16" cy="24.2" r="1.4" fill="#a5b4fc"/></svg></div>
+      <div class="brand-sigil" aria-label="CGL-Buddy"><svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" style="display:block;border-radius:inherit;"><defs><linearGradient id="v73BrandGradTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#v73BrandGradTb)"/><path d="M16 6.5L24.5 23.5H20.8L16 13.7L11.2 23.5H7.5L16 6.5Z" fill="#ffffff"/><path d="M12.2 20.5H19.8L18.5 18H13.5L12.2 20.5Z" fill="#c7d2fe"/><circle cx="16" cy="24.2" r="1.4" fill="#a5b4fc"/></svg></div>
       <div>
         <div class="brand-title">CGL-Buddy</div>
         <div class="hunter-line">
@@ -13566,10 +13566,10 @@ html, body {
     if (rg && rg.paperId && !rg.isReattempt) {
       if (!state.mockPaperScores || typeof state.mockPaperScores !== 'object') state.mockPaperScores = {};
       const prevRec = state.mockPaperScores[rg.paperId] || { bestScore: -999, maxScore: 0, bestAcc: 0, attempts: 0 };
-      const totQs = rg.sections.reduce((a, s) => a + s.questions.length, 0);
       const corQs = rg.sections.reduce((a, s) => a + s.questions.filter(q => q.userAns === q.ans).length, 0);
+      const attQs = rg.sections.reduce((a, s) => a + s.questions.filter(q => q.userAns !== null && q.userAns !== undefined).length, 0);
       const scVal = Math.round(totalScore * 100) / 100;
-      const accVal = totQs ? Math.round((corQs / totQs) * 100) : 0;
+      const accVal = attQs ? Math.round((corQs / attQs) * 100) : 0;
       state.mockPaperScores[rg.paperId] = {
         bestScore: Math.max(prevRec.bestScore, scVal),
         lastScore: scVal,
@@ -13980,7 +13980,7 @@ html, body {
       if (tr && p.tier !== tr) return false;
       if (sb && p.subject !== sb) return false;
       if (bk === 'pinnacle' && !(p._book === 'pinnacle' || String(p.source || '').toLowerCase().includes('pinnacle'))) return false;
-      if (bk === 'aditya' && (p._book === 'pinnacle' || String(p.source || '').toLowerCase().includes('pinnacle'))) return false;
+      if (bk === 'aditya' && (p.subject !== 'Quant' || p._book === 'pinnacle' || String(p.source || '').toLowerCase().includes('pinnacle'))) return false;
       if (starOnly && !starSet.has(p.q)) return false;
       if (kw) {
         const hay = [p.q, p.pattern, p.topic, p.shift, p.year, p.tier, p.sol].filter(Boolean).join(' ').toLowerCase();
@@ -14030,6 +14030,8 @@ html, body {
           state.starredQs.splice(existIdx, 1);
           btn.textContent = '☆ Star';
           toast('Removed from Starred PYQs');
+          const starCb = document.getElementById('v124PyqStarOnly');
+          if (starCb && starCb.checked) { saveState(); renderPyqVault(); return; }
         } else {
           state.starredQs.unshift({
             q: p.q, opts: p.opts, ans: p.ans, sol: p.sol || '', subject: p.subject,
@@ -14064,6 +14066,10 @@ html, body {
     const cat = $('grimoireCatSel').value;
     const list = GRIMOIRE_ENTRIES.filter(g => (!cat || g.cat === cat) && (!kw || `${g.title} ${g.formula}`.toLowerCase().includes(kw)));
     const grid = $('grimoireGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:20px 12px;font-size:13px;">No formulas match this filter. Try clearing your search or switching category.</div>';
+      return;
+    }
     grid.innerHTML = list.map(g => {
       const done = !!state.grimoireMastered[g.id];
       return `
@@ -14196,7 +14202,7 @@ html, body {
           awardRewards(35, 18, `Mistake Revised — ${SHADOW_RANKS[sh.level]}`); incrementDailyQuest('dq4', 1);
         } else {
           sh.level = 1;
-          sh.nextReviewTs = Date.now() + 1000 * 60 * 60 * 12;
+          sh.nextReviewTs = Date.now() + 1000 * 60 * 60 * 4;
         }
         saveState();
         renderShadowArmy();
@@ -14338,6 +14344,7 @@ html, body {
    * 16. NAVIGATION & EVENT BINDINGS
    * ========================================================================= */
   function stopArenaTimers() {
+    try { if (typeof window._stopReflexTimer === 'function') window._stopReflexTimer(); } catch(_) {}
     try { if (typeof gym !== 'undefined' && gym.timerId) { clearInterval(gym.timerId); gym.timerId = null; gym.active = false; } } catch(_) {}
     try { if (typeof dest !== 'undefined' && dest.timerId) { clearInterval(dest.timerId); dest.timerId = null; dest.active = false; } } catch(_) {}
     try { if (typeof trState !== 'undefined' && trState.timerId) { clearInterval(trState.timerId); trState.timerId = null; trState.active = false; } } catch(_) {}
@@ -22416,7 +22423,7 @@ create policy "Users manage own save" on public.hunter_saves
     const killers = getChapterKillerQuestions(subj, topic);
     const kBtn = $('dgKillerQsBtn');
     if (kBtn) {
-      kBtn.textContent = `🔥 Killer Qs (${killers.length})`;
+      kBtn.textContent = `Killer Qs (${killers.length})`;
       kBtn.classList.toggle('btn-danger', killers.length > 0);
     }
 
@@ -23164,7 +23171,7 @@ create policy "Users manage own save" on public.hunter_saves
     const headerHtml = `
       <div class="flex-between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div class="flex-row" style="gap:6px;flex-wrap:wrap;">${tagsHtml}</div>
-        <span class="muted" style="font-size:12px;">Card <b>${owsSession.idx + 1}</b> / ${owsSession.queue.length} · ✅ ${owsSession.sessionCorrect} · ${owsSession.requeuedCount}</span>
+        <span class="muted" style="font-size:12px;">Card <b>${owsSession.idx + 1}</b> / ${owsSession.queue.length} · ✅ ${owsSession.sessionCorrect} · ↻ ${owsSession.requeuedCount} re-queued</span>
       </div>
       <div class="ows-phrase-box">${escapeHtmlSafe(phrase)}</div>
     `;
@@ -23209,6 +23216,10 @@ create policy "Users manage own save" on public.hunter_saves
       const handleSpell = (forcedGiveUp) => {
         if (owsSession.answered) return;
         owsSession.answered = true;
+        if (inp) inp.disabled = true;
+        const chkB = $('owsSpellCheckBtn'), skpB = $('owsSpellSkipBtn');
+        if (chkB) chkB.disabled = true;
+        if (skpB) skpB.disabled = true;
         const val = (inp ? inp.value : '').trim();
         const norm = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
         const ok = !forcedGiveUp && norm(val) === norm(word);
@@ -23279,10 +23290,10 @@ create policy "Users manage own save" on public.hunter_saves
         const fb = $('owsMcqFeedback');
         if (fb) {
           fb.innerHTML = `
-            <div class="flex-between" style="flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:${ok ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
+            <div class="ows-reveal-box flex-between" data-ows-word="${escapeHtmlSafe(word)}" style="flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:${ok ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
               <div style="font-size:13px;">
-                <b>${ok ? '✅ Correct!' : 'Wrong — Re-queued after 5–7 cards with shuffled options!'}</b>
-                ${ok ? ` Promoted to <b>Box ${nextBox}</b> (next review in <b>${OWS_BOX_DAYS[nextBox]}d</b>).` : ` Answer: <b>${escapeHtmlSafe(word)}</b> (${escapeHtmlSafe(pos)}).`}
+                <b>${ok ? '✅ Correct!' : 'Wrong — Re-queued after 10–14 cards with shuffled options!'}</b>
+                ${ok ? ` <b data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)}</b> · Promoted to <b>Box ${nextBox}</b> (next review in <b>${OWS_BOX_DAYS[nextBox]}d</b>).` : ` Answer: <b data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)}</b> (${escapeHtmlSafe(pos)}).`}
               </div>
               <button type="button" id="owsNextMcqBtn" class="btn btn-primary btn-sm">Next Word →</button>
             </div>`;
@@ -23781,6 +23792,7 @@ create policy "Users manage own save" on public.hunter_saves
   function stopReflexTimer() {
     if (reflexState.timerId) { clearInterval(reflexState.timerId); reflexState.timerId = null; }
   }
+  window._stopReflexTimer = stopReflexTimer;
   function updateReflexChips() {
     const rs = state.reflexStats || { bestStreak: 0, totalCorrect: 0 };
     if ($('reflexBestChip')) $('reflexBestChip').textContent = `Best Streak: ${rs.bestStreak || 0}`;
@@ -29716,9 +29728,16 @@ create policy "Users manage own save" on public.hunter_saves
     try {
       var store = readLocalStore();
       var list = Array.isArray(store[weekId]) ? store[weekId] : [];
-      var idx = list.findIndex(function(r) { return r.display_name === row.display_name; });
+      var rowKey = String(row.user_id || row.display_name || '').toLowerCase();
+      var idx = list.findIndex(function(r) {
+        return String(r.user_id || r.display_name || '').toLowerCase() === rowKey;
+      });
       if (idx >= 0) {
-        if (Number(row.score) >= Number(list[idx].score)) list[idx] = row;
+        var prev = list[idx];
+        var better = Number(row.score) > Number(prev.score) ||
+          (Number(row.score) === Number(prev.score) && Number(row.accuracy) > Number(prev.accuracy)) ||
+          (Number(row.score) === Number(prev.score) && Number(row.accuracy) === Number(prev.accuracy) && Number(row.avg_sec || 999) <= Number(prev.avg_sec || 999));
+        if (better) list[idx] = row;
       } else {
         list.push(row);
       }
@@ -29932,12 +29951,13 @@ create policy "Users manage own save" on public.hunter_saves
         ((rgObj && rgObj.sections) || []).forEach(function(sec) {
           (sec.questions || []).forEach(function(q, qi) {
             totalQs++;
-            var ans = sec.answers ? sec.answers[qi] : null;
+            var ans = (q && q.userAns !== undefined) ? q.userAns : (sec.answers ? sec.answers[qi] : null);
             if (ans !== null && ans !== undefined) {
               if (ans === q.ans) correct++;
               else wrong++;
             }
-            if (sec.timeSpent && sec.timeSpent[qi]) totalSec += Number(sec.timeSpent[qi]) || 0;
+            var qSec = (q && q.timeSpent) ? Number(q.timeSpent) : ((sec.timeSpent && sec.timeSpent[qi]) ? Number(sec.timeSpent[qi]) : 0);
+            if (qSec > 0) totalSec += qSec;
           });
         });
         var score = (correct * spec.pos) - (wrong * spec.neg);
@@ -30043,11 +30063,11 @@ create policy "Users manage own save" on public.hunter_saves
 
     document.getElementById('v93LaunchDailyBtn').addEventListener('click', function() {
       var paper = buildDailyPaper(selectedDate, selectedMode, selectedTier);
-      window.__v93ActiveDailyDate = selectedDate;
-      window.__v93ActiveDailyMeta = { date: selectedDate, mode: selectedMode, tier: selectedTier };
       if (typeof window.__v86LaunchPaper === 'function') {
         window.__v86LaunchPaper(paper, true, null);
       }
+      window.__v93ActiveDailyDate = selectedDate;
+      window.__v93ActiveDailyMeta = { date: selectedDate, mode: selectedMode, tier: selectedTier };
     });
 
     document.getElementById('v93DateSelect').addEventListener('change', function(e) {
@@ -30135,8 +30155,9 @@ create policy "Users manage own save" on public.hunter_saves
     var rg = rgObj || (typeof window.rg !== 'undefined' ? window.rg : null);
     if (!rg || !Array.isArray(rg.sections) || !rg.sections.length) return;
     var data = loadMockAnalytics();
-    var pos = (rg.format === 'T2') ? 3 : 2;
-    var neg = (rg.format === 'T2') ? 1 : 0.5;
+    var isT2Fmt = String(rg.format || '').toUpperCase().indexOf('T2') === 0;
+    var pos = isT2Fmt ? 3 : 2;
+    var neg = isT2Fmt ? 1 : 0.5;
     var totalScore = 0, maxScore = 0, totalC = 0, totalW = 0, totalU = 0, totalTime = 0, totalQs = 0, runWrongSec = 0, runSkippedSec = 0, runEgoTraps = [], runMistakes = [], runAllItems = [];
     var secBreakdown = {};
 
@@ -38324,6 +38345,8 @@ html[data-theme="sepia"] .v116-lobby-strip {
   const sessionConfMap = {};
   window.__v122ResetMockSession = function() {
     Object.keys(sessionConfMap).forEach((k) => delete sessionConfMap[k]);
+    window.__v93ActiveDailyMeta = null;
+    window.__v93ActiveDailyDate = null;
   };
   window.__v122ClearLiveConf = function() {
     delete sessionConfMap[getLiveQKey()];
@@ -39657,9 +39680,14 @@ html[data-theme="sepia"] #v119ShortcutPop {
    * 1. SMART NEXT-ACTION & 4-PILLAR READINESS STRIP (Dashboard Today)
    * ===================================================================== */
   window.__v119RenderSmartHero = mountSmartHero;
-  function mountSmartHero() {
+  function mountSmartHero(force) {
     const today = document.getElementById('dashPanel-today');
-    if (!today || document.getElementById('v119SmartHero')) return;
+    if (!today) return;
+    const existing = document.getElementById('v119SmartHero');
+    if (existing) {
+      if (!force) return;
+      existing.remove();
+    }
 
     const mockData = readJSON('arise_cgl_v95_mock_analytics', { attempts: [] });
     const runs = Array.isArray(mockData.attempts) ? mockData.attempts : [];
@@ -41559,11 +41587,13 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       rg.paperId = null;
       rg.paperTitle = `Targeted Re-attempt (${targetQs.length} Qs)`;
       rg.sections = [{ name: rg.paperTitle, subject: 'Mixed', mins, durSec: mins * 60, questions: targetQs }];
+      rg.isReattempt = true;
       rg.secIdx = 0; rg.qIdx = 0; rg.active = true;
       rep.style.display = 'none';
       const act = document.getElementById('rgActive');
       if (act) act.style.display = 'block';
       if (typeof window.launchRedGateSectionPublic === 'function') window.launchRedGateSectionPublic(0);
+      if (typeof window.__v130SyncCbtState === 'function') window.__v130SyncCbtState();
     });
   }
 
@@ -43944,7 +43974,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   function simplifyMocksV128() {
     const lobby = document.getElementById('rgLobby');
     if (lobby) {
-      const drawer = makeDrawer('v128MoreLobby', 'Custom Mock Builder, Daily Challenge & Options');
+      const drawer = makeDrawer('v128MoreLobby', 'Custom Mock Builder & Mock Options');
       if (!drawer.parentElement) lobby.appendChild(drawer);
       const customCard = document.getElementById('launchCustomMockBtn')?.closest('.card, .glass, .glass-soft');
       moveInto(drawer, [
@@ -44185,7 +44215,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         setTimeout(() => {
           if (typeof window.__v93SetDailyTier === 'function') window.__v93SetDailyTier(tier);
           if (typeof window.__v119RenderSmartHero === 'function') {
-            try { window.__v119RenderSmartHero(); } catch (_) {}
+            try { window.__v119RenderSmartHero(true); } catch (_) {}
           } else {
             const hero = document.getElementById('v119SmartHero');
             if (hero) {
@@ -44263,12 +44293,22 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         const sb = document.getElementById('v125ShSubj')?.value || '';
         const st = document.getElementById('v125ShStatus')?.value || '';
         const filtering = !!(q || sb || st);
-        const cards = Array.from(shList.children).filter(c => c.id !== 'shLoadMoreBtn' && c.id !== 'shHeaderBar' && c.id !== 'v129ShEmpty');
+        const totalShadows = Array.isArray(window.state && window.state.shadows) ? window.state.shadows.length : 0;
+        if (!totalShadows) {
+          const empOld = document.getElementById('v129ShEmpty');
+          if (empOld) empOld.remove();
+          return;
+        }
+        const cards = Array.from(shList.children).filter(c => c.classList && c.classList.contains('quest-row'));
         const vis = cards.filter(c => c.style.display !== 'none').length;
         const hdr = document.getElementById('shHeaderBar');
-        if (hdr && filtering) {
+        if (hdr) {
           const sp = hdr.querySelector('span');
-          if (sp) sp.textContent = `Showing ${vis} matching mistake${vis === 1 ? '' : 's'}`;
+          if (sp) {
+            sp.textContent = filtering
+              ? `Showing ${vis} matching mistake${vis === 1 ? '' : 's'}`
+              : `Showing ${cards.length} of ${totalShadows} mistakes`;
+          }
         }
         const lm = document.getElementById('shLoadMoreBtn');
         if (lm) lm.style.display = filtering ? 'none' : '';
@@ -44721,7 +44761,9 @@ html[data-theme="sepia"] #dgFatigueBox {
 
     if (isRunning) {
       const fmt = String((rg && rg.format) || '').toUpperCase();
-      const isT2 = fmt.indexOf('T2') !== -1 || (rg && rg.dailyTier === 'T2');
+      const curSec = rg && Array.isArray(rg.sections) ? rg.sections[rg.secIdx || 0] : null;
+      const isCompOnly = !!(curSec && String(curSec.subject || '').toLowerCase() === 'computer');
+      const isT2 = fmt.indexOf('T2') !== -1 || (rg && rg.dailyTier === 'T2') || isCompOnly;
       const vendor = isT2 ? 'tcs' : 'eduquity';
       document.body.setAttribute('data-cbt-active', '1');
       document.body.setAttribute('data-cbt-vendor', vendor);
@@ -44802,6 +44844,143 @@ html[data-theme="sepia"] #dgFatigueBox {
   }
   setTimeout(initV130, 500);
   setTimeout(initV130, 1200);
+})();
+</script>
+
+
+<style id="v131Round11Styles">
+  /* 1. Mobile/Tablet: keep #dgQueueFilterBar on a single scrollable row */
+  @media (pointer: coarse), (max-width: 900px) {
+    #dgQueueFilterBar {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #dgQueueFilterBar::-webkit-scrollbar { display: none; }
+    #dgQueueFilterBar > button {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+  }
+
+  /* 2. Active CBT mobile palette toggle button contrast in dark theme */
+  @media (max-width: 899px) {
+    body[data-cbt-active="1"] #v122MobPalBtn {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+    }
+  }
+
+  /* 3. CBT long math/token overflow protection on narrow phones */
+  body[data-cbt-active="1"] #rgQStem,
+  body[data-cbt-active="1"] #rgOpts {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* 4. Warm Sepia parity for active Quant book toggle, chips, and modals */
+  html[data-theme="sepia"] #dgBookAdityaBtn.active,
+  html[data-theme="sepia"] #dgBookPinnacleBtn.active {
+    background: #fbf8f1 !important;
+    color: #231f1b !important;
+    border-color: rgba(67, 56, 202, 0.35) !important;
+    box-shadow: 0 1px 3px rgba(35, 31, 27, 0.08) !important;
+  }
+  html[data-theme="sepia"] .chip-ok {
+    background: rgba(21, 128, 61, 0.12) !important;
+    color: #166534 !important;
+    border-color: rgba(21, 128, 61, 0.28) !important;
+  }
+  html[data-theme="sepia"] .chip-warn {
+    background: rgba(180, 83, 9, 0.12) !important;
+    color: #92400e !important;
+    border-color: rgba(180, 83, 9, 0.28) !important;
+  }
+  html[data-theme="sepia"] .chip-danger {
+    background: rgba(185, 28, 28, 0.12) !important;
+    color: #991b1b !important;
+    border-color: rgba(185, 28, 28, 0.28) !important;
+  }
+  html[data-theme="sepia"] #appModal .modal-card,
+  html[data-theme="sepia"] #diagnosticModal .diag-modal-card {
+    background: #fbf8f1 !important;
+    color: #231f1b !important;
+    border: 1px solid rgba(35, 31, 27, 0.14) !important;
+  }
+
+  /* 4b. Light & Sepia contrast for sidebar status and #22c55e KPI text */
+  html[data-theme="light"] #v119SidebarStatus div:first-child,
+  html[data-theme="sepia"] #v119SidebarStatus div:first-child,
+  html[data-theme="light"] .v116-kpi-val[style*="#22c55e"],
+  html[data-theme="sepia"] .v116-kpi-val[style*="#22c55e"] {
+    color: #15803d !important;
+  }
+
+  /* 5. PYQ Vault v124 filter row symmetry across desktop & tablet */
+  #vault-pyq > .grid-4.mb-12 {
+    align-items: center;
+  }
+  #v124PyqBookSel, #v124PyqResetBtn {
+    width: 100%;
+    min-height: 38px;
+  }
+
+  /* 6. OWS KPI grid clean symmetry on tablet & mobile */
+  @media (min-width: 1024px) {
+    .ows-kpi-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .ows-kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+</style>
+<script id="v131Round11Engine">
+(function () {
+  'use strict';
+
+  function polishRound11() {
+    // 1. Accessible label & clearer English Lab label in #v128ArenaMoreSel
+    const moreSel = document.getElementById('v128ArenaMoreSel');
+    if (moreSel) {
+      if (!moreSel.getAttribute('aria-label')) {
+        moreSel.setAttribute('aria-label', 'More Arena drills');
+      }
+      const engOpt = moreSel.querySelector('option[value="englab"]');
+      if (engOpt) engOpt.textContent = 'Vocab & Root Trees';
+    }
+
+    // 2. Ensure OWS bank speak buttons carry accessible aria-labels
+    document.querySelectorAll('.v126-bank-speak').forEach((btn) => {
+      if (!btn.getAttribute('aria-label')) {
+        const w = btn.getAttribute('data-word') || btn.title || 'word';
+        btn.setAttribute('aria-label', 'Pronounce ' + w);
+      }
+    });
+
+    // 3. Ensure CBT vendor stays synced on Resume button click
+    const resBtn = document.getElementById('v122ResumeMockBtn');
+    if (resBtn && !resBtn.dataset.v131CbtSync) {
+      resBtn.dataset.v131CbtSync = '1';
+      resBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (typeof window.__v130SyncCbtState === 'function') window.__v130SyncCbtState();
+        }, 40);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(polishRound11, 500));
+  } else {
+    setTimeout(polishRound11, 500);
+  }
 })();
 </script>
 
