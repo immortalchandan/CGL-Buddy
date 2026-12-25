@@ -346,7 +346,7 @@
           ],
           "ans": 0,
           "shortcut": "Empty time = (A×B)/(B−A) = (10×15)/5 = 30 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/10 − 1/15 = 5/(150). Time to empty = 30 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (10×15)/5 = 30 hrs.\nCommon Trap: Subtracting 15 − 10 = 5 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/10 − 1/15 = 5/(150). Time to empty = 30 hours. Therefore, the correct option is '30 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (10×15)/5 = 30 hrs.\nCommon Trap: Subtracting 15 − 10 = 5 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m07_q22",
@@ -561,7 +561,7 @@
           ],
           "ans": 1,
           "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
-          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: R is son of S, S is wife of T ⇒ T is R's father.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: R is son of S, S is wife of T ⇒ T is R's father. Therefore, the correct option is 'Father'.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
         },
         {
           "id": "eq27_m07_r10",
@@ -577,7 +577,7 @@
           ],
           "ans": 1,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: All arrows point right with strict '<' present ⇒ K < O; L ≤ M = N ⇒ L ≤ N.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: All arrows point right with strict '<' present ⇒ K < O; L ≤ M = N ⇒ L ≤ N. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m07_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 1,
           "shortcut": "a² − b² = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b² = c: 7,4 → 33 and 9,5 → 56. Applying to (8, 3) gives (8, 3, 55).\nExam Shortcut: a² − b² = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b² = c: 7,4 → 33 and 9,5 → 56. Applying to (8, 3) gives (8, 3, 55).\nExam Shortcut: a² − b² = c — quickly verifies '(8, 3, 55)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m07_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 3,
           "shortcut": "|30(5) − 5.5(10)| = 95°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×5 − 5.5×10| = 95°. Smaller angle (≤180°) = 95°.\nExam Shortcut: |30(5) − 5.5(10)| = 95°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×5 − 5.5×10| = 95°. Smaller angle (≤180°) = 95°.\nExam Shortcut: |30(5) − 5.5(10)| = 95°. — quickly verifies '95°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m07_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 1,
           "shortcut": "Triplet (5, 12, 13) ⇒ 13 km North-West.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(5² + 12²) = 13 km in the North-West direction.\nExam Shortcut: Triplet (5, 12, 13) ⇒ 13 km North-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(5² + 12²) = 13 km in the North-West direction. Therefore, the correct option is '13 km, North-West'.\nExam Shortcut: Triplet (5, 12, 13) ⇒ 13 km North-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m07_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 0,
           "shortcut": "Total = L + R − 1 = 8 + 15 − 1 = 22.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 8 + 15 − 1 = 22.\nExam Shortcut: Total = L + R − 1 = 8 + 15 − 1 = 22.\nCommon Trap: Adding 8 + 15 = 23 counts Atlas twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 8 + 15 − 1 = 22. Verify '22' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 8 + 15 − 1 = 22.\nCommon Trap: Adding 8 + 15 = 23 counts Atlas twice."
         },
         {
           "id": "eq27_m07_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 3,
           "shortcut": "3×(col1 + col2) = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 3×(col1 + col2) = col3 gives 18 in Row 1 and 24 in Row 2. Row 3 yields 30.\nExam Shortcut: 3×(col1 + col2) = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 3×(col1 + col2) = col3 gives 18 in Row 1 and 24 in Row 2. Row 3 yields 30.\nExam Shortcut: 3×(col1 + col2) = col3 — quickly verifies '30' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m07_r24",
@@ -968,7 +968,7 @@
           "ans": 2,
           "shortcut": "Simple Present → are + V3.",
           "shortcutWhy": "Voice Transformation",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Present → are + V3. Correct passive: The reference books are arranged alphabetically by the librarian.\nExam Shortcut: Simple Present → are + V3.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) The reference books are arranged alphabetically by the librarian.."
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Present → are + V3. Correct passive: The reference books are arranged alphabetically by the librarian.\nExam Shortcut: Simple Present → are + V3. — quickly verifies 'The reference books are arranged alphabetically by the librarian.' under exam pressure.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) The reference books are arranged alphabetically by the librarian.."
         },
         {
           "_dbId": "t1_2027_07_e9",
@@ -1218,7 +1218,7 @@
           ],
           "ans": 3,
           "shortcut": "Between + objective case (me).",
-          "sol": "Concept: Objective case after prepositions.\nStep-by-Step: Prepositions ('between', 'for', 'with') take object pronouns ('me', 'him', 'her', 'them').\nExam Shortcut: Between + objective case (me).\nCommon Trap: Hypercorrecting to 'Between you and I'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Prepositions ('between', 'for', 'with') take object pronouns ('me', 'him', 'her', 'them').\nExam Shortcut: Between + objective case (me).\nCommon Trap: Hypercorrecting to 'Between you and I'."
         },
         {
           "_dbId": "t1_2027_07_e23",
@@ -1297,7 +1297,7 @@
           "ans": 1,
           "shortcut": "The 102nd Amendment Act (2018) inserted Article 338B for NCBC",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The 102nd Amendment Act (2018) inserted Article 338B for NCBC.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 102nd Amendment."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The 102nd Amendment Act (2018) inserted Article 338B for NCBC.\nExam Shortcut: The 102nd Amendment Act (2018) inserted Article 338B for NCBC\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g2",
@@ -1333,7 +1333,7 @@
           "ans": 2,
           "shortcut": "Quo Warranto prevents illegal usurpation of a public office",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Quo Warranto prevents illegal usurpation of a public office.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Quo Warranto."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Quo Warranto prevents illegal usurpation of a public office.\nExam Shortcut: Quo Warranto prevents illegal usurpation of a public office\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g4",
@@ -1405,7 +1405,7 @@
           "ans": 2,
           "shortcut": "Article 50 (DPSP) directs separation of judiciary from executive",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 50 (DPSP) directs separation of judiciary from executive.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 50."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 50 (DPSP) directs separation of judiciary from executive.\nExam Shortcut: Article 50 (DPSP) directs separation of judiciary from executive\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g8",
@@ -1473,7 +1473,7 @@
           ],
           "ans": 0,
           "shortcut": "Swaran Singh = Duties; Sarkaria = Centre-State.",
-          "sol": "Concept: Fundamental Duties genesis.\nStep-by-Step: 42nd Amendment (1976) added 10 Fundamental Duties following the Swaran Singh Committee; 86th Amendment (2002) added the 11th.\nExam Shortcut: Swaran Singh = Duties; Sarkaria = Centre-State.\nCommon Trap: Balwant Rai Mehta recommended 3-tier Panchayati Raj."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: 42nd Amendment (1976) added 10 Fundamental Duties following the Swaran Singh Committee; 86th Amendment (2002) added the 11th.\nExam Shortcut: Swaran Singh = Duties; Sarkaria = Centre-State.\nCommon Trap: Balwant Rai Mehta recommended 3-tier Panchayati Raj."
         },
         {
           "_dbId": "t1_2027_07_g12",
@@ -1491,7 +1491,7 @@
           "ans": 1,
           "shortcut": "The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Estimates Committee."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha.\nExam Shortcut: The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g13",
@@ -1527,7 +1527,7 @@
           "ans": 1,
           "shortcut": "The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river)",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Mohenjo-daro."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river).\nExam Shortcut: The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river)\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g15",
@@ -1581,7 +1581,7 @@
           "ans": 1,
           "shortcut": "Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi)",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Sarnath."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi).\nExam Shortcut: Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi)\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g18",
@@ -1651,7 +1651,7 @@
           "ans": 1,
           "shortcut": "Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Harisena."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit.\nExam Shortcut: Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g22",
@@ -1687,7 +1687,7 @@
           "ans": 1,
           "shortcut": "Banabhatta was the court poet of Harshavardhana",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Banabhatta was the court poet of Harshavardhana.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Banabhatta."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Banabhatta was the court poet of Harshavardhana.\nExam Shortcut: Banabhatta was the court poet of Harshavardhana\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g24",
@@ -1705,7 +1705,7 @@
           "ans": 1,
           "shortcut": "Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Krishna I."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora.\nExam Shortcut: Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_07_g25",
@@ -1723,7 +1723,7 @@
           "ans": 1,
           "shortcut": "Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Rajaraja Chola I."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE.\nExam Shortcut: Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         }
       ]
     }

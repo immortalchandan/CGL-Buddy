@@ -346,7 +346,7 @@
           ],
           "ans": 2,
           "shortcut": "Empty time = (A×B)/(B−A) = (12×16)/4 = 48 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/12 − 1/16 = 4/(192). Time to empty = 48 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (12×16)/4 = 48 hrs.\nCommon Trap: Subtracting 16 − 12 = 4 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/12 − 1/16 = 4/(192). Time to empty = 48 hours. Therefore, the correct option is '48 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (12×16)/4 = 48 hrs.\nCommon Trap: Subtracting 16 − 12 = 4 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m08_q22",
@@ -465,7 +465,7 @@
           ],
           "ans": 3,
           "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
-          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: The pitch assumes bill-saving appeal and viable solar conditions.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: The pitch assumes bill-saving appeal and viable solar conditions. Therefore, the correct option is 'Both I and II are implicit'.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
           "id": "eq27_m08_r04",
@@ -481,7 +481,7 @@
           ],
           "ans": 3,
           "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
-          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: 'Most' means >50%, never 100%.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: 'Most' means >50%, never 100%. Therefore, the correct option is 'Only II follows'.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
           "id": "eq27_m08_r05",
@@ -577,7 +577,7 @@
           ],
           "ans": 0,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: X = Y ≥ Z > W ⇒ X > W. Between Y and V arrows reverse (>, ≤) ⇒ indefinite.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: X = Y ≥ Z > W ⇒ X > W. Between Y and V arrows reverse (>, ≤) ⇒ indefinite. Therefore, the correct option is 'Only I is true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m08_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 1,
           "shortcut": "2a + 3b = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2a + 3b = c: 5,4 → 22 and 7,6 → 32. Applying to (9, 5) gives (9, 5, 33).\nExam Shortcut: 2a + 3b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2a + 3b = c: 5,4 → 22 and 7,6 → 32. Applying to (9, 5) gives (9, 5, 33).\nExam Shortcut: 2a + 3b = c — quickly verifies '(9, 5, 33)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m08_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 2,
           "shortcut": "|30(7) − 5.5(20)| = 100°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×7 − 5.5×20| = 100°. Smaller angle (≤180°) = 100°.\nExam Shortcut: |30(7) − 5.5(20)| = 100°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×7 − 5.5×20| = 100°. Smaller angle (≤180°) = 100°.\nExam Shortcut: |30(7) − 5.5(20)| = 100°. — quickly verifies '100°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m08_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 1,
           "shortcut": "Triplet (8, 15, 17) ⇒ 17 km South-West.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(8² + 15²) = 17 km in the South-West direction.\nExam Shortcut: Triplet (8, 15, 17) ⇒ 17 km South-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(8² + 15²) = 17 km in the South-West direction. Therefore, the correct option is '17 km, South-West'.\nExam Shortcut: Triplet (8, 15, 17) ⇒ 17 km South-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m08_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 3,
           "shortcut": "Total = L + R − 1 = 16 + 12 − 1 = 27.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 16 + 12 − 1 = 27.\nExam Shortcut: Total = L + R − 1 = 16 + 12 − 1 = 27.\nCommon Trap: Adding 16 + 12 = 28 counts Sonia twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 16 + 12 − 1 = 27. Verify '27' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 16 + 12 − 1 = 27.\nCommon Trap: Adding 16 + 12 = 28 counts Sonia twice."
         },
         {
           "id": "eq27_m08_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 1,
           "shortcut": "col1×col2 − col2 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 − col2 = col3 gives 12 in Row 1 and 20 in Row 2. Row 3 yields 12.\nExam Shortcut: col1×col2 − col2 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 − col2 = col3 gives 12 in Row 1 and 20 in Row 2. Row 3 yields 12.\nExam Shortcut: col1×col2 − col2 = col3 — quickly verifies '12' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m08_r24",
@@ -876,7 +876,7 @@
           ],
           "ans": 1,
           "shortcut": "Preferable TO (never 'more preferable than').",
-          "sol": "Concept: Absolute comparative 'preferable'.\nStep-by-Step: 'Preferable' is already comparative — never use 'more' with it, and pair with 'to'.\nExam Shortcut: Preferable TO (never 'more preferable than').\nCommon Trap: Double comparative 'more preferable'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Preferable' is already comparative — never use 'more' with it, and pair with 'to'.\nExam Shortcut: Preferable TO (never 'more preferable than').\nCommon Trap: Double comparative 'more preferable'."
         },
         {
           "_dbId": "t1_2027_08_e4",
@@ -1295,7 +1295,7 @@
           "ans": 1,
           "shortcut": "Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Qutb-ud-din Aibak."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE.\nExam Shortcut: Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g2",
@@ -1421,7 +1421,7 @@
           "ans": 2,
           "shortcut": "Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Sher Shah Suri."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya.\nExam Shortcut: Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g9",
@@ -1439,7 +1439,7 @@
           "ans": 1,
           "shortcut": "Raja Todar Mal formulated the Dahsala revenue assessment system in 1580",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Raja Todar Mal formulated the Dahsala revenue assessment system in 1580.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Raja Todar Mal."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Raja Todar Mal formulated the Dahsala revenue assessment system in 1580.\nExam Shortcut: Raja Todar Mal formulated the Dahsala revenue assessment system in 1580\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g10",
@@ -1473,7 +1473,7 @@
           ],
           "ans": 0,
           "shortcut": "52nd = 10th Schedule (Defection).",
-          "sol": "Concept: Anti-defection framework.\nStep-by-Step: 52nd Amendment (1985) inserted the Tenth Schedule to curb political defections; later tightened by 91st Amendment (2003).\nExam Shortcut: 52nd = 10th Schedule (Defection).\nCommon Trap: Confusing 52nd (anti-defection) with 73rd/74th (local bodies)."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: 52nd Amendment (1985) inserted the Tenth Schedule to curb political defections; later tightened by 91st Amendment (2003).\nExam Shortcut: 52nd = 10th Schedule (Defection).\nCommon Trap: Confusing 52nd (anti-defection) with 73rd/74th (local bodies)."
         },
         {
           "id": "eq27_ga_016",
@@ -1489,7 +1489,7 @@
           ],
           "ans": 3,
           "shortcut": "21 → 25 → 30 → 35 ladder.",
-          "sol": "Concept: Constitutional age qualifications.\nStep-by-Step: Panchayat: 21; Lok Sabha/MLA: 25; Rajya Sabha/MLC: 30; President/VP/Governor: 35.\nExam Shortcut: 21 → 25 → 30 → 35 ladder.\nCommon Trap: Picking 25 (Lok Sabha) or 35 (President)."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Panchayat: 21; Lok Sabha/MLA: 25; Rajya Sabha/MLC: 30; President/VP/Governor: 35.\nExam Shortcut: 21 → 25 → 30 → 35 ladder. — quickly verifies '30 years' under exam pressure.\nCommon Trap: Picking 25 (Lok Sabha) or 35 (President)."
         },
         {
           "_dbId": "t1_2027_08_g13",
@@ -1507,7 +1507,7 @@
           "ans": 1,
           "shortcut": "Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Siraj-ud-Daulah."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey.\nExam Shortcut: Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g14",
@@ -1543,7 +1543,7 @@
           "ans": 1,
           "shortcut": "Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Lord Cornwallis."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793.\nExam Shortcut: Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g16",
@@ -1579,7 +1579,7 @@
           "ans": 1,
           "shortcut": "Lord William Bentinck passed Bengal Sati Regulation XVII of 1829",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Lord William Bentinck passed Bengal Sati Regulation XVII of 1829.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Lord William Bentinck."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Lord William Bentinck passed Bengal Sati Regulation XVII of 1829.\nExam Shortcut: Lord William Bentinck passed Bengal Sati Regulation XVII of 1829\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g18",
@@ -1615,7 +1615,7 @@
           "ans": 1,
           "shortcut": "Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Raja Ram Mohan Roy."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828.\nExam Shortcut: Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "id": "eq27_ga_017",
@@ -1649,7 +1649,7 @@
           "ans": 2,
           "shortcut": "Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Kunwar Singh."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar.\nExam Shortcut: Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_08_g22",
@@ -1719,7 +1719,7 @@
           "ans": 1,
           "shortcut": "A",
           "shortcutWhy": "History Core",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: A.C. Mazumdar presided over the 1916 Lucknow Session (also reuniting Moderates and Extremists).\nExam Shortcut: A\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Ambica Charan Mazumdar."
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: A.C. Mazumdar presided over the 1916 Lucknow Session (also reuniting Moderates and Extremists).\nExam Shortcut: A — quickly verifies 'Ambica Charan Mazumdar' under exam pressure.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Ambica Charan Mazumdar."
         }
       ]
     }

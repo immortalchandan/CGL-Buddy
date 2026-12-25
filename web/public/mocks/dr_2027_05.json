@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_05",
+  "title": "Daily Reasoning Sprint 05 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_r_ven_138",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "In a batch of 150 aspirants, 90 solve Quant daily, 82 solve Reasoning daily, and 10 do neither. How many solve ONLY Quant daily?",
+          "opts": [
+            "58",
+            "63",
+            "69",
+            "32"
+          ],
+          "ans": 0,
+          "shortcut": "Both=32 ⇒ Only Quant=90−32=58.",
+          "sol": "Concept: Use n(A∪B) = n(A)+n(B)−n(A∩B), then subtract overlap for 'Only A'.\nStep-by-Step: Union = 150−10 = 140. Both = 90+82−140 = 32. Only Quant = 90−32 = 58.\nExam Shortcut: Both=32 ⇒ Only Quant=90−32=58.\nCommon Trap: Stopping at 32 gives overlap instead of 'ONLY Quant'."
+        },
+        {
+          "id": "w2_r_wat_075",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 6:50, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "11:40",
+            "11:55",
+            "10:40",
+            "12:40"
+          ],
+          "ans": 0,
+          "shortcut": "18:30 − 6:50 = 11:40.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 6:50 = 11:40 (adjusting mod 12 ⇒ 11:40).\nExam Shortcut: 18:30 − 6:50 = 11:40. — quickly verifies '11:40' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        },
+        {
+          "id": "w2_r_ven_143",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "In a batch of 200 aspirants, 120 solve Quant daily, 110 solve Reasoning daily, and 5 do neither. How many solve ONLY Quant daily?",
+          "opts": [
+            "85",
+            "35",
+            "96",
+            "90"
+          ],
+          "ans": 0,
+          "shortcut": "Both=35 ⇒ Only Quant=120−35=85.",
+          "sol": "Concept: Use n(A∪B) = n(A)+n(B)−n(A∩B), then subtract overlap for 'Only A'.\nStep-by-Step: Union = 200−5 = 195. Both = 120+110−195 = 35. Only Quant = 120−35 = 85.\nExam Shortcut: Both=35 ⇒ Only Quant=120−35=85.\nCommon Trap: Stopping at 35 gives overlap instead of 'ONLY Quant'."
+        },
+        {
+          "id": "w2_r_wat_068",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 10:20, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "8:25",
+            "9:10",
+            "8:10",
+            "7:10"
+          ],
+          "ans": 2,
+          "shortcut": "18:30 − 10:20 = 8:10.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 10:20 = 8:10 (adjusting mod 12 ⇒ 8:10).\nExam Shortcut: 18:30 − 10:20 = 8:10. — quickly verifies '8:10' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        },
+        {
+          "id": "w2_r_dir_240",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "Rider #7 drives 7 km North, turns 90° and covers 24 km West. Find the shortest distance and direction from start.",
+          "opts": [
+            "31 km, North-West",
+            "25 km, North",
+            "28 km, North-West",
+            "25 km, North-West"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (7,24,25) ⇒ 25 km North-West.",
+          "sol": "Concept: Shortest distance between perpendicular legs equals √(a²+b²).\nStep-by-Step: Displacement = √(7²+24²) = 25 km toward North-West. Therefore, the correct option is '25 km, North-West'.\nExam Shortcut: Triplet (7,24,25) ⇒ 25 km North-West.\nCommon Trap: Adding legs gives total distance travelled, not shortest displacement."
+        },
+        {
+          "id": "w2_r_wat_072",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 3:45, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "2:00",
+            "2:45",
+            "3:45",
+            "1:45"
+          ],
+          "ans": 1,
+          "shortcut": "18:30 − 3:45 = 2:45.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 3:45 = 2:45 (adjusting mod 12 ⇒ 2:45).\nExam Shortcut: 18:30 − 3:45 = 2:45. — quickly verifies '2:45' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        },
+        {
+          "id": "w2_r_cal_094",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 15 July 2026?",
+          "opts": [
+            "Wednesday",
+            "Friday",
+            "Thursday",
+            "Monday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Wednesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Wednesday.\nExam Shortcut: Odd days mod 7 ⇒ Wednesday. — quickly verifies 'Wednesday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_clk_126",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 10:10.",
+          "opts": [
+            "135°",
+            "125°",
+            "115°",
+            "145°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(10) − 5.5(10)| = 115°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×10 − 5.5×10| = 245° ⇒ smaller angle = 115°.\nExam Shortcut: |30(10) − 5.5(10)| = 115°. — quickly verifies '115°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_cal_104",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 05 September 2029?",
+          "opts": [
+            "Wednesday",
+            "Saturday",
+            "Friday",
+            "Tuesday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Wednesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Wednesday.\nExam Shortcut: Odd days mod 7 ⇒ Wednesday. — quickly verifies 'Wednesday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_ser2_176",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 8, 12, 21, 37, 62, ?",
+          "opts": [
+            "104",
+            "94",
+            "102",
+            "98"
+          ],
+          "ans": 3,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 98.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 62 + 36 = 98.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 98.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_tri_185",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Choose the triad following the exact same rule as (7, 9, 130) and (8, 12, 208):",
+          "opts": [
+            "(10, 10, 198)",
+            "(10, 10, 206)",
+            "(10, 10, 204)",
+            "(10, 10, 200)"
+          ],
+          "ans": 3,
+          "shortcut": "a² + b² = c ⇒ 10²+10² = 200.",
+          "sol": "Concept: Check squares/sums on BOTH reference triads simultaneously.\nStep-by-Step: Both triads satisfy a²+b²=c. Applying to (10, 10) gives 200. Therefore, the correct option is '(10, 10, 200)'.\nExam Shortcut: a² + b² = c ⇒ 10²+10² = 200.\nCommon Trap: Rules verified on only one triad often fail on the second."
+        },
+        {
+          "id": "w2_r_dir_234",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "Rider #1 drives 3 km North, turns 90° and covers 4 km East. Find the shortest distance and direction from start.",
+          "opts": [
+            "5 km, North-East",
+            "7 km, North-East",
+            "8 km, North-East",
+            "5 km, North"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (3,4,5) ⇒ 5 km North-East.",
+          "sol": "Concept: Shortest distance between perpendicular legs equals √(a²+b²).\nStep-by-Step: Displacement = √(3²+4²) = 5 km toward North-East. Therefore, the correct option is '5 km, North-East'.\nExam Shortcut: Triplet (3,4,5) ⇒ 5 km North-East.\nCommon Trap: Adding legs gives total distance travelled, not shortest displacement."
+        },
+        {
+          "id": "w2_r_rnk_214",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a queue of candidates (Batch #3), Candidate X stands 10th from the left and 15th from the right. How many total candidates are in the queue?",
+          "opts": [
+            "24",
+            "25",
+            "26",
+            "23"
+          ],
+          "ans": 0,
+          "shortcut": "L + R − 1 = 10 + 15 − 1 = 24.",
+          "sol": "Concept: Subtract 1 so the shared person is not counted twice.\nStep-by-Step: 10 + 15 − 1 = 24. Verify '24' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 10 + 15 − 1 = 24.\nCommon Trap: Answering 25 double-counts Candidate X."
+        },
+        {
+          "id": "w2_r_op_030",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 76 ÷ 2 + 8 × 8 − 6, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-120",
+            "-116",
+            "+116",
+            "-110"
+          ],
+          "ans": 1,
+          "shortcut": "Orig=96, New=-20 ⇒ -116.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 96. After swap = -20. Net delta = -20 − (96) = -116.\nExam Shortcut: Orig=96, New=-20 ⇒ -116. — quickly verifies '-116' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_mat_202",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n4  4  49\n5  4  61\n7  5  ?",
+          "opts": [
+            "106",
+            "103",
+            "111",
+            "108"
+          ],
+          "ans": 0,
+          "shortcut": "3×(c1×c2) + 1 = c3 ⇒ 106.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 3·(c1·c2)+1 works for Rows 1 & 2. Row 3 yields 106.\nExam Shortcut: 3×(c1×c2) + 1 = c3 ⇒ 106. — quickly verifies '106' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_cal_090",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 21 March 2025?",
+          "opts": [
+            "Sunday",
+            "Friday",
+            "Wednesday",
+            "Tuesday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Friday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Friday.\nExam Shortcut: Odd days mod 7 ⇒ Friday. — quickly verifies 'Friday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_ser_162",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next number in the series: 7, 15, 31, 63, 127, ?",
+          "opts": [
+            "255",
+            "254",
+            "253",
+            "257"
+          ],
+          "ans": 0,
+          "shortcut": "Rule: ×2 + 1 ⇒ 127×2+1 = 255.",
+          "sol": "Concept: When values roughly double each term, test ×2 ± c.\nStep-by-Step: Each term equals (previous × 2 + 1). So 127×2 + 1 = 255.\nExam Shortcut: Rule: ×2 + 1 ⇒ 127×2+1 = 255.\nCommon Trap: Doubling without adding 1 gives an off-by-one trap."
+        },
+        {
+          "id": "w2_r_op_026",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 68 ÷ 2 + 4 × 4 − 9, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-8",
+            "-14",
+            "-18",
+            "+14"
+          ],
+          "ans": 1,
+          "shortcut": "Orig=41, New=27 ⇒ -14.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 41. After swap = 27. Net delta = 27 − (41) = -14.\nExam Shortcut: Orig=41, New=27 ⇒ -14. — quickly verifies '-14' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_cal_087",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 21 March 2024?",
+          "opts": [
+            "Monday",
+            "Wednesday",
+            "Thursday",
+            "Sunday"
+          ],
+          "ans": 2,
+          "shortcut": "Odd days mod 7 ⇒ Thursday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Thursday.\nExam Shortcut: Odd days mod 7 ⇒ Thursday. — quickly verifies 'Thursday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_ser_160",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next number in the series: 5, 11, 23, 47, 95, ?",
+          "opts": [
+            "193",
+            "189",
+            "191",
+            "190"
+          ],
+          "ans": 2,
+          "shortcut": "Rule: ×2 + 1 ⇒ 95×2+1 = 191.",
+          "sol": "Concept: When values roughly double each term, test ×2 ± c.\nStep-by-Step: Each term equals (previous × 2 + 1). So 95×2 + 1 = 191. Verify '191' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×2 + 1 ⇒ 95×2+1 = 191.\nCommon Trap: Doubling without adding 1 gives an off-by-one trap."
+        },
+        {
+          "id": "w2_r_clk_120",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 4:50.",
+          "opts": [
+            "155°",
+            "165°",
+            "175°",
+            "185°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(4) − 5.5(50)| = 155°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×4 − 5.5×50| = 155° ⇒ smaller angle = 155°.\nExam Shortcut: |30(4) − 5.5(50)| = 155°. — quickly verifies '155°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_op_003",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 22 ÷ 2 + 6 × 5 − 7, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "+46",
+            "-50",
+            "-46",
+            "-40"
+          ],
+          "ans": 2,
+          "shortcut": "Orig=34, New=-12 ⇒ -46.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 34. After swap = -12. Net delta = -12 − (34) = -46.\nExam Shortcut: Orig=34, New=-12 ⇒ -46. — quickly verifies '-46' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_cal_099",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 21 March 2028?",
+          "opts": [
+            "Saturday",
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "ans": 2,
+          "shortcut": "Odd days mod 7 ⇒ Tuesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Tuesday.\nExam Shortcut: Odd days mod 7 ⇒ Tuesday. — quickly verifies 'Tuesday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_dir_246",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "Rider #13 drives 18 km North, turns 90° and covers 24 km East. Find the shortest distance and direction from start.",
+          "opts": [
+            "30 km, North-East",
+            "30 km, North",
+            "33 km, North-East",
+            "42 km, North-East"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (18,24,30) ⇒ 30 km North-East.",
+          "sol": "Concept: Shortest distance between perpendicular legs equals √(a²+b²).\nStep-by-Step: Displacement = √(18²+24²) = 30 km toward North-East. Therefore, the correct option is '30 km, North-East'.\nExam Shortcut: Triplet (18,24,30) ⇒ 30 km North-East.\nCommon Trap: Adding legs gives total distance travelled, not shortest displacement."
+        },
+        {
+          "id": "w2_r_wat_059",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 1:15, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "5:15",
+            "6:15",
+            "4:15",
+            "5:30"
+          ],
+          "ans": 0,
+          "shortcut": "18:30 − 1:15 = 5:15.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 1:15 = 5:15 (adjusting mod 12 ⇒ 5:15).\nExam Shortcut: 18:30 − 1:15 = 5:15. — quickly verifies '5:15' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        }
+      ]
+    }
+  ]
+}

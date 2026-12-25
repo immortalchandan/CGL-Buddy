@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_03",
+  "title": "Daily Reasoning Sprint 03 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_r_ven_142",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "In a batch of 190 aspirants, 114 solve Quant daily, 104 solve Reasoning daily, and 15 do neither. How many solve ONLY Quant daily?",
+          "opts": [
+            "43",
+            "76",
+            "82",
+            "71"
+          ],
+          "ans": 3,
+          "shortcut": "Both=43 ⇒ Only Quant=114−43=71.",
+          "sol": "Concept: Use n(A∪B) = n(A)+n(B)−n(A∩B), then subtract overlap for 'Only A'.\nStep-by-Step: Union = 190−15 = 175. Both = 114+104−175 = 43. Only Quant = 114−43 = 71.\nExam Shortcut: Both=43 ⇒ Only Quant=114−43=71.\nCommon Trap: Stopping at 43 gives overlap instead of 'ONLY Quant'."
+        },
+        {
+          "id": "w2_r_ven_146",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "In a batch of 230 aspirants, 138 solve Quant daily, 126 solve Reasoning daily, and 5 do neither. How many solve ONLY Quant daily?",
+          "opts": [
+            "39",
+            "99",
+            "104",
+            "110"
+          ],
+          "ans": 1,
+          "shortcut": "Both=39 ⇒ Only Quant=138−39=99.",
+          "sol": "Concept: Use n(A∪B) = n(A)+n(B)−n(A∩B), then subtract overlap for 'Only A'.\nStep-by-Step: Union = 230−5 = 225. Both = 138+126−225 = 39. Only Quant = 138−39 = 99.\nExam Shortcut: Both=39 ⇒ Only Quant=138−39=99.\nCommon Trap: Stopping at 39 gives overlap instead of 'ONLY Quant'."
+        },
+        {
+          "id": "w2_r_dir_239",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "Rider #6 drives 12 km South, turns 90° and covers 16 km East. Find the shortest distance and direction from start.",
+          "opts": [
+            "20 km, South-East",
+            "23 km, South-East",
+            "20 km, South",
+            "28 km, South-East"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (12,16,20) ⇒ 20 km South-East.",
+          "sol": "Concept: Shortest distance between perpendicular legs equals √(a²+b²).\nStep-by-Step: Displacement = √(12²+16²) = 20 km toward South-East. Therefore, the correct option is '20 km, South-East'.\nExam Shortcut: Triplet (12,16,20) ⇒ 20 km South-East.\nCommon Trap: Adding legs gives total distance travelled, not shortest displacement."
+        },
+        {
+          "id": "w2_r_ser2_175",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 7, 11, 20, 36, 61, ?",
+          "opts": [
+            "103",
+            "101",
+            "93",
+            "97"
+          ],
+          "ans": 3,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 97.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 61 + 36 = 97.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 97.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_op_009",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 34 ÷ 2 + 7 × 5 − 6, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "+58",
+            "-58",
+            "-52",
+            "-62"
+          ],
+          "ans": 1,
+          "shortcut": "Orig=46, New=-12 ⇒ -58.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 46. After swap = -12. Net delta = -12 − (46) = -58.\nExam Shortcut: Orig=46, New=-12 ⇒ -58. — quickly verifies '-58' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_mat_206",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n4  5  85\n6  4  101\n7  6  ?",
+          "opts": [
+            "175",
+            "178",
+            "173",
+            "170"
+          ],
+          "ans": 2,
+          "shortcut": "4×(c1×c2) + 5 = c3 ⇒ 173.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 4·(c1·c2)+5 works for Rows 1 & 2. Row 3 yields 173.\nExam Shortcut: 4×(c1×c2) + 5 = c3 ⇒ 173. — quickly verifies '173' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_mir_031",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "A wall clock reads 1:12. What time will its vertical plane mirror reflection show?",
+          "opts": [
+            "11:48",
+            "9:48",
+            "10:58",
+            "10:48"
+          ],
+          "ans": 3,
+          "shortcut": "11:60 − 1:12 = 10:48.",
+          "sol": "Concept: Vertical mirror reflects clock hands symmetrically across the 12–6 line.\nStep-by-Step: Subtract from 11:60: 11:60 − 1:12 = 10:48.\nExam Shortcut: 11:60 − 1:12 = 10:48. — quickly verifies '10:48' under exam pressure.\nCommon Trap: Forgetting to borrow 1 hour as 60 minutes gives wrong minutes."
+        },
+        {
+          "id": "w2_r_rnk_216",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a queue of candidates (Batch #5), Candidate X stands 12th from the left and 19th from the right. How many total candidates are in the queue?",
+          "opts": [
+            "32",
+            "29",
+            "30",
+            "31"
+          ],
+          "ans": 2,
+          "shortcut": "L + R − 1 = 12 + 19 − 1 = 30.",
+          "sol": "Concept: Subtract 1 so the shared person is not counted twice.\nStep-by-Step: 12 + 19 − 1 = 30. Verify '30' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 12 + 19 − 1 = 30.\nCommon Trap: Answering 31 double-counts Candidate X."
+        },
+        {
+          "id": "w2_r_ser_167",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next number in the series: 12, 25, 51, 103, 207, ?",
+          "opts": [
+            "413",
+            "414",
+            "415",
+            "417"
+          ],
+          "ans": 2,
+          "shortcut": "Rule: ×2 + 1 ⇒ 207×2+1 = 415.",
+          "sol": "Concept: When values roughly double each term, test ×2 ± c.\nStep-by-Step: Each term equals (previous × 2 + 1). So 207×2 + 1 = 415.\nExam Shortcut: Rule: ×2 + 1 ⇒ 207×2+1 = 415.\nCommon Trap: Doubling without adding 1 gives an off-by-one trap."
+        },
+        {
+          "id": "w2_r_op_018",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 52 ÷ 2 + 6 × 8 − 8, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-84",
+            "-74",
+            "+80",
+            "-80"
+          ],
+          "ans": 3,
+          "shortcut": "Orig=66, New=-14 ⇒ -80.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 66. After swap = -14. Net delta = -14 − (66) = -80.\nExam Shortcut: Orig=66, New=-14 ⇒ -80. — quickly verifies '-80' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_mir_039",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "A wall clock reads 3:38. What time will its vertical plane mirror reflection show?",
+          "opts": [
+            "8:32",
+            "9:22",
+            "8:22",
+            "7:22"
+          ],
+          "ans": 2,
+          "shortcut": "11:60 − 3:38 = 8:22.",
+          "sol": "Concept: Vertical mirror reflects clock hands symmetrically across the 12–6 line.\nStep-by-Step: Subtract from 11:60: 11:60 − 3:38 = 8:22.\nExam Shortcut: 11:60 − 3:38 = 8:22. — quickly verifies '8:22' under exam pressure.\nCommon Trap: Forgetting to borrow 1 hour as 60 minutes gives wrong minutes."
+        },
+        {
+          "id": "w2_r_op_013",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 42 ÷ 2 + 6 × 3 − 10, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-20",
+            "+16",
+            "-16",
+            "-10"
+          ],
+          "ans": 2,
+          "shortcut": "Orig=29, New=13 ⇒ -16.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 29. After swap = 13. Net delta = 13 − (29) = -16.\nExam Shortcut: Orig=29, New=13 ⇒ -16. — quickly verifies '-16' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_mat_201",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n3  3  23\n4  3  29\n6  4  ?",
+          "opts": [
+            "50",
+            "55",
+            "53",
+            "58"
+          ],
+          "ans": 2,
+          "shortcut": "2×(c1×c2) + 5 = c3 ⇒ 53.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 2·(c1·c2)+5 works for Rows 1 & 2. Row 3 yields 53.\nExam Shortcut: 2×(c1×c2) + 5 = c3 ⇒ 53. — quickly verifies '53' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_cal_108",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 21 March 2031?",
+          "opts": [
+            "Monday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "ans": 3,
+          "shortcut": "Odd days mod 7 ⇒ Friday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Friday.\nExam Shortcut: Odd days mod 7 ⇒ Friday. — quickly verifies 'Friday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_mat_200",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n2  5  44\n6  2  52\n5  6  ?",
+          "opts": [
+            "126",
+            "124",
+            "121",
+            "129"
+          ],
+          "ans": 1,
+          "shortcut": "4×(c1×c2) + 4 = c3 ⇒ 124.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 4·(c1·c2)+4 works for Rows 1 & 2. Row 3 yields 124.\nExam Shortcut: 4×(c1×c2) + 4 = c3 ⇒ 124. — quickly verifies '124' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_rnk_219",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a queue of candidates (Batch #8), Candidate X stands 15th from the left and 25th from the right. How many total candidates are in the queue?",
+          "opts": [
+            "39",
+            "41",
+            "38",
+            "40"
+          ],
+          "ans": 0,
+          "shortcut": "L + R − 1 = 15 + 25 − 1 = 39.",
+          "sol": "Concept: Subtract 1 so the shared person is not counted twice.\nStep-by-Step: 15 + 25 − 1 = 39. Verify '39' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 15 + 25 − 1 = 39.\nCommon Trap: Answering 40 double-counts Candidate X."
+        },
+        {
+          "id": "w2_r_op_016",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 48 ÷ 2 + 4 × 6 − 6, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "+36",
+            "-40",
+            "-36",
+            "-30"
+          ],
+          "ans": 2,
+          "shortcut": "Orig=42, New=6 ⇒ -36.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 42. After swap = 6. Net delta = 6 − (42) = -36.\nExam Shortcut: Orig=42, New=6 ⇒ -36. — quickly verifies '-36' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_ser_158",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+          "opts": [
+            "125",
+            "129",
+            "126",
+            "127"
+          ],
+          "ans": 3,
+          "shortcut": "Rule: ×2 + 1 ⇒ 63×2+1 = 127.",
+          "sol": "Concept: When values roughly double each term, test ×2 ± c.\nStep-by-Step: Each term equals (previous × 2 + 1). So 63×2 + 1 = 127. Verify '127' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×2 + 1 ⇒ 63×2+1 = 127.\nCommon Trap: Doubling without adding 1 gives an off-by-one trap."
+        },
+        {
+          "id": "w2_r_wat_065",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 7:25, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "12:05",
+            "10:05",
+            "11:05",
+            "11:20"
+          ],
+          "ans": 2,
+          "shortcut": "18:30 − 7:25 = 11:05.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 7:25 = 11:05 (adjusting mod 12 ⇒ 11:05).\nExam Shortcut: 18:30 − 7:25 = 11:05. — quickly verifies '11:05' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        },
+        {
+          "id": "w2_r_mir_034",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "A wall clock reads 2:12. What time will its vertical plane mirror reflection show?",
+          "opts": [
+            "9:58",
+            "9:48",
+            "8:48",
+            "10:48"
+          ],
+          "ans": 1,
+          "shortcut": "11:60 − 2:12 = 9:48.",
+          "sol": "Concept: Vertical mirror reflects clock hands symmetrically across the 12–6 line.\nStep-by-Step: Subtract from 11:60: 11:60 − 2:12 = 9:48.\nExam Shortcut: 11:60 − 2:12 = 9:48. — quickly verifies '9:48' under exam pressure.\nCommon Trap: Forgetting to borrow 1 hour as 60 minutes gives wrong minutes."
+        },
+        {
+          "id": "w2_r_clk_136",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 9:50.",
+          "opts": [
+            "35°",
+            "15°",
+            "5°",
+            "25°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(9) − 5.5(50)| = 5°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×9 − 5.5×50| = 5° ⇒ smaller angle = 5°.\nExam Shortcut: |30(9) − 5.5(50)| = 5°. — quickly verifies '5°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_ven_148",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "In a batch of 250 aspirants, 150 solve Quant daily, 137 solve Reasoning daily, and 15 do neither. How many solve ONLY Quant daily?",
+          "opts": [
+            "98",
+            "52",
+            "103",
+            "109"
+          ],
+          "ans": 0,
+          "shortcut": "Both=52 ⇒ Only Quant=150−52=98.",
+          "sol": "Concept: Use n(A∪B) = n(A)+n(B)−n(A∩B), then subtract overlap for 'Only A'.\nStep-by-Step: Union = 250−15 = 235. Both = 150+137−235 = 52. Only Quant = 150−52 = 98.\nExam Shortcut: Both=52 ⇒ Only Quant=150−52=98.\nCommon Trap: Stopping at 52 gives overlap instead of 'ONLY Quant'."
+        },
+        {
+          "id": "w2_r_ser2_172",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 4, 8, 17, 33, 58, ?",
+          "opts": [
+            "100",
+            "98",
+            "90",
+            "94"
+          ],
+          "ans": 3,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 94.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 58 + 36 = 94.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 94.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_wat_074",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "If an analog clock shows 5:40, what approximate time appears in its HORIZONTAL water image?",
+          "opts": [
+            "12:50",
+            "12:05",
+            "11:50",
+            "1:50"
+          ],
+          "ans": 0,
+          "shortcut": "18:30 − 5:40 = 12:50.",
+          "sol": "Concept: Horizontal reflection flips across the 9–3 line (subtract from 18:30 / 17:90).\nStep-by-Step: 18:30 − 5:40 = 12:50 (adjusting mod 12 ⇒ 12:50).\nExam Shortcut: 18:30 − 5:40 = 12:50. — quickly verifies '12:50' under exam pressure.\nCommon Trap: Using the mirror formula 11:60 instead of 18:30."
+        },
+        {
+          "id": "w2_r_clk_135",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 7:30.",
+          "opts": [
+            "65°",
+            "45°",
+            "55°",
+            "75°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(7) − 5.5(30)| = 45°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×7 − 5.5×30| = 45° ⇒ smaller angle = 45°.\nExam Shortcut: |30(7) − 5.5(30)| = 45°. — quickly verifies '45°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        }
+      ]
+    }
+  ]
+}

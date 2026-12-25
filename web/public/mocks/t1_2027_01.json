@@ -82,7 +82,7 @@
           "ans": 2,
           "shortcut": "Cancel π/3 on both sides: N = (2 × R³) / (r² × h).",
           "shortcutWhy": "Hemisphere volume is (2/3)πR³ and cone volume is (1/3)πr²h, so π/3 cancels cleanly leaving (2 × 216) / (4 × 3) = 432 / 12 = 36.",
-          "sol": "Concept: Quant — Mensuration. Read carefully before computing or eliminating options.\nStep-by-Step: Number of cones N = [(2/3)π(6³)] / [(1/3)π(2²)(3)] = (2 × 216) / 12 = 36.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 36."
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Number of cones N = [(2/3)π(6³)] / [(1/3)π(2²)(3)] = (2 × 216) / 12 = 36.\nExam Shortcut: Cancel π/3 on both sides: N = (2 × R³) / (r² × h).\nCommon Trap: Adding or subtracting ratio units directly before equalizing the reference unit value."
         },
         {
           "_dbId": "m27_1_q5",
@@ -172,7 +172,7 @@
           "ans": 2,
           "shortcut": "For 2 years, CI - SI = P × (R / 100)².",
           "shortcutWhy": "12% squared is 1.44% of P = 108, so P = 108 / 0.0144 = 1080000 / 144 = Rs. 7,500.",
-          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: P × (12/100)² = 108 => P × (144/10000) = 108 => P = (108 × 10000) / 144 = Rs. 7,500.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Rs. 7,500."
+          "sol": "Concept: Compound Interest earns interest on prior interest — total amount grows geometrically by (1 + R/100)^n.\nStep-by-Step: P × (12/100)² = 108 => P × (144/10000) = 108 => P = (108 × 10000) / 144 = Rs. 7,500.\nExam Shortcut: For 2 years, CI - SI = P × (R / 100)².\nCommon Trap: Forgetting to halve/quarter rate and double/quadruple cycles for half-yearly/quarterly compounding."
         },
         {
           "_dbId": "m27_1_q10",
@@ -226,7 +226,7 @@
           "ans": 2,
           "shortcut": "New member's value = Old Average + (New Count × Increase in Average).",
           "shortcutWhy": "Teacher's weight = 48 + (16 × 1.5) = 48 + 24 = 72 kg without computing 15 × 48.",
-          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Teacher's weight = 48 + 16 × 1.5 = 48 + 24 = 72 kg.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 72 kg."
+          "sol": "Concept: Average equals Sum ÷ Count. Use the deviation method around a neat base to avoid big multiplications.\nStep-by-Step: Teacher's weight = 48 + 16 × 1.5 = 48 + 24 = 72 kg.\nExam Shortcut: New member's value = Old Average + (New Count × Increase in Average).\nCommon Trap: Reporting the old average instead of the new average, or forgetting to multiply ΔAvg by total count N."
         },
         {
           "_dbId": "m27_1_q13",
@@ -424,7 +424,7 @@
           "ans": 0,
           "shortcut": "Midpoint M = ((x1 + x2)/2, (y1 + y2)/2).",
           "shortcutWhy": "(-4 + 10)/2 = 3 and (7 - 3)/2 = 2 -> (3, 2).",
-          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Midpoint = ((-4 + 10)/2, (7 + (-3))/2) = (6/2, 4/2) = (3, 2).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (3, 2)."
+          "sol": "Concept: Apply circle chord/tangent theorems, triangle-center angle rules, and similarity ratios systematically.\nStep-by-Step: Midpoint = ((-4 + 10)/2, (7 + (-3))/2) = (6/2, 4/2) = (3, 2).\nExam Shortcut: Midpoint M = ((x1 + x2)/2, (y1 + y2)/2).\nCommon Trap: Using half-chord instead of full chord, or PA×AB instead of PA×(PA+AB) in tangent-secant."
         },
         {
           "_dbId": "m27_1_q24",
@@ -663,7 +663,7 @@
           ],
           "ans": 0,
           "shortcut": "11:60 − 8:25 = 3:35.",
-          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 8:25 = 3:35.\nExam Shortcut: 11:60 − 8:25 = 3:35.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 8:25 = 3:35.\nExam Shortcut: 11:60 − 8:25 = 3:35. — quickly verifies '3:35' under exam pressure.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         },
         {
           "_dbId": "m27_1_r12",
@@ -681,7 +681,7 @@
           "ans": 2,
           "shortcut": "Right Rank = Total - Left Rank + 1.",
           "shortcutWhy": "45 - 18 + 1 = 28th.",
-          "sol": "Concept: Reasoning — Order and Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: Position from right = 45 - 18 + 1 = 28th.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 28th."
+          "sol": "Concept: Apply Total = Left + Right − 1 and watch for overlapping vs non-overlapping positions.\nStep-by-Step: Position from right = 45 - 18 + 1 = 28th.\nExam Shortcut: Right Rank = Total - Left Rank + 1.\nCommon Trap: Double-check the exact wording of the question and rule out close Order and Ranking distractors before finalizing."
         },
         {
           "_dbId": "m27_1_r13",
@@ -753,7 +753,7 @@
           "ans": 1,
           "shortcut": "Angle = |30H - 5.5M|.",
           "shortcutWhy": "|30(3) - 5.5(40)| = |90 - 220| = 130°.",
-          "sol": "Concept: Reasoning — Clock. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30 × 3 - 5.5 × 40| = |90 - 220| = 130°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 130°."
+          "sol": "Concept: Minute hand leads hour hand by 5.5°/min; smaller angle = min(|30H − 5.5M|, 360° − |30H − 5.5M|).\nStep-by-Step: Angle = |30 × 3 - 5.5 × 40| = |90 - 220| = 130°.\nExam Shortcut: Angle = |30H - 5.5M|.\nCommon Trap: Subtracting from 12:00 sloppily instead of 11:60, or dropping the hour hand's 0.5°/min drift."
         },
         {
           "_dbId": "m27_1_r17",
@@ -789,7 +789,7 @@
           "ans": 0,
           "shortcut": "Spot the 6–8–10 Pythagorean triplet immediately.",
           "shortcutWhy": "6² + 8² = 100, so shortest distance = 10 km.",
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: By Pythagoras theorem, displacement = √(6² + 8²) = √(36 + 64) = 10 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 10 km."
+          "sol": "Concept: Track North/South and East/West displacements independently; shortest distance is the Pythagorean hypotenuse.\nStep-by-Step: By Pythagoras theorem, displacement = √(6² + 8²) = √(36 + 64) = 10 km.\nExam Shortcut: Spot the 6–8–10 Pythagorean triplet immediately.\nCommon Trap: Double-check the exact wording of the question and rule out close Direction Sense distractors before finalizing."
         },
         {
           "_dbId": "m27_1_r19",
@@ -825,7 +825,7 @@
           "ans": 1,
           "shortcut": "Apply alternating +1, -1, +1, -1, +1 and check the last letter first (E + 1 = F).",
           "shortcutWhy": "P+1=Q, L-1=K, A+1=B, N-1=M, E+1=F -> 'QKBMF'.",
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Alternating +1/-1: P(+1)=Q, L(-1)=K, A(+1)=B, N(-1)=M, E(+1)=F -> QKBMF.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) QKBMF."
+          "sol": "Concept: Map letters to A=1..Z=26 (and reverse 27−p); check shifts, pairs, sums, and word-length offsets.\nStep-by-Step: Alternating +1/-1: P(+1)=Q, L(-1)=K, A(+1)=B, N(-1)=M, E(+1)=F -> QKBMF.\nExam Shortcut: Apply alternating +1, -1, +1, -1, +1 and check the last letter first (E + 1 = F).\nCommon Trap: Double-check the exact wording of the question and rule out close Coding-Decoding distractors before finalizing."
         },
         {
           "_dbId": "m27_1_r21",
@@ -879,7 +879,7 @@
           "ans": 2,
           "shortcut": "Check (Col 1 × Col 2) + Col 2, or equivalently (Col 1 + 1) × Col 2.",
           "shortcutWhy": "(4+1)×6 = 30, (5+1)×7 = 42, so (6+1)×8 = 56.",
-          "sol": "Concept: Reasoning — Missing Number Matrix. Read carefully before computing or eliminating options.\nStep-by-Step: Pattern: (Col 1 + 1) × Col 2 = Col 3. For Row 3: (6 + 1) × 8 = 56.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 56."
+          "sol": "Concept: Discover one row-wise or column-wise rule, verify it on BOTH complete rows, then apply to the missing cell.\nStep-by-Step: Pattern: (Col 1 + 1) × Col 2 = Col 3. For Row 3: (6 + 1) × 8 = 56.\nExam Shortcut: Check (Col 1 × Col 2) + Col 2, or equivalently (Col 1 + 1) × Col 2.\nCommon Trap: Double-check the exact wording of the question and rule out close Missing Number Matrix distractors before finalizing."
         },
         {
           "_dbId": "m27_1_r24",
@@ -913,7 +913,7 @@
           ],
           "ans": 1,
           "shortcut": "11:60 − 9:15 = 2:45.",
-          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 9:15 = 2:45.\nExam Shortcut: 11:60 − 9:15 = 2:45.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
+          "sol": "Concept: Vertical mirror reflection flips time around 12:00 (11:60).\nStep-by-Step: 11:60 − 9:15 = 2:45.\nExam Shortcut: 11:60 − 9:15 = 2:45. — quickly verifies '2:45' under exam pressure.\nCommon Trap: Subtracting from 12:00 carelessly miscalculates the minutes."
         }
       ]
     },
@@ -936,7 +936,7 @@
           ],
           "ans": 0,
           "shortcut": "Hardly had + V3 ... when + V2.",
-          "sol": "Concept: Past perfect after 'Hardly had'.\nStep-by-Step: With 'had' always use the past participle (V3): blow → blew → blown.\nExam Shortcut: Hardly had + V3 ... when + V2.\nCommon Trap: Mistaking V2 'blew' for V3 'blown'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: With 'had' always use the past participle (V3): blow → blew → blown. Therefore, the correct option is '(A) — blew → blown'.\nExam Shortcut: Hardly had + V3 ... when + V2.\nCommon Trap: Mistaking V2 'blew' for V3 'blown'."
         },
         {
           "_dbId": "m27_1_e2",
@@ -1006,7 +1006,7 @@
           ],
           "ans": 1,
           "shortcut": "Each/Every/Either/Neither = Singular verb.",
-          "sol": "Concept: Subject-verb agreement with 'Each of'.\nStep-by-Step: 'Each of + plural noun' takes a SINGULAR verb ('has').\nExam Shortcut: Each/Every/Either/Neither = Singular verb.\nCommon Trap: Matching verb to adjacent plural noun 'candidates'."
+          "sol": "Concept: Subject-verb agreement with 'Each of'.\nStep-by-Step: 'Each of + plural noun' takes a SINGULAR verb ('has'). Therefore, the correct option is '(B) — have → has'.\nExam Shortcut: Each/Every/Either/Neither = Singular verb.\nCommon Trap: Matching verb to adjacent plural noun 'candidates'."
         },
         {
           "_dbId": "m27_1_e6",
@@ -1076,7 +1076,7 @@
           ],
           "ans": 2,
           "shortcut": "Neither…nor → match NEAREST noun.",
-          "sol": "Concept: Proximity rule for Neither…nor.\nStep-by-Step: The verb agrees with the CLOSER subject ('deputies' = plural → 'were').\nExam Shortcut: Neither…nor → match NEAREST noun.\nCommon Trap: Defaulting to singular for all 'neither' sentences."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: The verb agrees with the CLOSER subject ('deputies' = plural → 'were'). Therefore, the correct option is '(B) — was → were'.\nExam Shortcut: Neither…nor → match NEAREST noun.\nCommon Trap: Defaulting to singular for all 'neither' sentences."
         },
         {
           "_dbId": "m27_1_e10",
@@ -1184,7 +1184,7 @@
           "ans": 1,
           "shortcut": "Real-time mandatory sensors signal a tough/strict rule.",
           "shortcutWhy": "'Stringent' means strict, precise, and exacting—directly matching 'Strict'.",
-          "sol": "Concept: English — Vocabulary. Read carefully before computing or eliminating options.\nStep-by-Step: 'Stringent' means strict or rigorous; 'Lenient' and 'Optional' are opposites.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Strict."
+          "sol": "Concept: English — Vocabulary: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: 'Stringent' means strict or rigorous; 'Lenient' and 'Optional' are opposites.\nExam Shortcut: Real-time mandatory sensors signal a tough/strict rule.\nCommon Trap: Double-check the exact wording of the question and rule out close Vocabulary distractors before finalizing."
         },
         {
           "_dbId": "m27_1_e16",
@@ -1236,7 +1236,7 @@
           ],
           "ans": 2,
           "shortcut": "Unless / Until / Lest = NO 'not'.",
-          "sol": "Concept: Double negative with 'Unless'.\nStep-by-Step: 'Unless' already means 'if not', so adding 'do not' creates an error. Say 'Unless you revise'.\nExam Shortcut: Unless / Until / Lest = NO 'not'.\nCommon Trap: Treating 'unless' as neutral 'if'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Unless' already means 'if not', so adding 'do not' creates an error. Say 'Unless you revise'.\nExam Shortcut: Unless / Until / Lest = NO 'not'.\nCommon Trap: Treating 'unless' as neutral 'if'."
         },
         {
           "_dbId": "m27_1_e19",
@@ -1308,7 +1308,7 @@
           "ans": 1,
           "shortcut": "Fixed preposition: 'unanimous IN [doing something / an opinion]'.",
           "shortcutWhy": "Before a gerund ('rejecting'), 'unanimous' always takes 'in'.",
-          "sol": "Concept: English — Fill in the Blanks. Read carefully before computing or eliminating options.\nStep-by-Step: The correct collocation is 'unanimous in + V-ing' ('unanimous in rejecting').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) in."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: The correct collocation is 'unanimous in + V-ing' ('unanimous in rejecting').\nExam Shortcut: Fixed preposition: 'unanimous IN [doing something / an opinion]'.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
         },
         {
           "_dbId": "m27_1_e23",
@@ -1344,7 +1344,7 @@
           "ans": 1,
           "shortcut": "'Supersede' is the ONLY common English word ending in '-sede' (not -cede or -ceed).",
           "shortcutWhy": "Lock the spelling rule: Supersede = '-sede'.",
-          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Supersede' (to take the place of) is the only correct spelling.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Supersede."
+          "sol": "Concept: Watch classic SSC double-consonant traps, silent letters, and '-ence/-ance' or 'ie/ei' swaps.\nStep-by-Step: 'Supersede' (to take the place of) is the only correct spelling.\nExam Shortcut: 'Supersede' is the ONLY common English word ending in '-sede' (not -cede or -ceed).\nCommon Trap: Double-check the exact wording of the question and rule out close Spelling Check distractors before finalizing."
         },
         {
           "_dbId": "m27_1_e25",
@@ -1601,7 +1601,7 @@
           "ans": 3,
           "shortcut": "All three are core August 1942 facts: Gowalia Tank (Aug 8), 'Do or Die', and Aruna Asaf Ali's flag hoisting (Aug 9).",
           "shortcutWhy": "Zero traps—all three historical facts are accurate.",
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: All three statements are correct regarding the August 1942 Quit India Movement.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1, 2 and 3."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: All three statements are correct regarding the August 1942 Quit India Movement.\nExam Shortcut: All three are core August 1942 facts: Gowalia Tank (Aug 8), 'Do or Die', and Aruna Asaf Ali's flag hoisting (Aug 9).\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing."
         },
         {
           "_dbId": "m27_1_g14",

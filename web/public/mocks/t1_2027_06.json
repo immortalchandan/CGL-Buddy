@@ -346,7 +346,7 @@
           ],
           "ans": 1,
           "shortcut": "Empty time = (A×B)/(B−A) = (15×20)/5 = 60 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/15 − 1/20 = 5/(300). Time to empty = 60 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (15×20)/5 = 60 hrs.\nCommon Trap: Subtracting 20 − 15 = 5 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/15 − 1/20 = 5/(300). Time to empty = 60 hours. Therefore, the correct option is '60 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (15×20)/5 = 60 hrs.\nCommon Trap: Subtracting 20 − 15 = 5 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m06_q22",
@@ -673,7 +673,7 @@
           ],
           "ans": 0,
           "shortcut": "a·b + a + b = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a·b + a + b = c: 3,5 → 23 and 4,6 → 34. Applying to (5, 7) gives (5, 7, 47).\nExam Shortcut: a·b + a + b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a·b + a + b = c: 3,5 → 23 and 4,6 → 34. Applying to (5, 7) gives (5, 7, 47).\nExam Shortcut: a·b + a + b = c — quickly verifies '(5, 7, 47)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m06_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 2,
           "shortcut": "|30(4) − 5.5(30)| = 45°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×4 − 5.5×30| = 45°. Smaller angle (≤180°) = 45°.\nExam Shortcut: |30(4) − 5.5(30)| = 45°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×4 − 5.5×30| = 45°. Smaller angle (≤180°) = 45°.\nExam Shortcut: |30(4) − 5.5(30)| = 45°. — quickly verifies '45°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m06_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 0,
           "shortcut": "Triplet (6, 8, 10) ⇒ 10 km South-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(6² + 8²) = 10 km in the South-East direction.\nExam Shortcut: Triplet (6, 8, 10) ⇒ 10 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(6² + 8²) = 10 km in the South-East direction. Therefore, the correct option is '10 km, South-East'.\nExam Shortcut: Triplet (6, 8, 10) ⇒ 10 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m06_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 3,
           "shortcut": "Total = L + R − 1 = 11 + 17 − 1 = 27.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 11 + 17 − 1 = 27.\nExam Shortcut: Total = L + R − 1 = 11 + 17 − 1 = 27.\nCommon Trap: Adding 11 + 17 = 28 counts Rohan twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 11 + 17 − 1 = 27. Verify '27' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 11 + 17 − 1 = 27.\nCommon Trap: Adding 11 + 17 = 28 counts Rohan twice."
         },
         {
           "id": "eq27_m06_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 0,
           "shortcut": "col1² + col2 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² + col2 = col3 gives 14 in Row 1 and 23 in Row 2. Row 3 yields 31.\nExam Shortcut: col1² + col2 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² + col2 = col3 gives 14 in Row 1 and 23 in Row 2. Row 3 yields 31.\nExam Shortcut: col1² + col2 = col3 — quickly verifies '31' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m06_r24",
@@ -912,7 +912,7 @@
           ],
           "ans": 2,
           "shortcut": "Lest + S + should (no 'not'!).",
-          "sol": "Concept: 'Lest…should' rule.\nStep-by-Step: 'Lest' means 'for fear that'; it takes 'should' and NEVER 'not'.\nExam Shortcut: Lest + S + should (no 'not'!).\nCommon Trap: Adding negative 'not' after 'lest'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Lest' means 'for fear that'; it takes 'should' and NEVER 'not'. Therefore, the correct option is '(B) — remove 'not''.\nExam Shortcut: Lest + S + should (no 'not'!).\nCommon Trap: Adding negative 'not' after 'lest'."
         },
         {
           "_dbId": "t1_2027_06_e6",
@@ -964,7 +964,7 @@
           ],
           "ans": 1,
           "shortcut": "Return = come back (drop 'back').",
-          "sol": "Concept: Redundancy / superfluous words.\nStep-by-Step: 'Return' already means 'come back'; avoid 'return back', 'repeat again', 'revert back'.\nExam Shortcut: Return = come back (drop 'back').\nCommon Trap: Redundant adverb pairs."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Return' already means 'come back'; avoid 'return back', 'repeat again', 'revert back'.\nExam Shortcut: Return = come back (drop 'back').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "_dbId": "t1_2027_06_e9",
@@ -1126,7 +1126,7 @@
           "ans": 2,
           "shortcut": "Simple Past → was + V3.",
           "shortcutWhy": "Voice Transformation",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Past → was + V3. Correct passive: The parcel was delivered by the courier at noon.\nExam Shortcut: Simple Past → was + V3.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) The parcel was delivered by the courier at noon.."
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Past → was + V3. Correct passive: The parcel was delivered by the courier at noon.\nExam Shortcut: Simple Past → was + V3. — quickly verifies 'The parcel was delivered by the courier at noon.' under exam pressure.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) The parcel was delivered by the courier at noon.."
         },
         {
           "_dbId": "t1_2027_06_e18",
@@ -1295,7 +1295,7 @@
           "ans": 1,
           "shortcut": "In Kesavananda Bharati v",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: In Kesavananda Bharati v. State of Kerala (1973), a 13-judge bench established the Basic Structure Doctrine.\nExam Shortcut: In Kesavananda Bharati v\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Kesavananda Bharati Case (1973)."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: In Kesavananda Bharati v. State of Kerala (1973), a 13-judge bench established the Basic Structure Doctrine.\nExam Shortcut: In Kesavananda Bharati v — quickly verifies 'Kesavananda Bharati Case (1973)' under exam pressure.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Kesavananda Bharati Case (1973)."
         },
         {
           "_dbId": "t1_2027_06_g2",
@@ -1349,7 +1349,7 @@
           "ans": 2,
           "shortcut": "Under Article 80(3), the President nominates 12 members to the Rajya Sabha",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Under Article 80(3), the President nominates 12 members to the Rajya Sabha.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 12."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Under Article 80(3), the President nominates 12 members to the Rajya Sabha.\nExam Shortcut: Under Article 80(3), the President nominates 12 members to the Rajya Sabha\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g5",
@@ -1367,7 +1367,7 @@
           "ans": 2,
           "shortcut": "The Seventh Schedule contains the Union List, State List, and Concurrent List",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The Seventh Schedule contains the Union List, State List, and Concurrent List.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Seventh Schedule."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The Seventh Schedule contains the Union List, State List, and Concurrent List.\nExam Shortcut: The Seventh Schedule contains the Union List, State List, and Concurrent List\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g6",
@@ -1403,7 +1403,7 @@
           "ans": 2,
           "shortcut": "Article 360 deals with Financial Emergency (never declared in India so far)",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 360 deals with Financial Emergency (never declared in India so far).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 360."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 360 deals with Financial Emergency (never declared in India so far).\nExam Shortcut: Article 360 deals with Financial Emergency (never declared in India so far)\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g8",
@@ -1473,7 +1473,7 @@
           "ans": 2,
           "shortcut": "Article 22 provides safeguards against arbitrary arrest and preventive detention",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 22 provides safeguards against arbitrary arrest and preventive detention.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 22."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 22 provides safeguards against arbitrary arrest and preventive detention.\nExam Shortcut: Article 22 provides safeguards against arbitrary arrest and preventive detention\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g12",
@@ -1509,7 +1509,7 @@
           "ans": 1,
           "shortcut": "Judicial Review and Fundamental Rights were borrowed from the US Constitution",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Judicial Review and Fundamental Rights were borrowed from the US Constitution.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) United States of America."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Judicial Review and Fundamental Rights were borrowed from the US Constitution.\nExam Shortcut: Judicial Review and Fundamental Rights were borrowed from the US Constitution\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g14",
@@ -1527,7 +1527,7 @@
           "ans": 1,
           "shortcut": "Article 21's 'Procedure established by law' comes from the Japanese Constitution",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 21's 'Procedure established by law' comes from the Japanese Constitution.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Japan."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 21's 'Procedure established by law' comes from the Japanese Constitution.\nExam Shortcut: Article 21's 'Procedure established by law' comes from the Japanese Constitution\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g15",
@@ -1635,7 +1635,7 @@
           "ans": 0,
           "shortcut": "Mnemonic 'AMTM': Assam, Meghalaya, Tripura, and Mizoram",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Mnemonic 'AMTM': Assam, Meghalaya, Tripura, and Mizoram.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Assam, Meghalaya, Tripura, Mizoram."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Mnemonic 'AMTM': Assam, Meghalaya, Tripura, and Mizoram. Therefore, the correct option is 'Assam, Meghalaya, Tripura, Mizoram'.\nExam Shortcut: Mnemonic 'AMTM': Assam, Meghalaya, Tripura, and Mizoram\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "id": "eq27_ga_011",
@@ -1651,7 +1651,7 @@
           ],
           "ans": 3,
           "shortcut": "Art 280 body = Finance Commission.",
-          "sol": "Concept: Centre-State financial relations.\nStep-by-Step: Finance Commission recommends both tax devolution (Article 270) and statutory grants-in-aid (Article 275).\nExam Shortcut: Art 280 body = Finance Commission.\nCommon Trap: NITI Aayog is an extra-constitutional think tank."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Finance Commission recommends both tax devolution (Article 270) and statutory grants-in-aid (Article 275).\nExam Shortcut: Art 280 body = Finance Commission.\nCommon Trap: NITI Aayog is an extra-constitutional think tank."
         },
         {
           "_dbId": "t1_2027_06_g22",
@@ -1687,7 +1687,7 @@
           "ans": 1,
           "shortcut": "Article 40 (Gandhian DPSP) directs the State to organize village panchayats",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 40 (Gandhian DPSP) directs the State to organize village panchayats.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Article 40."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 40 (Gandhian DPSP) directs the State to organize village panchayats.\nExam Shortcut: Article 40 (Gandhian DPSP) directs the State to organize village panchayats\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_06_g24",

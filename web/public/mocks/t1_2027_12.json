@@ -346,7 +346,7 @@
           ],
           "ans": 3,
           "shortcut": "Empty time = (A×B)/(B−A) = (16×24)/8 = 48 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/16 − 1/24 = 8/(384). Time to empty = 48 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (16×24)/8 = 48 hrs.\nCommon Trap: Subtracting 24 − 16 = 8 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/16 − 1/24 = 8/(384). Time to empty = 48 hours. Therefore, the correct option is '48 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (16×24)/8 = 48 hrs.\nCommon Trap: Subtracting 24 − 16 = 8 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m12_q22",
@@ -497,7 +497,7 @@
           ],
           "ans": 1,
           "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
-          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Calm, cloud-free air minimizes turbulence and drag.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Calm, cloud-free air minimizes turbulence and drag. Therefore, the correct option is 'Both A and R are true, and R explains A'.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
           "id": "eq27_m12_r06",
@@ -577,7 +577,7 @@
           ],
           "ans": 2,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Strict '<' guarantees J < N; K ≤ L is explicitly stated.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Strict '<' guarantees J < N; K ≤ L is explicitly stated. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m12_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 2,
           "shortcut": "a² − b = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b = c: 6,5 → 31 and 8,7 → 57. Applying to (9, 4) gives (9, 4, 77).\nExam Shortcut: a² − b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b = c: 6,5 → 31 and 8,7 → 57. Applying to (9, 4) gives (9, 4, 77).\nExam Shortcut: a² − b = c — quickly verifies '(9, 4, 77)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m12_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 0,
           "shortcut": "|30(6) − 5.5(20)| = 70°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×6 − 5.5×20| = 70°. Smaller angle (≤180°) = 70°.\nExam Shortcut: |30(6) − 5.5(20)| = 70°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×6 − 5.5×20| = 70°. Smaller angle (≤180°) = 70°.\nExam Shortcut: |30(6) − 5.5(20)| = 70°. — quickly verifies '70°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m12_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 1,
           "shortcut": "Triplet (9, 40, 41) ⇒ 41 km South-West.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 40²) = 41 km in the South-West direction.\nExam Shortcut: Triplet (9, 40, 41) ⇒ 41 km South-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 40²) = 41 km in the South-West direction. Therefore, the correct option is '41 km, South-West'.\nExam Shortcut: Triplet (9, 40, 41) ⇒ 41 km South-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m12_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 2,
           "shortcut": "Total = L + R − 1 = 18 + 15 − 1 = 32.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 18 + 15 − 1 = 32.\nExam Shortcut: Total = L + R − 1 = 18 + 15 − 1 = 32.\nCommon Trap: Adding 18 + 15 = 33 counts Neha twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 18 + 15 − 1 = 32. Verify '32' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 18 + 15 − 1 = 32.\nCommon Trap: Adding 18 + 15 = 33 counts Neha twice."
         },
         {
           "id": "eq27_m12_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 3,
           "shortcut": "4×(col1 − col2) = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 4×(col1 − col2) = col3 gives 20 in Row 1 and 20 in Row 2. Row 3 yields 24.\nExam Shortcut: 4×(col1 − col2) = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 4×(col1 − col2) = col3 gives 20 in Row 1 and 20 in Row 2. Row 3 yields 24.\nExam Shortcut: 4×(col1 − col2) = col3 — quickly verifies '24' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m12_r24",
@@ -872,7 +872,7 @@
             "unresolved for months."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Until' is negative; never pair with 'not' ('Until he apologizes...').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Until he does not.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Until' is negative; never pair with 'not' ('Until he apologizes...'). Therefore, the correct option is 'Until he does not'.\nExam Shortcut: 'Until' is negative; never pair with 'not' ('Until he apologizes...').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Until' is negative; never pair with 'not' ('Until he apologizes...').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e3"
@@ -889,7 +889,7 @@
             "learned for Mensuration."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Absolute adjectives ('unique, ideal, perfect, complete') never take 'more/most'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) most unique shortcut.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Absolute adjectives ('unique, ideal, perfect, complete') never take 'more/most'.\nExam Shortcut: Absolute adjectives ('unique, ideal, perfect, complete') never take 'more/most'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Absolute adjectives ('unique, ideal, perfect, complete') never take 'more/most'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e4"
@@ -908,7 +908,7 @@
           ],
           "ans": 1,
           "shortcut": "One of those [plural] who → PLURAL verb.",
-          "sol": "Concept: Relative pronoun antecedent.\nStep-by-Step: 'Who' refers to the plural antecedent 'those players', so the verb is plural ('give').\nExam Shortcut: One of those [plural] who → PLURAL verb.\nCommon Trap: Confusing with 'One of my friends works'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Who' refers to the plural antecedent 'those players', so the verb is plural ('give').\nExam Shortcut: One of those [plural] who → PLURAL verb.\nCommon Trap: Confusing with 'One of my friends works'."
         },
         {
           "subject": "English",
@@ -922,7 +922,7 @@
             "across student groups."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Subject is singular uncountable 'The news' → 'is spreading'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) are spreading rapidly.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Subject is singular uncountable 'The news' → 'is spreading'. Therefore, the correct option is 'are spreading rapidly'.\nExam Shortcut: Subject is singular uncountable 'The news' → 'is spreading'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Subject is singular uncountable 'The news' → 'is spreading'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e6"
@@ -956,7 +956,7 @@
             "twenty minutes flat."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'capable OF + V-ing' ('capable of solving').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) to solve thirty.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'capable OF + V-ing' ('capable of solving'). Therefore, the correct option is 'to solve thirty'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e8"
@@ -992,7 +992,7 @@
           ],
           "ans": 1,
           "shortcut": "Wish / As if → WERE.",
-          "sol": "Concept: Subjunctive mood for unreal wishes.\nStep-by-Step: After 'I wish' / 'As if' expressing an unreal present state, use 'were' for all subjects.\nExam Shortcut: Wish / As if → WERE.\nCommon Trap: Using indicative 'was'."
+          "sol": "Concept: Subjunctive mood for unreal wishes.\nStep-by-Step: After 'I wish' / 'As if' expressing an unreal present state, use 'were' for all subjects.\nExam Shortcut: Wish / As if → WERE. — quickly verifies '(A) — was → were' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "subject": "English",
@@ -1040,7 +1040,7 @@
             "He discussed about"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Transitive verb 'discuss' never takes 'about' ('discussed the formula').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) He discussed about.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Transitive verb 'discuss' never takes 'about' ('discussed the formula'). Therefore, the correct option is 'He discussed about'.\nExam Shortcut: Transitive verb 'discuss' never takes 'about' ('discussed the formula').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Transitive verb 'discuss' never takes 'about' ('discussed the formula').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e13"
@@ -1057,7 +1057,7 @@
             "the emergency briefing."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Both subjects are singular → singular verb 'was present at'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) were present at.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Both subjects are singular → singular verb 'was present at'. Therefore, the correct option is 'were present at'.\nExam Shortcut: Both subjects are singular → singular verb 'was present at'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Both subjects are singular → singular verb 'was present at'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e14"
@@ -1074,7 +1074,7 @@
             "topped the mock."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Object of 'met' requires objective relative pronoun 'whom' ('The boy whom you met').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) The boy who.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Object of 'met' requires objective relative pronoun 'whom' ('The boy whom you met').\nExam Shortcut: Object of 'met' requires objective relative pronoun 'whom' ('The boy whom you met').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Object of 'met' requires objective relative pronoun 'whom' ('The boy whom you met').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_12_e15"
@@ -1091,7 +1091,7 @@
             "Cynic"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Polyglot: A person who knows and can use several languages.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Polyglot.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Polyglot: A person who knows and can use several languages.\nExam Shortcut: Polyglot = A person who knows and can use several languages\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Polyglot = A person who knows and can use several languages",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e16"
@@ -1108,7 +1108,7 @@
             "Prologue"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Extempore: A speech delivered without prior preparation.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Extempore.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Extempore: A speech delivered without prior preparation.\nExam Shortcut: Extempore = A speech delivered without prior preparation\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Extempore = A speech delivered without prior preparation",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e17"
@@ -1127,7 +1127,7 @@
           ],
           "ans": 0,
           "shortcut": "United jury → was / its.",
-          "sol": "Concept: Collective noun pronoun consistency.\nStep-by-Step: Since 'was unanimous' treats the jury as one united body, the pronoun must be singular ('its').\nExam Shortcut: United jury → was / its.\nCommon Trap: Mixing singular verb with plural pronoun 'their'."
+          "sol": "Concept: Collective noun pronoun consistency.\nStep-by-Step: Since 'was unanimous' treats the jury as one united body, the pronoun must be singular ('its').\nExam Shortcut: United jury → was / its. — quickly verifies '(B) — their → its' under exam pressure.\nCommon Trap: Mixing singular verb with plural pronoun 'their'."
         },
         {
           "subject": "English",
@@ -1141,7 +1141,7 @@
             "Elixir"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Panacea: A remedy for all diseases or difficulties.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Panacea.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Panacea: A remedy for all diseases or difficulties.\nExam Shortcut: Panacea = A remedy for all diseases or difficulties\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Panacea = A remedy for all diseases or difficulties",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e19"
@@ -1158,7 +1158,7 @@
             "Hedonist"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Stoic: One who is indifferent to pleasure or pain.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Stoic.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Stoic: One who is indifferent to pleasure or pain.\nExam Shortcut: Stoic = One who is indifferent to pleasure or pain\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Stoic = One who is indifferent to pleasure or pain",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e20"
@@ -1175,7 +1175,7 @@
             "Numismatist"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Bibliophile: A person who loves and collects books.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Bibliophile.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Bibliophile: A person who loves and collects books.\nExam Shortcut: Bibliophile = A person who loves and collects books\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Bibliophile = A person who loves and collects books",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e21"
@@ -1192,7 +1192,7 @@
             "Lexicographer"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Lexicographer: A person who compiles a dictionary.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Lexicographer.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Lexicographer: A person who compiles a dictionary.\nExam Shortcut: Lexicographer = A person who compiles a dictionary\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Lexicographer = A person who compiles a dictionary",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e22"
@@ -1209,7 +1209,7 @@
             "Demographer"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Cartographer: One who draws or produces maps.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Cartographer.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Cartographer: One who draws or produces maps.\nExam Shortcut: Cartographer = One who draws or produces maps\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Cartographer = One who draws or produces maps",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e23"
@@ -1226,7 +1226,7 @@
             "Curator"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Numismatist: A person who collects or studies coins.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Numismatist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Numismatist: A person who collects or studies coins.\nExam Shortcut: Numismatist = A person who collects or studies coins\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Numismatist = A person who collects or studies coins",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e24"
@@ -1243,7 +1243,7 @@
             "Botanist"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Philatelist: A person who collects postage stamps.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Philatelist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Philatelist: A person who collects postage stamps.\nExam Shortcut: Philatelist = A person who collects postage stamps\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Philatelist = A person who collects postage stamps",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_12_e25"
@@ -1284,7 +1284,7 @@
             "Rajasthan"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Uttar Pradesh borders 8 states (UK, HP, HR, RJ, MP, CG, JH, BR) + Delhi UT.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Uttar Pradesh.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Uttar Pradesh borders 8 states (UK, HP, HR, RJ, MP, CG, JH, BR) + Delhi UT.\nExam Shortcut: Uttar Pradesh borders 8 states (UK, HP, HR, RJ, MP, CG, JH, BR) + Delhi UT\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Uttar Pradesh borders 8 states (UK, HP, HR, RJ, MP, CG, JH, BR) + Delhi UT",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_12_g2"
@@ -1320,7 +1320,7 @@
           ],
           "ans": 1,
           "shortcut": "Drain Theory = Naoroji.",
-          "sol": "Concept: Economic nationalism in British India.\nStep-by-Step: Dadabhai Naoroji (Grand Old Man of India) quantified colonial drain of Indian wealth to Britain in 1901.\nExam Shortcut: Drain Theory = Naoroji.\nCommon Trap: R.C. Dutt wrote 'The Economic History of India'."
+          "sol": "Concept: Economic nationalism in British India.\nStep-by-Step: Dadabhai Naoroji (Grand Old Man of India) quantified colonial drain of Indian wealth to Britain in 1901.\nExam Shortcut: Drain Theory = Naoroji. — quickly verifies 'Dadabhai Naoroji' under exam pressure.\nCommon Trap: R.C. Dutt wrote 'The Economic History of India'."
         },
         {
           "subject": "GA",
@@ -1385,7 +1385,7 @@
             "Nepal"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Bangladesh (4,096.7 km) > China (3,488 km) > Pakistan (3,323 km) > Nepal (1,751 km).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Bangladesh.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Bangladesh (4,096.7 km) > China (3,488 km) > Pakistan (3,323 km) > Nepal (1,751 km).\nExam Shortcut: Bangladesh (4,096\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Bangladesh (4,096",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_12_g8"
@@ -1402,7 +1402,7 @@
             "Dadra & Nagar Haveli and Daman & Diu"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Lakshadweep (32 sq km) is India's smallest UT by area.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Lakshadweep.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Lakshadweep (32 sq km) is India's smallest UT by area.\nExam Shortcut: Lakshadweep (32 sq km) is India's smallest UT by area\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Lakshadweep (32 sq km) is India's smallest UT by area",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_12_g9"
@@ -1419,7 +1419,7 @@
             "Watt"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Resistance is measured in Ohm (Ω = V/A); Conductance in Siemens (S).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Ohm.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Resistance is measured in Ohm (Ω = V/A); Conductance in Siemens (S).\nExam Shortcut: Resistance is measured in Ohm (Ω = V/A); Conductance in Siemens (S)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Resistance is measured in Ohm (Ω = V/A); Conductance in Siemens (S)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g10"
@@ -1470,7 +1470,7 @@
             "Parabolic mirror"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Convex mirrors always form erect, diminished images and give a wide field of view.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Convex mirror.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Convex mirrors always form erect, diminished images and give a wide field of view.\nExam Shortcut: Convex mirrors always form erect, diminished images and give a wide field of view\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Convex mirrors always form erect, diminished images and give a wide field of view",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g13"
@@ -1504,7 +1504,7 @@
             "Lumen"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Power P = 1/f (in meters), measured in Dioptre (D).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Dioptre.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Power P = 1/f (in meters), measured in Dioptre (D).\nExam Shortcut: Power P = 1/f (in meters), measured in Dioptre (D)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Power P = 1/f (in meters), measured in Dioptre (D)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g15"
@@ -1521,7 +1521,7 @@
             "Hooke's Law"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Newton's Third Law governs rocket propulsion and gun recoil.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Newton's Third Law.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Newton's Third Law governs rocket propulsion and gun recoil.\nExam Shortcut: Newton's Third Law governs rocket propulsion and gun recoil\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Newton's Third Law governs rocket propulsion and gun recoil",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g16"
@@ -1555,7 +1555,7 @@
             "10 Hz to 10,000 Hz"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Below 20 Hz = Infrasonic; 20 Hz–20 kHz = Audible; Above 20 kHz = Ultrasonic.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 20 Hz to 20,000 Hz.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Below 20 Hz = Infrasonic; 20 Hz–20 kHz = Audible; Above 20 kHz = Ultrasonic.\nExam Shortcut: Below 20 Hz = Infrasonic; 20 Hz–20 kHz = Audible; Above 20 kHz = Ultrasonic\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Below 20 Hz = Infrasonic; 20 Hz–20 kHz = Audible; Above 20 kHz = Ultrasonic",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g18"
@@ -1589,7 +1589,7 @@
             "NaCl"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Caustic Soda = NaOH.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) NaHCO3.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Caustic Soda = NaOH.\nExam Shortcut: Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Caustic Soda = NaOH\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Caustic Soda = NaOH",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g20"
@@ -1606,7 +1606,7 @@
             "Calcium Chloride"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Plaster of Paris = CaSO4·½H2O (formed by heating Gypsum CaSO4·2H2O at 373 K).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Calcium Sulphate Hemihydrate.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Plaster of Paris = CaSO4·½H2O (formed by heating Gypsum CaSO4·2H2O at 373 K).\nExam Shortcut: Plaster of Paris = CaSO4·½H2O (formed by heating Gypsum CaSO4·2H2O at 373 K)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Plaster of Paris = CaSO4·½H2O (formed by heating Gypsum CaSO4·2H2O at 373 K)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g21"
@@ -1640,7 +1640,7 @@
             "14.0"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic/alkaline.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 7.0.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic/alkaline. Therefore, the correct option is '7.0'.\nExam Shortcut: pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic/alkaline\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic/alkaline",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g23"
@@ -1674,7 +1674,7 @@
             "Oxygen"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: CO2, CH4 (Methane), N2O, and water vapour trap outgoing infrared radiation.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Carbon Dioxide.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: CO2, CH4 (Methane), N2O, and water vapour trap outgoing infrared radiation.\nExam Shortcut: CO2, CH4 (Methane), N2O, and water vapour trap outgoing infrared radiation\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "CO2, CH4 (Methane), N2O, and water vapour trap outgoing infrared radiation",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_12_g25"

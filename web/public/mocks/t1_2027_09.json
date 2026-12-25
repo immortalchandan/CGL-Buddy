@@ -346,7 +346,7 @@
           ],
           "ans": 3,
           "shortcut": "Empty time = (A×B)/(B−A) = (20×30)/10 = 60 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/20 − 1/30 = 10/(600). Time to empty = 60 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (20×30)/10 = 60 hrs.\nCommon Trap: Subtracting 30 − 20 = 10 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/20 − 1/30 = 10/(600). Time to empty = 60 hours. Therefore, the correct option is '60 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (20×30)/10 = 60 hrs.\nCommon Trap: Subtracting 30 − 20 = 10 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m09_q22",
@@ -577,7 +577,7 @@
           ],
           "ans": 1,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Both chains contain strict '>' with same direction.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Both chains contain strict '>' with same direction. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m09_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 2,
           "shortcut": "a² + 2b = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² + 2b = c: 4,5 → 26 and 6,3 → 42. Applying to (5, 7) gives (5, 7, 39).\nExam Shortcut: a² + 2b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² + 2b = c: 4,5 → 26 and 6,3 → 42. Applying to (5, 7) gives (5, 7, 39).\nExam Shortcut: a² + 2b = c — quickly verifies '(5, 7, 39)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m09_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 3,
           "shortcut": "|30(8) − 5.5(40)| = 20°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×8 − 5.5×40| = 20°. Smaller angle (≤180°) = 20°.\nExam Shortcut: |30(8) − 5.5(40)| = 20°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×8 − 5.5×40| = 20°. Smaller angle (≤180°) = 20°.\nExam Shortcut: |30(8) − 5.5(40)| = 20°. — quickly verifies '20°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m09_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 3,
           "shortcut": "Triplet (9, 12, 15) ⇒ 15 km North-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 12²) = 15 km in the North-East direction.\nExam Shortcut: Triplet (9, 12, 15) ⇒ 15 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 12²) = 15 km in the North-East direction. Therefore, the correct option is '15 km, North-East'.\nExam Shortcut: Triplet (9, 12, 15) ⇒ 15 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m09_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 2,
           "shortcut": "Total = L + R − 1 = 9 + 21 − 1 = 29.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 9 + 21 − 1 = 29.\nExam Shortcut: Total = L + R − 1 = 9 + 21 − 1 = 29.\nCommon Trap: Adding 9 + 21 = 30 counts Box-Z twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 9 + 21 − 1 = 29. Verify '29' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 9 + 21 − 1 = 29.\nCommon Trap: Adding 9 + 21 = 30 counts Box-Z twice."
         },
         {
           "id": "eq27_m09_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 1,
           "shortcut": "2·col1 + col2² = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 2·col1 + col2² = col3 gives 17 in Row 1 and 26 in Row 2. Row 3 yields 42.\nExam Shortcut: 2·col1 + col2² = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 2·col1 + col2² = col3 gives 17 in Row 1 and 26 in Row 2. Row 3 yields 42.\nExam Shortcut: 2·col1 + col2² = col3 — quickly verifies '42' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m09_r24",
@@ -840,7 +840,7 @@
           ],
           "ans": 3,
           "shortcut": "Prevent + obj + FROM + V-ing.",
-          "sol": "Concept: Verb + object + from + V-ing.\nStep-by-Step: 'Prevent', 'prohibit', 'refrain', and 'debar' take 'from + V-ing'.\nExam Shortcut: Prevent + obj + FROM + V-ing.\nCommon Trap: Using infinitive 'to touch'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Prevent', 'prohibit', 'refrain', and 'debar' take 'from + V-ing'. Therefore, the correct option is '(B) — to touch → from touching'.\nExam Shortcut: Prevent + obj + FROM + V-ing.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "subject": "English",
@@ -890,7 +890,7 @@
           ],
           "ans": 1,
           "shortcut": "Not only…but also → NEAREST subject.",
-          "sol": "Concept: Proximity rule for Not only…but also.\nStep-by-Step: Verb matches the nearer subject ('the principal' = singular → 'was').\nExam Shortcut: Not only…but also → NEAREST subject.\nCommon Trap: Matching the first plural noun."
+          "sol": "Concept: Proximity rule for Not only…but also.\nStep-by-Step: Verb matches the nearer subject ('the principal' = singular → 'was'). Therefore, the correct option is '(C) — were → was'.\nExam Shortcut: Not only…but also → NEAREST subject.\nCommon Trap: Matching the first plural noun."
         },
         {
           "subject": "English",
@@ -940,7 +940,7 @@
           ],
           "ans": 3,
           "shortcut": "Duration → FOR; Start point → SINCE.",
-          "sol": "Concept: Since vs For.\nStep-by-Step: Use 'for' with a duration ('five years'); use 'since' with a starting point ('2021', 'Monday').\nExam Shortcut: Duration → FOR; Start point → SINCE.\nCommon Trap: Using 'since' with counted years."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Use 'for' with a duration ('five years'); use 'since' with a starting point ('2021', 'Monday').\nExam Shortcut: Duration → FOR; Start point → SINCE.\nCommon Trap: Using 'since' with counted years."
         },
         {
           "subject": "English",
@@ -1090,7 +1090,7 @@
             "was ready for"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule of Proximity: with 'Neither...nor', verb agrees with the nearer subject ('players' → 'were ready for').\nExam Shortcut: Rule of Proximity\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) was ready for.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule of Proximity: with 'Neither...nor', verb agrees with the nearer subject ('players' → 'were ready for').\nExam Shortcut: Rule of Proximity — quickly verifies 'was ready for' under exam pressure.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) was ready for.",
           "shortcut": "Rule of Proximity",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_09_e16"
@@ -1175,7 +1175,7 @@
             "weak geometry chapters."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'It is high time + subject' always takes Simple Past (V2): 'started revising'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) start revising their.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'It is high time + subject' always takes Simple Past (V2): 'started revising'.\nExam Shortcut: 'It is high time + subject' always takes Simple Past (V2)\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'It is high time + subject' always takes Simple Past (V2)",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_09_e21"
@@ -1209,7 +1209,7 @@
             "marble staircase."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) you may slip.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.\nExam Shortcut: 'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_09_e23"
@@ -1226,7 +1226,7 @@
             "he would not miss"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Type-3 Conditional: 'Had + V3' pairs with 'would have + V3' ('would not have missed').\nExam Shortcut: Type-3 Conditional\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) he would not miss.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Type-3 Conditional: 'Had + V3' pairs with 'would have + V3' ('would not have missed').\nExam Shortcut: Type-3 Conditional — quickly verifies 'he would not miss' under exam pressure.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) he would not miss.",
           "shortcut": "Type-3 Conditional",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_09_e24"
@@ -1243,7 +1243,7 @@
             "lengthy historical dates."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) than memorizing.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').\nExam Shortcut: 'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_09_e25"
@@ -1284,7 +1284,7 @@
             "1919"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 1917.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India.\nExam Shortcut: Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g2"
@@ -1303,7 +1303,7 @@
           ],
           "ans": 2,
           "shortcut": "Constitution = 1/3 minimum.",
-          "sol": "Concept: Constitutional local-self government.\nStep-by-Step: Article 243D mandates at least one-third reservation for women (several states voluntarily raised it to 50%).\nExam Shortcut: Constitution = 1/3 minimum.\nCommon Trap: Confusing the constitutional floor (1/3) with state-specific 50%."
+          "sol": "Concept: Constitutional local-self government.\nStep-by-Step: Article 243D mandates at least one-third reservation for women (several states voluntarily raised it to 50%).\nExam Shortcut: Constitution = 1/3 minimum. — quickly verifies 'One-third (1/3)' under exam pressure.\nCommon Trap: Confusing the constitutional floor (1/3) with state-specific 50%."
         },
         {
           "subject": "GA",
@@ -1418,7 +1418,7 @@
             "M.G. Ranade"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Dadabhai Naoroji.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory.\nExam Shortcut: Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g10"
@@ -1435,7 +1435,7 @@
             "Bipin Chandra Pal"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Gopal Krishna Gokhale founded the Servants of India Society in 1905.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Gopal Krishna Gokhale.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Gopal Krishna Gokhale founded the Servants of India Society in 1905.\nExam Shortcut: Gopal Krishna Gokhale founded the Servants of India Society in 1905\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Gopal Krishna Gokhale founded the Servants of India Society in 1905",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g11"
@@ -1503,7 +1503,7 @@
             "1, 2 and 3"
           ],
           "ans": 0,
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Pairs 1 & 2 are correct. Mrichchhakatika ('The Little Clay Cart') was written by Shudraka, not Kalidasa.\nExam Shortcut: Pairs 1 & 2 are correct\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only.",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Pairs 1 & 2 are correct. Mrichchhakatika ('The Little Clay Cart') was written by Shudraka, not Kalidasa.\nExam Shortcut: Pairs 1 & 2 are correct — quickly verifies '1 and 2 only' under exam pressure.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only.",
           "shortcut": "Pairs 1 & 2 are correct",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g15"
@@ -1520,7 +1520,7 @@
             "Balban"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Qutb-ud-din Aibak.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar.\nExam Shortcut: Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g16"
@@ -1537,7 +1537,7 @@
             "Faizi"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Gulbadan Begum, sister of Humayun, wrote Humayun-nama.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Gulbadan Begum.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Gulbadan Begum, sister of Humayun, wrote Humayun-nama.\nExam Shortcut: Gulbadan Begum, sister of Humayun, wrote Humayun-nama\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Gulbadan Begum, sister of Humayun, wrote Humayun-nama",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g17"
@@ -1588,7 +1588,7 @@
             "Badruddin Tyabji"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Sir Syed Ahmad Khan.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920.\nExam Shortcut: Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g20"
@@ -1605,7 +1605,7 @@
             "Debendranath Tagore"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Swami Vivekananda.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897.\nExam Shortcut: Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g21"
@@ -1639,7 +1639,7 @@
             "Karachi Session"
           ],
           "ans": 0,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Belgaum Session.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924.\nExam Shortcut: Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g23"
@@ -1673,7 +1673,7 @@
             "Narayana Guru"
           ],
           "ans": 1,
-          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Mahatma Jyotirao Phule wrote Gulamgiri in 1873.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Jyotirao Phule.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Mahatma Jyotirao Phule wrote Gulamgiri in 1873.\nExam Shortcut: Mahatma Jyotirao Phule wrote Gulamgiri in 1873\nCommon Trap: Double-check the exact wording of the question and rule out close History distractors before finalizing.",
           "shortcut": "Mahatma Jyotirao Phule wrote Gulamgiri in 1873",
           "shortcutWhy": "History",
           "_dbId": "t1_2027_09_g25"

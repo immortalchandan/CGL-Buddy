@@ -346,7 +346,7 @@
           ],
           "ans": 0,
           "shortcut": "Empty time = (A×B)/(B−A) = (24×32)/8 = 96 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/24 − 1/32 = 8/(768). Time to empty = 96 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (24×32)/8 = 96 hrs.\nCommon Trap: Subtracting 32 − 24 = 8 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/24 − 1/32 = 8/(768). Time to empty = 96 hours. Therefore, the correct option is '96 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (24×32)/8 = 96 hrs.\nCommon Trap: Subtracting 32 − 24 = 8 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m13_q22",
@@ -465,7 +465,7 @@
           ],
           "ans": 1,
           "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
-          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: The warning assumes variation in terms and benefit of checking them.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: The warning assumes variation in terms and benefit of checking them. Therefore, the correct option is 'Both I and II are implicit'.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
           "id": "eq27_m13_r04",
@@ -481,7 +481,7 @@
           ],
           "ans": 0,
           "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
-          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Standard assumption: lemon is a citrus fruit; 'only' is unsupported.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Standard assumption: lemon is a citrus fruit; 'only' is unsupported. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
           "id": "eq27_m13_r05",
@@ -577,7 +577,7 @@
           ],
           "ans": 0,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: T ≥ U > V = W ⇒ T > W. U and X have opposing signs ⇒ indefinite.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: T ≥ U > V = W ⇒ T > W. U and X have opposing signs ⇒ indefinite. Therefore, the correct option is 'Only I is true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m13_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 1,
           "shortcut": "a(a − b) = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a(a − b) = c: 8,5 → 24 and 9,4 → 45. Applying to (7, 3) gives (7, 3, 28).\nExam Shortcut: a(a − b) = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a(a − b) = c: 8,5 → 24 and 9,4 → 45. Applying to (7, 3) gives (7, 3, 28).\nExam Shortcut: a(a − b) = c — quickly verifies '(7, 3, 28)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m13_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 2,
           "shortcut": "|30(1) − 5.5(50)| = 115°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×1 − 5.5×50| = 245°. Smaller angle (≤180°) = 115°.\nExam Shortcut: |30(1) − 5.5(50)| = 115°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×1 − 5.5×50| = 245°. Smaller angle (≤180°) = 115°.\nExam Shortcut: |30(1) − 5.5(50)| = 115°. — quickly verifies '115°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m13_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 3,
           "shortcut": "Triplet (10, 24, 26) ⇒ 26 km North-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(10² + 24²) = 26 km in the North-East direction.\nExam Shortcut: Triplet (10, 24, 26) ⇒ 26 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(10² + 24²) = 26 km in the North-East direction. Therefore, the correct option is '26 km, North-East'.\nExam Shortcut: Triplet (10, 24, 26) ⇒ 26 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m13_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 1,
           "shortcut": "Total = L + R − 1 = 12 + 23 − 1 = 34.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 12 + 23 − 1 = 34.\nExam Shortcut: Total = L + R − 1 = 12 + 23 − 1 = 34.\nCommon Trap: Adding 12 + 23 = 35 counts Ledger-B twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 12 + 23 − 1 = 34. Verify '34' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 12 + 23 − 1 = 34.\nCommon Trap: Adding 12 + 23 = 35 counts Ledger-B twice."
         },
         {
           "id": "eq27_m13_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 3,
           "shortcut": "2·col1 + 3·col2 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 2·col1 + 3·col2 = col3 gives 22 in Row 1 and 21 in Row 2. Row 3 yields 29.\nExam Shortcut: 2·col1 + 3·col2 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 2·col1 + 3·col2 = col3 gives 22 in Row 1 and 21 in Row 2. Row 3 yields 29.\nExam Shortcut: 2·col1 + 3·col2 = col3 — quickly verifies '29' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m13_r24",
@@ -838,7 +838,7 @@
             "Oligarchy"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Oligarchy: Government by a small group of powerful people.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Oligarchy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Oligarchy: Government by a small group of powerful people.\nExam Shortcut: Oligarchy = Government by a small group of powerful people\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Oligarchy = Government by a small group of powerful people",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e1"
@@ -855,7 +855,7 @@
             "Oligarchy"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Plutocracy: Government by the wealthy class.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Plutocracy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Plutocracy: Government by the wealthy class.\nExam Shortcut: Plutocracy = Government by the wealthy class\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Plutocracy = Government by the wealthy class",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e2"
@@ -872,7 +872,7 @@
             "Anarchy"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Theocracy: Government by religious leaders in the name of God.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Theocracy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Theocracy: Government by religious leaders in the name of God.\nExam Shortcut: Theocracy = Government by religious leaders in the name of God\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Theocracy = Government by religious leaders in the name of God",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e3"
@@ -891,7 +891,7 @@
           ],
           "ans": 2,
           "shortcut": "Supposing OR If (never both).",
-          "sol": "Concept: Redundancy with 'Supposing'.\nStep-by-Step: 'Supposing' and 'if' express the same condition; use one, never both together.\nExam Shortcut: Supposing OR If (never both).\nCommon Trap: Stacking conditional markers."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Supposing' and 'if' express the same condition; use one, never both together.\nExam Shortcut: Supposing OR If (never both).\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "id": "eq27_en_026",
@@ -907,7 +907,7 @@
           ],
           "ans": 3,
           "shortcut": "Continuous → always add 'BEING'.",
-          "sol": "Concept: Present continuous passive.\nStep-by-Step: is/am/are + V-ing → is/am/are + BEING + V3.\nExam Shortcut: Continuous → always add 'BEING'.\nCommon Trap: Dropping 'being' changes tense to simple present."
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: is/am/are + V-ing → is/am/are + BEING + V3. Therefore, the correct option is 'The quarterly ledger is being examined by the auditor right now.'.\nExam Shortcut: Continuous → always add 'BEING'.\nCommon Trap: Dropping 'being' changes tense to simple present."
         },
         {
           "subject": "English",
@@ -921,7 +921,7 @@
             "Orator"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Somniloquist: A person who talks in sleep.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Somniloquist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Somniloquist: A person who talks in sleep.\nExam Shortcut: Somniloquist = A person who talks in sleep\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Somniloquist = A person who talks in sleep",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e6"
@@ -938,7 +938,7 @@
             "Inevitable"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Incorrigible: Incapable of being corrected or reformed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Incorrigible.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Incorrigible: Incapable of being corrected or reformed.\nExam Shortcut: Incorrigible = Incapable of being corrected or reformed\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Incorrigible = Incapable of being corrected or reformed",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e7"
@@ -955,7 +955,7 @@
             "Impeccable"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Infallible: Incapable of making mistakes or being wrong.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Infallible.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Infallible: Incapable of making mistakes or being wrong.\nExam Shortcut: Infallible = Incapable of making mistakes or being wrong\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Infallible = Incapable of making mistakes or being wrong",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e8"
@@ -972,7 +972,7 @@
             "Indelible"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Indelible: A mark or memory that cannot be erased.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Indelible.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Indelible: A mark or memory that cannot be erased.\nExam Shortcut: Indelible = A mark or memory that cannot be erased\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Indelible = A mark or memory that cannot be erased",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e9"
@@ -989,7 +989,7 @@
             "Inaudible"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Illegible: Handwriting that is impossible to read.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Illegible.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Illegible: Handwriting that is impossible to read.\nExam Shortcut: Illegible = Handwriting that is impossible to read\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Illegible = Handwriting that is impossible to read",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e10"
@@ -1006,7 +1006,7 @@
             "Irrevocable"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Inevitable: Something that is certain to happen and cannot be avoided.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Inevitable.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Inevitable: Something that is certain to happen and cannot be avoided.\nExam Shortcut: Inevitable = Something that is certain to happen and cannot be avoided\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Inevitable = Something that is certain to happen and cannot be avoided",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e11"
@@ -1023,7 +1023,7 @@
             "Infallible"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Irrevocable: A decision or order that cannot be changed or reversed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Irrevocable.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Irrevocable: A decision or order that cannot be changed or reversed.\nExam Shortcut: Irrevocable = A decision or order that cannot be changed or reversed\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Irrevocable = A decision or order that cannot be changed or reversed",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e12"
@@ -1040,7 +1040,7 @@
             "Omnipotent"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Omnipotent: One who is all-powerful.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Omnipotent.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Omnipotent: One who is all-powerful.\nExam Shortcut: Omnipotent = One who is all-powerful\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Omnipotent = One who is all-powerful",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e13"
@@ -1057,7 +1057,7 @@
             "Polymath"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Omniscient: One who knows everything.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Omniscient.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Omniscient: One who knows everything.\nExam Shortcut: Omniscient = One who knows everything\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Omniscient = One who knows everything",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e14"
@@ -1074,7 +1074,7 @@
             "Ubiquitous"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Omnipresent: One who is present everywhere at the same time.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Omnipresent.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Omnipresent: One who is present everywhere at the same time.\nExam Shortcut: Omnipresent = One who is present everywhere at the same time\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Omnipresent = One who is present everywhere at the same time",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e15"
@@ -1091,7 +1091,7 @@
             "Misogamist"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Misanthrope: A person who hates mankind.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Misanthrope.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Misanthrope: A person who hates mankind.\nExam Shortcut: Misanthrope = A person who hates mankind\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Misanthrope = A person who hates mankind",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e16"
@@ -1108,7 +1108,7 @@
             "Philanthropist"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Philanthropist: A person who loves mankind and donates to charity.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Philanthropist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Philanthropist: A person who loves mankind and donates to charity.\nExam Shortcut: Philanthropist = A person who loves mankind and donates to charity\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Philanthropist = A person who loves mankind and donates to charity",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e17"
@@ -1125,7 +1125,7 @@
             "Celibate"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Misogamist: A person who hates marriage.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Misogamist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Misogamist: A person who hates marriage.\nExam Shortcut: Misogamist = A person who hates marriage\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Misogamist = A person who hates marriage",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e18"
@@ -1142,7 +1142,7 @@
             "Parable"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Anecdote: A short amusing story about a real person or event.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Anecdote.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Anecdote: A short amusing story about a real person or event.\nExam Shortcut: Anecdote = A short amusing story about a real person or event\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Anecdote = A short amusing story about a real person or event",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e19"
@@ -1159,7 +1159,7 @@
             "Obituary"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Eulogy: A formal speech or piece of writing praising someone who has just died.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Eulogy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Eulogy: A formal speech or piece of writing praising someone who has just died.\nExam Shortcut: Eulogy = A formal speech or piece of writing praising someone who has just died\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Eulogy = A formal speech or piece of writing praising someone who has just died",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e20"
@@ -1176,7 +1176,7 @@
             "Epitaph"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Epitaph: Words inscribed on a tombstone in memory of the deceased.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Epitaph.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Epitaph: Words inscribed on a tombstone in memory of the deceased.\nExam Shortcut: Epitaph = Words inscribed on a tombstone in memory of the deceased\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Epitaph = Words inscribed on a tombstone in memory of the deceased",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e21"
@@ -1193,7 +1193,7 @@
             "Ode"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Elegy: A poem of serious reflection, typically a lament for the dead.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Elegy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Elegy: A poem of serious reflection, typically a lament for the dead.\nExam Shortcut: Elegy = A poem of serious reflection, typically a lament for the dead\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Elegy = A poem of serious reflection, typically a lament for the dead",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e22"
@@ -1210,7 +1210,7 @@
             "Maestro"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Novice: A person who is new to a profession or activity.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Novice.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Novice: A person who is new to a profession or activity.\nExam Shortcut: Novice = A person who is new to a profession or activity\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Novice = A person who is new to a profession or activity",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e23"
@@ -1227,7 +1227,7 @@
             "Novice"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Connoisseur: An expert judge in matters of taste, art, or food.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Connoisseur.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Connoisseur: An expert judge in matters of taste, art, or food.\nExam Shortcut: Connoisseur = An expert judge in matters of taste, art, or food\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Connoisseur = An expert judge in matters of taste, art, or food",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e24"
@@ -1244,7 +1244,7 @@
             "Ephemeral"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Ephemeral: Lasting for a very short time.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Ephemeral.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Ephemeral: Lasting for a very short time.\nExam Shortcut: Ephemeral = Lasting for a very short time\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Ephemeral = Lasting for a very short time",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_13_e25"
@@ -1268,7 +1268,7 @@
             "Lead and Tin"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Copper and Zinc.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn. Therefore, the correct option is 'Copper and Zinc'.\nExam Shortcut: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g1"
@@ -1285,7 +1285,7 @@
             "Nitrogen"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Fluorine (Group 17, Period 2) has the highest Pauling electronegativity (3.98).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Fluorine.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Fluorine (Group 17, Period 2) has the highest Pauling electronegativity (3.98).\nExam Shortcut: Fluorine (Group 17, Period 2) has the highest Pauling electronegativity (3\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Fluorine (Group 17, Period 2) has the highest Pauling electronegativity (3",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g2"
@@ -1302,7 +1302,7 @@
             "Tin"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Zinc provides sacrificial cathodic protection to iron in galvanization.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Zinc.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Zinc provides sacrificial cathodic protection to iron in galvanization.\nExam Shortcut: Zinc provides sacrificial cathodic protection to iron in galvanization\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Zinc provides sacrificial cathodic protection to iron in galvanization",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g3"
@@ -1319,7 +1319,7 @@
             "Solid Methane"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Dry Ice is solid CO2, which sublimes directly from solid to gas at −78.5°C.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Solid Carbon Dioxide.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Dry Ice is solid CO2, which sublimes directly from solid to gas at −78.5°C.\nExam Shortcut: Dry Ice is solid CO2, which sublimes directly from solid to gas at −78\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Dry Ice is solid CO2, which sublimes directly from solid to gas at −78",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g4"
@@ -1353,7 +1353,7 @@
             "2 : 1"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Aqua Regia = 3 parts conc. HCl : 1 part conc. HNO3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 3 : 1.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Aqua Regia = 3 parts conc. HCl : 1 part conc. HNO3. Therefore, the correct option is '3 : 1'.\nExam Shortcut: Aqua Regia = 3 parts conc\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Aqua Regia = 3 parts conc",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g6"
@@ -1438,7 +1438,7 @@
             "O−"
           ],
           "ans": 3,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: O− RBCs lack A, B, and Rh antigens; AB+ is the Universal Recipient.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) O−.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: O− RBCs lack A, B, and Rh antigens; AB+ is the Universal Recipient.\nExam Shortcut: O− RBCs lack A, B, and Rh antigens; AB+ is the Universal Recipient\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "O− RBCs lack A, B, and Rh antigens; AB+ is the Universal Recipient",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g11"
@@ -1455,7 +1455,7 @@
             "Adrenal Gland"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Beta cells of the Islets of Langerhans in the pancreas secrete insulin.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Pancreas (Islets of Langerhans).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Beta cells of the Islets of Langerhans in the pancreas secrete insulin. Therefore, the correct option is 'Pancreas (Islets of Langerhans)'.\nExam Shortcut: Beta cells of the Islets of Langerhans in the pancreas secrete insulin\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Beta cells of the Islets of Langerhans in the pancreas secrete insulin",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g12"
@@ -1489,7 +1489,7 @@
             "Filariasis"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Malaria = Plasmodium (Anopheles); Dengue/Chikungunya = Virus (Aedes aegypti).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Malaria.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Malaria = Plasmodium (Anopheles); Dengue/Chikungunya = Virus (Aedes aegypti).\nExam Shortcut: Malaria = Plasmodium (Anopheles); Dengue/Chikungunya = Virus (Aedes aegypti)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Malaria = Plasmodium (Anopheles); Dengue/Chikungunya = Virus (Aedes aegypti)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g14"
@@ -1591,7 +1591,7 @@
             "110/70 mmHg"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Normal adult BP is ~120/80 mmHg, measured by a Sphygmomanometer.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 120/80 mmHg.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Normal adult BP is ~120/80 mmHg, measured by a Sphygmomanometer.\nExam Shortcut: Normal adult BP is ~120/80 mmHg, measured by a Sphygmomanometer\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Normal adult BP is ~120/80 mmHg, measured by a Sphygmomanometer",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g20"
@@ -1625,7 +1625,7 @@
             "Uric acid"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Anaerobic breakdown of glucose in muscles forms lactic acid.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Lactic acid.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Anaerobic breakdown of glucose in muscles forms lactic acid. Therefore, the correct option is 'Lactic acid'.\nExam Shortcut: Anaerobic breakdown of glucose in muscles forms lactic acid\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Anaerobic breakdown of glucose in muscles forms lactic acid",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g22"
@@ -1642,7 +1642,7 @@
             "Methane"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Photolysis of water during the light reaction releases O2.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Oxygen.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Photolysis of water during the light reaction releases O2. Therefore, the correct option is 'Oxygen'.\nExam Shortcut: Photolysis of water during the light reaction releases O2\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Photolysis of water during the light reaction releases O2",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g23"
@@ -1659,7 +1659,7 @@
             "Pascal"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: 1 Hertz (Hz) = 1 cycle per second.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Hertz.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: 1 Hertz (Hz) = 1 cycle per second.\nExam Shortcut: 1 Hertz (Hz) = 1 cycle per second\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "1 Hertz (Hz) = 1 cycle per second",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g24"
@@ -1676,7 +1676,7 @@
             "Lactometer"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Barometer.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed.\nExam Shortcut: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_13_g25"

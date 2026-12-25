@@ -346,7 +346,7 @@
           ],
           "ans": 2,
           "shortcut": "Empty time = (A×B)/(B−A) = (20×25)/5 = 100 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/20 − 1/25 = 5/(500). Time to empty = 100 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (20×25)/5 = 100 hrs.\nCommon Trap: Subtracting 25 − 20 = 5 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/20 − 1/25 = 5/(500). Time to empty = 100 hours. Therefore, the correct option is '100 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (20×25)/5 = 100 hrs.\nCommon Trap: Subtracting 25 − 20 = 5 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m14_q22",
@@ -410,7 +410,7 @@
           ],
           "ans": 1,
           "shortcut": "Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.",
-          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: SD scales by |k| = 3. Fourth proportional = (8×12)/4 = 24 (not 16).\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
+          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: SD scales by |k| = 3. Fourth proportional = (8×12)/4 = 24 (not 16). Therefore, the correct option is 'Only Statement I'.\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
         }
       ]
     },
@@ -449,7 +449,7 @@
           ],
           "ans": 2,
           "shortcut": "Favor transparent containment, safety enforcement, and service continuity.",
-          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Verification notices and telecom blocking stop scammers safely.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
+          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Verification notices and telecom blocking stop scammers safely. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
         },
         {
           "id": "eq27_m14_r03",
@@ -497,7 +497,7 @@
           ],
           "ans": 0,
           "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
-          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Low emissivity keeps radiative heat transfer inside the wrap.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Low emissivity keeps radiative heat transfer inside the wrap. Therefore, the correct option is 'Both A and R are true, and R explains A'.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
           "id": "eq27_m14_r06",
@@ -577,7 +577,7 @@
           ],
           "ans": 0,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: All arrows point left-to-right with strict '<' present.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: All arrows point left-to-right with strict '<' present. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m14_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 1,
           "shortcut": "3a + b² = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 3a + b² = c: 5,4 → 31 and 7,3 → 30. Applying to (6, 5) gives (6, 5, 43).\nExam Shortcut: 3a + b² = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 3a + b² = c: 5,4 → 31 and 7,3 → 30. Applying to (6, 5) gives (6, 5, 43).\nExam Shortcut: 3a + b² = c — quickly verifies '(6, 5, 43)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m14_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 1,
           "shortcut": "|30(10) − 5.5(20)| = 170°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×10 − 5.5×20| = 190°. Smaller angle (≤180°) = 170°.\nExam Shortcut: |30(10) − 5.5(20)| = 170°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×10 − 5.5×20| = 190°. Smaller angle (≤180°) = 170°.\nExam Shortcut: |30(10) − 5.5(20)| = 170°. — quickly verifies '170°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m14_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 0,
           "shortcut": "Triplet (15, 20, 25) ⇒ 25 km South-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(15² + 20²) = 25 km in the South-East direction.\nExam Shortcut: Triplet (15, 20, 25) ⇒ 25 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(15² + 20²) = 25 km in the South-East direction. Therefore, the correct option is '25 km, South-East'.\nExam Shortcut: Triplet (15, 20, 25) ⇒ 25 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m14_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 0,
           "shortcut": "Total = L + R − 1 = 15 + 16 − 1 = 30.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 15 + 16 − 1 = 30.\nExam Shortcut: Total = L + R − 1 = 15 + 16 − 1 = 30.\nCommon Trap: Adding 15 + 16 = 31 counts Seat-K twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 15 + 16 − 1 = 30. Verify '30' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 15 + 16 − 1 = 30.\nCommon Trap: Adding 15 + 16 = 31 counts Seat-K twice."
         },
         {
           "id": "eq27_m14_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 3,
           "shortcut": "col1² + 2·col2 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² + 2·col2 = col3 gives 26 in Row 1 and 37 in Row 2. Row 3 yields 44.\nExam Shortcut: col1² + 2·col2 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² + 2·col2 = col3 gives 26 in Row 1 and 37 in Row 2. Row 3 yields 44.\nExam Shortcut: col1² + 2·col2 = col3 — quickly verifies '44' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m14_r24",
@@ -838,7 +838,7 @@
             "Perpetual"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Sporadic: Occurring at irregular intervals or only in scattered places.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Sporadic.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Sporadic: Occurring at irregular intervals or only in scattered places.\nExam Shortcut: Sporadic = Occurring at irregular intervals or only in scattered places\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Sporadic = Occurring at irregular intervals or only in scattered places",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e1"
@@ -857,7 +857,7 @@
           ],
           "ans": 3,
           "shortcut": "Perfect → add 'BEEN' + V3.",
-          "sol": "Concept: Present perfect passive.\nStep-by-Step: has/have + V3 → has/have + BEEN + V3. Indefinite agent 'someone' is omitted.\nExam Shortcut: Perfect → add 'BEEN' + V3.\nCommon Trap: Changing 'has' to past 'was'."
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: has/have + V3 → has/have + BEEN + V3. Indefinite agent 'someone' is omitted.\nExam Shortcut: Perfect → add 'BEEN' + V3. — quickly verifies 'My bicycle has been stolen from the station stand.' under exam pressure.\nCommon Trap: Accidentally shifting tense (e.g. present → past) while converting Active to Passive."
         },
         {
           "subject": "English",
@@ -871,7 +871,7 @@
             "Ethnology"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Epigraphy: The study of ancient inscriptions.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Epigraphy.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Epigraphy: The study of ancient inscriptions.\nExam Shortcut: Epigraphy = The study of ancient inscriptions\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Epigraphy = The study of ancient inscriptions",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e3"
@@ -888,7 +888,7 @@
             "Claustrophobia"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Claustrophobia: Fear of confined or enclosed spaces.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Claustrophobia.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Claustrophobia: Fear of confined or enclosed spaces.\nExam Shortcut: Claustrophobia = Fear of confined or enclosed spaces\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Claustrophobia = Fear of confined or enclosed spaces",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e4"
@@ -905,7 +905,7 @@
             "Xenophobia"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Acrophobia: Fear of heights.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Acrophobia.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Acrophobia: Fear of heights.\nExam Shortcut: Acrophobia = Fear of heights\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Acrophobia = Fear of heights",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e5"
@@ -922,7 +922,7 @@
             "Bibliophobia"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Xenophobia: Fear or hatred of strangers or foreigners.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Xenophobia.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Xenophobia: Fear or hatred of strangers or foreigners.\nExam Shortcut: Xenophobia = Fear or hatred of strangers or foreigners\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Xenophobia = Fear or hatred of strangers or foreigners",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e6"
@@ -939,7 +939,7 @@
             "Optimist"
           ],
           "ans": 2,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Fatalist: A person who believes that events are predetermined by fate.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Fatalist.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Fatalist: A person who believes that events are predetermined by fate.\nExam Shortcut: Fatalist = A person who believes that events are predetermined by fate\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Fatalist = A person who believes that events are predetermined by fate",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e7"
@@ -956,7 +956,7 @@
             "Agnostic"
           ],
           "ans": 3,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Agnostic: One who is unsure about the existence of God.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Agnostic.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Agnostic: One who is unsure about the existence of God.\nExam Shortcut: Agnostic = One who is unsure about the existence of God\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Agnostic = One who is unsure about the existence of God",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e8"
@@ -973,7 +973,7 @@
             "Sanctuary"
           ],
           "ans": 0,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Aviary: A place where birds are kept.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Aviary.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Aviary: A place where birds are kept.\nExam Shortcut: Aviary = A place where birds are kept\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Aviary = A place where birds are kept",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e9"
@@ -990,7 +990,7 @@
             "Menagerie"
           ],
           "ans": 1,
-          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: Apiary: A place where bees are kept.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Apiary.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Apiary: A place where bees are kept.\nExam Shortcut: Apiary = A place where bees are kept\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitution distractors before finalizing.",
           "shortcut": "Apiary = A place where bees are kept",
           "shortcutWhy": "One-Word Substitution",
           "_dbId": "t1_2027_14_e10"
@@ -1007,7 +1007,7 @@
             "After the deadline passed"
           ],
           "ans": 0,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"At the eleventh hour\" means: At the very last possible moment.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) At the very last possible moment.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"At the eleventh hour\" means: At the very last possible moment.\nExam Shortcut: At the eleventh hour = At the very last possible moment\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "At the eleventh hour = At the very last possible moment",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e11"
@@ -1024,7 +1024,7 @@
             "Finish work hurriedly"
           ],
           "ans": 1,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Beat around the bush\" means: Avoid coming directly to the main point.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Avoid coming directly to the main point.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Beat around the bush\" means: Avoid coming directly to the main point.\nExam Shortcut: Beat around the bush = Avoid coming directly to the main point\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Beat around the bush = Avoid coming directly to the main point",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e12"
@@ -1041,7 +1041,7 @@
             "Praise a colleague"
           ],
           "ans": 2,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Blow one's own trumpet\" means: Boast about one's own achievements.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Boast about one's own achievements.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Blow one's own trumpet\" means: Boast about one's own achievements.\nExam Shortcut: Blow one's own trumpet = Boast about one's own achievements\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Blow one's own trumpet = Boast about one's own achievements",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e13"
@@ -1058,7 +1058,7 @@
             "Wish someone good luck before a performance"
           ],
           "ans": 3,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Break a leg\" means: Wish someone good luck before a performance.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Wish someone good luck before a performance.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Break a leg\" means: Wish someone good luck before a performance.\nExam Shortcut: Break a leg = Wish someone good luck before a performance\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Break a leg = Wish someone good luck before a performance",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e14"
@@ -1075,7 +1075,7 @@
             "Save money cautiously"
           ],
           "ans": 0,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Burn one's bridges\" means: Destroy any chance of returning to an earlier state.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Destroy any chance of returning to an earlier state.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Burn one's bridges\" means: Destroy any chance of returning to an earlier state.\nExam Shortcut: Burn one's bridges = Destroy any chance of returning to an earlier state\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Burn one's bridges = Destroy any chance of returning to an earlier state",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e15"
@@ -1092,7 +1092,7 @@
             "Postpone a meeting"
           ],
           "ans": 1,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Bury the hatchet\" means: End a quarrel and make peace.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) End a quarrel and make peace.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Bury the hatchet\" means: End a quarrel and make peace.\nExam Shortcut: Bury the hatchet = End a quarrel and make peace\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Bury the hatchet = End a quarrel and make peace",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e16"
@@ -1109,7 +1109,7 @@
             "Punished unfairly"
           ],
           "ans": 2,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Caught red-handed\" means: Caught in the very act of committing a crime.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Caught in the very act of committing a crime.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Caught red-handed\" means: Caught in the very act of committing a crime.\nExam Shortcut: Caught red-handed = Caught in the very act of committing a crime\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Caught red-handed = Caught in the very act of committing a crime",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e17"
@@ -1143,7 +1143,7 @@
             "A minor disagreement"
           ],
           "ans": 0,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Close shave\" means: A narrow escape from danger or failure.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) A narrow escape from danger or failure.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Close shave\" means: A narrow escape from danger or failure.\nExam Shortcut: Close shave = A narrow escape from danger or failure\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Close shave = A narrow escape from danger or failure",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e19"
@@ -1160,7 +1160,7 @@
             "Warm hospitality"
           ],
           "ans": 1,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Cold shoulder\" means: Deliberate unfriendly or dismissive treatment.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Deliberate unfriendly or dismissive treatment.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Cold shoulder\" means: Deliberate unfriendly or dismissive treatment.\nExam Shortcut: Cold shoulder = Deliberate unfriendly or dismissive treatment\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Cold shoulder = Deliberate unfriendly or dismissive treatment",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e20"
@@ -1177,7 +1177,7 @@
             "Be completely worthless"
           ],
           "ans": 2,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Cost an arm and a leg\" means: Be extremely expensive.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Be extremely expensive.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Cost an arm and a leg\" means: Be extremely expensive.\nExam Shortcut: Cost an arm and a leg = Be extremely expensive\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Cost an arm and a leg = Be extremely expensive",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e21"
@@ -1196,7 +1196,7 @@
           ],
           "ans": 3,
           "shortcut": "Who → By whom + was/were.",
-          "sol": "Concept: Interrogative 'Who' passive.\nStep-by-Step: 'Who' → 'By whom + aux verb + obj + V3?'. Past simple 'painted' uses 'was'.\nExam Shortcut: Who → By whom + was/were.\nCommon Trap: Keeping present tense 'is'."
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: 'Who' → 'By whom + aux verb + obj + V3?'. Past simple 'painted' uses 'was'.\nExam Shortcut: Who → By whom + was/were. — quickly verifies 'By whom was this magnificent mural painted?' under exam pressure.\nCommon Trap: Accidentally shifting tense (e.g. present → past) while converting Active to Passive."
         },
         {
           "subject": "English",
@@ -1210,7 +1210,7 @@
             "A silent observer"
           ],
           "ans": 0,
-          "sol": "Concept: English — Idioms & Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: \"Devil's advocate\" means: Someone who argues an opposing view to test an idea.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Someone who argues an opposing view to test an idea.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: \"Devil's advocate\" means: Someone who argues an opposing view to test an idea.\nExam Shortcut: Devil's advocate = Someone who argues an opposing view to test an idea\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing.",
           "shortcut": "Devil's advocate = Someone who argues an opposing view to test an idea",
           "shortcutWhy": "Idioms & Phrases",
           "_dbId": "t1_2027_14_e23"
@@ -1246,7 +1246,7 @@
           ],
           "ans": 2,
           "shortcut": "Command → Let + obj + be + V3.",
-          "sol": "Concept: Imperative passive.\nStep-by-Step: Command V1 + Object → 'Let + Object + be + V3'.\nExam Shortcut: Command → Let + obj + be + V3.\nCommon Trap: Forgetting 'be' before V3."
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: Command V1 + Object → 'Let + Object + be + V3'. Therefore, the correct option is 'Let the main gate be closed before sunset.'.\nExam Shortcut: Command → Let + obj + be + V3.\nCommon Trap: Accidentally shifting tense (e.g. present → past) while converting Active to Passive."
         }
       ]
     },
@@ -1267,7 +1267,7 @@
             "15.4 km/s"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: v_e = √(2gR) ≈ 11.2 km/s.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 11.2 km/s.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: v_e = √(2gR) ≈ 11.2 km/s.\nExam Shortcut: v_e = √(2gR) ≈ 11\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "v_e = √(2gR) ≈ 11",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g1"
@@ -1284,7 +1284,7 @@
             "−459.67°C"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: 0 Kelvin = −273.15°C.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) −273.15°C.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: 0 Kelvin = −273.15°C.\nExam Shortcut: 0 Kelvin = −273\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "0 Kelvin = −273",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g2"
@@ -1301,7 +1301,7 @@
             "Aluminium"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Silver has the highest electrical conductivity, followed by Copper and Gold.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Silver.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Silver has the highest electrical conductivity, followed by Copper and Gold.\nExam Shortcut: Silver has the highest electrical conductivity, followed by Copper and Gold\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Silver has the highest electrical conductivity, followed by Copper and Gold",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g3"
@@ -1318,7 +1318,7 @@
             "Sodium Carbonate"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Bleaching Powder = CaOCl2 (prepared by passing Cl2 over dry slaked lime Ca(OH)2).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Calcium Oxychloride (CaOCl2).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Bleaching Powder = CaOCl2 (prepared by passing Cl2 over dry slaked lime Ca(OH)2).\nExam Shortcut: Bleaching Powder = CaOCl2 (prepared by passing Cl2 over dry slaked lime Ca(OH)2)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Bleaching Powder = CaOCl2 (prepared by passing Cl2 over dry slaked lime Ca(OH)2)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g4"
@@ -1335,7 +1335,7 @@
             "Charcoal"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Graphite has layered hexagonal sp² sheets with one free electron per carbon atom.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Graphite.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Graphite has layered hexagonal sp² sheets with one free electron per carbon atom.\nExam Shortcut: Graphite has layered hexagonal sp² sheets with one free electron per carbon atom\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Graphite has layered hexagonal sp² sheets with one free electron per carbon atom",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g5"
@@ -1352,7 +1352,7 @@
             "Oxytocin"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Secreted by the adrenal medulla during stress or emergency.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Adrenaline (Epinephrine).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Secreted by the adrenal medulla during stress or emergency. Therefore, the correct option is 'Adrenaline (Epinephrine)'.\nExam Shortcut: Secreted by the adrenal medulla during stress or emergency\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Secreted by the adrenal medulla during stress or emergency",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g6"
@@ -1369,7 +1369,7 @@
             "Optic Nerve"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: The Iris adjusts pupil size; image forms on the Retina.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Iris.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: The Iris adjusts pupil size; image forms on the Retina.\nExam Shortcut: The Iris adjusts pupil size; image forms on the Retina\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "The Iris adjusts pupil size; image forms on the Retina",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g7"
@@ -1403,7 +1403,7 @@
             "Ohm's Law"
           ],
           "ans": 0,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Inertia of motion keeps the upper body moving forward while feet stop with the bus.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Law of Inertia (Newton's 1st Law).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Inertia of motion keeps the upper body moving forward while feet stop with the bus.\nExam Shortcut: Inertia of motion keeps the upper body moving forward while feet stop with the bus\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Inertia of motion keeps the upper body moving forward while feet stop with the bus",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g9"
@@ -1420,7 +1420,7 @@
             "H2SO4"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Heavy Water = Deuterium Oxide (D2O).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) D2O.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Heavy Water = Deuterium Oxide (D2O).\nExam Shortcut: Heavy Water = Deuterium Oxide (D2O)\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Heavy Water = Deuterium Oxide (D2O)",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g10"
@@ -1437,7 +1437,7 @@
             "Vitamin E"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: UV-B rays trigger synthesis of Vitamin D3 (Cholecalciferol) in the skin.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Vitamin D.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: UV-B rays trigger synthesis of Vitamin D3 (Cholecalciferol) in the skin.\nExam Shortcut: UV-B rays trigger synthesis of Vitamin D3 (Cholecalciferol) in the skin\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "UV-B rays trigger synthesis of Vitamin D3 (Cholecalciferol) in the skin",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g11"
@@ -1473,7 +1473,7 @@
           ],
           "ans": 3,
           "shortcut": "Wellesley = Subsidiary Alliance; Dalhousie = Lapse.",
-          "sol": "Concept: British expansion policies.\nStep-by-Step: Lord Wellesley used Subsidiary Alliance (first accepted by the Nizam of Hyderabad in 1798). Dalhousie used Doctrine of Lapse.\nExam Shortcut: Wellesley = Subsidiary Alliance; Dalhousie = Lapse.\nCommon Trap: Swapping Wellesley and Dalhousie."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Lord Wellesley used Subsidiary Alliance (first accepted by the Nizam of Hyderabad in 1798). Dalhousie used Doctrine of Lapse.\nExam Shortcut: Wellesley = Subsidiary Alliance; Dalhousie = Lapse.\nCommon Trap: Swapping Wellesley and Dalhousie."
         },
         {
           "subject": "GA",
@@ -1487,7 +1487,7 @@
             "Uranium-238"
           ],
           "ans": 2,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: C-14 (half-life ~5,730 years) dates organic remains; U-238 dates rocks.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Carbon-14.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: C-14 (half-life ~5,730 years) dates organic remains; U-238 dates rocks. Therefore, the correct option is 'Carbon-14'.\nExam Shortcut: C-14 (half-life ~5,730 years) dates organic remains; U-238 dates rocks\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "C-14 (half-life ~5,730 years) dates organic remains; U-238 dates rocks",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g14"
@@ -1538,7 +1538,7 @@
             "Acetic acid"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Parietal cells secrete HCl (pH ~1.5–2) to activate pepsinogen into pepsin.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Hydrochloric acid (HCl).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Parietal cells secrete HCl (pH ~1.5–2) to activate pepsinogen into pepsin. Therefore, the correct option is 'Hydrochloric acid (HCl)'.\nExam Shortcut: Parietal cells secrete HCl (pH ~1\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Parietal cells secrete HCl (pH ~1",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g17"
@@ -1555,7 +1555,7 @@
             "Potassium"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Iodine is required to synthesize Thyroxine hormone.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Iodine.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Iodine is required to synthesize Thyroxine hormone.\nExam Shortcut: Iodine is required to synthesize Thyroxine hormone\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Iodine is required to synthesize Thyroxine hormone",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g18"
@@ -1623,7 +1623,7 @@
             "1 Ampere-hour"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: 1 kWh = 3.6 × 10⁶ Joules.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 1 Kilowatt-hour (kWh).",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: 1 kWh = 3.6 × 10⁶ Joules. Therefore, the correct option is '1 Kilowatt-hour (kWh)'.\nExam Shortcut: 1 kWh = 3\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "1 kWh = 3",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g22"
@@ -1657,7 +1657,7 @@
             "Centrosome"
           ],
           "ans": 1,
-          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Ribosomes (found free or on Rough ER) are the protein factories of the cell.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Ribosome.",
+          "sol": "Concept: GA — General Science: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Ribosomes (found free or on Rough ER) are the protein factories of the cell.\nExam Shortcut: Ribosomes (found free or on Rough ER) are the protein factories of the cell\nCommon Trap: Double-check the exact wording of the question and rule out close General Science distractors before finalizing.",
           "shortcut": "Ribosomes (found free or on Rough ER) are the protein factories of the cell",
           "shortcutWhy": "General Science",
           "_dbId": "t1_2027_14_g24"
@@ -1674,7 +1674,7 @@
             "Cash Reserve Ratio"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Economics & Static GK. Read carefully before computing or eliminating options.\nStep-by-Step: Repo Rate = RBI lends to banks; Reverse Repo = RBI absorbs liquidity from banks.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Repo Rate.",
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Repo Rate = RBI lends to banks; Reverse Repo = RBI absorbs liquidity from banks.\nExam Shortcut: Repo Rate = RBI lends to banks; Reverse Repo = RBI absorbs liquidity from banks\nCommon Trap: Double-check the exact wording of the question and rule out close Economics & Static GK distractors before finalizing.",
           "shortcut": "Repo Rate = RBI lends to banks; Reverse Repo = RBI absorbs liquidity from banks",
           "shortcutWhy": "Economics & Static GK",
           "_dbId": "t1_2027_14_g25"

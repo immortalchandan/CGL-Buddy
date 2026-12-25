@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_02",
+  "title": "Daily Quant Sprint 02 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_q_m3s_063",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "If the edge length of a solid cube is increased by 30%, by what exact percentage does its volume increase?",
+          "opts": [
+            "124.7%",
+            "69%",
+            "119.7%",
+            "90%"
+          ],
+          "ans": 2,
+          "shortcut": "V ∝ a³ ⇒ (1.3)³ − 1 = 119.7%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear scale factor; surface areas scale as the square.\nStep-by-Step: Volume ratio = (1 + 30/100)³ = 2.1970. % increase = 119.7%.\nExam Shortcut: V ∝ a³ ⇒ (1.3)³ − 1 = 119.7%.\nCommon Trap: Using 2x+x²/100 (69%) computes surface-area change, not volume."
+        },
+        {
+          "id": "w2_q_di_250",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Study annual output (tonnes):\n2023: P = 170, Q = 130\n2024: P = 190, Q = 160\n2025: P = 210, Q = 190\nTotal output of Plant P is what percentage more than Plant Q?",
+          "opts": [
+            "14.75%",
+            "22.75%",
+            "15.79%",
+            "18.75%"
+          ],
+          "ans": 3,
+          "shortcut": "Sum P=570, Sum Q=480 ⇒ (90/480)×100 = 18.75%.",
+          "sol": "Concept: Percentage 'more than Q' always divides the difference by Q.\nStep-by-Step: P − Q = 570 − 480 = 90. % more = (90/480) × 100 = 18.75%.\nExam Shortcut: Sum P=570, Sum Q=480 ⇒ (90/480)×100 = 18.75%.\nCommon Trap: Dividing by Plant P gives '% less than P' instead."
+        },
+        {
+          "id": "w2_q_poly_078",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "A regular convex polygon has 11 sides. What is the total number of diagonals it possesses?",
+          "opts": [
+            "58",
+            "55",
+            "35",
+            "44"
+          ],
+          "ans": 3,
+          "shortcut": "n(n−3)/2 = 11×8/2 = 44.",
+          "sol": "Concept: Each vertex connects to (n − 3) non-adjacent vertices; divide by 2 to avoid double-counting.\nStep-by-Step: Diagonals = 11 × (11 − 3) / 2 = 11 × 8 / 2 = 44.\nExam Shortcut: n(n−3)/2 = 11×8/2 = 44. — quickly verifies '44' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 55 erroneously counts polygon sides as diagonals."
+        },
+        {
+          "id": "w2_q_di_248",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Study annual output (tonnes):\n2023: P = 146, Q = 114\n2024: P = 170, Q = 140\n2025: P = 194, Q = 166\nTotal output of Plant P is what percentage more than Plant Q?",
+          "opts": [
+            "17.65%",
+            "21.43%",
+            "25.43%",
+            "17.43%"
+          ],
+          "ans": 1,
+          "shortcut": "Sum P=510, Sum Q=420 ⇒ (90/420)×100 = 21.43%.",
+          "sol": "Concept: Percentage 'more than Q' always divides the difference by Q.\nStep-by-Step: P − Q = 510 − 420 = 90. % more = (90/420) × 100 = 21.43%.\nExam Shortcut: Sum P=510, Sum Q=420 ⇒ (90/420)×100 = 21.43%.\nCommon Trap: Dividing by Plant P gives '% less than P' instead."
+        },
+        {
+          "id": "w2_q_inc_040",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In △ABC, ∠A = 56°. If the internal angle bisectors of ∠B and ∠C intersect at the incentre I, find the measure of ∠BIC.",
+          "opts": [
+            "62°",
+            "106°",
+            "130°",
+            "118°"
+          ],
+          "ans": 3,
+          "shortcut": "∠BIC = 90° + A/2 = 90° + 28° = 118°.",
+          "sol": "Concept: Internal angle bisectors meet at incentre I, forming ∠BIC = 90° + ∠A/2.\nStep-by-Step: Divide ∠A by 2 to get 28°. Add 90°: 90° + 28° = 118°.\nExam Shortcut: ∠BIC = 90° + A/2 = 90° + 28° = 118°.\nCommon Trap: Using 90° − A/2 computes the excentre angle, not incentre."
+        },
+        {
+          "id": "w2_q_pipe_227",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 24 hours, but a leak at the base causes filling to take 32 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "56 hrs",
+            "96 hrs",
+            "8 hrs",
+            "101 hrs"
+          ],
+          "ans": 1,
+          "shortcut": "(24×32)/(32−24) = 96 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/24 − 1/32 = 8/768 ⇒ empty time = 96 hours. Therefore, the correct option is '96 hrs'.\nExam Shortcut: (24×32)/(32−24) = 96 hrs. — quickly verifies '96 hrs' under exam pressure.\nCommon Trap: Subtracting 32 − 24 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_stat_240",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "For a moderately skewed dataset, mean = 28 and median = 34. Find the empirical mode.",
+          "opts": [
+            "16",
+            "42",
+            "50",
+            "46"
+          ],
+          "ans": 3,
+          "shortcut": "3(34) − 2(28) = 46.",
+          "sol": "Concept: Empirical rule connects Mode, Median, and Mean: Mode = 3·Median − 2·Mean.\nStep-by-Step: Mode = 3 × 34 − 2 × 28 = 102 − 56 = 46.\nExam Shortcut: 3(34) − 2(28) = 46. — quickly verifies '46' under exam pressure.\nCommon Trap: Swapping Mean and Median gives the wrong skewness side."
+        },
+        {
+          "id": "w2_q_sii_177",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · Simple Interest",
+          "q": "What equal annual installment will clear a debt of ₹4480 due in 4 years at 8% p.a. simple interest?",
+          "opts": [
+            "₹1120",
+            "₹950",
+            "₹1000",
+            "₹1050"
+          ],
+          "ans": 2,
+          "shortcut": "I = (100×4480)/448 = ₹1000.",
+          "sol": "Concept: Each SI installment earns simple interest for remaining years till maturity.\nStep-by-Step: Sum per ₹100 installment = 100×4 + 8×6 = 448. Installment = 100×4480/448 = ₹1000.\nExam Shortcut: I = (100×4480)/448 = ₹1000. — quickly verifies '₹1000' under exam pressure.\nCommon Trap: Dividing ₹4480/4 ignores interest accrued on earlier installments."
+        },
+        {
+          "id": "w2_q_di_254",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Study annual output (tonnes):\n2023: P = 218, Q = 162\n2024: P = 230, Q = 200\n2025: P = 242, Q = 238\nTotal output of Plant P is what percentage more than Plant Q?",
+          "opts": [
+            "15%",
+            "19%",
+            "11%",
+            "13.04%"
+          ],
+          "ans": 0,
+          "shortcut": "Sum P=690, Sum Q=600 ⇒ (90/600)×100 = 15%.",
+          "sol": "Concept: Percentage 'more than Q' always divides the difference by Q.\nStep-by-Step: P − Q = 690 − 600 = 90. % more = (90/600) × 100 = 15%.\nExam Shortcut: Sum P=690, Sum Q=600 ⇒ (90/600)×100 = 15%.\nCommon Trap: Dividing by Plant P gives '% less than P' instead."
+        },
+        {
+          "id": "w2_q_mp_199",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Find the sum of the mean proportional of (4, 9) and the fourth proportional to (2, 4, 6).",
+          "opts": [
+            "18",
+            "22",
+            "12",
+            "6"
+          ],
+          "ans": 0,
+          "shortcut": "Mean=6, Fourth=4×6/2=12 ⇒ sum=18.",
+          "sol": "Concept: Mean = √(ab); Fourth proportional to (p,q,r) = qr/p.\nStep-by-Step: √(4×9) = 6. Fourth = (4×6)/2 = 12. Sum = 18. Verify '18' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Mean=6, Fourth=4×6/2=12 ⇒ sum=18.\nCommon Trap: Answering only the mean or only the fourth proportional."
+        },
+        {
+          "id": "w2_q_coord_001",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the area (in sq. units) of △ABC with vertices A(-4, 1), B(2, 1), and C(-1, 7).",
+          "opts": [
+            "14",
+            "36",
+            "24",
+            "18"
+          ],
+          "ans": 3,
+          "shortcut": "Horizontal base AB=6, height=6 ⇒ ½×6×6=18.",
+          "sol": "Concept: When two vertices share the same y-coordinate, their segment forms a horizontal base.\nStep-by-Step: Base AB = 6 units, perpendicular height from C = 6 units. Area = ½ × 6 × 6 = 18 sq. units.\nExam Shortcut: Horizontal base AB=6, height=6 ⇒ ½×6×6=18.\nCommon Trap: Forgetting the ½ factor doubles the triangle area."
+        },
+        {
+          "id": "w2_q_zero_119",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact count of trailing zeroes at the end of (150!).",
+          "opts": [
+            "40",
+            "35",
+            "30",
+            "37"
+          ],
+          "ans": 3,
+          "shortcut": "⌊150/5⌋+⌊150/25⌋+⌊150/125⌋ = 37.",
+          "sol": "Concept: Trailing zeroes come from factors of 10 = 2×5; count powers of 5 using Legendre's formula.\nStep-by-Step: 150//5=30, 150//25=6, 150//125=1. Sum = 37 trailing zeroes.\nExam Shortcut: ⌊150/5⌋+⌊150/25⌋+⌊150/125⌋ = 37.\nCommon Trap: Stopping at 150/5 misses extra factors of 5 inside 25, 50, 75, 125…"
+        },
+        {
+          "id": "w2_q_ci2_171",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Find the exact difference between Compound Interest and Simple Interest on ₹20000 at 10% per annum for 2 years.",
+          "opts": [
+            "₹200",
+            "₹225",
+            "₹620",
+            "₹400"
+          ],
+          "ans": 0,
+          "shortcut": "2-yr CI−SI = P(R/100)² = ₹200.",
+          "sol": "Concept: The 2-year CI−SI gap equals interest earned on Year-1 interest.\nStep-by-Step: Diff = 20000 × (10/100)² = ₹200.\nExam Shortcut: 2-yr CI−SI = P(R/100)² = ₹200.\nCommon Trap: Giving ₹620 answers the 3-year difference instead of 2 years."
+        },
+        {
+          "id": "w2_q_pipe_219",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 12 hours, but a leak at the base causes filling to take 18 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "41 hrs",
+            "36 hrs",
+            "6 hrs",
+            "30 hrs"
+          ],
+          "ans": 1,
+          "shortcut": "(12×18)/(18−12) = 36 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/12 − 1/18 = 6/216 ⇒ empty time = 36 hours. Therefore, the correct option is '36 hrs'.\nExam Shortcut: (12×18)/(18−12) = 36 hrs. — quickly verifies '36 hrs' under exam pressure.\nCommon Trap: Subtracting 18 − 12 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_sii_179",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · Simple Interest",
+          "q": "What equal annual installment will clear a debt of ₹5232 due in 4 years at 6% p.a. simple interest?",
+          "opts": [
+            "₹1150",
+            "₹1250",
+            "₹1308",
+            "₹1200"
+          ],
+          "ans": 3,
+          "shortcut": "I = (100×5232)/436 = ₹1200.",
+          "sol": "Concept: Each SI installment earns simple interest for remaining years till maturity.\nStep-by-Step: Sum per ₹100 installment = 100×4 + 6×6 = 436. Installment = 100×5232/436 = ₹1200.\nExam Shortcut: I = (100×5232)/436 = ₹1200. — quickly verifies '₹1200' under exam pressure.\nCommon Trap: Dividing ₹5232/4 ignores interest accrued on earlier installments."
+        },
+        {
+          "id": "w2_q_poly_082",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "A regular convex polygon has 16 sides. What is the total number of diagonals it possesses?",
+          "opts": [
+            "120",
+            "90",
+            "104",
+            "123"
+          ],
+          "ans": 2,
+          "shortcut": "n(n−3)/2 = 16×13/2 = 104.",
+          "sol": "Concept: Each vertex connects to (n − 3) non-adjacent vertices; divide by 2 to avoid double-counting.\nStep-by-Step: Diagonals = 16 × (16 − 3) / 2 = 16 × 13 / 2 = 104.\nExam Shortcut: n(n−3)/2 = 16×13/2 = 104. — quickly verifies '104' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 120 erroneously counts polygon sides as diagonals."
+        },
+        {
+          "id": "w2_q_ab_137",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "If the price of sugar increases by 15%, by what percentage must a household reduce consumption to keep total expenditure unchanged?",
+          "opts": [
+            "10.04%",
+            "13.04%",
+            "15%",
+            "16.04%"
+          ],
+          "ans": 1,
+          "shortcut": "AB rule: 15/(100+15)×100 = 13.04%.",
+          "sol": "Concept: With Expenditure fixed, Price and Consumption move in inverse ratio.\nStep-by-Step: Price goes 100 → 115. Consumption drop = (15 / 115) × 100 = 13.04%.\nExam Shortcut: AB rule: 15/(100+15)×100 = 13.04%.\nCommon Trap: Answering 15% ignores that the base shifts from 100 to 115."
+        },
+        {
+          "id": "w2_q_pipe_222",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 12 hours, but a leak at the base causes filling to take 16 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "53 hrs",
+            "28 hrs",
+            "4 hrs",
+            "48 hrs"
+          ],
+          "ans": 3,
+          "shortcut": "(12×16)/(16−12) = 48 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/12 − 1/16 = 4/192 ⇒ empty time = 48 hours. Therefore, the correct option is '48 hrs'.\nExam Shortcut: (12×16)/(16−12) = 48 hrs. — quickly verifies '48 hrs' under exam pressure.\nCommon Trap: Subtracting 16 − 12 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_trig_088",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the maximum possible value of the expression (8 sin θ + 15 cos θ + 11) for any real angle θ.",
+          "opts": [
+            "28",
+            "34",
+            "17",
+            "-6"
+          ],
+          "ans": 0,
+          "shortcut": "Max = √(8²+15²) + 11 = 17 + 11 = 28.",
+          "sol": "Concept: The range of a·sinθ + b·cosθ is [−√(a²+b²), +√(a²+b²)].\nStep-by-Step: √(64 + 225) = 17. Adding constant 11 gives 28.\nExam Shortcut: Max = √(8²+15²) + 11 = 17 + 11 = 28.\nCommon Trap: Adding 8+15+11 assumes sinθ=cosθ=1 simultaneously, which is impossible."
+        },
+        {
+          "id": "w2_q_zero_118",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact count of trailing zeroes at the end of (120!).",
+          "opts": [
+            "24",
+            "31",
+            "26",
+            "28"
+          ],
+          "ans": 3,
+          "shortcut": "⌊120/5⌋+⌊120/25⌋+⌊120/125⌋ = 28.",
+          "sol": "Concept: Trailing zeroes come from factors of 10 = 2×5; count powers of 5 using Legendre's formula.\nStep-by-Step: 120//5=24, 120//25=4, 120//125=0. Sum = 28 trailing zeroes.\nExam Shortcut: ⌊120/5⌋+⌊120/25⌋+⌊120/125⌋ = 28.\nCommon Trap: Stopping at 120/5 misses extra factors of 5 inside 25, 50, 75, 125…"
+        },
+        {
+          "id": "w2_q_algm_110",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If (x − 1/x) = 8, what is the exact value of (x³ − 1/x³)?",
+          "opts": [
+            "536",
+            "544",
+            "488",
+            "512"
+          ],
+          "ans": 0,
+          "shortcut": "k³ + 3k = 8³ + 3(8) = 536.",
+          "sol": "Concept: For minus identities, the cross-term flips positive: x³−1/x³ = k³ + 3k.\nStep-by-Step: Cube both sides: 8³ = 512. Add 3×8 = 24 ⇒ 536.\nExam Shortcut: k³ + 3k = 8³ + 3(8) = 536. — quickly verifies '536' under exam pressure.\nCommon Trap: Subtracting 3k applies to (x + 1/x), not (x − 1/x)."
+        },
+        {
+          "id": "w2_q_zero_125",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact count of trailing zeroes at the end of (300!).",
+          "opts": [
+            "77",
+            "60",
+            "72",
+            "74"
+          ],
+          "ans": 3,
+          "shortcut": "⌊300/5⌋+⌊300/25⌋+⌊300/125⌋ = 74.",
+          "sol": "Concept: Trailing zeroes come from factors of 10 = 2×5; count powers of 5 using Legendre's formula.\nStep-by-Step: 300//5=60, 300//25=12, 300//125=2. Sum = 74 trailing zeroes.\nExam Shortcut: ⌊300/5⌋+⌊300/25⌋+⌊300/125⌋ = 74.\nCommon Trap: Stopping at 300/5 misses extra factors of 5 inside 25, 50, 75, 125…"
+        },
+        {
+          "id": "w2_q_mp_203",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Find the sum of the mean proportional of (9, 25) and the fourth proportional to (2, 4, 15).",
+          "opts": [
+            "45",
+            "30",
+            "49",
+            "15"
+          ],
+          "ans": 0,
+          "shortcut": "Mean=15, Fourth=4×15/2=30 ⇒ sum=45.",
+          "sol": "Concept: Mean = √(ab); Fourth proportional to (p,q,r) = qr/p.\nStep-by-Step: √(9×25) = 15. Fourth = (4×15)/2 = 30. Sum = 45.\nExam Shortcut: Mean=15, Fourth=4×15/2=30 ⇒ sum=45.\nCommon Trap: Answering only the mean or only the fourth proportional."
+        },
+        {
+          "id": "w2_q_coord_017",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the area (in sq. units) of △ABC with vertices A(12, 2), B(18, 2), and C(15, 10).",
+          "opts": [
+            "48",
+            "30",
+            "24",
+            "20"
+          ],
+          "ans": 2,
+          "shortcut": "Horizontal base AB=6, height=8 ⇒ ½×6×8=24.",
+          "sol": "Concept: When two vertices share the same y-coordinate, their segment forms a horizontal base.\nStep-by-Step: Base AB = 6 units, perpendicular height from C = 8 units. Area = ½ × 6 × 8 = 24 sq. units.\nExam Shortcut: Horizontal base AB=6, height=8 ⇒ ½×6×8=24.\nCommon Trap: Forgetting the ½ factor doubles the triangle area."
+        },
+        {
+          "id": "w2_q_avg_194",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Average",
+          "q": "The average weight of 6 workers rises by 2.5 kg when a new worker replaces one weighing 60 kg. Find the new worker's weight.",
+          "opts": [
+            "79 kg",
+            "62.5 kg",
+            "72.5 kg",
+            "75 kg"
+          ],
+          "ans": 3,
+          "shortcut": "New = 60 + (6×2.5) = 75 kg.",
+          "sol": "Concept: Replacement preserves group size N: New = Replaced ± (N × ΔAvg).\nStep-by-Step: Weight gain = 6 × 2.5 = 15 kg. New worker = 60 + 15 = 75 kg.\nExam Shortcut: New = 60 + (6×2.5) = 75 kg. — quickly verifies '75 kg' under exam pressure.\nCommon Trap: Forgetting to multiply ΔAvg by total group count N."
+        }
+      ]
+    }
+  ]
+}

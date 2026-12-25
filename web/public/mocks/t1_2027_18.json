@@ -70,7 +70,7 @@
           ],
           "ans": 3,
           "shortcut": "r = 550/((22/7)×25) = 7 ⇒ h = 24 ⇒ V = ⅓×154×24 = 1232.",
-          "sol": "Concept: CSA = πrl; V = ⅓πr²h.\nStep-by-Step: 7×(22/7)×25 = 550 ⇒ r = 7 cm. By triplet (7,24,25), h = 24 cm. V = (1/3)×(22/7)×49×24 = 1232 cm³.\nExam Shortcut: r = 550/((22/7)×25) = 7 ⇒ h = 24 ⇒ V = ⅓×154×24 = 1232.\nCommon Trap: Using slant height l=25 instead of vertical height h=24."
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: 7×(22/7)×25 = 550 ⇒ r = 7 cm. By triplet (7,24,25), h = 24 cm. V = (1/3)×(22/7)×49×24 = 1232 cm³.\nExam Shortcut: r = 550/((22/7)×25) = 7 ⇒ h = 24 ⇒ V = ⅓×154×24 = 1232.\nCommon Trap: Using slant height l=25 instead of vertical height h=24."
         },
         {
           "id": "m18_q05",
@@ -86,7 +86,7 @@
           ],
           "ans": 3,
           "shortcut": "Half-diagonals 12,16 ⇒ side = 20 ⇒ P = 4×20 = 80 cm.",
-          "sol": "Concept: Rhombus diagonals bisect at 90°.\nStep-by-Step: Side = √(12²+16²) = 20 cm. Perimeter = 4×20 = 80 cm.\nExam Shortcut: Half-diagonals 12,16 ⇒ side = 20 ⇒ P = 4×20 = 80 cm.\nCommon Trap: Using full diagonals (24, 32) doubles the side."
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Side = √(12²+16²) = 20 cm. Perimeter = 4×20 = 80 cm.\nExam Shortcut: Half-diagonals 12,16 ⇒ side = 20 ⇒ P = 4×20 = 80 cm.\nCommon Trap: Using full diagonals (24, 32) doubles the side."
         },
         {
           "id": "m18_q06",
@@ -134,7 +134,7 @@
           ],
           "ans": 0,
           "shortcut": "(a+b+c)² − 2(ab+bc+ca) = 81 − 52 = 29.",
-          "sol": "Concept: a²+b²+c² = (a+b+c)² − 2(ab+bc+ca).\nStep-by-Step: 9² − 2(26) = 81 − 52 = 29.\nExam Shortcut: (a+b+c)² − 2(ab+bc+ca) = 81 − 52 = 29.\nCommon Trap: Forgetting the factor 2 gives 55."
+          "sol": "Concept: Use standard identities (x ± 1/x ladders, symmetric sums, cubic identities) or safe value-putting.\nStep-by-Step: 9² − 2(26) = 81 − 52 = 29.\nExam Shortcut: (a+b+c)² − 2(ab+bc+ca) = 81 − 52 = 29.\nCommon Trap: Forgetting the factor 2 gives 55."
         },
         {
           "id": "m18_q09",
@@ -150,7 +150,7 @@
           ],
           "ans": 1,
           "shortcut": "7^4×8^3 ends in 2.",
-          "sol": "Concept: Last digits 2, 3, 7, 8 repeat in cycles of 4.\nStep-by-Step: 7^24 ends in 1; 8^19 ends in 2. Product ends in 2.\nExam Shortcut: 7^4×8^3 ends in 2.\nCommon Trap: When exponent mod 4 = 0, use power 4 (not 0)."
+          "sol": "Concept: Last digits 2, 3, 7, 8 repeat in cycles of 4.\nStep-by-Step: 7^24 ends in 1; 8^19 ends in 2. Product ends in 2.\nExam Shortcut: 7^4×8^3 ends in 2. — quickly verifies '2' under exam pressure.\nCommon Trap: When exponent mod 4 = 0, use power 4 (not 0)."
         },
         {
           "id": "m18_q10",
@@ -166,7 +166,7 @@
           ],
           "ans": 1,
           "shortcut": "82 ≡ −1 (mod 83) ⇒ rem = 16.",
-          "sol": "Concept: Replace base (d−1) by (−1) modulo d.\nStep-by-Step: Since 81 is odd, (−1)^81 = −1. Add 17 ⇒ 16.\nExam Shortcut: 82 ≡ −1 (mod 83) ⇒ rem = 16.\nCommon Trap: Never leave a negative remainder."
+          "sol": "Concept: Replace base (d−1) by (−1) modulo d.\nStep-by-Step: Since 81 is odd, (−1)^81 = −1. Add 17 ⇒ 16. Verify '16' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 82 ≡ −1 (mod 83) ⇒ rem = 16.\nCommon Trap: Never leave a negative remainder."
         },
         {
           "id": "m18_q11",
@@ -182,7 +182,7 @@
           ],
           "ans": 2,
           "shortcut": "Second = (HCF×LCM)/First = 4860/90 = 54.",
-          "sol": "Concept: Product of two positive integers equals HCF × LCM.\nStep-by-Step: (18 × 270) / 90 = 54.\nExam Shortcut: Second = (HCF×LCM)/First = 4860/90 = 54.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the identity."
+          "sol": "Concept: Product of two positive integers equals HCF × LCM.\nStep-by-Step: (18 × 270) / 90 = 54. Verify '54' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Second = (HCF×LCM)/First = 4860/90 = 54.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the identity."
         },
         {
           "id": "m18_q12",
@@ -214,7 +214,7 @@
           ],
           "ans": 3,
           "shortcut": "Profit% = (25−20)/20×100 = 25%.",
-          "sol": "Concept: CP×A = SP×B ⇒ SP/CP = A/B directly.\nStep-by-Step: SP:CP = 25:20. Profit% = (5/20)×100 = 25%.\nExam Shortcut: Profit% = (25−20)/20×100 = 25%.\nCommon Trap: Dividing by A instead of B computes profit on SP."
+          "sol": "Concept: CP×A = SP×B ⇒ SP/CP = A/B directly.\nStep-by-Step: SP:CP = 25:20. Profit% = (5/20)×100 = 25%. Verify '25%' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Profit% = (25−20)/20×100 = 25%.\nCommon Trap: Dividing by A instead of B computes profit on SP."
         },
         {
           "id": "m18_q14",
@@ -230,7 +230,7 @@
           ],
           "ans": 2,
           "shortcut": "Paid = 80%×75%×90% ⇒ Disc = 46%.",
-          "sol": "Concept: Chain paid-ratios rather than adding discount rates.\nStep-by-Step: Final fraction paid = 0.5400. Single discount = 46%.\nExam Shortcut: Paid = 80%×75%×90% ⇒ Disc = 46%.\nCommon Trap: Simply summing rates ignores compounding bases."
+          "sol": "Concept: Chain paid-ratios rather than adding discount rates.\nStep-by-Step: Final fraction paid = 0.5400. Single discount = 46%. Verify '46%' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Paid = 80%×75%×90% ⇒ Disc = 46%.\nCommon Trap: Simply summing rates ignores compounding bases."
         },
         {
           "id": "m18_q15",
@@ -326,7 +326,7 @@
           ],
           "ans": 2,
           "shortcut": "(64−52) : (52−44) = 12 : 8 = 3 : 2.",
-          "sol": "Concept: Quantity ratio = (Dearer − Mean) : (Mean − Cheaper).\nStep-by-Step: (64 − 52) : (52 − 44) = 12 : 8 = 3 : 2.\nExam Shortcut: (64−52) : (52−44) = 12 : 8 = 3 : 2.\nCommon Trap: Reversing to 2 : 3 mixes more expensive rice than needed."
+          "sol": "Concept: Quantity ratio = (Dearer − Mean) : (Mean − Cheaper).\nStep-by-Step: (64 − 52) : (52 − 44) = 12 : 8 = 3 : 2. Verify '3 : 2' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: (64−52) : (52−44) = 12 : 8 = 3 : 2.\nCommon Trap: Reversing to 2 : 3 mixes more expensive rice than needed."
         },
         {
           "id": "m18_q21",
@@ -406,7 +406,7 @@
           ],
           "ans": 0,
           "shortcut": "Evaluate each statement independently.",
-          "sol": "Concept: Dual-statement verification checks conceptual accuracy.\nStep-by-Step: 0 is neutral. Polygon sum = (5−2)×180° = 540°.\nExam Shortcut: Evaluate each statement independently.\nCommon Trap: Assuming both share the same truth value loses easy marks."
+          "sol": "Concept: Dual-statement verification checks conceptual accuracy.\nStep-by-Step: 0 is neutral. Polygon sum = (5−2)×180° = 540°. Therefore, the correct option is 'Both Statement I and Statement II'.\nExam Shortcut: Evaluate each statement independently.\nCommon Trap: Assuming both share the same truth value loses easy marks."
         }
       ]
     },
@@ -429,7 +429,7 @@
           ],
           "ans": 2,
           "shortcut": "Pick proportionate fixes; drop extreme bans.",
-          "sol": "Concept: Valid action solves root cause safely.\nStep-by-Step: Cold-chain backup prevents spoilage safely.\nExam Shortcut: Pick proportionate fixes; drop extreme bans.\nCommon Trap: Extreme shutdowns are never valid."
+          "sol": "Concept: Valid action solves root cause safely.\nStep-by-Step: Cold-chain backup prevents spoilage safely. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Pick proportionate fixes; drop extreme bans.\nCommon Trap: Extreme shutdowns are never valid."
         },
         {
           "id": "t1_2027_18_r02",
@@ -445,7 +445,7 @@
           ],
           "ans": 3,
           "shortcut": "Find the unstated premise required for the sentence.",
-          "sol": "Concept: Stay strictly anchored to speaker intent.\nStep-by-Step: Request assumes water refill access; II is an insulting overclaim.\nExam Shortcut: Find the unstated premise required for the sentence.\nCommon Trap: Reject unsupported extreme claims."
+          "sol": "Concept: Stay strictly anchored to speaker intent.\nStep-by-Step: Request assumes water refill access; II is an insulting overclaim. Therefore, the correct option is 'Only I is implicit'.\nExam Shortcut: Find the unstated premise required for the sentence.\nCommon Trap: Reject unsupported extreme claims."
         },
         {
           "id": "t1_2027_18_r03",
@@ -461,7 +461,7 @@
           ],
           "ans": 2,
           "shortcut": "Accept ONLY conclusions 100% forced by text.",
-          "sol": "Concept: Avoid invalid converses and outside assumptions.\nStep-by-Step: Direct subset rule holds; converse fails.\nExam Shortcut: Accept ONLY conclusions 100% forced by text.\nCommon Trap: 'All A are B' ≠ 'All B are A'."
+          "sol": "Concept: Avoid invalid converses and outside assumptions.\nStep-by-Step: Direct subset rule holds; converse fails. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Accept ONLY conclusions 100% forced by text.\nCommon Trap: 'All A are B' ≠ 'All B are A'."
         },
         {
           "id": "t1_2027_18_r04",
@@ -477,7 +477,7 @@
           ],
           "ans": 3,
           "shortcut": "Verify A, verify R, then test 'A BECAUSE R'.",
-          "sol": "Concept: Independent truth check then causation check.\nStep-by-Step: Steel EXPANDS (not contracts) on heating; gaps accommodate expansion.\nExam Shortcut: Verify A, verify R, then test 'A BECAUSE R'.\nCommon Trap: True+True without causation is option 2."
+          "sol": "Concept: Independent truth check then causation check.\nStep-by-Step: Steel EXPANDS (not contracts) on heating; gaps accommodate expansion. Therefore, the correct option is 'A is true, but R is false'.\nExam Shortcut: Verify A, verify R, then test 'A BECAUSE R'.\nCommon Trap: True+True without causation is option 2."
         },
         {
           "id": "t1_2027_18_r05",
@@ -493,7 +493,7 @@
           ],
           "ans": 1,
           "shortcut": "Break any claim with a minimal counter-diagram.",
-          "sol": "Concept: Subset & disjoint rings strictly.\nStep-by-Step: 'Only a few' excludes 'All apples can be mangoes'.\nExam Shortcut: Break any claim with a minimal counter-diagram.\nCommon Trap: Don't force optional overlaps."
+          "sol": "Concept: Draw minimal overlapping Venn circles; reject any conclusion broken by even one valid diagram.\nStep-by-Step: 'Only a few' excludes 'All apples can be mangoes'. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Break any claim with a minimal counter-diagram.\nCommon Trap: Don't force optional overlaps."
         },
         {
           "id": "t1_2027_18_r06",
@@ -509,7 +509,7 @@
           ],
           "ans": 0,
           "shortcut": "Draw generation tree (+/− for gender).",
-          "sol": "Concept: Resolve links strictly left-to-right.\nStep-by-Step: Q is wife of R, P is son of Q ⇒ R is P's father.\nExam Shortcut: Draw generation tree (+/− for gender).\nCommon Trap: Never guess unstated genders."
+          "sol": "Concept: Resolve links strictly left-to-right.\nStep-by-Step: Q is wife of R, P is son of Q ⇒ R is P's father. Therefore, the correct option is 'Father'.\nExam Shortcut: Draw generation tree (+/− for gender).\nCommon Trap: Assuming a person's gender from name/context when the coded symbol doesn't specify it."
         },
         {
           "id": "t1_2027_18_r07",
@@ -525,7 +525,7 @@
           ],
           "ans": 2,
           "shortcut": "Opposing signs (> then <) break any definite link.",
-          "sol": "Concept: Follow strict/non-strict sign hierarchy.\nStep-by-Step: Strict '>' holds M→P; '≥' holds O→Q.\nExam Shortcut: Opposing signs (> then <) break any definite link.\nCommon Trap: Don't mix '>' with '≥'."
+          "sol": "Concept: Follow strict/non-strict sign hierarchy.\nStep-by-Step: Strict '>' holds M→P; '≥' holds O→Q. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: Opposing signs (> then <) break any definite link.\nCommon Trap: Double-check the exact wording of the question and rule out close Inequalities distractors before finalizing."
         },
         {
           "id": "t1_2027_18_r08",
@@ -541,7 +541,7 @@
           ],
           "ans": 3,
           "shortcut": "6-seat opposite = +3 clockwise ⇒ Megha.",
-          "sol": "Concept: Facing centre: Left = clockwise.\nStep-by-Step: Order CW: Harsh → Isha → Jatin → Kavya → Lakshya → Megha. Opposite Jatin is Megha.\nExam Shortcut: 6-seat opposite = +3 clockwise ⇒ Megha.\nCommon Trap: Reversing Left/Right rotates the answer."
+          "sol": "Concept: Lock extreme ends or fixed anchors first; facing centre puts Left clockwise and Right anticlockwise.\nStep-by-Step: Order CW: Harsh → Isha → Jatin → Kavya → Lakshya → Megha. Opposite Jatin is Megha.\nExam Shortcut: 6-seat opposite = +3 clockwise ⇒ Megha.\nCommon Trap: Reversing Left/Right rotates the answer."
         },
         {
           "id": "t1_2027_18_r09",
@@ -605,7 +605,7 @@
           ],
           "ans": 1,
           "shortcut": "a² − b² = c",
-          "sol": "Concept: Verify formula on both example triads.\nStep-by-Step: Rule a² − b² = c matches (6, 2, 32).\nExam Shortcut: a² − b² = c\nCommon Trap: Partial rule matching one triad fails."
+          "sol": "Concept: Verify formula on both example triads.\nStep-by-Step: Rule a² − b² = c matches (6, 2, 32). Verify '(6, 2, 32)' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: a² − b² = c — quickly verifies '(6, 2, 32)' under exam pressure.\nCommon Trap: Partial rule matching one triad fails."
         },
         {
           "id": "t1_2027_18_r13",
@@ -621,7 +621,7 @@
           ],
           "ans": 3,
           "shortcut": "sum(Z=1..A=26) ⇒ 91.",
-          "sol": "Concept: Check letter sum, reverse sum, and length offset.\nStep-by-Step: Applying sum(Z=1..A=26) to 'BRAIN' yields 91.\nExam Shortcut: sum(Z=1..A=26) ⇒ 91.\nCommon Trap: Confusing 27−p with 26−p shifts by word length."
+          "sol": "Concept: Check letter sum, reverse sum, and length offset.\nStep-by-Step: Applying sum(Z=1..A=26) to 'BRAIN' yields 91.\nExam Shortcut: sum(Z=1..A=26) ⇒ 91. — quickly verifies '91' under exam pressure.\nCommon Trap: Confusing 27−p with 26−p shifts by word length."
         },
         {
           "id": "t1_2027_18_r14",
@@ -637,7 +637,7 @@
           ],
           "ans": 3,
           "shortcut": "col1² + 2·col2 = col3",
-          "sol": "Concept: Verify candidate row rule across rows 1 & 2 first.\nStep-by-Step: col1² + 2·col2 = col3 ⇒ Row 3 = 46.\nExam Shortcut: col1² + 2·col2 = col3\nCommon Trap: Testing only Row 1 gives false patterns."
+          "sol": "Concept: Verify candidate row rule across rows 1 & 2 first.\nStep-by-Step: col1² + 2·col2 = col3 ⇒ Row 3 = 46.\nExam Shortcut: col1² + 2·col2 = col3 — quickly verifies '46' under exam pressure.\nCommon Trap: Testing only Row 1 gives false patterns."
         },
         {
           "id": "t1_2027_18_r15",
@@ -653,7 +653,7 @@
           ],
           "ans": 0,
           "shortcut": "Common 3 CW aligns 2 ↔ 5.",
-          "sol": "Concept: List both views clockwise starting from the common face.\nStep-by-Step: View 1: 3→1→2; View 2: 3→4→5 ⇒ 2 opposite 5.\nExam Shortcut: Common 3 CW aligns 2 ↔ 5.\nCommon Trap: Mixing CW and CCW reverses the pair."
+          "sol": "Concept: List both views clockwise starting from the common face.\nStep-by-Step: View 1: 3→1→2; View 2: 3→4→5 ⇒ 2 opposite 5.\nExam Shortcut: Common 3 CW aligns 2 ↔ 5. — quickly verifies '5' under exam pressure.\nCommon Trap: Mixing CW and CCW reverses the pair."
         },
         {
           "id": "t1_2027_18_r16",
@@ -669,7 +669,7 @@
           ],
           "ans": 3,
           "shortcut": "Triplet (8,15,17) ⇒ 17 km.",
-          "sol": "Concept: Shortest distance = straight-line hypotenuse.\nStep-by-Step: √(8² + 15²) = 17 km.\nExam Shortcut: Triplet (8,15,17) ⇒ 17 km.\nCommon Trap: Adding segments gives path length, not displacement."
+          "sol": "Concept: Shortest distance = straight-line hypotenuse.\nStep-by-Step: √(8² + 15²) = 17 km.\nExam Shortcut: Triplet (8,15,17) ⇒ 17 km. — quickly verifies '17 km' under exam pressure.\nCommon Trap: Adding segments gives path length, not displacement."
         },
         {
           "id": "t1_2027_18_r17",
@@ -685,7 +685,7 @@
           ],
           "ans": 3,
           "shortcut": "L + R − 1 = 30.",
-          "sol": "Concept: Subtract 1 to avoid double-counting the shared item.\nStep-by-Step: 12 + 19 − 1 = 30.\nExam Shortcut: L + R − 1 = 30.\nCommon Trap: Forgetting −1 gives off-by-one."
+          "sol": "Concept: Subtract 1 to avoid double-counting the shared item.\nStep-by-Step: 12 + 19 − 1 = 30. Verify '30' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 30. — quickly verifies '30' under exam pressure.\nCommon Trap: Forgetting −1 gives off-by-one."
         },
         {
           "id": "t1_2027_18_r18",
@@ -701,7 +701,7 @@
           ],
           "ans": 1,
           "shortcut": "Odd days mod 7 ⇒ Tuesday.",
-          "sol": "Concept: Count odd days from nearest anchor year.\nStep-by-Step: Mod-7 odd-day total strictly yields Tuesday.\nExam Shortcut: Odd days mod 7 ⇒ Tuesday.\nCommon Trap: Remember leap years add +2 odd days."
+          "sol": "Concept: Count odd days from nearest anchor year.\nStep-by-Step: Mod-7 odd-day total strictly yields Tuesday.\nExam Shortcut: Odd days mod 7 ⇒ Tuesday. — quickly verifies 'Tuesday' under exam pressure.\nCommon Trap: Remember leap years add +2 odd days."
         },
         {
           "id": "t1_2027_18_r19",
@@ -717,7 +717,7 @@
           ],
           "ans": 0,
           "shortcut": "|30(8)−5.5(30)| = 75°.",
-          "sol": "Concept: Relative hand speed = 5.5°/min.\nStep-by-Step: |240 − 165| = 75°.\nExam Shortcut: |30(8)−5.5(30)| = 75°.\nCommon Trap: Forgetting hour-hand drift loses 0.5°/min."
+          "sol": "Concept: Minute hand leads hour hand by 5.5°/min; smaller angle = min(|30H − 5.5M|, 360° − |30H − 5.5M|).\nStep-by-Step: |240 − 165| = 75°.\nExam Shortcut: |30(8)−5.5(30)| = 75°. — quickly verifies '75°' under exam pressure.\nCommon Trap: Forgetting hour-hand drift loses 0.5°/min."
         },
         {
           "id": "t1_2027_18_r20",
@@ -733,7 +733,7 @@
           ],
           "ans": 2,
           "shortcut": "11:60 − 3:45 = 8:15.",
-          "sol": "Concept: Vertical mirror reflects around 12:00.\nStep-by-Step: 11:60 − 3:45 = 8:15.\nExam Shortcut: 11:60 − 3:45 = 8:15.\nCommon Trap: Borrowing 1 hour = 60 min properly."
+          "sol": "Concept: Vertical mirror reflects around 12:00.\nStep-by-Step: 11:60 − 3:45 = 8:15. Verify '8:15' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 11:60 − 3:45 = 8:15. — quickly verifies '8:15' under exam pressure.\nCommon Trap: Borrowing 1 hour = 60 min properly."
         },
         {
           "id": "t1_2027_18_r21",
@@ -749,7 +749,7 @@
           ],
           "ans": 1,
           "shortcut": "Orig=15, New=-7 ⇒ -22.",
-          "sol": "Concept: Strict BODMAS evaluation before & after swap.\nStep-by-Step: -7 − (15) = -22.\nExam Shortcut: Orig=15, New=-7 ⇒ -22.\nCommon Trap: Flipping New − Original to Original − New."
+          "sol": "Concept: Strict BODMAS evaluation before & after swap.\nStep-by-Step: -7 − (15) = -22. Verify '-22' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Orig=15, New=-7 ⇒ -22. — quickly verifies '-22' under exam pressure.\nCommon Trap: Flipping New − Original to Original − New."
         },
         {
           "id": "t1_2027_18_r22",
@@ -765,7 +765,7 @@
           ],
           "ans": 1,
           "shortcut": "Both=35 ⇒ Only Quant=75.",
-          "sol": "Concept: n(A∪B) = n(A)+n(B)−n(A∩B).\nStep-by-Step: Union=170, Both=35, Only Quant=110−35=75.\nExam Shortcut: Both=35 ⇒ Only Quant=75.\nCommon Trap: Stopping at overlap gives Both instead of Only."
+          "sol": "Concept: Use inclusion-exclusion: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), then isolate 'Only A' or 'Only B'.\nStep-by-Step: Union=170, Both=35, Only Quant=110−35=75.\nExam Shortcut: Both=35 ⇒ Only Quant=75. — quickly verifies '75' under exam pressure.\nCommon Trap: Stopping at overlap gives Both instead of Only."
         },
         {
           "id": "t1_2027_18_r23",
@@ -797,7 +797,7 @@
           ],
           "ans": 2,
           "shortcut": "4th = Lantern.",
-          "sol": "Concept: Sort left-to-right at the first differing letter.\nStep-by-Step: Order: Landing → Landlord → Languish → Lantern → Lanterns.\nExam Shortcut: 4th = Lantern.\nCommon Trap: Confusing 3rd and 4th ranks."
+          "sol": "Concept: Sort left-to-right at the first differing letter.\nStep-by-Step: Order: Landing → Landlord → Languish → Lantern → Lanterns.\nExam Shortcut: 4th = Lantern. — quickly verifies 'Lantern' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Dictionary Order distractors before finalizing."
         },
         {
           "id": "t1_2027_18_r25",
@@ -813,7 +813,7 @@
           ],
           "ans": 3,
           "shortcut": "3 use (+3,+3); DGL breaks step 2.",
-          "sol": "Concept: Convert letters to 1–26 positions.\nStep-by-Step: Only DGL uses (+3,+5).\nExam Shortcut: 3 use (+3,+3); DGL breaks step 2.\nCommon Trap: Wrap past Z cyclically."
+          "sol": "Concept: Find the exact invariant shared by three options (cubes, primes, letter gaps, category) and pick the single outlier.\nStep-by-Step: Only DGL uses (+3,+5).\nExam Shortcut: 3 use (+3,+3); DGL breaks step 2.\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
         }
       ]
     },
@@ -836,7 +836,7 @@
           ],
           "ans": 3,
           "shortcut": "Contrast clue: last resort ↔ preferred.",
-          "sol": "Concept: Contrast with 'last resort'.\nStep-by-Step: Opposite of last resort = first/preferred choice.\nExam Shortcut: Contrast clue: last resort ↔ preferred.\nCommon Trap: Ignoring the 'rather than' pivot."
+          "sol": "Concept: Use surrounding connectors ('yet', 'although', 'however'), preposition cues, and passage tone to lock each blank.\nStep-by-Step: Opposite of last resort = first/preferred choice.\nExam Shortcut: Contrast clue: last resort ↔ preferred.\nCommon Trap: Ignoring the 'rather than' pivot."
         },
         {
           "id": "eq27_en_179",
@@ -852,7 +852,7 @@
           ],
           "ans": 0,
           "shortcut": "Mint = money.",
-          "sol": "Concept: Places vocabulary.\nStep-by-Step: Mint = coins; Arsenal = weapons; Aviary = birds; Apiary = bees; Granary = grain.\nExam Shortcut: Mint = money.\nCommon Trap: Confusing Aviary (birds) with Apiary (bees)."
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Mint = coins; Arsenal = weapons; Aviary = birds; Apiary = bees; Granary = grain.\nExam Shortcut: Mint = money. — quickly verifies 'Mint' under exam pressure.\nCommon Trap: Confusing Aviary (birds) with Apiary (bees)."
         },
         {
           "id": "eq27_en_160",
@@ -868,7 +868,7 @@
           ],
           "ans": 0,
           "shortcut": "THE number → Singular; A number → Plural.",
-          "sol": "Concept: 'The number of' vs 'A number of'.\nStep-by-Step: 'The number of' = singular ('has'); 'A number of' = plural ('have').\nExam Shortcut: THE number → Singular; A number → Plural.\nCommon Trap: Mixing up 'The' and 'A'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'The number of' = singular ('has'); 'A number of' = plural ('have'). Therefore, the correct option is '(B) — have → has'.\nExam Shortcut: THE number → Singular; A number → Plural.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "id": "eq27_en_085",
@@ -884,7 +884,7 @@
           ],
           "ans": 1,
           "shortcut": "Midnight oil = late-night study.",
-          "sol": "Concept: Study & work idioms.\nStep-by-Step: Refers to keeping oil lamps lit late at night while studying or working.\nExam Shortcut: Midnight oil = late-night study.\nCommon Trap: Literal oil-burning interpretation."
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Refers to keeping oil lamps lit late at night while studying or working. Therefore, the correct option is 'Work or study very late into the night'.\nExam Shortcut: Midnight oil = late-night study.\nCommon Trap: Literal oil-burning interpretation."
         },
         {
           "id": "eq27_en_111",
@@ -900,7 +900,7 @@
           ],
           "ans": 3,
           "shortcut": "Frugal = Thrifty.",
-          "sol": "Concept: Money-habit words.\nStep-by-Step: Frugal = economical, avoiding waste. Antonym: extravagant/profligate.\nExam Shortcut: Frugal = Thrifty.\nCommon Trap: Confusing with 'miserly' (extreme stinginess)."
+          "sol": "Concept: Match both core meaning and grammatical tone/part of speech; eliminate exact antonyms first.\nStep-by-Step: Frugal = economical, avoiding waste. Antonym: extravagant/profligate. Therefore, the correct option is 'Thrifty'.\nExam Shortcut: Frugal = Thrifty. — quickly verifies 'Thrifty' under exam pressure.\nCommon Trap: Confusing with 'miserly' (extreme stinginess)."
         },
         {
           "id": "eq27_en_194",
@@ -916,7 +916,7 @@
           ],
           "ans": 3,
           "shortcut": "Acquit/Convict/Accuse → OF.",
-          "sol": "Concept: Legal verb preposition.\nStep-by-Step: Acquit OF; Convict OF; Accuse OF.\nExam Shortcut: Acquit/Convict/Accuse → OF.\nCommon Trap: Writing 'from charges'."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Acquit OF; Convict OF; Accuse OF. Therefore, the correct option is 'of'.\nExam Shortcut: Acquit/Convict/Accuse → OF. — quickly verifies 'of' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
         },
         {
           "id": "eq27_en_143",
@@ -932,7 +932,7 @@
           ],
           "ans": 0,
           "shortcut": "Congratulate ON ✅ (FOR ❌).",
-          "sol": "Concept: Classic SSC preposition trap.\nStep-by-Step: Congratulate someone ON (never 'for') an achievement.\nExam Shortcut: Congratulate ON ✅ (FOR ❌).\nCommon Trap: Direct Hindi-to-English 'for' trap."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Congratulate someone ON (never 'for') an achievement.\nExam Shortcut: Congratulate ON ✅ (FOR ❌). — quickly verifies 'on' under exam pressure.\nCommon Trap: Direct Hindi-to-English 'for' trap."
         },
         {
           "id": "eq27_en_206",
@@ -948,7 +948,7 @@
           ],
           "ans": 1,
           "shortcut": "Positive upgrade → enhance.",
-          "sol": "Concept: Tone match.\nStep-by-Step: Live tracking improves/enhances rider convenience.\nExam Shortcut: Positive upgrade → enhance.\nCommon Trap: Picking 'impair' (worsen)."
+          "sol": "Concept: Use surrounding connectors ('yet', 'although', 'however'), preposition cues, and passage tone to lock each blank.\nStep-by-Step: Live tracking improves/enhances rider convenience.\nExam Shortcut: Positive upgrade → enhance. — quickly verifies 'enhance' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Cloze Test distractors before finalizing."
         },
         {
           "id": "eq27_en_077",
@@ -964,7 +964,7 @@
           ],
           "ans": 3,
           "shortcut": "Fragile = fracture-prone.",
-          "sol": "Concept: Material property vocabulary.\nStep-by-Step: Fragile = easily broken; Malleable = hammered into sheets; Ductile = drawn into wires.\nExam Shortcut: Fragile = fracture-prone.\nCommon Trap: Picking Malleable (metals bend, don't shatter)."
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Fragile = easily broken; Malleable = hammered into sheets; Ductile = drawn into wires.\nExam Shortcut: Fragile = fracture-prone. — quickly verifies 'Fragile (Brittle)' under exam pressure.\nCommon Trap: Picking Malleable (metals bend, don't shatter)."
         },
         {
           "id": "eq27_en_210",
@@ -980,7 +980,7 @@
           ],
           "ans": 1,
           "shortcut": "Inflation erodes purchasing power.",
-          "sol": "Concept: Standard economics collocation.\nStep-by-Step: Inflation reduces 'purchasing power' (what money can buy).\nExam Shortcut: Inflation erodes purchasing power.\nCommon Trap: Picking 'borrowing'."
+          "sol": "Concept: Use surrounding connectors ('yet', 'although', 'however'), preposition cues, and passage tone to lock each blank.\nStep-by-Step: Inflation reduces 'purchasing power' (what money can buy).\nExam Shortcut: Inflation erodes purchasing power.\nCommon Trap: Double-check the exact wording of the question and rule out close Cloze Test distractors before finalizing."
         },
         {
           "id": "eq27_en_236",
@@ -996,7 +996,7 @@
           ],
           "ans": 2,
           "shortcut": "Bi = 2; Poly = many.",
-          "sol": "Concept: Language roots.\nStep-by-Step: Bi (two) + lingua (tongue) = Bilingual.\nExam Shortcut: Bi = 2; Poly = many.\nCommon Trap: Picking 'Polyglot' (many, not specifically two)."
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Bi (two) + lingua (tongue) = Bilingual.\nExam Shortcut: Bi = 2; Poly = many. — quickly verifies 'Bilingual' under exam pressure.\nCommon Trap: Picking 'Polyglot' (many, not specifically two)."
         },
         {
           "id": "eq27_en_198",
@@ -1012,7 +1012,7 @@
           ],
           "ans": 3,
           "shortcut": "Discuss (drop 'about').",
-          "sol": "Concept: No preposition after 'discuss'.\nStep-by-Step: 'Discuss' is transitive — never follow it with 'about' or 'on'.\nExam Shortcut: Discuss (drop 'about').\nCommon Trap: Adding 'about' after discuss/describe/order."
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: 'Discuss' is transitive — never follow it with 'about' or 'on'. Therefore, the correct option is 'discussed'.\nExam Shortcut: Discuss (drop 'about'). — quickly verifies 'discussed' under exam pressure.\nCommon Trap: Adding 'about' after discuss/describe/order."
         },
         {
           "id": "eq27_en_213",
@@ -1028,7 +1028,7 @@
           ],
           "ans": 1,
           "shortcut": "Balance both halves of a 'Yet' thesis.",
-          "sol": "Concept: Main-idea reading comprehension.\nStep-by-Step: Sentence 1 notes equity benefit; Sentence 2 ('Yet...') adds the prerequisite of habits & power.\nExam Shortcut: Balance both halves of a 'Yet' thesis.\nCommon Trap: Overstating only Sentence 1 or adding extreme claims."
+          "sol": "Concept: Anchor every answer to explicit passage sentences; reject options with extreme words or outside claims.\nStep-by-Step: Sentence 1 notes equity benefit; Sentence 2 ('Yet...') adds the prerequisite of habits & power.\nExam Shortcut: Balance both halves of a 'Yet' thesis.\nCommon Trap: Overstating only Sentence 1 or adding extreme claims."
         },
         {
           "id": "eq27_en_123",
@@ -1044,7 +1044,7 @@
           ],
           "ans": 3,
           "shortcut": "Abundant ↔ Scarce.",
-          "sol": "Concept: Quantity antonyms.\nStep-by-Step: Copious/ample = plentiful. Opposite: scarce/meagre.\nExam Shortcut: Abundant ↔ Scarce.\nCommon Trap: Picking 'copious' (synonym)."
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Copious/ample = plentiful. Opposite: scarce/meagre. Therefore, the correct option is 'Scarce'.\nExam Shortcut: Abundant ↔ Scarce. — quickly verifies 'Scarce' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
         },
         {
           "id": "eq27_en_096",
@@ -1060,7 +1060,7 @@
           ],
           "ans": 3,
           "shortcut": "Thick & thin = all weather.",
-          "sol": "Concept: Loyalty idioms.\nStep-by-Step: Steady support regardless of obstacles.\nExam Shortcut: Thick & thin = all weather.\nCommon Trap: Thinking it means size or shape."
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Steady support regardless of obstacles. Therefore, the correct option is 'In both good times and difficult times faithfully'.\nExam Shortcut: Thick & thin = all weather. — quickly verifies 'In both good times and difficult times faithfully' under exam pressure.\nCommon Trap: Thinking it means size or shape."
         },
         {
           "id": "eq27_en_152",
@@ -1076,7 +1076,7 @@
           ],
           "ans": 0,
           "shortcut": "Deny + V-ing.",
-          "sol": "Concept: Verb + gerund pattern.\nStep-by-Step: 'Deny', 'admit', 'avoid', 'enjoy' are followed by V-ing, not infinitive.\nExam Shortcut: Deny + V-ing.\nCommon Trap: Using 'to + V1'."
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: 'Deny', 'admit', 'avoid', 'enjoy' are followed by V-ing, not infinitive. Therefore, the correct option is 'denied stealing'.\nExam Shortcut: Deny + V-ing. — quickly verifies 'denied stealing' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Sentence Improvement distractors before finalizing."
         },
         {
           "id": "eq27_en_221",
@@ -1092,7 +1092,7 @@
           ],
           "ans": 0,
           "shortcut": "Accelerate = Speed up.",
-          "sol": "Concept: Contextual vocabulary.\nStep-by-Step: Accelerates erosion = makes erosion happen faster.\nExam Shortcut: Accelerate = Speed up.\nCommon Trap: Picking 'stops' (antonym)."
+          "sol": "Concept: Anchor every answer to explicit passage sentences; reject options with extreme words or outside claims.\nStep-by-Step: Accelerates erosion = makes erosion happen faster. Therefore, the correct option is 'Speeds up'.\nExam Shortcut: Accelerate = Speed up. — quickly verifies 'Speeds up' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Reading Comprehension distractors before finalizing."
         },
         {
           "id": "eq27_en_075",
@@ -1108,7 +1108,7 @@
           ],
           "ans": 0,
           "shortcut": "T-total = zero alcohol.",
-          "sol": "Concept: Lifestyle substitutes.\nStep-by-Step: Teetotaller = zero alcohol; Recluse = lives in solitude; Ascetic = strict self-denial.\nExam Shortcut: T-total = zero alcohol.\nCommon Trap: Picking Ascetic (broader self-denial)."
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Teetotaller = zero alcohol; Recluse = lives in solitude; Ascetic = strict self-denial.\nExam Shortcut: T-total = zero alcohol. — quickly verifies 'Teetotaller' under exam pressure.\nCommon Trap: Picking Ascetic (broader self-denial)."
         },
         {
           "id": "eq27_en_192",
@@ -1124,7 +1124,7 @@
           ],
           "ans": 0,
           "shortcut": "Peruse = read; Pursue = chase.",
-          "sol": "Concept: Confusing 'p-' verbs.\nStep-by-Step: Peruse = read carefully; Pursue = chase/follow; Persuade = convince.\nExam Shortcut: Peruse = read; Pursue = chase.\nCommon Trap: Mixing up peruse and pursue."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Peruse = read carefully; Pursue = chase/follow; Persuade = convince. Therefore, the correct option is 'peruse'.\nExam Shortcut: Peruse = read; Pursue = chase.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
         },
         {
           "id": "eq27_en_195",
@@ -1140,7 +1140,7 @@
           ],
           "ans": 1,
           "shortcut": "Divergent = drifting apart.",
-          "sol": "Concept: Logic clue.\nStep-by-Step: Impossible compromise → conflicting/divergent viewpoints.\nExam Shortcut: Divergent = drifting apart.\nCommon Trap: Picking 'harmonious' (opposite!)."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Impossible compromise → conflicting/divergent viewpoints.\nExam Shortcut: Divergent = drifting apart. — quickly verifies 'divergent' under exam pressure.\nCommon Trap: Picking 'harmonious' (opposite!)."
         },
         {
           "id": "eq27_en_086",
@@ -1156,7 +1156,7 @@
           ],
           "ans": 3,
           "shortcut": "Blue moon = very rare.",
-          "sol": "Concept: Frequency idioms.\nStep-by-Step: A blue moon (second full moon in a month) is rare → denotes infrequent events.\nExam Shortcut: Blue moon = very rare.\nCommon Trap: Confusing with 'frequently'."
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: A blue moon (second full moon in a month) is rare → denotes infrequent events.\nExam Shortcut: Blue moon = very rare. — quickly verifies 'Very rarely / almost never' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
         },
         {
           "id": "eq27_en_145",
@@ -1188,7 +1188,7 @@
           ],
           "ans": 3,
           "shortcut": "Glaring = obvious error.",
-          "sol": "Concept: Collocation clue.\nStep-by-Step: 'Glaring error' = obvious, unmistakable mistake.\nExam Shortcut: Glaring = obvious error.\nCommon Trap: Subtle means hard to notice."
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: 'Glaring error' = obvious, unmistakable mistake. Therefore, the correct option is 'glaring'.\nExam Shortcut: Glaring = obvious error. — quickly verifies 'glaring' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
         },
         {
           "id": "eq27_en_239",
@@ -1204,7 +1204,7 @@
           ],
           "ans": 1,
           "shortcut": "Teacup storm = petty drama.",
-          "sol": "Concept: Exaggeration idioms.\nStep-by-Step: Disproportionate uproar about something tiny.\nExam Shortcut: Teacup storm = petty drama.\nCommon Trap: Assuming real danger."
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Disproportionate uproar about something tiny. Therefore, the correct option is 'A big fuss made over a trivial matter'.\nExam Shortcut: Teacup storm = petty drama. — quickly verifies 'A big fuss made over a trivial matter' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
         },
         {
           "id": "eq27_en_093",
@@ -1220,7 +1220,7 @@
           ],
           "ans": 1,
           "shortcut": "Around bush = indirect talk.",
-          "sol": "Concept: Communication idioms.\nStep-by-Step: Talking in circles instead of coming to the point.\nExam Shortcut: Around bush = indirect talk.\nCommon Trap: Opposite of 'come straight to the point'."
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Talking in circles instead of coming to the point. Therefore, the correct option is 'Avoid addressing the main topic directly'.\nExam Shortcut: Around bush = indirect talk.\nCommon Trap: Opposite of 'come straight to the point'."
         }
       ]
     },
@@ -1243,7 +1243,7 @@
           ],
           "ans": 3,
           "shortcut": "Frequency = Hz; Loudness = dB.",
-          "sol": "Concept: Waves & acoustics.\nStep-by-Step: 1 Hz = 1 cycle/second. Decibel measures sound intensity level (loudness).\nExam Shortcut: Frequency = Hz; Loudness = dB.\nCommon Trap: Decibel is NOT the SI unit of frequency."
+          "sol": "Concept: Tie each phenomenon to its governing law (Newton, Archimedes, Pascal, TIR, Ohm) and verify exact SI units.\nStep-by-Step: 1 Hz = 1 cycle/second. Decibel measures sound intensity level (loudness). Therefore, the correct option is 'Hertz (Hz)'.\nExam Shortcut: Frequency = Hz; Loudness = dB.\nCommon Trap: Decibel is NOT the SI unit of frequency."
         },
         {
           "id": "eq27_ga_141",
@@ -1259,7 +1259,7 @@
           ],
           "ans": 0,
           "shortcut": "Phillips = Inflation vs Unemployment.",
-          "sol": "Concept: Macroeconomic curves.\nStep-by-Step: Lower unemployment pushes wages/prices up (higher inflation) in the short run.\nExam Shortcut: Phillips = Inflation vs Unemployment.\nCommon Trap: Laffer Curve plots tax rate vs tax revenue."
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Lower unemployment pushes wages/prices up (higher inflation) in the short run.\nExam Shortcut: Phillips = Inflation vs Unemployment.\nCommon Trap: Laffer Curve plots tax rate vs tax revenue."
         },
         {
           "id": "eq27_ga_137",
@@ -1291,7 +1291,7 @@
           ],
           "ans": 2,
           "shortcut": "Atlantic=Hurricane, Pacific=Typhoon, Aus=Willy-Willy.",
-          "sol": "Concept: Regional tropical cyclone names.\nStep-by-Step: Indian Ocean = Cyclones; Atlantic = Hurricanes; W. Pacific = Typhoons; Australia = Willy-Willies.\nExam Shortcut: Atlantic=Hurricane, Pacific=Typhoon, Aus=Willy-Willy.\nCommon Trap: Tornadoes are small-diameter land funnel storms."
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Indian Ocean = Cyclones; Atlantic = Hurricanes; W. Pacific = Typhoons; Australia = Willy-Willies.\nExam Shortcut: Atlantic=Hurricane, Pacific=Typhoon, Aus=Willy-Willy.\nCommon Trap: Tornadoes are small-diameter land funnel storms."
         },
         {
           "id": "eq27_ga_080",
@@ -1307,7 +1307,7 @@
           ],
           "ans": 0,
           "shortcut": "3 HCl : 1 HNO₃ (remember H-C-L has 3 letters!).",
-          "sol": "Concept: Chemical properties of acids.\nStep-by-Step: 3 parts concentrated hydrochloric acid (HCl) : 1 part concentrated nitric acid (HNO₃).\nExam Shortcut: 3 HCl : 1 HNO₃ (remember H-C-L has 3 letters!).\nCommon Trap: Reversing the ratio to 3:1 HNO₃:HCl."
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: 3 parts concentrated hydrochloric acid (HCl) : 1 part concentrated nitric acid (HNO₃).\nExam Shortcut: 3 HCl : 1 HNO₃ (remember H-C-L has 3 letters!).\nCommon Trap: Reversing the ratio to 3:1 HNO₃:HCl."
         },
         {
           "id": "eq27_ga_066",
@@ -1323,7 +1323,7 @@
           ],
           "ans": 2,
           "shortcut": "Narasimham = Banking; Tendulkar = Poverty.",
-          "sol": "Concept: Economic committees of India.\nStep-by-Step: Narasimham Committees (1991 & 1998) reshaped banking; Kelkar = tax/PPP; Tendulkar = poverty line.\nExam Shortcut: Narasimham = Banking; Tendulkar = Poverty.\nCommon Trap: Picking committees unrelated to banking."
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Narasimham Committees (1991 & 1998) reshaped banking; Kelkar = tax/PPP; Tendulkar = poverty line.\nExam Shortcut: Narasimham = Banking; Tendulkar = Poverty.\nCommon Trap: Picking committees unrelated to banking."
         },
         {
           "id": "eq27_ga_161",
@@ -1339,7 +1339,7 @@
           ],
           "ans": 0,
           "shortcut": "Madhubani = Bihar; Warli = Maharashtra.",
-          "sol": "Concept: Traditional Indian folk paintings.\nStep-by-Step: Bihar = Madhubani; Maharashtra = Warli; Odisha = Pattachitra; Rajasthan = Phad; AP = Kalamkari.\nExam Shortcut: Madhubani = Bihar; Warli = Maharashtra.\nCommon Trap: Pattachitra is Odisha/West Bengal."
+          "sol": "Concept: Pair each dance, festival, monument, painting, or instrument directly with its home state, dynasty, or maestro.\nStep-by-Step: Bihar = Madhubani; Maharashtra = Warli; Odisha = Pattachitra; Rajasthan = Phad; AP = Kalamkari.\nExam Shortcut: Madhubani = Bihar; Warli = Maharashtra.\nCommon Trap: Pattachitra is Odisha/West Bengal."
         },
         {
           "id": "eq27_ga_143",
@@ -1355,7 +1355,7 @@
           ],
           "ans": 3,
           "shortcut": "Price ↑, Demand ↑ = Giffen (or Veblen luxury).",
-          "sol": "Concept: Demand elasticity exceptions.\nStep-by-Step: Giffen goods violate the Law of Demand because the negative income effect outweighs the substitution effect.\nExam Shortcut: Price ↑, Demand ↑ = Giffen (or Veblen luxury).\nCommon Trap: Normal goods always obey the inverse price-demand law."
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Giffen goods violate the Law of Demand because the negative income effect outweighs the substitution effect.\nExam Shortcut: Price ↑, Demand ↑ = Giffen (or Veblen luxury).\nCommon Trap: Normal goods always obey the inverse price-demand law."
         },
         {
           "id": "eq27_ga_077",
@@ -1371,7 +1371,7 @@
           ],
           "ans": 1,
           "shortcut": "B-i-carbonate = B-aking soda.",
-          "sol": "Concept: Everyday salts & formulas.\nStep-by-Step: NaHCO₃ = Baking soda; Na₂CO₃·10H₂O = Washing soda; CaOCl₂ = Bleaching powder; CaSO₄·½H₂O = Plaster of Paris.\nExam Shortcut: B-i-carbonate = B-aking soda.\nCommon Trap: Washing soda is sodium carbonate decahydrate."
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: NaHCO₃ = Baking soda; Na₂CO₃·10H₂O = Washing soda; CaOCl₂ = Bleaching powder; CaSO₄·½H₂O = Plaster of Paris.\nExam Shortcut: B-i-carbonate = B-aking soda.\nCommon Trap: Washing soda is sodium carbonate decahydrate."
         },
         {
           "id": "eq27_ga_130",
@@ -1387,7 +1387,7 @@
           ],
           "ans": 1,
           "shortcut": "Rupiya + GT Road = Sher Shah Suri.",
-          "sol": "Concept: Sur Empire reforms.\nStep-by-Step: Sher Shah Suri introduced the standardized silver Rupiya, copper Dam, and postal horse-relay system (Dak Chowki).\nExam Shortcut: Rupiya + GT Road = Sher Shah Suri.\nCommon Trap: Akbar later adopted much of Sher Shah's revenue model."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Sher Shah Suri introduced the standardized silver Rupiya, copper Dam, and postal horse-relay system (Dak Chowki).\nExam Shortcut: Rupiya + GT Road = Sher Shah Suri.\nCommon Trap: Akbar later adopted much of Sher Shah's revenue model."
         },
         {
           "id": "eq27_ga_082",
@@ -1403,7 +1403,7 @@
           ],
           "ans": 2,
           "shortcut": "Sankardev + Satras + Sattriya = Assam.",
-          "sol": "Concept: Classical dance origins.\nStep-by-Step: Vaishnava saint Srimanta Sankardev created Sattriya in Assam's Satras to spread Bhakti stories.\nExam Shortcut: Sankardev + Satras + Sattriya = Assam.\nCommon Trap: Manipuri is linked to Ras Lila of Manipur."
+          "sol": "Concept: Pair each dance, festival, monument, painting, or instrument directly with its home state, dynasty, or maestro.\nStep-by-Step: Vaishnava saint Srimanta Sankardev created Sattriya in Assam's Satras to spread Bhakti stories.\nExam Shortcut: Sankardev + Satras + Sattriya = Assam.\nCommon Trap: Manipuri is linked to Ras Lila of Manipur."
         },
         {
           "id": "eq27_ga_090",
@@ -1419,7 +1419,7 @@
           ],
           "ans": 0,
           "shortcut": "Project Cheetah = Kuno (MP).",
-          "sol": "Concept: Conservation programmes in India.\nStep-by-Step: Cheetahs from Namibia and South Africa were introduced into Kuno National Park (Sheopur, MP) starting in 2022.\nExam Shortcut: Project Cheetah = Kuno (MP).\nCommon Trap: Kanha & Bandhavgarh are tiger reserves."
+          "sol": "Concept: GA — Environment: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Cheetahs from Namibia and South Africa were introduced into Kuno National Park (Sheopur, MP) starting in 2022.\nExam Shortcut: Project Cheetah = Kuno (MP).\nCommon Trap: Kanha & Bandhavgarh are tiger reserves."
         },
         {
           "id": "eq27_ga_125",
@@ -1435,7 +1435,7 @@
           ],
           "ans": 0,
           "shortcut": "1905 Bengal Partition → Swadeshi.",
-          "sol": "Concept: Partition of Bengal (1905).\nStep-by-Step: Effective 16 October 1905, the partition sparked Swadeshi, boycott of British cloth, and national education institutions.\nExam Shortcut: 1905 Bengal Partition → Swadeshi.\nCommon Trap: Bengal partition was annulled in 1911 (Delhi Durbar)."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Effective 16 October 1905, the partition sparked Swadeshi, boycott of British cloth, and national education institutions.\nExam Shortcut: 1905 Bengal Partition → Swadeshi.\nCommon Trap: Bengal partition was annulled in 1911 (Delhi Durbar)."
         },
         {
           "id": "eq27_ga_062",
@@ -1451,7 +1451,7 @@
           ],
           "ans": 0,
           "shortcut": "5th FYP = Garibi Hatao (D.P. Dhar).",
-          "sol": "Concept: Five-Year Plans slogans.\nStep-by-Step: Garibi Hatao gained prominence during the 1971 election and underpinned the Fifth FYP (1974–78, D.P. Dhar model).\nExam Shortcut: 5th FYP = Garibi Hatao (D.P. Dhar).\nCommon Trap: 8th FYP focused on liberalization & human development."
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Garibi Hatao gained prominence during the 1971 election and underpinned the Fifth FYP (1974–78, D.P. Dhar model).\nExam Shortcut: 5th FYP = Garibi Hatao (D.P. Dhar).\nCommon Trap: 8th FYP focused on liberalization & human development."
         },
         {
           "id": "eq27_ga_127",
@@ -1467,7 +1467,7 @@
           ],
           "ans": 3,
           "shortcut": "Samudragupta = Veena + Napoleon of India.",
-          "sol": "Concept: Gupta golden age.\nStep-by-Step: Samudragupta's victories are recorded in Harishena's Prayag Prashasti (Allahabad Pillar inscription); coins depict him playing the Veena.\nExam Shortcut: Samudragupta = Veena + Napoleon of India.\nCommon Trap: Chandragupta II was 'Vikramaditya'."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Samudragupta's victories are recorded in Harishena's Prayag Prashasti (Allahabad Pillar inscription); coins depict him playing the Veena.\nExam Shortcut: Samudragupta = Veena + Napoleon of India.\nCommon Trap: Chandragupta II was 'Vikramaditya'."
         },
         {
           "id": "eq27_ga_104",
@@ -1483,7 +1483,7 @@
           ],
           "ans": 1,
           "shortcut": "1942 Cripps failed → Quit India ('Do or Die').",
-          "sol": "Concept: Freedom struggle chronology.\nStep-by-Step: Passed on 8 August 1942 at Gowalia Tank Maidan (Bombay) — also called August Kranti.\nExam Shortcut: 1942 Cripps failed → Quit India ('Do or Die').\nCommon Trap: Non-Cooperation was 1920; Civil Disobedience was 1930."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Passed on 8 August 1942 at Gowalia Tank Maidan (Bombay) — also called August Kranti.\nExam Shortcut: 1942 Cripps failed → Quit India ('Do or Die').\nCommon Trap: Non-Cooperation was 1920; Civil Disobedience was 1930."
         },
         {
           "id": "eq27_ga_164",
@@ -1499,7 +1499,7 @@
           ],
           "ans": 1,
           "shortcut": "MPC Chair = RBI Governor.",
-          "sol": "Concept: Monetary policy governance.\nStep-by-Step: MPC has 3 RBI officials + 3 Govt-nominated external members; RBI Governor chairs with a casting vote.\nExam Shortcut: MPC Chair = RBI Governor.\nCommon Trap: Finance Minister presents the Union Budget, not Repo votes."
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: MPC has 3 RBI officials + 3 Govt-nominated external members; RBI Governor chairs with a casting vote.\nExam Shortcut: MPC Chair = RBI Governor. — quickly verifies 'Governor of the RBI' under exam pressure.\nCommon Trap: Finance Minister presents the Union Budget, not Repo votes."
         },
         {
           "id": "eq27_ga_113",
@@ -1515,7 +1515,7 @@
           ],
           "ans": 3,
           "shortcut": "86th = Education (6–14 yrs).",
-          "sol": "Concept: Right to Education amendment.\nStep-by-Step: 86th Amendment added Art 21A, revised Art 45 (early childhood), and added the 11th Fundamental Duty (51A(k)).\nExam Shortcut: 86th = Education (6–14 yrs).\nCommon Trap: 93rd relates to OBC reservations in educational institutions."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: 86th Amendment added Art 21A, revised Art 45 (early childhood), and added the 11th Fundamental Duty (51A(k)).\nExam Shortcut: 86th = Education (6–14 yrs).\nCommon Trap: 93rd relates to OBC reservations in educational institutions."
         },
         {
           "id": "eq27_ga_131",
@@ -1531,7 +1531,7 @@
           ],
           "ans": 2,
           "shortcut": "Retreating monsoon rain = Tamil Nadu.",
-          "sol": "Concept: Indian monsoon reversal.\nStep-by-Step: During Oct–Dec, Northeast trade winds pick up moisture over the Bay of Bengal and strike the Coromandel Coast of Tamil Nadu.\nExam Shortcut: Retreating monsoon rain = Tamil Nadu.\nCommon Trap: Punjab receives winter rain from Western Disturbances."
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: During Oct–Dec, Northeast trade winds pick up moisture over the Bay of Bengal and strike the Coromandel Coast of Tamil Nadu.\nExam Shortcut: Retreating monsoon rain = Tamil Nadu.\nCommon Trap: Punjab receives winter rain from Western Disturbances."
         },
         {
           "id": "eq27_ga_092",
@@ -1547,7 +1547,7 @@
           ],
           "ans": 2,
           "shortcut": "63 = VP exists; 64 = RS Chair.",
-          "sol": "Concept: Union Executive.\nStep-by-Step: Art 63 creates the office of VP; Art 64 makes VP ex-officio RS Chairman; Art 66 covers election.\nExam Shortcut: 63 = VP exists; 64 = RS Chair.\nCommon Trap: Confusing 63 and 64."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Art 63 creates the office of VP; Art 64 makes VP ex-officio RS Chairman; Art 66 covers election.\nExam Shortcut: 63 = VP exists; 64 = RS Chair.\nCommon Trap: Double-check the exact wording of the question and rule out close Indian Polity distractors before finalizing."
         },
         {
           "id": "eq27_ga_135",
@@ -1563,7 +1563,7 @@
           ],
           "ans": 0,
           "shortcut": "Hottest = Venus (CO₂); Closest = Mercury.",
-          "sol": "Concept: Solar system facts.\nStep-by-Step: Venus rotates east→west (with Uranus) and its runaway CO₂ atmosphere keeps surface ~465°C — hotter than Mercury.\nExam Shortcut: Hottest = Venus (CO₂); Closest = Mercury.\nCommon Trap: Mercury is closest to Sun but has no thick atmosphere."
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Venus rotates east→west (with Uranus) and its runaway CO₂ atmosphere keeps surface ~465°C — hotter than Mercury.\nExam Shortcut: Hottest = Venus (CO₂); Closest = Mercury.\nCommon Trap: Mercury is closest to Sun but has no thick atmosphere."
         },
         {
           "id": "eq27_ga_121",
@@ -1579,7 +1579,7 @@
           ],
           "ans": 3,
           "shortcut": "1828 Brahmo = Ram Mohan Roy.",
-          "sol": "Concept: Bengal Renaissance.\nStep-by-Step: Raja Ram Mohan Roy ('Father of Modern India') founded Brahmo Sabha/Samaj in 1828 and helped abolish Sati (1829).\nExam Shortcut: 1828 Brahmo = Ram Mohan Roy.\nCommon Trap: Vivekananda founded Ramakrishna Mission (1897)."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Raja Ram Mohan Roy ('Father of Modern India') founded Brahmo Sabha/Samaj in 1828 and helped abolish Sati (1829).\nExam Shortcut: 1828 Brahmo = Ram Mohan Roy.\nCommon Trap: Vivekananda founded Ramakrishna Mission (1897)."
         },
         {
           "id": "eq27_ga_145",
@@ -1595,7 +1595,7 @@
           ],
           "ans": 3,
           "shortcut": "Light splits H₂O → O₂ out.",
-          "sol": "Concept: Plant photosynthesis.\nStep-by-Step: Photolysis of water (H₂O) releases O₂ while CO₂ is fixed into glucose during the Calvin cycle.\nExam Shortcut: Light splits H₂O → O₂ out.\nCommon Trap: Respiration consumes O₂ and releases CO₂."
+          "sol": "Concept: Distinguish organelle/hormone/vitamin functions clearly and watch common swapped pairs (xylem/phloem, pulmonary vein/artery).\nStep-by-Step: Photolysis of water (H₂O) releases O₂ while CO₂ is fixed into glucose during the Calvin cycle.\nExam Shortcut: Light splits H₂O → O₂ out. — quickly verifies 'Oxygen (O₂)' under exam pressure.\nCommon Trap: Respiration consumes O₂ and releases CO₂."
         },
         {
           "id": "eq27_ga_150",
@@ -1611,7 +1611,7 @@
           ],
           "ans": 1,
           "shortcut": "Same element, different form = Allotrope.",
-          "sol": "Concept: Carbon chemistry.\nStep-by-Step: Allotropes = same element, different physical structures (diamond sp³, graphite sp²). Isotopes = same atomic number, different mass.\nExam Shortcut: Same element, different form = Allotrope.\nCommon Trap: Isotopes differ in neutron count (e.g. C-12 vs C-14)."
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: Allotropes = same element, different physical structures (diamond sp³, graphite sp²). Isotopes = same atomic number, different mass.\nExam Shortcut: Same element, different form = Allotrope.\nCommon Trap: Isotopes differ in neutron count (e.g. C-12 vs C-14)."
         },
         {
           "id": "eq27_ga_105",
@@ -1627,7 +1627,7 @@
           ],
           "ans": 3,
           "shortcut": "Sundarbans (WB) = Sundari trees + Bengal Tiger.",
-          "sol": "Concept: Coastal mangroves & Ramsar sites.\nStep-by-Step: Spread across the Ganga-Brahmaputra-Meghna delta, Sundarbans is the world's largest mangrove forest.\nExam Shortcut: Sundarbans (WB) = Sundari trees + Bengal Tiger.\nCommon Trap: Bhitarkanika mangroves are in Odisha."
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Spread across the Ganga-Brahmaputra-Meghna delta, Sundarbans is the world's largest mangrove forest.\nExam Shortcut: Sundarbans (WB) = Sundari trees + Bengal Tiger.\nCommon Trap: Bhitarkanika mangroves are in Odisha."
         }
       ]
     }

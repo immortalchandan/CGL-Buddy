@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_02",
+  "title": "Daily Reasoning Sprint 02 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_r_mat_192",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n2  3  13\n4  2  17\n5  4  ?",
+          "opts": [
+            "38",
+            "46",
+            "41",
+            "43"
+          ],
+          "ans": 2,
+          "shortcut": "2×(c1×c2) + 1 = c3 ⇒ 41.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 2·(c1·c2)+1 works for Rows 1 & 2. Row 3 yields 41.\nExam Shortcut: 2×(c1×c2) + 1 = c3 ⇒ 41. — quickly verifies '41' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_ser_159",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next number in the series: 4, 9, 19, 39, 79, ?",
+          "opts": [
+            "161",
+            "158",
+            "157",
+            "159"
+          ],
+          "ans": 3,
+          "shortcut": "Rule: ×2 + 1 ⇒ 79×2+1 = 159.",
+          "sol": "Concept: When values roughly double each term, test ×2 ± c.\nStep-by-Step: Each term equals (previous × 2 + 1). So 79×2 + 1 = 159. Verify '159' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×2 + 1 ⇒ 79×2+1 = 159.\nCommon Trap: Doubling without adding 1 gives an off-by-one trap."
+        },
+        {
+          "id": "w2_r_mir_036",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "A wall clock reads 2:38. What time will its vertical plane mirror reflection show?",
+          "opts": [
+            "9:32",
+            "10:22",
+            "8:22",
+            "9:22"
+          ],
+          "ans": 3,
+          "shortcut": "11:60 − 2:38 = 9:22.",
+          "sol": "Concept: Vertical mirror reflects clock hands symmetrically across the 12–6 line.\nStep-by-Step: Subtract from 11:60: 11:60 − 2:38 = 9:22.\nExam Shortcut: 11:60 − 2:38 = 9:22. — quickly verifies '9:22' under exam pressure.\nCommon Trap: Forgetting to borrow 1 hour as 60 minutes gives wrong minutes."
+        },
+        {
+          "id": "w2_r_tri_190",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Choose the triad following the exact same rule as (12, 14, 340) and (13, 17, 458):",
+          "opts": [
+            "(15, 15, 450)",
+            "(15, 15, 456)",
+            "(15, 15, 454)",
+            "(15, 15, 448)"
+          ],
+          "ans": 0,
+          "shortcut": "a² + b² = c ⇒ 15²+15² = 450.",
+          "sol": "Concept: Check squares/sums on BOTH reference triads simultaneously.\nStep-by-Step: Both triads satisfy a²+b²=c. Applying to (15, 15) gives 450. Therefore, the correct option is '(15, 15, 450)'.\nExam Shortcut: a² + b² = c ⇒ 15²+15² = 450.\nCommon Trap: Rules verified on only one triad often fail on the second."
+        },
+        {
+          "id": "w2_r_op_007",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 30 ÷ 2 + 5 × 3 − 11, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-8",
+            "+8",
+            "-2",
+            "-12"
+          ],
+          "ans": 0,
+          "shortcut": "Orig=19, New=11 ⇒ -8.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 19. After swap = 11. Net delta = 11 − (19) = -8.\nExam Shortcut: Orig=19, New=11 ⇒ -8. — quickly verifies '-8' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_clk_124",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 8:50.",
+          "opts": [
+            "45°",
+            "65°",
+            "35°",
+            "55°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(8) − 5.5(50)| = 35°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×8 − 5.5×50| = 35° ⇒ smaller angle = 35°.\nExam Shortcut: |30(8) − 5.5(50)| = 35°. — quickly verifies '35°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_cal_081",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 21 March 2022?",
+          "opts": [
+            "Monday",
+            "Friday",
+            "Thursday",
+            "Sunday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Monday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Monday.\nExam Shortcut: Odd days mod 7 ⇒ Monday. — quickly verifies 'Monday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_op_021",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 58 ÷ 2 + 4 × 5 − 11, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "+18",
+            "-12",
+            "-22",
+            "-18"
+          ],
+          "ans": 3,
+          "shortcut": "Orig=38, New=20 ⇒ -18.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 38. After swap = 20. Net delta = 20 − (38) = -18.\nExam Shortcut: Orig=38, New=20 ⇒ -18. — quickly verifies '-18' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_ser2_174",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 6, 10, 19, 35, 60, ?",
+          "opts": [
+            "100",
+            "96",
+            "92",
+            "102"
+          ],
+          "ans": 1,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 96.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 60 + 36 = 96.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 96.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_clk_119",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 3:10.",
+          "opts": [
+            "35°",
+            "55°",
+            "45°",
+            "65°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(3) − 5.5(10)| = 35°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×3 − 5.5×10| = 35° ⇒ smaller angle = 35°.\nExam Shortcut: |30(3) − 5.5(10)| = 35°. — quickly verifies '35°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_op_005",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 26 ÷ 2 + 8 × 7 − 9, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "-98",
+            "-88",
+            "+94",
+            "-94"
+          ],
+          "ans": 3,
+          "shortcut": "Orig=60, New=-34 ⇒ -94.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 60. After swap = -34. Net delta = -34 − (60) = -94.\nExam Shortcut: Orig=60, New=-34 ⇒ -94. — quickly verifies '-94' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_mat_210",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n4  3  28\n4  4  36\n7  4  ?",
+          "opts": [
+            "57",
+            "60",
+            "62",
+            "65"
+          ],
+          "ans": 1,
+          "shortcut": "2×(c1×c2) + 4 = c3 ⇒ 60.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 2·(c1·c2)+4 works for Rows 1 & 2. Row 3 yields 60.\nExam Shortcut: 2×(c1×c2) + 4 = c3 ⇒ 60. — quickly verifies '60' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_rnk_233",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a queue of candidates (Batch #22), Candidate X stands 29th from the left and 23th from the right. How many total candidates are in the queue?",
+          "opts": [
+            "53",
+            "51",
+            "52",
+            "50"
+          ],
+          "ans": 1,
+          "shortcut": "L + R − 1 = 29 + 23 − 1 = 51.",
+          "sol": "Concept: Subtract 1 so the shared person is not counted twice.\nStep-by-Step: 29 + 23 − 1 = 51. Verify '51' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 29 + 23 − 1 = 51.\nCommon Trap: Answering 52 double-counts Candidate X."
+        },
+        {
+          "id": "w2_r_clk_133",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 5:50.",
+          "opts": [
+            "135°",
+            "155°",
+            "145°",
+            "125°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(5) − 5.5(50)| = 125°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×5 − 5.5×50| = 125° ⇒ smaller angle = 125°.\nExam Shortcut: |30(5) − 5.5(50)| = 125°. — quickly verifies '125°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_cal_113",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 05 September 2032?",
+          "opts": [
+            "Wednesday",
+            "Sunday",
+            "Thursday",
+            "Friday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Sunday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Sunday.\nExam Shortcut: Odd days mod 7 ⇒ Sunday. — quickly verifies 'Sunday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_op_025",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "In the expression 66 ÷ 2 + 8 × 3 − 8, if '+' and '−' are interchanged, find (New Value − Original Value).",
+          "opts": [
+            "+32",
+            "-32",
+            "-36",
+            "-26"
+          ],
+          "ans": 1,
+          "shortcut": "Orig=49, New=17 ⇒ -32.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly via BODMAS.\nStep-by-Step: Original = 49. After swap = 17. Net delta = 17 − (49) = -32.\nExam Shortcut: Orig=49, New=17 ⇒ -32. — quickly verifies '-32' under exam pressure.\nCommon Trap: Subtracting Original − New reverses the sign."
+        },
+        {
+          "id": "w2_r_cal_106",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 15 July 2030?",
+          "opts": [
+            "Sunday",
+            "Monday",
+            "Saturday",
+            "Friday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Monday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Monday.\nExam Shortcut: Odd days mod 7 ⇒ Monday. — quickly verifies 'Monday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_ser2_171",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 3, 7, 16, 32, 57, ?",
+          "opts": [
+            "93",
+            "97",
+            "99",
+            "89"
+          ],
+          "ans": 0,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 93.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 57 + 36 = 93.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 93.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_rnk_227",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a queue of candidates (Batch #16), Candidate X stands 23th from the left and 11th from the right. How many total candidates are in the queue?",
+          "opts": [
+            "32",
+            "33",
+            "35",
+            "34"
+          ],
+          "ans": 1,
+          "shortcut": "L + R − 1 = 23 + 11 − 1 = 33.",
+          "sol": "Concept: Subtract 1 so the shared person is not counted twice.\nStep-by-Step: 23 + 11 − 1 = 33. Verify '33' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: L + R − 1 = 23 + 11 − 1 = 33.\nCommon Trap: Answering 34 double-counts Candidate X."
+        },
+        {
+          "id": "w2_r_ser2_179",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 11, 15, 24, 40, 65, ?",
+          "opts": [
+            "97",
+            "107",
+            "105",
+            "101"
+          ],
+          "ans": 3,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 101.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 65 + 36 = 101.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 101.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_clk_127",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Calculate the smaller angle between the hour and minute hands of a clock at 11:50.",
+          "opts": [
+            "55°",
+            "65°",
+            "85°",
+            "75°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(11) − 5.5(50)| = 55°.",
+          "sol": "Concept: Relative hand speed = 5.5° per minute.\nStep-by-Step: |30×11 − 5.5×50| = 55° ⇒ smaller angle = 55°.\nExam Shortcut: |30(11) − 5.5(50)| = 55°. — quickly verifies '55°' under exam pressure.\nCommon Trap: Forgetting the hour hand moves 0.5° per minute."
+        },
+        {
+          "id": "w2_r_ser2_169",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Replace (?) in the series: 1, 5, 14, 30, 55, ?",
+          "opts": [
+            "87",
+            "97",
+            "91",
+            "95"
+          ],
+          "ans": 2,
+          "shortcut": "Square differences +4,+9,+16,+25,+36 ⇒ 91.",
+          "sol": "Concept: Always take first differences when numbers grow moderately.\nStep-by-Step: Differences are 2², 3², 4², 5². Next is 6² = 36 ⇒ 55 + 36 = 91.\nExam Shortcut: Square differences +4,+9,+16,+25,+36 ⇒ 91.\nCommon Trap: Using 5² again or adding 35 misses the square sequence."
+        },
+        {
+          "id": "w2_r_mat_208",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n2  4  26\n5  2  32\n5  5  ?",
+          "opts": [
+            "77",
+            "82",
+            "79",
+            "74"
+          ],
+          "ans": 0,
+          "shortcut": "3×(c1×c2) + 2 = c3 ⇒ 77.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 3·(c1·c2)+2 works for Rows 1 & 2. Row 3 yields 77.\nExam Shortcut: 3×(c1×c2) + 2 = c3 ⇒ 77. — quickly verifies '77' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        },
+        {
+          "id": "w2_r_cal_109",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "What exact day of the week falls on 15 July 2031?",
+          "opts": [
+            "Saturday",
+            "Tuesday",
+            "Monday",
+            "Thursday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Tuesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 yields Tuesday.\nExam Shortcut: Odd days mod 7 ⇒ Tuesday. — quickly verifies 'Tuesday' under exam pressure.\nCommon Trap: Missing Feb 29 inside leap years shifts March–December by 1 day."
+        },
+        {
+          "id": "w2_r_mat_209",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Find the missing number (?) in the 3×3 matrix:\n3  5  63\n6  3  75\n6  6  ?",
+          "opts": [
+            "152",
+            "147",
+            "149",
+            "144"
+          ],
+          "ans": 1,
+          "shortcut": "4×(c1×c2) + 3 = c3 ⇒ 147.",
+          "sol": "Concept: Find one row rule verified identically across both complete rows.\nStep-by-Step: Rule 4·(c1·c2)+3 works for Rows 1 & 2. Row 3 yields 147.\nExam Shortcut: 4×(c1×c2) + 3 = c3 ⇒ 147. — quickly verifies '147' under exam pressure.\nCommon Trap: Jumping straight to Row 3 without verifying Row 2 invites error."
+        }
+      ]
+    }
+  ]
+}

@@ -346,7 +346,7 @@
           ],
           "ans": 2,
           "shortcut": "Empty time = (A×B)/(B−A) = (12×18)/6 = 36 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/12 − 1/18 = 6/(216). Time to empty = 36 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (12×18)/6 = 36 hrs.\nCommon Trap: Subtracting 18 − 12 = 6 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/12 − 1/18 = 6/(216). Time to empty = 36 hours. Therefore, the correct option is '36 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (12×18)/6 = 36 hrs.\nCommon Trap: Subtracting 18 − 12 = 6 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m05_q22",
@@ -497,7 +497,7 @@
           ],
           "ans": 2,
           "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
-          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Low resistivity + easy drawing into wires directly explain copper's use.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Low resistivity + easy drawing into wires directly explain copper's use. Therefore, the correct option is 'Both A and R are true, and R explains A'.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
           "id": "eq27_m05_r06",
@@ -577,7 +577,7 @@
           ],
           "ans": 1,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: P > Q ≥ R = S gives P > S; R = S < T gives R < T.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: P > Q ≥ R = S gives P > S; R = S < T gives R < T. Therefore, the correct option is 'Both I and II are true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m05_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 0,
           "shortcut": "a² + b² = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² + b² = c: 4,6 → 52 and 5,7 → 74. Applying to (3, 8) gives (3, 8, 73).\nExam Shortcut: a² + b² = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² + b² = c: 4,6 → 52 and 5,7 → 74. Applying to (3, 8) gives (3, 8, 73).\nExam Shortcut: a² + b² = c — quickly verifies '(3, 8, 73)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m05_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 2,
           "shortcut": "|30(3) − 5.5(20)| = 20°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×3 − 5.5×20| = 20°. Smaller angle (≤180°) = 20°.\nExam Shortcut: |30(3) − 5.5(20)| = 20°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×3 − 5.5×20| = 20°. Smaller angle (≤180°) = 20°.\nExam Shortcut: |30(3) − 5.5(20)| = 20°. — quickly verifies '20°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m05_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 0,
           "shortcut": "Triplet (3, 4, 5) ⇒ 5 km North-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(3² + 4²) = 5 km in the North-East direction.\nExam Shortcut: Triplet (3, 4, 5) ⇒ 5 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(3² + 4²) = 5 km in the North-East direction. Therefore, the correct option is '5 km, North-East'.\nExam Shortcut: Triplet (3, 4, 5) ⇒ 5 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m05_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 1,
           "shortcut": "Total = L + R − 1 = 14 + 19 − 1 = 32.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 14 + 19 − 1 = 32.\nExam Shortcut: Total = L + R − 1 = 14 + 19 − 1 = 32.\nCommon Trap: Adding 14 + 19 = 33 counts Maya twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 14 + 19 − 1 = 32. Verify '32' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 14 + 19 − 1 = 32.\nCommon Trap: Adding 14 + 19 = 33 counts Maya twice."
         },
         {
           "id": "eq27_m05_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 0,
           "shortcut": "col1×col2 + col1 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 + col1 = col3 gives 15 in Row 1 and 15 in Row 2. Row 3 yields 24.\nExam Shortcut: col1×col2 + col1 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 + col1 = col3 gives 15 in Row 1 and 15 in Row 2. Row 3 yields 24.\nExam Shortcut: col1×col2 + col1 = col3 — quickly verifies '24' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m05_r24",
@@ -1164,7 +1164,7 @@
           ],
           "ans": 1,
           "shortcut": "Preposition + V-ing.",
-          "sol": "Concept: Gerund after preposition.\nStep-by-Step: After any preposition ('from', 'of', 'with', 'in'), use V-ing (gerund): 'from repeating'.\nExam Shortcut: Preposition + V-ing.\nCommon Trap: Using bare V1 after 'from'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: After any preposition ('from', 'of', 'with', 'in'), use V-ing (gerund): 'from repeating'.\nExam Shortcut: Preposition + V-ing. — quickly verifies '(C) — repeat → repeating' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
         },
         {
           "_dbId": "t1_2027_05_e20",
@@ -1234,7 +1234,7 @@
           ],
           "ans": 3,
           "shortcut": "Single dish/idea = Singular verb.",
-          "sol": "Concept: Single-idea compound subject.\nStep-by-Step: 'Bread and butter' representing one meal takes a singular verb ('is').\nExam Shortcut: Single dish/idea = Singular verb.\nCommon Trap: Always using plural after 'and'."
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Bread and butter' representing one meal takes a singular verb ('is'). Therefore, the correct option is '(A) — are → is'.\nExam Shortcut: Single dish/idea = Singular verb.\nCommon Trap: Always using plural after 'and'."
         },
         {
           "_dbId": "t1_2027_05_e24",
@@ -1295,7 +1295,7 @@
           "ans": 2,
           "shortcut": "Article 17 abolishes untouchability and makes its enforcement a punishable offence",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 17 abolishes untouchability and makes its enforcement a punishable offence.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 17."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 17 abolishes untouchability and makes its enforcement a punishable offence.\nExam Shortcut: Article 17 abolishes untouchability and makes its enforcement a punishable offence\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g2",
@@ -1347,7 +1347,7 @@
           ],
           "ans": 3,
           "shortcut": "32 = SC writs; 226 = HC writs.",
-          "sol": "Concept: Fundamental Rights enforcement.\nStep-by-Step: Article 32 lets citizens approach the Supreme Court directly for enforcement of Fundamental Rights via 5 writs.\nExam Shortcut: 32 = SC writs; 226 = HC writs.\nCommon Trap: Picking Article 21 (Right to Life)."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 32 lets citizens approach the Supreme Court directly for enforcement of Fundamental Rights via 5 writs.\nExam Shortcut: 32 = SC writs; 226 = HC writs.\nCommon Trap: Picking Article 21 (Right to Life)."
         },
         {
           "_dbId": "t1_2027_05_g5",
@@ -1401,7 +1401,7 @@
           "ans": 1,
           "shortcut": "DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937)",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Ireland."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937).\nExam Shortcut: DPSPs (Part IV, Articles 36–51) were borrowed from the Irish Constitution (1937)\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g8",
@@ -1455,7 +1455,7 @@
           "ans": 2,
           "shortcut": "Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 44."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code.\nExam Shortcut: Article 44 (DPSP) directs the State to endeavour to secure a Uniform Civil Code\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g11",
@@ -1563,7 +1563,7 @@
           "ans": 1,
           "shortcut": "Article 148 establishes the independent office of the CAG of India",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 148 establishes the independent office of the CAG of India.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Article 148."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 148 establishes the independent office of the CAG of India.\nExam Shortcut: Article 148 establishes the independent office of the CAG of India\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g17",
@@ -1581,7 +1581,7 @@
           "ans": 2,
           "shortcut": "The Attorney General of India (Article 76) is the highest law officer of the Union",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The Attorney General of India (Article 76) is the highest law officer of the Union.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Attorney General of India."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The Attorney General of India (Article 76) is the highest law officer of the Union.\nExam Shortcut: The Attorney General of India (Article 76) is the highest law officer of the Union\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g18",
@@ -1635,7 +1635,7 @@
           "ans": 1,
           "shortcut": "The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council)",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 101st Amendment."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council).\nExam Shortcut: The 101st Amendment Act (2016) introduced GST and Article 279A (GST Council)\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g21",
@@ -1653,7 +1653,7 @@
           "ans": 2,
           "shortcut": "The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 103rd Amendment."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation.\nExam Shortcut: The 103rd Amendment Act (2019) added Articles 15(6) and 16(6) for EWS reservation\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g22",
@@ -1671,7 +1671,7 @@
           "ans": 2,
           "shortcut": "Article 143 provides the Advisory Jurisdiction of the Supreme Court",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 143 provides the Advisory Jurisdiction of the Supreme Court.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 143."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 143 provides the Advisory Jurisdiction of the Supreme Court.\nExam Shortcut: Article 143 provides the Advisory Jurisdiction of the Supreme Court\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g23",
@@ -1689,7 +1689,7 @@
           "ans": 3,
           "shortcut": "Article 18 abolishes titles except military or academic distinctions",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 18 abolishes titles except military or academic distinctions.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Article 18."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 18 abolishes titles except military or academic distinctions.\nExam Shortcut: Article 18 abolishes titles except military or academic distinctions\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         },
         {
           "_dbId": "t1_2027_05_g24",
@@ -1725,7 +1725,7 @@
           "ans": 2,
           "shortcut": "Article 368 (Part XX) lays down the procedure for constitutional amendments",
           "shortcutWhy": "Polity & Constitution",
-          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Article 368 (Part XX) lays down the procedure for constitutional amendments.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Article 368."
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Article 368 (Part XX) lays down the procedure for constitutional amendments.\nExam Shortcut: Article 368 (Part XX) lays down the procedure for constitutional amendments\nCommon Trap: Double-check the exact wording of the question and rule out close Polity distractors before finalizing."
         }
       ]
     }

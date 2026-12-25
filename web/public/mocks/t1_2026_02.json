@@ -25,7 +25,7 @@
           "ans": 2,
           "shortcut": "Valid margin = 54% − 46% = 8% = 320 ⇒ Valid = 4,000; Cast = 4,000 + 140 = 4,140 = 90% ⇒ Total = 4,140 / 0.9 = 4,600",
           "shortcutWhy": "Working backwards from the 8% valid-vote margin avoids setting up nested equations and gives 4,600 in three clean steps.",
-          "sol": "Concept: Quant — Percentage (SSC CGL 2025/26 pattern).\nStep-by-Step: Winner = 54%, Loser = 46% of valid votes ⇒ Margin = 8% = 320 ⇒ Valid votes = 4,000.\nVotes cast = 4,000 + 140 = 4,140, which equals 90% of registered voters.\nTotal registered voters = 4,140 / 0.9 = 4,600.\nCommon Trap: Applying the second % change to the original base instead of the updated value. Correct answer: (C) 4,600."
+          "sol": "Concept: Quant — Percentage (SSC CGL 2025/26 pattern).\nStep-by-Step: Winner = 54%, Loser = 46% of valid votes ⇒ Margin = 8% = 320 ⇒ Valid votes = 4,000.\nVotes cast = 4,000 + 140 = 4,140, which equals 90% of registered voters.\nTotal registered voters = 4,140 / 0.9 = 4,600.\nExam Shortcut: Valid margin = 54% − 46% = 8% = 320 ⇒ Valid = 4,000; Cast = 4,000 + 140 = 4,140 = 90% ⇒ Total = 4,140 / 0.9 = 4,600\nCommon Trap: Applying the second % change to the original base instead of the updated value. Correct answer: (C) 4,600."
         },
         {
           "_dbId": "v86_m2_q02",
@@ -42,7 +42,7 @@
           "ans": 0,
           "shortcut": "9-12-15 right triangle ⇒ R = H/2 = 7.5 cm, r = (9+12−15)/2 = 3 cm ⇒ R : r = 7.5 : 3 = 5 : 2",
           "shortcutWhy": "For any right triangle, R = H/2 and r = (P+B−H)/2 give both radii mentally in 8 seconds.",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Hypotenuse H = √(9² + 12²) = 15 cm.\nCircumradius R = H/2 = 15/2 = 7.5 cm.\nInradius r = (9 + 12 − 15)/2 = 3 cm.\nRatio R : r = 7.5 : 3 = 5 : 2.\nCommon Trap: Watch whether the prompt asks for full chord/secant vs half-segment, or inradius vs circumradius. Correct answer: (A) 5 : 2."
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Hypotenuse H = √(9² + 12²) = 15 cm.\nCircumradius R = H/2 = 15/2 = 7.5 cm.\nInradius r = (9 + 12 − 15)/2 = 3 cm.\nRatio R : r = 7.5 : 3 = 5 : 2.\nExam Shortcut: 9-12-15 right triangle ⇒ R = H/2 = 7.5 cm, r = (9+12−15)/2 = 3 cm ⇒ R : r = 7.5 : 3 = 5 : 2\nCommon Trap: Watch whether the prompt asks for full chord/secant vs half-segment, or inradius vs circumradius. Correct answer: (A) 5 : 2."
         },
         {
           "_dbId": "v86_m2_q03",
@@ -59,7 +59,7 @@
           "ans": 1,
           "shortcut": "New weight = Replaced + (N × ΔAvg) = 28 + (15 × 1.2) = 28 + 18 = 46 kg",
           "shortcutWhy": "Every one of the 15 parcels gained 1.2 kg on average, so the new parcel must bring 15 × 1.2 = 18 kg extra above 28 kg.",
-          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Total weight increase = 15 × 1.2 = 18 kg.\nWeight of new parcel = 28 + 18 = 46 kg.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 46 kg."
+          "sol": "Concept: Average equals Sum ÷ Count. Use the deviation method around a neat base to avoid big multiplications.\nStep-by-Step: Total weight increase = 15 × 1.2 = 18 kg.\nWeight of new parcel = 28 + 18 = 46 kg.\nExam Shortcut: New weight = Replaced + (N × ΔAvg) = 28 + (15 × 1.2) = 28 + 18 = 46 kg\nCommon Trap: Reporting the old average instead of the new average, or forgetting to multiply ΔAvg by total count N."
         },
         {
           "_dbId": "v86_m2_q04",
@@ -76,7 +76,7 @@
           "ans": 1,
           "shortcut": "Gap (5−3) = 2 and (4−2) = 2 are equal ⇒ 2 units = ₹12,000 ⇒ 1 unit = ₹6,000 ⇒ A = 5 × 6,000 = ₹30,000",
           "shortcutWhy": "Checking the unit difference first (5−3 = 4−2 = 2) avoids cross-multiplication completely.",
-          "sol": "Concept: Quant — Ratio & Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Income ratio = 5 : 4, Expenditure ratio = 3 : 2.\nSavings in units: A = 5 − 3 = 2 units, B = 4 − 2 = 2 units.\n2 units = ₹12,000 ⇒ 1 unit = ₹6,000 ⇒ A's income = 5 × ₹6,000 = ₹30,000.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) ₹30,000."
+          "sol": "Concept: Quant — Ratio & Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Income ratio = 5 : 4, Expenditure ratio = 3 : 2.\nSavings in units: A = 5 − 3 = 2 units, B = 4 − 2 = 2 units.\n2 units = ₹12,000 ⇒ 1 unit = ₹6,000 ⇒ A's income = 5 × ₹6,000 = ₹30,000.\nExam Shortcut: Gap (5−3) = 2 and (4−2) = 2 are equal ⇒ 2 units = ₹12,000 ⇒ 1 unit = ₹6,000 ⇒ A = 5 × 6,000 = ₹30,000\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) ₹30,000."
         },
         {
           "_dbId": "v86_m2_q05",
@@ -93,7 +93,7 @@
           "ans": 0,
           "shortcut": "2πrh = 880 ⇒ r = 880/(2 × 22/7 × 20) = 7 cm ⇒ Volume = (CSA × r)/2 = (880 × 7)/2 = 3,080 cm³",
           "shortcutWhy": "Using Volume = (CSA × r)/2 after finding r = 7 saves re-multiplying π and height.",
-          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: CSA = 2πrh = 880 ⇒ 2 × (22/7) × r × 20 = 880 ⇒ r = 7 cm.\nVolume = πr²h = (22/7) × 49 × 20 = 3,080 cm³.\nCommon Trap: Mixing up CSA vs TSA, or cylinder πr²h vs cone (1/3)πr²h. Correct answer: (A) 3,080 cm³."
+          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: CSA = 2πrh = 880 ⇒ 2 × (22/7) × r × 20 = 880 ⇒ r = 7 cm.\nVolume = πr²h = (22/7) × 49 × 20 = 3,080 cm³.\nExam Shortcut: 2πrh = 880 ⇒ r = 880/(2 × 22/7 × 20) = 7 cm ⇒ Volume = (CSA × r)/2 = (880 × 7)/2 = 3,080 cm³\nCommon Trap: Mixing up CSA vs TSA, or cylinder πr²h vs cone (1/3)πr²h. Correct answer: (A) 3,080 cm³."
         },
         {
           "_dbId": "v86_m2_q06",
@@ -110,7 +110,7 @@
           "ans": 1,
           "shortcut": "a²+b²+c² = (a+b+c)² − 2(ab+bc+ca) = 81 − 52 = 29",
           "shortcutWhy": "Direct expansion of (a+b+c)² isolates the sum of squares in one mental subtraction: 81 − 52 = 29.",
-          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: (a + b + c)² = a² + b² + c² + 2(ab + bc + ca).\n9² = a² + b² + c² + 2(26) ⇒ a² + b² + c² = 81 − 52 = 29.\nCommon Trap: Forgetting the ± sign, cross-term 2ab, or subtracting vs adding 3k in cubes. Correct answer: (B) 29."
+          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: (a + b + c)² = a² + b² + c² + 2(ab + bc + ca).\n9² = a² + b² + c² + 2(26) ⇒ a² + b² + c² = 81 − 52 = 29.\nExam Shortcut: a²+b²+c² = (a+b+c)² − 2(ab+bc+ca) = 81 − 52 = 29\nCommon Trap: Forgetting the ± sign, cross-term 2ab, or subtracting vs adding 3k in cubes. Correct answer: (B) 29."
         },
         {
           "_dbId": "v86_m2_q07",
@@ -127,7 +127,7 @@
           "ans": 1,
           "shortcut": "Downstream D = 48/4 = 12 km/h; Upstream U = 48/6 = 8 km/h ⇒ Stream = (D − U)/2 = (12 − 8)/2 = 2 km/h",
           "shortcutWhy": "Using (D − U)/2 immediately isolates stream speed without solving simultaneous equations.",
-          "sol": "Concept: Quant — Boats & Streams (SSC CGL 2025/26 pattern).\nStep-by-Step: Downstream speed D = 48/4 = 12 km/h.\nUpstream speed U = 48/6 = 8 km/h.\nSpeed of stream = (D − U)/2 = (12 − 8)/2 = 2 km/h.\nCommon Trap: Double-check units, signs, and what the final question line asks. Correct answer: (B) 2.0 km/h."
+          "sol": "Concept: Quant — Boats & Streams (SSC CGL 2025/26 pattern).\nStep-by-Step: Downstream speed D = 48/4 = 12 km/h.\nUpstream speed U = 48/6 = 8 km/h.\nSpeed of stream = (D − U)/2 = (12 − 8)/2 = 2 km/h.\nExam Shortcut: Downstream D = 48/4 = 12 km/h; Upstream U = 48/6 = 8 km/h ⇒ Stream = (D − U)/2 = (12 − 8)/2 = 2 km/h\nCommon Trap: Double-check units, signs, and what the final question line asks. Correct answer: (B) 2.0 km/h."
         },
         {
           "_dbId": "v86_m2_q08",
@@ -144,7 +144,7 @@
           "ans": 1,
           "shortcut": "2 yr SI = 10,400 − 9,200 = ₹1,200 ⇒ 1 yr SI = ₹600 ⇒ 3 yr SI = ₹1,800 ⇒ P = 9,200 − 1,800 = ₹7,400",
           "shortcutWhy": "Because SI is constant every year, subtracting the two amounts gives exact annual interest without needing the rate R.",
-          "sol": "Concept: Quant — Simple Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: Interest for (5 − 3) = 2 years = ₹10,400 − ₹9,200 = ₹1,200.\nAnnual SI = ₹600, so 3 years' SI = ₹1,800.\nPrincipal = ₹9,200 − ₹1,800 = ₹7,400.\nCommon Trap: Treating compound interest as linear simple interest or forgetting compounding frequency. Correct answer: (B) ₹7,400."
+          "sol": "Concept: Quant — Simple Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: Interest for (5 − 3) = 2 years = ₹10,400 − ₹9,200 = ₹1,200.\nAnnual SI = ₹600, so 3 years' SI = ₹1,800.\nPrincipal = ₹9,200 − ₹1,800 = ₹7,400.\nExam Shortcut: 2 yr SI = 10,400 − 9,200 = ₹1,200 ⇒ 1 yr SI = ₹600 ⇒ 3 yr SI = ₹1,800 ⇒ P = 9,200 − 1,800 = ₹7,400\nCommon Trap: Treating compound interest as linear simple interest or forgetting compounding frequency. Correct answer: (B) ₹7,400."
         },
         {
           "_dbId": "v86_m2_q09",
@@ -161,7 +161,7 @@
           "ans": 1,
           "shortcut": "(tan 18°·tan 72°)(tan 36°·tan 54°) = 1×1 = 1; sin²35° + cos²35° = 1 ⇒ 1 + 1 = 2",
           "shortcutWhy": "Complementary pairs summing to 90° collapse both tan products and sin² sums to 1 instantly.",
-          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: tan 18° · tan 72° = 1 and tan 36° · tan 54° = 1.\nsin² 55° = cos² 35°, so sin² 35° + cos² 35° = 1.\nTotal = 1 + 1 = 2.\nCommon Trap: Confusing reciprocal ratios (sec/cos, tan/cot) or missing the sign in Quadrant II. Correct answer: (B) 2."
+          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: tan 18° · tan 72° = 1 and tan 36° · tan 54° = 1.\nsin² 55° = cos² 35°, so sin² 35° + cos² 35° = 1.\nTotal = 1 + 1 = 2.\nExam Shortcut: (tan 18°·tan 72°)(tan 36°·tan 54°) = 1×1 = 1; sin²35° + cos²35° = 1 ⇒ 1 + 1 = 2\nCommon Trap: Confusing reciprocal ratios (sec/cos, tan/cot) or missing the sign in Quadrant II. Correct answer: (B) 2."
         },
         {
           "_dbId": "v86_m2_q10",
@@ -178,7 +178,7 @@
           "ans": 1,
           "shortcut": "LCM(15,20,30) = 60 units ⇒ A=+4, B=+3, C=−2 ⇒ Net = +5 u/hr ⇒ Time = 60/5 = 12 hours",
           "shortcutWhy": "Assigning tank capacity = LCM(15,20,30) = 60 turns fraction addition into integer rates (4+3−2 = 5).",
-          "sol": "Concept: Quant — Pipes & Cisterns (SSC CGL 2025/26 pattern).\nStep-by-Step: Let tank capacity = 60 units.\nA fills +4 u/h, B fills +3 u/h, C empties −2 u/h.\nCombined rate = 4 + 3 − 2 = +5 u/h.\nTime to fill = 60 / 5 = 12 hours.\nCommon Trap: Double-check units, signs, and what the final question line asks. Correct answer: (B) 12 hours."
+          "sol": "Concept: Quant — Pipes & Cisterns (SSC CGL 2025/26 pattern).\nStep-by-Step: Let tank capacity = 60 units.\nA fills +4 u/h, B fills +3 u/h, C empties −2 u/h.\nCombined rate = 4 + 3 − 2 = +5 u/h.\nTime to fill = 60 / 5 = 12 hours.\nExam Shortcut: LCM(15,20,30) = 60 units ⇒ A=+4, B=+3, C=−2 ⇒ Net = +5 u/hr ⇒ Time = 60/5 = 12 hours\nCommon Trap: Double-check units, signs, and what the final question line asks. Correct answer: (B) 12 hours."
         },
         {
           "id": "orig26m2_01",
@@ -456,7 +456,7 @@
           "ans": 1,
           "shortcut": "Differences are +3, +6, +9, +12 ⇒ next difference is +15 ⇒ 41 + 15 = 56",
           "shortcutWhy": "Checking first differences immediately exposes multiples of 3 (+3, +6, +9, +12, +15).",
-          "sol": "Concept: Reasoning — Number Series. Read carefully before computing or eliminating options.\nStep-by-Step: 14−11=3, 20−14=6, 29−20=9, 41−29=12. Next difference = 15 ⇒ 41 + 15 = 56.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 56."
+          "sol": "Concept: Check first/second differences first; if values roughly double or triple, test ×k ± c.\nStep-by-Step: 14−11=3, 20−14=6, 29−20=9, 41−29=12. Next difference = 15 ⇒ 41 + 15 = 56.\nExam Shortcut: Differences are +3, +6, +9, +12 ⇒ next difference is +15 ⇒ 41 + 15 = 56\nCommon Trap: Double-check the exact wording of the question and rule out close Number Series distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_r02",
@@ -473,7 +473,7 @@
           "ans": 0,
           "shortcut": "Laptops ⊂ Devices ⊂ Portable ⇒ I definitely follows; Portable–Expensive overlap need not touch Laptops ⇒ II fails",
           "shortcutWhy": "Chain transitivity proves I immediately, while 'Some' on the outer circle never guarantees overlap with the innermost circle.",
-          "sol": "Concept: Reasoning — Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: Since all laptops are devices and all devices are portable, all laptops are definitely portable (I follows). Expensive may overlap only with portable non-laptops (II does not follow).\nCommon Trap: Treating a possibility ('can be') as false just because it doesn't hold in the default diagram. Correct answer: (A) Only Conclusion I follows."
+          "sol": "Concept: Reasoning — Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: Since all laptops are devices and all devices are portable, all laptops are definitely portable (I follows). Expensive may overlap only with portable non-laptops (II does not follow).\nExam Shortcut: Laptops ⊂ Devices ⊂ Portable ⇒ I definitely follows; Portable–Expensive overlap need not touch Laptops ⇒ II fails\nCommon Trap: Treating a possibility ('can be') as false just because it doesn't hold in the default diagram. Correct answer: (A) Only Conclusion I follows."
         },
         {
           "_dbId": "v86_m2_r03",
@@ -490,7 +490,7 @@
           "ans": 0,
           "shortcut": "Opposite letter pairs (sum = 27): W↔D, A↔Z, R↔I, M↔N ⇒ DZIN",
           "shortcutWhy": "Spotting C↔X and L↔O confirms the 27-complement opposite-pair rule; W↔D and M↔N lock DZIN immediately.",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter maps to its reverse alphabetical counterpart (A↔Z, B↔Y, …, M↔N): W→D, A→Z, R→I, M→N ⇒ DZIN.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) DZIN."
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter maps to its reverse alphabetical counterpart (A↔Z, B↔Y, …, M↔N): W→D, A→Z, R→I, M→N ⇒ DZIN.\nExam Shortcut: Opposite letter pairs (sum = 27): W↔D, A↔Z, R↔I, M↔N ⇒ DZIN\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) DZIN."
         },
         {
           "_dbId": "v86_m2_r04",
@@ -507,7 +507,7 @@
           "ans": 1,
           "shortcut": "Total = Top + Bottom − 1 = 17 + 28 − 1 = 44",
           "shortcutWhy": "Subtracting 1 removes the double-counting of Rohan's own position.",
-          "sol": "Concept: Reasoning — Order & Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: Total candidates = 17 + 28 − 1 = 44.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 44."
+          "sol": "Concept: Track left/right counts strictly and apply Total = L + R − 1 so the shared person is not double-counted.\nStep-by-Step: Total candidates = 17 + 28 − 1 = 44.\nExam Shortcut: Total = Top + Bottom − 1 = 17 + 28 − 1 = 44\nCommon Trap: Double-check the exact wording of the question and rule out close Order & Ranking distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_r05",
@@ -524,7 +524,7 @@
           "ans": 3,
           "shortcut": "6³=216, 7³=343, 8³=512, but 9³ = 729 (not 728) ⇒ 9 : 728",
           "shortcutWhy": "Knowing cubes up to 15 spots 9³ = 729 vs 728 in under 4 seconds.",
-          "sol": "Concept: Reasoning — Odd One Out. Read carefully before computing or eliminating options.\nStep-by-Step: 6³ = 216, 7³ = 343, 8³ = 512. However, 9³ = 729 ≠ 728, so 9 : 728 is the odd pair.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 9 : 728."
+          "sol": "Concept: Find the exact invariant shared by three options (cubes, primes, letter gaps, category) and pick the single outlier.\nStep-by-Step: 6³ = 216, 7³ = 343, 8³ = 512. However, 9³ = 729 ≠ 728, so 9 : 728 is the odd pair.\nExam Shortcut: 6³=216, 7³=343, 8³=512, but 9³ = 729 (not 728) ⇒ 9 : 728\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_r06",
@@ -541,7 +541,7 @@
           "ans": 1,
           "shortcut": "2027 is an ordinary year (no Feb 29 between Aug 2026 and Aug 2027) ⇒ +1 odd day ⇒ Saturday + 1 = Sunday",
           "shortcutWhy": "Advancing one non-leap year always shifts the exact same date forward by +1 weekday.",
-          "sol": "Concept: Reasoning — Clock & Calendar (SSC CGL 2025/26 pattern).\nStep-by-Step: From 15 Aug 2026 to 15 Aug 2027 is 365 days = 52 weeks + 1 odd day. Saturday + 1 = Sunday.\nCommon Trap: Assuming the hour hand stays frozen at the hour mark. Correct answer: (B) Sunday."
+          "sol": "Concept: Reasoning — Clock & Calendar (SSC CGL 2025/26 pattern).\nStep-by-Step: From 15 Aug 2026 to 15 Aug 2027 is 365 days = 52 weeks + 1 odd day. Saturday + 1 = Sunday.\nExam Shortcut: 2027 is an ordinary year (no Feb 29 between Aug 2026 and Aug 2027) ⇒ +1 odd day ⇒ Saturday + 1 = Sunday\nCommon Trap: Assuming the hour hand stays frozen at the hour mark. Correct answer: (B) Sunday."
         },
         {
           "_dbId": "v86_m2_r07",
@@ -558,7 +558,7 @@
           "ans": 0,
           "shortcut": "At least one = 38 + 29 − 12 = 55 ⇒ Neither = 60 − 55 = 5",
           "shortcutWhy": "Inclusion-exclusion n(A∪B) = n(A)+n(B)−n(A∩B) gives 55 instantly, leaving 60−55 = 5.",
-          "sol": "Concept: Reasoning — Venn Diagram (SSC CGL 2025/26 pattern).\nStep-by-Step: Students playing at least one sport = 38 + 29 − 12 = 55.\nStudents playing neither = 60 − 55 = 5.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) 5."
+          "sol": "Concept: Reasoning — Venn Diagram (SSC CGL 2025/26 pattern).\nStep-by-Step: Students playing at least one sport = 38 + 29 − 12 = 55.\nStudents playing neither = 60 − 55 = 5.\nExam Shortcut: At least one = 38 + 29 − 12 = 55 ⇒ Neither = 60 − 55 = 5\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) 5."
         },
         {
           "_dbId": "v86_m2_r08",
@@ -575,7 +575,7 @@
           "ans": 1,
           "shortcut": "'Only daughter of my mother' = Meera herself ⇒ Meera is his Mother",
           "shortcutWhy": "Replacing 'only daughter of my mother' directly with 'I/Meera' collapses the puzzle in 3 seconds.",
-          "sol": "Concept: Reasoning — Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: The only daughter of Meera's mother is Meera herself. Therefore, the man's mother is Meera.\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (B) Mother."
+          "sol": "Concept: Reasoning — Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: The only daughter of Meera's mother is Meera herself. Therefore, the man's mother is Meera.\nExam Shortcut: 'Only daughter of my mother' = Meera herself ⇒ Meera is his Mother\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (B) Mother."
         },
         {
           "_dbId": "v86_m2_r09",
@@ -592,7 +592,7 @@
           "ans": 0,
           "shortcut": "Rule: (Col 1 × Col 2) + Col 2? Check: 4×7+5=33; 5×6+5=35 ⇒ (A×B) + 5 ⇒ 8×5 + 5 = 45",
           "shortcutWhy": "Checking A×B against C (28→33 is +5; 30→35 is +5) reveals the constant +5 offset immediately.",
-          "sol": "Concept: Reasoning — Matrix / Missing Number. Read carefully before computing or eliminating options.\nStep-by-Step: Row 1: 4 × 7 + 5 = 33.\nRow 2: 5 × 6 + 5 = 35.\nRow 3: 8 × 5 + 5 = 45.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 45."
+          "sol": "Concept: Discover one row-wise or column-wise rule, verify it on BOTH complete rows, then apply to the missing cell.\nStep-by-Step: Row 1: 4 × 7 + 5 = 33.\nRow 2: 5 × 6 + 5 = 35.\nRow 3: 8 × 5 + 5 = 45.\nExam Shortcut: Rule: (Col 1 × Col 2) + Col 2? Check: 4×7+5=33; 5×6+5=35 ⇒ (A×B) + 5 ⇒ 8×5 + 5 = 45\nCommon Trap: Double-check the exact wording of the question and rule out close Matrix / Missing Number distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_r10",
@@ -609,7 +609,7 @@
           "ans": 0,
           "shortcut": "I directly remedies the root infrastructure fault; II is disproportionate and destructive ⇒ Only I follows",
           "shortcutWhy": "In SSC Course of Action questions, practical remedial fixes follow while extreme shutdowns never follow.",
-          "sol": "Concept: Reasoning — Analytical Reasoning (SSC CGL 2025/26 pattern).\nStep-by-Step: Course I is practical and directly addresses the root cause (power reliability). Course II is extreme and harmful to the economy.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) Only I follows."
+          "sol": "Concept: Reasoning — Analytical Reasoning (SSC CGL 2025/26 pattern).\nStep-by-Step: Course I is practical and directly addresses the root cause (power reliability). Course II is extreme and harmful to the economy.\nExam Shortcut: I directly remedies the root infrastructure fault; II is disproportionate and destructive ⇒ Only I follows\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) Only I follows."
         },
         {
           "id": "u26m2_r_36908",
@@ -887,7 +887,7 @@
           "ans": 2,
           "shortcut": "'Scarcely / Hardly' always pairs with 'when' (and inverted 'had + S'), NEVER 'than' (No sooner... than)",
           "shortcutWhy": "Correlative pair mismatch ('Scarcely... than' instead of 'when') is one of SSC CGL's highest-frequency grammar traps.",
-          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Scarcely' takes 'when' (not 'than') and requires subject-auxiliary inversion ('Scarcely had the finance minister... when...').\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) than opposition members."
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Scarcely' takes 'when' (not 'than') and requires subject-auxiliary inversion ('Scarcely had the finance minister... when...').\nExam Shortcut: 'Scarcely / Hardly' always pairs with 'when' (and inverted 'had + S'), NEVER 'than' (No sooner... than)\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) than opposition members."
         },
         {
           "_dbId": "v86_m2_e02",
@@ -904,7 +904,7 @@
           "ans": 1,
           "shortcut": "Ephemeral = short-lived / fleeting ⇒ Antonym = Enduring",
           "shortcutWhy": "Noting that 'short-term' in the sentence defines 'ephemeral', its exact opposite must mean long-lasting ('Enduring').",
-          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Ephemeral' means lasting for a very short time. Its antonym is 'enduring' (long-lasting).\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Enduring."
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Ephemeral' means lasting for a very short time. Its antonym is 'enduring' (long-lasting).\nExam Shortcut: Ephemeral = short-lived / fleeting ⇒ Antonym = Enduring\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Enduring."
         },
         {
           "_dbId": "v86_m2_e03",
@@ -921,7 +921,7 @@
           "ans": 1,
           "shortcut": "Modal Active (must + V1) ⇒ Modal Passive (must + be + V3)",
           "shortcutWhy": "Modals never change tense or word ('must' stays 'must', never 'should') and simply insert 'be + V3'.",
-          "sol": "Concept: English — Active-Passive. Read carefully before computing or eliminating options.\nStep-by-Step: Active: must + inspect → Passive: must + be + inspected.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Every incoming cargo container must be inspected by the customs authorities at the port.."
+          "sol": "Concept: English — Active-Passive: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: Active: must + inspect → Passive: must + be + inspected. Therefore, the correct option is 'Every incoming cargo container must be inspected by the customs authorities at the port.'.\nExam Shortcut: Modal Active (must + V1) ⇒ Modal Passive (must + be + V3)\nCommon Trap: Double-check the exact wording of the question and rule out close Active-Passive distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_e04",
@@ -938,7 +938,7 @@
           "ans": 0,
           "shortcut": "Pluto (wealth) + cracy (rule) = Plutocracy (Theocracy = priests; Bureaucracy = officials; Autocracy = one absolute ruler)",
           "shortcutWhy": "Root-word decoding ('pluto' = wealth, 'theo' = god, 'auto' = self) resolves all -cracy questions with 100% precision.",
-          "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Plutocracy' refers to government by the wealthy. 'Theocracy' is rule by religious leaders, and 'autocracy' is rule by one person with absolute power.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (A) Plutocracy."
+          "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Plutocracy' refers to government by the wealthy. 'Theocracy' is rule by religious leaders, and 'autocracy' is rule by one person with absolute power.\nExam Shortcut: Pluto (wealth) + cracy (rule) = Plutocracy (Theocracy = priests; Bureaucracy = officials; Autocracy = one absolute ruler)\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (A) Plutocracy."
         },
         {
           "_dbId": "v86_m2_e05",
@@ -955,7 +955,7 @@
           "ans": 2,
           "shortcut": "Double C + Double M: A-CC-O-MM-O-D-A-T-I-O-N",
           "shortcutWhy": "Remembering 'two Cs and two Ms' (like two rooms in an accommodation) eliminates every misspelled distractor.",
-          "sol": "Concept: English — Spelling. Read carefully before computing or eliminating options.\nStep-by-Step: The correct spelling is 'Accommodation' (double c, double m).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Accommodation."
+          "sol": "Concept: Watch classic SSC double-consonant traps, silent letters, and '-ence/-ance' or 'ie/ei' swaps.\nStep-by-Step: The correct spelling is 'Accommodation' (double c, double m).\nExam Shortcut: Double C + Double M: A-CC-O-MM-O-D-A-T-I-O-N\nCommon Trap: Double-check the exact wording of the question and rule out close Spelling distractors before finalizing."
         },
         {
           "_dbId": "v86_m2_e06",
@@ -972,7 +972,7 @@
           "ans": 1,
           "shortcut": "'Prefer' always takes 'to' (never 'than'): prefer X to Y",
           "shortcutWhy": "Just like senior/junior/inferior, 'prefer' uses 'to' for comparison, not 'than'.",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: The verb 'prefer' is followed by the preposition 'to' when comparing two nouns/gerunds: 'prefer X to Y'.\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (B) to subjective."
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: The verb 'prefer' is followed by the preposition 'to' when comparing two nouns/gerunds: 'prefer X to Y'.\nExam Shortcut: 'Prefer' always takes 'to' (never 'than'): prefer X to Y\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (B) to subjective."
         },
         {
           "_dbId": "v86_m2_e07",
@@ -989,7 +989,7 @@
           "ans": 1,
           "shortcut": "White elephant = expensive to maintain but practically useless",
           "shortcutWhy": "Classic SSC idiom anchor: expensive upkeep with minimal return.",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: 'A white elephant' refers to a possession that is useless or troublesome, especially one that is expensive to maintain.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) A costly possession that is burdensome to maintain and of little use."
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: 'A white elephant' refers to a possession that is useless or troublesome, especially one that is expensive to maintain.\nExam Shortcut: White elephant = expensive to maintain but practically useless\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) A costly possession that is burdensome to maintain and of little use."
         },
         {
           "_dbId": "v86_m2_e08",
@@ -1006,7 +1006,7 @@
           "ans": 1,
           "shortcut": "Universal scientific fact ⇒ NO tense backshift ('boils' stays 'boils')",
           "shortcutWhy": "Scientific truths and proverbs stay in Simple Present even when the reporting verb ('said') is in the past.",
-          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Because the reported clause states a universal scientific fact, its tense does not shift to past: 'water boils' remains unchanged.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) The teacher told the students that water boils at 100 degrees Celsius at standard atmospheric pressure.."
+          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Because the reported clause states a universal scientific fact, its tense does not shift to past: 'water boils' remains unchanged.\nExam Shortcut: Universal scientific fact ⇒ NO tense backshift ('boils' stays 'boils')\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) The teacher told the students that water boils at 100 degrees Celsius at standard atmospheric pressure.."
         },
         {
           "_dbId": "v86_m2_e09",
@@ -1023,7 +1023,7 @@
           "ans": 0,
           "shortcut": "Intro 'digital sensors' (Q) → 'These sensors' (S) → 'This real-time visibility' (P) → 'Consequently' (R) ⇒ Q-S-P-R",
           "shortcutWhy": "Two consecutive pronoun chains (sensors → These sensors; stream telemetry → This real-time visibility) lock Q-S-P-R without ambiguity.",
-          "sol": "Concept: English — Para-Jumbles (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces digital sensors; S connects via 'These sensors'; P refers to S's telemetry via 'This real-time visibility'; R concludes with 'Consequently'.\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) Q-S-P-R."
+          "sol": "Concept: English — Para-Jumbles (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces digital sensors; S connects via 'These sensors'; P refers to S's telemetry via 'This real-time visibility'; R concludes with 'Consequently'.\nExam Shortcut: Intro 'digital sensors' (Q) → 'These sensors' (S) → 'This real-time visibility' (P) → 'Consequently' (R) ⇒ Q-S-P-R\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) Q-S-P-R."
         },
         {
           "_dbId": "v86_m2_e10",
@@ -1040,7 +1040,7 @@
           "ans": 1,
           "shortcut": "Fixed pair: abstain FROM / refrain FROM",
           "shortcutWhy": "Both 'abstain' and 'refrain' strictly take 'from + V-ing'.",
-          "sol": "Concept: English — Prepositions (SSC CGL 2025/26 pattern).\nStep-by-Step: The verb 'abstain' is always followed by the preposition 'from' ('abstain from voting').\nCommon Trap: Avoid rushing past 'NOT', 'INCORRECT', or 'ANTONYM' instructions. Correct answer: (B) from."
+          "sol": "Concept: English — Prepositions (SSC CGL 2025/26 pattern).\nStep-by-Step: The verb 'abstain' is always followed by the preposition 'from' ('abstain from voting').\nExam Shortcut: Fixed pair: abstain FROM / refrain FROM\nCommon Trap: Avoid rushing past 'NOT', 'INCORRECT', or 'ANTONYM' instructions. Correct answer: (B) from."
         },
         {
           "id": "u26m2_e_37345",
@@ -1057,7 +1057,7 @@
           ],
           "ans": 0,
           "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
-          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Fastidious = very attentive to accuracy and detail (fussy).\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Fussy."
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Fastidious = very attentive to accuracy and detail (fussy). Therefore, the correct option is 'Fussy'.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Fussy."
         },
         {
           "id": "u26m2_e_37131",
@@ -1318,7 +1318,7 @@
           "ans": 2,
           "shortcut": "Art. 32 = FRs only (✓); Art. 226 = FRs + other legal rights (wider than SC) (✓) ⇒ Both 1 and 2",
           "shortcutWhy": "Many aspirants mistakenly assume the Supreme Court has wider writ power; High Courts under Art. 226 cover both Fundamental and ordinary legal rights.",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 32 empowers the Supreme Court strictly for Fundamental Rights, while Article 226 allows High Courts to issue writs for Fundamental Rights as well as any other legal purpose.\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Both 1 and 2."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 32 empowers the Supreme Court strictly for Fundamental Rights, while Article 226 allows High Courts to issue writs for Fundamental Rights as well as any other legal purpose.\nExam Shortcut: Art. 32 = FRs only (✓); Art. 226 = FRs + other legal rights (wider than SC) (✓) ⇒ Both 1 and 2\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Both 1 and 2."
         },
         {
           "_dbId": "v86_m2_g02",
@@ -1335,7 +1335,7 @@
           "ans": 0,
           "shortcut": "Gross→Net (−Depreciation); Market Price→Factor Cost (−Net Indirect Taxes) ⇒ GNP_MP − Dep − NIT",
           "shortcutWhy": "Memorizing the two universal transitions (Gross−Dep=Net; MP−NIT=FC) lets you derive any National Income identity on the spot.",
-          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: NNP at Market Price = GNP at Market Price − Depreciation. Subtracting Net Indirect Taxes (Indirect Taxes − Subsidies) gives NNP at Factor Cost.\nCommon Trap: Confusing Fiscal Deficit (excl. borrowings) with Revenue Deficit or WPI vs CPI-C. Correct answer: (A) GNP at Market Price − Depreciation − Net Indirect Taxes."
+          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: NNP at Market Price = GNP at Market Price − Depreciation. Subtracting Net Indirect Taxes (Indirect Taxes − Subsidies) gives NNP at Factor Cost.\nExam Shortcut: Gross→Net (−Depreciation); Market Price→Factor Cost (−Net Indirect Taxes) ⇒ GNP_MP − Dep − NIT\nCommon Trap: Confusing Fiscal Deficit (excl. borrowings) with Revenue Deficit or WPI vs CPI-C. Correct answer: (A) GNP at Market Price − Depreciation − Net Indirect Taxes."
         },
         {
           "_dbId": "v86_m2_g03",
@@ -1352,7 +1352,7 @@
           "ans": 2,
           "shortcut": "1st=Ajatashatru (Rajgriha), 2nd=Kalasoka (Vaishali), 3rd=Ashoka (Pataliputra), 4th=Kanishka (Kashmir)",
           "shortcutWhy": "The mnemonic R-V-P-K (Rajgriha, Vaishali, Pataliputra, Kashmir) maps Ashoka straight to the Third Council.",
-          "sol": "Concept: GA — Ancient History (SSC CGL 2025/26 pattern).\nStep-by-Step: The Third Buddhist Council was held around 250 BCE at Pataliputra under Ashoka, presided over by Moggaliputta Tissa, compiling the Abhidhamma Pitaka.\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) Third Buddhist Council."
+          "sol": "Concept: GA — Ancient History (SSC CGL 2025/26 pattern).\nStep-by-Step: The Third Buddhist Council was held around 250 BCE at Pataliputra under Ashoka, presided over by Moggaliputta Tissa, compiling the Abhidhamma Pitaka.\nExam Shortcut: 1st=Ajatashatru (Rajgriha), 2nd=Kalasoka (Vaishali), 3rd=Ashoka (Pataliputra), 4th=Kanishka (Kashmir)\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) Third Buddhist Council."
         },
         {
           "_dbId": "v86_m2_g04",
@@ -1369,7 +1369,7 @@
           "ans": 1,
           "shortcut": "Zoji La = Srinagar–Leh (Nathu La = Sikkim; Shipki La = Himachal; Bomdi La = Arunachal)",
           "shortcutWhy": "Eliminating the three Eastern/Himachal passes leaves Zoji La as the sole Ladakh–Kashmir gateway.",
-          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Zoji La is a high mountain pass in the Himalayas located on NH-1 connecting Srinagar and Leh.\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (B) Zoji La."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Zoji La is a high mountain pass in the Himalayas located on NH-1 connecting Srinagar and Leh.\nExam Shortcut: Zoji La = Srinagar–Leh (Nathu La = Sikkim; Shipki La = Himachal; Bomdi La = Arunachal)\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (B) Zoji La."
         },
         {
           "_dbId": "v86_m2_g05",
@@ -1386,7 +1386,7 @@
           "ans": 1,
           "shortcut": "Baking soda = Sodium Bicarbonate (NaHCO₃); Washing soda = Na₂CO₃·10H₂O",
           "shortcutWhy": "The 'B' in Baking matches 'Bi' in Bicarbonate (NaHCO₃), preventing the classic washing-soda swap.",
-          "sol": "Concept: GA — Chemistry (SSC CGL 2025/26 pattern).\nStep-by-Step: Baking soda is Sodium Hydrogen Carbonate / Sodium Bicarbonate (NaHCO₃). Sodium carbonate (Na₂CO₃) is washing soda.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (B) Sodium bicarbonate (NaHCO₃)."
+          "sol": "Concept: GA — Chemistry (SSC CGL 2025/26 pattern).\nStep-by-Step: Baking soda is Sodium Hydrogen Carbonate / Sodium Bicarbonate (NaHCO₃). Sodium carbonate (Na₂CO₃) is washing soda.\nExam Shortcut: Baking soda = Sodium Bicarbonate (NaHCO₃); Washing soda = Na₂CO₃·10H₂O\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (B) Sodium bicarbonate (NaHCO₃)."
         },
         {
           "_dbId": "v86_m2_g06",
@@ -1403,7 +1403,7 @@
           "ans": 2,
           "shortcut": "Lysosome = Suicidal bag (Mitochondria = Powerhouse; Ribosome = Protein factory)",
           "shortcutWhy": "'Lyso-' means split/dissolve, linking Lysosome directly to digestive enzymes that break down worn-out cell parts.",
-          "sol": "Concept: GA — Biology (SSC CGL 2025/26 pattern).\nStep-by-Step: Lysosomes contain powerful hydrolytic enzymes capable of digesting cellular waste and even the cell itself if damaged.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (C) Lysosome."
+          "sol": "Concept: GA — Biology (SSC CGL 2025/26 pattern).\nStep-by-Step: Lysosomes contain powerful hydrolytic enzymes capable of digesting cellular waste and even the cell itself if damaged.\nExam Shortcut: Lysosome = Suicidal bag (Mitochondria = Powerhouse; Ribosome = Protein factory)\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (C) Lysosome."
         },
         {
           "_dbId": "v86_m2_g07",
@@ -1420,7 +1420,7 @@
           "ans": 1,
           "shortcut": "Art. 40 = Village Panchayats (Gandhian DPSP); Art. 44 = UCC; Art. 39A = Free Legal Aid",
           "shortcutWhy": "Article 40 is the cornerstone Gandhian Directive Principle tested across almost every SSC CGL cycle.",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 40 under Directive Principles of State Policy (Part IV) directs the State to take steps to organize village panchayats.\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (B) Article 40."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 40 under Directive Principles of State Policy (Part IV) directs the State to take steps to organize village panchayats.\nExam Shortcut: Art. 40 = Village Panchayats (Gandhian DPSP); Art. 44 = UCC; Art. 39A = Free Legal Aid\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (B) Article 40."
         },
         {
           "_dbId": "v86_m2_g08",
@@ -1437,7 +1437,7 @@
           "ans": 1,
           "shortcut": "Resistance = Ohm (Ω); Conductance = Siemens; Inductance = Henry; Magnetic Flux Density = Tesla",
           "shortcutWhy": "By Ohm's Law (R = V/I), resistance is measured in Ohms, while its reciprocal (conductance) is Siemens.",
-          "sol": "Concept: GA — Physics (SSC CGL 2025/26 pattern).\nStep-by-Step: Electrical resistance is measured in Ohms (Ω). Siemens measures conductance, Henry measures inductance, and Tesla measures magnetic flux density.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (B) Ohm."
+          "sol": "Concept: GA — Physics (SSC CGL 2025/26 pattern).\nStep-by-Step: Electrical resistance is measured in Ohms (Ω). Siemens measures conductance, Henry measures inductance, and Tesla measures magnetic flux density.\nExam Shortcut: Resistance = Ohm (Ω); Conductance = Siemens; Inductance = Henry; Magnetic Flux Density = Tesla\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (B) Ohm."
         },
         {
           "_dbId": "v86_m2_g09",
@@ -1454,7 +1454,7 @@
           "ans": 1,
           "shortcut": "Knighthood = Rabindranath Tagore (Mahatma Gandhi returned the Kaiser-i-Hind medal)",
           "shortcutWhy": "Separating Tagore (Knighthood) from Gandhi (Kaiser-i-Hind) avoids the most common 1919 distractor.",
-          "sol": "Concept: GA — Modern History (SSC CGL 2025/26 pattern).\nStep-by-Step: Rabindranath Tagore renounced his Knighthood in May 1919 protesting the Jallianwala Bagh massacre; Mahatma Gandhi returned his Kaiser-i-Hind medal in 1920.\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (B) Rabindranath Tagore."
+          "sol": "Concept: GA — Modern History (SSC CGL 2025/26 pattern).\nStep-by-Step: Rabindranath Tagore renounced his Knighthood in May 1919 protesting the Jallianwala Bagh massacre; Mahatma Gandhi returned his Kaiser-i-Hind medal in 1920.\nExam Shortcut: Knighthood = Rabindranath Tagore (Mahatma Gandhi returned the Kaiser-i-Hind medal)\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (B) Rabindranath Tagore."
         },
         {
           "_dbId": "v86_m2_g10",
@@ -1471,7 +1471,7 @@
           "ans": 1,
           "shortcut": "Ozone Layer & Jet flights = Stratosphere (Weather = Troposphere; Meteors burn = Mesosphere)",
           "shortcutWhy": "Stratosphere houses ~90% of atmospheric ozone (15–35 km altitude), absorbing harmful UV-B radiation.",
-          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: The ozone layer is located primarily in the lower Stratosphere, where it absorbs most of the Sun's ultraviolet radiation.\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (B) Stratosphere."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: The ozone layer is located primarily in the lower Stratosphere, where it absorbs most of the Sun's ultraviolet radiation.\nExam Shortcut: Ozone Layer & Jet flights = Stratosphere (Weather = Troposphere; Meteors burn = Mesosphere)\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (B) Stratosphere."
         },
         {
           "id": "u26m2_g_36558",

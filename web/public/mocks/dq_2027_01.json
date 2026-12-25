@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_01",
+  "title": "Daily Quant Sprint 01 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_q_pipe_220",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 15 hours, but a leak at the base causes filling to take 20 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "60 hrs",
+            "5 hrs",
+            "65 hrs",
+            "35 hrs"
+          ],
+          "ans": 0,
+          "shortcut": "(15×20)/(20−15) = 60 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/15 − 1/20 = 5/300 ⇒ empty time = 60 hours. Therefore, the correct option is '60 hrs'.\nExam Shortcut: (15×20)/(20−15) = 60 hrs. — quickly verifies '60 hrs' under exam pressure.\nCommon Trap: Subtracting 20 − 15 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_disc_158",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "After giving a 10% discount on Marked Price, a seller still earns 20% profit. If the Marked Price is ₹1440, find the Cost Price.",
+          "opts": [
+            "₹980",
+            "₹1200",
+            "₹1296",
+            "₹1080"
+          ],
+          "ans": 3,
+          "shortcut": "CP/MP = 90/120 ⇒ CP = ₹1080.",
+          "sol": "Concept: CP:MP Golden Ratio = (100 − D%) : (100 + P%).\nStep-by-Step: CP = 1440 × (100−10)/(100+20) = 1440 × 90/120 = ₹1080.\nExam Shortcut: CP/MP = 90/120 ⇒ CP = ₹1080.\nCommon Trap: Applying profit and discount on the same base destroys the ratio."
+        },
+        {
+          "id": "w2_q_conc_033",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two concentric circles have radii 25 cm and 7 cm. Find the full length of a chord of the outer circle that touches the inner circle tangentially.",
+          "opts": [
+            "48 cm",
+            "46 cm",
+            "24 cm",
+            "52 cm"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (7,24,25) ⇒ full chord = 2×24 = 48 cm.",
+          "sol": "Concept: The radius drawn to the point of tangency bisects the chord perpendicularly.\nStep-by-Step: Half-chord = √(25² − 7²) = √576 = 24 cm. Full chord = 2 × 24 = 48 cm.\nExam Shortcut: Triplet (7,24,25) ⇒ full chord = 2×24 = 48 cm.\nCommon Trap: Stopping at 24 cm forgets to double the half-chord."
+        },
+        {
+          "id": "w2_q_mix_184",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "From 80 L of pure milk, 8 L is drawn and replaced with water twice. How many litres of pure milk remain?",
+          "opts": [
+            "63.3 L",
+            "64.8 L",
+            "66.8 L",
+            "64 L"
+          ],
+          "ans": 1,
+          "shortcut": "80 × (72/80)² = 64.8 L.",
+          "sol": "Concept: Repeated replacement leaves Final = Initial × (1 − x/V)^n.\nStep-by-Step: After 2 cycles: 80 × (0.90)² = 64.8 litres. Therefore, the correct option is '64.8 L'.\nExam Shortcut: 80 × (72/80)² = 64.8 L. — quickly verifies '64.8 L' under exam pressure.\nCommon Trap: Subtracting 16 L linearly ignores water drawn in cycle 2."
+        },
+        {
+          "id": "w2_q_cyl_067",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Find the volume (in cm³) of a solid right circular cylinder having base radius 7 cm and height 12 cm (take π = 22/7).",
+          "opts": [
+            "1848 cm³",
+            "1694 cm³",
+            "2002 cm³",
+            "616 cm³"
+          ],
+          "ans": 0,
+          "shortcut": "Base πr² = 154 × 12 = 1848 cm³ (divisible by 11!).",
+          "sol": "Concept: Cylinder Volume = πr²h. Use r=7k base areas: 154, 616, 1386.\nStep-by-Step: V = (22/7) × 7² × 12 = 154 × 12 = 1848 cm³.\nExam Shortcut: Base πr² = 154 × 12 = 1848 cm³ (divisible by 11!).\nCommon Trap: Dividing by 3 (616) computes a cone's volume instead of a cylinder."
+        },
+        {
+          "id": "w2_q_pl_155",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 45 pens equals the selling price of 36 pens, find the exact profit percentage.",
+          "opts": [
+            "25%",
+            "29%",
+            "21%",
+            "20%"
+          ],
+          "ans": 0,
+          "shortcut": "(45−36)/36×100 = 25%.",
+          "sol": "Concept: Flip coefficients: CP×A = SP×B ⇒ SP/CP = A/B.\nStep-by-Step: Profit = (45−36)/36 × 100 = 25%.\nExam Shortcut: (45−36)/36×100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by CP-count instead of SP-count flips profit onto SP."
+        },
+        {
+          "id": "w2_q_conc_029",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two concentric circles have radii 13 cm and 5 cm. Find the full length of a chord of the outer circle that touches the inner circle tangentially.",
+          "opts": [
+            "22 cm",
+            "24 cm",
+            "12 cm",
+            "28 cm"
+          ],
+          "ans": 1,
+          "shortcut": "Triplet (5,12,13) ⇒ full chord = 2×12 = 24 cm.",
+          "sol": "Concept: The radius drawn to the point of tangency bisects the chord perpendicularly.\nStep-by-Step: Half-chord = √(13² − 5²) = √144 = 12 cm. Full chord = 2 × 12 = 24 cm.\nExam Shortcut: Triplet (5,12,13) ⇒ full chord = 2×12 = 24 cm.\nCommon Trap: Stopping at 12 cm forgets to double the half-chord."
+        },
+        {
+          "id": "w2_q_di_253",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Study annual output (tonnes):\n2023: P = 206, Q = 154\n2024: P = 220, Q = 190\n2025: P = 234, Q = 226\nTotal output of Plant P is what percentage more than Plant Q?",
+          "opts": [
+            "11.79%",
+            "19.79%",
+            "15.79%",
+            "13.64%"
+          ],
+          "ans": 2,
+          "shortcut": "Sum P=660, Sum Q=570 ⇒ (90/570)×100 = 15.79%.",
+          "sol": "Concept: Percentage 'more than Q' always divides the difference by Q.\nStep-by-Step: P − Q = 660 − 570 = 90. % more = (90/570) × 100 = 15.79%.\nExam Shortcut: Sum P=660, Sum Q=570 ⇒ (90/570)×100 = 15.79%.\nCommon Trap: Dividing by Plant P gives '% less than P' instead."
+        },
+        {
+          "id": "w2_q_avg_195",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Average",
+          "q": "The average weight of 14 workers rises by 1.5 kg when a new worker replaces one weighing 50 kg. Find the new worker's weight.",
+          "opts": [
+            "69.5 kg",
+            "51.5 kg",
+            "71 kg",
+            "75 kg"
+          ],
+          "ans": 2,
+          "shortcut": "New = 50 + (14×1.5) = 71 kg.",
+          "sol": "Concept: Replacement preserves group size N: New = Replaced ± (N × ΔAvg).\nStep-by-Step: Weight gain = 14 × 1.5 = 21 kg. New worker = 50 + 21 = 71 kg.\nExam Shortcut: New = 50 + (14×1.5) = 71 kg.\nCommon Trap: Forgetting to multiply ΔAvg by total group count N."
+        },
+        {
+          "id": "w2_q_coord_011",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the area (in sq. units) of △ABC with vertices A(6, 1), B(16, 1), and C(11, 7).",
+          "opts": [
+            "60",
+            "30",
+            "36",
+            "26"
+          ],
+          "ans": 1,
+          "shortcut": "Horizontal base AB=10, height=6 ⇒ ½×10×6=30.",
+          "sol": "Concept: When two vertices share the same y-coordinate, their segment forms a horizontal base.\nStep-by-Step: Base AB = 10 units, perpendicular height from C = 6 units. Area = ½ × 10 × 6 = 30 sq. units.\nExam Shortcut: Horizontal base AB=10, height=6 ⇒ ½×10×6=30.\nCommon Trap: Forgetting the ½ factor doubles the triangle area."
+        },
+        {
+          "id": "w2_q_tan_024",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "From an external point P, a secant intersects a circle at A and B with PA = 3 cm and AB = 9 cm. What is the tangent length PT from P?",
+          "opts": [
+            "6 cm",
+            "10 cm",
+            "8 cm",
+            "5 cm"
+          ],
+          "ans": 0,
+          "shortcut": "PT² = PA×PB = 3×12 = 36 ⇒ PT = 6 cm.",
+          "sol": "Concept: Tangent-Secant Theorem: PT² = PA × PB (using full secant PB, not just chord AB).\nStep-by-Step: Compute PB = PA + AB = 3 + 9 = 12 cm. Then PT = √(3 × 12) = 6 cm.\nExam Shortcut: PT² = PA×PB = 3×12 = 36 ⇒ PT = 6 cm.\nCommon Trap: Multiplying PA × AB instead of PA × (PA + AB) is the #1 circle trap."
+        },
+        {
+          "id": "w2_q_cyl_071",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Find the volume (in cm³) of a solid right circular cylinder having base radius 14 cm and height 12 cm (take π = 22/7).",
+          "opts": [
+            "7392 cm³",
+            "7546 cm³",
+            "2464 cm³",
+            "7238 cm³"
+          ],
+          "ans": 0,
+          "shortcut": "Base πr² = 616 × 12 = 7392 cm³ (divisible by 11!).",
+          "sol": "Concept: Cylinder Volume = πr²h. Use r=7k base areas: 154, 616, 1386.\nStep-by-Step: V = (22/7) × 14² × 12 = 616 × 12 = 7392 cm³.\nExam Shortcut: Base πr² = 616 × 12 = 7392 cm³ (divisible by 11!).\nCommon Trap: Dividing by 3 (2464) computes a cone's volume instead of a cylinder."
+        },
+        {
+          "id": "w2_q_inc_039",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In △ABC, ∠A = 52°. If the internal angle bisectors of ∠B and ∠C intersect at the incentre I, find the measure of ∠BIC.",
+          "opts": [
+            "116°",
+            "64°",
+            "128°",
+            "104°"
+          ],
+          "ans": 0,
+          "shortcut": "∠BIC = 90° + A/2 = 90° + 26° = 116°.",
+          "sol": "Concept: Internal angle bisectors meet at incentre I, forming ∠BIC = 90° + ∠A/2.\nStep-by-Step: Divide ∠A by 2 to get 26°. Add 90°: 90° + 26° = 116°.\nExam Shortcut: ∠BIC = 90° + A/2 = 90° + 26° = 116°.\nCommon Trap: Using 90° − A/2 computes the excentre angle, not incentre."
+        },
+        {
+          "id": "w2_q_inc_046",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In △ABC, ∠A = 80°. If the internal angle bisectors of ∠B and ∠C intersect at the incentre I, find the measure of ∠BIC.",
+          "opts": [
+            "50°",
+            "142°",
+            "118°",
+            "130°"
+          ],
+          "ans": 3,
+          "shortcut": "∠BIC = 90° + A/2 = 90° + 40° = 130°.",
+          "sol": "Concept: Internal angle bisectors meet at incentre I, forming ∠BIC = 90° + ∠A/2.\nStep-by-Step: Divide ∠A by 2 to get 40°. Add 90°: 90° + 40° = 130°.\nExam Shortcut: ∠BIC = 90° + A/2 = 90° + 40° = 130°.\nCommon Trap: Using 90° − A/2 computes the excentre angle, not incentre."
+        },
+        {
+          "id": "w2_q_stat_237",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "For a moderately skewed dataset, mean = 22 and median = 26. Find the empirical mode.",
+          "opts": [
+            "30",
+            "34",
+            "38",
+            "14"
+          ],
+          "ans": 1,
+          "shortcut": "3(26) − 2(22) = 34.",
+          "sol": "Concept: Empirical rule connects Mode, Median, and Mean: Mode = 3·Median − 2·Mean.\nStep-by-Step: Mode = 3 × 26 − 2 × 22 = 78 − 44 = 34.\nExam Shortcut: 3(26) − 2(22) = 34. — quickly verifies '34' under exam pressure.\nCommon Trap: Swapping Mean and Median gives the wrong skewness side."
+        },
+        {
+          "id": "w2_q_rem_129",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "What is the remainder when (52^54 + 15) is divided by 53?",
+          "opts": [
+            "17",
+            "16",
+            "15",
+            "18"
+          ],
+          "ans": 1,
+          "shortcut": "52 ≡ −1 (mod 53), (−1)^54 = +1 ⇒ 16.",
+          "sol": "Concept: Negative remainders collapse bases near the divisor into ±1.\nStep-by-Step: 52 ≡ −1 (mod 53). Even exponent gives +1. Add 15 ⇒ 16 (mod 53).\nExam Shortcut: 52 ≡ −1 (mod 53), (−1)^54 = +1 ⇒ 16.\nCommon Trap: Leaving a negative remainder violates [0, d−1]."
+        },
+        {
+          "id": "w2_q_trig_091",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the maximum possible value of the expression (12 sin θ + 16 cos θ + 15) for any real angle θ.",
+          "opts": [
+            "35",
+            "43",
+            "20",
+            "-5"
+          ],
+          "ans": 0,
+          "shortcut": "Max = √(12²+16²) + 15 = 20 + 15 = 35.",
+          "sol": "Concept: The range of a·sinθ + b·cosθ is [−√(a²+b²), +√(a²+b²)].\nStep-by-Step: √(144 + 256) = 20. Adding constant 15 gives 35.\nExam Shortcut: Max = √(12²+16²) + 15 = 20 + 15 = 35.\nCommon Trap: Adding 12+16+15 assumes sinθ=cosθ=1 simultaneously, which is impossible."
+        },
+        {
+          "id": "w2_q_tw_209",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A can complete a job in 10 days and B in 15 days. Working together from Day 1, in how many days will they finish?",
+          "opts": [
+            "25 days",
+            "6 days",
+            "12.5 days",
+            "8 days"
+          ],
+          "ans": 1,
+          "shortcut": "LCM=30: 30/(3+2) = 6 days.",
+          "sol": "Concept: Set Total Work = LCM of days so efficiencies stay clean integers.\nStep-by-Step: A=3 u/day, B=2 u/day, combined=5 u/day. Time = 30/5 = 6 days.\nExam Shortcut: LCM=30: 30/(3+2) = 6 days. — quickly verifies '6 days' under exam pressure.\nCommon Trap: Averaging day counts gives completely wrong combined times."
+        },
+        {
+          "id": "w2_q_amgm_098",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "For an acute angle θ, what is the MINIMUM value of (1 tan²θ + 16 cot²θ)?",
+          "opts": [
+            "12",
+            "17",
+            "4",
+            "8"
+          ],
+          "ans": 3,
+          "shortcut": "AM-GM: 2√(1×16) = 8.",
+          "sol": "Concept: Since tan²θ and cot²θ are positive reciprocals, AM ≥ GM yields minimum 2√(ab).\nStep-by-Step: Minimum = 2 × √(1 × 16) = 2 × 4 = 8.\nExam Shortcut: AM-GM: 2√(1×16) = 8. — quickly verifies '8' under exam pressure.\nCommon Trap: Taking a + b = 17 ignores optimization when tan²θ = √(b/a)."
+        },
+        {
+          "id": "w2_q_trig_090",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the maximum possible value of the expression (9 sin θ + 12 cos θ + 12) for any real angle θ.",
+          "opts": [
+            "33",
+            "-3",
+            "27",
+            "15"
+          ],
+          "ans": 2,
+          "shortcut": "Max = √(9²+12²) + 12 = 15 + 12 = 27.",
+          "sol": "Concept: The range of a·sinθ + b·cosθ is [−√(a²+b²), +√(a²+b²)].\nStep-by-Step: √(81 + 144) = 15. Adding constant 12 gives 27.\nExam Shortcut: Max = √(9²+12²) + 12 = 15 + 12 = 27.\nCommon Trap: Adding 9+12+12 assumes sinθ=cosθ=1 simultaneously, which is impossible."
+        },
+        {
+          "id": "w2_q_inr_050",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "A right-angled triangle has legs 6 cm and 8 cm with hypotenuse 10 cm. What is its inradius (r)?",
+          "opts": [
+            "5 cm",
+            "2 cm",
+            "3 cm",
+            "4 cm"
+          ],
+          "ans": 1,
+          "shortcut": "r = (6+8−10)/2 = 2 cm.",
+          "sol": "Concept: For any right triangle, inradius r = (P + B − H)/2 and circumradius R = H/2.\nStep-by-Step: Substitute P=6, B=8, H=10: r = (6+8−10)/2 = 2 cm.\nExam Shortcut: r = (6+8−10)/2 = 2 cm. — quickly verifies '2 cm' under exam pressure.\nCommon Trap: Giving 5 cm computes circumradius R instead of inradius r."
+        },
+        {
+          "id": "w2_q_mix_185",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "From 100 L of pure milk, 10 L is drawn and replaced with water twice. How many litres of pure milk remain?",
+          "opts": [
+            "81 L",
+            "79.5 L",
+            "80 L",
+            "83 L"
+          ],
+          "ans": 0,
+          "shortcut": "100 × (90/100)² = 81 L.",
+          "sol": "Concept: Repeated replacement leaves Final = Initial × (1 − x/V)^n.\nStep-by-Step: After 2 cycles: 100 × (0.90)² = 81 litres. Therefore, the correct option is '81 L'.\nExam Shortcut: 100 × (90/100)² = 81 L. — quickly verifies '81 L' under exam pressure.\nCommon Trap: Subtracting 20 L linearly ignores water drawn in cycle 2."
+        },
+        {
+          "id": "w2_q_mix_187",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "From 50 L of pure milk, 10 L is drawn and replaced with water twice. How many litres of pure milk remain?",
+          "opts": [
+            "34 L",
+            "30.5 L",
+            "30 L",
+            "32 L"
+          ],
+          "ans": 3,
+          "shortcut": "50 × (40/50)² = 32 L.",
+          "sol": "Concept: Repeated replacement leaves Final = Initial × (1 − x/V)^n.\nStep-by-Step: After 2 cycles: 50 × (0.80)² = 32 litres. Therefore, the correct option is '32 L'.\nExam Shortcut: 50 × (40/50)² = 32 L. — quickly verifies '32 L' under exam pressure.\nCommon Trap: Subtracting 20 L linearly ignores water drawn in cycle 2."
+        },
+        {
+          "id": "w2_q_pl_151",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 30 pens equals the selling price of 24 pens, find the exact profit percentage.",
+          "opts": [
+            "25%",
+            "29%",
+            "21%",
+            "20%"
+          ],
+          "ans": 0,
+          "shortcut": "(30−24)/24×100 = 25%.",
+          "sol": "Concept: Flip coefficients: CP×A = SP×B ⇒ SP/CP = A/B.\nStep-by-Step: Profit = (30−24)/24 × 100 = 25%.\nExam Shortcut: (30−24)/24×100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by CP-count instead of SP-count flips profit onto SP."
+        },
+        {
+          "id": "w2_q_tw_216",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A can complete a job in 12 days and B in 36 days. Working together from Day 1, in how many days will they finish?",
+          "opts": [
+            "11 days",
+            "48 days",
+            "24 days",
+            "9 days"
+          ],
+          "ans": 3,
+          "shortcut": "LCM=36: 36/(3+1) = 9 days.",
+          "sol": "Concept: Set Total Work = LCM of days so efficiencies stay clean integers.\nStep-by-Step: A=3 u/day, B=1 u/day, combined=4 u/day. Time = 36/4 = 9 days.\nExam Shortcut: LCM=36: 36/(3+1) = 9 days. — quickly verifies '9 days' under exam pressure.\nCommon Trap: Averaging day counts gives completely wrong combined times."
+        }
+      ]
+    }
+  ]
+}

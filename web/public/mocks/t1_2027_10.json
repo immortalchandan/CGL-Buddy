@@ -346,7 +346,7 @@
           ],
           "ans": 2,
           "shortcut": "Empty time = (A×B)/(B−A) = (14×21)/7 = 42 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/14 − 1/21 = 7/(294). Time to empty = 42 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (14×21)/7 = 42 hrs.\nCommon Trap: Subtracting 21 − 14 = 7 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/14 − 1/21 = 7/(294). Time to empty = 42 hours. Therefore, the correct option is '42 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (14×21)/7 = 42 hrs.\nCommon Trap: Subtracting 21 − 14 = 7 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m10_q22",
@@ -497,7 +497,7 @@
           ],
           "ans": 2,
           "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
-          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Warm rising land air draws cooler dense air inward from the sea.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Warm rising land air draws cooler dense air inward from the sea. Therefore, the correct option is 'Both A and R are true, and R explains A'.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
           "id": "eq27_m10_r06",
@@ -577,7 +577,7 @@
           ],
           "ans": 3,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: D ≤ E < F = G ⇒ D < G. E < F = G ≤ H ⇒ E < H (not just ≤).\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: D ≤ E < F = G ⇒ D < G. E < F = G ≤ H ⇒ E < H (not just ≤). Therefore, the correct option is 'Only I is true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m10_r11",
@@ -673,7 +673,7 @@
           ],
           "ans": 0,
           "shortcut": "2(a + b) + 1 = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2(a + b) + 1 = c: 4,7 → 23 and 5,9 → 29. Applying to (6, 8) gives (6, 8, 29).\nExam Shortcut: 2(a + b) + 1 = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2(a + b) + 1 = c: 4,7 → 23 and 5,9 → 29. Applying to (6, 8) gives (6, 8, 29).\nExam Shortcut: 2(a + b) + 1 = c — quickly verifies '(6, 8, 29)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m10_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 2,
           "shortcut": "|30(9) − 5.5(30)| = 105°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×9 − 5.5×30| = 105°. Smaller angle (≤180°) = 105°.\nExam Shortcut: |30(9) − 5.5(30)| = 105°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×9 − 5.5×30| = 105°. Smaller angle (≤180°) = 105°.\nExam Shortcut: |30(9) − 5.5(30)| = 105°. — quickly verifies '105°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m10_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 0,
           "shortcut": "Triplet (12, 16, 20) ⇒ 20 km South-East.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(12² + 16²) = 20 km in the South-East direction.\nExam Shortcut: Triplet (12, 16, 20) ⇒ 20 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(12² + 16²) = 20 km in the South-East direction. Therefore, the correct option is '20 km, South-East'.\nExam Shortcut: Triplet (12, 16, 20) ⇒ 20 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m10_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 1,
           "shortcut": "Total = L + R − 1 = 13 + 18 − 1 = 30.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 13 + 18 − 1 = 30.\nExam Shortcut: Total = L + R − 1 = 13 + 18 − 1 = 30.\nCommon Trap: Adding 13 + 18 = 31 counts Vikram twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 13 + 18 − 1 = 30. Verify '30' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 13 + 18 − 1 = 30.\nCommon Trap: Adding 13 + 18 = 31 counts Vikram twice."
         },
         {
           "id": "eq27_m10_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 2,
           "shortcut": "col1² − col2² = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² − col2² = col3 gives 16 in Row 1 and 20 in Row 2. Row 3 yields 45.\nExam Shortcut: col1² − col2² = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² − col2² = col3 gives 16 in Row 1 and 20 in Row 2. Row 3 yields 45.\nExam Shortcut: col1² − col2² = col3 — quickly verifies '45' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m10_r24",
@@ -838,7 +838,7 @@
             "about document verification."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Each of + plural noun' takes a singular verb ('has been').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) applicants have been.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Each of + plural noun' takes a singular verb ('has been'). Therefore, the correct option is 'applicants have been'.\nExam Shortcut: 'Each of + plural noun' takes a singular verb ('has been').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Each of + plural noun' takes a singular verb ('has been').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e1"
@@ -872,7 +872,7 @@
             "but he could not"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Although/Though' pairs with 'yet' or a comma—never with 'but'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) but he could not.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Although/Though' pairs with 'yet' or a comma—never with 'but'. Therefore, the correct option is 'but he could not'.\nExam Shortcut: 'Although/Though' pairs with 'yet' or a comma—never with 'but'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Although/Though' pairs with 'yet' or a comma—never with 'but'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e3"
@@ -906,7 +906,7 @@
             "than the first shift."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Preposition 'Between' takes objective case pronouns: 'Between you and me'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Between you and I,.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Preposition 'Between' takes objective case pronouns: 'Between you and me'. Therefore, the correct option is 'Between you and I,'.\nExam Shortcut: Preposition 'Between' takes objective case pronouns\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Preposition 'Between' takes objective case pronouns",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e5"
@@ -957,7 +957,7 @@
             "the top hundred."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'congratulate someone ON something', never 'for'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) for securing an.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'congratulate someone ON something', never 'for'. Therefore, the correct option is 'for securing an'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e8"
@@ -974,7 +974,7 @@
             "well before time."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Never use 'of' after 'Despite' (use 'Despite' alone or 'In spite of').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Despite of the heavy.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Never use 'of' after 'Despite' (use 'Despite' alone or 'In spite of'). Therefore, the correct option is 'Despite of the heavy'.\nExam Shortcut: Never use 'of' after 'Despite' (use 'Despite' alone or 'In spite of').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Never use 'of' after 'Despite' (use 'Despite' alone or 'In spite of').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e9"
@@ -1008,7 +1008,7 @@
             "The sceneries of"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Scenery' is uncountable (never 'sceneries') and takes singular verb 'attracts'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) The sceneries of.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Scenery' is uncountable (never 'sceneries') and takes singular verb 'attracts'.\nExam Shortcut: 'Scenery' is uncountable (never 'sceneries') and takes singular verb 'attracts'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Scenery' is uncountable (never 'sceneries') and takes singular verb 'attracts'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e11"
@@ -1025,7 +1025,7 @@
             "you adjust your plan?"
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Superfluous: never use 'Supposing' and 'if' together—use either one.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Supposing if the exam.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Superfluous: never use 'Supposing' and 'if' together—use either one. Therefore, the correct option is 'Supposing if the exam'.\nExam Shortcut: Superfluous\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Superfluous",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e12"
@@ -1042,7 +1042,7 @@
             "very first attempt."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Slang/superfluous error: 'cousin' never takes 'brother' or 'sister'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) My cousin brother.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Slang/superfluous error: 'cousin' never takes 'brother' or 'sister'. Therefore, the correct option is 'My cousin brother'.\nExam Shortcut: Slang/superfluous error\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Slang/superfluous error",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e13"
@@ -1059,7 +1059,7 @@
             "final two minutes."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed structure: 'prevent someone FROM + V-ing' ('from making').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) to make a hasty.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed structure: 'prevent someone FROM + V-ing' ('from making'). Therefore, the correct option is 'to make a hasty'.\nExam Shortcut: Fixed structure\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed structure",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e14"
@@ -1076,7 +1076,7 @@
             "than Patna during"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Parallel comparison: compare climate with climate → 'than that of Patna'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) than Patna during.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Parallel comparison: compare climate with climate → 'than that of Patna'. Therefore, the correct option is 'than Patna during'.\nExam Shortcut: Parallel comparison\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Parallel comparison",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e15"
@@ -1093,7 +1093,7 @@
             "next Monday morning."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) to meet the newly.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting'). Therefore, the correct option is 'to meet the newly'.\nExam Shortcut: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Look forward to' ends in preposition 'to' → takes gerund ('to meeting').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e16"
@@ -1110,7 +1110,7 @@
             "exam-hall execution."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Neither of + plural noun' takes a singular verb ('was').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) proposed solutions were.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Neither of + plural noun' takes a singular verb ('was'). Therefore, the correct option is 'proposed solutions were'.\nExam Shortcut: 'Neither of + plural noun' takes a singular verb ('was').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Neither of + plural noun' takes a singular verb ('was').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e17"
@@ -1144,7 +1144,7 @@
             "She availed of"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Avail' requires a reflexive pronoun before 'of': 'availed herself of'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) She availed of.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Avail' requires a reflexive pronoun before 'of': 'availed herself of'. Therefore, the correct option is 'She availed of'.\nExam Shortcut: 'Avail' requires a reflexive pronoun before 'of'\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Avail' requires a reflexive pronoun before 'of'",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e19"
@@ -1161,7 +1161,7 @@
             "fraud across districts."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Police' is always plural → takes 'have'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) The police has.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Police' is always plural → takes 'have'. Therefore, the correct option is 'The police has'.\nExam Shortcut: 'Police' is always plural → takes 'have'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Police' is always plural → takes 'have'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e20"
@@ -1195,7 +1195,7 @@
             "minutes while studying."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Addicted' takes 'to + V-ing' ('addicted to checking').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) with checking his.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Addicted' takes 'to + V-ing' ('addicted to checking'). Therefore, the correct option is 'with checking his'.\nExam Shortcut: 'Addicted' takes 'to + V-ing' ('addicted to checking').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Addicted' takes 'to + V-ing' ('addicted to checking').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e22"
@@ -1212,7 +1212,7 @@
             "have struggled with"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Many a + singular noun' ALWAYS takes a singular verb ('has struggled').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) have struggled with.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Many a + singular noun' ALWAYS takes a singular verb ('has struggled'). Therefore, the correct option is 'have struggled with'.\nExam Shortcut: 'Many a + singular noun' ALWAYS takes a singular verb ('has struggled').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Many a + singular noun' ALWAYS takes a singular verb ('has struggled').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e23"
@@ -1229,7 +1229,7 @@
             "the first round."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Enough' as an adverb comes AFTER the adjective it modifies: 'smart enough'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) She is enough smart.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Enough' as an adverb comes AFTER the adjective it modifies: 'smart enough'.\nExam Shortcut: 'Enough' as an adverb comes AFTER the adjective it modifies\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Enough' as an adverb comes AFTER the adjective it modifies",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_10_e24"
@@ -1371,7 +1371,7 @@
             "Karnaprayag"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Devprayag (Uttarakhand) is the confluence of Alaknanda and Bhagirathi.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Devprayag.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Devprayag (Uttarakhand) is the confluence of Alaknanda and Bhagirathi.\nExam Shortcut: Devprayag (Uttarakhand) is the confluence of Alaknanda and Bhagirathi\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Devprayag (Uttarakhand) is the confluence of Alaknanda and Bhagirathi",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_10_g7"
@@ -1388,7 +1388,7 @@
             "Lipulekh"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Zoji La (on NH-1) connects Srinagar (Kashmir) to Leh (Ladakh).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Zoji La.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Zoji La (on NH-1) connects Srinagar (Kashmir) to Leh (Ladakh).\nExam Shortcut: Zoji La (on NH-1) connects Srinagar (Kashmir) to Leh (Ladakh)\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Zoji La (on NH-1) connects Srinagar (Kashmir) to Leh (Ladakh)",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_10_g8"
@@ -1405,7 +1405,7 @@
             "Bomdi La"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Nathu La and Jelep La are located in Sikkim.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Nathu La.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Nathu La and Jelep La are located in Sikkim.\nExam Shortcut: Nathu La and Jelep La are located in Sikkim\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Nathu La and Jelep La are located in Sikkim",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_10_g9"
@@ -1541,7 +1541,7 @@
             "Exosphere"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: The Mesosphere reaches temperatures as low as −90°C and burns up incoming meteors.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Mesosphere.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: The Mesosphere reaches temperatures as low as −90°C and burns up incoming meteors.\nExam Shortcut: The Mesosphere reaches temperatures as low as −90°C and burns up incoming meteors\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "The Mesosphere reaches temperatures as low as −90°C and burns up incoming meteors",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_10_g17"
@@ -1645,7 +1645,7 @@
           ],
           "ans": 3,
           "shortcut": "Safety Valve = Lala Lajpat Rai.",
-          "sol": "Concept: Historiography of INC formation.\nStep-by-Step: Lala Lajpat Rai argued in 'Young India' (1916) that A.O. Hume formed the INC as a British safety valve.\nExam Shortcut: Safety Valve = Lala Lajpat Rai.\nCommon Trap: A.O. Hume was the founder, not the critic."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Lala Lajpat Rai argued in 'Young India' (1916) that A.O. Hume formed the INC as a British safety valve.\nExam Shortcut: Safety Valve = Lala Lajpat Rai.\nCommon Trap: A.O. Hume was the founder, not the critic."
         },
         {
           "subject": "GA",

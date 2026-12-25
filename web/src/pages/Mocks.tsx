@@ -135,7 +135,7 @@ export function Mocks() {
   const [mode, setMode] = useState<DailyMode>('FULL');
   const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
   const [tab, setTab] = useState<'daily' | 'queue' | 'custom' | 'history'>('daily');
-  const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2'>('ALL');
+  const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2' | 'QUANT' | 'REA'>('ALL');
 
   // Custom Mock Builder state
   const [customSubjs, setCustomSubjs] = useState<string[]>(['Quant', 'Reasoning']);
@@ -997,23 +997,25 @@ export function Mocks() {
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                21 Tier-1 papers (100 Qs · 4×15m) + 2 Tier-2 Full Papers (150 Qs · 30+30+40+20+15m). All papers are 100% unique with 4-part detailed solutions.
+                24 Tier-1 · 3 Tier-2 · 5 Quant · 5 Reasoning (37 papers · 3,100 unique Qs). Every question includes full 4-part beginner solutions.
               </p>
             </div>
             <div
-              className="inline-flex rounded-lg border p-0.5"
+              className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
                 ['ALL', 'All'],
                 ['T1', 'Tier-1'],
                 ['T2', 'Tier-2'],
+                ['QUANT', 'Quant'],
+                ['REA', 'Reasoning'],
               ] as const).map(([k, lbl]) => (
                 <button
                   key={k}
                   type="button"
                   onClick={() => setTierFilter(k)}
-                  className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                  className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
                   style={{
                     backgroundColor: tierFilter === k ? 'var(--surface)' : 'transparent',
                     color: tierFilter === k ? 'var(--text)' : 'var(--text-secondary)',
@@ -1029,9 +1031,16 @@ export function Mocks() {
           ) : (
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {mockIndex
-                .filter((e) => tierFilter === 'ALL' || (e.tier ?? 'T1') === tierFilter)
+                .filter((e) => {
+                  if (tierFilter === 'ALL') return true;
+                  if (tierFilter === 'T2') return (e.tier ?? 'T1') === 'T2';
+                  if (tierFilter === 'QUANT') return e.patternGroup === 'QUANT-SPRINT';
+                  if (tierFilter === 'REA') return e.patternGroup === 'REA-SPRINT';
+                  return (e.tier ?? 'T1') === 'T1' && e.patternGroup !== 'QUANT-SPRINT' && e.patternGroup !== 'REA-SPRINT';
+                })
                 .map((entry) => {
                   const isT2 = (entry.tier ?? 'T1') === 'T2';
+                  const isSprint = entry.patternGroup === 'QUANT-SPRINT' || entry.patternGroup === 'REA-SPRINT';
                   const secBtns: Array<[string, string]> = isT2
                     ? [['Quant', 'Q'], ['Reasoning', 'R'], ['English', 'E'], ['GA', 'G'], ['Computer', 'C']]
                     : [['Quant', 'Q'], ['Reasoning', 'R'], ['English', 'E'], ['GA', 'G']];
@@ -1076,6 +1085,7 @@ export function Mocks() {
                           Start
                         </button>
                       </div>
+                      {!isSprint && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Sectional:</span>
                         {secBtns.map(([subj, short]) => (
@@ -1101,6 +1111,7 @@ export function Mocks() {
                           </button>
                         ))}
                       </div>
+                      )}
                     </div>
                   );
                 })}

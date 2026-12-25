@@ -346,7 +346,7 @@
           ],
           "ans": 3,
           "shortcut": "Empty time = (A×B)/(B−A) = (18×24)/6 = 72 hrs.",
-          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/18 − 1/24 = 6/(432). Time to empty = 72 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (18×24)/6 = 72 hrs.\nCommon Trap: Subtracting 24 − 18 = 6 hrs treats times linearly instead of reciprocally."
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/18 − 1/24 = 6/(432). Time to empty = 72 hours. Therefore, the correct option is '72 hrs'.\nExam Shortcut: Empty time = (A×B)/(B−A) = (18×24)/6 = 72 hrs.\nCommon Trap: Subtracting 24 − 18 = 6 hrs treats times linearly instead of reciprocally."
         },
         {
           "id": "eq27_m11_q22",
@@ -465,7 +465,7 @@
           ],
           "ans": 2,
           "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
-          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Both parking limitation and feasibility of pooling are implicitly assumed.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Both parking limitation and feasibility of pooling are implicitly assumed. Therefore, the correct option is 'Both I and II are implicit'.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
           "id": "eq27_m11_r04",
@@ -481,7 +481,7 @@
           ],
           "ans": 2,
           "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
-          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Contrapositive: <4 problems ⇒ NOT a finalist.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Contrapositive: <4 problems ⇒ NOT a finalist. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
           "id": "eq27_m11_r05",
@@ -497,7 +497,7 @@
           ],
           "ans": 0,
           "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
-          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Sound cannot travel in vacuum at all; Reason (R) is completely true.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Sound cannot travel in vacuum at all; Reason (R) is completely true. Therefore, the correct option is 'A is false, but R is true'.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
           "id": "eq27_m11_r06",
@@ -561,7 +561,7 @@
           ],
           "ans": 1,
           "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
-          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: B is mother of A (son) and C (husband of D) ⇒ A is brother of D's husband.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: B is mother of A (son) and C (husband of D) ⇒ A is brother of D's husband. Therefore, the correct option is 'Brother-in-law'.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
         },
         {
           "id": "eq27_m11_r10",
@@ -577,7 +577,7 @@
           ],
           "ans": 2,
           "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
-          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: S ≥ T = U > V ⇒ S > V. R > S ≥ T = U ⇒ R > U, never '='.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: S ≥ T = U > V ⇒ S > V. R > S ≥ T = U ⇒ R > U, never '='. Therefore, the correct option is 'Only I is true'.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
           "id": "eq27_m11_r11",
@@ -641,7 +641,7 @@
           ],
           "ans": 2,
           "shortcut": "Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.",
-          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: Singer∩Dancer ⊆ Actor ⇒ Some singers are actors. Poet-Actor is unstated.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
+          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: Singer∩Dancer ⊆ Actor ⇒ Some singers are actors. Poet-Actor is unstated. Therefore, the correct option is 'Only I follows'.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
         },
         {
           "id": "eq27_m11_r15",
@@ -673,7 +673,7 @@
           ],
           "ans": 0,
           "shortcut": "2ab − a = c",
-          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2ab − a = c: 4,5 → 36 and 3,7 → 39. Applying to (5, 6) gives (5, 6, 55).\nExam Shortcut: 2ab − a = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2ab − a = c: 4,5 → 36 and 3,7 → 39. Applying to (5, 6) gives (5, 6, 55).\nExam Shortcut: 2ab − a = c — quickly verifies '(5, 6, 55)' under exam pressure.\nCommon Trap: Rules that fit only one example triad fail on the second."
         },
         {
           "id": "eq27_m11_r17",
@@ -721,7 +721,7 @@
           ],
           "ans": 3,
           "shortcut": "|30(2) − 5.5(40)| = 160°.",
-          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×2 − 5.5×40| = 160°. Smaller angle (≤180°) = 160°.\nExam Shortcut: |30(2) − 5.5(40)| = 160°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×2 − 5.5×40| = 160°. Smaller angle (≤180°) = 160°.\nExam Shortcut: |30(2) − 5.5(40)| = 160°. — quickly verifies '160°' under exam pressure.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
           "id": "eq27_m11_r20",
@@ -737,7 +737,7 @@
           ],
           "ans": 2,
           "shortcut": "Triplet (7, 24, 25) ⇒ 25 km North-West.",
-          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(7² + 24²) = 25 km in the North-West direction.\nExam Shortcut: Triplet (7, 24, 25) ⇒ 25 km North-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(7² + 24²) = 25 km in the North-West direction. Therefore, the correct option is '25 km, North-West'.\nExam Shortcut: Triplet (7, 24, 25) ⇒ 25 km North-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
           "id": "eq27_m11_r21",
@@ -753,7 +753,7 @@
           ],
           "ans": 2,
           "shortcut": "Total = L + R − 1 = 7 + 14 − 1 = 20.",
-          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 7 + 14 − 1 = 20.\nExam Shortcut: Total = L + R − 1 = 7 + 14 − 1 = 20.\nCommon Trap: Adding 7 + 14 = 21 counts Code-7 twice."
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 7 + 14 − 1 = 20. Verify '20' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Total = L + R − 1 = 7 + 14 − 1 = 20.\nCommon Trap: Adding 7 + 14 = 21 counts Code-7 twice."
         },
         {
           "id": "eq27_m11_r22",
@@ -785,7 +785,7 @@
           ],
           "ans": 3,
           "shortcut": "col1×col2 + 5 = col3",
-          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 + 5 = col3 gives 17 in Row 1 and 35 in Row 2. Row 3 yields 19.\nExam Shortcut: col1×col2 + 5 = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1×col2 + 5 = col3 gives 17 in Row 1 and 35 in Row 2. Row 3 yields 19.\nExam Shortcut: col1×col2 + 5 = col3 — quickly verifies '19' under exam pressure.\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
           "id": "eq27_m11_r24",
@@ -838,7 +838,7 @@
             "year of college."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Stative verb 'know' is not used in continuous tenses → 'I have known'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) I have been knowing.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Stative verb 'know' is not used in continuous tenses → 'I have known'. Therefore, the correct option is 'I have been knowing'.\nExam Shortcut: Stative verb 'know' is not used in continuous tenses → 'I have known'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Stative verb 'know' is not used in continuous tenses → 'I have known'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e1"
@@ -855,7 +855,7 @@
             "He abstained to"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'abstain FROM + V-ing' ('abstained from eating').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) He abstained to.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'abstain FROM + V-ing' ('abstained from eating'). Therefore, the correct option is 'He abstained to'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e2"
@@ -872,7 +872,7 @@
             "full marks in Reasoning."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Correlative conjunction: 'Not only' always pairs with 'but also'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) and also scored.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Correlative conjunction: 'Not only' always pairs with 'but also'. Therefore, the correct option is 'and also scored'.\nExam Shortcut: Correlative conjunction\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Correlative conjunction",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e3"
@@ -889,7 +889,7 @@
             "went out suddenly."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Negative adverb at sentence start requires inversion: 'Hardly had I opened'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Hardly I had.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Negative adverb at sentence start requires inversion: 'Hardly had I opened'.\nExam Shortcut: Negative adverb at sentence start requires inversion\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Negative adverb at sentence start requires inversion",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e4"
@@ -906,7 +906,7 @@
             "referral hospital."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Die OF a disease ('died of cholera'); die FROM a cause/wound/overwork.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) from cholera before.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Die OF a disease ('died of cholera'); die FROM a cause/wound/overwork. Therefore, the correct option is 'from cholera before'.\nExam Shortcut: Die OF a disease ('died of cholera'); die FROM a cause/wound/overwork.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Die OF a disease ('died of cholera'); die FROM a cause/wound/overwork.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e5"
@@ -940,7 +940,7 @@
             "typing skill test."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Both' always pairs with 'and', never 'as well as' ('Both Ramesh and Suresh').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) as Suresh qualified.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Both' always pairs with 'and', never 'as well as' ('Both Ramesh and Suresh').\nExam Shortcut: 'Both' always pairs with 'and', never 'as well as' ('Both Ramesh and Suresh').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Both' always pairs with 'and', never 'as well as' ('Both Ramesh and Suresh').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e7"
@@ -957,7 +957,7 @@
             "in twelve minutes."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'good AT' a skill/subject (not 'good in').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) He is good in.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'good AT' a skill/subject (not 'good in'). Therefore, the correct option is 'He is good in'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e8"
@@ -974,7 +974,7 @@
             "ignored negative marking."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'The reason (why)...' is followed by 'that', never 'because' (superfluous).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) was because he.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'The reason (why)...' is followed by 'that', never 'because' (superfluous).\nExam Shortcut: 'The reason (why)...' is followed by 'that', never 'because' (superfluous).\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'The reason (why)...' is followed by 'that', never 'because' (superfluous).",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e9"
@@ -991,7 +991,7 @@
             "girl were given"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Each ... and each ...' always takes a singular verb ('was given').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) girl were given.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Each ... and each ...' always takes a singular verb ('was given'). Therefore, the correct option is 'girl were given'.\nExam Shortcut: 'Each ... and each ...' always takes a singular verb ('was given').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Each ... and each ...' always takes a singular verb ('was given').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e10"
@@ -1008,7 +1008,7 @@
             "options in GA."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Double comparative error: use 'smarter' alone, never 'more smarter'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) He is more smarter.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Double comparative error: use 'smarter' alone, never 'more smarter'. Therefore, the correct option is 'He is more smarter'.\nExam Shortcut: Double comparative error\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Double comparative error",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e11"
@@ -1025,7 +1025,7 @@
             "the railway station."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Two past actions: earlier action takes Past Perfect ('had left'), later action takes Simple Past ('reached').\nExam Shortcut: Two past actions\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) we had reached.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Two past actions: earlier action takes Past Perfect ('had left'), later action takes Simple Past ('reached').\nExam Shortcut: Two past actions — quickly verifies 'we had reached' under exam pressure.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) we had reached.",
           "shortcut": "Two past actions",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e12"
@@ -1042,7 +1042,7 @@
             "funny mnemonic trick."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Cannot help' is always followed by a gerund (V-ing): 'could not help laughing'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) to laugh when.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Cannot help' is always followed by a gerund (V-ing): 'could not help laughing'.\nExam Shortcut: 'Cannot help' is always followed by a gerund (V-ing)\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Cannot help' is always followed by a gerund (V-ing)",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e13"
@@ -1059,7 +1059,7 @@
             "are lying on"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'A pair of + plural noun' takes a singular verb ('is lying').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) are lying on.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'A pair of + plural noun' takes a singular verb ('is lying'). Therefore, the correct option is 'are lying on'.\nExam Shortcut: 'A pair of + plural noun' takes a singular verb ('is lying').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'A pair of + plural noun' takes a singular verb ('is lying').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e14"
@@ -1076,7 +1076,7 @@
             "clearing session."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Before a gerund ('joining'), use possessive case: 'on my joining'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) on me joining.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Before a gerund ('joining'), use possessive case: 'on my joining'. Therefore, the correct option is 'on me joining'.\nExam Shortcut: Before a gerund ('joining'), use possessive case\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Before a gerund ('joining'), use possessive case",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e15"
@@ -1093,7 +1093,7 @@
             "about his score."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Superfluous: 'return' already means 'come back'; omit 'back'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) He returned back.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Superfluous: 'return' already means 'come back'; omit 'back'. Therefore, the correct option is 'He returned back'.\nExam Shortcut: Superfluous\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Superfluous",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e16"
@@ -1110,7 +1110,7 @@
             "means after inquiry."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'acquitted OF' charges, never 'from'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) acquitted from all.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'acquitted OF' charges, never 'from'. Therefore, the correct option is 'acquitted from all'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e17"
@@ -1127,7 +1127,7 @@
             "are his favorite"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Two nouns expressing a single idea/dish take a singular verb ('is').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) are his favorite.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Two nouns expressing a single idea/dish take a singular verb ('is'). Therefore, the correct option is 'are his favorite'.\nExam Shortcut: Two nouns expressing a single idea/dish take a singular verb ('is').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Two nouns expressing a single idea/dish take a singular verb ('is').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e18"
@@ -1161,7 +1161,7 @@
             "this very year."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed idiom: 'bent ON + V-ing' ('bent on clearing').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) He is bent to.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed idiom: 'bent ON + V-ing' ('bent on clearing'). Therefore, the correct option is 'He is bent to'.\nExam Shortcut: Fixed idiom\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed idiom",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e20"
@@ -1178,7 +1178,7 @@
             "gadgets inside."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Countable plural noun ('candidates') takes 'No fewer than', not 'No less than'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) No less than fifty.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Countable plural noun ('candidates') takes 'No fewer than', not 'No less than'.\nExam Shortcut: Countable plural noun ('candidates') takes 'No fewer than', not 'No less than'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Countable plural noun ('candidates') takes 'No fewer than', not 'No less than'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e21"
@@ -1195,7 +1195,7 @@
             "The cattle is"
           ],
           "ans": 3,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Cattle' is always plural → takes 'are'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) The cattle is.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Cattle' is always plural → takes 'are'. Therefore, the correct option is 'The cattle is'.\nExam Shortcut: 'Cattle' is always plural → takes 'are'.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Cattle' is always plural → takes 'are'.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e22"
@@ -1212,7 +1212,7 @@
             "to anyone outside."
           ],
           "ans": 0,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Deny' takes a gerund ('denied having leaked'), not an infinitive.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) She denied to.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Deny' takes a gerund ('denied having leaked'), not an infinitive. Therefore, the correct option is 'She denied to'.\nExam Shortcut: 'Deny' takes a gerund ('denied having leaked'), not an infinitive.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "'Deny' takes a gerund ('denied having leaked'), not an infinitive.",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e23"
@@ -1229,7 +1229,7 @@
             "the mock phase."
           ],
           "ans": 1,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fraction + singular uncountable noun ('syllabus') takes singular verb ('has been').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) syllabus have been.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fraction + singular uncountable noun ('syllabus') takes singular verb ('has been').\nExam Shortcut: Fraction + singular uncountable noun ('syllabus') takes singular verb ('has been').\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fraction + singular uncountable noun ('syllabus') takes singular verb ('has been').",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e24"
@@ -1246,7 +1246,7 @@
             "the upcoming Tier-1."
           ],
           "ans": 2,
-          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: Fixed preposition: 'confident OF + V-ing' ('confident of scoring').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) to score above.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Fixed preposition: 'confident OF + V-ing' ('confident of scoring'). Therefore, the correct option is 'to score above'.\nExam Shortcut: Fixed preposition\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is').",
           "shortcut": "Fixed preposition",
           "shortcutWhy": "Error Spotting & Grammar",
           "_dbId": "t1_2027_11_e25"
@@ -1321,7 +1321,7 @@
             "Tonga Trench"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Mariana Trench (Challenger Deep, ~10,994 m) in the western Pacific Ocean.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Mariana Trench.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Mariana Trench (Challenger Deep, ~10,994 m) in the western Pacific Ocean.\nExam Shortcut: Mariana Trench (Challenger Deep, ~10,994 m) in the western Pacific Ocean\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Mariana Trench (Challenger Deep, ~10,994 m) in the western Pacific Ocean",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g4"
@@ -1374,7 +1374,7 @@
           ],
           "ans": 3,
           "shortcut": "1929 Lahore = Nehru + Purna Swaraj.",
-          "sol": "Concept: National Movement resolutions.\nStep-by-Step: Presided over by Jawaharlal Nehru on the banks of the Ravi River, fixing 26 January 1930 as Independence Day.\nExam Shortcut: 1929 Lahore = Nehru + Purna Swaraj.\nCommon Trap: Karachi (1931) adopted Fundamental Rights resolution under Patel."
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Presided over by Jawaharlal Nehru on the banks of the Ravi River, fixing 26 January 1930 as Independence Day.\nExam Shortcut: 1929 Lahore = Nehru + Purna Swaraj.\nCommon Trap: Karachi (1931) adopted Fundamental Rights resolution under Patel."
         },
         {
           "subject": "GA",
@@ -1405,7 +1405,7 @@
             "Bauxite"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Jaduguda (East Singhbhum, Jharkhand) is India's first and primary uranium mine.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Uranium.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Jaduguda (East Singhbhum, Jharkhand) is India's first and primary uranium mine.\nExam Shortcut: Jaduguda (East Singhbhum, Jharkhand) is India's first and primary uranium mine\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Jaduguda (East Singhbhum, Jharkhand) is India's first and primary uranium mine",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g9"
@@ -1473,7 +1473,7 @@
             "Line of Control"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: McMahon Line (1914 Shimla Accord) separates Arunachal Pradesh from Tibet.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) McMahon Line.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: McMahon Line (1914 Shimla Accord) separates Arunachal Pradesh from Tibet.\nExam Shortcut: McMahon Line (1914 Shimla Accord) separates Arunachal Pradesh from Tibet\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "McMahon Line (1914 Shimla Accord) separates Arunachal Pradesh from Tibet",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g13"
@@ -1490,7 +1490,7 @@
             "Deccan Plateau"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: The Thar Desert spans western Rajasthan and parts of Gujarat, Punjab, and Haryana.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Thar Desert.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: The Thar Desert spans western Rajasthan and parts of Gujarat, Punjab, and Haryana.\nExam Shortcut: The Thar Desert spans western Rajasthan and parts of Gujarat, Punjab, and Haryana\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "The Thar Desert spans western Rajasthan and parts of Gujarat, Punjab, and Haryana",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g14"
@@ -1507,7 +1507,7 @@
             "Neither I nor II"
           ],
           "ans": 0,
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect: intense leaching washes away silica, lime, and humus, leaving iron/aluminium oxides (good for cashew/tea/coffee).\nExam Shortcut: Statement I is correct\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I.",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect: intense leaching washes away silica, lime, and humus, leaving iron/aluminium oxides (good for cashew/tea/coffee).\nExam Shortcut: Statement I is correct — quickly verifies 'Only I' under exam pressure.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I.",
           "shortcut": "Statement I is correct",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g15"
@@ -1592,7 +1592,7 @@
             "2000"
           ],
           "ans": 2,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Project Tiger (1973), Environment Protection Act (1986), Project Elephant (1992).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 1992.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Project Tiger (1973), Environment Protection Act (1986), Project Elephant (1992).\nExam Shortcut: Project Tiger (1973), Environment Protection Act (1986), Project Elephant (1992)\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "Project Tiger (1973), Environment Protection Act (1986), Project Elephant (1992)",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g20"
@@ -1677,7 +1677,7 @@
             "Indus"
           ],
           "ans": 1,
-          "sol": "Concept: GA — Geography & Environment. Read carefully before computing or eliminating options.\nStep-by-Step: The Ganga–Brahmaputra–Meghna Delta (Sundarbans) is the world's largest river delta.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Ganga.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: The Ganga–Brahmaputra–Meghna Delta (Sundarbans) is the world's largest river delta.\nExam Shortcut: The Ganga–Brahmaputra–Meghna Delta (Sundarbans) is the world's largest river delta\nCommon Trap: Double-check the exact wording of the question and rule out close Geography & Environment distractors before finalizing.",
           "shortcut": "The Ganga–Brahmaputra–Meghna Delta (Sundarbans) is the world's largest river delta",
           "shortcutWhy": "Geography & Environment",
           "_dbId": "t1_2027_11_g25"

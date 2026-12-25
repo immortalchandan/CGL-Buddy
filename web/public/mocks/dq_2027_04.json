@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_04",
+  "title": "Daily Quant Sprint 04 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w2_q_rem_127",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "What is the remainder when (40^42 + 17) is divided by 41?",
+          "opts": [
+            "17",
+            "20",
+            "19",
+            "18"
+          ],
+          "ans": 3,
+          "shortcut": "40 ≡ −1 (mod 41), (−1)^42 = +1 ⇒ 18.",
+          "sol": "Concept: Negative remainders collapse bases near the divisor into ±1.\nStep-by-Step: 40 ≡ −1 (mod 41). Even exponent gives +1. Add 17 ⇒ 18 (mod 41).\nExam Shortcut: 40 ≡ −1 (mod 41), (−1)^42 = +1 ⇒ 18.\nCommon Trap: Leaving a negative remainder violates [0, d−1]."
+        },
+        {
+          "id": "w2_q_coord_008",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the area (in sq. units) of △ABC with vertices A(3, 3), B(15, 3), and C(9, 13).",
+          "opts": [
+            "56",
+            "60",
+            "66",
+            "120"
+          ],
+          "ans": 1,
+          "shortcut": "Horizontal base AB=12, height=10 ⇒ ½×12×10=60.",
+          "sol": "Concept: When two vertices share the same y-coordinate, their segment forms a horizontal base.\nStep-by-Step: Base AB = 12 units, perpendicular height from C = 10 units. Area = ½ × 12 × 10 = 60 sq. units.\nExam Shortcut: Horizontal base AB=12, height=10 ⇒ ½×12×10=60.\nCommon Trap: Forgetting the ½ factor doubles the triangle area."
+        },
+        {
+          "id": "w2_q_ab_143",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "If the price of sugar increases by 60%, by what percentage must a household reduce consumption to keep total expenditure unchanged?",
+          "opts": [
+            "34.5%",
+            "60%",
+            "37.5%",
+            "40.5%"
+          ],
+          "ans": 2,
+          "shortcut": "AB rule: 60/(100+60)×100 = 37.5%.",
+          "sol": "Concept: With Expenditure fixed, Price and Consumption move in inverse ratio.\nStep-by-Step: Price goes 100 → 160. Consumption drop = (60 / 160) × 100 = 37.5%.\nExam Shortcut: AB rule: 60/(100+60)×100 = 37.5%.\nCommon Trap: Answering 60% ignores that the base shifts from 100 to 160."
+        },
+        {
+          "id": "w2_q_m3s_057",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "If the edge length of a solid cube is increased by 5%, by what exact percentage does its volume increase?",
+          "opts": [
+            "15.76%",
+            "20.76%",
+            "15%",
+            "10.25%"
+          ],
+          "ans": 0,
+          "shortcut": "V ∝ a³ ⇒ (1.05)³ − 1 = 15.76%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear scale factor; surface areas scale as the square.\nStep-by-Step: Volume ratio = (1 + 5/100)³ = 1.1576. % increase = 15.76%.\nExam Shortcut: V ∝ a³ ⇒ (1.05)³ − 1 = 15.76%.\nCommon Trap: Using 2x+x²/100 (10.25%) computes surface-area change, not volume."
+        },
+        {
+          "id": "w2_q_pipe_226",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 16 hours, but a leak at the base causes filling to take 24 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "53 hrs",
+            "48 hrs",
+            "40 hrs",
+            "8 hrs"
+          ],
+          "ans": 1,
+          "shortcut": "(16×24)/(24−16) = 48 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/16 − 1/24 = 8/384 ⇒ empty time = 48 hours. Therefore, the correct option is '48 hrs'.\nExam Shortcut: (16×24)/(24−16) = 48 hrs. — quickly verifies '48 hrs' under exam pressure.\nCommon Trap: Subtracting 24 − 16 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_disc_159",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "After giving a 25% discount on Marked Price, a seller still earns 20% profit. If the Marked Price is ₹960, find the Cost Price.",
+          "opts": [
+            "₹600",
+            "₹500",
+            "₹720",
+            "₹603"
+          ],
+          "ans": 0,
+          "shortcut": "CP/MP = 75/120 ⇒ CP = ₹600.",
+          "sol": "Concept: CP:MP Golden Ratio = (100 − D%) : (100 + P%).\nStep-by-Step: CP = 960 × (100−25)/(100+20) = 960 × 75/120 = ₹600.\nExam Shortcut: CP/MP = 75/120 ⇒ CP = ₹600. — quickly verifies '₹600' under exam pressure.\nCommon Trap: Applying profit and discount on the same base destroys the ratio."
+        },
+        {
+          "id": "w2_q_tsd_230",
+          "subject": "Quant",
+          "topic": "Time & Distance",
+          "pattern": "2027 Eduquity · Time & Distance",
+          "q": "Driving at 40 km/h a worker reaches office 15 min late, while at 50 km/h he arrives 5 min early. Find the distance to his office.",
+          "opts": [
+            "66.67 km",
+            "70.67 km",
+            "63.67 km",
+            "133.33 km"
+          ],
+          "ans": 0,
+          "shortcut": "[40×50/10]×20/60 = 66.67 km.",
+          "sol": "Concept: Opposite signs (late + early) add minutes; convert to hours via ÷60.\nStep-by-Step: Δt = (15+5)/60 hr. D = (40×50/10) × 20/60 = 66.67 km.\nExam Shortcut: [40×50/10]×20/60 = 66.67 km.\nCommon Trap: Subtracting late − early ignores that they lie on opposite sides of target time."
+        },
+        {
+          "id": "w2_q_algm_108",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If (x − 1/x) = 7, what is the exact value of (x³ − 1/x³)?",
+          "opts": [
+            "371",
+            "364",
+            "322",
+            "343"
+          ],
+          "ans": 1,
+          "shortcut": "k³ + 3k = 7³ + 3(7) = 364.",
+          "sol": "Concept: For minus identities, the cross-term flips positive: x³−1/x³ = k³ + 3k.\nStep-by-Step: Cube both sides: 7³ = 343. Add 3×7 = 21 ⇒ 364.\nExam Shortcut: k³ + 3k = 7³ + 3(7) = 364. — quickly verifies '364' under exam pressure.\nCommon Trap: Subtracting 3k applies to (x + 1/x), not (x − 1/x)."
+        },
+        {
+          "id": "w2_q_mix_188",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "From 60 L of pure milk, 12 L is drawn and replaced with water twice. How many litres of pure milk remain?",
+          "opts": [
+            "40.4 L",
+            "36.9 L",
+            "36 L",
+            "38.4 L"
+          ],
+          "ans": 3,
+          "shortcut": "60 × (48/60)² = 38.4 L.",
+          "sol": "Concept: Repeated replacement leaves Final = Initial × (1 − x/V)^n.\nStep-by-Step: After 2 cycles: 60 × (0.80)² = 38.4 litres. Therefore, the correct option is '38.4 L'.\nExam Shortcut: 60 × (48/60)² = 38.4 L. — quickly verifies '38.4 L' under exam pressure.\nCommon Trap: Subtracting 24 L linearly ignores water drawn in cycle 2."
+        },
+        {
+          "id": "w2_q_m3s_062",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "If the edge length of a solid cube is increased by 25%, by what exact percentage does its volume increase?",
+          "opts": [
+            "56.25%",
+            "100.31%",
+            "75%",
+            "95.31%"
+          ],
+          "ans": 3,
+          "shortcut": "V ∝ a³ ⇒ (1.25)³ − 1 = 95.31%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear scale factor; surface areas scale as the square.\nStep-by-Step: Volume ratio = (1 + 25/100)³ = 1.9531. % increase = 95.31%.\nExam Shortcut: V ∝ a³ ⇒ (1.25)³ − 1 = 95.31%.\nCommon Trap: Using 2x+x²/100 (56.25%) computes surface-area change, not volume."
+        },
+        {
+          "id": "w2_q_m3s_058",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "If the edge length of a solid cube is increased by 10%, by what exact percentage does its volume increase?",
+          "opts": [
+            "38.1%",
+            "33.1%",
+            "21%",
+            "30%"
+          ],
+          "ans": 1,
+          "shortcut": "V ∝ a³ ⇒ (1.1)³ − 1 = 33.1%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear scale factor; surface areas scale as the square.\nStep-by-Step: Volume ratio = (1 + 10/100)³ = 1.3310. % increase = 33.1%.\nExam Shortcut: V ∝ a³ ⇒ (1.1)³ − 1 = 33.1%.\nCommon Trap: Using 2x+x²/100 (21%) computes surface-area change, not volume."
+        },
+        {
+          "id": "w2_q_trig_089",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the maximum possible value of the expression (7 sin θ + 24 cos θ + 10) for any real angle θ.",
+          "opts": [
+            "-15",
+            "35",
+            "25",
+            "41"
+          ],
+          "ans": 1,
+          "shortcut": "Max = √(7²+24²) + 10 = 25 + 10 = 35.",
+          "sol": "Concept: The range of a·sinθ + b·cosθ is [−√(a²+b²), +√(a²+b²)].\nStep-by-Step: √(49 + 576) = 25. Adding constant 10 gives 35.\nExam Shortcut: Max = √(7²+24²) + 10 = 25 + 10 = 35.\nCommon Trap: Adding 7+24+10 assumes sinθ=cosθ=1 simultaneously, which is impossible."
+        },
+        {
+          "id": "w2_q_mix_186",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "From 40 L of pure milk, 8 L is drawn and replaced with water twice. How many litres of pure milk remain?",
+          "opts": [
+            "24 L",
+            "27.6 L",
+            "25.6 L",
+            "24.1 L"
+          ],
+          "ans": 2,
+          "shortcut": "40 × (32/40)² = 25.6 L.",
+          "sol": "Concept: Repeated replacement leaves Final = Initial × (1 − x/V)^n.\nStep-by-Step: After 2 cycles: 40 × (0.80)² = 25.6 litres. Therefore, the correct option is '25.6 L'.\nExam Shortcut: 40 × (32/40)² = 25.6 L. — quickly verifies '25.6 L' under exam pressure.\nCommon Trap: Subtracting 16 L linearly ignores water drawn in cycle 2."
+        },
+        {
+          "id": "w2_q_disc_157",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "After giving a 20% discount on Marked Price, a seller still earns 20% profit. If the Marked Price is ₹1200, find the Cost Price.",
+          "opts": [
+            "₹920",
+            "₹700",
+            "₹960",
+            "₹800"
+          ],
+          "ans": 3,
+          "shortcut": "CP/MP = 80/120 ⇒ CP = ₹800.",
+          "sol": "Concept: CP:MP Golden Ratio = (100 − D%) : (100 + P%).\nStep-by-Step: CP = 1200 × (100−20)/(100+20) = 1200 × 80/120 = ₹800.\nExam Shortcut: CP/MP = 80/120 ⇒ CP = ₹800. — quickly verifies '₹800' under exam pressure.\nCommon Trap: Applying profit and discount on the same base destroys the ratio."
+        },
+        {
+          "id": "w2_q_avg_198",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Average",
+          "q": "The average weight of 11 workers rises by 2 kg when a new worker replaces one weighing 51 kg. Find the new worker's weight.",
+          "opts": [
+            "53 kg",
+            "77 kg",
+            "73 kg",
+            "71 kg"
+          ],
+          "ans": 2,
+          "shortcut": "New = 51 + (11×2) = 73 kg.",
+          "sol": "Concept: Replacement preserves group size N: New = Replaced ± (N × ΔAvg).\nStep-by-Step: Weight gain = 11 × 2 = 22 kg. New worker = 51 + 22 = 73 kg.\nExam Shortcut: New = 51 + (11×2) = 73 kg. — quickly verifies '73 kg' under exam pressure.\nCommon Trap: Forgetting to multiply ΔAvg by total group count N."
+        },
+        {
+          "id": "w2_q_coord_005",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the area (in sq. units) of △ABC with vertices A(0, 5), B(6, 5), and C(3, 19).",
+          "opts": [
+            "38",
+            "42",
+            "48",
+            "84"
+          ],
+          "ans": 1,
+          "shortcut": "Horizontal base AB=6, height=14 ⇒ ½×6×14=42.",
+          "sol": "Concept: When two vertices share the same y-coordinate, their segment forms a horizontal base.\nStep-by-Step: Base AB = 6 units, perpendicular height from C = 14 units. Area = ½ × 6 × 14 = 42 sq. units.\nExam Shortcut: Horizontal base AB=6, height=14 ⇒ ½×6×14=42.\nCommon Trap: Forgetting the ½ factor doubles the triangle area."
+        },
+        {
+          "id": "w2_q_alg2_101",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If (x + 1/x) = 4, find the exact value of (x³ + 1/x³) − (x² + 1/x²).",
+          "opts": [
+            "38",
+            "14",
+            "52",
+            "66"
+          ],
+          "ans": 0,
+          "shortcut": "(k³−3k) − (k²−2) = 52 − 14 = 38.",
+          "sol": "Concept: Use x²+1/x² = k²−2 and x³+1/x³ = k³−3k directly from the identity ladder.\nStep-by-Step: x³+1/x³ = 4³−3(4) = 52. x²+1/x² = 4²−2 = 14. Difference = 52 − 14 = 38.\nExam Shortcut: (k³−3k) − (k²−2) = 52 − 14 = 38.\nCommon Trap: Adding instead of subtracting yields cb + sq."
+        },
+        {
+          "id": "w2_q_pipe_223",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Pipe & Cistern",
+          "q": "An inlet pipe fills a cistern in 20 hours, but a leak at the base causes filling to take 30 hours. How long does the leak alone take to empty the full cistern?",
+          "opts": [
+            "60 hrs",
+            "10 hrs",
+            "50 hrs",
+            "65 hrs"
+          ],
+          "ans": 0,
+          "shortcut": "(20×30)/(30−20) = 60 hrs.",
+          "sol": "Concept: Leak efficiency = Inlet efficiency − Net fill efficiency.\nStep-by-Step: 1/20 − 1/30 = 10/600 ⇒ empty time = 60 hours. Therefore, the correct option is '60 hrs'.\nExam Shortcut: (20×30)/(30−20) = 60 hrs. — quickly verifies '60 hrs' under exam pressure.\nCommon Trap: Subtracting 30 − 20 treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "w2_q_rem_131",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "What is the remainder when (60^62 + 16) is divided by 61?",
+          "opts": [
+            "18",
+            "16",
+            "17",
+            "19"
+          ],
+          "ans": 2,
+          "shortcut": "60 ≡ −1 (mod 61), (−1)^62 = +1 ⇒ 17.",
+          "sol": "Concept: Negative remainders collapse bases near the divisor into ±1.\nStep-by-Step: 60 ≡ −1 (mod 61). Even exponent gives +1. Add 16 ⇒ 17 (mod 61).\nExam Shortcut: 60 ≡ −1 (mod 61), (−1)^62 = +1 ⇒ 17.\nCommon Trap: Leaving a negative remainder violates [0, d−1]."
+        },
+        {
+          "id": "w2_q_sii_173",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · Simple Interest",
+          "q": "What equal annual installment will clear a debt of ₹2580 due in 4 years at 5% p.a. simple interest?",
+          "opts": [
+            "₹650",
+            "₹645",
+            "₹550",
+            "₹600"
+          ],
+          "ans": 3,
+          "shortcut": "I = (100×2580)/430 = ₹600.",
+          "sol": "Concept: Each SI installment earns simple interest for remaining years till maturity.\nStep-by-Step: Sum per ₹100 installment = 100×4 + 5×6 = 430. Installment = 100×2580/430 = ₹600.\nExam Shortcut: I = (100×2580)/430 = ₹600. — quickly verifies '₹600' under exam pressure.\nCommon Trap: Dividing ₹2580/4 ignores interest accrued on earlier installments."
+        },
+        {
+          "id": "w2_q_trig_085",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the maximum possible value of the expression (3 sin θ + 4 cos θ + 6) for any real angle θ.",
+          "opts": [
+            "1",
+            "5",
+            "11",
+            "13"
+          ],
+          "ans": 2,
+          "shortcut": "Max = √(3²+4²) + 6 = 5 + 6 = 11.",
+          "sol": "Concept: The range of a·sinθ + b·cosθ is [−√(a²+b²), +√(a²+b²)].\nStep-by-Step: √(9 + 16) = 5. Adding constant 6 gives 11.\nExam Shortcut: Max = √(3²+4²) + 6 = 5 + 6 = 11.\nCommon Trap: Adding 3+4+6 assumes sinθ=cosθ=1 simultaneously, which is impossible."
+        },
+        {
+          "id": "w2_q_algm_112",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If (x − 1/x) = 9, what is the exact value of (x³ − 1/x³)?",
+          "opts": [
+            "729",
+            "756",
+            "765",
+            "702"
+          ],
+          "ans": 1,
+          "shortcut": "k³ + 3k = 9³ + 3(9) = 756.",
+          "sol": "Concept: For minus identities, the cross-term flips positive: x³−1/x³ = k³ + 3k.\nStep-by-Step: Cube both sides: 9³ = 729. Add 3×9 = 27 ⇒ 756.\nExam Shortcut: k³ + 3k = 9³ + 3(9) = 756. — quickly verifies '756' under exam pressure.\nCommon Trap: Subtracting 3k applies to (x + 1/x), not (x − 1/x)."
+        },
+        {
+          "id": "w2_q_poly_083",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "A regular convex polygon has 18 sides. What is the total number of diagonals it possesses?",
+          "opts": [
+            "156",
+            "135",
+            "153",
+            "119"
+          ],
+          "ans": 1,
+          "shortcut": "n(n−3)/2 = 18×15/2 = 135.",
+          "sol": "Concept: Each vertex connects to (n − 3) non-adjacent vertices; divide by 2 to avoid double-counting.\nStep-by-Step: Diagonals = 18 × (18 − 3) / 2 = 18 × 15 / 2 = 135.\nExam Shortcut: n(n−3)/2 = 18×15/2 = 135. — quickly verifies '135' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 153 erroneously counts polygon sides as diagonals."
+        },
+        {
+          "id": "w2_q_tw_213",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A can complete a job in 12 days and B in 24 days. Working together from Day 1, in how many days will they finish?",
+          "opts": [
+            "10 days",
+            "8 days",
+            "18 days",
+            "36 days"
+          ],
+          "ans": 1,
+          "shortcut": "LCM=24: 24/(2+1) = 8 days.",
+          "sol": "Concept: Set Total Work = LCM of days so efficiencies stay clean integers.\nStep-by-Step: A=2 u/day, B=1 u/day, combined=3 u/day. Time = 24/3 = 8 days.\nExam Shortcut: LCM=24: 24/(2+1) = 8 days. — quickly verifies '8 days' under exam pressure.\nCommon Trap: Averaging day counts gives completely wrong combined times."
+        },
+        {
+          "id": "w2_q_conc_034",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two concentric circles have radii 25 cm and 15 cm. Find the full length of a chord of the outer circle that touches the inner circle tangentially.",
+          "opts": [
+            "44 cm",
+            "40 cm",
+            "38 cm",
+            "20 cm"
+          ],
+          "ans": 1,
+          "shortcut": "Triplet (15,20,25) ⇒ full chord = 2×20 = 40 cm.",
+          "sol": "Concept: The radius drawn to the point of tangency bisects the chord perpendicularly.\nStep-by-Step: Half-chord = √(25² − 15²) = √400 = 20 cm. Full chord = 2 × 20 = 40 cm.\nExam Shortcut: Triplet (15,20,25) ⇒ full chord = 2×20 = 40 cm.\nCommon Trap: Stopping at 20 cm forgets to double the half-chord."
+        }
+      ]
+    }
+  ]
+}
