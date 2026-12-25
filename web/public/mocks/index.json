@@ -1,10 +1,10 @@
 {
-  "version": "v145-19-mocks-t1-t2-ai",
+  "version": "v146-19-mocks-zero-pinnacle",
   "papers": [
     {
       "id": "t2_2027_01",
       "title": "2027 AI New-Pattern Tier-2 · Full Paper I",
-      "subtitle": "Official 150-Q Tier-2 blueprint (30Q 30m + 30R 30m + 45E 40m + 25GA 20m + 20 Computer 15m) — real 2025/26 PYQs + beginner solutions",
+      "subtitle": "Official 150-Q Tier-2 blueprint — original Python-verified Quant (0 Pinnacle reuse) + detailed solutions",
       "tier": "T2",
       "yearTag": "Tier-2 Official Blueprint · 150 Qs",
       "patternGroup": "2027-T2",
@@ -55,23 +55,23 @@
       "id": "t1_2026_01",
       "file": "mocks/t1_2026_01.json",
       "title": "2026 New-Pattern Tier-1 · Mock 01",
-      "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + detailed solutions",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — 10-Yr PYQ + 2025/26 pattern original Qs (0 Pinnacle reuse) + detailed solutions",
       "tier": "T1",
       "era": "2026 New Pattern",
       "difficulty": "Moderate",
       "curatedCount": 100,
-      "yearTag": "2026 Upgraded · Full 100 Qs"
+      "yearTag": "2026 AI Pattern · 100 Qs"
     },
     {
       "id": "t1_2026_02",
       "file": "mocks/t1_2026_02.json",
       "title": "2026 New-Pattern Tier-1 · Mock 02",
-      "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + detailed solutions",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) — 10-Yr PYQ + 2025/26 pattern original Qs (0 Pinnacle reuse) + detailed solutions",
       "tier": "T1",
       "era": "2026 New Pattern",
       "difficulty": "Moderate-Hard",
       "curatedCount": 100,
-      "yearTag": "2026 Upgraded · Full 100 Qs"
+      "yearTag": "2026 AI Pattern · 100 Qs"
     },
     {
       "id": "t1_2027_03",

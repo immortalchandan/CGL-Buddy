@@ -1,7 +1,7 @@
 {
   "id": "t1_2026_01",
   "title": "2026 New-Pattern Tier-1 · Mock 01",
-  "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + beginner-friendly solutions",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — 100% original 10-Yr CGL PYQ + 2025/26 pattern questions (zero Pinnacle book reuse) + beginner solutions",
   "tier": "T1",
   "era": "2026 New Pattern",
   "difficulty": "Moderate",
@@ -181,259 +181,259 @@
           "sol": "Divisible by 72 means divisible by both 8 and 9.\nFor 8: 9y6 divisible by 8 ⇒ y = 3 (936/8 = 117) or y = 7 (976/8 = 122).\nDigit sum = 5+4+x+2+9+y+6 = 26 + x + y.\nIf y = 3: 29 + x ≡ 0 (mod 9) ⇒ x = 7 (satisfies x > y). Then 2x + 3y = 14 + 9 = 23.\nIf y = 7: 33 + x ≡ 0 (mod 9) ⇒ x = 3 (fails x > y)."
         },
         {
-          "id": "u26m1_q_a_pin_ch01_q027",
+          "id": "orig26m1_01",
           "subject": "Quant",
-          "topic": "Number System",
-          "year": 2025,
-          "shift": "",
-          "q": "Two numbers, when divided by a certain divisor, leave the remainder 57 each. When the sum of the two numbers is divided by the same divisor, the remainder is 49. The divisor is:",
+          "topic": "Geometry",
+          "difficulty": "Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "In △ABC, the internal bisectors of ∠B and ∠C meet at point I. If ∠A = 68°, what is the measure of ∠BIC?",
           "opts": [
-            "56",
-            "57",
-            "49",
-            "65"
-          ],
-          "ans": 3,
-          "shortcut": "Direct formula: d = 57 + 57 - 49 = 65.",
-          "sol": "Concept: Quant — Number System (SSC CGL 2025/26 pattern).\nStep-by-Step: Use the divisor rule: Divisor = r₁ + r₂ - r_sum.\nHere r₁ = 57, r₂ = 57, and r_sum = 49.\nRequired divisor = 57 + 57 - 49 = 114 - 49 = 65.\nExam Shortcut: Direct formula: d = 57 + 57 - 49 = 65."
-        },
-        {
-          "id": "u26m1_q_r_pin_ch13_q015",
-          "subject": "Quant",
-          "topic": "Pipe and Cistern",
-          "year": 2025,
-          "shift": "",
-          "q": "A tank is to be filled completely with water for which 8 pipes of the same kind are used. The tank gets filled in 1 hour and 40 minutes. If 10 pipes of the same kind, as mentioned above are used, in how much time (in hours and minutes) will the tank be completely filled?",
-          "opts": [
-            "1 hour 30 minutes",
-            "1 hour 20 minutes",
-            "1 hour 45 minutes",
-            "2 hours 5 minutes"
+            "112°",
+            "124°",
+            "134°",
+            "136°"
           ],
           "ans": 1,
-          "shortcut": "8 × 100 = 10 × T ⇒ T = 80 min = 1 hr 20 min.",
-          "sol": "Concept: Quant — Pipe and Cistern (SSC CGL 2025/26 pattern).\nStep-by-Step: 1 hour 40 minutes = 100 minutes.\nUsing P₁T₁ = P₂T₂: 8 × 100 = 10 × T.\nT = 80 minutes = 1 hour 20 minutes.\nExam Shortcut: 8 × 100 = 10 × T ⇒ T = 80 min = 1 hr 20 min."
+          "shortcut": "Internal bisectors → 90° + A/2. External bisectors → 90° − A/2!",
+          "sol": "Concept: The incentre angle formed by two internal angle bisectors obeys ∠BIC = 90° + ∠A / 2.\nStep-by-Step: Step 1: Half of ∠A = 68° / 2 = 34°.\nStep 2: ∠BIC = 90° + 34° = 124°.\nExam Shortcut: Internal bisectors → 90° + A/2. External bisectors → 90° − A/2!\nCommon Trap: Using 2×∠A = 136° (that is for the circumcentre ∠BOC, not incentre!)."
         },
         {
-          "id": "u26m1_q_r_pin_ch09_q016",
+          "id": "orig26m1_02",
           "subject": "Quant",
-          "topic": "Ratio and Proportion",
-          "year": 2025,
-          "shift": "",
-          "q": "Ram has 12 hens and 5 cows, Shyam has 18 hens and 9 cows, Preetham has 4 hens and 8 cows, and Vinay has 10 hens and 7 cows. Who has the greatest ratio of hens to cows?",
+          "topic": "Geometry",
+          "difficulty": "Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "Two circles of radii 10 cm and 3 cm have their centres 25 cm apart. What is the length of their direct common tangent (DCT)?",
           "opts": [
-            "Shyam",
-            "Preetham",
-            "Vinay",
-            "Ram"
-          ],
-          "ans": 3,
-          "shortcut": "Only Ram has hens > 2 × cows (12 > 10); everyone else is ≤ 2× → Ram.",
-          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Compute the hens-to-cows ratio for each person:\nRam = 12/5 = 2.4; Shyam = 18/9 = 2.0.\nPreetham = 4/8 = 0.5; Vinay = 10/7 ≈ 1.43.\nSince 2.4 is the largest, Ram has the greatest ratio.\nExam Shortcut: Only Ram has hens > 2 × cows (12 > 10); everyone else is ≤ 2× → Ram."
-        },
-        {
-          "id": "u26m1_q_r_pin_ch11_q021",
-          "subject": "Quant",
-          "topic": "Mixture and Alligation",
-          "year": 2025,
-          "shift": "",
-          "q": "A vessel contains a 32-litre solution of acid and water in the ratio 5 : 3. If 12 litres of the solution are taken out and 7 1/2 litres of water are added, what is the ratio of acid to water in the resulting solution?",
-          "opts": [
-            "4 : 7",
-            "5 : 6",
-            "4 : 9",
-            "8 : 11"
-          ],
-          "ans": 1,
-          "shortcut": "1 part = 20/8 = 2.5 L → added 7.5 L water = +3 parts! Acid:Water = 5 : (3+3) = 5 : 6.",
-          "sol": "Concept: Quant — Mixture and Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Remaining solution = 32 − 12 = 20 L, still in the ratio 5 : 3 (8 parts → 1 part = 2.5 L).\nAcid = 5 × 2.5 = 12.5 L; Water = 3 × 2.5 = 7.5 L.\nAfter adding 7.5 L of water: Acid = 12.5 L, Water = 7.5 + 7.5 = 15 L.\nNew ratio = 12.5 : 15 = 5 : 6.\nExam Shortcut: 1 part = 20/8 = 2.5 L → added 7.5 L water = +3 parts! Acid:Water = 5 : (3+3) = 5 : 6."
-        },
-        {
-          "id": "u26m1_q_r_pin_ch23_q033",
-          "subject": "Quant",
-          "topic": "Average",
-          "year": 2025,
-          "shift": "",
-          "q": "The average weight of students of section A and B having 40 students each is 45.5 kg and 44.2 kg respectively. Two students of section A having average weight 48.75 kg were shifted to B and 2 students of section B were shifted to section A, making the average weight of both the sections equal. What is the average weight (in kg) of the students who were shifted from section B to section A?",
-          "opts": [
-            "34.5",
-            "35",
-            "35.75",
-            "34.25"
+            "20 cm",
+            "22 cm",
+            "24 cm",
+            "26 cm"
           ],
           "ans": 2,
-          "shortcut": "To equalize 40 students differing by 1.3 kg, swap net = (40×1.3)/2 = 26 kg → avg diff = 13 → 48.75 − 13 = 35.75.",
-          "sol": "Concept: Quant — Average (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference in averages = 45.5 − 44.2 = 1.3 kg.\nTotal weight difference = 40 × 1.3 = 52 kg.\nTo equalize both sections, A must lose 52/2 = 26 kg net (and B gains 26 kg).\nSince 2 students are swapped, difference per student = 26/2 = 13 kg.\nAverage weight of the 2 students from B to A = 48.75 − 13 = 35.75 kg.\nExam Shortcut: To equalize 40 students differing by 1.3 kg, swap net = (40×1.3)/2 = 26 kg → avg diff = 13 → 48.75 − 13 = 35.75."
+          "shortcut": "Spot the 7-24-25 Pythagorean triple instantly!",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²), while Transverse Common Tangent = √(d² − (R + r)²).\nStep-by-Step: Step 1: Difference of radii R − r = 10 − 3 = 7 cm.\nStep 2: DCT = √(25² − 7²) = √(625 − 49) = √576 = 24 cm.\nExam Shortcut: Spot the 7-24-25 Pythagorean triple instantly!\nCommon Trap: Adding (10 + 3 = 13) instead of subtracting (gives Transverse tangent)."
         },
         {
-          "id": "u26m1_q_a_pin_ch06_q035",
-          "subject": "Quant",
-          "topic": "Mensuration",
-          "year": 2025,
-          "shift": "",
-          "q": "A square and a rhombus have the same base and the rhombus is inclined at 45°. What is the ratio of the area of the square to the area of the rhombus?",
-          "opts": [
-            "√3 : 1",
-            "1 : √3",
-            "2 : √3",
-            "√2 : 1"
-          ],
-          "ans": 3,
-          "shortcut": "Ratio = 1 : sin 45° = 1 : (1/√2) = √2 : 1.",
-          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: Area of square = a².\nArea of rhombus = a² sin 45° = a² / √2.\nRatio = a² : (a²/√2) = √2 : 1.\nExam Shortcut: Ratio = 1 : sin 45° = 1 : (1/√2) = √2 : 1."
-        },
-        {
-          "id": "u26m1_q_a_pin_ch06_q059",
-          "subject": "Quant",
-          "topic": "Mensuration",
-          "year": 2025,
-          "shift": "",
-          "q": "The circumference of a circle is 'aπ' units and the area of the circle is 'bπ' square units. If a : b is equal to 4 : 5, then the radius of the circle is:",
-          "opts": [
-            "3 cm",
-            "2.5 cm",
-            "5 cm",
-            "2 cm"
-          ],
-          "ans": 1,
-          "shortcut": "Use direct ratio a/b = 2/r. So 4/5 = 2/r ⇒ r = 10/4 = 2.5 cm.",
-          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: Circumference = 2πr = aπ ⇒ a = 2r.\nArea = πr² = bπ ⇒ b = r².\nRatio a : b = 2r : r² = 2 : r.\nGiven 2 : r = 4 : 5 ⇒ r = (2 × 5)/4 = 2.5 cm.\nExam Shortcut: Use direct ratio a/b = 2/r. So 4/5 = 2/r ⇒ r = 10/4 = 2.5 cm."
-        },
-        {
-          "id": "u26m1_q_a_pin_ch07_q029",
+          "id": "orig26m1_03",
           "subject": "Quant",
           "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "ABC is a right-angled triangle, right-angled at A, such that AB = AC and the bisector of ∠B intersects side AC at D. DM is perpendicular to BC, intersecting BC at M. If AB = 12 cm and BC = 12√2 cm, then find the length of side AD.",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "Two similar triangles △ABC and △DEF have areas in the ratio 49 : 81. If the perimeter of △ABC is 35 cm, what is the perimeter of △DEF?",
           "opts": [
-            "12(√2 + 2) cm",
-            "12(√2 − 1) cm",
-            "12(√2 − 2) cm",
-            "12(√2 + 1) cm"
+            "40 cm",
+            "45 cm",
+            "54 cm",
+            "63 cm"
           ],
           "ans": 1,
-          "shortcut": "Standard isosceles right-triangle angle-bisector property: AD = BC − AB = 12√2 − 12 = 12(√2 − 1) cm.",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: By AAS congruence (∠ABD = ∠MBD, ∠A = ∠M = 90°, BD common), △DAB ≅ △DMB.\nTherefore BM = AB = 12 cm and DM = AD.\nNow MC = BC − BM = 12√2 − 12 = 12(√2 − 1) cm.\nSince ∠C = 45° and ∠DMC = 90°, △DMC is isosceles right-angled, so AD = DM = MC = 12(√2 − 1) cm.\nExam Shortcut: Standard isosceles right-triangle angle-bisector property: AD = BC − AB = 12√2 − 12 = 12(√2 − 1) cm."
+          "shortcut": "Take square roots FIRST (7 : 9), then scale 35 → 45.",
+          "sol": "Concept: For similar triangles, Area ratio = (Side ratio)² = (Perimeter ratio)².\nStep-by-Step: Step 1: Perimeter ratio = √(49 : 81) = 7 : 9.\nStep 2: 7 parts = 35 cm ⇒ 1 part = 5 cm.\nStep 3: Perimeter of △DEF = 9 × 5 = 45 cm.\nExam Shortcut: Take square roots FIRST (7 : 9), then scale 35 → 45.\nCommon Trap: Using the area ratio 49 : 81 directly on perimeters."
         },
         {
-          "id": "u26m1_q_r_pin_ch20_q015",
+          "id": "orig26m1_04",
           "subject": "Quant",
-          "topic": "Simple Interest",
-          "year": 2025,
-          "shift": "",
-          "q": "The simple interest on a certain sum for 3 years at 8% per annum is ₹9,120 less than the simple interest on the same sum for 7 years at 8% per annum. Find the sum.",
+          "topic": "Mensuration",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Mensuration",
+          "q": "What is the total surface area (TSA) of a solid hemisphere of radius 7 cm? (Use π = 22/7)",
           "opts": [
-            "₹28,500",
-            "₹28,250",
-            "₹28,750",
-            "₹28,000"
-          ],
-          "ans": 0,
-          "shortcut": "Δ(RT)% = 4 × 8 = 32% = ₹9,120 → P = 9120 / 0.32 = ₹28,500.",
-          "sol": "Concept: Quant — Simple Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference in SI% = (7 − 3) × 8% = 32%\nGiven 32% of P = ₹9,120\nP = (9120/32) × 100 = 285 × 100 = ₹28,500\nExam Shortcut: Δ(RT)% = 4 × 8 = 32% = ₹9,120 → P = 9120 / 0.32 = ₹28,500."
-        },
-        {
-          "id": "u26m1_q_a_pin_ch07_q040",
-          "subject": "Quant",
-          "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "Which of the following statements is NOT true?",
-          "opts": [
-            "If the sides of a triangle are in the ratio 13 : 5 : 12, then two of its angles are acute angles.",
-            "The triangle formed by connecting the midpoints of the sides of a triangle has one-fourth area of the bigger triangle.",
-            "The area of a triangle with the largest side l always has an area less than l²/2.",
-            "The area of an isosceles triangle with sides 2a, 2a, and 3a is (3√3 a²)/2."
-          ],
-          "ans": 3,
-          "shortcut": "Check the fishy formula in (d): h = √(4 − 2.25)a = (√7/2)a → Area = (3√7/4)a², not (3√3/2)a².",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Check option (d): isosceles triangle with equal sides 2a, 2a and base 3a.\nAltitude h = √((2a)² − (3a/2)²) = √(4a² − 9a²/4) = √(7a²/4) = (√7 a)/2.\nActual area = (1/2) × 3a × (√7 a)/2 = (3√7 a²)/4, NOT (3√3 a²)/2.\nOptions (a), (b), and (c) are all true; therefore (d) is NOT true.\nExam Shortcut: Check the fishy formula in (d): h = √(4 − 2.25)a = (√7/2)a → Area = (3√7/4)a², not (3√3/2)a²."
-        },
-        {
-          "id": "u26m1_q_r_pin_ch03_q002",
-          "subject": "Quant",
-          "topic": "Simplification",
-          "year": 2025,
-          "shift": "Graduate Level 29/08/2025 (Shift - 1)",
-          "q": "Choose the incorrect relation(s) from the following:\nI. √7 + √3 = √6 + √3\nII. √7 + √3 < √6 + √3\nIII. √7 + √3 > √6 + √3",
-          "opts": [
-            "II",
-            "I and II",
-            "I",
-            "II and III"
+            "308 cm²",
+            "462 cm²",
+            "616 cm²",
+            "154 cm²"
           ],
           "ans": 1,
-          "shortcut": "Cancel common √3 from both sides: √7 > √6 directly ⇒ only III is true, so I and II are incorrect.",
-          "sol": "Concept: Quant — Simplification (SSC CGL 2025/26 pattern).\nStep-by-Step: Both expressions share the same term √3, so simply compare √7 and √6.\nSince 7 > 6, we have √7 > √6, hence √7 + √3 > √6 + √3.\nTherefore, statement III is correct, and statements I and II are incorrect.\nExam Shortcut: Cancel common √3 from both sides: √7 > √6 directly ⇒ only III is true, so I and II are incorrect."
+          "shortcut": "Base area for r = 7 is 154 cm² → Solid hemisphere TSA = 3 × 154 = 462 cm²!",
+          "sol": "Concept: A solid hemisphere has a curved dome (2πr²) PLUS a flat circular base (πr²), giving TSA = 3πr².\nStep-by-Step: Step 1: TSA = 3 × (22/7) × 7 × 7.\nStep 2: Cancel one 7 → 3 × 22 × 7 = 462 cm².\nExam Shortcut: Base area for r = 7 is 154 cm² → Solid hemisphere TSA = 3 × 154 = 462 cm²!\nCommon Trap: Using 2πr² = 308 cm² (that is CSA, omitting the flat circular base)."
         },
         {
-          "id": "u26m1_q_r_pin_ch17_q023",
+          "id": "orig26m1_05",
+          "subject": "Quant",
+          "topic": "Mensuration",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Mensuration",
+          "q": "A right circular cone has base radius 5 cm and vertical height 12 cm. What is its curved surface area (in terms of π)?",
+          "opts": [
+            "60π cm²",
+            "65π cm²",
+            "90π cm²",
+            "100π cm²"
+          ],
+          "ans": 1,
+          "shortcut": "5-12-13 triple gives l = 13 immediately → 5 × 13 = 65π.",
+          "sol": "Concept: Curved surface area of a cone is πrl, where slant height l = √(r² + h²).\nStep-by-Step: Step 1: Find slant height l = √(5² + 12²) = √(25 + 144) = 13 cm.\nStep 2: CSA = π × 5 × 13 = 65π cm².\nExam Shortcut: 5-12-13 triple gives l = 13 immediately → 5 × 13 = 65π.\nCommon Trap: Multiplying π × r × h (= 60π) instead of π × r × l."
+        },
+        {
+          "id": "orig26m1_06",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "difficulty": "Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Trigonometry",
+          "q": "What is the minimum value of the expression 9 tan²θ + 16 cot²θ for an acute angle θ?",
+          "opts": [
+            "12",
+            "20",
+            "24",
+            "25"
+          ],
+          "ans": 2,
+          "shortcut": "2√(9 × 16) = 2 × 3 × 4 = 24!",
+          "sol": "Concept: By the AM–GM inequality (and because tan θ · cot θ = 1), the minimum value of a·tan²θ + b·cot²θ is ALWAYS 2√(ab).\nStep-by-Step: Step 1: Apply AM ≥ GM: (9 tan²θ + 16 cot²θ) / 2 ≥ √(9 × 16 × tan²θ × cot²θ).\nStep 2: Since tan²θ · cot²θ = 1, RHS = √144 = 12.\nStep 3: Minimum value = 2 × 12 = 24.\nExam Shortcut: 2√(9 × 16) = 2 × 3 × 4 = 24!\nCommon Trap: Forgetting to multiply by 2 (picking 12) or adding 9 + 16 = 25."
+        },
+        {
+          "id": "orig26m1_07",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Algebra",
+          "q": "If a + b + c = 10 and ab + bc + ca = 31, what is the value of a² + b² + c²?",
+          "opts": [
+            "34",
+            "38",
+            "42",
+            "69"
+          ],
+          "ans": 1,
+          "shortcut": "Square sum minus twice pairwise sum: 100 − 62 = 38.",
+          "sol": "Concept: Use the 3-variable square identity: (a + b + c)² = a² + b² + c² + 2(ab + bc + ca).\nStep-by-Step: Step 1: 10² = (a² + b² + c²) + 2(31).\nStep 2: 100 = (a² + b² + c²) + 62.\nStep 3: a² + b² + c² = 100 − 62 = 38.\nExam Shortcut: Square sum minus twice pairwise sum: 100 − 62 = 38.\nCommon Trap: Forgetting the factor of 2 in 2(ab + bc + ca) (getting 69)."
+        },
+        {
+          "id": "orig26m1_08",
+          "subject": "Quant",
+          "topic": "Number System",
+          "difficulty": "Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Number System",
+          "q": "How many trailing zeros are there at the end of 100! (factorial of 100)?",
+          "opts": [
+            "20",
+            "22",
+            "24",
+            "25"
+          ],
+          "ans": 2,
+          "shortcut": "Keep dividing by 5 until you hit 0, then sum the quotients: 20 + 4 = 24!",
+          "sol": "Concept: Each trailing zero comes from a pair (2 × 5). In factorials, 5s are much rarer than 2s — so count powers of 5 using ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …\nStep-by-Step: Step 1: ⌊100/5⌋ = 20.\nStep 2: ⌊100/25⌋ = 4.\nStep 3: ⌊100/125⌋ = 0.\nStep 4: Total trailing zeros = 20 + 4 = 24.\nExam Shortcut: Keep dividing by 5 until you hit 0, then sum the quotients: 20 + 4 = 24!\nCommon Trap: Stopping at 100/5 = 20 and forgetting extra factors of 5 inside 25, 50, 75, 100."
+        },
+        {
+          "id": "orig26m1_09",
           "subject": "Quant",
           "topic": "Percentage",
-          "year": 2025,
-          "shift": "",
-          "q": "Harsha's expenditure is 45% of her income. If the income from the next month is increased by 15% and the amount she saved each month remains the same, then find the percentage increase in her expenditure (rounded off to 2 decimal places).",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Percentage",
+          "q": "In a two-candidate election where all votes are valid, the winning candidate gets 58% of the votes and wins by a majority of 3,200 votes. What is the total number of votes polled?",
           "opts": [
-            "33.33%",
-            "15.00%",
-            "45.00%",
-            "27.50%"
+            "16,000",
+            "18,000",
+            "20,000",
+            "24,000"
           ],
-          "ans": 0,
-          "shortcut": "All extra income goes to expenditure: +15 / 45 = 1/3 = 33.33%.",
-          "sol": "Concept: Quant — Percentage (SSC CGL 2025/26 pattern).\nStep-by-Step: Let Income = 100 → Expenditure = 45, Savings = 55\nNew Income = 115; Savings unchanged = 55 → New Expenditure = 115 − 55 = 60\n% increase in expenditure = ((60 − 45)/45) × 100 = (15/45) × 100 = 33.33%\nExam Shortcut: All extra income goes to expenditure: +15 / 45 = 1/3 = 33.33%."
+          "ans": 2,
+          "shortcut": "Margin % = 2 × (Winner % − 50%) = 2 × 8% = 16% → 3,200/0.16 = 20,000.",
+          "sol": "Concept: The margin of victory equals (Winner % − Loser %). Since Winner = 58%, Loser = 42%, gap = 16%.\nStep-by-Step: Step 1: Loser's share = 100% − 58% = 42%.\nStep 2: Victory margin = 58% − 42% = 16%.\nStep 3: 16% of Total = 3,200 ⇒ 1% = 200 ⇒ Total = 20,000.\nExam Shortcut: Margin % = 2 × (Winner % − 50%) = 2 × 8% = 16% → 3,200/0.16 = 20,000.\nCommon Trap: Dividing 3,200 by 58% instead of the difference 16%."
         },
         {
-          "id": "u26m1_q_a_pin_ch07_q138",
+          "id": "orig26m1_10",
           "subject": "Quant",
-          "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "ABCD is a cyclic quadrilateral in which ∠A = 67° and ∠B = 92°. What is the difference between the measures of ∠C and ∠D?",
+          "topic": "Profit & Loss",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Profit & Loss",
+          "q": "If the cost price of 20 pens equals the selling price of 16 pens, what is the seller's profit percentage?",
           "opts": [
-            "29°",
-            "27°",
-            "19°",
-            "25°"
+            "20%",
+            "22.5%",
+            "25%",
+            "30%"
           ],
-          "ans": 3,
-          "shortcut": "Cyclic difference trick: |∠C − ∠D| = |∠B − ∠A| = 92° − 67° = 25° (skip subtracting from 180°!).",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: In cyclic quadrilateral ABCD: ∠C = 180° − ∠A = 180° − 67° = 113°.\nSimilarly, ∠D = 180° − ∠B = 180° − 92° = 88°.\nDifference: ∠C − ∠D = 113° − 88° = 25°.\nExam Shortcut: Cyclic difference trick: |∠C − ∠D| = |∠B − ∠A| = 92° − 67° = 25° (skip subtracting from 180°!)."
+          "ans": 2,
+          "shortcut": "Always compute profit on SP count: (20 − 16) / 16 = 4/16 = 25%!",
+          "sol": "Concept: Express as a ratio: 20 × CP = 16 × SP ⇒ SP / CP = 20 / 16 = 5 / 4.\nStep-by-Step: Step 1: Let CP = ₹4 and SP = ₹5.\nStep 2: Profit = ₹5 − ₹4 = ₹1.\nStep 3: Profit % = (1 / 4) × 100 = 25%.\nExam Shortcut: Always compute profit on SP count: (20 − 16) / 16 = 4/16 = 25%!\nCommon Trap: Dividing by 20 instead of 16 (getting 20%)."
         },
         {
-          "id": "u26m1_q_r_pin_ch09_q010",
+          "id": "orig26m1_11",
           "subject": "Quant",
-          "topic": "Ratio and Proportion",
-          "year": 2025,
-          "shift": "",
-          "q": "What is the ratio of the mean proportional of 1.21 and 0.09 to the mean proportional of 0.16 and 0.36?",
+          "topic": "Compound Interest",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Compound Interest",
+          "q": "At what annual rate of compound interest (compounded annually) will ₹1,000 amount to ₹1,210 in 2 years?",
           "opts": [
-            "11 : 8",
-            "13 : 8",
-            "13 : 12",
-            "11 : 13"
+            "8%",
+            "10%",
+            "10.5%",
+            "12%"
           ],
-          "ans": 0,
-          "shortcut": "Square-root each separately: (1.1×0.3) : (0.4×0.6) = 33 : 24 = 11 : 8.",
-          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Mean proportional of a and b is √(ab).\nFirst: √(1.21 × 0.09) = 1.1 × 0.3 = 0.33.\nSecond: √(0.16 × 0.36) = 0.4 × 0.6 = 0.24.\nRequired ratio: 0.33 : 0.24 = 33 : 24 = 11 : 8.\nExam Shortcut: Square-root each separately: (1.1×0.3) : (0.4×0.6) = 33 : 24 = 11 : 8."
+          "ans": 1,
+          "shortcut": "100 → 121 in 2 yrs means 10 → 11 per year = 10%!",
+          "sol": "Concept: For 2-year annual compounding, take the square root of the Amount-to-Principal ratio: A / P = (1 + r/100)².\nStep-by-Step: Step 1: A / P = 1210 / 1000 = 121 / 100.\nStep 2: Square root = √(121/100) = 11 / 10.\nStep 3: Growth factor = 1 + 1/10 ⇒ r = 10% per annum.\nExam Shortcut: 100 → 121 in 2 yrs means 10 → 11 per year = 10%!\nCommon Trap: Subtracting 121 − 100 = 21% and halving to 10.5% (that is simple interest logic!)."
         },
         {
-          "id": "u26m1_q_r_pin_ch14_q020",
+          "id": "orig26m1_12",
           "subject": "Quant",
-          "topic": "Time, Speed and Distance",
-          "year": 2025,
-          "shift": "",
-          "q": "Anil and Tirath drove between two points A and B 192 km apart. Anil started the journey from point A at 8:20 a.m., drove at a speed of 64 km/h, reached point B and immediately returned to A at the same speed. Tirath started the journey from point A at 9:50 a.m., drove at a speed of 96 km/h, reached point B and immediately returned to A at the same speed. At what time did Anil and Tirath first meet each other?",
+          "topic": "Time & Work",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Time & Work",
+          "q": "A can finish a work in 10 days and B in 15 days. They work together for 4 days, after which A leaves. In how many MORE days will B complete the remaining work?",
           "opts": [
-            "11 : 38 a.m.",
-            "11 : 28 a.m.",
-            "11 : 43 a.m.",
-            "11 : 33 a.m."
+            "4 days",
+            "5 days",
+            "6 days",
+            "8 days"
           ],
-          "ans": 0,
-          "shortcut": "Anil hits B at 11:20; Tirath at 144 km (48 km away). 48/(64+96) hr = 18 min → 11:38 a.m.",
-          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Anil reaches B in 192/64 = 3 hours, i.e., at 8:20 + 3 hr = 11:20 a.m.\nBy 11:20 a.m., Tirath (started 9:50 a.m., ran 1.5 hr) is at 96 × 1.5 = 144 km from A.\nDistance between them at 11:20 a.m. = 192 − 144 = 48 km.\nMoving towards each other, relative speed = 64 + 96 = 160 km/h → time = (48/160) × 60 = 18 min.\nMeeting time = 11:20 a.m. + 18 min = 11:38 a.m.\nExam Shortcut: Anil hits B at 11:20; Tirath at 144 km (48 km away). 48/(64+96) hr = 18 min → 11:38 a.m."
+          "ans": 1,
+          "shortcut": "Remaining 10 ÷ B's rate 2 = 5 days.",
+          "sol": "Concept: Assume Total Work = LCM(10, 15) = 30 units. Subtract what they finish together, then divide by B's rate alone.\nStep-by-Step: Step 1: A = 3 units/day, B = 2 units/day. Together = 5 units/day.\nStep 2: In 4 days they complete 4 × 5 = 20 units. Remaining = 30 − 20 = 10 units.\nStep 3: B alone takes 10 / 2 = 5 more days.\nExam Shortcut: Remaining 10 ÷ B's rate 2 = 5 days.\nCommon Trap: Answering total days (4 + 5 = 9) instead of 'MORE days' (5)."
+        },
+        {
+          "id": "orig26m1_13",
+          "subject": "Quant",
+          "topic": "Proportion",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Proportion",
+          "q": "What is the fourth proportional to 6, 8, and 15?",
+          "opts": [
+            "18",
+            "20",
+            "22",
+            "24"
+          ],
+          "ans": 1,
+          "shortcut": "Product of extremes = Product of means → 6d = 120 ⇒ d = 20.",
+          "sol": "Concept: In a : b :: c : d, the fourth proportional is d = (b × c) / a.\nStep-by-Step: Step 1: Set 6 / 8 = 15 / d.\nStep 2: d = (8 × 15) / 6 = 120 / 6 = 20.\nExam Shortcut: Product of extremes = Product of means → 6d = 120 ⇒ d = 20.\nCommon Trap: Computing (6 × 15)/8 instead of (8 × 15)/6."
+        },
+        {
+          "id": "orig26m1_14",
+          "subject": "Quant",
+          "topic": "Time & Distance",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Time & Distance",
+          "q": "Two trains of lengths 140 m and 160 m travel toward each other on parallel tracks at 50 km/h and 58 km/h respectively. How long will they take to cross each other completely?",
+          "opts": [
+            "8 seconds",
+            "10 seconds",
+            "12 seconds",
+            "15 seconds"
+          ],
+          "ans": 1,
+          "shortcut": "108 km/h is a classic multiple of 18 (6×18 = 108 → 6×5 = 30 m/s)!",
+          "sol": "Concept: Opposite direction → ADD speeds and ADD train lengths. Convert km/h → m/s with ×(5/18).\nStep-by-Step: Step 1: Total distance = 140 + 160 = 300 m.\nStep 2: Relative speed = 50 + 58 = 108 km/h = 108 × (5/18) = 30 m/s.\nStep 3: Time = 300 / 30 = 10 seconds.\nExam Shortcut: 108 km/h is a classic multiple of 18 (6×18 = 108 → 6×5 = 30 m/s)!\nCommon Trap: Subtracting speeds (58 − 50 = 8 km/h) — that's for same direction."
+        },
+        {
+          "id": "orig26m1_15",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Data Interpretation",
+          "q": "Unit sales of a store across 3 quarters are: Q1 = 120, Q2 = 150, Q3 = 180. What is the percentage share of Q3 in total 3-quarter sales?",
+          "opts": [
+            "30%",
+            "36%",
+            "40%",
+            "45%"
+          ],
+          "ans": 2,
+          "shortcut": "Cancel 90 from 180/450 → 2/5 = 40%!",
+          "sol": "Concept: Percentage share = (Component / Total) × 100.\nStep-by-Step: Step 1: Total sales = 120 + 150 + 180 = 450 units.\nStep 2: Q3 share = (180 / 450) × 100 = (2 / 5) × 100 = 40%.\nExam Shortcut: Cancel 90 from 180/450 → 2/5 = 40%!\nCommon Trap: Using Q1 (120) as denominator instead of total sales (450)."
         }
       ]
     },

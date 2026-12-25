@@ -1,7 +1,7 @@
 {
   "id": "t1_2026_02",
   "title": "2026 New-Pattern Tier-1 · Mock 02",
-  "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + beginner-friendly solutions",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — 100% original 10-Yr CGL PYQ + 2025/26 pattern questions (zero Pinnacle book reuse) + beginner solutions",
   "tier": "T1",
   "era": "2026 New Pattern",
   "difficulty": "Moderate-Hard",
@@ -181,259 +181,259 @@
           "sol": "Let tank capacity = 60 units.\nA fills +4 u/h, B fills +3 u/h, C empties −2 u/h.\nCombined rate = 4 + 3 − 2 = +5 u/h.\nTime to fill = 60 / 5 = 12 hours."
         },
         {
-          "id": "u26m2_q_r_pin_ch21_q005",
+          "id": "orig26m2_01",
           "subject": "Quant",
-          "topic": "Compound Interest",
-          "year": 2025,
-          "shift": "",
-          "q": "Jonathan had borrowed a sum of money 3 years ago at 10% interest per annum compounded annually for a 5-year period, with the amount to be paid at the end of the period being ₹1,61,051. However, there is no prepayment penalty and Jonathan has received some bonus payment now, with which he has decided to clear his debt. How much does Jonathan have to pay now to clear his debt?",
+          "topic": "Geometry",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "The interior angles of a triangle are in the ratio 2 : 3 : 4. What is the measure of the LARGEST exterior angle of this triangle?",
           "opts": [
-            "₹1,33,100",
-            "₹1,33,200",
-            "₹1,33,000",
-            "₹1,32,900"
-          ],
-          "ans": 0,
-          "shortcut": "Discount back 2 years: 1,61,051 / 1.21 = ₹1,33,100 (or recognize 11⁵ = 161051 → 11³×10²).",
-          "sol": "Concept: Quant — Compound Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: There are 5 − 3 = 2 years remaining before maturity at 10% p.a.\nAmount payable now = A₅ / (1.10)² = 161051 × (10/11)²\n= 161051 × (100/121) = 1331 × 100 = ₹1,33,100\nExam Shortcut: Discount back 2 years: 1,61,051 / 1.21 = ₹1,33,100 (or recognize 11⁵ = 161051 → 11³×10²)."
-        },
-        {
-          "id": "u26m2_q_a_pin_ch04_q059",
-          "subject": "Quant",
-          "topic": "Trigonometry",
-          "year": 2025,
-          "shift": "",
-          "q": "If θ = 9°, then what is the value of cot θ · cot 2θ · cot 3θ · cot 4θ · cot 5θ · cot 6θ · cot 7θ · cot 8θ · cot 9θ?",
-          "opts": [
-            "√3 - 1",
-            "1",
-            "√3",
-            "1/√3"
-          ],
-          "ans": 1,
-          "shortcut": "Symmetric around cot 45° = 1, all other pairs multiply to 1 ⇒ answer = 1.",
-          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute θ = 9°: cot 9° · cot 18° · cot 27° · cot 36° · cot 45° · cot 54° · cot 63° · cot 72° · cot 81°.\nPair complementary angles (cot A cot B = 1 when A + B = 90°): four pairs = 1 each.\nMiddle term cot 45° = 1 ⇒ total product = 1.\nExam Shortcut: Symmetric around cot 45° = 1, all other pairs multiply to 1 ⇒ answer = 1."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch02_q015",
-          "subject": "Quant",
-          "topic": "HCF and LCM",
-          "year": 2025,
-          "shift": "",
-          "q": "The highest common factor of 108, 72 and 5a is a. What can be the least common multiple of 108, 72 and a?",
-          "opts": [
-            "432",
-            "324",
-            "108",
-            "216"
-          ],
-          "ans": 3,
-          "shortcut": "Since a divides 108 & 72, LCM(108, 72, a) = LCM(108, 72) = 216 directly!",
-          "sol": "Concept: Quant — HCF and LCM (SSC CGL 2025/26 pattern).\nStep-by-Step: Since HCF(108, 72, 5a) = a, a must divide both 108 and 72.\nHCF(108, 72) = 36, so a = 36 (check: HCF(108, 72, 180) = 36 ✓).\nLCM(108, 72, 36) = LCM(108, 72) = 216.\nExam Shortcut: Since a divides 108 & 72, LCM(108, 72, a) = LCM(108, 72) = 216 directly!"
-        },
-        {
-          "id": "u26m2_q_r_pin_ch14_q011",
-          "subject": "Quant",
-          "topic": "Time, Speed and Distance",
-          "year": 2025,
-          "shift": "",
-          "q": "If a person walks at 18 km/hr instead of 12 km/hr, he would have walked 24 km more. What is the actual distance travelled by him?",
-          "opts": [
-            "52 km",
-            "60 km",
-            "55 km",
-            "48 km"
-          ],
-          "ans": 3,
-          "shortcut": "Speeds 12:18 = 2:3 → diff 1 = 24 km ⇒ actual (2) = 48 km.",
-          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Same time ⇒ Distance ∝ Speed.\nSpeed ratio (actual : new) = 12 : 18 = 2 : 3 → distance ratio = 2 : 3.\nDifference = 1 unit = 24 km.\nActual distance (2 units) = 2 × 24 = 48 km.\nExam Shortcut: Speeds 12:18 = 2:3 → diff 1 = 24 km ⇒ actual (2) = 48 km."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch13_q024",
-          "subject": "Quant",
-          "topic": "Pipe and Cistern",
-          "year": 2025,
-          "shift": "",
-          "q": "Pipes A and B are filling pipes while C is an emptying pipe. A and B can fill a tank in 72 and 90 minutes respectively. When all the three pipes are opened together, the tank gets filled in 2 hours. A and B are opened together for 12 minutes, then closed and C is opened. The tank will be empty (in min) after:",
-          "opts": [
-            "15",
-            "18",
-            "12",
-            "16"
-          ],
-          "ans": 1,
-          "shortcut": "LCM 360 → A=5, B=4, net=3 ⇒ C=−6. 12×9 / 6 = 18 min.",
-          "sol": "Concept: Quant — Pipe and Cistern (SSC CGL 2025/26 pattern).\nStep-by-Step: 2 hours = 120 minutes. Let capacity = LCM(72, 90, 120) = 360 units.\nRates: A = +5, B = +4, (A+B+C) = +3 units/min ⇒ C = 3 − 9 = −6 units/min.\nWater filled by (A+B) in 12 minutes = 12 × (5 + 4) = 108 units.\nTime for C to empty it = 108/6 = 18 minutes.\nExam Shortcut: LCM 360 → A=5, B=4, net=3 ⇒ C=−6. 12×9 / 6 = 18 min."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch25_q012",
-          "subject": "Quant",
-          "topic": "Mean, Median & Mode",
-          "year": 2025,
-          "shift": "",
-          "q": "In the data given below, the number of sixes and the batsmen who hit them has been shown:\nNumber of Sixes | Number of batsmen\n1 | 2\n2 | 3\n3 | 1\n4 | 3\n5 | 2\nWhat is the median of the number of sixes?",
-          "opts": [
-            "3",
-            "5",
-            "4",
-            "4.5"
-          ],
-          "ans": 0,
-          "shortcut": "N = 11 → 6th term. CF: 2, 5, 6 → 6th term is 3 sixes.",
-          "sol": "Concept: Quant — Mean, Median & Mode (SSC CGL 2025/26 pattern).\nStep-by-Step: Total batsmen N = 2 + 3 + 1 + 3 + 2 = 11\nMedian position = (N + 1)/2 = 12/2 = 6th observation\nCumulative frequency: 1 → 2, 2 → 5, 3 → 6, 4 → 9, 5 → 11\nSince the 6th observation corresponds to cumulative frequency 6, the median is 3\nExam Shortcut: N = 11 → 6th term. CF: 2, 5, 6 → 6th term is 3 sixes."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch09_q033",
-          "subject": "Quant",
-          "topic": "Ratio and Proportion",
-          "year": 2025,
-          "shift": "",
-          "q": "In a party hall, there are people in blue and red dresses. The ratio of men in blue to women in red is 3 : 7. The ratio of men in red to women in blue is 2 : 1. If the ratio of people in blue to people in red is 35 : 76, then what is the ratio of men to women?",
-          "opts": [
-            "47 : 51",
-            "40 : 43",
-            "62 : 57",
-            "52 : 59"
-          ],
-          "ans": 3,
-          "shortcut": "Cross-product: (228−245)x = (70−76)y → x:y = 6:17 → Men = 18+34 = 52, Women = 42+17 = 59.",
-          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Let men in blue = 3x, women in red = 7x; men in red = 2y, women in blue = y.\nBlue / Red = (3x + y)/(7x + 2y) = 35/76.\nCross-multiply: 228x + 76y = 245x + 70y → 6y = 17x → x/y = 6/17.\nTake x = 6, y = 17: Men = 3(6) + 2(17) = 52; Women = 7(6) + 17 = 59 → ratio = 52 : 59.\nExam Shortcut: Cross-product: (228−245)x = (70−76)y → x:y = 6:17 → Men = 18+34 = 52, Women = 42+17 = 59."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch14_q003",
-          "subject": "Quant",
-          "topic": "Time, Speed and Distance",
-          "year": 2025,
-          "shift": "Higher Secondary 30/07/2025 (Shift - 2)",
-          "q": "A cyclist rides from town X to town Z, which is 80 km away, at a speed of 20 km/h. After reaching town Z, the cyclist immediately turns back and rides towards town X at a speed of 12 km/h. What is the cyclist's average speed for the entire journey?",
-          "opts": [
-            "42 km/h",
-            "32 km/h",
-            "15 km/h",
-            "17 km/h"
+            "100°",
+            "120°",
+            "140°",
+            "160°"
           ],
           "ans": 2,
-          "shortcut": "Equal distance: 2ab/(a+b) = (2×20×12)/32 = 15 km/h.",
-          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: For equal distances at speeds a and b, average speed = 2ab/(a + b).\nHere a = 20 km/h and b = 12 km/h.\nAverage speed = (2 × 20 × 12)/(20 + 12) = 480/32 = 15 km/h.\nExam Shortcut: Equal distance: 2ab/(a+b) = (2×20×12)/32 = 15 km/h."
+          "shortcut": "Largest exterior = sum of the other two interior angles = (3 + 4) × 20° = 140°!",
+          "sol": "Concept: Angle sum of a triangle = 180°. The largest exterior angle sits next to the SMALLEST interior angle (180° − smallest interior).\nStep-by-Step: Step 1: Sum of parts = 2 + 3 + 4 = 9 parts = 180° ⇒ 1 part = 20°.\nStep 2: Smallest interior angle = 2 × 20° = 40°.\nStep 3: Largest exterior angle = 180° − 40° = 140°.\nExam Shortcut: Largest exterior = sum of the other two interior angles = (3 + 4) × 20° = 140°!\nCommon Trap: Taking 180° − 80° = 100° (that is the SMALLEST exterior angle)."
         },
         {
-          "id": "u26m2_q_a_pin_ch07_q121",
+          "id": "orig26m2_02",
           "subject": "Quant",
           "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "Tangents AB and AC are drawn to a circle from a point A such that ∠BAC = 40°. A chord CP is drawn parallel to BA. The measure of ∠CBP is:",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "In △ABC, points D and E are the midpoints of sides AB and AC respectively. If BC = 18 cm, what is the ratio of the area of △ADE to the area of trapezium BCED?",
           "opts": [
-            "55°",
-            "45°",
-            "35°",
-            "40°"
-          ],
-          "ans": 3,
-          "shortcut": "Direct property: when chord CP ∥ tangent AB, ∠CBP = ∠BAC = 40°.",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Since AB = AC (equal tangents from A), ∠ABC = ∠ACB = (180° − 40°)/2 = 70°.\nBy Alternate Segment Theorem, ∠BPC = ∠ABC = 70°.\nSince CP ∥ BA, alternate interior angle ∠BCP = ∠ABC = 70°.\nIn △BCP, ∠CBP = 180° − 70° − 70° = 40°.\nExam Shortcut: Direct property: when chord CP ∥ tangent AB, ∠CBP = ∠BAC = 40°."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch10_q011",
-          "subject": "Quant",
-          "topic": "Partnership",
-          "year": 2025,
-          "shift": "",
-          "q": "A is a working partner and B is a sleeping partner in a business. A invested ₹30,000 and B invested ₹50,000. A receives 20% of the profit for managing the business, and the rest is divided in proportion to their capital. What does B get out of a profit of ₹10,000?",
-          "opts": [
-            "₹5,500",
-            "₹5,000",
-            "₹4,500",
-            "₹4,000"
+            "1 : 2",
+            "1 : 3",
+            "1 : 4",
+            "2 : 3"
           ],
           "ans": 1,
-          "shortcut": "Remaining profit = 80% of 10k = 8k. Split 3:5 → B gets (5/8) × 8k = ₹5,000.",
-          "sol": "Concept: Quant — Partnership (SSC CGL 2025/26 pattern).\nStep-by-Step: A's management fee = 20% of ₹10,000 = ₹2,000.\nRemaining profit to split = 10,000 − 2,000 = ₹8,000.\nCapital ratio A : B = 30,000 : 50,000 = 3 : 5 (total 8 parts).\nB's share = ₹8,000 × (5/8) = ₹5,000.\nExam Shortcut: Remaining profit = 80% of 10k = 8k. Split 3:5 → B gets (5/8) × 8k = ₹5,000."
+          "shortcut": "Midpoint line ALWAYS splits area into 1 part (top triangle) and 3 parts (bottom trapezium)!",
+          "sol": "Concept: By the Midpoint Theorem, DE ∥ BC and DE = BC/2, so △ADE ~ △ABC with side ratio 1 : 2 → area ratio 1 : 4!\nStep-by-Step: Step 1: Area(△ADE) : Area(△ABC) = 1² : 2² = 1 : 4.\nStep 2: Trapezium BCED = △ABC − △ADE = 4 − 1 = 3 parts.\nStep 3: Required ratio = 1 : 3.\nExam Shortcut: Midpoint line ALWAYS splits area into 1 part (top triangle) and 3 parts (bottom trapezium)!\nCommon Trap: Answering 1 : 4 (ratio to whole triangle △ABC, not trapezium BCED)."
         },
         {
-          "id": "u26m2_q_a_pin_ch08_q028",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "year": 2025,
-          "shift": "",
-          "q": "If x > 0 and x⁴ + 1/x⁴ = 254, what is the value of x⁵ + 1/x⁵?",
-          "opts": [
-            "717√2",
-            "723√2",
-            "720√2",
-            "726√2"
-          ],
-          "ans": 0,
-          "shortcut": "254+2=256→16; 16+2=18→3√2. Then (45×16 − 3)√2 = (720 − 3)√2 = 717√2.",
-          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: Step down ladder: x² + 1/x² = √(254 + 2) = √256 = 16.\nStep down again: x + 1/x = √(16 + 2) = √18 = 3√2.\nCube: x³ + 1/x³ = (3√2)³ − 3(3√2) = 54√2 − 9√2 = 45√2.\nPower 5: x⁵ + 1/x⁵ = (x³ + 1/x³)(x² + 1/x²) − (x + 1/x) = (45√2)(16) − 3√2 = 720√2 − 3√2 = 717√2.\nExam Shortcut: 254+2=256→16; 16+2=18→3√2. Then (45×16 − 3)√2 = (720 − 3)√2 = 717√2."
-        },
-        {
-          "id": "u26m2_q_r_pin_ch11_q018",
-          "subject": "Quant",
-          "topic": "Mixture and Alligation",
-          "year": 2025,
-          "shift": "",
-          "q": "Babulal runs a juice corner and sells giloy juice (giloy + water). Initially he had 19 litres of juice with giloy and water in the ratio 2 : 9. He sold 2 1/2 litres of juice. Later, he added some water so the ratio became 1 : 5. How much water was added?",
-          "opts": [
-            "1 1/2 litres",
-            "1/2 litre",
-            "2 litres",
-            "1 litre"
-          ],
-          "ans": 0,
-          "shortcut": "Remaining = 16.5 L (11 parts → 1 part = 1.5 L). Ratio 2:9 → 2:10 (+1 part) = 1 1/2 litres!",
-          "sol": "Concept: Quant — Mixture and Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Remaining juice after selling 2.5 L = 19 − 2.5 = 16.5 L (ratio 2 : 9, sum 11 → 1 part = 1.5 L).\nSo Giloy = 2 parts = 3 L and Water = 9 parts = 13.5 L.\nTo make the ratio 1 : 5 (i.e., 2 : 10), giloy stays 2 parts while water rises from 9 to 10 parts.\nWater added = +1 part = 1.5 L = 1 1/2 litres.\nExam Shortcut: Remaining = 16.5 L (11 parts → 1 part = 1.5 L). Ratio 2:9 → 2:10 (+1 part) = 1 1/2 litres!"
-        },
-        {
-          "id": "u26m2_q_a_pin_ch07_q103",
+          "id": "orig26m2_03",
           "subject": "Quant",
           "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "If each interior angle of a regular polygon is (128 4/7)°, then what is the sum of the number of its diagonals and the number of its sides?",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Geometry",
+          "q": "What is the total number of diagonals in a convex octagon (8-sided polygon)?",
           "opts": [
-            "15",
-            "19",
-            "17",
-            "21"
+            "16",
+            "20",
+            "24",
+            "28"
           ],
-          "ans": 3,
-          "shortcut": "Spot 51 3/7° = 360°/7 → n = 7 (heptagon). Sum of sides + diagonals = n(n−1)/2 = 7×6/2 = 21!",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Each exterior angle = 180° − 128 4/7° = 51 3/7° = 360°/7.\nNumber of sides n = 360° / (360°/7) = 7.\nNumber of diagonals = n(n − 3)/2 = 7(4)/2 = 14.\nRequired sum = n + diagonals = 7 + 14 = 21.\nExam Shortcut: Spot 51 3/7° = 360°/7 → n = 7 (heptagon). Sum of sides + diagonals = n(n−1)/2 = 7×6/2 = 21!"
+          "ans": 1,
+          "shortcut": "Each of 8 vertices connects to 5 non-adjacent vertices; divide by 2 → 20.",
+          "sol": "Concept: Number of diagonals in an n-sided convex polygon = n(n − 3) / 2.\nStep-by-Step: Step 1: For an octagon, n = 8.\nStep 2: Diagonals = 8 × (8 − 3) / 2 = (8 × 5) / 2 = 20.\nExam Shortcut: Each of 8 vertices connects to 5 non-adjacent vertices; divide by 2 → 20.\nCommon Trap: Forgetting to divide by 2 (gives 40, double-counting every diagonal)."
         },
         {
-          "id": "u26m2_q_a_pin_ch07_q124",
+          "id": "orig26m2_04",
           "subject": "Quant",
-          "topic": "Geometry",
-          "year": 2025,
-          "shift": "",
-          "q": "In △ABC, the sides are AB = 16 cm, AC = 63 cm, and BC = 65 cm. From A, a straight line AM is drawn up to the midpoint M of side BC. Then the length of AM (in cm) is:",
+          "topic": "Mensuration",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Mensuration",
+          "q": "The perimeter of a rectangle is 34 cm and its diagonal is 13 cm. What is the area of the rectangle?",
           "opts": [
-            "32.5",
-            "24.5",
-            "23.5",
-            "31.5"
+            "52 cm²",
+            "60 cm²",
+            "65 cm²",
+            "72 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "Spot the 5-12-13 triple (5+12=17, diagonal 13) → Area = 5×12 = 60 cm²!",
+          "sol": "Concept: Remember: (l + b)² = l² + b² + 2lb = d² + 2(Area). No need to solve a quadratic!\nStep-by-Step: Step 1: l + b = Perimeter / 2 = 34 / 2 = 17 cm.\nStep 2: (l + b)² = d² + 2(Area) ⇒ 17² = 13² + 2(Area).\nStep 3: 289 = 169 + 2(Area) ⇒ 2(Area) = 120 ⇒ Area = 60 cm².\nExam Shortcut: Spot the 5-12-13 triple (5+12=17, diagonal 13) → Area = 5×12 = 60 cm²!\nCommon Trap: Using full perimeter 34 instead of semi-perimeter 17."
+        },
+        {
+          "id": "orig26m2_05",
+          "subject": "Quant",
+          "topic": "Mensuration",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Mensuration",
+          "q": "The radii of two solid spheres are in the ratio 2 : 3. What is the ratio of their volumes?",
+          "opts": [
+            "4 : 9",
+            "8 : 27",
+            "6 : 9",
+            "16 : 81"
+          ],
+          "ans": 1,
+          "shortcut": "1D (length) → r | 2D (area) → r² | 3D (volume) → r³.",
+          "sol": "Concept: Volume is 3-dimensional, so it scales with the CUBE of the radius ratio (surface area scales with the square).\nStep-by-Step: Step 1: Volume ratio = (r1 / r2)³ = (2 / 3)³.\nStep 2: 2³ : 3³ = 8 : 27.\nExam Shortcut: 1D (length) → r | 2D (area) → r² | 3D (volume) → r³.\nCommon Trap: Picking 4 : 9 (that is the ratio of their surface areas, not volumes)."
+        },
+        {
+          "id": "orig26m2_06",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Trigonometry",
+          "q": "If tan θ = 3/4 (for an acute angle θ), what is the value of (sin θ + cos θ) / (sin θ − cos θ)?",
+          "opts": [
+            "−7",
+            "7",
+            "−1/7",
+            "1/7"
           ],
           "ans": 0,
-          "shortcut": "Spot (16, 63, 65) Pythagorean triplet! Median to hypotenuse = H/2 = 65/2 = 32.5 cm.",
-          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Check Pythagoras: 16² + 63² = 256 + 3969 = 4225 = 65², so △ABC is right-angled at A.\nIn a right-angled triangle, the median to the hypotenuse equals half the hypotenuse.\nTherefore, AM = BC/2 = 65/2 = 32.5 cm.\nExam Shortcut: Spot (16, 63, 65) Pythagorean triplet! Median to hypotenuse = H/2 = 65/2 = 32.5 cm."
+          "shortcut": "Direct plug: (3 + 4) / (3 − 4) = 7 / (−1) = −7!",
+          "sol": "Concept: When numerator and denominator are linear combinations of sin θ and cos θ with tan θ = a/b, simply substitute sin θ = a and cos θ = b!\nStep-by-Step: Step 1: Divide numerator & denominator by cos θ → (tan θ + 1) / (tan θ − 1).\nStep 2: Substitute tan θ = 3/4 → (3/4 + 1) / (3/4 − 1) = (7/4) / (−1/4) = −7.\nExam Shortcut: Direct plug: (3 + 4) / (3 − 4) = 7 / (−1) = −7!\nCommon Trap: Missing the minus sign in the denominator and picking +7."
         },
         {
-          "id": "u26m2_q_a_pin_ch08_q070",
+          "id": "orig26m2_07",
           "subject": "Quant",
           "topic": "Algebra",
-          "year": 2025,
-          "shift": "",
-          "q": "If 16x² + 9y² + 4z² = 24(x − y + z) − 61, then the value of (xy + 2z) is:",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Algebra",
+          "q": "If a, b, and c are non-zero real numbers such that a + b + c = 0, what is the value of (a²/bc) + (b²/ca) + (c²/ab)?",
           "opts": [
+            "0",
             "1",
-            "2",
             "3",
-            "5"
+            "−3"
           ],
-          "ans": 3,
-          "shortcut": "Coefficient-completion rule: x = 12/16 = 3/4, y = −12/9 = −4/3, z = 12/4 = 3 → (−1) + 6 = 5.",
-          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: Bring all terms to LHS and group into three perfect squares (since 9 + 16 + 36 = 61):\n(16x² − 24x + 9) + (9y² + 24y + 16) + (4z² − 24z + 36) = 0.\n(4x − 3)² + (3y + 4)² + (2z − 6)² = 0 → x = 3/4, y = −4/3, z = 3.\nEvaluate: xy + 2z = (3/4)(−4/3) + 2(3) = −1 + 6 = 5.\nExam Shortcut: Coefficient-completion rule: x = 12/16 = 3/4, y = −12/9 = −4/3, z = 12/4 = 3 → (−1) + 6 = 5."
+          "ans": 2,
+          "shortcut": "Value-put check: let a=1, b=1, c=−2 → 1/(−2) + 1/(−2) + 4/1 = −1 + 4 = 3!",
+          "sol": "Concept: Combine over common denominator abc → (a³ + b³ + c³) / (abc). Whenever a + b + c = 0, ALWAYS a³ + b³ + c³ = 3abc!\nStep-by-Step: Step 1: Take LCM = abc: (a³ + b³ + c³) / abc.\nStep 2: Since a + b + c = 0, substitute a³ + b³ + c³ = 3abc.\nStep 3: 3abc / abc = 3.\nExam Shortcut: Value-put check: let a=1, b=1, c=−2 → 1/(−2) + 1/(−2) + 4/1 = −1 + 4 = 3!\nCommon Trap: Answering 0 just because a + b + c = 0."
+        },
+        {
+          "id": "orig26m2_08",
+          "subject": "Quant",
+          "topic": "Number System",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Number System",
+          "q": "What is the sum of the first 25 positive odd numbers (1 + 3 + 5 + … + 49)?",
+          "opts": [
+            "575",
+            "600",
+            "625",
+            "650"
+          ],
+          "ans": 2,
+          "shortcut": "First n odd numbers → n² (check: 1+3=4=2², 1+3+5=9=3²!).",
+          "sol": "Concept: The sum of the first n positive odd numbers is ALWAYS exactly n².\nStep-by-Step: Step 1: Here n = 25.\nStep 2: Sum = n² = 25² = 625.\nExam Shortcut: First n odd numbers → n² (check: 1+3=4=2², 1+3+5=9=3²!).\nCommon Trap: Using n(n+1)/2 (that's for consecutive integers 1+2+...+n)."
+        },
+        {
+          "id": "orig26m2_09",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · LCM & HCF",
+          "q": "Two traffic lights blink simultaneously at 8:00 AM, and then blink every 12 seconds and 18 seconds respectively. Including 8:00 AM, how many times will they blink together up to 8:03 AM?",
+          "opts": [
+            "4 times",
+            "5 times",
+            "6 times",
+            "7 times"
+          ],
+          "ans": 2,
+          "shortcut": "Total = (Duration / LCM) + 1 (when start is included).",
+          "sol": "Concept: They coincide at every multiple of LCM(12, 18). Always add +1 when the starting blink at t = 0 is included!\nStep-by-Step: Step 1: LCM(12, 18) = 36 seconds.\nStep 2: Duration = 3 minutes = 180 seconds.\nStep 3: Intervals = 180 / 36 = 5. Including t = 0 (8:00 AM): 5 + 1 = 6 times.\nExam Shortcut: Total = (Duration / LCM) + 1 (when start is included).\nCommon Trap: Forgetting the +1 at 8:00 AM and picking 5 times."
+        },
+        {
+          "id": "orig26m2_10",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Percentage",
+          "q": "If petrol price rises by 20%, by what percentage must a family reduce its consumption so that total expenditure stays unchanged?",
+          "opts": [
+            "15%",
+            "16⅔%",
+            "20%",
+            "25%"
+          ],
+          "ans": 1,
+          "shortcut": "Fraction shortcut: +1/5 rise → −1/6 drop = 16⅔%!",
+          "sol": "Concept: When Expenditure = Price × Consumption stays constant, Price ↑ by r% requires Consumption ↓ by [r / (100 + r)] × 100%.\nStep-by-Step: Step 1: Let original price = 100, consumption = 100.\nStep 2: New price = 120. Cut needed = 20 out of 120.\nStep 3: (20 / 120) × 100 = 100 / 6 = 16⅔%.\nExam Shortcut: Fraction shortcut: +1/5 rise → −1/6 drop = 16⅔%!\nCommon Trap: Answering 20% (same percentage drop leaves expenditure at 1.2 × 0.8 = 0.96, not 1.00)."
+        },
+        {
+          "id": "orig26m2_11",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Profit & Loss",
+          "q": "A shopkeeper marks an item 25% above its cost price and gives a 12% discount on the marked price. What is his net profit percentage?",
+          "opts": [
+            "10%",
+            "11%",
+            "12%",
+            "13%"
+          ],
+          "ans": 0,
+          "shortcut": "Formula: 25 − 12 − (25 × 12)/100 = 13 − 3 = 10%!",
+          "sol": "Concept: Markup followed by discount is a successive percentage change: Net % = M − D − (M × D)/100.\nStep-by-Step: Step 1: Let CP = ₹100 ⇒ MP = ₹125.\nStep 2: 12% of 125 = ₹15 discount.\nStep 3: SP = 125 − 15 = ₹110 ⇒ Profit = 10%.\nExam Shortcut: Formula: 25 − 12 − (25 × 12)/100 = 13 − 3 = 10%!\nCommon Trap: Doing plain 25 − 12 = 13% (ignoring that 12% applies to 125, not 100)."
+        },
+        {
+          "id": "orig26m2_12",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Simple Interest",
+          "q": "A sum earns ₹1,800 as simple interest in 3 years at 12% per annum. What is the principal sum?",
+          "opts": [
+            "₹4,500",
+            "₹5,000",
+            "₹5,400",
+            "₹6,000"
+          ],
+          "ans": 1,
+          "shortcut": "1800 ÷ 36 = 50 → × 100 = ₹5,000.",
+          "sol": "Concept: Simple Interest = (P × R × T) / 100, meaning total interest % over 3 years is simply 3 × 12% = 36%.\nStep-by-Step: Step 1: Total SI % = 3 × 12 = 36% of P.\nStep 2: 36% of P = 1,800 ⇒ 1% = 50.\nStep 3: 100% = ₹5,000.\nExam Shortcut: 1800 ÷ 36 = 50 → × 100 = ₹5,000.\nCommon Trap: Dividing 1800 by 12% (forgetting the 3 years)."
+        },
+        {
+          "id": "orig26m2_13",
+          "subject": "Quant",
+          "topic": "Ratio",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Ratio",
+          "q": "If A : B = 2 : 3 and B : C = 4 : 5, what is the combined ratio A : B : C?",
+          "opts": [
+            "2 : 3 : 5",
+            "8 : 12 : 15",
+            "6 : 12 : 15",
+            "8 : 9 : 15"
+          ],
+          "ans": 1,
+          "shortcut": "Z-multiplication: 2×4 : 3×4 : 3×5 = 8 : 12 : 15!",
+          "sol": "Concept: Make the common term B equal in both ratios (LCM of 3 and 4 = 12).\nStep-by-Step: Step 1: Multiply A:B = 2:3 by 4 → 8 : 12.\nStep 2: Multiply B:C = 4:5 by 3 → 12 : 15.\nStep 3: Combine: A : B : C = 8 : 12 : 15.\nExam Shortcut: Z-multiplication: 2×4 : 3×4 : 3×5 = 8 : 12 : 15!\nCommon Trap: Writing 2 : 3 : 5 without equalizing B."
+        },
+        {
+          "id": "orig26m2_14",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "difficulty": "Easy-Moderate",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Boat & Stream",
+          "q": "A boat's speed in still water is 12 km/h and the speed of the stream is 3 km/h. How many hours will it take to go 45 km downstream and return upstream to the starting point?",
+          "opts": [
+            "7.5 hours",
+            "8 hours",
+            "8.5 hours",
+            "9 hours"
+          ],
+          "ans": 1,
+          "shortcut": "Never use 90 / 12 = 7.5 h — river drag adds MORE upstream time than boost downstream!",
+          "sol": "Concept: Downstream speed = B + S = 15 km/h. Upstream speed = B − S = 9 km/h. Add the two leg times separately!\nStep-by-Step: Step 1: Downstream time = 45 / 15 = 3 hours.\nStep 2: Upstream time = 45 / 9 = 5 hours.\nStep 3: Total time = 3 + 5 = 8 hours.\nExam Shortcut: Never use 90 / 12 = 7.5 h — river drag adds MORE upstream time than boost downstream!\nCommon Trap: Computing total distance ÷ still-water speed (90/12 = 7.5 hours)."
+        },
+        {
+          "id": "orig26m2_15",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "difficulty": "Easy",
+          "pattern": "Original 10-Yr PYQ + 2025/26 Pattern · Pipe & Cistern",
+          "q": "Two inlet pipes A and B can fill a cistern in 20 minutes and 30 minutes respectively. If both are opened together, in how many minutes will the cistern be full?",
+          "opts": [
+            "10 minutes",
+            "12 minutes",
+            "15 minutes",
+            "25 minutes"
+          ],
+          "ans": 1,
+          "shortcut": "Shortcut: (20 × 30) / (20 + 30) = 600 / 50 = 12 min!",
+          "sol": "Concept: Use LCM capacity: Combined time = (a × b) / (a + b).\nStep-by-Step: Step 1: Capacity = LCM(20, 30) = 60 units. A = 3/min, B = 2/min.\nStep 2: Together = 5 units/min → 60 / 5 = 12 minutes.\nExam Shortcut: Shortcut: (20 × 30) / (20 + 30) = 600 / 50 = 12 min!\nCommon Trap: Taking the average (20 + 30)/2 = 25 minutes."
         }
       ]
     },

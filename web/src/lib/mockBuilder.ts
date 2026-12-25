@@ -1,4 +1,4 @@
-import { fetchSubjectQuestions, loadPinnacleBank } from './banks';
+import { fetchSubjectQuestions } from './banks';
 import { type DailyMode, type TierMode, getPaperSpec } from './types';
 
 export interface MockQuestion {
@@ -42,7 +42,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v145';
+const MOCK_DATA_VERSION = 'v146';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -162,29 +162,24 @@ export async function buildDailyRankedPaper(
     if (bySubj[key]) bySubj[key].push(...sec.questions);
   });
 
-  // Top up Quant/Reasoning for Tier-2 (30 Qs) from Pinnacle if needed
+  // Top up Quant/Reasoning for Tier-2 (30 Qs) strictly from OTHER original mock papers (zero Pinnacle book reuse)
   if (mode === 'QUANT' || tier === 'T2') {
-    try {
-      const pin = await loadPinnacleBank();
-      const extra = seededShuffle(pin.questions, `${weekId}|pin`).map<MockQuestion>((p) => ({
-        id: p.id,
-        subject: 'Quant',
-        topic: p.topic,
-        q: p.q,
-        opts: p.opts,
-        ans: p.ans,
-        sol: p.sol,
-        shortcut: p.shortcut,
-      }));
-      const seen = new Set(bySubj.Quant.map((q) => q.q));
-      extra.forEach((q) => {
-        if (!seen.has(q.q)) {
-          seen.add(q.q);
-          bySubj.Quant.push(q);
+    const seen = new Set(bySubj.Quant.map((q) => q.q));
+    const extras = fullPapers.filter((p) => p.id !== chosenEntry.id);
+    for (const extraEntry of extras) {
+      if (bySubj.Quant.length >= Math.max(spec.totalQs, 35)) break;
+      try {
+        const ep = await loadCuratedPaper(extraEntry);
+        const qSec = ep.sections.find((s) => s.subject === 'Quant');
+        for (const q of seededShuffle(qSec?.questions ?? [], `${weekId}|${extraEntry.id}`)) {
+          if (!seen.has(q.q)) {
+            seen.add(q.q);
+            bySubj.Quant.push(q);
+          }
         }
-      });
-    } catch {
-      // ignore if offline
+      } catch {
+        // ignore if offline
+      }
     }
   }
 
@@ -269,23 +264,7 @@ export async function buildCustomMockPaper(opts: {
 
   for (const subj of opts.subjects) {
     let pool: MockQuestion[] = [];
-    if (subj === 'Quant') {
-      try {
-        const pin = await loadPinnacleBank();
-        pool = pin.questions.map((p) => ({
-          id: p.id,
-          subject: 'Quant',
-          topic: p.topic,
-          q: p.q,
-          opts: p.opts,
-          ans: p.ans,
-          sol: p.sol,
-          shortcut: p.shortcut,
-        }));
-      } catch {
-        pool = base.sections.find((s) => s.subject === 'Quant')?.questions ?? [];
-      }
-    } else if (subj === 'Computer') {
+    if (subj === 'Computer') {
       try {
         const comp = await fetchSubjectQuestions('Computer', Math.max(20, opts.perSubject));
         pool = comp.map((c) => ({
@@ -301,8 +280,24 @@ export async function buildCustomMockPaper(opts: {
         pool = [];
       }
     } else {
+      // Pull strictly from original AI/PYQ-pattern mock papers (zero Pinnacle book questions)
       const key = subj === 'GS' ? 'GA' : subj;
-      pool = base.sections.find((s) => s.subject === key || s.subject === subj)?.questions ?? [];
+      const seenQ = new Set<string>();
+      for (const entry of index.slice(0, 6)) {
+        try {
+          const ep = entry.id === base.id ? base : await loadCuratedPaper(entry);
+          const sec = ep.sections.find((s) => s.subject === key || s.subject === subj);
+          for (const q of sec?.questions ?? []) {
+            if (!seenQ.has(q.q)) {
+              seenQ.add(q.q);
+              pool.push(q);
+            }
+          }
+        } catch {
+          // ignore
+        }
+        if (pool.length >= opts.perSubject * 2) break;
+      }
     }
     const chosen = seededShuffle(pool, `${seed}|${subj}`).slice(0, opts.perSubject);
     if (chosen.length > 0) {
