@@ -120,16 +120,11 @@ function readDailyHours(): DailyHours {
 }
 
 function applyThemeToDom(theme: ThemeMode) {
+  const bg = theme === 'light' ? '#f3f5f8' : theme === 'sepia' ? '#f3ede0' : '#0b0f17';
   document.documentElement.setAttribute('data-theme', theme);
-  document.documentElement.style.backgroundColor =
-    theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117';
+  document.documentElement.style.backgroundColor = bg;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute(
-      'content',
-      theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117'
-    );
-  }
+  if (meta) meta.setAttribute('content', bg);
 }
 
 let cloudPushTimer: number | null = null;

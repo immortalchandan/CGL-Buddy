@@ -411,18 +411,18 @@ export function SpeedPage() {
 
           {/* Sleek Single Focus HUD + Live Draining Timer Bar */}
           <div className="studio-subcard overflow-hidden">
-            <div className="grid grid-cols-3 divide-x py-2.5 text-center" style={{ borderColor: 'var(--border)' }}>
-              <div>
+            <div className="grid grid-cols-3 py-2.5 text-center">
+              <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Time left</div>
                 <div className="font-display tabular-nums text-lg font-bold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
                   {timeLeft}s
                 </div>
               </div>
-              <div style={{ borderColor: 'var(--border)' }}>
+              <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Score</div>
                 <div className="font-display tabular-nums text-lg font-bold">{score}</div>
               </div>
-              <div style={{ borderColor: 'var(--border)' }}>
+              <div>
                 <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
                 <div className="font-display tabular-nums text-lg font-bold">
                   {modeBests[drillMode] ?? 0}{' '}

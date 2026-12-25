@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -8,6 +8,23 @@ export function FocusTimer() {
   const [preset, setPreset] = useState<25 | 50>(25);
   const [secsLeft, setSecsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!running) return;
@@ -28,14 +45,15 @@ export function FocusTimer() {
   const ss = String(secsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="relative">
+    <div ref={wrapRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold tabular-nums"
+        className="btn-ghost inline-flex h-9 items-center gap-1.5 px-2 text-xs font-semibold tabular-nums"
         aria-label="Focus timer"
-        title="Pomodoro Focus Timer"
-        style={running ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
+        aria-expanded={open}
+        title="Pomodoro focus timer"
+        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
       >
         <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span className={running ? 'inline' : 'hidden xl:inline'}>
@@ -50,7 +68,7 @@ export function FocusTimer() {
           aria-label="Focus timer controls"
         >
           <div className="flex items-center justify-between">
-            <span className="font-bold">Focus Timer</span>
+            <span className="font-semibold">Focus timer</span>
             <div className="inline-flex rounded-md border p-0.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
               {([25, 50] as const).map((m) => (
                 <button
@@ -73,7 +91,7 @@ export function FocusTimer() {
             </div>
           </div>
 
-          <div className="tabular-nums text-center text-2xl font-bold tracking-tight">
+          <div className="font-display tabular-nums text-center text-2xl font-bold tracking-tight">
             {mm}:{ss}
           </div>
 

@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.json" />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#0b0f17" />
     <script>
       (function () {
         try {
@@ -19,8 +19,10 @@
             ? st.theme
             : (localStorage.getItem('cgl_theme') || 'dark');
           document.documentElement.setAttribute('data-theme', t);
-          document.documentElement.style.backgroundColor =
-            t === 'light' ? '#f5f6f8' : t === 'sepia' ? '#f4efe4' : '#0d1117';
+          var bg = t === 'light' ? '#f3f5f8' : t === 'sepia' ? '#f3ede0' : '#0b0f17';
+          document.documentElement.style.backgroundColor = bg;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', bg);
         } catch (_) {}
       })();
     </script>

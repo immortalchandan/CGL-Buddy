@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
@@ -41,6 +41,8 @@ export function Dashboard() {
     dismissTip,
   } = useAppStore();
 
+  const [editingGoal, setEditingGoal] = useState(false);
+  const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
   const todayStr = getIstDateStr();
   const daysLeft = Math.max(
     0,
@@ -203,8 +205,8 @@ export function Dashboard() {
         </div>
       </div>
 
-      {/* Dismissible First-Run Orientation Banner */}
-      {totalSolved === 0 && !tipDismissed && (
+      {/* Dismissible First-Run Orientation Banner (only when truly zero activity) */}
+      {totalSolved === 0 && !hasMock && !tipDismissed && (
         <div
           className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-[13px]"
           style={{ backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)' }}
@@ -515,17 +517,44 @@ export function Dashboard() {
                 <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                   Projected Tier-2
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = window.prompt('Target Tier-2 Cutoff (200–390):', String(targetTier2Cutoff));
-                    if (next && !Number.isNaN(Number(next))) setTargetTier2Cutoff(Number(next));
-                  }}
-                  className="text-[10.5px] font-semibold"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  Goal {targetTier2Cutoff}
-                </button>
+                {editingGoal ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const val = Number(goalDraft);
+                      if (!Number.isNaN(val)) setTargetTier2Cutoff(Math.max(200, Math.min(390, Math.round(val))));
+                      setEditingGoal(false);
+                    }}
+                    className="flex items-center gap-1"
+                  >
+                    <input
+                      type="number"
+                      min={200}
+                      max={390}
+                      autoFocus
+                      value={goalDraft}
+                      onChange={(e) => setGoalDraft(e.target.value)}
+                      onBlur={() => setEditingGoal(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') setEditingGoal(false);
+                      }}
+                      aria-label="Target Tier-2 cutoff"
+                      className="input-studio w-14 px-1.5 py-0.5 text-[10.5px] tabular-nums"
+                    />
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGoalDraft(String(targetTier2Cutoff));
+                      setEditingGoal(true);
+                    }}
+                    className="text-[10.5px] font-semibold hover:underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Goal {targetTier2Cutoff}
+                  </button>
+                )}
               </div>
               <div className="font-display tabular-nums mt-1 text-xl font-bold">
                 {hasMock ? `${projectedTier2} / 390` : '— / 390'}

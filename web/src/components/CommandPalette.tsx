@@ -16,14 +16,20 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const navigate = useNavigate();
   const { cycleTheme, setTierMode, tierMode } = useAppStore();
   const [query, setQuery] = useState('');
+  const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) {
       setQuery('');
+      setActiveIdx(0);
       window.setTimeout(() => inputRef.current?.focus(), 20);
     }
   }, [open]);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [query]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,9 +102,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 e.preventDefault();
                 e.stopPropagation();
                 onClose();
-              } else if (e.key === 'Enter' && items[0]) {
+              } else if (e.key === 'ArrowDown' && items.length > 0) {
                 e.preventDefault();
-                items[0].run();
+                setActiveIdx((i) => (i + 1) % items.length);
+              } else if (e.key === 'ArrowUp' && items.length > 0) {
+                e.preventDefault();
+                setActiveIdx((i) => (i - 1 + items.length) % items.length);
+              } else if (e.key === 'Enter' && items[activeIdx]) {
+                e.preventDefault();
+                items[activeIdx].run();
                 onClose();
               }
             }}
@@ -116,29 +128,43 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               No matches found.
             </div>
           ) : (
-            items.map((it) => (
-              <button
-                key={it.id}
-                type="button"
-                onClick={() => {
-                  it.run();
-                  onClose();
-                }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--surface-hover)] focus:bg-[var(--surface-hover)]"
-                style={{ color: 'var(--text)' }}
-              >
-                <div className="min-w-0">
-                  <div className="truncate font-semibold">{it.label}</div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>{it.group}</div>
-                </div>
-                {it.hint && (
-                  <span className="tabular-nums shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                    {it.hint}
-                  </span>
-                )}
-              </button>
-            ))
+            items.map((it, idx) => {
+              const selected = idx === activeIdx;
+              return (
+                <button
+                  key={it.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    it.run();
+                    onClose();
+                  }}
+                  className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors"
+                  style={{
+                    color: 'var(--text)',
+                    backgroundColor: selected ? 'var(--surface-hover)' : 'transparent',
+                  }}
+                >
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold">{it.label}</div>
+                    <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>{it.group}</div>
+                  </div>
+                  {it.hint && (
+                    <span className="tabular-nums shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {it.hint}
+                    </span>
+                  )}
+                </button>
+              );
+            })
           )}
+        </div>
+        <div
+          className="hidden items-center justify-between border-t px-3.5 py-2 text-[10.5px] sm:flex"
+          style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+        >
+          <span>↑↓ Navigate · ↵ Open</span>
+          <span>Esc Close</span>
         </div>
       </div>
     </div>
