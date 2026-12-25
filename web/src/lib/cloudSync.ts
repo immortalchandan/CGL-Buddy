@@ -7,6 +7,16 @@ let lastKnownRemoteSolved = 0;
 let pushInFlight = false;
 let pullInFlight = false;
 
+async function fetchSyncWithTimeout(url: string, init: RequestInit, timeoutMs = 12_000): Promise<Response> {
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 async function getAuthHeaders(): Promise<{ token: string; userId: string } | null> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -24,7 +34,7 @@ export async function pullCloudProgress(): Promise<boolean> {
   pullInFlight = true;
   useAppStore.getState().setSyncMeta('syncing');
   try {
-    const res = await fetch(
+    const res = await fetchSyncWithTimeout(
       `${SUPABASE_URL}/rest/v1/hunter_saves?user_id=eq.${encodeURIComponent(auth.userId)}&select=state,updated_at`,
       {
         cache: 'no-store',
@@ -93,7 +103,7 @@ export async function pushCloudProgress(silent = true): Promise<boolean> {
   pushInFlight = true;
   useAppStore.getState().setSyncMeta('syncing');
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/hunter_saves`, {
+    const res = await fetchSyncWithTimeout(`${SUPABASE_URL}/rest/v1/hunter_saves`, {
       method: 'POST',
       headers: {
         apikey: SUPABASE_ANON_KEY,

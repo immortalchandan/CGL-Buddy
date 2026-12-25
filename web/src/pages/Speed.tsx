@@ -340,7 +340,8 @@ export function SpeedPage() {
 
   // DEST metrics
   const destWords = typed.trim() ? typed.trim().split(/\s+/).length : 0;
-  const elapsedMin = destStart ? Math.max(0.05, (Date.now() - destStart) / 60000) : 0;
+  const rawElapsedMin = destStart ? Math.max(0.05, (Date.now() - destStart) / 60000) : 0;
+  const elapsedMin = examMode ? Math.min(15, rawElapsedMin) : rawElapsedMin;
   const wpm = elapsedMin > 0 ? Math.round(destWords / elapsedMin) : 0;
   let errors = 0;
   for (let i = 0; i < typed.length; i++) {
@@ -582,7 +583,7 @@ export function SpeedPage() {
               className="rounded-xl border px-4 py-2.5 text-xs font-semibold"
               style={{
                 borderColor: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
-                backgroundColor: errNum <= 5 ? 'var(--success-bg)' : 'var(--warning-bg)',
+                backgroundColor: errNum <= 5 ? 'var(--success-bg)' : errNum <= 7 ? 'var(--warning-bg)' : 'var(--danger-bg)',
                 color: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
               }}
             >
@@ -600,6 +601,10 @@ export function SpeedPage() {
           <textarea
             rows={5}
             disabled={destFinished}
+            spellCheck={false}
+            autoCorrect="off"
+            autoCapitalize="off"
+            autoComplete="off"
             aria-label="Type passage here"
             placeholder="Start typing the passage above to measure WPM, key depressions, and SSC error percentage…"
             value={typed}

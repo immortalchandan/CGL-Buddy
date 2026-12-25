@@ -63,7 +63,7 @@ export async function exportMistakesRevisionPdf(
       const noteLines = note ? doc.splitTextToSize(pdfSafe(`My Note: ${note}`), maxW - 8) : [];
       const solLines = s.sol ? doc.splitTextToSize(pdfSafe(s.sol), maxW - 8) : [];
 
-      ensureSpace(Math.min(120, 20 + qLines.length * 10.5 + ansLines.length * 10));
+      ensureSpace(Math.min(140, 20 + qLines.length * 10.5 + ansLines.length * 10 + noteLines.length * 10));
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.8);

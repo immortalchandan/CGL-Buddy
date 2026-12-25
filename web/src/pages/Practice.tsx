@@ -634,11 +634,9 @@ export function PracticePage() {
     setElapsed(sec);
     setResults((r) => [...r, { question: currentQ, picked: choice, correct, sec }]);
     if (correct) {
-      setStreak((s) => {
-        const next = s + 1;
-        setBestStreak((b) => Math.max(b, next));
-        return next;
-      });
+      const next = streak + 1;
+      setStreak(next);
+      setBestStreak((b) => Math.max(b, next));
     } else {
       setStreak(0);
     }
