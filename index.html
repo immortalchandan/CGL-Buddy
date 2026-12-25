@@ -10528,7 +10528,7 @@ html, body {
         </div>
         <div class="flex-row">
           <div class="seg-group">
-            <button id="dest1mBtn" class="seg-btn active" data-destdur="60">1-Min Quick Raid</button>
+            <button id="dest1mBtn" class="seg-btn active" data-destdur="60">1-Min Sprint</button>
             <button id="dest15mBtn" class="seg-btn" data-destdur="900">15-Min Standard DEST</button>
           </div>
           <button id="destResetBtn" class="btn btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg> New Passage</button>
@@ -10715,12 +10715,12 @@ html, body {
         <div class="flex-row">
           <span class="chip chip-ok" id="npStreakChip">Streak: 0</span>
           <span class="stat-pill mono" id="npTimerChip"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-clock"/></svg> 15.0s</span>
-          <button id="npStartBtn" class="btn btn-primary btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-play"/></svg> Launch Gauntlet</button>
+          <button id="npStartBtn" class="btn btn-primary btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-play"/></svg> Start Drill</button>
         </div>
       </div>
       <div class="bar-track mb-12"><div id="npBar" class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--accent),var(--danger));"></div></div>
       <div id="npQuestionBox" class="glass-soft" style="padding:18px;min-height:110px;">
-        <p class="muted">Click <strong>Launch Gauntlet</strong> to start rapid 15-second mental Quant kills.</p>
+        <p class="muted">Click <strong>Start Drill</strong> to start rapid 15-second mental Quant kills.</p>
       </div>
       <div id="npFeedback" class="solution-box" style="display:none;"></div>
     </div>
@@ -10810,7 +10810,7 @@ html, body {
         <div class="flex-row">
           <span class="stat-pill mono"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-clock"/></svg> <span id="elimTimer">10.0s</span></span>
           <span class="stat-pill"><svg class="ico ico-sm" aria-hidden="true" style="color:#f59e0b"><use href="#ico-flame"/></svg> <span id="elimStreak">0</span></span>
-          <button type="button" id="elimNextBtn" class="btn btn-primary btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-play"/></svg> Next 10s Trap</button>
+          <button type="button" id="elimNextBtn" class="btn btn-primary btn-sm"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-play"/></svg> Next Question</button>
         </div>
       </div>
       <div id="elimLabStage"></div>
@@ -11174,7 +11174,7 @@ html, body {
     { id: 'igris', name: 'Quant Speed Sprint', subject: 'Quant', maxHp: 100, rewardXp: 160, rewardCrystals: 75, title: 'Quant Finisher', desc: 'Fast Quant drill · Solves under 22s score bonus progress.' },
     { id: 'beru', name: 'Reasoning Logic Blitz', subject: 'Reasoning', maxHp: 110, rewardXp: 180, rewardCrystals: 85, title: 'Reasoning Pro', desc: 'High-speed Reasoning · Series, coding & logic traps.' },
     { id: 'baran', name: 'English Accuracy Sprint', subject: 'English', maxHp: 100, rewardXp: 165, rewardCrystals: 75, title: 'English Ace', desc: 'Tier-2 English precision · Grammar, voice & vocab.' },
-    { id: 'antares', name: 'Full CGL Mixed Gauntlet', subject: 'Mixed', maxHp: 140, rewardXp: 260, rewardCrystals: 140, title: 'CGL Top-100 Ready', desc: 'All-subjects Tier-1 & Tier-2 exam-pressure sprint.' }
+    { id: 'antares', name: 'Full CGL Mixed Sprint', subject: 'Mixed', maxHp: 140, rewardXp: 260, rewardCrystals: 140, title: 'CGL Top-100 Ready', desc: 'All-subjects Tier-1 & Tier-2 exam-pressure sprint.' }
   ];
 
   const SPEED_BUDGET = { Quant: 42, Reasoning: 34, English: 24, GS: 18, Computer: 22 };
@@ -13582,11 +13582,11 @@ html, body {
     rep.innerHTML = `
       <div class="card-header">
         <div>
-          <div class="card-title">📝 Mock Test Sectional Breakdown Report</div>
-          <div class="card-sub">Final Score: <strong>${totalScore.toFixed(2)} / ${maxScore}</strong> · ${wrongList.length} Mistakes Ready for ARISE</div>
+          <div class="card-title">Mock Test Report</div>
+          <div class="card-sub">Final Score: <strong>${totalScore.toFixed(2)} / ${maxScore}</strong> · ${wrongList.length} Mistakes to Review</div>
         </div>
         <div class="flex-row">
-          ${wrongList.length ? `<button id="rgExtractAllBtn" class="btn btn-danger btn-sm">🔖 Save All ${wrongList.length} Mistakes</button>` : ''}
+          ${wrongList.length ? `<button id="rgExtractAllBtn" class="btn btn-danger btn-sm">Save All ${wrongList.length} Mistakes</button>` : ''}
           <button id="rgBackLobbyBtn" class="btn btn-primary btn-sm">New Mock Test</button>
         </div>
       </div>
@@ -14087,7 +14087,7 @@ html, body {
   /* =========================================================================
    * 14. SHADOW ARMY (SRS DECAY), STATS & SYSTEM SHOP
    * ========================================================================= */
-  const SHADOW_RANKS = ['', 'Normal Shadow', 'Shadow Knight', 'Shadow General', 'Mastered ✓'];
+  const SHADOW_RANKS = ['', 'Due', 'Reviewing', 'Consolidating', 'Mastered'];
 
   function renderShadowArmy() {
     const wrap = $('shadowArmyList');
@@ -41695,7 +41695,11 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           <select id="v123PostSel" class="input" style="width:100%;margin-top:4px;padding:4px 6px;font-size:12px;">
             ${Object.keys(UNIFIED_POST_CUTOFFS).map(p => {
               const pc = Math.max(210, UNIFIED_POST_CUTOFFS[p] + (CAT_OFFSETS[cat] || 0));
-              return `<option value="${escH(p)}" ${p === validPost ? 'selected' : ''}>${escH(p)} (${pc} ${cat})</option>`;
+              const shortLbl = p
+                .replace('Central Excise Insp. (Ranchi Zone)', 'Excise Insp. · Ranchi')
+                .replace('Income Tax Inspector (CBDT)', 'Income Tax Insp.')
+                .replace('Office Superintendent (CBDT)', 'Office Supdt. (CBDT)');
+              return `<option value="${escH(p)}" ${p === validPost ? 'selected' : ''}>${escH(shortLbl)} (${pc} ${cat})</option>`;
             }).join('')}
           </select>
           <div style="margin-top:5px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -43266,6 +43270,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   }
   /* Fix Lobby daily streak pills overflowing on 390px mobile */
   #rgLobby .v93-days-row,
+  #rgLobby .v93-day-strip,
   #v93DailyMockCard .flex-row {
     max-width: 100% !important;
     overflow-x: auto !important;
@@ -43306,9 +43311,9 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     #dgQueueFilterWrap > * {
       flex-shrink: 0 !important;
     }
-    /* Calm #v121PracticeHud keyboard legend on mobile/tablet */
-    #v121PracticeStats {
-      display: none !important;
+    /* Calm #v121PracticeHud keyboard legend on mobile/tablet unless explicitly opened */
+    #v121PracticeStats:not(.v128-open) {
+      display: none;
     }
   }
   /* Mobile 390px Topbar zero-clip & compact CBT header */
@@ -43400,12 +43405,13 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     setTimeout(syncSkip, 400);
   }
 
-  /* 3. Expand Mistake Vault slice when search/filter is active so matches beyond index 40 appear */
+  /* 3. Expand Mistake Vault slice via event delegation on #tab-shadows (immune to init timing) */
   function wireFullMistakeFilterV127() {
-    const bar = document.getElementById('v125MistakeBar');
-    if (!bar || bar.dataset.v127FullWired) return;
-    bar.dataset.v127FullWired = '1';
-    const triggerFull = () => {
+    const tab = document.getElementById('tab-shadows');
+    if (!tab || tab.dataset.v127FullWired) return;
+    tab.dataset.v127FullWired = '1';
+    const triggerFull = (e) => {
+      if (!e.target || !e.target.closest('#v125MistakeBar')) return;
       const q = (document.getElementById('v125ShSearch')?.value || '').trim();
       const sb = document.getElementById('v125ShSubj')?.value || '';
       const st = document.getElementById('v125ShStatus')?.value || '';
@@ -43417,8 +43423,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         }
       }
     };
-    bar.addEventListener('input', triggerFull);
-    bar.addEventListener('change', triggerFull);
+    tab.addEventListener('input', triggerFull);
+    tab.addEventListener('change', triggerFull);
   }
 
   /* 4. Add speak button inside OWS MCQ feedback state when revealed */
@@ -43482,6 +43488,390 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     document.addEventListener('DOMContentLoaded', () => setTimeout(initV127, 250));
   } else {
     setTimeout(initV127, 250);
+  }
+})();
+</script>
+
+
+<!-- ====================================================================== -->
+<!-- CGL-BUDDY v128: RADICAL MINIMALISM, FEWER OPTIONS & MULTI-DEVICE CALM  -->
+<!-- ====================================================================== -->
+<style id="v128MinimalStyles">
+  /* Clean disclosure styling for tucked secondary tools across all 4 pages */
+  details.v128-drawer {
+    margin: 12px 0;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.18));
+    border-radius: 14px;
+    background: var(--bg-glass, rgba(255, 255, 255, 0.02));
+    padding: 0;
+    overflow: hidden;
+  }
+  details.v128-drawer > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary, #94a3b8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    min-height: 40px;
+  }
+  details.v128-drawer > summary::-webkit-details-marker { display: none; }
+  details.v128-drawer > summary::after {
+    content: '▾';
+    font-size: 12px;
+    opacity: 0.7;
+    transition: transform 0.18s ease;
+  }
+  details.v128-drawer[open] > summary::after { transform: rotate(180deg); }
+  details.v128-drawer > .v128-drawer-body {
+    padding: 4px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 1. Topic Practice: drop noisy helper chrome & 506px cache pill */
+  #dgQuantBookHint,
+  #dgCacheStatusPill,
+  #dgMasteryMapBtn,
+  #dgErrorTagSel,
+  #v121PyqResetBtn,
+  #v124InlinePyqReset {
+    display: none !important;
+  }
+
+  /* 2. Active CBT: remove gamified Time Freeze; slim chrome on tablet & phone */
+  #rgFreezeBtn {
+    display: none !important;
+  }
+  #rgReport .table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #rgReport .table-wrap table {
+    width: 100%;
+    min-width: 320px;
+  }
+
+  /* 3. Calm OWS bank speak buttons + touch-friendly controls across Tablet & Mobile */
+  .v126-bank-speak {
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+  .quest-check {
+    width: 22px !important;
+    height: 22px !important;
+    margin: 7px !important;
+  }
+  @media (pointer: coarse), (max-width: 1280px) {
+    .seg-btn,
+    .v101-hub-tab,
+    #dgBookAdityaBtn,
+    #dgBookPinnacleBtn,
+    #dgChapterSearchInput,
+    #v117ChaptersToggle,
+    #pomoDurSel,
+    #v123CatSel,
+    #v123PostSel,
+    #v122ResumeBlockBtn {
+      min-height: 36px !important;
+    }
+  }
+
+  /* 4. Single-row ~56px Mobile Topbar (zero overflow, brand stays visible) */
+  @media (max-width: 640px) {
+    header.topbar {
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 8px 10px !important;
+      min-height: 54px !important;
+      gap: 6px !important;
+    }
+    .topbar .brand-cluster {
+      flex-shrink: 0 !important;
+      gap: 7px !important;
+    }
+    .topbar .brand-cluster .hunter-line {
+      display: none !important;
+    }
+    .topbar .brand-title {
+      font-size: 14px !important;
+      white-space: nowrap !important;
+    }
+    .topbar .hud-controls {
+      width: auto !important;
+      flex: 1 1 auto !important;
+      justify-content: flex-end !important;
+      gap: 4px !important;
+      overflow: visible !important;
+    }
+    /* Hide low-priority topbar controls on phones (accessible via sidebar/bottom nav) */
+    .topbar .hud-controls .stat-pill,
+    .topbar .hud-controls #cmdkTopBtn,
+    .topbar .hud-controls #zenToggleBtn,
+    .topbar .hud-controls #v72AppearanceBtn {
+      display: none !important;
+    }
+    .topbar .hud-controls #tier1Btn,
+    .topbar .hud-controls #tier2Btn {
+      min-height: 36px !important;
+      height: 36px !important;
+      padding: 0 8px !important;
+      font-size: 11.5px !important;
+    }
+    .topbar .hud-controls #cloudSyncBtn {
+      min-height: 36px !important;
+      height: 36px !important;
+      padding: 0 9px !important;
+      font-size: 11.5px !important;
+    }
+    .topbar .hud-controls #themeToggleBtn {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      min-height: 36px !important;
+    }
+  }
+
+  /* 5. Mobile & Portrait Tablet Active CBT: hide non-exam skin bar & duplicate rough pad */
+  @media (max-width: 899px) {
+    #v116CbtBar,
+    #v104SplitRoughPad {
+      display: none !important;
+    }
+    #rgActive > .glass.card.mb-12 {
+      padding: 8px 10px !important;
+      margin-bottom: 8px !important;
+    }
+  }
+
+  /* 6. Clean 6-tab Arena bar (zero horizontal overflow on laptop & tablet) */
+  #tab-arena > .flex-between > .seg-group {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+  }
+  #tab-arena > .flex-between > .chip {
+    display: none !important;
+  }
+  #tab-arena .seg-btn[data-subarena="rcsuite"] {
+    display: inline-flex !important;
+  }
+</style>
+
+<script id="v128MinimalEngine">
+(function () {
+  'use strict';
+
+  function makeDrawer(id, title) {
+    let d = document.getElementById(id);
+    if (d) return d;
+    d = document.createElement('details');
+    d.id = id;
+    d.className = 'v128-drawer';
+    d.innerHTML = `<summary>${title}</summary><div class="v128-drawer-body"></div>`;
+    return d;
+  }
+
+  function moveInto(drawer, selectors) {
+    const body = drawer.querySelector('.v128-drawer-body');
+    if (!body) return;
+    selectors.forEach(sel => {
+      const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+      if (el && el.parentElement !== body) body.appendChild(el);
+    });
+  }
+
+  /* 1. Dashboard: Calm 3-card Today + tucked Analytics & Roadmap secondary tools */
+  function simplifyDashboardV128() {
+    const today = document.getElementById('dashPanel-today');
+    if (today) {
+      const drawer = makeDrawer('v128MoreToday', 'More Tools, Targets & Timer');
+      if (!drawer.parentElement) today.appendChild(drawer);
+      const bottomGrid = Array.from(today.children).find(el => el.classList.contains('grid-2') && el.querySelector('#dailyQuestList, #pomoClock'));
+      moveInto(drawer, [
+        '#v122ExamDayStrip',
+        '#v125SecAllocWrap',
+        '#dashOwsDailyCard',
+        '#dashSrsQuickStrip',
+        '#personalCoachCard',
+        bottomGrid
+      ].filter(Boolean));
+    }
+
+    const analytics = document.getElementById('dashPanel-analytics');
+    if (analytics) {
+      const drawer = makeDrawer('v128MoreAnalytics', 'Deep Analytics, Score Simulator & Radar');
+      if (!drawer.parentElement) analytics.appendChild(drawer);
+      moveInto(drawer, [
+        '#v124WeeklyDigestCard',
+        '#v119ScoreSimCard',
+        '#v95MockAnalyticsBanner',
+        '#v77SubjectRadarCard',
+        '#v112MistakeNotebookCard',
+        '#v116AnalyticsEvCard',
+        '#v96SkippingCard'
+      ]);
+    }
+
+    const roadmap = document.getElementById('dashPanel-roadmap');
+    if (roadmap) {
+      const drawer = makeDrawer('v128MoreRoadmap', 'More Roadmap & Cutoff Reference');
+      if (!drawer.parentElement) roadmap.appendChild(drawer);
+      moveInto(drawer, ['#cglGrowthLoopsGrid', '#cglProInsightsGrid', '#v116RanchiMatrixCard']);
+    }
+  }
+
+  /* 2. Topic Practice: 1-step setup + idle HUD hidden + working ? Keys toggle */
+  function simplifyPracticeV128() {
+    const tab = document.getElementById('tab-dungeon');
+    const setup = document.getElementById('dgSetupCard');
+    if (tab && setup) {
+      const drawer = makeDrawer('v128MorePractice', 'Exam Modes, Set Length & Formula Tricks');
+      if (!drawer.parentElement) setup.insertAdjacentElement('afterend', drawer);
+      moveInto(drawer, ['#qegSuiteMarker', '#v106QuantTricksCard']);
+    }
+
+    // Hide #v121PracticeHud while idle so #dungeonStage sits higher
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    const syncHud = () => {
+      const hud = document.getElementById('v121PracticeHud');
+      if (!hud) return;
+      const active = Boolean(window.dgState && window.dgState.active);
+      hud.style.display = active ? '' : 'none';
+    };
+    if (dgWrap) new MutationObserver(syncHud).observe(dgWrap, { childList: true, subtree: true });
+    syncHud();
+
+    // Wire #v121PracticeKeysBtn to toggle .v128-open so it works on mobile/tablet
+    const keysBtn = document.getElementById('v121PracticeKeysBtn');
+    if (keysBtn && !keysBtn.dataset.v128Keys) {
+      keysBtn.dataset.v128Keys = '1';
+      keysBtn.addEventListener('click', () => {
+        const st = document.getElementById('v121PracticeStats');
+        if (st) st.classList.toggle('v128-open');
+      });
+    }
+  }
+
+  /* 3. Mocks & CBT: Clean 2-block Lobby + Calm 2-section Report */
+  function simplifyMocksV128() {
+    const lobby = document.getElementById('rgLobby');
+    if (lobby) {
+      const drawer = makeDrawer('v128MoreLobby', 'Custom Mock Builder, Daily Challenge & Options');
+      if (!drawer.parentElement) lobby.appendChild(drawer);
+      const customCard = document.getElementById('launchCustomMockBtn')?.closest('.card, .glass, .glass-soft');
+      moveInto(drawer, [
+        '#v124LobbyPeekCard',
+        '#v116LobbyStrip',
+        '#v93DailyMockCard',
+        '#v117CustomMockToggle',
+        customCard
+      ].filter(Boolean));
+    }
+
+    const rep = document.getElementById('rgReport');
+    if (rep && !rep.dataset.v128Observed) {
+      rep.dataset.v128Observed = '1';
+      const tidyReport = () => {
+        if (rep.style.display === 'none') return;
+        // Suppress duplicate legacy .grid-3 KPIs when #v73MockScorecard exists
+        if (rep.querySelector('#v73MockScorecard')) {
+          const dupGrid = rep.querySelector(':scope > .grid-3.mb-12');
+          if (dupGrid) dupGrid.style.display = 'none';
+        }
+        // Tuck secondary deep-analytics cards into one collapsed drawer
+        const extras = ['#v116ReportEvCard', '#v121RecoverableCard', '.roi-card', ':scope > .solution-box']
+          .map(s => rep.querySelector(s)).filter(Boolean);
+        if (extras.length) {
+          const drawer = makeDrawer('v128MoreReport', 'Deep Time, EV & Recoverable Marks Analysis');
+          const spark = document.getElementById('v125SparkWrap');
+          if (!drawer.parentElement) {
+            if (spark) spark.insertAdjacentElement('beforebegin', drawer);
+            else rep.appendChild(drawer);
+          }
+          moveInto(drawer, extras);
+        }
+      };
+      new MutationObserver(() => setTimeout(tidyReport, 80)).observe(rep, { childList: true, attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  /* 4. Speed & Skills Arena: Streamline 14 tabs -> 6 core drills + More Drills dropdown */
+  function simplifyArenaV128() {
+    const grp = document.querySelector('#tab-arena > .flex-between > .seg-group');
+    if (!grp || grp.dataset.v128Simplified) return;
+    grp.dataset.v128Simplified = '1';
+
+    const PRIMARY = ['gym', 'sniper', 'rcsuite', 'dest', 'reflex', 'compcram'];
+    const LABELS = {
+      gym: 'Calc Speed',
+      sniper: 'Elimination',
+      rcsuite: 'RC · Cloze · PQRS',
+      dest: 'DEST Typing',
+      reflex: 'Formulas',
+      compcram: 'Computer'
+    };
+    const MORE = [];
+    grp.querySelectorAll('.seg-btn[data-subarena]').forEach(btn => {
+      const k = btn.dataset.subarena;
+      if (PRIMARY.includes(k)) {
+        btn.style.display = '';
+        const ico = btn.querySelector('svg');
+        btn.innerHTML = (ico ? ico.outerHTML + ' ' : '') + (LABELS[k] || btn.textContent.trim());
+      } else {
+        btn.style.display = 'none';
+        MORE.push({ key: k, label: btn.textContent.trim() });
+      }
+    });
+
+    if (MORE.length && !document.getElementById('v128ArenaMoreSel')) {
+      const sel = document.createElement('select');
+      sel.id = 'v128ArenaMoreSel';
+      sel.className = 'select';
+      sel.style.cssText = 'width:auto;min-height:36px;padding:4px 10px;font-size:12.5px;border-radius:10px;';
+      sel.innerHTML = `<option value="">More Drills ▾</option>` +
+        MORE.map(m => `<option value="${m.key}">${m.label}</option>`).join('');
+      sel.addEventListener('change', () => {
+        if (!sel.value) return;
+        const targetBtn = grp.querySelector(`.seg-btn[data-subarena="${sel.value}"]`);
+        if (targetBtn) targetBtn.click();
+      });
+      grp.appendChild(sel);
+    }
+
+    // Activate Calc Speed by default instead of hidden 'boss' tab
+    const activeBtn = grp.querySelector('.seg-btn.active');
+    if (activeBtn && !PRIMARY.includes(activeBtn.dataset.subarena)) {
+      const gymBtn = grp.querySelector('.seg-btn[data-subarena="gym"]');
+      if (gymBtn) gymBtn.click();
+    }
+  }
+
+  function runAllV128() {
+    try { simplifyDashboardV128(); } catch (e) { console.warn('v128 dash:', e); }
+    try { simplifyPracticeV128(); } catch (e) { console.warn('v128 prac:', e); }
+    try { simplifyMocksV128(); } catch (e) { console.warn('v128 mocks:', e); }
+    try { simplifyArenaV128(); } catch (e) { console.warn('v128 arena:', e); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(runAllV128, 350);
+      setTimeout(runAllV128, 1100);
+    });
+  } else {
+    setTimeout(runAllV128, 350);
+    setTimeout(runAllV128, 1100);
   }
 })();
 </script>
