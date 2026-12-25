@@ -156,6 +156,7 @@ export function Mocks() {
   const [activeInitialSnap, setActiveInitialSnap] = useState<SavedCbtSnapshot | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'skipped' | 'correct'>('all');
   const [reviewSubj, setReviewSubj] = useState<string>('');
+  const [hoverDot, setHoverDot] = useState<string | null>(null);
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
     try {
       const raw = localStorage.getItem(LAST_REPORT_KEY);
@@ -1434,10 +1435,14 @@ export function Mocks() {
                 subjMap.set(sec.subject, cur);
               }
             }
-            const subjBars = Array.from(subjMap.entries()).map(([subject, v]) => ({
-              subject,
-              acc: v.right + v.wrong > 0 ? Math.round((v.right / (v.right + v.wrong)) * 100) : 0,
-            }));
+            const subjBars = Array.from(subjMap.entries()).map(([subject, v]) => {
+              const attempted = v.right + v.wrong;
+              return {
+                subject,
+                attempted,
+                acc: attempted > 0 ? Math.round((v.right / attempted) * 100) : 0,
+              };
+            });
 
             return (
               <>
@@ -1457,44 +1462,79 @@ export function Mocks() {
                 </div>
 
                 {recent.length >= 2 && (() => {
+                  const leftPad = 36;
+                  const rightX = 626;
+                  const spanX = rightX - leftPad;
+                  const topY = 14;
+                  const botY = 84;
+                  const spanY = botY - topY;
                   const coords = recent.map((h, i) => {
-                    const x = (i / (recent.length - 1)) * 280 + 10;
-                    const pct = Math.max(0, Math.min(100, ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100));
-                    const y = 60 - (pct / 100) * 48;
-                    return { x, y, pct };
+                    const x = (i / (recent.length - 1)) * spanX + leftPad;
+                    const raw = Number(h.rawScore) || 0;
+                    const max = Math.max(1, Number(h.maxScore) || 200);
+                    const pct = Math.max(0, Math.min(100, (raw / max) * 100));
+                    const y = botY - (pct / 100) * spanY;
+                    return { x, y, pct: Math.round(pct), label: `${h.title || 'Mock'} · ${h.date || ''} · ${raw.toFixed(1)}/${max} (${Math.round(pct)}%)` };
                   });
                   const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-                  const areaPts = `10,64 ${linePts} ${coords[coords.length - 1].x.toFixed(1)},64`;
-                  const cutoffY = 60 - 0.74 * 48;
+                  const areaPts = `${leftPad},${botY} ${linePts} ${coords[coords.length - 1].x.toFixed(1)},${botY}`;
+                  const cutoffY = botY - 0.74 * spanY;
+                  const midY = botY - 0.5 * spanY;
                   return (
                     <div className="studio-subcard p-3.5">
-                      <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
+                      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
                         <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
-                          Score trend (last {recent.length} mocks)
+                          {hoverDot || `Score trend (last ${recent.length} mocks)`}
                         </span>
                         <span className="text-[10.5px]" style={{ color: 'var(--success)' }}>
                           — — 74% target
                         </span>
                       </div>
-                      <svg viewBox="0 0 300 70" className="h-[76px] w-full" aria-label="Mock score trend chart">
+                      <svg
+                        viewBox="0 0 640 100"
+                        className="h-[112px] w-full"
+                        aria-label="Mock score trend chart"
+                        onMouseLeave={() => setHoverDot(null)}
+                      >
                         <defs>
                           <linearGradient id="mockTrendGrad" x1="0" x2="0" y1="0" y2="1">
-                            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+                            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.30" />
                             <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
                           </linearGradient>
                         </defs>
-                        <line x1="10" y1={cutoffY} x2="290" y2={cutoffY} stroke="var(--success)" strokeOpacity="0.45" strokeDasharray="4 4" strokeWidth="1" />
+                        {([[100, topY], [50, midY], [0, botY]] as const).map(([lbl, yy]) => (
+                          <g key={lbl}>
+                            <text x="30" y={yy + 3.5} textAnchor="end" fontSize="10" fill="var(--text-muted)">
+                              {lbl}%
+                            </text>
+                            <line x1={leftPad} y1={yy} x2={rightX} y2={yy} stroke="var(--border)" strokeWidth="0.9" />
+                          </g>
+                        ))}
+                        <line x1={leftPad} y1={cutoffY} x2={rightX} y2={cutoffY} stroke="var(--success)" strokeOpacity="0.55" strokeDasharray="5 5" strokeWidth="1.2" />
                         <polygon points={areaPts} fill="url(#mockTrendGrad)" />
                         <polyline
                           fill="none"
                           stroke="var(--accent)"
-                          strokeWidth="2.2"
+                          strokeWidth="2.4"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           points={linePts}
                         />
                         {coords.map((c, idx) => (
-                          <circle key={idx} cx={c.x} cy={c.y} r="3" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2" />
+                          <circle
+                            key={idx}
+                            cx={c.x}
+                            cy={c.y}
+                            r="4.5"
+                            className="cursor-pointer"
+                            fill="var(--surface)"
+                            stroke="var(--accent)"
+                            strokeWidth="2.2"
+                            onMouseEnter={() => setHoverDot(c.label)}
+                            onClick={() => setHoverDot(c.label)}
+                          >
+                            <title>{c.label}</title>
+                          </circle>
                         ))}
                       </svg>
                     </div>
@@ -1502,21 +1542,33 @@ export function Mocks() {
                 })()}
 
                 {subjBars.length > 0 && (
-                  <div className="space-y-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                      Subject Accuracy Across Mocks
+                  <div className="studio-subcard space-y-2.5 p-3.5">
+                    <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Subject accuracy across mocks
                     </div>
-                    {subjBars.map((b) => (
-                      <div key={b.subject} className="space-y-1 text-xs">
-                        <div className="flex justify-between tabular-nums">
-                          <span className="font-medium">{b.subject}</span>
-                          <span style={{ color: 'var(--text-secondary)' }}>{b.acc}%</span>
+                    {subjBars.map((b) => {
+                      const barColor =
+                        b.attempted === 0
+                          ? 'var(--surface-2)'
+                          : b.acc >= 75
+                            ? 'var(--success)'
+                            : b.acc >= 50
+                              ? 'var(--warning)'
+                              : 'var(--danger)';
+                      return (
+                        <div key={b.subject} className="space-y-1 text-xs">
+                          <div className="flex justify-between tabular-nums">
+                            <span className="font-medium">{b.subject}</span>
+                            <span style={{ color: b.attempted === 0 ? 'var(--text-muted)' : 'var(--text-secondary)' }}>
+                              {b.attempted > 0 ? `${b.attempted} Q${b.attempted > 1 ? 's' : ''} · ${b.acc}%` : 'No attempts'}
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                            <div className="h-full rounded-full transition-[width]" style={{ width: `${b.attempted > 0 ? b.acc : 0}%`, backgroundColor: barColor }} />
+                          </div>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                          <div className="h-full rounded-full" style={{ width: `${b.acc}%`, backgroundColor: 'var(--accent)' }} />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
 

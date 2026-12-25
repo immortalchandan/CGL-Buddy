@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
+import { emitToast } from '@/components/ToastHost';
 
 function greetingForNow(): string {
   const h = new Date().getHours();
@@ -522,7 +523,11 @@ export function Dashboard() {
                     onSubmit={(e) => {
                       e.preventDefault();
                       const val = Number(goalDraft);
-                      if (!Number.isNaN(val)) setTargetTier2Cutoff(Math.max(200, Math.min(390, Math.round(val))));
+                      if (!Number.isNaN(val)) {
+                        const clamped = Math.max(200, Math.min(390, Math.round(val)));
+                        setTargetTier2Cutoff(clamped);
+                        emitToast(`Tier-2 cutoff goal set to ${clamped}`, 'success');
+                      }
                       setEditingGoal(false);
                     }}
                     className="flex items-center gap-1"

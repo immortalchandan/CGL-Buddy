@@ -4,6 +4,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
 import { AuthModal } from '@/components/AuthModal';
 import { UpdateBanner } from '@/components/UpdateBanner';
+import { ToastHost } from '@/components/ToastHost';
 import { Dashboard } from '@/pages/Dashboard';
 import { Mocks } from '@/pages/Mocks';
 import { PracticePage } from '@/pages/Practice';
@@ -40,6 +41,7 @@ export function App() {
           </Routes>
           <AuthModal />
           <UpdateBanner />
+          <ToastHost />
         </HashRouter>
       </ErrorBoundary>
     </QueryClientProvider>

@@ -14,9 +14,13 @@ import {
   Moon,
   BookText,
   User,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Keyboard,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FocusTimer } from '@/components/FocusTimer';
+import { ShortcutModal } from '@/components/ShortcutModal';
 import { getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -87,6 +91,25 @@ export function Layout() {
     setAuthOpen,
   } = useAppStore();
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [keysOpen, setKeysOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cgl_sidebar_collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleCollapsed = () => {
+    setCollapsed((v) => {
+      const next = !v;
+      try {
+        localStorage.setItem('cgl_sidebar_collapsed', next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const todayStr = getIstDateStr();
   const dueMistakes = shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length;
   const dueOws = Object.values(owsProgress).filter((r) => r?.due && r.due <= todayStr).length;
@@ -94,9 +117,13 @@ export function Layout() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((v) => !v);
+      } else if (e.key === '?' && tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        setKeysOpen((v) => !v);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -120,35 +147,58 @@ export function Layout() {
         Skip to main content
       </a>
 
-      {/* Desktop & Landscape Tablet Left Sidebar */}
+      {/* Desktop & Landscape Tablet Left Sidebar (collapsible icon rail for OnePlus Pad focus mode!) */}
       <aside
-        className="fixed inset-y-0 left-0 z-30 hidden w-[216px] flex-col border-r p-3 lg:flex xl:w-[236px]"
+        className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r p-3 transition-[width] duration-200 lg:flex ${
+          collapsed ? 'w-[68px]' : 'w-[216px] xl:w-[236px]'
+        }`}
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         aria-label="Sidebar Navigation"
       >
-        <div className="mb-5 flex items-center gap-2.5 px-2 pt-1">
-          <BrandLogo />
-          <div className="min-w-0">
-            <div className="truncate text-sm font-bold tracking-tight">CGL-Buddy</div>
-            <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              SSC CGL Prep
-            </div>
+        <div className={`mb-5 flex items-center pt-1 ${collapsed ? 'justify-center' : 'justify-between gap-2 px-2'}`}>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandLogo />
+            {!collapsed && (
+              <div className="min-w-0">
+                <div className="truncate text-sm font-bold tracking-tight">CGL-Buddy</div>
+                <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  SSC CGL Prep
+                </div>
+              </div>
+            )}
           </div>
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              className="btn-ghost inline-flex h-7 w-7 shrink-0 items-center justify-center"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar (focus mode)"
+            >
+              <PanelLeftClose className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <nav className="flex flex-1 flex-col gap-0.5" aria-label="Main Modules">
-          <div
-            className="px-2.5 pb-1 pt-2 text-[11px] font-semibold"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Study
-          </div>
+          {!collapsed && (
+            <div
+              className="px-2.5 pb-1 pt-2 text-[11px] font-semibold"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              Study
+            </div>
+          )}
           {STUDY_NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className="touch-target flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors"
+              title={collapsed ? item.label : undefined}
+              aria-label={collapsed ? item.label : undefined}
+              className={`touch-target flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
+                collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+              }`}
               style={({ isActive }) => ({
                 backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                 color: isActive ? 'var(--text)' : 'var(--text-secondary)',
@@ -157,23 +207,30 @@ export function Layout() {
               })}
             >
               <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
+              {!collapsed && <span className="truncate">{item.label}</span>}
             </NavLink>
           ))}
 
-          <div
-            className="px-2.5 pb-1 pt-5 text-[11px] font-semibold"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Build &amp; revise
-          </div>
+          {!collapsed && (
+            <div
+              className="px-2.5 pb-1 pt-5 text-[11px] font-semibold"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              Build &amp; revise
+            </div>
+          )}
+          {collapsed && <div className="my-2 border-t" style={{ borderColor: 'var(--border)' }} />}
           {BUILD_NAV.map((item) => {
             const count = badgeFor(item.to);
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="touch-target flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors"
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
+                className={`touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
+                  collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+                }`}
                 style={({ isActive }) => ({
                   backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                   color: isActive ? 'var(--text)' : 'var(--text-secondary)',
@@ -182,8 +239,8 @@ export function Layout() {
                 })}
               >
                 <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                {count > 0 && (
+                {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
+                {count > 0 && !collapsed && (
                   <span
                     className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
@@ -191,28 +248,53 @@ export function Layout() {
                     {count > 99 ? '99+' : count}
                   </span>
                 )}
+                {count > 0 && collapsed && (
+                  <span
+                    className="absolute right-2 top-2 h-2 w-2 rounded-full"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                    aria-hidden="true"
+                  />
+                )}
               </NavLink>
             );
           })}
         </nav>
 
+        {collapsed && (
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            className="btn-ghost mb-2 inline-flex h-9 w-full items-center justify-center"
+            aria-label="Expand sidebar"
+            title="Expand sidebar"
+          >
+            <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+
         <button
           type="button"
           onClick={() => setAuthOpen(true)}
-          className="btn-subtle flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs"
+          title={collapsed ? hunterName : undefined}
+          aria-label={collapsed ? 'Account' : undefined}
+          className={`btn-subtle flex items-center rounded-xl py-2.5 text-left text-xs ${
+            collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+          }`}
         >
           <User className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-          <div className="min-w-0 flex-1">
-            <div className="truncate font-semibold">{hunterName}</div>
-            <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              {session ? session.email : 'Sign in to sync'}
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold">{hunterName}</div>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                {session ? session.email : 'Sign in to sync'}
+              </div>
             </div>
-          </div>
+          )}
         </button>
       </aside>
 
       {/* Main Content Area */}
-      <div className="lg:pl-[216px] xl:pl-[236px]">
+      <div className={`transition-[padding] duration-200 ${collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}`}>
         {/* Frosted Sticky Topbar */}
         <header className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
@@ -238,6 +320,16 @@ export function Layout() {
               >
                 ⌘K
               </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setKeysOpen(true)}
+              className="btn-ghost hidden h-9 w-9 items-center justify-center sm:inline-flex"
+              aria-label="Keyboard shortcuts (?)"
+              title="Keyboard shortcuts (?)"
+            >
+              <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
             <FocusTimer />
@@ -348,6 +440,7 @@ export function Layout() {
         })}
       </nav>
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <ShortcutModal open={keysOpen} onClose={() => setKeysOpen(false)} />
     </div>
   );
 }

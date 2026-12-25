@@ -9,6 +9,7 @@ import { renderMathText } from '@/lib/mathFormat';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { emitToast } from '@/components/ToastHost';
 
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
@@ -49,7 +50,6 @@ export function MistakesPage() {
   const [tagFilter, setTagFilter] = useState<string>('');
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);
-  const [flashMsg, setFlashMsg] = useState<string | null>(null);
   const retryStartRef = useRef<number>(0);
 
   const { data: pinnacle } = useQuery({
@@ -130,15 +130,6 @@ export function MistakesPage() {
           ]}
         />
       </div>
-
-      {flashMsg && (
-        <div
-          className="rounded-xl border px-3.5 py-2 text-xs font-semibold"
-          style={{ borderColor: 'var(--success)', backgroundColor: 'rgba(16,185,129,0.10)', color: 'var(--success)' }}
-        >
-          {flashMsg}
-        </div>
-      )}
 
       {tab === 'mistakes' && (
         <section className="studio-card space-y-3 p-5 sm:p-6">
@@ -273,7 +264,6 @@ export function MistakesPage() {
                             onClick={() => {
                               setRetryingId(open ? null : s.id);
                               setRetryPick(null);
-                              setFlashMsg(null);
                               if (!open) retryStartRef.current = Date.now();
                             }}
                             className="btn-cta rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
@@ -353,12 +343,12 @@ export function MistakesPage() {
                                     const res = reviewShadow(s.id, right, dt);
                                     const timeNote = dt ? ` (${dt.toFixed(1)}s)` : '';
                                     if (res.cleared) {
-                                      setFlashMsg(`Mastered! 2× consecutive right${timeNote} — cleared from Mistake Vault.`);
+                                      emitToast(`Mastered! 2× right${timeNote} — cleared from Vault`, 'success');
                                       setRetryingId(null);
                                     } else if (right) {
-                                      setFlashMsg(`1/2 right${timeNote} — solve once more tomorrow to clear.`);
+                                      emitToast(`1/2 right${timeNote} — solve once more tomorrow`, 'success');
                                     } else {
-                                      setFlashMsg(`Streak reset to 0/2${timeNote} — check the solution below.`);
+                                      emitToast(`Streak reset to 0/2${timeNote} — check solution`, 'warning');
                                     }
                                   }}
                                   className="w-full rounded-lg border px-3 py-2 text-left text-xs"

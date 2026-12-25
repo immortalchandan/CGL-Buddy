@@ -1,0 +1,115 @@
+import { useEffect } from 'react';
+import { Keyboard, X } from 'lucide-react';
+
+const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string]> }> = [
+  {
+    title: 'Global',
+    rows: [
+      ['Ctrl + K', 'Quick search & jump'],
+      ['?', 'Open this shortcuts sheet'],
+      ['Esc', 'Close active modal or timer'],
+    ],
+  },
+  {
+    title: 'Topic Practice',
+    rows: [
+      ['A / B / C / D', 'Pick option (or 1–4)'],
+      ['Right-click', 'Eliminate / restore option'],
+      ['Enter / →', 'Next question'],
+    ],
+  },
+  {
+    title: 'Blackbook OWS Flashcards',
+    rows: [
+      ['Space', 'Reveal / hide answer'],
+      ['1 / 2 / 3', 'Rate Forgot / Hard / Knew It'],
+      ['Swipe ← / →', 'Tablet Forgot / Knew It'],
+    ],
+  },
+  {
+    title: 'Command Palette',
+    rows: [
+      ['↑ / ↓', 'Move active selection'],
+      ['Enter', 'Open highlighted item'],
+      ['Esc', 'Dismiss palette'],
+    ],
+  },
+];
+
+export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Keyboard shortcuts"
+      onClick={onClose}
+    >
+      <div
+        className="studio-card hero-surface w-full max-w-lg space-y-4 p-6 outline-none"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            onClose();
+          }
+        }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Keyboard className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            <h2 className="text-base font-bold tracking-tight">Keyboard shortcuts</h2>
+          </div>
+          <button
+            type="button"
+            autoFocus
+            onClick={onClose}
+            className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+            aria-label="Close shortcuts dialog"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {GROUPS.map((g) => (
+            <div key={g.title} className="studio-subcard space-y-2 p-3">
+              <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                {g.title}
+              </div>
+              <div className="space-y-1.5">
+                {g.rows.map(([keys, desc]) => (
+                  <div key={keys} className="flex items-center justify-between gap-2 text-xs">
+                    <span style={{ color: 'var(--text-secondary)' }}>{desc}</span>
+                    <kbd
+                      className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+                    >
+                      {keys}
+                    </kbd>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
