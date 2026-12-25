@@ -45581,5 +45581,433 @@ html[data-theme="sepia"] #dgFatigueBox {
 })();
 </script>
 
+
+<style id="v135UnifiedDashboardStyles">
+  /* Hide all redundant/overlapping daily plan & checklist cards on Dashboard */
+  #dashPanel-today #v123DailyBudgetCard,
+  #dashPanel-today #personalCoachCard,
+  #dashPanel-today #dashOwsDailyCard,
+  #dashPanel-today #dashSrsQuickStrip,
+  #dashPanel-today #v104DailyPlanCard,
+  #dashPanel-today #v112DailyPlannerCard,
+  #dashPanel-today #v135RetiredChecklistCard {
+    display: none !important;
+  }
+
+  /* Unified Today's Study Plan Card — premium minimal design */
+  #v135UnifiedPlanCard {
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-glass, rgba(148, 163, 184, 0.16));
+    background: var(--bg-card, var(--surface-1));
+  }
+  .v135-plan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .v135-plan-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .v135-plan-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .v135-plan-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .v135-plan-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v135-hrs-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--bg-input, rgba(148, 163, 184, 0.10));
+    border: 1px solid var(--border-glass, rgba(148, 163, 184, 0.14));
+  }
+  .v135-hrs-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .v135-hrs-btn.active {
+    background: var(--accent, #4f46e5);
+    color: #fff;
+  }
+  .v135-prog-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--bg-input, rgba(148, 163, 184, 0.14));
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .v135-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent, #4f46e5);
+    transition: width .25s ease;
+  }
+  .v135-plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v135-plan-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass, rgba(148, 163, 184, 0.13));
+    background: var(--bg-glass, transparent);
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .v135-plan-row.done {
+    border-color: rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.05);
+  }
+  .v135-row-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+    flex: 1;
+  }
+  .v135-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+    border: 1.5px solid var(--border-strong, rgba(148, 163, 184, 0.35));
+    color: var(--text-muted);
+    background: transparent;
+  }
+  .v135-plan-row.done .v135-check {
+    border-color: #10b981;
+    background: #10b981;
+    color: #fff;
+  }
+  .v135-row-body {
+    min-width: 0;
+    flex: 1;
+  }
+  .v135-row-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+  .v135-row-title .v135-min {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 5px;
+  }
+  .v135-row-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .v135-row-act {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Make Focus Study Timer full-width when its sibling checklist card is hidden */
+  #v128MoreToday .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  @media (max-width: 640px) {
+    #v135UnifiedPlanCard {
+      padding: 14px 14px;
+    }
+    .v135-plan-row {
+      padding: 10px 11px;
+      gap: 9px;
+    }
+    .v135-row-act {
+      padding: 6px 10px !important;
+      font-size: 12px !important;
+    }
+  }
+</style>
+<script id="v135UnifiedDashboardScript">
+(function() {
+  'use strict';
+
+  const HRS_KEY = 'cgl_buddy_daily_hours_v135';
+  const VALID_HRS = [2, 4, 6];
+
+  function getSavedHours() {
+    try {
+      const raw = Number(localStorage.getItem(HRS_KEY) || localStorage.getItem('cgl_v122_daily_hours') || 4);
+      if (VALID_HRS.includes(raw)) return raw;
+    } catch (_) {}
+    const sel = document.getElementById('lpHoursSel') || document.getElementById('v122HoursSel');
+    const v = sel ? Number(sel.value) : 4;
+    return VALID_HRS.includes(v) ? v : 4;
+  }
+
+  function setSavedHours(h) {
+    const clean = VALID_HRS.includes(Number(h)) ? Number(h) : 4;
+    try {
+      localStorage.setItem(HRS_KEY, String(clean));
+      localStorage.setItem('cgl_v122_daily_hours', String(clean));
+    } catch (_) {}
+    ['lpHoursSel', 'v122HoursSel'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && String(el.value) !== String(clean)) el.value = String(clean);
+    });
+    renderUnifiedPlan();
+  }
+
+  function getIstToday() {
+    try {
+      if (typeof window.getIstDateStr === 'function') return window.getIstDateStr();
+    } catch (_) {}
+    return new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  }
+
+  function detectWeakSubject() {
+    try {
+      const st = window.state;
+      if (st && st.subjectStats) {
+        const subjs = ['Quant', 'Reasoning', 'English', 'GS'];
+        let worst = null;
+        let worstAcc = 101;
+        subjs.forEach(s => {
+          const rec = st.subjectStats[s];
+          if (rec && rec.total >= 5) {
+            const acc = (rec.correct / rec.total) * 100;
+            if (acc < worstAcc) { worstAcc = acc; worst = s; }
+          }
+        });
+        if (worst) return `${worst} (${Math.round(worstAcc)}% acc)`;
+      }
+    } catch (_) {}
+    return 'Weakest Topic';
+  }
+
+  function hasMockToday(snap, todayStr) {
+    try {
+      const list = (snap && Array.isArray(snap.attempts)) ? snap.attempts : [];
+      if (list.some(a => String(a.date || a.ts || '').slice(0, 10) === todayStr)) return true;
+    } catch (_) {}
+    try {
+      const raw = JSON.parse(localStorage.getItem('arise_cgl_v93_daily_scores_v1') || '{}');
+      return Object.keys(raw).some(k => k.indexOf(todayStr) !== -1 && Array.isArray(raw[k]) && raw[k].length > 0);
+    } catch (_) {}
+    return false;
+  }
+
+  function hasArenaToday(todayStr) {
+    try {
+      const st = window.state || {};
+      if (st.lastArenaDate === todayStr) return true;
+      if (st.todayGymCount > 0 && st.todaySolvedDate === todayStr) return true;
+      const qualKey = 'cgl_v123_qual_' + todayStr;
+      if (localStorage.getItem(qualKey) === '1') return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function organizeTodayPanel() {
+    const today = document.getElementById('dashPanel-today');
+    if (!today) return;
+
+    // Tag legacy Daily Study Checklist card cleanly so CSS hides it while keeping Focus Study Timer visible
+    const qList = document.getElementById('dailyQuestList');
+    if (qList) {
+      const qCard = qList.closest('.glass.card, .card');
+      if (qCard && !qCard.id) qCard.id = 'v135RetiredChecklistCard';
+    }
+
+    // Rename secondary drawer cleanly and tuck #v125SecAllocWrap inside it
+    const drawer = document.getElementById('v128MoreToday');
+    if (drawer) {
+      const sum = drawer.querySelector('summary');
+      if (sum) sum.textContent = 'Focus Timer & Exam Targets';
+      const body = drawer.querySelector('.v128-drawer-body');
+      const alloc = document.getElementById('v125SecAllocWrap');
+      if (body && alloc && alloc.parentNode !== body) {
+        body.insertBefore(alloc, body.firstChild);
+      }
+    }
+  }
+
+  function renderUnifiedPlan() {
+    const today = document.getElementById('dashPanel-today');
+    if (!today) return;
+    organizeTodayPanel();
+
+    let card = document.getElementById('v135UnifiedPlanCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'v135UnifiedPlanCard';
+      card.className = 'glass card';
+      const hero = document.getElementById('v119SmartHero');
+      if (hero && hero.parentNode === today) {
+        hero.insertAdjacentElement('afterend', card);
+      } else {
+        today.insertBefore(card, today.firstChild);
+      }
+    }
+
+    const hrs = getSavedHours();
+    const totalMin = hrs * 60;
+    const srsMin = hrs === 2 ? 25 : (hrs === 4 ? 45 : 60);
+    const mockMin = hrs === 2 ? 30 : (hrs === 4 ? 60 : 90);
+    const qualMin = hrs === 2 ? 15 : (hrs === 4 ? 25 : 35);
+    const drillMin = Math.max(30, totalMin - srsMin - mockMin - qualMin);
+    const qTarget = hrs === 2 ? 25 : (hrs === 4 ? 50 : 80);
+
+    const snap = typeof window.__cglDashSnapshot === 'function' ? window.__cglDashSnapshot() : {};
+    const st = window.state || {};
+    const todayStr = getIstToday();
+    const dueShadows = Number(snap.dueShadows ?? (Array.isArray(st.shadows) ? st.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length : 0));
+    const dueOws = Number(snap.dueOws ?? 0);
+    const todaySolved = st.todaySolvedDate === todayStr ? Number(st.todaySolvedCount || 0) : 0;
+
+    const srsDone = (dueShadows === 0 && dueOws === 0);
+    const drillDone = todaySolved >= qTarget;
+    const mockDone = hasMockToday(snap, todayStr);
+    const qualDone = hasArenaToday(todayStr);
+
+    const tierLabel = (st.tier === 'T2') ? 'Tier-2' : 'Tier-1';
+    const weakLabel = detectWeakSubject();
+
+    const steps = [
+      {
+        id: 'v135ActSrs',
+        done: srsDone,
+        title: 'Revise Due Mistakes & Blackbook OWS',
+        mins: srsMin,
+        meta: srsDone
+          ? 'All due revisions caught up for today'
+          : `${dueShadows} Mistake${dueShadows === 1 ? '' : 's'} · ${dueOws} Blackbook OWS due`,
+        cta: srsDone ? 'Review' : 'Revise',
+        tab: dueShadows > 0 ? 'shadows' : 'ows'
+      },
+      {
+        id: 'v135ActDrill',
+        done: drillDone,
+        title: 'Topic Practice Drill',
+        mins: drillMin,
+        meta: `${todaySolved} / ${qTarget} Qs solved today · Priority: ${weakLabel}`,
+        cta: drillDone ? 'More Qs' : 'Practice',
+        tab: 'dungeon'
+      },
+      {
+        id: 'v135ActMock',
+        done: mockDone,
+        title: `Daily Ranked Paper (${tierLabel})`,
+        mins: mockMin,
+        meta: mockDone
+          ? 'Logged today · Check analysis or try a sectional'
+          : 'Full Mock, Daily Quant, or Daily Reasoning',
+        cta: mockDone ? 'Report' : 'Start Mock',
+        tab: 'redgate'
+      },
+      {
+        id: 'v135ActQual',
+        done: qualDone,
+        title: 'Speed Math & Qualifying Touch',
+        mins: qualMin,
+        meta: 'Speed Math blitz, DEST typing, or Computer (CKT)',
+        cta: 'Open Arena',
+        tab: 'arena'
+      }
+    ];
+
+    const doneCount = steps.filter(s => s.done).length;
+    const pct = Math.round((doneCount / steps.length) * 100);
+
+    card.innerHTML = `
+      <div class="v135-plan-head">
+        <div class="v135-plan-title-wrap">
+          <div class="v135-plan-title">Today's Study Plan</div>
+          <div class="v135-plan-sub">${doneCount} of ${steps.length} completed · ${hrs}h daily schedule (${todayStr})</div>
+        </div>
+        <div class="v135-plan-controls">
+          <div class="v135-hrs-seg" role="group" aria-label="Daily study hours">
+            ${VALID_HRS.map(h => `<button type="button" class="v135-hrs-btn${h === hrs ? ' active' : ''}" data-v135-hrs="${h}">${h}h</button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="v135-prog-track"><div class="v135-prog-fill" style="width:${pct}%;"></div></div>
+      <div class="v135-plan-list">
+        ${steps.map(s => `
+          <div class="v135-plan-row${s.done ? ' done' : ''}">
+            <div class="v135-row-left">
+              <span class="v135-check" aria-hidden="true">${s.done ? '✓' : ''}</span>
+              <div class="v135-row-body">
+                <div class="v135-row-title">${s.title}<span class="v135-min">· ${s.mins}m</span></div>
+                <div class="v135-row-meta">${s.meta}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm ${s.done ? '' : 'btn-primary'} v135-row-act" id="${s.id}" data-v135-tab="${s.tab}">${s.cta}</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    card.querySelectorAll('[data-v135-hrs]').forEach(btn => {
+      btn.addEventListener('click', () => setSavedHours(Number(btn.getAttribute('data-v135-hrs'))));
+    });
+    card.querySelectorAll('[data-v135-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-v135-tab');
+        if (typeof window.switchTab === 'function') window.switchTab(tab);
+        else document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.click();
+      });
+    });
+  }
+
+  function initV135() {
+    renderUnifiedPlan();
+    setTimeout(renderUnifiedPlan, 600);
+    setTimeout(renderUnifiedPlan, 1200);
+    window.addEventListener('cgl:dash-update', () => setTimeout(renderUnifiedPlan, 80));
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.nav-btn[data-tab="command"]')) {
+        setTimeout(renderUnifiedPlan, 60);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV135);
+  else initV135();
+})();
+</script>
+
 </body>
 </html>
