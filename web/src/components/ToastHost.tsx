@@ -46,7 +46,7 @@ export function ToastHost() {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col items-center gap-2 lg:bottom-5 lg:left-auto lg:right-5 lg:translate-x-0 lg:items-end"
+      className="pointer-events-none fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col items-center gap-2 lg:bottom-auto lg:left-auto lg:right-5 lg:top-[4.25rem] lg:translate-x-0 lg:items-end"
       aria-live="polite"
       aria-atomic="false"
     >
