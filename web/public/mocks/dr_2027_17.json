@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_17",
+  "title": "Daily Reasoning Sprint 17 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w5_r_tcb_011",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Identify the set sharing the pattern of (5, 6, 119) and (6, 8, 208):",
+          "opts": [
+            "(7, 7, 336)",
+            "(7, 7, 333)",
+            "(7, 7, 342)",
+            "(7, 7, 341)"
+          ],
+          "ans": 0,
+          "shortcut": "a³ − b = c ⇒ 7³−7 = 336.",
+          "sol": "Concept: Test cubic rule a³ − b = c across both reference sets.\nStep-by-Step: 7³ = 343; subtract 7 → 336. Therefore, the correct option is '(7, 7, 336)'.\nExam Shortcut: a³ − b = c ⇒ 7³−7 = 336. — quickly verifies '(7, 7, 336)' under exam pressure.\nCommon Trap: Using a² instead of a³ underestimates rapidly."
+        },
+        {
+          "id": "w5_r_inq_067",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: M ≤ N; N ≤ O; O < P. Which conclusion is definitely TRUE?",
+          "opts": [
+            "M = P",
+            "O = P",
+            "M < P",
+            "N > P"
+          ],
+          "ans": 2,
+          "shortcut": "One strict '<' yields M < P.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: One strict '<' yields M < P. Hence 'M < P'.\nExam Shortcut: One strict '<' yields M < P.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_ovl_145",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a line, Aarav is 16th from the left, Meera is 20th from the right, and 5 persons sit between them. What is the MINIMUM possible number of persons in the line?",
+          "opts": [
+            "29",
+            "41",
+            "32",
+            "31"
+          ],
+          "ans": 0,
+          "shortcut": "Min (overlap) = 16 + 20 − 5 − 2 = 29.",
+          "sol": "Concept: Two cases exist: Max = L + R + m; Min (overlap) = L + R − m − 2 (valid when m < min(L,R) − 1).\nStep-by-Step: Minimum total = 16 + 20 − 5 − 2 = 29.\nExam Shortcut: Min (overlap) = 16 + 20 − 5 − 2 = 29.\nCommon Trap: Giving 41 reports the MAXIMUM non-overlapping count, not minimum."
+        },
+        {
+          "id": "w5_r_tln_020",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the linear rule of (8, 6, 34) and (11, 7, 43):",
+          "opts": [
+            "(12, 8, 48)",
+            "(12, 8, 52)",
+            "(12, 8, 51)",
+            "(12, 8, 46)"
+          ],
+          "ans": 0,
+          "shortcut": "2a + 3b = c ⇒ 2(12)+3(8) = 48.",
+          "sol": "Concept: Look for weighted sums k₁a + k₂b = c across both given triads.\nStep-by-Step: 2×12 + 3×8 = 24 + 24 = 48. Therefore, the correct option is '(12, 8, 48)'.\nExam Shortcut: 2a + 3b = c ⇒ 2(12)+3(8) = 48.\nCommon Trap: Swapping weights (3a + 2b) is a classic distractor."
+        },
+        {
+          "id": "w5_r_opp_088",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a mirror-letter code where every letter is replaced by its opposite pair (A↔Z, B↔Y, C↔X, …), how is 'TIGER' coded?",
+          "opts": [
+            "IVTRG",
+            "HRTVI",
+            "GRTVJ",
+            "GRTVI"
+          ],
+          "ans": 3,
+          "shortcut": "Replace each letter c by (27 − pos(c)) ⇒ GRTVI.",
+          "sol": "Concept: Opposite alphabet pairs always sum to 27 (e.g., A(1)+Z(26)=27).\nStep-by-Step: Mapping TIGER letter-by-letter via opp(c) = chr(155 − ord(c)) gives GRTVI.\nExam Shortcut: Replace each letter c by (27 − pos(c)) ⇒ GRTVI.\nCommon Trap: Check each letter carefully — reversing the word is a common distractor."
+        },
+        {
+          "id": "w5_r_inq_061",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: A > B ≥ C; C = D > E. Which conclusion is definitely TRUE?",
+          "opts": [
+            "D < E",
+            "B < E",
+            "A = D",
+            "A > E"
+          ],
+          "ans": 3,
+          "shortcut": "Merge at C: A > B ≥ C = D > E ⇒ A > E.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Merge at C: A > B ≥ C = D > E ⇒ A > E. Hence 'A > E'.\nExam Shortcut: Merge at C: A > B ≥ C = D > E ⇒ A > E.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_opp_083",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a mirror-letter code where every letter is replaced by its opposite pair (A↔Z, B↔Y, C↔X, …), how is 'ORBIT' coded?",
+          "opts": [
+            "LIYRH",
+            "MIYRG",
+            "GRYIL",
+            "LIYRG"
+          ],
+          "ans": 3,
+          "shortcut": "Replace each letter c by (27 − pos(c)) ⇒ LIYRG.",
+          "sol": "Concept: Opposite alphabet pairs always sum to 27 (e.g., A(1)+Z(26)=27).\nStep-by-Step: Mapping ORBIT letter-by-letter via opp(c) = chr(155 − ord(c)) gives LIYRG.\nExam Shortcut: Replace each letter c by (27 − pos(c)) ⇒ LIYRG.\nCommon Trap: Check each letter carefully — reversing the word is a common distractor."
+        },
+        {
+          "id": "w5_r_coi_186",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At what exact time between 8:00 and 9:00 do the hour and minute hands of a clock COINCIDE (0° apart)?",
+          "opts": [
+            "8:46 9/11",
+            "8:43 7/11",
+            "8:40",
+            "8:41 1/11"
+          ],
+          "ans": 1,
+          "shortcut": "(60×8)/11 = 43 7/11 min past 8.",
+          "sol": "Concept: Minute hand gains 55/60 = 11/12 min per min ⇒ coincide every 60/11 min per hour mark.\nStep-by-Step: t = 60×8 / 11 = 480/11 = 8:43 7/11 (past 8:00).\nExam Shortcut: (60×8)/11 = 43 7/11 min past 8.\nCommon Trap: Approximating as 8:40 ignores the hour hand drifting ahead."
+        },
+        {
+          "id": "w5_r_pin_198",
+          "subject": "Reasoning",
+          "topic": "Rule Compliance (Eduquity)",
+          "pattern": "2027 Eduquity · Rule Compliance (Eduquity)",
+          "q": "A vault PIN is ACCEPTED only if: (i) 5 DISTINCT digits, (ii) starts with a prime digit (2,3,5,7), (iii) ends with 7, and (iv) sum of digits is divisible by 4. Which PIN is ACCEPTED?",
+          "opts": [
+            "40387",
+            "20387",
+            "20389",
+            "20307"
+          ],
+          "ans": 1,
+          "shortcut": "Distinct + prime start + end=7 + sum%4==0 ⇒ 20387.",
+          "sol": "Concept: Filter fastest by prime first digit, required last digit, and uniqueness.\nStep-by-Step: 20387 starts with prime 2, ends in 7, uses 5 unique digits, and sums to 20 (÷4).\nExam Shortcut: Distinct + prime start + end=7 + sum%4==0 ⇒ 20387.\nCommon Trap: Missing the 'distinct digits' or divisibility-by-4 check triggers a trap."
+        },
+        {
+          "id": "w5_r_opp_073",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a mirror-letter code where every letter is replaced by its opposite pair (A↔Z, B↔Y, C↔X, …), how is 'EAGLE' coded?",
+          "opts": [
+            "WZTOV",
+            "VZTOW",
+            "VZTOV",
+            "VOTZV"
+          ],
+          "ans": 2,
+          "shortcut": "Replace each letter c by (27 − pos(c)) ⇒ VZTOV.",
+          "sol": "Concept: Opposite alphabet pairs always sum to 27 (e.g., A(1)+Z(26)=27).\nStep-by-Step: Mapping EAGLE letter-by-letter via opp(c) = chr(155 − ord(c)) gives VZTOV.\nExam Shortcut: Replace each letter c by (27 − pos(c)) ⇒ VZTOV.\nCommon Trap: Check each letter carefully — reversing the word is a common distractor."
+        },
+        {
+          "id": "w5_r_ovl_148",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a line, Aarav is 20th from the left, Meera is 24th from the right, and 7 persons sit between them. What is the MINIMUM possible number of persons in the line?",
+          "opts": [
+            "35",
+            "51",
+            "38",
+            "37"
+          ],
+          "ans": 0,
+          "shortcut": "Min (overlap) = 20 + 24 − 7 − 2 = 35.",
+          "sol": "Concept: Two cases exist: Max = L + R + m; Min (overlap) = L + R − m − 2 (valid when m < min(L,R) − 1).\nStep-by-Step: Minimum total = 20 + 24 − 7 − 2 = 35.\nExam Shortcut: Min (overlap) = 20 + 24 − 7 − 2 = 35.\nCommon Trap: Giving 51 reports the MAXIMUM non-overlapping count, not minimum."
+        },
+        {
+          "id": "w5_r_tcb_009",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Identify the set sharing the pattern of (3, 4, 23) and (4, 6, 58):",
+          "opts": [
+            "(5, 5, 120)",
+            "(5, 5, 125)",
+            "(5, 5, 117)",
+            "(5, 5, 124)"
+          ],
+          "ans": 0,
+          "shortcut": "a³ − b = c ⇒ 5³−5 = 120.",
+          "sol": "Concept: Test cubic rule a³ − b = c across both reference sets.\nStep-by-Step: 5³ = 125; subtract 5 → 120. Therefore, the correct option is '(5, 5, 120)'.\nExam Shortcut: a³ − b = c ⇒ 5³−5 = 120. — quickly verifies '(5, 5, 120)' under exam pressure.\nCommon Trap: Using a² instead of a³ underestimates rapidly."
+        },
+        {
+          "id": "w5_r_bod_159",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "If '÷' means '+', '×' means '÷', '+' means '−', and '−' means '×', evaluate: 20 × 4 − 3 ÷ 11 + 2",
+          "opts": [
+            "21",
+            "31",
+            "24",
+            "28"
+          ],
+          "ans": 2,
+          "shortcut": "Rewrite: 20÷4×3+11−2 = 24.",
+          "sol": "Concept: Replace symbols first, then follow strict BODMAS priority (Division/Multiplication before Addition/Subtraction).\nStep-by-Step: 20÷4 = 5; 5×3 = 15; + 11 − 2 = 24.\nExam Shortcut: Rewrite: 20÷4×3+11−2 = 24. — quickly verifies '24' under exam pressure.\nCommon Trap: Applying addition before multiplication gives an incorrect result."
+        },
+        {
+          "id": "w5_r_opp_069",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a mirror-letter code where every letter is replaced by its opposite pair (A↔Z, B↔Y, C↔X, …), how is 'ALPHA' coded?",
+          "opts": [
+            "ZOKSZ",
+            "ZSKOZ",
+            "AOKSZ",
+            "ZOKSA"
+          ],
+          "ans": 0,
+          "shortcut": "Replace each letter c by (27 − pos(c)) ⇒ ZOKSZ.",
+          "sol": "Concept: Opposite alphabet pairs always sum to 27 (e.g., A(1)+Z(26)=27).\nStep-by-Step: Mapping ALPHA letter-by-letter via opp(c) = chr(155 − ord(c)) gives ZOKSZ.\nExam Shortcut: Replace each letter c by (27 − pos(c)) ⇒ ZOKSZ.\nCommon Trap: Check each letter carefully — reversing the word is a common distractor."
+        },
+        {
+          "id": "w5_r_cd2_132",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2026, if 12 February falls on Thursday, what day of the week is 20 June 2026?",
+          "opts": [
+            "Friday",
+            "Thursday",
+            "Sunday",
+            "Saturday"
+          ],
+          "ans": 3,
+          "shortcut": "Gap = 128 days ≡ 2 (mod 7) ⇒ Saturday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 12 Feb 2026 and 20 Jun 2026 = 128. 128 mod 7 = 2 ⇒ Saturday.\nExam Shortcut: Gap = 128 days ≡ 2 (mod 7) ⇒ Saturday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_inq_058",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: C ≥ D > E = F > G. Which conclusion is definitely TRUE?",
+          "opts": [
+            "C > G",
+            "C = G",
+            "D < F",
+            "E < G"
+          ],
+          "ans": 0,
+          "shortcut": "Strict '>' ensures C > G.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Strict '>' ensures C > G. Hence 'C > G'.\nExam Shortcut: Strict '>' ensures C > G. — quickly verifies 'C > G' under exam pressure.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_inq_053",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: X ≥ Y = Z ≥ W. Which conclusion is definitely TRUE?",
+          "opts": [
+            "X = W",
+            "X ≥ W",
+            "X > W",
+            "Y < W"
+          ],
+          "ans": 1,
+          "shortcut": "No strict '>' exists, so only X ≥ W is guaranteed.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: No strict '>' exists, so only X ≥ W is guaranteed. Hence 'X ≥ W'.\nExam Shortcut: No strict '>' exists, so only X ≥ W is guaranteed.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_seat_096",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Five friends A,B,C,D,E sit in a straight row facing North. A sits at the extreme left end. C sits immediately right of A. E sits immediately left of B. D sits exactly in the middle. Who sits at the EXTREME RIGHT end?",
+          "opts": [
+            "A",
+            "D",
+            "B",
+            "E"
+          ],
+          "ans": 2,
+          "shortcut": "Order left→right: A-C-D-E-B ⇒ Right end = B.",
+          "sol": "Concept: Lock extreme-end anchors first, then slot adjacent pairs.\nStep-by-Step: Fixed slots: 1:A, 2:C, 3:D, 4:E, 5:B. Extreme right = B.\nExam Shortcut: Order left→right: A-C-D-E-B ⇒ Right end = B.\nCommon Trap: Flipping North-facing left/right reverses the entire row."
+        },
+        {
+          "id": "w5_r_cd2_140",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2026, if 05 April falls on Sunday, what day of the week is 22 October 2026?",
+          "opts": [
+            "Saturday",
+            "Monday",
+            "Thursday",
+            "Sunday"
+          ],
+          "ans": 2,
+          "shortcut": "Gap = 200 days ≡ 4 (mod 7) ⇒ Thursday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 05 Apr 2026 and 22 Oct 2026 = 200. 200 mod 7 = 4 ⇒ Thursday.\nExam Shortcut: Gap = 200 days ≡ 4 (mod 7) ⇒ Thursday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_cd2_126",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2024, if 06 February falls on Tuesday, what day of the week is 20 April 2024?",
+          "opts": [
+            "Tuesday",
+            "Saturday",
+            "Monday",
+            "Thursday"
+          ],
+          "ans": 1,
+          "shortcut": "Gap = 74 days ≡ 4 (mod 7) ⇒ Saturday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 06 Feb 2024 and 20 Apr 2024 = 74. 74 mod 7 = 4 ⇒ Saturday.\nExam Shortcut: Gap = 74 days ≡ 4 (mod 7) ⇒ Saturday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_inq_066",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: A > B; C < B; D = C. Which conclusion is definitely TRUE?",
+          "opts": [
+            "A = C",
+            "A < D",
+            "B = D",
+            "A > D"
+          ],
+          "ans": 3,
+          "shortcut": "Chain A > B > C = D ⇒ A > D.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Chain A > B > C = D ⇒ A > D. Hence 'A > D'.\nExam Shortcut: Chain A > B > C = D ⇒ A > D.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_seat_105",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Five friends A,B,C,D,E sit in a straight row facing North. C sits at the extreme left end. D sits immediately right of C. B sits immediately left of A. E sits exactly in the middle. Who sits at the EXTREME RIGHT end?",
+          "opts": [
+            "B",
+            "E",
+            "A",
+            "C"
+          ],
+          "ans": 2,
+          "shortcut": "Order left→right: C-D-E-B-A ⇒ Right end = A.",
+          "sol": "Concept: Lock extreme-end anchors first, then slot adjacent pairs.\nStep-by-Step: Fixed slots: 1:C, 2:D, 3:E, 4:B, 5:A. Extreme right = A.\nExam Shortcut: Order left→right: C-D-E-B-A ⇒ Right end = A.\nCommon Trap: Flipping North-facing left/right reverses the entire row."
+        },
+        {
+          "id": "w5_r_tdf_006",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the triad obeying the exact rule of (11, 3, 112) and (13, 4, 153):",
+          "opts": [
+            "(14, 5, 180)",
+            "(14, 5, 175)",
+            "(14, 5, 171)",
+            "(14, 5, 165)"
+          ],
+          "ans": 2,
+          "shortcut": "a² − b² = c ⇒ 14²−5² = 171.",
+          "sol": "Concept: Check difference of squares (a−b)(a+b) on both sample triads.\nStep-by-Step: (14−5)(14+5) = 9×19 = 171. Therefore, the correct option is '(14, 5, 171)'.\nExam Shortcut: a² − b² = c ⇒ 14²−5² = 171. — quickly verifies '(14, 5, 171)' under exam pressure.\nCommon Trap: Don't compute (a−b)² by mistake."
+        },
+        {
+          "id": "w5_r_pin_197",
+          "subject": "Reasoning",
+          "topic": "Rule Compliance (Eduquity)",
+          "pattern": "2027 Eduquity · Rule Compliance (Eduquity)",
+          "q": "A vault PIN is ACCEPTED only if: (i) 5 DISTINCT digits, (ii) starts with a prime digit (2,3,5,7), (iii) ends with 5, and (iv) sum of digits is divisible by 4. Which PIN is ACCEPTED?",
+          "opts": [
+            "20187",
+            "20185",
+            "20105",
+            "40185"
+          ],
+          "ans": 1,
+          "shortcut": "Distinct + prime start + end=5 + sum%4==0 ⇒ 20185.",
+          "sol": "Concept: Filter fastest by prime first digit, required last digit, and uniqueness.\nStep-by-Step: 20185 starts with prime 2, ends in 5, uses 5 unique digits, and sums to 16 (÷4).\nExam Shortcut: Distinct + prime start + end=5 + sum%4==0 ⇒ 20185.\nCommon Trap: Missing the 'distinct digits' or divisibility-by-4 check triggers a trap."
+        },
+        {
+          "id": "w5_r_opp_c_191",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At what exact time between 2:00 and 3:00 do the hour and minute hands of a clock point in OPPOSITE directions (180° straight line)?",
+          "opts": [
+            "2:45 10/11",
+            "2:43 7/11",
+            "2:40",
+            "2:40 8/11"
+          ],
+          "ans": 1,
+          "shortcut": "(60×(2+6))/11 = 43 7/11 min past 2.",
+          "sol": "Concept: For H < 6, hands sit 180° apart at 60(H + 6)/11 minutes past H.\nStep-by-Step: t = 60×8 / 11 = 480/11 = 2:43 7/11.\nExam Shortcut: (60×(2+6))/11 = 43 7/11 min past 2.\nCommon Trap: Forgetting to add 6 hours computes coinciding (0°) time instead."
+        }
+      ]
+    }
+  ]
+}

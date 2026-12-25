@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_20",
+  "title": "Daily Quant Sprint 20 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w5_q_hd_216",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "From a point on level ground 50 m away from the foot of a vertical tower, the angle of elevation of the tower's top is 60°. Find the tower's exact height.",
+          "opts": [
+            "50/√3 m",
+            "100 m",
+            "50 m",
+            "50√3 m"
+          ],
+          "ans": 3,
+          "shortcut": "tan 60° = √3 ⇒ h = 50√3 m.",
+          "sol": "Concept: Height/Base = tan θ. For θ = 60°, tan 60° = √3.\nStep-by-Step: h = 50 × tan 60° = 50√3 m.\nExam Shortcut: tan 60° = √3 ⇒ h = 50√3 m. — quickly verifies '50√3 m' under exam pressure.\nCommon Trap: Using 1/√3 swaps tan 30° with tan 60°."
+        },
+        {
+          "id": "w5_q_d3_050",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "Find the single equivalent discount percentage equal to three successive discounts of 20%, 25%, and 30%.",
+          "opts": [
+            "61.2%",
+            "75%",
+            "58%",
+            "55.2%"
+          ],
+          "ans": 2,
+          "shortcut": "100 − (100×0.8×0.75×0.7) = 58%.",
+          "sol": "Concept: Successive discounts multiply the remaining price factors: Net factor = ∏(1 − dᵢ/100).\nStep-by-Step: Final price on ₹100 = 100 × 80/100 × 75/100 × 70/100 = ₹42. Single discount = 58%.\nExam Shortcut: 100 − (100×0.8×0.75×0.7) = 58%.\nCommon Trap: Simply adding 20+25+30=75% vastly overestimates the true discount."
+        },
+        {
+          "id": "w5_q_cub_131",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the length of the longest straight iron rod that can fit completely inside a closed cuboid room measuring 2 m × 3 m × 6 m?",
+          "opts": [
+            "7 m",
+            "9 m",
+            "11 m",
+            "6 m"
+          ],
+          "ans": 0,
+          "shortcut": "√(2²+3²+6²) = √49 = 7 m.",
+          "sol": "Concept: Longest rod equals the 3D space diagonal: √(l² + b² + h²).\nStep-by-Step: d = √(4 + 9 + 36) = √49 = 7 m.\nExam Shortcut: √(2²+3²+6²) = √49 = 7 m. — quickly verifies '7 m' under exam pressure.\nCommon Trap: Only using the floor diagonal √(l²+b²) misses the room's vertical height."
+        },
+        {
+          "id": "w5_q_sim_113",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "△ABC ~ △DEF with corresponding side ratio AB : DE = 2 : 3. If Area(△ABC) = 20 cm², find Area(△DEF).",
+          "opts": [
+            "55 cm²",
+            "30 cm²",
+            "29 cm²",
+            "45 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "Area ratio = (2:3)² = 4:9 ⇒ 45 cm².",
+          "sol": "Concept: For similar figures, Area ratio equals the SQUARE of corresponding side ratio.\nStep-by-Step: Area(DEF) = 20 × (3/2)² = 20 × 9/4 = 45 cm².\nExam Shortcut: Area ratio = (2:3)² = 4:9 ⇒ 45 cm².\nCommon Trap: Using linear ratio 3/2 gives 30 cm² (forgets squaring!)."
+        },
+        {
+          "id": "w5_q_hd_211",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "From a point on level ground 15 m away from the foot of a vertical tower, the angle of elevation of the tower's top is 60°. Find the tower's exact height.",
+          "opts": [
+            "15 m",
+            "15/√3 m",
+            "15√3 m",
+            "30 m"
+          ],
+          "ans": 2,
+          "shortcut": "tan 60° = √3 ⇒ h = 15√3 m.",
+          "sol": "Concept: Height/Base = tan θ. For θ = 60°, tan 60° = √3.\nStep-by-Step: h = 15 × tan 60° = 15√3 m.\nExam Shortcut: tan 60° = √3 ⇒ h = 15√3 m. — quickly verifies '15√3 m' under exam pressure.\nCommon Trap: Using 1/√3 swaps tan 30° with tan 60°."
+        },
+        {
+          "id": "w5_q_cpn_039",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 35 articles equals the selling price of 28 articles, calculate the exact profit percentage.",
+          "opts": [
+            "21%",
+            "20%",
+            "25%",
+            "30%"
+          ],
+          "ans": 2,
+          "shortcut": "(35−28)/28 × 100 = 25%.",
+          "sol": "Concept: Equating m·CP = n·SP gives SP/CP = m/n ⇒ Profit% = (m − n)/n × 100.\nStep-by-Step: SP/CP = 35/28. Gain = (35 − 28)/28 × 100 = 25%.\nExam Shortcut: (35−28)/28 × 100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by 35 instead of 28 gives 20%, which wrongly bases profit on SP."
+        },
+        {
+          "id": "w5_q_abc_107",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ given a = 4, b = 5, and c = -9 (without cubing each term separately).",
+          "opts": [
+            "540",
+            "-540",
+            "-528",
+            "-180"
+          ],
+          "ans": 1,
+          "shortcut": "a+b+c = 0 ⇒ a³+b³+c³ = 3(4)(5)(-9) = -540.",
+          "sol": "Concept: Zero-sum cubic identity: whenever a + b + c = 0, a³ + b³ + c³ = 3abc.\nStep-by-Step: Check sum: 4 + 5 + (-9) = 0. Hence 3×4×5×(-9) = -540.\nExam Shortcut: a+b+c = 0 ⇒ a³+b³+c³ = 3(4)(5)(-9) = -540.\nCommon Trap: Dropping the negative sign on c=-9 flips the answer to +540."
+        },
+        {
+          "id": "w5_q_sta_173",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "2027 Eduquity · Statistics",
+          "q": "For a moderately skewed distribution with Mean = 32 and Median = 36, estimate the empirical Mode.",
+          "opts": [
+            "44",
+            "48",
+            "41",
+            "40"
+          ],
+          "ans": 0,
+          "shortcut": "Mode = 3(36) − 2(32) = 44.",
+          "sol": "Concept: Karl Pearson's empirical relation: Mode = 3·Median − 2·Mean.\nStep-by-Step: Mode = 3×36 − 2×32 = 108 − 64 = 44.\nExam Shortcut: Mode = 3(36) − 2(32) = 44. — quickly verifies '44' under exam pressure.\nCommon Trap: Swapping the coefficients (2·Median − 3·Mean) yields a wrong negative-shifted estimate."
+        },
+        {
+          "id": "w5_q_arc_208",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "Find the exact arc length (in cm) subtended by a central angle of 120° in a circle of radius 21 cm. (Use π = 22/7)",
+          "opts": [
+            "44 cm",
+            "88 cm",
+            "40 cm",
+            "51 cm"
+          ],
+          "ans": 0,
+          "shortcut": "(120/360) × 2×(22/7)×21 = 44 cm.",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Fraction = 120/360. Circumference = 132 cm. Arc = 44 cm.\nExam Shortcut: (120/360) × 2×(22/7)×21 = 44 cm.\nCommon Trap: Using πr² computes sector AREA instead of arc LENGTH."
+        },
+        {
+          "id": "w5_q_cpn_041",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 10 articles equals the selling price of 8 articles, calculate the exact profit percentage.",
+          "opts": [
+            "30%",
+            "21%",
+            "25%",
+            "20%"
+          ],
+          "ans": 2,
+          "shortcut": "(10−8)/8 × 100 = 25%.",
+          "sol": "Concept: Equating m·CP = n·SP gives SP/CP = m/n ⇒ Profit% = (m − n)/n × 100.\nStep-by-Step: SP/CP = 10/8. Gain = (10 − 8)/8 × 100 = 25%.\nExam Shortcut: (10−8)/8 × 100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by 10 instead of 8 gives 20%, which wrongly bases profit on SP."
+        },
+        {
+          "id": "w5_q_cub_130",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the length of the longest straight iron rod that can fit completely inside a closed cuboid room measuring 3 m × 4 m × 12 m?",
+          "opts": [
+            "13 m",
+            "15 m",
+            "19 m",
+            "12 m"
+          ],
+          "ans": 0,
+          "shortcut": "√(3²+4²+12²) = √169 = 13 m.",
+          "sol": "Concept: Longest rod equals the 3D space diagonal: √(l² + b² + h²).\nStep-by-Step: d = √(9 + 16 + 144) = √169 = 13 m.\nExam Shortcut: √(3²+4²+12²) = √169 = 13 m. — quickly verifies '13 m' under exam pressure.\nCommon Trap: Only using the floor diagonal √(l²+b²) misses the room's vertical height."
+        },
+        {
+          "id": "w5_q_tct_154",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If tan θ + cot θ = 3, determine the exact value of tan²θ + cot²θ.",
+          "opts": [
+            "5",
+            "9",
+            "11",
+            "7"
+          ],
+          "ans": 3,
+          "shortcut": "k² − 2 = 3² − 2 = 7.",
+          "sol": "Concept: Because tan θ · cot θ = 1, squaring gives tan²θ + cot²θ + 2 = k².\nStep-by-Step: tan²θ + cot²θ = 3² − 2 = 7.\nExam Shortcut: k² − 2 = 3² − 2 = 7. — quickly verifies '7' under exam pressure.\nCommon Trap: Forgetting the cross-term 2·tanθ·cotθ = 2 returns k²."
+        },
+        {
+          "id": "w5_q_cia_177",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "What total Compound Interest (in ₹) accrues on a principal of ₹2,000 invested at 10% p.a. compounded annually for 2 years?",
+          "opts": [
+            "₹400",
+            "₹420",
+            "₹2,420",
+            "₹520"
+          ],
+          "ans": 1,
+          "shortcut": "Eff. rate = 10+10+(10²/100) = 21% ⇒ ₹420.",
+          "sol": "Concept: Effective 2-year compound rate = 2r + r²/100 percent.\nStep-by-Step: Effective CI% = 21%. CI = ₹2,000 × 0.21 = ₹420.\nExam Shortcut: Eff. rate = 10+10+(10²/100) = 21% ⇒ ₹420.\nCommon Trap: Reporting ₹2,420 gives the total AMOUNT instead of interest only."
+        },
+        {
+          "id": "w5_q_prc_003",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 20% reduction in the price of sugar allows a buyer to purchase 2 kg more for ₹400. What is the REDUCED price per kg?",
+          "opts": [
+            "₹50/kg",
+            "₹37/kg",
+            "₹44/kg",
+            "₹40/kg"
+          ],
+          "ans": 3,
+          "shortcut": "(20% of ₹400) ÷ 2 kg = ₹40/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 20% × ₹400 = ₹80. Reduced rate = ₹80 ÷ 2 = ₹40/kg.\nExam Shortcut: (20% of ₹400) ÷ 2 kg = ₹40/kg.\nCommon Trap: Dividing by (1 − 20%) returns the ORIGINAL rate (₹50/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_cpn_032",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 20 articles equals the selling price of 16 articles, calculate the exact profit percentage.",
+          "opts": [
+            "30%",
+            "25%",
+            "20%",
+            "21%"
+          ],
+          "ans": 1,
+          "shortcut": "(20−16)/16 × 100 = 25%.",
+          "sol": "Concept: Equating m·CP = n·SP gives SP/CP = m/n ⇒ Profit% = (m − n)/n × 100.\nStep-by-Step: SP/CP = 20/16. Gain = (20 − 16)/16 × 100 = 25%.\nExam Shortcut: (20−16)/16 × 100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by 20 instead of 16 gives 20%, which wrongly bases profit on SP."
+        },
+        {
+          "id": "w5_q_d3_055",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "Find the single equivalent discount percentage equal to three successive discounts of 25%, 20%, and 40%.",
+          "opts": [
+            "64%",
+            "61.2%",
+            "67.2%",
+            "85%"
+          ],
+          "ans": 0,
+          "shortcut": "100 − (100×0.75×0.8×0.6) = 64%.",
+          "sol": "Concept: Successive discounts multiply the remaining price factors: Net factor = ∏(1 − dᵢ/100).\nStep-by-Step: Final price on ₹100 = 100 × 75/100 × 80/100 × 60/100 = ₹36. Single discount = 64%.\nExam Shortcut: 100 − (100×0.75×0.8×0.6) = 64%.\nCommon Trap: Simply adding 25+20+40=85% vastly overestimates the true discount."
+        },
+        {
+          "id": "w5_q_alt_192",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A can finish a job in 16 days and B in 24 days. They work on ALTERNATE days starting with A on Day 1. In how many days is the job completed?",
+          "opts": [
+            "9.6 days",
+            "19 days",
+            "21 days",
+            "17 days"
+          ],
+          "ans": 1,
+          "shortcut": "LCM=48u, 2-day cycle=5u ⇒ 19 days.",
+          "sol": "Concept: Pair 1 day of A + 1 day of B into a 2-day work cycle using LCM units.\nStep-by-Step: Total = 48 u (A=3/d, B=2/d). 2-day cycle = 5 u. 9 cycles finish 45 u in 18 days; remaining 3 u completes in 19 days.\nExam Shortcut: LCM=48u, 2-day cycle=5u ⇒ 19 days.\nCommon Trap: Using ab/(a+b) assumes both work simultaneously every day."
+        },
+        {
+          "id": "w5_q_chz_068",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "pattern": "2027 Eduquity · Time, Speed & Distance",
+          "q": "A policeman spots a thief 240 m ahead. The thief runs at 6 km/h while the policeman chases at 12 km/h. How far (in km) does the policeman run before catching the thief?",
+          "opts": [
+            "0.48 km",
+            "0.78 km",
+            "0.23 km",
+            "0.24 km"
+          ],
+          "ans": 0,
+          "shortcut": "Police dist = gap × s_p/(s_p − s_t) = 240×12/6 m = 0.48 km.",
+          "sol": "Concept: In a constant-speed chase, distance ratio equals speed ratio: D_police = gap × s_p / (s_p − s_t).\nStep-by-Step: Relative speed = 6 km/h. Time ratio eliminates conversion: Police distance = 240 × 12/6 = 480 m = 0.48 km.\nExam Shortcut: Police dist = gap × s_p/(s_p − s_t) = 240×12/6 m = 0.48 km.\nCommon Trap: Using the thief's speed in the numerator gives the thief's distance run, not the policeman's."
+        },
+        {
+          "id": "w5_q_prt_093",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "pattern": "2027 Eduquity · Partnership",
+          "q": "Arun invests ₹9,000 for 8 months and Bala invests ₹12,000 for 10 months in a venture. Out of ₹28,800 total profit, what is Bala's share?",
+          "opts": [
+            "₹18,800",
+            "₹18,000",
+            "₹17,000",
+            "₹10,800"
+          ],
+          "ans": 1,
+          "shortcut": "Ratio 9000×8 : 12000×10 = 3:5 ⇒ Bala = 5/8×28,800.",
+          "sol": "Concept: Profit share is directly proportional to (Capital × Time invested).\nStep-by-Step: Ratio = 72,000:120,000 = 3:5. Sum = 8. Bala's share = (5/8) × ₹28,800 = ₹18,000.\nExam Shortcut: Ratio 9000×8 : 12000×10 = 3:5 ⇒ Bala = 5/8×28,800.\nCommon Trap: Dividing purely by capital ratio ignores the different investment durations."
+        },
+        {
+          "id": "w5_q_cub_136",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the length of the longest straight iron rod that can fit completely inside a closed cuboid room measuring 2 m × 6 m × 9 m?",
+          "opts": [
+            "13 m",
+            "11 m",
+            "17 m",
+            "10 m"
+          ],
+          "ans": 1,
+          "shortcut": "√(2²+6²+9²) = √121 = 11 m.",
+          "sol": "Concept: Longest rod equals the 3D space diagonal: √(l² + b² + h²).\nStep-by-Step: d = √(4 + 36 + 81) = √121 = 11 m.\nExam Shortcut: √(2²+6²+9²) = √121 = 11 m. — quickly verifies '11 m' under exam pressure.\nCommon Trap: Only using the floor diagonal √(l²+b²) misses the room's vertical height."
+        },
+        {
+          "id": "w5_q_arc_204",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "Find the exact arc length (in cm) subtended by a central angle of 90° in a circle of radius 7 cm. (Use π = 22/7)",
+          "opts": [
+            "11 cm",
+            "22 cm",
+            "18 cm",
+            "7 cm"
+          ],
+          "ans": 0,
+          "shortcut": "(90/360) × 2×(22/7)×7 = 11 cm.",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Fraction = 90/360. Circumference = 44 cm. Arc = 11 cm.\nExam Shortcut: (90/360) × 2×(22/7)×7 = 11 cm.\nCommon Trap: Using πr² computes sector AREA instead of arc LENGTH."
+        },
+        {
+          "id": "w5_q_prc_005",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 25% reduction in the price of sugar allows a buyer to purchase 5 kg more for ₹500. What is the REDUCED price per kg?",
+          "opts": [
+            "₹29/kg",
+            "₹25/kg",
+            "₹33.33/kg",
+            "₹22/kg"
+          ],
+          "ans": 1,
+          "shortcut": "(25% of ₹500) ÷ 5 kg = ₹25/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 25% × ₹500 = ₹125. Reduced rate = ₹125 ÷ 5 = ₹25/kg.\nExam Shortcut: (25% of ₹500) ÷ 5 kg = ₹25/kg.\nCommon Trap: Dividing by (1 − 25%) returns the ORIGINAL rate (₹33.33/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_prc_001",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 20% reduction in the price of sugar allows a buyer to purchase 4 kg more for ₹600. What is the REDUCED price per kg?",
+          "opts": [
+            "₹27/kg",
+            "₹34/kg",
+            "₹37.5/kg",
+            "₹30/kg"
+          ],
+          "ans": 3,
+          "shortcut": "(20% of ₹600) ÷ 4 kg = ₹30/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 20% × ₹600 = ₹120. Reduced rate = ₹120 ÷ 4 = ₹30/kg.\nExam Shortcut: (20% of ₹600) ÷ 4 kg = ₹30/kg.\nCommon Trap: Dividing by (1 − 20%) returns the ORIGINAL rate (₹37.5/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_d3_054",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "Find the single equivalent discount percentage equal to three successive discounts of 20%, 10%, and 30%.",
+          "opts": [
+            "46.8%",
+            "52.8%",
+            "60%",
+            "49.6%"
+          ],
+          "ans": 3,
+          "shortcut": "100 − (100×0.8×0.9×0.7) = 49.6%.",
+          "sol": "Concept: Successive discounts multiply the remaining price factors: Net factor = ∏(1 − dᵢ/100).\nStep-by-Step: Final price on ₹100 = 100 × 80/100 × 90/100 × 70/100 = ₹50.4. Single discount = 49.6%.\nExam Shortcut: 100 − (100×0.8×0.9×0.7) = 49.6%.\nCommon Trap: Simply adding 20+10+30=60% vastly overestimates the true discount."
+        },
+        {
+          "id": "w5_q_cpn_033",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 25 articles equals the selling price of 20 articles, calculate the exact profit percentage.",
+          "opts": [
+            "30%",
+            "20%",
+            "21%",
+            "25%"
+          ],
+          "ans": 3,
+          "shortcut": "(25−20)/20 × 100 = 25%.",
+          "sol": "Concept: Equating m·CP = n·SP gives SP/CP = m/n ⇒ Profit% = (m − n)/n × 100.\nStep-by-Step: SP/CP = 25/20. Gain = (25 − 20)/20 × 100 = 25%.\nExam Shortcut: (25−20)/20 × 100 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Dividing by 25 instead of 20 gives 20%, which wrongly bases profit on SP."
+        }
+      ]
+    }
+  ]
+}

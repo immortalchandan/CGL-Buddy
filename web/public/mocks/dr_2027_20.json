@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_20",
+  "title": "Daily Reasoning Sprint 20 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w5_r_tdf_007",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the triad obeying the exact rule of (12, 4, 128) and (14, 5, 171):",
+          "opts": [
+            "(15, 6, 183)",
+            "(15, 6, 189)",
+            "(15, 6, 198)",
+            "(15, 6, 193)"
+          ],
+          "ans": 1,
+          "shortcut": "a² − b² = c ⇒ 15²−6² = 189.",
+          "sol": "Concept: Check difference of squares (a−b)(a+b) on both sample triads.\nStep-by-Step: (15−6)(15+6) = 9×21 = 189. Therefore, the correct option is '(15, 6, 189)'.\nExam Shortcut: a² − b² = c ⇒ 15²−6² = 189. — quickly verifies '(15, 6, 189)' under exam pressure.\nCommon Trap: Don't compute (a−b)² by mistake."
+        },
+        {
+          "id": "w5_r_cd2_125",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2023, if 05 January falls on Thursday, what day of the week is 11 March 2023?",
+          "opts": [
+            "Saturday",
+            "Wednesday",
+            "Sunday",
+            "Friday"
+          ],
+          "ans": 0,
+          "shortcut": "Gap = 65 days ≡ 2 (mod 7) ⇒ Saturday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 05 Jan 2023 and 11 Mar 2023 = 65. 65 mod 7 = 2 ⇒ Saturday.\nExam Shortcut: Gap = 65 days ≡ 2 (mod 7) ⇒ Saturday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_opp_086",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a mirror-letter code where every letter is replaced by its opposite pair (A↔Z, B↔Y, C↔X, …), how is 'ROYAL' coded?",
+          "opts": [
+            "JLBZO",
+            "OZBLI",
+            "ILBZP",
+            "ILBZO"
+          ],
+          "ans": 3,
+          "shortcut": "Replace each letter c by (27 − pos(c)) ⇒ ILBZO.",
+          "sol": "Concept: Opposite alphabet pairs always sum to 27 (e.g., A(1)+Z(26)=27).\nStep-by-Step: Mapping ROYAL letter-by-letter via opp(c) = chr(155 − ord(c)) gives ILBZO.\nExam Shortcut: Replace each letter c by (27 − pos(c)) ⇒ ILBZO.\nCommon Trap: Check each letter carefully — reversing the word is a common distractor."
+        },
+        {
+          "id": "w5_r_bod_176",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "If '÷' means '+', '×' means '÷', '+' means '−', and '−' means '×', evaluate: 132 × 6 − 4 ÷ 28 + 1",
+          "opts": [
+            "115",
+            "119",
+            "112",
+            "122"
+          ],
+          "ans": 0,
+          "shortcut": "Rewrite: 132÷6×4+28−1 = 115.",
+          "sol": "Concept: Replace symbols first, then follow strict BODMAS priority (Division/Multiplication before Addition/Subtraction).\nStep-by-Step: 132÷6 = 22; 22×4 = 88; + 28 − 1 = 115.\nExam Shortcut: Rewrite: 132÷6×4+28−1 = 115.\nCommon Trap: Applying addition before multiplication gives an incorrect result."
+        },
+        {
+          "id": "w5_r_inq_060",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: W < X = Y ≤ Z. Which conclusion is definitely TRUE?",
+          "opts": [
+            "W = Z",
+            "W < Z",
+            "Y > Z",
+            "X > Z"
+          ],
+          "ans": 1,
+          "shortcut": "Strict '<' at W < X gives W < Z.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Strict '<' at W < X gives W < Z. Hence 'W < Z'.\nExam Shortcut: Strict '<' at W < X gives W < Z.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_cbr_119",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Blood Relations",
+          "q": "Expression: G + H − I × J. If '+' = father, '−' = mother, '×' = brother, how is G related to J?",
+          "opts": [
+            "Uncle",
+            "Paternal Grandfather",
+            "Father",
+            "Maternal Grandfather"
+          ],
+          "ans": 3,
+          "shortcut": "G is father of J's mother H ⇒ Maternal Grandfather.",
+          "sol": "Concept: Decode symbols left-to-right into a generation diagram before naming the link.\nStep-by-Step: G is father of J's mother H ⇒ Maternal Grandfather. Therefore 'Maternal Grandfather'.\nExam Shortcut: G is father of J's mother H ⇒ Maternal Grandfather.\nCommon Trap: Always verify paternal (father's side) vs maternal (mother's side)."
+        },
+        {
+          "id": "w5_r_tln_021",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the linear rule of (9, 7, 39) and (12, 8, 48):",
+          "opts": [
+            "(13, 9, 51)",
+            "(13, 9, 57)",
+            "(13, 9, 53)",
+            "(13, 9, 56)"
+          ],
+          "ans": 2,
+          "shortcut": "2a + 3b = c ⇒ 2(13)+3(9) = 53.",
+          "sol": "Concept: Look for weighted sums k₁a + k₂b = c across both given triads.\nStep-by-Step: 2×13 + 3×9 = 26 + 27 = 53. Therefore, the correct option is '(13, 9, 53)'.\nExam Shortcut: 2a + 3b = c ⇒ 2(13)+3(9) = 53.\nCommon Trap: Swapping weights (3a + 2b) is a classic distractor."
+        },
+        {
+          "id": "w5_r_inq_057",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: U = V < W ≤ X < Y. Which conclusion is definitely TRUE?",
+          "opts": [
+            "W = Y",
+            "U < Y",
+            "U ≥ W",
+            "V ≥ X"
+          ],
+          "ans": 1,
+          "shortcut": "Consistent '< / ≤' path yields U < Y.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Consistent '< / ≤' path yields U < Y. Hence 'U < Y'.\nExam Shortcut: Consistent '< / ≤' path yields U < Y.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_seat_099",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Five friends A,B,C,D,E sit in a straight row facing North. A sits at the extreme left end. C sits immediately right of A. D sits immediately left of E. B sits exactly in the middle. Who sits at the EXTREME RIGHT end?",
+          "opts": [
+            "A",
+            "E",
+            "B",
+            "D"
+          ],
+          "ans": 1,
+          "shortcut": "Order left→right: A-C-B-D-E ⇒ Right end = E.",
+          "sol": "Concept: Lock extreme-end anchors first, then slot adjacent pairs.\nStep-by-Step: Fixed slots: 1:A, 2:C, 3:B, 4:D, 5:E. Extreme right = E.\nExam Shortcut: Order left→right: A-C-B-D-E ⇒ Right end = E.\nCommon Trap: Flipping North-facing left/right reverses the entire row."
+        },
+        {
+          "id": "w5_r_nsd_041",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next term in the series: 6, 11, 21, 41, ?",
+          "opts": [
+            "82",
+            "84",
+            "79",
+            "81"
+          ],
+          "ans": 3,
+          "shortcut": "×2 − 1 pattern ⇒ 41×2−1 = 81.",
+          "sol": "Concept: Look for recursive rule Tₙ₊₁ = 2·Tₙ − 1.\nStep-by-Step: 41 × 2 − 1 = 81. Verify '81' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: ×2 − 1 pattern ⇒ 41×2−1 = 81.\nCommon Trap: Forgetting the −1 offset yields a distractor."
+        },
+        {
+          "id": "w5_r_bod_161",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "If '÷' means '+', '×' means '÷', '+' means '−', and '−' means '×', evaluate: 42 × 6 − 5 ÷ 13 + 1",
+          "opts": [
+            "44",
+            "47",
+            "51",
+            "54"
+          ],
+          "ans": 1,
+          "shortcut": "Rewrite: 42÷6×5+13−1 = 47.",
+          "sol": "Concept: Replace symbols first, then follow strict BODMAS priority (Division/Multiplication before Addition/Subtraction).\nStep-by-Step: 42÷6 = 7; 7×5 = 35; + 13 − 1 = 47.\nExam Shortcut: Rewrite: 42÷6×5+13−1 = 47. — quickly verifies '47' under exam pressure.\nCommon Trap: Applying addition before multiplication gives an incorrect result."
+        },
+        {
+          "id": "w5_r_bod_160",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "If '÷' means '+', '×' means '÷', '+' means '−', and '−' means '×', evaluate: 30 × 5 − 4 ÷ 12 + 3",
+          "opts": [
+            "33",
+            "40",
+            "30",
+            "37"
+          ],
+          "ans": 0,
+          "shortcut": "Rewrite: 30÷5×4+12−3 = 33.",
+          "sol": "Concept: Replace symbols first, then follow strict BODMAS priority (Division/Multiplication before Addition/Subtraction).\nStep-by-Step: 30÷5 = 6; 6×4 = 24; + 12 − 3 = 33.\nExam Shortcut: Rewrite: 30÷5×4+12−3 = 33. — quickly verifies '33' under exam pressure.\nCommon Trap: Applying addition before multiplication gives an incorrect result."
+        },
+        {
+          "id": "w5_r_tcf_229",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Dice & Cubes",
+          "q": "Two positions of a cube show faces (5, 6, 2) and (5, 6, 4). Using the two-common-faces rule, which face lies OPPOSITE 2?",
+          "opts": [
+            "3",
+            "4",
+            "6",
+            "1"
+          ],
+          "ans": 1,
+          "shortcut": "Common pair (5, 6) cancels ⇒ 2 ↔ 4.",
+          "sol": "Concept: When two faces are identical in both views, the remaining third faces MUST be opposite each other.\nStep-by-Step: Removing common faces 5 and 6 pairs remaining 2 directly opposite 4.\nExam Shortcut: Common pair (5, 6) cancels ⇒ 2 ↔ 4.\nCommon Trap: Don't apply the 'sum = 7' standard-die shortcut unless explicitly told it is standard."
+        },
+        {
+          "id": "w5_r_cd2_130",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2024, if 10 June falls on Monday, what day of the week is 28 September 2024?",
+          "opts": [
+            "Saturday",
+            "Monday",
+            "Sunday",
+            "Friday"
+          ],
+          "ans": 0,
+          "shortcut": "Gap = 110 days ≡ 5 (mod 7) ⇒ Saturday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 10 Jun 2024 and 28 Sep 2024 = 110. 110 mod 7 = 5 ⇒ Saturday.\nExam Shortcut: Gap = 110 days ≡ 5 (mod 7) ⇒ Saturday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_tcb_012",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Identify the set sharing the pattern of (6, 7, 209) and (7, 9, 334):",
+          "opts": [
+            "(8, 8, 504)",
+            "(8, 8, 501)",
+            "(8, 8, 509)",
+            "(8, 8, 511)"
+          ],
+          "ans": 0,
+          "shortcut": "a³ − b = c ⇒ 8³−8 = 504.",
+          "sol": "Concept: Test cubic rule a³ − b = c across both reference sets.\nStep-by-Step: 8³ = 512; subtract 8 → 504. Therefore, the correct option is '(8, 8, 504)'.\nExam Shortcut: a³ − b = c ⇒ 8³−8 = 504. — quickly verifies '(8, 8, 504)' under exam pressure.\nCommon Trap: Using a² instead of a³ underestimates rapidly."
+        },
+        {
+          "id": "w5_r_cbr_112",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Blood Relations",
+          "q": "Expression: D − E − F. If '+' = father, '−' = mother, '×' = brother, how is D related to F?",
+          "opts": [
+            "Aunt",
+            "Mother",
+            "Paternal Grandmother",
+            "Maternal Grandmother"
+          ],
+          "ans": 3,
+          "shortcut": "D is mother of F's mother E ⇒ Maternal Grandmother.",
+          "sol": "Concept: Decode symbols left-to-right into a generation diagram before naming the link.\nStep-by-Step: D is mother of F's mother E ⇒ Maternal Grandmother. Therefore 'Maternal Grandmother'.\nExam Shortcut: D is mother of F's mother E ⇒ Maternal Grandmother.\nCommon Trap: Always verify paternal (father's side) vs maternal (mother's side)."
+        },
+        {
+          "id": "w5_r_cd2_135",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "In year 2025, if 15 May falls on Thursday, what day of the week is 17 October 2025?",
+          "opts": [
+            "Thursday",
+            "Wednesday",
+            "Friday",
+            "Tuesday"
+          ],
+          "ans": 2,
+          "shortcut": "Gap = 155 days ≡ 1 (mod 7) ⇒ Friday.",
+          "sol": "Concept: Count exact days including Feb 29 in leap years, then take remainder mod 7.\nStep-by-Step: Total days between 15 May 2025 and 17 Oct 2025 = 155. 155 mod 7 = 1 ⇒ Friday.\nExam Shortcut: Gap = 155 days ≡ 1 (mod 7) ⇒ Friday.\nCommon Trap: Check whether the year is divisible by 4 (leap year = 29 days in Feb)."
+        },
+        {
+          "id": "w5_r_inq_068",
+          "subject": "Reasoning",
+          "topic": "Inequalities (Eduquity)",
+          "pattern": "2027 Eduquity · Inequalities (Eduquity)",
+          "q": "Statements: X > Y; Z > X; Y = W. Which conclusion is definitely TRUE?",
+          "opts": [
+            "Z > W",
+            "W > Z",
+            "Y > Z",
+            "X = W"
+          ],
+          "ans": 0,
+          "shortcut": "Order: Z > X > Y = W ⇒ Z > W.",
+          "sol": "Concept: Chain symbols cleanly; a strict '>' / '<' wins over '≥' / '≤' along a same-direction path.\nStep-by-Step: Order: Z > X > Y = W ⇒ Z > W. Hence 'Z > W'.\nExam Shortcut: Order: Z > X > Y = W ⇒ Z > W.\nCommon Trap: Opposite symbols (> and <) between two terms yield NO definite relation."
+        },
+        {
+          "id": "w5_r_ovl_151",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a line, Aarav is 13th from the left, Meera is 16th from the right, and 3 persons sit between them. What is the MINIMUM possible number of persons in the line?",
+          "opts": [
+            "27",
+            "24",
+            "32",
+            "26"
+          ],
+          "ans": 1,
+          "shortcut": "Min (overlap) = 13 + 16 − 3 − 2 = 24.",
+          "sol": "Concept: Two cases exist: Max = L + R + m; Min (overlap) = L + R − m − 2 (valid when m < min(L,R) − 1).\nStep-by-Step: Minimum total = 13 + 16 − 3 − 2 = 24.\nExam Shortcut: Min (overlap) = 13 + 16 − 3 − 2 = 24.\nCommon Trap: Giving 32 reports the MAXIMUM non-overlapping count, not minimum."
+        },
+        {
+          "id": "w5_r_tdf_003",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the triad obeying the exact rule of (8, 4, 48) and (10, 5, 75):",
+          "opts": [
+            "(11, 6, 94)",
+            "(11, 6, 85)",
+            "(11, 6, 89)",
+            "(11, 6, 79)"
+          ],
+          "ans": 1,
+          "shortcut": "a² − b² = c ⇒ 11²−6² = 85.",
+          "sol": "Concept: Check difference of squares (a−b)(a+b) on both sample triads.\nStep-by-Step: (11−6)(11+6) = 5×17 = 85. Therefore, the correct option is '(11, 6, 85)'.\nExam Shortcut: a² − b² = c ⇒ 11²−6² = 85. — quickly verifies '(11, 6, 85)' under exam pressure.\nCommon Trap: Don't compute (a−b)² by mistake."
+        },
+        {
+          "id": "w5_r_tcf_227",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Dice & Cubes",
+          "q": "Two positions of a cube show faces (3, 6, 1) and (3, 6, 4). Using the two-common-faces rule, which face lies OPPOSITE 1?",
+          "opts": [
+            "2",
+            "5",
+            "6",
+            "4"
+          ],
+          "ans": 3,
+          "shortcut": "Common pair (3, 6) cancels ⇒ 1 ↔ 4.",
+          "sol": "Concept: When two faces are identical in both views, the remaining third faces MUST be opposite each other.\nStep-by-Step: Removing common faces 3 and 6 pairs remaining 1 directly opposite 4.\nExam Shortcut: Common pair (3, 6) cancels ⇒ 1 ↔ 4.\nCommon Trap: Don't apply the 'sum = 7' standard-die shortcut unless explicitly told it is standard."
+        },
+        {
+          "id": "w5_r_tln_018",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the linear rule of (6, 4, 24) and (9, 5, 33):",
+          "opts": [
+            "(10, 6, 41)",
+            "(10, 6, 38)",
+            "(10, 6, 42)",
+            "(10, 6, 36)"
+          ],
+          "ans": 1,
+          "shortcut": "2a + 3b = c ⇒ 2(10)+3(6) = 38.",
+          "sol": "Concept: Look for weighted sums k₁a + k₂b = c across both given triads.\nStep-by-Step: 2×10 + 3×6 = 20 + 18 = 38. Therefore, the correct option is '(10, 6, 38)'.\nExam Shortcut: 2a + 3b = c ⇒ 2(10)+3(6) = 38.\nCommon Trap: Swapping weights (3a + 2b) is a classic distractor."
+        },
+        {
+          "id": "w5_r_tcf_232",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Dice & Cubes",
+          "q": "Two positions of a cube show faces (3, 5, 1) and (3, 5, 6). Using the two-common-faces rule, which face lies OPPOSITE 1?",
+          "opts": [
+            "6",
+            "4",
+            "2",
+            "5"
+          ],
+          "ans": 0,
+          "shortcut": "Common pair (3, 5) cancels ⇒ 1 ↔ 6.",
+          "sol": "Concept: When two faces are identical in both views, the remaining third faces MUST be opposite each other.\nStep-by-Step: Removing common faces 3 and 5 pairs remaining 1 directly opposite 6.\nExam Shortcut: Common pair (3, 5) cancels ⇒ 1 ↔ 6.\nCommon Trap: Don't apply the 'sum = 7' standard-die shortcut unless explicitly told it is standard."
+        },
+        {
+          "id": "w5_r_coi_181",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At what exact time between 3:00 and 4:00 do the hour and minute hands of a clock COINCIDE (0° apart)?",
+          "opts": [
+            "3:19 6/11",
+            "3:14 8/11",
+            "3:16 4/11",
+            "3:15"
+          ],
+          "ans": 2,
+          "shortcut": "(60×3)/11 = 16 4/11 min past 3.",
+          "sol": "Concept: Minute hand gains 55/60 = 11/12 min per min ⇒ coincide every 60/11 min per hour mark.\nStep-by-Step: t = 60×3 / 11 = 180/11 = 3:16 4/11 (past 3:00).\nExam Shortcut: (60×3)/11 = 16 4/11 min past 3.\nCommon Trap: Approximating as 3:15 ignores the hour hand drifting ahead."
+        },
+        {
+          "id": "w5_r_ovl_143",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a line, Aarav is 12th from the left, Meera is 14th from the right, and 3 persons sit between them. What is the MINIMUM possible number of persons in the line?",
+          "opts": [
+            "23",
+            "29",
+            "24",
+            "21"
+          ],
+          "ans": 3,
+          "shortcut": "Min (overlap) = 12 + 14 − 3 − 2 = 21.",
+          "sol": "Concept: Two cases exist: Max = L + R + m; Min (overlap) = L + R − m − 2 (valid when m < min(L,R) − 1).\nStep-by-Step: Minimum total = 12 + 14 − 3 − 2 = 21.\nExam Shortcut: Min (overlap) = 12 + 14 − 3 − 2 = 21.\nCommon Trap: Giving 29 reports the MAXIMUM non-overlapping count, not minimum."
+        }
+      ]
+    }
+  ]
+}

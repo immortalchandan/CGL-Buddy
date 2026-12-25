@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_18",
+  "title": "Daily Quant Sprint 18 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w5_q_elc_025",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a two-candidate election of 45,000 polled votes, 20% were declared invalid. The winner secured 55% of valid votes. By how many votes did he win?",
+          "opts": [
+            "6,600",
+            "1,800",
+            "4,500",
+            "3,600"
+          ],
+          "ans": 3,
+          "shortcut": "45,000 × 80% × (10%) = 3,600.",
+          "sol": "Concept: Margin percentage among valid votes = winner% − loser% = (2w − 100)%.\nStep-by-Step: Valid votes = 36,000. Margin = 10% of 36,000 = 3,600.\nExam Shortcut: 45,000 × 80% × (10%) = 3,600.\nCommon Trap: Applying winner% directly to total polled votes overlooks invalid ballots."
+        },
+        {
+          "id": "w5_q_prc_006",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 20% reduction in the price of sugar allows a buyer to purchase 8 kg more for ₹1000. What is the REDUCED price per kg?",
+          "opts": [
+            "₹29/kg",
+            "₹31.25/kg",
+            "₹25/kg",
+            "₹22/kg"
+          ],
+          "ans": 2,
+          "shortcut": "(20% of ₹1000) ÷ 8 kg = ₹25/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 20% × ₹1000 = ₹200. Reduced rate = ₹200 ÷ 8 = ₹25/kg.\nExam Shortcut: (20% of ₹1000) ÷ 8 kg = ₹25/kg.\nCommon Trap: Dividing by (1 − 20%) returns the ORIGINAL rate (₹31.25/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_d3_049",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "Find the single equivalent discount percentage equal to three successive discounts of 10%, 20%, and 50%.",
+          "opts": [
+            "80%",
+            "67.2%",
+            "64%",
+            "61.2%"
+          ],
+          "ans": 2,
+          "shortcut": "100 − (100×0.9×0.8×0.5) = 64%.",
+          "sol": "Concept: Successive discounts multiply the remaining price factors: Net factor = ∏(1 − dᵢ/100).\nStep-by-Step: Final price on ₹100 = 100 × 90/100 × 80/100 × 50/100 = ₹36. Single discount = 64%.\nExam Shortcut: 100 − (100×0.9×0.8×0.5) = 64%.\nCommon Trap: Simply adding 10+20+50=80% vastly overestimates the true discount."
+        },
+        {
+          "id": "w5_q_hd_212",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "From a point on level ground 20 m away from the foot of a vertical tower, the angle of elevation of the tower's top is 60°. Find the tower's exact height.",
+          "opts": [
+            "20 m",
+            "40 m",
+            "20/√3 m",
+            "20√3 m"
+          ],
+          "ans": 3,
+          "shortcut": "tan 60° = √3 ⇒ h = 20√3 m.",
+          "sol": "Concept: Height/Base = tan θ. For θ = 60°, tan 60° = √3.\nStep-by-Step: h = 20 × tan 60° = 20√3 m.\nExam Shortcut: tan 60° = √3 ⇒ h = 20√3 m. — quickly verifies '20√3 m' under exam pressure.\nCommon Trap: Using 1/√3 swaps tan 30° with tan 60°."
+        },
+        {
+          "id": "w5_q_cia_182",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "What total Compound Interest (in ₹) accrues on a principal of ₹12,000 invested at 10% p.a. compounded annually for 2 years?",
+          "opts": [
+            "₹3,120",
+            "₹14,520",
+            "₹2,400",
+            "₹2,520"
+          ],
+          "ans": 3,
+          "shortcut": "Eff. rate = 10+10+(10²/100) = 21% ⇒ ₹2,520.",
+          "sol": "Concept: Effective 2-year compound rate = 2r + r²/100 percent.\nStep-by-Step: Effective CI% = 21%. CI = ₹12,000 × 0.21 = ₹2,520.\nExam Shortcut: Eff. rate = 10+10+(10²/100) = 21% ⇒ ₹2,520.\nCommon Trap: Reporting ₹14,520 gives the total AMOUNT instead of interest only."
+        },
+        {
+          "id": "w5_q_tmx_151",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the MAXIMUM possible value of the trigonometric expression 6 sin θ + 8 cos θ.",
+          "opts": [
+            "8",
+            "12",
+            "10",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "√(6²+8²) = 10.",
+          "sol": "Concept: Maximum value of a·sin θ + b·cos θ is +√(a² + b²); minimum is −√(a² + b²).\nStep-by-Step: √(36 + 64) = √100 = 10.\nExam Shortcut: √(6²+8²) = 10. — quickly verifies '10' under exam pressure.\nCommon Trap: Adding 6+8=14 ignores that sin θ and cos θ never hit 1 simultaneously."
+        },
+        {
+          "id": "w5_q_sim_118",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "△ABC ~ △DEF with corresponding side ratio AB : DE = 5 : 6. If Area(△ABC) = 75 cm², find Area(△DEF).",
+          "opts": [
+            "111 cm²",
+            "108 cm²",
+            "118 cm²",
+            "90 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "Area ratio = (5:6)² = 25:36 ⇒ 108 cm².",
+          "sol": "Concept: For similar figures, Area ratio equals the SQUARE of corresponding side ratio.\nStep-by-Step: Area(DEF) = 75 × (6/5)² = 75 × 36/25 = 108 cm².\nExam Shortcut: Area ratio = (5:6)² = 25:36 ⇒ 108 cm².\nCommon Trap: Using linear ratio 6/5 gives 90 cm² (forgets squaring!)."
+        },
+        {
+          "id": "w5_q_sim_115",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "△ABC ~ △DEF with corresponding side ratio AB : DE = 3 : 4. If Area(△ABC) = 27 cm², find Area(△DEF).",
+          "opts": [
+            "58 cm²",
+            "36 cm²",
+            "43 cm²",
+            "48 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "Area ratio = (3:4)² = 9:16 ⇒ 48 cm².",
+          "sol": "Concept: For similar figures, Area ratio equals the SQUARE of corresponding side ratio.\nStep-by-Step: Area(DEF) = 27 × (4/3)² = 27 × 16/9 = 48 cm².\nExam Shortcut: Area ratio = (3:4)² = 9:16 ⇒ 48 cm².\nCommon Trap: Using linear ratio 4/3 gives 36 cm² (forgets squaring!)."
+        },
+        {
+          "id": "w5_q_elc_023",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a two-candidate election of 80,000 polled votes, 25% were declared invalid. The winner secured 60% of valid votes. By how many votes did he win?",
+          "opts": [
+            "16,000",
+            "13,600",
+            "6,000",
+            "12,000"
+          ],
+          "ans": 3,
+          "shortcut": "80,000 × 75% × (20%) = 12,000.",
+          "sol": "Concept: Margin percentage among valid votes = winner% − loser% = (2w − 100)%.\nStep-by-Step: Valid votes = 60,000. Margin = 20% of 60,000 = 12,000.\nExam Shortcut: 80,000 × 75% × (20%) = 12,000.\nCommon Trap: Applying winner% directly to total polled votes overlooks invalid ballots."
+        },
+        {
+          "id": "w5_q_chz_065",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "pattern": "2027 Eduquity · Time, Speed & Distance",
+          "q": "A policeman spots a thief 800 m ahead. The thief runs at 12 km/h while the policeman chases at 20 km/h. How far (in km) does the policeman run before catching the thief?",
+          "opts": [
+            "2.3 km",
+            "1.2 km",
+            "2 km",
+            "1.75 km"
+          ],
+          "ans": 2,
+          "shortcut": "Police dist = gap × s_p/(s_p − s_t) = 800×20/8 m = 2 km.",
+          "sol": "Concept: In a constant-speed chase, distance ratio equals speed ratio: D_police = gap × s_p / (s_p − s_t).\nStep-by-Step: Relative speed = 8 km/h. Time ratio eliminates conversion: Police distance = 800 × 20/8 = 2000 m = 2 km.\nExam Shortcut: Police dist = gap × s_p/(s_p − s_t) = 800×20/8 m = 2 km.\nCommon Trap: Using the thief's speed in the numerator gives the thief's distance run, not the policeman's."
+        },
+        {
+          "id": "w5_q_prc_008",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 25% reduction in the price of sugar allows a buyer to purchase 6 kg more for ₹600. What is the REDUCED price per kg?",
+          "opts": [
+            "₹33.33/kg",
+            "₹25/kg",
+            "₹29/kg",
+            "₹22/kg"
+          ],
+          "ans": 1,
+          "shortcut": "(25% of ₹600) ÷ 6 kg = ₹25/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 25% × ₹600 = ₹150. Reduced rate = ₹150 ÷ 6 = ₹25/kg.\nExam Shortcut: (25% of ₹600) ÷ 6 kg = ₹25/kg.\nCommon Trap: Dividing by (1 − 25%) returns the ORIGINAL rate (₹33.33/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_elc_021",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a two-candidate election of 30,000 polled votes, 20% were declared invalid. The winner secured 62% of valid votes. By how many votes did he win?",
+          "opts": [
+            "5,760",
+            "2,880",
+            "7,200",
+            "6,360"
+          ],
+          "ans": 0,
+          "shortcut": "30,000 × 80% × (24%) = 5,760.",
+          "sol": "Concept: Margin percentage among valid votes = winner% − loser% = (2w − 100)%.\nStep-by-Step: Valid votes = 24,000. Margin = 24% of 24,000 = 5,760.\nExam Shortcut: 30,000 × 80% × (24%) = 5,760.\nCommon Trap: Applying winner% directly to total polled votes overlooks invalid ballots."
+        },
+        {
+          "id": "w5_q_sta_166",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "2027 Eduquity · Statistics",
+          "q": "For a moderately skewed distribution with Mean = 18 and Median = 21, estimate the empirical Mode.",
+          "opts": [
+            "31",
+            "24",
+            "27",
+            "30"
+          ],
+          "ans": 2,
+          "shortcut": "Mode = 3(21) − 2(18) = 27.",
+          "sol": "Concept: Karl Pearson's empirical relation: Mode = 3·Median − 2·Mean.\nStep-by-Step: Mode = 3×21 − 2×18 = 63 − 36 = 27.\nExam Shortcut: Mode = 3(21) − 2(18) = 27. — quickly verifies '27' under exam pressure.\nCommon Trap: Swapping the coefficients (2·Median − 3·Mean) yields a wrong negative-shifted estimate."
+        },
+        {
+          "id": "w5_q_prc_002",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "A 25% reduction in the price of sugar allows a buyer to purchase 5 kg more for ₹800. What is the REDUCED price per kg?",
+          "opts": [
+            "₹53.33/kg",
+            "₹37/kg",
+            "₹44/kg",
+            "₹40/kg"
+          ],
+          "ans": 3,
+          "shortcut": "(25% of ₹800) ÷ 5 kg = ₹40/kg.",
+          "sol": "Concept: Money saved by the price drop directly buys the extra quantity at the NEW (reduced) price.\nStep-by-Step: Savings = 25% × ₹800 = ₹200. Reduced rate = ₹200 ÷ 5 = ₹40/kg.\nExam Shortcut: (25% of ₹800) ÷ 5 kg = ₹40/kg.\nCommon Trap: Dividing by (1 − 25%) returns the ORIGINAL rate (₹53.33/kg), not the reduced rate."
+        },
+        {
+          "id": "w5_q_tmx_148",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the MAXIMUM possible value of the trigonometric expression 8 sin θ + 15 cos θ.",
+          "opts": [
+            "19",
+            "17",
+            "15",
+            "23"
+          ],
+          "ans": 1,
+          "shortcut": "√(8²+15²) = 17.",
+          "sol": "Concept: Maximum value of a·sin θ + b·cos θ is +√(a² + b²); minimum is −√(a² + b²).\nStep-by-Step: √(64 + 225) = √289 = 17.\nExam Shortcut: √(8²+15²) = 17. — quickly verifies '17' under exam pressure.\nCommon Trap: Adding 8+15=23 ignores that sin θ and cos θ never hit 1 simultaneously."
+        },
+        {
+          "id": "w5_q_mlt_144",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "A solid metallic cylinder of radius 12 cm and height 12 cm is melted down and recast into solid spheres of radius 3 cm each. How many spheres are formed?",
+          "opts": [
+            "52",
+            "96",
+            "48",
+            "24"
+          ],
+          "ans": 2,
+          "shortcut": "3×12²×12 ÷ (4×3³) = 48.",
+          "sol": "Concept: Volume conservation: N = (πR²H) / (4/3·πr³) = 3R²H / (4r³).\nStep-by-Step: π cancels out: N = (3 × 144 × 12) / (4 × 27) = 5184/108 = 48 spheres.\nExam Shortcut: 3×12²×12 ÷ (4×3³) = 48. — quickly verifies '48' under exam pressure.\nCommon Trap: Forgetting the 4/3 fraction multiplies the sphere count by 4/3 wrongly."
+        },
+        {
+          "id": "w5_q_tmx_147",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Find the MAXIMUM possible value of the trigonometric expression 5 sin θ + 12 cos θ.",
+          "opts": [
+            "17",
+            "11",
+            "15",
+            "13"
+          ],
+          "ans": 3,
+          "shortcut": "√(5²+12²) = 13.",
+          "sol": "Concept: Maximum value of a·sin θ + b·cos θ is +√(a² + b²); minimum is −√(a² + b²).\nStep-by-Step: √(25 + 144) = √169 = 13.\nExam Shortcut: √(5²+12²) = 13. — quickly verifies '13' under exam pressure.\nCommon Trap: Adding 5+12=17 ignores that sin θ and cos θ never hit 1 simultaneously."
+        },
+        {
+          "id": "w5_q_cpn_034",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "If the cost price of 18 articles equals the selling price of 15 articles, calculate the exact profit percentage.",
+          "opts": [
+            "25%",
+            "16.67%",
+            "16%",
+            "20%"
+          ],
+          "ans": 3,
+          "shortcut": "(18−15)/15 × 100 = 20%.",
+          "sol": "Concept: Equating m·CP = n·SP gives SP/CP = m/n ⇒ Profit% = (m − n)/n × 100.\nStep-by-Step: SP/CP = 18/15. Gain = (18 − 15)/15 × 100 = 20%.\nExam Shortcut: (18−15)/15 × 100 = 20%. — quickly verifies '20%' under exam pressure.\nCommon Trap: Dividing by 18 instead of 15 gives 16.67%, which wrongly bases profit on SP."
+        },
+        {
+          "id": "w5_q_el_079",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "pattern": "2027 Eduquity · Time, Speed & Distance",
+          "q": "Walking at 12 km/h a student reaches school 5 min late; at 16 km/h he arrives 10 min early. Find the exact distance to school (in km).",
+          "opts": [
+            "11 km",
+            "13.5 km",
+            "4 km",
+            "12 km"
+          ],
+          "ans": 3,
+          "shortcut": "d = (12×16)/(16−12) × (15/60) = 12 km.",
+          "sol": "Concept: One late and one early arrival ADDS the minute differences: Δt = (t_late + t_early)/60.\nStep-by-Step: d = (192/4) × (15/60) = 12 km.\nExam Shortcut: d = (12×16)/(16−12) × (15/60) = 12 km.\nCommon Trap: Subtracting the two minute differences applies only when BOTH trips are late or BOTH early."
+        },
+        {
+          "id": "w5_q_chz_064",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "pattern": "2027 Eduquity · Time, Speed & Distance",
+          "q": "A policeman spots a thief 450 m ahead. The thief runs at 10 km/h while the policeman chases at 13 km/h. How far (in km) does the policeman run before catching the thief?",
+          "opts": [
+            "2.25 km",
+            "1.7 km",
+            "1.95 km",
+            "1.5 km"
+          ],
+          "ans": 2,
+          "shortcut": "Police dist = gap × s_p/(s_p − s_t) = 450×13/3 m = 1.95 km.",
+          "sol": "Concept: In a constant-speed chase, distance ratio equals speed ratio: D_police = gap × s_p / (s_p − s_t).\nStep-by-Step: Relative speed = 3 km/h. Time ratio eliminates conversion: Police distance = 450 × 13/3 = 1950 m = 1.95 km.\nExam Shortcut: Police dist = gap × s_p/(s_p − s_t) = 450×13/3 m = 1.95 km.\nCommon Trap: Using the thief's speed in the numerator gives the thief's distance run, not the policeman's."
+        },
+        {
+          "id": "w5_q_abc_105",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ given a = 2, b = 3, and c = -5 (without cubing each term separately).",
+          "opts": [
+            "90",
+            "-30",
+            "-78",
+            "-90"
+          ],
+          "ans": 3,
+          "shortcut": "a+b+c = 0 ⇒ a³+b³+c³ = 3(2)(3)(-5) = -90.",
+          "sol": "Concept: Zero-sum cubic identity: whenever a + b + c = 0, a³ + b³ + c³ = 3abc.\nStep-by-Step: Check sum: 2 + 3 + (-5) = 0. Hence 3×2×3×(-5) = -90.\nExam Shortcut: a+b+c = 0 ⇒ a³+b³+c³ = 3(2)(3)(-5) = -90.\nCommon Trap: Dropping the negative sign on c=-5 flips the answer to +90."
+        },
+        {
+          "id": "w5_q_hd_213",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "From a point on level ground 25 m away from the foot of a vertical tower, the angle of elevation of the tower's top is 60°. Find the tower's exact height.",
+          "opts": [
+            "50 m",
+            "25/√3 m",
+            "25 m",
+            "25√3 m"
+          ],
+          "ans": 3,
+          "shortcut": "tan 60° = √3 ⇒ h = 25√3 m.",
+          "sol": "Concept: Height/Base = tan θ. For θ = 60°, tan 60° = √3.\nStep-by-Step: h = 25 × tan 60° = 25√3 m.\nExam Shortcut: tan 60° = √3 ⇒ h = 25√3 m. — quickly verifies '25√3 m' under exam pressure.\nCommon Trap: Using 1/√3 swaps tan 30° with tan 60°."
+        },
+        {
+          "id": "w5_q_sec_129",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two secants PAB and PCD drawn from external point P cut a circle at A,B and C,D. Given PA = 5 cm, PB = 12 cm, and PC = 4 cm, find the chord length CD.",
+          "opts": [
+            "10 cm",
+            "13 cm",
+            "15 cm",
+            "11 cm"
+          ],
+          "ans": 3,
+          "shortcut": "PD = (5×12)/4 = 15 ⇒ CD = 15−4 = 11 cm.",
+          "sol": "Concept: Intersecting Secant Theorem: PA × PB = PC × PD, and chord CD = PD − PC.\nStep-by-Step: PD = 60/4 = 15 cm. Subtract external segment PC: CD = 15 − 4 = 11 cm.\nExam Shortcut: PD = (5×12)/4 = 15 ⇒ CD = 15−4 = 11 cm.\nCommon Trap: Stopping at PD = 15 cm forgets to subtract PC = 4 cm."
+        },
+        {
+          "id": "w5_q_d3_047",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "Find the single equivalent discount percentage equal to three successive discounts of 20%, 20%, and 25%.",
+          "opts": [
+            "49.2%",
+            "55.2%",
+            "52%",
+            "65%"
+          ],
+          "ans": 2,
+          "shortcut": "100 − (100×0.8×0.8×0.75) = 52%.",
+          "sol": "Concept: Successive discounts multiply the remaining price factors: Net factor = ∏(1 − dᵢ/100).\nStep-by-Step: Final price on ₹100 = 100 × 80/100 × 80/100 × 75/100 = ₹48. Single discount = 52%.\nExam Shortcut: 100 − (100×0.8×0.8×0.75) = 52%.\nCommon Trap: Simply adding 20+20+25=65% vastly overestimates the true discount."
+        },
+        {
+          "id": "w5_q_hd_210",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "From a point on level ground 10 m away from the foot of a vertical tower, the angle of elevation of the tower's top is 60°. Find the tower's exact height.",
+          "opts": [
+            "10 m",
+            "10√3 m",
+            "10/√3 m",
+            "20 m"
+          ],
+          "ans": 1,
+          "shortcut": "tan 60° = √3 ⇒ h = 10√3 m.",
+          "sol": "Concept: Height/Base = tan θ. For θ = 60°, tan 60° = √3.\nStep-by-Step: h = 10 × tan 60° = 10√3 m.\nExam Shortcut: tan 60° = √3 ⇒ h = 10√3 m. — quickly verifies '10√3 m' under exam pressure.\nCommon Trap: Using 1/√3 swaps tan 30° with tan 60°."
+        }
+      ]
+    }
+  ]
+}
