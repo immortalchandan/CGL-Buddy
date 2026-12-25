@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Grid3X3, X } from 'lucide-react';
+import { Grid3X3, Maximize2, Minimize2, X } from 'lucide-react';
 import type { BuiltMockPaper } from '@/lib/mockBuilder';
 
 export interface CbtResultItem {
@@ -69,6 +69,22 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   const [timeLeft, setTimeLeft] = useState(() => resume?.timeLeft ?? (paper.sections[0]?.mins ?? 15) * 60);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [mobPaletteOpen, setMobPaletteOpen] = useState(false);
+  const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const toggleFullscreen = useCallback(() => {
+    try {
+      if (!document.fullscreenElement) {
+        void document.documentElement.requestFullscreen?.();
+        setIsFullscreen(true);
+      } else {
+        void document.exitFullscreen?.();
+        setIsFullscreen(false);
+      }
+    } catch {
+      // ignore unsupported fullscreen
+    }
+  }, []);
 
   // Per-section state maps
   const [answers, setAnswers] = useState<Array<Array<number | null>>>(() =>
@@ -379,8 +395,33 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
           <div className="truncate text-[11px] opacity-90">{paper.title}</div>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
-          <span className="hidden text-xs opacity-90 sm:inline">Candidate: {candidateName}</span>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="hidden items-center gap-0.5 rounded border border-white/25 p-0.5 sm:inline-flex" aria-label="Question text size">
+            {([['sm', 'A−'], ['md', 'A'], ['lg', 'A+']] as const).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setFontScale(k)}
+                className="rounded px-1.5 py-0.5 text-[10.5px] font-bold"
+                style={{
+                  backgroundColor: fontScale === k ? 'rgba(255,255,255,0.22)' : 'transparent',
+                  color: '#fff',
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className="hidden h-7 w-7 items-center justify-center rounded border border-white/30 text-white hover:bg-white/10 sm:inline-flex"
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title="Toggle fullscreen"
+          >
+            {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />}
+          </button>
+          <span className="hidden text-xs opacity-90 md:inline">Candidate: {candidateName}</span>
           <button
             type="button"
             onClick={onExit}
@@ -429,7 +470,11 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-            <p className="mb-5 text-[15px] font-medium leading-relaxed text-slate-900 sm:text-base">
+            <p
+              className={`mb-5 font-medium leading-relaxed text-slate-900 ${
+                fontScale === 'sm' ? 'text-[13.5px]' : fontScale === 'lg' ? 'text-[17.5px]' : 'text-[15px] sm:text-base'
+              }`}
+            >
               {curQ?.q}
             </p>
             <div className="space-y-2.5">
@@ -438,7 +483,9 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 return (
                   <label
                     key={oi}
-                    className="flex cursor-pointer items-center gap-3 rounded border px-3.5 py-2.5 text-sm transition-colors"
+                    className={`flex cursor-pointer items-center gap-3 rounded border px-3.5 py-2.5 transition-colors ${
+                      fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-sm'
+                    }`}
                     style={{
                       borderColor: selected ? (isTcs ? '#1e4e8c' : '#1d4ed8') : '#cbd5e1',
                       backgroundColor: selected ? '#eff6ff' : '#ffffff',

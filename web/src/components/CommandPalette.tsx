@@ -88,11 +88,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
           <input
             ref={inputRef}
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && items[0]) {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              } else if (e.key === 'Enter' && items[0]) {
                 e.preventDefault();
                 items[0].run();
                 onClose();
@@ -120,7 +124,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                   it.run();
                   onClose();
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors hover:bg-black/5"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--surface-hover)] focus:bg-[var(--surface-hover)]"
                 style={{ color: 'var(--text)' }}
               >
                 <div className="min-w-0">

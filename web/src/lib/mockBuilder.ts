@@ -19,6 +19,8 @@ export interface MockSection {
   questions: MockQuestion[];
 }
 
+export type ShiftTier = 'Easy' | 'Moderate' | 'Hard';
+
 export interface BuiltMockPaper {
   id: string;
   title: string;
@@ -26,8 +28,31 @@ export interface BuiltMockPaper {
   pos: number;
   neg: number;
   maxScore: number;
+  /** Secret shift difficulty used ONLY after submit for realistic SSC normalization simulation (never shown before/during CBT). */
+  shiftTier?: ShiftTier;
   dailyMeta?: { date: string; mode: DailyMode; tier: TierMode; weekId: string };
   sections: MockSection[];
+}
+
+function assignHiddenShift(seedStr: string): ShiftTier {
+  const bucket = hashSeed(`shift|${seedStr}`) % 10;
+  if (bucket < 3) return 'Easy';
+  if (bucket < 7) return 'Moderate';
+  return 'Hard';
+}
+
+/** Computes realistic SSC-style normalized score estimate (revealed ONLY on Post-Mock Report & PDF). */
+export function computeNormalizedScore(rawScore: number, maxScore: number, shift?: ShiftTier): {
+  shift: ShiftTier;
+  delta: number;
+  normalized: number;
+} {
+  const tier: ShiftTier = shift ?? 'Moderate';
+  const scale = maxScore >= 300 ? 1.85 : maxScore >= 180 ? 1.0 : maxScore / 200;
+  const rawDelta = tier === 'Hard' ? 11.5 * scale : tier === 'Easy' ? -4.5 * scale : 2.0 * scale;
+  const delta = Math.round(rawDelta * 10) / 10;
+  const normalized = Math.max(0, Math.min(maxScore, Math.round((rawScore + delta) * 100) / 100));
+  return { shift: tier, delta, normalized };
 }
 
 export interface MockIndexEntry {
@@ -42,7 +67,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v149';
+const MOCK_DATA_VERSION = 'v150';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -102,6 +127,7 @@ export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMock
     pos,
     neg,
     maxScore: totalQs * pos,
+    shiftTier: assignHiddenShift(json.id || entry.id),
     sections,
   };
 }
@@ -118,6 +144,7 @@ export async function loadSectionalFromPaper(entry: MockIndexEntry, subject: str
     pos: full.pos,
     neg: full.neg,
     maxScore: sec.questions.length * full.pos,
+    shiftTier: assignHiddenShift(`${full.id}_sec_${norm.toLowerCase()}`),
     sections: [sec],
   };
 }
@@ -251,6 +278,7 @@ export async function buildDailyRankedPaper(
     pos: spec.pos,
     neg: spec.neg,
     maxScore: totalQs * spec.pos,
+    shiftTier: assignHiddenShift(weekId),
     dailyMeta: { date: dateStr, mode, tier, weekId },
     sections,
   };
@@ -325,6 +353,7 @@ export async function buildCustomMockPaper(opts: {
     pos,
     neg,
     maxScore: totalQs * pos,
+    shiftTier: assignHiddenShift(seed),
     sections,
   };
 }

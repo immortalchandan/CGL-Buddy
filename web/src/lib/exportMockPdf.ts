@@ -1,4 +1,5 @@
 import type { CbtFinishedPayload } from '@/components/CbtRunner';
+import { computeNormalizedScore } from '@/lib/mockBuilder';
 import { getIstDateStr } from '@/lib/types';
 
 function slugName(raw: string): string {
@@ -166,7 +167,10 @@ export async function exportMockAnalysisPdf(
     .map(([cat, req]) => `${cat} ${scaledScore >= req ? 'PASS' : 'MISS'} (${req})`)
     .join('  |  ');
 
-  ensureSpace(78);
+  const norm = computeNormalizedScore(report.rawScore, report.maxScore, report.paper.shiftTier);
+  const deltaStr = norm.delta >= 0 ? `+${norm.delta.toFixed(1)}` : norm.delta.toFixed(1);
+
+  ensureSpace(92);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11.5);
   doc.setTextColor(17, 24, 39);
@@ -175,6 +179,12 @@ export async function exportMockAnalysisPdf(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.8);
   doc.setTextColor(51, 65, 85);
+  doc.text(
+    `Shift Profile: ${norm.shift} Shift (revealed post-submit)  |  Est. Normalized Score: ${norm.normalized.toFixed(2)} / ${report.maxScore} (${deltaStr})`,
+    margin,
+    y
+  );
+  y += 13;
   doc.text(
     `Fast & Right (<=30s): ${fastRight}  |  Slow & Right (>45s): ${slowRight}  |  Hurry Miss (<=20s wrong): ${hurryMiss}  |  Time Sink (>45s wrong): ${timeSink}`,
     margin,

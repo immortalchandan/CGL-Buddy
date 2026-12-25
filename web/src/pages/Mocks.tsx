@@ -14,6 +14,7 @@ import {
   type BuiltMockPaper,
   buildCustomMockPaper,
   buildDailyRankedPaper,
+  computeNormalizedScore,
   loadCuratedPaper,
   loadMockIndex,
   loadSectionalFromPaper,
@@ -419,17 +420,54 @@ export function Mocks() {
         )}
 
         <section className="studio-card space-y-4 p-5 sm:p-6">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-              Mock Report · {report.paper.title}
-            </div>
-            <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight">
-              {report.rawScore.toFixed(2)} / {report.maxScore} ({pct}%)
-            </h1>
-            <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              {report.correct} Correct · {report.wrong} Wrong · {report.skipped} Skipped · {report.accuracy}% Accuracy · {report.avgSec}s/Q
-            </p>
-          </div>
+          {(() => {
+            const norm = computeNormalizedScore(report.rawScore, report.maxScore, report.paper.shiftTier);
+            const deltaSign = norm.delta >= 0 ? '+' : '';
+            const shiftColor =
+              norm.shift === 'Hard'
+                ? { bg: 'rgba(244,63,94,0.14)', fg: 'var(--danger)' }
+                : norm.shift === 'Easy'
+                  ? { bg: 'rgba(16,185,129,0.14)', fg: 'var(--success)' }
+                  : { bg: 'rgba(245,158,11,0.14)', fg: 'var(--warning)' };
+            return (
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                      Mock Report · {report.paper.title}
+                    </span>
+                    <span
+                      className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                      style={{ backgroundColor: shiftColor.bg, color: shiftColor.fg }}
+                      title="Hidden during exam — revealed only after submit to mirror real SSC shifts"
+                    >
+                      {norm.shift} Shift (revealed post-submit)
+                    </span>
+                  </div>
+                  <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight">
+                    {report.rawScore.toFixed(2)} / {report.maxScore} ({pct}%)
+                  </h1>
+                  <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {report.correct} Correct · {report.wrong} Wrong · {report.skipped} Skipped · {report.accuracy}% Accuracy · {report.avgSec}s/Q
+                  </p>
+                </div>
+                <div
+                  className="rounded-xl border px-3.5 py-2 text-right"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                >
+                  <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                    Est. Normalized Score
+                  </div>
+                  <div className="tabular-nums mt-0.5 text-base font-bold">
+                    {norm.normalized.toFixed(2)} <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>/ {report.maxScore}</span>
+                  </div>
+                  <div className="tabular-nums text-[10.5px] font-semibold" style={{ color: norm.delta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
+                    {deltaSign}{norm.delta.toFixed(1)} shift adj.
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {report.sectionSummaries.map((s) => {
@@ -678,15 +716,15 @@ export function Mocks() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-bold tracking-tight">Mock Tests</h1>
         <div
-          className="inline-flex flex-wrap gap-1 rounded-xl border p-1"
+          className="inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-xl border p-1"
           style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
           role="tablist"
           aria-label="Mock Tests sections"
         >
           {([
-            ['daily', 'Daily Papers'],
-            ['queue', 'Full Queue'],
-            ['custom', 'Custom Mock'],
+            ['daily', 'Daily'],
+            ['queue', 'Library'],
+            ['custom', 'Custom'],
             ['history', 'History'],
           ] as const).map(([key, lbl]) => {
             const active = tab === key;
@@ -697,7 +735,7 @@ export function Mocks() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(key)}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+                className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
                 style={{
                   backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
                   color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
@@ -711,7 +749,14 @@ export function Mocks() {
       </div>
 
       {launchError && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-400">
+        <div
+          className="rounded-xl border px-4 py-2.5 text-xs font-medium"
+          style={{
+            borderColor: 'var(--danger)',
+            backgroundColor: 'rgba(244,63,94,0.10)',
+            color: 'var(--danger)',
+          }}
+        >
           {launchError}
         </div>
       )}
@@ -964,7 +1009,7 @@ export function Mocks() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="truncate text-[13.5px] font-semibold">{entry.title}</span>
+                            <span className="text-[13.5px] font-semibold leading-snug">{entry.title}</span>
                             {isT2 && (
                               <span
                                 className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -1040,6 +1085,50 @@ export function Mocks() {
 
           <div>
             <div className="mb-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+              Quick Presets
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {([
+                { label: 'Quick Quant 15m', subjects: ['Quant'], per: 15, mins: 15 },
+                { label: 'Tier-2 Sec I (60m)', subjects: ['Quant', 'Reasoning'], per: 30, mins: 30 },
+                { label: 'English + GA Sprint', subjects: ['English', 'GS'], per: 25, mins: 15 },
+                { label: 'Computer 15m', subjects: ['Computer'], per: 20, mins: 15 },
+              ] as const).map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  disabled={launching}
+                  onClick={async () => {
+                    setCustomSubjs([...preset.subjects]);
+                    setPerSubj(preset.per);
+                    setMinsPerSubj(preset.mins);
+                    setLaunching(true);
+                    setLaunchError(null);
+                    try {
+                      setActivePaper(
+                        await buildCustomMockPaper({
+                          subjects: [...preset.subjects],
+                          perSubject: preset.per,
+                          tier: preset.label.startsWith('Tier-2') ? 'T2' : tierMode,
+                          minsPerSubject: preset.mins,
+                        })
+                      );
+                    } catch {
+                      setLaunchError(`Could not launch ${preset.label}.`);
+                    } finally {
+                      setLaunching(false);
+                    }
+                  }}
+                  className="btn-subtle rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
               1. Subjects
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1079,7 +1168,7 @@ export function Mocks() {
                 onChange={(e) => setPerSubj(Number(e.target.value))}
                 className="input-studio w-full px-3 py-2 text-xs"
               >
-                {[10, 15, 20, 25].map((n) => (
+                {[10, 15, 20, 25, 30].map((n) => (
                   <option key={n} value={n}>{n} Qs / subject ({n * customSubjs.length} total)</option>
                 ))}
               </select>
