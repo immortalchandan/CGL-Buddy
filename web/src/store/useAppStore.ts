@@ -230,7 +230,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextTodayCount = st.todaySolvedDate === today ? st.todaySolvedCount + 1 : 1;
     const nextSolvedById = {
       ...(st.solvedById ?? {}),
-      [p.id]: { ok: p.correct, ts: now, sec: Math.round(p.sec * 10) / 10 },
+      [p.id]: { ok: p.correct, ts: now, sec: Math.round(p.sec * 10) / 10, subject: p.subject, topic: p.topic },
     };
 
     let nextShadows = st.shadows;

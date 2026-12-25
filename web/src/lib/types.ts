@@ -27,7 +27,7 @@ export interface LegacyCompatibleState {
     pattern?: string;
     createdTs?: number;
   }>;
-  solvedById?: Record<string, { ok: boolean; ts: number; sec?: number }>;
+  solvedById?: Record<string, { ok: boolean | number; ts: number; sec?: number; subject?: string; topic?: string; pid?: string }>;
   starredIds?: string[];
   mockHistory: Array<{
     id?: string;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,9 +13,14 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  ADITYA_CHAPTERS,
   type PracticeQuestion,
   type PracticeSubject,
+  type QuantBook,
+  fetchAdityaChapterCounts,
+  fetchAdityaChapterQuestions,
   fetchSubjectQuestions,
+  getPatternStageIndex,
   loadPinnacleBank,
 } from '@/lib/banks';
 import { useAppStore } from '@/store/useAppStore';
@@ -38,17 +43,22 @@ interface SessionResult {
 }
 
 export function PracticePage() {
+  const queryClient = useQueryClient();
   const { solvedById = {}, starredIds = [], recordAnswer, toggleStarId } = useAppStore();
 
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
-  const [quantBook, setQuantBook] = useState<'pinnacle' | 'online'>('pinnacle');
+  const [quantBook, setQuantBook] = useState<QuantBook>('aditya');
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [setSize, setSetSize] = useState<10 | 20 | 0>(10);
+  const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
 
   // Active session state
   const [active, setActive] = useState(false);
   const [sessionLabel, setSessionLabel] = useState('');
+  const [chapterPool, setChapterPool] = useState<PracticeQuestion[]>([]);
+  const [typeFilter, setTypeFilter] = useState<string>('');
   const [queue, setQueue] = useState<PracticeQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -61,17 +71,27 @@ export function PracticePage() {
 
   const qStartRef = useRef<number>(Date.now());
 
+  const isPinnacle = subject === 'Quant' && quantBook === 'pinnacle';
+  const isAditya = subject === 'Quant' && quantBook === 'aditya';
+
   const { data: pinnacle, isLoading: loadingPin } = useQuery({
     queryKey: ['bank-pinnacle'],
     queryFn: loadPinnacleBank,
-    enabled: subject === 'Quant' && quantBook === 'pinnacle',
+    enabled: isPinnacle,
     staleTime: Infinity,
+  });
+
+  const { data: adityaCounts } = useQuery({
+    queryKey: ['bank-aditya-counts'],
+    queryFn: fetchAdityaChapterCounts,
+    enabled: isAditya,
+    staleTime: 10 * 60_000,
   });
 
   const { data: remoteQs = [], isLoading: loadingRemote, isError: remoteError } = useQuery({
     queryKey: ['bank-remote', subject],
     queryFn: () => fetchSubjectQuestions(subject, 120),
-    enabled: !(subject === 'Quant' && quantBook === 'pinnacle'),
+    enabled: !isPinnacle && !isAditya,
     staleTime: 5 * 60_000,
   });
 
@@ -118,10 +138,69 @@ export function PracticePage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Pre-count solved entries by Quant chapter (compatible with legacy solvedById schema)
+  const adityaSolvedByTopic = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const [id, rec] of Object.entries(solvedById)) {
+      if (id.startsWith('pin_')) continue;
+      if (rec && String(rec.subject || '').toLowerCase() === 'quant' && rec.topic) {
+        const k = String(rec.topic).trim().toLowerCase();
+        map.set(k, (map.get(k) ?? 0) + 1);
+      }
+    }
+    return map;
+  }, [solvedById]);
+
+  const adityaTotalQs = useMemo(() => {
+    return ADITYA_CHAPTERS.reduce((sum, c) => {
+      const live = adityaCounts?.[c.topic.toLowerCase()];
+      return sum + (typeof live === 'number' && live > 0 ? live : c.count);
+    }, 0);
+  }, [adityaCounts]);
+
+  // Distinct book Types in currently loaded Aditya chapter pool (e.g. Type I → Type XVI)
+  const availableTypes = useMemo(() => {
+    if (!chapterPool.length) return [];
+    const seen = new Map<string, { pattern: string; count: number; stage: number }>();
+    for (const qItem of chapterPool) {
+      if (!qItem.pattern) continue;
+      const cur = seen.get(qItem.pattern);
+      if (cur) {
+        cur.count += 1;
+      } else {
+        seen.set(qItem.pattern, {
+          pattern: qItem.pattern,
+          count: 1,
+          stage: getPatternStageIndex(qItem.pattern) ?? 999,
+        });
+      }
+    }
+    const list = Array.from(seen.values()).sort((a, b) => a.stage - b.stage);
+    return list.length > 1 ? list : [];
+  }, [chapterPool]);
+
   // Available chapters for setup grid
   const chapters = useMemo(() => {
     const q = chapterQuery.trim().toLowerCase();
-    if (subject === 'Quant' && quantBook === 'pinnacle' && pinnacle) {
+    if (isAditya) {
+      const list = ADITYA_CHAPTERS.map((c) => {
+        const keyLower = c.topic.toLowerCase();
+        const liveTotal = adityaCounts?.[keyLower];
+        const total = typeof liveTotal === 'number' && liveTotal > 0 ? liveTotal : c.count;
+        const solved = Math.min(adityaSolvedByTopic.get(keyLower) ?? 0, total);
+        return {
+          key: `adi-${c.ch}`,
+          topic: c.topic,
+          total,
+          solved,
+          items: [] as PracticeQuestion[],
+          remoteAditya: true,
+        };
+      });
+      return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
+    }
+
+    if (isPinnacle && pinnacle) {
       const list = pinnacle.chapters.map((c) => {
         const qs = pinnacle.questions.filter((x) => x.ch === c.ch);
         const solved = qs.filter((x) => Boolean(solvedById[x.id])).length;
@@ -130,6 +209,7 @@ export function PracticePage() {
           topic: c.topic,
           total: c.count,
           solved,
+          remoteAditya: false,
           items: qs.map<PracticeQuestion>((x) => ({
             id: x.id,
             subject: 'Quant',
@@ -161,22 +241,25 @@ export function PracticePage() {
       topic,
       total: items.length,
       solved: items.filter((x) => Boolean(solvedById[x.id])).length,
+      remoteAditya: false,
       items,
     }));
     list.sort((a, b) => b.total - a.total);
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
-  }, [subject, quantBook, pinnacle, remoteQs, chapterQuery, solvedById]);
+  }, [subject, isAditya, isPinnacle, pinnacle, adityaCounts, adityaSolvedByTopic, remoteQs, chapterQuery, solvedById]);
 
   const visibleChapters = showAllChapters || chapterQuery.trim() ? chapters : chapters.slice(0, 8);
-  const isLoading = subject === 'Quant' && quantBook === 'pinnacle' ? loadingPin : loadingRemote;
+  const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingRemote;
 
-  function startSession(label: string, items: PracticeQuestion[]) {
+  function beginQueue(label: string, items: PracticeQuestion[], poolOverride?: PracticeQuestion[], nextType = '') {
     if (!items.length) return;
-    // Prefer unsolved questions first
+    // Prefer unsolved questions first while keeping book order intact
     const unsolved = items.filter((x) => !solvedById[x.id]);
-    const pool = unsolved.length > 0 ? unsolved : items;
-    const chosen = setSize > 0 ? pool.slice(0, setSize) : pool;
+    const orderedPool = unsolved.length > 0 ? unsolved : items;
+    const chosen = setSize > 0 ? orderedPool.slice(0, setSize) : orderedPool;
     setSessionLabel(label);
+    if (poolOverride !== undefined) setChapterPool(poolOverride);
+    setTypeFilter(nextType);
     setQueue(chosen);
     setIdx(0);
     setPicked(null);
@@ -187,6 +270,38 @@ export function PracticePage() {
     setBestStreak(0);
     setSummaryOpen(false);
     setActive(true);
+  }
+
+  function startSession(label: string, items: PracticeQuestion[]) {
+    setLoadErr(null);
+    beginQueue(label, items, [], '');
+  }
+
+  async function startAdityaChapter(topic: string) {
+    setLoadErr(null);
+    setLoadingTopic(topic);
+    try {
+      const items = await queryClient.fetchQuery({
+        queryKey: ['bank-aditya-topic', topic],
+        queryFn: () => fetchAdityaChapterQuestions(topic),
+        staleTime: 10 * 60_000,
+      });
+      if (!items.length) {
+        setLoadErr(`No questions found in Supabase for ${topic}.`);
+        return;
+      }
+      beginQueue(`Aditya Ranjan · ${topic}`, items, items, '');
+    } catch {
+      setLoadErr(`Could not reach Supabase for ${topic}. Try again or switch to Pinnacle (offline-ready).`);
+    } finally {
+      setLoadingTopic(null);
+    }
+  }
+
+  function handleTypeFilterChange(nextPattern: string) {
+    const filtered = nextPattern ? chapterPool.filter((qItem) => qItem.pattern === nextPattern) : chapterPool;
+    if (!filtered.length) return;
+    beginQueue(sessionLabel, filtered, chapterPool, nextPattern);
   }
 
   function handleAnswer(choice: number) {
@@ -356,12 +471,28 @@ export function PracticePage() {
 
         {/* Focused Question Card */}
         <section className="studio-card space-y-4 p-4 sm:p-6">
-          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
-            <span className="truncate">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
+            <span className="min-w-0 truncate">
               {currentQ.topic}
+              {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
               {currentQ.year ? ` · ${currentQ.year}` : ''}
             </span>
             <div className="flex shrink-0 items-center gap-1.5">
+              {availableTypes.length > 1 && (
+                <select
+                  aria-label="Filter by book type"
+                  value={typeFilter}
+                  onChange={(e) => handleTypeFilterChange(e.target.value)}
+                  className="input-studio max-w-[140px] rounded-lg px-2 py-1 text-[11px]"
+                >
+                  <option value="">All Types ({chapterPool.length})</option>
+                  {availableTypes.map((t) => (
+                    <option key={t.pattern} value={t.pattern}>
+                      {t.pattern} ({t.count})
+                    </option>
+                  ))}
+                </select>
+              )}
               {currentQ.shortcut && (
                 <button
                   type="button"
@@ -516,11 +647,17 @@ export function PracticePage() {
         </div>
         <button
           type="button"
-          disabled={allSubjectItems.length === 0}
-          onClick={() => startSession(`${subject} Mix`, allSubjectItems)}
+          disabled={loadingTopic !== null || (!isAditya && allSubjectItems.length === 0)}
+          onClick={() => {
+            if (isAditya) {
+              void startAdityaChapter('Percentage');
+            } else {
+              startSession(`${subject} Mix`, allSubjectItems);
+            }
+          }}
           className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-40"
         >
-          Start Practice
+          {loadingTopic ? `Loading ${loadingTopic}…` : 'Start Practice'}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
@@ -588,15 +725,42 @@ export function PracticePage() {
 
         {/* Quant Book Selector */}
         {subject === 'Quant' && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div
               className="inline-flex rounded-xl border p-1"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              role="tablist"
+              aria-label="Quant book"
             >
               <button
                 type="button"
-                onClick={() => setQuantBook('pinnacle')}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold"
+                role="tab"
+                aria-selected={quantBook === 'aditya'}
+                onClick={() => {
+                  setQuantBook('aditya');
+                  setChapterQuery('');
+                  setShowAllChapters(false);
+                  setLoadErr(null);
+                }}
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums"
+                style={{
+                  backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
+                  color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
+                }}
+              >
+                Aditya Ranjan ({adityaTotalQs.toLocaleString()})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={quantBook === 'pinnacle'}
+                onClick={() => {
+                  setQuantBook('pinnacle');
+                  setChapterQuery('');
+                  setShowAllChapters(false);
+                  setLoadErr(null);
+                }}
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums"
                 style={{
                   backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
                   color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
@@ -604,18 +768,22 @@ export function PracticePage() {
               >
                 Pinnacle (1,190)
               </button>
-              <button
-                type="button"
-                onClick={() => setQuantBook('online')}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold"
-                style={{
-                  backgroundColor: quantBook === 'online' ? 'var(--surface)' : 'transparent',
-                  color: quantBook === 'online' ? 'var(--text)' : 'var(--text-secondary)',
-                }}
-              >
-                Online Bank
-              </button>
             </div>
+            <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+              {quantBook === 'aditya'
+                ? '26 chapters · Type-wise PYQs from Supabase'
+                : '24 chapters · Variety Qs · Offline-ready'}
+            </span>
+          </div>
+        )}
+
+        {loadErr && (
+          <div
+            className="rounded-xl border px-3.5 py-2.5 text-xs"
+            style={{ borderColor: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)', color: 'var(--danger)' }}
+            role="alert"
+          >
+            {loadErr}
           </div>
         )}
 
@@ -656,13 +824,21 @@ export function PracticePage() {
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {visibleChapters.map((ch) => {
                 const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
+                const busy = loadingTopic === ch.topic;
                 return (
                   <button
                     key={ch.key}
                     type="button"
-                    onClick={() => startSession(ch.topic, ch.items)}
-                    className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors"
-                    style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+                    disabled={loadingTopic !== null}
+                    onClick={() => {
+                      if (ch.remoteAditya) {
+                        void startAdityaChapter(ch.topic);
+                      } else {
+                        startSession(ch.topic, ch.items);
+                      }
+                    }}
+                    className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors disabled:opacity-60"
+                    style={{ backgroundColor: 'var(--bg)', borderColor: busy ? 'var(--accent)' : 'var(--border)' }}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
@@ -670,9 +846,9 @@ export function PracticePage() {
                       </span>
                       <span
                         className="tabular-nums shrink-0 text-[11px] font-medium"
-                        style={{ color: 'var(--text-muted)' }}
+                        style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
                       >
-                        {ch.total}
+                        {busy ? 'Loading…' : ch.total}
                       </span>
                     </div>
                     <div className="mt-3">
