@@ -28,7 +28,7 @@
           "ans": 1,
           "shortcut": "Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3), then distance from origin = √(Gx² + Gy²).",
           "shortcutWhy": "Gx = (1+5+6)/3 = 4 and Gy = (2+8+5)/3 = 5, so distance = √(4² + 5²) = √41 units.",
-          "sol": "Centroid G = ((1+5+6)/3, (2+8+5)/3) = (4, 5). Distance from (0, 0) = √(4² + 5²) = √(16 + 25) = √41 units."
+          "sol": "Concept: Quant — Coordinate Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Centroid G = ((1+5+6)/3, (2+8+5)/3) = (4, 5). Distance from (0, 0) = √(4² + 5²) = √(16 + 25) = √41 units.\nExam Shortcut: Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3), then distance from origin = √(Gx² + Gy²).\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) √41 units."
         },
         {
           "_dbId": "m27_2_q2",
@@ -46,7 +46,7 @@
           "ans": 1,
           "shortcut": "Alternate Segment Theorem: Angle between tangent and chord equals the angle subtended by that chord in the alternate segment.",
           "shortcutWhy": "Since C lies on the alternate (major) arc opposite to ∠BAP, ∠ACB equals ∠BAP = 64° directly with zero calculation.",
-          "sol": "By the Alternate Segment Theorem, the angle between tangent AP and chord AB (64°) equals the angle subtended by chord AB in the alternate segment, so ∠ACB = 64°."
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: By the Alternate Segment Theorem, the angle between tangent AP and chord AB (64°) equals the angle subtended by chord AB in the alternate segment, so ∠ACB = 64°.\nExam Shortcut: Alternate Segment Theorem: Angle between tangent and chord equals the angle subtended by that chord in the alternate segment.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 64°."
         },
         {
           "_dbId": "m27_2_q3",
@@ -64,7 +64,7 @@
           "ans": 1,
           "shortcut": "For a right triangle, inradius r = (a + b - c) / 2. Spot the Pythagorean triplet (12, 35, 37)!",
           "shortcutWhy": "With triplet 12–35–37, r = (12 + 35 - 37) / 2 = 10 / 2 = 5 cm instantly.",
-          "sol": "Hypotenuse c = √(12² + 35²) = √(144 + 1225) = √1369 = 37 cm. Inradius r = (12 + 35 - 37) / 2 = 5 cm."
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Hypotenuse c = √(12² + 35²) = √(144 + 1225) = √1369 = 37 cm. Inradius r = (12 + 35 - 37) / 2 = 5 cm.\nExam Shortcut: For a right triangle, inradius r = (a + b - c) / 2. Spot the Pythagorean triplet (12, 35, 37)!\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 5 cm."
         },
         {
           "_dbId": "m27_2_q4",
@@ -100,7 +100,7 @@
           "ans": 1,
           "shortcut": "Add both lengths and both speeds (opposite direction), converting km/h to m/s via × 5/18.",
           "shortcutWhy": "Total distance = 400 m; relative speed = (54 + 90) × 5/18 = 144 × 5/18 = 40 m/s; time = 400/40 = 10 s.",
-          "sol": "Total length = 180 + 220 = 400 m. Relative speed = (54 + 90) = 144 km/h = 144 × (5/18) = 40 m/s. Time = 400 / 40 = 10 seconds."
+          "sol": "Concept: Quant — Time Speed Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Total length = 180 + 220 = 400 m. Relative speed = (54 + 90) = 144 km/h = 144 × (5/18) = 40 m/s. Time = 400 / 40 = 10 seconds.\nExam Shortcut: Add both lengths and both speeds (opposite direction), converting km/h to m/s via × 5/18.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 10 seconds."
         },
         {
           "_dbId": "m27_2_q6",
@@ -118,7 +118,7 @@
           "ans": 2,
           "shortcut": "Keep Milk constant (already 3 parts in both ratios!); only Water rises from 2 parts to 4 parts (+2 parts).",
           "shortcutWhy": "Total initial = 5 parts = 60 L (1 part = 12 L). Added water = (4 - 2) = 2 parts = 24 litres.",
-          "sol": "Initial milk = 36 L, water = 24 L. To make ratio 3 : 4 with milk fixed at 36 L, water must be 48 L. Water added = 48 - 24 = 24 litres."
+          "sol": "Concept: Quant — Mixture and Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Initial milk = 36 L, water = 24 L. To make ratio 3 : 4 with milk fixed at 36 L, water must be 48 L. Water added = 48 - 24 = 24 litres.\nExam Shortcut: Keep Milk constant (already 3 parts in both ratios!); only Water rises from 2 parts to 4 parts (+2 parts).\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (C) 24 litres."
         },
         {
           "_dbId": "m27_2_q7",
@@ -136,7 +136,7 @@
           "ans": 0,
           "shortcut": "Replace every base by its signed remainder mod 18: 17 ≡ -1 and 19 ≡ +1.",
           "shortcutWhy": "(-1)^45 + 1 = -1 + 1 = 0, so the expression is exactly divisible by 18.",
-          "sol": "17 ≡ -1 (mod 18), so 17^45 ≡ (-1)^45 = -1 (mod 18). Also 19 ≡ +1 (mod 18). Sum ≡ -1 + 1 = 0 (mod 18)."
+          "sol": "Concept: Quant — Number System (SSC CGL 2025/26 pattern).\nStep-by-Step: 17 ≡ -1 (mod 18), so 17^45 ≡ (-1)^45 = -1 (mod 18). Also 19 ≡ +1 (mod 18). Sum ≡ -1 + 1 = 0 (mod 18).\nExam Shortcut: Replace every base by its signed remainder mod 18: 17 ≡ -1 and 19 ≡ +1.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (A) 0."
         },
         {
           "_dbId": "m27_2_q8",
@@ -154,7 +154,7 @@
           "ans": 1,
           "shortcut": "Chain multipliers: Total × 0.9 (cast) × 0.9 (valid) × 0.10 (winner's 55% - 45% margin) = 1620.",
           "shortcutWhy": "0.9 × 0.9 × 0.1 = 0.081 of Total = 1620; since 162 / 81 = 2, Total = 20,000 in one line.",
-          "sol": "Valid votes = 0.9 × 0.9 × V = 0.81V. Winning margin = (55% - 45%) = 10% of 0.81V = 0.081V = 1620 => V = 1620 / 0.081 = 20,000."
+          "sol": "Concept: Quant — Percentage (SSC CGL 2025/26 pattern).\nStep-by-Step: Valid votes = 0.9 × 0.9 × V = 0.81V. Winning margin = (55% - 45%) = 10% of 0.81V = 0.081V = 1620 => V = 1620 / 0.081 = 20,000.\nExam Shortcut: Chain multipliers: Total × 0.9 (cast) × 0.9 (valid) × 0.10 (winner's 55% - 45% margin) = 1620.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 20,000."
         },
         {
           "_dbId": "m27_2_q9",
@@ -172,7 +172,7 @@
           "ans": 1,
           "shortcut": "Standard 30°–45° distance formula: d = h(√3 - 1).",
           "shortcutWhy": "With h = 60 and √3 - 1 = 0.73, distance = 60 × 0.73 = 43.8 m directly.",
-          "sol": "Distance of nearer boat = 60 / tan 45° = 60 m. Distance of farther boat = 60 / tan 30° = 60√3 m. Separation = 60(√3 - 1) = 60 × 0.73 = 43.8 m."
+          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Distance of nearer boat = 60 / tan 45° = 60 m. Distance of farther boat = 60 / tan 30° = 60√3 m. Separation = 60(√3 - 1) = 60 × 0.73 = 43.8 m.\nExam Shortcut: Standard 30°–45° distance formula: d = h(√3 - 1).\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 43.8 m."
         },
         {
           "_dbId": "m27_2_q10",
@@ -262,7 +262,7 @@
           "ans": 0,
           "shortcut": "Middle number = 34, so smallest = 34 - 4 = 30 and largest = 34 + 4 = 38; product = 34² - 4².",
           "shortcutWhy": "34² - 16 = 1156 - 16 = 1140 (also 30 × 38 = 1140 directly).",
-          "sol": "The 5 consecutive even numbers are 30, 32, 34, 36, 38. Smallest × Largest = 30 × 38 = 1,140."
+          "sol": "Concept: Quant — Average (SSC CGL 2025/26 pattern).\nStep-by-Step: The 5 consecutive even numbers are 30, 32, 34, 36, 38. Smallest × Largest = 30 × 38 = 1,140.\nExam Shortcut: Middle number = 34, so smallest = 34 - 4 = 30 and largest = 34 + 4 = 38; product = 34² - 4².\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (A) 1,140."
         },
         {
           "_dbId": "m27_2_q15",
@@ -298,7 +298,7 @@
           "ans": 2,
           "shortcut": "Perpendicular bisects the chord into 12 cm; spot the 5–12–13 triplet for radius, then DOUBLE it for diameter!",
           "shortcutWhy": "Radius = 13 cm, so watch the 'diameter' ask: 2 × 13 = 26 cm.",
-          "sol": "Half-chord = 12 cm, distance = 5 cm. Radius r = √(12² + 5²) = 13 cm. Diameter = 2r = 26 cm."
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Half-chord = 12 cm, distance = 5 cm. Radius r = √(12² + 5²) = 13 cm. Diameter = 2r = 26 cm.\nExam Shortcut: Perpendicular bisects the chord into 12 cm; spot the 5–12–13 triplet for radius, then DOUBLE it for diameter!\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (C) 26 cm."
         },
         {
           "_dbId": "m27_2_q17",
@@ -316,7 +316,7 @@
           "ans": 1,
           "shortcut": "Spot the 8–15–17 Pythagorean triplet: sin θ = 8/17, cos θ = 15/17.",
           "shortcutWhy": "Adding numerators directly: (8 + 15) / 17 = 23/17.",
-          "sol": "Hypotenuse = √(8² + 15²) = 17. Thus sin θ = 8/17 and cos θ = 15/17, so sin θ + cos θ = 23/17."
+          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Hypotenuse = √(8² + 15²) = 17. Thus sin θ = 8/17 and cos θ = 15/17, so sin θ + cos θ = 23/17.\nExam Shortcut: Spot the 8–15–17 Pythagorean triplet: sin θ = 8/17, cos θ = 15/17.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 23/17."
         },
         {
           "_dbId": "m27_2_q18",
@@ -352,7 +352,7 @@
           "ans": 1,
           "shortcut": "Side = 52/4 = 13 cm, half-diagonal = 12 cm -> 5–12–13 triplet gives other half-diagonal = 5 cm (full d2 = 10 cm).",
           "shortcutWhy": "Area = (1/2) × d1 × d2 = (1/2) × 24 × 10 = 120 cm².",
-          "sol": "Each side = 52/4 = 13 cm. Half of d1 = 12 cm. Half of d2 = √(13² - 12²) = 5 cm => d2 = 10 cm. Area = (1/2) × 24 × 10 = 120 cm²."
+          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: Each side = 52/4 = 13 cm. Half of d1 = 12 cm. Half of d2 = √(13² - 12²) = 5 cm => d2 = 10 cm. Area = (1/2) × 24 × 10 = 120 cm².\nExam Shortcut: Side = 52/4 = 13 cm, half-diagonal = 12 cm -> 5–12–13 triplet gives other half-diagonal = 5 cm (full d2 = 10 cm).\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 120 cm²."
         },
         {
           "_dbId": "m27_2_q20",
@@ -406,7 +406,7 @@
           "ans": 1,
           "shortcut": "On the x-axis, y = 0 always -> 3x = 12 -> x = 4.",
           "shortcutWhy": "Setting y = 0 gives x = 4 immediately, i.e., (4, 0).",
-          "sol": "At the x-axis, y = 0. Substituting gives 3x + 0 = 12 => x = 4. Intersection point is (4, 0)."
+          "sol": "Concept: Quant — Coordinate Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: At the x-axis, y = 0. Substituting gives 3x + 0 = 12 => x = 4. Intersection point is (4, 0).\nExam Shortcut: On the x-axis, y = 0 always -> 3x = 12 -> x = 4.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) (4, 0)."
         },
         {
           "_dbId": "m27_2_q23",
@@ -442,7 +442,7 @@
           "ans": 2,
           "shortcut": "Compute each cleanly: 60% of 240 = 144; 45% of 160 = (50% - 5%) of 160 = 80 - 8 = 72.",
           "shortcutWhy": "144 + 72 = 216 male students.",
-          "sol": "Dept A males = 0.60 × 240 = 144. Dept B males = 0.45 × 160 = 72. Total = 144 + 72 = 216."
+          "sol": "Concept: Quant — Data Interpretation (SSC CGL 2025/26 pattern).\nStep-by-Step: Dept A males = 0.60 × 240 = 144. Dept B males = 0.45 × 160 = 72. Total = 144 + 72 = 216.\nExam Shortcut: Compute each cleanly: 60% of 240 = 144; 45% of 160 = (50% - 5%) of 160 = 80 - 8 = 72.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (C) 216."
         },
         {
           "_dbId": "m27_2_q25",
@@ -460,7 +460,7 @@
           "ans": 1,
           "shortcut": "Exterior angle = 360° / n = 360° / 8 = 45°; Interior angle = 180° - 45° = 135°.",
           "shortcutWhy": "Computing exterior angle first (45°) avoids the (n-2)×180/n multiplication.",
-          "sol": "For an octagon (n = 8), each exterior angle = 360°/8 = 45°. Each interior angle = 180° - 45° = 135°."
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: For an octagon (n = 8), each exterior angle = 360°/8 = 45°. Each interior angle = 180° - 45° = 135°.\nExam Shortcut: Exterior angle = 360° / n = 360° / 8 = 45°; Interior angle = 180° - 45° = 135°.\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 135°."
         }
       ]
     },
@@ -485,7 +485,7 @@
           "ans": 0,
           "shortcut": "In financial-incident reasoning, prioritize containment + evidence preservation + mandatory escalation.",
           "shortcutWhy": "Freezing affected accounts stops further loss while preserving logs enables forensic recovery; hiding (B) or waiting (D) breaches compliance.",
-          "sol": "Option A contains ongoing losses, preserves forensic evidence, and triggers proper institutional escalation. Options B, C, and D are either non-compliant, disproportionate, or negligent."
+          "sol": "Concept: Reasoning — Course of Action (SSC CGL 2025/26 pattern).\nStep-by-Step: Option A contains ongoing losses, preserves forensic evidence, and triggers proper institutional escalation. Options B, C, and D are either non-compliant, disproportionate, or negligent.\nExam Shortcut: In financial-incident reasoning, prioritize containment + evidence preservation + mandatory escalation.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) Freeze the affected accounts, preserve audit logs, and escalate immediately to the fraud-risk and cyber cell."
         },
         {
           "_dbId": "m27_2_r2",
@@ -503,7 +503,7 @@
           "ans": 3,
           "shortcut": "Ignore the two middle digits—just check (d1 × d2) == (d5d6).",
           "shortcutWhy": "6×7=42, 8×4=32, 9×6=54, but 7×8=56 ≠ 58, so 782558 is invalid.",
-          "sol": "671442: 6×7=42 (valid); 849032: 8×4=32 (valid); 963254: 9×6=54 (valid); 782558: 7×8=56 ≠ 58 (invalid)."
+          "sol": "Concept: Reasoning — Number Rule Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 671442: 6×7=42 (valid); 849032: 8×4=32 (valid); 963254: 9×6=54 (valid); 782558: 7×8=56 ≠ 58 (invalid).\nExam Shortcut: Ignore the two middle digits—just check (d1 × d2) == (d5d6).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) 782558."
         },
         {
           "_dbId": "m27_2_r3",
@@ -557,7 +557,7 @@
           "ans": 1,
           "shortcut": "Match instrument to its primary specialist: Theodolite measures angles for Surveyors; Barometer measures atmospheric pressure for Meteorologists.",
           "shortcutWhy": "A barometer measures air pressure for weather forecasting—used by a Meteorologist (Seismologist uses a seismograph).",
-          "sol": "A theodolite is an instrument used by a surveyor; similarly, a barometer is used by a meteorologist to measure atmospheric pressure."
+          "sol": "Concept: Reasoning — Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: A theodolite is an instrument used by a surveyor; similarly, a barometer is used by a meteorologist to measure atmospheric pressure.\nExam Shortcut: Match instrument to its primary specialist: Theodolite measures angles for Surveyors; Barometer measures atmospheric pressure for Meteorologists.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Meteorologist."
         },
         {
           "_dbId": "m27_2_r6",
@@ -575,7 +575,7 @@
           "ans": 0,
           "shortcut": "When the common face (4) sits on the SAME position (Top) in both views, Front pairs with Front and Right pairs with Right!",
           "shortcutWhy": "Both views have 4 on Top, so Right face 6 is directly opposite Right face 1 (and Front 2 is opposite Front 5).",
-          "sol": "Since 4 occupies the Top face in both views, moving clockwise from 4 gives (6 -> 2) in View 1 and (1 -> 5) in View 2. Wait: actually same position means opposite faces! Let's verify clockwise: Top=4, looking from top: Front=2, Right=6 (clockwise: 4 -> 6 -> 2); View 2: Front=5, Right=1 (clockwise: 4 -> 1 -> 5). So 6 is opposite 1, 2 is opposite 5, and 4 is opposite 3."
+          "sol": "Concept: Reasoning — Dice and Cube (SSC CGL 2025/26 pattern).\nStep-by-Step: Since 4 occupies the Top face in both views, moving clockwise from 4 gives (6 -> 2) in View 1 and (1 -> 5) in View 2. Wait: actually same position means opposite faces! Let's verify clockwise: Top=4, looking from top: Front=2, Right=6 (clockwise: 4 -> 6 -> 2); View 2: Front=5, Right=1 (clockwise: 4 -> 1 -> 5). So 6 is opposite 1, 2 is opposite 5, and 4 is opposite 3.\nExam Shortcut: When the common face (4) sits on the SAME position (Top) in both views, Front pairs with Front and Right pairs with Right!\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 1."
         },
         {
           "_dbId": "m27_2_r7",
@@ -593,7 +593,7 @@
           "ans": 2,
           "shortcut": "The part of modems that overlaps switches can NEVER be cables (proving I); routers and switches have no negative restriction (proving possibility II).",
           "shortcutWhy": "Both I (definite) and II (unrestricted possibility) hold simultaneously.",
-          "sol": "The modems that are switches cannot be cables, so 'Some modems are not cables' (I) definitely follows. Since there is no negative link between routers and switches, 'All routers being switches' (II) is a valid possibility."
+          "sol": "Concept: Reasoning — Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: The modems that are switches cannot be cables, so 'Some modems are not cables' (I) definitely follows. Since there is no negative link between routers and switches, 'All routers being switches' (II) is a valid possibility.\nExam Shortcut: The part of modems that overlaps switches can NEVER be cables (proving I); routers and switches have no negative restriction (proving possibility II).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Both I and II follow."
         },
         {
           "_dbId": "m27_2_r8",
@@ -611,7 +611,7 @@
           "ans": 2,
           "shortcut": "Watch the subtle word swap: Exception requires a NATIONAL-level medal, but Meera has a STATE-level medal.",
           "shortcutWhy": "She fails (i) (77% < 80%) and also fails the exception condition (state ≠ national medal), so the application is rejected.",
-          "sol": "Meera fails criterion (i) (77% < 80%). To invoke the exception, she needs a national-level medal, but she only holds a state-level medal. Hence, application rejected."
+          "sol": "Concept: Reasoning — Decision Making (SSC CGL 2025/26 pattern).\nStep-by-Step: Meera fails criterion (i) (77% < 80%). To invoke the exception, she needs a national-level medal, but she only holds a state-level medal. Hence, application rejected.\nExam Shortcut: Watch the subtle word swap: Exception requires a NATIONAL-level medal, but Meera has a STATE-level medal.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Application rejected."
         },
         {
           "_dbId": "m27_2_r9",
@@ -629,7 +629,7 @@
           "ans": 1,
           "shortcut": "Read left-to-right only up to F: C is the son of B, and B is the sister of F.",
           "shortcutWhy": "You don't even need '$ E'—C is the son of F's sister B, which makes C the nephew of F.",
-          "sol": "C % B => C is son of B. B @ F => B is sister of F. Therefore, C is F's sister's son, i.e., Nephew."
+          "sol": "Concept: Reasoning — Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: C % B => C is son of B. B @ F => B is sister of F. Therefore, C is F's sister's son, i.e., Nephew.\nExam Shortcut: Read left-to-right only up to F: C is the son of B, and B is the sister of F.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Nephew."
         },
         {
           "_dbId": "m27_2_r10",
@@ -647,7 +647,7 @@
           "ans": 0,
           "shortcut": "Cancel opposite North/South legs immediately: +12 km North and -12 km South cancel to 0!",
           "shortcutWhy": "Only East movements remain: 9 km East + 7 km East = 16 km East.",
-          "sol": "Net North-South displacement = 12 km N - 12 km S = 0. Net East-West displacement = 9 km E + 7 km E = 16 km East."
+          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net North-South displacement = 12 km N - 12 km S = 0. Net East-West displacement = 9 km E + 7 km E = 16 km East.\nExam Shortcut: Cancel opposite North/South legs immediately: +12 km North and -12 km South cancel to 0!\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 16 km East."
         },
         {
           "_dbId": "m27_2_r11",
@@ -683,7 +683,7 @@
           "ans": 0,
           "shortcut": "Consecutive reverse-alphabet triples: Z-Y-X, W-V-U, T-S-R, Q-P-O, next is N-M-L.",
           "shortcutWhy": "The letter right before O is N, continuing backward to NML.",
-          "sol": "Each triplet lists 3 consecutive letters in reverse alphabetical order without skipping: ZYX, WVU, TSR, QPO, NML."
+          "sol": "Concept: Reasoning — Letter Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each triplet lists 3 consecutive letters in reverse alphabetical order without skipping: ZYX, WVU, TSR, QPO, NML.\nExam Shortcut: Consecutive reverse-alphabet triples: Z-Y-X, W-V-U, T-S-R, Q-P-O, next is N-M-L.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) NML."
         },
         {
           "_dbId": "m27_2_r13",
@@ -737,7 +737,7 @@
           "ans": 0,
           "shortcut": "Check subset first: every Surgeon is a Doctor (inner circle inside outer circle); Pilots are a distinct profession.",
           "shortcutWhy": "Surgeons ⊂ Doctors, and Pilots are disjoint -> Option A.",
-          "sol": "All surgeons are doctors (subset), whereas pilots belong to a separate profession circle."
+          "sol": "Concept: Reasoning — Venn Diagram (SSC CGL 2025/26 pattern).\nStep-by-Step: All surgeons are doctors (subset), whereas pilots belong to a separate profession circle.\nExam Shortcut: Check subset first: every Surgeon is a Doctor (inner circle inside outer circle); Pilots are a distinct profession.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) All Surgeons are Doctors, while Pilots form a separate circle."
         },
         {
           "_dbId": "m27_2_r16",
@@ -755,7 +755,7 @@
           "ans": 3,
           "shortcut": "Check consecutive letter gaps: three clusters advance uniformly by +2, one breaks at the end.",
           "shortcutWhy": "ACEG (+2,+2,+2), MOQS (+2,+2,+2), PRTV (+2,+2,+2), but HJLM is +2,+2,+1.",
-          "sol": "ACEG, MOQS, and PRTV each follow +2 between consecutive letters, whereas HJLM ends with L->M (+1)."
+          "sol": "Concept: Reasoning — Odd One Out (SSC CGL 2025/26 pattern).\nStep-by-Step: ACEG, MOQS, and PRTV each follow +2 between consecutive letters, whereas HJLM ends with L->M (+1).\nExam Shortcut: Check consecutive letter gaps: three clusters advance uniformly by +2, one breaks at the end.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) HJLM."
         },
         {
           "_dbId": "m27_2_r17",
@@ -773,7 +773,7 @@
           "ans": 1,
           "shortcut": "Moving backward 1 ordinary year (2026 is not a leap year) subtracts 1 day.",
           "shortcutWhy": "Friday - 1 = Thursday (1 Jan 2026 was Thursday).",
-          "sol": "2026 is a non-leap year (365 days = 52 weeks + 1 odd day). Stepping back from Friday gives Thursday."
+          "sol": "Concept: Reasoning — Calendar (SSC CGL 2025/26 pattern).\nStep-by-Step: 2026 is a non-leap year (365 days = 52 weeks + 1 odd day). Stepping back from Friday gives Thursday.\nExam Shortcut: Moving backward 1 ordinary year (2026 is not a leap year) subtracts 1 day.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Thursday."
         },
         {
           "_dbId": "m27_2_r18",
@@ -809,7 +809,7 @@
           "ans": 1,
           "shortcut": "Trace counter-clockwise (rightward facing centre): L -> K -> N -> O -> M -> back to L.",
           "shortcutWhy": "The circle order rightward is L, K, N, O, M, so the person immediately to L's left is M.",
-          "sol": "Moving to the right around the table: L -> K -> N -> O -> M -> L. Thus M sits immediately to the left of L."
+          "sol": "Concept: Reasoning — Seating Arrangement (SSC CGL 2025/26 pattern).\nStep-by-Step: Moving to the right around the table: L -> K -> N -> O -> M -> L. Thus M sits immediately to the left of L.\nExam Shortcut: Trace counter-clockwise (rightward facing centre): L -> K -> N -> O -> M -> back to L.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) M."
         },
         {
           "_dbId": "m27_2_r20",
@@ -827,7 +827,7 @@
           "ans": 0,
           "shortcut": "Never infer facts about unmentioned groups ('Diesel buses') from a statement strictly about electric buses.",
           "shortcutWhy": "Conclusion I restates the universal rule directly; Conclusion II goes outside the statement's scope.",
-          "sol": "Conclusion I follows directly from 'All electric buses procured in 2026...'. Conclusion II is invalid because the statement says nothing about diesel buses."
+          "sol": "Concept: Reasoning — Statement and Conclusion (SSC CGL 2025/26 pattern).\nStep-by-Step: Conclusion I follows directly from 'All electric buses procured in 2026...'. Conclusion II is invalid because the statement says nothing about diesel buses.\nExam Shortcut: Never infer facts about unmentioned groups ('Diesel buses') from a statement strictly about electric buses.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) Only Conclusion I follows."
         },
         {
           "_dbId": "m27_2_r21",
@@ -863,7 +863,7 @@
           "ans": 2,
           "shortcut": "Vertically symmetric capitals: A, H, I, M, O, T, U, V, W, X, Y.",
           "shortcutWhy": "In M-A-T-H-S: M, A, T, H are symmetric (4 letters) and only S flips.",
-          "sol": "The letters M, A, T, and H have vertical symmetry (4 letters), while S reverses laterally."
+          "sol": "Concept: Reasoning — Mirror Image (SSC CGL 2025/26 pattern).\nStep-by-Step: The letters M, A, T, and H have vertical symmetry (4 letters), while S reverses laterally.\nExam Shortcut: Vertically symmetric capitals: A, H, I, M, O, T, U, V, W, X, Y.\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) 4."
         },
         {
           "_dbId": "m27_2_r23",
@@ -881,7 +881,7 @@
           "ans": 0,
           "shortcut": "Check only the digit right after each K: K7 (odd), K9 (odd), K6 (even!), K3 (odd).",
           "shortcutWhy": "Only 'K 6' has an even digit immediately after K -> total 1.",
-          "sol": "Occurrences of K: K7 (odd), K9 (odd), K6 (even), K3 (odd). Only 1 time is K followed by an even digit."
+          "sol": "Concept: Reasoning — Alphabetical Sequence (SSC CGL 2025/26 pattern).\nStep-by-Step: Occurrences of K: K7 (odd), K9 (odd), K6 (even), K3 (odd). Only 1 time is K followed by an even digit.\nExam Shortcut: Check only the digit right after each K: K7 (odd), K9 (odd), K6 (even!), K3 (odd).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 1."
         },
         {
           "_dbId": "m27_2_r24",
@@ -917,7 +917,7 @@
           "ans": 2,
           "shortcut": "All start with 'Pri'—compare the 4th letter: o(Priority), s(Prism, Pristine), v(Private, Privilege).",
           "shortcutWhy": "Order: Priority (1st), Prism (2nd), Pristine (3rd), Private (4th), Privilege (5th) -> Pristine is 3rd.",
-          "sol": "Alphabetical order: 1. Priority, 2. Prism, 3. Pristine, 4. Private, 5. Privilege. The third word is Pristine."
+          "sol": "Concept: Reasoning — Dictionary Order (SSC CGL 2025/26 pattern).\nStep-by-Step: Alphabetical order: 1. Priority, 2. Prism, 3. Pristine, 4. Private, 5. Privilege. The third word is Pristine.\nExam Shortcut: All start with 'Pri'—compare the 4th letter: o(Priority), s(Prism, Pristine), v(Private, Privilege).\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Pristine."
         }
       ]
     },
@@ -942,7 +942,7 @@
           "ans": 2,
           "shortcut": "Ignore prepositional modifiers—'One of the [plural noun]' ALWAYS takes a singular verb.",
           "shortcutWhy": "The true subject is singular 'One', so 'are securing' must be 'is securing'.",
-          "sol": "In the structure 'One of the + plural noun', the head subject is 'One' (singular), requiring the singular verb 'is securing'."
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: In the structure 'One of the + plural noun', the head subject is 'One' (singular), requiring the singular verb 'is securing'.\nExam Shortcut: Ignore prepositional modifiers—'One of the [plural noun]' ALWAYS takes a singular verb.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) are securing long-term funding."
         },
         {
           "_dbId": "m27_2_e2",
@@ -960,7 +960,7 @@
           "ans": 2,
           "shortcut": "Third conditional structure: 'Had + S + V3, S + would (not) have + V3'.",
           "shortcutWhy": "'would not have' must be followed by the past participle 'ventured', not base verb 'venture'.",
-          "sol": "After 'would not have', the past participle V3 is mandatory: 'would not have ventured'."
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: After 'would not have', the past participle V3 is mandatory: 'would not have ventured'.\nExam Shortcut: Third conditional structure: 'Had + S + V3, S + would (not) have + V3'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) coastal fishermen would not have venture."
         },
         {
           "_dbId": "m27_2_e3",
@@ -978,7 +978,7 @@
           "ans": 0,
           "shortcut": "Open with the broad thesis (Q), follow with the specific bottleneck (P), then the policy response ('Therefore', R) and outcome (S).",
           "shortcutWhy": "Q introduces charging convenience, P explains the plug-fragmentation problem, R gives the 'Therefore' solution, and S describes the result -> Q-P-R-S.",
-          "sol": "Q sets the general premise, P identifies the lack of a standardized plug, R introduces the regulatory response ('Therefore'), and S concludes with the commuter benefit. Order: Q-P-R-S."
+          "sol": "Concept: English — Para Jumbles (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q sets the general premise, P identifies the lack of a standardized plug, R introduces the regulatory response ('Therefore'), and S concludes with the commuter benefit. Order: Q-P-R-S.\nExam Shortcut: Open with the broad thesis (Q), follow with the specific bottleneck (P), then the policy response ('Therefore', R) and outcome (S).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Q-P-R-S."
         },
         {
           "_dbId": "m27_2_e4",
@@ -1014,7 +1014,7 @@
           "ans": 1,
           "shortcut": "In indirect Wh-questions: NO 'that', assertive order (Subject before Verb), and Past Simple -> Past Perfect.",
           "shortcutWhy": "'when he had submitted' keeps assertive order and backshifts 'did submit' to 'had submitted'.",
-          "sol": "Indirect questions drop auxiliary inversion ('he had submitted', not 'had he submitted') and never use 'that' before 'when'."
+          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Indirect questions drop auxiliary inversion ('he had submitted', not 'had he submitted') and never use 'that' before 'when'.\nExam Shortcut: In indirect Wh-questions: NO 'that', assertive order (Subject before Verb), and Past Simple -> Past Perfect.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Priya asked Arjun when he had submitted the revised tax return.."
         },
         {
           "_dbId": "m27_2_e6",
@@ -1032,7 +1032,7 @@
           "ans": 1,
           "shortcut": "Context clue: an audit comparing two mismatched registers uncovers 'differences / inconsistencies'.",
           "shortcutWhy": "'Discrepancy' means an illogical or surprising lack of compatibility between two facts—matching 'Inconsistencies'.",
-          "sol": "'Discrepancies' are differences or mismatches between figures that should agree, making 'Inconsistencies' the exact synonym."
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Discrepancies' are differences or mismatches between figures that should agree, making 'Inconsistencies' the exact synonym.\nExam Shortcut: Context clue: an audit comparing two mismatched registers uncovers 'differences / inconsistencies'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Inconsistencies."
         },
         {
           "_dbId": "m27_2_e7",
@@ -1068,7 +1068,7 @@
           "ans": 0,
           "shortcut": "Distinguish the 4 E-words: Eulogy = praise speech, Elegy = mournful poem, Epitaph = tombstone inscription, Epilogue = book ending.",
           "shortcutWhy": "'speech or piece of writing that praises' maps directly to 'Eulogy'.",
-          "sol": "A 'eulogy' is a speech or tribute praising someone (often at a funeral). An elegy is a poem of lament, an epitaph is inscribed on a tomb, and an epilogue concludes a book."
+          "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: A 'eulogy' is a speech or tribute praising someone (often at a funeral). An elegy is a poem of lament, an epitaph is inscribed on a tomb, and an epilogue concludes a book.\nExam Shortcut: Distinguish the 4 E-words: Eulogy = praise speech, Elegy = mournful poem, Epitaph = tombstone inscription, Epilogue = book ending.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Eulogy."
         },
         {
           "_dbId": "m27_2_e9",
@@ -1086,7 +1086,7 @@
           "ans": 1,
           "shortcut": "Mandative subjunctive: after verbs of demand/insistence (insist, recommend, require + that), use the bare infinitive (V1 without -s).",
           "shortcutWhy": "After 'insisted that every applicant', the formal subjunctive requires bare 'submit' (not 'submits').",
-          "sol": "Verbs like insist, demand, and suggest followed by 'that' take the bare infinitive subjunctive: 'insisted that every applicant submit...'."
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: Verbs like insist, demand, and suggest followed by 'that' take the bare infinitive subjunctive: 'insisted that every applicant submit...'.\nExam Shortcut: Mandative subjunctive: after verbs of demand/insistence (insist, recommend, require + that), use the bare infinitive (V1 without -s).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) submit."
         },
         {
           "_dbId": "m27_2_e10",
@@ -1104,7 +1104,7 @@
           "ans": 1,
           "shortcut": "Durable and Sturdy are synonyms of resilient; the direct structural opposite is Fragile.",
           "shortcutWhy": "'Resilient' means able to withstand or recover quickly from stress; its antonym is 'Fragile'.",
-          "sol": "'Resilient' means strong and quick to recover from shock; 'Fragile' (easily broken or damaged) is the exact opposite."
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Resilient' means strong and quick to recover from shock; 'Fragile' (easily broken or damaged) is the exact opposite.\nExam Shortcut: Durable and Sturdy are synonyms of resilient; the direct structural opposite is Fragile.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Fragile."
         },
         {
           "_dbId": "m27_2_e11",
@@ -1140,7 +1140,7 @@
           "ans": 3,
           "shortcut": "Double-consonant rule: 'Occur' + '-ence' doubles the 'r' -> 'Occurrence' (two c's, two r's).",
           "shortcutWhy": "'Occurence' is missing the second 'r'; correct spelling is 'Occurrence'.",
-          "sol": "'Occurrence' requires double 'c' and double 'r'. Millennium, Questionnaire, and Rhythm are correct."
+          "sol": "Concept: English — Spelling Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Occurrence' requires double 'c' and double 'r'. Millennium, Questionnaire, and Rhythm are correct.\nExam Shortcut: Double-consonant rule: 'Occur' + '-ence' doubles the 'r' -> 'Occurrence' (two c's, two r's).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) Occurence."
         },
         {
           "_dbId": "m27_2_e13",
@@ -1158,7 +1158,7 @@
           "ans": 2,
           "shortcut": "In 'Subject 1 + along with / as well as + Subject 2', the verb agrees ONLY with Subject 1.",
           "shortcutWhy": "Subject 1 ('The newly appointed chief architect') is singular, so 'have inspected' must be 'has inspected'.",
-          "sol": "Phrases introduced by 'along with' do not change the number of the subject; singular 'chief architect' takes 'has inspected'."
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: Phrases introduced by 'along with' do not change the number of the subject; singular 'chief architect' takes 'has inspected'.\nExam Shortcut: In 'Subject 1 + along with / as well as + Subject 2', the verb agrees ONLY with Subject 1.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) have inspected the suspension bridge cables."
         },
         {
           "_dbId": "m27_2_e14",
@@ -1176,7 +1176,7 @@
           "ans": 1,
           "shortcut": "Latin comparatives (senior, junior, superior, inferior, prior, prefer) ALWAYS take 'to', never 'than'.",
           "shortcutWhy": "'senior to me' is the mandatory prepositional rule.",
-          "sol": "Adjectives ending in '-ior' (senior, junior, superior, inferior) take 'to' rather than 'than': 'senior to me'."
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: Adjectives ending in '-ior' (senior, junior, superior, inferior) take 'to' rather than 'than': 'senior to me'.\nExam Shortcut: Latin comparatives (senior, junior, superior, inferior, prior, prefer) ALWAYS take 'to', never 'than'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) to me."
         },
         {
           "_dbId": "m27_2_e15",
@@ -1194,7 +1194,7 @@
           "ans": 1,
           "shortcut": "Balancing budget limits with real spending signals a realistic/practical approach.",
           "shortcutWhy": "'Pragmatic' means dealing with things sensibly and realistically—directly matching 'Practical'.",
-          "sol": "'Pragmatic' means practical and focused on realistic results rather than pure theory."
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Pragmatic' means practical and focused on realistic results rather than pure theory.\nExam Shortcut: Balancing budget limits with real spending signals a realistic/practical approach.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Practical."
         },
         {
           "_dbId": "m27_2_e16",
@@ -1212,7 +1212,7 @@
           "ans": 1,
           "shortcut": "Root pair: 'bene-' (good) vs 'male-' (bad/evil).",
           "shortcutWhy": "Generous, Altruistic, and Compassionate are synonyms; 'Malevolent' (wishing harm) is the exact opposite.",
-          "sol": "'Benevolent' means well-meaning and kind; 'Malevolent' (having ill will) is its direct antonym."
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Benevolent' means well-meaning and kind; 'Malevolent' (having ill will) is its direct antonym.\nExam Shortcut: Root pair: 'bene-' (good) vs 'male-' (bad/evil).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Malevolent."
         },
         {
           "_dbId": "m27_2_e17",
@@ -1230,7 +1230,7 @@
           "ans": 1,
           "shortcut": "'Let the cat out of the bag' = reveal a secret unintentionally.",
           "shortcutWhy": "Directly matches 'Accidentally disclosed a secret'.",
-          "sol": "The idiom 'let the cat out of the bag' means to reveal a secret carelessly or by mistake."
+          "sol": "Concept: English — Idioms and Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: The idiom 'let the cat out of the bag' means to reveal a secret carelessly or by mistake.\nExam Shortcut: 'Let the cat out of the bag' = reveal a secret unintentionally.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Accidentally disclosed a secret."
         },
         {
           "_dbId": "m27_2_e18",
@@ -1266,7 +1266,7 @@
           "ans": 0,
           "shortcut": "Polite imperative starting with 'Please' converts to 'You are requested to + V1'.",
           "shortcutWhy": "Spot 'Please' -> 'You are requested to submit...' immediately.",
-          "sol": "Imperative sentences beginning with 'Please' take the passive structure 'You are requested to + base verb'."
+          "sol": "Concept: English — Active and Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative sentences beginning with 'Please' take the passive structure 'You are requested to + base verb'.\nExam Shortcut: Polite imperative starting with 'Please' converts to 'You are requested to + V1'.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) You are requested to submit the attested copies before Friday.."
         },
         {
           "_dbId": "m27_2_e20",
@@ -1284,7 +1284,7 @@
           "ans": 1,
           "shortcut": "Universal truths and scientific facts NEVER backshift tense in indirect speech!",
           "shortcutWhy": "Keep present simple 'revolves' unchanged -> Option B.",
-          "sol": "Universal scientific truths remain in the simple present tense even when the reporting verb ('said') is in the past."
+          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Universal scientific truths remain in the simple present tense even when the reporting verb ('said') is in the past.\nExam Shortcut: Universal truths and scientific facts NEVER backshift tense in indirect speech!\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) The teacher said that the Earth revolves around the Sun.."
         },
         {
           "_dbId": "m27_2_e21",
@@ -1302,7 +1302,7 @@
           "ans": 0,
           "shortcut": "Topic intro (Q) -> mechanism (S) -> 'This rapid verification' (P) -> 'As a result' (R).",
           "shortcutWhy": "Q introduces satellite tolling, S explains how it deducts tolls, P's 'This rapid verification' follows S, and R gives the 'As a result' outcome -> Q-S-P-R.",
-          "sol": "Q introduces the shift, S describes the automated mechanism, P refers back to it via 'This rapid verification', and R summarizes the logistics impact. Order: Q-S-P-R."
+          "sol": "Concept: English — Para Jumbles (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces the shift, S describes the automated mechanism, P refers back to it via 'This rapid verification', and R summarizes the logistics impact. Order: Q-S-P-R.\nExam Shortcut: Topic intro (Q) -> mechanism (S) -> 'This rapid verification' (P) -> 'As a result' (R).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Q-S-P-R."
         },
         {
           "_dbId": "m27_2_e22",
@@ -1320,7 +1320,7 @@
           "ans": 1,
           "shortcut": "Fixed preposition: 'refrain FROM' / 'abstain FROM' + V-ing.",
           "shortcutWhy": "'Refrained' always pairs with 'from'.",
-          "sol": "The verb 'refrain' is followed by the preposition 'from' ('refrained from commenting')."
+          "sol": "Concept: English — Fill in the Blanks (SSC CGL 2025/26 pattern).\nStep-by-Step: The verb 'refrain' is followed by the preposition 'from' ('refrained from commenting').\nExam Shortcut: Fixed preposition: 'refrain FROM' / 'abstain FROM' + V-ing.\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) from."
         },
         {
           "_dbId": "m27_2_e23",
@@ -1374,7 +1374,7 @@
           "ans": 0,
           "shortcut": "Root 'oligo-' = few -> Oligarchy = rule by a few (Anarchy = no rule, Theocracy = religious rule, Autocracy = rule by one).",
           "shortcutWhy": "'Small group' maps directly to 'Oligarchy'.",
-          "sol": "'Oligarchy' is a form of government in which power rests with a small group of people."
+          "sol": "Concept: English — One Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Oligarchy' is a form of government in which power rests with a small group of people.\nExam Shortcut: Root 'oligo-' = few -> Oligarchy = rule by a few (Anarchy = no rule, Theocracy = religious rule, Autocracy = rule by one).\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Oligarchy."
         }
       ]
     },
@@ -1399,7 +1399,7 @@
           "ans": 2,
           "shortcut": "1773 Regulating Act = Warren Hastings (1st GG of Bengal) + 4-member council + 1774 Supreme Court at Calcutta (Elijah Impey).",
           "shortcutWhy": "Both statements match the exact landmark provisions of the 1773 Regulating Act.",
-          "sol": "Both statements are correct. The Regulating Act of 1773 elevated Bengal's Governor to Governor-General of Bengal (Warren Hastings) with a 4-member council and established the Supreme Court at Calcutta in 1774."
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. The Regulating Act of 1773 elevated Bengal's Governor to Governor-General of Bengal (Warren Hastings) with a 4-member council and established the Supreme Court at Calcutta in 1774.\nExam Shortcut: 1773 Regulating Act = Warren Hastings (1st GG of Bengal) + 4-member council + 1774 Supreme Court at Calcutta (Elijah Impey).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both Statement I and Statement II."
         },
         {
           "_dbId": "m27_2_g2",
@@ -1417,7 +1417,7 @@
           "ans": 2,
           "shortcut": "Samaveda = Melodies/Chants (origin of Indian music), NOT spells/charms (that's Atharvaveda).",
           "shortcutWhy": "Samaveda is the Veda of chants and melodies; pairing it with spells/charms makes Option C incorrect.",
-          "sol": "Samaveda is the Veda of melodies and liturgical chants (foundation of Indian classical music), whereas spells and charms belong to the Atharvaveda."
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Samaveda is the Veda of melodies and liturgical chants (foundation of Indian classical music), whereas spells and charms belong to the Atharvaveda.\nExam Shortcut: Samaveda = Melodies/Chants (origin of Indian music), NOT spells/charms (that's Atharvaveda).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Samaveda — Collection of spells and charms for daily life."
         },
         {
           "_dbId": "m27_2_g3",
@@ -1435,7 +1435,7 @@
           "ans": 2,
           "shortcut": "Verify both high-frequency anchors: Art 280 = Finance Commission; 4th Schedule = Rajya Sabha seats.",
           "shortcutWhy": "Both Article 280 and the 4th Schedule are stated accurately with zero swap.",
-          "sol": "Both statements are correct. Article 280 mandates the Finance Commission, and the Fourth Schedule specifies Rajya Sabha seat allocation."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 280 mandates the Finance Commission, and the Fourth Schedule specifies Rajya Sabha seat allocation.\nExam Shortcut: Verify both high-frequency anchors: Art 280 = Finance Commission; 4th Schedule = Rajya Sabha seats.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both Statement I and Statement II."
         },
         {
           "_dbId": "m27_2_g4",
@@ -1453,7 +1453,7 @@
           "ans": 1,
           "shortcut": "Trap check: India hosted the Asian Games TWICE (1951 & 1982), not three times—eliminating statement 2 immediately.",
           "shortcutWhy": "Eliminating statement 2 leaves only '1 and 3 only' as the exact match.",
-          "sol": "Statements 1 and 3 are correct (New Delhi hosted in 1951 and 1982; Lavy Pinto won 100m/200m gold in 1951). Statement 2 is false because India has hosted the Asian Games twice, not three times."
+          "sol": "Concept: GA — Sports GK (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 3 are correct (New Delhi hosted in 1951 and 1982; Lavy Pinto won 100m/200m gold in 1951). Statement 2 is false because India has hosted the Asian Games twice, not three times.\nExam Shortcut: Trap check: India hosted the Asian Games TWICE (1951 & 1982), not three times—eliminating statement 2 immediately.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) 1 and 3 only."
         },
         {
           "_dbId": "m27_2_g5",
@@ -1471,7 +1471,7 @@
           "ans": 0,
           "shortcut": "Narmada & Tapi are India's classic WEST-flowing rift-valley rivers forming estuaries into the Arabian Sea.",
           "shortcutWhy": "Statement I is true, while Statement II flips both direction (east vs west) and landform (delta vs estuary).",
-          "sol": "Statement I is correct. Statement II is incorrect because Narmada and Tapi flow westward through rift valleys into the Arabian Sea and form estuaries, not deltas."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect because Narmada and Tapi flow westward through rift valleys into the Arabian Sea and form estuaries, not deltas.\nExam Shortcut: Narmada & Tapi are India's classic WEST-flowing rift-valley rivers forming estuaries into the Arabian Sea.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
           "_dbId": "m27_2_g6",
@@ -1489,7 +1489,7 @@
           "ans": 1,
           "shortcut": "Higher CRR = banks must park MORE cash idle with RBI = LESS money left to lend = tighter liquidity.",
           "shortcutWhy": "Raising CRR locks more deposits with the RBI, shrinking credit supply and cooling inflation.",
-          "sol": "CRR is the fraction of Net Demand and Time Liabilities (NDTL) banks must hold as cash reserves with the RBI. Raising CRR reduces lendable liquidity to control inflation."
+          "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: CRR is the fraction of Net Demand and Time Liabilities (NDTL) banks must hold as cash reserves with the RBI. Raising CRR reduces lendable liquidity to control inflation.\nExam Shortcut: Higher CRR = banks must park MORE cash idle with RBI = LESS money left to lend = tighter liquidity.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Absorbs excess liquidity from the banking system to curb inflation."
         },
         {
           "_dbId": "m27_2_g7",
@@ -1507,7 +1507,7 @@
           "ans": 0,
           "shortcut": "Key NCERT biology fact: Bile contains NO digestive enzymes (pepsin is secreted in the stomach).",
           "shortcutWhy": "Statement I is exact; Statement II fails because bile has bile salts (no enzymes) and pepsin acts in the stomach.",
-          "sol": "Statement I is correct. Statement II is false because bile juice contains no digestive enzymes—it emulsifies fats via bile salts, whereas pepsin is secreted by gastric glands in the stomach."
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is false because bile juice contains no digestive enzymes—it emulsifies fats via bile salts, whereas pepsin is secreted by gastric glands in the stomach.\nExam Shortcut: Key NCERT biology fact: Bile contains NO digestive enzymes (pepsin is secreted in the stomach).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
           "_dbId": "m27_2_g8",
@@ -1525,7 +1525,7 @@
           "ans": 0,
           "shortcut": "State lock: Kuchipudi = Andhra Pradesh (Bharatanatyam = Tamil Nadu); Sattriya = Assam (Srimanta Sankardev).",
           "shortcutWhy": "Statement I is exact, while Statement II swaps Andhra Pradesh for Tamil Nadu.",
-          "sol": "Statement I is correct (Sattriya, Assam, Srimanta Sankardev). Statement II is incorrect because Kuchipudi originated in Andhra Pradesh, while Bharatanatyam is from Tamil Nadu."
+          "sol": "Concept: GA — Art and Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Sattriya, Assam, Srimanta Sankardev). Statement II is incorrect because Kuchipudi originated in Andhra Pradesh, while Bharatanatyam is from Tamil Nadu.\nExam Shortcut: State lock: Kuchipudi = Andhra Pradesh (Bharatanatyam = Tamil Nadu); Sattriya = Assam (Srimanta Sankardev).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
           "_dbId": "m27_2_g9",
@@ -1543,7 +1543,7 @@
           "ans": 0,
           "shortcut": "Zero joint sitting for Money Bills (or Constitutional Amendment Bills) under Article 108!",
           "shortcutWhy": "Statements 1 and 2 are exact; Statement 3 is a classic polity trap—joint sittings apply only to Ordinary/Financial Bills (not Money Bills).",
-          "sol": "Statements 1 and 2 are correct. Statement 3 is incorrect because Article 108 explicitly excludes Money Bills from joint sittings of Parliament."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct. Statement 3 is incorrect because Article 108 explicitly excludes Money Bills from joint sittings of Parliament.\nExam Shortcut: Zero joint sitting for Money Bills (or Constitutional Amendment Bills) under Article 108!\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only."
         },
         {
           "_dbId": "m27_2_g10",
@@ -1561,7 +1561,7 @@
           "ans": 1,
           "shortcut": "Convex mirror = ALWAYS virtual, erect, diminished + curved outward for wider field of view.",
           "shortcutWhy": "Only option B states both the image nature (erect, diminished) and the wider field of view.",
-          "sol": "A convex mirror curves outward, giving a wider field of view than a plane mirror, and always produces an upright (erect), diminished image of approaching vehicles."
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: A convex mirror curves outward, giving a wider field of view than a plane mirror, and always produces an upright (erect), diminished image of approaching vehicles.\nExam Shortcut: Convex mirror = ALWAYS virtual, erect, diminished + curved outward for wider field of view.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) It always forms an erect, diminished image with a much wider field of view."
         },
         {
           "_dbId": "m27_2_g11",
@@ -1579,7 +1579,7 @@
           "ans": 0,
           "shortcut": "44th Amendment (1978) removed Right to Property from Fundamental Rights and made it a legal right under Article 300A.",
           "shortcutWhy": "Statement I is exact; Statement II is outdated—Right to Property is now under Article 300A.",
-          "sol": "Statement I is correct. Statement II is false because the 44th Constitutional Amendment Act (1978) moved Right to Property to Article 300A as a constitutional/legal right."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is false because the 44th Constitutional Amendment Act (1978) moved Right to Property to Article 300A as a constitutional/legal right.\nExam Shortcut: 44th Amendment (1978) removed Right to Property from Fundamental Rights and made it a legal right under Article 300A.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
           "_dbId": "m27_2_g12",
@@ -1597,7 +1597,7 @@
           "ans": 2,
           "shortcut": "Core Peninsular Geography anchors: Anamudi (2,695 m, Kerala) = highest peak; Nilgiri Hills = junction of Western & Eastern Ghats.",
           "shortcutWhy": "Both facts are textbook-accurate with zero swap.",
-          "sol": "Both statements are correct: Anamudi (2,695 m) is the highest peak in Peninsular India, and the Nilgiri Hills form the meeting point of the Western and Eastern Ghats."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct: Anamudi (2,695 m) is the highest peak in Peninsular India, and the Nilgiri Hills form the meeting point of the Western and Eastern Ghats.\nExam Shortcut: Core Peninsular Geography anchors: Anamudi (2,695 m, Kerala) = highest peak; Nilgiri Hills = junction of Western & Eastern Ghats.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both Statement I and Statement II."
         },
         {
           "_dbId": "m27_2_g13",
@@ -1633,7 +1633,7 @@
           "ans": 0,
           "shortcut": "Asset creation (highways, ports, railways) = CAPITAL expenditure, NOT revenue expenditure (salaries, pensions, subsidies).",
           "shortcutWhy": "Statement I (Art 112) is exact; Statement II swaps Capital expenditure into Revenue expenditure.",
-          "sol": "Statement I is correct (Article 112). Statement II is incorrect because creating physical assets is Capital Expenditure, whereas Revenue Expenditure covers routine operational costs."
+          "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 112). Statement II is incorrect because creating physical assets is Capital Expenditure, whereas Revenue Expenditure covers routine operational costs.\nExam Shortcut: Asset creation (highways, ports, railways) = CAPITAL expenditure, NOT revenue expenditure (salaries, pensions, subsidies).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only Statement I."
         },
         {
           "_dbId": "m27_2_g15",
@@ -1669,7 +1669,7 @@
           "ans": 1,
           "shortcut": "Article 60: Chief Justice of India (or seniormost Supreme Court Judge in CJI's absence) administers the President's oath.",
           "shortcutWhy": "Direct Article 60 anchor: Chief Justice of India.",
-          "sol": "Under Article 60 of the Constitution, the oath of office to the President is administered by the Chief Justice of India."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Under Article 60 of the Constitution, the oath of office to the President is administered by the Chief Justice of India.\nExam Shortcut: Article 60: Chief Justice of India (or seniormost Supreme Court Judge in CJI's absence) administers the President's oath.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) The Chief Justice of India."
         },
         {
           "_dbId": "m27_2_g17",
@@ -1687,7 +1687,7 @@
           "ans": 0,
           "shortcut": "Timeline lock: 1757 = Plassey, 1761 = Third Panipat, 1764 = Buxar, 1773 = Regulating Act.",
           "shortcutWhy": "Battle of Plassey was fought on 23 June 1757.",
-          "sol": "The Battle of Plassey took place on 23 June 1757, establishing British political dominance in Bengal."
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: The Battle of Plassey took place on 23 June 1757, establishing British political dominance in Bengal.\nExam Shortcut: Timeline lock: 1757 = Plassey, 1761 = Third Panipat, 1764 = Buxar, 1773 = Regulating Act.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1757."
         },
         {
           "_dbId": "m27_2_g18",
@@ -1705,7 +1705,7 @@
           "ans": 2,
           "shortcut": "Troposphere = lowest layer (all weather); Stratosphere = ozone & jet cruising; Mesosphere = meteors burn.",
           "shortcutWhy": "Nearly all water vapor and weather systems occur in the Troposphere.",
-          "sol": "The Troposphere is the lowest atmospheric layer where almost all weather events occur."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: The Troposphere is the lowest atmospheric layer where almost all weather events occur.\nExam Shortcut: Troposphere = lowest layer (all weather); Stratosphere = ozone & jet cruising; Mesosphere = meteors burn.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Troposphere."
         },
         {
           "_dbId": "m27_2_g19",
@@ -1741,7 +1741,7 @@
           "ans": 1,
           "shortcut": "Thanjavur Brihadisvara = Rajaraja Chola I (1010 CE); Gangaikonda Cholapuram = Rajendra Chola I.",
           "shortcutWhy": "Rajaraja Chola I built the Great Living Chola Temple at Thanjavur.",
-          "sol": "Rajaraja Chola I commissioned the Brihadisvara Temple at Thanjavur, completed around 1010 CE."
+          "sol": "Concept: GA — Art and Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Rajaraja Chola I commissioned the Brihadisvara Temple at Thanjavur, completed around 1010 CE.\nExam Shortcut: Thanjavur Brihadisvara = Rajaraja Chola I (1010 CE); Gangaikonda Cholapuram = Rajendra Chola I.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Rajaraja Chola I."
         },
         {
           "_dbId": "m27_2_g21",
@@ -1759,7 +1759,7 @@
           "ans": 1,
           "shortcut": "Ramsar (Iran, 2 Feb 1971) = Wetlands -> World Wetlands Day is celebrated every 2 February.",
           "shortcutWhy": "Ramsar Convention is the global treaty on Wetlands.",
-          "sol": "Signed in Ramsar, Iran in 1971, the Ramsar Convention focuses on the conservation and sustainable use of wetlands."
+          "sol": "Concept: GA — Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Signed in Ramsar, Iran in 1971, the Ramsar Convention focuses on the conservation and sustainable use of wetlands.\nExam Shortcut: Ramsar (Iran, 2 Feb 1971) = Wetlands -> World Wetlands Day is celebrated every 2 February.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Wetlands."
         },
         {
           "_dbId": "m27_2_g22",
@@ -1813,7 +1813,7 @@
           "ans": 3,
           "shortcut": "O negative lacks A, B, and Rh antigens on RBCs (so no recipient antibody attack); AB positive is the universal recipient.",
           "shortcutWhy": "Watch the Rh trap: O NEGATIVE (not O positive) is the true universal RBC donor.",
-          "sol": "O negative red blood cells carry no A, B, or Rh(D) surface antigens, making O negative the universal RBC donor."
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: O negative red blood cells carry no A, B, or Rh(D) surface antigens, making O negative the universal RBC donor.\nExam Shortcut: O negative lacks A, B, and Rh antigens on RBCs (so no recipient antibody attack); AB positive is the universal recipient.\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (D) O negative."
         },
         {
           "_dbId": "m27_2_g25",
@@ -1831,7 +1831,7 @@
           "ans": 0,
           "shortcut": "Mirror-digit trick: President's Ordinance = Article 123; Governor's Ordinance = Article 213 (swap 1 and 2!).",
           "shortcutWhy": "Article 123 grants ordinance-making power to the President (Article 213 is for Governors).",
-          "sol": "Article 123 empowers the President to promulgate ordinances during the recess of Parliament."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 123 empowers the President to promulgate ordinances during the recess of Parliament.\nExam Shortcut: Mirror-digit trick: President's Ordinance = Article 123; Governor's Ordinance = Article 213 (swap 1 and 2!).\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Article 123."
         }
       ]
     }

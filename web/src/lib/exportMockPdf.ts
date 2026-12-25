@@ -140,11 +140,12 @@ export async function exportMockAnalysisPdf(
   });
   y += 18;
 
-  // Time-Management Diagnostic
+  // Time-Management Diagnostic + Estimated Cutoff Band
   let fastRight = 0;
   let slowRight = 0;
   let hurryMiss = 0;
   let timeSink = 0;
+  let skipSaveSec = 0;
   for (const it of report.items) {
     if (it.userAns === null) continue;
     const ok = it.userAns === it.question.ans;
@@ -152,22 +153,42 @@ export async function exportMockAnalysisPdf(
     else if (ok && it.timeSpent > 45) slowRight++;
     else if (!ok && it.timeSpent <= 20) hurryMiss++;
     else if (!ok && it.timeSpent > 45) timeSink++;
+    if (!ok && it.timeSpent > 50) skipSaveSec += it.timeSpent - 20;
   }
-  ensureSpace(58);
+  const scorePct = Math.max(0, Math.min(100, (report.rawScore / Math.max(1, report.maxScore)) * 100));
+  const estPctile = Math.min(99.9, Math.max(1, Math.round(scorePct * 1.12 * 10) / 10));
+  const cuts = report.paper.tier === 'T2'
+    ? [['UR', 325], ['OBC', 308], ['EWS', 302], ['SC', 282], ['ST', 268]] as const
+    : [['UR', 148], ['OBC', 138], ['EWS', 134], ['SC', 118], ['ST', 108]] as const;
+  const isFullPaper = report.maxScore >= 180;
+  const scaledScore = isFullPaper ? report.rawScore : (report.rawScore / Math.max(1, report.maxScore)) * (report.paper.tier === 'T2' ? 390 : 200);
+  const cutoffLine = cuts
+    .map(([cat, req]) => `${cat} ${scaledScore >= req ? 'PASS' : 'MISS'} (${req})`)
+    .join('  |  ');
+
+  ensureSpace(78);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11.5);
   doc.setTextColor(17, 24, 39);
-  doc.text('Real-Exam Time Diagnostic', margin, y);
+  doc.text('Real-Exam Pacing & Cutoff Simulator', margin, y);
   y += 14;
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(51, 65, 85);
   doc.text(
-    `Fast & Right (<=30s): ${fastRight}   |   Slow & Right (>45s): ${slowRight}   |   Hurry Miss (<=20s wrong): ${hurryMiss}   |   Time Sink (>45s wrong): ${timeSink}`,
+    `Fast & Right (<=30s): ${fastRight}  |  Slow & Right (>45s): ${slowRight}  |  Hurry Miss (<=20s wrong): ${hurryMiss}  |  Time Sink (>45s wrong): ${timeSink}`,
     margin,
     y
   );
-  y += 24;
+  y += 13;
+  doc.text(
+    `Est. Percentile: ~${estPctile}%ile  |  2-Round Skip-Save Est: ~${Math.round(skipSaveSec)}s recoverable on >50s misses`,
+    margin,
+    y
+  );
+  y += 13;
+  doc.text(pdfSafe(`Projected Category Cutoffs: ${cutoffLine}`), margin, y);
+  y += 22;
 
   // Detailed Solutions (Wrong + Skipped prioritized first, then Correct)
   doc.setFont('helvetica', 'bold');

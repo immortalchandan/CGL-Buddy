@@ -100,7 +100,7 @@
           "ans": 0,
           "shortcut": "sec θ - tan θ = 1/4 => sec θ = 17/8, tan θ = 15/8",
           "shortcutWhy": "Reciprocal identity sec^2 - tan^2 = 1 solves in 2 lines.",
-          "sol": "sec θ + tan θ = 4 and sec θ - tan θ = 1/4. Adding gives 2 sec θ = 17/4 => sec θ = 17/8, tan θ = 15/8. Hence sin θ = tan θ / sec θ = 15/17."
+          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: sec θ + tan θ = 4 and sec θ - tan θ = 1/4. Adding gives 2 sec θ = 17/4 => sec θ = 17/8, tan θ = 15/8. Hence sin θ = tan θ / sec θ = 15/17.\nExam Shortcut: sec θ - tan θ = 1/4 => sec θ = 17/8, tan θ = 15/8\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (A) 15/17."
         },
         {
           "_dbId": "m27_3_q6",
@@ -136,7 +136,7 @@
           "ans": 1,
           "shortcut": "Total work = LCM(12,18) = 36 units; A=3/day, B=2/day",
           "shortcutWhy": "LCM unit method eliminates fractions.",
-          "sol": "Total work = 36. In 4 days A+B do 4×(3+2) = 20 units. Remaining = 16 units. B alone takes 16 / 2 = 8 days."
+          "sol": "Concept: Quant — Time & Work (SSC CGL 2025/26 pattern).\nStep-by-Step: Total work = 36. In 4 days A+B do 4×(3+2) = 20 units. Remaining = 16 units. B alone takes 16 / 2 = 8 days.\nExam Shortcut: Total work = LCM(12,18) = 36 units; A=3/day, B=2/day\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 8 days."
         },
         {
           "_dbId": "m27_3_q8",
@@ -154,7 +154,7 @@
           "ans": 1,
           "shortcut": "Stream = (Downstream - Upstream) / 2",
           "shortcutWhy": "Direct difference of speeds divided by 2.",
-          "sol": "Downstream = 36/3 = 12 km/h; Upstream = 24/4 = 6 km/h. Stream speed = (12 - 6)/2 = 3 km/h."
+          "sol": "Concept: Quant — Boats & Streams (SSC CGL 2025/26 pattern).\nStep-by-Step: Downstream = 36/3 = 12 km/h; Upstream = 24/4 = 6 km/h. Stream speed = (12 - 6)/2 = 3 km/h.\nExam Shortcut: Stream = (Downstream - Upstream) / 2\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 3 km/h."
         },
         {
           "_dbId": "m27_3_q9",
@@ -190,7 +190,7 @@
           "ans": 1,
           "shortcut": "Area(ABC)/Area(ADE) = (AB/AD)^2 = (9/3)^2 = 9",
           "shortcutWhy": "Similar triangles have areas in the square of side ratio.",
-          "sol": "AB = 3 + 6 = 9 cm. Area(ABC) = 12 × (9/3)^2 = 108 sq. cm. Area(trapezium DBCE) = 108 - 12 = 96 sq. cm."
+          "sol": "Concept: Quant — Geometry - Triangles (SSC CGL 2025/26 pattern).\nStep-by-Step: AB = 3 + 6 = 9 cm. Area(ABC) = 12 × (9/3)^2 = 108 sq. cm. Area(trapezium DBCE) = 108 - 12 = 96 sq. cm.\nExam Shortcut: Area(ABC)/Area(ADE) = (AB/AD)^2 = (9/3)^2 = 9\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 96 sq. cm."
         },
         {
           "_dbId": "m27_3_q11",
@@ -208,7 +208,7 @@
           "ans": 0,
           "shortcut": "Equalize total parts: 5:3 = 10:6 (total 16), add to 7:9 (total 16)",
           "shortcutWhy": "Equalizing total volume parts allows direct addition.",
-          "sol": "Vessel 1: 10:6 (16 parts). Vessel 2: 7:9 (16 parts). Combined milk:water = (10+7):(6+9) = 17 : 15."
+          "sol": "Concept: Quant — Mixtures & Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Vessel 1: 10:6 (16 parts). Vessel 2: 7:9 (16 parts). Combined milk:water = (10+7):(6+9) = 17 : 15.\nExam Shortcut: Equalize total parts: 5:3 = 10:6 (total 16), add to 7:9 (total 16)\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (A) 17 : 15."
         },
         {
           "_dbId": "m27_3_q12",
@@ -226,7 +226,7 @@
           "ans": 1,
           "shortcut": "Divisible by 8 => 72y div by 8 => y=0 or 8; check sum mod 9",
           "shortcutWhy": "Split 72 into coprime factors 8 and 9.",
-          "sol": "72 = 8 × 9. For 72y divisible by 8, y = 0 or 8. Sum of known digits = 5+4+8+7+2 = 26. For y=0: 26+x div by 9 => x=1. For y=8: 34+x div by 9 => x=2 (largest x). Thus 3x + 2y = 3(2) + 2(8) = 22."
+          "sol": "Concept: Quant — Number System (SSC CGL 2025/26 pattern).\nStep-by-Step: 72 = 8 × 9. For 72y divisible by 8, y = 0 or 8. Sum of known digits = 5+4+8+7+2 = 26. For y=0: 26+x div by 9 => x=1. For y=8: 34+x div by 9 => x=2 (largest x). Thus 3x + 2y = 3(2) + 2(8) = 22.\nExam Shortcut: Divisible by 8 => 72y div by 8 => y=0 or 8; check sum mod 9\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 22."
         },
         {
           "_dbId": "m27_3_q13",
@@ -316,7 +316,7 @@
           "ans": 2,
           "shortcut": "Q3 share = 180 / (120+150+180+150) * 100",
           "shortcutWhy": "Sum denominator cleanly to 600.",
-          "sol": "Total annual revenue = 120 + 150 + 180 + 150 = 600 crore. Q3 share = (180 / 600) × 100 = 30%."
+          "sol": "Concept: Quant — Data Interpretation (SSC CGL 2025/26 pattern).\nStep-by-Step: Total annual revenue = 120 + 150 + 180 + 150 = 600 crore. Q3 share = (180 / 600) × 100 = 30%.\nExam Shortcut: Q3 share = 180 / (120+150+180+150) * 100\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (C) 30%."
         },
         {
           "_dbId": "m27_3_q18",
@@ -334,7 +334,7 @@
           "ans": 1,
           "shortcut": "Relative speed = (54+36) * 5/18 = 25 m/s; total dist = 300 m",
           "shortcutWhy": "Convert km/h to m/s via × 5/18.",
-          "sol": "Total distance = 160 + 140 = 300 m. Relative speed = 90 × 5/18 = 25 m/s. Time = 300 / 25 = 12 sec."
+          "sol": "Concept: Quant — Speed, Time & Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Total distance = 160 + 140 = 300 m. Relative speed = 90 × 5/18 = 25 m/s. Time = 300 / 25 = 12 sec.\nExam Shortcut: Relative speed = (54+36) * 5/18 = 25 m/s; total dist = 300 m\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 12 sec."
         },
         {
           "_dbId": "m27_3_q19",
@@ -442,7 +442,7 @@
           "ans": 2,
           "shortcut": "Side = sqrt((d1/2)^2 + (d2/2)^2) = sqrt(8^2 + 15^2) = 17",
           "shortcutWhy": "Pythagorean triple (8, 15, 17) gives side directly.",
-          "sol": "Half-diagonals are 8 cm and 15 cm. Side = sqrt(8^2 + 15^2) = 17 cm. Perimeter = 4 × 17 = 68 cm."
+          "sol": "Concept: Quant — Mensuration 2D (SSC CGL 2025/26 pattern).\nStep-by-Step: Half-diagonals are 8 cm and 15 cm. Side = sqrt(8^2 + 15^2) = 17 cm. Perimeter = 4 × 17 = 68 cm.\nExam Shortcut: Side = sqrt((d1/2)^2 + (d2/2)^2) = sqrt(8^2 + 15^2) = 17\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (C) 68 cm."
         },
         {
           "_dbId": "m27_3_q25",
@@ -485,7 +485,7 @@
           "ans": 0,
           "shortcut": "Choose proportionate, constructive fixes over extreme shutdowns",
           "shortcutWhy": "Eduquity situational logic rewards practical operational remedies.",
-          "sol": "GPS monitoring and live tracking directly solve skipped-stop accountability (I follows). Shutting down all feeder routes harms commuters disproportionately (II does not follow)."
+          "sol": "Concept: Reasoning — Course of Action (SSC CGL 2025/26 pattern).\nStep-by-Step: GPS monitoring and live tracking directly solve skipped-stop accountability (I follows). Shutting down all feeder routes harms commuters disproportionately (II does not follow).\nExam Shortcut: Choose proportionate, constructive fixes over extreme shutdowns\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) Only I follows."
         },
         {
           "_dbId": "m27_3_r2",
@@ -503,7 +503,7 @@
           "ans": 1,
           "shortcut": "Compute Original (18) and Swapped (36) separately, then subtract",
           "shortcutWhy": "BODMAS order must be strictly preserved after swapping.",
-          "sol": "Original: (24 ÷ 6) × 4 + 10 - 8 = 16 + 2 = 18. Swapped: 24 × 6 ÷ 4 + 10 - 8 = 36 + 2 = 38. Change = 38 - 18 = +20."
+          "sol": "Concept: Reasoning — Operator-Swap Delta (SSC CGL 2025/26 pattern).\nStep-by-Step: Original: (24 ÷ 6) × 4 + 10 - 8 = 16 + 2 = 18. Swapped: 24 × 6 ÷ 4 + 10 - 8 = 36 + 2 = 38. Change = 38 - 18 = +20.\nExam Shortcut: Compute Original (18) and Swapped (36) separately, then subtract\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) +20."
         },
         {
           "_dbId": "m27_3_r3",
@@ -521,7 +521,7 @@
           "ans": 0,
           "shortcut": "1st & last letters -> alphabetical position; middle letters alternate lower/UPPER",
           "shortcutWhy": "Check boundary encoding first, then alternating case pattern.",
-          "sol": "P=16, T=20; middle L-A-N-E becomes l-A-n-E. For SILVER: S=19, R=18; middle I-L-V-E becomes i-L-v-E => 19iLvE18."
+          "sol": "Concept: Reasoning — Mixed-Case Coding (SSC CGL 2025/26 pattern).\nStep-by-Step: P=16, T=20; middle L-A-N-E becomes l-A-n-E. For SILVER: S=19, R=18; middle I-L-V-E becomes i-L-v-E => 19iLvE18.\nExam Shortcut: 1st & last letters -> alphabetical position; middle letters alternate lower/UPPER\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 19iLvE18."
         },
         {
           "_dbId": "m27_3_r4",
@@ -557,7 +557,7 @@
           "ans": 2,
           "shortcut": "Check mandatory conditions first, then map failed criterion to exception",
           "shortcutWhy": "Exception triggers cleanly when only (iii) fails and publications ≥ 2.",
-          "sol": "Rohan meets (i) 72% ≥ 65% and (ii) 26 ≤ 28, fails (iii) GATE, but has 3 ≥ 2 publications => Referred to Dean."
+          "sol": "Concept: Reasoning — Eligibility Decision-Tree (SSC CGL 2025/26 pattern).\nStep-by-Step: Rohan meets (i) 72% ≥ 65% and (ii) 26 ≤ 28, fails (iii) GATE, but has 3 ≥ 2 publications => Referred to Dean.\nExam Shortcut: Check mandatory conditions first, then map failed criterion to exception\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Referred to Dean."
         },
         {
           "_dbId": "m27_3_r6",
@@ -575,7 +575,7 @@
           "ans": 0,
           "shortcut": "Gadgets overlapping Waterproof can never be Cheap => I definitely follows",
           "shortcutWhy": "No direct link exists between Laptops and Waterproof.",
-          "sol": "Since some gadgets are waterproof and no waterproof item is cheap, those gadgets cannot be cheap (I follows). Laptops and waterproof have no guaranteed overlap (II does not follow)."
+          "sol": "Concept: Reasoning — 3-Statement Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: Since some gadgets are waterproof and no waterproof item is cheap, those gadgets cannot be cheap (I follows). Laptops and waterproof have no guaranteed overlap (II does not follow).\nExam Shortcut: Gadgets overlapping Waterproof can never be Cheap => I definitely follows\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) Only I follows."
         },
         {
           "_dbId": "m27_3_r7",
@@ -611,7 +611,7 @@
           "ans": 1,
           "shortcut": "Common face (2) in identical position => corresponding faces are opposite",
           "shortcutWhy": "Same-position common face rule gives instant opposite pairs.",
-          "sol": "Since 2 is in the same position in both views and 4 aligns with 5, 4 is opposite to 5."
+          "sol": "Concept: Reasoning — Dice Opposite Faces (SSC CGL 2025/26 pattern).\nStep-by-Step: Since 2 is in the same position in both views and 4 aligns with 5, 4 is opposite to 5.\nExam Shortcut: Common face (2) in identical position => corresponding faces are opposite\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) 5."
         },
         {
           "_dbId": "m27_3_r9",
@@ -629,7 +629,7 @@
           "ans": 1,
           "shortcut": "Trace generations: P(F) = sister of Q(M) = father of R(F) = mother of S",
           "shortcutWhy": "P is S's maternal grandfather's sister -> Great-Aunt.",
-          "sol": "R is mother of S, Q is father of R (S's maternal grandfather), and P is sister of Q => P is S's Great-Aunt (Paternal Great-Aunt / Grand-aunt)."
+          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: R is mother of S, Q is father of R (S's maternal grandfather), and P is sister of Q => P is S's Great-Aunt (Paternal Great-Aunt / Grand-aunt).\nExam Shortcut: Trace generations: P(F) = sister of Q(M) = father of R(F) = mother of S\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Paternal Great-Aunt."
         },
         {
           "_dbId": "m27_3_r10",
@@ -665,7 +665,7 @@
           "ans": 0,
           "shortcut": "Fix F at pos 6, E at pos 5 => A(1), B(2), C(3), D(4), E(5), F(6)",
           "shortcutWhy": "Anchor extreme-end clues first.",
-          "sol": "F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C."
+          "sol": "Concept: Reasoning — Seating Arrangement (SSC CGL 2025/26 pattern).\nStep-by-Step: F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C.\nExam Shortcut: Fix F at pos 6, E at pos 5 => A(1), B(2), C(3), D(4), E(5), F(6)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) D."
         },
         {
           "_dbId": "m27_3_r12",
@@ -683,7 +683,7 @@
           "ans": 1,
           "shortcut": "2027 (+1 odd day) + 2028 leap Feb (+2 odd days) = +3 days",
           "shortcutWhy": "Count leap Feb 29 between the two dates.",
-          "sol": "2026 to 2027 adds 1 day (Sunday); 2027 to 2028 crosses Feb 29, 2028, adding 2 days => Tuesday."
+          "sol": "Concept: Reasoning — Calendar Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: 2026 to 2027 adds 1 day (Sunday); 2027 to 2028 crosses Feb 29, 2028, adding 2 days => Tuesday.\nExam Shortcut: 2027 (+1 odd day) + 2028 leap Feb (+2 odd days) = +3 days\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (B) Tuesday."
         },
         {
           "_dbId": "m27_3_r13",
@@ -737,7 +737,7 @@
           "ans": 3,
           "shortcut": "Check step differences: +2,+2,+2 vs +2,+2,+4",
           "shortcutWhy": "Compare consecutive letter position gaps.",
-          "sol": "BDFH (+2,+2,+2), MOQS (+2,+2,+2), TVXZ (+2,+2,+2), whereas CEGK has G(7)->K(11) = +4."
+          "sol": "Concept: Reasoning — Letter Cluster Odd-One (SSC CGL 2025/26 pattern).\nStep-by-Step: BDFH (+2,+2,+2), MOQS (+2,+2,+2), TVXZ (+2,+2,+2), whereas CEGK has G(7)->K(11) = +4.\nExam Shortcut: Check step differences: +2,+2,+2 vs +2,+2,+4\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) CEGK."
         },
         {
           "_dbId": "m27_3_r16",
@@ -809,7 +809,7 @@
           "ans": 0,
           "shortcut": "Every Surgeon is a Doctor; Tennis Players can be either or neither",
           "shortcutWhy": "Check subset containment first.",
-          "sol": "All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors."
+          "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors.\nExam Shortcut: Every Surgeon is a Doctor; Tennis Players can be either or neither\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) All Surgeons inside Doctors; Tennis Players intersects both."
         },
         {
           "_dbId": "m27_3_r20",
@@ -827,7 +827,7 @@
           "ans": 2,
           "shortcut": "Base 2 diagonals = 8 triangles; mid-segment splits 2 opposite small triangles into 4 more => 8 + 4 = 12",
           "shortcutWhy": "Add newly created triangles from the extra line systematically.",
-          "sol": "A square with both diagonals has 8 triangles (4 small + 4 half-square). Drawing one mid-segment through the center splits two opposite small triangles into 2+2 = 4 extra triangles => 12 total."
+          "sol": "Concept: Reasoning — Counting Triangles (SSC CGL 2025/26 pattern).\nStep-by-Step: A square with both diagonals has 8 triangles (4 small + 4 half-square). Drawing one mid-segment through the center splits two opposite small triangles into 2+2 = 4 extra triangles => 12 total.\nExam Shortcut: Base 2 diagonals = 8 triangles; mid-segment splits 2 opposite small triangles into 4 more => 8 + 4 = 12\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) 12."
         },
         {
           "_dbId": "m27_3_r21",
@@ -845,7 +845,7 @@
           "ans": 2,
           "shortcut": "Both the goal (saving cost) and the premise (lower consumption) underlie the appeal",
           "shortcutWhy": "Test negation of each assumption against the statement.",
-          "sol": "The advisory assumes municipalities care about lowering bills (I) and that LEDs draw less electricity than current lamps (II). Both are implicit."
+          "sol": "Concept: Reasoning — Statement & Assumption (SSC CGL 2025/26 pattern).\nStep-by-Step: The advisory assumes municipalities care about lowering bills (I) and that LEDs draw less electricity than current lamps (II). Both are implicit.\nExam Shortcut: Both the goal (saving cost) and the premise (lower consumption) underlie the appeal\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Both I and II are implicit."
         },
         {
           "_dbId": "m27_3_r22",
@@ -863,7 +863,7 @@
           "ans": 2,
           "shortcut": "P > Q ≥ R = S => P > S; R = S < T ≤ U => R < U",
           "shortcutWhy": "Strict inequality dominates weak inequality along a single direction.",
-          "sol": "From P > Q ≥ R = S, P > S is definitely true. From R = S < T ≤ U, U > R is definitely true. Both follow."
+          "sol": "Concept: Reasoning — Mathematical Inequality (SSC CGL 2025/26 pattern).\nStep-by-Step: From P > Q ≥ R = S, P > S is definitely true. From R = S < T ≤ U, U > R is definitely true. Both follow.\nExam Shortcut: P > Q ≥ R = S => P > S; R = S < T ≤ U => R < U\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Both I and II are true."
         },
         {
           "_dbId": "m27_3_r23",
@@ -881,7 +881,7 @@
           "ans": 0,
           "shortcut": "Chroma(5) < Chronic(2) < Chronicle(1) < Chronol(3) < Chronom(4)",
           "shortcutWhy": "Compare at the first differing letter (5th/8th).",
-          "sol": "Chromatic (5) -> Chronic (2) -> Chronicle (1) -> Chronology (3) -> Chronometer (4) => 5, 2, 1, 3, 4."
+          "sol": "Concept: Reasoning — Word Matrix / Dictionary (SSC CGL 2025/26 pattern).\nStep-by-Step: Chromatic (5) -> Chronic (2) -> Chronicle (1) -> Chronology (3) -> Chronometer (4) => 5, 2, 1, 3, 4.\nExam Shortcut: Chroma(5) < Chronic(2) < Chronicle(1) < Chronol(3) < Chronom(4)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) 5, 2, 1, 3, 4."
         },
         {
           "_dbId": "m27_3_r24",
@@ -917,7 +917,7 @@
           "ans": 2,
           "shortcut": "Positive statements allow full containment as a valid possibility",
           "shortcutWhy": "When no negative restriction exists, 'all A being B is a possibility' holds.",
-          "sol": "Some rivers are canals and all canals are navigable => some rivers are navigable (I follows). With no negative constraint, all rivers could be navigable (II follows)."
+          "sol": "Concept: Reasoning — Syllogism - Possibility (SSC CGL 2025/26 pattern).\nStep-by-Step: Some rivers are canals and all canals are navigable => some rivers are navigable (I follows). With no negative constraint, all rivers could be navigable (II follows).\nExam Shortcut: Positive statements allow full containment as a valid possibility\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) Both I and II follow."
         }
       ]
     },
@@ -942,7 +942,7 @@
           "ans": 2,
           "shortcut": "Scarcely / Hardly pairs with 'when', never 'than'",
           "shortcutWhy": "Correlative conjunction pair rule.",
-          "sol": "'Scarcely' takes 'when' (not 'than'). Segment C should be 'when the regional branch submitted'."
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Scarcely' takes 'when' (not 'than'). Segment C should be 'when the regional branch submitted'.\nExam Shortcut: Scarcely / Hardly pairs with 'when', never 'than'\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) than the regional branch submitted."
         },
         {
           "_dbId": "m27_3_e2",
@@ -960,7 +960,7 @@
           "ans": 1,
           "shortcut": "Active voice 'comprise' does NOT take 'of'",
           "shortcutWhy": "Use 'comprises' or 'is composed of / consists of'.",
-          "sol": "'Comprise' already means 'consist of', so active 'comprises' is concise and grammatically correct."
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Comprise' already means 'consist of', so active 'comprises' is concise and grammatically correct.\nExam Shortcut: Active voice 'comprise' does NOT take 'of'\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) comprises."
         },
         {
           "_dbId": "m27_3_e3",
@@ -978,7 +978,7 @@
           "ans": 0,
           "shortcut": "Cause (Q) -> Response 'Consequently' (P) -> Mechanism (R) -> 'This natural barrier' (S)",
           "shortcutWhy": "Link 'Consequently' and 'This natural barrier' to their antecedents.",
-          "sol": "Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS."
+          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS.\nExam Shortcut: Cause (Q) -> Response 'Consequently' (P) -> Mechanism (R) -> 'This natural barrier' (S)\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) QPRS."
         },
         {
           "_dbId": "m27_3_e4",
@@ -1014,7 +1014,7 @@
           "ans": 1,
           "shortcut": "Negative imperative 'Do not + V1' -> 'not to + V1'; 'is' -> 'was'",
           "shortcutWhy": "Backshift subordinate tense and use 'not to'.",
-          "sol": "Negative imperatives take 'not to + V1' and 'is running' backshifts to 'was running'."
+          "sol": "Concept: English — Direct / Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Negative imperatives take 'not to + V1' and 'is running' backshifts to 'was running'.\nExam Shortcut: Negative imperative 'Do not + V1' -> 'not to + V1'; 'is' -> 'was'\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) The supervisor instructed the trainees not to leave the laboratory unattended while the centrifuge was running.."
         },
         {
           "_dbId": "m27_3_e6",
@@ -1158,7 +1158,7 @@
           "ans": 1,
           "shortcut": "'By whom + was + V3' -> 'Who + V2'",
           "shortcutWhy": "Simple past passive reverts to simple past active.",
-          "sol": "'By whom was ... painted?' in simple past passive becomes 'Who painted this intricate mural?'"
+          "sol": "Concept: English — Active / Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: 'By whom was ... painted?' in simple past passive becomes 'Who painted this intricate mural?'\nExam Shortcut: 'By whom + was + V3' -> 'Who + V2'\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (B) Who painted this intricate mural?."
         },
         {
           "_dbId": "m27_3_e14",
@@ -1212,7 +1212,7 @@
           "ans": 3,
           "shortcut": "Type-3 Conditional: Had + V3, ... would have + V3",
           "shortcutWhy": "Passive Type-3 conditional is already grammatically exact.",
-          "sol": "'Had he checked ... he would not have been caught' is a valid Type-3 conditional. No improvement needed."
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Had he checked ... he would not have been caught' is a valid Type-3 conditional. No improvement needed.\nExam Shortcut: Type-3 Conditional: Had + V3, ... would have + V3\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (D) No improvement."
         },
         {
           "_dbId": "m27_3_e17",
@@ -1266,7 +1266,7 @@
           "ans": 0,
           "shortcut": "Exclamatory 'What a...' -> 'exclaimed that ... very ...' + past tense",
           "shortcutWhy": "Convert exclamatory word order to assertive order.",
-          "sol": "Exclamatory sentences become assertive clauses introduced by 'exclaimed that', with 'offers' backshifted to 'offered'."
+          "sol": "Concept: English — Direct / Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Exclamatory sentences become assertive clauses introduced by 'exclaimed that', with 'offers' backshifted to 'offered'.\nExam Shortcut: Exclamatory 'What a...' -> 'exclaimed that ... very ...' + past tense\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) Ananya exclaimed that the valley offered a very breathtaking view.."
         },
         {
           "_dbId": "m27_3_e20",
@@ -1320,7 +1320,7 @@
           "ans": 0,
           "shortcut": "Opening (Q) -> Elaboration (S) -> Contrast 'however' (P) -> Conclusion 'therefore' (R)",
           "shortcutWhy": "Follow discourse markers: however (contrast), therefore (conclusion).",
-          "sol": "Q introduces open portals, S gives examples, P introduces the metadata challenge ('however'), and R concludes ('therefore') => QSPR."
+          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces open portals, S gives examples, P introduces the metadata challenge ('however'), and R concludes ('therefore') => QSPR.\nExam Shortcut: Opening (Q) -> Elaboration (S) -> Contrast 'however' (P) -> Conclusion 'therefore' (R)\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (A) QSPR."
         },
         {
           "_dbId": "m27_3_e23",
@@ -1356,7 +1356,7 @@
           "ans": 2,
           "shortcut": "Perseverance (a-n-c-e); others are Maintenance, Millennium, Supersede",
           "shortcutWhy": "Verify each suffix carefully.",
-          "sol": "'Perseverance' is spelt correctly. The others should be Maintenance, Millennium, and Supersede."
+          "sol": "Concept: English — Spelling Check (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Perseverance' is spelt correctly. The others should be Maintenance, Millennium, and Supersede.\nExam Shortcut: Perseverance (a-n-c-e); others are Maintenance, Millennium, Supersede\nCommon Trap: Match tense/voice/synonym vs antonym instruction precisely before picking. Correct: (C) Perseverance."
         },
         {
           "_dbId": "m27_3_e25",
@@ -1399,7 +1399,7 @@
           "ans": 0,
           "shortcut": "Art 280 = Finance Commission; recommendations are ADVISORY, not binding",
           "shortcutWhy": "Classic Eduquity 2-statement Polity trap.",
-          "sol": "Statement I is correct (Article 280). Statement II is incorrect because Finance Commission recommendations are advisory in nature."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 280). Statement II is incorrect because Finance Commission recommendations are advisory in nature.\nExam Shortcut: Art 280 = Finance Commission; recommendations are ADVISORY, not binding\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         },
         {
           "_dbId": "m27_3_g2",
@@ -1417,7 +1417,7 @@
           "ans": 2,
           "shortcut": "2nd Plan = Mahalanobis (heavy industry); 1978-80 = Janata Govt Rolling Plan",
           "shortcutWhy": "Five-Year Plans appeared repeatedly in 2026 Tier-1 shifts.",
-          "sol": "Both statements are correct: the 2nd FYP followed the P.C. Mahalanobis model, and the Rolling Plan operated during 1978–80."
+          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct: the 2nd FYP followed the P.C. Mahalanobis model, and the Rolling Plan operated during 1978–80.\nExam Shortcut: 2nd Plan = Mahalanobis (heavy industry); 1978-80 = Janata Govt Rolling Plan\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g3",
@@ -1435,7 +1435,7 @@
           "ans": 2,
           "shortcut": "Montreal = ODS (CFCs); Kigali = HFCs (potent GHGs)",
           "shortcutWhy": "High-frequency environmental treaty pairing.",
-          "sol": "Both statements are correct: Montreal Protocol phases out ODS, and Kigali Amendment phases down HFCs."
+          "sol": "Concept: GA — Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct: Montreal Protocol phases out ODS, and Kigali Amendment phases down HFCs.\nExam Shortcut: Montreal = ODS (CFCs); Kigali = HFCs (potent GHGs)\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g4",
@@ -1453,7 +1453,7 @@
           "ans": 0,
           "shortcut": "Amara-nayaka = Vijayanagara military commanders; Krishnadevaraya = TULU VA dynasty",
           "shortcutWhy": "Dynasty swap is a classic SSC multi-statement trap.",
-          "sol": "Statement I is correct. Statement II is incorrect because Krishnadevaraya belonged to the Tuluva dynasty, not the Sangama dynasty."
+          "sol": "Concept: GA — History - Medieval (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect because Krishnadevaraya belonged to the Tuluva dynasty, not the Sangama dynasty.\nExam Shortcut: Amara-nayaka = Vijayanagara military commanders; Krishnadevaraya = TULU VA dynasty\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         },
         {
           "_dbId": "m27_3_g5",
@@ -1471,7 +1471,7 @@
           "ans": 0,
           "shortcut": "Mahanadi flows EAST into the Bay of Bengal => eliminate 3",
           "shortcutWhy": "3-statement elimination: spotting one false statement solves instantly.",
-          "sol": "Statements 1 and 2 are correct. Statement 3 is incorrect because the Mahanadi empties into the Bay of Bengal."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct. Statement 3 is incorrect because the Mahanadi empties into the Bay of Bengal.\nExam Shortcut: Mahanadi flows EAST into the Bay of Bengal => eliminate 3\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only."
         },
         {
           "_dbId": "m27_3_g6",
@@ -1507,7 +1507,7 @@
           "ans": 1,
           "shortcut": "Ravanahatha = bowed fiddle of Rajasthan & Gujarat",
           "shortcutWhy": "Folk instruments featured heavily in 2026 CGL GA.",
-          "sol": "Ravanahatha is an ancient bowed string instrument traditionally played by folk musicians (Bhopas) in Rajasthan."
+          "sol": "Concept: GA — Art & Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Ravanahatha is an ancient bowed string instrument traditionally played by folk musicians (Bhopas) in Rajasthan.\nExam Shortcut: Ravanahatha = bowed fiddle of Rajasthan & Gujarat\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Rajasthan."
         },
         {
           "_dbId": "m27_3_g8",
@@ -1561,7 +1561,7 @@
           "ans": 0,
           "shortcut": "Chauri Chaura (1922) ended Non-Cooperation Movement, NOT Civil Disobedience",
           "shortcutWhy": "Verify movement names carefully.",
-          "sol": "Statements 1 and 2 are correct. Statement 3 is incorrect because Chauri Chaura (1922) halted the Non-Cooperation Movement."
+          "sol": "Concept: GA — History - Modern (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct. Statement 3 is incorrect because Chauri Chaura (1922) halted the Non-Cooperation Movement.\nExam Shortcut: Chauri Chaura (1922) ended Non-Cooperation Movement, NOT Civil Disobedience\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only."
         },
         {
           "_dbId": "m27_3_g11",
@@ -1579,7 +1579,7 @@
           "ans": 0,
           "shortcut": "CONVEX mirror always forms virtual & diminished image, not concave",
           "shortcutWhy": "Mirror type swap check.",
-          "sol": "Statement I is correct. Statement II is incorrect because it describes a convex mirror; a concave mirror forms real or virtual images depending on object distance."
+          "sol": "Concept: GA — Science - Physics (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect because it describes a convex mirror; a concave mirror forms real or virtual images depending on object distance.\nExam Shortcut: CONVEX mirror always forms virtual & diminished image, not concave\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         },
         {
           "_dbId": "m27_3_g12",
@@ -1597,7 +1597,7 @@
           "ans": 1,
           "shortcut": "Keibul Lamjao (Manipur) = floating phumdis + Sangai deer",
           "shortcutWhy": "High-yield Northeast geography fact.",
-          "sol": "Keibul Lamjao National Park in Manipur floats on Loktak Lake and is the natural habitat of the brow-antlered Sangai deer."
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Keibul Lamjao National Park in Manipur floats on Loktak Lake and is the natural habitat of the brow-antlered Sangai deer.\nExam Shortcut: Keibul Lamjao (Manipur) = floating phumdis + Sangai deer\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Keibul Lamjao National Park."
         },
         {
           "_dbId": "m27_3_g13",
@@ -1633,7 +1633,7 @@
           "ans": 1,
           "shortcut": "President = 123; Governor = 213",
           "shortcutWhy": "Easy digit transposition mnemonic (1-2-3 vs 2-1-3).",
-          "sol": "Article 123 empowers the President to promulgate Ordinances; Article 213 grants the corresponding power to State Governors."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Article 123 empowers the President to promulgate Ordinances; Article 213 grants the corresponding power to State Governors.\nExam Shortcut: President = 123; Governor = 213\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Article 123."
         },
         {
           "_dbId": "m27_3_g15",
@@ -1651,7 +1651,7 @@
           "ans": 0,
           "shortcut": "Kuchipudi belongs to Andhra Pradesh (Bharatanatyam = Tamil Nadu)",
           "shortcutWhy": "Eliminate pair 3 immediately.",
-          "sol": "Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh."
+          "sol": "Concept: GA — Art & Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh.\nExam Shortcut: Kuchipudi belongs to Andhra Pradesh (Bharatanatyam = Tamil Nadu)\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) 1 and 2 only."
         },
         {
           "_dbId": "m27_3_g16",
@@ -1669,7 +1669,7 @@
           "ans": 0,
           "shortcut": "Great Bath = Mohenjo-daro, NOT Harappa",
           "shortcutWhy": "Classic IVC site-artifact swap.",
-          "sol": "Statement I is correct (Lothal dockyard). Statement II is incorrect because the Great Bath was found at Mohenjo-daro."
+          "sol": "Concept: GA — History - Ancient (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Lothal dockyard). Statement II is incorrect because the Great Bath was found at Mohenjo-daro.\nExam Shortcut: Great Bath = Mohenjo-daro, NOT Harappa\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         },
         {
           "_dbId": "m27_3_g17",
@@ -1687,7 +1687,7 @@
           "ans": 2,
           "shortcut": "NAQI 8: PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb (NO CO2)",
           "shortcutWhy": "Directly tested in Sept 2026 Tier-1 GA.",
-          "sol": "India's NAQI tracks 8 pollutants: PM10, PM2.5, NO2, SO2, CO, O3, NH3, and Pb. CO2 is not included."
+          "sol": "Concept: GA — Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: India's NAQI tracks 8 pollutants: PM10, PM2.5, NO2, SO2, CO, O3, NH3, and Pb. CO2 is not included.\nExam Shortcut: NAQI 8: PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb (NO CO2)\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Carbon Dioxide (CO2)."
         },
         {
           "_dbId": "m27_3_g18",
@@ -1705,7 +1705,7 @@
           "ans": 1,
           "shortcut": "Gross - Depreciation = Net",
           "shortcutWhy": "Core macroeconomics identity.",
-          "sol": "Subtracting depreciation (consumption of fixed capital) from Gross gives Net: NNP = GNP - Depreciation."
+          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: Subtracting depreciation (consumption of fixed capital) from Gross gives Net: NNP = GNP - Depreciation.\nExam Shortcut: Gross - Depreciation = Net\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Depreciation."
         },
         {
           "_dbId": "m27_3_g19",
@@ -1723,7 +1723,7 @@
           "ans": 2,
           "shortcut": "Swaran Singh Committee (42nd Amend, 10 duties) + 86th Amend (11th duty)",
           "shortcutWhy": "Both facts are standard Polity staples.",
-          "sol": "Both statements are correct. The 11th duty (education for children aged 6–14) was added by the 86th Amendment Act, 2002."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. The 11th duty (education for children aged 6–14) was added by the 86th Amendment Act, 2002.\nExam Shortcut: Swaran Singh Committee (42nd Amend, 10 duties) + 86th Amend (11th duty)\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g20",
@@ -1741,7 +1741,7 @@
           "ans": 2,
           "shortcut": "Vitamin B12 (Cyanocobalamin) -> Pernicious anaemia",
           "shortcutWhy": "Vitamin deficiency table is an evergreen SSC staple.",
-          "sol": "Vitamin B12 (cobalamin) deficiency impairs RBC maturation and myelin synthesis, causing pernicious anaemia."
+          "sol": "Concept: GA — Science - Biology (SSC CGL 2025/26 pattern).\nStep-by-Step: Vitamin B12 (cobalamin) deficiency impairs RBC maturation and myelin synthesis, causing pernicious anaemia.\nExam Shortcut: Vitamin B12 (Cyanocobalamin) -> Pernicious anaemia\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (C) Vitamin B12."
         },
         {
           "_dbId": "m27_3_g21",
@@ -1759,7 +1759,7 @@
           "ans": 1,
           "shortcut": "Subedar = executive/military; Diwan = revenue/finance",
           "shortcutWhy": "Mughal Suba administration was tested in 2026 CGL.",
-          "sol": "The provincial Diwan supervised revenue collection and expenditure directly under the central Diwan-i-Kul as a check on the Subedar."
+          "sol": "Concept: GA — History - Medieval (SSC CGL 2025/26 pattern).\nStep-by-Step: The provincial Diwan supervised revenue collection and expenditure directly under the central Diwan-i-Kul as a check on the Subedar.\nExam Shortcut: Subedar = executive/military; Diwan = revenue/finance\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Diwan."
         },
         {
           "_dbId": "m27_3_g22",
@@ -1795,7 +1795,7 @@
           "ans": 1,
           "shortcut": "Dronacharya = Guru/Coach; Arjuna = Athlete",
           "shortcutWhy": "Instituted in 1985 for coaches.",
-          "sol": "The Dronacharya Award honours eminent coaches who have produced medal winners at prestigious international events."
+          "sol": "Concept: GA — Sports & Awards (SSC CGL 2025/26 pattern).\nStep-by-Step: The Dronacharya Award honours eminent coaches who have produced medal winners at prestigious international events.\nExam Shortcut: Dronacharya = Guru/Coach; Arjuna = Athlete\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (B) Sports coaching."
         },
         {
           "_dbId": "m27_3_g24",
@@ -1831,7 +1831,7 @@
           "ans": 0,
           "shortcut": "ECI (Art 324) = Parliament, State Legislatures, President, VP; State Election Commission = Local bodies",
           "shortcutWhy": "ECI vs State Election Commission distinction.",
-          "sol": "Statement I is correct. Statement II is incorrect because Panchayat and Municipal elections are conducted by State Election Commissions (Art 243K/243ZA)."
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct. Statement II is incorrect because Panchayat and Municipal elections are conducted by State Election Commissions (Art 243K/243ZA).\nExam Shortcut: ECI (Art 324) = Parliament, State Legislatures, President, VP; State Election Commission = Local bodies\nCommon Trap: Watch closely for 'NOT', 'only', and similar-sounding Articles/Amendments/Acts. Correct: (A) Only I."
         }
       ]
     }

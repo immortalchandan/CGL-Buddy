@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, FileDown, Play, RefreshCw, XCircle } from 'lucide-react';
-import { CbtRunner, type CbtFinishedPayload } from '@/components/CbtRunner';
+import { ArrowLeft, CheckCircle2, FileDown, Play, RefreshCw, RotateCcw, Star, XCircle } from 'lucide-react';
+import {
+  ACTIVE_CBT_SAVE_KEY,
+  CbtRunner,
+  type CbtFinishedPayload,
+  type SavedCbtSnapshot,
+} from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
@@ -123,7 +128,7 @@ const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
 
 export function Mocks() {
   const qc = useQueryClient();
-  const { tierMode, hunterName, session, mockHistory, saveMockAttempt } = useAppStore();
+  const { tierMode, hunterName, session, mockHistory, saveMockAttempt, starredIds = [], toggleStarId } = useAppStore();
 
   const [mode, setMode] = useState<DailyMode>('FULL');
   const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
@@ -137,6 +142,15 @@ export function Mocks() {
 
   // Active CBT & Report state (persisted so reload doesn't lose Post-Mock Report)
   const [activePaper, setActivePaper] = useState<BuiltMockPaper | null>(null);
+  const [resumeSnap, setResumeSnap] = useState<SavedCbtSnapshot | null>(() => {
+    try {
+      const raw = localStorage.getItem(ACTIVE_CBT_SAVE_KEY);
+      return raw ? (JSON.parse(raw) as SavedCbtSnapshot) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [activeInitialSnap, setActiveInitialSnap] = useState<SavedCbtSnapshot | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'skipped' | 'correct'>('all');
   const [reviewSubj, setReviewSubj] = useState<string>('');
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
@@ -194,6 +208,8 @@ export function Mocks() {
 
   async function handleFinishMock(res: CbtFinishedPayload) {
     setActivePaper(null);
+    setActiveInitialSnap(null);
+    setResumeSnap(null);
     setReport(res);
     try {
       localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(res));
@@ -294,8 +310,18 @@ export function Mocks() {
       <CbtRunner
         paper={activePaper}
         candidateName={hunterName}
+        initialState={activeInitialSnap}
         onFinish={handleFinishMock}
-        onExit={() => setActivePaper(null)}
+        onExit={() => {
+          setActivePaper(null);
+          setActiveInitialSnap(null);
+          try {
+            const raw = localStorage.getItem(ACTIVE_CBT_SAVE_KEY);
+            setResumeSnap(raw ? (JSON.parse(raw) as SavedCbtSnapshot) : null);
+          } catch {
+            // ignore
+          }
+        }}
       />
     );
   }
@@ -323,6 +349,18 @@ export function Mocks() {
             Back to Mock Tests
           </button>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setReport(null);
+                setActiveInitialSnap(null);
+                setActivePaper(report.paper);
+              }}
+              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Re-attempt Full
+            </button>
             <button
               type="button"
               disabled={exportingPdf}
@@ -410,12 +448,13 @@ export function Mocks() {
             })}
           </div>
 
-          {/* Real-Exam Time-Management Diagnostic */}
+          {/* Real-Exam Time-Management Diagnostic + Percentile & Cutoff Simulator */}
           {(() => {
             let fastRight = 0;
             let slowRight = 0;
             let hurryMiss = 0;
             let timeSink = 0;
+            let skipSaveSec = 0;
             for (const it of report.items) {
               if (it.userAns === null) continue;
               const ok = it.userAns === it.question.ans;
@@ -423,24 +462,70 @@ export function Mocks() {
               else if (ok && it.timeSpent > 45) slowRight++;
               else if (!ok && it.timeSpent <= 20) hurryMiss++;
               else if (!ok && it.timeSpent > 45) timeSink++;
+              if (!ok && it.timeSpent > 50) skipSaveSec += it.timeSpent - 20;
             }
+            const scorePct = Math.max(0, Math.min(100, (report.rawScore / Math.max(1, report.maxScore)) * 100));
+            const estPctile = Math.min(99.9, Math.max(1, Math.round(scorePct * 1.12 * 10) / 10));
+            const isT2 = report.paper.tier === 'T2';
+            const scaledScore =
+              report.maxScore >= 180
+                ? report.rawScore
+                : (report.rawScore / Math.max(1, report.maxScore)) * (isT2 ? 390 : 200);
+            const cutoffs: ReadonlyArray<[string, number]> = isT2
+              ? [['UR', 325], ['OBC', 308], ['EWS', 302], ['SC', 282], ['ST', 268]]
+              : [['UR', 148], ['OBC', 138], ['EWS', 134], ['SC', 118], ['ST', 108]];
             return (
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="text-[10.5px]" style={{ color: 'var(--success)' }}>Fast &amp; Right (≤30s)</div>
-                  <div className="tabular-nums mt-0.5 text-base font-bold">{fastRight}</div>
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[10.5px]" style={{ color: 'var(--success)' }}>Fast &amp; Right (≤30s)</div>
+                    <div className="tabular-nums mt-0.5 text-base font-bold">{fastRight}</div>
+                  </div>
+                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[10.5px]" style={{ color: 'var(--accent)' }}>Slow &amp; Right (&gt;45s)</div>
+                    <div className="tabular-nums mt-0.5 text-base font-bold">{slowRight}</div>
+                  </div>
+                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[10.5px]" style={{ color: 'var(--warning)' }}>Hurry Miss (≤20s)</div>
+                    <div className="tabular-nums mt-0.5 text-base font-bold">{hurryMiss}</div>
+                  </div>
+                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[10.5px]" style={{ color: 'var(--danger)' }}>Time Sink (&gt;45s wrong)</div>
+                    <div className="tabular-nums mt-0.5 text-base font-bold">{timeSink}</div>
+                  </div>
                 </div>
-                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="text-[10.5px]" style={{ color: 'var(--accent)' }}>Slow &amp; Right (&gt;45s)</div>
-                  <div className="tabular-nums mt-0.5 text-base font-bold">{slowRight}</div>
-                </div>
-                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="text-[10.5px]" style={{ color: 'var(--warning)' }}>Hurry Miss (≤20s)</div>
-                  <div className="tabular-nums mt-0.5 text-base font-bold">{hurryMiss}</div>
-                </div>
-                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="text-[10.5px]" style={{ color: 'var(--danger)' }}>Time Sink (&gt;45s wrong)</div>
-                  <div className="tabular-nums mt-0.5 text-base font-bold">{timeSink}</div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="space-y-0.5">
+                    <div className="font-semibold">
+                      Est. Percentile: <span className="tabular-nums" style={{ color: 'var(--accent)' }}>~{estPctile}%ile</span>
+                      {skipSaveSec > 0 && (
+                        <span className="ml-2 font-normal" style={{ color: 'var(--text-secondary)' }}>
+                          · 2-Round Skip could save ~{Math.round(skipSaveSec)}s
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      Projected {isT2 ? 'Tier-2 (390)' : 'Tier-1 (200)'} category cutoffs (illustrative estimate):
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cutoffs.map(([cat, req]) => {
+                      const pass = scaledScore >= req;
+                      return (
+                        <span
+                          key={cat}
+                          className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                          style={{
+                            backgroundColor: pass ? 'rgba(16,185,129,0.14)' : 'rgba(244,63,94,0.12)',
+                            color: pass ? 'var(--success)' : 'var(--danger)',
+                          }}
+                        >
+                          {cat} {pass ? '✓' : '✕'} ({req})
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             );
@@ -513,14 +598,51 @@ export function Mocks() {
                     filtered.map(({ it, idx }) => {
                       const ok = it.userAns === it.question.ans;
                       const skipped = it.userAns === null;
+                      const skipAdvice = !skipped && !ok && it.timeSpent > 50;
+                      const isStarred = starredIds.includes(it.question.id);
                       return (
                         <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-4 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                          <div className="mb-1.5 flex items-center justify-between gap-2">
-                            <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
+                          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
+                              {skipAdvice && (
+                                <span
+                                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                  style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--warning)' }}
+                                >
+                                  Skip-Advice (&gt;50s)
+                                </span>
+                              )}
+                            </div>
                             <div className="flex items-center gap-2 tabular-nums">
                               <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                 {it.timeSpent.toFixed(1)}s
                               </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  toggleStarId(it.question.id, {
+                                    id: it.question.id,
+                                    subject: it.subject,
+                                    topic: it.question.topic,
+                                    q: it.question.q,
+                                    opts: it.question.opts,
+                                    ans: it.question.ans,
+                                    sol: it.question.sol,
+                                    shortcut: it.question.shortcut,
+                                  })
+                                }
+                                className="btn-subtle inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px]"
+                                aria-label={isStarred ? 'Remove star' : 'Star question'}
+                              >
+                                <Star
+                                  className="h-3 w-3"
+                                  fill={isStarred ? 'currentColor' : 'none'}
+                                  style={{ color: isStarred ? 'var(--warning)' : 'inherit' }}
+                                  aria-hidden="true"
+                                />
+                                {isStarred ? 'Saved' : 'Star'}
+                              </button>
                               <span
                                 className="inline-flex items-center gap-1 font-semibold"
                                 style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
@@ -591,6 +713,49 @@ export function Mocks() {
       {launchError && (
         <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-400">
           {launchError}
+        </div>
+      )}
+
+      {resumeSnap && (
+        <div
+          className="studio-card flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+          style={{ borderLeft: '3px solid var(--warning)' }}
+        >
+          <div className="min-w-0 text-xs">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--warning)' }}>
+              Unfinished Mock Saved
+            </div>
+            <div className="truncate text-[13.5px] font-semibold">
+              {resumeSnap.paper.title} · Sec {resumeSnap.secIdx + 1}/{resumeSnap.paper.sections.length} · Q{resumeSnap.qIdx + 1} · {Math.floor(resumeSnap.timeLeft / 60)}m left
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setResumeSnap(null);
+                try {
+                  localStorage.removeItem(ACTIVE_CBT_SAVE_KEY);
+                } catch {
+                  // ignore
+                }
+              }}
+              className="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+            >
+              Discard
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveInitialSnap(resumeSnap);
+                setActivePaper(resumeSnap.paper);
+              }}
+              className="btn-cta inline-flex items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              Resume
+            </button>
+          </div>
         </div>
       )}
 

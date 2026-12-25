@@ -32,9 +32,24 @@ export interface CbtFinishedPayload {
 
 type PalState = 'not_visited' | 'not_answered' | 'answered' | 'marked' | 'answered_marked';
 
+export const ACTIVE_CBT_SAVE_KEY = 'cgl_v2_active_cbt';
+
+export interface SavedCbtSnapshot {
+  paper: BuiltMockPaper;
+  secIdx: number;
+  qIdx: number;
+  timeLeft: number;
+  answers: Array<Array<number | null>>;
+  visited: Array<boolean[]>;
+  marked: Array<boolean[]>;
+  timeSpent: number[][];
+  savedAt: number;
+}
+
 interface Props {
   paper: BuiltMockPaper;
   candidateName: string;
+  initialState?: SavedCbtSnapshot | null;
   onFinish: (result: CbtFinishedPayload) => void;
   onExit: () => void;
 }
@@ -46,25 +61,26 @@ function fmtClock(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
-export function CbtRunner({ paper, candidateName, onFinish, onExit }: Props) {
+export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit }: Props) {
   const isTcs = paper.tier === 'T2';
-  const [secIdx, setSecIdx] = useState(0);
-  const [qIdx, setQIdx] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(() => (paper.sections[0]?.mins ?? 15) * 60);
+  const resume = initialState && initialState.paper.id === paper.id ? initialState : null;
+  const [secIdx, setSecIdx] = useState(() => resume?.secIdx ?? 0);
+  const [qIdx, setQIdx] = useState(() => resume?.qIdx ?? 0);
+  const [timeLeft, setTimeLeft] = useState(() => resume?.timeLeft ?? (paper.sections[0]?.mins ?? 15) * 60);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [mobPaletteOpen, setMobPaletteOpen] = useState(false);
 
   // Per-section state maps
   const [answers, setAnswers] = useState<Array<Array<number | null>>>(() =>
-    paper.sections.map((s) => s.questions.map(() => null))
+    resume?.answers ?? paper.sections.map((s) => s.questions.map(() => null))
   );
   const [visited, setVisited] = useState<Array<boolean[]>>(() =>
-    paper.sections.map((s, si) => s.questions.map((_, qi) => si === 0 && qi === 0))
+    resume?.visited ?? paper.sections.map((s, si) => s.questions.map((_, qi) => si === 0 && qi === 0))
   );
   const [marked, setMarked] = useState<Array<boolean[]>>(() =>
-    paper.sections.map((s) => s.questions.map(() => false))
+    resume?.marked ?? paper.sections.map((s) => s.questions.map(() => false))
   );
-  const timeSpentRef = useRef<number[][]>(paper.sections.map((s) => s.questions.map(() => 0)));
+  const timeSpentRef = useRef<number[][]>(resume?.timeSpent ?? paper.sections.map((s) => s.questions.map(() => 0)));
   const qEnterRef = useRef<number>(Date.now());
   const finishedRef = useRef(false);
 
@@ -84,6 +100,11 @@ export function CbtRunner({ paper, candidateName, onFinish, onExit }: Props) {
     if (finishedRef.current) return;
     finishedRef.current = true;
     commitElapsed();
+    try {
+      localStorage.removeItem(ACTIVE_CBT_SAVE_KEY);
+    } catch {
+      // ignore
+    }
 
     const items: CbtResultItem[] = [];
     let correct = 0;
@@ -149,6 +170,30 @@ export function CbtRunner({ paper, candidateName, onFinish, onExit }: Props) {
     );
     qEnterRef.current = Date.now();
   }, [commitElapsed, finishExam, paper.sections, secIdx]);
+
+  // Auto-save active CBT progress so reload/tab close never loses answers
+  useEffect(() => {
+    if (finishedRef.current) return;
+    const id = window.setTimeout(() => {
+      try {
+        const snap: SavedCbtSnapshot = {
+          paper,
+          secIdx,
+          qIdx,
+          timeLeft,
+          answers,
+          visited,
+          marked,
+          timeSpent: timeSpentRef.current,
+          savedAt: Date.now(),
+        };
+        localStorage.setItem(ACTIVE_CBT_SAVE_KEY, JSON.stringify(snap));
+      } catch {
+        // ignore quota
+      }
+    }, 800);
+    return () => window.clearTimeout(id);
+  }, [paper, secIdx, qIdx, timeLeft, answers, visited, marked]);
 
   // Countdown timer (strict hard sectional lock)
   useEffect(() => {
