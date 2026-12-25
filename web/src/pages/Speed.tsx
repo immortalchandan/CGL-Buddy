@@ -2,7 +2,107 @@ import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
-type DrillMode = 'mix' | 'squares' | 'cubes' | 'tables' | 'fractions' | 'roots';
+type DrillMode =
+  | 'mix'
+  | 'squares'
+  | 'cubes'
+  | 'tables'
+  | 'fractions'
+  | 'roots'
+  | 'pctOf'
+  | 'successive'
+  | 'triplets'
+  | 'unitDigit'
+  | 'approx'
+  | 'identities';
+
+const SPEED_BESTS_KEY = 'cgl_v2_speed_bests_v1';
+
+function readModeBests(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(SPEED_BESTS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveModeBest(mode: DrillMode, score: number): Record<string, number> {
+  const cur = readModeBests();
+  if (score > (cur[mode] ?? 0)) {
+    cur[mode] = score;
+    try {
+      localStorage.setItem(SPEED_BESTS_KEY, JSON.stringify(cur));
+    } catch {
+      // ignore quota
+    }
+  }
+  return cur;
+}
+
+const PCT_OF_BANK: ReadonlyArray<[string, number, number]> = [
+  ['16.67%', 486, 81], ['16.67%', 372, 62], ['14.28%', 420, 60], ['14.28%', 343, 49],
+  ['12.5%', 648, 81], ['37.5%', 240, 90], ['37.5%', 320, 120], ['62.5%', 160, 100],
+  ['62.5%', 248, 155], ['87.5%', 160, 140], ['11.11%', 459, 51], ['9.09%', 484, 44],
+  ['8.33%', 360, 30], ['33.33%', 543, 181], ['66.67%', 276, 184], ['28.56%', 210, 60],
+  ['42.84%', 140, 60], ['83.33%', 240, 200], ['41.67%', 144, 60], ['44.44%', 189, 84],
+];
+
+const TRIPLETS_BASE: ReadonlyArray<[number, number, number]> = [
+  [3, 4, 5], [5, 12, 13], [7, 24, 25], [8, 15, 17], [9, 40, 41],
+  [11, 60, 61], [12, 35, 37], [20, 21, 29],
+];
+
+const UNIT_DIGIT_MCQS: ReadonlyArray<{ prompt: string; opts: string[]; ans: number; hint: string }> = [
+  { prompt: 'Unit digit of 7²³', opts: ['1', '3', '7', '9'], ans: 1, hint: '23 mod 4 = 3 ⇒ 7³ ends in 3' },
+  { prompt: 'Unit digit of 3⁴⁶', opts: ['1', '3', '7', '9'], ans: 3, hint: '46 mod 4 = 2 ⇒ 3² = 9' },
+  { prompt: 'Unit digit of 8³²', opts: ['2', '4', '6', '8'], ans: 2, hint: '32 mod 4 = 0 ⇒ 8⁴ ends in 6' },
+  { prompt: 'Unit digit of 4⁹⁹ + 9⁹⁸', opts: ['3', '5', '7', '9'], ans: 1, hint: '4^odd=4, 9^even=1 ⇒ 4+1=5' },
+  { prompt: 'Unit digit of 34 × 68 × 93', opts: ['2', '4', '6', '8'], ans: 2, hint: '4×8=32→2, 2×3=6' },
+  { prompt: 'Unit digit of 257⁴⁵ × 248⁷³', opts: ['2', '4', '6', '8'], ans: 2, hint: '7¹×8¹ = 56 → 6' },
+  { prompt: 'Unit digit of 13²⁴ − 17¹⁸', opts: ['2', '4', '6', '8'], ans: 0, hint: '3⁴=1, 7²=9 ⇒ 11−9=2' },
+  { prompt: 'Unit digit of 6¹⁰⁰ + 5⁵⁰', opts: ['1', '3', '5', '9'], ans: 0, hint: '6+5=11 → 1' },
+  { prompt: 'Digital sum pick: 248 × 37 = ?', opts: ['9176', '9186', '9166', '9196'], ans: 0, hint: 'Unit digit 8×7=56→6; DS 5×1=5 → 9176' },
+  { prompt: 'Digital sum pick: 643 × 52 = ?', opts: ['33426', '33436', '33446', '33456'], ans: 1, hint: 'DS: 4×7=28→1; 33436 DS=1' },
+  { prompt: 'Unit digit of 1! + 2! + 3! + ... + 99!', opts: ['1', '3', '5', '7'], ans: 1, hint: '≥5! end in 0 ⇒ 1+2+6+24=33 → 3' },
+  { prompt: 'Unit digit of 2⁹⁹ × 5⁹⁸', opts: ['0', '2', '4', '5'], ans: 0, hint: 'Contains 10⁹⁸ ⇒ ends in 0' },
+];
+
+const APPROX_MCQS: ReadonlyArray<{ prompt: string; opts: string[]; ans: number; hint: string }> = [
+  { prompt: '49.8% of 802 ≈ ?', opts: ['360', '400', '420', '440'], ans: 1, hint: '≈ 50% of 800 = 400' },
+  { prompt: '3987 ÷ 199 ≈ ?', opts: ['15', '18', '20', '24'], ans: 2, hint: '≈ 4000 ÷ 200 = 20' },
+  { prompt: '19.9% of 651 + 10.1% of 300 ≈ ?', opts: ['140', '160', '180', '200'], ans: 1, hint: '≈ 130 + 30 = 160' },
+  { prompt: '√624 + √197 ≈ ?', opts: ['35', '39', '43', '47'], ans: 1, hint: '≈ 25 + 14 = 39' },
+  { prompt: '24.8% of 399 ≈ ?', opts: ['85', '100', '115', '125'], ans: 1, hint: '≈ ¼ of 400 = 100' },
+  { prompt: '798 ÷ 24.9 × 3.01 ≈ ?', opts: ['84', '96', '108', '120'], ans: 1, hint: '≈ 800÷25×3 = 96' },
+  { prompt: '149.9% of 220 ≈ ?', opts: ['300', '330', '360', '390'], ans: 1, hint: '≈ 1.5 × 220 = 330' },
+  { prompt: '11.9² + 8.1² ≈ ?', opts: ['190', '208', '224', '240'], ans: 1, hint: '≈ 144 + 64 = 208' },
+  { prompt: '1250 ÷ 4.98 − 49.9 ≈ ?', opts: ['180', '200', '220', '250'], ans: 1, hint: '≈ 250 − 50 = 200' },
+  { prompt: '33.2% of 903 ≈ ?', opts: ['270', '300', '330', '360'], ans: 1, hint: '≈ ⅓ of 900 = 300' },
+];
+
+const IDENTITY_MCQS: ReadonlyArray<{ prompt: string; opts: string[]; ans: number; hint: string }> = [
+  { prompt: 'x + 1/x = 4 ⇒ x² + 1/x² = ?', opts: ['12', '14', '16', '18'], ans: 1, hint: 'k² − 2 = 16 − 2 = 14' },
+  { prompt: 'x + 1/x = 3 ⇒ x³ + 1/x³ = ?', opts: ['18', '21', '24', '27'], ans: 0, hint: 'k³ − 3k = 27 − 9 = 18' },
+  { prompt: 'x − 1/x = 5 ⇒ x² + 1/x² = ?', opts: ['23', '25', '27', '29'], ans: 2, hint: 'k² + 2 = 25 + 2 = 27' },
+  { prompt: 'x − 1/x = 3 ⇒ x³ − 1/x³ = ?', opts: ['18', '27', '30', '36'], ans: 3, hint: 'k³ + 3k = 27 + 9 = 36' },
+  { prompt: 'x + 1/x = 1 ⇒ x³ = ?', opts: ['−1', '0', '1', '2'], ans: 0, hint: 'x² − x + 1 = 0 ⇒ x³ = −1' },
+  { prompt: 'x + 1/x = √3 ⇒ x⁶ = ?', opts: ['−1', '0', '1', '3'], ans: 0, hint: 'Key SSC identity: x⁶ = −1' },
+  { prompt: 'sin²37° + sin²53° = ?', opts: ['0', '½', '1', '√3/2'], ans: 2, hint: 'Complementary pair = 1' },
+  { prompt: 'tan 15° · tan 75° = ?', opts: ['0', '½', '1', '√3'], ans: 2, hint: 'tan A · tan(90°−A) = 1' },
+  { prompt: 'sin 60° = ?', opts: ['½', '1/√2', '√3/2', '1'], ans: 2, hint: '√3/2 ≈ 0.866' },
+  { prompt: 'Max value of 3 sinθ + 4 cosθ', opts: ['4', '5', '7', '12'], ans: 1, hint: '√(3² + 4²) = 5' },
+  { prompt: '2-yr CI−SI ratio to SI at R%', opts: ['R/100', 'R/200', '2R/100', 'R²/100'], ans: 1, hint: '(CI−SI)/SI = R/200' },
+  { prompt: 'CP : MP when profit = P%, disc = D%', opts: ['(100+P):(100−D)', '(100−D):(100+P)', '100:(100+P−D)', '(100−P):(100+D)'], ans: 1, hint: 'CP/MP = (100−D)/(100+P)' },
+];
+
+interface CalcQuestion {
+  prompt: string;
+  answer: number;
+  tolerance?: number;
+  hint?: string;
+  opts?: string[];
+}
 
 const DEST_PASSAGES: ReadonlyArray<{ title: string; text: string }> = [
   {
@@ -34,10 +134,12 @@ const FRACTION_PCTS: ReadonlyArray<[string, number]> = [
   ['2/7', 28.56], ['3/7', 42.84], ['5/6', 83.33], ['4/9', 44.44], ['5/12', 41.67],
 ];
 
-function genMathQ(mode: DrillMode): { prompt: string; answer: number; tolerance?: number; hint?: string } {
+function genMathQ(mode: DrillMode): CalcQuestion {
   const actual: DrillMode =
     mode === 'mix'
-      ? (['squares', 'cubes', 'tables', 'fractions', 'roots'][Math.floor(Math.random() * 5)] as DrillMode)
+      ? (['squares', 'cubes', 'tables', 'fractions', 'roots', 'pctOf', 'successive', 'triplets', 'unitDigit', 'approx', 'identities'][
+          Math.floor(Math.random() * 11)
+        ] as DrillMode)
       : mode;
 
   if (actual === 'squares') {
@@ -57,6 +159,46 @@ function genMathQ(mode: DrillMode): { prompt: string; answer: number; tolerance?
     const [frac, pct] = FRACTION_PCTS[Math.floor(Math.random() * FRACTION_PCTS.length)];
     return { prompt: `${frac} = ? %`, answer: pct, tolerance: 0.25, hint: '2 decimals allowed' };
   }
+  if (actual === 'pctOf') {
+    const [pctStr, num, ans] = PCT_OF_BANK[Math.floor(Math.random() * PCT_OF_BANK.length)];
+    return { prompt: `${pctStr} of ${num} = ?`, answer: ans, hint: 'Convert % to fraction first' };
+  }
+  if (actual === 'successive') {
+    const pick = Math.random();
+    if (pick < 0.65) {
+      const vals = [-25, -20, -15, -10, 10, 12, 15, 20, 25, 30];
+      const a = vals[Math.floor(Math.random() * vals.length)];
+      const b = vals[Math.floor(Math.random() * vals.length)];
+      const net = Math.round((a + b + (a * b) / 100) * 100) / 100;
+      const sa = a > 0 ? `+${a}%` : `${a}%`;
+      const sb = b > 0 ? `+${b}%` : `${b}%`;
+      return { prompt: `Net %: ${sa} then ${sb}`, answer: net, tolerance: 0.05, hint: 'a + b + ab/100' };
+    }
+    const rates = [5, 10, 20];
+    const r = rates[Math.floor(Math.random() * rates.length)];
+    const p = [2000, 4000, 5000, 8000, 10000][Math.floor(Math.random() * 5)];
+    return { prompt: `2-yr CI−SI at ${r}% on ₹${p}`, answer: (p * r * r) / 10000, hint: 'P(R/100)²' };
+  }
+  if (actual === 'triplets') {
+    const base = TRIPLETS_BASE[Math.floor(Math.random() * TRIPLETS_BASE.length)];
+    const k = Math.random() < 0.5 ? 1 : 2 + Math.floor(Math.random() * 3);
+    const [a, b, c] = [base[0] * k, base[1] * k, base[2] * k];
+    const missHyp = Math.random() < 0.65;
+    if (missHyp) return { prompt: `Triplet: ${a}, ${b}, ? (hyp)`, answer: c };
+    return { prompt: `Triplet: ${a}, ?, ${c} (leg)`, answer: b };
+  }
+  if (actual === 'unitDigit') {
+    const it = UNIT_DIGIT_MCQS[Math.floor(Math.random() * UNIT_DIGIT_MCQS.length)];
+    return { prompt: it.prompt, answer: it.ans, opts: [...it.opts], hint: it.hint };
+  }
+  if (actual === 'approx') {
+    const it = APPROX_MCQS[Math.floor(Math.random() * APPROX_MCQS.length)];
+    return { prompt: it.prompt, answer: it.ans, opts: [...it.opts], hint: it.hint };
+  }
+  if (actual === 'identities') {
+    const it = IDENTITY_MCQS[Math.floor(Math.random() * IDENTITY_MCQS.length)];
+    return { prompt: it.prompt, answer: it.ans, opts: [...it.opts], hint: it.hint };
+  }
   // roots (perfect squares 121..1600)
   const r = 11 + Math.floor(Math.random() * 30);
   return { prompt: `√${r * r} = ?`, answer: r };
@@ -66,6 +208,7 @@ export function SpeedPage() {
   const { gymBestQpm = 0, setGymBestQpm } = useAppStore();
   const [tab, setTab] = useState<'calc' | 'dest'>('calc');
   const [drillMode, setDrillMode] = useState<DrillMode>('mix');
+  const [modeBests, setModeBests] = useState<Record<string, number>>(() => readModeBests());
 
   // 60s Calc Blitz state
   const [running, setRunning] = useState(false);
@@ -97,6 +240,7 @@ export function SpeedPage() {
           setRunning(false);
           setScore((sc) => {
             setGymBestQpm(sc);
+            setModeBests(saveModeBest(drillMode, sc));
             return sc;
           });
           return 0;
@@ -105,7 +249,7 @@ export function SpeedPage() {
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [running, setGymBestQpm]);
+  }, [running, setGymBestQpm, drillMode]);
 
   useEffect(() => {
     if (!destRunning || destFinished) return;
@@ -132,6 +276,20 @@ export function SpeedPage() {
     setCurQ(genMathQ(drillMode));
     setRunning(true);
     setTimeout(() => inputRef.current?.focus(), 40);
+  }
+
+  function pickMcq(oi: number) {
+    if (!running || !curQ.opts) return;
+    setAttempted((a) => a + 1);
+    if (oi === curQ.answer) {
+      setScore((s) => s + 1);
+      setCombo((c) => c + 1);
+      setLastMsg('Correct!');
+    } else {
+      setCombo(0);
+      setLastMsg(`Missed (ans: ${curQ.opts[curQ.answer]})`);
+    }
+    setCurQ(genMathQ(drillMode));
   }
 
   function submitCalc(e: React.FormEvent) {
@@ -218,10 +376,16 @@ export function SpeedPage() {
       </div>
 
       {tab === 'calc' && (
-        <section className="studio-card mx-auto max-w-[580px] space-y-5 p-6 text-center">
+        <section className="studio-card mx-auto max-w-[680px] space-y-5 p-6 text-center">
           <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Drill category">
             {([
               ['mix', 'All Mix'],
+              ['pctOf', '% of Num'],
+              ['successive', 'Successive / CI−SI'],
+              ['triplets', 'Triplets'],
+              ['unitDigit', 'Unit Digit MCQ'],
+              ['approx', 'Approx MCQ'],
+              ['identities', 'Trig/Alg MCQ'],
               ['squares', 'Squares'],
               ['cubes', 'Cubes'],
               ['tables', 'Tables'],
@@ -229,6 +393,7 @@ export function SpeedPage() {
               ['roots', 'Roots'],
             ] as const).map(([id, label]) => {
               const on = drillMode === id;
+              const best = modeBests[id];
               return (
                 <button
                   key={id}
@@ -245,7 +410,7 @@ export function SpeedPage() {
                     color: on ? 'var(--accent)' : 'var(--text-secondary)',
                   }}
                 >
-                  {label}
+                  {label}{best ? ` · ${best}` : ''}
                 </button>
               );
             })}
@@ -261,41 +426,67 @@ export function SpeedPage() {
               <div className="tabular-nums mt-0.5 text-xl font-bold">{score}</div>
             </div>
             <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best</div>
-              <div className="tabular-nums mt-0.5 text-xl font-bold">{gymBestQpm}</div>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
+              <div className="tabular-nums mt-0.5 text-xl font-bold">
+                {modeBests[drillMode] ?? 0} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {gymBestQpm}</span>
+              </div>
             </div>
           </div>
 
           {running ? (
-            <form onSubmit={submitCalc} className="space-y-4">
-              <div className="tabular-nums text-3xl font-bold tracking-tight sm:text-4xl">
-                {curQ.prompt}
+            curQ.opts ? (
+              <div className="space-y-4">
+                <div className="tabular-nums text-2xl font-bold tracking-tight sm:text-3xl">
+                  {curQ.prompt}
+                </div>
+                <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
+                  {curQ.opts.map((opt, oi) => (
+                    <button
+                      key={oi}
+                      type="button"
+                      onClick={() => pickMcq(oi)}
+                      className="btn-subtle rounded-xl border px-3 py-3 text-sm font-bold tabular-nums transition-colors"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center justify-center gap-3 text-xs">
+                  {combo >= 2 && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>{combo} streak!</span>}
+                  {lastMsg && <span style={{ color: 'var(--text-secondary)' }}>{lastMsg}</span>}
+                </div>
               </div>
-              {curQ.hint && (
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{curQ.hint}</div>
-              )}
-              <input
-                ref={inputRef}
-                type="number"
-                step="any"
-                inputMode="decimal"
-                aria-label="Calculation answer"
-                value={inp}
-                onChange={(e) => setInp(e.target.value)}
-                placeholder="Type answer & press Enter"
-                className="input-studio mx-auto block w-full max-w-xs py-3 text-center text-lg font-bold tabular-nums"
-              />
-              <div className="flex items-center justify-center gap-3 text-xs">
-                {combo >= 2 && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>{combo} streak!</span>}
-                {lastMsg && <span style={{ color: 'var(--text-secondary)' }}>{lastMsg}</span>}
-              </div>
-            </form>
+            ) : (
+              <form onSubmit={submitCalc} className="space-y-4">
+                <div className="tabular-nums text-3xl font-bold tracking-tight sm:text-4xl">
+                  {curQ.prompt}
+                </div>
+                {curQ.hint && (
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{curQ.hint}</div>
+                )}
+                <input
+                  ref={inputRef}
+                  type="number"
+                  step="any"
+                  inputMode="decimal"
+                  aria-label="Calculation answer"
+                  value={inp}
+                  onChange={(e) => setInp(e.target.value)}
+                  placeholder="Type answer & press Enter"
+                  className="input-studio mx-auto block w-full max-w-xs py-3 text-center text-lg font-bold tabular-nums"
+                />
+                <div className="flex items-center justify-center gap-3 text-xs">
+                  {combo >= 2 && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>{combo} streak!</span>}
+                  {lastMsg && <span style={{ color: 'var(--text-secondary)' }}>{lastMsg}</span>}
+                </div>
+              </form>
+            )
           ) : (
             <div className="space-y-3 py-2">
               <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {timeLeft === 0
                   ? `Time up! ${score} / ${attempted} right (${calcAcc}% accuracy) in 60s.`
-                  : 'Master squares (1–50), cubes (1–20), tables (12–29), fraction-%, and roots.'}
+                  : '11 SSC mental-speed drills: % of number, successive % / CI−SI, triplets, unit digit, approximation, Trig/Alg identities, squares, cubes, tables & roots.'}
               </p>
               <button
                 type="button"

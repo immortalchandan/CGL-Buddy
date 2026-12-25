@@ -26,6 +26,8 @@ export interface ShadowEntry {
   createdTs?: number;
   mistakeTag?: MistakeTag;
   fixStreak?: number;
+  prevSec?: number;
+  lastSec?: number;
 }
 
 export interface SolvedRecord {

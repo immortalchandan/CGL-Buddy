@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Check, FileDown, Trash2 } from 'lucide-react';
@@ -49,6 +49,7 @@ export function MistakesPage() {
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);
   const [flashMsg, setFlashMsg] = useState<string | null>(null);
+  const retryStartRef = useRef<number>(0);
 
   const { data: pinnacle } = useQuery({
     queryKey: ['bank-pinnacle'],
@@ -260,6 +261,22 @@ export function MistakesPage() {
                               {s.mistakeTag}
                             </span>
                           )}
+                          {s.lastSec !== undefined && (
+                            <span
+                              className="tabular-nums rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
+                              style={{
+                                borderColor: 'var(--border)',
+                                color:
+                                  s.prevSec !== undefined && s.lastSec < s.prevSec
+                                    ? 'var(--success)'
+                                    : 'var(--text-muted)',
+                              }}
+                            >
+                              {s.prevSec !== undefined
+                                ? `${s.prevSec.toFixed(0)}s → ${s.lastSec.toFixed(0)}s`
+                                : `Prev ${s.lastSec.toFixed(0)}s`}
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -268,6 +285,7 @@ export function MistakesPage() {
                               setRetryingId(open ? null : s.id);
                               setRetryPick(null);
                               setFlashMsg(null);
+                              if (!open) retryStartRef.current = Date.now();
                             }}
                             className="btn-cta rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
                           >
@@ -342,14 +360,16 @@ export function MistakesPage() {
                                   disabled={retryPick !== null}
                                   onClick={() => {
                                     setRetryPick(oi);
-                                    const res = reviewShadow(s.id, right);
+                                    const dt = retryStartRef.current > 0 ? (Date.now() - retryStartRef.current) / 1000 : undefined;
+                                    const res = reviewShadow(s.id, right, dt);
+                                    const timeNote = dt ? ` (${dt.toFixed(1)}s)` : '';
                                     if (res.cleared) {
-                                      setFlashMsg('Mastered! 2× consecutive right — cleared from Mistake Vault.');
+                                      setFlashMsg(`Mastered! 2× consecutive right${timeNote} — cleared from Mistake Vault.`);
                                       setRetryingId(null);
                                     } else if (right) {
-                                      setFlashMsg('1/2 right — solve once more tomorrow to clear.');
+                                      setFlashMsg(`1/2 right${timeNote} — solve once more tomorrow to clear.`);
                                     } else {
-                                      setFlashMsg('Streak reset to 0/2 — check the solution below.');
+                                      setFlashMsg(`Streak reset to 0/2${timeNote} — check the solution below.`);
                                     }
                                   }}
                                   className="w-full rounded-lg border px-3 py-2 text-left text-xs"

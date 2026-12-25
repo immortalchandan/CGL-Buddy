@@ -91,6 +91,14 @@ export function VaultPage() {
   const [limit, setLimit] = useState(20);
   const [openSol, setOpenSol] = useState<Record<string, boolean>>({});
   const [fQuery, setFQuery] = useState('');
+  // 10-card active recall Formula Flash-Quiz
+  const [quizActive, setQuizActive] = useState(false);
+  const [quizDeck, setQuizDeck] = useState<Array<{ topic: string; typeName: string; formula: string; tip: string }>>([]);
+  const [quizIdx, setQuizIdx] = useState(0);
+  const [quizReveal, setQuizReveal] = useState(false);
+  const [quizGot, setQuizGot] = useState(0);
+  const [quizMiss, setQuizMiss] = useState(0);
+  const [quizDone, setQuizDone] = useState(false);
 
   const { data: pinnacle, isLoading: loadingPin } = useQuery({
     queryKey: ['bank-pinnacle'],
@@ -350,23 +358,154 @@ export function VaultPage() {
 
       {tab === 'formulas' && (
         <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div className="relative sm:max-w-xs">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
-              style={{ color: 'var(--text-muted)' }}
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              aria-label="Search formulas"
-              placeholder="Search topic or formula…"
-              value={fQuery}
-              onChange={(e) => setFQuery(e.target.value)}
-              className="input-studio w-full py-2 pl-9 pr-3 text-xs"
-            />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+                style={{ color: 'var(--text-muted)' }}
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                aria-label="Search formulas"
+                placeholder="Search topic or formula…"
+                value={fQuery}
+                onChange={(e) => setFQuery(e.target.value)}
+                className="input-studio w-full py-2 pl-9 pr-3 text-xs"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={formulaEntries.length === 0}
+              onClick={() => {
+                if (quizActive) {
+                  setQuizActive(false);
+                  return;
+                }
+                const shuffled = formulaEntries.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+                setQuizDeck(shuffled);
+                setQuizIdx(0);
+                setQuizReveal(false);
+                setQuizGot(0);
+                setQuizMiss(0);
+                setQuizDone(false);
+                setQuizActive(true);
+              }}
+              className="btn-cta rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-40"
+            >
+              {quizActive ? 'Exit Flash Quiz' : 'Start 10-Card Flash Quiz'}
+            </button>
           </div>
 
-          {loadingTricks ? (
+          {quizActive ? (
+            quizDone ? (
+              <div className="space-y-3 rounded-xl border p-6 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                  Formula Recall Complete
+                </div>
+                <div className="tabular-nums text-2xl font-bold">
+                  {quizGot} Got It · {quizMiss} Retry
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const shuffled = formulaEntries.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+                      setQuizDeck(shuffled);
+                      setQuizIdx(0);
+                      setQuizReveal(false);
+                      setQuizGot(0);
+                      setQuizMiss(0);
+                      setQuizDone(false);
+                    }}
+                    className="btn-cta rounded-xl px-4 py-2 text-xs font-semibold"
+                  >
+                    Play Another 10
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuizActive(false)}
+                    className="btn-subtle rounded-xl px-4 py-2 text-xs font-semibold"
+                  >
+                    Back to Sheet
+                  </button>
+                </div>
+              </div>
+            ) : (
+              (() => {
+                const card = quizDeck[quizIdx];
+                if (!card) return null;
+                return (
+                  <div className="mx-auto max-w-xl space-y-4 rounded-xl border p-5 sm:p-6" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="flex items-center justify-between text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      <span>Card {quizIdx + 1} / {quizDeck.length}</span>
+                      <span>Got {quizGot} · Retry {quizMiss}</span>
+                    </div>
+                    <div className="text-center">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                      >
+                        {card.topic}
+                      </span>
+                      <h3 className="mt-2.5 text-lg font-bold tracking-tight">{card.typeName}</h3>
+                      <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        Recall the exact formula &amp; shortcut before revealing.
+                      </p>
+                    </div>
+                    {quizReveal ? (
+                      <div className="space-y-3">
+                        <div className="rounded-lg border px-3 py-2.5 text-center font-mono text-[13px] font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                          {renderMathText(card.formula)}
+                        </div>
+                        {card.tip && (
+                          <p className="text-center text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                            {card.tip}
+                          </p>
+                        )}
+                        <div className="grid grid-cols-2 gap-2.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuizMiss((m) => m + 1);
+                              const nextDeck = [...quizDeck, card];
+                              setQuizDeck(nextDeck);
+                              setQuizReveal(false);
+                              setQuizIdx((i) => i + 1);
+                            }}
+                            className="btn-subtle rounded-xl border py-2.5 text-xs font-bold"
+                            style={{ color: 'var(--danger)' }}
+                          >
+                            Retry Later
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuizGot((g) => g + 1);
+                              setQuizReveal(false);
+                              if (quizIdx + 1 >= quizDeck.length) setQuizDone(true);
+                              else setQuizIdx((i) => i + 1);
+                            }}
+                            className="btn-cta rounded-xl py-2.5 text-xs font-bold"
+                          >
+                            Got It!
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setQuizReveal(true)}
+                        className="btn-cta w-full rounded-xl py-2.5 text-xs font-semibold"
+                      >
+                        Reveal Formula
+                      </button>
+                    )}
+                  </div>
+                );
+              })()
+            )
+          ) : loadingTricks ? (
             <div className="h-28 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

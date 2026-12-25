@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Flag,
   Flame,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
   Search,
   Star,
+  X,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -40,6 +42,15 @@ const SUBJECTS: Array<{ id: PracticeSubject; color: string }> = [
 ];
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+const QUANT_ADV_RE = /algebra|trig|height|geometry|coord|mensur|number system|lcm|hcf|simplif|stat|probab/i;
+
+type QuantTricksMap = Record<string, Array<[string, string, string]>>;
+
+async function fetchQuantTricks(): Promise<QuantTricksMap> {
+  const r = await fetch('./data/quant_tricks.json');
+  if (!r.ok) return {};
+  return (await r.json()) as QuantTricksMap;
+}
 
 interface SessionResult {
   question: PracticeQuestion;
@@ -88,6 +99,8 @@ export function PracticePage() {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [showFormula, setShowFormula] = useState(false);
+  const [eliminatedOpts, setEliminatedOpts] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [results, setResults] = useState<SessionResult[]>([]);
   const [streak, setStreak] = useState(0);
@@ -110,6 +123,13 @@ export function PracticePage() {
     queryKey: ['bank-all-counts'],
     queryFn: fetchAllBankCounts,
     staleTime: 10 * 60_000,
+  });
+
+  const { data: quantTricks = {} } = useQuery({
+    queryKey: ['bank-tricks'],
+    queryFn: fetchQuantTricks,
+    enabled: subject === 'Quant',
+    staleTime: Infinity,
   });
 
   const adityaCounts = useMemo(() => {
@@ -213,6 +233,88 @@ export function PracticePage() {
     const list = Array.from(seen.values()).sort((a, b) => a.stage - b.stage);
     return list.length > 1 ? list : [];
   }, [chapterPool]);
+
+  // Quant Chapter Speed & Accuracy Matrix (Arithmetic vs Advance Maths) + Weakest 3 Types
+  const quantAnalytics = useMemo(() => {
+    const chMap = new Map<string, { topic: string; count: number; right: number; secSum: number; secCount: number }>();
+    const typeMap = new Map<string, { topic: string; pid: string; count: number; right: number; secSum: number; secCount: number }>();
+    let arith = { count: 0, right: 0, secSum: 0, secCount: 0 };
+    let adv = { count: 0, right: 0, secSum: 0, secCount: 0 };
+
+    for (const rec of Object.values(solvedById)) {
+      if (!rec || String(rec.subject || '').toLowerCase() !== 'quant' || !rec.topic) continue;
+      const ok = rec.ok === true || rec.ok === 1;
+      const sec = Number(rec.sec) > 0 && Number(rec.sec) <= 300 ? Number(rec.sec) : 0;
+      const bucket = QUANT_ADV_RE.test(rec.topic) ? adv : arith;
+      bucket.count++;
+      if (ok) bucket.right++;
+      if (sec) {
+        bucket.secSum += sec;
+        bucket.secCount++;
+      }
+
+      const tk = rec.topic.toLowerCase();
+      const ch = chMap.get(tk) ?? { topic: rec.topic, count: 0, right: 0, secSum: 0, secCount: 0 };
+      ch.count++;
+      if (ok) ch.right++;
+      if (sec) {
+        ch.secSum += sec;
+        ch.secCount++;
+      }
+      chMap.set(tk, ch);
+
+      if (rec.pid) {
+        const pk = `${tk}::${rec.pid.toLowerCase()}`;
+        const tp = typeMap.get(pk) ?? { topic: rec.topic, pid: rec.pid, count: 0, right: 0, secSum: 0, secCount: 0 };
+        tp.count++;
+        if (ok) tp.right++;
+        if (sec) {
+          tp.secSum += sec;
+          tp.secCount++;
+        }
+        typeMap.set(pk, tp);
+      }
+    }
+
+    const slowChapters = Array.from(chMap.values())
+      .filter((c) => c.count >= 2)
+      .map((c) => ({
+        topic: c.topic,
+        count: c.count,
+        acc: Math.round((c.right / c.count) * 100),
+        avgSec: c.secCount > 0 ? Math.round(c.secSum / c.secCount) : 0,
+      }))
+      .sort((a, b) => b.avgSec - a.avgSec || a.acc - b.acc)
+      .slice(0, 3);
+
+    const weakTypes = Array.from(typeMap.values())
+      .filter((t) => t.count >= 2)
+      .map((t) => ({
+        topic: t.topic,
+        pid: t.pid,
+        count: t.count,
+        acc: Math.round((t.right / t.count) * 100),
+        avgSec: t.secCount > 0 ? Math.round(t.secSum / t.secCount) : 0,
+      }))
+      .sort((a, b) => a.acc - b.acc || b.avgSec - a.avgSec)
+      .slice(0, 3);
+
+    return {
+      total: arith.count + adv.count,
+      arith: {
+        count: arith.count,
+        acc: arith.count > 0 ? Math.round((arith.right / arith.count) * 100) : 0,
+        avgSec: arith.secCount > 0 ? Math.round(arith.secSum / arith.secCount) : 0,
+      },
+      adv: {
+        count: adv.count,
+        acc: adv.count > 0 ? Math.round((adv.right / adv.count) * 100) : 0,
+        avgSec: adv.secCount > 0 ? Math.round(adv.secSum / adv.secCount) : 0,
+      },
+      slowChapters,
+      weakTypes,
+    };
+  }, [solvedById]);
 
   // Available chapters for setup grid
   const chapters = useMemo(() => {
@@ -326,6 +428,8 @@ export function PracticePage() {
     setPicked(null);
     setActiveTag(null);
     setShowHint(false);
+    setShowFormula(false);
+    setEliminatedOpts([]);
     setElapsed(0);
     setResults([]);
     setStreak(0);
@@ -355,7 +459,7 @@ export function PracticePage() {
     );
   }
 
-  async function startRemoteChapter(targetSubj: PracticeSubject, topic: string, book?: QuantBook) {
+  async function startRemoteChapter(targetSubj: PracticeSubject, topic: string, book?: QuantBook, initialPattern = '') {
     setLoadErr(null);
     setLoadingTopic(topic);
     try {
@@ -369,7 +473,9 @@ export function PracticePage() {
         return;
       }
       const lbl = targetSubj === 'Quant' ? `Aditya Ranjan · ${topic}` : `${targetSubj} · ${topic}`;
-      beginQueue(lbl, items, items, '', {
+      const filtered = initialPattern ? items.filter((qItem) => qItem.pattern === initialPattern) : items;
+      const queueSrc = filtered.length ? filtered : items;
+      beginQueue(lbl, queueSrc, items, filtered.length ? initialPattern : '', {
         subject: targetSubj,
         quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
         topic,
@@ -448,6 +554,7 @@ export function PracticePage() {
       id: currentQ.id,
       subject: currentQ.subject,
       topic: currentQ.topic,
+      pid: currentQ.pattern,
       q: currentQ.q,
       opts: currentQ.opts,
       ans: currentQ.ans,
@@ -466,6 +573,8 @@ export function PracticePage() {
     setPicked(null);
     setActiveTag(null);
     setShowHint(false);
+    setShowFormula(false);
+    setEliminatedOpts([]);
     setElapsed(0);
   }
 
@@ -602,13 +711,13 @@ export function PracticePage() {
               {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
               {currentQ.year ? ` · ${currentQ.year}` : ''}
             </span>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex max-w-full flex-wrap items-center gap-1.5">
               {availableTypes.length > 1 && (
                 <select
                   aria-label="Filter by book type"
                   value={typeFilter}
                   onChange={(e) => handleTypeFilterChange(e.target.value)}
-                  className="input-studio max-w-[140px] rounded-lg px-2 py-1 text-[11px]"
+                  className="input-studio min-w-0 max-w-[130px] rounded-lg px-2 py-1 text-[11px]"
                 >
                   <option value="">All Types ({chapterPool.length})</option>
                   {availableTypes.map((t) => (
@@ -617,6 +726,17 @@ export function PracticePage() {
                     </option>
                   ))}
                 </select>
+              )}
+              {currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowFormula((v) => !v)}
+                  className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
+                  aria-label="Toggle chapter formula cheat-sheet"
+                >
+                  <BookOpen className="h-3 w-3" aria-hidden="true" />
+                  Formula
+                </button>
               )}
               {currentQ.shortcut && (
                 <button
@@ -697,6 +817,23 @@ export function PracticePage() {
             </div>
           )}
 
+          {showFormula && currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
+            <div
+              className="space-y-1.5 rounded-xl border p-3 text-[11.5px]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+            >
+              <div className="font-bold" style={{ color: 'var(--accent)' }}>
+                {currentQ.topic} · Formula Peek
+              </div>
+              {quantTricks[currentQ.topic].slice(0, 4).map(([typeName, formula], fi) => (
+                <div key={fi} className="flex flex-wrap gap-x-2">
+                  <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>{typeName}:</span>
+                  <span className="font-mono" style={{ color: 'var(--text)' }}>{renderMathText(formula)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
           {showHint && currentQ.shortcut && picked === null && (
             <div
               className="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
@@ -711,11 +848,12 @@ export function PracticePage() {
             {renderMathText(currentQ.q)}
           </p>
 
-          {/* 4 Full-Width Options */}
+          {/* 4 Full-Width Options (Right-click or tap × to eliminate) */}
           <div className="space-y-2.5">
             {currentQ.opts.map((opt, oi) => {
               const isSelected = picked === oi;
               const isRight = oi === currentQ.ans;
+              const isElim = picked === null && eliminatedOpts.includes(oi);
               let border = 'var(--border)';
               let bg = 'var(--bg)';
               if (picked !== null) {
@@ -727,25 +865,62 @@ export function PracticePage() {
                   bg = 'rgba(244,63,94,0.10)';
                 }
               }
+              const toggleElim = () => {
+                if (picked !== null) return;
+                setEliminatedOpts((prev) =>
+                  prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
+                );
+              };
               return (
-                <button
+                <div
                   key={oi}
-                  type="button"
-                  disabled={picked !== null}
-                  onClick={() => handleAnswer(oi)}
-                  className="flex min-h-[46px] w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[14.5px] transition-colors"
-                  style={{ borderColor: border, backgroundColor: bg, color: 'var(--text)' }}
+                  className="flex items-stretch gap-1.5"
+                  onContextMenu={(e) => {
+                    if (picked !== null) return;
+                    e.preventDefault();
+                    toggleElim();
+                  }}
                 >
-                  <span
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold"
-                    style={{ borderColor: border, color: picked !== null && isRight ? 'var(--success)' : 'var(--text-secondary)' }}
+                  <button
+                    type="button"
+                    disabled={picked !== null}
+                    onClick={() => handleAnswer(oi)}
+                    className="flex min-h-[46px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[14.5px] transition-colors"
+                    style={{
+                      borderColor: border,
+                      backgroundColor: bg,
+                      color: 'var(--text)',
+                      opacity: isElim ? 0.45 : 1,
+                    }}
                   >
-                    {OPTION_KEYS[oi] ?? oi + 1}
-                  </span>
-                  <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
-                  {picked !== null && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
-                  {picked !== null && isSelected && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
-                </button>
+                    <span
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold"
+                      style={{ borderColor: border, color: picked !== null && isRight ? 'var(--success)' : 'var(--text-secondary)' }}
+                    >
+                      {OPTION_KEYS[oi] ?? oi + 1}
+                    </span>
+                    <span className={`min-w-0 flex-1 leading-snug ${isElim ? 'line-through' : ''}`}>
+                      {renderMathText(opt)}
+                    </span>
+                    {picked !== null && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                    {picked !== null && isSelected && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                  </button>
+                  {picked === null && (
+                    <button
+                      type="button"
+                      onClick={toggleElim}
+                      aria-label={isElim ? `Restore option ${OPTION_KEYS[oi]}` : `Eliminate option ${OPTION_KEYS[oi]}`}
+                      title={isElim ? 'Restore option' : 'Eliminate option (or right-click)'}
+                      className="btn-subtle inline-flex w-9 shrink-0 items-center justify-center rounded-xl"
+                      style={{
+                        color: isElim ? 'var(--danger)' : 'var(--text-muted)',
+                        borderColor: isElim ? 'var(--danger)' : 'var(--border)',
+                      }}
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               );
             })}
           </div>
@@ -1075,6 +1250,66 @@ export function PracticePage() {
                 ? '26 chapters · Type-wise PYQs from Supabase'
                 : '24 chapters · Variety Qs · Offline-ready'}
             </span>
+          </div>
+        )}
+
+        {subject === 'Quant' && quantAnalytics.total >= 2 && (
+          <div className="space-y-2.5 rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                Quant Speed &amp; Accuracy Matrix
+              </span>
+              <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Tier-1 target ref: 36s/Q
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Arithmetic ({quantAnalytics.arith.count} Qs)</div>
+                <div className="tabular-nums mt-0.5 text-sm font-bold">
+                  {quantAnalytics.arith.acc}% acc · <span style={{ color: quantAnalytics.arith.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.arith.avgSec}s/Q</span>
+                </div>
+              </div>
+              <div className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Advance Maths ({quantAnalytics.adv.count} Qs)</div>
+                <div className="tabular-nums mt-0.5 text-sm font-bold">
+                  {quantAnalytics.adv.acc}% acc · <span style={{ color: quantAnalytics.adv.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.adv.avgSec}s/Q</span>
+                </div>
+              </div>
+            </div>
+            {quantAnalytics.slowChapters.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Slowest:</span>
+                {quantAnalytics.slowChapters.map((c) => (
+                  <button
+                    key={c.topic}
+                    type="button"
+                    disabled={loadingTopic !== null}
+                    onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya')}
+                    className="btn-subtle tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                  >
+                    {c.topic} · {c.avgSec}s ({c.acc}%)
+                  </button>
+                ))}
+              </div>
+            )}
+            {quantAnalytics.weakTypes.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest Types:</span>
+                {quantAnalytics.weakTypes.map((t) => (
+                  <button
+                    key={`${t.topic}-${t.pid}`}
+                    type="button"
+                    disabled={loadingTopic !== null}
+                    onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
+                    className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
+                    style={{ borderColor: 'var(--danger)', color: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)' }}
+                  >
+                    {t.pid.slice(0, 26)} ({t.acc}%)
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

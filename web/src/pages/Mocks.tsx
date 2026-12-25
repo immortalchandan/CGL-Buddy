@@ -12,6 +12,7 @@ import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   type BuiltMockPaper,
+  buildBalancedQuantDrill,
   buildCustomMockPaper,
   buildDailyRankedPaper,
   computeNormalizedScore,
@@ -240,6 +241,7 @@ export function Mocks() {
           opts: it.question.opts,
           ans: it.question.ans,
           sol: it.question.sol,
+          timeSpent: it.timeSpent,
         })),
     });
 
@@ -331,6 +333,9 @@ export function Mocks() {
   if (report) {
     const pct = Math.round((Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * 100);
     const wrongOnlyItems = report.items.filter((it) => it.userAns !== null && it.userAns !== it.question.ans);
+    const slowQuantItems = report.items.filter(
+      (it) => it.subject === 'Quant' && it.timeSpent > 45
+    );
     return (
       <div className="page-enter space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -378,6 +383,36 @@ export function Mocks() {
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
               {exportingPdf ? 'Building PDF…' : 'Export Analysis PDF'}
             </button>
+            {slowQuantItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const slowPaper: BuiltMockPaper = {
+                    id: `slow-q-${Date.now()}`,
+                    title: `${report.paper.title} · Slow Quant (>45s)`,
+                    tier: report.paper.tier,
+                    pos: report.paper.pos,
+                    neg: report.paper.neg,
+                    maxScore: slowQuantItems.length * report.paper.pos,
+                    sections: [
+                      {
+                        name: 'Slow Quant Speed Retry',
+                        subject: 'Quant',
+                        mins: Math.max(2, Math.ceil(slowQuantItems.length * 0.6)),
+                        questions: slowQuantItems.map((it) => it.question),
+                      },
+                    ],
+                  };
+                  setReport(null);
+                  setActivePaper(slowPaper);
+                }}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                style={{ color: 'var(--warning)' }}
+              >
+                <Play className="h-3 w-3" aria-hidden="true" />
+                Retry {slowQuantItems.length} Slow Quant (&gt;45s)
+              </button>
+            )}
             {wrongOnlyItems.length > 0 && (
               <button
                 type="button"
@@ -1088,6 +1123,24 @@ export function Mocks() {
               Quick Presets
             </div>
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={launching}
+                onClick={async () => {
+                  setLaunching(true);
+                  setLaunchError(null);
+                  try {
+                    setActivePaper(await buildBalancedQuantDrill(tierMode));
+                  } catch {
+                    setLaunchError('Could not launch balanced Quant drill.');
+                  } finally {
+                    setLaunching(false);
+                  }
+                }}
+                className="btn-cta rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+              >
+                Balanced Quant ({tierMode === 'T2' ? '30 Qs · 30m' : '25 Qs · 15m'})
+              </button>
               {([
                 { label: 'Quick Quant 15m', subjects: ['Quant'], per: 15, mins: 15 },
                 { label: 'Tier-2 Sec I (60m)', subjects: ['Quant', 'Reasoning'], per: 30, mins: 30 },

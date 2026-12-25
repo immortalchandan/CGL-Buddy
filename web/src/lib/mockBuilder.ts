@@ -357,3 +357,63 @@ export async function buildCustomMockPaper(opts: {
     sections,
   };
 }
+
+const ADVANCE_TOPIC_RE = /algebra|trig|height|geometry|coord|mensur|number system|lcm|hcf|simplif|surd|stat|probab|polyg|circle|triangle/i;
+
+/** Builds a balanced Quant Mini-Mock (60% Arithmetic + 40% Advance Maths) strictly from original mock papers (0 Pinnacle reuse). */
+export async function buildBalancedQuantDrill(tier: TierMode): Promise<BuiltMockPaper> {
+  const index = await loadMockIndex();
+  const totalQs = tier === 'T2' ? 30 : 25;
+  const advTarget = Math.round(totalQs * 0.4);
+  const arithTarget = totalQs - advTarget;
+  const mins = tier === 'T2' ? 30 : 15;
+  const pos = tier === 'T2' ? 3 : 2;
+  const neg = tier === 'T2' ? 1 : 0.5;
+  const seed = `QDRILL-${Date.now()}-${tier}`;
+
+  const arithPool: MockQuestion[] = [];
+  const advPool: MockQuestion[] = [];
+  const seen = new Set<string>();
+
+  for (const entry of seededShuffle(index, `${seed}|papers`).slice(0, 10)) {
+    try {
+      const ep = await loadCuratedPaper(entry);
+      const qSec = ep.sections.find((s) => s.subject === 'Quant');
+      for (const q of qSec?.questions ?? []) {
+        if (seen.has(q.q)) continue;
+        seen.add(q.q);
+        if (ADVANCE_TOPIC_RE.test(q.topic)) advPool.push(q);
+        else arithPool.push(q);
+      }
+    } catch {
+      // ignore offline paper
+    }
+    if (arithPool.length >= arithTarget * 2 && advPool.length >= advTarget * 2) break;
+  }
+
+  const chosen = seededShuffle(
+    [
+      ...seededShuffle(arithPool, `${seed}|arith`).slice(0, arithTarget),
+      ...seededShuffle(advPool, `${seed}|adv`).slice(0, advTarget),
+    ],
+    `${seed}|mix`
+  ).slice(0, totalQs);
+
+  return {
+    id: seed,
+    title: tier === 'T2' ? 'Balanced Quant Drill (Tier-2 · 30 Qs)' : 'Balanced Quant Drill (Tier-1 · 25 Qs)',
+    tier,
+    pos,
+    neg,
+    maxScore: chosen.length * pos,
+    shiftTier: assignHiddenShift(seed),
+    sections: [
+      {
+        name: 'Quantitative Aptitude (60% Arith · 40% Adv)',
+        subject: 'Quant',
+        mins,
+        questions: chosen,
+      },
+    ],
+  };
+}

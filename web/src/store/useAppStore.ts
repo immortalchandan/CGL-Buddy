@@ -295,6 +295,7 @@ interface AppStore extends LegacyCompatibleState {
     id: string;
     subject: string;
     topic: string;
+    pid?: string;
     q: string;
     opts: string[];
     ans: number;
@@ -336,10 +337,11 @@ interface AppStore extends LegacyCompatibleState {
       opts: string[];
       ans: number;
       sol: string;
+      timeSpent?: number;
     }>;
   }) => void;
   recordOwsReview: (wordId: string, rating: 'forgot' | 'hard' | 'good') => void;
-  reviewShadow: (id: string, correct: boolean) => { cleared: boolean; fixStreak: number };
+  reviewShadow: (id: string, correct: boolean, sec?: number) => { cleared: boolean; fixStreak: number };
   promoteShadow: (id: string) => void;
   removeShadow: (id: string) => void;
   setGymBestQpm: (qpm: number) => void;
@@ -539,6 +541,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         sec: Math.round(p.sec * 10) / 10,
         subject: p.subject,
         topic: p.topic,
+        pid: p.pid ?? prevRec?.pid,
         needFix: nextNeedFix,
         fixStreak: nextFixStreak,
         mistakeTag: p.mistakeTag ?? prevRec?.mistakeTag,
@@ -560,6 +563,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
           fixStreak: 0,
           mistakeTag: p.mistakeTag,
           createdTs: now,
+          lastSec: Math.round(p.sec * 10) / 10,
           nextReviewTs: now + 8 * 3600 * 1000,
         },
         ...st.shadows,
@@ -677,6 +681,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         level: 0,
         fixStreak: 0,
         createdTs: now,
+        lastSec: w.timeSpent ? Math.round(w.timeSpent * 10) / 10 : undefined,
         nextReviewTs: now + 8 * 3600 * 1000,
       }));
     const nextShadows = [...addedShadows, ...st.shadows];
@@ -707,11 +712,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ owsProgress: nextOws });
   },
 
-  reviewShadow: (id, correct) => {
+  reviewShadow: (id, correct, sec) => {
     const now = Date.now();
     const st = get();
     let cleared = false;
     let nextStreak = 0;
+    const roundedSec = sec && sec > 0 ? Math.round(Math.min(300, sec) * 10) / 10 : undefined;
 
     if (correct) {
       const target = st.shadows.find((s) => s.id === id);
@@ -721,7 +727,10 @@ export const useAppStore = create<AppStore>((set, get) => ({
         const nextShadows = st.shadows.filter((s) => s.id !== id);
         const prevRec = st.solvedById?.[id];
         const nextSolvedById = prevRec
-          ? { ...(st.solvedById ?? {}), [id]: { ...prevRec, needFix: false, fixStreak: 2, ts: now } }
+          ? {
+              ...(st.solvedById ?? {}),
+              [id]: { ...prevRec, needFix: false, fixStreak: 2, sec: roundedSec ?? prevRec.sec, ts: now },
+            }
           : st.solvedById;
         writeLegacyPatch({ shadows: nextShadows, solvedById: nextSolvedById }, true);
         set({ shadows: nextShadows, solvedById: nextSolvedById });
@@ -732,6 +741,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
                 ...s,
                 fixStreak: nextStreak,
                 level: Math.min(4, (s.level ?? 0) + 1),
+                prevSec: roundedSec !== undefined ? s.lastSec : s.prevSec,
+                lastSec: roundedSec !== undefined ? roundedSec : s.lastSec,
                 nextReviewTs: now + 24 * 3600 * 1000,
               }
             : s
@@ -741,7 +752,16 @@ export const useAppStore = create<AppStore>((set, get) => ({
       }
     } else {
       const nextShadows = st.shadows.map((s) =>
-        s.id === id ? { ...s, fixStreak: 0, level: 0, nextReviewTs: now + 8 * 3600 * 1000 } : s
+        s.id === id
+          ? {
+              ...s,
+              fixStreak: 0,
+              level: 0,
+              prevSec: roundedSec !== undefined ? s.lastSec : s.prevSec,
+              lastSec: roundedSec !== undefined ? roundedSec : s.lastSec,
+              nextReviewTs: now + 8 * 3600 * 1000,
+            }
+          : s
       );
       writeLegacyPatch({ shadows: nextShadows }, true);
       set({ shadows: nextShadows });
