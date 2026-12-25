@@ -11018,16 +11018,16 @@ html, body {
       <div class="ows-controls" id="owsSetupBar">
         <select id="owsDeckSel" class="select" style="width:auto;min-width:220px;" title="Select Blackbook OWS Deck">
           <option value="daily" selected>Today's Daily Mix (Due + New)</option>
-          <option value="top200">⭐ Top 200 SSC Must-Do (High #R)</option>
+          <option value="top200">Top 200 SSC Must-Do (High #R)</option>
           <option value="ssc">All SSC PYQ Bank (A1 + A2)</option>
           <option value="spelling">Spelling PYQ Drill (* Marked)</option>
           <option value="weak">Weak / Forgotten Words</option>
           <option value="other">Other Exams Bank (A4)</option>
         </select>
         <select id="owsModeSel" class="select" style="width:auto;min-width:190px;" title="Practice Mode">
-          <option value="mcq" selected>🎯 4-Option SSC MCQ</option>
-          <option value="flashcard">🃏 Active Recall Flashcard</option>
-          <option value="spelling">✍️ Spelling Typing Drill</option>
+          <option value="mcq" selected>4-Option SSC MCQ</option>
+          <option value="flashcard">Active Recall Flashcard</option>
+          <option value="spelling">Spelling Typing Drill</option>
         </select>
         <select id="owsGoalSel" class="select" style="width:auto;" title="Daily New Words Goal">
           <option value="10">Goal: 10 new/day</option>
@@ -11076,12 +11076,12 @@ html, body {
           <select id="owsFilterSel" class="select" style="width:auto;padding:7px 10px;font-size:13px;">
             <option value="all">All (2,033)</option>
             <option value="top200">⭐ Top 200 SSC</option>
-            <option value="spelling">🔤 Spelling PYQ (*)</option>
-            <option value="synant">🔗 Syn/Ant PYQ (~)</option>
-            <option value="due">🔁 Due Today</option>
-            <option value="learning">📖 Learning (Box 1–4)</option>
-            <option value="memorized">🏆 Memorized (Box 5)</option>
-            <option value="weak">❌ Weak / Missed</option>
+            <option value="spelling">Spelling PYQ (*)</option>
+            <option value="synant">Syn/Ant PYQ (~)</option>
+            <option value="due">Due Today</option>
+            <option value="learning">Learning (Box 1–4)</option>
+            <option value="memorized">Memorized (Box 5)</option>
+            <option value="weak">Weak / Missed</option>
           </select>
         </div>
       </div>
@@ -13221,7 +13221,7 @@ html, body {
     const solBox = $('dgSolutionBox');
     solBox.style.display = 'block';
     const shortcutHtml = renderCglShortcutCard(q);
-    solBox.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'} (${elapsed.toFixed(1)}s)</strong>${shortcutHtml}${formatStepByStep(q.sol)}`;
+    solBox.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : 'Incorrect!'} (${elapsed.toFixed(1)}s)</strong>${shortcutHtml}${formatStepByStep(q.sol)}`;
 
     $('dgActions').style.display = 'flex';
     if (!isCorrect) {
@@ -13418,6 +13418,7 @@ html, body {
   };
 
   function loadRedGateSection(idx) {
+    if (typeof window.__v130SyncCbtState === 'function') window.__v130SyncCbtState();
     clearInterval(rg.timerId);
     rg.secIdx = idx;
     rg.qIdx = 0;
@@ -13538,6 +13539,7 @@ html, body {
   function finishRedGate() {
     rg.active = false;
     $('rgActive').style.display = 'none';
+    if (typeof window.__v130SyncCbtState === 'function') window.__v130SyncCbtState();
     const pos = rg.format === 'T1' ? 2 : 3;
     const neg = rg.format === 'T1' ? 0.5 : 1;
     let totalScore = 0, maxScore = 0, wrongList = [];
@@ -13611,10 +13613,10 @@ html, body {
       </div>
       <div class="mt-16" style="border-top:1px solid var(--border);padding-top:12px;">
         <div class="flex-between mb-8">
-          <div style="font-weight:800;font-size:14.5px;">📖 Question-by-Question Solution Review</div>
+          <div style="font-weight:800;font-size:14.5px;">Question-by-Question Solution Review</div>
           <div class="flex-row" id="rgRevFilterBar" style="gap:6px;">
             <button type="button" class="btn btn-sm btn-primary" data-rgrev="all">All</button>
-            <button type="button" class="btn btn-sm" data-rgrev="wrong">❌ Wrong</button>
+            <button type="button" class="btn btn-sm" data-rgrev="wrong">Wrong</button>
             <button type="button" class="btn btn-sm" data-rgrev="skipped">⏭ Skipped</button>
             <button type="button" class="btn btn-sm" data-rgrev="marked">🟣 Marked</button>
           </div>
@@ -13641,7 +13643,7 @@ html, body {
       }
       box.innerHTML = items.map(({ secName, si, qIdx, qi, q, status }) => {
         const badge = status === 'correct' ? '<span class="chip chip-ok">✅ Correct</span>'
-          : status === 'wrong' ? '<span class="chip chip-bad">❌ Wrong</span>'
+          : status === 'wrong' ? '<span class="chip chip-bad">Wrong</span>'
           : '<span class="chip chip-warn">⏭ Skipped</span>';
         const userTxt = q.userAns === null ? 'Not Attempted' : `${'ABCD'[q.userAns]}) ${formatMathInline((q.opts || [])[q.userAns] || '')}`;
         const corTxt = `${'ABCD'[q.ans]}) ${formatMathInline((q.opts || [])[q.ans] || '')}`;
@@ -13789,8 +13791,8 @@ html, body {
             state.defeatedBosses[b.id] = true;
             state.title = b.title;
             saveState();
-            awardRewards(b.rewardXp, b.rewardCrystals, `🏆 Challenge Cleared: ${b.name}`);
-            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--success);"><strong>🏆 Challenge Cleared: ${b.name}!</strong><br>Milestone earned: <strong>${b.title}</strong>. Ready for the next sprint.</div>`;
+            awardRewards(b.rewardXp, b.rewardCrystals, `Challenge Cleared: ${b.name}`);
+            area.innerHTML = `<div class="solution-box" style="border-left-color:var(--success);"><strong>Challenge Cleared: ${b.name}!</strong><br>Milestone earned: <strong>${b.title}</strong>. Ready for the next sprint.</div>`;
             renderBossLobby();
             renderHud();
             return;
@@ -13805,7 +13807,7 @@ html, body {
             return;
           }
           nextBossTurn();
-          renderBossTurn(`❌ Incorrect (−25% accuracy meter). Saved to your Mistake Vault for revision.`);
+          renderBossTurn(`Incorrect (−25% accuracy meter). Saved to your Mistake Vault for revision.`);
         }
       });
     });
@@ -13930,7 +13932,7 @@ html, body {
     $('destKeys').textContent = keys;
     $('destWpm').textContent = netWpm;
     $('destErr').textContent = `${errPct}%`;
-    $('destBench').textContent = errPct <= 5 ? '✅ CPT Qualified (≤5%)' : (errPct <= 20 ? '🟡 UR Pass (≤20%)' : '❌ Above UR Limit');
+    $('destBench').textContent = errPct <= 5 ? '✅ CPT Qualified (≤5%)' : (errPct <= 20 ? '🟡 UR Pass (≤20%)' : 'Above UR Limit');
   }
 
   function finishDest() {
@@ -13942,7 +13944,7 @@ html, body {
     const passCpt = err <= 5 && wpm >= 27;
     const banner = $('destResultBanner');
     banner.style.display = 'block';
-    banner.innerHTML = `<strong>${passCpt ? '🏆 CPT & DEST Boss Cleared!' : '⌨️ DEST Session Complete'}</strong><br>Net WPM: <strong>${wpm}</strong> · Key Depressions: <strong>${$('destKeys').textContent}</strong> · Error %: <strong>${err}%</strong> (${err <= 5 ? 'CPT Pass ≤5%' : err <= 20 ? 'UR Pass ≤20%' : 'Retry Needed'}).`;
+    banner.innerHTML = `<strong>${passCpt ? 'CPT & DEST Boss Cleared!' : '⌨️ DEST Session Complete'}</strong><br>Net WPM: <strong>${wpm}</strong> · Key Depressions: <strong>${$('destKeys').textContent}</strong> · Error %: <strong>${err}%</strong> (${err <= 5 ? 'CPT Pass ≤5%' : err <= 20 ? 'UR Pass ≤20%' : 'Retry Needed'}).`;
     awardRewards(passCpt ? 90 : 45, passCpt ? 45 : 20, '⌨️ DEST Raid Logged'); incrementDailyQuest('dq2', 1);
   }
 
@@ -14119,7 +14121,7 @@ html, body {
           <div class="flex-between" style="width:100%;">
             <div class="flex-row">${statusChip}<span class="chip">${s.subject} · ${s.pattern}</span></div>
             <div class="flex-row" style="gap:6px;">
-              <button class="btn btn-primary btn-sm" data-rebattle="${s.id}">🔁 Revise</button>
+              <button class="btn btn-primary btn-sm" data-rebattle="${s.id}">Revise</button>
               <button class="btn btn-sm" data-delshadow="${s.id}" title="Remove from Mistake Vault">✕</button>
             </div>
           </div>
@@ -14191,7 +14193,7 @@ html, body {
           sh.level = Math.min(4, sh.level + 1);
           const intervals = [0, 1000*60*60*6, 1000*60*60*24, 1000*60*60*72, 1000*60*60*24*30];
           sh.nextReviewTs = Date.now() + intervals[sh.level];
-          awardRewards(35, 18, `🔁 Mistake Revised — ${SHADOW_RANKS[sh.level]}`); incrementDailyQuest('dq4', 1);
+          awardRewards(35, 18, `Mistake Revised — ${SHADOW_RANKS[sh.level]}`); incrementDailyQuest('dq4', 1);
         } else {
           sh.level = 1;
           sh.nextReviewTs = Date.now() + 1000 * 60 * 60 * 12;
@@ -14200,7 +14202,7 @@ html, body {
         renderShadowArmy();
         renderHud();
         $('shModRes').style.display = 'block';
-        $('shModRes').innerHTML = `<strong>${ok ? '✅ Correct — Retention Strengthened!' : '❌ Missed — Scheduled for Quick Re-Review'}</strong>${renderCglShortcutCard(sh)}${formatStepByStep(sh.sol)}`;
+        $('shModRes').innerHTML = `<strong>${ok ? '✅ Correct — Retention Strengthened!' : 'Missed — Scheduled for Quick Re-Review'}</strong>${renderCglShortcutCard(sh)}${formatStepByStep(sh.sol)}`;
       });
     });
   }
@@ -14580,7 +14582,7 @@ html, body {
       $('gymFeedback').textContent = `✅ Correct! Combo x${gym.combo}`;
     } else {
       gym.combo = 1;
-      $('gymFeedback').textContent = `❌ Answer was ${gym.expected}`;
+      $('gymFeedback').textContent = `Answer was ${gym.expected}`;
     }
     $('gymScore').textContent = gym.score;
     $('gymCombo').textContent = `x${gym.combo}`;
@@ -14951,7 +14953,7 @@ html, body {
       toast('⚡ Launched Daily Quest: Speed-Math Mental Gym!');
     } else if (dqId === 'dq3') {
       switchTab('ows');
-      toast('📖 Launched Daily Quest: Blackbook OWS Practice!');
+      toast('Launched Daily Quest: Blackbook OWS Practice!');
     } else if (dqId === 'dq4') {
       if (state.shadows && state.shadows.length) {
         switchTab('shadows');
@@ -15342,7 +15344,7 @@ html, body {
     const labels = { solve: '⚡ Solve Now', round2: '🔖 Round-2 Mark', skip: '🚫 Skip Trap' };
     const fb = $('triageFeedback');
     fb.style.display = 'block';
-    fb.innerHTML = `<strong>${ok ? '✅ Elite Judgment!' : (choice === 'timeout' ? '⏱️ Time Up (Hesitation Trap)!' : '❌ Suboptimal Call!')}</strong> Optimal: <strong>${labels[trState.item.best]}</strong><br>${trState.item.why}`;
+    fb.innerHTML = `<strong>${ok ? '✅ Elite Judgment!' : (choice === 'timeout' ? '⏱️ Time Up (Hesitation Trap)!' : 'Suboptimal Call!')}</strong> Optimal: <strong>${labels[trState.item.best]}</strong><br>${trState.item.why}`;
     $('triageStartBtn').textContent = 'Next Flash →';
   }
 
@@ -15445,7 +15447,7 @@ ${a} × ${b} + ${c}`,
         if (ok) awardRewards(sec <= 10 ? 28 : 16, sec <= 10 ? 12 : 6, sec <= 10 ? '⚡ SNIPER KILL (<10s)!' : '');
         const sol = $('sniperSolBox');
         sol.style.display = 'block';
-        sol.innerHTML = `<strong>${ok ? (sec <= 10 ? '⚡ Sniper Kill!' : '✅ Correct!') : '❌ Missed!'} (${sec.toFixed(1)}s)</strong>${renderCglShortcutCard(snState.q)}${formatStepByStep(snState.q.sol)}`;
+        sol.innerHTML = `<strong>${ok ? (sec <= 10 ? '⚡ Sniper Kill!' : '✅ Correct!') : 'Missed!'} (${sec.toFixed(1)}s)</strong>${renderCglShortcutCard(snState.q)}${formatStepByStep(snState.q.sol)}`;
       });
     });
     snState.timerId = setInterval(() => {
@@ -15509,7 +15511,7 @@ ${a} × ${b} + ${c}`,
           }
           const fb = $('pqrsFeedback');
           fb.style.display = 'block';
-          fb.innerHTML = `<strong>${ok ? '✅ Perfect Sequence!' : '❌ Correct Sequence: ' + set.answer.join(' → ')}</strong><br>${set.why}`;
+          fb.innerHTML = `<strong>${ok ? '✅ Perfect Sequence!' : 'Correct Sequence: ' + set.answer.join(' → ')}</strong><br>${set.why}`;
         }
       });
     });
@@ -16229,7 +16231,7 @@ ${a} × ${b} + ${c}`,
     $('npStreakChip').textContent = `Streak: ${np.streak}`;
     const fb = $('npFeedback');
     fb.style.display = 'block';
-    fb.innerHTML = `<strong>${ok ? '⚡ Mental Kill!' : (choice === -1 ? '⏱️ 15s Timeout!' : '❌ Missed!')}</strong>${renderCglShortcutCard(np.q)}${formatStepByStep(np.q.sol)}`;
+    fb.innerHTML = `<strong>${ok ? '⚡ Mental Kill!' : (choice === -1 ? '⏱️ 15s Timeout!' : 'Missed!')}</strong>${renderCglShortcutCard(np.q)}${formatStepByStep(np.q.sol)}`;
     $('npStartBtn').textContent = 'Next 15s Kill →';
   }
   $('npStartBtn').addEventListener('click', nextNoPenQ);
@@ -17674,7 +17676,7 @@ create policy "Users manage own save" on public.hunter_saves
     // 1. Spaced Repetition / Due Mistake Vault priority
     if (q._fromSrs || dueShadowPatterns.has(key) || dueShadowPatterns.has(q.pattern)) {
       score += 52;
-      reason = '🔁 Spaced Review (Due Mistake)';
+      reason = 'Spaced Review (Due Mistake)';
     }
 
     // 2. Progressive Type I -> Type XIV Ladder (guides aspirant step-by-step)
@@ -17864,7 +17866,7 @@ create policy "Users manage own save" on public.hunter_saves
     const srsQueue = dueShadows.map(s => ({
       _dbId: s.id, subject: s.subject, pattern: s.pattern, patternId: s.patternId || s.pattern,
       q: s.q, opts: s.opts, ans: s.ans, sol: s.sol, difficulty: 'Medium', _fromSrs: true,
-      _adaptiveReason: '🔁 Spaced Review (Due Mistake)'
+      _adaptiveReason: 'Spaced Review (Due Mistake)'
     }));
 
     // Build per-subject ranked pools using Multi-Factor Improvement Scorer
@@ -17979,7 +17981,7 @@ create policy "Users manage own save" on public.hunter_saves
     } else {
       if (smartQueue.active) {
         smartQueue.active = false;
-        toast('🏆 Smart Adaptive Session Completed! Your Skill Ratings & Quadrant Matrix updated.');
+        toast('Smart Adaptive Session Completed! Your Skill Ratings & Quadrant Matrix updated.');
       }
       _baseNextDungeonQuestion();
     }
@@ -18575,7 +18577,7 @@ create policy "Users manage own save" on public.hunter_saves
         renderCommand();
         const r = $('shTwinRes');
         r.style.display = 'block';
-        r.innerHTML = `<strong>${ok ? '✅ True Method Mastery Confirmed!' : '❌ Method Slip — Re-queued in SRS'}</strong>${renderCglShortcutCard(sibling)}${formatStepByStep(sibling.sol)}`;
+        r.innerHTML = `<strong>${ok ? '✅ True Method Mastery Confirmed!' : 'Method Slip — Re-queued in SRS'}</strong>${renderCglShortcutCard(sibling)}${formatStepByStep(sibling.sol)}`;
       });
     });
   }
@@ -18708,7 +18710,7 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('destErr') && keys >= 5) $('destErr').textContent = `${audit.errPct}%`;
     if ($('destBench')) {
       $('destBench').textContent = audit.errPct <= 5 ? '✅ CPT Qualified (≤5%)'
-        : (audit.errPct <= catLimit ? `🟡 ${cat} Pass (≤${catLimit}%)` : `❌ Above ${cat} Limit (${catLimit}%)`);
+        : (audit.errPct <= catLimit ? `🟡 ${cat} Pass (≤${catLimit}%)` : `Above ${cat} Limit (${catLimit}%)`);
     }
     if ($('destKdLabel')) $('destKdLabel').textContent = `SSC DEST Progress: ${keys} / 2,000 Key Depressions (Proj. 15m: ${proj15m})`;
     if ($('destMistakeBreakdown')) $('destMistakeBreakdown').textContent = `Full: ${audit.full} · Half: ${audit.half} · ${cat} Limit: ≤${catLimit}%`;
@@ -18860,7 +18862,7 @@ create policy "Users manage own save" on public.hunter_saves
     $('startWeeklyLiveMockBtn').addEventListener('click', () => {
       isWeeklyLiveMockRun = true;
       startRedGate();
-      toast(`🏆 Weekly All-India Live Mock (${getCurrentWeekId()}) started — your score will post to the leaderboard!`);
+      toast(`Weekly All-India Live Mock (${getCurrentWeekId()}) started — your score will post to the leaderboard!`);
     });
   }
   if ($('refreshLeaderboardBtn')) $('refreshLeaderboardBtn').addEventListener('click', loadWeeklyLeaderboard);
@@ -18891,7 +18893,7 @@ create policy "Users manage own save" on public.hunter_saves
           avg_sec: Math.round(t / totalQs)
         })
       }).then(() => {
-        toast('🏆 Score posted to Weekly All-India Live Leaderboard!');
+        toast('Score posted to Weekly All-India Live Leaderboard!');
         loadWeeklyLeaderboard();
       }).catch(() => {});
     }
@@ -20073,7 +20075,7 @@ create policy "Users manage own save" on public.hunter_saves
         fb.dataset.locked = '1';
         fb.parentElement?.querySelectorAll('button').forEach(b => { b.disabled = true; });
         fb.style.display = 'block';
-        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Correct: ' + 'ABCD'[qObj.ans]}</strong> — ${qObj.sol}`;
+        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : 'Correct: ' + 'ABCD'[qObj.ans]}</strong> — ${qObj.sol}`;
       }
     };
     window._checkClozeAns = (bi, oi) => {
@@ -20085,7 +20087,7 @@ create policy "Users manage own save" on public.hunter_saves
         fb.dataset.locked = '1';
         fb.parentElement?.querySelectorAll('button').forEach(bt => { bt.disabled = true; });
         fb.style.display = 'block';
-        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Ans: ' + b.opts[b.ans]}</strong> · ${b.sol}`;
+        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : 'Ans: ' + b.opts[b.ans]}</strong> · ${b.sol}`;
       }
     };
     window._pickPqrs = (k) => {
@@ -20096,7 +20098,7 @@ create policy "Users manage own save" on public.hunter_saves
         const item = PQRS_DATA[pqrsIdx % PQRS_DATA.length];
         const ok = pqrsPicked.join('') === item.order;
         const fb = $('pqrsFb');
-        if (fb) fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Perfect Order!' : '❌ Correct Order: ' + item.order}</strong><br><span class="muted">${item.clue}</span>`;
+        if (fb) fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Perfect Order!' : 'Correct Order: ' + item.order}</strong><br><span class="muted">${item.clue}</span>`;
       }
     };
     window._resetPqrs = () => { pqrsPicked = []; renderRcSuite(); };
@@ -20110,7 +20112,7 @@ create policy "Users manage own save" on public.hunter_saves
         fb.dataset.locked = '1';
         fb.parentElement?.querySelectorAll('button:not([onclick*="_nextVn"])').forEach(bt => { bt.disabled = true; });
         fb.style.display = 'block';
-        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Nailed in <5s!' : '❌ Correct: ' + 'ABCD'[item.ans]}</strong><br>${item.sol}`;
+        fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Nailed in <5s!' : 'Correct: ' + 'ABCD'[item.ans]}</strong><br>${item.sol}`;
       }
     };
     window._nextVn = () => { vnIdx = (vnIdx + 1) % VOICE_NARR_DATA.length; renderRcSuite(); };
@@ -20376,7 +20378,7 @@ create policy "Users manage own save" on public.hunter_saves
       const ok = picked === qObj.ans;
       document.querySelectorAll(`[data-di-q="${qi}"]`).forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Ans: ' + escapeHtmlSafe(qObj.ans)}</strong> · ${qObj.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : 'Ans: ' + escapeHtmlSafe(qObj.ans)}</strong> · ${qObj.sol}`;
     };
     document.querySelectorAll('#diChartModeBtns [data-dimode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -20523,7 +20525,7 @@ create policy "Users manage own save" on public.hunter_saves
       const ok = picked === window._nvrAns;
       document.querySelectorAll('[data-nvr-opt]').forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : '❌ Correct: ' + escapeHtmlSafe(window._nvrAns)}</strong> — ${window._nvrSol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct!' : 'Correct: ' + escapeHtmlSafe(window._nvrAns)}</strong> — ${window._nvrSol}`;
     };
     document.querySelectorAll('#nvrModeBtns [data-nvrmode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -20605,7 +20607,7 @@ create policy "Users manage own save" on public.hunter_saves
       elimStreak = ok ? elimStreak + 1 : 0;
       if ($('elimStreak')) $('elimStreak').textContent = String(elimStreak);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Eliminated in ' + (10 - elimLeft).toFixed(1) + 's!' : '❌ Ans: ' + escapeHtmlSafe(item.ans)}</strong> — ${item.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Eliminated in ' + (10 - elimLeft).toFixed(1) + 's!' : 'Ans: ' + escapeHtmlSafe(item.ans)}</strong> — ${item.sol}`;
     };
     if ($('elimNextBtn')) $('elimNextBtn').addEventListener('click', nextElimQ);
     window._elimStarted = false;
@@ -20658,7 +20660,7 @@ create policy "Users manage own save" on public.hunter_saves
       const ok = oi === item.ans;
       document.querySelectorAll('[data-cc-opt]').forEach(b => b.disabled = true);
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct! (+3 Tier-2 Computer)' : '❌ Ans: ' + 'ABCD'[item.ans]}</strong> — ${item.sol}`;
+      fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✅ Correct! (+3 Tier-2 Computer)' : 'Ans: ' + 'ABCD'[item.ans]}</strong> — ${item.sol}`;
     };
     document.querySelectorAll('#compCramModeBtns [data-ccmode]').forEach(b => {
       b.addEventListener('click', () => {
@@ -20913,7 +20915,7 @@ create policy "Users manage own save" on public.hunter_saves
       saveState();
       renderDailyBlueprint();
       if (Object.values(state.dailyBlueprint.done).filter(Boolean).length === 4) {
-        toast('🏆 All 4 Daily Blueprint Blocks Complete! Unstoppable consistency.');
+        toast('All 4 Daily Blueprint Blocks Complete! Unstoppable consistency.');
       }
     };
 
@@ -22071,7 +22073,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (retryChip) {
       if (q && q._isTypeRetry) {
         const wc = q._retryWrongCount || 1;
-        retryChip.textContent = `🔁 Retry Mistake${wc > 1 ? ` (×${wc})` : ''}${q._optionsShuffled ? ' · Options Shuffled' : ''} · Solve to Master`;
+        retryChip.textContent = `Retry Mistake${wc > 1 ? ` (×${wc})` : ''}${q._optionsShuffled ? ' · Options Shuffled' : ''} · Solve to Master`;
         retryChip.style.display = 'inline-flex';
       } else {
         retryChip.style.display = 'none';
@@ -22100,10 +22102,10 @@ create policy "Users manage own save" on public.hunter_saves
     const rChip = $('dgTypeRetryCountChip');
     if (rChip) {
       if (st.pendingRetries > 0) {
-        rChip.textContent = `🔁 ${st.pendingRetries} Mistake${st.pendingRetries > 1 ? 's' : ''} Queued for Retry`;
+        rChip.textContent = `${st.pendingRetries} Mistake${st.pendingRetries > 1 ? 's' : ''} Queued for Retry`;
         rChip.className = 'chip chip-warn';
       } else if (st.mastered) {
-        rChip.textContent = `🏆 Mastered (0 Mistakes Left)`;
+        rChip.textContent = `Mastered (0 Mistakes Left)`;
         rChip.className = 'chip chip-ok';
       } else {
         rChip.textContent = `✨ 0 Mistakes Pending`;
@@ -22795,7 +22797,7 @@ create policy "Users manage own save" on public.hunter_saves
     const wrap = $('dgQuestionWrap');
     if (wrap) {
       const typeLine = typeSt && typeSt.total
-        ? `<div class="muted" style="font-size:12.5px;margin-top:6px;">🎯 <strong>${escapeHtmlSafe((typeSt.curType && typeSt.curType.label) || topic)} Mastery:</strong> ${typeSt.solved}/${typeSt.total} solved correctly${typeSt.pendingRetries ? ` · 🔁 ${typeSt.pendingRetries} mistake${typeSt.pendingRetries > 1 ? 's' : ''} saved for later retry` : ' · ✨ 0 mistakes pending'}</div>`
+        ? `<div class="muted" style="font-size:12.5px;margin-top:6px;">🎯 <strong>${escapeHtmlSafe((typeSt.curType && typeSt.curType.label) || topic)} Mastery:</strong> ${typeSt.solved}/${typeSt.total} solved correctly${typeSt.pendingRetries ? ` · ${typeSt.pendingRetries} mistake${typeSt.pendingRetries > 1 ? 's' : ''} saved for later retry` : ' · ✨ 0 mistakes pending'}</div>`
         : '';
       wrap.innerHTML = `
         <div style="padding:18px 16px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-strong);">
@@ -23103,8 +23105,8 @@ create policy "Users manage own save" on public.hunter_saves
   function owsBoxBadgeHtml(rec) {
     if (!rec) return '<span class="ows-box-pill ows-box-0">✨ New Word</span>';
     const b = Number(rec.b || 0);
-    if (b >= 5) return '<span class="ows-box-pill ows-box-5">🏆 Box 5 · Memorized (30d)</span>';
-    if (b === 0) return '<span class="ows-box-pill ows-box-0">🔁 Box 0 · Re-Learning</span>';
+    if (b >= 5) return '<span class="ows-box-pill ows-box-5">Box 5 · Memorized (30d)</span>';
+    if (b === 0) return '<span class="ows-box-pill ows-box-0">Box 0 · Re-Learning</span>';
     return `<span class="ows-box-pill ows-box-${b}">📦 Box ${b} · Next ${OWS_BOX_DAYS[b]}d</span>`;
   }
 
@@ -23124,7 +23126,7 @@ create policy "Users manage own save" on public.hunter_saves
           </div>
           <div class="flex-row" style="justify-content:center;gap:10px;flex-wrap:wrap;">
             <button type="button" id="owsQuickStartMcq" class="btn btn-primary">🎯 Start Today's MCQ Mix</button>
-            <button type="button" id="owsQuickStartFlash" class="btn">🃏 Active Recall Flashcards</button>
+            <button type="button" id="owsQuickStartFlash" class="btn">Active Recall Flashcards</button>
             <button type="button" id="owsQuickStartSpell" class="btn">✍️ Spelling PYQ Drill (*)</button>
           </div>
         </div>`;
@@ -23154,15 +23156,15 @@ create policy "Users manage own save" on public.hunter_saves
       owsBoxBadgeHtml(rec),
       isTop200 ? '<span class="chip chip-ok" style="font-size:11px;">⭐ Top 200 SSC</span>' : '',
       rep > 0 ? `<span class="chip" style="font-size:11px;">🔥 Asked #${rep}× in SSC</span>` : '',
-      isSpell ? '<span class="chip" style="font-size:11px;border-color:rgba(245,158,11,0.5);color:#fbbf24;">🔤 * Spelling PYQ</span>' : '',
-      isSyn ? '<span class="chip" style="font-size:11px;">🔗 ~ Syn/Ant PYQ</span>' : '',
+      isSpell ? '<span class="chip" style="font-size:11px;border-color:rgba(245,158,11,0.5);color:#fbbf24;">* Spelling PYQ</span>' : '',
+      isSyn ? '<span class="chip" style="font-size:11px;">~ Syn/Ant PYQ</span>' : '',
       sec === 2 ? '<span class="chip" style="font-size:11px;">🏛️ Other Exams A4</span>' : ''
     ].filter(Boolean).join(' ');
 
     const headerHtml = `
       <div class="flex-between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div class="flex-row" style="gap:6px;flex-wrap:wrap;">${tagsHtml}</div>
-        <span class="muted" style="font-size:12px;">Card <b>${owsSession.idx + 1}</b> / ${owsSession.queue.length} · ✅ ${owsSession.sessionCorrect} · 🔁 ${owsSession.requeuedCount}</span>
+        <span class="muted" style="font-size:12px;">Card <b>${owsSession.idx + 1}</b> / ${owsSession.queue.length} · ✅ ${owsSession.sessionCorrect} · ${owsSession.requeuedCount}</span>
       </div>
       <div class="ows-phrase-box">${escapeHtmlSafe(phrase)}</div>
     `;
@@ -23173,7 +23175,7 @@ create policy "Users manage own save" on public.hunter_saves
           <div class="ows-word-big" data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)} <span class="muted" style="font-size:1rem;font-weight:600;">(${escapeHtmlSafe(pos)})</span></div>
           <div class="muted" style="font-size:12.5px;margin-top:4px;">${isSpell ? '⚠️ Also asked as a Spelling PYQ in SSC — pay close attention to every letter!' : 'Lock the word + phrase pair into memory.'}</div>
           <div class="ows-rate-row">
-            <button type="button" id="owsRateForgot" class="btn btn-danger">❌ Forgot (Repeat in 10–14 cards)</button>
+            <button type="button" id="owsRateForgot" class="btn btn-danger">Forgot (Repeat in 10–14 cards)</button>
             <button type="button" id="owsRateHard" class="btn">🤔 Hard (Review Tomorrow)</button>
             <button type="button" id="owsRateGood" class="btn btn-primary">✅ Knew It (Next SRS Box)</button>
           </div>
@@ -23216,7 +23218,7 @@ create policy "Users manage own save" on public.hunter_saves
           fb.innerHTML = `
             <div class="ows-reveal-box" style="${ok ? '' : 'background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.4);'}">
               <div style="font-weight:800;font-size:1.15rem;color:${ok ? '#10b981' : '#f87171'};">
-                ${ok ? '✅ Exact Spelling!' : '❌ Missed — Re-queued in 10–14 cards!'}
+                ${ok ? '✅ Exact Spelling!' : 'Missed — Re-queued in 10–14 cards!'}
               </div>
               <div style="margin-top:4px;">Correct Word: <b data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)}</b> <span class="muted">(${escapeHtmlSafe(pos)})</span></div>
               ${!ok && val ? `<div style="margin-top:6px;font-size:13px;">Diff: ${window.__v126SpellDiff ? window.__v126SpellDiff(val, word) : escapeHtmlSafe(val)}</div>` : ''}
@@ -23279,7 +23281,7 @@ create policy "Users manage own save" on public.hunter_saves
           fb.innerHTML = `
             <div class="flex-between" style="flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:${ok ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
               <div style="font-size:13px;">
-                <b>${ok ? '✅ Correct!' : '❌ Wrong — Re-queued after 5–7 cards with shuffled options!'}</b>
+                <b>${ok ? '✅ Correct!' : 'Wrong — Re-queued after 5–7 cards with shuffled options!'}</b>
                 ${ok ? ` Promoted to <b>Box ${nextBox}</b> (next review in <b>${OWS_BOX_DAYS[nextBox]}d</b>).` : ` Answer: <b>${escapeHtmlSafe(word)}</b> (${escapeHtmlSafe(pos)}).`}
               </div>
               <button type="button" id="owsNextMcqBtn" class="btn btn-primary btn-sm">Next Word →</button>
@@ -23319,7 +23321,7 @@ create policy "Users manage own save" on public.hunter_saves
             <div class="kpi-box"><div class="kpi-label">Recalled</div><div class="kpi-val">${owsSession.sessionCorrect}</div></div>
             <div class="kpi-box"><div class="kpi-label">Repeated</div><div class="kpi-val">${owsSession.sessionWrong}</div></div>
             <div class="kpi-box"><div class="kpi-label">Session Accuracy</div><div class="kpi-val">${acc}%</div></div>
-            <div class="kpi-box"><div class="kpi-label">🏆 Total Memorized</div><div class="kpi-val">${st.memorized}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Total Memorized</div><div class="kpi-val">${st.memorized}</div></div>
           </div>
           <div class="flex-row" style="gap:8px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" id="owsRestartBtn" class="btn btn-primary btn-sm">▶ Practice More Words</button>
@@ -23860,7 +23862,7 @@ create policy "Users manage own save" on public.hunter_saves
     if ($('reflexFb')) {
       $('reflexFb').innerHTML = ok
         ? `<span style="color:#10b981;font-weight:800;">⚡ Instant Hit!</span> <button type="button" id="reflexNextBtn" class="btn btn-primary btn-sm" style="margin-left:10px;">Next →</button>`
-        : `<span style="color:#f87171;font-weight:800;">${picked === null ? '⏱️ Time Up!' : '❌ Missed'} — Answer: ${escapeHtmlSafe(ans)}</span> <button type="button" id="reflexNextBtn" class="btn btn-primary btn-sm" style="margin-left:10px;">Next →</button>`;
+        : `<span style="color:#f87171;font-weight:800;">${picked === null ? '⏱️ Time Up!' : 'Missed'} — Answer: ${escapeHtmlSafe(ans)}</span> <button type="button" id="reflexNextBtn" class="btn btn-primary btn-sm" style="margin-left:10px;">Next →</button>`;
       if ($('reflexNextBtn')) $('reflexNextBtn').addEventListener('click', () => { reflexState.idx++; renderReflexCard(); });
     }
   }
@@ -24092,7 +24094,7 @@ create policy "Users manage own save" on public.hunter_saves
           updateChips();
           const fb = $(`${cfg.stageId}_fb`);
           if (fb) {
-            fb.innerHTML = `<span style="font-weight:750;color:${ok ? '#10b981' : '#f87171'};">${ok ? '✅ Promoted to next SRS box!' : '❌ Re-queued in this session + tomorrow! Ans: ' + escapeHtmlSafe(ans)}</span> <button type="button" id="${cfg.stageId}_next" class="btn btn-primary btn-sm" style="margin-left:8px;">Next →</button>`;
+            fb.innerHTML = `<span style="font-weight:750;color:${ok ? '#10b981' : '#f87171'};">${ok ? '✅ Promoted to next SRS box!' : 'Re-queued in this session + tomorrow! Ans: ' + escapeHtmlSafe(ans)}</span> <button type="button" id="${cfg.stageId}_next" class="btn btn-primary btn-sm" style="margin-left:8px;">Next →</button>`;
             if ($(`${cfg.stageId}_next`)) $(`${cfg.stageId}_next`).addEventListener('click', () => { st.idx++; render(); });
           }
         });
@@ -39654,6 +39656,7 @@ html[data-theme="sepia"] #v119ShortcutPop {
   /* =====================================================================
    * 1. SMART NEXT-ACTION & 4-PILLAR READINESS STRIP (Dashboard Today)
    * ===================================================================== */
+  window.__v119RenderSmartHero = mountSmartHero;
   function mountSmartHero() {
     const today = document.getElementById('dashPanel-today');
     if (!today || document.getElementById('v119SmartHero')) return;
@@ -39685,7 +39688,16 @@ html[data-theme="sepia"] #v119ShortcutPop {
     let actionCta = 'Start Full Mock →';
     let onAction = () => {
       document.querySelector('[data-tab="redgate"]')?.click();
-      setTimeout(() => document.getElementById('v116LaunchT1StrictBtn')?.click(), 220);
+      setTimeout(() => {
+        const isT2Now = (typeof state !== 'undefined' && state && state.tierMode === 'T2');
+        if (isT2Now) {
+          document.querySelector('#v129DailyTierTabs [data-daily-tier="T2"]')?.click();
+          document.querySelector('#v129DailyModeTabs [data-daily-mode="FULL"]')?.click();
+          setTimeout(() => document.getElementById('v93LaunchDailyBtn')?.click(), 120);
+        } else {
+          document.getElementById('v116LaunchT1StrictBtn')?.click();
+        }
+      }, 220);
     };
 
     if (activeMistakesCount >= 5) {
@@ -43010,10 +43022,16 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         });
       };
       window.__v126FilterShadows = filterShadows;
-      new MutationObserver(() => filterShadows()).observe(shList, { childList: true });
-      document.getElementById('v125ShSearch')?.addEventListener('input', filterShadows);
-      document.getElementById('v125ShSubj')?.addEventListener('change', filterShadows);
-      document.getElementById('v125ShStatus')?.addEventListener('change', filterShadows);
+      let _v130ShBusy = false;
+      const _runShFilter = () => {
+        if (_v130ShBusy) return;
+        _v130ShBusy = true;
+        try { (window.__v126FilterShadows || filterShadows)(); } finally { _v130ShBusy = false; }
+      };
+      new MutationObserver(() => _runShFilter()).observe(shList, { childList: true });
+      document.getElementById('v125ShSearch')?.addEventListener('input', _runShFilter);
+      document.getElementById('v125ShSubj')?.addEventListener('change', _runShFilter);
+      document.getElementById('v125ShStatus')?.addEventListener('change', _runShFilter);
       document.getElementById('v125ShCsvBtn')?.addEventListener('click', () => {
         const items = (window.state && window.state.shadows) || [];
         const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
@@ -43905,7 +43923,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     if (tab && setup) {
       const drawer = makeDrawer('v128MorePractice', 'Exam Modes, Set Length & Formula Tricks');
       if (!drawer.parentElement) setup.insertAdjacentElement('afterend', drawer);
-      moveInto(drawer, ['#qegSuiteMarker', '#v106QuantTricksCard']);
+      moveInto(drawer, ['#dgChapterToolsBar', '#qegSuiteMarker', '#v106QuantTricksCard']);
     }
 
     // Hide #v121PracticeHud while idle so #dungeonStage sits higher
@@ -44294,6 +44312,496 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   }
   setTimeout(initV129, 450);
   setTimeout(initV129, 1200);
+})();
+</script>
+
+
+<style id="v130RealExamCbtStyles">
+/* ==========================================================================
+   V130: AUTHENTIC REAL-EXAM CBT INTERFACE
+   - Tier-1: Eduquity CBT (crisp institutional light exam surface)
+   - Tier-2: TCS iON CBT (signature TCS blue header + crisp white exam surface)
+   - ZERO extra non-exam tools during active test mode
+   ========================================================================== */
+
+/* 1. Hide ALL global app chrome & non-exam extras when an exam is active */
+body[data-cbt-active="1"] header.topbar,
+body[data-cbt-active="1"] .main-nav-wrap,
+body[data-cbt-active="1"] .mobile-bottom-nav,
+body[data-cbt-active="1"] #scratchpadDrawer,
+body[data-cbt-active="1"] #v72AppearancePopover,
+body[data-cbt-active="1"] #rgFreezeBtn,
+body[data-cbt-active="1"] #rg5050Btn,
+body[data-cbt-active="1"] #rgScratchBtn,
+body[data-cbt-active="1"] #rgQPaceChip,
+body[data-cbt-active="1"] #rgQPatternTag,
+body[data-cbt-active="1"] #rgRound2Btn,
+body[data-cbt-active="1"] #v104SplitToggleBtn,
+body[data-cbt-active="1"] #v104SplitRoughPad,
+body[data-cbt-active="1"] #v104TcsPaletteBar,
+body[data-cbt-active="1"] #v116CbtBar,
+body[data-cbt-active="1"] #v116EduquityLangBar,
+body[data-cbt-active="1"] #v116HiNote,
+body[data-cbt-active="1"] #v116ElimHint,
+body[data-cbt-active="1"] #v116ConfStrip,
+body[data-cbt-active="1"] #v119PaceBarWrap,
+body[data-cbt-active="1"] #v119ShortcutsBtn,
+body[data-cbt-active="1"] #v119ShortcutPop,
+body[data-cbt-active="1"] #v123SecPacerPill,
+body[data-cbt-active="1"] #v124TriageBanner {
+  display: none !important;
+}
+
+/* 2. Full-viewport distraction-free exam shell */
+body[data-cbt-active="1"] {
+  background: #f3f5f8 !important;
+  color: #0f172a !important;
+  overflow-x: hidden !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] {
+  background: #e5edf5 !important;
+}
+body[data-cbt-active="1"] .app-shell,
+body[data-cbt-active="1"] .main-content,
+body[data-cbt-active="1"] #tab-redgate {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+body[data-cbt-active="1"] #v104RgMainCol {
+  display: contents !important;
+}
+body[data-cbt-active="1"] #rgActive {
+  min-height: 100dvh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+/* 3. Vendor Top Exam Banner (injected #v130CbtVendorBar) */
+#v130CbtVendorBar {
+  display: none;
+}
+body[data-cbt-active="1"] #v130CbtVendorBar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+body[data-cbt-active="1"][data-cbt-vendor="eduquity"] #v130CbtVendorBar {
+  background: #0f294a;
+  color: #ffffff;
+  border-bottom: 3px solid #1d4ed8;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #v130CbtVendorBar {
+  background: linear-gradient(90deg, #2b579a, #1e4e8c);
+  color: #ffffff;
+  border-bottom: 3px solid #153a6b;
+}
+#v130CbtVendorBar .v130-cand {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+/* 4. Section & Timer Header Bar */
+body[data-cbt-active="1"] #rgActive > .glass.card.mb-12,
+body[data-cbt-active="1"] #v104RgMainCol > .glass.card.mb-12 {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: none !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 0 12px 0 !important;
+  padding: 10px 18px !important;
+  backdrop-filter: none !important;
+}
+body[data-cbt-active="1"] #rgSecName {
+  color: #0f172a !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+body[data-cbt-active="1"] #rgMarkingChip {
+  background: #eef2ff !important;
+  color: #1e3a8a !important;
+  border: 1px solid #c7d2fe !important;
+  font-weight: 600 !important;
+}
+body[data-cbt-active="1"] #rgTimerPill {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 5px 12px !important;
+  border-radius: 4px !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgTimerPill {
+  background: #1e4e8c !important;
+  border-color: #153a6b !important;
+}
+body[data-cbt-active="1"] #rgLockSecBtn {
+  background: #15803d !important;
+  color: #ffffff !important;
+  border: 1px solid #166534 !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Main 2-Column Exam Grid (Question Pane + Right Palette) */
+body[data-cbt-active="1"] #rgActive .rg-split {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 290px !important;
+  gap: 14px !important;
+  padding: 0 16px 18px !important;
+  align-items: start !important;
+}
+body[data-cbt-active="1"] #rgActive .rg-split > .glass.card,
+body[data-cbt-active="1"] #rgActive .rg-palette-card {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 16px !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgActive .rg-split > .glass.card,
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgActive .rg-palette-card {
+  border-color: #b8c7d9 !important;
+}
+
+/* Question Header & Stem */
+body[data-cbt-active="1"] #rgQNumChip {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+body[data-cbt-active="1"] #rgQStem {
+  color: #0f172a !important;
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+/* Authentic Radio-Button Options */
+body[data-cbt-active="1"] #rgOpts .opt-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  text-align: left !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  padding: 11px 14px !important;
+  min-height: 44px !important;
+  font-weight: 500 !important;
+}
+body[data-cbt-active="1"] #rgOpts .opt-btn:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+body[data-cbt-active="1"] #rgOpts .opt-btn.selected {
+  background: #eff6ff !important;
+  border-color: #1d4ed8 !important;
+  color: #0f172a !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgOpts .opt-btn.selected {
+  background: #eaf1fb !important;
+  border-color: #2b579a !important;
+}
+body[data-cbt-active="1"] #rgOpts .opt-key {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  border-radius: 50% !important;
+  border: 2px solid #64748b !important;
+  background: #ffffff !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+}
+body[data-cbt-active="1"] #rgOpts .opt-btn.selected .opt-key {
+  border-color: #1d4ed8 !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgOpts .opt-btn.selected .opt-key {
+  border-color: #2b579a !important;
+}
+body[data-cbt-active="1"] #rgOpts .opt-btn.selected .opt-key::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #1d4ed8;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgOpts .opt-btn.selected .opt-key::after {
+  background: #2b579a;
+}
+
+/* Bottom Exam Action Buttons */
+body[data-cbt-active="1"] #rgPrevBtn,
+body[data-cbt-active="1"] #rgClearBtn {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+body[data-cbt-active="1"] #rgMarkBtn {
+  background: #ffffff !important;
+  color: #6d28d9 !important;
+  border: 1px solid #7c3aed !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+body[data-cbt-active="1"] #rgNextBtn {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border: 1px solid #1e40af !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+body[data-cbt-active="1"][data-cbt-vendor="tcs"] #rgNextBtn {
+  background: #2b579a !important;
+  border-color: #1e4e8c !important;
+}
+
+/* 5-State Official Palette & Legend */
+body[data-cbt-active="1"] .cbt-legend-grid {
+  color: #334155 !important;
+  font-size: 11.5px !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot.cbt-ans {
+  background: #16a34a !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot.cbt-notans {
+  background: #dc2626 !important;
+  border-color: #b91c1c !important;
+  color: #ffffff !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot.cbt-mark {
+  background: #7c3aed !important;
+  border-color: #6d28d9 !important;
+  color: #ffffff !important;
+  border-radius: 50% !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot.cbt-ansmark {
+  background: #7c3aed !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 -3px 0 #22c55e !important;
+}
+body[data-cbt-active="1"] #rgPalette .pal-dot.current {
+  outline: 2px solid #0f172a !important;
+  outline-offset: 1px !important;
+}
+body[data-cbt-active="1"] #rgSectionLockInfo {
+  color: #475569 !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 4px !important;
+  padding: 8px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* Responsive Tablet Portrait (800x1200) & Mobile (390x844) CBT */
+@media (max-width: 899px) {
+  body[data-cbt-active="1"] #rgActive .rg-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 0 10px 70px !important;
+    gap: 10px !important;
+  }
+  body[data-cbt-active="1"] #v130CbtVendorBar {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+  body[data-cbt-active="1"] #rgActive > .glass.card.mb-12,
+  body[data-cbt-active="1"] #v104RgMainCol > .glass.card.mb-12 {
+    padding: 8px 12px !important;
+  }
+  body[data-cbt-active="1"] #v122MobPalBar {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-top: 1px solid #cbd5e1 !important;
+  }
+}
+
+/* ==========================================================================
+   V130: ROUND-10 CROSS-PAGE MINIMALISM & RESPONSIVE POLISH
+   ========================================================================== */
+/* Hide redundant Arena pin bar, developer cloud pill, and inverted inner custom mock toggle */
+#v121ArenaPin,
+#cloudDbCountChip,
+#v128MoreLobby #v117CustomMockToggle {
+  display: none !important;
+}
+
+/* Light & Sepia contrast polish for Topic Practice accent callouts */
+html[data-theme="light"] #dgCompactSelection,
+html[data-theme="light"] #dgResumeBanner,
+html[data-theme="light"] #dgAdaptiveWhyChip,
+html[data-theme="light"] #dgFatigueBox,
+html[data-theme="sepia"] #dgCompactSelection,
+html[data-theme="sepia"] #dgResumeBanner,
+html[data-theme="sepia"] #dgAdaptiveWhyChip,
+html[data-theme="sepia"] #dgFatigueBox {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+/* Mobile 390px: OWS KPI balanced 2-col grid + full-width selects + Grimoire search */
+@media (max-width: 640px) {
+  .ows-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .ows-kpi-grid > :last-child:nth-child(odd) {
+    grid-column: span 2 !important;
+  }
+  #owsSetupBar .select,
+  #owsSetupBar #owsStartBtn,
+  #grimoireSearch,
+  #grimoireCatSel {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+  }
+}
+</style>
+<script id="v130RealExamCbtEngine">
+(function () {
+  'use strict';
+
+  function ensureVendorBar() {
+    const act = document.getElementById('rgActive');
+    if (!act) return null;
+    let bar = document.getElementById('v130CbtVendorBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v130CbtVendorBar';
+      bar.innerHTML = '<span class="v130-exam-title"></span><span class="v130-cand"></span>';
+      act.insertBefore(bar, act.firstChild);
+    }
+    return bar;
+  }
+
+  function syncCbtRealExamState() {
+    const act = document.getElementById('rgActive');
+    const isVisible = !!(act && act.style.display !== 'none' && getComputedStyle(act).display !== 'none');
+    const isRunning = isVisible && (typeof rg !== 'undefined' && rg && rg.active);
+
+    if (isRunning) {
+      const fmt = String((rg && rg.format) || '').toUpperCase();
+      const isT2 = fmt.indexOf('T2') !== -1 || (rg && rg.dailyTier === 'T2');
+      const vendor = isT2 ? 'tcs' : 'eduquity';
+      document.body.setAttribute('data-cbt-active', '1');
+      document.body.setAttribute('data-cbt-vendor', vendor);
+
+      const bar = ensureVendorBar();
+      if (bar) {
+        const titleEl = bar.querySelector('.v130-exam-title');
+        const candEl = bar.querySelector('.v130-cand');
+        const name = (typeof state !== 'undefined' && state && state.profile && state.profile.name) ? state.profile.name : 'Candidate';
+        if (titleEl) {
+          titleEl.textContent = isT2
+            ? 'SSC CGL Tier-2 Examination · TCS iON CBT'
+            : 'SSC CGL Tier-1 Examination · Eduquity CBT';
+        }
+        if (candEl) candEl.textContent = 'Candidate: ' + name;
+      }
+
+      // Sync palette heading cleanly to active exam vendor
+      const palCard = document.querySelector('#rgActive .rg-palette-card');
+      if (palCard) {
+        const h = palCard.querySelector('.card-title, h3, strong');
+        if (h && /palette/i.test(h.textContent || '')) {
+          h.textContent = isT2 ? 'TCS iON Question Palette' : 'Eduquity Question Palette';
+        }
+      }
+    } else {
+      document.body.removeAttribute('data-cbt-active');
+      document.body.removeAttribute('data-cbt-vendor');
+    }
+  }
+
+  window.__v130SyncCbtState = syncCbtRealExamState;
+
+  function initV130() {
+    // 1. Observe #rgActive style changes to toggle Eduquity (Tier-1) / TCS iON (Tier-2) mode reliably
+    const act = document.getElementById('rgActive');
+    if (act && !act.dataset.v130Obs) {
+      act.dataset.v130Obs = '1';
+      new MutationObserver(() => syncCbtRealExamState()).observe(act, { attributes: true, attributeFilter: ['style', 'class'] });
+      syncCbtRealExamState();
+    }
+
+    // 2. Escape & backdrop click-to-close for #v97MistakeSheetModal and #v98FullAnalysisModal
+    if (!window.__v130ModalEscWired) {
+      window.__v130ModalEscWired = true;
+      ['v97MistakeSheetModal', 'v98FullAnalysisModal'].forEach(id => {
+        const m = document.getElementById(id);
+        if (m && !m.dataset.v130Backdrop) {
+          m.dataset.v130Backdrop = '1';
+          m.addEventListener('click', (e) => {
+            if (e.target === m) m.style.display = 'none';
+          });
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['v97MistakeSheetModal', 'v98FullAnalysisModal'].forEach(id => {
+            const m = document.getElementById(id);
+            if (m && m.style.display !== 'none' && getComputedStyle(m).display !== 'none') {
+              m.style.display = 'none';
+            }
+          });
+        }
+      });
+    }
+
+    // 3. Flatten #v124LobbyPeekCard inside #v128MoreLobby (avoid nested <details>)
+    const peek = document.getElementById('v124LobbyPeekCard');
+    if (peek && peek.tagName === 'DETAILS') {
+      peek.open = true;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV130);
+  } else {
+    initV130();
+  }
+  setTimeout(initV130, 500);
+  setTimeout(initV130, 1200);
 })();
 </script>
 
