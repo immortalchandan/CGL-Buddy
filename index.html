@@ -10284,7 +10284,7 @@ html, body {
       <div class="card-header">
         <div>
           <div class="card-title"><svg class="ico" aria-hidden="true"><use href="#ico-mocks"/></svg> SSC CGL Mock Simulator</div>
-          <div class="card-sub">Strict sectional timing with zero time rollover. Once a section locks, you advance immediately to the next gate.</div>
+          <div class="card-sub">Strict sectional timing with zero time rollover. Once a section locks, you advance immediately to the next section.</div>
         </div>
         <span class="chip chip-bad">Zero Rollover Lock</span>
       </div>
@@ -11057,10 +11057,6 @@ html, body {
       </div>
       <div id="engPrepStageArea"></div>
       <div class="qeg-split-2" style="margin-top:12px;">
-        <div class="qeg-card" style="margin-top:0;">
-          <div style="font-weight:800;font-size:13px;"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-book"/></svg> Ready for Remaining Blackbook 2026 PDFs</div>
-          <div class="muted" style="font-size:12px;margin-top:4px;">Idioms &amp; Phrases · Synonyms &amp; Antonyms · Phrasal Verbs — upload anytime to plug straight into this exact 1d → 3d → 7d → 15d → 30d auto-synced engine.</div>
-        </div>
         <div class="qeg-card" style="margin-top:0;">
           <div style="font-weight:800;font-size:13px;"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-brain"/></svg> Your Top Error-Spotting Grammar Rules</div>
           <div id="engRuleSummaryBox" class="muted" style="font-size:12px;margin-top:4px;">Miss an English PYQ and tap the rule chip to track your biggest grammar leaks here.</div>
@@ -12550,7 +12546,7 @@ html, body {
     $('xpBarFill').style.width = `${pct}%`;
     $('hudStatsMini').textContent = `STR ${state.stats.STR} · AGI ${state.stats.AGI} · INT ${state.stats.INT} · PER ${state.stats.PER}`;
 
-    const dueCount = state.shadows.filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+    const dueCount = state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
     const badge = $('navShadowBadge');
     if (dueCount > 0) { badge.style.display = 'inline-block'; badge.textContent = dueCount; }
     else { badge.style.display = 'none'; }
@@ -12789,7 +12785,7 @@ html, body {
     const avgSpd = state.totalSolved ? (state.totalTimeSec / state.totalSolved).toFixed(1) : '0.0';
     const allPats = getAllPatterns();
     const masteredCount = Object.values(state.patternStats).filter(p => p.mastered).length;
-    const dueCount = state.shadows.filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+    const dueCount = state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
 
     renderDailyHype();
     if (typeof renderOwsDashboardCard === 'function') renderOwsDashboardCard();
@@ -13277,14 +13273,14 @@ html, body {
     const fmt = $('rgFormatSel').value;
     const accel = $('rgSpeedSel').value === 'accel';
     const qPerSec = accel ? 8 : 25;
-    const agiBonus = window.__v116StrictLockActive ? 0 : (state.stats.AGI - 1) * 5;
+    const agiBonus = 0; // v129: strict official SSC CGL timing (no RPG speed bonus)
 
     const defs = fmt === 'T2_OFFICIAL'
       ? [
           { name: 'Sec I · Mod I: Quant (30 Qs)', subject: 'Quant', mins: accel ? 10 : 30, count: 30 },
           { name: 'Sec I · Mod II: Reasoning (30 Qs)', subject: 'Reasoning', mins: accel ? 10 : 30, count: 30 },
-          { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', mins: accel ? 15 : 45, count: 45 },
-          { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', mins: accel ? 8 : 15, count: 25 },
+          { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', mins: accel ? 15 : 40, count: 45 },
+          { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', mins: accel ? 8 : 20, count: 25 },
           { name: 'Sec III: Computer Qualifying (20 Qs · 30% UR)', subject: 'Computer', mins: accel ? 6 : 15, count: 20 }
         ]
       : fmt === 'T1'
@@ -13295,11 +13291,11 @@ html, body {
           { name: 'General Awareness', subject: 'GS', mins: accel ? 3 : 15 }
         ]
       : [
-          { name: 'Mathematical Abilities', subject: 'Quant', mins: accel ? 3 : 30 },
-          { name: 'Reasoning & General Intelligence', subject: 'Reasoning', mins: accel ? 3 : 30 },
-          { name: 'English Language & Comprehension', subject: 'English', mins: accel ? 3 : 40 },
-          { name: 'General Awareness', subject: 'GS', mins: accel ? 3 : 20 },
-          { name: 'Computer Knowledge Module', subject: 'Computer', mins: accel ? 3 : 15 }
+          { name: 'Mathematical Abilities', subject: 'Quant', mins: accel ? 3 : 30, count: accel ? 8 : 30 },
+          { name: 'Reasoning & General Intelligence', subject: 'Reasoning', mins: accel ? 3 : 30, count: accel ? 8 : 30 },
+          { name: 'English Language & Comprehension', subject: 'English', mins: accel ? 3 : 40, count: accel ? 8 : 45 },
+          { name: 'General Awareness', subject: 'GS', mins: accel ? 3 : 20, count: accel ? 8 : 25 },
+          { name: 'Computer Knowledge Module', subject: 'Computer', mins: accel ? 3 : 15, count: accel ? 8 : 20 }
         ];
 
     // Ensure every mock section has fresh questions loaded from Supabase before starting timer
@@ -13346,12 +13342,23 @@ html, body {
     rg.isReattempt = false;
     if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     const fmt = (String(paper.tier || 'T1').toUpperCase().indexOf('2') !== -1) ? 'T2' : 'T1';
-    const agiBonus = window.__v116StrictLockActive ? 0 : ((state && state.stats && state.stats.AGI) ? (state.stats.AGI - 1) * 5 : 0);
-    const defaultTargetPerSec = 25;
+    const agiBonus = 0; // v129: strict official SSC CGL timing
+    const defaultTargetPerSec = null; // v129: preserve section's real count (30/45 in T2)
     const selectedSections = singleSubject
       ? paper.sections.filter(s => String(s.subject || '').toLowerCase() === String(singleSubject).toLowerCase())
       : paper.sections;
     if (!selectedSections.length) return;
+    // v129: Deduplicate questions inside each mock section so no paper ever repeats a stem
+    selectedSections.forEach(s => {
+      if (!Array.isArray(s.questions)) return;
+      const _seenStem = new Set();
+      s.questions = s.questions.filter(q => {
+        const k = String((q && q.q) || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 90);
+        if (!k || _seenStem.has(k)) return false;
+        _seenStem.add(k);
+        return true;
+      });
+    });
 
     if (typeof fetchAdaptiveChunk === 'function') {
       const needTopup = selectedSections.filter(s => (s.questions || []).length < 25).map(s => s.subject);
@@ -13374,7 +13381,7 @@ html, body {
       rg.sections = selectedSections.map(sec => {
         const seen = new Set();
         const qs = [];
-        const targetPerSec = Number(sec.targetCount || defaultTargetPerSec);
+        const targetPerSec = Number(sec.targetCount || (Array.isArray(sec.questions) && sec.questions.length ? sec.questions.length : 25));
         (sec.questions || []).slice(0, targetPerSec).forEach(q => {
           if (q._dbId) seen.add(q._dbId);
           qs.push({ ...q, opts: (q.opts || []).slice(), userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
@@ -13948,12 +13955,15 @@ html, body {
     const all = getAllPyqs();
     $('vaultCountChip').textContent = `${all.length} PYQs Stored`;
 
-    // Populate year select once
+    // Populate year select only when dataset size changes (avoid rebuilding on every keystroke)
     const ySel = $('pyqYearSel');
-    const curY = ySel.value;
-    const years = Array.from(new Set(all.map(x => x.year))).sort((a, b) => b - a);
-    ySel.innerHTML = `<option value="">All Years (2019–2026)</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
-    ySel.value = curY;
+    if (ySel && ySel.dataset.v129Len !== String(all.length)) {
+      const curY = ySel.value;
+      const years = Array.from(new Set(all.map(x => x.year))).sort((a, b) => b - a);
+      ySel.innerHTML = `<option value="">All Years (2019–2026)</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+      ySel.value = curY;
+      ySel.dataset.v129Len = String(all.length);
+    }
 
     const kw = $('pyqSearchInput').value.trim().toLowerCase();
     const yr = $('pyqYearSel').value;
@@ -14101,7 +14111,7 @@ html, body {
     const shLim = window._v122ShadowLimit || 40;
     const headerBar = `<div id="shHeaderBar" class="flex-between mb-8"><span class="muted" style="font-size:12px;">Showing ${Math.min(shLim, state.shadows.length)} of ${state.shadows.length} mistakes</span>${masteredCnt > 0 ? `<button type="button" id="clearMasteredShadowsBtn" class="btn btn-sm">Clear ${masteredCnt} Mastered</button>` : ''}</div>`;
     wrap.innerHTML = headerBar + state.shadows.slice(0, shLim).map(s => {
-      const due = s.level < 4 && Date.now() >= s.nextReviewTs;
+      const due = s.level < 4 && Date.now() >= (s.nextReviewTs || 0);
       const statusChip = s.level >= 4 ? `<span class="chip chip-ok">Mastered ✓</span>`
         : (due ? `<span class="chip chip-bad">Due for Revision</span>` : `<span class="chip chip-warn">Stable · ${SHADOW_RANKS[s.level]}</span>`);
       return `
@@ -14114,7 +14124,7 @@ html, body {
             </div>
           </div>
           <div style="font-size:13px;font-weight:600;margin-top:4px;">${formatMathInline(s.q.slice(0, 140))}${s.q.length > 140 ? '...' : ''}</div>
-          <input class="input" style="margin-top:7px;padding:6px 10px;font-size:12px;" data-shnote="${s.id}" placeholder="Why I missed this (saved to Last-Day Cheat Sheet)..." value="${(s.note || '').replace(/"/g, '&quot;')}">
+          <input class="input" style="margin-top:7px;padding:6px 10px;font-size:12px;" data-shnote="${s.id}" placeholder="Why I missed this (saved to Last-Day Cheat Sheet)..." value="${escapeHtmlSafe(s.note || '')}">
         </div>
       `;
     }).join('');
@@ -14612,8 +14622,8 @@ html, body {
 
   // Mistake Vault due battle shortcut
   $('battleDueShadowBtn').addEventListener('click', () => {
-    const due = state.shadows.find(s => s.level < 4 && Date.now() >= s.nextReviewTs) || state.shadows[0];
-    if (!due) { toast('No Shadows in your army yet! Extract a mistake first.'); return; }
+    const due = state.shadows.find(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)) || state.shadows[0];
+    if (!due) { toast('No saved mistakes yet.'); return; }
     openShadowRebattleModal(due.id);
   });
 
@@ -14677,7 +14687,7 @@ html, body {
       id, ...p, acc: p.attempts ? Math.round((p.correct / p.attempts) * 100) : 0
     })).sort((a, b) => a.acc - b.acc);
     const weakest = tracked[0];
-    const dueSh = state.shadows.filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+    const dueSh = state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
 
     const steps = [
       weakest
@@ -14945,7 +14955,7 @@ html, body {
     } else if (dqId === 'dq4') {
       if (state.shadows && state.shadows.length) {
         switchTab('shadows');
-        const due = state.shadows.find(s => s.level < 4 && Date.now() >= s.nextReviewTs) || state.shadows[0];
+        const due = state.shadows.find(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)) || state.shadows[0];
         if (due) openShadowRebattleModal(due.id);
       } else {
         switchTab('redgate');
@@ -17355,7 +17365,7 @@ create policy "Users manage own save" on public.hunter_saves
     const mt = state.mistakeTypes || {};
     const topErr = Object.entries(mt).sort((a, b) => b[1] - a[1])[0];
     const topErrType = (topErr && topErr[1] > 0) ? topErr[0] : (lp.level === 'beginner' ? 'Conceptual' : 'TimeTrap');
-    const dueMistakes = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+    const dueMistakes = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
 
     // Personalized Diagnosis Banner
     const dailyTargetQs = Number(lp.hours || 4) * 20;
@@ -17747,7 +17757,7 @@ create policy "Users manage own save" on public.hunter_saves
     }
     const activeStage = getActiveStageForTopic(unseen);
     const dueShadowPatterns = new Set(
-      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).map(s => s.patternId || s.pattern)
+      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).map(s => s.patternId || s.pattern)
     );
     const subjWeights = getSubjectImprovementWeights();
 
@@ -17809,7 +17819,7 @@ create policy "Users manage own save" on public.hunter_saves
     const excludeNumeric = (state.answeredDbIds || []).map(x => Number(x)).filter(n => Number.isFinite(n)).slice(-200);
     const subjWeights = getSubjectImprovementWeights();
     const dueShadowPatterns = new Set(
-      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).map(s => s.patternId || s.pattern)
+      (state.shadows || []).filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).map(s => s.patternId || s.pattern)
     );
 
     // 1. Ensure cloud pool has fresh questions from all subjects (weighted by overall improvement need)
@@ -17849,7 +17859,7 @@ create policy "Users manage own save" on public.hunter_saves
 
     // Reserve up to 20% for Due SRS Mistakes (spaced repetition)
     const dueShadows = (state.shadows || [])
-      .filter(s => s.level < 4 && Date.now() >= s.nextReviewTs)
+      .filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0))
       .slice(0, Math.max(1, Math.floor(limit * 0.2)));
     const srsQueue = dueShadows.map(s => ({
       _dbId: s.id, subject: s.subject, pattern: s.pattern, patternId: s.patternId || s.pattern,
@@ -20869,7 +20879,7 @@ create policy "Users manage own save" on public.hunter_saves
     function renderDailyBlueprint() {
       const wrap = $('dailyBlueprintList');
       if (!wrap) return;
-      const dueCount = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= s.nextReviewTs).length;
+      const dueCount = (state.shadows || []).filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
       const recBook = (typeof getRecommendedQuantBookType === 'function')
         ? getRecommendedQuantBookType()
         : { subject: 'Quant', topic: 'Percentage', pid: '', typeLabel: 'Type I' };
@@ -29381,12 +29391,15 @@ create policy "Users manage own save" on public.hunter_saves
 
 
 <script>
-/* === V93: DAILY ALL-INDIA MOCK + SECTION-WISE RANKED LEADERBOARD + DAY-WISE PUBLISHED RESULTS === */
+/* === V93/V129: DAILY RANKED PAPERS (FULL MOCK + QUANT SECTIONAL + REASONING SECTIONAL) === */
 (function() {
   if (window.__v93DailyInit) return;
   window.__v93DailyInit = true;
 
   var DAILY_PREFIX = 'DAILY-';
+  var LOCAL_SCORES_KEY = 'arise_cgl_v93_daily_scores';
+  var EXTRA_MOCKS_CACHE = null;
+  var EXTRA_MOCKS_LOADING = false;
 
   function getIstDateStr(offsetDays) {
     var now = new Date();
@@ -29440,398 +29453,510 @@ create policy "Users manage own save" on public.hunter_saves
     if (v.indexOf('quant') !== -1 || v.indexOf('math') !== -1) return 'Quant';
     if (v.indexOf('reason') !== -1 || v.indexOf('intell') !== -1) return 'Reasoning';
     if (v.indexOf('eng') !== -1) return 'English';
+    if (v.indexOf('comp') !== -1) return 'Computer';
     return s;
   }
 
-  /* Deterministic 100-Q 2027-pattern Daily Tier-1 Paper: identical for ALL aspirants on dateStr */
-  function buildDailyPaper(dateStr) {
-    var pools = { Quant: [], Reasoning: [], English: [], GA: [] };
-    var seen = { Quant: new Set(), Reasoning: new Set(), English: new Set(), GA: new Set() };
-    var lib = Array.isArray(window.V86_MOCK_LIBRARY) ? window.V86_MOCK_LIBRARY : [];
-    /* Prioritize 2027 papers first, then 2026 */
-    var sortedLib = lib.slice().sort(function(a, b) {
-      var a27 = (a.patternGroup === '2027' || String(a.id || '').indexOf('2027') !== -1) ? 0 : 1;
-      var b27 = (b.patternGroup === '2027' || String(b.id || '').indexOf('2027') !== -1) ? 0 : 1;
-      return a27 - b27;
-    });
-    sortedLib.forEach(function(p) {
-      (p.sections || []).forEach(function(sec) {
-        var k = normSubjKey(sec.subject);
-        if (!pools[k]) return;
-        (sec.questions || []).forEach(function(q) {
-          var id = q._dbId || q.q;
-          if (!id || seen[k].has(id)) return;
-          seen[k].add(id);
-          pools[k].push(q);
-        });
-      });
-    });
-
-    var secMeta = [
-      { name: 'Quantitative Aptitude', subject: 'Quant', mins: 15 },
-      { name: 'General Intelligence & Reasoning', subject: 'Reasoning', mins: 15 },
-      { name: 'English Comprehension', subject: 'English', mins: 15 },
-      { name: 'General Awareness', subject: 'GA', mins: 15 }
-    ];
-
-    return {
-      id: 'daily_' + dateStr,
-      title: 'Daily All-India Mock · ' + dateStr,
-      subtitle: '100 Qs · 4×15m · 200M · Same 2027-Pattern Paper for All Aspirants',
-      tier: 'Tier-1',
-      yearTag: 'Daily Live',
-      patternGroup: '2027',
-      curatedCount: 100,
-      _dailyDate: dateStr,
-      sections: secMeta.map(function(m) {
-        var picked = seededShuffle(pools[m.subject], 'CGL2027_' + dateStr + '_' + m.subject).slice(0, 25);
-        return {
-          name: m.name,
-          subject: m.subject,
-          mins: m.mins,
-          questions: picked
-        };
-      })
-    };
-  }
-  window.v93BuildDailyPaper = buildDailyPaper;
-
-  function encodeSectionFormat(secScores) {
-    function fmtNum(v) { return Number(v || 0).toFixed(1).replace(/\.0$/, ''); }
-    return 'T1_DAILY|Q:' + fmtNum(secScores.Quant) +
-           '|R:' + fmtNum(secScores.Reasoning) +
-           '|E:' + fmtNum(secScores.English) +
-           '|G:' + fmtNum(secScores.GA);
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function parseSectionFormat(fmt) {
-    var out = { Quant: null, Reasoning: null, English: null, GA: null };
-    var s = String(fmt || '');
-    var mq = s.match(/Q:(-?\d+(?:\.\d+)?)/);
-    var mr = s.match(/R:(-?\d+(?:\.\d+)?)/);
-    var me = s.match(/E:(-?\d+(?:\.\d+)?)/);
-    var mg = s.match(/G:(-?\d+(?:\.\d+)?)/);
-    if (mq) out.Quant = Number(mq[1]);
-    if (mr) out.Reasoning = Number(mr[1]);
-    if (me) out.English = Number(me[1]);
-    if (mg) out.GA = Number(mg[1]);
-    return out;
-  }
-
-  function getLocalDailyStore() {
+  function getActiveTier() {
     try {
-      var raw = localStorage.getItem('arise_cgl_v93_daily_scores');
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) { return {}; }
-  }
-
-  function saveLocalDailyAttempt(dateStr, row) {
-    try {
-      var store = getLocalDailyStore();
-      if (!Array.isArray(store[dateStr])) store[dateStr] = [];
-      store[dateStr].push(row);
-      localStorage.setItem('arise_cgl_v93_daily_scores', JSON.stringify(store));
-    } catch (e) {}
-  }
-
-  function getSupabaseCreds() {
-    if (typeof cloud !== 'undefined' && cloud && cloud.url && cloud.anonKey) {
-      return { url: cloud.url, anonKey: cloud.anonKey, token: cloud.accessToken || cloud.anonKey, userId: cloud.userId || null };
-    }
-    return null;
-  }
-
-  function getAspirantName() {
-    try {
-      if (typeof state !== 'undefined' && state && state.hunterName) return state.hunterName;
-    } catch (e) {}
-    return 'Aspirant';
+      if (typeof state !== 'undefined' && state && state.tierMode === 'T2') return 'T2';
+    } catch (_) {}
+    return 'T1';
   }
 
   var selectedDate = getIstDateStr(0);
-  var publishedDatesCache = {};
+  var selectedMode = 'FULL'; // 'FULL' | 'QUANT' | 'REASONING'
+  var selectedTier = getActiveTier(); // 'T1' | 'T2'
 
-  function getDefaultDateList() {
-    var list = [];
-    for (var i = 0; i < 7; i++) list.push(getIstDateStr(-i));
-    var localStore = getLocalDailyStore();
-    Object.keys(localStore).forEach(function(d) {
-      if (list.indexOf(d) === -1) list.push(d);
+  function getPaperSpec(mode, tier) {
+    var isT2 = tier === 'T2';
+    if (mode === 'QUANT') {
+      return isT2
+        ? { mode: 'QUANT', tier: 'T2', title: 'Daily Quant Sectional (Tier-2)', shortLabel: 'Daily Quant', totalQs: 30, mins: 30, pos: 3, neg: 1, maxScore: 90, subtitle: '30 Qs · 30m · +3/−1 · Weighted SSC CGL Tier-2 Quant (incl. Stats & Prob)' }
+        : { mode: 'QUANT', tier: 'T1', title: 'Daily Quant Sectional (Tier-1)', shortLabel: 'Daily Quant', totalQs: 25, mins: 20, pos: 2, neg: 0.5, maxScore: 50, subtitle: '25 Qs · 20m · +2/−0.50 · Weighted SSC CGL Tier-1 Quant' };
+    }
+    if (mode === 'REASONING') {
+      return isT2
+        ? { mode: 'REASONING', tier: 'T2', title: 'Daily Reasoning Sectional (Tier-2)', shortLabel: 'Daily Reasoning', totalQs: 30, mins: 30, pos: 3, neg: 1, maxScore: 90, subtitle: '30 Qs · 30m · +3/−1 · Weighted SSC CGL Tier-2 Reasoning (Puzzles, Critical, DS)' }
+        : { mode: 'REASONING', tier: 'T1', title: 'Daily Reasoning Sectional (Tier-1)', shortLabel: 'Daily Reasoning', totalQs: 25, mins: 20, pos: 2, neg: 0.5, maxScore: 50, subtitle: '25 Qs · 20m · +2/−0.50 · Weighted SSC CGL Tier-1 Reasoning' };
+    }
+    return isT2
+      ? { mode: 'FULL', tier: 'T2', title: 'Daily Full Mock (Tier-2)', shortLabel: 'Full Mock', totalQs: 150, mins: 135, pos: 3, neg: 1, maxScore: 450, subtitle: '150 Qs · 30+30+40+20+15m · +3/−1 · Official SSC CGL Tier-2 Pattern' }
+      : { mode: 'FULL', tier: 'T1', title: 'Daily Full Mock (Tier-1)', shortLabel: 'Full Mock', totalQs: 100, mins: 60, pos: 2, neg: 0.5, maxScore: 200, subtitle: '100 Qs · 4×15m · +2/−0.50 · Official SSC CGL Tier-1 Pattern' };
+  }
+
+  function makeWeekId(dateStr, mode, tier) {
+    return DAILY_PREFIX + dateStr + '-' + tier + '-' + mode;
+  }
+
+  /* Classify topic into official SSC CGL weightage buckets */
+  function classifyQuantBucket(q) {
+    var t = (String(q.topic || '') + ' ' + String(q.q || '')).toLowerCase();
+    if (/statist|probab|median|mode|variance|standard dev|mean/.test(t)) return 'stats_prob';
+    if (/data interp|table|bar graph|pie chart|histogram|chart/.test(t)) return 'di';
+    if (/geometr|circle|triangle|chord|tangent|polygon|mensur|cylinder|cone|sphere|prism|pyramid|coord|area|volume|perimeter/.test(t)) return 'geom_mens';
+    if (/algebr|trigon|sin|cos|tan|sec|cosec|cot|height.*dist|quadrat|identit/.test(t)) return 'alg_trig';
+    if (/number sys|divisib|remaind|hcf|lcm|simplif|surd|indic|unit digit/.test(t)) return 'num_sys';
+    return 'arith';
+  }
+
+  function classifyReasoningBucket(q) {
+    var t = (String(q.topic || '') + ' ' + String(q.q || '')).toLowerCase();
+    if (/seating|puzzle|circular|linear arrangement|floor/.test(t)) return 'seating';
+    if (/statement|conclusion|assumption|course of action|argument|inference/.test(t)) return 'critical';
+    if (/data suffic|inequalit/.test(t)) return 'ds_ineq';
+    if (/coding|decod/.test(t)) return 'coding';
+    if (/series|missing number|next term/.test(t)) return 'series';
+    if (/syllog|venn/.test(t)) return 'syllog';
+    if (/blood|direction|order|rank|clock|calendar/.test(t)) return 'blood_dir';
+    if (/mirror|water image|paper fold|dice|cube|embedded|figure|non-verbal|counting/.test(t)) return 'nonverbal';
+    if (/math.*op|bodmas|interchange|sign/.test(t)) return 'math_ops';
+    return 'analogy';
+  }
+
+  function pickWeightedQuestions(pool, subj, count, tier, seedBase) {
+    // Deterministic sort before sampling so every user with the same pool gets the exact same paper
+    var sorted = pool.slice().sort(function(a, b) {
+      var ka = String(a._dbId || a.q || '');
+      var kb = String(b._dbId || b.q || '');
+      return ka < kb ? -1 : (ka > kb ? 1 : 0);
     });
-    Object.keys(publishedDatesCache).forEach(function(d) {
-      if (list.indexOf(d) === -1) list.push(d);
+
+    var quotas = null;
+    var classifier = null;
+    if (subj === 'Quant') {
+      classifier = classifyQuantBucket;
+      quotas = tier === 'T2'
+        ? [['geom_mens', 7], ['alg_trig', 6], ['stats_prob', 3], ['di', 3], ['num_sys', 2], ['arith', 9]]
+        : [['geom_mens', 6], ['alg_trig', 5], ['di', 3], ['num_sys', 2], ['arith', 9]];
+    } else if (subj === 'Reasoning') {
+      classifier = classifyReasoningBucket;
+      quotas = tier === 'T2'
+        ? [['seating', 5], ['critical', 4], ['ds_ineq', 3], ['series', 4], ['coding', 3], ['syllog', 3], ['blood_dir', 4], ['math_ops', 2], ['analogy', 2]]
+        : [['coding', 3], ['analogy', 4], ['series', 4], ['syllog', 2], ['math_ops', 2], ['blood_dir', 4], ['nonverbal', 4], ['critical', 2]];
+    }
+
+    var picked = [];
+    var usedKeys = new Set();
+    function stemKey(q) {
+      return String((q && q.q) || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 90);
+    }
+
+    if (quotas && classifier) {
+      var buckets = {};
+      sorted.forEach(function(q) {
+        var b = classifier(q);
+        if (!buckets[b]) buckets[b] = [];
+        buckets[b].push(q);
+      });
+      quotas.forEach(function(pair) {
+        var bName = pair[0], qNeed = pair[1];
+        var list = seededShuffle(buckets[bName] || [], seedBase + '|' + bName);
+        var taken = 0;
+        for (var i = 0; i < list.length && taken < qNeed && picked.length < count; i++) {
+          var k = stemKey(list[i]);
+          if (!k || usedKeys.has(k)) continue;
+          usedKeys.add(k);
+          picked.push(list[i]);
+          taken++;
+        }
+      });
+    }
+
+    // Backfill deterministically from remaining unseen pool to hit exact count with 0 duplicates
+    if (picked.length < count) {
+      var rest = seededShuffle(sorted, seedBase + '|backfill');
+      for (var r = 0; r < rest.length && picked.length < count; r++) {
+        var rk = stemKey(rest[r]);
+        if (!rk || usedKeys.has(rk)) continue;
+        usedKeys.add(rk);
+        picked.push(rest[r]);
+      }
+    }
+
+    // Final deterministic order shuffle so topics are mixed like the real exam
+    return seededShuffle(picked, seedBase + '|order');
+  }
+
+  /* Preload local mocks/t1_2027_*.json read-only once to deepen deterministic pool */
+  function preloadLocalMocks() {
+    if (EXTRA_MOCKS_CACHE || EXTRA_MOCKS_LOADING) return;
+    EXTRA_MOCKS_LOADING = true;
+    var files = ['t1_2027_01.json','t1_2027_02.json','t1_2027_03.json','t1_2027_04.json','t1_2027_05.json','t1_2027_06.json','t1_2027_07.json','t1_2027_08.json'];
+    Promise.all(files.map(function(fn) {
+      return fetch('mocks/' + fn).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+    })).then(function(arr) {
+      EXTRA_MOCKS_CACHE = arr.filter(Boolean);
+    }).catch(function() {
+      EXTRA_MOCKS_CACHE = [];
     });
-    list.sort().reverse();
-    return list;
+  }
+
+  function buildUnifiedPools() {
+    var pools = { Quant: [], Reasoning: [], English: [], GA: [], Computer: [] };
+    var seen = { Quant: new Set(), Reasoning: new Set(), English: new Set(), GA: new Set(), Computer: new Set() };
+
+    function addQuestion(subj, q) {
+      var k = normSubjKey(subj);
+      var _qOpts = q && (q.opts || q.options);
+      if (!pools[k] || !q || !q.q || !Array.isArray(_qOpts) || _qOpts.length < 2) return;
+      var stem = String(q.q).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 90);
+      if (!stem || seen[k].has(stem)) return;
+      seen[k].add(stem);
+      pools[k].push(q);
+    }
+
+    var lib = Array.isArray(window.V86_MOCK_LIBRARY) ? window.V86_MOCK_LIBRARY : [];
+    var allPapers = lib.concat(Array.isArray(EXTRA_MOCKS_CACHE) ? EXTRA_MOCKS_CACHE : []);
+    allPapers.forEach(function(p) {
+      (p.sections || []).forEach(function(sec) {
+        (sec.questions || []).forEach(function(q) { addQuestion(sec.subject, q); });
+      });
+    });
+
+    // Also include read-only local banks / cloud cache for Computer or T2 depth (never mutating DB)
+    ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].forEach(function(s) {
+      try {
+        var cloud = window._cloudQuestions && window._cloudQuestions[s];
+        if (Array.isArray(cloud)) cloud.forEach(function(q) { addQuestion(s, q); });
+      } catch (_) {}
+      try {
+        var raw = localStorage.getItem('arise_cgl_v100_sb_bank_' + s);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) parsed.forEach(function(q) { addQuestion(s, q); });
+        }
+      } catch (_) {}
+    });
+
+    // Fallback built-in Computer / GA pools if present in window
+    try {
+      if (typeof COMPUTER_BANK !== 'undefined' && Array.isArray(COMPUTER_BANK)) {
+        COMPUTER_BANK.forEach(function(q) { addQuestion('Computer', q); });
+      }
+    } catch (_) {}
+
+    return pools;
+  }
+
+  function buildDailyPaper(dateStr, mode, tier) {
+    mode = mode || selectedMode || 'FULL';
+    tier = tier || selectedTier || 'T1';
+    var spec = getPaperSpec(mode, tier);
+    var pools = buildUnifiedPools();
+    var sections = [];
+
+    if (mode === 'QUANT') {
+      sections.push({
+        name: tier === 'T2' ? 'Mathematical Abilities (30 Qs)' : 'Quantitative Aptitude (25 Qs)',
+        subject: 'Quant',
+        mins: spec.mins,
+        targetCount: spec.totalQs,
+        questions: pickWeightedQuestions(pools.Quant, 'Quant', spec.totalQs, tier, 'CGL2027|' + dateStr + '|' + tier + '|QUANT')
+      });
+    } else if (mode === 'REASONING') {
+      sections.push({
+        name: tier === 'T2' ? 'Reasoning & GI (30 Qs)' : 'General Intelligence & Reasoning (25 Qs)',
+        subject: 'Reasoning',
+        mins: spec.mins,
+        targetCount: spec.totalQs,
+        questions: pickWeightedQuestions(pools.Reasoning, 'Reasoning', spec.totalQs, tier, 'CGL2027|' + dateStr + '|' + tier + '|REASONING')
+      });
+    } else {
+      var fullDefs = tier === 'T2'
+        ? [
+            { name: 'Sec I · Mod I: Quant (30 Qs)', subject: 'Quant', poolKey: 'Quant', mins: 30, count: 30 },
+            { name: 'Sec I · Mod II: Reasoning (30 Qs)', subject: 'Reasoning', poolKey: 'Reasoning', mins: 30, count: 30 },
+            { name: 'Sec II · Mod I: English (45 Qs)', subject: 'English', poolKey: 'English', mins: 40, count: 45 },
+            { name: 'Sec II · Mod II: General Awareness (25 Qs)', subject: 'GS', poolKey: 'GA', mins: 20, count: 25 },
+            { name: 'Sec III: Computer Knowledge (20 Qs)', subject: 'Computer', poolKey: 'Computer', mins: 15, count: 20 }
+          ]
+        : [
+            { name: 'Quantitative Aptitude', subject: 'Quant', poolKey: 'Quant', mins: 15, count: 25 },
+            { name: 'General Intelligence & Reasoning', subject: 'Reasoning', poolKey: 'Reasoning', mins: 15, count: 25 },
+            { name: 'English Comprehension', subject: 'English', poolKey: 'English', mins: 15, count: 25 },
+            { name: 'General Awareness', subject: 'GS', poolKey: 'GA', mins: 15, count: 25 }
+          ];
+      fullDefs.forEach(function(d) {
+        sections.push({
+          name: d.name,
+          subject: d.subject,
+          mins: d.mins,
+          targetCount: d.count,
+          questions: pickWeightedQuestions(pools[d.poolKey] || [], d.poolKey, d.count, tier, 'CGL2027|' + dateStr + '|' + tier + '|FULL|' + d.poolKey)
+        });
+      });
+    }
+
+    return {
+      id: 'daily_' + dateStr + '_' + tier + '_' + mode,
+      title: spec.title + ' · ' + dateStr,
+      tier: tier,
+      patternGroup: '2027',
+      isDailyMock: true,
+      dailyDate: dateStr,
+      dailyMode: mode,
+      dailyTier: tier,
+      _strictOfficialTiming: true,
+      sections: sections
+    };
+  }
+
+  /* Local + Supabase Leaderboard helpers */
+  function readLocalStore() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_SCORES_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveLocalScore(weekId, row) {
+    try {
+      var store = readLocalStore();
+      var list = Array.isArray(store[weekId]) ? store[weekId] : [];
+      var idx = list.findIndex(function(r) { return r.display_name === row.display_name; });
+      if (idx >= 0) {
+        if (Number(row.score) >= Number(list[idx].score)) list[idx] = row;
+      } else {
+        list.push(row);
+      }
+      store[weekId] = list;
+      localStorage.setItem(LOCAL_SCORES_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function getSupaCreds() {
+    try {
+      var url = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) || window.SUPABASE_URL || 'https://oqkqwszcmvvjcpbgqdsk.supabase.co';
+      var anonKey = (typeof SUPABASE_ANON_KEY !== 'undefined' && SUPABASE_ANON_KEY) || window.SUPABASE_ANON_KEY || '';
+      var token = anonKey;
+      var userId = null;
+      var sess = (typeof _sbSession !== 'undefined' && _sbSession) || null;
+      if (sess && sess.access_token) token = sess.access_token;
+      if (sess && sess.user && sess.user.id) userId = sess.user.id;
+      return { url: url, anonKey: anonKey, token: token, userId: userId };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getMyDisplayName() {
+    try {
+      if (typeof state !== 'undefined' && state && state.profile && state.profile.name) return String(state.profile.name).trim();
+    } catch (_) {}
+    return 'Aspirant';
   }
 
   function mergeAndRankRows(rows) {
-    /* Deduplicate per aspirant keeping their best score for that day */
     var bestByUser = {};
     (rows || []).forEach(function(r) {
-      var name = String(r.display_name || 'Aspirant').trim() || 'Aspirant';
-      var key = (r.user_id ? ('u:' + r.user_id) : ('n:' + name.toLowerCase()));
+      var key = String(r.user_id || r.display_name || 'Aspirant').toLowerCase();
       var sc = Number(r.score || 0);
+      var acc = Number(r.accuracy || 0);
+      var avg = Number(r.avg_sec || 999);
       var prev = bestByUser[key];
-      if (!prev || sc > Number(prev.score || 0) || (sc === Number(prev.score || 0) && Number(r.accuracy || 0) > Number(prev.accuracy || 0))) {
-        bestByUser[key] = Object.assign({}, r, { display_name: name, score: sc });
+      if (!prev || sc > prev.score || (sc === prev.score && acc > prev.accuracy) || (sc === prev.score && acc === prev.accuracy && avg < prev.avg_sec)) {
+        bestByUser[key] = {
+          display_name: r.display_name || 'Aspirant',
+          user_id: r.user_id || null,
+          score: sc,
+          max_score: Number(r.max_score || 0),
+          accuracy: acc,
+          avg_sec: avg,
+          format: r.format || '',
+          created_at: r.created_at || ''
+        };
       }
     });
     var list = Object.keys(bestByUser).map(function(k) { return bestByUser[k]; });
     list.sort(function(a, b) {
       if (b.score !== a.score) return b.score - a.score;
-      if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
-      return (a.avg_sec || 999) - (b.avg_sec || 999);
+      if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+      return a.avg_sec - b.avg_sec;
     });
     var total = list.length;
+    var curRank = 1;
     list.forEach(function(r, idx) {
-      r._rank = idx + 1;
-      r._percentile = total > 1 ? (((total - idx - 1) / (total - 1)) * 100) : 100;
-      r._sec = parseSectionFormat(r.format);
+      if (idx > 0 && (r.score !== list[idx - 1].score || r.accuracy !== list[idx - 1].accuracy)) {
+        curRank = idx + 1;
+      }
+      r.rank = curRank;
+      r.percentile = total > 1 ? Math.round(((total - curRank) / (total - 1)) * 1000) / 10 : null;
     });
     return list;
   }
 
-  function escHtml(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
-    });
-  }
-
-  function fmtSecCell(v) {
-    if (v === null || v === undefined || isNaN(v)) return '—';
-    return Number(v).toFixed(1).replace(/\.0$/, '');
-  }
-
-  function renderDayArchiveStrip() {
-    var strip = document.getElementById('v93DayArchiveList');
-    var sel = document.getElementById('v93DateSelect');
-    if (!strip) return;
-    var dates = getDefaultDateList();
-    if (sel) {
-      sel.innerHTML = dates.map(function(d) {
-        var meta = publishedDatesCache[d];
-        var suffix = meta && meta.count ? (' · ' + meta.count + ' ranked') : '';
-        return '<option value="' + d + '"' + (d === selectedDate ? ' selected' : '') + '>' + fmtDateLabel(d) + suffix + '</option>';
-      }).join('');
-    }
-    strip.innerHTML = dates.slice(0, 7).map(function(d) {
-      var meta = publishedDatesCache[d] || { count: 0, top: null };
-      var localRows = getLocalDailyStore()[d] || [];
-      var count = Math.max(meta.count || 0, localRows.length);
-      var top = meta.top !== null && meta.top !== undefined ? meta.top : (localRows.length ? Math.max.apply(null, localRows.map(function(x) { return Number(x.score || 0); })) : null);
-      var sub = count > 0 ? (count + ' ranked · Top ' + Number(top).toFixed(1).replace(/\.0$/, '') + '/200') : 'Open · No scores yet';
-      return '<button type="button" class="v93-day-pill' + (d === selectedDate ? ' active' : '') + '" data-daily-date="' + d + '">' +
-        '<span style="font-weight:600;">' + fmtDateLabel(d) + '</span>' +
-        '<span class="muted" style="font-size:11px;">' + sub + '</span>' +
-      '</button>';
-    }).join('');
-  }
-
-  function renderDailyBoard(dateStr, rows) {
-    var board = document.getElementById('v93DailyBoard');
+  function renderDailyBoard(dateStr, mode, tier, rankedRows, isOffline) {
+    var spec = getPaperSpec(mode, tier);
     var statsEl = document.getElementById('v93DailyStats');
+    var boardEl = document.getElementById('v93DailyBoard');
+    var subEl = document.getElementById('v129DailySub');
     var launchBtn = document.getElementById('v93LaunchDailyBtn');
+    if (subEl) subEl.textContent = spec.subtitle + ' · Same paper for all users on ' + dateStr;
     if (launchBtn) {
-      launchBtn.textContent = (dateStr === getIstDateStr(0)) ? "Start Today's Daily Mock (100 Qs)" : ('Attempt ' + dateStr + ' Daily Mock (100 Qs)');
+      var prefix = dateStr === getIstDateStr(0) ? 'Start Today\'s ' : 'Start ' + dateStr + ' ';
+      launchBtn.textContent = prefix + spec.shortLabel + ' (' + spec.totalQs + ' Qs)';
     }
-    if (!board || !statsEl) return;
 
-    var ranked = mergeAndRankRows(rows);
-    var myName = getAspirantName().toLowerCase();
-    var creds = getSupabaseCreds();
-    var myRow = ranked.find(function(r) {
-      return (creds && creds.userId && r.user_id === creds.userId) || String(r.display_name || '').toLowerCase() === myName;
+    var myName = getMyDisplayName().toLowerCase();
+    var creds = getSupaCreds();
+    var myUid = creds && creds.userId;
+    var me = rankedRows.find(function(r) {
+      return (myUid && r.user_id === myUid) || String(r.display_name || '').toLowerCase() === myName;
     });
+    var topScore = rankedRows.length ? rankedRows[0].score.toFixed(1) : '—';
+    var myRankText = me
+      ? ('#' + me.rank + ' / ' + rankedRows.length + (me.percentile !== null ? ' (' + me.percentile + '%ile)' : ' (Solo)'))
+      : 'Not attempted';
+    var myScoreText = me ? (me.score.toFixed(1) + ' / ' + spec.maxScore) : '— / ' + spec.maxScore;
 
-    var topScore = ranked.length ? ranked[0].score : null;
-    var avgQ = [], avgR = [], avgE = [], avgG = [];
-    ranked.forEach(function(r) {
-      if (r._sec.Quant !== null) avgQ.push(r._sec.Quant);
-      if (r._sec.Reasoning !== null) avgR.push(r._sec.Reasoning);
-      if (r._sec.English !== null) avgE.push(r._sec.English);
-      if (r._sec.GA !== null) avgG.push(r._sec.GA);
-    });
-    function avgOf(arr) { return arr.length ? (arr.reduce(function(a, b) { return a + b; }, 0) / arr.length).toFixed(1) : '—'; }
-
-    statsEl.innerHTML =
-      '<div class="v93-stat-box"><div class="v93-stat-lbl">Published Date</div><div class="v93-stat-val">' + escHtml(dateStr) + '</div></div>' +
-      '<div class="v93-stat-box"><div class="v93-stat-lbl">Ranked Aspirants</div><div class="v93-stat-val">' + ranked.length + '</div></div>' +
-      '<div class="v93-stat-box"><div class="v93-stat-lbl">Top Score</div><div class="v93-stat-val">' + (topScore !== null ? (Number(topScore).toFixed(1).replace(/\.0$/, '') + ' / 200') : '—') + '</div></div>' +
-      '<div class="v93-stat-box"><div class="v93-stat-lbl">Your Rank</div><div class="v93-stat-val">' + (myRow ? ('#' + myRow._rank + ' (' + myRow._percentile.toFixed(0) + '%ile)') : 'Not attempted') + '</div></div>' +
-      '<div class="v93-stat-box"><div class="v93-stat-lbl">Avg Q / R / E / GA</div><div class="v93-stat-val" style="font-size:12.5px;">' + avgOf(avgQ) + ' · ' + avgOf(avgR) + ' · ' + avgOf(avgE) + ' · ' + avgOf(avgG) + '</div></div>';
-
-    if (!ranked.length) {
-      board.innerHTML = '<div class="muted" style="padding:14px;font-size:12.5px;">No scores published for <strong>' + escHtml(dateStr) + '</strong> yet. Complete this Daily Mock to publish the first ranked result with section-wise scores.</div>';
-      return;
+    if (statsEl) {
+      statsEl.innerHTML =
+        '<div class="v129-daily-kpi"><span class="v129-dk-lbl">Your Rank</span><strong class="v129-dk-val">' + escHtml(myRankText) + '</strong></div>' +
+        '<div class="v129-daily-kpi"><span class="v129-dk-lbl">Your Score</span><strong class="v129-dk-val">' + escHtml(myScoreText) + '</strong></div>' +
+        '<div class="v129-daily-kpi"><span class="v129-dk-lbl">Top Score</span><strong class="v129-dk-val">' + escHtml(topScore) + ' / ' + spec.maxScore + '</strong></div>' +
+        '<div class="v129-daily-kpi"><span class="v129-dk-lbl">Ranked Takers</span><strong class="v129-dk-val">' + rankedRows.length + (isOffline ? ' (Local)' : '') + '</strong></div>';
     }
 
-    var bodyHtml = ranked.map(function(r) {
-      var isMe = myRow && r._rank === myRow._rank;
-      return '<tr class="' + (isMe ? 'v93-me-row' : '') + '">' +
-        '<td>#' + r._rank + '</td>' +
-        '<td>' + escHtml(r.display_name) + (isMe ? ' <span class="chip" style="font-size:10px;padding:1px 6px;">You</span>' : '') + '</td>' +
-        '<td><strong>' + Number(r.score).toFixed(2).replace(/\.00$/, '') + '</strong> / ' + (r.max_score || 200) + '</td>' +
-        '<td>' + r._percentile.toFixed(1) + '%</td>' +
-        '<td>' + fmtSecCell(r._sec.Quant) + '</td>' +
-        '<td>' + fmtSecCell(r._sec.Reasoning) + '</td>' +
-        '<td>' + fmtSecCell(r._sec.English) + '</td>' +
-        '<td>' + fmtSecCell(r._sec.GA) + '</td>' +
-        '<td>' + Math.round(r.accuracy || 0) + '%</td>' +
-      '</tr>';
-    }).join('');
-
-    board.innerHTML =
-      '<div class="v93-table-wrap">' +
-        '<table class="v93-rank-table">' +
-          '<thead><tr>' +
-            '<th>Rank</th><th>Aspirant</th><th>Total</th><th>%ile</th>' +
-            '<th>Quant /50</th><th>Reason /50</th><th>English /50</th><th>GA /50</th><th>Acc</th>' +
-          '</tr></thead>' +
-          '<tbody>' + bodyHtml + '</tbody>' +
-        '</table>' +
-      '</div>';
-  }
-
-  async function refreshDailyLeaderboard(dateStr) {
-    selectedDate = dateStr || selectedDate || getIstDateStr(0);
-    var localStore = getLocalDailyStore();
-    var combined = (localStore[selectedDate] || []).slice();
-    var creds = getSupabaseCreds();
-
-    if (creds && location.protocol !== 'file:' && location.protocol !== 'about:') {
-      try {
-        var hdrs = { 'apikey': creds.anonKey, 'Authorization': 'Bearer ' + creds.token };
-        /* Fetch selected day's rows */
-        var r1 = await fetch(creds.url + '/rest/v1/mock_attempts?week_id=eq.' + encodeURIComponent(DAILY_PREFIX + selectedDate) + '&order=score.desc,accuracy.desc&limit=200', { headers: hdrs });
-        if (r1.ok) {
-          var cloudRows = await r1.json();
-          if (Array.isArray(cloudRows)) combined = cloudRows.concat(combined);
-        }
-        /* Fetch recent published daily archive summary */
-        var r2 = await fetch(creds.url + '/rest/v1/mock_attempts?week_id=like.DAILY-*&select=week_id,score&order=created_at.desc&limit=300', { headers: hdrs });
-        if (r2.ok) {
-          var archRows = await r2.json();
-          if (Array.isArray(archRows)) {
-            var agg = {};
-            archRows.forEach(function(ar) {
-              var d = String(ar.week_id || '').replace(/^DAILY-/, '');
-              if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
-              if (!agg[d]) agg[d] = { count: 0, top: -999 };
-              agg[d].count++;
-              if (Number(ar.score || 0) > agg[d].top) agg[d].top = Number(ar.score || 0);
-            });
-            publishedDatesCache = agg;
-          }
-        }
-      } catch (e) {}
-    }
-
-    var ranked = mergeAndRankRows(combined);
-    if (ranked.length) {
-      publishedDatesCache[selectedDate] = { count: ranked.length, top: ranked[0].score };
-    }
-    renderDayArchiveStrip();
-    renderDailyBoard(selectedDate, combined);
-  }
-  window.v93RefreshDailyLeaderboard = refreshDailyLeaderboard;
-
-  /* Publish Daily Mock result (Total + Section-Wise Scores) when finishRedGate completes */
-  window.__v93ActiveDailyDate = null;
-  window.__v93OnMockFinished = function(rgObj) {
-    var dailyDate = window.__v93ActiveDailyDate;
-    window.__v93ActiveDailyDate = null;
-    if (!dailyDate || !rgObj || !Array.isArray(rgObj.sections)) return;
-    try {
-      var secScores = { Quant: 0, Reasoning: 0, English: 0, GA: 0 };
-      var totalQs = 0, correct = 0, totalTime = 0, totalRaw = 0;
-      var pos = (rgObj.format === 'T2') ? 3 : 2;
-      var neg = (rgObj.format === 'T2') ? 1 : 0.5;
-      rgObj.sections.forEach(function(sec) {
-        var sk = normSubjKey(sec.subject);
-        var sScore = 0;
-        (sec.questions || []).forEach(function(q) {
-          totalQs++;
-          totalTime += (q.timeSpent || 0);
-          if (q.userAns === q.ans) { correct++; sScore += pos; }
-          else if (q.userAns !== null && q.userAns !== undefined) { sScore -= neg; }
-        });
-        if (secScores.hasOwnProperty(sk)) secScores[sk] = Number(sScore.toFixed(2));
-        totalRaw += sScore;
-      });
-      var maxScore = (totalQs || 100) * pos;
-      var acc = totalQs ? Math.round((correct / totalQs) * 100) : 0;
-      var avgSec = totalQs ? Math.round(totalTime / totalQs) : 0;
-      var creds = getSupabaseCreds();
-      var payload = {
-        week_id: DAILY_PREFIX + dailyDate,
-        format: encodeSectionFormat(secScores),
-        display_name: getAspirantName(),
-        score: Number(totalRaw.toFixed(2)),
-        max_score: maxScore,
-        accuracy: acc,
-        avg_sec: avgSec
-      };
-      if (creds && creds.userId) payload.user_id = creds.userId;
-      saveLocalDailyAttempt(dailyDate, Object.assign({}, payload, { created_at: new Date().toISOString() }));
-      if (creds && location.protocol !== 'file:' && location.protocol !== 'about:') {
-        fetch(creds.url + '/rest/v1/mock_attempts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': creds.anonKey, 'Authorization': 'Bearer ' + creds.token, 'Prefer': 'return=minimal' },
-          body: JSON.stringify(payload)
-        }).then(function() { refreshDailyLeaderboard(dailyDate); }).catch(function() { refreshDailyLeaderboard(dailyDate); });
+    if (boardEl) {
+      if (!rankedRows.length) {
+        boardEl.innerHTML = '<div class="muted" style="font-size:12px;padding:8px 0;">No ranked attempts yet for ' + escHtml(fmtDateLabel(dateStr)) + ' · ' + escHtml(spec.shortLabel) + '. Be the first to set the benchmark.</div>';
       } else {
-        refreshDailyLeaderboard(dailyDate);
+        var rowsHtml = rankedRows.slice(0, 20).map(function(r) {
+          var isMe = me && r === me;
+          return '<tr' + (isMe ? ' style="background:var(--accent-soft);font-weight:700;"' : '') + '>' +
+            '<td>#' + r.rank + '</td>' +
+            '<td>' + escHtml(r.display_name) + (isMe ? ' (You)' : '') + '</td>' +
+            '<td><strong>' + r.score.toFixed(2) + '</strong> / ' + spec.maxScore + '</td>' +
+            '<td>' + Math.round(r.accuracy) + '%</td>' +
+            '<td>' + (r.percentile !== null ? r.percentile + '%' : 'Solo') + '</td>' +
+          '</tr>';
+        }).join('');
+        boardEl.innerHTML =
+          '<div class="table-wrap"><table class="v116-table" style="width:100%;font-size:12px;">' +
+            '<thead><tr><th>Rank</th><th>Aspirant</th><th>Score</th><th>Acc</th><th>%ile</th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table></div>';
       }
-    } catch (e) {}
-  };
+    }
+  }
+
+  function renderArchiveStrip() {
+    var strip = document.getElementById('v93DayArchiveList');
+    if (!strip) return;
+    var store = readLocalStore();
+    var pills = [];
+    for (var i = 0; i < 7; i++) {
+      var d = getIstDateStr(-i);
+      var wid = makeWeekId(d, selectedMode, selectedTier);
+      var rows = store[wid] || (selectedMode === 'FULL' && selectedTier === 'T1' ? (store[DAILY_PREFIX + d] || []) : []);
+      var best = rows.length ? Math.max.apply(null, rows.map(function(x) { return Number(x.score || 0); })) : null;
+      pills.push(
+        '<button type="button" class="btn btn-sm v93-day-pill' + (d === selectedDate ? ' active' : '') + '" data-daily-date="' + d + '">' +
+          (i === 0 ? 'Today' : d.slice(5)) + (best !== null ? ' · ' + best.toFixed(0) : '') +
+        '</button>'
+      );
+    }
+    strip.innerHTML = pills.join('');
+  }
+
+  function refreshDailyLeaderboard(dateStr, mode, tier) {
+    if (dateStr) selectedDate = dateStr;
+    if (mode) selectedMode = mode;
+    if (tier) selectedTier = tier;
+
+    var dateSel = document.getElementById('v93DateSelect');
+    if (dateSel) {
+      if (!dateSel.options.length) {
+        for (var i = 0; i < 14; i++) {
+          var d = getIstDateStr(-i);
+          var opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = fmtDateLabel(d);
+          dateSel.appendChild(opt);
+        }
+      }
+      dateSel.value = selectedDate;
+    }
+
+    // Sync active tab & tier pill visuals
+    document.querySelectorAll('#v129DailyModeTabs .seg-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-daily-mode') === selectedMode);
+    });
+    document.querySelectorAll('#v129DailyTierTabs .seg-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-daily-tier') === selectedTier);
+    });
+
+    renderArchiveStrip();
+
+    var wid = makeWeekId(selectedDate, selectedMode, selectedTier);
+    var store = readLocalStore();
+    var localRows = (store[wid] || []).slice();
+    if (selectedMode === 'FULL' && selectedTier === 'T1' && Array.isArray(store[DAILY_PREFIX + selectedDate])) {
+      localRows = localRows.concat(store[DAILY_PREFIX + selectedDate]);
+    }
+
+    // Render immediately with local data
+    renderDailyBoard(selectedDate, selectedMode, selectedTier, mergeAndRankRows(localRows), true);
+
+    var creds = getSupaCreds();
+    if (!creds || !creds.anonKey) return;
+
+    var weekFilter = (selectedMode === 'FULL' && selectedTier === 'T1')
+      ? 'week_id=in.(' + encodeURIComponent(wid) + ',' + encodeURIComponent(DAILY_PREFIX + selectedDate) + ')'
+      : 'week_id=eq.' + encodeURIComponent(wid);
+
+    fetch(creds.url + '/rest/v1/mock_attempts?' + weekFilter + '&select=user_id,display_name,score,max_score,accuracy,avg_sec,format,created_at&limit=100', {
+      headers: {
+        'apikey': creds.anonKey,
+        'Authorization': 'Bearer ' + creds.token
+      }
+    }).then(function(r) { return r.ok ? r.json() : []; }).then(function(remoteRows) {
+      var merged = mergeAndRankRows((Array.isArray(remoteRows) ? remoteRows : []).concat(localRows));
+      renderDailyBoard(selectedDate, selectedMode, selectedTier, merged, false);
+    }).catch(function() {});
+  }
 
   function installFinishHook() {
-    if (typeof window.__v93HookedFinish !== 'undefined') return;
-    if (typeof finishRedGate !== 'function') return;
-    window.__v93HookedFinish = true;
-    var origFinish = finishRedGate;
-    finishRedGate = function() {
-      var dailyDate = window.__v93ActiveDailyDate;
-      window.__v93ActiveDailyDate = null;
-      origFinish();
-      if (!dailyDate) return;
+    window.__v93OnMockFinished = function(rgObj) {
       try {
-        var secScores = { Quant: 0, Reasoning: 0, English: 0, GA: 0 };
-        var totalQs = 0, correct = 0, totalTime = 0, totalRaw = 0;
-        var pos = (typeof rg !== 'undefined' && rg.format === 'T2') ? 3 : 2;
-        var neg = (typeof rg !== 'undefined' && rg.format === 'T2') ? 1 : 0.5;
-        if (typeof rg !== 'undefined' && Array.isArray(rg.sections)) {
-          rg.sections.forEach(function(sec) {
-            var sk = normSubjKey(sec.subject);
-            var sScore = 0;
-            (sec.questions || []).forEach(function(q) {
-              totalQs++;
-              totalTime += (q.timeSpent || 0);
-              if (q.userAns === q.ans) { correct++; sScore += pos; }
-              else if (q.userAns !== null && q.userAns !== undefined) { sScore -= neg; }
-            });
-            if (secScores.hasOwnProperty(sk)) secScores[sk] = Number(sScore.toFixed(2));
-            totalRaw += sScore;
-          });
-        }
-        var maxScore = (totalQs || 100) * pos;
-        var acc = totalQs ? Math.round((correct / totalQs) * 100) : 0;
-        var avgSec = totalQs ? Math.round(totalTime / totalQs) : 0;
-        var creds = getSupabaseCreds();
-        var payload = {
-          week_id: DAILY_PREFIX + dailyDate,
-          format: encodeSectionFormat(secScores),
-          display_name: getAspirantName(),
-          score: Number(totalRaw.toFixed(2)),
-          max_score: maxScore,
-          accuracy: acc,
-          avg_sec: avgSec
-        };
-        if (creds && creds.userId) payload.user_id = creds.userId;
-        saveLocalDailyAttempt(dailyDate, Object.assign({}, payload, { created_at: new Date().toISOString() }));
+        var meta = window.__v93ActiveDailyMeta;
+        if (!meta || !meta.date) return;
+        window.__v93ActiveDailyMeta = null;
+        window.__v93ActiveDailyDate = null;
 
-        if (creds && location.protocol !== 'file:' && location.protocol !== 'about:') {
+        var spec = getPaperSpec(meta.mode, meta.tier);
+        var correct = 0, wrong = 0, totalQs = 0, totalSec = 0;
+        ((rgObj && rgObj.sections) || []).forEach(function(sec) {
+          (sec.questions || []).forEach(function(q, qi) {
+            totalQs++;
+            var ans = sec.answers ? sec.answers[qi] : null;
+            if (ans !== null && ans !== undefined) {
+              if (ans === q.ans) correct++;
+              else wrong++;
+            }
+            if (sec.timeSpent && sec.timeSpent[qi]) totalSec += Number(sec.timeSpent[qi]) || 0;
+          });
+        });
+        var score = (correct * spec.pos) - (wrong * spec.neg);
+        var attempted = correct + wrong;
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var avgSec = attempted > 0 ? Math.round((totalSec / attempted) * 10) / 10 : 0;
+        var wid = makeWeekId(meta.date, meta.mode, meta.tier);
+        var creds = getSupaCreds();
+        var row = {
+          week_id: wid,
+          user_id: creds && creds.userId ? creds.userId : null,
+          display_name: getMyDisplayName(),
+          score: Math.round(score * 100) / 100,
+          max_score: spec.maxScore,
+          accuracy: accuracy,
+          avg_sec: avgSec,
+          format: meta.tier + '_' + meta.mode + '_DAILY'
+        };
+        saveLocalScore(wid, row);
+
+        if (creds && creds.anonKey && creds.userId) {
           fetch(creds.url + '/rest/v1/mock_attempts', {
             method: 'POST',
             headers: {
@@ -29840,72 +29965,102 @@ create policy "Users manage own save" on public.hunter_saves
               'Authorization': 'Bearer ' + creds.token,
               'Prefer': 'return=minimal'
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(row)
           }).then(function() {
-            if (typeof toast === 'function') toast('Daily Mock score & section-wise ranks published!');
-            refreshDailyLeaderboard(dailyDate);
+            if (typeof toast === 'function') toast(spec.shortLabel + ' score & rank published!');
+            refreshDailyLeaderboard(meta.date, meta.mode, meta.tier);
           }).catch(function() {
-            refreshDailyLeaderboard(dailyDate);
+            refreshDailyLeaderboard(meta.date, meta.mode, meta.tier);
           });
         } else {
-          if (typeof toast === 'function') toast('Daily Mock score & section-wise breakdown saved!');
-          refreshDailyLeaderboard(dailyDate);
+          if (typeof toast === 'function') toast(spec.shortLabel + ' score & local rank saved!');
+          refreshDailyLeaderboard(meta.date, meta.mode, meta.tier);
         }
-      } catch (e) {}
+      } catch (_) {}
     };
   }
 
-  /* Mount Daily All-India Mock Card cleanly at the top of #rgLobby */
+  window.__v93SetDailyTier = function(t) {
+    if (t === 'T1' || t === 'T2') {
+      selectedTier = t;
+      refreshDailyLeaderboard(selectedDate, selectedMode, selectedTier);
+    }
+  };
+
   function mountDailyCard() {
+    preloadLocalMocks();
     var lobby = document.getElementById('rgLobby');
     if (!lobby || document.getElementById('v93DailyMockCard')) return;
     var card = document.createElement('div');
     card.id = 'v93DailyMockCard';
     card.className = 'glass card';
     card.innerHTML =
-      '<div class="v93-daily-head">' +
+      '<div class="v93-daily-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
         '<div>' +
-          '<div style="font-size:16px;font-weight:600;">Daily All-India Mock &amp; Ranked Results</div>' +
-          '<div class="muted" style="font-size:12px;">Same 100-Q 2027-pattern paper for all aspirants each day · Overall + Section-Wise Ranking</div>' +
+          '<div style="font-size:15.5px;font-weight:700;letter-spacing:-0.01em;">Daily Ranked Papers</div>' +
+          '<div id="v129DailySub" class="muted" style="font-size:12px;margin-top:2px;">Same deterministic paper for all users each day · Live Rank</div>' +
         '</div>' +
-        '<div class="flex-row" style="gap:8px;flex-wrap:wrap;">' +
-          '<select id="v93DateSelect" class="select" aria-label="Select Published Daily Test Date" style="min-width:170px;"></select>' +
-          '<button type="button" class="btn btn-sm" id="v93RefreshDailyBtn">Refresh Ranks</button>' +
-          '<button type="button" class="btn btn-primary btn-sm" id="v93LaunchDailyBtn">Start Today\'s Daily Mock (100 Qs)</button>' +
+        '<div class="flex-row" style="gap:6px;flex-wrap:wrap;align-items:center;">' +
+          '<div id="v129DailyTierTabs" class="seg-group" role="group" aria-label="Daily Paper Tier">' +
+            '<button type="button" class="seg-btn' + (selectedTier === 'T1' ? ' active' : '') + '" data-daily-tier="T1">Tier-1</button>' +
+            '<button type="button" class="seg-btn' + (selectedTier === 'T2' ? ' active' : '') + '" data-daily-tier="T2">Tier-2</button>' +
+          '</div>' +
+          '<select id="v93DateSelect" class="select" aria-label="Select Daily Paper Date" style="min-width:148px;"></select>' +
         '</div>' +
       '</div>' +
-      '<div id="v93DailyStats" class="v93-daily-stats"></div>' +
-      '<div id="v93DailyBoard"></div>' +
-      '<div style="margin-top:12px;font-size:11.5px;font-weight:600;color:var(--text-muted);">Published Day-Wise Tests &amp; Scores</div>' +
-      '<div id="v93DayArchiveList" class="v93-day-strip"></div>';
+      '<div class="flex-between" style="gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+        '<div id="v129DailyModeTabs" class="seg-group" role="tablist" aria-label="Daily Paper Type">' +
+          '<button type="button" class="seg-btn active" data-daily-mode="FULL">Full Mock</button>' +
+          '<button type="button" class="seg-btn" data-daily-mode="QUANT">Daily Quant</button>' +
+          '<button type="button" class="seg-btn" data-daily-mode="REASONING">Daily Reasoning</button>' +
+        '</div>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="v93LaunchDailyBtn">Start Today\'s Full Mock (100 Qs)</button>' +
+      '</div>' +
+      '<div id="v93DailyStats" class="v129-daily-kpi-row"></div>' +
+      '<details id="v129DailyBoardDrawer" class="v128-drawer" style="margin-top:10px;">' +
+        '<summary>Leaderboard &amp; 7-Day Archive</summary>' +
+        '<div class="v128-drawer-body">' +
+          '<div id="v93DailyBoard"></div>' +
+          '<div id="v93DayArchiveList" class="v93-day-strip" style="margin-top:8px;"></div>' +
+        '</div>' +
+      '</details>';
 
     lobby.insertBefore(card, lobby.firstChild);
 
+    document.getElementById('v129DailyModeTabs').addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-daily-mode]') : null;
+      if (!btn) return;
+      refreshDailyLeaderboard(selectedDate, btn.getAttribute('data-daily-mode'), selectedTier);
+    });
+
+    document.getElementById('v129DailyTierTabs').addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-daily-tier]') : null;
+      if (!btn) return;
+      refreshDailyLeaderboard(selectedDate, selectedMode, btn.getAttribute('data-daily-tier'));
+    });
+
     document.getElementById('v93LaunchDailyBtn').addEventListener('click', function() {
-      var paper = buildDailyPaper(selectedDate);
+      var paper = buildDailyPaper(selectedDate, selectedMode, selectedTier);
       window.__v93ActiveDailyDate = selectedDate;
+      window.__v93ActiveDailyMeta = { date: selectedDate, mode: selectedMode, tier: selectedTier };
       if (typeof window.__v86LaunchPaper === 'function') {
         window.__v86LaunchPaper(paper, true, null);
       }
     });
 
-    document.getElementById('v93RefreshDailyBtn').addEventListener('click', function() {
-      refreshDailyLeaderboard(selectedDate);
-    });
-
     document.getElementById('v93DateSelect').addEventListener('change', function(e) {
-      refreshDailyLeaderboard(e.target.value);
+      refreshDailyLeaderboard(e.target.value, selectedMode, selectedTier);
     });
 
     document.getElementById('v93DayArchiveList').addEventListener('click', function(e) {
       var btn = e.target && e.target.closest ? e.target.closest('.v93-day-pill') : null;
       if (!btn) return;
       var d = btn.getAttribute('data-daily-date');
-      if (d) refreshDailyLeaderboard(d);
+      if (d) refreshDailyLeaderboard(d, selectedMode, selectedTier);
     });
 
     installFinishHook();
-    refreshDailyLeaderboard(selectedDate);
+    refreshDailyLeaderboard(selectedDate, selectedMode, selectedTier);
   }
 
   if (document.readyState === 'loading') {
@@ -39524,8 +39679,9 @@ html[data-theme="sepia"] #v119ShortcutPop {
     const vocabPct = Math.min(100, Math.round((vocabCount / 86) * 100));
 
     // Pick highest-ROI single next action
-    let actionTitle = 'Launch Today\'s Tier-1 Strict 4×15m Mock';
-    let actionSub = 'Build exam-day speed under 2026 zero-rollover sectional timing (36s/Q target).';
+    const _isT2Mode = (typeof state !== 'undefined' && state && state.tierMode === 'T2');
+    let actionTitle = _isT2Mode ? 'Launch Today\'s Tier-2 Official Mock' : 'Launch Today\'s Tier-1 Strict 4×15m Mock';
+    let actionSub = _isT2Mode ? 'Paper-I new pattern: 30M + 30R + 45E + 25GA + 20Comp (+3/−1).' : 'Build exam-day speed under 2026 zero-rollover sectional timing (36s/Q target).';
     let actionCta = 'Start Full Mock →';
     let onAction = () => {
       document.querySelector('[data-tab="redgate"]')?.click();
@@ -40352,9 +40508,16 @@ html[data-theme="sepia"] .v121-arena-pin {
         const s = document.getElementById('v121PracticeStats');
         const btn = document.getElementById('v121PracticeKeysBtn');
         if (s && btn) {
-          const hide = s.style.display !== 'none';
-          s.style.display = hide ? 'none' : '';
-          btn.textContent = hide ? '? Keys' : 'Hide Tips';
+          const isCompact = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches;
+          if (isCompact) {
+            s.style.display = '';
+            const opened = s.classList.toggle('v128-open');
+            btn.textContent = opened ? 'Hide Tips' : '? Keys';
+          } else {
+            const hide = s.style.display !== 'none';
+            s.style.display = hide ? 'none' : '';
+            btn.textContent = hide ? '? Keys' : 'Hide Tips';
+          }
         }
       });
     }
@@ -42835,7 +42998,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         const st = document.getElementById('v125ShStatus')?.value || '';
         Array.from(shList.children).forEach(card => {
           if (card.id === 'shLoadMoreBtn' || card.id === 'shHeaderBar') return;
-          const txt = (card.textContent || '').toLowerCase();
+          const noteVal = (card.querySelector('[data-shnote]') ? card.querySelector('[data-shnote]').value : '') || '';
+          const txt = ((card.textContent || '') + ' ' + noteVal).toLowerCase();
           const cSubj = card.getAttribute('data-subject') || '';
           const cStat = card.getAttribute('data-status') || '';
           let ok = true;
@@ -43435,8 +43599,12 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     new MutationObserver(() => {
       const rev = stage.querySelector('.ows-reveal-box');
       if (!rev || rev.querySelector('.v125-speak-btn') || rev.querySelector('[data-ows-word]')) return;
-      const bEl = rev.querySelector('b');
-      const word = (bEl && bEl.textContent || '').trim();
+      const bEls = Array.from(rev.querySelectorAll('b, strong'));
+      const bEl = bEls.find(el => {
+        const t = (el.textContent || '').trim();
+        return t.length >= 2 && !/^(correct|wrong|answer|meaning|note|explanation)[:!.]?$/i.test(t);
+      }) || bEls[0];
+      const word = (bEl && bEl.textContent || '').replace(/[:!]+$/, '').trim();
       if (!word || word.length < 2) return;
       bEl.setAttribute('data-ows-word', word);
       const btn = document.createElement('button');
@@ -43539,8 +43707,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   #dgCacheStatusPill,
   #dgMasteryMapBtn,
   #dgErrorTagSel,
-  #v121PyqResetBtn,
-  #v124InlinePyqReset {
+  #v121PyqResetBtn {
     display: none !important;
   }
 
@@ -43752,15 +43919,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     if (dgWrap) new MutationObserver(syncHud).observe(dgWrap, { childList: true, subtree: true });
     syncHud();
 
-    // Wire #v121PracticeKeysBtn to toggle .v128-open so it works on mobile/tablet
-    const keysBtn = document.getElementById('v121PracticeKeysBtn');
-    if (keysBtn && !keysBtn.dataset.v128Keys) {
-      keysBtn.dataset.v128Keys = '1';
-      keysBtn.addEventListener('click', () => {
-        const st = document.getElementById('v121PracticeStats');
-        if (st) st.classList.toggle('v128-open');
-      });
-    }
+    // v129: #v121PracticeKeysBtn toggle handled cleanly in single v121 listener
   }
 
   /* 3. Mocks & CBT: Clean 2-block Lobby + Calm 2-section Report */
@@ -43773,10 +43932,18 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       moveInto(drawer, [
         '#v124LobbyPeekCard',
         '#v116LobbyStrip',
-        '#v93DailyMockCard',
-        '#v117CustomMockToggle',
         customCard
       ].filter(Boolean));
+      // Auto-expand inner custom mock body when #v128MoreLobby opens (avoid double-nested collapse)
+      if (!drawer.dataset.v129Bound) {
+        drawer.dataset.v129Bound = '1';
+        drawer.addEventListener('toggle', () => {
+          if (drawer.open) {
+            const bodyEl = document.getElementById('v117CustomMockBody');
+            if (bodyEl) bodyEl.classList.remove('v117-collapsed-body');
+          }
+        });
+      }
     }
 
     const rep = document.getElementById('rgReport');
@@ -43790,8 +43957,9 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           if (dupGrid) dupGrid.style.display = 'none';
         }
         // Tuck secondary deep-analytics cards into one collapsed drawer
-        const extras = ['#v116ReportEvCard', '#v121RecoverableCard', '.roi-card', ':scope > .solution-box']
-          .map(s => rep.querySelector(s)).filter(Boolean);
+        const extras = ['#v116ReportEvCard', '#v121RecoverableCard', '.roi-card']
+          .map(s => rep.querySelector(s)).filter(Boolean)
+          .concat(Array.from(rep.querySelectorAll(':scope > .solution-box')));
         if (extras.length) {
           const drawer = makeDrawer('v128MoreReport', 'Deep Time, EV & Recoverable Marks Analysis');
           const spark = document.getElementById('v125SparkWrap');
@@ -43815,7 +43983,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     const PRIMARY = ['gym', 'sniper', 'rcsuite', 'dest', 'reflex', 'compcram'];
     const LABELS = {
       gym: 'Calc Speed',
-      sniper: 'Elimination',
+      sniper: 'Shortcuts',
       rcsuite: 'RC · Cloze · PQRS',
       dest: 'DEST Typing',
       reflex: 'Formulas',
@@ -43873,6 +44041,259 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     setTimeout(runAllV128, 350);
     setTimeout(runAllV128, 1100);
   }
+})();
+</script>
+
+
+<style id="v129Round9Styles">
+/* V129: Daily Ranked Papers compact KPI strip */
+.v129-daily-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.v129-daily-kpi {
+  background: var(--bg-input, rgba(255,255,255,0.03));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v129-dk-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.v129-dk-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+@media (max-width: 640px) {
+  .v129-daily-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* V129: Hide redundant #v121AnalyticsJump bar (cards live cleanly inside #v128MoreAnalytics) */
+#v121AnalyticsJump {
+  display: none !important;
+}
+
+/* V129: Appearance popover hidden from focus/a11y tree when closed */
+.v72-appearance-popover:not(.open) {
+  visibility: hidden !important;
+}
+.v72-appearance-popover.open {
+  visibility: visible !important;
+}
+
+/* V129: Tablet Portrait (<=900px, OnePlus Pad 3 800x1200) topbar breathing room for CGL-Buddy brand */
+@media (max-width: 900px) {
+  .topbar #zenToggleBtn,
+  .topbar .stat-pill {
+    display: none !important;
+  }
+  .topbar .brand-cluster {
+    min-width: 140px;
+  }
+}
+
+/* V129: Mobile (<=640px) Arena single-row scrollable strip + compact tables + OWS row wrap */
+@media (max-width: 640px) {
+  #tab-arena > .flex-between > .seg-group {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  #tab-arena > .flex-between > .seg-group::-webkit-scrollbar {
+    display: none;
+  }
+  #tab-arena > .flex-between > .seg-group .seg-btn,
+  #v128ArenaMoreSel {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .v116-table {
+    min-width: 420px !important;
+  }
+  .v116-table th,
+  .v116-table td {
+    padding: 6px 8px !important;
+  }
+}
+@media (max-width: 480px) {
+  .ows-bank-row {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+
+/* V129: Active state highlight on #v128ArenaMoreSel when a More Drill is active */
+#v128ArenaMoreSel.active {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+/* V129: Touch-friendly checkboxes on mobile/tablet */
+@media (max-width: 900px) {
+  .quest-check {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #v111StrictChk {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+</style>
+<script id="v129Round9Engine">
+(function () {
+  'use strict';
+
+  function initV129() {
+    // 1. Sync Tier-1 / Tier-2 buttons with Dashboard Hero + Daily Ranked Papers
+    ['tier1Btn', 'tier2Btn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn || btn.dataset.v129TierWired) return;
+      btn.dataset.v129TierWired = '1';
+      btn.addEventListener('click', () => {
+        const tier = id === 'tier2Btn' ? 'T2' : 'T1';
+        setTimeout(() => {
+          if (typeof window.__v93SetDailyTier === 'function') window.__v93SetDailyTier(tier);
+          if (typeof window.__v119RenderSmartHero === 'function') {
+            try { window.__v119RenderSmartHero(); } catch (_) {}
+          } else {
+            const hero = document.getElementById('v119SmartHero');
+            if (hero) {
+              const titleEl = hero.querySelector('.v119-hero-title, h3, strong');
+              if (titleEl && /Tier-[12]/.test(titleEl.textContent || '')) {
+                titleEl.textContent = tier === 'T2'
+                  ? "Launch Today's Tier-2 Official Mock"
+                  : "Launch Today's Tier-1 Strict 4×15m Mock";
+              }
+            }
+          }
+        }, 40);
+      });
+    });
+
+    // 2. Close #v72AppearancePopover on Escape
+    if (!window.__v129EscWired) {
+      window.__v129EscWired = true;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const pop = document.getElementById('v72AppearancePopover');
+          if (pop && pop.classList.contains('open')) pop.classList.remove('open');
+        }
+      });
+    }
+
+    // 3. Initialize #v121PracticeKeysBtn text to '? Keys' when tips are hidden on mobile/tablet
+    const keysBtn = document.getElementById('v121PracticeKeysBtn');
+    const keysStats = document.getElementById('v121PracticeStats');
+    if (keysBtn && keysStats && window.matchMedia('(pointer: coarse), (max-width: 900px)').matches) {
+      if (!keysStats.classList.contains('v128-open')) {
+        keysBtn.textContent = '? Keys';
+      }
+    }
+
+    // 4. Sync #v128ArenaMoreSel active state with Arena primary tabs
+    const arenaSeg = document.querySelector('#tab-arena > .flex-between > .seg-group');
+    if (arenaSeg && !arenaSeg.dataset.v129MoreSync) {
+      arenaSeg.dataset.v129MoreSync = '1';
+      arenaSeg.addEventListener('click', (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('.seg-btn[data-subarena]') : null;
+        const sel = document.getElementById('v128ArenaMoreSel');
+        if (b && sel && b.style.display !== 'none') {
+          sel.value = '';
+          sel.classList.remove('active');
+        }
+      });
+      const sel = document.getElementById('v128ArenaMoreSel');
+      if (sel && !sel.dataset.v129Cls) {
+        sel.dataset.v129Cls = '1';
+        sel.addEventListener('change', () => {
+          sel.classList.toggle('active', !!sel.value);
+        });
+      }
+    }
+
+    // 5. Reset _pyqVaultLimit = 40 whenever PYQ filters/search change
+    ['pyqSearchInput', 'pyqYearSel', 'pyqTierSel', 'pyqSubjSel', 'v124PyqBookSel', 'v124PyqStarOnly'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.v129LimReset) return;
+      el.dataset.v129LimReset = '1';
+      const ev = el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change';
+      el.addEventListener(ev, () => { window._pyqVaultLimit = 40; }, true);
+    });
+
+    // 6. Mistake Vault filter empty-state & live visible count
+    if (typeof window.__v126FilterShadows === 'function' && !window.__v129WrappedShadowFilter) {
+      window.__v129WrappedShadowFilter = true;
+      const origFilter = window.__v126FilterShadows;
+      window.__v126FilterShadows = function () {
+        origFilter();
+        const shList = document.getElementById('shadowArmyList');
+        if (!shList) return;
+        const q = (document.getElementById('v125ShSearch')?.value || '').trim();
+        const sb = document.getElementById('v125ShSubj')?.value || '';
+        const st = document.getElementById('v125ShStatus')?.value || '';
+        const filtering = !!(q || sb || st);
+        const cards = Array.from(shList.children).filter(c => c.id !== 'shLoadMoreBtn' && c.id !== 'shHeaderBar' && c.id !== 'v129ShEmpty');
+        const vis = cards.filter(c => c.style.display !== 'none').length;
+        const hdr = document.getElementById('shHeaderBar');
+        if (hdr && filtering) {
+          const sp = hdr.querySelector('span');
+          if (sp) sp.textContent = `Showing ${vis} matching mistake${vis === 1 ? '' : 's'}`;
+        }
+        const lm = document.getElementById('shLoadMoreBtn');
+        if (lm) lm.style.display = filtering ? 'none' : '';
+        let emp = document.getElementById('v129ShEmpty');
+        if (filtering && vis === 0) {
+          if (!emp) {
+            emp = document.createElement('div');
+            emp.id = 'v129ShEmpty';
+            emp.className = 'muted';
+            emp.style.cssText = 'font-size:13px;padding:12px 0;';
+            emp.textContent = 'No matching mistakes for this filter.';
+            shList.appendChild(emp);
+          }
+        } else if (emp) {
+          emp.remove();
+        }
+      };
+    }
+
+    // 7. SpeechSynthesis graceful fallback toast in __v125SpeakOws
+    if (typeof window.__v125SpeakOws === 'function' && !window.__v129WrappedSpeak) {
+      window.__v129WrappedSpeak = true;
+      const origSpeak = window.__v125SpeakOws;
+      window.__v125SpeakOws = function (word) {
+        if (!('speechSynthesis' in window)) {
+          if (typeof toast === 'function') toast('Voice pronunciation is unavailable on this browser.');
+          return;
+        }
+        return origSpeak(word);
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      initV129();
+      requestAnimationFrame(initV129);
+    });
+  } else {
+    initV129();
+  }
+  setTimeout(initV129, 450);
+  setTimeout(initV129, 1200);
 })();
 </script>
 
