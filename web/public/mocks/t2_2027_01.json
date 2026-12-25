@@ -541,8 +541,8 @@
             "78"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Second-level difference is constant (+4); next jump is +22 → 74."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Second-level difference is constant (+4); next jump is +22 → 74.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (B) 74."
         },
         {
           "id": "t2m1_r_37812",
@@ -558,8 +558,8 @@
             "60"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. AIR = 28 × 2 = 56."
+          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. AIR = 28 × 2 = 56.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (B) 56."
         },
         {
           "id": "t2m1_r_36456",
@@ -575,8 +575,8 @@
             "Cousin"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: Father of Rohan's mother = Maternal grandfather. His ONLY daughter = Rohan's mother."
+          "shortcut": "Decode backwards from the speaker ('my'), marking generations vertically with (+/−).",
+          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: Father of Rohan's mother = Maternal grandfather. His ONLY daughter = Rohan's mother.\nExam Shortcut: Decode backwards from the speaker ('my'), marking generations vertically with (+/−).\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (B) Mother."
         },
         {
           "id": "t2m1_r_37740",
@@ -592,8 +592,8 @@
             "(6, 10, 49)"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = 2×First + 3×Second. Check (6, 10, 42): matches exactly."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = 2×First + 3×Second. Check (6, 10, 42): matches exactly.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (B) (6, 10, 42)."
         },
         {
           "id": "t2m1_r_36470",
@@ -609,8 +609,8 @@
             "36"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Dice, Cube & Mirror/Folding (SSC CGL 2025/26 pattern).\nStep-by-Step: n = 5. Zero faces painted = (n - 2)^3 = 3^3 = 27."
+          "shortcut": "Write positions/clues clearly on rough paper and eliminate invalid options one by one.",
+          "sol": "Concept: Reasoning — Dice, Cube & Mirror/Folding (SSC CGL 2025/26 pattern).\nStep-by-Step: n = 5. Zero faces painted = (n - 2)^3 = 3^3 = 27.\nExam Shortcut: Write positions/clues clearly on rough paper and eliminate invalid options one by one.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) 27."
         },
         {
           "id": "t2m1_r_36805",
@@ -626,8 +626,8 @@
             "4-4-16-13"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: B(2)+2=4, A(1)+2=3, N(14)+2=16, K(11)+2=13 -> 4-3-16-13."
+          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: B(2)+2=4, A(1)+2=3, N(14)+2=16, K(11)+2=13 -> 4-3-16-13.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) 4-3-16-13."
         },
         {
           "id": "t2m1_r_37831",
@@ -643,8 +643,8 @@
             "72"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 144 ÷ 12 × 5 + 17 − 11 = 12 × 5 + 17 − 11 = 60 + 17 − 11 = 66."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 144 ÷ 12 × 5 + 17 − 11 = 12 × 5 + 17 − 11 = 60 + 17 − 11 = 66.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (C) 66."
         },
         {
           "id": "t2m1_r_36816",
@@ -660,8 +660,8 @@
             "Ocean Depth"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Word Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: A seismograph measures earthquakes; an anemometer measures wind speed."
+          "shortcut": "Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.",
+          "sol": "Concept: Reasoning — Word Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: A seismograph measures earthquakes; an anemometer measures wind speed.\nExam Shortcut: Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.\nCommon Trap: Matching only 1 pair loosely without verifying the exact rule on both halves. Correct answer: (B) Wind Speed."
         },
         {
           "id": "t2m1_r_37759",
@@ -677,8 +677,8 @@
             "GFSPJW"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter shifts by +3 in the alphabet. Applying +3 to BANKER gives EDQNHU."
+          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter shifts by +3 in the alphabet. Applying +3 to BANKER gives EDQNHU.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (B) EDQNHU."
         },
         {
           "id": "t2m1_r_37900",
@@ -694,8 +694,8 @@
             "44"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 24 + 19 − 1 = 42."
+          "shortcut": "Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 24 + 19 − 1 = 42.\nExam Shortcut: Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.\nCommon Trap: Forgetting the ±1 overlap adjustment for the person counted twice. Correct answer: (B) 42."
         },
         {
           "id": "t2m1_r_37842",
@@ -711,8 +711,8 @@
             "54"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 168 ÷ 14 × 3 + 25 − 13 = 12 × 3 + 25 − 13 = 36 + 25 − 13 = 48."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 168 ÷ 14 × 3 + 25 − 13 = 12 × 3 + 25 − 13 = 36 + 25 − 13 = 48.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) 48."
         },
         {
           "id": "t2m1_r_36465",
@@ -728,8 +728,8 @@
             "Neither follows"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Inequalities & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: K >= N means K is either strictly greater than N OR equal to N -> Either I or II follows."
+          "shortcut": "Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.",
+          "sol": "Concept: Reasoning — Inequalities & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: K >= N means K is either strictly greater than N OR equal to N -> Either I or II follows.\nExam Shortcut: Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.\nCommon Trap: Forgetting the ±1 overlap adjustment for the person counted twice. Correct answer: (C) Either I or II follows."
         },
         {
           "id": "t2m1_r_37756",
@@ -745,8 +745,8 @@
             "(7, 11, 50)"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = 3×First + 2×Second. Check (7, 11, 43): matches exactly."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = 3×First + 2×Second. Check (7, 11, 43): matches exactly.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (B) (7, 11, 43)."
         },
         {
           "id": "t2m1_r_36466",
@@ -762,8 +762,8 @@
             "P"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Inequalities & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Order from tallest to shortest: R > Q > S > P > T. Second tallest is Q."
+          "shortcut": "Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.",
+          "sol": "Concept: Reasoning — Inequalities & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Order from tallest to shortest: R > Q > S > P > T. Second tallest is Q.\nExam Shortcut: Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.\nCommon Trap: Forgetting the ±1 overlap adjustment for the person counted twice. Correct answer: (A) Q."
         },
         {
           "id": "t2m1_r_37817",
@@ -779,8 +779,8 @@
             "55"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 84 ÷ 7 × 3 + 25 − 12 = 12 × 3 + 25 − 12 = 36 + 25 − 12 = 49."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 84 ÷ 7 × 3 + 25 − 12 = 12 × 3 + 25 − 12 = 36 + 25 − 12 = 49.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) 49."
         },
         {
           "id": "t2m1_r_36700",
@@ -796,8 +796,8 @@
             "δ25"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Greek letters advance by 1: α -> β, so γ -> δ. Numbers are consecutive squares: 1² -> 2², so 3² (9) -> 4² (16). Answer: δ16."
+          "shortcut": "Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.",
+          "sol": "Concept: Reasoning — Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Greek letters advance by 1: α -> β, so γ -> δ. Numbers are consecutive squares: 1² -> 2², so 3² (9) -> 4² (16). Answer: δ16.\nExam Shortcut: Check n²±n, n³±n, prime properties, and digit sums before obscure arithmetic.\nCommon Trap: Matching only 1 pair loosely without verifying the exact rule on both halves. Correct answer: (B) δ16."
         },
         {
           "id": "t2m1_r_37007",
@@ -813,8 +813,8 @@
             "Neither follows"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Statement & Conclusion (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only valid-certificate holders may participate' implies every participant has one (I follows), not that every holder participates (II does not follow)."
+          "shortcut": "Eliminate extreme options ('only', 'never', 'permanently', 'all') and unstated groups.",
+          "sol": "Concept: Reasoning — Statement & Conclusion (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only valid-certificate holders may participate' implies every participant has one (I follows), not that every holder participates (II does not follow).\nExam Shortcut: Eliminate extreme options ('only', 'never', 'permanently', 'all') and unstated groups.\nCommon Trap: Letting outside opinion override what the statement explicitly proves. Correct answer: (A) Only I follows."
         },
         {
           "id": "t2m1_r_37757",
@@ -830,8 +830,8 @@
             "(5, 12, 91)"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First × Second) + 2×Second. Check (5, 12, 84): matches exactly."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First × Second) + 2×Second. Check (5, 12, 84): matches exactly.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (C) (5, 12, 84)."
         },
         {
           "id": "t2m1_r_36445",
@@ -847,8 +847,8 @@
             "Neither follows"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Syllogism (100-50 & Venn) (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only a few A are B' means BOTH 'Some A are B' AND 'Some A are NOT B'. Thus Some coders are artists (I follows), but 'All coders can be designers' is impossible (II fails)."
+          "shortcut": "Draw minimum-overlap Venn circles first; check 'Only a few' = Some + Some NOT.",
+          "sol": "Concept: Reasoning — Syllogism (100-50 & Venn) (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only a few A are B' means BOTH 'Some A are B' AND 'Some A are NOT B'. Thus Some coders are artists (I follows), but 'All coders can be designers' is impossible (II fails).\nExam Shortcut: Draw minimum-overlap Venn circles first; check 'Only a few' = Some + Some NOT.\nCommon Trap: Treating a possibility ('can be') as false just because it doesn't hold in the default diagram. Correct answer: (A) Only I follows."
         },
         {
           "id": "t2m1_r_37857",
@@ -864,8 +864,8 @@
             "65°"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Clocks & Calendars (SSC CGL 2025/26 pattern).\nStep-by-Step: Angle = |30H − 5.5M| = |30(6) − 5.5(40)| = |180 − 220.0| = 40°."
+          "shortcut": "Use |30H − 5.5M| for clock angles and 11:60 − T for mirror time (18:30 − T for water).",
+          "sol": "Concept: Reasoning — Clocks & Calendars (SSC CGL 2025/26 pattern).\nStep-by-Step: Angle = |30H − 5.5M| = |30(6) − 5.5(40)| = |180 − 220.0| = 40°.\nExam Shortcut: Use |30H − 5.5M| for clock angles and 11:60 − T for mirror time (18:30 − T for water).\nCommon Trap: Assuming the hour hand stays frozen at the hour mark. Correct answer: (B) 40°."
         },
         {
           "id": "t2m1_r_37752",
@@ -881,8 +881,8 @@
             "(9, 13, 117)"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First + Second) × 5. Check (9, 13, 110): matches exactly."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First + Second) × 5. Check (9, 13, 110): matches exactly.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (B) (9, 13, 110)."
         },
         {
           "id": "t2m1_r_37892",
@@ -898,8 +898,8 @@
             "41"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 14 + 26 − 1 = 39."
+          "shortcut": "Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 14 + 26 − 1 = 39.\nExam Shortcut: Total = Left + Right − 1; for swaps use New(A) + Old(B) − 1.\nCommon Trap: Forgetting the ±1 overlap adjustment for the person counted twice. Correct answer: (B) 39."
         },
         {
           "id": "t2m1_r_36489",
@@ -915,8 +915,8 @@
             "KOZNVG"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Opposite letter pairs (A<->Z, M<->N, S<->H, T<->G, E<->V, R<->I). PLANET -> K-O-Z-M-V-G."
+          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Opposite letter pairs (A<->Z, M<->N, S<->H, T<->G, E<->V, R<->I). PLANET -> K-O-Z-M-V-G.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) KOZMVG."
         },
         {
           "id": "t2m1_r_37863",
@@ -932,8 +932,8 @@
             "25°"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Clocks & Calendars (SSC CGL 2025/26 pattern).\nStep-by-Step: Angle = |30H − 5.5M| = |30(10) − 5.5(50)| = |300 − 275.0| = 25°."
+          "shortcut": "Use |30H − 5.5M| for clock angles and 11:60 − T for mirror time (18:30 − T for water).",
+          "sol": "Concept: Reasoning — Clocks & Calendars (SSC CGL 2025/26 pattern).\nStep-by-Step: Angle = |30H − 5.5M| = |30(10) − 5.5(50)| = |300 − 275.0| = 25°.\nExam Shortcut: Use |30H − 5.5M| for clock angles and 11:60 − T for mirror time (18:30 − T for water).\nCommon Trap: Assuming the hour hand stays frozen at the hour mark. Correct answer: (D) 25°."
         },
         {
           "id": "t2m1_r_37762",
@@ -949,8 +949,8 @@
             "JVWWLY"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter shifts by +5 in the alphabet. Applying +5 to COPPER gives HTUUJW."
+          "shortcut": "Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter shifts by +5 in the alphabet. Applying +5 to COPPER gives HTUUJW.\nExam Shortcut: Write letter positions (A=1..Z=26) or opposite sums (A+Z=27) above each letter.\nCommon Trap: Assuming a flat constant shift without checking positions 3–5. Correct answer: (A) HTUUJW."
         },
         {
           "id": "t2m1_r_36459",
@@ -966,8 +966,8 @@
             "Nephew"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: The gender of Z and W is not given, so W can be either son-in-law or daughter-in-law."
+          "shortcut": "Decode backwards from the speaker ('my'), marking generations vertically with (+/−).",
+          "sol": "Concept: Reasoning — Coded Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: The gender of Z and W is not given, so W can be either son-in-law or daughter-in-law.\nExam Shortcut: Decode backwards from the speaker ('my'), marking generations vertically with (+/−).\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (C) Either son-in-law or daughter-in-law."
         },
         {
           "id": "t2m1_r_36907",
@@ -983,8 +983,8 @@
             "Surgeons and Doctors disjoint; Tennis Players intersects both"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors."
+          "shortcut": "Write positions/clues clearly on rough paper and eliminate invalid options one by one.",
+          "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Surgeons are Doctors (inner subset), while Tennis Players can overlap with Doctors, Surgeons, and non-doctors.\nExam Shortcut: Write positions/clues clearly on rough paper and eliminate invalid options one by one.\nCommon Trap: Watch for direction flips, inclusive counts (+1), and extreme qualifiers. Correct answer: (A) All Surgeons inside Doctors; Tennis Players intersects both."
         },
         {
           "id": "t2m1_r_37705",
@@ -1000,8 +1000,8 @@
             "254"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each term = previous × 2 + 2. Next = 126×2 + 2 = 254."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Reasoning — Number Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each term = previous × 2 + 2. Next = 126×2 + 2 = 254.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (D) 254."
         },
         {
           "id": "t2m1_r_36899",
@@ -1017,8 +1017,8 @@
             "A"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Seating Arrangement (SSC CGL 2025/26 pattern).\nStep-by-Step: F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C."
+          "shortcut": "Lock fixed end/opposite seats first; facing centre means Right = anticlockwise.",
+          "sol": "Concept: Reasoning — Seating Arrangement (SSC CGL 2025/26 pattern).\nStep-by-Step: F=6, E=5. A-B-C occupy 3 consecutive seats (1,2,3), leaving D at seat 4, immediately right of C.\nExam Shortcut: Lock fixed end/opposite seats first; facing centre means Right = anticlockwise.\nCommon Trap: Reversing left and right when switching from North-facing to South-facing clues. Correct answer: (A) D."
         },
         {
           "id": "t2m1_r_37922",
@@ -1034,8 +1034,8 @@
             "Kavita's Husband"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Reasoning — Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: 'My brother's only sister' = Kavita herself → The person is Kavita's Father."
+          "shortcut": "Decode backwards from the speaker ('my'), marking generations vertically with (+/−).",
+          "sol": "Concept: Reasoning — Blood Relations (SSC CGL 2025/26 pattern).\nStep-by-Step: 'My brother's only sister' = Kavita herself → The person is Kavita's Father.\nExam Shortcut: Decode backwards from the speaker ('my'), marking generations vertically with (+/−).\nCommon Trap: Guessing the speaker's or relative's gender when the clue doesn't specify it. Correct answer: (B) Kavita's Father."
         }
       ]
     },
@@ -1058,8 +1058,8 @@
             "Postpone a meeting"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Bury the hatchet\" means: End a quarrel and make peace."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Bury the hatchet\" means: End a quarrel and make peace.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) End a quarrel and make peace."
         },
         {
           "id": "t2m1_e_37307",
@@ -1075,8 +1075,8 @@
             "A silent observer"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Devil's advocate\" means: Someone who argues an opposing view to test an idea."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Devil's advocate\" means: Someone who argues an opposing view to test an idea.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) Someone who argues an opposing view to test an idea."
         },
         {
           "id": "t2m1_e_37158",
@@ -1092,8 +1092,8 @@
             "Priya said that she read the newspaper when the bell rang."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Past Continuous → Past Perfect Continuous in indirect speech. Correct indirect: Priya said that she had been reading the newspaper when the bell rang."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Past Continuous → Past Perfect Continuous in indirect speech. Correct indirect: Priya said that she had been reading the newspaper when the bell rang.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) Priya said that she had been reading the newspaper when the bell rang.."
         },
         {
           "id": "t2m1_e_37215",
@@ -1109,8 +1109,8 @@
             "a very useful"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Advice' is uncountable—never use 'a/an' directly before it ('a piece of useful advice' or 'very useful advice')."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Advice' is uncountable—never use 'a/an' directly before it ('a piece of useful advice' or 'very useful advice').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) a very useful."
         },
         {
           "id": "t2m1_e_37173",
@@ -1126,8 +1126,8 @@
             "Nitin said that he used to wake up at five every morning."
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'used to' does not change in indirect speech. Correct indirect: Nitin said that he used to wake up at five every morning."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'used to' does not change in indirect speech. Correct indirect: Nitin said that he used to wake up at five every morning.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) Nitin said that he used to wake up at five every morning.."
         },
         {
           "id": "t2m1_e_37270",
@@ -1143,8 +1143,8 @@
             "Irrevocable"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Inevitable: Something that is certain to happen and cannot be avoided."
+          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Inevitable: Something that is certain to happen and cannot be avoided.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (B) Inevitable."
         },
         {
           "id": "t2m1_e_36916",
@@ -1160,8 +1160,8 @@
             "QPSR"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS."
+          "shortcut": "Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.",
+          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces the problem, P gives the consequent response, R explains why mangroves work, and S refers back to 'This natural barrier' => QPRS.\nExam Shortcut: Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) QPRS."
         },
         {
           "id": "t2m1_e_36726",
@@ -1177,8 +1177,8 @@
             "A temporary measure adopted during emergencies"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms and Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: Idiom 'white elephant' refers to a burdensome, expensive possession that costs more to maintain than the benefit it provides."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms and Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: Idiom 'white elephant' refers to a burdensome, expensive possession that costs more to maintain than the benefit it provides.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) A costly possession whose maintenance outweighs its usefulness."
         },
         {
           "id": "t2m1_e_37155",
@@ -1194,8 +1194,8 @@
             "The manager told to the staff that they should reduce turnaround time."
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'said to' → 'told' (no 'to'); 'should' stays 'should'; 'we' → 'they'. Correct indirect: The manager told the staff that they should reduce turnaround time."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'said to' → 'told' (no 'to'); 'should' stays 'should'; 'we' → 'they'. Correct indirect: The manager told the staff that they should reduce turnaround time.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) The manager told the staff that they should reduce turnaround time.."
         },
         {
           "id": "t2m1_e_36931",
@@ -1211,8 +1211,8 @@
             "To celebrate an unexpected victory"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Idiom & Phrase (SSC CGL 2025/26 pattern).\nStep-by-Step: 'To throw down the gauntlet' means to challenge someone to a contest or argument."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idiom & Phrase (SSC CGL 2025/26 pattern).\nStep-by-Step: 'To throw down the gauntlet' means to challenge someone to a contest or argument.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (B) To issue a formal challenge."
         },
         {
           "id": "t2m1_e_37210",
@@ -1228,8 +1228,8 @@
             "year of college."
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Stative verb 'know' is not used in continuous tenses → 'I have known'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Stative verb 'know' is not used in continuous tenses → 'I have known'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) I have been knowing."
         },
         {
           "id": "t2m1_e_37248",
@@ -1245,8 +1245,8 @@
             "the emergency briefing."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Both subjects are singular → singular verb 'was present at'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Both subjects are singular → singular verb 'was present at'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) were present at."
         },
         {
           "id": "t2m1_e_37200",
@@ -1262,8 +1262,8 @@
             "next Monday morning."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting')."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Look forward to' ends in preposition 'to' → takes gerund ('to meeting').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) to meet the newly."
         },
         {
           "id": "t2m1_e_37351",
@@ -1279,8 +1279,8 @@
             "Rash"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Sagacious = having keen mental discernment and good judgment (wise)."
+          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Sagacious = having keen mental discernment and good judgment (wise).\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Wise."
         },
         {
           "id": "t2m1_e_36831",
@@ -1296,8 +1296,8 @@
             "Theoretical"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Pragmatic' means practical and focused on realistic results rather than pure theory."
+          "shortcut": "Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.",
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Pragmatic' means practical and focused on realistic results rather than pure theory.\nExam Shortcut: Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Practical."
         },
         {
           "id": "t2m1_e_37198",
@@ -1313,8 +1313,8 @@
             "final two minutes."
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed structure: 'prevent someone FROM + V-ing' ('from making')."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed structure: 'prevent someone FROM + V-ing' ('from making').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) to make a hasty."
         },
         {
           "id": "t2m1_e_36823",
@@ -1330,8 +1330,8 @@
             "Certainties"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Discrepancies' are differences or mismatches between figures that should agree, making 'Inconsistencies' the exact synonym."
+          "shortcut": "Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.",
+          "sol": "Concept: English — Vocabulary (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Discrepancies' are differences or mismatches between figures that should agree, making 'Inconsistencies' the exact synonym.\nExam Shortcut: Use roots + sentence tone polarity to knock out 2–3 unrelated options in seconds.\nCommon Trap: Misreading SYNONYM vs ANTONYM in the prompt header. Correct answer: (B) Inconsistencies."
         },
         {
           "id": "t2m1_e_37349",
@@ -1347,8 +1347,8 @@
             "Honest"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Nefarious = wicked or criminal."
+          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Nefarious = wicked or criminal.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Wicked."
         },
         {
           "id": "t2m1_e_37299",
@@ -1364,8 +1364,8 @@
             "Save money cautiously"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Burn one's bridges\" means: Destroy any chance of returning to an earlier state."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Burn one's bridges\" means: Destroy any chance of returning to an earlier state.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) Destroy any chance of returning to an earlier state."
         },
         {
           "id": "t2m1_e_37192",
@@ -1381,8 +1381,8 @@
             "the top hundred."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed preposition: 'congratulate someone ON something', never 'for'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed preposition: 'congratulate someone ON something', never 'for'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) for securing an."
         },
         {
           "id": "t2m1_e_37221",
@@ -1398,8 +1398,8 @@
             "the railway station."
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Two past actions: earlier action takes Past Perfect ('had left'), later action takes Simple Past ('reached')."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: Two past actions: earlier action takes Past Perfect ('had left'), later action takes Simple Past ('reached').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (B) we had reached."
         },
         {
           "id": "t2m1_e_37313",
@@ -1415,8 +1415,8 @@
             "A team sport"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Herculean task\" means: A job requiring enormous strength or effort."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Herculean task\" means: A job requiring enormous strength or effort.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (C) A job requiring enormous strength or effort."
         },
         {
           "id": "t2m1_e_37187",
@@ -1432,8 +1432,8 @@
             "but he could not"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Although/Though' pairs with 'yet' or a comma—never with 'but'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Although/Though' pairs with 'yet' or a comma—never with 'but'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) but he could not."
         },
         {
           "id": "t2m1_e_37031",
@@ -1449,8 +1449,8 @@
             "cannot be processed"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: Segment A should be 'Unless you submit'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: Segment A should be 'Unless you submit'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (A) Unless you do not submit."
         },
         {
           "id": "t2m1_e_37359",
@@ -1466,8 +1466,8 @@
             "Aggressive"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Hostile is Friendly."
+          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Hostile is Friendly.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Friendly."
         },
         {
           "id": "t2m1_e_37186",
@@ -1483,8 +1483,8 @@
             "sleek and durable."
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Furniture' is an uncountable noun (never 'furnitures') and takes singular verb 'looks'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Furniture' is an uncountable noun (never 'furnitures') and takes singular verb 'looks'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (C) The furnitures in."
         },
         {
           "id": "t2m1_e_37026",
@@ -1500,8 +1500,8 @@
             "No improvement"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Senior' takes the preposition 'to': 'senior to me'."
+          "shortcut": "Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').",
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Senior' takes the preposition 'to': 'senior to me'.\nExam Shortcut: Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (A) to me."
         },
         {
           "id": "t2m1_e_37071",
@@ -1517,8 +1517,8 @@
             "Bengali has been widely spoken in West Bengal."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Present (V1) → is/am/are + V3 ('by people' omitted). Correct passive: Bengali is widely spoken in West Bengal."
+          "shortcut": "Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Present (V1) → is/am/are + V3 ('by people' omitted). Correct passive: Bengali is widely spoken in West Bengal.\nExam Shortcut: Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').\nCommon Trap: Shifting tense to past simple (that happens only in Narration, not Voice!). Correct answer: (A) Bengali is widely spoken in West Bengal.."
         },
         {
           "id": "t2m1_e_36920",
@@ -1534,8 +1534,8 @@
             "Fragile"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Antonym (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Ephemeral' means lasting a very short time; its opposite is 'perpetual'."
+          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
+          "sol": "Concept: English — Antonym (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Ephemeral' means lasting a very short time; its opposite is 'perpetual'.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (C) Perpetual."
         },
         {
           "id": "t2m1_e_37014",
@@ -1551,8 +1551,8 @@
             "QRSP"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces microwave sensors, S refers to 'These instruments', P raises the drift problem ('Yet'), and R offers the solution ('To counter this') => QSPR."
+          "shortcut": "Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.",
+          "sol": "Concept: English — Para-Jumble (PQRS) (SSC CGL 2025/26 pattern).\nStep-by-Step: Q introduces microwave sensors, S refers to 'These instruments', P raises the drift problem ('Yet'), and R offers the solution ('To counter this') => QSPR.\nExam Shortcut: Lock mandatory pairs via pronoun anchors ('This', 'These', 'Consequently') to eliminate options.\nCommon Trap: Choosing a sentence containing an unresolved pronoun as the opening line. Correct answer: (A) QSPR."
         },
         {
           "id": "t2m1_e_37134",
@@ -1568,8 +1568,8 @@
             "Rohan said to start a daily mock group."
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Let us...' → 'proposed/suggested that + they/we + should + V1'. Correct indirect: Rohan proposed that they should start a daily mock group."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Let us...' → 'proposed/suggested that + they/we + should + V1'. Correct indirect: Rohan proposed that they should start a daily mock group.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (A) Rohan proposed that they should start a daily mock group.."
         },
         {
           "id": "t2m1_e_36830",
@@ -1585,8 +1585,8 @@
             "No improvement"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: Adjectives ending in '-ior' (senior, junior, superior, inferior) take 'to' rather than 'than': 'senior to me'."
+          "shortcut": "Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').",
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: Adjectives ending in '-ior' (senior, junior, superior, inferior) take 'to' rather than 'than': 'senior to me'.\nExam Shortcut: Test preposition collocations ('prefer to', 'look forward to + ing', 'despite' without 'of').\nCommon Trap: Introducing redundancy ('return back', 'despite of', 'unless ... not'). Correct answer: (B) to me."
         },
         {
           "id": "t2m1_e_37100",
@@ -1602,8 +1602,8 @@
             "Senior citizens ought be respected."
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Modal 'ought to + V1' → 'ought to be + V3'. Correct passive: Senior citizens ought to be respected."
+          "shortcut": "Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Modal 'ought to + V1' → 'ought to be + V3'. Correct passive: Senior citizens ought to be respected.\nExam Shortcut: Lock tense first — Voice NEVER changes tense (Continuous adds 'being', Perfect adds 'been').\nCommon Trap: Shifting tense to past simple (that happens only in Narration, not Voice!). Correct answer: (B) Senior citizens ought to be respected.."
         },
         {
           "id": "t2m1_e_37171",
@@ -1619,8 +1619,8 @@
             "She said that she would have been waiting at the library gate."
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Future Continuous ('will be + V-ing') → 'would be + V-ing'. Correct indirect: She said that she would be waiting at the library gate."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Future Continuous ('will be + V-ing') → 'would be + V-ing'. Correct indirect: She said that she would be waiting at the library gate.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (B) She said that she would be waiting at the library gate.."
         },
         {
           "id": "t2m1_e_37369",
@@ -1636,8 +1636,8 @@
             "Brief"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Transient (short-lived) is Permanent."
+          "shortcut": "Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Transient (short-lived) is Permanent.\nExam Shortcut: Break into Latin/Greek roots (phil=love, mis=hate, mal=bad, bene=good) and verify tone.\nCommon Trap: Accidentally picking the synonym when ANTONYM is asked (or vice versa!). Correct answer: (A) Permanent."
         },
         {
           "id": "t2m1_e_37125",
@@ -1653,8 +1653,8 @@
             "Anil said that he had bought a new tablet the previous day."
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Past → Past Perfect; 'yesterday' → 'the previous day'. Correct indirect: Anil said that he had bought a new tablet the previous day."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Simple Past → Past Perfect; 'yesterday' → 'the previous day'. Correct indirect: Anil said that he had bought a new tablet the previous day.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) Anil said that he had bought a new tablet the previous day.."
         },
         {
           "id": "t2m1_e_37209",
@@ -1670,8 +1670,8 @@
             "bonus question."
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: When a collective noun is divided in opinion, it takes plural verb & pronoun ('were divided in their opinions')."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: When a collective noun is divided in opinion, it takes plural verb & pronoun ('were divided in their opinions').\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (B) in its opinion."
         },
         {
           "id": "t2m1_e_37297",
@@ -1687,8 +1687,8 @@
             "Praise a colleague"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Blow one's own trumpet\" means: Boast about one's own achievements."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Blow one's own trumpet\" means: Boast about one's own achievements.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (C) Boast about one's own achievements."
         },
         {
           "id": "t2m1_e_37288",
@@ -1704,8 +1704,8 @@
             "Claustrophobia"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Claustrophobia: Fear of confined or enclosed spaces."
+          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Claustrophobia: Fear of confined or enclosed spaces.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (D) Claustrophobia."
         },
         {
           "id": "t2m1_e_37152",
@@ -1721,8 +1721,8 @@
             "She said that she had wished she was an Income Tax Inspector."
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Unreal subjunctive 'were' remains unchanged in indirect speech. Correct indirect: She wished that she were an Income Tax Inspector."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Unreal subjunctive 'were' remains unchanged in indirect speech. Correct indirect: She wished that she were an Income Tax Inspector.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (C) She wished that she were an Income Tax Inspector.."
         },
         {
           "id": "t2m1_e_37271",
@@ -1738,8 +1738,8 @@
             "Infallible"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Irrevocable: A decision or order that cannot be changed or reversed."
+          "shortcut": "Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Irrevocable: A decision or order that cannot be changed or reversed.\nExam Shortcut: Decode prefix/root/suffix parts (e.g. -cracy=rule, -phobia=fear, -logy=study).\nCommon Trap: Mixing up similar root pairs (philanthropist vs misanthrope). Correct answer: (C) Irrevocable."
         },
         {
           "id": "t2m1_e_37235",
@@ -1755,8 +1755,8 @@
             "to revise all"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Had better' is always followed by bare infinitive V1 (no 'to'): 'had better revise'."
+          "shortcut": "Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Had better' is always followed by bare infinitive V1 (no 'to'): 'had better revise'.\nExam Shortcut: Check subject-verb agreement (cross out prepositional phrases), tense parallelism, and fixed pairs.\nCommon Trap: Fixing a correct nearby clause while missing the real headword verb or conjunction pair. Correct answer: (D) to revise all."
         },
         {
           "id": "t2m1_e_37303",
@@ -1772,8 +1772,8 @@
             "A minor disagreement"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Close shave\" means: A narrow escape from danger or failure."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Close shave\" means: A narrow escape from danger or failure.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) A narrow escape from danger or failure."
         },
         {
           "id": "t2m1_e_37145",
@@ -1789,8 +1789,8 @@
             "The guard instructed the visitors to keep their bags outside the hall."
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'. Correct indirect: The guard instructed the visitors to keep their bags outside the hall."
+          "shortcut": "Equalize the common variable's parts with LCM before combining or adding ratios.",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'. Correct indirect: The guard instructed the visitors to keep their bags outside the hall.\nExam Shortcut: Equalize the common variable's parts with LCM before combining or adding ratios.\nCommon Trap: Adding unscaled ratios directly without checking equal bases/sums. Correct answer: (D) The guard instructed the visitors to keep their bags outside the hall.."
         },
         {
           "id": "t2m1_e_37327",
@@ -1806,8 +1806,8 @@
             "Lose one's voice"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Steal someone's thunder\" means: Take credit or attention away from someone else."
+          "shortcut": "Think of the historical/visual origin behind the phrase instead of literal word meanings.",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Steal someone's thunder\" means: Take credit or attention away from someone else.\nExam Shortcut: Think of the historical/visual origin behind the phrase instead of literal word meanings.\nCommon Trap: Choosing the literal translation distractor. Correct answer: (A) Take credit or attention away from someone else."
         }
       ]
     },
@@ -1830,8 +1830,8 @@
             "1, 2 and 3"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct (44th Amendment protected Art 20 & 21). Financial Emergency under Art 360 has NEVER been declared in India."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct (44th Amendment protected Art 20 & 21). Financial Emergency under Art 360 has NEVER been declared in India.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (A) 1 and 2 only."
         },
         {
           "id": "t2m1_g_37653",
@@ -1847,8 +1847,8 @@
             "C.V. Raman"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: Co-authored by Dr. A.P.J. Abdul Kalam and Arun Tiwari."
+          "shortcut": "Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: Co-authored by Dr. A.P.J. Abdul Kalam and Arun Tiwari.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (B) Dr. A.P.J. Abdul Kalam."
         },
         {
           "id": "t2m1_g_37487",
@@ -1864,8 +1864,8 @@
             "1916"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi."
+          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) 1911."
         },
         {
           "id": "t2m1_g_36853",
@@ -1881,8 +1881,8 @@
             "1, 2 and 3"
           ],
           "ans": 3,
-          "shortcut": "",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: All three statements are correct regarding Lothal, Mohenjo-daro, and Kalibangan."
+          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: All three statements are correct regarding Lothal, Mohenjo-daro, and Kalibangan.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (D) 1, 2 and 3."
         },
         {
           "id": "t2m1_g_37050",
@@ -1898,8 +1898,8 @@
             "Muhammad bin Tughlaq"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — History - Medieval (SSC CGL 2025/26 pattern).\nStep-by-Step: Alauddin Khalji instituted strict market price controls and military reforms including Dagh and Chehra."
+          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
+          "sol": "Concept: GA — History - Medieval (SSC CGL 2025/26 pattern).\nStep-by-Step: Alauddin Khalji instituted strict market price controls and military reforms including Dagh and Chehra.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (C) Alauddin Khalji."
         },
         {
           "id": "t2m1_g_37575",
@@ -1915,8 +1915,8 @@
             "Lead and Tin"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn."
+          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Brass = Cu + Zn; Bronze = Cu + Sn; Solder = Pb + Sn.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Copper and Zinc."
         },
         {
           "id": "t2m1_g_37517",
@@ -1932,8 +1932,8 @@
             "Agulhas Current"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Humboldt (Peru), Benguela, Labrador, and Canary are cold currents; Gulf Stream & Kuroshio are warm."
+          "shortcut": "Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Humboldt (Peru), Benguela, Labrador, and Canary are cold currents; Gulf Stream & Kuroshio are warm.\nExam Shortcut: Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (C) Humboldt (Peru) Current."
         },
         {
           "id": "t2m1_g_36951",
@@ -1949,8 +1949,8 @@
             "1, 2 and 3"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: GA — Art & Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh."
+          "shortcut": "Use elimination on obviously mismatched years, states, Articles, or scientific terms.",
+          "sol": "Concept: GA — Art & Culture (SSC CGL 2025/26 pattern).\nStep-by-Step: Sattriya (Assam) and Mohiniyattam (Kerala) are correctly matched; Kuchipudi originates from Andhra Pradesh.\nExam Shortcut: Use elimination on obviously mismatched years, states, Articles, or scientific terms.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (A) 1 and 2 only."
         },
         {
           "id": "t2m1_g_37605",
@@ -1966,8 +1966,8 @@
             "Oxytocin"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Secreted by the adrenal medulla during stress or emergency."
+          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Secreted by the adrenal medulla during stress or emergency.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Adrenaline (Epinephrine)."
         },
         {
           "id": "t2m1_g_37599",
@@ -1983,8 +1983,8 @@
             "Lactometer"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed."
+          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Barometer = atmospheric pressure; Hygrometer = humidity; Anemometer = wind speed.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Barometer."
         },
         {
           "id": "t2m1_g_37404",
@@ -2000,8 +2000,8 @@
             "14"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Under Article 80(3), the President nominates 12 members to the Rajya Sabha."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Under Article 80(3), the President nominates 12 members to the Rajya Sabha.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) 12."
         },
         {
           "id": "t2m1_g_36765",
@@ -2017,8 +2017,8 @@
             "Per Capita Income"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: Net National Product at Factor Cost (NNP_FC) represents total factor income earned by normal residents and is defined as National Income."
+          "shortcut": "Use elimination on obviously mismatched years, states, Articles, or scientific terms.",
+          "sol": "Concept: GA — Economics (SSC CGL 2025/26 pattern).\nStep-by-Step: Net National Product at Factor Cost (NNP_FC) represents total factor income earned by normal residents and is defined as National Income.\nExam Shortcut: Use elimination on obviously mismatched years, states, Articles, or scientific terms.\nCommon Trap: Watch closely for 'NOT correct' and 'only' traps in statement-based questions. Correct answer: (C) National Income."
         },
         {
           "id": "t2m1_g_37623",
@@ -2034,8 +2034,8 @@
             "Centrosome"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Ribosomes (found free or on Rough ER) are the protein factories of the cell."
+          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Ribosomes (found free or on Rough ER) are the protein factories of the cell.\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) Ribosome."
         },
         {
           "id": "t2m1_g_37632",
@@ -2051,8 +2051,8 @@
             "PFRDA"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: SEBI (established 1988, statutory status 1992) regulates stock markets; IRDAI = Insurance; PFRDA = Pensions."
+          "shortcut": "Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: SEBI (established 1988, statutory status 1992) regulates stock markets; IRDAI = Insurance; PFRDA = Pensions.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (C) SEBI."
         },
         {
           "id": "t2m1_g_37545",
@@ -2068,8 +2068,8 @@
             "Gram"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Kharif (June–Oct): Rice, Maize, Cotton, Jowar, Bajra. Rabi (Oct–March): Wheat, Barley, Mustard, Gram."
+          "shortcut": "Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Kharif (June–Oct): Rice, Maize, Cotton, Jowar, Bajra. Rabi (Oct–March): Wheat, Barley, Mustard, Gram.\nExam Shortcut: Pair rivers/passes/soils visually on India's map (west-flowing rift rivers = estuaries, east-flowing = deltas).\nCommon Trap: Confusing neighbouring states on the Tropic of Cancer or mixing up lake types (fresh/brackish/salt). Correct answer: (C) Paddy (Rice)."
         },
         {
           "id": "t2m1_g_37386",
@@ -2085,8 +2085,8 @@
             "Prime Minister"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The President summons a joint sitting, and the Speaker of the Lok Sabha presides over it (Article 118)."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The President summons a joint sitting, and the Speaker of the Lok Sabha presides over it (Article 118).\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Speaker of the Lok Sabha."
         },
         {
           "id": "t2m1_g_37036",
@@ -2102,8 +2102,8 @@
             "Neither I nor II"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct."
+          "shortcut": "Separate RBI tools (CRR/SLR/Repo/Reverse Repo) and GDP bridges (G−Dep=N, D+NFIA=N, MP−NIT=FC).",
+          "sol": "Concept: GA — Economy (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct.\nExam Shortcut: Separate RBI tools (CRR/SLR/Repo/Reverse Repo) and GDP bridges (G−Dep=N, D+NFIA=N, MP−NIT=FC).\nCommon Trap: Confusing Fiscal Deficit (excl. borrowings) with Revenue Deficit or WPI vs CPI-C. Correct answer: (C) Both I and II."
         },
         {
           "id": "t2m1_g_36843",
@@ -2119,8 +2119,8 @@
             "Neither Statement I nor Statement II"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 280 mandates the Finance Commission, and the Fourth Schedule specifies Rajya Sabha seat allocation."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Article 280 mandates the Finance Commission, and the Fourth Schedule specifies Rajya Sabha seat allocation.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (C) Both Statement I and Statement II."
         },
         {
           "id": "t2m1_g_37609",
@@ -2136,8 +2136,8 @@
             "H2SO4"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Heavy Water = Deuterium Oxide (D2O)."
+          "shortcut": "Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Heavy Water = Deuterium Oxide (D2O).\nExam Shortcut: Anchor everyday-life links: Vitamins (A/B/C/D/K), SI units, Optics (Refraction vs TIR), Acids & Salts.\nCommon Trap: Swapping Washing Soda (carbonate) and Baking Soda (bicarbonate), or Sound vs Light medium rules. Correct answer: (B) D2O."
         },
         {
           "id": "t2m1_g_37413",
@@ -2153,8 +2153,8 @@
             "Germany"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Judicial Review and Fundamental Rights were borrowed from the US Constitution."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Judicial Review and Fundamental Rights were borrowed from the US Constitution.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (B) United States of America."
         },
         {
           "id": "t2m1_g_37394",
@@ -2170,8 +2170,8 @@
             "Neither I nor II"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (44th Amendment). Statement II is incorrect: Article 19 is automatically suspended only on war or external aggression, NOT armed rebellion (Article 358)."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (44th Amendment). Statement II is incorrect: Article 19 is automatically suspended only on war or external aggression, NOT armed rebellion (Article 358).\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (A) Only I."
         },
         {
           "id": "t2m1_g_37480",
@@ -2187,8 +2187,8 @@
             "Subhas Chandra Bose"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate."
+          "shortcut": "Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate.\nExam Shortcut: Anchor events chronologically (1757 Plassey → 1764 Buxar → 1857 Revolt → 1917 Champaran → 1929 Lahore).\nCommon Trap: Swapping leaders/acts from adjacent decades (e.g. Wellesley vs Dalhousie). Correct answer: (B) Dr. B.R. Ambedkar."
         },
         {
           "id": "t2m1_g_37399",
@@ -2204,8 +2204,8 @@
             "42nd Amendment (1976)"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The 1st Constitutional Amendment Act (1951) added the Ninth Schedule to protect land reform laws."
+          "shortcut": "Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The 1st Constitutional Amendment Act (1951) added the Ninth Schedule to protect land reform laws.\nExam Shortcut: Group related Articles together (Art 32/226 Writs, 110 Money Bill, 123/213 Ordinance, 280 FC, 368 Amend).\nCommon Trap: Missing qualifying words like 'only' or mixing up President vs Governor / SC vs HC powers. Correct answer: (A) 1st Amendment (1951)."
         },
         {
           "id": "t2m1_g_37633",
@@ -2221,8 +2221,8 @@
             "Rangarajan Committee"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: NABARD was established on 12 July 1982 on the B. Sivaraman Committee's recommendation."
+          "shortcut": "Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: NABARD was established on 12 July 1982 on the B. Sivaraman Committee's recommendation.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (B) B. Sivaraman Committee (CRAFICARD)."
         },
         {
           "id": "t2m1_g_37628",
@@ -2238,8 +2238,8 @@
             "NABARD"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: NITI Aayog (National Institution for Transforming India) is chaired by the Prime Minister."
+          "shortcut": "Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: NITI Aayog (National Institution for Transforming India) is chaired by the Prime Minister.\nExam Shortcut: Pair Dance↔State, Park↔State, Award↔Field, HQ↔City as flashcards.\nCommon Trap: Mixing up classical dances with folk dances from the same state. Correct answer: (B) NITI Aayog."
         }
       ]
     },
@@ -2262,8 +2262,8 @@
             "Ctrl + Shift + F"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Excel (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + ~` (backtick/grave accent) shows/hides formulas; `Alt + =` inserts AutoSum."
+          "shortcut": "Anchor core functions: SUM/AVERAGE/COUNT/VLOOKUP/IF and '$' for absolute cell refs ($A$1).",
+          "sol": "Concept: Computer — MS Excel (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + ~` (backtick/grave accent) shows/hides formulas; `Alt + =` inserts AutoSum.\nExam Shortcut: Anchor core functions: SUM/AVERAGE/COUNT/VLOOKUP/IF and '$' for absolute cell refs ($A$1).\nCommon Trap: Mixing up relative (A1) vs absolute ($A$1) references or Ctrl+1 vs Ctrl+K shortcuts. Correct answer: (A) Ctrl + ` (Grave accent / Tilde)."
         },
         {
           "id": "t2m1_c_38068",
@@ -2279,8 +2279,8 @@
             "110001"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Number Systems (SSC CGL 2025/26 pattern).\nStep-by-Step: Repeatedly divide 45 by 2 and read remainders bottom-up: 45₁₀ = 101101₂."
+          "shortcut": "Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.",
+          "sol": "Concept: Computer — Number Systems (SSC CGL 2025/26 pattern).\nStep-by-Step: Repeatedly divide 45 by 2 and read remainders bottom-up: 45₁₀ = 101101₂.\nExam Shortcut: Split composite divisors into co-prime factors (72 = 8×9, 88 = 8×11) and use modular remainders.\nCommon Trap: Using non-co-prime factor pairs or picking the smallest valid value when 'largest' is asked. Correct answer: (B) 101101."
         },
         {
           "id": "t2m1_c_27912",
@@ -2296,8 +2296,8 @@
             "40"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A negative number for the num_digits argument rounds to the left of the decimal point. -1 rounds to the nearest tens, turning 45.678 into 50."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A negative number for the num_digits argument rounds to the left of the decimal point. -1 rounds to the nearest tens, turning 45.678 into 50.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (C) 50."
         },
         {
           "id": "t2m1_c_36169",
@@ -2313,8 +2313,8 @@
             "276"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A negative second argument rounds to the left of the decimal. 275.68 rounded to the nearest tens place is 280 -> 280."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A negative second argument rounds to the left of the decimal. 275.68 rounded to the nearest tens place is 280 -> 280.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (A) 280."
         },
         {
           "id": "t2m1_c_36576",
@@ -2330,8 +2330,8 @@
             "SNMP"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: SMTP (Simple Mail Transfer Protocol, Port 25/587) sends emails; POP3 and IMAP retrieve emails."
+          "shortcut": "Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).",
+          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: SMTP (Simple Mail Transfer Protocol, Port 25/587) sends emails; POP3 and IMAP retrieve emails.\nExam Shortcut: Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).\nCommon Trap: Confusing HTTP(80)/HTTPS(443)/FTP(21)/SMTP(25) ports or Hub vs Switch vs Router. Correct answer: (C) SMTP."
         },
         {
           "id": "t2m1_c_28183",
@@ -2347,8 +2347,8 @@
             "User-defined Integrity"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Entity integrity dictates that every relation must have a primary key and that primary key columns cannot contain NULL values to guarantee unique identification of each tuple."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Entity integrity dictates that every relation must have a primary key and that primary key columns cannot contain NULL values to guarantee unique identification of each tuple.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (C) Entity Integrity."
         },
         {
           "id": "t2m1_c_36173",
@@ -2364,8 +2364,8 @@
             "Gateway"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Routers operate at Layer 3, Hubs at Layer 1, while Layer 2 Switches use MAC tables for frame forwarding -> Network Switch."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Routers operate at Layer 3, Hubs at Layer 1, while Layer 2 Switches use MAC tables for frame forwarding -> Network Switch.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (C) Network Switch."
         },
         {
           "id": "t2m1_c_36282",
@@ -2381,8 +2381,8 @@
             "146"
           ],
           "ans": 2,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Negative second argument rounds left of decimal -> -1 rounds to nearest 10 -> 145.678 rounds to 150 -> Answer: 150"
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Negative second argument rounds left of decimal -> -1 rounds to nearest 10 -> 145.678 rounds to 150 -> Answer: 150\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (C) 150."
         },
         {
           "id": "t2m1_c_29650",
@@ -2398,8 +2398,8 @@
             "200"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Negative digits round to the left of the decimal -> Tens place of 245.678 is rounded -> Correct option is 250."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Negative digits round to the left of the decimal -> Tens place of 245.678 is rounded -> Correct option is 250.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (B) 250."
         },
         {
           "id": "t2m1_c_36569",
@@ -2415,8 +2415,8 @@
             "Ctrl + Shift + C"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word (SSC CGL 2025/26 pattern).\nStep-by-Step: Shift + F3 toggles Change Case in MS Word."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word (SSC CGL 2025/26 pattern).\nStep-by-Step: Shift + F3 toggles Change Case in MS Word.\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Shift + F3."
         },
         {
           "id": "t2m1_c_36575",
@@ -2432,8 +2432,8 @@
             "Session Layer"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: Layer 3 (Network Layer) handles IP addressing and routing via Routers."
+          "shortcut": "Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).",
+          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: Layer 3 (Network Layer) handles IP addressing and routing via Routers.\nExam Shortcut: Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).\nCommon Trap: Confusing HTTP(80)/HTTPS(443)/FTP(21)/SMTP(25) ports or Hub vs Switch vs Router. Correct answer: (B) Network Layer."
         },
         {
           "id": "t2m1_c_37981",
@@ -2449,8 +2449,8 @@
             "Alt + S"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + Shift + +` = Superscript; `Ctrl + =` = Subscript (e.g., H₂O)."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + Shift + +` = Superscript; `Ctrl + =` = Subscript (e.g., H₂O).\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Ctrl + Shift + +."
         },
         {
           "id": "t2m1_c_36577",
@@ -2466,8 +2466,8 @@
             "128-bit and 64-bit"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: IPv6 is 128-bit (IPv4 is 32-bit) and a hardware MAC address is 48-bit."
+          "shortcut": "Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).",
+          "sol": "Concept: Computer — Networking (SSC CGL 2025/26 pattern).\nStep-by-Step: IPv6 is 128-bit (IPv4 is 32-bit) and a hardware MAC address is 48-bit.\nExam Shortcut: Map OSI layers bottom-up (Physical→Data Link→Network→Transport→Session→Presentation→Application).\nCommon Trap: Confusing HTTP(80)/HTTPS(443)/FTP(21)/SMTP(25) ports or Hub vs Switch vs Router. Correct answer: (B) 128-bit and 48-bit."
         },
         {
           "id": "t2m1_c_38000",
@@ -2483,8 +2483,8 @@
             "F1"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Esc` exits Slide Show mode."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Esc` exits Slide Show mode.\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Esc."
         },
         {
           "id": "t2m1_c_37991",
@@ -2500,8 +2500,8 @@
             "Outline View"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: Slide Master controls universal design elements across the entire deck."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: Slide Master controls universal design elements across the entire deck.\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Slide Master View."
         },
         {
           "id": "t2m1_c_37983",
@@ -2517,8 +2517,8 @@
             "Cross-Reference"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: Mail Merge merges a main document with an Excel/Outlook recipient list."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: Mail Merge merges a main document with an Excel/Outlook recipient list.\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Mail Merge."
         },
         {
           "id": "t2m1_c_35903",
@@ -2534,8 +2534,8 @@
             "Session Layer"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Data Link handles MAC addressing -> Network Layer handles IP addressing and routing -> Answer: Network Layer."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: Data Link handles MAC addressing -> Network Layer handles IP addressing and routing -> Answer: Network Layer.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (B) Network Layer."
         },
         {
           "id": "t2m1_c_27913",
@@ -2551,8 +2551,8 @@
             "Foreign Key"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A Candidate Key can have multiple attributes, and unlike a primary key, some SQL implementations allow candidate keys to contain NULLs unless explicitly constrained by NOT NULL."
+          "shortcut": "Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.",
+          "sol": "Concept: Computer — Database, MS Office & Security (SSC CGL 2025/26 pattern).\nStep-by-Step: A Candidate Key can have multiple attributes, and unlike a primary key, some SQL implementations allow candidate keys to contain NULLs unless explicitly constrained by NOT NULL.\nExam Shortcut: Memorize function-key pairs: F2 edit, F5 refresh/slideshow, F7 spellcheck, Ctrl+K hyperlink.\nCommon Trap: Swapping Word vs Excel vs PowerPoint shortcut bindings. Correct answer: (B) Candidate Key."
         },
         {
           "id": "t2m1_c_37998",
@@ -2568,8 +2568,8 @@
             "Alt + F"
           ],
           "ans": 1,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + D` opens the Font dialog box in MS Word."
+          "shortcut": "Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.",
+          "sol": "Concept: Computer — MS Word & PPT (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + D` opens the Font dialog box in MS Word.\nExam Shortcut: Key Word shortcuts: Ctrl+E center, Ctrl+J justify, Ctrl+H replace, Ctrl+Enter page break.\nCommon Trap: Confusing Ctrl+E (center) with Ctrl+C (copy) or Ctrl+H (replace) with Ctrl+R (right). Correct answer: (B) Ctrl + D."
         },
         {
           "id": "t2m1_c_37947",
@@ -2585,8 +2585,8 @@
             "Ctrl + T"
           ],
           "ans": 0,
-          "shortcut": "",
-          "sol": "Concept: Computer — MS Excel (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + ;` inserts current Date; `Ctrl + Shift + ;` inserts current Time."
+          "shortcut": "Anchor core functions: SUM/AVERAGE/COUNT/VLOOKUP/IF and '$' for absolute cell refs ($A$1).",
+          "sol": "Concept: Computer — MS Excel (SSC CGL 2025/26 pattern).\nStep-by-Step: `Ctrl + ;` inserts current Date; `Ctrl + Shift + ;` inserts current Time.\nExam Shortcut: Anchor core functions: SUM/AVERAGE/COUNT/VLOOKUP/IF and '$' for absolute cell refs ($A$1).\nCommon Trap: Mixing up relative (A1) vs absolute ($A$1) references or Ctrl+1 vs Ctrl+K shortcuts. Correct answer: (A) Ctrl + ;."
         }
       ]
     }

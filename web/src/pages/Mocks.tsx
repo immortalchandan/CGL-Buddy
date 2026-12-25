@@ -763,9 +763,17 @@ export function Mocks() {
         <section className="studio-card space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold tracking-tight">Daily Ranked Papers</h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base font-bold tracking-tight">Daily Ranked Papers</h2>
+                <span
+                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                >
+                  2027 Pattern · Detailed Sols
+                </span>
+              </div>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {spec.subtitle} · Same paper for all users on {dateStr}
+                {spec.subtitle} · Same 2027 Eduquity-pattern paper for all users on {dateStr}
               </p>
             </div>
             <select

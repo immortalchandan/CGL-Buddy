@@ -42,7 +42,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v147';
+const MOCK_DATA_VERSION = 'v148';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -151,9 +151,16 @@ export async function buildDailyRankedPaper(
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
   const index = await loadMockIndex();
+  // Lock Daily Ranked papers (Full, Quant, Reasoning) strictly to 2027 New-Pattern flagship mocks!
+  const flagshipT1Ids = new Set(['t1_2027_15', 't1_2027_16', 't1_2027_01', 't1_2027_02', 't1_2027_03', 't1_2027_04']);
   const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100 && (p.tier ?? 'T1') === 'T1');
-  const pickIdx = fullPapers.length ? hashSeed(`${dateStr}|${tier}`) % fullPapers.length : 0;
-  const chosenEntry = fullPapers[pickIdx] ?? index.find((p) => (p.tier ?? 'T1') === 'T1') ?? index[0];
+  const pattern2027Pool = fullPapers.filter((p) => flagshipT1Ids.has(p.id));
+  const dailyPool = pattern2027Pool.length ? pattern2027Pool : fullPapers;
+  const pickIdx = dailyPool.length ? hashSeed(`${dateStr}|${tier}`) % dailyPool.length : 0;
+  const chosenEntry =
+    tier === 'T2'
+      ? index.find((p) => p.id === 't2_2027_01') ?? dailyPool[pickIdx] ?? index[0]
+      : dailyPool[pickIdx] ?? index[0];
   const basePaper = await loadCuratedPaper(chosenEntry);
 
   const bySubj: Record<string, MockQuestion[]> = { Quant: [], Reasoning: [], English: [], GA: [], Computer: [] };
