@@ -766,8 +766,14 @@ export function PracticePage() {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             End
           </button>
-          <span className="truncate text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            {sessionLabel} · <span className="tabular-nums">Q {idx + 1} / {queue.length}</span>
+          <span className="inline-flex min-w-0 items-center gap-2 truncate text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+            <span className="truncate">{sessionLabel}</span>
+            <span
+              className="shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+            >
+              Q {String(idx + 1).padStart(2, '0')} / {String(queue.length).padStart(2, '0')}
+            </span>
           </span>
           <div className="flex items-center gap-1.5">
             {streak >= 2 && (
@@ -1103,7 +1109,7 @@ export function PracticePage() {
                     placeholder="My note / trick (autosyncs)…"
                     value={questionNotes[currentQ.id] ?? ''}
                     onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
-                    className="input-studio w-full max-w-[74ch] px-3 py-2 text-xs"
+                    className="input-studio w-full px-3 py-2 text-xs"
                   />
                 </div>
               )}
@@ -1132,11 +1138,46 @@ export function PracticePage() {
   return (
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight">Topic Practice</h1>
-          <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Pick a subject and chapter to start a calm, focused set.
-          </p>
+        <div className="flex items-center gap-3">
+          {(() => {
+            const subTotal = chapters.reduce((s, c) => s + c.total, 0);
+            const subSolved = chapters.reduce((s, c) => s + Math.min(c.solved, c.total), 0);
+            const subPct = subTotal > 0 ? Math.round((subSolved / subTotal) * 100) : 0;
+            const ringR = 14;
+            const ringC = 2 * Math.PI * ringR;
+            return subTotal > 0 ? (
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                aria-label={`${subject}: ${subPct}% solved (${subSolved} of ${subTotal})`}
+                className="shrink-0"
+              >
+                <circle cx="18" cy="18" r={ringR} fill="none" stroke="var(--surface-2)" strokeWidth="3.5" />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r={ringR}
+                  fill="none"
+                  stroke={subPct >= 80 ? 'var(--success)' : 'var(--accent)'}
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeDasharray={ringC}
+                  strokeDashoffset={ringC * (1 - subPct / 100)}
+                  transform="rotate(-90 18 18)"
+                />
+                <text x="18" y="21.2" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--text)">
+                  {subPct}%
+                </text>
+              </svg>
+            ) : null;
+          })()}
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">Topic Practice</h1>
+            <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+              Pick a subject and chapter to start a calm, focused set.
+            </p>
+          </div>
         </div>
         <button
           type="button"

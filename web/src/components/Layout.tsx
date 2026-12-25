@@ -94,7 +94,15 @@ export function Layout() {
   } = useAppStore();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isOnline = useOnlineStatus();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('cgl_sidebar_collapsed') === '1';
@@ -333,7 +341,17 @@ export function Layout() {
       {/* Main Content Area */}
       <div className={`lg:transition-[padding] lg:duration-200 ${collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}`}>
         {/* Frosted Sticky Topbar */}
-        <header className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6">
+        <header
+          className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6 transition-[border-color,box-shadow] duration-150"
+          style={
+            scrolled
+              ? {
+                  borderBottomColor: 'var(--border-strong)',
+                  boxShadow: '0 4px 18px rgba(0,0,0,0.12)',
+                }
+              : undefined
+          }
+        >
           <div className="flex min-w-0 items-center gap-2">
             <div className="flex items-center gap-2 lg:hidden">
               <BrandLogo />

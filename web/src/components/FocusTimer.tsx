@@ -57,6 +57,13 @@ export function FocusTimer() {
         title="Pomodoro focus timer"
         style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
       >
+        {running && (
+          <span
+            className="h-1.5 w-1.5 shrink-0 rounded-full"
+            style={{ backgroundColor: 'var(--accent)', boxShadow: '0 0 0 3px var(--accent-bg)' }}
+            aria-hidden="true"
+          />
+        )}
         <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span className={running ? 'inline' : 'hidden xl:inline'}>
           {running ? `${mm}:${ss}` : `${preset}m`}

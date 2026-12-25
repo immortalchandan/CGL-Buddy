@@ -179,6 +179,7 @@ export function Mocks() {
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'skipped' | 'correct'>('all');
   const [reviewSubj, setReviewSubj] = useState<string>('');
   const [hoverDot, setHoverDot] = useState<string | null>(null);
+  const [histSort, setHistSort] = useState<'date' | 'score' | 'acc'>('date');
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
     try {
       const raw = localStorage.getItem(LAST_REPORT_KEY);
@@ -1742,23 +1743,62 @@ export function Mocks() {
                 )}
 
                 <div className="space-y-2">
-                  {mockHistory.map((h, i) => (
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                    <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Completed attempts ({mockHistory.length})
+                    </span>
                     <div
-                      key={`${h.id ?? h.title}-${i}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                      className="inline-flex rounded-lg border p-0.5"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                      role="group"
+                      aria-label="Sort mock history"
                     >
-                      <div>
-                        <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
-                        <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                          {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                      {([
+                        ['date', 'Date'],
+                        ['score', 'Score'],
+                        ['acc', 'Acc'],
+                      ] as const).map(([k, lbl]) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setHistSort(k)}
+                          className="rounded-md px-2 py-0.5 text-[10.5px] font-semibold"
+                          style={{
+                            backgroundColor: histSort === k ? 'var(--surface)' : 'transparent',
+                            color: histSort === k ? 'var(--text)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {[...mockHistory]
+                    .sort((a, b) => {
+                      if (histSort === 'score') {
+                        const pa = (Number(a.rawScore) || 0) / Math.max(1, Number(a.maxScore) || 200);
+                        const pb = (Number(b.rawScore) || 0) / Math.max(1, Number(b.maxScore) || 200);
+                        return pb - pa;
+                      }
+                      if (histSort === 'acc') return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
+                      return String(b.date ?? '').localeCompare(String(a.date ?? ''));
+                    })
+                    .map((h, i) => (
+                      <div
+                        key={`${h.id ?? h.title}-${i}`}
+                        className="studio-subcard studio-card-interactive flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs"
+                      >
+                        <div>
+                          <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
+                          <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                            {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                          </div>
+                        </div>
+                        <div className="tabular-nums text-sm font-bold">
+                          {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
                         </div>
                       </div>
-                      <div className="tabular-nums text-sm font-bold">
-                        {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               </>
             );

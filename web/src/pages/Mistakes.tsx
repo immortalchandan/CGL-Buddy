@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Check, FileDown, Printer, Trash2 } from 'lucide-react';
+import { Check, FileDown, Printer, Star, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
@@ -431,10 +431,24 @@ export function MistakesPage() {
         <section className="studio-card space-y-3 p-5 sm:p-6">
           {starredIds.length === 0 ? (
             <div className="py-10 text-center">
+              <div
+                className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border"
+                style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--warning)' }}
+                aria-hidden="true"
+              >
+                <Star className="h-5 w-5" />
+              </div>
               <h2 className="text-base font-bold">No Starred PYQs Yet</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>
                 Tap the Star button on any tricky question during Practice to save it here.
               </p>
+              <button
+                type="button"
+                onClick={() => navigate('/practice')}
+                className="btn-cta mt-4 rounded-xl px-4 py-2 text-xs font-semibold"
+              >
+                Start Topic Practice →
+              </button>
             </div>
           ) : (
             <div className="space-y-2.5">
