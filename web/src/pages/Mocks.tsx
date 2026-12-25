@@ -1064,7 +1064,9 @@ export function Mocks() {
                             )}
                           </div>
                           <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
-                            {entry.curatedCount ?? 100} Qs · {entry.yearTag || 'Tier-1'}
+                            {isSprint
+                              ? `${entry.curatedCount ?? 25} Qs · 15 min · +2 / −0.5`
+                              : `${entry.curatedCount ?? 100} Qs · ${(entry.yearTag || 'Tier-1').replace(/\s*·\s*\d+\s*Qs/i, '')}`}
                           </div>
                         </div>
                         <button
