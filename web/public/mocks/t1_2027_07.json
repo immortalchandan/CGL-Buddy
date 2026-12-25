@@ -1,0 +1,1839 @@
+{
+  "id": "t1_2027_07",
+  "title": "2027 Target Tier-1 · Mock 07",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — Arithmetic/Stats Quant, Idioms/Vocab English, Modern History/Economics GS & Blood Relations/Ranking Reasoning",
+  "tier": "T1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_07_q1",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Distance Formula",
+          "patternId": "q27_m7_01",
+          "q": "Find the distance between points A(4, -1) and B(12, 14).",
+          "opts": [
+            "19 units",
+            "16 units",
+            "17 units",
+            "23 units"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (8,15,17) → 17",
+          "shortcutWhy": "Distance Formula",
+          "sol": "d = √((12-4)² + (14--1)²) = √(8² + 15²) = 17 units."
+        },
+        {
+          "_dbId": "t1_2027_07_q2",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Centroid of Triangle",
+          "patternId": "q27_m7_02",
+          "q": "Find the centroid of a triangle with vertices (5, 6), (11, 0), and (8, 12).",
+          "opts": [
+            "(9, 6)",
+            "(8, 8)",
+            "(7, 7)",
+            "(8, 6)"
+          ],
+          "ans": 3,
+          "shortcut": "Average of coordinates = (8, 6)",
+          "shortcutWhy": "Centroid of Triangle",
+          "sol": "Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3) = (8, 6)."
+        },
+        {
+          "_dbId": "t1_2027_07_q3",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Reciprocal Identity",
+          "patternId": "q27_m7_03",
+          "q": "If x + 1/x = 9, find the value of x² + 1/x².",
+          "opts": [
+            "79",
+            "83",
+            "81",
+            "77"
+          ],
+          "ans": 0,
+          "shortcut": "k² − 2 = 79",
+          "shortcutWhy": "Reciprocal Identity",
+          "sol": "x² + 1/x² = k² − 2 = 9² − 2 = 79."
+        },
+        {
+          "_dbId": "t1_2027_07_q4",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Cubic Reciprocal",
+          "patternId": "q27_m7_04",
+          "q": "If a + 1/a = 6, what is the value of a³ + 1/a³?",
+          "opts": [
+            "234",
+            "198",
+            "210",
+            "192"
+          ],
+          "ans": 1,
+          "shortcut": "k³ − 3k = 198",
+          "shortcutWhy": "Cubic Reciprocal",
+          "sol": "a³ + 1/a³ = k³ − 3k = 6³ − 3(6) = 198."
+        },
+        {
+          "_dbId": "t1_2027_07_q5",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Three-Variable Square Identity",
+          "patternId": "q27_m7_05",
+          "q": "If a + b + c = 14 and ab + bc + ca = 53, find a² + b² + c².",
+          "opts": [
+            "302",
+            "143",
+            "90",
+            "98"
+          ],
+          "ans": 2,
+          "shortcut": "14² − 2(53) = 90",
+          "shortcutWhy": "Three-Variable Square Identity",
+          "sol": "a² + b² + c² = (a+b+c)² − 2(ab+bc+ca) = 196 − 106 = 90."
+        },
+        {
+          "_dbId": "t1_2027_07_q6",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Inradius of Right Triangle",
+          "patternId": "q27_m7_06",
+          "q": "A right-angled triangle has sides 10 cm, 24 cm, and 26 cm. Find the radius of its incircle.",
+          "opts": [
+            "5 cm",
+            "6 cm",
+            "13 cm",
+            "4 cm"
+          ],
+          "ans": 3,
+          "shortcut": "r = (a+b−c)/2 = 4 cm",
+          "shortcutWhy": "Inradius of Right Triangle",
+          "sol": "Inradius r = (a + b − c)/2 = (10 + 24 − 26)/2 = 4 cm."
+        },
+        {
+          "_dbId": "t1_2027_07_q7",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Circle Tangent Length",
+          "patternId": "q27_m7_07",
+          "q": "From an external point P at a distance of 25 cm from the center of a circle of radius 7 cm, a tangent PT is drawn. Find the length of PT.",
+          "opts": [
+            "24 cm",
+            "22 cm",
+            "26 cm",
+            "18 cm"
+          ],
+          "ans": 0,
+          "shortcut": "√(25²−7²) = 24 cm",
+          "shortcutWhy": "Circle Tangent Length",
+          "sol": "PT = √(OP² − r²) = √(25² − 7²) = 24 cm."
+        },
+        {
+          "_dbId": "t1_2027_07_q8",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Regular Polygon Angle",
+          "patternId": "q27_m7_08",
+          "q": "What is the measure of each interior angle of a regular 10-sided polygon?",
+          "opts": [
+            "134°",
+            "144°",
+            "154°",
+            "36°"
+          ],
+          "ans": 1,
+          "shortcut": "180° − 360°/10 = 144°",
+          "shortcutWhy": "Regular Polygon Angle",
+          "sol": "Exterior angle = 360°/10 = 36°. Interior angle = 180° − 36° = 144°."
+        },
+        {
+          "_dbId": "t1_2027_07_q9",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cylinder Volume",
+          "patternId": "q27_m7_09",
+          "q": "Find the volume of a right circular cylinder of radius 14 cm and height 5 cm (use π = 22/7).",
+          "opts": [
+            "3234 cm³",
+            "2926 cm³",
+            "3080 cm³",
+            "6160 cm³"
+          ],
+          "ans": 2,
+          "shortcut": "πr²h = 3080 cm³",
+          "shortcutWhy": "Cylinder Volume",
+          "sol": "V = πr²h = (22/7) × 14 × 14 × 5 = 3080 cm³."
+        },
+        {
+          "_dbId": "t1_2027_07_q10",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cone Surface Area",
+          "patternId": "q27_m7_10",
+          "q": "Find the curved surface area of a right circular cone of radius 21 cm and height 20 cm (π = 22/7).",
+          "opts": [
+            "2024 cm²",
+            "1804 cm²",
+            "2134 cm²",
+            "1914 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "Slant height l = √(21²+20²) = 29 cm",
+          "shortcutWhy": "Cone Surface Area",
+          "sol": "Slant height l = √(21²+20²) = 29 cm. CSA = πrl = (22/7)×21×29 = 1914 cm²."
+        },
+        {
+          "_dbId": "t1_2027_07_q11",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Sphere Recasting",
+          "patternId": "q27_m7_11",
+          "q": "A solid metallic sphere of radius 9 cm is melted and recast into small identical spheres of radius 3 cm. How many small spheres are formed?",
+          "opts": [
+            "27",
+            "13",
+            "9",
+            "35"
+          ],
+          "ans": 0,
+          "shortcut": "(R/r)³ = 27",
+          "shortcutWhy": "Sphere Recasting",
+          "sol": "Number of spheres = (R/r)³ = (9/3)³ = 27."
+        },
+        {
+          "_dbId": "t1_2027_07_q12",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Sec-Tan Reciprocal",
+          "patternId": "q27_m7_12",
+          "q": "If sec θ + tan θ = 5, find the value of sec θ.",
+          "opts": [
+            "24/10",
+            "26/10",
+            "26/5",
+            "5/26"
+          ],
+          "ans": 1,
+          "shortcut": "sec θ = (p²+1)/(2p) = 26/10",
+          "shortcutWhy": "Sec-Tan Reciprocal",
+          "sol": "sec θ − tan θ = 1/5. Adding both: 2 sec θ = 5 + 1/5 = 26/5 → sec θ = 26/10."
+        },
+        {
+          "_dbId": "t1_2027_07_q13",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Standard Angle Values",
+          "patternId": "q27_m7_13",
+          "q": "Evaluate: tan² 60° + 4 cos² 45° + 3 sec² 30°",
+          "opts": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "ans": 2,
+          "shortcut": "3 + 4(1/2) + 3(4/3) = 3 + 2 + 4 = 9.",
+          "shortcutWhy": "Standard Angle Values",
+          "sol": "3 + 4(1/2) + 3(4/3) = 3 + 2 + 4 = 9."
+        },
+        {
+          "_dbId": "t1_2027_07_q14",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Successive Percentage",
+          "patternId": "q27_m7_14",
+          "q": "The price of an article is first increased by 30% and then decreased by 20%. Find the net percentage change.",
+          "opts": [
+            "10% increase",
+            "6% increase",
+            "4% decrease",
+            "4% increase"
+          ],
+          "ans": 3,
+          "shortcut": "x+y+xy/100 = 4% increase",
+          "shortcutWhy": "Successive Percentage",
+          "sol": "Net % = x + y + xy/100 = 30 + (-20) + (30×-20)/100 = 4% (increase)."
+        },
+        {
+          "_dbId": "t1_2027_07_q15",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "CP-MP Ratio Formula",
+          "patternId": "q27_m7_15",
+          "q": "A shopkeeper buys an item for ₹1200. At what price should he mark it so that after allowing a 10% discount, he still earns a 17% profit?",
+          "opts": [
+            "₹1560",
+            "₹1660",
+            "₹1460",
+            "₹1710"
+          ],
+          "ans": 0,
+          "shortcut": "MP = CP × 117/90 = ₹1560",
+          "shortcutWhy": "CP-MP Ratio Formula",
+          "sol": "MP/CP = (100 + Profit%)/(100 − Discount%) = 117/90 → MP = ₹1560."
+        },
+        {
+          "_dbId": "t1_2027_07_q16",
+          "subject": "Quant",
+          "topic": "CI & SI",
+          "pattern": "2-Year CI-SI Difference",
+          "patternId": "q27_m7_16",
+          "q": "Find the difference between Compound Interest and Simple Interest on ₹10000 at 8% per annum for 2 years.",
+          "opts": [
+            "₹74",
+            "₹64",
+            "₹128",
+            "₹59"
+          ],
+          "ans": 1,
+          "shortcut": "P(R/100)² = ₹64",
+          "shortcutWhy": "2-Year CI-SI Difference",
+          "sol": "CI − SI (2 yrs) = P × (R/100)² = 10000 × (8/100)² = ₹64."
+        },
+        {
+          "_dbId": "t1_2027_07_q17",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Combined Efficiency",
+          "patternId": "q27_m7_17",
+          "q": "A can complete a piece of work in 20 days and B can complete the same work in 30 days. In how many days can A and B complete it working together?",
+          "opts": [
+            "14 days",
+            "10 days",
+            "12 days",
+            "16 days"
+          ],
+          "ans": 2,
+          "shortcut": "ab/(a+b) = 12 days",
+          "shortcutWhy": "Combined Efficiency",
+          "sol": "Combined time = (A×B)/(A+B) = (20×30)/(50) = 12 days."
+        },
+        {
+          "_dbId": "t1_2027_07_q18",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "Inlet-Outlet Net Rate",
+          "patternId": "q27_m7_18",
+          "q": "Pipe A can fill a tank in 12 hours while leak B can empty the full tank in 18 hours. If both are open together, in how many hours will the tank be filled?",
+          "opts": [
+            "41 hours",
+            "31 hours",
+            "46 hours",
+            "36 hours"
+          ],
+          "ans": 3,
+          "shortcut": "ab/(b−a) = 36 hrs",
+          "shortcutWhy": "Inlet-Outlet Net Rate",
+          "sol": "Time = (A×B)/(B−A) = (12×18)/(6) = 36 hours."
+        },
+        {
+          "_dbId": "t1_2027_07_q19",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Harmonic Mean Avg Speed",
+          "patternId": "q27_m7_19",
+          "q": "A car travels from City P to City Q at 20 km/h and returns along the same route at 30 km/h. What is its average speed for the entire journey?",
+          "opts": [
+            "24 km/h",
+            "25 km/h",
+            "28 km/h",
+            "20 km/h"
+          ],
+          "ans": 0,
+          "shortcut": "2uv/(u+v) = 24 km/h",
+          "shortcutWhy": "Harmonic Mean Avg Speed",
+          "sol": "Average Speed = 2uv/(u+v) = 2×20×30/(50) = 24 km/h."
+        },
+        {
+          "_dbId": "t1_2027_07_q20",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Train Crossing Platform",
+          "patternId": "q27_m7_20",
+          "q": "A train 200 m long running at 90 km/h crosses a 300 m long platform. How many seconds does it take?",
+          "opts": [
+            "24 sec",
+            "20 sec",
+            "16 sec",
+            "28 sec"
+          ],
+          "ans": 1,
+          "shortcut": "(200+300)/25 = 20 sec",
+          "shortcutWhy": "Train Crossing Platform",
+          "sol": "Speed = 90×(5/18) = 25 m/s. Total distance = 200+300 = 500 m. Time = 500/25 = 20 sec."
+        },
+        {
+          "_dbId": "t1_2027_07_q21",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "Ratio Division",
+          "patternId": "q27_m7_21",
+          "q": "A sum of ₹7500 is divided among A, B, and C in the ratio 4 : 5 : 6. Find B's share.",
+          "opts": [
+            "₹2800",
+            "₹2200",
+            "₹2500",
+            "₹3000"
+          ],
+          "ans": 2,
+          "shortcut": "5/15 of ₹7500 = ₹2500",
+          "shortcutWhy": "Ratio Division",
+          "sol": "B's share = 7500 × 5/15 = ₹2500."
+        },
+        {
+          "_dbId": "t1_2027_07_q22",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "Adding Water Ratio",
+          "patternId": "q27_m7_22",
+          "q": "A 70-litre mixture contains milk and water in the ratio 4 : 3. If 10 litres of water is added, what is the new ratio of milk to water?",
+          "opts": [
+            "4 : 4",
+            "2 : 1",
+            "2 : 3",
+            "1 : 1"
+          ],
+          "ans": 3,
+          "shortcut": "40:40 = 1 : 1",
+          "shortcutWhy": "Adding Water Ratio",
+          "sol": "Milk = 40 L, Initial Water = 30 L → New Water = 40 L. Ratio = 40:40 = 1 : 1."
+        },
+        {
+          "_dbId": "t1_2027_07_q23",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Divisibility by 9",
+          "patternId": "q27_m7_23",
+          "q": "If the 5-digit number 65*41 is completely divisible by 9, what digit replaces '*'?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 0,
+          "shortcut": "Digit sum mod 9 → * = 2",
+          "shortcutWhy": "Divisibility by 9",
+          "sol": "Sum of known digits = 16. Next multiple of 9 is 18 → * = 2."
+        },
+        {
+          "_dbId": "t1_2027_07_q24",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "HCF × LCM Identity",
+          "patternId": "q27_m7_24",
+          "q": "The HCF and LCM of two numbers are 18 and 540 respectively. If one number is 90, find the other number.",
+          "opts": [
+            "120",
+            "108",
+            "96",
+            "132"
+          ],
+          "ans": 1,
+          "shortcut": "(18×540)/90 = 108",
+          "shortcutWhy": "HCF × LCM Identity",
+          "sol": "Other number = (HCF × LCM) / First = (18 × 540) / 90 = 108."
+        },
+        {
+          "_dbId": "t1_2027_07_q25",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "Empirical Mean-Median-Mode",
+          "patternId": "q27_m7_25",
+          "q": "For a moderately skewed distribution, if the Mean is 40 and the Median is 43, find the empirical Mode.",
+          "opts": [
+            "51",
+            "47",
+            "49",
+            "53"
+          ],
+          "ans": 2,
+          "shortcut": "3×43 − 2×40 = 49",
+          "shortcutWhy": "Empirical Mean-Median-Mode",
+          "sol": "Mode = 3(Median) − 2(Mean) = 3(43) − 2(40) = 49."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_07_r1",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_06",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 14, 260) and (10, 16, 356)",
+          "opts": [
+            "(9, 15, 310)",
+            "(9, 15, 303)",
+            "(9, 15, 306)",
+            "(9, 15, 313)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = First² + Second²",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² + Second². Check (9, 15, 306): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r2",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_07",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(3, 9, 36) and (5, 13, 54)",
+          "opts": [
+            "(4, 10, 46)",
+            "(4, 10, 39)",
+            "(4, 10, 49)",
+            "(4, 10, 42)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = (First + Second) × 3",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 3. Check (4, 10, 42): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r3",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_08",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 13, 60) and (9, 15, 72)",
+          "opts": [
+            "(8, 14, 66)",
+            "(8, 14, 70)",
+            "(8, 14, 63)",
+            "(8, 14, 73)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = (First + Second) × 3",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 3. Check (8, 14, 66): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r4",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_09",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(9, 13, 66) and (11, 17, 84)",
+          "opts": [
+            "(10, 14, 76)",
+            "(10, 14, 72)",
+            "(10, 14, 69)",
+            "(10, 14, 79)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = (First + Second) × 3",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 3. Check (10, 14, 72): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r5",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_10",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 72) and (8, 14, 88)",
+          "opts": [
+            "(7, 13, 84)",
+            "(7, 13, 77)",
+            "(7, 13, 80)",
+            "(7, 13, 87)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = (First + Second) × 4",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 4. Check (7, 13, 80): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r6",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_11",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 12, 80) and (10, 16, 104)",
+          "opts": [
+            "(9, 13, 92)",
+            "(9, 13, 85)",
+            "(9, 13, 95)",
+            "(9, 13, 88)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = (First + Second) × 4",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 4. Check (9, 13, 88): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r7",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_12",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 72) and (8, 16, 96)",
+          "opts": [
+            "(7, 14, 84)",
+            "(7, 14, 88)",
+            "(7, 14, 81)",
+            "(7, 14, 91)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = (First + Second) × 4",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 4. Check (7, 14, 84): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r8",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_13",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 11, 38) and (9, 15, 66)",
+          "opts": [
+            "(8, 12, 56)",
+            "(8, 12, 52)",
+            "(8, 12, 49)",
+            "(8, 12, 59)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = First² − Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² − Second. Check (8, 12, 52): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r9",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_14",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 11, 14) and (7, 15, 34)",
+          "opts": [
+            "(6, 13, 27)",
+            "(6, 13, 20)",
+            "(6, 13, 23)",
+            "(6, 13, 30)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = First² − Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² − Second. Check (6, 13, 23): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r10",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_15",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 10, 26) and (8, 12, 52)",
+          "opts": [
+            "(7, 11, 42)",
+            "(7, 11, 35)",
+            "(7, 11, 45)",
+            "(7, 11, 38)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = First² − Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² − Second. Check (7, 11, 38): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r11",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_16",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 10, 38) and (6, 14, 54)",
+          "opts": [
+            "(5, 12, 46)",
+            "(5, 12, 50)",
+            "(5, 12, 43)",
+            "(5, 12, 53)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = 2×First + 3×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 2×First + 3×Second. Check (5, 12, 46): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r12",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_17",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 9, 37) and (7, 11, 47)",
+          "opts": [
+            "(6, 10, 46)",
+            "(6, 10, 42)",
+            "(6, 10, 39)",
+            "(6, 10, 49)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = 2×First + 3×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 2×First + 3×Second. Check (6, 10, 42): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r13",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_18",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 12, 50) and (9, 14, 60)",
+          "opts": [
+            "(8, 13, 59)",
+            "(8, 13, 52)",
+            "(8, 13, 55)",
+            "(8, 13, 62)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = 2×First + 3×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 2×First + 3×Second. Check (8, 13, 55): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r14",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_19",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 8, 20) and (6, 10, 20)",
+          "opts": [
+            "(5, 9, 24)",
+            "(5, 9, 17)",
+            "(5, 9, 27)",
+            "(5, 9, 20)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = (Second − First) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (Second − First) × 5. Check (5, 9, 20): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r15",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_20",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 11, 25) and (8, 13, 25)",
+          "opts": [
+            "(7, 12, 25)",
+            "(7, 12, 29)",
+            "(7, 12, 22)",
+            "(7, 12, 32)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = (Second − First) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (Second − First) × 5. Check (7, 12, 25): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r16",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_21",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 11, 30) and (7, 15, 40)",
+          "opts": [
+            "(6, 12, 34)",
+            "(6, 12, 30)",
+            "(6, 12, 27)",
+            "(6, 12, 37)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = (Second − First) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (Second − First) × 5. Check (6, 12, 30): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r17",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_22",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 10, 35) and (7, 12, 65)",
+          "opts": [
+            "(6, 11, 53)",
+            "(6, 11, 46)",
+            "(6, 11, 49)",
+            "(6, 11, 56)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = (First × Second) − (First + Second)",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First × Second) − (First + Second). Check (6, 11, 49): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r18",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_23",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 10, 26) and (6, 14, 64)",
+          "opts": [
+            "(5, 11, 43)",
+            "(5, 11, 36)",
+            "(5, 11, 46)",
+            "(5, 11, 39)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = (First × Second) − (First + Second)",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First × Second) − (First + Second). Check (5, 11, 39): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r19",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_24",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 14, 90) and (10, 16, 134)",
+          "opts": [
+            "(9, 15, 111)",
+            "(9, 15, 115)",
+            "(9, 15, 108)",
+            "(9, 15, 118)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = (First × Second) − (First + Second)",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First × Second) − (First + Second). Check (9, 15, 111): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r20",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_25",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(3, 9, 27) and (5, 13, 51)",
+          "opts": [
+            "(4, 10, 40)",
+            "(4, 10, 36)",
+            "(4, 10, 33)",
+            "(4, 10, 43)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = First² + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² + 2×Second. Check (4, 10, 36): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r21",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_26",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 13, 75) and (9, 15, 111)",
+          "opts": [
+            "(8, 14, 96)",
+            "(8, 14, 89)",
+            "(8, 14, 92)",
+            "(8, 14, 99)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = First² + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² + 2×Second. Check (8, 14, 92): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r22",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_27",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(9, 13, 107) and (11, 17, 155)",
+          "opts": [
+            "(10, 14, 132)",
+            "(10, 14, 125)",
+            "(10, 14, 135)",
+            "(10, 14, 128)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = First² + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = First² + 2×Second. Check (10, 14, 128): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r23",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_28",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 90) and (8, 14, 110)",
+          "opts": [
+            "(7, 13, 100)",
+            "(7, 13, 104)",
+            "(7, 13, 97)",
+            "(7, 13, 107)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = (First + Second) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 5. Check (7, 13, 100): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r24",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_29",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 12, 100) and (10, 16, 130)",
+          "opts": [
+            "(9, 13, 114)",
+            "(9, 13, 110)",
+            "(9, 13, 107)",
+            "(9, 13, 117)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = (First + Second) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 5. Check (9, 13, 110): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_07_r25",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_30",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 90) and (8, 16, 120)",
+          "opts": [
+            "(7, 14, 109)",
+            "(7, 14, 102)",
+            "(7, 14, 105)",
+            "(7, 14, 112)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = (First + Second) × 5",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First + Second) × 5. Check (7, 14, 105): matches exactly."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_07_e1",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_51",
+          "q": "Select the correct passive form of the given sentence:\n\"The teacher told the class an inspiring story.\"",
+          "opts": [
+            "An inspiring story is told to the class by the teacher.",
+            "An inspiring story had been told to the class by the teacher.",
+            "The class was telling an inspiring story by the teacher.",
+            "An inspiring story was told to the class by the teacher."
+          ],
+          "ans": 3,
+          "shortcut": "Simple Past double-object → Direct object + was + V3 + to + indirect object.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Past double-object → Direct object + was + V3 + to + indirect object. Correct passive: An inspiring story was told to the class by the teacher."
+        },
+        {
+          "_dbId": "t1_2027_07_e2",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_52",
+          "q": "Select the correct passive form of the given sentence:\n\"You should not waste time on ego-trap questions.\"",
+          "opts": [
+            "Time should not be wasted on ego-trap questions.",
+            "Time must not be wasted on ego-trap questions.",
+            "Time should not have been wasted on ego-trap questions.",
+            "Time is not wasted on ego-trap questions."
+          ],
+          "ans": 0,
+          "shortcut": "Negative modal → 'should not be + V3'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Negative modal → 'should not be + V3'. Correct passive: Time should not be wasted on ego-trap questions."
+        },
+        {
+          "_dbId": "t1_2027_07_e3",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_53",
+          "q": "Select the correct passive form of the given sentence:\n\"The volunteers were distributing food packets near the station.\"",
+          "opts": [
+            "Food packets were distributed by the volunteers near the station.",
+            "Food packets were being distributed by the volunteers near the station.",
+            "Food packets are being distributed by the volunteers near the station.",
+            "Food packets had been distributed by the volunteers near the station."
+          ],
+          "ans": 1,
+          "shortcut": "Past Continuous → were being + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Past Continuous → were being + V3. Correct passive: Food packets were being distributed by the volunteers near the station."
+        },
+        {
+          "_dbId": "t1_2027_07_e4",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_54",
+          "q": "Select the correct passive form of the given sentence:\n\"Has anyone informed the regional coordinator?\"",
+          "opts": [
+            "Have the regional coordinator been informed?",
+            "Was the regional coordinator informed?",
+            "Has the regional coordinator been informed?",
+            "Had the regional coordinator been informed?"
+          ],
+          "ans": 2,
+          "shortcut": "Present Perfect interrogative → Has + singular obj + been + V3 ('by anyone' omitted).",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Present Perfect interrogative → Has + singular obj + been + V3 ('by anyone' omitted). Correct passive: Has the regional coordinator been informed?"
+        },
+        {
+          "_dbId": "t1_2027_07_e5",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_55",
+          "q": "Select the correct passive form of the given sentence:\n\"They have already upgraded the server hardware.\"",
+          "opts": [
+            "The server hardware have already been upgraded.",
+            "The server hardware was already upgraded.",
+            "The server hardware had already been upgraded.",
+            "The server hardware has already been upgraded."
+          ],
+          "ans": 3,
+          "shortcut": "'Hardware' is uncountable singular → 'has already been upgraded'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "'Hardware' is uncountable singular → 'has already been upgraded'. Correct passive: The server hardware has already been upgraded."
+        },
+        {
+          "_dbId": "t1_2027_07_e6",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_56",
+          "q": "Select the correct passive form of the given sentence:\n\"Help the needy whenever you can.\"",
+          "opts": [
+            "Let the needy be helped whenever you can.",
+            "The needy should be help whenever you can.",
+            "Let the needy are helped whenever you can.",
+            "You are ordered to help the needy whenever you can."
+          ],
+          "ans": 0,
+          "shortcut": "Imperative → 'Let + object + be + V3'.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Imperative → 'Let + object + be + V3'. Correct passive: Let the needy be helped whenever you can."
+        },
+        {
+          "_dbId": "t1_2027_07_e7",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_57",
+          "q": "Select the correct passive form of the given sentence:\n\"Which candidate solved the toughest puzzle?\"",
+          "opts": [
+            "By which candidate the toughest puzzle was solved?",
+            "By which candidate was the toughest puzzle solved?",
+            "Which candidate was the toughest puzzle solved by?",
+            "By which candidate is the toughest puzzle solved?"
+          ],
+          "ans": 1,
+          "shortcut": "'Which + noun' subject → 'By which + noun + was/were + obj + V3?'",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "'Which + noun' subject → 'By which + noun + was/were + obj + V3?' Correct passive: By which candidate was the toughest puzzle solved?"
+        },
+        {
+          "_dbId": "t1_2027_07_e8",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_58",
+          "q": "Select the correct passive form of the given sentence:\n\"The librarian arranges the reference books alphabetically.\"",
+          "opts": [
+            "The reference books were arranged alphabetically by the librarian.",
+            "The reference books are being arranged alphabetically by the librarian.",
+            "The reference books are arranged alphabetically by the librarian.",
+            "The reference books have been arranged alphabetically by the librarian."
+          ],
+          "ans": 2,
+          "shortcut": "Simple Present → are + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Present → are + V3. Correct passive: The reference books are arranged alphabetically by the librarian."
+        },
+        {
+          "_dbId": "t1_2027_07_e9",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_59",
+          "q": "Select the correct passive form of the given sentence:\n\"The bank had rejected his loan application twice.\"",
+          "opts": [
+            "His loan application was rejected twice by the bank.",
+            "His loan application has been rejected twice by the bank.",
+            "His loan application had rejected twice by the bank.",
+            "His loan application had been rejected twice by the bank."
+          ],
+          "ans": 3,
+          "shortcut": "Past Perfect → had been + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Past Perfect → had been + V3. Correct passive: His loan application had been rejected twice by the bank."
+        },
+        {
+          "_dbId": "t1_2027_07_e10",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "pattern": "Voice Transformation",
+          "patternId": "eng_voice_60",
+          "q": "Select the correct passive form of the given sentence:\n\"We will conduct a surprise speed drill tonight.\"",
+          "opts": [
+            "A surprise speed drill will be conducted tonight.",
+            "A surprise speed drill would be conducted tonight.",
+            "A surprise speed drill is conducted tonight.",
+            "A surprise speed drill will have been conducted tonight."
+          ],
+          "ans": 0,
+          "shortcut": "Simple Future → will be + V3.",
+          "shortcutWhy": "Voice Transformation",
+          "sol": "Simple Future → will be + V3. Correct passive: A surprise speed drill will be conducted tonight."
+        },
+        {
+          "_dbId": "t1_2027_07_e11",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_01",
+          "q": "Select the correct indirect form of the given sentence:\nRiya said, \"I am revising trigonometry formulas now.\"",
+          "opts": [
+            "Riya said that she is revising trigonometry formulas then.",
+            "Riya said that she was revising trigonometry formulas now.",
+            "Riya said that she was revising trigonometry formulas then.",
+            "Riya told that she was revising trigonometry formulas then."
+          ],
+          "ans": 2,
+          "shortcut": "Present Continuous → Past Continuous; 'now' → 'then'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Present Continuous → Past Continuous; 'now' → 'then'. Correct indirect: Riya said that she was revising trigonometry formulas then."
+        },
+        {
+          "_dbId": "t1_2027_07_e12",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_02",
+          "q": "Select the correct indirect form of the given sentence:\nThe teacher said, \"The Earth revolves around the Sun.\"",
+          "opts": [
+            "The teacher said that the Earth revolved around the Sun.",
+            "The teacher said that the Earth had revolved around the Sun.",
+            "The teacher told that the Earth revolves around the Sun.",
+            "The teacher said that the Earth revolves around the Sun."
+          ],
+          "ans": 3,
+          "shortcut": "Universal truth never changes tense in indirect speech.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Universal truth never changes tense in indirect speech. Correct indirect: The teacher said that the Earth revolves around the Sun."
+        },
+        {
+          "_dbId": "t1_2027_07_e13",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_03",
+          "q": "Select the correct indirect form of the given sentence:\nHe said to me, \"Have you submitted your application form?\"",
+          "opts": [
+            "He asked me if I had submitted my application form.",
+            "He asked me if I have submitted my application form.",
+            "He asked me that if I had submitted my application form.",
+            "He told me whether I had submitted my application form."
+          ],
+          "ans": 0,
+          "shortcut": "Yes/No question → 'asked + if/whether'; Present Perfect → Past Perfect; never use 'that if'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Yes/No question → 'asked + if/whether'; Present Perfect → Past Perfect; never use 'that if'. Correct indirect: He asked me if I had submitted my application form."
+        },
+        {
+          "_dbId": "t1_2027_07_e14",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_04",
+          "q": "Select the correct indirect form of the given sentence:\nShe said to her brother, \"Do not waste time on social media.\"",
+          "opts": [
+            "She advised her brother to not waste time on social media.",
+            "She advised her brother not to waste time on social media.",
+            "She advised her brother that do not waste time on social media.",
+            "She asked her brother not wasting time on social media."
+          ],
+          "ans": 1,
+          "shortcut": "Negative imperative → 'advised/forbade + obj + not to + V1'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Negative imperative → 'advised/forbade + obj + not to + V1'. Correct indirect: She advised her brother not to waste time on social media."
+        },
+        {
+          "_dbId": "t1_2027_07_e15",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_05",
+          "q": "Select the correct indirect form of the given sentence:\nThe coach said to the players, \"Bravo! You played brilliantly.\"",
+          "opts": [
+            "The coach exclaimed with sorrow that they played brilliantly.",
+            "The coach applauded the players, saying that they played brilliantly.",
+            "The coach applauded the players, saying that they had played brilliantly.",
+            "The coach said bravo that they had played brilliantly."
+          ],
+          "ans": 2,
+          "shortcut": "'Bravo!' → 'applauded ... saying that'; Simple Past → Past Perfect.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Bravo!' → 'applauded ... saying that'; Simple Past → Past Perfect. Correct indirect: The coach applauded the players, saying that they had played brilliantly."
+        },
+        {
+          "_dbId": "t1_2027_07_e16",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_06",
+          "q": "Select the correct indirect form of the given sentence:\nAnil said, \"I bought a new tablet yesterday.\"",
+          "opts": [
+            "Anil said that he bought a new tablet the previous day.",
+            "Anil said that he had bought a new tablet yesterday.",
+            "Anil said that he has bought a new tablet the previous day.",
+            "Anil said that he had bought a new tablet the previous day."
+          ],
+          "ans": 3,
+          "shortcut": "Simple Past → Past Perfect; 'yesterday' → 'the previous day'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Simple Past → Past Perfect; 'yesterday' → 'the previous day'. Correct indirect: Anil said that he had bought a new tablet the previous day."
+        },
+        {
+          "_dbId": "t1_2027_07_e17",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_07",
+          "q": "Select the correct indirect form of the given sentence:\nMeera said to Kiran, \"Where did you keep the answer key?\"",
+          "opts": [
+            "Meera asked Kiran where she had kept the answer key.",
+            "Meera asked Kiran where had she kept the answer key.",
+            "Meera asked Kiran that where she had kept the answer key.",
+            "Meera asked Kiran where she kept the answer key."
+          ],
+          "ans": 0,
+          "shortcut": "Wh-question becomes assertive order (subject before verb) + Simple Past → Past Perfect.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Wh-question becomes assertive order (subject before verb) + Simple Past → Past Perfect. Correct indirect: Meera asked Kiran where she had kept the answer key."
+        },
+        {
+          "_dbId": "t1_2027_07_e18",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_08",
+          "q": "Select the correct indirect form of the given sentence:\nThe officer said to the clerk, \"Prepare the summary report at once.\"",
+          "opts": [
+            "The officer ordered the clerk that prepare the summary report at once.",
+            "The officer ordered the clerk to prepare the summary report at once.",
+            "The officer requested the clerk preparing the summary report at once.",
+            "The officer ordered to the clerk to prepare the summary report at once."
+          ],
+          "ans": 1,
+          "shortcut": "Command imperative → 'ordered + object + to + V1' (no 'to' after 'ordered').",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Command imperative → 'ordered + object + to + V1' (no 'to' after 'ordered'). Correct indirect: The officer ordered the clerk to prepare the summary report at once."
+        },
+        {
+          "_dbId": "t1_2027_07_e19",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_09",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"Alas! We missed the cutoff by two marks.\"",
+          "opts": [
+            "She exclaimed with sorrow that they missed the cutoff by two marks.",
+            "She exclaimed with joy that they had missed the cutoff by two marks.",
+            "She exclaimed with sorrow that they had missed the cutoff by two marks.",
+            "She said alas that they had missed the cutoff by two marks."
+          ],
+          "ans": 2,
+          "shortcut": "'Alas!' → 'exclaimed with sorrow'; Simple Past → Past Perfect.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Alas!' → 'exclaimed with sorrow'; Simple Past → Past Perfect. Correct indirect: She exclaimed with sorrow that they had missed the cutoff by two marks."
+        },
+        {
+          "_dbId": "t1_2027_07_e20",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_10",
+          "q": "Select the correct indirect form of the given sentence:\nThe mentor said, \"I will review your mock analytics tomorrow.\"",
+          "opts": [
+            "The mentor said that he will review my mock analytics the next day.",
+            "The mentor said that he would review my mock analytics tomorrow.",
+            "The mentor said that he should review my mock analytics the next day.",
+            "The mentor said that he would review my mock analytics the next day."
+          ],
+          "ans": 3,
+          "shortcut": "'will' → 'would'; 'tomorrow' → 'the next day'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'will' → 'would'; 'tomorrow' → 'the next day'. Correct indirect: The mentor said that he would review my mock analytics the next day."
+        },
+        {
+          "_dbId": "t1_2027_07_e21",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_11",
+          "q": "Select the correct indirect form of the given sentence:\nVikram said to me, \"Can you lend me your geometry notes?\"",
+          "opts": [
+            "Vikram asked me if I could lend him my geometry notes.",
+            "Vikram asked me if I can lend him my geometry notes.",
+            "Vikram asked me whether could I lend him my geometry notes.",
+            "Vikram told me if I could lend him my geometry notes."
+          ],
+          "ans": 0,
+          "shortcut": "'Can' → 'could'; assertive word order after 'if'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Can' → 'could'; assertive word order after 'if'. Correct indirect: Vikram asked me if I could lend him my geometry notes."
+        },
+        {
+          "_dbId": "t1_2027_07_e22",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_12",
+          "q": "Select the correct indirect form of the given sentence:\nThe grandmother said to me, \"May God bless you with success!\"",
+          "opts": [
+            "The grandmother prayed that God may bless me with success.",
+            "The grandmother prayed that God might bless me with success.",
+            "The grandmother told me that God might bless me with success.",
+            "The grandmother wished me that God blessed me with success."
+          ],
+          "ans": 1,
+          "shortcut": "Optative sentence ('May God...') → 'prayed that + subject + might + V1'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Optative sentence ('May God...') → 'prayed that + subject + might + V1'. Correct indirect: The grandmother prayed that God might bless me with success."
+        },
+        {
+          "_dbId": "t1_2027_07_e23",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_13",
+          "q": "Select the correct indirect form of the given sentence:\nHe says, \"I practice fifty vocabulary words daily.\"",
+          "opts": [
+            "He says that he practiced fifty vocabulary words daily.",
+            "He said that he practices fifty vocabulary words daily.",
+            "He says that he practices fifty vocabulary words daily.",
+            "He says that he was practicing fifty vocabulary words daily."
+          ],
+          "ans": 2,
+          "shortcut": "Reporting verb in Present Tense ('says') → NO tense change inside reported speech!",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Reporting verb in Present Tense ('says') → NO tense change inside reported speech! Correct indirect: He says that he practices fifty vocabulary words daily."
+        },
+        {
+          "_dbId": "t1_2027_07_e24",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_14",
+          "q": "Select the correct indirect form of the given sentence:\nShe said to me, \"Please explain this syllogism rule again.\"",
+          "opts": [
+            "She requested me to explain this syllogism rule again.",
+            "She requested to me to explain that syllogism rule again.",
+            "She asked me please to explain that syllogism rule again.",
+            "She requested me to explain that syllogism rule again."
+          ],
+          "ans": 3,
+          "shortcut": "'Please' → 'requested + obj + to + V1'; 'this' → 'that'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Please' → 'requested + obj + to + V1'; 'this' → 'that'. Correct indirect: She requested me to explain that syllogism rule again."
+        },
+        {
+          "_dbId": "t1_2027_07_e25",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_15",
+          "q": "Select the correct indirect form of the given sentence:\nRohan said, \"Let us start a daily mock group.\"",
+          "opts": [
+            "Rohan proposed that they should start a daily mock group.",
+            "Rohan proposed that let them start a daily mock group.",
+            "Rohan ordered that they should start a daily mock group.",
+            "Rohan said to start a daily mock group."
+          ],
+          "ans": 0,
+          "shortcut": "'Let us...' → 'proposed/suggested that + they/we + should + V1'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Let us...' → 'proposed/suggested that + they/we + should + V1'. Correct indirect: Rohan proposed that they should start a daily mock group."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_07_g1",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_52",
+          "q": "Which Constitutional Amendment granted constitutional status to the National Commission for Backward Classes (NCBC)?",
+          "opts": [
+            "101st Amendment",
+            "102nd Amendment",
+            "103rd Amendment",
+            "105th Amendment"
+          ],
+          "ans": 1,
+          "shortcut": "The 102nd Amendment Act (2018) inserted Article 338B for NCBC",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 102nd Amendment Act (2018) inserted Article 338B for NCBC."
+        },
+        {
+          "_dbId": "t1_2027_07_g2",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_53",
+          "q": "Which Constitutional Amendment reserved one-third of seats for women in Lok Sabha and State Legislative Assemblies (Nari Shakti Vandan Adhiniyam)?",
+          "opts": [
+            "104th Amendment",
+            "105th Amendment",
+            "106th Amendment",
+            "103rd Amendment"
+          ],
+          "ans": 2,
+          "shortcut": "The 106th Constitutional Amendment Act (2023) provides 33% reservation for women in Lok Sabha and State Assemblies",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The 106th Constitutional Amendment Act (2023) provides 33% reservation for women in Lok Sabha and State Assemblies."
+        },
+        {
+          "_dbId": "t1_2027_07_g3",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_54",
+          "q": "Which writ literally means 'By what authority' and challenges a person's claim to a public office?",
+          "opts": [
+            "Mandamus",
+            "Certiorari",
+            "Quo Warranto",
+            "Prohibition"
+          ],
+          "ans": 2,
+          "shortcut": "Quo Warranto prevents illegal usurpation of a public office",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Quo Warranto prevents illegal usurpation of a public office."
+        },
+        {
+          "_dbId": "t1_2027_07_g4",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_55",
+          "q": "The Contingency Fund of India is placed at the disposal of whom under Article 267?",
+          "opts": [
+            "Prime Minister",
+            "Finance Minister",
+            "President of India",
+            "CAG of India"
+          ],
+          "ans": 2,
+          "shortcut": "The Contingency Fund of India (Article 267) is held by the Finance Secretary on behalf of the President",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The Contingency Fund of India (Article 267) is held by the Finance Secretary on behalf of the President."
+        },
+        {
+          "_dbId": "t1_2027_07_g5",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_56",
+          "q": "Which Article empowers the President to grant pardons, reprieves, respites, or remissions of punishment?",
+          "opts": [
+            "Article 71",
+            "Article 72",
+            "Article 74",
+            "Article 161"
+          ],
+          "ans": 1,
+          "shortcut": "Article 72 covers the President's pardoning power (including death sentences and court-martial); Article 161 is for Governors",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 72 covers the President's pardoning power (including death sentences and court-martial); Article 161 is for Governors."
+        },
+        {
+          "_dbId": "t1_2027_07_g6",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_57",
+          "q": "Consider the following statements regarding the Speaker of the Lok Sabha:\nStatement I: The Speaker certifies whether a Bill is a Money Bill, and their decision is final.\nStatement II: The Speaker votes in the first instance on every bill.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "Statement I is correct (Article 110(3))",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Statement I is correct (Article 110(3)). Statement II is incorrect: the Speaker exercises only a casting vote in case of a tie."
+        },
+        {
+          "_dbId": "t1_2027_07_g7",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_58",
+          "q": "Which Article deals with the separation of Judiciary from Executive in the public services of the State?",
+          "opts": [
+            "Article 48",
+            "Article 49",
+            "Article 50",
+            "Article 51"
+          ],
+          "ans": 2,
+          "shortcut": "Article 50 (DPSP) directs separation of judiciary from executive",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 50 (DPSP) directs separation of judiciary from executive."
+        },
+        {
+          "_dbId": "t1_2027_07_g8",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_59",
+          "q": "Which Article promotes international peace and security under DPSP?",
+          "opts": [
+            "Article 48A",
+            "Article 49",
+            "Article 50",
+            "Article 51"
+          ],
+          "ans": 3,
+          "shortcut": "Article 51 directs the State to promote international peace and respect international law",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 51 directs the State to promote international peace and respect international law."
+        },
+        {
+          "_dbId": "t1_2027_07_g9",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_61",
+          "q": "Which Part of the Indian Constitution deals with Citizenship?",
+          "opts": [
+            "Part I",
+            "Part II",
+            "Part III",
+            "Part IV"
+          ],
+          "ans": 1,
+          "shortcut": "Part II (Articles 5–11) deals with Citizenship",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Part II (Articles 5–11) deals with Citizenship."
+        },
+        {
+          "_dbId": "t1_2027_07_g10",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_62",
+          "q": "Which Article empowers Parliament to form a new State or alter boundaries/names of existing States?",
+          "opts": [
+            "Article 1",
+            "Article 2",
+            "Article 3",
+            "Article 4"
+          ],
+          "ans": 2,
+          "shortcut": "Article 3 deals with internal reorganization of existing states; Article 2 deals with admission/establishment of new states outside India",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "Article 3 deals with internal reorganization of existing states; Article 2 deals with admission/establishment of new states outside India."
+        },
+        {
+          "_dbId": "t1_2027_07_g11",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_63",
+          "q": "What is the retirement age of a Judge of a High Court in India?",
+          "opts": [
+            "60 years",
+            "62 years",
+            "65 years",
+            "67 years"
+          ],
+          "ans": 1,
+          "shortcut": "High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years."
+        },
+        {
+          "_dbId": "t1_2027_07_g12",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_64",
+          "q": "Which Parliamentary Committee has NO members from the Rajya Sabha?",
+          "opts": [
+            "Public Accounts Committee",
+            "Estimates Committee",
+            "Committee on Public Undertakings",
+            "Business Advisory Committee"
+          ],
+          "ans": 1,
+          "shortcut": "The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "The Estimates Committee has 30 members, ALL drawn exclusively from the Lok Sabha."
+        },
+        {
+          "_dbId": "t1_2027_07_g13",
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "patternId": "gs_pol_65",
+          "q": "The Public Accounts Committee (PAC) consists of how many members?",
+          "opts": [
+            "15 (all Lok Sabha)",
+            "22 (15 Lok Sabha + 7 Rajya Sabha)",
+            "30 (all Lok Sabha)",
+            "25 (15 Lok Sabha + 10 Rajya Sabha)"
+          ],
+          "ans": 1,
+          "shortcut": "PAC has 22 members: 15 from Lok Sabha and 7 from Rajya Sabha; traditionally chaired by an Opposition leader",
+          "shortcutWhy": "Polity & Constitution",
+          "sol": "PAC has 22 members: 15 from Lok Sabha and 7 from Rajya Sabha; traditionally chaired by an Opposition leader."
+        },
+        {
+          "_dbId": "t1_2027_07_g14",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_01",
+          "q": "At which Harappan site was the famous 'Great Bath' discovered?",
+          "opts": [
+            "Harappa",
+            "Mohenjo-daro",
+            "Lothal",
+            "Kalibangan"
+          ],
+          "ans": 1,
+          "shortcut": "The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river)",
+          "shortcutWhy": "History Core",
+          "sol": "The Great Bath was excavated at Mohenjo-daro (Sindh, on the Indus river)."
+        },
+        {
+          "_dbId": "t1_2027_07_g15",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_02",
+          "q": "Which Indus Valley site is famous for having a tidal dockyard?",
+          "opts": [
+            "Dholavira",
+            "Lothal",
+            "Banawali",
+            "Rakhigarhi"
+          ],
+          "ans": 1,
+          "shortcut": "Lothal (Gujarat, on the Bhogava river) had the world's earliest known tidal dockyard",
+          "shortcutWhy": "History Core",
+          "sol": "Lothal (Gujarat, on the Bhogava river) had the world's earliest known tidal dockyard."
+        },
+        {
+          "_dbId": "t1_2027_07_g16",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_03",
+          "q": "The famous 'Gayatri Mantra' is found in which Mandala of the Rigveda?",
+          "opts": [
+            "First Mandala",
+            "Third Mandala",
+            "Seventh Mandala",
+            "Tenth Mandala"
+          ],
+          "ans": 1,
+          "shortcut": "The Gayatri Mantra (composed by Vishwamitra) appears in the 3rd Mandala of the Rigveda",
+          "shortcutWhy": "History Core",
+          "sol": "The Gayatri Mantra (composed by Vishwamitra) appears in the 3rd Mandala of the Rigveda."
+        },
+        {
+          "_dbId": "t1_2027_07_g17",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_04",
+          "q": "Where did Gautama Buddha deliver his first sermon (Dharmachakrapravartana)?",
+          "opts": [
+            "Bodh Gaya",
+            "Sarnath",
+            "Kushinagar",
+            "Lumbini"
+          ],
+          "ans": 1,
+          "shortcut": "Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi)",
+          "shortcutWhy": "History Core",
+          "sol": "Buddha delivered his first sermon at Deer Park in Sarnath (near Varanasi)."
+        },
+        {
+          "_dbId": "t1_2027_07_g18",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_05",
+          "q": "Under whose patronage was the Fourth Buddhist Council held in Kashmir?",
+          "opts": [
+            "Ajatashatru",
+            "Kalashoka",
+            "Ashoka",
+            "Kanishka"
+          ],
+          "ans": 3,
+          "shortcut": "Kanishka convened the 4th Buddhist Council at Kundalvana (Kashmir), presided over by Vasumitra",
+          "shortcutWhy": "History Core",
+          "sol": "Kanishka convened the 4th Buddhist Council at Kundalvana (Kashmir), presided over by Vasumitra."
+        },
+        {
+          "_dbId": "t1_2027_07_g19",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_06",
+          "q": "Who authored 'Indica', an account of Mauryan administration and society?",
+          "opts": [
+            "Kautilya",
+            "Megasthenes",
+            "Fa-Hien",
+            "Hiuen Tsang"
+          ],
+          "ans": 1,
+          "shortcut": "Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica",
+          "shortcutWhy": "History Core",
+          "sol": "Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica."
+        },
+        {
+          "_dbId": "t1_2027_07_g20",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_07",
+          "q": "Which Ashokan Major Rock Edict describes the horrors of the Kalinga War and Ashoka's remorse?",
+          "opts": [
+            "Rock Edict II",
+            "Rock Edict VII",
+            "Rock Edict XIII",
+            "Rock Edict XIV"
+          ],
+          "ans": 2,
+          "shortcut": "Major Rock Edict XIII records the Kalinga War (261 BCE) and Ashoka's shift to Dhamma",
+          "shortcutWhy": "History Core",
+          "sol": "Major Rock Edict XIII records the Kalinga War (261 BCE) and Ashoka's shift to Dhamma."
+        },
+        {
+          "_dbId": "t1_2027_07_g21",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_08",
+          "q": "Who was the author of 'Prayag Prashasti' (Allahabad Pillar Inscription) praising Samudragupta?",
+          "opts": [
+            "Kalidasa",
+            "Harisena",
+            "Banabhatta",
+            "Ravikirti"
+          ],
+          "ans": 1,
+          "shortcut": "Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit",
+          "shortcutWhy": "History Core",
+          "sol": "Harisena, court poet of Samudragupta, composed the Prayag Prashasti in Sanskrit."
+        },
+        {
+          "_dbId": "t1_2027_07_g22",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_09",
+          "q": "During whose reign did the Chinese pilgrim Hiuen Tsang (Xuanzang) visit India?",
+          "opts": [
+            "Chandragupta II",
+            "Harshavardhana",
+            "Samudragupta",
+            "Kanishka"
+          ],
+          "ans": 1,
+          "shortcut": "Hiuen Tsang visited India (629–645 CE) during Harshavardhana's reign and studied at Nalanda",
+          "shortcutWhy": "History Core",
+          "sol": "Hiuen Tsang visited India (629–645 CE) during Harshavardhana's reign and studied at Nalanda."
+        },
+        {
+          "_dbId": "t1_2027_07_g23",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_10",
+          "q": "Who wrote 'Harshacharita' and 'Kadambari'?",
+          "opts": [
+            "Kalidasa",
+            "Banabhatta",
+            "Vishakhadatta",
+            "Bhavabhuti"
+          ],
+          "ans": 1,
+          "shortcut": "Banabhatta was the court poet of Harshavardhana",
+          "shortcutWhy": "History Core",
+          "sol": "Banabhatta was the court poet of Harshavardhana."
+        },
+        {
+          "_dbId": "t1_2027_07_g24",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_11",
+          "q": "The Kailasa Temple at Ellora (a monolithic rock-cut temple) was built by which Rashtrakuta king?",
+          "opts": [
+            "Dantidurga",
+            "Krishna I",
+            "Amoghavarsha",
+            "Govinda III"
+          ],
+          "ans": 1,
+          "shortcut": "Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora",
+          "shortcutWhy": "History Core",
+          "sol": "Rashtrakuta ruler Krishna I built the monolithic Kailasa Temple (Cave 16) at Ellora."
+        },
+        {
+          "_dbId": "t1_2027_07_g25",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_12",
+          "q": "The Brihadisvara Temple at Thanjavur was constructed by which Chola ruler?",
+          "opts": [
+            "Vijayalaya",
+            "Rajaraja Chola I",
+            "Rajendra Chola I",
+            "Kulottunga I"
+          ],
+          "ans": 1,
+          "shortcut": "Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE",
+          "shortcutWhy": "History Core",
+          "sol": "Rajaraja Chola I completed the Brihadisvara Temple around 1010 CE."
+        }
+      ]
+    }
+  ]
+}

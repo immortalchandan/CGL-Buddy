@@ -1,0 +1,1839 @@
+{
+  "id": "t1_2027_08",
+  "title": "2027 Target Tier-1 · Mock 08",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — Full-Syllabus 2027 Grand Test across all high-frequency Tier-1 chapters with shortcuts",
+  "tier": "T1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_08_q1",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Distance Formula",
+          "patternId": "q27_m8_01",
+          "q": "Find the distance between points A(5, 0) and B(14, 12).",
+          "opts": [
+            "17 units",
+            "14 units",
+            "21 units",
+            "15 units"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (9,12,15) → 15",
+          "shortcutWhy": "Distance Formula",
+          "sol": "d = √((14-5)² + (12-0)²) = √(9² + 12²) = 15 units."
+        },
+        {
+          "_dbId": "t1_2027_08_q2",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "Centroid of Triangle",
+          "patternId": "q27_m8_02",
+          "q": "Find the centroid of a triangle with vertices (6, 7), (12, 1), and (9, 13).",
+          "opts": [
+            "(9, 7)",
+            "(10, 7)",
+            "(9, 9)",
+            "(8, 8)"
+          ],
+          "ans": 0,
+          "shortcut": "Average of coordinates = (9, 7)",
+          "shortcutWhy": "Centroid of Triangle",
+          "sol": "Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3) = (9, 7)."
+        },
+        {
+          "_dbId": "t1_2027_08_q3",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Reciprocal Identity",
+          "patternId": "q27_m8_03",
+          "q": "If x + 1/x = 11, find the value of x² + 1/x².",
+          "opts": [
+            "123",
+            "119",
+            "121",
+            "117"
+          ],
+          "ans": 1,
+          "shortcut": "k² − 2 = 119",
+          "shortcutWhy": "Reciprocal Identity",
+          "sol": "x² + 1/x² = k² − 2 = 11² − 2 = 119."
+        },
+        {
+          "_dbId": "t1_2027_08_q4",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Cubic Reciprocal",
+          "patternId": "q27_m8_04",
+          "q": "If a + 1/a = 7, what is the value of a³ + 1/a³?",
+          "opts": [
+            "364",
+            "336",
+            "322",
+            "316"
+          ],
+          "ans": 2,
+          "shortcut": "k³ − 3k = 322",
+          "shortcutWhy": "Cubic Reciprocal",
+          "sol": "a³ + 1/a³ = k³ − 3k = 7³ − 3(7) = 322."
+        },
+        {
+          "_dbId": "t1_2027_08_q5",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "Three-Variable Square Identity",
+          "patternId": "q27_m8_05",
+          "q": "If a + b + c = 16 and ab + bc + ca = 71, find a² + b² + c².",
+          "opts": [
+            "398",
+            "185",
+            "122",
+            "114"
+          ],
+          "ans": 3,
+          "shortcut": "16² − 2(71) = 114",
+          "shortcutWhy": "Three-Variable Square Identity",
+          "sol": "a² + b² + c² = (a+b+c)² − 2(ab+bc+ca) = 256 − 142 = 114."
+        },
+        {
+          "_dbId": "t1_2027_08_q6",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Inradius of Right Triangle",
+          "patternId": "q27_m8_06",
+          "q": "A right-angled triangle has sides 12 cm, 16 cm, and 20 cm. Find the radius of its incircle.",
+          "opts": [
+            "4 cm",
+            "5 cm",
+            "6 cm",
+            "10 cm"
+          ],
+          "ans": 0,
+          "shortcut": "r = (a+b−c)/2 = 4 cm",
+          "shortcutWhy": "Inradius of Right Triangle",
+          "sol": "Inradius r = (a + b − c)/2 = (12 + 16 − 20)/2 = 4 cm."
+        },
+        {
+          "_dbId": "t1_2027_08_q7",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Circle Tangent Length",
+          "patternId": "q27_m8_07",
+          "q": "From an external point P at a distance of 26 cm from the center of a circle of radius 10 cm, a tangent PT is drawn. Find the length of PT.",
+          "opts": [
+            "22 cm",
+            "24 cm",
+            "26 cm",
+            "16 cm"
+          ],
+          "ans": 1,
+          "shortcut": "√(26²−10²) = 24 cm",
+          "shortcutWhy": "Circle Tangent Length",
+          "sol": "PT = √(OP² − r²) = √(26² − 10²) = 24 cm."
+        },
+        {
+          "_dbId": "t1_2027_08_q8",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Regular Polygon Angle",
+          "patternId": "q27_m8_08",
+          "q": "What is the measure of each interior angle of a regular 12-sided polygon?",
+          "opts": [
+            "140°",
+            "160°",
+            "150°",
+            "30°"
+          ],
+          "ans": 2,
+          "shortcut": "180° − 360°/12 = 150°",
+          "shortcutWhy": "Regular Polygon Angle",
+          "sol": "Exterior angle = 360°/12 = 30°. Interior angle = 180° − 30° = 150°."
+        },
+        {
+          "_dbId": "t1_2027_08_q9",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cylinder Volume",
+          "patternId": "q27_m8_09",
+          "q": "Find the volume of a right circular cylinder of radius 14 cm and height 10 cm (use π = 22/7).",
+          "opts": [
+            "6314 cm³",
+            "6006 cm³",
+            "12320 cm³",
+            "6160 cm³"
+          ],
+          "ans": 3,
+          "shortcut": "πr²h = 6160 cm³",
+          "shortcutWhy": "Cylinder Volume",
+          "sol": "V = πr²h = (22/7) × 14 × 14 × 10 = 6160 cm³."
+        },
+        {
+          "_dbId": "t1_2027_08_q10",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Cone Surface Area",
+          "patternId": "q27_m8_10",
+          "q": "Find the TOTAL surface area of a solid cone of base radius 14 cm and height 48 cm (π = 22/7).",
+          "opts": [
+            "2816 cm²",
+            "2200 cm²",
+            "2970 cm²",
+            "2662 cm²"
+          ],
+          "ans": 0,
+          "shortcut": "l = √(14²+48²) = 50 cm",
+          "shortcutWhy": "Cone Surface Area",
+          "sol": "l = √(14²+48²) = 50 cm. TSA = πr(l+r) = (22/7)×14×64 = 2816 cm²."
+        },
+        {
+          "_dbId": "t1_2027_08_q11",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "Sphere Recasting",
+          "patternId": "q27_m8_11",
+          "q": "A solid metallic sphere of radius 10 cm is melted and recast into small identical spheres of radius 2 cm. How many small spheres are formed?",
+          "opts": [
+            "62",
+            "125",
+            "25",
+            "133"
+          ],
+          "ans": 1,
+          "shortcut": "(R/r)³ = 125",
+          "shortcutWhy": "Sphere Recasting",
+          "sol": "Number of spheres = (R/r)³ = (10/2)³ = 125."
+        },
+        {
+          "_dbId": "t1_2027_08_q12",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Sec-Tan Reciprocal",
+          "patternId": "q27_m8_12",
+          "q": "If sec θ + tan θ = 2, find the value of sec θ.",
+          "opts": [
+            "3/4",
+            "5/2",
+            "5/4",
+            "2/5"
+          ],
+          "ans": 2,
+          "shortcut": "sec θ = (p²+1)/(2p) = 5/4",
+          "shortcutWhy": "Sec-Tan Reciprocal",
+          "sol": "sec θ − tan θ = 1/2. Adding both: 2 sec θ = 2 + 1/2 = 5/2 → sec θ = 5/4."
+        },
+        {
+          "_dbId": "t1_2027_08_q13",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Standard Angle Values",
+          "patternId": "q27_m8_13",
+          "q": "Evaluate: 4 sin² 60° + 3 tan² 30° − 8 sin 45° cos 45°",
+          "opts": [
+            "1",
+            "2",
+            "−1",
+            "0"
+          ],
+          "ans": 3,
+          "shortcut": "4(3/4) + 3(1/3) − 8(1/2) = 3 + 1 − 4 = 0.",
+          "shortcutWhy": "Standard Angle Values",
+          "sol": "4(3/4) + 3(1/3) − 8(1/2) = 3 + 1 − 4 = 0."
+        },
+        {
+          "_dbId": "t1_2027_08_q14",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Successive Percentage",
+          "patternId": "q27_m8_14",
+          "q": "The price of an article is first increased by 15% and then increased by 20%. Find the net percentage change.",
+          "opts": [
+            "38% increase",
+            "10% increase",
+            "6% increase",
+            "4% decrease"
+          ],
+          "ans": 0,
+          "shortcut": "x+y+xy/100 = 38% increase",
+          "shortcutWhy": "Successive Percentage",
+          "sol": "Net % = x + y + xy/100 = 15 + (20) + (15×20)/100 = 38% (increase)."
+        },
+        {
+          "_dbId": "t1_2027_08_q15",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "CP-MP Ratio Formula",
+          "patternId": "q27_m8_15",
+          "q": "A shopkeeper buys an item for ₹1500. At what price should he mark it so that after allowing a 10% discount, he still earns a 26% profit?",
+          "opts": [
+            "₹2200",
+            "₹2100",
+            "₹2000",
+            "₹2250"
+          ],
+          "ans": 1,
+          "shortcut": "MP = CP × 126/90 = ₹2100",
+          "shortcutWhy": "CP-MP Ratio Formula",
+          "sol": "MP/CP = (100 + Profit%)/(100 − Discount%) = 126/90 → MP = ₹2100."
+        },
+        {
+          "_dbId": "t1_2027_08_q16",
+          "subject": "Quant",
+          "topic": "CI & SI",
+          "pattern": "2-Year CI-SI Difference",
+          "patternId": "q27_m8_16",
+          "q": "Find the difference between Compound Interest and Simple Interest on ₹12500 at 4% per annum for 2 years.",
+          "opts": [
+            "₹30",
+            "₹40",
+            "₹20",
+            "₹15"
+          ],
+          "ans": 2,
+          "shortcut": "P(R/100)² = ₹20",
+          "shortcutWhy": "2-Year CI-SI Difference",
+          "sol": "CI − SI (2 yrs) = P × (R/100)² = 12500 × (4/100)² = ₹20."
+        },
+        {
+          "_dbId": "t1_2027_08_q17",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Combined Efficiency",
+          "patternId": "q27_m8_17",
+          "q": "A can complete a piece of work in 18 days and B can complete the same work in 36 days. In how many days can A and B complete it working together?",
+          "opts": [
+            "14 days",
+            "10 days",
+            "16 days",
+            "12 days"
+          ],
+          "ans": 3,
+          "shortcut": "ab/(a+b) = 12 days",
+          "shortcutWhy": "Combined Efficiency",
+          "sol": "Combined time = (A×B)/(A+B) = (18×36)/(54) = 12 days."
+        },
+        {
+          "_dbId": "t1_2027_08_q18",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "Inlet-Outlet Net Rate",
+          "patternId": "q27_m8_18",
+          "q": "Pipe A can fill a tank in 20 hours while leak B can empty the full tank in 30 hours. If both are open together, in how many hours will the tank be filled?",
+          "opts": [
+            "60 hours",
+            "65 hours",
+            "55 hours",
+            "70 hours"
+          ],
+          "ans": 0,
+          "shortcut": "ab/(b−a) = 60 hrs",
+          "shortcutWhy": "Inlet-Outlet Net Rate",
+          "sol": "Time = (A×B)/(B−A) = (20×30)/(10) = 60 hours."
+        },
+        {
+          "_dbId": "t1_2027_08_q19",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Harmonic Mean Avg Speed",
+          "patternId": "q27_m8_19",
+          "q": "A car travels from City P to City Q at 60 km/h and returns along the same route at 90 km/h. What is its average speed for the entire journey?",
+          "opts": [
+            "75 km/h",
+            "72 km/h",
+            "76 km/h",
+            "68 km/h"
+          ],
+          "ans": 1,
+          "shortcut": "2uv/(u+v) = 72 km/h",
+          "shortcutWhy": "Harmonic Mean Avg Speed",
+          "sol": "Average Speed = 2uv/(u+v) = 2×60×90/(150) = 72 km/h."
+        },
+        {
+          "_dbId": "t1_2027_08_q20",
+          "subject": "Quant",
+          "topic": "Time Speed Distance",
+          "pattern": "Train Crossing Platform",
+          "patternId": "q27_m8_20",
+          "q": "A train 240 m long running at 108 km/h crosses a 360 m long platform. How many seconds does it take?",
+          "opts": [
+            "24 sec",
+            "16 sec",
+            "20 sec",
+            "28 sec"
+          ],
+          "ans": 2,
+          "shortcut": "(240+360)/30 = 20 sec",
+          "shortcutWhy": "Train Crossing Platform",
+          "sol": "Speed = 108×(5/18) = 30 m/s. Total distance = 240+360 = 600 m. Time = 600/30 = 20 sec."
+        },
+        {
+          "_dbId": "t1_2027_08_q21",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "Ratio Division",
+          "patternId": "q27_m8_21",
+          "q": "A sum of ₹9000 is divided among A, B, and C in the ratio 2 : 5 : 8. Find B's share.",
+          "opts": [
+            "₹3300",
+            "₹2700",
+            "₹4800",
+            "₹3000"
+          ],
+          "ans": 3,
+          "shortcut": "5/15 of ₹9000 = ₹3000",
+          "shortcutWhy": "Ratio Division",
+          "sol": "B's share = 9000 × 5/15 = ₹3000."
+        },
+        {
+          "_dbId": "t1_2027_08_q22",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "Adding Water Ratio",
+          "patternId": "q27_m8_22",
+          "q": "A 90-litre mixture contains milk and water in the ratio 7 : 2. If 10 litres of water is added, what is the new ratio of milk to water?",
+          "opts": [
+            "7 : 3",
+            "3 : 7",
+            "8 : 3",
+            "2 : 3"
+          ],
+          "ans": 0,
+          "shortcut": "70:30 = 7 : 3",
+          "shortcutWhy": "Adding Water Ratio",
+          "sol": "Milk = 70 L, Initial Water = 20 L → New Water = 30 L. Ratio = 70:30 = 7 : 3."
+        },
+        {
+          "_dbId": "t1_2027_08_q23",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Divisibility by 9",
+          "patternId": "q27_m8_23",
+          "q": "If the 5-digit number 92*38 is completely divisible by 9, what digit replaces '*'?",
+          "opts": [
+            "7",
+            "5",
+            "0",
+            "2"
+          ],
+          "ans": 1,
+          "shortcut": "Digit sum mod 9 → * = 5",
+          "shortcutWhy": "Divisibility by 9",
+          "sol": "Sum of known digits = 22. Next multiple of 9 is 27 → * = 5."
+        },
+        {
+          "_dbId": "t1_2027_08_q24",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "HCF × LCM Identity",
+          "patternId": "q27_m8_24",
+          "q": "The HCF and LCM of two numbers are 14 and 420 respectively. If one number is 70, find the other number.",
+          "opts": [
+            "96",
+            "72",
+            "84",
+            "108"
+          ],
+          "ans": 2,
+          "shortcut": "(14×420)/70 = 84",
+          "shortcutWhy": "HCF × LCM Identity",
+          "sol": "Other number = (HCF × LCM) / First = (14 × 420) / 70 = 84."
+        },
+        {
+          "_dbId": "t1_2027_08_q25",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "Empirical Mean-Median-Mode",
+          "patternId": "q27_m8_25",
+          "q": "For a moderately skewed distribution, if the Mean is 28 and the Median is 31, find the empirical Mode.",
+          "opts": [
+            "39",
+            "35",
+            "41",
+            "37"
+          ],
+          "ans": 3,
+          "shortcut": "3×31 − 2×28 = 37",
+          "shortcutWhy": "Empirical Mean-Median-Mode",
+          "sol": "Mode = 3(Median) − 2(Mean) = 3(31) − 2(28) = 37."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_08_r1",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_31",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 11, 43) and (9, 15, 57)",
+          "opts": [
+            "(8, 12, 52)",
+            "(8, 12, 45)",
+            "(8, 12, 55)",
+            "(8, 12, 48)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = 3×First + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 3×First + 2×Second. Check (8, 12, 48): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_08_r2",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_32",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 11, 37) and (7, 15, 51)",
+          "opts": [
+            "(6, 13, 44)",
+            "(6, 13, 48)",
+            "(6, 13, 41)",
+            "(6, 13, 51)"
+          ],
+          "ans": 0,
+          "shortcut": "Third = 3×First + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 3×First + 2×Second. Check (6, 13, 44): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_08_r3",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_33",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 10, 38) and (8, 12, 48)",
+          "opts": [
+            "(7, 11, 47)",
+            "(7, 11, 43)",
+            "(7, 11, 40)",
+            "(7, 11, 50)"
+          ],
+          "ans": 1,
+          "shortcut": "Third = 3×First + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = 3×First + 2×Second. Check (7, 11, 43): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_08_r4",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_34",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 10, 60) and (6, 14, 112)",
+          "opts": [
+            "(5, 12, 88)",
+            "(5, 12, 81)",
+            "(5, 12, 84)",
+            "(5, 12, 91)"
+          ],
+          "ans": 2,
+          "shortcut": "Third = (First × Second) + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First × Second) + 2×Second. Check (5, 12, 84): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_08_r5",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "Set Relation",
+          "patternId": "rea_set_35",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 9, 63) and (7, 11, 99)",
+          "opts": [
+            "(6, 10, 84)",
+            "(6, 10, 77)",
+            "(6, 10, 87)",
+            "(6, 10, 80)"
+          ],
+          "ans": 3,
+          "shortcut": "Third = (First × Second) + 2×Second",
+          "shortcutWhy": "Set Relation",
+          "sol": "Rule: Third = (First × Second) + 2×Second. Check (6, 10, 80): matches exactly."
+        },
+        {
+          "_dbId": "t1_2027_08_r6",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_01",
+          "q": "In a certain code language, 'MARKET' is written as 'PDUNHW'. How will 'BANKER' be written in that language?",
+          "opts": [
+            "FEROIV",
+            "EDQNHU",
+            "DCPMGT",
+            "GFSPJW"
+          ],
+          "ans": 1,
+          "shortcut": "Shift every letter by +3",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +3 in the alphabet. Applying +3 to BANKER gives EDQNHU."
+        },
+        {
+          "_dbId": "t1_2027_08_r7",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_02",
+          "q": "In a certain code language, 'SYSTEM' is written as 'WCWXIQ'. How will 'CODING' be written in that language?",
+          "opts": [
+            "HTINSL",
+            "FRGLQJ",
+            "GSHMRK",
+            "IUJOTM"
+          ],
+          "ans": 2,
+          "shortcut": "Shift every letter by +4",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +4 in the alphabet. Applying +4 to CODING gives GSHMRK."
+        },
+        {
+          "_dbId": "t1_2027_08_r8",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_03",
+          "q": "In a certain code language, 'PLANET' is written as 'NJYLCR'. How will 'ORBITS' be written in that language?",
+          "opts": [
+            "NQAHSR",
+            "LOYFQP",
+            "ORBITS",
+            "MPZGRQ"
+          ],
+          "ans": 3,
+          "shortcut": "Shift every letter by -2",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -2 in the alphabet. Applying -2 to ORBITS gives MPZGRQ."
+        },
+        {
+          "_dbId": "t1_2027_08_r9",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_04",
+          "q": "In a certain code language, 'SILVER' is written as 'XNQAJW'. How will 'COPPER' be written in that language?",
+          "opts": [
+            "HTUUJW",
+            "IUVVKX",
+            "GSTTIV",
+            "JVWWLY"
+          ],
+          "ans": 0,
+          "shortcut": "Shift every letter by +5",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +5 in the alphabet. Applying +5 to COPPER gives HTUUJW."
+        },
+        {
+          "_dbId": "t1_2027_08_r10",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_05",
+          "q": "In a certain code language, 'MENTOR' is written as 'JBKQLO'. How will 'TARGET' be written in that language?",
+          "opts": [
+            "RYPECR",
+            "QXODBQ",
+            "PWNCAP",
+            "SZQFDS"
+          ],
+          "ans": 1,
+          "shortcut": "Shift every letter by -3",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -3 in the alphabet. Applying -3 to TARGET gives QXODBQ."
+        },
+        {
+          "_dbId": "t1_2027_08_r11",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_06",
+          "q": "In a certain code language, 'GARDEN' is written as 'ICTFGP'. How will 'FLOWER' be written in that language?",
+          "opts": [
+            "IORZHU",
+            "GMPXFS",
+            "HNQYGT",
+            "JPSAIV"
+          ],
+          "ans": 2,
+          "shortcut": "Shift every letter by +2",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +2 in the alphabet. Applying +2 to FLOWER gives HNQYGT."
+        },
+        {
+          "_dbId": "t1_2027_08_r12",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_07",
+          "q": "In a certain code language, 'PENCIL' is written as 'VKTIOR'. How will 'ERASER' be written in that language?",
+          "opts": [
+            "LYHZLY",
+            "JWFXJW",
+            "MZIAMZ",
+            "KXGYKX"
+          ],
+          "ans": 3,
+          "shortcut": "Shift every letter by +6",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +6 in the alphabet. Applying +6 to ERASER gives KXGYKX."
+        },
+        {
+          "_dbId": "t1_2027_08_r13",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_08",
+          "q": "In a certain code language, 'BRIGHT' is written as 'XNECDP'. How will 'SHADOW' be written in that language?",
+          "opts": [
+            "ODWZKS",
+            "PEXALT",
+            "NCVYJR",
+            "QFYBMU"
+          ],
+          "ans": 0,
+          "shortcut": "Shift every letter by -4",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -4 in the alphabet. Applying -4 to SHADOW gives ODWZKS."
+        },
+        {
+          "_dbId": "t1_2027_08_r14",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_09",
+          "q": "In a certain code language, 'MASTER' is written as 'PDVWHU'. How will 'PLAYER' be written in that language?",
+          "opts": [
+            "TPECIV",
+            "SODBHU",
+            "RNCAGT",
+            "UQFDJW"
+          ],
+          "ans": 1,
+          "shortcut": "Shift every letter by +3",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +3 in the alphabet. Applying +3 to PLAYER gives SODBHU."
+        },
+        {
+          "_dbId": "t1_2027_08_r15",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_10",
+          "q": "In a certain code language, 'GLOBAL' is written as 'LQTGFQ'. How will 'NATION' be written in that language?",
+          "opts": [
+            "TGZOUT",
+            "REXMSR",
+            "SFYNTS",
+            "UHAPVU"
+          ],
+          "ans": 2,
+          "shortcut": "Shift every letter by +5",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +5 in the alphabet. Applying +5 to NATION gives SFYNTS."
+        },
+        {
+          "_dbId": "t1_2027_08_r16",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_11",
+          "q": "In a certain code language, 'SIGNAL' is written as 'RHFMZK'. How will 'RADARS' be written in that language?",
+          "opts": [
+            "RADARS",
+            "PYBYPQ",
+            "SBEBST",
+            "QZCZQR"
+          ],
+          "ans": 3,
+          "shortcut": "Shift every letter by -1",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -1 in the alphabet. Applying -1 to RADARS gives QZCZQR."
+        },
+        {
+          "_dbId": "t1_2027_08_r17",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_12",
+          "q": "In a certain code language, 'WINTER' is written as 'AMRXIV'. How will 'SUMMER' be written in that language?",
+          "opts": [
+            "WYQQIV",
+            "XZRRJW",
+            "VXPPHU",
+            "YASSKX"
+          ],
+          "ans": 0,
+          "shortcut": "Shift every letter by +4",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +4 in the alphabet. Applying +4 to SUMMER gives WYQQIV."
+        },
+        {
+          "_dbId": "t1_2027_08_r18",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_13",
+          "q": "In a certain code language, 'PUZZLE' is written as 'RWBBNG'. How will 'RIDDLE' be written in that language?",
+          "opts": [
+            "ULGGOH",
+            "TKFFNG",
+            "SJEEMF",
+            "VMHHPI"
+          ],
+          "ans": 1,
+          "shortcut": "Shift every letter by +2",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +2 in the alphabet. Applying +2 to RIDDLE gives TKFFNG."
+        },
+        {
+          "_dbId": "t1_2027_08_r19",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_14",
+          "q": "In a certain code language, 'DOCTOR' is written as 'GRFWRU'. How will 'NURSE' be written in that language?",
+          "opts": [
+            "RYVWI",
+            "PWTUG",
+            "QXUVH",
+            "SZWXJ"
+          ],
+          "ans": 2,
+          "shortcut": "Shift every letter by +3",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +3 in the alphabet. Applying +3 to NURSE gives QXUVH."
+        },
+        {
+          "_dbId": "t1_2027_08_r20",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_15",
+          "q": "In a certain code language, 'BRIDGE' is written as 'ZPGBEC'. How will 'TUNNEL' be written in that language?",
+          "opts": [
+            "STMMDK",
+            "QRKKBI",
+            "TUNNEL",
+            "RSLLCJ"
+          ],
+          "ans": 3,
+          "shortcut": "Shift every letter by -2",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -2 in the alphabet. Applying -2 to TUNNEL gives RSLLCJ."
+        },
+        {
+          "_dbId": "t1_2027_08_r21",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_16",
+          "q": "In a certain code language, 'ENGINE' is written as 'JSLNSJ'. How will 'ROCKET' be written in that language?",
+          "opts": [
+            "WTHPJY",
+            "XUIQKZ",
+            "VSGOIX",
+            "YVJRLA"
+          ],
+          "ans": 0,
+          "shortcut": "Shift every letter by +5",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +5 in the alphabet. Applying +5 to ROCKET gives WTHPJY."
+        },
+        {
+          "_dbId": "t1_2027_08_r22",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_17",
+          "q": "In a certain code language, 'FOREST' is written as 'JSVIWX'. How will 'JUNGLE' be written in that language?",
+          "opts": [
+            "OZSLQJ",
+            "NYRKPI",
+            "MXQJOH",
+            "PATMRK"
+          ],
+          "ans": 1,
+          "shortcut": "Shift every letter by +4",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +4 in the alphabet. Applying +4 to JUNGLE gives NYRKPI."
+        },
+        {
+          "_dbId": "t1_2027_08_r23",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_18",
+          "q": "In a certain code language, 'TEMPLE' is written as 'QBJMIB'. How will 'PALACE' be written in that language?",
+          "opts": [
+            "NYJYAC",
+            "LWHWYA",
+            "MXIXZB",
+            "OZKZBD"
+          ],
+          "ans": 2,
+          "shortcut": "Shift every letter by -3",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by -3 in the alphabet. Applying -3 to PALACE gives MXIXZB."
+        },
+        {
+          "_dbId": "t1_2027_08_r24",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_19",
+          "q": "In a certain code language, 'STREAM' is written as 'UVTGCO'. How will 'RIVERS' be written in that language?",
+          "opts": [
+            "ULYHUV",
+            "SJWFST",
+            "VMZIVW",
+            "TKXGTU"
+          ],
+          "ans": 3,
+          "shortcut": "Shift every letter by +2",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +2 in the alphabet. Applying +2 to RIVERS gives TKXGTU."
+        },
+        {
+          "_dbId": "t1_2027_08_r25",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Letter Shift Coding",
+          "patternId": "rea_cd_20",
+          "q": "In a certain code language, 'ENERGY' is written as 'KTKXME'. How will 'MATTER' be written in that language?",
+          "opts": [
+            "SGZZKX",
+            "THAALY",
+            "RFYYJW",
+            "UIBBMZ"
+          ],
+          "ans": 0,
+          "shortcut": "Shift every letter by +6",
+          "shortcutWhy": "Letter Shift Coding",
+          "sol": "Each letter shifts by +6 in the alphabet. Applying +6 to MATTER gives SGZZKX."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_08_e1",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_16",
+          "q": "Select the correct indirect form of the given sentence:\nThe doctor said to the patient, \"Take this medicine twice a day.\"",
+          "opts": [
+            "The doctor advised the patient to take this medicine twice a day.",
+            "The doctor advised the patient to take that medicine twice a day.",
+            "The doctor said to the patient taking that medicine twice a day.",
+            "The doctor advised the patient that he takes that medicine twice a day."
+          ],
+          "ans": 1,
+          "shortcut": "Medical advice → 'advised + obj + to + V1'; 'this' → 'that'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Medical advice → 'advised + obj + to + V1'; 'this' → 'that'. Correct indirect: The doctor advised the patient to take that medicine twice a day."
+        },
+        {
+          "_dbId": "t1_2027_08_e2",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_17",
+          "q": "Select the correct indirect form of the given sentence:\nNeha said, \"What a challenging reasoning puzzle this is!\"",
+          "opts": [
+            "Neha exclaimed that what a challenging reasoning puzzle it was.",
+            "Neha exclaimed that it is a very challenging reasoning puzzle.",
+            "Neha exclaimed that it was a very challenging reasoning puzzle.",
+            "Neha asked what a challenging reasoning puzzle it was."
+          ],
+          "ans": 2,
+          "shortcut": "Exclamatory 'What a + adj + noun' → 'exclaimed that it was a very + adj + noun'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Exclamatory 'What a + adj + noun' → 'exclaimed that it was a very + adj + noun'. Correct indirect: Neha exclaimed that it was a very challenging reasoning puzzle."
+        },
+        {
+          "_dbId": "t1_2027_08_e3",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_18",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"I have been preparing for CGL since January.\"",
+          "opts": [
+            "He said that he has been preparing for CGL since January.",
+            "He said that he was preparing for CGL since January.",
+            "He said that he had prepared for CGL since January.",
+            "He said that he had been preparing for CGL since January."
+          ],
+          "ans": 3,
+          "shortcut": "Present Perfect Continuous → Past Perfect Continuous.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Present Perfect Continuous → Past Perfect Continuous. Correct indirect: He said that he had been preparing for CGL since January."
+        },
+        {
+          "_dbId": "t1_2027_08_e4",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_19",
+          "q": "Select the correct indirect form of the given sentence:\nThe invigilator said, \"Nobody is allowed to leave early.\"",
+          "opts": [
+            "The invigilator said that nobody was allowed to leave early.",
+            "The invigilator said that nobody is allowed to leave early.",
+            "The invigilator said that nobody had been allowed to leave early.",
+            "The invigilator asked that nobody was allowed to leave early."
+          ],
+          "ans": 0,
+          "shortcut": "Simple Present passive ('is allowed') → Simple Past passive ('was allowed').",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Simple Present passive ('is allowed') → Simple Past passive ('was allowed'). Correct indirect: The invigilator said that nobody was allowed to leave early."
+        },
+        {
+          "_dbId": "t1_2027_08_e5",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_20",
+          "q": "Select the correct indirect form of the given sentence:\nSita said to Aman, \"Why were you absent last week?\"",
+          "opts": [
+            "Sita asked Aman why was he absent the previous week.",
+            "Sita asked Aman why he had been absent the previous week.",
+            "Sita asked Aman why he was absent last week.",
+            "Sita asked Aman that why he had been absent the previous week."
+          ],
+          "ans": 1,
+          "shortcut": "'were' → 'had been'; 'last week' → 'the previous week'; assertive order.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'were' → 'had been'; 'last week' → 'the previous week'; assertive order. Correct indirect: Sita asked Aman why he had been absent the previous week."
+        },
+        {
+          "_dbId": "t1_2027_08_e6",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_21",
+          "q": "Select the correct indirect form of the given sentence:\nThe captain said, \"Hurrah! We have won the championship.\"",
+          "opts": [
+            "The captain exclaimed with joy that they have won the championship.",
+            "The captain exclaimed with sorrow that they had won the championship.",
+            "The captain exclaimed with joy that they had won the championship.",
+            "The captain said hurrah that they had won the championship."
+          ],
+          "ans": 2,
+          "shortcut": "'Hurrah!' → 'exclaimed with joy'; Present Perfect → Past Perfect.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Hurrah!' → 'exclaimed with joy'; Present Perfect → Past Perfect. Correct indirect: The captain exclaimed with joy that they had won the championship."
+        },
+        {
+          "_dbId": "t1_2027_08_e7",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_22",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"I must finish this chapter tonight.\"",
+          "opts": [
+            "She said that she must finished that chapter that night.",
+            "She said that she had to finish this chapter tonight.",
+            "She said that she would finish that chapter that night.",
+            "She said that she had to finish that chapter that night."
+          ],
+          "ans": 3,
+          "shortcut": "Obligation 'must' → 'had to'; 'this' → 'that'; 'tonight' → 'that night'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Obligation 'must' → 'had to'; 'this' → 'that'; 'tonight' → 'that night'. Correct indirect: She said that she had to finish that chapter that night."
+        },
+        {
+          "_dbId": "t1_2027_08_e8",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_23",
+          "q": "Select the correct indirect form of the given sentence:\nHe said to me, \"Do you prefer online mocks or offline books?\"",
+          "opts": [
+            "He asked me whether I preferred online mocks or offline books.",
+            "He asked me whether I prefer online mocks or offline books.",
+            "He asked me that whether I preferred online mocks or offline books.",
+            "He asked me if did I prefer online mocks or offline books."
+          ],
+          "ans": 0,
+          "shortcut": "Choice question ('or') → 'whether'; Simple Present → Simple Past.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Choice question ('or') → 'whether'; Simple Present → Simple Past. Correct indirect: He asked me whether I preferred online mocks or offline books."
+        },
+        {
+          "_dbId": "t1_2027_08_e9",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_24",
+          "q": "Select the correct indirect form of the given sentence:\nThe professor said, \"Honesty is the best policy.\"",
+          "opts": [
+            "The professor said that honesty was the best policy.",
+            "The professor said that honesty is the best policy.",
+            "The professor said that honesty had been the best policy.",
+            "The professor told that honesty is the best policy."
+          ],
+          "ans": 1,
+          "shortcut": "Proverbs/idiomatic truths keep Simple Present tense.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Proverbs/idiomatic truths keep Simple Present tense. Correct indirect: The professor said that honesty is the best policy."
+        },
+        {
+          "_dbId": "t1_2027_08_e10",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_25",
+          "q": "Select the correct indirect form of the given sentence:\nMaya said, \"I could not attend the seminar due to rain.\"",
+          "opts": [
+            "Maya said that she can not attend the seminar due to rain.",
+            "Maya said that she had not could attend the seminar due to rain.",
+            "Maya said that she could not attend the seminar due to rain.",
+            "Maya said that she would not attend the seminar due to rain."
+          ],
+          "ans": 2,
+          "shortcut": "'could' does not change further in indirect speech.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'could' does not change further in indirect speech. Correct indirect: Maya said that she could not attend the seminar due to rain."
+        },
+        {
+          "_dbId": "t1_2027_08_e11",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_26",
+          "q": "Select the correct indirect form of the given sentence:\nThe guard said to the visitors, \"Keep your bags outside the hall.\"",
+          "opts": [
+            "The guard instructed the visitors to keep your bags outside the hall.",
+            "The guard instructed the visitors that keep their bags outside the hall.",
+            "The guard instructed to the visitors to keep their bags outside the hall.",
+            "The guard instructed the visitors to keep their bags outside the hall."
+          ],
+          "ans": 3,
+          "shortcut": "Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Imperative → 'instructed + obj + to + V1'; pronoun 'your' → 'their'. Correct indirect: The guard instructed the visitors to keep their bags outside the hall."
+        },
+        {
+          "_dbId": "t1_2027_08_e12",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_27",
+          "q": "Select the correct indirect form of the given sentence:\nArjun said, \"I had already solved this paper before.\"",
+          "opts": [
+            "Arjun said that he had already solved that paper before.",
+            "Arjun said that he has already solved that paper before.",
+            "Arjun said that he had already solved this paper before.",
+            "Arjun said that he already solved that paper before."
+          ],
+          "ans": 0,
+          "shortcut": "Past Perfect remains Past Perfect; 'this' → 'that'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Past Perfect remains Past Perfect; 'this' → 'that'. Correct indirect: Arjun said that he had already solved that paper before."
+        },
+        {
+          "_dbId": "t1_2027_08_e13",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_28",
+          "q": "Select the correct indirect form of the given sentence:\nShe said to him, \"Will you help me with data interpretation?\"",
+          "opts": [
+            "She asked him if he will help her with data interpretation.",
+            "She asked him if he would help her with data interpretation.",
+            "She asked him whether would he help her with data interpretation.",
+            "She told him if he would help her with data interpretation."
+          ],
+          "ans": 1,
+          "shortcut": "'Will' → 'would'; 'you' → 'he'; 'me' → 'her'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Will' → 'would'; 'you' → 'he'; 'me' → 'her'. Correct indirect: She asked him if he would help her with data interpretation."
+        },
+        {
+          "_dbId": "t1_2027_08_e14",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_29",
+          "q": "Select the correct indirect form of the given sentence:\nThe Principal said, \"Two and two make four.\"",
+          "opts": [
+            "The Principal said that two and two made four.",
+            "The Principal said that two and two had made four.",
+            "The Principal said that two and two make four.",
+            "The Principal told that two and two make four."
+          ],
+          "ans": 2,
+          "shortcut": "Mathematical truth remains in Simple Present.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Mathematical truth remains in Simple Present. Correct indirect: The Principal said that two and two make four."
+        },
+        {
+          "_dbId": "t1_2027_08_e15",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_30",
+          "q": "Select the correct indirect form of the given sentence:\nKaran said, \"I am going to Delhi next week.\"",
+          "opts": [
+            "Karan said that he is going to Delhi the following week.",
+            "Karan said that he was going to Delhi next week.",
+            "Karan said that he had gone to Delhi the following week.",
+            "Karan said that he was going to Delhi the following week."
+          ],
+          "ans": 3,
+          "shortcut": "'am going' → 'was going'; 'next week' → 'the following week'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'am going' → 'was going'; 'next week' → 'the following week'. Correct indirect: Karan said that he was going to Delhi the following week."
+        },
+        {
+          "_dbId": "t1_2027_08_e16",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_31",
+          "q": "Select the correct indirect form of the given sentence:\nHe said to his friend, \"Good morning! How are you?\"",
+          "opts": [
+            "He greeted his friend and asked how he was.",
+            "He wished his friend good morning and asked how was he.",
+            "He said good morning to his friend and asked how he is.",
+            "He greeted his friend and asked that how he was."
+          ],
+          "ans": 0,
+          "shortcut": "Greeting + Wh-question → 'greeted ... and asked how he was' (assertive order).",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Greeting + Wh-question → 'greeted ... and asked how he was' (assertive order). Correct indirect: He greeted his friend and asked how he was."
+        },
+        {
+          "_dbId": "t1_2027_08_e17",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_32",
+          "q": "Select the correct indirect form of the given sentence:\nThe notice says, \"Candidates must carry an original photo ID.\"",
+          "opts": [
+            "The notice said that candidates must carry an original photo ID.",
+            "The notice says that candidates must carry an original photo ID.",
+            "The notice says that candidates had to carry an original photo ID.",
+            "The notice says that candidates should have carried an original photo ID."
+          ],
+          "ans": 1,
+          "shortcut": "Present reporting verb 'says' → no tense change.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Present reporting verb 'says' → no tense change. Correct indirect: The notice says that candidates must carry an original photo ID."
+        },
+        {
+          "_dbId": "t1_2027_08_e18",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_33",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"I wish I were an Income Tax Inspector.\"",
+          "opts": [
+            "She said that she wishes she were an Income Tax Inspector.",
+            "She wished that she is an Income Tax Inspector.",
+            "She wished that she were an Income Tax Inspector.",
+            "She said that she had wished she was an Income Tax Inspector."
+          ],
+          "ans": 2,
+          "shortcut": "Unreal subjunctive 'were' remains unchanged in indirect speech.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Unreal subjunctive 'were' remains unchanged in indirect speech. Correct indirect: She wished that she were an Income Tax Inspector."
+        },
+        {
+          "_dbId": "t1_2027_08_e19",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_34",
+          "q": "Select the correct indirect form of the given sentence:\nThe student said to the teacher, \"May I come in, Sir?\"",
+          "opts": [
+            "The student asked the teacher respectfully that if he might come in.",
+            "The student respectfully asked the teacher if he may come in.",
+            "The student told the teacher respectfully if he might come in.",
+            "The student respectfully asked the teacher if he might come in."
+          ],
+          "ans": 3,
+          "shortcut": "'Sir' → 'respectfully'; 'May' → 'might'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Sir' → 'respectfully'; 'May' → 'might'. Correct indirect: The student respectfully asked the teacher if he might come in."
+        },
+        {
+          "_dbId": "t1_2027_08_e20",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_35",
+          "q": "Select the correct indirect form of the given sentence:\nRavi said, \"I saw this documentary two days ago.\"",
+          "opts": [
+            "Ravi said that he had seen that documentary two days before.",
+            "Ravi said that he saw that documentary two days before.",
+            "Ravi said that he had seen this documentary two days ago.",
+            "Ravi said that he has seen that documentary two days before."
+          ],
+          "ans": 0,
+          "shortcut": "Simple Past → Past Perfect; 'this' → 'that'; 'ago' → 'before'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Simple Past → Past Perfect; 'this' → 'that'; 'ago' → 'before'. Correct indirect: Ravi said that he had seen that documentary two days before."
+        },
+        {
+          "_dbId": "t1_2027_08_e21",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_36",
+          "q": "Select the correct indirect form of the given sentence:\nThe manager said to the staff, \"We should reduce turnaround time.\"",
+          "opts": [
+            "The manager told the staff that we should reduce turnaround time.",
+            "The manager told the staff that they should reduce turnaround time.",
+            "The manager said to the staff that they would reduce turnaround time.",
+            "The manager told to the staff that they should reduce turnaround time."
+          ],
+          "ans": 1,
+          "shortcut": "'said to' → 'told' (no 'to'); 'should' stays 'should'; 'we' → 'they'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'said to' → 'told' (no 'to'); 'should' stays 'should'; 'we' → 'they'. Correct indirect: The manager told the staff that they should reduce turnaround time."
+        },
+        {
+          "_dbId": "t1_2027_08_e22",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_37",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"How swiftly the exam timer runs out!\"",
+          "opts": [
+            "She exclaimed that how swiftly the exam timer ran out.",
+            "She exclaimed that the exam timer runs out very swiftly.",
+            "She exclaimed that the exam timer ran out very swiftly.",
+            "She asked how swiftly the exam timer ran out."
+          ],
+          "ans": 2,
+          "shortcut": "'How + adv' → 'exclaimed that ... + verb(past) + very + adv'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'How + adv' → 'exclaimed that ... + verb(past) + very + adv'. Correct indirect: She exclaimed that the exam timer ran out very swiftly."
+        },
+        {
+          "_dbId": "t1_2027_08_e23",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_38",
+          "q": "Select the correct indirect form of the given sentence:\nHe said to me, \"Dont forget to revise your mistake sheet.\"",
+          "opts": [
+            "He reminded me to not forget to revise my mistake sheet.",
+            "He reminded me not to forget to revise your mistake sheet.",
+            "He told me don't forget to revise my mistake sheet.",
+            "He reminded me not to forget to revise my mistake sheet."
+          ],
+          "ans": 3,
+          "shortcut": "'Don't forget' → 'reminded + obj + not to forget'; 'your' → 'my'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "'Don't forget' → 'reminded + obj + not to forget'; 'your' → 'my'. Correct indirect: He reminded me not to forget to revise my mistake sheet."
+        },
+        {
+          "_dbId": "t1_2027_08_e24",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_39",
+          "q": "Select the correct indirect form of the given sentence:\nPriya said, \"I was reading the newspaper when the bell rang.\"",
+          "opts": [
+            "Priya said that she had been reading the newspaper when the bell rang.",
+            "Priya said that she was reading the newspaper when the bell had rung.",
+            "Priya said that she has been reading the newspaper when the bell rang.",
+            "Priya said that she read the newspaper when the bell rang."
+          ],
+          "ans": 0,
+          "shortcut": "Past Continuous → Past Perfect Continuous in indirect speech.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Past Continuous → Past Perfect Continuous in indirect speech. Correct indirect: Priya said that she had been reading the newspaper when the bell rang."
+        },
+        {
+          "_dbId": "t1_2027_08_e25",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "patternId": "eng_narr_40",
+          "q": "Select the correct indirect form of the given sentence:\nThe examiner said, \"Stop writing immediately.\"",
+          "opts": [
+            "The examiner ordered them stop writing immediately.",
+            "The examiner ordered them to stop writing immediately.",
+            "The examiner ordered that stop writing immediately.",
+            "The examiner requested them stopping writing immediately."
+          ],
+          "ans": 1,
+          "shortcut": "Direct command → 'ordered + obj + to + V1'.",
+          "shortcutWhy": "Narration Transformation",
+          "sol": "Direct command → 'ordered + obj + to + V1'. Correct indirect: The examiner ordered them to stop writing immediately."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_08_g1",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_13",
+          "q": "Who founded the Slave (Mamluk) Dynasty in Delhi in 1206 CE?",
+          "opts": [
+            "Iltutmish",
+            "Qutb-ud-din Aibak",
+            "Balban",
+            "Alauddin Khilji"
+          ],
+          "ans": 1,
+          "shortcut": "Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE",
+          "shortcutWhy": "History Core",
+          "sol": "Qutb-ud-din Aibak (Lakh Baksh) founded the Delhi Sultanate in 1206 CE."
+        },
+        {
+          "_dbId": "t1_2027_08_g2",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_14",
+          "q": "Which Delhi Sultan introduced the 'Iqta' system and issued silver 'Tanka' and copper 'Jital' coins?",
+          "opts": [
+            "Qutb-ud-din Aibak",
+            "Iltutmish",
+            "Balban",
+            "Muhammad bin Tughlaq"
+          ],
+          "ans": 1,
+          "shortcut": "Iltutmish organized the Iqta system, formed Turkan-i-Chahalgani, and standardized Tanka/Jital",
+          "shortcutWhy": "History Core",
+          "sol": "Iltutmish organized the Iqta system, formed Turkan-i-Chahalgani, and standardized Tanka/Jital."
+        },
+        {
+          "_dbId": "t1_2027_08_g3",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_15",
+          "q": "Which Sultan introduced market control reforms, 'Dagh' (branding of horses), and 'Chehra' (descriptive roll of soldiers)?",
+          "opts": [
+            "Balban",
+            "Alauddin Khilji",
+            "Ghiyasuddin Tughlaq",
+            "Firoz Shah Tughlaq"
+          ],
+          "ans": 1,
+          "shortcut": "Alauddin Khilji introduced strict price control (Shahna-i-Mandi) and military reforms (Dagh & Chehra)",
+          "shortcutWhy": "History Core",
+          "sol": "Alauddin Khilji introduced strict price control (Shahna-i-Mandi) and military reforms (Dagh & Chehra)."
+        },
+        {
+          "_dbId": "t1_2027_08_g4",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_16",
+          "q": "Who shifted his capital from Delhi to Daulatabad (Devagiri) and introduced token copper currency?",
+          "opts": [
+            "Alauddin Khilji",
+            "Muhammad bin Tughlaq",
+            "Firoz Shah Tughlaq",
+            "Sikandar Lodi"
+          ],
+          "ans": 1,
+          "shortcut": "Muhammad bin Tughlaq's famous failed experiments included the capital transfer and token currency",
+          "shortcutWhy": "History Core",
+          "sol": "Muhammad bin Tughlaq's famous failed experiments included the capital transfer and token currency."
+        },
+        {
+          "_dbId": "t1_2027_08_g5",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_17",
+          "q": "The Vijayanagara Empire was founded in 1336 CE by which two brothers?",
+          "opts": [
+            "Krishnadevaraya and Achyuta",
+            "Harihara I and Bukka Raya I",
+            "Deva Raya I and II",
+            "Rama Raya and Tirumala"
+          ],
+          "ans": 1,
+          "shortcut": "Harihara and Bukka of the Sangama dynasty founded Vijayanagara on the Tungabhadra river",
+          "shortcutWhy": "History Core",
+          "sol": "Harihara and Bukka of the Sangama dynasty founded Vijayanagara on the Tungabhadra river."
+        },
+        {
+          "_dbId": "t1_2027_08_g6",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_18",
+          "q": "The Telugu classic 'Amuktamalyada' was authored by which Vijayanagara emperor?",
+          "opts": [
+            "Harihara II",
+            "Deva Raya II",
+            "Krishnadevaraya",
+            "Saluva Narasimha"
+          ],
+          "ans": 2,
+          "shortcut": "Krishnadevaraya (Tuluva dynasty) wrote Amuktamalyada in Telugu and Jambavati Kalyanam in Sanskrit",
+          "shortcutWhy": "History Core",
+          "sol": "Krishnadevaraya (Tuluva dynasty) wrote Amuktamalyada in Telugu and Jambavati Kalyanam in Sanskrit."
+        },
+        {
+          "_dbId": "t1_2027_08_g7",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_19",
+          "q": "The First Battle of Panipat (1526) was fought between Babur and whom?",
+          "opts": [
+            "Rana Sanga",
+            "Ibrahim Lodi",
+            "Hemu",
+            "Sher Shah Suri"
+          ],
+          "ans": 1,
+          "shortcut": "Babur defeated Ibrahim Lodi in 1526 using artillery and Tulughma tactics, founding the Mughal Empire",
+          "shortcutWhy": "History Core",
+          "sol": "Babur defeated Ibrahim Lodi in 1526 using artillery and Tulughma tactics, founding the Mughal Empire."
+        },
+        {
+          "_dbId": "t1_2027_08_g8",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_20",
+          "q": "Who built the Grand Trunk Road (Sadak-i-Azam) and introduced the silver 'Rupiya'?",
+          "opts": [
+            "Babur",
+            "Humayun",
+            "Sher Shah Suri",
+            "Akbar"
+          ],
+          "ans": 2,
+          "shortcut": "Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya",
+          "shortcutWhy": "History Core",
+          "sol": "Sher Shah Suri built the Grand Trunk Road and standardized the silver Rupiya."
+        },
+        {
+          "_dbId": "t1_2027_08_g9",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_21",
+          "q": "Akbar's revenue system 'Dahsala' (Zabti system) was designed by which minister?",
+          "opts": [
+            "Birbal",
+            "Raja Todar Mal",
+            "Abul Fazl",
+            "Raja Man Singh"
+          ],
+          "ans": 1,
+          "shortcut": "Raja Todar Mal formulated the Dahsala revenue assessment system in 1580",
+          "shortcutWhy": "History Core",
+          "sol": "Raja Todar Mal formulated the Dahsala revenue assessment system in 1580."
+        },
+        {
+          "_dbId": "t1_2027_08_g10",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_22",
+          "q": "In which year did Akbar abolish the 'Jizya' tax on non-Muslims?",
+          "opts": [
+            "1556",
+            "1564",
+            "1575",
+            "1582"
+          ],
+          "ans": 1,
+          "shortcut": "Akbar abolished Pilgrimage Tax (1563) and Jizya (1564); he founded Din-i-Ilahi in 1582",
+          "shortcutWhy": "History Core",
+          "sol": "Akbar abolished Pilgrimage Tax (1563) and Jizya (1564); he founded Din-i-Ilahi in 1582."
+        },
+        {
+          "_dbId": "t1_2027_08_g11",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_23",
+          "q": "Which Mughal emperor's reign is considered the 'Golden Age of Mughal Painting'?",
+          "opts": [
+            "Akbar",
+            "Jahangir",
+            "Shah Jahan",
+            "Aurangzeb"
+          ],
+          "ans": 1,
+          "shortcut": "Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture",
+          "shortcutWhy": "History Core",
+          "sol": "Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture."
+        },
+        {
+          "_dbId": "t1_2027_08_g12",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_24",
+          "q": "The Treaty of Purandar (1665) was signed between Chhatrapati Shivaji Maharaj and whom?",
+          "opts": [
+            "Shaista Khan",
+            "Raja Jai Singh I",
+            "Afzal Khan",
+            "Aurangzeb personally"
+          ],
+          "ans": 1,
+          "shortcut": "Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665",
+          "shortcutWhy": "History Core",
+          "sol": "Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665."
+        },
+        {
+          "_dbId": "t1_2027_08_g13",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_25",
+          "q": "The Battle of Plassey (1757) was fought between the British East India Company and which Nawab of Bengal?",
+          "opts": [
+            "Mir Qasim",
+            "Siraj-ud-Daulah",
+            "Alivardi Khan",
+            "Shuja-ud-Daulah"
+          ],
+          "ans": 1,
+          "shortcut": "Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey",
+          "shortcutWhy": "History Core",
+          "sol": "Robert Clive defeated Nawab Siraj-ud-Daulah on 23 June 1757 at Plassey."
+        },
+        {
+          "_dbId": "t1_2027_08_g14",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_26",
+          "q": "The Battle of Buxar (1764) was led on the British side by whom?",
+          "opts": [
+            "Robert Clive",
+            "Hector Munro",
+            "Warren Hastings",
+            "Lord Cornwallis"
+          ],
+          "ans": 1,
+          "shortcut": "Major Hector Munro defeated the combined forces of Mir Qasim, Shuja-ud-Daulah, and Shah Alam II",
+          "shortcutWhy": "History Core",
+          "sol": "Major Hector Munro defeated the combined forces of Mir Qasim, Shuja-ud-Daulah, and Shah Alam II."
+        },
+        {
+          "_dbId": "t1_2027_08_g15",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_27",
+          "q": "Which Governor-General introduced the Permanent Settlement of Bengal in 1793?",
+          "opts": [
+            "Warren Hastings",
+            "Lord Cornwallis",
+            "Lord Wellesley",
+            "Lord Dalhousie"
+          ],
+          "ans": 1,
+          "shortcut": "Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793",
+          "shortcutWhy": "History Core",
+          "sol": "Lord Cornwallis introduced the Permanent Settlement (Zamindari System) in 1793."
+        },
+        {
+          "_dbId": "t1_2027_08_g16",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_28",
+          "q": "Who introduced the 'Subsidiary Alliance' policy in British India?",
+          "opts": [
+            "Lord Cornwallis",
+            "Lord Wellesley",
+            "Lord Hastings",
+            "Lord Dalhousie"
+          ],
+          "ans": 1,
+          "shortcut": "Lord Wellesley introduced Subsidiary Alliance (1798); the Nizam of Hyderabad was the first to sign",
+          "shortcutWhy": "History Core",
+          "sol": "Lord Wellesley introduced Subsidiary Alliance (1798); the Nizam of Hyderabad was the first to sign."
+        },
+        {
+          "_dbId": "t1_2027_08_g17",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_29",
+          "q": "Which Governor-General abolished Sati in 1829 with the support of Raja Ram Mohan Roy?",
+          "opts": [
+            "Lord Hastings",
+            "Lord William Bentinck",
+            "Lord Dalhousie",
+            "Lord Canning"
+          ],
+          "ans": 1,
+          "shortcut": "Lord William Bentinck passed Bengal Sati Regulation XVII of 1829",
+          "shortcutWhy": "History Core",
+          "sol": "Lord William Bentinck passed Bengal Sati Regulation XVII of 1829."
+        },
+        {
+          "_dbId": "t1_2027_08_g18",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_30",
+          "q": "Who introduced the 'Doctrine of Lapse' and started the first railway line in India (Bombay to Thane, 1853)?",
+          "opts": [
+            "Lord Wellesley",
+            "Lord William Bentinck",
+            "Lord Dalhousie",
+            "Lord Curzon"
+          ],
+          "ans": 2,
+          "shortcut": "Lord Dalhousie (1848–1856) introduced Doctrine of Lapse (Satara first in 1848), railways, and telegraph",
+          "shortcutWhy": "History Core",
+          "sol": "Lord Dalhousie (1848–1856) introduced Doctrine of Lapse (Satara first in 1848), railways, and telegraph."
+        },
+        {
+          "_dbId": "t1_2027_08_g19",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_31",
+          "q": "Who founded the Brahmo Samaj in 1828?",
+          "opts": [
+            "Swami Dayananda Saraswati",
+            "Raja Ram Mohan Roy",
+            "Ishwar Chandra Vidyasagar",
+            "Keshab Chandra Sen"
+          ],
+          "ans": 1,
+          "shortcut": "Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828",
+          "shortcutWhy": "History Core",
+          "sol": "Raja Ram Mohan Roy founded Brahmo Sabha (later Brahmo Samaj) in Calcutta in 1828."
+        },
+        {
+          "_dbId": "t1_2027_08_g20",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_32",
+          "q": "Who founded the Arya Samaj in Bombay in 1875 and gave the slogan 'Go back to the Vedas'?",
+          "opts": [
+            "Swami Vivekananda",
+            "Swami Dayananda Saraswati",
+            "Atmaram Pandurang",
+            "Jyotirao Phule"
+          ],
+          "ans": 1,
+          "shortcut": "Swami Dayananda Saraswati founded Arya Samaj (1875) and wrote Satyarth Prakash",
+          "shortcutWhy": "History Core",
+          "sol": "Swami Dayananda Saraswati founded Arya Samaj (1875) and wrote Satyarth Prakash."
+        },
+        {
+          "_dbId": "t1_2027_08_g21",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_33",
+          "q": "Who led the Revolt of 1857 in Bihar (Jagdishpur)?",
+          "opts": [
+            "Nana Saheb",
+            "Tantia Tope",
+            "Kunwar Singh",
+            "Begum Hazrat Mahal"
+          ],
+          "ans": 2,
+          "shortcut": "Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar",
+          "shortcutWhy": "History Core",
+          "sol": "Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar."
+        },
+        {
+          "_dbId": "t1_2027_08_g22",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_34",
+          "q": "Who was the Viceroy of India when the Indian National Congress (INC) was founded in 1885?",
+          "opts": [
+            "Lord Ripon",
+            "Lord Dufferin",
+            "Lord Lytton",
+            "Lord Curzon"
+          ],
+          "ans": 1,
+          "shortcut": "Lord Dufferin was Viceroy; A",
+          "shortcutWhy": "History Core",
+          "sol": "Lord Dufferin was Viceroy; A.O. Hume founded INC and W.C. Bonnerjee was its first President."
+        },
+        {
+          "_dbId": "t1_2027_08_g23",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_35",
+          "q": "Who presided over the historic 1907 Surat Session of INC where the Moderate–Extremist split occurred?",
+          "opts": [
+            "Dadabhai Naoroji",
+            "Rash Behari Ghosh",
+            "Bal Gangadhar Tilak",
+            "Gopal Krishna Gokhale"
+          ],
+          "ans": 1,
+          "shortcut": "Rash Behari Ghosh presided over the 1907 Surat Session",
+          "shortcutWhy": "History Core",
+          "sol": "Rash Behari Ghosh presided over the 1907 Surat Session."
+        },
+        {
+          "_dbId": "t1_2027_08_g24",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_36",
+          "q": "Who was the first woman President of the Indian National Congress (1917 Calcutta Session)?",
+          "opts": [
+            "Sarojini Naidu",
+            "Annie Besant",
+            "Nellie Sengupta",
+            "Vijaya Lakshmi Pandit"
+          ],
+          "ans": 1,
+          "shortcut": "Annie Besant (1917) was the first woman President; Sarojini Naidu (1925 Kanpur) was the first Indian woman President",
+          "shortcutWhy": "History Core",
+          "sol": "Annie Besant (1917) was the first woman President; Sarojini Naidu (1925 Kanpur) was the first Indian woman President."
+        },
+        {
+          "_dbId": "t1_2027_08_g25",
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "patternId": "gs_his_37",
+          "q": "The Lucknow Pact (1916) between INC and the Muslim League was presided over by whom?",
+          "opts": [
+            "Annie Besant",
+            "Ambica Charan Mazumdar",
+            "Madan Mohan Malaviya",
+            "Motilal Nehru"
+          ],
+          "ans": 1,
+          "shortcut": "A",
+          "shortcutWhy": "History Core",
+          "sol": "A.C. Mazumdar presided over the 1916 Lucknow Session (also reuniting Moderates and Extremists)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+import { create } from 'zustand';
+import {
+  type DailyHours,
+  type LegacyCompatibleState,
+  type ThemeMode,
+  type TierMode,
+  getIstDateStr,
+} from '@/lib/types';
+
+const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
+const HRS_KEY = 'cgl_buddy_daily_hours_v135';
+const TIP_KEY = 'cgl_v139_tip_dismissed';
+
+const DEFAULT_STATE: LegacyCompatibleState = {
+  theme: 'dark',
+  tierMode: 'T1',
+  hunterName: 'Aspirant',
+  streak: 1,
+  totalSolved: 0,
+  totalCorrect: 0,
+  totalTimeSec: 0,
+  todaySolvedDate: getIstDateStr(),
+  todaySolvedCount: 0,
+  projectedTier2: 0,
+  targetExamDate: '2027-09-15',
+  shadows: [],
+  mockHistory: [],
+  patternStats: {},
+  owsProgress: {},
+};
+
+function readLegacyState(): LegacyCompatibleState {
+  try {
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    const parsed = JSON.parse(raw) as Partial<LegacyCompatibleState>;
+    const merged: LegacyCompatibleState = {
+      ...DEFAULT_STATE,
+      ...parsed,
+      shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
+      mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
+      patternStats: parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
+      owsProgress: parsed.owsProgress && typeof parsed.owsProgress === 'object' ? parsed.owsProgress : {},
+    };
+    if (merged.targetExamDate === '2027-02-15') merged.targetExamDate = '2027-09-15';
+    return merged;
+  } catch {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+function readDailyHours(): DailyHours {
+  try {
+    const h = Number(localStorage.getItem(HRS_KEY) || 4);
+    if (h === 2 || h === 4 || h === 6) return h;
+  } catch {
+    // ignore
+  }
+  return 4;
+}
+
+function applyThemeToDom(theme: ThemeMode) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.backgroundColor =
+    theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', theme === 'light' ? '#f5f6f8' : theme === 'sepia' ? '#f4efe4' : '#0d1117');
+  }
+}
+
+function writeLegacyPatch(patch: Partial<LegacyCompatibleState>) {
+  try {
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    const cur = raw ? JSON.parse(raw) : {};
+    localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify({ ...cur, ...patch }));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+interface AuthSessionInfo {
+  userId: string;
+  email: string;
+}
+
+interface AppStore extends LegacyCompatibleState {
+  dailyHours: DailyHours;
+  tipDismissed: boolean;
+  authOpen: boolean;
+  usernamePromptOpen: boolean;
+  session: AuthSessionInfo | null;
+  setTheme: (theme: ThemeMode) => void;
+  cycleTheme: () => void;
+  setTierMode: (tier: TierMode) => void;
+  setDailyHours: (hours: DailyHours) => void;
+  setUsername: (name: string) => void;
+  dismissTip: () => void;
+  setAuthOpen: (open: boolean) => void;
+  setUsernamePromptOpen: (open: boolean) => void;
+  setSession: (session: AuthSessionInfo | null) => void;
+}
+
+const initial = readLegacyState();
+applyThemeToDom(initial.theme);
+
+export const useAppStore = create<AppStore>((set, get) => ({
+  ...initial,
+  dailyHours: readDailyHours(),
+  tipDismissed: (() => {
+    try {
+      return localStorage.getItem(TIP_KEY) === '1';
+    } catch {
+      return false;
+    }
+  })(),
+  authOpen: false,
+  usernamePromptOpen: false,
+  session: null,
+
+  setTheme: (theme) => {
+    applyThemeToDom(theme);
+    try {
+      localStorage.setItem('cgl_theme', theme);
+    } catch {
+      // ignore
+    }
+    writeLegacyPatch({ theme });
+    set({ theme });
+  },
+
+  cycleTheme: () => {
+    const cur = get().theme;
+    const next: ThemeMode = cur === 'dark' ? 'light' : cur === 'light' ? 'sepia' : 'dark';
+    get().setTheme(next);
+  },
+
+  setTierMode: (tierMode) => {
+    writeLegacyPatch({ tierMode });
+    set({ tierMode });
+  },
+
+  setDailyHours: (dailyHours) => {
+    try {
+      localStorage.setItem(HRS_KEY, String(dailyHours));
+    } catch {
+      // ignore
+    }
+    set({ dailyHours });
+  },
+
+  setUsername: (raw) => {
+    const clean = raw.trim().slice(0, 24);
+    if (clean.length < 2) return;
+    writeLegacyPatch({ hunterName: clean });
+    set({ hunterName: clean });
+  },
+
+  dismissTip: () => {
+    try {
+      localStorage.setItem(TIP_KEY, '1');
+    } catch {
+      // ignore
+    }
+    set({ tipDismissed: true });
+  },
+
+  setAuthOpen: (authOpen) => set({ authOpen }),
+  setUsernamePromptOpen: (usernamePromptOpen) => set({ usernamePromptOpen }),
+  setSession: (session) => set({ session }),
+}));
