@@ -159,11 +159,11 @@ export function VaultPage() {
     });
   }, [pyqSource, remoteSearch, pinnacle, qText, topicFilter]);
 
-  const copyFormulaText = async (text: string) => {
+  const copyFormulaText = async (text: string, label = 'Formula copied') => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
-        emitToast('Formula copied', 'success');
+        emitToast(label, 'success');
         return;
       }
       const ta = document.createElement('textarea');
@@ -175,7 +175,7 @@ export function VaultPage() {
       ta.select();
       const ok = document.execCommand('copy');
       ta.remove();
-      if (ok) emitToast('Formula copied', 'success');
+      if (ok) emitToast(label, 'success');
       else emitToast('Copy failed — select text manually', 'warning');
     } catch {
       emitToast('Copy failed — select text manually', 'warning');
@@ -338,7 +338,7 @@ export function VaultPage() {
                         {p.topic}
                         {p.year ? ` · ${p.year}` : ''}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="inline-flex items-center overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                         <button
                           type="button"
                           onClick={() =>
@@ -354,7 +354,8 @@ export function VaultPage() {
                               shortcut: p.shortcut,
                             })
                           }
-                          className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px]"
+                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-medium"
+                          style={{ borderColor: 'var(--border)' }}
                         >
                           <Star
                             className="h-3 w-3"
@@ -366,8 +367,19 @@ export function VaultPage() {
                         </button>
                         <button
                           type="button"
+                          onClick={() => void copyFormulaText(`${p.q}\n${p.opts.map((o, oi) => `${String.fromCharCode(65 + oi)}) ${o}`).join('\n')}`, 'Question copied')}
+                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-medium"
+                          style={{ borderColor: 'var(--border)' }}
+                          aria-label="Copy question"
+                          title="Copy question & options"
+                        >
+                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          Copy
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => setOpenSol((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                          className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                          className="btn-ghost rounded-none px-2.5 py-1 text-[11px] font-semibold"
                         >
                           {isOpen ? 'Hide Answer' : 'Show Answer'}
                         </button>

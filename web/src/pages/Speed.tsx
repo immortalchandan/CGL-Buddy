@@ -425,7 +425,22 @@ export function SpeedPage() {
             <div className="grid grid-cols-3 py-2.5 text-center">
               <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Time left</div>
-                <div className="font-display tabular-nums text-lg font-bold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
+                <div className="font-display tabular-nums mt-0.5 inline-flex items-center justify-center gap-1.5 text-lg font-bold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
+                  <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0">
+                    <circle cx="10" cy="10" r="8" fill="none" stroke="var(--surface-2)" strokeWidth="2.4" />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="8"
+                      fill="none"
+                      stroke={timeLeft <= 10 ? 'var(--danger)' : timeLeft <= 25 ? 'var(--warning)' : 'var(--accent)'}
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeDasharray={2 * Math.PI * 8}
+                      strokeDashoffset={2 * Math.PI * 8 * (1 - Math.max(0, Math.min(1, timeLeft / 60)))}
+                      transform="rotate(-90 10 10)"
+                    />
+                  </svg>
                   {timeLeft}s
                 </div>
               </div>

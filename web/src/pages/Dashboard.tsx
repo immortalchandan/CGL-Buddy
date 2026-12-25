@@ -648,11 +648,22 @@ export function Dashboard() {
         {/* Right Glanceable Column */}
         <div className="space-y-4">
           {/* Daily Target Ring + 14-Day Heatmap */}
-          <section className="studio-card space-y-3 p-4">
+          <section
+            className="studio-card space-y-3 p-4"
+            style={targetPct >= 100 ? { borderColor: 'var(--success-border)' } : undefined}
+          >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                  Today&apos;s target
+                <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  <span>Today&apos;s target</span>
+                  {targetPct >= 100 && (
+                    <span
+                      className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                      style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+                    >
+                      Goal complete
+                    </span>
+                  )}
                 </div>
                 <div className="tabular-nums mt-0.5 text-lg font-bold tracking-tight">
                   {solvedToday} / {qTarget} Qs

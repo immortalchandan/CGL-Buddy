@@ -59,14 +59,22 @@ const ROUTE_TITLES: Record<string, string> = {
   '/ows': 'Blackbook OWS',
 };
 
+const prefetchedRoutes = new Set<string>();
+function prefetchRoute(to: string) {
+  if (prefetchedRoutes.has(to)) return;
+  prefetchedRoutes.add(to);
+  if (to === '/mocks') void import('@/pages/Mocks');
+  else if (to === '/practice') void import('@/pages/Practice');
+  else if (to === '/speed') void import('@/pages/Speed');
+  else if (to === '/vault') void import('@/pages/Vault');
+  else if (to === '/mistakes') void import('@/pages/Mistakes');
+  else if (to === '/ows') void import('@/pages/Ows');
+}
+
 function BrandLogo() {
   return (
     <span
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white shadow-sm"
-      style={{
-        background: 'linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #818cf8 100%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px rgba(79,70,229,0.28)',
-      }}
+      className="brand-logo inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white shadow-sm"
       aria-hidden="true"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -206,6 +214,8 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
+              onMouseEnter={() => prefetchRoute(item.to)}
+              onPointerDown={() => prefetchRoute(item.to)}
               aria-label={collapsed ? item.label : undefined}
               className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
                 collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
@@ -246,6 +256,8 @@ export function Layout() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onPointerDown={() => prefetchRoute(item.to)}
                 aria-label={collapsed ? item.label : undefined}
                 className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
                   collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
@@ -483,6 +495,7 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
+              onPointerDown={() => prefetchRoute(item.to)}
               className="touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-colors md:gap-1 md:py-2 md:text-[11px]"
               style={({ isActive }) => ({
                 backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
