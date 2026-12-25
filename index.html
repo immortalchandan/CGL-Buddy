@@ -11355,6 +11355,8 @@ html, body {
   }
 
   let state = loadState();
+  window.state = state;
+  window.getAppState = function() { return state; };
 
   let _lastBackupWriteTs = 0;
   function flushBackupSnapshot(serializedOverride = null) {
@@ -11368,6 +11370,7 @@ html, body {
   window.addEventListener('pagehide', () => flushBackupSnapshot());
 
   function saveState() {
+    window.state = state;
     state._schemaVer = APP_SCHEMA_VERSION;
     state._updatedAt = Date.now();
     if (Array.isArray(state.answeredDbIds) && state.answeredDbIds.length > 1) {
@@ -12911,6 +12914,7 @@ html, body {
     currentQ: null, answered: false, qStartTs: 0, timerId: null,
     sessionCount: 0, sessionCorrect: 0, sessionTime: 0, streak: 0, targetCount: 10
   };
+  window.dgState = dgState;
 
   function populatePatternSelect() {
     const subj = $('dungeonSubjectSel').value;
@@ -12994,6 +12998,7 @@ html, body {
     switchTab('dungeon');
     clearInterval(dgState.timerId);
     dgState.active = false;
+    if (typeof smartQueue !== 'undefined') smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
     window._dgPendingMode = 'topic';
     smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
 
@@ -13133,6 +13138,7 @@ html, body {
     if ($('dgGoalChip')) $('dgGoalChip').textContent = dgState.mode === 'mastery' ? `Target: 8/10 Acc & ≤${budget}s` : 'Unlimited Mode';
     $('dgHintBox').style.display = 'none';
     dgState.hintStep = 0;
+    dgState._hint3Confirmed = false;
     $('dgHintBtn').innerHTML = '<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-bulb"/></svg> Formula Hint';
     $('dgSolutionBox').style.display = 'none';
     $('dgActions').style.display = 'none';
@@ -13254,7 +13260,7 @@ html, body {
   window.rg = rg;
   window.renderRedGateQ = function() { if (typeof renderRedGateQuestion === 'function') renderRedGateQuestion(); };
   window.finishRedGatePublic = function() { if (typeof finishRedGate === 'function') finishRedGate(); };
-  window.launchRedGateSectionPublic = function(idx) { if (typeof launchRedGateSection === 'function') launchRedGateSection(idx); };
+  window.launchRedGateSectionPublic = function(idx) { if (typeof loadRedGateSection === 'function') loadRedGateSection(idx); };
 
   async function startRedGate() {
     rg.paperId = null;
@@ -13328,6 +13334,7 @@ html, body {
 
   window.__v86LaunchPaper = async function(paper, _unused, singleSubject) {
     if (!paper || !Array.isArray(paper.sections) || !paper.sections.length) return;
+    if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     const fmt = (String(paper.tier || 'T1').toUpperCase().indexOf('2') !== -1) ? 'T2' : 'T1';
     const agiBonus = (state && state.stats && state.stats.AGI) ? (state.stats.AGI - 1) * 5 : 0;
     const defaultTargetPerSec = 25;
@@ -13433,7 +13440,9 @@ html, body {
       const s = String(Math.max(0, rg.timeLeft) % 60).padStart(2, '0');
       $('rgTimerPill').innerHTML = `<svg class="ico ico-sm" aria-hidden="true"><use href="#ico-clock"/></svg> ${m}:${s}`;
       if (rg.timeLeft <= 0) {
-        toast(`🔒 Time's up! ${sec.name} locked.`);
+        if (typeof closeModal === 'function') { try { closeModal(); } catch(_) {} }
+        const _m = document.getElementById('appModal'); if (_m) _m.classList.remove('open');
+        toast(`Time's up! ${sec.name} locked.`);
         advanceRedGateSection();
       }
     }, 1000);
@@ -13800,7 +13809,8 @@ html, body {
         toast('No slow facts recorded yet — practicing mixed speed facts!');
       }
     }
-    if (type === 'squares' || (type === 'slow' && Math.random() < 0.34)) {
+    const _slowRoll = type === 'slow' ? Math.random() : -1;
+    if (type === 'squares' || (_slowRoll >= 0 && _slowRoll < 0.34)) {
       if (Math.random() < 0.65) {
         const n = randInt(11, 35);
         $('gymPrompt').textContent = `${n}² = ?`;
@@ -13810,7 +13820,7 @@ html, body {
         $('gymPrompt').textContent = `${n}³ = ?`;
         gym.expected = String(n * n * n);
       }
-    } else if (type === 'frac') {
+    } else if (type === 'frac' || (_slowRoll >= 0.34 && _slowRoll < 0.67)) {
       const pairs = [['1/6','16.67'],['1/7','14.28'],['1/8','12.5'],['1/9','11.11'],['1/12','8.33'],['3/8','37.5'],['5/8','62.5'],['2/7','28.57'],['1/16','6.25'],['5/6','83.33']];
       const [f, p] = pick(pairs);
       $('gymPrompt').textContent = `${f} as % = ?`;
@@ -14030,7 +14040,8 @@ html, body {
 
   function renderShadowArmy() {
     const wrap = $('shadowArmyList');
-    if ($('battleDueShadowBtn')) $('battleDueShadowBtn').disabled = !state.shadows.length;
+    const _dueShCnt = state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
+    if ($('battleDueShadowBtn')) $('battleDueShadowBtn').disabled = _dueShCnt === 0;
     if (!state.shadows.length) {
       wrap.innerHTML = `<div class="flex-between" style="flex-wrap:wrap;gap:10px;"><div class="muted" style="font-size:13px;">No saved mistakes yet. When you miss a question in Topic Practice or Mock Tests, tap <strong>Save to Mistake Vault</strong> to revise it here.</div><button type="button" class="btn btn-primary btn-sm" onclick="document.querySelector('[data-tab=\'dungeon\']').click()">▶ Go to Topic Practice</button></div>`;
       return;
@@ -16039,6 +16050,8 @@ ${a} × ${b} + ${c}`,
         qs.push({ ...q, opts: (q.opts || []).slice(), userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0 });
       });
     }
+    if (!qs.length) { toast('No questions loaded for this subject yet — connect online or pick another subject.'); return; }
+    if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     _v91LastCustomIds = nextLastIds;
     rg.active = true;
     rg.format = tier;
@@ -16078,17 +16091,22 @@ ${a} × ${b} + ${c}`,
     }
     if (typeof fetchAdaptiveChunk === 'function') fetchAdaptiveChunk('Quant', 120);
     return {
-      q: 'Waiting for Quant questions from Supabase database...',
-      opts: ['Connect Supabase in index.html', 'Seed public.questions', 'Auto-loads on open', 'Zero hardcoded questions'],
-      ans: 0,
-      sol: 'Connect Supabase URL & Publishable key in index.html to stream live Quant questions.'
+      _offlinePlaceholder: true,
+      q: 'Connect online to load Quant questions for 15s Mental Drills.',
+      opts: [], ans: -1, sol: ''
     };
   }
 
   function nextNoPenQ() {
     clearInterval(np.timerId);
-    np.active = true;
     np.q = genNoPenQ();
+    if (np.q && np.q._offlinePlaceholder) {
+      np.active = false;
+      if ($('npQuestion')) $('npQuestion').textContent = np.q.q;
+      if ($('npOpts')) $('npOpts').innerHTML = '<div class="muted" style="padding:10px 0;">Offline or empty Quant cache. Open a Quant chapter online first, then retry Mental Drills.</div>';
+      return;
+    }
+    np.active = true;
     np.tLeft = 15.0;
     $('npFeedback').style.display = 'none';
     const box = $('npQuestionBox');
@@ -17701,6 +17719,8 @@ create policy "Users manage own save" on public.hunter_saves
   // SERVER-SIDE SMART BLENDED FEED ("TODAY'S OPTIMAL 25") + INTERLEAVED MODE
   // =========================================================================
   let smartQueue = { active: false, mode: null, items: [], idx: 0, hideTopic: false };
+  window.getSmartQueue = function() { return smartQueue; };
+  window.setSmartQueue = function(sq) { smartQueue = sq; };
 
   async function fetchSmartBlendedFeed(limit = 25) {
     const weakTopics = Object.values(state.patternStats || {})
@@ -19640,7 +19660,8 @@ create policy "Users manage own save" on public.hunter_saves
             })()}</div>
           </details>
         </div>
-      `).join('');
+      `).join('') + (list.length > stLim ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="btn btn-sm" id="v123StarMoreBtn">Load More (${list.length - stLim} remaining)</button></div>` : '');
+      if ($('v123StarMoreBtn')) $('v123StarMoreBtn').addEventListener('click', () => { window._v122StarLimit = stLim + 80; renderStarredVault(); });
     }
 
     window._removeStarred = function(idx) {
@@ -20558,14 +20579,19 @@ create policy "Users manage own save" on public.hunter_saves
         const activeOps = ops.slice(0, lastMatchedIdx + 1);
         const trailingOmitted = Math.max(0, refWords.length - (m - (ops.length - 1 - lastMatchedIdx)));
         let fullMistakes = 0, halfMistakes = 0;
-        const heatHtml = activeOps.slice(0, 180).map((op) => {
-          const esc = (s) => s.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]));
-          if (op.type === 'ok') return `<span style="color:#22c55e;">${esc(op.typed)}</span>`;
-          if (op.type === 'half') { halfMistakes++; return `<span style="background:rgba(245,158,11,0.22);color:#f59e0b;padding:0 3px;border-radius:3px;" title="Half mistake (case/punct): expected ${esc(op.ref)}">${esc(op.typed)}</span>`; }
-          if (op.type === 'omit') { fullMistakes++; return `<span style="background:rgba(239,68,68,0.22);color:#f87171;padding:0 3px;border-radius:3px;text-decoration:line-through;" title="Omitted word">${esc(op.ref)}</span>`; }
-          fullMistakes++;
-          return `<span style="background:rgba(239,68,68,0.22);color:#f87171;padding:0 3px;border-radius:3px;" title="Extra/wrong word">+${esc(op.typed)}</span>`;
-        }).join(' ');
+        const esc = (s) => s.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]));
+        // Score EVERY aligned word across the full 15-min passage (never truncated at 180)
+        activeOps.forEach((op) => {
+          if (op.type === 'half') halfMistakes++;
+          else if (op.type === 'omit' || op.type === 'extra') fullMistakes++;
+        });
+        const renderOp = (op) => {
+          if (op.type === 'ok') return `<span class="v123-dh-ok">${esc(op.typed)}</span>`;
+          if (op.type === 'half') return `<span class="v123-dh-half" title="Half mistake (case/punct): expected ${esc(op.ref)}">${esc(op.typed)}</span>`;
+          if (op.type === 'omit') return `<span class="v123-dh-err" style="text-decoration:line-through;" title="Omitted word">${esc(op.ref)}</span>`;
+          return `<span class="v123-dh-err" title="Extra/wrong word">+${esc(op.typed)}</span>`;
+        };
+        const heatHtml = activeOps.map(renderOp).join(' ');
         const totalErr = fullMistakes + 0.5 * halfMistakes;
         const errPct = ((totalErr / Math.max(1, typedWords.length)) * 100).toFixed(2);
         const cptPass = Number(errPct) <= 5.0;
@@ -20580,7 +20606,7 @@ create policy "Users manage own save" on public.hunter_saves
             <span class="chip ${cptPass ? 'chip-ok' : 'chip-bad'}">CPT (≤5%): <strong>${cptPass ? 'PASS' : 'FAIL'}</strong></span>
             <span class="chip ${destPass ? 'chip-ok' : 'chip-bad'}">DEST UR (≤20%): <strong>${destPass ? 'PASS' : 'FAIL'}</strong></span>
           </div>
-          <div class="v122-dest-heat" style="margin-top:8px;padding:10px;border-radius:10px;background:rgba(15,23,42,0.45);border:1px solid var(--border);font-size:12.5px;line-height:1.7;max-height:160px;overflow:auto;">${heatHtml}</div>`;
+          <div class="v122-dest-heat">${heatHtml}</div>`;
       });
     }
 
@@ -23258,8 +23284,8 @@ create policy "Users manage own save" on public.hunter_saves
     renderOwsDashboardCard();
     if (!owsSession.active) renderOwsCard();
   });
-  if ($('owsSearchInput')) $('owsSearchInput').addEventListener('input', renderOwsBank);
-  if ($('owsFilterSel')) $('owsFilterSel').addEventListener('change', renderOwsBank);
+  if ($('owsSearchInput')) $('owsSearchInput').addEventListener('input', () => { window._v122OwsLimit = 60; renderOwsBank(); });
+  if ($('owsFilterSel')) $('owsFilterSel').addEventListener('change', () => { window._v122OwsLimit = 60; renderOwsBank(); });
 
   function updateOwsCloudPill() {
     const pill = $('owsCloudSyncPill');
@@ -29890,9 +29916,9 @@ create policy "Users manage own save" on public.hunter_saves
       allItems: runAllItems,
       mockKind: (/daily/i.test(String(rg.title || rg.id || '')) ? 'Daily' : (/custom/i.test(String(rg.title || rg.id || '')) ? 'Custom' : ((rg.sections || []).length === 1 ? 'Sectional' : 'Full')))
     });
-    if (data.attempts.length > 50) data.attempts = data.attempts.slice(0, 50);
-    if (data.attempts.length > 40) data.attempts = data.attempts.slice(-40);
+    if (data.attempts.length > 40) data.attempts = data.attempts.slice(0, 40);
     saveMockAnalytics(data);
+    window.dispatchEvent(new CustomEvent('cgl:dash-update'));
     if (typeof window.__v98RenderMockHistory === 'function') window.__v98RenderMockHistory();
   }
 
@@ -40236,9 +40262,9 @@ html[data-theme="sepia"] .v121-arena-pin {
 <!-- V121_END -->
 
 
-<!-- ===================== CGL-BUDDY v122 ROUND-2 UPGRADES ===================== -->
-<style id="v122-upgrades-style">
-/* 1. Sepia Theme Polish */
+<!-- ===================== CGL-BUDDY v123 ROUND-3 UPGRADES ===================== -->
+<style id="v123-upgrades-style">
+/* 1. Sepia & Light Theme Polish */
 html[data-theme="sepia"] #v119SmartHero,
 html[data-theme="sepia"] .v121-practice-hud,
 html[data-theme="sepia"] .v121-arena-pin {
@@ -40248,11 +40274,45 @@ html[data-theme="sepia"] .v121-arena-pin {
 }
 html[data-theme="sepia"] .v119-pillar,
 html[data-theme="sepia"] .v119-cutoff-item,
-html[data-theme="sepia"] .v122-card {
+html[data-theme="sepia"] .v122-card,
+html[data-theme="sepia"] .v122-strip-box,
+html[data-theme="sepia"] .table-wrap {
   background: #faf3e4 !important;
   border-color: #dfd1b4 !important;
   color: #2b2118 !important;
 }
+.table-wrap {
+  scrollbar-width: thin;
+}
+.table-wrap::-webkit-scrollbar {
+  display: block !important;
+  height: 6px !important;
+}
+.table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 99px;
+}
+
+/* Theme-aware DEST Mistake Heatmap */
+.v122-dest-heat {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.75;
+  max-height: 185px;
+  overflow: auto;
+}
+.v123-dh-ok { color: #22c55e; }
+.v123-dh-half { background: rgba(245,158,11,0.22); color: #f59e0b; padding: 0 3px; border-radius: 3px; }
+.v123-dh-err { background: rgba(239,68,68,0.22); color: #f87171; padding: 0 3px; border-radius: 3px; }
+html[data-theme="light"] .v122-dest-heat { background: #f8fafc; color: #0f172a; }
+html[data-theme="sepia"] .v122-dest-heat { background: #faf3e4; border-color: #dfd1b4; color: #2b2118; }
+html[data-theme="light"] .v123-dh-ok, html[data-theme="sepia"] .v123-dh-ok { color: #15803d; }
+html[data-theme="light"] .v123-dh-half, html[data-theme="sepia"] .v123-dh-half { background: #fef3c7; color: #b45309; }
+html[data-theme="light"] .v123-dh-err, html[data-theme="sepia"] .v123-dh-err { background: #fee2e2; color: #b91c1c; }
 
 /* 2. Dashboard Declutter: hide overlapping legacy planner/cutoff duplicates */
 #dashPanel-today #v104DailyPlanCard,
@@ -40264,7 +40324,7 @@ html[data-theme="sepia"] .v122-card {
   display: none !important;
 }
 
-/* 3. Unify duplicate top TCS palette bar on desktop; keep clean mobile toggle */
+/* 3. Unify duplicate top TCS palette bar on desktop; clean mobile toggle */
 #v104TcsPaletteBar {
   display: none !important;
 }
@@ -40299,12 +40359,12 @@ html[data-theme="sepia"] .v122-card {
   }
 }
 
-/* 4. v122 Cards, Strips & Tags */
+/* 4. Strips, Budget Card, Pacing Hairline & Resume Banner */
 .v122-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin: 10px 0 14px;
+  margin: 10px 0 12px;
 }
 @media (max-width: 760px) {
   .v122-strip { grid-template-columns: 1fr; }
@@ -40316,19 +40376,20 @@ html[data-theme="sepia"] .v122-card {
   border: 1px solid var(--border);
   font-size: 12.5px;
 }
-html[data-theme="light"] .v122-strip-box { background: #f8fafc; }
-html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #dfd1b4; }
-.v122-err-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  font-size: 12px;
+html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; }
+.v123-pace-hairline {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.v123-pace-fill {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  transition: width 0.5s linear, background-color 0.3s ease;
 }
 .v122-resume-banner {
   display: flex;
@@ -40343,20 +40404,33 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
   border: 1px solid rgba(245, 158, 11, 0.42);
   font-size: 13px;
 }
+.v123-budget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(148,163,184,0.2);
+  font-size: 12.5px;
+}
+.v123-budget-row:last-child { border-bottom: none; }
 </style>
 
-<script id="v122-upgrades-script">
+<script id="v123-upgrades-script">
 (function () {
   'use strict';
-  if (window.__v122Installed) return;
-  window.__v122Installed = true;
+  if (window.__v123Installed) return;
+  window.__v123Installed = true;
+  window.__v122Installed = true; // backwards-compat marker
 
   const readJ = (k, fb) => {
     try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; }
   };
+  const getIstToday = () => new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  const escH = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 
   /* =====================================================================
-   * 1. UNIFIED DASHBOARD DATA BUS + TIER-2 ONE-EXAM-DAY STRIP + ROI TABLE
+   * 1. REACTIVE DASHBOARD DATA BUS + SCHEMA-CORRECT ROI + EXAM-DAY STRIP
    * ===================================================================== */
   window.CGL_RANCHI_CUTOFFS = {
     'TA (CBIC)': 308,
@@ -40365,143 +40439,221 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
     'ASO (CSS)': 331,
     'Income Tax Inspector (CBDT)': 342
   };
+  const CAT_GATES = {
+    UR:  { ckt: 24, destErr: 5 },
+    OBC: { ckt: 21, destErr: 7 },
+    EWS: { ckt: 21, destErr: 7 },
+    SC:  { ckt: 18, destErr: 7 },
+    ST:  { ckt: 18, destErr: 7 }
+  };
 
   window.__cglDashSnapshot = function () {
     const mData = readJ('arise_cgl_v95_mock_analytics', { attempts: [] });
     const attempts = Array.isArray(mData.attempts) ? mData.attempts : [];
     const excel = readJ('cgl_v116_excel_sprint_v1', { bestScore: 0 });
     const destLogs = readJ('cgl_v116_marathon_logs_v1', []);
-    const sim = readJ('cgl_v119_sim_scores_v1', { m: 74, r: 78, e: 118, g: 46 });
-    const simTotal = (sim.m || 0) + (sim.r || 0) + (sim.e || 0) + (sim.g || 0);
-    const dueShadows = (window.state && Array.isArray(window.state.shadows))
-      ? window.state.shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length : 0;
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const owsProg = readJ('cgl_ows_progress_v1', {});
-    const dueOws = Object.values(owsProg || {}).filter(r => r && r.due && r.due <= todayStr).length;
+    const simRaw = localStorage.getItem('cgl_v119_sim_scores_v1');
+    const sim = simRaw ? readJ('cgl_v119_sim_scores_v1', { m: 74, r: 78, e: 118, g: 46 }) : null;
+    const simTotal = sim ? ((sim.m || 0) + (sim.r || 0) + (sim.e || 0) + (sim.g || 0)) : null;
+    const st = (typeof window.getAppState === 'function' && window.getAppState()) || window.state || readJ('arise_cgl_system_v3_state', {});
+    const shadows = Array.isArray(st.shadows) ? st.shadows : [];
+    const dueShadows = shadows.filter(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0)).length;
+    const todayIst = getIstToday();
+    const owsProg = (st.owsProgress && typeof st.owsProgress === 'object') ? st.owsProgress : {};
+    const dueOws = Object.values(owsProg).filter(r => r && r.due && r.due <= todayIst).length;
     const bestWpm = destLogs.reduce((m, x) => Math.max(m, Number(x.wpm || 0)), 0);
     const bestDestErr = destLogs.length ? Math.min(...destLogs.map(x => Number(x.errPct ?? 99))) : null;
     return { attempts, excelBest: excel.bestScore || 0, bestWpm, bestDestErr, sim, simTotal, dueShadows, dueOws };
   };
 
-  function mountDashboardV122() {
+  let roiScope = 'all'; // 'all' | 'last5'
+
+  function renderExamDayStripAndBudget() {
     const snap = window.__cglDashSnapshot();
-
-    // A. Tier-2 One-Exam-Day Readiness Strip under #v119SmartHero
     const hero = document.getElementById('v119SmartHero');
-    if (hero && !document.getElementById('v122ExamDayStrip')) {
-      const targetPost = localStorage.getItem('cgl_v122_target_post') || 'Central Excise Insp. (Ranchi Zone)';
-      const cut = window.CGL_RANCHI_CUTOFFS[targetPost] || 319;
-      const examDate = localStorage.getItem('cgl_exam_date_v1') || '2027-09-15';
-      const daysLeft = Math.max(1, Math.ceil((new Date(examDate + 'T09:00:00').getTime() - Date.now()) / 86400000));
-      const gap = Math.max(0, cut - snap.simTotal);
-      const gainPerWeek = (gap / Math.max(1, daysLeft / 7)).toFixed(1);
-      const cktOk = snap.excelBest >= 24;
-      const destOk = snap.bestWpm >= 27 && (snap.bestDestErr === null || snap.bestDestErr <= 5);
-      const weakest = snap.dueShadows > 0
-        ? { label: `Revise ${snap.dueShadows} Due Mistakes`, fn: () => document.querySelector('[data-tab="shadows"]')?.click() }
-        : snap.dueOws > 0
-          ? { label: `Review ${snap.dueOws} Due Blackbook OWS`, fn: () => document.querySelector('[data-tab="ows"]')?.click() }
-          : { label: 'Run 10-Q Weakest Topic Drill', fn: () => document.querySelector('[data-tab="dungeon"]')?.click() };
+    if (!hero) return;
 
-      const strip = document.createElement('div');
+    const targetPost = localStorage.getItem('cgl_v122_target_post') || 'Central Excise Insp. (Ranchi Zone)';
+    const cat = localStorage.getItem('cgl_v123_cat') || (document.getElementById('jcCatSel')?.value || 'UR');
+    const gate = CAT_GATES[cat] || CAT_GATES.UR;
+    const cut = window.CGL_RANCHI_CUTOFFS[targetPost] || 319;
+    const examDate = localStorage.getItem('cgl_exam_date_v1') || '2027-09-15';
+    const daysLeft = Math.max(1, Math.ceil((new Date(examDate + 'T09:00:00').getTime() - Date.now()) / 86400000));
+    const hasCalib = snap.attempts.length > 0 || snap.simTotal !== null;
+    const curProj = snap.simTotal !== null ? snap.simTotal : 0;
+    const gap = Math.max(0, cut - curProj);
+    const gainPerWeek = (gap / Math.max(1, daysLeft / 7)).toFixed(1);
+    const cktOk = snap.excelBest >= gate.ckt;
+    const destOk = snap.bestWpm >= 27 && (snap.bestDestErr === null || snap.bestDestErr <= gate.destErr);
+
+    const weakest = snap.dueShadows > 0
+      ? { label: `Revise ${snap.dueShadows} Due Mistakes`, fn: () => document.querySelector('[data-tab="shadows"]')?.click() }
+      : snap.dueOws > 0
+        ? { label: `Review ${snap.dueOws} Due Blackbook OWS`, fn: () => document.querySelector('[data-tab="ows"]')?.click() }
+        : { label: 'Run 10-Q Weakest Topic Drill', fn: () => document.querySelector('[data-tab="dungeon"]')?.click() };
+
+    let strip = document.getElementById('v122ExamDayStrip');
+    if (!strip) {
+      strip = document.createElement('div');
       strip.id = 'v122ExamDayStrip';
       strip.className = 'v122-strip';
-      strip.innerHTML = `
-        <div class="v122-strip-box">
-          <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Ranchi / ER Target Pace</div>
-          <div style="font-weight:700;margin-top:3px;">${daysLeft} days left · ${targetPost.split(' (')[0]} (${cut})</div>
-          <div style="margin-top:3px;opacity:0.85;">${gap > 0 ? `Gap: ${gap}M · Need +${gainPerWeek}M / week` : `Projected ${snap.simTotal}/390 — Safe (+${snap.simTotal - cut}M)`}</div>
-        </div>
-        <div class="v122-strip-box">
-          <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Paper-I Qualifying Gates (UR)</div>
-          <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="v116-badge ${cktOk ? 'v116-badge-ok' : 'v116-badge-warn'}">CKT Excel: ${snap.excelBest}/60 (≥24)</span>
-            <span class="v116-badge ${destOk ? 'v116-badge-ok' : 'v116-badge-warn'}">DEST: ${snap.bestWpm ? snap.bestWpm.toFixed(0) + ' WPM' : 'Not logged'}</span>
-          </div>
-        </div>
-        <div class="v122-strip-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div>
-            <div style="font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.4px;">Next Unfinished Block</div>
-            <div style="font-weight:700;margin-top:3px;">${weakest.label}</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="v122ResumeBlockBtn">Resume →</button>
-        </div>
-      `;
       hero.insertAdjacentElement('afterend', strip);
-      document.getElementById('v122ResumeBlockBtn').addEventListener('click', weakest.fn);
     }
+    strip.innerHTML = `
+      <div class="v122-strip-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;opacity:0.75;text-transform:uppercase;">Ranchi / ER Target</span>
+          <select id="v123CatSel" class="input" style="width:auto;padding:2px 6px;font-size:11px;">
+            ${Object.keys(CAT_GATES).map(c => `<option value="${c}" ${c === cat ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <select id="v123PostSel" class="input" style="width:100%;margin-top:4px;padding:4px 6px;font-size:12px;">
+          ${Object.keys(window.CGL_RANCHI_CUTOFFS).map(p => `<option value="${escH(p)}" ${p === targetPost ? 'selected' : ''}>${escH(p)} (${window.CGL_RANCHI_CUTOFFS[p]})</option>`).join('')}
+        </select>
+        <div style="margin-top:5px;font-size:12px;">
+          ${!hasCalib
+            ? `<strong>${daysLeft}d left</strong> · Log 1 mock or move Score Simulator to calibrate.`
+            : gap > 0
+              ? `<strong>${daysLeft}d left</strong> · Gap: ${gap}M (Need +${gainPerWeek}M/wk)`
+              : `<strong>${daysLeft}d left</strong> · Projected ${curProj}/390 (Safe +${curProj - cut}M)`}
+        </div>
+      </div>
+      <div class="v122-strip-box">
+        <div style="font-size:11px;opacity:0.75;text-transform:uppercase;">Paper-I Qualifying Gates (${cat})</div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="v116-badge ${cktOk ? 'v116-badge-ok' : 'v116-badge-warn'}">CKT Excel: ${snap.excelBest}/60 (≥${gate.ckt})</span>
+          <span class="v116-badge ${destOk ? 'v116-badge-ok' : 'v116-badge-warn'}">DEST: ${snap.bestWpm ? snap.bestWpm.toFixed(0) + ' WPM' : 'Not logged'} (≤${gate.destErr}%)</span>
+        </div>
+      </div>
+      <div class="v122-strip-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div style="font-size:11px;opacity:0.75;text-transform:uppercase;">Next Unfinished Block</div>
+          <div style="font-weight:700;margin-top:4px;">${weakest.label}</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="v122ResumeBlockBtn">Resume →</button>
+      </div>
+    `;
+    document.getElementById('v122ResumeBlockBtn')?.addEventListener('click', weakest.fn);
+    document.getElementById('v123PostSel')?.addEventListener('change', (e) => {
+      try { localStorage.setItem('cgl_v122_target_post', e.target.value); } catch (_) {}
+      renderExamDayStripAndBudget();
+    });
+    document.getElementById('v123CatSel')?.addEventListener('change', (e) => {
+      try { localStorage.setItem('cgl_v123_cat', e.target.value); } catch (_) {}
+      const jc = document.getElementById('jcCatSel');
+      if (jc && jc.value !== e.target.value) { jc.value = e.target.value; jc.dispatchEvent(new Event('change', { bubbles: true })); }
+      renderExamDayStripAndBudget();
+    });
 
-    // B. Sync Score Simulator sliders live to #projectedScoreInput & Ranchi Matrix
-    const simCard = document.getElementById('v119ScoreSimCard');
-    if (simCard && !simCard.dataset.v122Synced) {
-      simCard.dataset.v122Synced = '1';
-      simCard.addEventListener('input', () => {
-        const s = window.__cglDashSnapshot();
-        const projInp = document.getElementById('projectedScoreInput');
-        if (projInp) {
-          projInp.value = String(s.simTotal);
-          projInp.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      });
+    // Daily Execution Budget Card (Today's Plan)
+    const hrs = Number(document.getElementById('lpHoursSel')?.value || 4);
+    const totalMin = hrs * 60;
+    const srsMin = Math.round(totalMin * 0.25);
+    const drillMin = Math.round(totalMin * 0.55);
+    const qualMin = Math.max(15, totalMin - srsMin - drillMin);
+    const srsDone = snap.dueShadows === 0 && snap.dueOws === 0;
+    const qualDone = cktOk && destOk;
+
+    let bCard = document.getElementById('v123DailyBudgetCard');
+    if (!bCard) {
+      bCard = document.createElement('div');
+      bCard.id = 'v123DailyBudgetCard';
+      bCard.className = 'v116-card v122-card';
+      bCard.style.marginBottom = '12px';
+      strip.insertAdjacentElement('afterend', bCard);
     }
+    bCard.innerHTML = `
+      <div class="v116-card-head" style="margin-bottom:4px;">
+        <div class="v116-title" style="font-size:14px;">Today's Execution Budget (${hrs}h · ${totalMin} min)</div>
+        <span class="v116-badge v116-badge-info">Synced to live logs</span>
+      </div>
+      <div class="v123-budget-row">
+        <span>${srsDone ? '✓' : '○'} <strong>Due SRS (${srsMin}m):</strong> ${snap.dueShadows} Mistakes + ${snap.dueOws} Blackbook OWS</span>
+        <button type="button" class="btn btn-sm" id="v123BudSrs">${srsDone ? 'Caught Up' : 'Start'}</button>
+      </div>
+      <div class="v123-budget-row">
+        <span>○ <strong>Weakest Subject Drill (${drillMin}m):</strong> Focus on lowest Marks/Min subject</span>
+        <button type="button" class="btn btn-sm" id="v123BudDrill">Open Practice</button>
+      </div>
+      <div class="v123-budget-row">
+        <span>${qualDone ? '✓' : '○'} <strong>Tier-2 Qualifying Touch (${qualMin}m):</strong> CKT Excel + DEST 15m</span>
+        <button type="button" class="btn btn-sm" id="v123BudQual">Open Arena</button>
+      </div>
+    `;
+    document.getElementById('v123BudSrs')?.addEventListener('click', () => document.querySelector('[data-tab="shadows"]')?.click());
+    document.getElementById('v123BudDrill')?.addEventListener('click', () => document.querySelector('[data-tab="dungeon"]')?.click());
+    document.getElementById('v123BudQual')?.addEventListener('click', () => document.querySelector('[data-tab="arena"]')?.click());
+  }
 
-    // C. Subject-Wise Marks-Per-Minute ROI Card on Analytics + Collapse legacy secondary log cards
+  function renderSubjectRoiCard() {
     const an = document.getElementById('dashPanel-analytics');
-    if (an && !document.getElementById('v122SubjectRoiCard')) {
-      const subjs = ['Quant', 'Reasoning', 'English', 'GS'];
-      const stats = {};
-      subjs.forEach(s => { stats[s] = { cor: 0, wrg: 0, att: 0, sec: 0, traps: 0, marks: 0 }; });
-      snap.attempts.forEach((a) => {
-        (a.sections || []).forEach((sec) => {
-          const nm = String(sec.name || sec.subject || '');
-          const key = /quant|math/i.test(nm) ? 'Quant' : /reason|intel/i.test(nm) ? 'Reasoning' : /eng/i.test(nm) ? 'English' : /gs|general|aware/i.test(nm) ? 'GS' : null;
-          if (!key) return;
-          const st = stats[key];
-          st.cor += Number(sec.correct || 0);
-          st.wrg += Number(sec.wrong || 0);
-          st.att += Number(sec.correct || 0) + Number(sec.wrong || 0);
-          st.sec += Number(sec.timeSpent || sec.totalSec || 0);
-          st.traps += Number(sec.egoTraps || 0);
-          st.marks += Number(sec.score || 0);
-        });
+    if (!an) return;
+    const snap = window.__cglDashSnapshot();
+    const list = roiScope === 'last5' ? snap.attempts.slice(0, 5) : snap.attempts;
+    const subjs = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+    const stats = {};
+    subjs.forEach(s => { stats[s] = { cor: 0, wrg: 0, att: 0, sec: 0, traps: 0, marks: 0 }; });
+
+    const mapSubj = (nm) => {
+      const s = String(nm || '');
+      if (/quant|math/i.test(s)) return 'Quant';
+      if (/reason|intel/i.test(s)) return 'Reasoning';
+      if (/eng/i.test(s)) return 'English';
+      if (/^ga$|gs|general|aware/i.test(s)) return 'GS';
+      if (/comp|ckt/i.test(s)) return 'Computer';
+      return null;
+    };
+
+    list.forEach((a) => {
+      if (!a) return;
+      // Support BOTH plain-object sections (v95 schema: { Quant: { c, w, u, time, score } }) and array schema
+      const entries = Array.isArray(a.sections)
+        ? a.sections.map(sec => [sec.subject || sec.name, sec])
+        : (a.sections && typeof a.sections === 'object')
+          ? Object.entries(a.sections)
+          : [];
+      entries.forEach(([k, sec]) => {
+        if (!sec || typeof sec !== 'object') return;
+        const key = mapSubj(k);
+        if (!key) return;
+        const st = stats[key];
+        const cor = Number(sec.c ?? sec.correct ?? 0);
+        const wrg = Number(sec.w ?? sec.wrong ?? 0);
+        st.cor += cor;
+        st.wrg += wrg;
+        st.att += cor + wrg;
+        st.sec += Number(sec.time ?? sec.timeSpent ?? sec.totalSec ?? 0);
+        st.marks += Number(sec.score ?? 0);
       });
+      if (Array.isArray(a.egoTraps)) {
+        a.egoTraps.forEach((t) => {
+          const key = mapSubj(t && (t.subject || t.sec));
+          if (key) stats[key].traps++;
+        });
+      }
+    });
 
-      let weakestSubj = 'Quant', lowestRoi = Infinity;
-      const rowsHtml = subjs.map((s) => {
-        const st = stats[s];
-        const avgSec = st.att ? Math.round(st.sec / st.att) : 0;
-        const acc = st.att ? Math.round((st.cor / st.att) * 100) : 0;
-        const mins = st.sec / 60;
-        const mpm = mins > 0 ? (st.marks / mins) : 0;
-        if (st.att > 0 && mpm < lowestRoi) { lowestRoi = mpm; weakestSubj = s; }
-        return `<tr>
-          <td><strong>${s}</strong></td>
-          <td>${st.att ? avgSec + 's' : '—'}</td>
-          <td>${st.att ? acc + '%' : '—'}</td>
-          <td><strong>${mins > 0 ? mpm.toFixed(2) : '—'}</strong></td>
-          <td>${st.traps}</td>
-          <td><button type="button" class="btn btn-sm" data-v122-drill="${s}">10-Q Drill</button></td>
-        </tr>`;
-      }).join('');
+    const rowsHtml = subjs.map((s) => {
+      const st = stats[s];
+      const avgSec = st.att ? Math.round(st.sec / st.att) : 0;
+      const acc = st.att ? Math.round((st.cor / st.att) * 100) : 0;
+      const mins = st.sec / 60;
+      const mpm = mins > 0 ? (st.marks / mins) : 0;
+      return `<tr>
+        <td><strong>${s}</strong></td>
+        <td>${st.att ? avgSec + 's' : '—'}</td>
+        <td>${st.att ? acc + '%' : '—'}</td>
+        <td><strong>${mins > 0 ? mpm.toFixed(2) : '—'}</strong></td>
+        <td>${st.traps}</td>
+        <td><button type="button" class="btn btn-sm" data-v123-drill="${s}">10-Q Drill</button></td>
+      </tr>`;
+    }).join('');
 
-      const roi = document.createElement('div');
+    let roi = document.getElementById('v122SubjectRoiCard');
+    if (!roi) {
+      roi = document.createElement('div');
       roi.id = 'v122SubjectRoiCard';
       roi.className = 'v116-card v122-card';
-      roi.innerHTML = `
-        <div class="v116-card-head">
-          <div>
-            <div class="v116-title">Subject-Wise Marks-Per-Minute ROI</div>
-            <div class="v116-sub">Aggregated across ${snap.attempts.length} logged mock(s). Focus drills on your lowest Marks/Min subject.</div>
-          </div>
-          <button type="button" class="btn btn-sm" id="v122ToggleLegacyLogsBtn">Show Detailed Logs ▾</button>
-        </div>
-        <div class="table-wrap">
-          <table class="v116-table">
-            <thead><tr><th>Subject</th><th>Avg Sec/Q</th><th>Accuracy</th><th>Marks / Min</th><th>Ego-Traps</th><th>Action</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-      `;
       const jump = document.getElementById('v121AnalyticsJump');
       if (jump) {
         jump.insertAdjacentElement('afterend', roi);
@@ -40515,79 +40667,187 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       } else {
         an.insertBefore(roi, an.firstChild);
       }
+    }
 
-      roi.querySelectorAll('[data-v122-drill]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const subj = b.dataset.v122Drill;
-          document.querySelector('[data-tab="dungeon"]')?.click();
-          setTimeout(() => {
-            const sBtn = document.querySelector(`[data-dgsubj="${subj}"]`);
-            if (sBtn) sBtn.click();
-          }, 120);
-        });
+    roi.innerHTML = `
+      <div class="v116-card-head">
+        <div>
+          <div class="v116-title">Subject-Wise Marks-Per-Minute ROI</div>
+          <div class="v116-sub">${list.length ? `Aggregated across ${list.length} mock(s).` : 'Log a mock to calibrate real Marks/Min ROI per subject.'}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm ${roiScope === 'last5' ? 'btn-primary' : ''}" id="v123RoiLast5">Last 5</button>
+          <button type="button" class="btn btn-sm ${roiScope === 'all' ? 'btn-primary' : ''}" id="v123RoiAll">All Time</button>
+          <button type="button" class="btn btn-sm" id="v122ToggleLegacyLogsBtn">Show Detailed Logs ▾</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="v116-table">
+          <thead><tr><th>Subject</th><th>Avg Sec/Q</th><th>Accuracy</th><th>Marks / Min</th><th>Ego-Traps</th><th>Action</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('v123RoiLast5')?.addEventListener('click', () => { roiScope = 'last5'; renderSubjectRoiCard(); });
+    document.getElementById('v123RoiAll')?.addEventListener('click', () => { roiScope = 'all'; renderSubjectRoiCard(); });
+    roi.querySelectorAll('[data-v123-drill]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const subj = b.dataset.v123Drill;
+        document.querySelector('[data-tab="dungeon"]')?.click();
+        setTimeout(() => {
+          const sBtn = document.querySelector(`[data-qsubj-start="${subj}"]`);
+          if (sBtn) sBtn.click();
+        }, 120);
       });
+    });
 
-      // Collapse secondary legacy Analytics log cards by default
-      const legacyIds = ['v72HeatmapCard', 'v96SkippingCard', 'v101TimeAnalyticsCard'];
+    const legacyIds = ['v72HeatmapCard', 'v96SkippingCard', 'v101TimeAnalyticsCard'];
+    if (!roi.dataset.v123LogsCollapsed) {
+      roi.dataset.v123LogsCollapsed = '1';
       legacyIds.forEach(id => document.getElementById(id)?.classList.add('v122-collapsed-log'));
-      let logsOpen = false;
-      document.getElementById('v122ToggleLegacyLogsBtn').addEventListener('click', (e) => {
-        logsOpen = !logsOpen;
-        legacyIds.forEach(id => document.getElementById(id)?.classList.toggle('v122-collapsed-log', !logsOpen));
-        e.target.textContent = logsOpen ? 'Hide Detailed Logs ▴' : 'Show Detailed Logs ▾';
+    }
+    document.getElementById('v122ToggleLegacyLogsBtn')?.addEventListener('click', (e) => {
+      const anyHidden = legacyIds.some(id => document.getElementById(id)?.classList.contains('v122-collapsed-log'));
+      legacyIds.forEach(id => document.getElementById(id)?.classList.toggle('v122-collapsed-log', !anyHidden));
+      e.target.textContent = anyHidden ? 'Hide Detailed Logs ▴' : 'Show Detailed Logs ▾';
+    });
+  }
+
+  function wireDashboardReactivity() {
+    const refresh = () => {
+      try { renderExamDayStripAndBudget(); } catch (_) {}
+      try { renderSubjectRoiCard(); } catch (_) {}
+      try { renderDueTodayCard(); } catch (_) {}
+    };
+    window.addEventListener('cgl:dash-update', refresh);
+    document.querySelectorAll('[data-tab], [data-dashview]').forEach(b => b.addEventListener('click', () => setTimeout(refresh, 90)));
+    document.getElementById('lpHoursSel')?.addEventListener('change', refresh);
+    const simCard = document.getElementById('v119ScoreSimCard');
+    if (simCard && !simCard.dataset.v123Synced) {
+      simCard.dataset.v123Synced = '1';
+      simCard.addEventListener('input', () => {
+        const s = window.__cglDashSnapshot();
+        const projInp = document.getElementById('projectedScoreInput');
+        if (projInp && s.simTotal !== null) {
+          projInp.value = String(s.simTotal);
+          projInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        renderExamDayStripAndBudget();
       });
     }
   }
 
   /* =====================================================================
-   * 2. TOPIC PRACTICE: CLEAN VS HINT-ASSISTED + TIMED EXAM + ERROR TAGS
+   * 2. TOPIC PRACTICE: WORKING CLEAN ACC + TIMED EXAM SCORECARD + 1-4 KEYS
    * ===================================================================== */
   let chExamTimer = null;
+  let paceTimer = null;
+
+  function renderChapterExamScorecard(sq) {
+    const stage = document.getElementById('dgQuestionWrap');
+    if (!stage || !sq) return;
+    const total = (sq.items || []).length || 1;
+    const cor = sq.correct || 0;
+    const wrg = sq.wrong || 0;
+    const acc = Math.round((cor / Math.max(1, cor + wrg)) * 100);
+    const missedPats = Object.entries(sq.missedPatterns || {}).sort((a, b) => b[1] - a[1]);
+    const card = document.createElement('div');
+    card.id = 'v123ChExamScorecard';
+    card.className = 'v116-card v122-card';
+    card.style.marginTop = '10px';
+    card.innerHTML = `
+      <div class="v116-card-head">
+        <div>
+          <div class="v116-title">Chapter Exam Complete — ${escH(sq.topic || 'Topic')} (${sq.book === 'pinnacle' ? 'Pinnacle' : 'Aditya Ranjan'})</div>
+          <div class="v116-sub">Score: <strong>${cor}/${total}</strong> (${acc}% accuracy) · Fast &amp; Right: ${sq.fastRight || 0} · Slow &amp; Right: ${sq.slowRight || 0} · Time-Sink Wrong: ${sq.timeSinkWrong || 0}</div>
+        </div>
+        ${missedPats.length ? `<button type="button" class="btn btn-primary btn-sm" id="v123DrillMissedPatsBtn">Drill Missed Types</button>` : ''}
+      </div>
+      ${missedPats.length ? `<div style="font-size:12px;">Weakest patterns: ${missedPats.slice(0, 4).map(([p, c]) => `<span class="chip chip-bad">${escH(p)} (${c})</span>`).join(' ')}</div>` : '<div style="font-size:12px;color:#22c55e;">Clean sweep! Zero missed patterns.</div>'}
+    `;
+    stage.prepend(card);
+    if (window.state) {
+      if (!window.state.chapterExams) window.state.chapterExams = {};
+      const k = `${String(sq.subj || 'quant').toLowerCase()}::${String(sq.topic || 'all').toLowerCase()}`;
+      const prev = window.state.chapterExams[k] || { attempts: 0, bestPct: 0, lastAt: 0 };
+      window.state.chapterExams[k] = { attempts: prev.attempts + 1, bestPct: Math.max(prev.bestPct, acc), lastAt: Date.now() };
+      if (typeof window.saveState === 'function') window.saveState();
+    }
+    document.getElementById('v123DrillMissedPatsBtn')?.addEventListener('click', () => {
+      const missedSet = new Set(missedPats.map(([p]) => p));
+      const items = (sq.items || []).filter(q => missedSet.has(q.pattern || q.topic));
+      if (items.length && typeof window.setSmartQueue === 'function') {
+        window.setSmartQueue({ active: true, mode: 'missed_drill', items, idx: 0, hideTopic: false });
+        card.remove();
+        document.getElementById('dgNextBtn')?.click();
+      }
+    });
+  }
+
   window.__v122StartChapterExamTimer = function (secTotal, topic) {
     clearInterval(chExamTimer);
     const endAt = Date.now() + secTotal * 1000;
     const hud = document.getElementById('v121PracticeStats');
     chExamTimer = setInterval(() => {
-      if (!window.smartQueue || !window.smartQueue.active || window.smartQueue.mode !== 'chapter_exam') {
+      const sq = typeof window.getSmartQueue === 'function' ? window.getSmartQueue() : null;
+      if (!sq || !sq.active || sq.mode !== 'chapter_exam') {
         clearInterval(chExamTimer);
         return;
       }
       const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
       const m = String(Math.floor(left / 60)).padStart(2, '0');
       const s = String(left % 60).padStart(2, '0');
-      if (hud) hud.innerHTML = `<strong>Chapter Exam (${topic}):</strong> ⏱ ${m}:${s} left · Q ${window.smartQueue.idx}/${window.smartQueue.items.length} · Type labels hidden`;
+      if (hud) hud.innerHTML = `<strong>Chapter Exam (${escH(topic)}):</strong> ⏱ ${m}:${s} left · Q ${Math.min(sq.idx, sq.items.length)}/${sq.items.length} · Type labels hidden`;
       if (left <= 0) {
         clearInterval(chExamTimer);
-        if (typeof window.toast === 'function') window.toast(`Chapter Exam time's up for ${topic}!`);
+        sq.active = false;
+        renderChapterExamScorecard(sq);
       }
     }, 1000);
   };
 
-  function enhancePracticeV122() {
-    // Add Clean vs Hint-Assisted badge + Rough Sheet "Clear on Next Q" toggle in Practice HUD
+  function enhancePracticeV123() {
     const hud = document.getElementById('v121PracticeHud');
     if (hud && !document.getElementById('v122CleanAccChip')) {
       const wrap = document.createElement('div');
       wrap.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
       wrap.innerHTML = `
-        <span id="v122CleanAccChip" class="v116-badge v116-badge-ok">Clean Acc: —</span>
+        <span id="v122CleanAccChip" class="v116-badge v116-badge-ok">Clean: — (0) · Hint: 0</span>
         <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;cursor:pointer;">
           <input type="checkbox" id="v122AutoClearRough" ${localStorage.getItem('cgl_v122_autoclear_rough') === '1' ? 'checked' : ''}>
           Clear Rough Sheet on Next Q
         </label>
       `;
       hud.appendChild(wrap);
+      const paceBar = document.createElement('div');
+      paceBar.className = 'v123-pace-hairline';
+      paceBar.innerHTML = '<div class="v123-pace-fill" id="v123PaceFill"></div>';
+      hud.appendChild(paceBar);
+
       document.getElementById('v122AutoClearRough').addEventListener('change', (e) => {
         try { localStorage.setItem('cgl_v122_autoclear_rough', e.target.checked ? '1' : '0'); } catch (_) {}
       });
     }
 
-    // Clear scratchpad on Next Q if toggle enabled
+    // Live pacing hairline (35s Quant / 45s Chapter Exam)
+    clearInterval(paceTimer);
+    paceTimer = setInterval(() => {
+      const ds = window.dgState;
+      const fill = document.getElementById('v123PaceFill');
+      if (!fill || !ds || !ds.active || ds.answered || !ds.qStartTs) return;
+      const sq = typeof window.getSmartQueue === 'function' ? window.getSmartQueue() : null;
+      const target = (sq && sq.active && sq.mode === 'chapter_exam') ? 45 : 35;
+      const sec = (Date.now() - ds.qStartTs) / 1000;
+      const pct = Math.min(100, Math.round((sec / target) * 100));
+      fill.style.width = pct + '%';
+      fill.style.backgroundColor = sec >= target * 1.4 ? '#ef4444' : sec >= target ? '#f59e0b' : '#22c55e';
+    }, 500);
+
     const nextBtn = document.getElementById('dgNextBtn');
-    if (nextBtn && !nextBtn.dataset.v122Wired) {
-      nextBtn.dataset.v122Wired = '1';
+    if (nextBtn && !nextBtn.dataset.v123Wired) {
+      nextBtn.dataset.v123Wired = '1';
       nextBtn.addEventListener('click', () => {
-        if (window.dgState) window.dgState._hint3Confirmed = false;
         if (localStorage.getItem('cgl_v122_autoclear_rough') === '1') {
           const clr = document.getElementById('scratchClearBtn') || document.getElementById('v104RoughClearBtn');
           if (clr) clr.click();
@@ -40595,10 +40855,9 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       });
     }
 
-    // Track Clean vs Hint-Assisted accuracy & inject 1-key Wrong-Answer Error Cause bar
     const dgWrap = document.getElementById('dgQuestionWrap');
-    if (dgWrap && !dgWrap.dataset.v122Obs) {
-      dgWrap.dataset.v122Obs = '1';
+    if (dgWrap && !dgWrap.dataset.v123Obs) {
+      dgWrap.dataset.v123Obs = '1';
       const stats = readJ('cgl_v122_clean_acc_v1', { cleanOk: 0, cleanTot: 0, hintOk: 0, hintTot: 0 });
       const syncChip = () => {
         const el = document.getElementById('v122CleanAccChip');
@@ -40609,81 +40868,97 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       syncChip();
 
       new MutationObserver(() => {
-        const solBox = document.getElementById('dgSolBox');
+        const ds = window.dgState;
+        const q = ds && ds.currentQ;
         const wrongBtn = dgWrap.querySelector('#dgOpts .opt-btn.wrong');
         const rightBtn = dgWrap.querySelector('#dgOpts .opt-btn.correct');
-        const q = window.dgState && window.dgState.currentQ;
-        if (q && (wrongBtn || rightBtn) && !q._v122Counted) {
-          q._v122Counted = true;
+        if (q && (wrongBtn || rightBtn) && !q._v123Counted) {
+          q._v123Counted = true;
           const isOk = !wrongBtn && !!rightBtn;
+          const elapsed = ds.qStartTs ? (Date.now() - ds.qStartTs) / 1000 : 0;
           if (q._usedHint) { stats.hintTot++; if (isOk) stats.hintOk++; }
           else { stats.cleanTot++; if (isOk) stats.cleanOk++; }
           try { localStorage.setItem('cgl_v122_clean_acc_v1', JSON.stringify(stats)); } catch (_) {}
           syncChip();
-        }
-        if (wrongBtn && solBox && !document.getElementById('v122ErrCauseBar')) {
-          const bar = document.createElement('div');
-          bar.id = 'v122ErrCauseBar';
-          bar.className = 'v122-err-bar';
-          bar.innerHTML = `
-            <strong>Why missed?</strong>
-            <button type="button" class="btn btn-sm" data-cause="Method">[1] Method</button>
-            <button type="button" class="btn btn-sm" data-cause="Calculation">[2] Calc</button>
-            <button type="button" class="btn btn-sm" data-cause="Misread">[3] Misread</button>
-            <button type="button" class="btn btn-sm" data-cause="Time Pressure">[4] Time</button>
-          `;
-          solBox.insertAdjacentElement('beforebegin', bar);
-          bar.querySelectorAll('button').forEach((b) => {
-            b.addEventListener('click', () => {
-              const c = b.dataset.cause;
-              if (window.state && window.state.mistakeTypes) {
-                window.state.mistakeTypes[c] = (window.state.mistakeTypes[c] || 0) + 1;
-                if (typeof window.saveState === 'function') window.saveState();
-              }
-              bar.innerHTML = `<span style="color:#22c55e;">✓ Logged error cause: <strong>${c}</strong></span>`;
-            });
-          });
+
+          // Track 20Q Chapter Exam scoring + speed buckets
+          const sq = typeof window.getSmartQueue === 'function' ? window.getSmartQueue() : null;
+          if (sq && sq.mode === 'chapter_exam') {
+            if (isOk) {
+              sq.correct = (sq.correct || 0) + 1;
+              if (elapsed < 35) sq.fastRight = (sq.fastRight || 0) + 1;
+              else sq.slowRight = (sq.slowRight || 0) + 1;
+            } else {
+              sq.wrong = (sq.wrong || 0) + 1;
+              if (elapsed >= 60) sq.timeSinkWrong = (sq.timeSinkWrong || 0) + 1;
+              const pKey = q.pattern || q.topic || 'General';
+              if (!sq.missedPatterns) sq.missedPatterns = {};
+              sq.missedPatterns[pKey] = (sq.missedPatterns[pKey] || 0) + 1;
+            }
+            if ((sq.correct + sq.wrong) >= (sq.items || []).length) {
+              clearInterval(chExamTimer);
+              sq.active = false;
+              setTimeout(() => renderChapterExamScorecard(sq), 200);
+            }
+          }
         }
       }).observe(dgWrap, { childList: true, subtree: true });
 
-      // 1-4 hotkeys when wrong-answer error bar is visible
+      // Wire 1-4 hotkeys directly onto the EXISTING #dgErrorCauseBar (canonical state.mistakeTypes)
       document.addEventListener('keydown', (e) => {
-        const bar = document.getElementById('v122ErrCauseBar');
-        if (!bar) return;
+        const tab = document.getElementById('tab-dungeon');
+        if (!tab || !tab.classList.contains('active')) return;
+        const bar = document.getElementById('dgErrorCauseBar');
+        if (!bar || getComputedStyle(bar).display === 'none') return;
         const tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        const map = { '1': 'Method', '2': 'Calculation', '3': 'Misread', '4': 'Time Pressure' };
-        if (map[e.key]) {
-          const b = bar.querySelector(`[data-cause="${map[e.key]}"]`);
-          if (b) { e.preventDefault(); b.click(); }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const idx = ['1', '2', '3', '4'].indexOf(e.key);
+        if (idx !== -1) {
+          const btns = bar.querySelectorAll('button');
+          if (btns[idx]) { e.preventDefault(); btns[idx].click(); }
         }
       });
     }
   }
 
   /* =====================================================================
-   * 3. MOCKS & CBT: AUTO-SAVE RESUME + MOBILE PALETTE + REPORT RE-ATTEMPT
+   * 3. MOCKS & CBT: EVENT-DRIVEN AUTO-SAVE + RESUME + PACER + FILTERS
    * ===================================================================== */
   const LIVE_MOCK_KEY = 'cgl_v122_live_mock_state';
 
+  function saveLiveMockCompact() {
+    const rg = window.rg;
+    if (!rg || !rg.active || !Array.isArray(rg.sections) || !rg.sections.length) return;
+    try {
+      // Strip heavy SVG/solution strings when compacting for localStorage safety
+      const slimSecs = rg.sections.map(sec => ({
+        name: sec.name, subject: sec.subject, mins: sec.mins, durSec: sec.durSec || (sec.mins * 60),
+        questions: (sec.questions || []).map(q => ({
+          _dbId: q._dbId, subject: q.subject, topic: q.topic, pattern: q.pattern, year: q.year, metaTag: q.metaTag,
+          q: q.q, opts: q.opts, ans: q.ans,
+          userAns: q.userAns, marked: !!q.marked, visited: !!q.visited,
+          eliminated: Array.isArray(q.eliminated) ? q.eliminated : [],
+          timeSpent: q.timeSpent || 0, _v116Conf: q._v116Conf || ''
+        }))
+      }));
+      localStorage.setItem(LIVE_MOCK_KEY, JSON.stringify({
+        savedAt: Date.now(), format: rg.format, paperId: rg.paperId || null, paperTitle: rg.paperTitle || '',
+        secIdx: rg.secIdx, qIdx: rg.qIdx, timeLeft: rg.timeLeft,
+        sectionEndAt: rg.sectionEndAt || (Date.now() + rg.timeLeft * 1000),
+        frozenUntil: rg.frozenUntil || 0, sections: slimSecs
+      }));
+    } catch (_) {}
+  }
+
   function startMockAutoSave() {
-    setInterval(() => {
-      const rg = window.rg;
-      if (!rg || !rg.active || !Array.isArray(rg.sections) || !rg.sections.length) return;
-      try {
-        const snap = {
-          savedAt: Date.now(),
-          format: rg.format,
-          paperId: rg.paperId || null,
-          secIdx: rg.secIdx,
-          qIdx: rg.qIdx,
-          timeLeft: rg.timeLeft,
-          sectionEndAt: rg.sectionEndAt || (Date.now() + rg.timeLeft * 1000),
-          sections: rg.sections
-        };
-        localStorage.setItem(LIVE_MOCK_KEY, JSON.stringify(snap));
-      } catch (_) {}
-    }, 5000);
+    // Event-driven save on option/mark/clear/nav clicks + 15s heartbeat
+    const act = document.getElementById('rgActive');
+    if (act && !act.dataset.v123SaveWired) {
+      act.dataset.v123SaveWired = '1';
+      act.addEventListener('click', () => setTimeout(saveLiveMockCompact, 120));
+    }
+    setInterval(saveLiveMockCompact, 15000);
   }
 
   function mountMockResumeBanner() {
@@ -40699,7 +40974,7 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
     b.className = 'v122-resume-banner';
     b.innerHTML = `
       <div>
-        <strong>Unfinished Mock Sitting Detected (${snap.format || 'T1'})</strong>
+        <strong>Unfinished Mock Sitting Detected (${escH(snap.paperTitle || snap.format || 'T1')})</strong>
         <div style="font-size:12px;opacity:0.85;">Section ${snap.secIdx + 1}/${snap.sections.length} · Q ${snap.qIdx + 1} · ${remSec > 0 ? m + ':' + s + ' remaining' : 'Section timer expired'}</div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -40715,11 +40990,14 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
     document.getElementById('v122ResumeMockBtn').addEventListener('click', () => {
       const rg = window.rg;
       if (!rg) return;
+      if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
       rg.format = snap.format || 'T1';
       rg.paperId = snap.paperId || null;
+      rg.paperTitle = snap.paperTitle || '';
       rg.sections = snap.sections;
       rg.secIdx = snap.secIdx || 0;
       rg.qIdx = snap.qIdx || 0;
+      rg.frozenUntil = snap.frozenUntil || 0;
       rg.active = true;
       lobby.style.display = 'none';
       const act = document.getElementById('rgActive');
@@ -40727,61 +41005,94 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       if (typeof window.launchRedGateSectionPublic === 'function') {
         window.launchRedGateSectionPublic(rg.secIdx);
         rg.qIdx = snap.qIdx || 0;
-        if (remSec > 0) {
-          rg.timeLeft = remSec;
-          rg.sectionEndAt = Date.now() + remSec * 1000;
-        }
+        rg.timeLeft = remSec > 0 ? remSec : 1;
+        rg.sectionEndAt = Date.now() + rg.timeLeft * 1000;
         if (typeof window.renderRedGateQ === 'function') window.renderRedGateQ();
       }
       b.remove();
     });
   }
 
-  function mountMobilePaletteToggle() {
+  function mountMobilePaletteAndPacer() {
     const act = document.getElementById('rgActive');
-    if (!act || document.getElementById('v122MobPalBar')) return;
-    const palCard = act.querySelector('#rgPalette')?.closest('.card, .glass, div');
-    if (palCard) {
-      palCard.classList.add('rg-palette-card', 'v122-mob-hidden');
-      const bar = document.createElement('div');
-      bar.id = 'v122MobPalBar';
-      bar.innerHTML = `<span id="v122MobPalStat">Palette</span><button type="button" class="btn btn-sm" id="v122MobPalBtn">Show Palette ▾</button>`;
-      act.appendChild(bar);
-      document.getElementById('v122MobPalBtn').addEventListener('click', (e) => {
-        const hidden = palCard.classList.toggle('v122-mob-hidden');
-        e.target.textContent = hidden ? 'Show Palette ▾' : 'Hide Palette ▴';
-        if (!hidden) palCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+    if (!act) return;
+    if (!document.getElementById('v122MobPalBar')) {
+      const palCard = act.querySelector('#rgPalette')?.closest('.card, .glass, div');
+      if (palCard) {
+        palCard.classList.add('rg-palette-card', 'v122-mob-hidden');
+        const bar = document.createElement('div');
+        bar.id = 'v122MobPalBar';
+        bar.innerHTML = `<span id="v122MobPalStat">Palette</span><button type="button" class="btn btn-sm" id="v122MobPalBtn">Show Palette ▾</button>`;
+        act.appendChild(bar);
+        document.getElementById('v122MobPalBtn').addEventListener('click', (e) => {
+          const hidden = palCard.classList.toggle('v122-mob-hidden');
+          e.target.textContent = hidden ? 'Show Palette ▾' : 'Hide Palette ▴';
+          if (!hidden) palCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
     }
+
+    // Live Mobile Palette counter + Two-Pass Section Pacer
+    const updateMobAndPacer = () => {
+      const rg = window.rg;
+      if (!rg || !rg.active || !rg.sections || !rg.sections[rg.secIdx]) return;
+      const qs = rg.sections[rg.secIdx].questions || [];
+      const tot = qs.length;
+      const ans = qs.filter(q => q.userAns !== null && q.userAns !== undefined).length;
+      const mrk = qs.filter(q => q.marked).length;
+      const left = Math.max(0, tot - ans);
+      const mobStat = document.getElementById('v122MobPalStat');
+      if (mobStat) mobStat.textContent = `Ans ${ans}/${tot} · Mark ${mrk} · Left ${left}`;
+
+      // Two-Pass Budget Pill next to #rgTimerPill
+      let pacer = document.getElementById('v123SecPacerPill');
+      const timerPill = document.getElementById('rgTimerPill');
+      if (timerPill && !pacer) {
+        pacer = document.createElement('span');
+        pacer.id = 'v123SecPacerPill';
+        pacer.className = 'chip mono';
+        pacer.style.fontSize = '11.5px';
+        timerPill.insertAdjacentElement('afterend', pacer);
+      }
+      if (pacer) {
+        const budget = left > 0 ? Math.round((rg.timeLeft || 0) / left) : 0;
+        pacer.textContent = left > 0 ? `Budget: ${budget}s/Q` : 'All Answered';
+      }
+    };
+    const pal = document.getElementById('rgPalette');
+    if (pal) new MutationObserver(updateMobAndPacer).observe(pal, { childList: true, subtree: true, attributes: true });
+    setInterval(updateMobAndPacer, 2000);
   }
 
   function enhancePostMockReport() {
     const rep = document.getElementById('rgReport');
     if (!rep || getComputedStyle(rep).display === 'none') return;
     const bar = document.getElementById('rgRevFilterBar');
-    if (!bar || bar.dataset.v122Enhanced === '1') return;
-    bar.dataset.v122Enhanced = '1';
+    if (!bar || bar.dataset.v123Enhanced === '1') return;
+    bar.dataset.v123Enhanced = '1';
 
     const rg = window.rg;
     if (!rg || !Array.isArray(rg.sections)) return;
     const isT2 = String(rg.format || '').startsWith('T2');
     const slowThresh = isT2 ? 85 : 55;
+    let activeMode = 'all';
 
-    // Add Slow + Hunch-Wrong filters + Section dropdown + Re-attempt Filtered Qs button
     const extra = document.createElement('div');
     extra.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;width:100%;';
     extra.innerHTML = `
-      <button type="button" class="btn btn-sm" id="v122FiltSlow">Slow (&gt;${slowThresh}s)</button>
+      <button type="button" class="btn btn-sm" id="v122FiltSlow">Slow (≥${slowThresh}s)</button>
       <button type="button" class="btn btn-sm" id="v122FiltHunch">Hunch Wrong</button>
       <select id="v122FiltSec" class="input" style="width:auto;padding:4px 8px;font-size:12px;">
         <option value="all">All Sections</option>
-        ${rg.sections.map((s, i) => `<option value="${i}">${s.name}</option>`).join('')}
+        ${rg.sections.map((s, i) => `<option value="${i}">${escH(s.name)}</option>`).join('')}
       </select>
       <button type="button" class="btn btn-primary btn-sm" id="v122ReattemptFilteredBtn">Re-attempt Wrong &amp; Slow (Timed)</button>
     `;
     bar.parentElement.insertAdjacentElement('afterend', extra);
 
-    const renderCustomList = (predicate, label) => {
+    const fmtM = (t) => (typeof window.formatMathInline === 'function' ? window.formatMathInline(t) : escH(t));
+
+    const renderComposed = () => {
       const box = document.getElementById('rgReviewList');
       if (!box) return;
       const secSel = document.getElementById('v122FiltSec')?.value || 'all';
@@ -40789,34 +41100,50 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       rg.sections.forEach((sec, si) => {
         if (secSel !== 'all' && String(si) !== secSel) return;
         (sec.questions || []).forEach((q, qi) => {
-          if (predicate(q)) items.push({ secName: sec.name, qi: qi + 1, q });
+          const st = q.userAns === null ? 'skipped' : (q.userAns === q.ans ? 'correct' : 'wrong');
+          if (activeMode === 'wrong' && st !== 'wrong') return;
+          if (activeMode === 'skipped' && st !== 'skipped') return;
+          if (activeMode === 'marked' && !q.marked) return;
+          if (activeMode === 'slow' && (q.timeSpent || 0) < slowThresh) return;
+          if (activeMode === 'hunch' && !(q._v116Conf === 'hunch' && st === 'wrong')) return;
+          items.push({ secName: sec.name, qi: qi + 1, q, st });
         });
       });
       if (!items.length) {
-        box.innerHTML = `<div class="muted" style="padding:10px 0;">No questions matched "${label}".</div>`;
+        box.innerHTML = `<div class="muted" style="padding:10px 0;">No questions match this filter combination.</div>`;
         return;
       }
       box.innerHTML = items.map(it => {
         const q = it.q;
+        const uStr = q.userAns !== null && q.userAns !== undefined ? `${'ABCD'[q.userAns]}) ${fmtM((q.opts || [])[q.userAns] || '')}` : 'Skipped';
+        const cStr = `${'ABCD'[q.ans]}) ${fmtM((q.opts || [])[q.ans] || '')}`;
         return `<div class="glass-soft" style="padding:10px 12px;margin-bottom:8px;">
-          <div style="font-size:11.5px;opacity:0.8;margin-bottom:4px;">${it.secName} · Q${it.qi} · ${q.timeSpent || 0}s ${q._v116Conf ? '· Tag: ' + q._v116Conf : ''}</div>
-          <div style="font-weight:600;margin-bottom:4px;">${q.q}</div>
-          <div style="font-size:12px;color:var(--success);">Correct: <strong>${'ABCD'[q.ans]}) ${(q.opts || [])[q.ans] || ''}</strong></div>
+          <div style="font-size:11.5px;opacity:0.8;margin-bottom:4px;">${escH(it.secName)} · Q${it.qi} · ${q.timeSpent || 0}s ${q._v116Conf ? '· Tag: ' + escH(q._v116Conf) : ''}</div>
+          <div style="font-weight:600;margin-bottom:4px;">${fmtM(q.q)}</div>
+          <div style="font-size:12px;margin-bottom:3px;">Your Ans: <strong>${uStr}</strong> · <span style="color:var(--success);">Correct: <strong>${cStr}</strong></span></div>
+          ${q.sol ? `<details style="font-size:12px;margin-top:4px;"><summary style="cursor:pointer;color:var(--accent);">View Solution</summary><div style="margin-top:4px;">${fmtM(q.sol)}</div></details>` : ''}
         </div>`;
       }).join('');
     };
 
-    document.getElementById('v122FiltSlow').addEventListener('click', () => {
-      renderCustomList(q => (q.timeSpent || 0) >= slowThresh, `Slow (>${slowThresh}s)`);
+    const setActiveBtn = (btn) => {
+      bar.querySelectorAll('button').forEach(b => b.classList.remove('btn-primary'));
+      extra.querySelectorAll('#v122FiltSlow, #v122FiltHunch').forEach(b => b.classList.remove('btn-primary'));
+      if (btn) btn.classList.add('btn-primary');
+    };
+
+    bar.querySelectorAll('[data-rgrev]').forEach(b => {
+      b.addEventListener('click', (e) => {
+        e.stopImmediatePropagation();
+        activeMode = b.dataset.rgrev;
+        setActiveBtn(b);
+        renderComposed();
+      }, true);
     });
-    document.getElementById('v122FiltHunch').addEventListener('click', () => {
-      renderCustomList(q => q._v116Conf === 'hunch' && q.userAns !== null && q.userAns !== q.ans, 'Hunch Wrong');
-    });
-    document.getElementById('v122FiltSec').addEventListener('change', () => {
-      const secSel = document.getElementById('v122FiltSec').value;
-      if (secSel === 'all') { bar.querySelector('[data-rgrev="all"]')?.click(); return; }
-      renderCustomList(() => true, 'Section');
-    });
+    document.getElementById('v122FiltSlow').addEventListener('click', (e) => { activeMode = 'slow'; setActiveBtn(e.target); renderComposed(); });
+    document.getElementById('v122FiltHunch').addEventListener('click', (e) => { activeMode = 'hunch'; setActiveBtn(e.target); renderComposed(); });
+    document.getElementById('v122FiltSec').addEventListener('change', renderComposed);
+
     document.getElementById('v122ReattemptFilteredBtn').addEventListener('click', () => {
       const targetQs = [];
       rg.sections.forEach((sec) => {
@@ -40824,7 +41151,7 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
           const wrg = q.userAns !== null && q.userAns !== q.ans;
           const slow = (q.timeSpent || 0) >= slowThresh;
           if (wrg || slow) {
-            targetQs.push({ ...q, userAns: null, marked: false, eliminated: [], timeSpent: 0, _v116Conf: '' });
+            targetQs.push({ ...q, userAns: null, marked: false, visited: false, eliminated: [], timeSpent: 0, _v116Conf: '' });
           }
         });
       });
@@ -40832,8 +41159,11 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
         if (typeof window.toast === 'function') window.toast('Zero wrong or slow questions to re-attempt!');
         return;
       }
-      rg.paperId = null; // Never overwrite original library paper score
-      rg.sections = [{ name: `Targeted Re-attempt (${targetQs.length} Qs)`, subject: 'Mixed', mins: Math.max(5, Math.ceil(targetQs.length * 0.75)), questions: targetQs }];
+      if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
+      const mins = Math.max(5, Math.ceil(targetQs.length * 0.75));
+      rg.paperId = null;
+      rg.paperTitle = `Targeted Re-attempt (${targetQs.length} Qs)`;
+      rg.sections = [{ name: rg.paperTitle, subject: 'Mixed', mins, durSec: mins * 60, questions: targetQs }];
       rg.secIdx = 0; rg.qIdx = 0; rg.active = true;
       rep.style.display = 'none';
       const act = document.getElementById('rgActive');
@@ -40843,63 +41173,52 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
   }
 
   /* =====================================================================
-   * 4. UNIFIED "DUE TODAY" MIXED REVISION + GRIMOIRE EMPTY + RAPID KEYS
+   * 4. LIVE DUE TODAY REVISION QUEUE + SPACE/J/K RAPID REVIEW
    * ===================================================================== */
-  function enhanceRevisionAndVaultV122() {
-    // A. Unified "Due Today" Cross-Tab Revision Card on #tab-shadows (Mistakes)
+  function renderDueTodayCard() {
     const shTab = document.getElementById('tab-shadows');
-    if (shTab && !document.getElementById('v122DueTodayCard')) {
-      const snap = window.__cglDashSnapshot();
-      const card = document.createElement('div');
+    if (!shTab) return;
+    const snap = window.__cglDashSnapshot();
+    let card = document.getElementById('v122DueTodayCard');
+    if (!card) {
+      card = document.createElement('div');
       card.id = 'v122DueTodayCard';
       card.className = 'v116-card v122-card';
       card.style.marginBottom = '12px';
-      card.innerHTML = `
-        <div class="v116-card-head">
-          <div>
-            <div class="v116-title">Due Today — Cross-Tab Revision Queue</div>
-            <div class="v116-sub">Due Mistakes: <strong>${snap.dueShadows}</strong> · Due Blackbook OWS: <strong>${snap.dueOws}</strong> · Chain them in one 10-minute sprint.</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="v122StartMixedRevBtn">Start 10-Min Mixed Revision</button>
-        </div>
-      `;
       shTab.insertBefore(card, shTab.firstChild);
-      document.getElementById('v122StartMixedRevBtn').addEventListener('click', () => {
-        if (snap.dueShadows > 0) {
-          document.getElementById('battleDueShadowBtn')?.click();
-        } else if (snap.dueOws > 0) {
-          document.querySelector('[data-tab="ows"]')?.click();
-          setTimeout(() => document.getElementById('owsStartReviewBtn')?.click(), 180);
-        } else {
-          if (typeof window.toast === 'function') window.toast('All due Mistakes & OWS are caught up! Opening PYQ Vault.');
-          document.querySelector('[data-tab="vault"]')?.click();
-        }
-      });
     }
+    card.innerHTML = `
+      <div class="v116-card-head">
+        <div>
+          <div class="v116-title">Due Today — Cross-Tab Revision Queue (IST)</div>
+          <div class="v116-sub">Due Mistakes: <strong>${snap.dueShadows}</strong> · Due Blackbook OWS: <strong>${snap.dueOws}</strong> · Chain them in one 10-minute sprint.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="v122StartMixedRevBtn">Start 10-Min Mixed Revision</button>
+      </div>
+    `;
+    document.getElementById('v122StartMixedRevBtn').addEventListener('click', () => {
+      const live = window.__cglDashSnapshot();
+      if (live.dueShadows > 0) {
+        document.getElementById('battleDueShadowBtn')?.click();
+      } else if (live.dueOws > 0) {
+        document.querySelector('[data-tab="ows"]')?.click();
+        setTimeout(() => document.getElementById('owsStartBtn')?.click(), 180);
+      } else {
+        if (typeof window.toast === 'function') window.toast('All due Mistakes & OWS are caught up! Opening PYQ Vault.');
+        document.querySelector('[data-tab="vault"]')?.click();
+      }
+    });
+  }
 
-    // B. Guard #battleDueShadowBtn from falling back to already-mastered item when 0 due
-    const bDue = document.getElementById('battleDueShadowBtn');
-    if (bDue && !bDue.dataset.v122Guarded) {
-      bDue.dataset.v122Guarded = '1';
-      bDue.addEventListener('click', (e) => {
-        const list = (window.state && Array.isArray(window.state.shadows)) ? window.state.shadows : [];
-        const hasDue = list.some(s => s.level < 4 && Date.now() >= (s.nextReviewTs || 0));
-        if (!hasDue) {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          if (typeof window.toast === 'function') window.toast('All saved mistakes are up to date (0 due right now).');
-        }
-      }, true);
-    }
-
-    // C. Reset PYQ pagination limit on filter change & add empty state for #grimoireGrid
+  function enhanceRevisionAndVaultV123() {
+    renderDueTodayCard();
     document.querySelectorAll('#vault-pyq input, #vault-pyq select').forEach((el) => {
       el.addEventListener('input', () => { window._pyqVaultLimit = 40; });
       el.addEventListener('change', () => { window._pyqVaultLimit = 40; });
     });
     const grim = document.getElementById('grimoireGrid');
-    if (grim && !grim.dataset.v122Obs) {
-      grim.dataset.v122Obs = '1';
+    if (grim && !grim.dataset.v123Obs) {
+      grim.dataset.v123Obs = '1';
       const checkEmpty = () => {
         if (!grim.children.length && !grim.textContent.trim()) {
           grim.innerHTML = '<div class="muted" style="padding:14px;text-align:center;">No formula or note cards match your current filter.</div>';
@@ -40909,26 +41228,32 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
       new MutationObserver(checkEmpty).observe(grim, { childList: true });
     }
 
-    // D. Keyboard-first rapid review in OWS & PYQ Vault (J/K scroll items, Space toggle details)
+    // Keyboard-first rapid review in OWS & PYQ Vault (J/K scroll, Space toggles first visible <details>)
     document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const owsActive = document.getElementById('tab-ows')?.classList.contains('active');
       const vaultActive = document.getElementById('tab-vault')?.classList.contains('active');
       if (!owsActive && !vaultActive) return;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
       if (e.key === 'j' || e.key === 'k') {
         window.scrollBy({ top: e.key === 'j' ? 220 : -220, behavior: 'smooth' });
+      } else if (e.key === ' ' && vaultActive) {
+        const det = document.querySelector('#tab-vault details:not([open])') || document.querySelector('#tab-vault details[open]');
+        if (det) { e.preventDefault(); det.open = !det.open; }
       }
     });
   }
 
-  function initV122() {
-    mountDashboardV122();
-    enhancePracticeV122();
-    startMockAutoSave();
-    mountMockResumeBanner();
-    mountMobilePaletteToggle();
-    enhanceRevisionAndVaultV122();
+  function initV123() {
+    try { renderExamDayStripAndBudget(); } catch (e) { console.warn('v123 strip:', e); }
+    try { renderSubjectRoiCard(); } catch (e) { console.warn('v123 roi:', e); }
+    try { wireDashboardReactivity(); } catch (e) { console.warn('v123 react:', e); }
+    try { enhancePracticeV123(); } catch (e) { console.warn('v123 practice:', e); }
+    try { startMockAutoSave(); } catch (e) { console.warn('v123 autosave:', e); }
+    try { mountMockResumeBanner(); } catch (e) { console.warn('v123 resume:', e); }
+    try { mountMobilePaletteAndPacer(); } catch (e) { console.warn('v123 mobpal:', e); }
+    try { enhanceRevisionAndVaultV123(); } catch (e) { console.warn('v123 rev:', e); }
 
     const rep = document.getElementById('rgReport');
     if (rep) {
@@ -40937,9 +41262,9 @@ html[data-theme="sepia"] .v122-strip-box { background: #faf3e4; border-color: #d
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(initV122, 420));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initV123, 420));
   } else {
-    setTimeout(initV122, 420);
+    setTimeout(initV123, 420);
   }
 })();
 </script>
