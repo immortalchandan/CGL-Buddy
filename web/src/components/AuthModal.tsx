@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Cloud, Download, RefreshCw, Upload, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Cloud, RefreshCw, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
@@ -16,11 +16,7 @@ export function AuthModal() {
     setUsername,
     syncStatus,
     lastSyncTs,
-    exportBackupJson,
-    importBackupJson,
   } = useAppStore();
-
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [nameInput, setNameInput] = useState('');
@@ -192,27 +188,6 @@ export function AuthModal() {
     setStatus('Signed out.');
   }
 
-  function handleExportBackup() {
-    const json = exportBackupJson();
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `cgl-buddy-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatus('Backup downloaded.');
-  }
-
-  async function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    const text = await file.text();
-    const res = importBackupJson(text);
-    setStatus(res.message);
-  }
-
   async function handleManualSync() {
     setBusy(true);
     setStatus('Syncing with Supabase…');
@@ -340,31 +315,6 @@ export function AuthModal() {
                 </button>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
-              <button
-                type="button"
-                onClick={handleExportBackup}
-                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                Export JSON
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
-              >
-                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                Import JSON
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                className="hidden"
-                onChange={handleImportFile}
-              />
-            </div>
             {status && <p className="text-xs" style={{ color: 'var(--accent)' }}>{status}</p>}
             <div className="flex justify-end">
               <button type="button" disabled={busy} onClick={handleSignOut} className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold" style={{ color: 'var(--danger)' }}>
@@ -449,32 +399,6 @@ export function AuthModal() {
             >
               {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
             </button>
-
-            <div className="flex flex-wrap gap-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
-              <button
-                type="button"
-                onClick={handleExportBackup}
-                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11.5px] font-semibold"
-              >
-                <Download className="h-3 w-3" aria-hidden="true" />
-                Backup
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11.5px] font-semibold"
-              >
-                <Upload className="h-3 w-3" aria-hidden="true" />
-                Restore
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                className="hidden"
-                onChange={handleImportFile}
-              />
-            </div>
           </form>
         )}
       </div>

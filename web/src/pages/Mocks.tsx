@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, Play, RefreshCw, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileDown, Play, RefreshCw, XCircle } from 'lucide-react';
 import { CbtRunner, type CbtFinishedPayload } from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
+import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   type BuiltMockPaper,
@@ -21,18 +22,99 @@ import {
   getPaperSpec,
 } from '@/lib/types';
 
-async function fetchLeaderboard(weekId: string): Promise<LeaderboardRow[]> {
-  const url = `${SUPABASE_URL}/rest/v1/mock_attempts?week_id=eq.${encodeURIComponent(weekId)}&select=user_id,display_name,score,max_score,accuracy,avg_sec,format,created_at&order=score.desc,accuracy.desc&limit=100`;
-  const res = await fetch(url, {
-    cache: 'no-store',
-    headers: {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    },
-  });
-  if (!res.ok) throw new Error(`Leaderboard fetch failed (${res.status})`);
-  const data = (await res.json()) as LeaderboardRow[];
-  return Array.isArray(data) ? data : [];
+const LOCAL_LB_KEY = 'cgl_v2_daily_lb_local';
+
+function readLocalLb(): Record<string, LeaderboardRow[]> {
+  try {
+    const raw = localStorage.getItem(LOCAL_LB_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, LeaderboardRow[]>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLocalLbRow(weekId: string, row: LeaderboardRow) {
+  try {
+    const store = readLocalLb();
+    const list = Array.isArray(store[weekId]) ? store[weekId] : [];
+    const idx = list.findIndex(
+      (x) => (row.user_id && x.user_id === row.user_id) || x.display_name.toLowerCase() === row.display_name.toLowerCase()
+    );
+    if (idx >= 0) {
+      if (row.score >= list[idx].score) list[idx] = row;
+    } else {
+      list.push(row);
+    }
+    store[weekId] = list;
+    localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(store));
+  } catch {
+    // ignore quota
+  }
+}
+
+function mergeLbRows(remote: LeaderboardRow[], local: LeaderboardRow[]): LeaderboardRow[] {
+  const best = new Map<string, LeaderboardRow>();
+  for (const r of [...remote, ...local]) {
+    if (!r) continue;
+    const key = r.user_id || `name:${String(r.display_name || 'aspirant').trim().toLowerCase()}`;
+    const prev = best.get(key);
+    if (!prev || Number(r.score) > Number(prev.score) || (Number(r.score) === Number(prev.score) && Number(r.accuracy) > Number(prev.accuracy))) {
+      best.set(key, r);
+    }
+  }
+  return Array.from(best.values()).sort(
+    (a, b) => Number(b.score) - Number(a.score) || Number(b.accuracy) - Number(a.accuracy)
+  );
+}
+
+async function fetchLeaderboard(
+  weekId: string,
+  dateStr: string,
+  mode: DailyMode,
+  tier: string
+): Promise<LeaderboardRow[]> {
+  const localStore = readLocalLb();
+  const localRows: LeaderboardRow[] = [
+    ...(localStore[weekId] ?? []),
+    ...(mode === 'FULL' && tier === 'T1' ? (localStore[`DAILY-${dateStr}`] ?? []) : []),
+  ];
+
+  // Query both canonical week_id and legacy DAILY-YYYY-MM-DD (for T1 FULL)
+  const weekFilter =
+    mode === 'FULL' && tier === 'T1'
+      ? `week_id=in.(${encodeURIComponent(weekId)},${encodeURIComponent(`DAILY-${dateStr}`)})`
+      : `week_id=eq.${encodeURIComponent(weekId)}`;
+
+  const url = `${SUPABASE_URL}/rest/v1/mock_attempts?${weekFilter}&select=user_id,display_name,score,max_score,accuracy,avg_sec,format,created_at&order=score.desc,accuracy.desc&limit=100`;
+
+  let bearer = SUPABASE_ANON_KEY;
+  try {
+    const { data: authData } = await supabase.auth.getSession();
+    if (authData.session?.access_token) bearer = authData.session.access_token;
+  } catch {
+    // stay on anon
+  }
+
+  let remoteRows: LeaderboardRow[] = [];
+  try {
+    let res = await fetch(url, {
+      cache: 'no-store',
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${bearer}` },
+    });
+    if (res.status === 401 && bearer !== SUPABASE_ANON_KEY) {
+      res = await fetch(url, {
+        cache: 'no-store',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      });
+    }
+    if (res.ok) {
+      const data = (await res.json()) as LeaderboardRow[];
+      if (Array.isArray(data)) remoteRows = data;
+    }
+  } catch {
+    // offline fallback still shows local rows
+  }
+  return mergeLbRows(remoteRows, localRows);
 }
 
 const LAST_REPORT_KEY = 'cgl_v2_last_mock_report';
@@ -67,6 +149,8 @@ export function Mocks() {
   });
   const [launching, setLaunching] = useState(false);
   const [launchError, setLaunchError] = useState<string | null>(null);
+  const [lbNotice, setLbNotice] = useState<string | null>(null);
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   const spec = getPaperSpec(mode, tierMode);
   const weekId = `DAILY-${dateStr}-${tierMode}-${mode}`;
@@ -74,9 +158,9 @@ export function Mocks() {
 
   const { data: rows = [], isFetching, isError, dataUpdatedAt, refetch } = useQuery({
     queryKey: ['daily-lb', weekId],
-    queryFn: () => fetchLeaderboard(weekId),
-    staleTime: 30_000,
-    refetchInterval: 60_000,
+    queryFn: () => fetchLeaderboard(weekId, dateStr, mode, tierMode),
+    staleTime: 20_000,
+    refetchInterval: 45_000,
   });
 
   const { data: mockIndex = [], isLoading: loadingIndex } = useQuery({
@@ -86,7 +170,11 @@ export function Mocks() {
     staleTime: Infinity,
   });
 
-  const myRow = rows.find((r) => r.display_name === hunterName);
+  const myRow = rows.find(
+    (r) =>
+      (session?.userId && r.user_id === session.userId) ||
+      String(r.display_name || '').trim().toLowerCase() === String(hunterName || '').trim().toLowerCase()
+  );
   const updatedText = dataUpdatedAt
     ? `Updated ${new Date(dataUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
     : 'Live ranking';
@@ -138,36 +226,65 @@ export function Mocks() {
         })),
     });
 
-    // Submit score to Supabase Leaderboard if Daily Ranked Paper & signed in
-    if (res.paper.dailyMeta && session) {
+    // Always save Daily Ranked attempt locally AND publish to Supabase (signed-in JWT or anon fallback)
+    if (res.paper.dailyMeta) {
+      const dm = res.paper.dailyMeta;
+      const lbRow: LeaderboardRow = {
+        user_id: session?.userId ?? null,
+        display_name: hunterName || 'Aspirant',
+        score: Math.round(res.rawScore * 100) / 100,
+        max_score: res.maxScore,
+        accuracy: res.accuracy,
+        avg_sec: res.avgSec,
+        format: `${dm.tier}_${dm.mode}_DAILY`,
+        created_at: new Date().toISOString(),
+      };
+      saveLocalLbRow(dm.weekId, lbRow);
+
       try {
         const { data: authData } = await supabase.auth.getSession();
-        const token = authData.session?.access_token;
-        if (token) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mock_attempts`, {
+        const bearer = authData.session?.access_token || SUPABASE_ANON_KEY;
+        const postBody = JSON.stringify({
+          week_id: dm.weekId,
+          user_id: lbRow.user_id,
+          display_name: lbRow.display_name,
+          score: lbRow.score,
+          max_score: lbRow.max_score,
+          accuracy: lbRow.accuracy,
+          avg_sec: lbRow.avg_sec,
+          format: lbRow.format,
+        });
+        let postRes = await fetch(`${SUPABASE_URL}/rest/v1/mock_attempts`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${bearer}`,
+            Prefer: 'return=minimal',
+          },
+          body: postBody,
+        });
+        if (!postRes.ok && bearer !== SUPABASE_ANON_KEY && (postRes.status === 401 || postRes.status === 403)) {
+          postRes = await fetch(`${SUPABASE_URL}/rest/v1/mock_attempts`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
               apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${token}`,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
               Prefer: 'return=minimal',
             },
-            body: JSON.stringify({
-              week_id: res.paper.dailyMeta.weekId,
-              user_id: session.userId,
-              display_name: hunterName || 'Aspirant',
-              score: Math.round(res.rawScore * 100) / 100,
-              max_score: res.maxScore,
-              accuracy: res.accuracy,
-              avg_sec: res.avgSec,
-              format: `${res.paper.dailyMeta.tier}_${res.paper.dailyMeta.mode}_DAILY`,
-            }),
+            body: postBody,
           });
-          qc.invalidateQueries({ queryKey: ['daily-lb', res.paper.dailyMeta.weekId] });
+        }
+        if (postRes.ok) {
+          setLbNotice('Score published to Daily Leaderboard.');
+        } else {
+          setLbNotice(`Saved on this device — live leaderboard sync returned HTTP ${postRes.status}.`);
         }
       } catch {
-        // non-blocking
+        setLbNotice('Saved on this device — will appear online once connected.');
       }
+      qc.invalidateQueries({ queryKey: ['daily-lb', dm.weekId] });
     }
   }
 
@@ -205,7 +322,23 @@ export function Mocks() {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Mock Tests
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={exportingPdf}
+              onClick={async () => {
+                setExportingPdf(true);
+                try {
+                  await exportMockAnalysisPdf(report, hunterName);
+                } finally {
+                  setExportingPdf(false);
+                }
+              }}
+              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+            >
+              <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+              {exportingPdf ? 'Building PDF…' : 'Export Analysis PDF'}
+            </button>
             {wrongOnlyItems.length > 0 && (
               <button
                 type="button"
@@ -235,16 +368,22 @@ export function Mocks() {
                 Retry {wrongOnlyItems.length} Wrong
               </button>
             )}
-            <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-              {report.paper.title}
-            </span>
           </div>
         </div>
+
+        {lbNotice && (
+          <div
+            className="rounded-xl border px-3.5 py-2 text-xs font-medium"
+            style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
+          >
+            {lbNotice}
+          </div>
+        )}
 
         <section className="studio-card space-y-4 p-5 sm:p-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-              Mock Report
+              Mock Report · {report.paper.title}
             </div>
             <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight">
               {report.rawScore.toFixed(2)} / {report.maxScore} ({pct}%)
@@ -255,15 +394,57 @@ export function Mocks() {
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-            {report.sectionSummaries.map((s) => (
-              <div key={s.name} className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                <div className="truncate text-xs font-semibold">{s.name}</div>
-                <div className="tabular-nums mt-1 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                  ✓ {s.correct} · ✕ {s.wrong} · ○ {s.skipped}
+            {report.sectionSummaries.map((s) => {
+              const sMarks = (s.correct * report.paper.pos - s.wrong * report.paper.neg).toFixed(1);
+              const sMax = s.total * report.paper.pos;
+              const sAcc = s.correct + s.wrong > 0 ? Math.round((s.correct / (s.correct + s.wrong)) * 100) : 0;
+              return (
+                <div key={s.name} className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="truncate text-xs font-semibold">{s.name}</div>
+                  <div className="tabular-nums mt-1 text-sm font-bold">{sMarks} / {sMax}</div>
+                  <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                    ✓ {s.correct} · ✕ {s.wrong} · ○ {s.skipped} · {sAcc}% acc
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Real-Exam Time-Management Diagnostic */}
+          {(() => {
+            let fastRight = 0;
+            let slowRight = 0;
+            let hurryMiss = 0;
+            let timeSink = 0;
+            for (const it of report.items) {
+              if (it.userAns === null) continue;
+              const ok = it.userAns === it.question.ans;
+              if (ok && it.timeSpent <= 30) fastRight++;
+              else if (ok && it.timeSpent > 45) slowRight++;
+              else if (!ok && it.timeSpent <= 20) hurryMiss++;
+              else if (!ok && it.timeSpent > 45) timeSink++;
+            }
+            return (
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="text-[10.5px]" style={{ color: 'var(--success)' }}>Fast &amp; Right (≤30s)</div>
+                  <div className="tabular-nums mt-0.5 text-base font-bold">{fastRight}</div>
+                </div>
+                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="text-[10.5px]" style={{ color: 'var(--accent)' }}>Slow &amp; Right (&gt;45s)</div>
+                  <div className="tabular-nums mt-0.5 text-base font-bold">{slowRight}</div>
+                </div>
+                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="text-[10.5px]" style={{ color: 'var(--warning)' }}>Hurry Miss (≤20s)</div>
+                  <div className="tabular-nums mt-0.5 text-base font-bold">{hurryMiss}</div>
+                </div>
+                <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div className="text-[10.5px]" style={{ color: 'var(--danger)' }}>Time Sink (&gt;45s wrong)</div>
+                  <div className="tabular-nums mt-0.5 text-base font-bold">{timeSink}</div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </section>
 
         <section className="studio-card space-y-3 p-5 sm:p-6">
@@ -336,12 +517,17 @@ export function Mocks() {
                         <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-4 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
                           <div className="mb-1.5 flex items-center justify-between gap-2">
                             <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
-                            <span
-                              className="inline-flex items-center gap-1 font-semibold"
-                              style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
-                            >
-                              {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
-                            </span>
+                            <div className="flex items-center gap-2 tabular-nums">
+                              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                {it.timeSpent.toFixed(1)}s
+                              </span>
+                              <span
+                                className="inline-flex items-center gap-1 font-semibold"
+                                style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
+                              >
+                                {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
+                              </span>
+                            </div>
                           </div>
                           <p className="mb-2 whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(it.question.q)}</p>
                           <div className="space-y-1 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
