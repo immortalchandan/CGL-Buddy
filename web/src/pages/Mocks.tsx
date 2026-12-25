@@ -243,6 +243,7 @@ export function Mocks() {
           opts: it.question.opts,
           ans: it.question.ans,
           sol: it.question.sol,
+          shortcut: it.question.shortcut,
           timeSpent: it.timeSpent,
         })),
     });
@@ -472,10 +473,10 @@ export function Mocks() {
             const deltaSign = norm.delta >= 0 ? '+' : '';
             const shiftColor =
               norm.shift === 'Hard'
-                ? { bg: 'rgba(244,63,94,0.14)', fg: 'var(--danger)' }
+                ? { bg: 'var(--danger-bg)', fg: 'var(--danger)' }
                 : norm.shift === 'Easy'
-                  ? { bg: 'rgba(16,185,129,0.14)', fg: 'var(--success)' }
-                  : { bg: 'rgba(245,158,11,0.14)', fg: 'var(--warning)' };
+                  ? { bg: 'var(--success-bg)', fg: 'var(--success)' }
+                  : { bg: 'var(--warning-bg)', fg: 'var(--warning)' };
             const ringR = 34;
             const ringC = 2 * Math.PI * ringR;
             const ringPct = Math.max(0, Math.min(100, pct));
@@ -831,7 +832,7 @@ export function Mocks() {
                               {skipAdvice && (
                                 <span
                                   className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                  style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--warning)' }}
+                                  style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                                 >
                                   Skip-Advice (&gt;50s)
                                 </span>
@@ -918,7 +919,7 @@ export function Mocks() {
           className="rounded-xl border px-4 py-2.5 text-xs font-medium"
           style={{
             borderColor: 'var(--danger)',
-            backgroundColor: 'rgba(244,63,94,0.10)',
+            backgroundColor: 'var(--danger-bg)',
             color: 'var(--danger)',
           }}
         >
@@ -1194,7 +1195,7 @@ export function Mocks() {
                             {isT2 && (
                               <span
                                 className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                style={{ backgroundColor: 'rgba(16,185,129,0.14)', color: 'var(--success)' }}
+                                style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                               >
                                 Tier-2 · 150 Qs
                               </span>

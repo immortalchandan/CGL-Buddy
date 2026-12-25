@@ -277,8 +277,8 @@ export function OwsPage() {
                     let border = 'var(--border)';
                     let bg = 'var(--bg)';
                     if (qPick !== null) {
-                      if (right) { border = 'var(--success)'; bg = 'rgba(16,185,129,0.10)'; }
-                      else if (qPick === oi) { border = 'var(--danger)'; bg = 'rgba(244,63,94,0.10)'; }
+                      if (right) { border = 'var(--success)'; bg = 'var(--success-bg)'; }
+                      else if (qPick === oi) { border = 'var(--danger)'; bg = 'var(--danger-bg)'; }
                     }
                     return (
                       <button
@@ -474,8 +474,8 @@ export function OwsPage() {
                   let border = 'var(--border)';
                   let bg = 'var(--bg)';
                   if (vPicked !== null) {
-                    if (opt.isCorrect) { border = 'var(--success)'; bg = 'rgba(16,185,129,0.10)'; }
-                    else if (vPicked === oi) { border = 'var(--danger)'; bg = 'rgba(244,63,94,0.10)'; }
+                    if (opt.isCorrect) { border = 'var(--success)'; bg = 'var(--success-bg)'; }
+                    else if (vPicked === oi) { border = 'var(--danger)'; bg = 'var(--danger-bg)'; }
                   }
                   return (
                     <button

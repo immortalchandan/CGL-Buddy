@@ -312,7 +312,7 @@ export function Layout() {
             {!isOnline && (
               <span
                 className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
-                style={{ borderColor: 'rgba(245,158,11,0.35)', backgroundColor: 'rgba(245,158,11,0.12)', color: 'var(--warning)' }}
+                style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                 title="Working offline — progress saves locally and syncs automatically when reconnected"
               >
                 <WifiOff className="h-3 w-3" aria-hidden="true" />

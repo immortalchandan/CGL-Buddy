@@ -1,14 +1,14 @@
 import { renderMathText } from '@/lib/mathFormat';
 
 const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; tint: string }> = [
-  { prefix: 'Concept:', label: 'Concept', color: 'var(--accent)', tint: 'rgba(129, 140, 248, 0.08)' },
+  { prefix: 'Concept:', label: 'Concept', color: 'var(--accent)', tint: 'var(--accent-bg)' },
   { prefix: 'Step-by-Step:', label: 'Step-by-step', color: 'var(--text)', tint: 'transparent' },
-  { prefix: 'Exam Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'rgba(16, 185, 129, 0.10)' },
-  { prefix: 'Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'rgba(16, 185, 129, 0.10)' },
-  { prefix: 'Common Trap:', label: 'Common trap', color: 'var(--warning)', tint: 'rgba(245, 158, 11, 0.09)' },
+  { prefix: 'Exam Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'var(--success-bg)' },
+  { prefix: 'Shortcut:', label: 'Shortcut', color: 'var(--success)', tint: 'var(--success-bg)' },
+  { prefix: 'Common Trap:', label: 'Common trap', color: 'var(--warning)', tint: 'var(--warning-bg)' },
 ];
 
-/** Renders structured beginner-friendly solutions cleanly with scannable left accents and lifted Shortcut callout. */
+/** Renders structured beginner-friendly solutions cleanly with theme-tuned tints and left accent bars. */
 export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: string }) {
   const cleanSol = String(sol ?? '').trim();
   if (!cleanSol && !shortcut) return null;
@@ -50,9 +50,9 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
             style={{
               backgroundColor: blk.tint && blk.tint !== 'transparent' ? blk.tint : 'transparent',
               borderColor: isShortcut
-                ? 'rgba(16, 185, 129, 0.24)'
+                ? 'var(--success-border)'
                 : isTrap
-                  ? 'rgba(245, 158, 11, 0.22)'
+                  ? 'var(--warning-border)'
                   : 'transparent',
               boxShadow: blk.color ? `inset 2.5px 0 0 ${blk.color}` : 'none',
             }}
@@ -76,8 +76,8 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
         <div
           className="rounded-[8px] border px-3 py-2"
           style={{
-            backgroundColor: 'rgba(16, 185, 129, 0.10)',
-            borderColor: 'rgba(16, 185, 129, 0.24)',
+            backgroundColor: 'var(--success-bg)',
+            borderColor: 'var(--success-border)',
             boxShadow: 'inset 2.5px 0 0 var(--success)',
           }}
         >

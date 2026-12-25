@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ExternalLink, Search, Star } from 'lucide-react';
+import { ArrowRight, ExternalLink, Printer, Search, Star } from 'lucide-react';
 import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
@@ -359,6 +359,16 @@ export function VaultPage() {
                 className="input-studio w-full py-2 pl-9 pr-3 text-xs"
               />
             </div>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn-subtle hidden items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:inline-flex"
+              aria-label="Print formula sheet"
+              title="Print clean A4 formula sheet"
+            >
+              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+              Print
+            </button>
             <button
               type="button"
               disabled={formulaEntries.length === 0}

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Check, FileDown, Trash2 } from 'lucide-react';
+import { Check, FileDown, Printer, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
@@ -139,7 +139,7 @@ export function MistakesPage() {
             <div className="py-10 text-center">
               <div
                 className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border"
-                style={{ backgroundColor: 'rgba(16,185,129,0.10)', borderColor: 'rgba(16,185,129,0.28)', color: 'var(--success)' }}
+                style={{ backgroundColor: 'var(--success-bg)', borderColor: 'var(--success-border)', color: 'var(--success)' }}
                 aria-hidden="true"
               >
                 <Check className="h-6 w-6" />
@@ -205,6 +205,16 @@ export function MistakesPage() {
                     <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
                     {exportingPdf ? 'Building…' : 'Export Revision PDF'}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="btn-subtle hidden items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold sm:inline-flex"
+                    aria-label="Print mistake revision sheet"
+                    title="Print clean A4 revision sheet"
+                  >
+                    <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                    Print
+                  </button>
                 </div>
               </div>
 
@@ -238,7 +248,7 @@ export function MistakesPage() {
                           {s.mistakeTag && (
                             <span
                               className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
-                              style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--warning)' }}
+                              style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
                             >
                               {s.mistakeTag}
                             </span>
@@ -328,10 +338,10 @@ export function MistakesPage() {
                               if (retryPick !== null) {
                                 if (right) {
                                   border = 'var(--success)';
-                                  bg = 'rgba(16,185,129,0.10)';
+                                  bg = 'var(--success-bg)';
                                 } else if (retryPick === oi) {
                                   border = 'var(--danger)';
-                                  bg = 'rgba(244,63,94,0.10)';
+                                  bg = 'var(--danger-bg)';
                                 }
                               }
                               return (

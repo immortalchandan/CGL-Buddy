@@ -632,6 +632,7 @@ export function PracticePage() {
       opts: currentQ.opts,
       ans: currentQ.ans,
       sol: currentQ.sol,
+      shortcut: currentQ.shortcut,
       correct,
       sec,
     });
@@ -753,7 +754,7 @@ export function PracticePage() {
             {streak >= 2 && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums"
-                style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--warning)' }}
+                style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
               >
                 <Flame className="h-3 w-3" aria-hidden="true" />
                 {streak}
@@ -932,10 +933,10 @@ export function PracticePage() {
               if (picked !== null) {
                 if (isRight) {
                   border = 'var(--success)';
-                  bg = 'rgba(16,185,129,0.10)';
+                  bg = 'var(--success-bg)';
                 } else if (isSelected && !isRight) {
                   border = 'var(--danger)';
-                  bg = 'rgba(244,63,94,0.10)';
+                  bg = 'var(--danger-bg)';
                 }
               }
               const toggleElim = () => {
@@ -1010,7 +1011,7 @@ export function PracticePage() {
                   <span
                     className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
                     style={{
-                      backgroundColor: isCorrect ? 'rgba(16,185,129,0.14)' : 'rgba(244,63,94,0.14)',
+                      backgroundColor: isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: isCorrect ? 'var(--success)' : 'var(--danger)',
                     }}
                   >
@@ -1375,7 +1376,7 @@ export function PracticePage() {
                     disabled={loadingTopic !== null}
                     onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
                     className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors hover:brightness-110"
-                    style={{ borderColor: 'rgba(244,63,94,0.38)', color: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)' }}
+                    style={{ borderColor: 'var(--danger-border)', color: 'var(--danger)', backgroundColor: 'var(--danger-bg)' }}
                     title={`Drill weak type: ${humanizeTypeLabel(t.topic, t.pid)}`}
                   >
                     {humanizeTypeLabel(t.topic, t.pid)} ({t.acc}%)
@@ -1389,7 +1390,7 @@ export function PracticePage() {
         {loadErr && (
           <div
             className="rounded-xl border px-3.5 py-2.5 text-xs"
-            style={{ borderColor: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)', color: 'var(--danger)' }}
+            style={{ borderColor: 'var(--danger)', backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
             role="alert"
           >
             {loadErr}

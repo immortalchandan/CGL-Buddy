@@ -295,6 +295,7 @@ interface AppStore extends LegacyCompatibleState {
     opts: string[];
     ans: number;
     sol: string;
+    shortcut?: string;
     correct: boolean;
     sec: number;
     mistakeTag?: MistakeTag;
@@ -332,6 +333,7 @@ interface AppStore extends LegacyCompatibleState {
       opts: string[];
       ans: number;
       sol: string;
+      shortcut?: string;
       timeSpent?: number;
     }>;
   }) => void;
@@ -558,6 +560,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
           opts: p.opts,
           ans: p.ans,
           sol: p.sol,
+          shortcut: p.shortcut,
           subject: p.subject,
           pattern: p.topic,
           level: 0,
@@ -677,6 +680,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         opts: w.opts,
         ans: w.ans,
         sol: w.sol,
+        shortcut: w.shortcut,
         subject: w.subject,
         pattern: w.topic,
         level: 0,

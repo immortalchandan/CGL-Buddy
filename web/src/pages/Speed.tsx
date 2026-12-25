@@ -573,7 +573,7 @@ export function SpeedPage() {
               className="rounded-xl border px-4 py-2.5 text-xs font-semibold"
               style={{
                 borderColor: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
-                backgroundColor: errNum <= 5 ? 'rgba(16,185,129,0.10)' : 'rgba(245,158,11,0.10)',
+                backgroundColor: errNum <= 5 ? 'var(--success-bg)' : 'var(--warning-bg)',
                 color: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
               }}
             >

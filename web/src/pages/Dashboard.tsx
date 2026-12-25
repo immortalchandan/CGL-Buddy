@@ -348,8 +348,8 @@ export function Dashboard() {
                     key={s.title}
                     className="flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition-colors"
                     style={{
-                      backgroundColor: s.done ? 'rgba(16,185,129,0.06)' : 'var(--bg)',
-                      borderColor: s.done ? 'rgba(16,185,129,0.32)' : 'var(--border)',
+                      backgroundColor: s.done ? 'var(--success-bg)' : 'var(--bg)',
+                      borderColor: s.done ? 'var(--success-border)' : 'var(--border)',
                     }}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3">
