@@ -13,454 +13,404 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "t1_2027_09_q1",
+          "id": "eq27_m09_q01",
           "subject": "Quant",
-          "topic": "Percentage",
-          "pattern": "Successive Percentage",
-          "patternId": "q27_m9_01",
-          "q": "The price of an article is increased by 15% and then decreased by 10%. What is the net percentage change?",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Centroid Distance",
+          "q": "The vertices of △ABC are A(5, 6), B(7, 10), and C(12, 11). Find the distance (in units) between its centroid G and the point P(2, 1).",
           "opts": [
-            "3.5% increase",
-            "14",
-            "5.5% decrease",
-            "5% increase"
-          ],
-          "ans": 0,
-          "shortcut": "a - b - ab/100 = 15 - 10 - 1.5",
-          "shortcutWhy": "Successive Percentage",
-          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Net % change = +15 - 10 - (15×10)/100 = 3.5%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3.5% increase."
-        },
-        {
-          "_dbId": "t1_2027_09_q2",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "Equivalent Discount",
-          "patternId": "q27_m9_02",
-          "q": "Two successive discounts of 10% and 20% are equivalent to a single discount of:",
-          "opts": [
-            "28%",
-            "26%",
-            "30%",
-            "29.5%"
-          ],
-          "ans": 0,
-          "shortcut": "d1 + d2 - d1·d2/100 = 28%",
-          "shortcutWhy": "Equivalent Discount",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Equivalent discount = 10 + 20 - (10×20)/100 = 28%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 28%."
-        },
-        {
-          "_dbId": "t1_2027_09_q3",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "CP from SP",
-          "patternId": "q27_m9_03",
-          "q": "An article is sold for ₹460 at a profit of 15%. Find its cost price.",
-          "opts": [
-            "₹450",
-            "₹400",
-            "₹425",
-            "₹360"
+            "14 units",
+            "10 units",
+            "12 units",
+            "9 units"
           ],
           "ans": 1,
-          "shortcut": "CP = SP × 100/(100+15)",
-          "shortcutWhy": "CP from SP",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: CP = 460 × 100 / 115 = ₹400.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹400."
+          "shortcut": "G = (8, 9), Δ = (6, 8) → Pythagorean triplet = 10.",
+          "sol": "Concept: Centroid G is the arithmetic mean of the three vertices: ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3).\nStep-by-Step: G = ((5+7+12)/3, (6+10+11)/3) = (8, 9). Distance GP = √((6)² + (8)²) = √100 = 10 units.\nExam Shortcut: G = (8, 9), Δ = (6, 8) → Pythagorean triplet = 10.\nCommon Trap: Dividing by 2 (midpoint) instead of 3 (centroid) yields wrong coordinates."
         },
         {
-          "_dbId": "t1_2027_09_q4",
+          "id": "eq27_m09_q02",
           "subject": "Quant",
-          "topic": "Simple Interest",
-          "pattern": "SI Direct",
-          "patternId": "q27_m9_04",
-          "q": "Find the simple interest on ₹4000 at 6% per annum for 3 years.",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Tangent-Secant",
+          "q": "From an external point P, a secant PAB intersects a circle at A and B such that PA = 9 cm and AB = 7 cm. Find the length of the tangent PT drawn from P to the circle.",
           "opts": [
-            "₹960",
-            "₹840",
-            "₹720",
-            "₹620"
-          ],
-          "ans": 2,
-          "shortcut": "SI = PRT/100 = 4000×6×3/100",
-          "shortcutWhy": "SI Direct",
-          "sol": "Concept: Quant — Simple Interest. Read carefully before computing or eliminating options.\nStep-by-Step: SI = (4000 × 6 × 3) / 100 = ₹720.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) ₹720."
-        },
-        {
-          "_dbId": "t1_2027_09_q5",
-          "subject": "Quant",
-          "topic": "Compound Interest",
-          "pattern": "CI - SI for 2 Years",
-          "patternId": "q27_m9_05",
-          "q": "What is the difference between compound interest and simple interest on ₹5000 at 10% per annum for 2 years?",
-          "opts": [
-            "₹45",
-            "₹60",
-            "₹100",
-            "₹50"
+            "16 cm",
+            "11 cm",
+            "14 cm",
+            "12 cm"
           ],
           "ans": 3,
-          "shortcut": "Diff = P(R/100)² = 5000×(10/100)²",
-          "shortcutWhy": "CI - SI for 2 Years",
-          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: For 2 years, CI − SI = P(R/100)² = 5000 × (10/100)² = ₹50.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) ₹50."
+          "shortcut": "PT² = PA × PB = 9 × 16 = 144 ⇒ PT = 12 cm.",
+          "sol": "Concept: By the Tangent-Secant Theorem, PT² equals PA × PB (using the FULL secant PB, not just the chord AB).\nStep-by-Step: First compute PB = PA + AB = 9 + 7 = 16 cm. Then PT² = 9 × 16 = 144, so PT = 12 cm.\nExam Shortcut: PT² = PA × PB = 9 × 16 = 144 ⇒ PT = 12 cm.\nCommon Trap: Multiplying PA × AB instead of PA × (PA + AB) is the #1 exam trap."
         },
         {
-          "_dbId": "t1_2027_09_q6",
+          "id": "eq27_m09_q03",
           "subject": "Quant",
-          "topic": "Ratio",
-          "pattern": "Sum & Ratio Split",
-          "patternId": "q27_m9_06",
-          "q": "Two numbers are in the ratio 3:5. If their sum is 96, find the larger number.",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Triangle Centers",
+          "q": "In △ABC, ∠A = 66°. The internal bisectors of ∠B and ∠C meet at I, while the external bisectors meet at E. Find the sum ∠BIC + ∠BEC.",
           "opts": [
-            "48",
-            "60",
+            "180°",
+            "213°",
+            "156°",
+            "160°"
+          ],
+          "ans": 0,
+          "shortcut": "∠BIC + ∠BEC = (90+A/2) + (90−A/2) = ALWAYS 180°!",
+          "sol": "Concept: Internal angle bisectors meet at I (90° + A/2); external at E (90° − A/2).\nStep-by-Step: ∠BIC = 90° + 33° = 123°. ∠BEC = 90° − 33° = 57°. Sum = 123° + 57° = 180°.\nExam Shortcut: ∠BIC + ∠BEC = (90+A/2) + (90−A/2) = ALWAYS 180°!\nCommon Trap: Subtracting instead of adding gives ∠A instead of the cyclic sum 180°."
+        },
+        {
+          "id": "eq27_m09_q04",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Melting & Recasting",
+          "q": "A solid metallic sphere of radius 6 cm is melted and recast into identical solid cones, each of base radius 2 cm and height 3 cm. How many cones are formed?",
+          "opts": [
             "72",
+            "144",
+            "84",
             "36"
           ],
-          "ans": 1,
-          "shortcut": "Larger = 96 × 5/8",
-          "shortcutWhy": "Sum & Ratio Split",
-          "sol": "Concept: Quant — Ratio. Read carefully before computing or eliminating options.\nStep-by-Step: 1 unit = 96/(3+5) = 12. Larger number = 5 × 12 = 60.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 60."
-        },
-        {
-          "_dbId": "t1_2027_09_q7",
-          "subject": "Quant",
-          "topic": "Average",
-          "pattern": "New Member Included",
-          "patternId": "q27_m9_07",
-          "q": "The average of 5 numbers is 24. When one more number is included, the average increases by 2. Find the newly included number.",
-          "opts": [
-            "38",
-            "34",
-            "36",
-            "14"
-          ],
-          "ans": 2,
-          "shortcut": "New = Old Avg + (n+1)×Inc = 24 + 6×2",
-          "shortcutWhy": "New Member Included",
-          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: New number = 24 + (5+1)×2 = 24 + 12 = 36.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 36."
-        },
-        {
-          "_dbId": "t1_2027_09_q8",
-          "subject": "Quant",
-          "topic": "Time & Work",
-          "pattern": "Combined Work",
-          "patternId": "q27_m9_08",
-          "q": "A can complete a piece of work in 12 days and B can complete it in 24 days. Working together, in how many days will they finish it?",
-          "opts": [
-            "10 days",
-            "12 days",
-            "18 days",
-            "8 days"
-          ],
-          "ans": 3,
-          "shortcut": "ab/(a+b) = (12×24)/(36)",
-          "shortcutWhy": "Combined Work",
-          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: Together = (12×24)/(12+24) = 288/36 = 8 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 8 days."
-        },
-        {
-          "_dbId": "t1_2027_09_q9",
-          "subject": "Quant",
-          "topic": "Pipe & Cistern",
-          "pattern": "Inlet & Outlet Together",
-          "patternId": "q27_m9_09",
-          "q": "Pipe A can fill a tank in 10 hours and Pipe B can empty it in 15 hours. If both are opened together, in how many hours will the empty tank be filled?",
-          "opts": [
-            "26 hours",
-            "30 hours",
-            "35 hours",
-            "25 hours"
-          ],
-          "ans": 1,
-          "shortcut": "ab/(b-a) = (10×15)/(5)",
-          "shortcutWhy": "Inlet & Outlet Together",
-          "sol": "Concept: Quant — Pipe & Cistern. Read carefully before computing or eliminating options.\nStep-by-Step: Net rate = 1/10 - 1/15 = 5/150. Time = 150/5 = 30 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 30 hours."
-        },
-        {
-          "_dbId": "t1_2027_09_q10",
-          "subject": "Quant",
-          "topic": "Time & Distance",
-          "pattern": "Average Speed (Equal Distance)",
-          "patternId": "q27_m9_10",
-          "q": "A car travels from city A to city B at 40 km/h and returns from B to A at 60 km/h. Find its average speed for the whole journey.",
-          "opts": [
-            "48 km/h",
-            "50 km/h",
-            "44 km/h",
-            "54 km/h"
-          ],
           "ans": 0,
-          "shortcut": "2xy/(x+y) = 2×40×60/100",
-          "shortcutWhy": "Average Speed (Equal Distance)",
-          "sol": "Concept: Quant — Time & Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average speed = 2×40×60/(40+60) = 48 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 48 km/h."
+          "shortcut": "Cancel π/3: n = 4R³/(r²h) = 864/12 = 72.",
+          "sol": "Concept: Volume is conserved during recasting; cancel common factors (π/3) before multiplying.\nStep-by-Step: n × (1/3)πr²h = (4/3)πR³ ⇒ n = 4×6³ / (2²×3) = 864 / 12 = 72 cones.\nExam Shortcut: Cancel π/3: n = 4R³/(r²h) = 864/12 = 72.\nCommon Trap: Forgetting the factor 4 in sphere volume gives only a quarter of the answer."
         },
         {
-          "_dbId": "t1_2027_09_q11",
+          "id": "eq27_m09_q05",
           "subject": "Quant",
-          "topic": "Train",
-          "pattern": "Train Crossing Pole",
-          "patternId": "q27_m9_11",
-          "q": "A train 180 m long is running at a speed of 54 km/h. How many seconds will it take to cross a stationary pole?",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Regular Polygon",
+          "q": "Each interior angle of a regular polygon is 144°. How many diagonals does this polygon have?",
           "opts": [
-            "18 sec",
-            "15 sec",
-            "10 sec",
-            "12 sec"
-          ],
-          "ans": 3,
-          "shortcut": "54 km/h = 15 m/s → 180/15",
-          "shortcutWhy": "Train Crossing Pole",
-          "sol": "Concept: Quant — Train. Read carefully before computing or eliminating options.\nStep-by-Step: Speed = 54 × 5/18 = 15 m/s. Time = 180/15 = 12 seconds.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 12 sec."
-        },
-        {
-          "_dbId": "t1_2027_09_q12",
-          "subject": "Quant",
-          "topic": "Boat & Stream",
-          "pattern": "Upstream Time",
-          "patternId": "q27_m9_12",
-          "q": "The speed of a boat in still water is 12 km/h and the speed of the stream is 3 km/h. How many hours will it take to go 45 km upstream?",
-          "opts": [
-            "3 hours",
-            "4 hours",
-            "6 hours",
-            "5 hours"
-          ],
-          "ans": 3,
-          "shortcut": "Upstream speed = 12-3 = 9 km/h",
-          "shortcutWhy": "Upstream Time",
-          "sol": "Concept: Quant — Boat & Stream. Read carefully before computing or eliminating options.\nStep-by-Step: Upstream speed = 12 - 3 = 9 km/h. Time = 45/9 = 5 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 5 hours."
-        },
-        {
-          "_dbId": "t1_2027_09_q13",
-          "subject": "Quant",
-          "topic": "Mixture & Alligation",
-          "pattern": "Equalizing Ratio",
-          "patternId": "q27_m9_13",
-          "q": "A 60-litre mixture contains milk and water in the ratio 3:2. How many litres of water must be added to make the ratio 1:1?",
-          "opts": [
-            "24 litres",
-            "12 litres",
-            "9 litres",
-            "16 litres"
+            "30",
+            "35",
+            "45",
+            "10"
           ],
           "ans": 1,
-          "shortcut": "Milk=36L, Water=24L → add 36-24",
-          "shortcutWhy": "Equalizing Ratio",
-          "sol": "Concept: Quant — Mixture & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Milk = 36 L, Water = 24 L. To make ratio 1:1, water needed = 36 - 24 = 12 litres.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 12 litres."
+          "shortcut": "Ext = 36° ⇒ n = 360/36 = 10 ⇒ n(n−3)/2 = 35.",
+          "sol": "Concept: Always find exterior angle first (180° − interior), then n = 360° / exterior.\nStep-by-Step: Exterior angle = 180° − 144° = 36°. Sides n = 360/36 = 10. Diagonals = 10×7/2 = 35.\nExam Shortcut: Ext = 36° ⇒ n = 360/36 = 10 ⇒ n(n−3)/2 = 35.\nCommon Trap: Computing n(n−1)/2 counts polygon sides as diagonals too."
         },
         {
-          "_dbId": "t1_2027_09_q14",
-          "subject": "Quant",
-          "topic": "Age",
-          "pattern": "Ratio & Difference",
-          "patternId": "q27_m9_14",
-          "q": "The present ages of A and B are in the ratio 3:5. If B is 12 years older than A, what will be A's age after 5 years?",
-          "opts": [
-            "18 years",
-            "28 years",
-            "35 years",
-            "23 years"
-          ],
-          "ans": 3,
-          "shortcut": "1 unit = 12/2 = 6 → A = 18+5",
-          "shortcutWhy": "Ratio & Difference",
-          "sol": "Concept: Quant — Age (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference = (5-3) units = 12 ⇒ 1 unit = 6. Present age of A = 18. After 5 yrs = 23 years.\nExam Shortcut: 1 unit = 12/2 = 6 → A = 18+5\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (D) 23 years."
-        },
-        {
-          "_dbId": "t1_2027_09_q15",
-          "subject": "Quant",
-          "topic": "Partnership",
-          "pattern": "Equal Time Profit Split",
-          "patternId": "q27_m9_15",
-          "q": "A and B invest ₹20000 and ₹30000 respectively in a business for 1 year. If the total profit is ₹5000, find A's share.",
-          "opts": [
-            "₹1500",
-            "₹3000",
-            "₹2000",
-            "14"
-          ],
-          "ans": 2,
-          "shortcut": "Ratio = 2:3 → 5000×2/5",
-          "shortcutWhy": "Equal Time Profit Split",
-          "sol": "Concept: Quant — Partnership. Read carefully before computing or eliminating options.\nStep-by-Step: Investment ratio = 2:3. A's share = 5000 × 2/(2+3) = ₹2000.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) ₹2000."
-        },
-        {
-          "_dbId": "t1_2027_09_q16",
-          "subject": "Quant",
-          "topic": "Number System",
-          "pattern": "Successive Remainder",
-          "patternId": "q27_m9_16",
-          "q": "A number when divided by 12 leaves a remainder of 7. What will be the remainder when the same number is divided by 4?",
-          "opts": [
-            "14",
-            "3",
-            "0",
-            "1"
-          ],
-          "ans": 1,
-          "shortcut": "4 divides 12 → just divide 7 by 4",
-          "shortcutWhy": "Successive Remainder",
-          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Since 4 is a factor of 12, divide remainder 7 by 4: 7 = 1×4 + 3. Remainder = 3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 3."
-        },
-        {
-          "_dbId": "t1_2027_09_q17",
-          "subject": "Quant",
-          "topic": "LCM & HCF",
-          "pattern": "Product = LCM × HCF",
-          "patternId": "q27_m9_17",
-          "q": "The HCF and LCM of two numbers are 6 and 36 respectively. If one of the numbers is 12, find the other number.",
-          "opts": [
-            "12",
-            "18",
-            "24",
-            "14"
-          ],
-          "ans": 1,
-          "shortcut": "Other = (HCF × LCM) / First = (6×36)/12",
-          "shortcutWhy": "Product = LCM × HCF",
-          "sol": "Concept: Quant — LCM & HCF. Read carefully before computing or eliminating options.\nStep-by-Step: Second number = (6 × 36) / 12 = 18.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 18."
-        },
-        {
-          "_dbId": "t1_2027_09_q18",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x + 1/x Identity",
-          "patternId": "q27_m9_18",
-          "q": "If x + 1/x = 5, find the value of x² + 1/x².",
-          "opts": [
-            "23",
-            "21",
-            "25",
-            "27"
-          ],
-          "ans": 0,
-          "shortcut": "k² − 2 = 5² − 2 = 23",
-          "shortcutWhy": "x + 1/x Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x² + 1/x² = (x + 1/x)² − 2 = 5² − 2 = 23.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 23."
-        },
-        {
-          "_dbId": "t1_2027_09_q19",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x³ + 1/x³ Identity",
-          "patternId": "q27_m9_19",
-          "q": "If a + 1/a = 3, what is the value of a³ + 1/a³?",
-          "opts": [
-            "18",
-            "36",
-            "27",
-            "21"
-          ],
-          "ans": 0,
-          "shortcut": "k³ − 3k = 3³ − 3(3) = 18",
-          "shortcutWhy": "x³ + 1/x³ Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a³ + 1/a³ = k³ − 3k = 27 − 9 = 18.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 18."
-        },
-        {
-          "_dbId": "t1_2027_09_q20",
+          "id": "eq27_m09_q06",
           "subject": "Quant",
           "topic": "Trigonometry",
-          "pattern": "Right Triangle Ratio",
-          "patternId": "q27_m9_20",
-          "q": "If sin θ = 3/5 (0° < θ < 90°), find the value of tan θ.",
+          "pattern": "2027 Eduquity · sec θ + tan θ",
+          "q": "If sec θ + tan θ = 3 (where θ is an acute angle), find the exact value of sin θ.",
           "opts": [
-            "3/4",
             "4/5",
-            "4/3",
-            "5/4"
+            "5/4",
+            "6/6",
+            "4/6"
           ],
           "ans": 0,
-          "shortcut": "Triplet (3,4,5) → tan θ = P/B = 3/4",
-          "shortcutWhy": "Right Triangle Ratio",
-          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: Base = √(5² − 3²) = 4. Hence tan θ = P/B = 3/4 = 3/4.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3/4."
+          "shortcut": "sin θ = (p²−1)/(p²+1) = (9−1)/(9+1) = 4/5.",
+          "sol": "Concept: Since sec²θ − tan²θ = 1, secθ − tanθ = 1/p.\nStep-by-Step: Add and subtract secθ + tanθ = 3 and secθ − tanθ = 1/3 ⇒ secθ = (9+1)/(2·3), tanθ = (9−1)/(2·3). Then sinθ = tanθ/secθ = 4/5.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = (9−1)/(9+1) = 4/5.\nCommon Trap: Taking cosθ = (p²−1)/(p²+1) swaps sine and cosine."
         },
         {
-          "_dbId": "t1_2027_09_q21",
+          "id": "eq27_m09_q07",
           "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Regular Polygon Interior Angle",
-          "patternId": "q27_m9_21",
-          "q": "What is the measure of each interior angle of a regular polygon with 6 sides?",
+          "topic": "Height & Distance",
+          "pattern": "2027 Eduquity · Double Elevation",
+          "q": "The angle of elevation of the top of a tower from a point on the ground changes from 30° to 60° as an observer walks 50 m towards its base. What is the height of the tower?",
           "opts": [
-            "108°",
-            "120°",
-            "60°",
-            "130°"
-          ],
-          "ans": 1,
-          "shortcut": "180° − 360°/6 = 120°",
-          "shortcutWhy": "Regular Polygon Interior Angle",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Each exterior angle = 360°/6 = 60°. Interior angle = 180° − 60° = 120°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 120°."
-        },
-        {
-          "_dbId": "t1_2027_09_q22",
-          "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Chord Distance from Center",
-          "patternId": "q27_m9_22",
-          "q": "In a circle of radius 5 cm, a chord is at a distance of 3 cm from the center. Find the length of the chord.",
-          "opts": [
-            "4 cm",
-            "12 cm",
-            "8 cm",
-            "6 cm"
-          ],
-          "ans": 2,
-          "shortcut": "Half-chord = √(5²−3²) = 4 → Chord = 8",
-          "shortcutWhy": "Chord Distance from Center",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Half-chord = √(5² − 3²) = 4 cm. Full chord = 2 × 4 = 8 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 8 cm."
-        },
-        {
-          "_dbId": "t1_2027_09_q23",
-          "subject": "Quant",
-          "topic": "Mensuration 2D & 3D",
-          "pattern": "Cylinder Volume",
-          "patternId": "q27_m9_23",
-          "q": "Find the volume of a right circular cylinder of radius 7 cm and height 10 cm. (Use π = 22/7)",
-          "opts": [
-            "770 cm³",
-            "1386 cm³",
-            "1540 cm³",
-            "1760 cm³"
-          ],
-          "ans": 2,
-          "shortcut": "V = (22/7)×7²×10 = 1540",
-          "shortcutWhy": "Cylinder Volume",
-          "sol": "Concept: Quant — Mensuration 2D & 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Volume = πr²h = (22/7) × 7 × 7 × 10 = 1540 cm³.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 1540 cm³."
-        },
-        {
-          "_dbId": "t1_2027_09_q24",
-          "subject": "Quant",
-          "topic": "Co-ordinate Geometry",
-          "pattern": "Distance Formula",
-          "patternId": "q27_m9_24",
-          "q": "Find the distance between points A(1, 2) and B(4, 6).",
-          "opts": [
-            "14",
-            "7 units",
-            "5 units",
-            "4 units"
-          ],
-          "ans": 2,
-          "shortcut": "Triplet (3,4,5) → 5",
-          "shortcutWhy": "Distance Formula",
-          "sol": "Concept: Quant — Co-ordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = √((3)² + (4)²) = √(25) = 5 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 5 units."
-        },
-        {
-          "_dbId": "t1_2027_09_q25",
-          "subject": "Quant",
-          "topic": "Statistics & Probability",
-          "pattern": "Empirical Mode Formula",
-          "patternId": "q27_m9_25",
-          "q": "In a moderately skewed distribution, if the mean is 20 and the median is 22, find the mode.",
-          "opts": [
-            "28",
-            "24",
-            "21",
-            "26"
+            "50√3 m",
+            "25 m",
+            "50 m",
+            "25√3 m"
           ],
           "ans": 3,
-          "shortcut": "Mode = 3·Median − 2·Mean = 3(22) − 2(20)",
-          "shortcutWhy": "Empirical Mode Formula",
-          "sol": "Concept: Quant — Statistics & Probability. Read carefully before computing or eliminating options.\nStep-by-Step: Mode = 3 × Median − 2 × Mean = 3×22 − 2×20 = 66 − 40 = 26.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 26."
+          "shortcut": "30°→60° rule: h = (d/2)√3 = 25√3 m.",
+          "sol": "Concept: In 30°→60° elevation change, the horizontal shift equals 2 height-units while height is √3 units.\nStep-by-Step: Distance from foot at 60° = x, so h = x√3. At 30°, x + 50 = h√3 = 3x ⇒ 2x = 50 ⇒ x = 25 m. Thus h = 25√3 m.\nExam Shortcut: 30°→60° rule: h = (d/2)√3 = 25√3 m.\nCommon Trap: Writing h = 50√3 forgets the factor of 2 in 3x − x = 2x."
+        },
+        {
+          "id": "eq27_m09_q08",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Cubic Identity",
+          "q": "Find the exact value of a³ + b³ + c³ − 3abc when a = 915, b = 916, and c = 917.",
+          "opts": [
+            "5496",
+            "8247",
+            "16488",
+            "8244"
+          ],
+          "ans": 3,
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×2748 = 8244.",
+          "sol": "Concept: When a, b, c are close numbers, use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²].\nStep-by-Step: Differences are 1, 1, 2 ⇒ ½(1²+1²+2²) = ½×6 = 3. Sum = 915+916+917 = 2748. Result = 3 × 2748 = 8244.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×2748 = 8244.\nCommon Trap: Computing cubes directly wastes minutes and invites arithmetic errors."
+        },
+        {
+          "id": "eq27_m09_q09",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Divisibility by 72",
+          "q": "If the 8-digit number 5x6310y2 is divisible by 72, what is the value of (3x + 2y) for the SMALLEST possible value of y?",
+          "opts": [
+            "27",
+            "25",
+            "30",
+            "33"
+          ],
+          "ans": 0,
+          "shortcut": "Last 3 digits 0y2 ÷ 8 ⇒ min y=3; digit sum ÷ 9 ⇒ x=7.",
+          "sol": "Concept: A number is divisible by 72 iff it is divisible by both coprime factors 8 and 9.\nStep-by-Step: For divisibility by 8, check 0y2: smallest valid y = 3. Rest digit sum + y = 20. For multiple of 9, x = 7. So 3(7)+2(3) = 27.\nExam Shortcut: Last 3 digits 0y2 ÷ 8 ⇒ min y=3; digit sum ÷ 9 ⇒ x=7.\nCommon Trap: Checking 9 before fixing y by 8 forces testing multiple (x, y) pairs."
+        },
+        {
+          "id": "eq27_m09_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Trailing Zeroes",
+          "q": "How many trailing zeroes are there at the end of the product (180!)?",
+          "opts": [
+            "36",
+            "42",
+            "47",
+            "44"
+          ],
+          "ans": 3,
+          "shortcut": "⌊180/5⌋ + ⌊180/25⌋ + ⌊180/125⌋ = 36+7+1 = 44.",
+          "sol": "Concept: Trailing zeroes come from factors of 10 = 2×5; in factorials, factors of 5 are always fewer.\nStep-by-Step: Count powers of 5: 180//5 = 36, 180//25 = 7, 180//125 = 1. Total trailing zeroes = 44.\nExam Shortcut: ⌊180/5⌋ + ⌊180/25⌋ + ⌊180/125⌋ = 36+7+1 = 44.\nCommon Trap: Stopping at 180/5 = 36 misses extra 5s inside 25, 50, 75, 125…"
+        },
+        {
+          "id": "eq27_m09_q11",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · Coprime Pairs",
+          "q": "The HCF and LCM of two positive integers are 18 and 540 respectively. How many distinct unordered pairs of such integers exist?",
+          "opts": [
+            "5",
+            "6",
+            "4",
+            "3"
+          ],
+          "ans": 2,
+          "shortcut": "LCM/HCF = 30; count coprime unordered factor pairs ⇒ 4.",
+          "sol": "Concept: Write numbers as H·a and H·b with gcd(a, b) = 1; then a·b = LCM/HCF.\nStep-by-Step: a·b = 540/18 = 30. List factor pairs (a, b) with a ≤ b and gcd(a, b) = 1 ⇒ exactly 4 valid pair(s).\nExam Shortcut: LCM/HCF = 30; count coprime unordered factor pairs ⇒ 4.\nCommon Trap: Counting non-coprime pairs increases the HCF beyond the given value."
+        },
+        {
+          "id": "eq27_m09_q12",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Election Valid Votes",
+          "q": "In a two-candidate election, 10% of the total polled votes were declared invalid. The winner secured 57% of the VALID votes and won by a margin of 3780 votes. Find the total number of polled votes.",
+          "opts": [
+            "32000",
+            "30000",
+            "27000",
+            "34000"
+          ],
+          "ans": 1,
+          "shortcut": "Total × 0.90 × 14% = 3780 ⇒ Total = 30000.",
+          "sol": "Concept: Always chain percentages sequentially on the shrinking valid-votes pool.\nStep-by-Step: Valid votes = 3780 / (14/100) = 27000. Total polled = 27000 / 0.90 = 30000.\nExam Shortcut: Total × 0.90 × 14% = 3780 ⇒ Total = 30000.\nCommon Trap: Computing win margin as a % of TOTAL votes instead of VALID votes misses the 10% invalid deduction."
+        },
+        {
+          "id": "eq27_m09_q13",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Dishonest Shopkeeper",
+          "q": "A trader marks his goods 10% above cost price and also uses a false weight of 880 g instead of 1 kg. What is his actual net profit percentage?",
+          "opts": [
+            "25%",
+            "10%",
+            "20%",
+            "30%"
+          ],
+          "ans": 0,
+          "shortcut": "Ratio = (110/100) × (1000/880) ⇒ 25%.",
+          "sol": "Concept: Multiply all dishonesty ratios: (Charged / True Price) × (True Weight / Given Weight).\nStep-by-Step: Net SP/CP ratio = 1.10 × (1000/880) = 1.2500. Profit% = 25%.\nExam Shortcut: Ratio = (110/100) × (1000/880) ⇒ 25%.\nCommon Trap: Adding markup% + weight-cheat% ignores the compounding effect."
+        },
+        {
+          "id": "eq27_m09_q14",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · CP:MP Golden Ratio",
+          "q": "After allowing a discount of 25% on the marked price of an article, a shopkeeper still earns a profit of 20%. If the marked price is ₹1680, what is its cost price?",
+          "opts": [
+            "₹1150",
+            "₹970",
+            "₹1260",
+            "₹1050"
+          ],
+          "ans": 3,
+          "shortcut": "CP/MP = (100−25)/(100+20) = 75/120 ⇒ CP = ₹1050.",
+          "sol": "Concept: Use the CP:MP golden ratio directly without computing SP as an intermediate.\nStep-by-Step: CP / 1680 = (100 − 25) / (100 + 20) = 75 / 120 ⇒ CP = ₹1050.\nExam Shortcut: CP/MP = (100−25)/(100+20) = 75/120 ⇒ CP = ₹1050.\nCommon Trap: Applying discount and profit on the same base destroys the ratio."
+        },
+        {
+          "id": "eq27_m09_q15",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · SI Installment",
+          "q": "What equal annual installment (in ₹) will discharge a debt of ₹3220 due in 4 years at 10% per annum simple interest?",
+          "opts": [
+            "₹805",
+            "₹650",
+            "₹700",
+            "₹750"
+          ],
+          "ans": 2,
+          "shortcut": "I = (100×Debt) / [100t + R·t(t−1)/2] = ₹700.",
+          "sol": "Concept: On SI installments, the first installment accrues interest for (t−1) years, the last for 0 years.\nStep-by-Step: Sum per ₹100 installment = 100×4 + 10×(4×3/2) = 460. Installment = 100×3220/460 = ₹700.\nExam Shortcut: I = (100×Debt) / [100t + R·t(t−1)/2] = ₹700.\nCommon Trap: Simply dividing ₹3220/4 ignores the interest waived on earlier payments."
+        },
+        {
+          "id": "eq27_m09_q16",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · 3-Yr CI−SI Diff",
+          "q": "Find the exact difference between Compound Interest (compounded annually) and Simple Interest on ₹5000 for 3 years at 20% per annum.",
+          "opts": [
+            "₹640",
+            "₹840",
+            "₹620",
+            "₹200"
+          ],
+          "ans": 0,
+          "shortcut": "3-yr diff = P(R/100)²(300+R)/100 = ₹640.",
+          "sol": "Concept: 3-year CI − SI difference adds interest on the 2-year interest as well as third-year stacking.\nStep-by-Step: 2-yr diff = 5000×(20/100)² = 200. Multiply by (300+20)/100 = 3.2 ⇒ ₹640.\nExam Shortcut: 3-yr diff = P(R/100)²(300+R)/100 = ₹640.\nCommon Trap: Answering P(R/100)² = ₹200 gives only the 2-year difference."
+        },
+        {
+          "id": "eq27_m09_q17",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Mean & Third Proportional",
+          "q": "What is the sum of the mean proportional between 4 and 25, and the third proportional to 8 and 12?",
+          "opts": [
+            "28",
+            "26",
+            "31",
+            "22"
+          ],
+          "ans": 0,
+          "shortcut": "Mean = √(4×25) = 10; Third = 12²/8 = 18 ⇒ sum = 28.",
+          "sol": "Concept: Mean proportional = √(ab); Third proportional = b²/a.\nStep-by-Step: Mean proportional = √(4×25) = 10. Third proportional = 12²/8 = 18. Sum = 10 + 18 = 28.\nExam Shortcut: Mean = √(4×25) = 10; Third = 12²/8 = 18 ⇒ sum = 28.\nCommon Trap: Computing a²/b instead of b²/a gives the wrong third proportional."
+        },
+        {
+          "id": "eq27_m09_q18",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Repeated Replacement",
+          "q": "A vessel contains 60 litres of pure milk. 6 litres of milk is taken out and replaced with water. This operation is performed 2 times in total. How much pure milk remains?",
+          "opts": [
+            "50.6 L",
+            "47.1 L",
+            "48.6 L",
+            "48 L"
+          ],
+          "ans": 2,
+          "shortcut": "Final = 60 × (54/60)² = 48.6 L.",
+          "sol": "Concept: Each replacement removes a constant FRACTION (x/V) of whatever pure liquid remains.\nStep-by-Step: Remaining fraction per cycle = (60−6)/60 = 0.90. After 2 cycles: 60 × (0.90)² = 48.6 litres.\nExam Shortcut: Final = 60 × (54/60)² = 48.6 L.\nCommon Trap: Simply subtracting 2×6 = 12 L gives 48 L, ignoring that water gets removed on the 2nd draw."
+        },
+        {
+          "id": "eq27_m09_q19",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Batting Average",
+          "q": "A cricketer scores 100 runs in his 15th inning and thereby increases his batting average by 3 runs. What is his average AFTER the 15th inning?",
+          "opts": [
+            "55",
+            "58",
+            "56",
+            "61"
+          ],
+          "ans": 1,
+          "shortcut": "Old avg = 100 − 15×3 = 55 ⇒ New = 58.",
+          "sol": "Concept: A new high score supplies the extra increase across ALL n innings.\nStep-by-Step: Total jump across 15 innings = 15×3 = 45. Old avg = 100 − 45 = 55. New avg = 55 + 3 = 58.\nExam Shortcut: Old avg = 100 − 15×3 = 55 ⇒ New = 58.\nCommon Trap: Selecting 55 answers the OLD average instead of the new one."
+        },
+        {
+          "id": "eq27_m09_q20",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Leaving Before Completion",
+          "q": "A can complete a job in 10 days and B in 15 days. They start together, but A leaves 2 days before the job finishes. In how many total days is the job completed?",
+          "opts": [
+            "6.2 days",
+            "6 days",
+            "8.2 days",
+            "7.2 days"
+          ],
+          "ans": 3,
+          "shortcut": "Add A's 2-day work to LCM=30: (30+6)/(5) = 7.2.",
+          "sol": "Concept: When someone leaves 'd' days BEFORE the end, ADD their d-day work so both work till completion.\nStep-by-Step: Total work = LCM(10,15) = 30 units (A=3/day, B=2/day). Adding A's 2 days = 30+6 = 36. Days = 36/5 = 7.2.\nExam Shortcut: Add A's 2-day work to LCM=30: (30+6)/(5) = 7.2.\nCommon Trap: Subtracting A's work instead of adding treats it as 'leaving after start'."
+        },
+        {
+          "id": "eq27_m09_q21",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Inlet with Leak",
+          "q": "A tap can fill a tank in 20 hours. Due to a leak at the bottom, it takes 30 hours to fill the tank. If the tank is completely full, in how many hours will the leak alone empty it?",
+          "opts": [
+            "50 hrs",
+            "10 hrs",
+            "66 hrs",
+            "60 hrs"
+          ],
+          "ans": 3,
+          "shortcut": "Empty time = (A×B)/(B−A) = (20×30)/10 = 60 hrs.",
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/20 − 1/30 = 10/(600). Time to empty = 60 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (20×30)/10 = 60 hrs.\nCommon Trap: Subtracting 30 − 20 = 10 hrs treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "eq27_m09_q22",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "pattern": "2027 Eduquity · Round-Trip Distance",
+          "q": "The speed of a boat in still water is 12 km/h and the stream flows at 3 km/h. If the boat takes 8 hours to go to a place and return, what is the one-way distance?",
+          "opts": [
+            "90 km",
+            "45 km",
+            "48 km",
+            "41 km"
+          ],
+          "ans": 1,
+          "shortcut": "D = T(B²−S²)/(2B) = 8×(135)/24 = 45 km.",
+          "sol": "Concept: Downstream = B + S, Upstream = B − S; round-trip sum simplifies cleanly.\nStep-by-Step: D = 8 × (12² − 3²) / (2×12) = 8 × 135 / 24 = 45 km.\nExam Shortcut: D = T(B²−S²)/(2B) = 8×(135)/24 = 45 km.\nCommon Trap: Multiplying still-water speed × 8/2 = 48 km ignores the asymmetric current penalty."
+        },
+        {
+          "id": "eq27_m09_q23",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Empirical Mode",
+          "q": "For a moderately skewed distribution, the mean is 28 and the median is 32. Using the empirical relationship, find the mode.",
+          "opts": [
+            "20",
+            "36",
+            "40",
+            "42"
+          ],
+          "ans": 2,
+          "shortcut": "Mode = 3·Median − 2·Mean = 3(32) − 2(28) = 40.",
+          "sol": "Concept: Empirical rule: Mode = 3 Median − 2 Mean.\nStep-by-Step: Mode = 3 × 32 − 2 × 28 = 96 − 56 = 40.\nExam Shortcut: Mode = 3·Median − 2·Mean = 3(32) − 2(28) = 40.\nCommon Trap: Swapping Mean and Median in the formula gives the wrong tail side."
+        },
+        {
+          "id": "eq27_m09_q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · DI Table Comparison",
+          "q": "Study the production table (in tonnes) for 4 years:\nYear 2021: Unit A = 160, Unit B = 120\nYear 2022: Unit A = 170, Unit B = 160\nYear 2023: Unit A = 220, Unit B = 190\nYear 2024: Unit A = 240, Unit B = 200\nTotal production of Unit A over all 4 years is approximately what percentage more than that of Unit B?",
+          "opts": [
+            "15.19%",
+            "22.91%",
+            "13.91%",
+            "17.91%"
+          ],
+          "ans": 3,
+          "shortcut": "Sum A=790, Sum B=670 ⇒ (120/670)×100 = 17.91%.",
+          "sol": "Concept: Percentage MORE than B always divides the difference by B (the reference after 'than').\nStep-by-Step: Total A = 790, Total B = 670. Difference = 120. % more = (120/670) × 100 = 17.91%.\nExam Shortcut: Sum A=790, Sum B=670 ⇒ (120/670)×100 = 17.91%.\nCommon Trap: Dividing by Total A instead of Total B answers '% less than A', not '% more than B'."
+        },
+        {
+          "id": "eq27_m09_q25",
+          "subject": "Quant",
+          "topic": "Multi-Statement Check",
+          "pattern": "2027 Eduquity · Dual Statement",
+          "q": "Consider the following statements:\nStatement I: The diagonals of a rhombus are always equal in length.\nStatement II: The median of the data {3, 7, 2, 9, 5} is 5.\nWhich of the above statements is/are correct?",
+          "opts": [
+            "Only Statement I",
+            "Both Statement I and Statement II",
+            "Neither Statement I nor Statement II",
+            "Only Statement II"
+          ],
+          "ans": 3,
+          "shortcut": "Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.",
+          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: Rhombus diagonals bisect at 90° and are unequal unless it's a square. Sorted data {2,3,5,7,9} has median 5.\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
         }
       ]
     },
@@ -470,429 +420,404 @@
       "mins": 15,
       "questions": [
         {
+          "id": "eq27_m09_r01",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'LOGIC' is coded as 'MQJMH'. How will 'BRAIN' be coded in the same language?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Situational Decision",
+          "q": "Statement: Several small merchants complain that QR payment notifications are delayed by 2–3 minutes at a busy wholesale market.\nCourses of Action:\nI. Coordinate with banks and telecom providers to boost signal capacity and enable instant SMS/audio alerts.\nII. Prohibit all digital payments in the market for the next five years.\nWhich course(s) of action logically follow?",
           "opts": [
-            "DVGQX",
-            "CSBJO",
-            "DTCKP",
-            "CTDMS"
+            "Only II follows",
+            "Neither I nor II follows",
+            "Both I and II follow",
+            "Only I follows"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. BRAIN → CTDMS.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) CTDMS.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r1"
+          "shortcut": "Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.",
+          "sol": "Concept: A valid course of action must be practical, proportionate, and directly address the root problem.\nStep-by-Step: Strengthening network throughput resolves delays without reversing digital inclusion.\nExam Shortcut: Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.\nCommon Trap: Overreacting with total bans/closures is almost always a trap option."
         },
         {
+          "id": "eq27_m09_r02",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'STUDY' is coded as 'TVXHD'. How will 'FOCUS' be coded in the same language?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Policy Action",
+          "q": "Statement: Air quality monitoring displays at city junctions broke down right before winter smog season.\nCourses of Action:\nI. Stop publishing air quality advisories so citizens stop worrying.\nII. Wait until next summer's budget cycle before repairing any monitors.\nWhich course(s) of action logically follow?",
           "opts": [
-            "GQFYX",
-            "HSICC",
-            "GPDVT",
-            "HQEWU"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. FOCUS → GQFYX.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) GQFYX.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r2"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'SCORE' is coded as 'TERVJ'. How will 'RANKS' be coded in the same language?",
-          "opts": [
-            "TETSC",
-            "SCQOX",
-            "SBOLT",
-            "TCPMU"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. RANKS → SCQOX.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) SCQOX.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r3"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'TRAIN' is coded as 'UTDMS'. How will 'TRACK' be coded in the same language?",
-          "opts": [
-            "VVGKU",
-            "USBDL",
-            "UTDGP",
-            "VTCEM"
+            "Only I follows",
+            "Both I and II follow",
+            "Neither I nor II follows",
+            "Only II follows"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. TRACK → UTDGP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) UTDGP.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r4"
+          "shortcut": "Favor transparent containment, safety enforcement, and service continuity.",
+          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Withholding public health data or delaying repairs through smog season both endanger citizens.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
         },
         {
+          "id": "eq27_m09_r03",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'POWER' is coded as 'QQZIW'. How will 'FORCE' be coded in the same language?",
+          "topic": "Statement & Assumptions",
+          "pattern": "2027 Eduquity · Implicit Assumption",
+          "q": "Statement: 'Candidates arriving after 9:15 AM will not be permitted inside the examination hall.' — admit card.\nAssumptions:\nI. Strict arrival cutoff helps conduct the examination fairly and smoothly.\nII. Without a stated deadline, some candidates might arrive late.\nWhich assumption(s) are implicit?",
           "opts": [
-            "HSXKO",
-            "GPSDF",
-            "HQTEG",
-            "GQUGJ"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. FORCE → GQUGJ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) GQUGJ.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r5"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'LIGHT' is coded as 'MKJLY'. How will 'LASER' be coded in the same language?",
-          "opts": [
-            "MCVIW",
-            "NEYMB",
-            "MBTFS",
-            "NCUGT"
+            "Both I and II are implicit",
+            "Neither I nor II is implicit",
+            "Only II is implicit",
+            "Only I is implicit"
           ],
           "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. LASER → MCVIW.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) MCVIW.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r6"
+          "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Every strict cutoff assumes enforceability for fairness and risk of tardiness.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
+          "id": "eq27_m09_r04",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'CLOCK' is coded as 'DNRGP'. How will 'WATCH' be coded in the same language?",
+          "topic": "Statement & Conclusions",
+          "pattern": "2027 Eduquity · Logical Deduction",
+          "q": "Statements: If a shipment weighs above 20 kg, it incurs an express surcharge. Box P weighs 24 kg.\nConclusions:\nI. Box P incurs an express surcharge.\nII. Any box weighing under 20 kg is free to ship.\nWhich conclusion(s) logically follow?",
           "opts": [
-            "YEZKR",
-            "XCWGM",
-            "XBUDI",
-            "YCVEJ"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. WATCH → XCWGM.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) XCWGM.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r7"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'PAPER' is coded as 'QCSIW'. How will 'SHEET' be coded in the same language?",
-          "opts": [
-            "ULKMD",
-            "TIFFU",
-            "TJHIY",
-            "UJGGV"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. SHEET → TJHIY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) TJHIY.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r8"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'PRIME' is coded as 'QTLQJ'. How will 'DIGIT' be coded in the same language?",
-          "opts": [
-            "FMMQD",
-            "EJHJU",
-            "FKIKV",
-            "EKJMY"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. DIGIT → EKJMY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) EKJMY.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r9"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'GRAPH' is coded as 'HTDTM'. How will 'CHART' be coded in the same language?",
-          "opts": [
-            "DJDVY",
-            "ELGZD",
-            "DIBSU",
-            "EJCTV"
+            "Only I follows",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Both I and II follow"
           ],
           "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. CHART → DJDVY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) DJDVY.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r10"
+          "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Forward conditional holds for Box P; under 20 kg only avoids the surcharge, not base cost.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
+          "id": "eq27_m09_r05",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'CLOUD' is coded as 'DNRYI'. How will 'STORM' be coded in the same language?",
+          "topic": "Assertion & Reason",
+          "pattern": "2027 Eduquity · Cause & Explanation",
+          "q": "Assertion (A): Desert nights feel sharply colder than humid coastal nights.\nReason (R): Mumbai is located on the western coast of India.\nChoose the correct option:",
           "opts": [
-            "UXUZW",
-            "TVRVR",
-            "TUPSN",
-            "UVQTO"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. STORM → TVRVR.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) TVRVR.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r11"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'EARTH' is coded as 'FCUXM'. How will 'OCEAN' be coded in the same language?",
-          "opts": [
-            "QGKIX",
-            "PDFBO",
-            "PEHES",
-            "QEGCP"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. OCEAN → PEHES.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) PEHES.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r12"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'SWIFT' is coded as 'TYLJY'. How will 'QUICK' be coded in the same language?",
-          "opts": [
-            "SYOKU",
-            "RVJDL",
-            "SWKEM",
-            "RWLGP"
+            "A is true, but R is false",
+            "A is false, but R is true",
+            "Both A and R are true, and R explains A",
+            "Both A and R are true, but R does not explain A"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. QUICK → RWLGP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) RWLGP.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r13"
+          "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Both facts are true, but Mumbai's location doesn't explain why dry desert air loses heat quickly.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
+          "id": "eq27_m09_r06",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'SMART' is coded as 'TODVY'. How will 'SHARP' be coded in the same language?",
+          "topic": "Number Rule Check",
+          "pattern": "2027 Eduquity · Validity Filter",
+          "q": "Every valid meter serial must satisfy: the first three digits sum to 15 and last three digits are in strictly descending order. Which of the following 6-digit codes is VALID?",
           "opts": [
-            "TJDVU",
-            "ULGZZ",
-            "TIBSQ",
-            "UJCTR"
+            "734751",
+            "825673",
+            "555844",
+            "645962"
+          ],
+          "ans": 3,
+          "shortcut": "Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.",
+          "sol": "Concept: Eduquity rule-check items reward methodical constraint elimination over mental guessing.\nStep-by-Step: Checking each candidate against the rule 'first three digits sum to 15 and last three digits are in strictly descending order': only 645962 satisfies every condition simultaneously.\nExam Shortcut: Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.\nCommon Trap: Stopping after checking only the first half of the condition picks a partial trap."
+        },
+        {
+          "id": "eq27_m09_r07",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Operator-Swap Delta",
+          "q": "In the expression 45 ÷ 5 + 6 × 2 − 4, if '+' and '×' are interchanged, find the net change (New Value − Original Value).",
+          "opts": [
+            "+35",
+            "+31",
+            "-35",
+            "+41"
           ],
           "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. SHARP → TJDVU.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) TJDVU.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r14"
+          "shortcut": "BODMAS: Original=17, New=52 ⇒ 52−(17) = +35.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly using BODMAS (÷, × before +, −).\nStep-by-Step: Original = 17. After swapping '+' and '×', New = 52. Net change = 52 − (17) = +35.\nExam Shortcut: BODMAS: Original=17, New=52 ⇒ 52−(17) = +35.\nCommon Trap: Computing (Original − New) flips the sign of the delta."
         },
         {
+          "id": "eq27_m09_r08",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Progressive Shift",
-          "q": "In a certain code language, 'CROWN' is coded as 'DTRAS'. How will 'ROYAL' be coded in the same language?",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Sign Swap Balance",
+          "q": "Which two signs should be interchanged to make the equation correct?\n40 ÷ 8 + 7 × 2 − 10 = 27",
           "opts": [
-            "TSEIV",
-            "SQBEQ",
-            "SPZBM",
-            "TQACN"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. ROYAL → SQBEQ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) SQBEQ.",
-          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r15"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'KING' is written as 'PRMT'. How will 'GOLD' be written in that code?",
-          "opts": [
-            "UMPX",
-            "SKNV",
-            "TLOW",
-            "WOLT"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). GOLD → TLOW.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) TLOW.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r16"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'MIND' is written as 'NRMW'. How will 'SOUL' be written in that code?",
-          "opts": [
-            "IMGP",
-            "GKEN",
-            "OFLH",
-            "HLFO"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SOUL → HLFO.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) HLFO.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r17"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'TEST' is written as 'GVHG'. How will 'EXAM' be written in that code?",
-          "opts": [
-            "VCZN",
-            "WDAO",
-            "UBYM",
-            "NZCV"
+            "'+' and '×'",
+            "'×' and '÷'",
+            "'×' and '−'",
+            "'+' and '−'"
           ],
           "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). EXAM → VCZN.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) VCZN.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r18"
+          "shortcut": "Swapping '+' and '×' keeps ÷ clean and yields 27.",
+          "sol": "Concept: Always check division divisibility first when testing sign swaps.\nStep-by-Step: Interchanging '+' and '×' preserves exact integer division and evaluates the LHS directly to 27.\nExam Shortcut: Swapping '+' and '×' keeps ÷ clean and yields 27.\nCommon Trap: Trying '÷' swaps that yield fractions wastes valuable exam seconds."
         },
         {
+          "id": "eq27_m09_r09",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'BOOK' is written as 'YLLP'. How will 'NOTE' be written in that code?",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Coded Chain",
+          "q": "A @ B means A is the father of B; A $ B means A is the wife of B; A * B means A is the daughter of B. In 'W * X $ Y @ Z', how is W related to Z?",
           "opts": [
-            "NMHW",
-            "MLGV",
-            "LKFU",
-            "VGLM"
+            "Mother",
+            "Sister",
+            "Aunt",
+            "Cousin"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). NOTE → MLGV.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) MLGV.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r19"
+          "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: X is wife of Y (parents of Z), W is daughter of X ⇒ W and Z are siblings; W is female ⇒ Sister.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
         },
         {
+          "id": "eq27_m09_r10",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'STAR' is written as 'HGZI'. How will 'MOON' be written in that code?",
+          "topic": "Inequalities",
+          "pattern": "2027 Eduquity · Symbol Inequality",
+          "q": "Statement: M ≥ N > O = P ≥ Q\nConclusions:\nI. M > P\nII. N > Q\nWhich conclusion(s) are definitely true?",
           "opts": [
-            "OMMN",
-            "MKKL",
-            "NLLM",
-            "MLLN"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). MOON → NLLM.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) NLLM.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r20"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'TIME' is written as 'GRNV'. How will 'ZONE' be written in that code?",
-          "opts": [
-            "BMNW",
-            "ZKLU",
-            "VMLA",
-            "ALMV"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). ZONE → ALMV.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) ALMV.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r21"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'CODE' is written as 'XLWV'. How will 'DATA' be written in that code?",
-          "opts": [
-            "WZGZ",
-            "XAHA",
-            "VYFY",
-            "ZGZW"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). DATA → WZGZ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) WZGZ.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r22"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'FAST' is written as 'UZHG'. How will 'SLOW' be written in that code?",
-          "opts": [
-            "IPME",
-            "HOLD",
-            "GNKC",
-            "DLOH"
+            "Only I is true",
+            "Both I and II are true",
+            "Only II is true",
+            "Neither I nor II is true"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SLOW → HOLD.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) HOLD.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r23"
+          "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Both chains contain strict '>' with same direction.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
         },
         {
+          "id": "eq27_m09_r11",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'GAME' is written as 'TZNV'. How will 'PLAY' be written in that code?",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Circular Table",
+          "q": "Six friends (Aarav, Bhavna, Charu, Dev, Esha, Farhan) sit around a circular table facing the centre. Aarav sits immediately to the left of Esha. Charu sits immediately to the left of Aarav. Bhavna sits opposite Esha. Farhan sits immediately to the right of Dev. Who sits opposite Aarav?",
           "opts": [
-            "LPAC",
-            "JNYA",
-            "KOZB",
-            "BZOK"
+            "Esha",
+            "Farhan",
+            "Dev",
+            "Charu"
           ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). PLAY → KOZB.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) KOZB.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r24"
+          "ans": 1,
+          "shortcut": "Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Farhan.",
+          "sol": "Concept: Facing centre: Left = clockwise (+1), Right = anticlockwise (−1). Opposite = +3 seats.\nStep-by-Step: Placing clockwise: Esha → Aarav → Charu → Bhavna (opp Esha) → Farhan → Dev. Seat +3 from Aarav is Farhan.\nExam Shortcut: Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Farhan.\nCommon Trap: Reversing left/right for facing-centre flips the entire circle."
         },
         {
+          "id": "eq27_m09_r12",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Opposite Letter Pair",
-          "q": "In a certain code language, 'WORK' is written as 'DLIP'. How will 'TASK' be written in that code?",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Linear Row",
+          "q": "Six candidates (Kiran, Leela, Mohan, Nisha, Om, Priya) sit in a single row facing North from left (pos 1) to right (pos 6). Leela sits at the extreme left end. Om sits exactly between Kiran and Priya. Mohan sits immediately to the left of Nisha, who is at the extreme right end. Who sits at position 3 from the left?",
           "opts": [
-            "HAIQ",
-            "FYGO",
-            "PHZG",
-            "GZHP"
+            "Priya",
+            "Kiran",
+            "Mohan",
+            "Om"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). TASK → GZHP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) GZHP.",
-          "shortcut": "Opposite letter pair (27 - pos)",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_09_r25"
+          "shortcut": "Fix ends (Leela=1, Nisha=6), place Mohan=5 ⇒ middle triple is Kiran, Om, Priya. Pos 3 = Om.",
+          "sol": "Concept: Anchor extreme ends first, then slot adjacent pairs.\nStep-by-Step: Exact order (1→6): Leela, Kiran, Om, Priya, Mohan, Nisha. Position 3 is Om.\nExam Shortcut: Fix ends (Leela=1, Nisha=6), place Mohan=5 ⇒ middle triple is Kiran, Om, Priya. Pos 3 = Om.\nCommon Trap: Counting from the right end instead of the left end gives position 4."
+        },
+        {
+          "id": "eq27_m09_r13",
+          "subject": "Reasoning",
+          "topic": "Floor Puzzle",
+          "pattern": "2027 Eduquity · 5-Floor Stack",
+          "q": "Five colleagues live on floors 1 (ground) to 5 (top) of a building. Uday lives on the top floor. Varun lives on the ground floor. Sameer lives immediately above Riya and immediately below Tina. Who lives on floor 3?",
+          "opts": [
+            "Tina",
+            "Sameer",
+            "Uday",
+            "Riya"
+          ],
+          "ans": 1,
+          "shortcut": "Top=Uday, Bottom=Varun ⇒ middle consecutive block (2,3,4) = Riya, Sameer, Tina.",
+          "sol": "Concept: Lock boundary floors first, then fit the consecutive triple into remaining floors.\nStep-by-Step: Order bottom→top: 1:Varun, 2:Riya, 3:Sameer, 4:Tina, 5:Uday. Floor 3 is Sameer.\nExam Shortcut: Top=Uday, Bottom=Varun ⇒ middle consecutive block (2,3,4) = Riya, Sameer, Tina.\nCommon Trap: Numbering top floor as 1 inverts the entire stack."
+        },
+        {
+          "id": "eq27_m09_r14",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Venn Deduction",
+          "q": "Statements: Only a few roses are lilies. All lilies are tulips.\nConclusions:\nI. Some roses are tulips.   II. All roses can be lilies.\nChoose the correct option:",
+          "opts": [
+            "Both I and II follow",
+            "Only II follows",
+            "Only I follows",
+            "Neither I nor II follows"
+          ],
+          "ans": 2,
+          "shortcut": "Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.",
+          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: 'Only a few' means SOME are AND SOME are NOT ⇒ All roses can be lilies is FALSE.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
+        },
+        {
+          "id": "eq27_m09_r15",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Multi-Rule Series",
+          "q": "Identify the number that replaces the question mark (?) in the series:\n1, 5, 14, 30, 55, ?",
+          "opts": [
+            "93",
+            "91",
+            "86",
+            "89"
+          ],
+          "ans": 1,
+          "shortcut": "Differences are squares: +4, +9, +16, +25, +36",
+          "sol": "Concept: Take first/second differences first; if growth roughly doubles, test ×2±k.\nStep-by-Step: Differences are squares: +4, +9, +16, +25, +36. Applying this step yields 91.\nExam Shortcut: Differences are squares: +4, +9, +16, +25, +36\nCommon Trap: Watch out for off-by-one increments (+4 vs +5) in ×2 + n ladders."
+        },
+        {
+          "id": "eq27_m09_r16",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Triad Pattern",
+          "q": "Select the option set sharing the same rule as:\n(4, 5, 26) and (6, 3, 42)",
+          "opts": [
+            "(5, 7, 44)",
+            "(5, 7, 41)",
+            "(5, 7, 39)",
+            "(5, 7, 36)"
+          ],
+          "ans": 2,
+          "shortcut": "a² + 2b = c",
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² + 2b = c: 4,5 → 26 and 6,3 → 42. Applying to (5, 7) gives (5, 7, 39).\nExam Shortcut: a² + 2b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+        },
+        {
+          "id": "eq27_m09_r17",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Letter-Value Code",
+          "q": "In a certain code language, 'CAT' is coded as 27. Using the exact same rule, how is 'FLAME' coded?",
+          "opts": [
+            "44",
+            "47",
+            "38",
+            "42"
+          ],
+          "ans": 3,
+          "shortcut": "sum of alphabetical positions (A=1..Z=26) + number of letters ⇒ 'FLAME' = 42.",
+          "sol": "Concept: Always check plain sum (A=1..Z=26), reverse sum (27−pos), and letter-count offset.\nStep-by-Step: Rule: sum of alphabetical positions (A=1..Z=26) + number of letters. For 'CAT' → 27. Applying to 'FLAME' gives 42.\nExam Shortcut: sum of alphabetical positions (A=1..Z=26) + number of letters ⇒ 'FLAME' = 42.\nCommon Trap: Confusing reverse position (27−p) with (26−p) shifts the total by the word length."
+        },
+        {
+          "id": "eq27_m09_r18",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Exact Day Finding",
+          "q": "What day of the week falls on 14 March 2025?",
+          "opts": [
+            "Monday",
+            "Tuesday",
+            "Friday",
+            "Saturday"
+          ],
+          "ans": 2,
+          "shortcut": "Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Friday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 uniquely gives Friday.\nExam Shortcut: Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Friday.\nCommon Trap: Forgetting Feb 29 in leap years shifts dates after February by 1 day."
+        },
+        {
+          "id": "eq27_m09_r19",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Smaller Angle",
+          "q": "What is the smaller angle between the hour hand and the minute hand of an analog clock at 8:40?",
+          "opts": [
+            "30°",
+            "35°",
+            "10°",
+            "20°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(8) − 5.5(40)| = 20°.",
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×8 − 5.5×40| = 20°. Smaller angle (≤180°) = 20°.\nExam Shortcut: |30(8) − 5.5(40)| = 20°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+        },
+        {
+          "id": "eq27_m09_r20",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Shortest Displacement",
+          "q": "A courier leaves the depot, travels 9 km North, then turns sharply and covers 12 km East. What is his shortest distance and direction from the depot?",
+          "opts": [
+            "15 km, North",
+            "21 km, North-East",
+            "18 km, North-East",
+            "15 km, North-East"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (9, 12, 15) ⇒ 15 km North-East.",
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 12²) = 15 km in the North-East direction.\nExam Shortcut: Triplet (9, 12, 15) ⇒ 15 km North-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+        },
+        {
+          "id": "eq27_m09_r21",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Total Count",
+          "q": "In a single ordered queue of parcels, Box-Z stands 9th from the front and 21th from the back. How many parcels are in the queue in total?",
+          "opts": [
+            "30",
+            "28",
+            "29",
+            "31"
+          ],
+          "ans": 2,
+          "shortcut": "Total = L + R − 1 = 9 + 21 − 1 = 29.",
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 9 + 21 − 1 = 29.\nExam Shortcut: Total = L + R − 1 = 9 + 21 − 1 = 29.\nCommon Trap: Adding 9 + 21 = 30 counts Box-Z twice."
+        },
+        {
+          "id": "eq27_m09_r22",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Opposite Face",
+          "q": "Two positions of the same standard cube show faces (5, 3, 4) in clockwise order in Position 1, and (5, 1, 6) in clockwise order in Position 2. Which face lies opposite 3?",
+          "opts": [
+            "5",
+            "1",
+            "2",
+            "6"
+          ],
+          "ans": 1,
+          "shortcut": "Common face 5 CW: [5,3,4] vs [5,1,6] ⇒ 3 ↔ 1.",
+          "sol": "Concept: List faces clockwise from the single common face; aligned positions are exact opposites.\nStep-by-Step: Position 1 CW: 5 → 3 → 4. Position 2 CW: 5 → 1 → 6. Therefore 3 is opposite 1.\nExam Shortcut: Common face 5 CW: [5,3,4] vs [5,1,6] ⇒ 3 ↔ 1.\nCommon Trap: Reading one view clockwise and the other anticlockwise swaps the opposite pair."
+        },
+        {
+          "id": "eq27_m09_r23",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Row Rule Grid",
+          "q": "Study the matrix and find the missing number (?):\n4  3  17\n5  4  26\n3  6  ?",
+          "opts": [
+            "45",
+            "42",
+            "48",
+            "40"
+          ],
+          "ans": 1,
+          "shortcut": "2·col1 + col2² = col3",
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 2·col1 + col2² = col3 gives 17 in Row 1 and 26 in Row 2. Row 3 yields 42.\nExam Shortcut: 2·col1 + col2² = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+        },
+        {
+          "id": "eq27_m09_r24",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Set Exclusion",
+          "q": "In a survey of 140 students, 80 read Hindi news, 70 read English news, and 10 read neither. How many students read ONLY Hindi news?",
+          "opts": [
+            "20",
+            "70",
+            "50",
+            "60"
+          ],
+          "ans": 3,
+          "shortcut": "Union=130 ⇒ Both=80+70−130=20 ⇒ Only Hindi=60.",
+          "sol": "Concept: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); Only A = n(A) − n(A ∩ B).\nStep-by-Step: At least one = 140 − 10 = 130. Both = 80+70−130 = 20. Only Hindi = 80 − 20 = 60.\nExam Shortcut: Union=130 ⇒ Both=80+70−130=20 ⇒ Only Hindi=60.\nCommon Trap: Stopping at Both = 20 answers the overlap instead of 'ONLY Hindi'."
+        },
+        {
+          "id": "eq27_m09_r25",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Letter-Gap Cluster",
+          "q": "Three of the following four letter-clusters (EHL, GJP, JMQ, ORV) share the same cyclic alphabetical gap rule. Identify the odd one out.",
+          "opts": [
+            "EHL",
+            "GJP",
+            "JMQ",
+            "ORV"
+          ],
+          "ans": 1,
+          "shortcut": "3 clusters step (+3, +4); GJP breaks the second step (+6).",
+          "sol": "Concept: Convert each letter to its 1–26 number and compare cyclic differences.\nStep-by-Step: EHL, JMQ, ORV all have letter jumps (+3, +4). Only GJP has (+3, +6).\nExam Shortcut: 3 clusters step (+3, +4); GJP breaks the second step (+6).\nCommon Trap: Forgetting wrap-around past Z misreads valid cyclic jumps."
         }
       ]
     },

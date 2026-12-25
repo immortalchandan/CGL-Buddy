@@ -67,7 +67,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v150';
+const MOCK_DATA_VERSION = 'v151';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -178,8 +178,13 @@ export async function buildDailyRankedPaper(
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
   const index = await loadMockIndex();
-  // Lock Daily Ranked papers (Full, Quant, Reasoning) strictly to 2027 New-Pattern flagship mocks!
-  const flagshipT1Ids = new Set(['t1_2027_15', 't1_2027_16', 't1_2027_01', 't1_2027_02', 't1_2027_03', 't1_2027_04']);
+  // Rotate Daily Ranked papers (Full, Quant, Reasoning) across ALL 16 upgraded 2027 Eduquity-pattern mocks!
+  const flagshipT1Ids = new Set([
+    't1_2027_01', 't1_2027_02', 't1_2027_03', 't1_2027_04',
+    't1_2027_05', 't1_2027_06', 't1_2027_07', 't1_2027_08',
+    't1_2027_09', 't1_2027_10', 't1_2027_11', 't1_2027_12',
+    't1_2027_13', 't1_2027_14', 't1_2027_15', 't1_2027_16',
+  ]);
   const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100 && (p.tier ?? 'T1') === 'T1');
   const pattern2027Pool = fullPapers.filter((p) => flagshipT1Ids.has(p.id));
   const dailyPool = pattern2027Pool.length ? pattern2027Pool : fullPapers;

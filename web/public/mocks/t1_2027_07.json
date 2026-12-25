@@ -13,454 +13,404 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "t1_2027_07_q1",
+          "id": "eq27_m07_q01",
           "subject": "Quant",
           "topic": "Coordinate Geometry",
-          "pattern": "Distance Formula",
-          "patternId": "q27_m7_01",
-          "q": "Find the distance between points A(4, -1) and B(12, 14).",
+          "pattern": "2027 Eduquity · Section Formula",
+          "q": "Point P(x, y) divides the line segment joining A(2, 1) and B(8, 10) internally in the ratio 1 : 2. What is the value of (x + y)?",
           "opts": [
-            "19 units",
-            "16 units",
-            "17 units",
-            "23 units"
-          ],
-          "ans": 2,
-          "shortcut": "Triplet (8,15,17) → 17",
-          "shortcutWhy": "Distance Formula",
-          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = √((12-4)² + (14--1)²) = √(8² + 15²) = 17 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 17 units."
-        },
-        {
-          "_dbId": "t1_2027_07_q2",
-          "subject": "Quant",
-          "topic": "Coordinate Geometry",
-          "pattern": "Centroid of Triangle",
-          "patternId": "q27_m7_02",
-          "q": "Find the centroid of a triangle with vertices (5, 6), (11, 0), and (8, 12).",
-          "opts": [
-            "(9, 6)",
-            "(8, 8)",
-            "(7, 7)",
-            "(8, 6)"
-          ],
-          "ans": 3,
-          "shortcut": "Average of coordinates = (8, 6)",
-          "shortcutWhy": "Centroid of Triangle",
-          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Centroid G = ((x1+x2+x3)/3, (y1+y2+y3)/3) = (8, 6).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (8, 6)."
-        },
-        {
-          "_dbId": "t1_2027_07_q3",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "Reciprocal Identity",
-          "patternId": "q27_m7_03",
-          "q": "If x + 1/x = 9, find the value of x² + 1/x².",
-          "opts": [
-            "79",
-            "83",
-            "81",
-            "77"
+            "8",
+            "13",
+            "10",
+            "6"
           ],
           "ans": 0,
-          "shortcut": "k² − 2 = 79",
-          "shortcutWhy": "Reciprocal Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x² + 1/x² = k² − 2 = 9² − 2 = 79.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 79."
+          "shortcut": "Cross-multiply m₁·B + m₂·A over 3 ⇒ P(4, 4), sum = 8.",
+          "sol": "Concept: Internal section formula weights each endpoint by the OPPOSITE ratio term.\nStep-by-Step: x = (1×8 + 2×2)/3 = 4. y = (1×10 + 2×1)/3 = 4. Hence x + y = 4 + 4 = 8.\nExam Shortcut: Cross-multiply m₁·B + m₂·A over 3 ⇒ P(4, 4), sum = 8.\nCommon Trap: Pairing m₁ with A and m₂ with B flips the point to the wrong side."
         },
         {
-          "_dbId": "t1_2027_07_q4",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "Cubic Reciprocal",
-          "patternId": "q27_m7_04",
-          "q": "If a + 1/a = 6, what is the value of a³ + 1/a³?",
-          "opts": [
-            "234",
-            "198",
-            "210",
-            "192"
-          ],
-          "ans": 1,
-          "shortcut": "k³ − 3k = 198",
-          "shortcutWhy": "Cubic Reciprocal",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a³ + 1/a³ = k³ − 3k = 6³ − 3(6) = 198.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 198."
-        },
-        {
-          "_dbId": "t1_2027_07_q5",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "Three-Variable Square Identity",
-          "patternId": "q27_m7_05",
-          "q": "If a + b + c = 14 and ab + bc + ca = 53, find a² + b² + c².",
-          "opts": [
-            "302",
-            "143",
-            "90",
-            "98"
-          ],
-          "ans": 2,
-          "shortcut": "14² − 2(53) = 90",
-          "shortcutWhy": "Three-Variable Square Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a² + b² + c² = (a+b+c)² − 2(ab+bc+ca) = 196 − 106 = 90.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 90."
-        },
-        {
-          "_dbId": "t1_2027_07_q6",
+          "id": "eq27_m07_q02",
           "subject": "Quant",
           "topic": "Geometry",
-          "pattern": "Inradius of Right Triangle",
-          "patternId": "q27_m7_06",
-          "q": "A right-angled triangle has sides 10 cm, 24 cm, and 26 cm. Find the radius of its incircle.",
-          "opts": [
-            "5 cm",
-            "6 cm",
-            "13 cm",
-            "4 cm"
-          ],
-          "ans": 3,
-          "shortcut": "r = (a+b−c)/2 = 4 cm",
-          "shortcutWhy": "Inradius of Right Triangle",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Inradius r = (a + b − c)/2 = (10 + 24 − 26)/2 = 4 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 4 cm."
-        },
-        {
-          "_dbId": "t1_2027_07_q7",
-          "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Circle Tangent Length",
-          "patternId": "q27_m7_07",
-          "q": "From an external point P at a distance of 25 cm from the center of a circle of radius 7 cm, a tangent PT is drawn. Find the length of PT.",
+          "pattern": "2027 Eduquity · Concentric Chord",
+          "q": "Two concentric circles have radii 13 cm and 5 cm. A chord of the larger circle is tangent to the smaller circle. Find the total length of this chord.",
           "opts": [
             "24 cm",
-            "22 cm",
-            "26 cm",
-            "18 cm"
+            "12 cm",
+            "28 cm",
+            "22 cm"
           ],
           "ans": 0,
-          "shortcut": "√(25²−7²) = 24 cm",
-          "shortcutWhy": "Circle Tangent Length",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: PT = √(OP² − r²) = √(25² − 7²) = 24 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 24 cm."
+          "shortcut": "Half-chord = √(13²−5²) = 12 ⇒ full chord = 24 cm.",
+          "sol": "Concept: The radius to the point of tangency bisects the chord at 90°.\nStep-by-Step: Half-chord = √(13² − 5²) = √144 = 12 cm. Full chord = 2 × 12 = 24 cm.\nExam Shortcut: Half-chord = √(13²−5²) = 12 ⇒ full chord = 24 cm.\nCommon Trap: Stopping at 12 cm forgets to double the half-chord."
         },
         {
-          "_dbId": "t1_2027_07_q8",
+          "id": "eq27_m07_q03",
           "subject": "Quant",
           "topic": "Geometry",
-          "pattern": "Regular Polygon Angle",
-          "patternId": "q27_m7_08",
-          "q": "What is the measure of each interior angle of a regular 10-sided polygon?",
+          "pattern": "2027 Eduquity · Triangle Centers",
+          "q": "In △ABC, ∠A = 58°. The internal bisectors of ∠B and ∠C meet at I, while the external bisectors meet at E. Find the sum ∠BIC + ∠BEC.",
           "opts": [
-            "134°",
-            "144°",
-            "154°",
-            "36°"
-          ],
-          "ans": 1,
-          "shortcut": "180° − 360°/10 = 144°",
-          "shortcutWhy": "Regular Polygon Angle",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Exterior angle = 360°/10 = 36°. Interior angle = 180° − 36° = 144°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 144°."
-        },
-        {
-          "_dbId": "t1_2027_07_q9",
-          "subject": "Quant",
-          "topic": "Mensuration 3D",
-          "pattern": "Cylinder Volume",
-          "patternId": "q27_m7_09",
-          "q": "Find the volume of a right circular cylinder of radius 14 cm and height 5 cm (use π = 22/7).",
-          "opts": [
-            "3234 cm³",
-            "2926 cm³",
-            "3080 cm³",
-            "6160 cm³"
-          ],
-          "ans": 2,
-          "shortcut": "πr²h = 3080 cm³",
-          "shortcutWhy": "Cylinder Volume",
-          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: V = πr²h = (22/7) × 14 × 14 × 5 = 3080 cm³.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 3080 cm³."
-        },
-        {
-          "_dbId": "t1_2027_07_q10",
-          "subject": "Quant",
-          "topic": "Mensuration 3D",
-          "pattern": "Cone Surface Area",
-          "patternId": "q27_m7_10",
-          "q": "Find the curved surface area of a right circular cone of radius 21 cm and height 20 cm (π = 22/7).",
-          "opts": [
-            "2024 cm²",
-            "1804 cm²",
-            "2134 cm²",
-            "1914 cm²"
+            "209°",
+            "148°",
+            "160°",
+            "180°"
           ],
           "ans": 3,
-          "shortcut": "Slant height l = √(21²+20²) = 29 cm",
-          "shortcutWhy": "Cone Surface Area",
-          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Slant height l = √(21²+20²) = 29 cm. CSA = πrl = (22/7)×21×29 = 1914 cm².\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1914 cm²."
+          "shortcut": "∠BIC + ∠BEC = (90+A/2) + (90−A/2) = ALWAYS 180°!",
+          "sol": "Concept: Internal angle bisectors meet at I (90° + A/2); external at E (90° − A/2).\nStep-by-Step: ∠BIC = 90° + 29° = 119°. ∠BEC = 90° − 29° = 61°. Sum = 119° + 61° = 180°.\nExam Shortcut: ∠BIC + ∠BEC = (90+A/2) + (90−A/2) = ALWAYS 180°!\nCommon Trap: Subtracting instead of adding gives ∠A instead of the cyclic sum 180°."
         },
         {
-          "_dbId": "t1_2027_07_q11",
+          "id": "eq27_m07_q04",
           "subject": "Quant",
           "topic": "Mensuration 3D",
-          "pattern": "Sphere Recasting",
-          "patternId": "q27_m7_11",
-          "q": "A solid metallic sphere of radius 9 cm is melted and recast into small identical spheres of radius 3 cm. How many small spheres are formed?",
+          "pattern": "2027 Eduquity · Melting & Recasting",
+          "q": "A solid metallic sphere of radius 9 cm is melted and recast into identical solid cones, each of base radius 3 cm and height 6 cm. How many cones are formed?",
           "opts": [
+            "66",
+            "108",
             "27",
-            "13",
-            "9",
-            "35"
+            "54"
           ],
-          "ans": 0,
-          "shortcut": "(R/r)³ = 27",
-          "shortcutWhy": "Sphere Recasting",
-          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Number of spheres = (R/r)³ = (9/3)³ = 27.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 27."
+          "ans": 3,
+          "shortcut": "Cancel π/3: n = 4R³/(r²h) = 2916/54 = 54.",
+          "sol": "Concept: Volume is conserved during recasting; cancel common factors (π/3) before multiplying.\nStep-by-Step: n × (1/3)πr²h = (4/3)πR³ ⇒ n = 4×9³ / (3²×6) = 2916 / 54 = 54 cones.\nExam Shortcut: Cancel π/3: n = 4R³/(r²h) = 2916/54 = 54.\nCommon Trap: Forgetting the factor 4 in sphere volume gives only a quarter of the answer."
         },
         {
-          "_dbId": "t1_2027_07_q12",
+          "id": "eq27_m07_q05",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Regular Polygon",
+          "q": "Each interior angle of a regular polygon is 140°. How many diagonals does this polygon have?",
+          "opts": [
+            "9",
+            "36",
+            "27",
+            "22"
+          ],
+          "ans": 2,
+          "shortcut": "Ext = 40° ⇒ n = 360/40 = 9 ⇒ n(n−3)/2 = 27.",
+          "sol": "Concept: Always find exterior angle first (180° − interior), then n = 360° / exterior.\nStep-by-Step: Exterior angle = 180° − 140° = 40°. Sides n = 360/40 = 9. Diagonals = 9×6/2 = 27.\nExam Shortcut: Ext = 40° ⇒ n = 360/40 = 9 ⇒ n(n−3)/2 = 27.\nCommon Trap: Computing n(n−1)/2 counts polygon sides as diagonals too."
+        },
+        {
+          "id": "eq27_m07_q06",
           "subject": "Quant",
           "topic": "Trigonometry",
-          "pattern": "Sec-Tan Reciprocal",
-          "patternId": "q27_m7_12",
-          "q": "If sec θ + tan θ = 5, find the value of sec θ.",
+          "pattern": "2027 Eduquity · Complementary Series",
+          "q": "Evaluate: tan 12° · tan 27° · tan 45° · tan 63° · tan 78° + cos²12° + cos²78°.",
           "opts": [
-            "24/10",
-            "26/10",
-            "26/5",
-            "5/26"
-          ],
-          "ans": 1,
-          "shortcut": "sec θ = (p²+1)/(2p) = 26/10",
-          "shortcutWhy": "Sec-Tan Reciprocal",
-          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: sec θ − tan θ = 1/5. Adding both: 2 sec θ = 5 + 1/5 = 26/5 → sec θ = 26/10.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 26/10."
-        },
-        {
-          "_dbId": "t1_2027_07_q13",
-          "subject": "Quant",
-          "topic": "Trigonometry",
-          "pattern": "Standard Angle Values",
-          "patternId": "q27_m7_13",
-          "q": "Evaluate: tan² 60° + 4 cos² 45° + 3 sec² 30°",
-          "opts": [
-            "7",
-            "8",
-            "9",
-            "10"
+            "3",
+            "0",
+            "2",
+            "1"
           ],
           "ans": 2,
-          "shortcut": "3 + 4(1/2) + 3(4/3) = 3 + 2 + 4 = 9.",
-          "shortcutWhy": "Standard Angle Values",
-          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: 3 + 4(1/2) + 3(4/3) = 3 + 2 + 4 = 9.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 9."
+          "shortcut": "Complementary tan product = 1; cos²θ + cos²(90°−θ) = 1 ⇒ 1 + 1 = 2.",
+          "sol": "Concept: When A + B = 90°, tan A · tan B = 1 and cos²A + cos²B = 1.\nStep-by-Step: Pair (12°, 78°) and (27°, 63°) ⇒ each tan pair = 1, tan 45° = 1. Product = 1. Also cos²12° + sin²12° = 1. Total = 1 + 1 = 2.\nExam Shortcut: Complementary tan product = 1; cos²θ + cos²(90°−θ) = 1 ⇒ 1 + 1 = 2.\nCommon Trap: Forgetting the +1 from the cos² complementary pair gives 1 instead of 2."
         },
         {
-          "_dbId": "t1_2027_07_q14",
+          "id": "eq27_m07_q07",
           "subject": "Quant",
-          "topic": "Percentage",
-          "pattern": "Successive Percentage",
-          "patternId": "q27_m7_14",
-          "q": "The price of an article is first increased by 30% and then decreased by 20%. Find the net percentage change.",
+          "topic": "Height & Distance",
+          "pattern": "2027 Eduquity · Double Elevation",
+          "q": "The angle of elevation of the top of a tower from a point on the ground changes from 30° to 60° as an observer walks 40 m towards its base. What is the height of the tower?",
           "opts": [
-            "10% increase",
-            "6% increase",
-            "4% decrease",
-            "4% increase"
-          ],
-          "ans": 3,
-          "shortcut": "x+y+xy/100 = 4% increase",
-          "shortcutWhy": "Successive Percentage",
-          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Net % = x + y + xy/100 = 30 + (-20) + (30×-20)/100 = 4% (increase).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 4% increase."
-        },
-        {
-          "_dbId": "t1_2027_07_q15",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "CP-MP Ratio Formula",
-          "patternId": "q27_m7_15",
-          "q": "A shopkeeper buys an item for ₹1200. At what price should he mark it so that after allowing a 10% discount, he still earns a 17% profit?",
-          "opts": [
-            "₹1560",
-            "₹1660",
-            "₹1460",
-            "₹1710"
-          ],
-          "ans": 0,
-          "shortcut": "MP = CP × 117/90 = ₹1560",
-          "shortcutWhy": "CP-MP Ratio Formula",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: MP/CP = (100 + Profit%)/(100 − Discount%) = 117/90 → MP = ₹1560.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) ₹1560."
-        },
-        {
-          "_dbId": "t1_2027_07_q16",
-          "subject": "Quant",
-          "topic": "CI & SI",
-          "pattern": "2-Year CI-SI Difference",
-          "patternId": "q27_m7_16",
-          "q": "Find the difference between Compound Interest and Simple Interest on ₹10000 at 8% per annum for 2 years.",
-          "opts": [
-            "₹74",
-            "₹64",
-            "₹128",
-            "₹59"
+            "20 m",
+            "20√3 m",
+            "40√3 m",
+            "40 m"
           ],
           "ans": 1,
-          "shortcut": "P(R/100)² = ₹64",
-          "shortcutWhy": "2-Year CI-SI Difference",
-          "sol": "Concept: Quant — CI & SI. Read carefully before computing or eliminating options.\nStep-by-Step: CI − SI (2 yrs) = P × (R/100)² = 10000 × (8/100)² = ₹64.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹64."
+          "shortcut": "30°→60° rule: h = (d/2)√3 = 20√3 m.",
+          "sol": "Concept: In 30°→60° elevation change, the horizontal shift equals 2 height-units while height is √3 units.\nStep-by-Step: Distance from foot at 60° = x, so h = x√3. At 30°, x + 40 = h√3 = 3x ⇒ 2x = 40 ⇒ x = 20 m. Thus h = 20√3 m.\nExam Shortcut: 30°→60° rule: h = (d/2)√3 = 20√3 m.\nCommon Trap: Writing h = 40√3 forgets the factor of 2 in 3x − x = 2x."
         },
         {
-          "_dbId": "t1_2027_07_q17",
+          "id": "eq27_m07_q08",
           "subject": "Quant",
-          "topic": "Time & Work",
-          "pattern": "Combined Efficiency",
-          "patternId": "q27_m7_17",
-          "q": "A can complete a piece of work in 20 days and B can complete the same work in 30 days. In how many days can A and B complete it working together?",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Cubic Identity",
+          "q": "Find the exact value of a³ + b³ + c³ − 3abc when a = 955, b = 956, and c = 957.",
           "opts": [
-            "14 days",
-            "10 days",
-            "12 days",
-            "16 days"
+            "5736",
+            "17208",
+            "8604",
+            "8607"
           ],
           "ans": 2,
-          "shortcut": "ab/(a+b) = 12 days",
-          "shortcutWhy": "Combined Efficiency",
-          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: Combined time = (A×B)/(A+B) = (20×30)/(50) = 12 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 12 days."
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×2868 = 8604.",
+          "sol": "Concept: When a, b, c are close numbers, use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²].\nStep-by-Step: Differences are 1, 1, 2 ⇒ ½(1²+1²+2²) = ½×6 = 3. Sum = 955+956+957 = 2868. Result = 3 × 2868 = 8604.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×2868 = 8604.\nCommon Trap: Computing cubes directly wastes minutes and invites arithmetic errors."
         },
         {
-          "_dbId": "t1_2027_07_q18",
-          "subject": "Quant",
-          "topic": "Pipes & Cisterns",
-          "pattern": "Inlet-Outlet Net Rate",
-          "patternId": "q27_m7_18",
-          "q": "Pipe A can fill a tank in 12 hours while leak B can empty the full tank in 18 hours. If both are open together, in how many hours will the tank be filled?",
-          "opts": [
-            "41 hours",
-            "31 hours",
-            "46 hours",
-            "36 hours"
-          ],
-          "ans": 3,
-          "shortcut": "ab/(b−a) = 36 hrs",
-          "shortcutWhy": "Inlet-Outlet Net Rate",
-          "sol": "Concept: Quant — Pipes & Cisterns. Read carefully before computing or eliminating options.\nStep-by-Step: Time = (A×B)/(B−A) = (12×18)/(6) = 36 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 36 hours."
-        },
-        {
-          "_dbId": "t1_2027_07_q19",
-          "subject": "Quant",
-          "topic": "Time Speed Distance",
-          "pattern": "Harmonic Mean Avg Speed",
-          "patternId": "q27_m7_19",
-          "q": "A car travels from City P to City Q at 20 km/h and returns along the same route at 30 km/h. What is its average speed for the entire journey?",
-          "opts": [
-            "24 km/h",
-            "25 km/h",
-            "28 km/h",
-            "20 km/h"
-          ],
-          "ans": 0,
-          "shortcut": "2uv/(u+v) = 24 km/h",
-          "shortcutWhy": "Harmonic Mean Avg Speed",
-          "sol": "Concept: Quant — Time Speed Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average Speed = 2uv/(u+v) = 2×20×30/(50) = 24 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 24 km/h."
-        },
-        {
-          "_dbId": "t1_2027_07_q20",
-          "subject": "Quant",
-          "topic": "Time Speed Distance",
-          "pattern": "Train Crossing Platform",
-          "patternId": "q27_m7_20",
-          "q": "A train 200 m long running at 90 km/h crosses a 300 m long platform. How many seconds does it take?",
-          "opts": [
-            "24 sec",
-            "20 sec",
-            "16 sec",
-            "28 sec"
-          ],
-          "ans": 1,
-          "shortcut": "(200+300)/25 = 20 sec",
-          "shortcutWhy": "Train Crossing Platform",
-          "sol": "Concept: Quant — Time Speed Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Speed = 90×(5/18) = 25 m/s. Total distance = 200+300 = 500 m. Time = 500/25 = 20 sec.\nExam Shortcut: (200+300)/25 = 20 sec\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 20 sec."
-        },
-        {
-          "_dbId": "t1_2027_07_q21",
-          "subject": "Quant",
-          "topic": "Ratio & Proportion",
-          "pattern": "Ratio Division",
-          "patternId": "q27_m7_21",
-          "q": "A sum of ₹7500 is divided among A, B, and C in the ratio 4 : 5 : 6. Find B's share.",
-          "opts": [
-            "₹2800",
-            "₹2200",
-            "₹2500",
-            "₹3000"
-          ],
-          "ans": 2,
-          "shortcut": "5/15 of ₹7500 = ₹2500",
-          "shortcutWhy": "Ratio Division",
-          "sol": "Concept: Quant — Ratio & Proportion. Read carefully before computing or eliminating options.\nStep-by-Step: B's share = 7500 × 5/15 = ₹2500.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) ₹2500."
-        },
-        {
-          "_dbId": "t1_2027_07_q22",
-          "subject": "Quant",
-          "topic": "Mixture & Alligation",
-          "pattern": "Adding Water Ratio",
-          "patternId": "q27_m7_22",
-          "q": "A 70-litre mixture contains milk and water in the ratio 4 : 3. If 10 litres of water is added, what is the new ratio of milk to water?",
-          "opts": [
-            "4 : 4",
-            "2 : 1",
-            "2 : 3",
-            "1 : 1"
-          ],
-          "ans": 3,
-          "shortcut": "40:40 = 1 : 1",
-          "shortcutWhy": "Adding Water Ratio",
-          "sol": "Concept: Quant — Mixture & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Milk = 40 L, Initial Water = 30 L → New Water = 40 L. Ratio = 40:40 = 1 : 1.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1 : 1."
-        },
-        {
-          "_dbId": "t1_2027_07_q23",
+          "id": "eq27_m07_q09",
           "subject": "Quant",
           "topic": "Number System",
-          "pattern": "Divisibility by 9",
-          "patternId": "q27_m7_23",
-          "q": "If the 5-digit number 65*41 is completely divisible by 9, what digit replaces '*'?",
+          "pattern": "2027 Eduquity · Divisibility by 72",
+          "q": "If the 8-digit number 5x0310y0 is divisible by 72, what is the value of (3x + 2y) for the SMALLEST possible value of y?",
+          "opts": [
+            "3",
+            "9",
+            "6",
+            "0"
+          ],
+          "ans": 3,
+          "shortcut": "Last 3 digits 0y0 ÷ 8 ⇒ min y=0; digit sum ÷ 9 ⇒ x=0.",
+          "sol": "Concept: A number is divisible by 72 iff it is divisible by both coprime factors 8 and 9.\nStep-by-Step: For divisibility by 8, check 0y0: smallest valid y = 0. Rest digit sum + y = 9. For multiple of 9, x = 0. So 3(0)+2(0) = 0.\nExam Shortcut: Last 3 digits 0y0 ÷ 8 ⇒ min y=0; digit sum ÷ 9 ⇒ x=0.\nCommon Trap: Checking 9 before fixing y by 8 forces testing multiple (x, y) pairs."
+        },
+        {
+          "id": "eq27_m07_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Total Factors",
+          "q": "What is the total number of positive factors (including 1 and 360) of 360?",
+          "opts": [
+            "22",
+            "24",
+            "28",
+            "12"
+          ],
+          "ans": 1,
+          "shortcut": "Prime factorize 360, add 1 to each exponent, multiply ⇒ 24.",
+          "sol": "Concept: If N = pᵃ · qᵇ · rᶜ, total divisors = (a+1)(b+1)(c+1).\nStep-by-Step: Factor 360 into primes and multiply (exponent + 1) across all distinct primes to get 24 factors.\nExam Shortcut: Prime factorize 360, add 1 to each exponent, multiply ⇒ 24.\nCommon Trap: Excluding 1 and N gives (total − 2) proper divisors instead of total factors."
+        },
+        {
+          "id": "eq27_m07_q11",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · Coprime Pairs",
+          "q": "The HCF and LCM of two positive integers are 15 and 360 respectively. How many distinct unordered pairs of such integers exist?",
           "opts": [
             "2",
+            "1",
             "4",
-            "6",
-            "8"
+            "3"
           ],
           "ans": 0,
-          "shortcut": "Digit sum mod 9 → * = 2",
-          "shortcutWhy": "Divisibility by 9",
-          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of known digits = 16. Next multiple of 9 is 18 → * = 2.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 2."
+          "shortcut": "LCM/HCF = 24; count coprime unordered factor pairs ⇒ 2.",
+          "sol": "Concept: Write numbers as H·a and H·b with gcd(a, b) = 1; then a·b = LCM/HCF.\nStep-by-Step: a·b = 360/15 = 24. List factor pairs (a, b) with a ≤ b and gcd(a, b) = 1 ⇒ exactly 2 valid pair(s).\nExam Shortcut: LCM/HCF = 24; count coprime unordered factor pairs ⇒ 2.\nCommon Trap: Counting non-coprime pairs increases the HCF beyond the given value."
         },
         {
-          "_dbId": "t1_2027_07_q24",
+          "id": "eq27_m07_q12",
           "subject": "Quant",
-          "topic": "Number System",
-          "pattern": "HCF × LCM Identity",
-          "patternId": "q27_m7_24",
-          "q": "The HCF and LCM of two numbers are 18 and 540 respectively. If one number is 90, find the other number.",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Election Valid Votes",
+          "q": "In a two-candidate election, 10% of the total polled votes were declared invalid. The winner secured 59% of the VALID votes and won by a margin of 4050 votes. Find the total number of polled votes.",
           "opts": [
-            "120",
-            "108",
-            "96",
-            "132"
+            "29000",
+            "25000",
+            "27000",
+            "22500"
           ],
           "ans": 1,
-          "shortcut": "(18×540)/90 = 108",
-          "shortcutWhy": "HCF × LCM Identity",
-          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Other number = (HCF × LCM) / First = (18 × 540) / 90 = 108.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 108."
+          "shortcut": "Total × 0.90 × 18% = 4050 ⇒ Total = 25000.",
+          "sol": "Concept: Always chain percentages sequentially on the shrinking valid-votes pool.\nStep-by-Step: Valid votes = 4050 / (18/100) = 22500. Total polled = 22500 / 0.90 = 25000.\nExam Shortcut: Total × 0.90 × 18% = 4050 ⇒ Total = 25000.\nCommon Trap: Computing win margin as a % of TOTAL votes instead of VALID votes misses the 10% invalid deduction."
         },
         {
-          "_dbId": "t1_2027_07_q25",
+          "id": "eq27_m07_q13",
           "subject": "Quant",
-          "topic": "Statistics",
-          "pattern": "Empirical Mean-Median-Mode",
-          "patternId": "q27_m7_25",
-          "q": "For a moderately skewed distribution, if the Mean is 40 and the Median is 43, find the empirical Mode.",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Dishonest Shopkeeper",
+          "q": "A trader marks his goods 25% above cost price and also uses a false weight of 750 g instead of 1 kg. What is his actual net profit percentage?",
           "opts": [
+            "71.67%",
+            "66.67%",
+            "25%",
+            "61.67%"
+          ],
+          "ans": 1,
+          "shortcut": "Ratio = (125/100) × (1000/750) ⇒ 66.67%.",
+          "sol": "Concept: Multiply all dishonesty ratios: (Charged / True Price) × (True Weight / Given Weight).\nStep-by-Step: Net SP/CP ratio = 1.25 × (1000/750) = 1.6667. Profit% = 66.67%.\nExam Shortcut: Ratio = (125/100) × (1000/750) ⇒ 66.67%.\nCommon Trap: Adding markup% + weight-cheat% ignores the compounding effect."
+        },
+        {
+          "id": "eq27_m07_q14",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · CP:MP Golden Ratio",
+          "q": "After allowing a discount of 15% on the marked price of an article, a shopkeeper still earns a profit of 25%. If the marked price is ₹1500, what is its cost price?",
+          "opts": [
+            "₹1020",
+            "₹940",
+            "₹1275",
+            "₹1120"
+          ],
+          "ans": 0,
+          "shortcut": "CP/MP = (100−15)/(100+25) = 85/125 ⇒ CP = ₹1020.",
+          "sol": "Concept: Use the CP:MP golden ratio directly without computing SP as an intermediate.\nStep-by-Step: CP / 1500 = (100 − 15) / (100 + 25) = 85 / 125 ⇒ CP = ₹1020.\nExam Shortcut: CP/MP = (100−15)/(100+25) = 85/125 ⇒ CP = ₹1020.\nCommon Trap: Applying discount and profit on the same base destroys the ratio."
+        },
+        {
+          "id": "eq27_m07_q15",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · SI Installment",
+          "q": "What equal annual installment (in ₹) will discharge a debt of ₹3480 due in 5 years at 8% per annum simple interest?",
+          "opts": [
+            "₹650",
+            "₹600",
+            "₹550",
+            "₹696"
+          ],
+          "ans": 1,
+          "shortcut": "I = (100×Debt) / [100t + R·t(t−1)/2] = ₹600.",
+          "sol": "Concept: On SI installments, the first installment accrues interest for (t−1) years, the last for 0 years.\nStep-by-Step: Sum per ₹100 installment = 100×5 + 8×(5×4/2) = 580. Installment = 100×3480/580 = ₹600.\nExam Shortcut: I = (100×Debt) / [100t + R·t(t−1)/2] = ₹600.\nCommon Trap: Simply dividing ₹3480/5 ignores the interest waived on earlier payments."
+        },
+        {
+          "id": "eq27_m07_q16",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · 3-Yr CI−SI Diff",
+          "q": "Find the exact difference between Compound Interest (compounded annually) and Simple Interest on ₹16000 for 3 years at 5% per annum.",
+          "opts": [
+            "₹122",
+            "₹102",
+            "₹40",
+            "₹172"
+          ],
+          "ans": 0,
+          "shortcut": "3-yr diff = P(R/100)²(300+R)/100 = ₹122.",
+          "sol": "Concept: 3-year CI − SI difference adds interest on the 2-year interest as well as third-year stacking.\nStep-by-Step: 2-yr diff = 16000×(5/100)² = 40. Multiply by (300+5)/100 = 3.05 ⇒ ₹122.\nExam Shortcut: 3-yr diff = P(R/100)²(300+R)/100 = ₹122.\nCommon Trap: Answering P(R/100)² = ₹40 gives only the 2-year difference."
+        },
+        {
+          "id": "eq27_m07_q17",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Mean & Third Proportional",
+          "q": "What is the sum of the mean proportional between 9 and 16, and the third proportional to 9 and 12?",
+          "opts": [
+            "28",
+            "26",
+            "24",
+            "31"
+          ],
+          "ans": 0,
+          "shortcut": "Mean = √(9×16) = 12; Third = 12²/9 = 16 ⇒ sum = 28.",
+          "sol": "Concept: Mean proportional = √(ab); Third proportional = b²/a.\nStep-by-Step: Mean proportional = √(9×16) = 12. Third proportional = 12²/9 = 16. Sum = 12 + 16 = 28.\nExam Shortcut: Mean = √(9×16) = 12; Third = 12²/9 = 16 ⇒ sum = 28.\nCommon Trap: Computing a²/b instead of b²/a gives the wrong third proportional."
+        },
+        {
+          "id": "eq27_m07_q18",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Repeated Replacement",
+          "q": "A vessel contains 50 litres of pure milk. 5 litres of milk is taken out and replaced with water. This operation is performed 2 times in total. How much pure milk remains?",
+          "opts": [
+            "42.5 L",
+            "40 L",
+            "39 L",
+            "40.5 L"
+          ],
+          "ans": 3,
+          "shortcut": "Final = 50 × (45/50)² = 40.5 L.",
+          "sol": "Concept: Each replacement removes a constant FRACTION (x/V) of whatever pure liquid remains.\nStep-by-Step: Remaining fraction per cycle = (50−5)/50 = 0.90. After 2 cycles: 50 × (0.90)² = 40.5 litres.\nExam Shortcut: Final = 50 × (45/50)² = 40.5 L.\nCommon Trap: Simply subtracting 2×5 = 10 L gives 40 L, ignoring that water gets removed on the 2nd draw."
+        },
+        {
+          "id": "eq27_m07_q19",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Batting Average",
+          "q": "A cricketer scores 90 runs in his 13th inning and thereby increases his batting average by 3 runs. What is his average AFTER the 13th inning?",
+          "opts": [
+            "54",
+            "52",
             "51",
-            "47",
-            "49",
-            "53"
+            "57"
+          ],
+          "ans": 0,
+          "shortcut": "Old avg = 90 − 13×3 = 51 ⇒ New = 54.",
+          "sol": "Concept: A new high score supplies the extra increase across ALL n innings.\nStep-by-Step: Total jump across 13 innings = 13×3 = 39. Old avg = 90 − 39 = 51. New avg = 51 + 3 = 54.\nExam Shortcut: Old avg = 90 − 13×3 = 51 ⇒ New = 54.\nCommon Trap: Selecting 51 answers the OLD average instead of the new one."
+        },
+        {
+          "id": "eq27_m07_q20",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Leaving Before Completion",
+          "q": "A can complete a job in 15 days and B in 20 days. They start together, but A leaves 4 days before the job finishes. In how many total days is the job completed?",
+          "opts": [
+            "8.57 days",
+            "9.86 days",
+            "10.86 days",
+            "11.86 days"
           ],
           "ans": 2,
-          "shortcut": "3×43 − 2×40 = 49",
-          "shortcutWhy": "Empirical Mean-Median-Mode",
-          "sol": "Concept: Quant — Statistics. Read carefully before computing or eliminating options.\nStep-by-Step: Mode = 3(Median) − 2(Mean) = 3(43) − 2(40) = 49.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 49."
+          "shortcut": "Add A's 4-day work to LCM=60: (60+16)/(7) = 10.86.",
+          "sol": "Concept: When someone leaves 'd' days BEFORE the end, ADD their d-day work so both work till completion.\nStep-by-Step: Total work = LCM(15,20) = 60 units (A=4/day, B=3/day). Adding A's 4 days = 60+16 = 76. Days = 76/7 = 10.86.\nExam Shortcut: Add A's 4-day work to LCM=60: (60+16)/(7) = 10.86.\nCommon Trap: Subtracting A's work instead of adding treats it as 'leaving after start'."
+        },
+        {
+          "id": "eq27_m07_q21",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Inlet with Leak",
+          "q": "A tap can fill a tank in 10 hours. Due to a leak at the bottom, it takes 15 hours to fill the tank. If the tank is completely full, in how many hours will the leak alone empty it?",
+          "opts": [
+            "30 hrs",
+            "25 hrs",
+            "36 hrs",
+            "5 hrs"
+          ],
+          "ans": 0,
+          "shortcut": "Empty time = (A×B)/(B−A) = (10×15)/5 = 30 hrs.",
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/10 − 1/15 = 5/(150). Time to empty = 30 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (10×15)/5 = 30 hrs.\nCommon Trap: Subtracting 15 − 10 = 5 hrs treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "eq27_m07_q22",
+          "subject": "Quant",
+          "topic": "Race & Circular Motion",
+          "pattern": "2027 Eduquity · Circular Track Start",
+          "q": "Three runners start together from the same point on a 1200 m circular track running in the same direction at speeds of 10 m/s, 15 m/s, and 20 m/s. After how many seconds will they all meet again at the starting point?",
+          "opts": [
+            "260 s",
+            "300 s",
+            "240 s",
+            "120 s"
+          ],
+          "ans": 2,
+          "shortcut": "Lap times = (120s, 80s, 60s) ⇒ LCM = 240 s.",
+          "sol": "Concept: Meeting back at the STARTING point requires LCM of individual full-lap times.\nStep-by-Step: Lap times: 1200/10 = 120s, 1200/15 = 80s, 1200/20 = 60s. LCM(120, 80, 60) = 240 seconds.\nExam Shortcut: Lap times = (120s, 80s, 60s) ⇒ LCM = 240 s.\nCommon Trap: Using relative speeds finds meetings anywhere on the track, not specifically at the start."
+        },
+        {
+          "id": "eq27_m07_q23",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Empirical Mode",
+          "q": "For a moderately skewed distribution, the mean is 24 and the median is 28. Using the empirical relationship, find the mode.",
+          "opts": [
+            "38",
+            "36",
+            "16",
+            "32"
+          ],
+          "ans": 1,
+          "shortcut": "Mode = 3·Median − 2·Mean = 3(28) − 2(24) = 36.",
+          "sol": "Concept: Empirical rule: Mode = 3 Median − 2 Mean.\nStep-by-Step: Mode = 3 × 28 − 2 × 24 = 84 − 48 = 36.\nExam Shortcut: Mode = 3·Median − 2·Mean = 3(28) − 2(24) = 36.\nCommon Trap: Swapping Mean and Median in the formula gives the wrong tail side."
+        },
+        {
+          "id": "eq27_m07_q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · DI Table Comparison",
+          "q": "Study the production table (in tonnes) for 4 years:\nYear 2021: Unit A = 140, Unit B = 110\nYear 2022: Unit A = 160, Unit B = 140\nYear 2023: Unit A = 200, Unit B = 170\nYear 2024: Unit A = 220, Unit B = 180\nTotal production of Unit A over all 4 years is approximately what percentage more than that of Unit B?",
+          "opts": [
+            "20%",
+            "25%",
+            "16.67%",
+            "16%"
+          ],
+          "ans": 0,
+          "shortcut": "Sum A=720, Sum B=600 ⇒ (120/600)×100 = 20%.",
+          "sol": "Concept: Percentage MORE than B always divides the difference by B (the reference after 'than').\nStep-by-Step: Total A = 720, Total B = 600. Difference = 120. % more = (120/600) × 100 = 20%.\nExam Shortcut: Sum A=720, Sum B=600 ⇒ (120/600)×100 = 20%.\nCommon Trap: Dividing by Total A instead of Total B answers '% less than A', not '% more than B'."
+        },
+        {
+          "id": "eq27_m07_q25",
+          "subject": "Quant",
+          "topic": "Multi-Statement Check",
+          "pattern": "2027 Eduquity · Dual Statement",
+          "q": "Consider the following statements:\nStatement I: Increasing a number by 20% and then decreasing by 20% leaves it unchanged.\nStatement II: The product of LCM and HCF of any two positive integers equals the product of the two numbers.\nWhich of the above statements is/are correct?",
+          "opts": [
+            "Both Statement I and Statement II",
+            "Only Statement II",
+            "Neither Statement I nor Statement II",
+            "Only Statement I"
+          ],
+          "ans": 1,
+          "shortcut": "Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.",
+          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: +20% then −20% yields a net 4% decrease (not unchanged). LCM × HCF = a × b always holds for two numbers.\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
         }
       ]
     },
@@ -470,454 +420,404 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "t1_2027_07_r1",
+          "id": "eq27_m07_r01",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_06",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 14, 260) and (10, 16, 356)",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Situational Decision",
+          "q": "Statement: A municipal hospital reports long waiting times in its pharmacy because two dispensing counters remain unstaffed.\nCourses of Action:\nI. Reallocate trained pharmacists or recruit temporary staff to operate both counters during peak OPD hours.\nII. Close the hospital pharmacy altogether and ask patients to buy medicines privately.\nWhich course(s) of action logically follow?",
           "opts": [
-            "(9, 15, 310)",
-            "(9, 15, 303)",
-            "(9, 15, 306)",
-            "(9, 15, 313)"
-          ],
-          "ans": 2,
-          "shortcut": "Third = First² + Second²",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² + Second². Check (9, 15, 306): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (9, 15, 306)."
-        },
-        {
-          "_dbId": "t1_2027_07_r2",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_07",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(3, 9, 36) and (5, 13, 54)",
-          "opts": [
-            "(4, 10, 46)",
-            "(4, 10, 39)",
-            "(4, 10, 49)",
-            "(4, 10, 42)"
-          ],
-          "ans": 3,
-          "shortcut": "Third = (First + Second) × 3",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 3. Check (4, 10, 42): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (4, 10, 42)."
-        },
-        {
-          "_dbId": "t1_2027_07_r3",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_08",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 13, 60) and (9, 15, 72)",
-          "opts": [
-            "(8, 14, 66)",
-            "(8, 14, 70)",
-            "(8, 14, 63)",
-            "(8, 14, 73)"
-          ],
-          "ans": 0,
-          "shortcut": "Third = (First + Second) × 3",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 3. Check (8, 14, 66): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (8, 14, 66)."
-        },
-        {
-          "_dbId": "t1_2027_07_r4",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_09",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(9, 13, 66) and (11, 17, 84)",
-          "opts": [
-            "(10, 14, 76)",
-            "(10, 14, 72)",
-            "(10, 14, 69)",
-            "(10, 14, 79)"
+            "Both I and II follow",
+            "Only I follows",
+            "Neither I nor II follows",
+            "Only II follows"
           ],
           "ans": 1,
-          "shortcut": "Third = (First + Second) × 3",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 3. Check (10, 14, 72): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (10, 14, 72)."
+          "shortcut": "Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.",
+          "sol": "Concept: A valid course of action must be practical, proportionate, and directly address the root problem.\nStep-by-Step: Staffing idle counters removes the bottleneck; shutting a public service defeats its purpose.\nExam Shortcut: Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.\nCommon Trap: Overreacting with total bans/closures is almost always a trap option."
         },
         {
-          "_dbId": "t1_2027_07_r5",
+          "id": "eq27_m07_r02",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_10",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 72) and (8, 14, 88)",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Policy Action",
+          "q": "Statement: A state highway toll plaza shows 15-minute queues exclusively in FASTag lanes due to unreadable windshield tags.\nCourses of Action:\nI. Provide instant handheld scanner lanes and replace damaged tags free at the plaza.\nII. Run an SMS awareness drive instructing drivers to replace faded tags before long highway trips.\nWhich course(s) of action logically follow?",
           "opts": [
-            "(7, 13, 84)",
-            "(7, 13, 77)",
-            "(7, 13, 80)",
-            "(7, 13, 87)"
-          ],
-          "ans": 2,
-          "shortcut": "Third = (First + Second) × 4",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 4. Check (7, 13, 80): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (7, 13, 80)."
-        },
-        {
-          "_dbId": "t1_2027_07_r6",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_11",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 12, 80) and (10, 16, 104)",
-          "opts": [
-            "(9, 13, 92)",
-            "(9, 13, 85)",
-            "(9, 13, 95)",
-            "(9, 13, 88)"
-          ],
-          "ans": 3,
-          "shortcut": "Third = (First + Second) × 4",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 4. Check (9, 13, 88): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (9, 13, 88)."
-        },
-        {
-          "_dbId": "t1_2027_07_r7",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_12",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 72) and (8, 16, 96)",
-          "opts": [
-            "(7, 14, 84)",
-            "(7, 14, 88)",
-            "(7, 14, 81)",
-            "(7, 14, 91)"
+            "Both I and II follow",
+            "Only II follows",
+            "Only I follows",
+            "Neither I nor II follows"
           ],
           "ans": 0,
-          "shortcut": "Third = (First + Second) × 4",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 4. Check (7, 14, 84): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (7, 14, 84)."
+          "shortcut": "Favor transparent containment, safety enforcement, and service continuity.",
+          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Both immediate plaza scanning and preventive driver alerts cut toll queues smoothly.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
         },
         {
-          "_dbId": "t1_2027_07_r8",
+          "id": "eq27_m07_r03",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_13",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 11, 38) and (9, 15, 66)",
+          "topic": "Statement & Assumptions",
+          "pattern": "2027 Eduquity · Implicit Assumption",
+          "q": "Statement: 'Organic apples are sold at a 30% premium because no synthetic pesticides are used.' — supermarket tag.\nAssumptions:\nI. All shoppers refuse to buy organic produce at any price.\nII. Some shoppers value pesticide-free produce enough to consider a premium.\nWhich assumption(s) are implicit?",
           "opts": [
-            "(8, 12, 56)",
-            "(8, 12, 52)",
-            "(8, 12, 49)",
-            "(8, 12, 59)"
-          ],
-          "ans": 1,
-          "shortcut": "Third = First² − Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² − Second. Check (8, 12, 52): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (8, 12, 52)."
-        },
-        {
-          "_dbId": "t1_2027_07_r9",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_14",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 11, 14) and (7, 15, 34)",
-          "opts": [
-            "(6, 13, 27)",
-            "(6, 13, 20)",
-            "(6, 13, 23)",
-            "(6, 13, 30)"
-          ],
-          "ans": 2,
-          "shortcut": "Third = First² − Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² − Second. Check (6, 13, 23): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (6, 13, 23)."
-        },
-        {
-          "_dbId": "t1_2027_07_r10",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_15",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 10, 26) and (8, 12, 52)",
-          "opts": [
-            "(7, 11, 42)",
-            "(7, 11, 35)",
-            "(7, 11, 45)",
-            "(7, 11, 38)"
-          ],
-          "ans": 3,
-          "shortcut": "Third = First² − Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² − Second. Check (7, 11, 38): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (7, 11, 38)."
-        },
-        {
-          "_dbId": "t1_2027_07_r11",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_16",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 10, 38) and (6, 14, 54)",
-          "opts": [
-            "(5, 12, 46)",
-            "(5, 12, 50)",
-            "(5, 12, 43)",
-            "(5, 12, 53)"
+            "Only II is implicit",
+            "Neither I nor II is implicit",
+            "Both I and II are implicit",
+            "Only I is implicit"
           ],
           "ans": 0,
-          "shortcut": "Third = 2×First + 3×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = 2×First + 3×Second. Check (5, 12, 46): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (5, 12, 46)."
+          "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Claiming all shoppers refuse defeats the tag; only II makes pricing rational.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
-          "_dbId": "t1_2027_07_r12",
+          "id": "eq27_m07_r04",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_17",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 9, 37) and (7, 11, 47)",
+          "topic": "Statement & Conclusions",
+          "pattern": "2027 Eduquity · Logical Deduction",
+          "q": "Statements: Only members holding a green badge can access Lab 4. Rohan works in Lab 4 every Tuesday.\nConclusions:\nI. Rohan holds a green badge.\nII. Everyone holding a green badge works in Lab 4.\nWhich conclusion(s) logically follow?",
           "opts": [
-            "(6, 10, 46)",
-            "(6, 10, 42)",
-            "(6, 10, 39)",
-            "(6, 10, 49)"
-          ],
-          "ans": 1,
-          "shortcut": "Third = 2×First + 3×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = 2×First + 3×Second. Check (6, 10, 42): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (6, 10, 42)."
-        },
-        {
-          "_dbId": "t1_2027_07_r13",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_18",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 12, 50) and (9, 14, 60)",
-          "opts": [
-            "(8, 13, 59)",
-            "(8, 13, 52)",
-            "(8, 13, 55)",
-            "(8, 13, 62)"
-          ],
-          "ans": 2,
-          "shortcut": "Third = 2×First + 3×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = 2×First + 3×Second. Check (8, 13, 55): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (8, 13, 55)."
-        },
-        {
-          "_dbId": "t1_2027_07_r14",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_19",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 8, 20) and (6, 10, 20)",
-          "opts": [
-            "(5, 9, 24)",
-            "(5, 9, 17)",
-            "(5, 9, 27)",
-            "(5, 9, 20)"
-          ],
-          "ans": 3,
-          "shortcut": "Third = (Second − First) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (Second − First) × 5. Check (5, 9, 20): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (5, 9, 20)."
-        },
-        {
-          "_dbId": "t1_2027_07_r15",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_20",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 11, 25) and (8, 13, 25)",
-          "opts": [
-            "(7, 12, 25)",
-            "(7, 12, 29)",
-            "(7, 12, 22)",
-            "(7, 12, 32)"
+            "Only I follows",
+            "Neither I nor II follows",
+            "Both I and II follow",
+            "Only II follows"
           ],
           "ans": 0,
-          "shortcut": "Third = (Second − First) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (Second − First) × 5. Check (7, 12, 25): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (7, 12, 25)."
+          "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Access requires green badge ⇒ Rohan must hold one; reverse is not necessarily true.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
-          "_dbId": "t1_2027_07_r16",
+          "id": "eq27_m07_r05",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_21",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 11, 30) and (7, 15, 40)",
+          "topic": "Assertion & Reason",
+          "pattern": "2027 Eduquity · Cause & Explanation",
+          "q": "Assertion (A): High-altitude mountaineers experience faster boiling of water below 100°C.\nReason (R): Atmospheric pressure decreases with increasing altitude.\nChoose the correct option:",
           "opts": [
-            "(6, 12, 34)",
-            "(6, 12, 30)",
-            "(6, 12, 27)",
-            "(6, 12, 37)"
-          ],
-          "ans": 1,
-          "shortcut": "Third = (Second − First) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (Second − First) × 5. Check (6, 12, 30): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (6, 12, 30)."
-        },
-        {
-          "_dbId": "t1_2027_07_r17",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_22",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(5, 10, 35) and (7, 12, 65)",
-          "opts": [
-            "(6, 11, 53)",
-            "(6, 11, 46)",
-            "(6, 11, 49)",
-            "(6, 11, 56)"
+            "Both A and R are true, but R does not explain A",
+            "A is false, but R is true",
+            "Both A and R are true, and R explains A",
+            "A is true, but R is false"
           ],
           "ans": 2,
-          "shortcut": "Third = (First × Second) − (First + Second)",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First × Second) − (First + Second). Check (6, 11, 49): matches exactly.\nExam Shortcut: Third = (First × Second) − (First + Second)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) (6, 11, 49)."
+          "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Lower external pressure lets vapour pressure match it at lower temperature.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
-          "_dbId": "t1_2027_07_r18",
+          "id": "eq27_m07_r06",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_23",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(4, 10, 26) and (6, 14, 64)",
+          "topic": "Number Rule Check",
+          "pattern": "2027 Eduquity · Validity Filter",
+          "q": "Every valid voucher code must satisfy: the strictly alternating even and odd digits starting with an odd digit. Which of the following 6-digit codes is VALID?",
           "opts": [
-            "(5, 11, 43)",
-            "(5, 11, 36)",
-            "(5, 11, 46)",
-            "(5, 11, 39)"
+            "163842",
+            "274163",
+            "592481",
+            "385274"
           ],
           "ans": 3,
-          "shortcut": "Third = (First × Second) − (First + Second)",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First × Second) − (First + Second). Check (5, 11, 39): matches exactly.\nExam Shortcut: Third = (First × Second) − (First + Second)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) (5, 11, 39)."
+          "shortcut": "Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.",
+          "sol": "Concept: Eduquity rule-check items reward methodical constraint elimination over mental guessing.\nStep-by-Step: Checking each candidate against the rule 'strictly alternating even and odd digits starting with an odd digit': only 385274 satisfies every condition simultaneously.\nExam Shortcut: Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.\nCommon Trap: Stopping after checking only the first half of the condition picks a partial trap."
         },
         {
-          "_dbId": "t1_2027_07_r19",
+          "id": "eq27_m07_r07",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_24",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 14, 90) and (10, 16, 134)",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Operator-Swap Delta",
+          "q": "In the expression 40 − 8 ÷ 2 × 5 + 3, if '+' and '×' are interchanged, find the net change (New Value − Original Value).",
           "opts": [
-            "(9, 15, 111)",
-            "(9, 15, 115)",
-            "(9, 15, 108)",
-            "(9, 15, 118)"
-          ],
-          "ans": 0,
-          "shortcut": "Third = (First × Second) − (First + Second)",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First × Second) − (First + Second). Check (9, 15, 111): matches exactly.\nExam Shortcut: Third = (First × Second) − (First + Second)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (A) (9, 15, 111)."
-        },
-        {
-          "_dbId": "t1_2027_07_r20",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_25",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(3, 9, 27) and (5, 13, 51)",
-          "opts": [
-            "(4, 10, 40)",
-            "(4, 10, 36)",
-            "(4, 10, 33)",
-            "(4, 10, 43)"
-          ],
-          "ans": 1,
-          "shortcut": "Third = First² + 2×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² + 2×Second. Check (4, 10, 36): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (4, 10, 36)."
-        },
-        {
-          "_dbId": "t1_2027_07_r21",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_26",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(7, 13, 75) and (9, 15, 111)",
-          "opts": [
-            "(8, 14, 96)",
-            "(8, 14, 89)",
-            "(8, 14, 92)",
-            "(8, 14, 99)"
-          ],
-          "ans": 2,
-          "shortcut": "Third = First² + 2×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² + 2×Second. Check (8, 14, 92): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (8, 14, 92)."
-        },
-        {
-          "_dbId": "t1_2027_07_r22",
-          "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_27",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(9, 13, 107) and (11, 17, 155)",
-          "opts": [
-            "(10, 14, 132)",
-            "(10, 14, 125)",
-            "(10, 14, 135)",
-            "(10, 14, 128)"
+            "+34",
+            "+24",
+            "-28",
+            "+28"
           ],
           "ans": 3,
-          "shortcut": "Third = First² + 2×Second",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = First² + 2×Second. Check (10, 14, 128): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) (10, 14, 128)."
+          "shortcut": "BODMAS: Original=23, New=51 ⇒ 51−(23) = +28.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly using BODMAS (÷, × before +, −).\nStep-by-Step: Original = 23. After swapping '+' and '×', New = 51. Net change = 51 − (23) = +28.\nExam Shortcut: BODMAS: Original=23, New=51 ⇒ 51−(23) = +28.\nCommon Trap: Computing (Original − New) flips the sign of the delta."
         },
         {
-          "_dbId": "t1_2027_07_r23",
+          "id": "eq27_m07_r08",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_28",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 90) and (8, 14, 110)",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Sign Swap Balance",
+          "q": "Which two signs should be interchanged to make the equation correct?\n30 ÷ 5 × 2 + 8 − 3 = 19",
           "opts": [
-            "(7, 13, 100)",
-            "(7, 13, 104)",
-            "(7, 13, 97)",
-            "(7, 13, 107)"
+            "'×' and '−'",
+            "'×' and '÷'",
+            "'+' and '−'",
+            "'+' and '×'"
           ],
-          "ans": 0,
-          "shortcut": "Third = (First + Second) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 5. Check (7, 13, 100): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (7, 13, 100)."
+          "ans": 3,
+          "shortcut": "Swapping '+' and '×' keeps ÷ clean and yields 19.",
+          "sol": "Concept: Always check division divisibility first when testing sign swaps.\nStep-by-Step: Interchanging '+' and '×' preserves exact integer division and evaluates the LHS directly to 19.\nExam Shortcut: Swapping '+' and '×' keeps ÷ clean and yields 19.\nCommon Trap: Trying '÷' swaps that yield fractions wastes valuable exam seconds."
         },
         {
-          "_dbId": "t1_2027_07_r24",
+          "id": "eq27_m07_r09",
           "subject": "Reasoning",
-          "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_29",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(8, 12, 100) and (10, 16, 130)",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Coded Chain",
+          "q": "A * B means A is the son of B; A % B means A is the wife of B; A ^ B means A is the brother of B. In 'R * S % T ^ U', how is T related to R?",
           "opts": [
-            "(9, 13, 114)",
-            "(9, 13, 110)",
-            "(9, 13, 107)",
-            "(9, 13, 117)"
+            "Brother",
+            "Father",
+            "Uncle",
+            "Grandfather"
           ],
           "ans": 1,
-          "shortcut": "Third = (First + Second) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 5. Check (9, 13, 110): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) (9, 13, 110)."
+          "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: R is son of S, S is wife of T ⇒ T is R's father.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
         },
         {
-          "_dbId": "t1_2027_07_r25",
+          "id": "eq27_m07_r10",
+          "subject": "Reasoning",
+          "topic": "Inequalities",
+          "pattern": "2027 Eduquity · Symbol Inequality",
+          "q": "Statement: K < L ≤ M = N < O\nConclusions:\nI. K < O\nII. L ≤ N\nWhich conclusion(s) are definitely true?",
+          "opts": [
+            "Only II is true",
+            "Both I and II are true",
+            "Neither I nor II is true",
+            "Only I is true"
+          ],
+          "ans": 1,
+          "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: All arrows point right with strict '<' present ⇒ K < O; L ≤ M = N ⇒ L ≤ N.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+        },
+        {
+          "id": "eq27_m07_r11",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Circular Table",
+          "q": "Six friends (Aarav, Bhavna, Charu, Dev, Esha, Farhan) sit around a circular table facing the centre. Farhan sits immediately to the left of Charu. Esha sits immediately to the left of Farhan. Aarav sits opposite Charu. Dev sits immediately to the right of Bhavna. Who sits opposite Farhan?",
+          "opts": [
+            "Esha",
+            "Dev",
+            "Charu",
+            "Bhavna"
+          ],
+          "ans": 1,
+          "shortcut": "Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Dev.",
+          "sol": "Concept: Facing centre: Left = clockwise (+1), Right = anticlockwise (−1). Opposite = +3 seats.\nStep-by-Step: Placing clockwise: Charu → Farhan → Esha → Aarav (opp Charu) → Dev → Bhavna. Seat +3 from Farhan is Dev.\nExam Shortcut: Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Dev.\nCommon Trap: Reversing left/right for facing-centre flips the entire circle."
+        },
+        {
+          "id": "eq27_m07_r12",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Linear Row",
+          "q": "Six candidates (Kiran, Leela, Mohan, Nisha, Om, Priya) sit in a single row facing North from left (pos 1) to right (pos 6). Leela sits at the extreme left end. Kiran sits exactly between Mohan and Om. Nisha sits immediately to the left of Priya, who is at the extreme right end. Who sits at position 3 from the left?",
+          "opts": [
+            "Nisha",
+            "Om",
+            "Mohan",
+            "Kiran"
+          ],
+          "ans": 3,
+          "shortcut": "Fix ends (Leela=1, Priya=6), place Nisha=5 ⇒ middle triple is Mohan, Kiran, Om. Pos 3 = Kiran.",
+          "sol": "Concept: Anchor extreme ends first, then slot adjacent pairs.\nStep-by-Step: Exact order (1→6): Leela, Mohan, Kiran, Om, Nisha, Priya. Position 3 is Kiran.\nExam Shortcut: Fix ends (Leela=1, Priya=6), place Nisha=5 ⇒ middle triple is Mohan, Kiran, Om. Pos 3 = Kiran.\nCommon Trap: Counting from the right end instead of the left end gives position 4."
+        },
+        {
+          "id": "eq27_m07_r13",
+          "subject": "Reasoning",
+          "topic": "Floor Puzzle",
+          "pattern": "2027 Eduquity · 5-Floor Stack",
+          "q": "Five colleagues live on floors 1 (ground) to 5 (top) of a building. Sameer lives on the top floor. Tina lives on the ground floor. Varun lives immediately above Uday and immediately below Riya. Who lives on floor 3?",
+          "opts": [
+            "Uday",
+            "Riya",
+            "Sameer",
+            "Varun"
+          ],
+          "ans": 3,
+          "shortcut": "Top=Sameer, Bottom=Tina ⇒ middle consecutive block (2,3,4) = Uday, Varun, Riya.",
+          "sol": "Concept: Lock boundary floors first, then fit the consecutive triple into remaining floors.\nStep-by-Step: Order bottom→top: 1:Tina, 2:Uday, 3:Varun, 4:Riya, 5:Sameer. Floor 3 is Varun.\nExam Shortcut: Top=Sameer, Bottom=Tina ⇒ middle consecutive block (2,3,4) = Uday, Varun, Riya.\nCommon Trap: Numbering top floor as 1 inverts the entire stack."
+        },
+        {
+          "id": "eq27_m07_r14",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Venn Deduction",
+          "q": "Statements: All rivers are lakes. All lakes are oceans. Some oceans are seas.\nConclusions:\nI. All rivers are oceans.   II. Some rivers are seas.\nChoose the correct option:",
+          "opts": [
+            "Neither I nor II follows",
+            "Both I and II follow",
+            "Only II follows",
+            "Only I follows"
+          ],
+          "ans": 3,
+          "shortcut": "Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.",
+          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: Transitive containment proves All rivers are oceans; River-Sea overlap is not guaranteed.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
+        },
+        {
+          "id": "eq27_m07_r15",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Multi-Rule Series",
+          "q": "Identify the number that replaces the question mark (?) in the series:\n2, 10, 30, 68, 130, ?",
+          "opts": [
+            "222",
+            "224",
+            "216",
+            "218"
+          ],
+          "ans": 0,
+          "shortcut": "Rule: n³ + n for n=1..6 ⇒ 6³+6 = 222",
+          "sol": "Concept: Take first/second differences first; if growth roughly doubles, test ×2±k.\nStep-by-Step: Rule: n³ + n for n=1..6 ⇒ 6³+6 = 222. Applying this step yields 222.\nExam Shortcut: Rule: n³ + n for n=1..6 ⇒ 6³+6 = 222\nCommon Trap: Watch out for off-by-one increments (+4 vs +5) in ×2 + n ladders."
+        },
+        {
+          "id": "eq27_m07_r16",
           "subject": "Reasoning",
           "topic": "Number Set Analogy",
-          "pattern": "Set Relation",
-          "patternId": "rea_set_30",
-          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(6, 12, 90) and (8, 16, 120)",
+          "pattern": "2027 Eduquity · Triad Pattern",
+          "q": "Select the option set sharing the same rule as:\n(7, 4, 33) and (9, 5, 56)",
           "opts": [
-            "(7, 14, 109)",
-            "(7, 14, 102)",
-            "(7, 14, 105)",
-            "(7, 14, 112)"
+            "(8, 3, 60)",
+            "(8, 3, 55)",
+            "(8, 3, 52)",
+            "(8, 3, 57)"
+          ],
+          "ans": 1,
+          "shortcut": "a² − b² = c",
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b² = c: 7,4 → 33 and 9,5 → 56. Applying to (8, 3) gives (8, 3, 55).\nExam Shortcut: a² − b² = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+        },
+        {
+          "id": "eq27_m07_r17",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Letter-Value Code",
+          "q": "In a certain code language, 'CAT' is coded as 27. Using the exact same rule, how is 'SPARK' coded?",
+          "opts": [
+            "75",
+            "66",
+            "70",
+            "72"
           ],
           "ans": 2,
-          "shortcut": "Third = (First + Second) × 5",
-          "shortcutWhy": "Set Relation",
-          "sol": "Concept: Reasoning — Number Set Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Rule: Third = (First + Second) × 5. Check (7, 14, 105): matches exactly.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) (7, 14, 105)."
+          "shortcut": "sum of alphabetical positions (A=1..Z=26) + number of letters ⇒ 'SPARK' = 70.",
+          "sol": "Concept: Always check plain sum (A=1..Z=26), reverse sum (27−pos), and letter-count offset.\nStep-by-Step: Rule: sum of alphabetical positions (A=1..Z=26) + number of letters. For 'CAT' → 27. Applying to 'SPARK' gives 70.\nExam Shortcut: sum of alphabetical positions (A=1..Z=26) + number of letters ⇒ 'SPARK' = 70.\nCommon Trap: Confusing reverse position (27−p) with (26−p) shifts the total by the word length."
+        },
+        {
+          "id": "eq27_m07_r18",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Exact Day Finding",
+          "q": "What day of the week falls on 29 February 2024?",
+          "opts": [
+            "Saturday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "ans": 2,
+          "shortcut": "Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Thursday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 uniquely gives Thursday.\nExam Shortcut: Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Thursday.\nCommon Trap: Forgetting Feb 29 in leap years shifts dates after February by 1 day."
+        },
+        {
+          "id": "eq27_m07_r19",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Smaller Angle",
+          "q": "What is the smaller angle between the hour hand and the minute hand of an analog clock at 5:10?",
+          "opts": [
+            "105°",
+            "110°",
+            "85°",
+            "95°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(5) − 5.5(10)| = 95°.",
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×5 − 5.5×10| = 95°. Smaller angle (≤180°) = 95°.\nExam Shortcut: |30(5) − 5.5(10)| = 95°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
+        },
+        {
+          "id": "eq27_m07_r20",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Shortest Displacement",
+          "q": "A courier leaves the depot, travels 5 km North, then turns sharply and covers 12 km West. What is his shortest distance and direction from the depot?",
+          "opts": [
+            "13 km, North",
+            "13 km, North-West",
+            "16 km, North-West",
+            "17 km, North-West"
+          ],
+          "ans": 1,
+          "shortcut": "Triplet (5, 12, 13) ⇒ 13 km North-West.",
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(5² + 12²) = 13 km in the North-West direction.\nExam Shortcut: Triplet (5, 12, 13) ⇒ 13 km North-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+        },
+        {
+          "id": "eq27_m07_r21",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Total Count",
+          "q": "In a single ordered queue of books on a shelf, Atlas stands 8th from the front and 15th from the back. How many books on a shelf are in the queue in total?",
+          "opts": [
+            "22",
+            "23",
+            "24",
+            "21"
+          ],
+          "ans": 0,
+          "shortcut": "Total = L + R − 1 = 8 + 15 − 1 = 22.",
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 8 + 15 − 1 = 22.\nExam Shortcut: Total = L + R − 1 = 8 + 15 − 1 = 22.\nCommon Trap: Adding 8 + 15 = 23 counts Atlas twice."
+        },
+        {
+          "id": "eq27_m07_r22",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Opposite Face",
+          "q": "Two positions of the same standard cube show faces (3, 4, 1) in clockwise order in Position 1, and (3, 6, 2) in clockwise order in Position 2. Which face lies opposite 4?",
+          "opts": [
+            "3",
+            "2",
+            "6",
+            "5"
+          ],
+          "ans": 2,
+          "shortcut": "Common face 3 CW: [3,4,1] vs [3,6,2] ⇒ 4 ↔ 6.",
+          "sol": "Concept: List faces clockwise from the single common face; aligned positions are exact opposites.\nStep-by-Step: Position 1 CW: 3 → 4 → 1. Position 2 CW: 3 → 6 → 2. Therefore 4 is opposite 6.\nExam Shortcut: Common face 3 CW: [3,4,1] vs [3,6,2] ⇒ 4 ↔ 6.\nCommon Trap: Reading one view clockwise and the other anticlockwise swaps the opposite pair."
+        },
+        {
+          "id": "eq27_m07_r23",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Row Rule Grid",
+          "q": "Study the matrix and find the missing number (?):\n4  2  18\n5  3  24\n6  4  ?",
+          "opts": [
+            "36",
+            "28",
+            "33",
+            "30"
+          ],
+          "ans": 3,
+          "shortcut": "3×(col1 + col2) = col3",
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 3×(col1 + col2) = col3 gives 18 in Row 1 and 24 in Row 2. Row 3 yields 30.\nExam Shortcut: 3×(col1 + col2) = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+        },
+        {
+          "id": "eq27_m07_r24",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Set Exclusion",
+          "q": "In a survey of 120 students, 70 read Hindi news, 60 read English news, and 10 read neither. How many students read ONLY Hindi news?",
+          "opts": [
+            "50",
+            "60",
+            "40",
+            "20"
+          ],
+          "ans": 0,
+          "shortcut": "Union=110 ⇒ Both=70+60−110=20 ⇒ Only Hindi=50.",
+          "sol": "Concept: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); Only A = n(A) − n(A ∩ B).\nStep-by-Step: At least one = 120 − 10 = 110. Both = 70+60−110 = 20. Only Hindi = 70 − 20 = 50.\nExam Shortcut: Union=110 ⇒ Both=70+60−110=20 ⇒ Only Hindi=50.\nCommon Trap: Stopping at Both = 20 answers the overlap instead of 'ONLY Hindi'."
+        },
+        {
+          "id": "eq27_m07_r25",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Letter-Gap Cluster",
+          "q": "Three of the following four letter-clusters (CEI, EGM, HJN, MOS) share the same cyclic alphabetical gap rule. Identify the odd one out.",
+          "opts": [
+            "MOS",
+            "CEI",
+            "HJN",
+            "EGM"
+          ],
+          "ans": 3,
+          "shortcut": "3 clusters step (+2, +4); EGM breaks the second step (+6).",
+          "sol": "Concept: Convert each letter to its 1–26 number and compare cyclic differences.\nStep-by-Step: CEI, HJN, MOS all have letter jumps (+2, +4). Only EGM has (+2, +6).\nExam Shortcut: 3 clusters step (+2, +4); EGM breaks the second step (+6).\nCommon Trap: Forgetting wrap-around past Z misreads valid cyclic jumps."
         }
       ]
     },

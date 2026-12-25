@@ -13,454 +13,404 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "t1_2027_10_q1",
+          "id": "eq27_m10_q01",
           "subject": "Quant",
-          "topic": "Percentage",
-          "pattern": "Successive Percentage",
-          "patternId": "q27_m10_01",
-          "q": "The price of an article is increased by 20% and then decreased by 15%. What is the net percentage change?",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Section Formula",
+          "q": "Point P(x, y) divides the line segment joining A(3, 2) and B(13, 17) internally in the ratio 2 : 3. What is the value of (x + y)?",
           "opts": [
-            "5% increase",
-            "3.5% increase",
-            "4% decrease",
-            "2% increase"
-          ],
-          "ans": 3,
-          "shortcut": "a - b - ab/100 = 20 - 15 - 3",
-          "shortcutWhy": "Successive Percentage",
-          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Net % change = +20 - 15 - (20×15)/100 = 2%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 2% increase."
-        },
-        {
-          "_dbId": "t1_2027_10_q2",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "Equivalent Discount",
-          "patternId": "q27_m10_02",
-          "q": "Two successive discounts of 15% and 20% are equivalent to a single discount of:",
-          "opts": [
-            "33.5%",
-            "35%",
-            "32%",
-            "30%"
+            "17",
+            "13",
+            "15",
+            "20"
           ],
           "ans": 2,
-          "shortcut": "d1 + d2 - d1·d2/100 = 32%",
-          "shortcutWhy": "Equivalent Discount",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Equivalent discount = 15 + 20 - (15×20)/100 = 32%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 32%."
+          "shortcut": "Cross-multiply m₁·B + m₂·A over 5 ⇒ P(7, 8), sum = 15.",
+          "sol": "Concept: Internal section formula weights each endpoint by the OPPOSITE ratio term.\nStep-by-Step: x = (2×13 + 3×3)/5 = 7. y = (2×17 + 3×2)/5 = 8. Hence x + y = 7 + 8 = 15.\nExam Shortcut: Cross-multiply m₁·B + m₂·A over 5 ⇒ P(7, 8), sum = 15.\nCommon Trap: Pairing m₁ with A and m₂ with B flips the point to the wrong side."
         },
         {
-          "_dbId": "t1_2027_10_q3",
+          "id": "eq27_m10_q02",
           "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "CP from SP",
-          "patternId": "q27_m10_03",
-          "q": "An article is sold for ₹600 at a profit of 20%. Find its cost price.",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Direct Common Tangent",
+          "q": "Two circles of radii 15 cm and 7 cm have their centres 17 cm apart. What is the length of their direct common tangent?",
           "opts": [
-            "₹500",
-            "₹460",
-            "₹550",
-            "₹525"
-          ],
-          "ans": 0,
-          "shortcut": "CP = SP × 100/(100+20)",
-          "shortcutWhy": "CP from SP",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: CP = 600 × 100 / 120 = ₹500.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) ₹500."
-        },
-        {
-          "_dbId": "t1_2027_10_q4",
-          "subject": "Quant",
-          "topic": "Simple Interest",
-          "pattern": "SI Direct",
-          "patternId": "q27_m10_04",
-          "q": "Find the simple interest on ₹5000 at 8% per annum for 4 years.",
-          "opts": [
-            "₹1840",
-            "₹1600",
-            "₹1720",
-            "₹1500"
+            "9 cm",
+            "15 cm",
+            "17 cm",
+            "13 cm"
           ],
           "ans": 1,
-          "shortcut": "SI = PRT/100 = 5000×8×4/100",
-          "shortcutWhy": "SI Direct",
-          "sol": "Concept: Quant — Simple Interest. Read carefully before computing or eliminating options.\nStep-by-Step: SI = (5000 × 8 × 4) / 100 = ₹1600.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹1600."
+          "shortcut": "Triplet (R−r=8, d=17) ⇒ DCT = 15 cm.",
+          "sol": "Concept: DCT = √(d² − (R − r)²) where d is centre distance.\nStep-by-Step: R − r = 15 − 7 = 8 cm. DCT = √(17² − 8²) = √(289 − 64) = √225 = 15 cm.\nExam Shortcut: Triplet (R−r=8, d=17) ⇒ DCT = 15 cm.\nCommon Trap: Using (R + r) computes the transverse common tangent instead of direct."
         },
         {
-          "_dbId": "t1_2027_10_q5",
+          "id": "eq27_m10_q03",
           "subject": "Quant",
-          "topic": "Compound Interest",
-          "pattern": "CI - SI for 2 Years",
-          "patternId": "q27_m10_05",
-          "q": "What is the difference between compound interest and simple interest on ₹8000 at 5% per annum for 2 years?",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Inradius & Circumradius",
+          "q": "A right-angled triangle has sides 5 cm, 12 cm, and 13 cm. What are its inradius (r) and circumradius (R)?",
           "opts": [
-            "₹40",
-            "₹20",
-            "₹30",
-            "₹15"
-          ],
-          "ans": 1,
-          "shortcut": "Diff = P(R/100)² = 8000×(5/100)²",
-          "shortcutWhy": "CI - SI for 2 Years",
-          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: For 2 years, CI − SI = P(R/100)² = 8000 × (5/100)² = ₹20.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹20."
-        },
-        {
-          "_dbId": "t1_2027_10_q6",
-          "subject": "Quant",
-          "topic": "Ratio",
-          "pattern": "Sum & Ratio Split",
-          "patternId": "q27_m10_06",
-          "q": "Two numbers are in the ratio 4:7. If their sum is 165, find the larger number.",
-          "opts": [
-            "105",
-            "120",
-            "90",
-            "60"
+            "r = 2 cm, R = 6.5 cm",
+            "r = 6.5 cm, R = 2 cm",
+            "r = 2 cm, R = 7.5 cm",
+            "r = 3 cm, R = 6.5 cm"
           ],
           "ans": 0,
-          "shortcut": "Larger = 165 × 7/11",
-          "shortcutWhy": "Sum & Ratio Split",
-          "sol": "Concept: Quant — Ratio. Read carefully before computing or eliminating options.\nStep-by-Step: 1 unit = 165/(4+7) = 15. Larger number = 7 × 15 = 105.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 105."
+          "shortcut": "r = (5+12−13)/2 = 2, R = 13/2 = 6.5.",
+          "sol": "Concept: For any right triangle: r = (P + B − H)/2 and R = H/2.\nStep-by-Step: Identify hypotenuse H = 13 cm. Inradius r = (5+12−13)/2 = 2 cm. Circumradius R = 13/2 = 6.5 cm.\nExam Shortcut: r = (5+12−13)/2 = 2, R = 13/2 = 6.5.\nCommon Trap: Swapping r and R always violates R ≥ 2r (Euler's inequality)."
         },
         {
-          "_dbId": "t1_2027_10_q7",
+          "id": "eq27_m10_q04",
           "subject": "Quant",
-          "topic": "Average",
-          "pattern": "New Member Included",
-          "patternId": "q27_m10_07",
-          "q": "The average of 6 numbers is 30. When one more number is included, the average increases by 3. Find the newly included number.",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · 3D Scaling %",
+          "q": "If the radius of a solid sphere is increased by 25%, by what percentage does its volume increase?",
           "opts": [
-            "54",
-            "48",
-            "14",
-            "51"
-          ],
-          "ans": 3,
-          "shortcut": "New = Old Avg + (n+1)×Inc = 30 + 7×3",
-          "shortcutWhy": "New Member Included",
-          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: New number = 30 + (6+1)×3 = 30 + 21 = 51.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 51."
-        },
-        {
-          "_dbId": "t1_2027_10_q8",
-          "subject": "Quant",
-          "topic": "Time & Work",
-          "pattern": "Combined Work",
-          "patternId": "q27_m10_08",
-          "q": "A can complete a piece of work in 15 days and B can complete it in 30 days. Working together, in how many days will they finish it?",
-          "opts": [
-            "12 days",
-            "22 days",
-            "14 days",
-            "10 days"
-          ],
-          "ans": 3,
-          "shortcut": "ab/(a+b) = (15×30)/(45)",
-          "shortcutWhy": "Combined Work",
-          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: Together = (15×30)/(15+30) = 450/45 = 10 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 10 days."
-        },
-        {
-          "_dbId": "t1_2027_10_q9",
-          "subject": "Quant",
-          "topic": "Pipe & Cistern",
-          "pattern": "Inlet & Outlet Together",
-          "patternId": "q27_m10_09",
-          "q": "Pipe A can fill a tank in 12 hours and Pipe B can empty it in 20 hours. If both are opened together, in how many hours will the empty tank be filled?",
-          "opts": [
-            "26 hours",
-            "35 hours",
-            "30 hours",
-            "32 hours"
-          ],
-          "ans": 2,
-          "shortcut": "ab/(b-a) = (12×20)/(8)",
-          "shortcutWhy": "Inlet & Outlet Together",
-          "sol": "Concept: Quant — Pipe & Cistern. Read carefully before computing or eliminating options.\nStep-by-Step: Net rate = 1/12 - 1/20 = 8/240. Time = 240/8 = 30 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 30 hours."
-        },
-        {
-          "_dbId": "t1_2027_10_q10",
-          "subject": "Quant",
-          "topic": "Time & Distance",
-          "pattern": "Average Speed (Equal Distance)",
-          "patternId": "q27_m10_10",
-          "q": "A car travels from city A to city B at 30 km/h and returns from B to A at 60 km/h. Find its average speed for the whole journey.",
-          "opts": [
-            "45 km/h",
-            "36 km/h",
-            "46 km/h",
-            "40 km/h"
-          ],
-          "ans": 3,
-          "shortcut": "2xy/(x+y) = 2×30×60/90",
-          "shortcutWhy": "Average Speed (Equal Distance)",
-          "sol": "Concept: Quant — Time & Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average speed = 2×30×60/(30+60) = 40 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 40 km/h."
-        },
-        {
-          "_dbId": "t1_2027_10_q11",
-          "subject": "Quant",
-          "topic": "Train",
-          "pattern": "Train Crossing Pole",
-          "patternId": "q27_m10_11",
-          "q": "A train 240 m long is running at a speed of 72 km/h. How many seconds will it take to cross a stationary pole?",
-          "opts": [
-            "10 sec",
-            "15 sec",
-            "18 sec",
-            "12 sec"
-          ],
-          "ans": 3,
-          "shortcut": "72 km/h = 20 m/s → 240/20",
-          "shortcutWhy": "Train Crossing Pole",
-          "sol": "Concept: Quant — Train. Read carefully before computing or eliminating options.\nStep-by-Step: Speed = 72 × 5/18 = 20 m/s. Time = 240/20 = 12 seconds.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 12 sec."
-        },
-        {
-          "_dbId": "t1_2027_10_q12",
-          "subject": "Quant",
-          "topic": "Boat & Stream",
-          "pattern": "Upstream Time",
-          "patternId": "q27_m10_12",
-          "q": "The speed of a boat in still water is 15 km/h and the speed of the stream is 3 km/h. How many hours will it take to go 54 km upstream?",
-          "opts": [
-            "14",
-            "3 hours",
-            "4 hours",
-            "5 hours"
-          ],
-          "ans": 2,
-          "shortcut": "Upstream speed = 15-3 = 12 km/h",
-          "shortcutWhy": "Upstream Time",
-          "sol": "Concept: Quant — Boat & Stream. Read carefully before computing or eliminating options.\nStep-by-Step: Upstream speed = 15 - 3 = 12 km/h. Time = 54/12 = 4 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 4 hours."
-        },
-        {
-          "_dbId": "t1_2027_10_q13",
-          "subject": "Quant",
-          "topic": "Mixture & Alligation",
-          "pattern": "Equalizing Ratio",
-          "patternId": "q27_m10_13",
-          "q": "A 72-litre mixture contains milk and water in the ratio 5:3. How many litres of water must be added to make the ratio 1:1?",
-          "opts": [
-            "18 litres",
-            "22 litres",
-            "27 litres",
-            "15 litres"
+            "95.31%",
+            "75%",
+            "56.25%",
+            "120.31%"
           ],
           "ans": 0,
-          "shortcut": "Milk=45L, Water=27L → add 45-27",
-          "shortcutWhy": "Equalizing Ratio",
-          "sol": "Concept: Quant — Mixture & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Milk = 45 L, Water = 27 L. To make ratio 1:1, water needed = 45 - 27 = 18 litres.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 18 litres."
+          "shortcut": "Volume ∝ r³ ⇒ (1.25)³ − 1 = 95.31%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear dimensions; surface areas scale as the square.\nStep-by-Step: New/Old volume ratio = (1 + 25/100)³ = 1.9531. Percentage increase = (1.9531 − 1) × 100 = 95.31%.\nExam Shortcut: Volume ∝ r³ ⇒ (1.25)³ − 1 = 95.31%.\nCommon Trap: Using 2x + x²/100 (56.25%) gives surface-area increase, not volume."
         },
         {
-          "_dbId": "t1_2027_10_q14",
+          "id": "eq27_m10_q05",
           "subject": "Quant",
-          "topic": "Age",
-          "pattern": "Ratio & Difference",
-          "patternId": "q27_m10_14",
-          "q": "The present ages of A and B are in the ratio 4:7. If B is 15 years older than A, what will be A's age after 5 years?",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Rhombus",
+          "q": "The perimeter of a rhombus is 100 cm and one of its diagonals measures 14 cm. What is the area (in cm²) of the rhombus?",
           "opts": [
-            "30 years",
-            "25 years",
-            "40 years",
-            "20 years"
+            "360 cm²",
+            "336 cm²",
+            "320 cm²",
+            "672 cm²"
           ],
           "ans": 1,
-          "shortcut": "1 unit = 15/3 = 5 → A = 20+5",
-          "shortcutWhy": "Ratio & Difference",
-          "sol": "Concept: Quant — Age (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference = (7-4) units = 15 ⇒ 1 unit = 5. Present age of A = 20. After 5 yrs = 25 years.\nExam Shortcut: 1 unit = 15/3 = 5 → A = 20+5\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 25 years."
+          "shortcut": "Side=25, d₁/2=7 ⇒ d₂/2=24 ⇒ Area=½×14×48=336.",
+          "sol": "Concept: Diagonals of a rhombus bisect each other at right angles, forming 4 congruent right triangles.\nStep-by-Step: Side s = 100/4 = 25 cm. Half-diagonal = 7 cm. Other half-diagonal = √(25² − 7²) = 24 cm ⇒ d₂ = 48 cm. Area = ½ × 14 × 48 = 336 cm².\nExam Shortcut: Side=25, d₁/2=7 ⇒ d₂/2=24 ⇒ Area=½×14×48=336.\nCommon Trap: Forgetting ½ in ½ × d₁ × d₂ doubles the area."
         },
         {
-          "_dbId": "t1_2027_10_q15",
-          "subject": "Quant",
-          "topic": "Partnership",
-          "pattern": "Equal Time Profit Split",
-          "patternId": "q27_m10_15",
-          "q": "A and B invest ₹30000 and ₹45000 respectively in a business for 1 year. If the total profit is ₹6000, find A's share.",
-          "opts": [
-            "14",
-            "₹2400",
-            "₹3600",
-            "₹1900"
-          ],
-          "ans": 1,
-          "shortcut": "Ratio = 2:3 → 6000×2/5",
-          "shortcutWhy": "Equal Time Profit Split",
-          "sol": "Concept: Quant — Partnership. Read carefully before computing or eliminating options.\nStep-by-Step: Investment ratio = 2:3. A's share = 6000 × 2/(2+3) = ₹2400.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹2400."
-        },
-        {
-          "_dbId": "t1_2027_10_q16",
-          "subject": "Quant",
-          "topic": "Number System",
-          "pattern": "Successive Remainder",
-          "patternId": "q27_m10_16",
-          "q": "A number when divided by 15 leaves a remainder of 11. What will be the remainder when the same number is divided by 5?",
-          "opts": [
-            "0",
-            "2",
-            "3",
-            "1"
-          ],
-          "ans": 3,
-          "shortcut": "5 divides 15 → just divide 11 by 5",
-          "shortcutWhy": "Successive Remainder",
-          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Since 5 is a factor of 15, divide remainder 11 by 5: 11 = 2×5 + 1. Remainder = 1.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1."
-        },
-        {
-          "_dbId": "t1_2027_10_q17",
-          "subject": "Quant",
-          "topic": "LCM & HCF",
-          "pattern": "Product = LCM × HCF",
-          "patternId": "q27_m10_17",
-          "q": "The HCF and LCM of two numbers are 8 and 120 respectively. If one of the numbers is 24, find the other number.",
-          "opts": [
-            "32",
-            "40",
-            "14",
-            "48"
-          ],
-          "ans": 1,
-          "shortcut": "Other = (HCF × LCM) / First = (8×120)/24",
-          "shortcutWhy": "Product = LCM × HCF",
-          "sol": "Concept: Quant — LCM & HCF. Read carefully before computing or eliminating options.\nStep-by-Step: Second number = (8 × 120) / 24 = 40.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 40."
-        },
-        {
-          "_dbId": "t1_2027_10_q18",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x + 1/x Identity",
-          "patternId": "q27_m10_18",
-          "q": "If x + 1/x = 6, find the value of x² + 1/x².",
-          "opts": [
-            "34",
-            "32",
-            "38",
-            "36"
-          ],
-          "ans": 0,
-          "shortcut": "k² − 2 = 6² − 2 = 34",
-          "shortcutWhy": "x + 1/x Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x² + 1/x² = (x + 1/x)² − 2 = 6² − 2 = 34.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 34."
-        },
-        {
-          "_dbId": "t1_2027_10_q19",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x³ + 1/x³ Identity",
-          "patternId": "q27_m10_19",
-          "q": "If a + 1/a = 4, what is the value of a³ + 1/a³?",
-          "opts": [
-            "52",
-            "55",
-            "76",
-            "64"
-          ],
-          "ans": 0,
-          "shortcut": "k³ − 3k = 4³ − 3(4) = 52",
-          "shortcutWhy": "x³ + 1/x³ Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a³ + 1/a³ = k³ − 3k = 64 − 12 = 52.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 52."
-        },
-        {
-          "_dbId": "t1_2027_10_q20",
+          "id": "eq27_m10_q06",
           "subject": "Quant",
           "topic": "Trigonometry",
-          "pattern": "Right Triangle Ratio",
-          "patternId": "q27_m10_20",
-          "q": "If sin θ = 5/13 (0° < θ < 90°), find the value of tan θ.",
+          "pattern": "2027 Eduquity · Complementary Series",
+          "q": "Evaluate: tan 18° · tan 33° · tan 45° · tan 57° · tan 72° + cos²18° + cos²72°.",
           "opts": [
-            "13/12",
-            "12/5",
-            "5/12",
-            "12/13"
-          ],
-          "ans": 2,
-          "shortcut": "Triplet (5,12,13) → tan θ = P/B = 5/12",
-          "shortcutWhy": "Right Triangle Ratio",
-          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: Base = √(13² − 5²) = 12. Hence tan θ = P/B = 5/12 = 5/12.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 5/12."
-        },
-        {
-          "_dbId": "t1_2027_10_q21",
-          "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Regular Polygon Interior Angle",
-          "patternId": "q27_m10_21",
-          "q": "What is the measure of each interior angle of a regular polygon with 8 sides?",
-          "opts": [
-            "145°",
-            "135°",
-            "123°",
-            "45°"
-          ],
-          "ans": 1,
-          "shortcut": "180° − 360°/8 = 135°",
-          "shortcutWhy": "Regular Polygon Interior Angle",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Each exterior angle = 360°/8 = 45°. Interior angle = 180° − 45° = 135°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 135°."
-        },
-        {
-          "_dbId": "t1_2027_10_q22",
-          "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Chord Distance from Center",
-          "patternId": "q27_m10_22",
-          "q": "In a circle of radius 13 cm, a chord is at a distance of 5 cm from the center. Find the length of the chord.",
-          "opts": [
-            "24 cm",
-            "28 cm",
-            "12 cm",
-            "22 cm"
-          ],
-          "ans": 0,
-          "shortcut": "Half-chord = √(13²−5²) = 12 → Chord = 24",
-          "shortcutWhy": "Chord Distance from Center",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Half-chord = √(13² − 5²) = 12 cm. Full chord = 2 × 12 = 24 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 24 cm."
-        },
-        {
-          "_dbId": "t1_2027_10_q23",
-          "subject": "Quant",
-          "topic": "Mensuration 2D & 3D",
-          "pattern": "Cylinder Volume",
-          "patternId": "q27_m10_23",
-          "q": "Find the volume of a right circular cylinder of radius 7 cm and height 15 cm. (Use π = 22/7)",
-          "opts": [
-            "2156 cm³",
-            "1155 cm³",
-            "2530 cm³",
-            "2310 cm³"
+            "1",
+            "0",
+            "3",
+            "2"
           ],
           "ans": 3,
-          "shortcut": "V = (22/7)×7²×15 = 2310",
-          "shortcutWhy": "Cylinder Volume",
-          "sol": "Concept: Quant — Mensuration 2D & 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Volume = πr²h = (22/7) × 7 × 7 × 15 = 2310 cm³.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 2310 cm³."
+          "shortcut": "Complementary tan product = 1; cos²θ + cos²(90°−θ) = 1 ⇒ 1 + 1 = 2.",
+          "sol": "Concept: When A + B = 90°, tan A · tan B = 1 and cos²A + cos²B = 1.\nStep-by-Step: Pair (18°, 72°) and (33°, 57°) ⇒ each tan pair = 1, tan 45° = 1. Product = 1. Also cos²18° + sin²18° = 1. Total = 1 + 1 = 2.\nExam Shortcut: Complementary tan product = 1; cos²θ + cos²(90°−θ) = 1 ⇒ 1 + 1 = 2.\nCommon Trap: Forgetting the +1 from the cos² complementary pair gives 1 instead of 2."
         },
         {
-          "_dbId": "t1_2027_10_q24",
+          "id": "eq27_m10_q07",
           "subject": "Quant",
-          "topic": "Co-ordinate Geometry",
-          "pattern": "Distance Formula",
-          "patternId": "q27_m10_24",
-          "q": "Find the distance between points A(2, 3) and B(8, 11).",
+          "topic": "Height & Distance",
+          "pattern": "2027 Eduquity · Broken Tree",
+          "q": "A vertical tree breaks due to a storm and its top touches the level ground 10 m from its base, making an angle of 60° with the ground. What was the original height of the tree?",
           "opts": [
-            "12 units",
-            "10 units",
-            "14 units",
-            "9 units"
+            "10(2 − √3) m",
+            "10(2 + √3) m",
+            "20√3 m",
+            "10(1 + √3) m"
           ],
           "ans": 1,
-          "shortcut": "Triplet (6,8,10) → 10",
-          "shortcutWhy": "Distance Formula",
-          "sol": "Concept: Quant — Co-ordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = √((6)² + (8)²) = √(100) = 10 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 10 units."
+          "shortcut": "Total = standing (10√3) + hypotenuse (2×10) = 10(2+√3) m.",
+          "sol": "Concept: Original height = standing perpendicular + broken hypotenuse.\nStep-by-Step: Standing part = 10 tan60° = 10√3 m. Broken slanted part = 10 sec60° = 20 m. Original height = 10(2 + √3) m.\nExam Shortcut: Total = standing (10√3) + hypotenuse (2×10) = 10(2+√3) m.\nCommon Trap: Giving only the standing vertical part ignores the fallen upper portion."
         },
         {
-          "_dbId": "t1_2027_10_q25",
+          "id": "eq27_m10_q08",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · x + 1/x = 1 Identity",
+          "q": "If x + 1/x = 1, what is the value of (x¹⁸ + x¹⁵ + 7)?",
+          "opts": [
+            "7",
+            "6",
+            "9",
+            "5"
+          ],
+          "ans": 0,
+          "shortcut": "x + 1/x = 1 ⇒ x³ = −1 ⇒ (−1)⁶ + (−1)⁵ + 7 = 7.",
+          "sol": "Concept: When x + 1/x = 1, multiplying gives x² − x + 1 = 0, so (x+1)(x²−x+1) = x³ + 1 = 0 ⇒ x³ = −1.\nStep-by-Step: Substitute x³ = −1: x¹⁸ = (x³)⁶ = 1, x¹⁵ = (x³)⁵ = −1. Sum = 1 + (−1) + 7 = 7.\nExam Shortcut: x + 1/x = 1 ⇒ x³ = −1 ⇒ (−1)⁶ + (−1)⁵ + 7 = 7.\nCommon Trap: Assuming x must be real wastes time; the identity holds algebraically over ℂ."
+        },
+        {
+          "id": "eq27_m10_q09",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Divisibility by 88",
+          "q": "If the 8-digit number 4x9020y2 is divisible by 88, what is (2x + y) for the LARGEST valid value of y?",
+          "opts": [
+            "27",
+            "29",
+            "25",
+            "22"
+          ],
+          "ans": 2,
+          "shortcut": "Check 0y2 ÷ 8 ⇒ max y=7; alt-sum ÷ 11 ⇒ x=9.",
+          "sol": "Concept: Divisibility by 88 requires divisibility by 8 (last 3 digits) and 11 (alternating digit-sum difference divisible by 11).\nStep-by-Step: Largest y making 0y2 divisible by 8 is 7. Balancing the odd and even place digit sums for mod 11 gives x = 9. Thus 2(9) + 7 = 25.\nExam Shortcut: Check 0y2 ÷ 8 ⇒ max y=7; alt-sum ÷ 11 ⇒ x=9.\nCommon Trap: Testing 11 with a single digit-sum like 9 is a common blunder."
+        },
+        {
+          "id": "eq27_m10_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Total Factors",
+          "q": "What is the total number of positive factors (including 1 and 540) of 540?",
+          "opts": [
+            "24",
+            "28",
+            "12",
+            "22"
+          ],
+          "ans": 0,
+          "shortcut": "Prime factorize 540, add 1 to each exponent, multiply ⇒ 24.",
+          "sol": "Concept: If N = pᵃ · qᵇ · rᶜ, total divisors = (a+1)(b+1)(c+1).\nStep-by-Step: Factor 540 into primes and multiply (exponent + 1) across all distinct primes to get 24 factors.\nExam Shortcut: Prime factorize 540, add 1 to each exponent, multiply ⇒ 24.\nCommon Trap: Excluding 1 and N gives (total − 2) proper divisors instead of total factors."
+        },
+        {
+          "id": "eq27_m10_q11",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · Least Remainder",
+          "q": "Find the least positive number which when divided by 18, 24, and 36 leaves the same remainder 11 in each case.",
+          "opts": [
+            "83",
+            "155",
+            "72",
+            "61"
+          ],
+          "ans": 0,
+          "shortcut": "LCM(18,24,36) + 11 = 72 + 11 = 83.",
+          "sol": "Concept: Same remainder r on division by a, b, c means N = k·LCM(a, b, c) + r.\nStep-by-Step: LCM of 18, 24, 36 = 72. Add remainder 11: 72 + 11 = 83.\nExam Shortcut: LCM(18,24,36) + 11 = 72 + 11 = 83.\nCommon Trap: Subtracting the remainder gives the wrong remainder (divisor − r)."
+        },
+        {
+          "id": "eq27_m10_q12",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · AB Rule",
+          "q": "The price of cooking oil increases by 50%. By what percentage should a family reduce its consumption so that total expenditure remains unchanged?",
+          "opts": [
+            "50%",
+            "29.33%",
+            "33.33%",
+            "37.33%"
+          ],
+          "ans": 2,
+          "shortcut": "AB rule: +50/(100+50) = 33.33%.",
+          "sol": "Concept: When Expenditure = Price × Consumption is constant, Price and Consumption are reciprocals.\nStep-by-Step: Ratio of price goes 100 : 150. Consumption must drop from 150 to 100, a reduction of 50/150 × 100 = 33.33%.\nExam Shortcut: AB rule: +50/(100+50) = 33.33%.\nCommon Trap: Answering 50% fails because the base shifts from 100 to 150."
+        },
+        {
+          "id": "eq27_m10_q13",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Equal SP ±x%",
+          "q": "A dealer sells two articles for ₹19800 each. On the first he gains 10% and on the second he loses 10%. What is his net loss in rupees?",
+          "opts": [
+            "₹800",
+            "₹400",
+            "₹0 (no profit/loss)",
+            "₹200"
+          ],
+          "ans": 1,
+          "shortcut": "Loss = 2·SP / ((100/10)² − 1) = ₹400.",
+          "sol": "Concept: Equal SP at +x% and −x% ALWAYS yields a net loss of x²/100 %.\nStep-by-Step: Net loss% = 10²/100 = 1%. Using total SP = ₹39600, actual loss = ₹400.\nExam Shortcut: Loss = 2·SP / ((100/10)² − 1) = ₹400.\nCommon Trap: Answering 'No profit, no loss' applies only when Cost Prices (not Selling Prices) are equal."
+        },
+        {
+          "id": "eq27_m10_q14",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Buy X Get Y + Cash Disc",
+          "q": "A store offers 'Buy 3 Get 2 Free' along with an additional 10% cash discount on the bill. What is the total effective discount percentage?",
+          "opts": [
+            "51%",
+            "50%",
+            "46%",
+            "42%"
+          ],
+          "ans": 2,
+          "shortcut": "Paid ratio = (3/5) × (90/100) ⇒ Disc = 46%.",
+          "sol": "Concept: Combine 'Buy X Get Y free' and cash discount by multiplying paid-fraction ratios.\nStep-by-Step: Customer pays for 3 of 5 items and then 90% of that bill: Paid = 0.5400. Discount = (1 − 0.5400) × 100 = 46%.\nExam Shortcut: Paid ratio = (3/5) × (90/100) ⇒ Disc = 46%.\nCommon Trap: Simply adding the two discount percentages overstates the real discount."
+        },
+        {
+          "id": "eq27_m10_q15",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · Sum Becomes N Times",
+          "q": "A sum of money at simple interest becomes 2 times itself in 7 years. In how many years will it become 5 times itself at the same rate?",
+          "opts": [
+            "28 years",
+            "17 years",
+            "31 years",
+            "26 years"
+          ],
+          "ans": 0,
+          "shortcut": "(n−1) grows linearly: (1)/(7) = (4)/T ⇒ T = 28 yrs.",
+          "sol": "Concept: Under SI, interest (n − 1)P is directly proportional to time T.\nStep-by-Step: Extra interest needed rises from (2-1)P = 1P to (5-1)P = 4P. So T₂ = 7 × 4/1 = 28 years.\nExam Shortcut: (n−1) grows linearly: (1)/(7) = (4)/T ⇒ T = 28 yrs.\nCommon Trap: Using CI doubling rules (n₁^k) gives completely wrong times under Simple Interest."
+        },
+        {
+          "id": "eq27_m10_q16",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Non-Annual Compounding",
+          "q": "Calculate the compound interest (in ₹) on ₹8000 at 15% per annum for 2 years, when interest is compounded 8-monthly.",
+          "opts": [
+            "₹2648",
+            "₹2400",
+            "₹2773",
+            "₹2498"
+          ],
+          "ans": 0,
+          "shortcut": "Effective cycle rate = 10%, 3 cycles → 33.1% of ₹8000 = ₹2648.",
+          "sol": "Concept: Convert annual rate to per-cycle rate and total time into number of compounding cycles.\nStep-by-Step: Rate per cycle = 10%, Cycles = 3. Total CI% = (1.1)³ − 1 = 33.1%. CI = 0.331 × 8000 = ₹2648.\nExam Shortcut: Effective cycle rate = 10%, 3 cycles → 33.1% of ₹8000 = ₹2648.\nCommon Trap: Using the annual rate for 3 cycles wildly inflates the interest."
+        },
+        {
+          "id": "eq27_m10_q17",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Income & Saving",
+          "q": "The monthly incomes of A and B are in the ratio 5 : 4 and their expenditures are in the ratio 3 : 2. If each saves ₹2800 per month, what is A's monthly income?",
+          "opts": [
+            "₹6500",
+            "₹9800",
+            "₹5600",
+            "₹7000"
+          ],
+          "ans": 3,
+          "shortcut": "Equal gap (5−3 = 4−2 = 2 units) = ₹2800 ⇒ 1 unit = ₹1400 ⇒ A = ₹7000.",
+          "sol": "Concept: When both people save the same amount, make (Income − Exp) gaps equal.\nStep-by-Step: Gap for A = 5−3 = 2 units; for B = 4−2 = 2 units. So 2 units = ₹2800 ⇒ 1 unit = ₹1400. A's income = 5 × ₹1400 = ₹7000.\nExam Shortcut: Equal gap (5−3 = 4−2 = 2 units) = ₹2800 ⇒ 1 unit = ₹1400 ⇒ A = ₹7000.\nCommon Trap: Mixing up ratio units for expenditure and income breaks the equation."
+        },
+        {
+          "id": "eq27_m10_q18",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Equalize Constant Component",
+          "q": "A 105-litre mixture contains milk and water in the ratio 5 : 2. How many litres of water must be added to change the ratio to 5 : 4?",
+          "opts": [
+            "26 L",
+            "60 L",
+            "35 L",
+            "30 L"
+          ],
+          "ans": 3,
+          "shortcut": "Milk stays 5 units; water jumps +2 units × 15 = 30 L.",
+          "sol": "Concept: When only water is added, equalize the MILK unit count across both ratios.\nStep-by-Step: 1 unit = 105/(5+2) = 15 L. Water rises from 2 to 4 units (+2 units) = 30 litres.\nExam Shortcut: Milk stays 5 units; water jumps +2 units × 15 = 30 L.\nCommon Trap: Assuming total volume stays constant gives the wrong unit scaling."
+        },
+        {
+          "id": "eq27_m10_q19",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Replacement Deviation",
+          "q": "The average weight of 10 persons increases by 1.5 kg when a new person replaces one weighing 58 kg. What is the weight of the new person?",
+          "opts": [
+            "72 kg",
+            "73 kg",
+            "61 kg",
+            "83 kg"
+          ],
+          "ans": 1,
+          "shortcut": "New = 58 + (10 × 1.5) = 73 kg.",
+          "sol": "Concept: Replacement keeps count N constant: New = Replaced ± (N × ΔAvg).\nStep-by-Step: Total weight rise = 10 × 1.5 = 15 kg. New person = 58 + 15 = 73 kg.\nExam Shortcut: New = 58 + (10 × 1.5) = 73 kg.\nCommon Trap: Forgetting to multiply ΔAvg by total group count N misses the key step."
+        },
+        {
+          "id": "eq27_m10_q20",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Alternate Days",
+          "q": "A can finish a task in 12 days and B in 20 days. They work on alternate days starting with A on Day 1. In how many days will the task be completed?",
+          "opts": [
+            "15 days",
+            "14.3 days",
+            "14.8 days",
+            "15.8 days"
+          ],
+          "ans": 2,
+          "shortcut": "LCM=60 (A=5, B=3), 2-day cycle=8 ⇒ 14.8 days.",
+          "sol": "Concept: Compute complete 2-day cycles up to (or below) Total Work, then finish day-by-day.\nStep-by-Step: Work = 60. In 7 cycles (14 days), work done = 56. Remaining = 4 units ⇒ finishes in 14.8 days.\nExam Shortcut: LCM=60 (A=5, B=3), 2-day cycle=8 ⇒ 14.8 days.\nCommon Trap: Directly computing 2×W/(A+B) fails whenever the final turn is fractional."
+        },
+        {
+          "id": "eq27_m10_q21",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Inlet with Leak",
+          "q": "A tap can fill a tank in 14 hours. Due to a leak at the bottom, it takes 21 hours to fill the tank. If the tank is completely full, in how many hours will the leak alone empty it?",
+          "opts": [
+            "48 hrs",
+            "35 hrs",
+            "42 hrs",
+            "7 hrs"
+          ],
+          "ans": 2,
+          "shortcut": "Empty time = (A×B)/(B−A) = (14×21)/7 = 42 hrs.",
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/14 − 1/21 = 7/(294). Time to empty = 42 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (14×21)/7 = 42 hrs.\nCommon Trap: Subtracting 21 − 14 = 7 hrs treats times linearly instead of reciprocally."
+        },
+        {
+          "id": "eq27_m10_q22",
+          "subject": "Quant",
+          "topic": "Race & Circular Motion",
+          "pattern": "2027 Eduquity · Circular Track Start",
+          "q": "Three runners start together from the same point on a 1200 m circular track running in the same direction at speeds of 12 m/s, 16 m/s, and 24 m/s. After how many seconds will they all meet again at the starting point?",
+          "opts": [
+            "225 s",
+            "300 s",
+            "360 s",
+            "150 s"
+          ],
+          "ans": 1,
+          "shortcut": "Lap times = (100s, 75s, 50s) ⇒ LCM = 300 s.",
+          "sol": "Concept: Meeting back at the STARTING point requires LCM of individual full-lap times.\nStep-by-Step: Lap times: 1200/12 = 100s, 1200/16 = 75s, 1200/24 = 50s. LCM(100, 75, 50) = 300 seconds.\nExam Shortcut: Lap times = (100s, 75s, 50s) ⇒ LCM = 300 s.\nCommon Trap: Using relative speeds finds meetings anywhere on the track, not specifically at the start."
+        },
+        {
+          "id": "eq27_m10_q23",
           "subject": "Quant",
           "topic": "Statistics & Probability",
-          "pattern": "Empirical Mode Formula",
-          "patternId": "q27_m10_25",
-          "q": "In a moderately skewed distribution, if the mean is 25 and the median is 27, find the mode.",
+          "pattern": "2027 Eduquity · Variance Scaling",
+          "q": "The standard deviation of a dataset is 6. If every observation is multiplied by 4 and then increased by 12, what is the NEW variance?",
           "opts": [
-            "29",
-            "31",
-            "26",
-            "33"
+            "24",
+            "576",
+            "144",
+            "1296"
           ],
           "ans": 1,
-          "shortcut": "Mode = 3·Median − 2·Mean = 3(27) − 2(25)",
-          "shortcutWhy": "Empirical Mode Formula",
-          "sol": "Concept: Quant — Statistics & Probability. Read carefully before computing or eliminating options.\nStep-by-Step: Mode = 3 × Median − 2 × Mean = 3×27 − 2×25 = 81 − 50 = 31.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 31."
+          "shortcut": "Shift (+12) has NO effect; New SD = 6×4=24 ⇒ Var = 576.",
+          "sol": "Concept: Variance = (SD)²; shifting data preserves spread, scaling by k multiplies Variance by k².\nStep-by-Step: New SD = |4| × 6 = 24. Adding 12 changes mean only, not SD. New Variance = (24)² = 576.\nExam Shortcut: Shift (+12) has NO effect; New SD = 6×4=24 ⇒ Var = 576.\nCommon Trap: Adding the constant to SD or multiplying variance by k instead of k² are classic traps."
+        },
+        {
+          "id": "eq27_m10_q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · DI Table Comparison",
+          "q": "Study the production table (in tonnes) for 4 years:\nYear 2021: Unit A = 170, Unit B = 125\nYear 2022: Unit A = 175, Unit B = 170\nYear 2023: Unit A = 230, Unit B = 200\nYear 2024: Unit A = 250, Unit B = 210\nTotal production of Unit A over all 4 years is approximately what percentage more than that of Unit B?",
+          "opts": [
+            "22.02%",
+            "17.02%",
+            "14.55%",
+            "13.02%"
+          ],
+          "ans": 1,
+          "shortcut": "Sum A=825, Sum B=705 ⇒ (120/705)×100 = 17.02%.",
+          "sol": "Concept: Percentage MORE than B always divides the difference by B (the reference after 'than').\nStep-by-Step: Total A = 825, Total B = 705. Difference = 120. % more = (120/705) × 100 = 17.02%.\nExam Shortcut: Sum A=825, Sum B=705 ⇒ (120/705)×100 = 17.02%.\nCommon Trap: Dividing by Total A instead of Total B answers '% less than A', not '% more than B'."
+        },
+        {
+          "id": "eq27_m10_q25",
+          "subject": "Quant",
+          "topic": "Multi-Statement Check",
+          "pattern": "2027 Eduquity · Dual Statement",
+          "q": "Consider the following statements:\nStatement I: If A : B = 2 : 3 and B : C = 4 : 5, then A : C = 8 : 15.\nStatement II: A discount of 30% followed by 20% equals a single discount of 50%.\nWhich of the above statements is/are correct?",
+          "opts": [
+            "Both Statement I and Statement II",
+            "Only Statement I",
+            "Only Statement II",
+            "Neither Statement I nor Statement II"
+          ],
+          "ans": 1,
+          "shortcut": "Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.",
+          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: A:C = (2/3)×(4/5) = 8/15. Successive 30% & 20% equals 30+20−6 = 44% (not 50%).\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
         }
       ]
     },
@@ -470,429 +420,404 @@
       "mins": 15,
       "questions": [
         {
+          "id": "eq27_m10_r01",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'CAT' is coded as 48. How will 'DOG' be coded in that language?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Situational Decision",
+          "q": "Statement: District schools noticed a steep rise in student absenteeism after the midday meal contractor changed.\nCourses of Action:\nI. Discontinue the midday meal scheme permanently.\nII. Instruct teachers to ignore attendance registers during exam months.\nWhich course(s) of action logically follow?",
           "opts": [
-            "54",
-            "52",
-            "50",
-            "56"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. DOG = 26 × 2 = 52.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 52.",
-          "shortcut": "(Sum of letter positions) × 2",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r1"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'PEN' is coded as 35. How will 'INK' be coded in that language?",
-          "opts": [
-            "35",
-            "33",
-            "34",
-            "36"
+            "Both I and II follow",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Only I follows"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 1. INK = 34 × 1 = 34.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 34.",
-          "shortcut": "(Sum of letter positions) × 1",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r2"
+          "shortcut": "Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.",
+          "sol": "Concept: A valid course of action must be practical, proportionate, and directly address the root problem.\nStep-by-Step: Scrapping nutrition or hiding absenteeism both worsen the problem instead of inspecting meal quality.\nExam Shortcut: Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.\nCommon Trap: Overreacting with total bans/closures is almost always a trap option."
         },
         {
+          "id": "eq27_m10_r02",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'SUN' is coded as 162. How will 'SKY' be coded in that language?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Policy Action",
+          "q": "Statement: Two major exam coaching hubs recorded fires due to tangled illegal overhead wiring inside staircases.\nCourses of Action:\nI. Audit electrical load, clear staircase exits, and mandate fire-safety NOC checks for all hubs.\nII. Shut down every school and college in the country.\nWhich course(s) of action logically follow?",
           "opts": [
-            "168",
-            "162",
-            "171",
-            "165"
+            "Both I and II follow",
+            "Neither I nor II follows",
+            "Only II follows",
+            "Only I follows"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 3. SKY = 55 × 3 = 165.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 165.",
-          "shortcut": "(Sum of letter positions) × 3",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r3"
+          "shortcut": "Favor transparent containment, safety enforcement, and service continuity.",
+          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Targeted safety enforcement eliminates fire hazards without shutting legitimate education.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
         },
         {
+          "id": "eq27_m10_r03",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'MAP' is coded as 60. How will 'KEY' be coded in that language?",
+          "topic": "Statement & Assumptions",
+          "pattern": "2027 Eduquity · Implicit Assumption",
+          "q": "Statement: 'Drink at least 2.5 litres of water daily during summer heatwaves.' — health bulletin.\nAssumptions:\nI. Adequate hydration reduces the risk of heat exhaustion in high temperatures.\nII. Drinking water eliminates the need for shade or rest completely.\nWhich assumption(s) are implicit?",
           "opts": [
-            "82",
-            "84",
-            "80",
-            "86"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. KEY = 41 × 2 = 82.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 82.",
-          "shortcut": "(Sum of letter positions) × 2",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r4"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'BOX' is coded as 41. How will 'BAG' be coded in that language?",
-          "opts": [
-            "11",
-            "10",
-            "9",
-            "12"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 1. BAG = 10 × 1 = 10.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 10.",
-          "shortcut": "(Sum of letter positions) × 1",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r5"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'CUP' is coded as 80. How will 'MUG' be coded in that language?",
-          "opts": [
-            "84",
-            "80",
-            "82",
-            "86"
+            "Only II is implicit",
+            "Both I and II are implicit",
+            "Only I is implicit",
+            "Neither I nor II is implicit"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. MUG = 41 × 2 = 82.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 82.",
-          "shortcut": "(Sum of letter positions) × 2",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r6"
+          "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Hydration helps prevent heat exhaustion; claiming it replaces shade/rest is unsupported.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
         },
         {
+          "id": "eq27_m10_r04",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'RED' is coded as 81. How will 'TEN' be coded in that language?",
+          "topic": "Statement & Conclusions",
+          "pattern": "2027 Eduquity · Logical Deduction",
+          "q": "Statements: None of the wooden crates in Warehouse B are waterproof. Every crate shipped on Tuesday came from Warehouse B and is wooden.\nConclusions:\nI. None of the crates shipped on Tuesday are waterproof.\nII. Some waterproof crates are made of steel.\nWhich conclusion(s) logically follow?",
           "opts": [
-            "120",
-            "114",
-            "123",
-            "117"
+            "Neither I nor II follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Only I follows"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 3. TEN = 39 × 3 = 117.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 117.",
-          "shortcut": "(Sum of letter positions) × 3",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r7"
+          "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Tuesday crates are a subset of non-waterproof Warehouse B wooden crates; steel is never mentioned.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
         },
         {
+          "id": "eq27_m10_r05",
           "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'WAR' is coded as 42. How will 'ART' be coded in that language?",
+          "topic": "Assertion & Reason",
+          "pattern": "2027 Eduquity · Cause & Explanation",
+          "q": "Assertion (A): Sea breezes blow from the sea towards the land during the afternoon.\nReason (R): Land heats up faster than water, creating lower air pressure over the land.\nChoose the correct option:",
           "opts": [
-            "39",
-            "40",
-            "38",
-            "41"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 1. ART = 39 × 1 = 39.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 39.",
-          "shortcut": "(Sum of letter positions) × 1",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r8"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'ICE' is coded as 34. How will 'AIR' be coded in that language?",
-          "opts": [
-            "58",
-            "56",
-            "54",
-            "60"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 2. AIR = 28 × 2 = 56.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 56.",
-          "shortcut": "(Sum of letter positions) × 2",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r9"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Coding-Decoding",
-          "pattern": "Positional Value Sum",
-          "q": "In a certain code language, 'GEM' is coded as 25. How will 'ORE' be coded in that language?",
-          "opts": [
-            "39",
-            "37",
-            "38",
-            "40"
+            "A is false, but R is true",
+            "Both A and R are true, but R does not explain A",
+            "Both A and R are true, and R explains A",
+            "A is true, but R is false"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Sum of A=1..Z=26 letter positions × 1. ORE = 38 × 1 = 38.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 38.",
-          "shortcut": "(Sum of letter positions) × 1",
-          "shortcutWhy": "Coding-Decoding",
-          "_dbId": "t1_2027_10_r10"
+          "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Warm rising land air draws cooler dense air inward from the sea.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
         },
         {
+          "id": "eq27_m10_r06",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n48 + 6 − 4 × 15 ÷ 7 ?",
+          "topic": "Number Rule Check",
+          "pattern": "2027 Eduquity · Validity Filter",
+          "q": "Every valid locker PIN must satisfy: the product of first and last digits is 24, and second digit exceeds fifth digit by 3. Which of the following 6-digit codes is VALID?",
           "opts": [
-            "44",
-            "40",
-            "36",
-            "46"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 48 ÷ 6 × 4 + 15 − 7 = 8 × 4 + 15 − 7 = 32 + 15 − 7 = 40.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 40.",
-          "shortcut": "BODMAS after swap: (48÷6)×4 + 15 − 7 = 40",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r11"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n72 + 8 − 5 × 14 ÷ 9 ?",
-          "opts": [
-            "54",
-            "46",
-            "50",
-            "56"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 72 ÷ 8 × 5 + 14 − 9 = 9 × 5 + 14 − 9 = 45 + 14 − 9 = 50.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 50.",
-          "shortcut": "BODMAS after swap: (72÷8)×5 + 14 − 9 = 50",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r12"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n96 + 12 − 6 × 18 ÷ 11 ?",
-          "opts": [
-            "59",
-            "51",
-            "61",
-            "55"
+            "893153",
+            "652134",
+            "362158",
+            "471246"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 96 ÷ 12 × 6 + 18 − 11 = 8 × 6 + 18 − 11 = 48 + 18 − 11 = 55.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 55.",
-          "shortcut": "BODMAS after swap: (96÷12)×6 + 18 − 11 = 55",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r13"
+          "shortcut": "Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.",
+          "sol": "Concept: Eduquity rule-check items reward methodical constraint elimination over mental guessing.\nStep-by-Step: Checking each candidate against the rule 'product of first and last digits is 24, and second digit exceeds fifth digit by 3': only 471246 satisfies every condition simultaneously.\nExam Shortcut: Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.\nCommon Trap: Stopping after checking only the first half of the condition picks a partial trap."
         },
         {
+          "id": "eq27_m10_r07",
           "subject": "Reasoning",
           "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n84 + 7 − 3 × 25 ÷ 12 ?",
+          "pattern": "2027 Eduquity · Operator-Swap Delta",
+          "q": "In the expression 28 − 4 × 3 + 18 ÷ 6, if '−' and '+' are interchanged, find the net change (New Value − Original Value).",
           "opts": [
-            "49",
-            "53",
-            "45",
-            "55"
+            "+24",
+            "-18",
+            "+14",
+            "+18"
           ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 84 ÷ 7 × 3 + 25 − 12 = 12 × 3 + 25 − 12 = 36 + 25 − 12 = 49.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 49.",
-          "shortcut": "BODMAS after swap: (84÷7)×3 + 25 − 12 = 49",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r14"
+          "ans": 3,
+          "shortcut": "BODMAS: Original=19, New=37 ⇒ 37−(19) = +18.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly using BODMAS (÷, × before +, −).\nStep-by-Step: Original = 19. After swapping '−' and '+', New = 37. Net change = 37 − (19) = +18.\nExam Shortcut: BODMAS: Original=19, New=37 ⇒ 37−(19) = +18.\nCommon Trap: Computing (Original − New) flips the sign of the delta."
         },
         {
+          "id": "eq27_m10_r08",
           "subject": "Reasoning",
           "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n63 + 9 − 8 × 16 ÷ 10 ?",
+          "pattern": "2027 Eduquity · Sign Swap Balance",
+          "q": "Which two signs should be interchanged to make the equation correct?\n18 − 3 × 4 + 20 ÷ 5 = 26",
           "opts": [
-            "66",
-            "62",
-            "58",
-            "68"
+            "'+' and '×'",
+            "'+' and '−'",
+            "'×' and '÷'",
+            "'×' and '−'"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 63 ÷ 9 × 8 + 16 − 10 = 7 × 8 + 16 − 10 = 56 + 16 − 10 = 62.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 62.",
-          "shortcut": "BODMAS after swap: (63÷9)×8 + 16 − 10 = 62",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r15"
+          "shortcut": "Swapping '+' and '−' keeps ÷ clean and yields 26.",
+          "sol": "Concept: Always check division divisibility first when testing sign swaps.\nStep-by-Step: Interchanging '+' and '−' preserves exact integer division and evaluates the LHS directly to 26.\nExam Shortcut: Swapping '+' and '−' keeps ÷ clean and yields 26.\nCommon Trap: Trying '÷' swaps that yield fractions wastes valuable exam seconds."
         },
         {
+          "id": "eq27_m10_r09",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n54 + 6 − 7 × 19 ÷ 13 ?",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Coded Chain",
+          "q": "A + B means A is the sister of B; A ÷ B means A is the father of B; A − B means A is the mother of B. In 'D ÷ E + F − G', how is D related to G?",
           "opts": [
-            "73",
-            "65",
-            "69",
-            "75"
+            "Maternal Uncle",
+            "Father-in-law",
+            "Maternal Grandfather",
+            "Paternal Grandfather"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 54 ÷ 6 × 7 + 19 − 13 = 9 × 7 + 19 − 13 = 63 + 19 − 13 = 69.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 69.",
-          "shortcut": "BODMAS after swap: (54÷6)×7 + 19 − 13 = 69",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r16"
+          "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: D is father of E (sister of F) ⇒ father of F; F is mother of G ⇒ D is G's maternal grandfather.\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
         },
         {
+          "id": "eq27_m10_r10",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n90 + 15 − 9 × 22 ÷ 14 ?",
+          "topic": "Inequalities",
+          "pattern": "2027 Eduquity · Symbol Inequality",
+          "q": "Statement: D ≤ E < F = G ≤ H\nConclusions:\nI. D < G\nII. E ≤ H\nWhich conclusion(s) are definitely true?",
           "opts": [
-            "66",
+            "Both I and II are true",
+            "Neither I nor II is true",
+            "Only II is true",
+            "Only I is true"
+          ],
+          "ans": 3,
+          "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: D ≤ E < F = G ⇒ D < G. E < F = G ≤ H ⇒ E < H (not just ≤).\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+        },
+        {
+          "id": "eq27_m10_r11",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Circular Table",
+          "q": "Six friends (Aarav, Bhavna, Charu, Dev, Esha, Farhan) sit around a circular table facing the centre. Charu sits immediately to the left of Esha. Bhavna sits immediately to the left of Charu. Dev sits opposite Esha. Aarav sits immediately to the right of Farhan. Who sits opposite Charu?",
+          "opts": [
+            "Aarav",
+            "Bhavna",
+            "Esha",
+            "Farhan"
+          ],
+          "ans": 0,
+          "shortcut": "Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Aarav.",
+          "sol": "Concept: Facing centre: Left = clockwise (+1), Right = anticlockwise (−1). Opposite = +3 seats.\nStep-by-Step: Placing clockwise: Esha → Charu → Bhavna → Dev (opp Esha) → Aarav → Farhan. Seat +3 from Charu is Aarav.\nExam Shortcut: Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Aarav.\nCommon Trap: Reversing left/right for facing-centre flips the entire circle."
+        },
+        {
+          "id": "eq27_m10_r12",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Linear Row",
+          "q": "Six candidates (Kiran, Leela, Mohan, Nisha, Om, Priya) sit in a single row facing North from left (pos 1) to right (pos 6). Mohan sits at the extreme left end. Nisha sits exactly between Om and Kiran. Leela sits immediately to the left of Priya, who is at the extreme right end. Who sits at position 3 from the left?",
+          "opts": [
+            "Om",
+            "Kiran",
+            "Leela",
+            "Nisha"
+          ],
+          "ans": 3,
+          "shortcut": "Fix ends (Mohan=1, Priya=6), place Leela=5 ⇒ middle triple is Om, Nisha, Kiran. Pos 3 = Nisha.",
+          "sol": "Concept: Anchor extreme ends first, then slot adjacent pairs.\nStep-by-Step: Exact order (1→6): Mohan, Om, Nisha, Kiran, Leela, Priya. Position 3 is Nisha.\nExam Shortcut: Fix ends (Mohan=1, Priya=6), place Leela=5 ⇒ middle triple is Om, Nisha, Kiran. Pos 3 = Nisha.\nCommon Trap: Counting from the right end instead of the left end gives position 4."
+        },
+        {
+          "id": "eq27_m10_r13",
+          "subject": "Reasoning",
+          "topic": "Floor Puzzle",
+          "pattern": "2027 Eduquity · 5-Floor Stack",
+          "q": "Five colleagues live on floors 1 (ground) to 5 (top) of a building. Uday lives on the top floor. Riya lives on the ground floor. Varun lives immediately above Tina and immediately below Sameer. Who lives on floor 3?",
+          "opts": [
+            "Sameer",
+            "Varun",
+            "Uday",
+            "Tina"
+          ],
+          "ans": 1,
+          "shortcut": "Top=Uday, Bottom=Riya ⇒ middle consecutive block (2,3,4) = Tina, Varun, Sameer.",
+          "sol": "Concept: Lock boundary floors first, then fit the consecutive triple into remaining floors.\nStep-by-Step: Order bottom→top: 1:Riya, 2:Tina, 3:Varun, 4:Sameer, 5:Uday. Floor 3 is Varun.\nExam Shortcut: Top=Uday, Bottom=Riya ⇒ middle consecutive block (2,3,4) = Tina, Varun, Sameer.\nCommon Trap: Numbering top floor as 1 inverts the entire stack."
+        },
+        {
+          "id": "eq27_m10_r14",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Venn Deduction",
+          "q": "Statements: All metals are conductors. Some conductors are insulators. No insulator is plastic.\nConclusions:\nI. Some conductors are not plastic.   II. Some metals are plastic.\nChoose the correct option:",
+          "opts": [
+            "Neither I nor II follows",
+            "Only II follows",
+            "Only I follows",
+            "Both I and II follow"
+          ],
+          "ans": 2,
+          "shortcut": "Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.",
+          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: Conductors that are insulators cannot be plastic. Metal-Plastic is unstated.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
+        },
+        {
+          "id": "eq27_m10_r15",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Multi-Rule Series",
+          "q": "Identify the number that replaces the question mark (?) in the series:\n6, 13, 28, 59, 122, ?",
+          "opts": [
+            "245",
+            "251",
+            "249",
+            "247"
+          ],
+          "ans": 2,
+          "shortcut": "Rule: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5",
+          "sol": "Concept: Take first/second differences first; if growth roughly doubles, test ×2±k.\nStep-by-Step: Rule: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5. Applying this step yields 249.\nExam Shortcut: Rule: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5\nCommon Trap: Watch out for off-by-one increments (+4 vs +5) in ×2 + n ladders."
+        },
+        {
+          "id": "eq27_m10_r16",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Triad Pattern",
+          "q": "Select the option set sharing the same rule as:\n(4, 7, 23) and (5, 9, 29)",
+          "opts": [
+            "(6, 8, 29)",
+            "(6, 8, 31)",
+            "(6, 8, 34)",
+            "(6, 8, 26)"
+          ],
+          "ans": 0,
+          "shortcut": "2(a + b) + 1 = c",
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule 2(a + b) + 1 = c: 4,7 → 23 and 5,9 → 29. Applying to (6, 8) gives (6, 8, 29).\nExam Shortcut: 2(a + b) + 1 = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+        },
+        {
+          "id": "eq27_m10_r17",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Letter-Value Code",
+          "q": "In a certain code language, 'CAT' is coded as 57. Using the exact same rule, how is 'STONE' coded?",
+          "opts": [
+            "67",
+            "64",
             "58",
-            "68",
             "62"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 90 ÷ 15 × 9 + 22 − 14 = 6 × 9 + 22 − 14 = 54 + 22 − 14 = 62.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 62.",
-          "shortcut": "BODMAS after swap: (90÷15)×9 + 22 − 14 = 62",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r17"
+          "shortcut": "sum of reverse alphabetical positions (Z=1..A=26) ⇒ 'STONE' = 62.",
+          "sol": "Concept: Always check plain sum (A=1..Z=26), reverse sum (27−pos), and letter-count offset.\nStep-by-Step: Rule: sum of reverse alphabetical positions (Z=1..A=26). For 'CAT' → 57. Applying to 'STONE' gives 62.\nExam Shortcut: sum of reverse alphabetical positions (Z=1..A=26) ⇒ 'STONE' = 62.\nCommon Trap: Confusing reverse position (27−p) with (26−p) shifts the total by the word length."
         },
         {
+          "id": "eq27_m10_r18",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n108 + 9 − 4 × 17 ÷ 8 ?",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Exact Day Finding",
+          "q": "What day of the week falls on 14 November 2026?",
           "opts": [
-            "57",
-            "61",
-            "53",
-            "63"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 108 ÷ 9 × 4 + 17 − 8 = 12 × 4 + 17 − 8 = 48 + 17 − 8 = 57.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 57.",
-          "shortcut": "BODMAS after swap: (108÷9)×4 + 17 − 8 = 57",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r18"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n64 + 8 − 6 × 21 ÷ 15 ?",
-          "opts": [
-            "58",
-            "54",
-            "50",
-            "60"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 64 ÷ 8 × 6 + 21 − 15 = 8 × 6 + 21 − 15 = 48 + 21 − 15 = 54.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 54.",
-          "shortcut": "BODMAS after swap: (64÷8)×6 + 21 − 15 = 54",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r19"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n56 + 7 − 5 × 24 ÷ 11 ?",
-          "opts": [
-            "57",
-            "49",
-            "53",
-            "59"
+            "Sunday",
+            "Wednesday",
+            "Saturday",
+            "Friday"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 56 ÷ 7 × 5 + 24 − 11 = 8 × 5 + 24 − 11 = 40 + 24 − 11 = 53.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 53.",
-          "shortcut": "BODMAS after swap: (56÷7)×5 + 24 − 11 = 53",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r20"
+          "shortcut": "Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Saturday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 uniquely gives Saturday.\nExam Shortcut: Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Saturday.\nCommon Trap: Forgetting Feb 29 in leap years shifts dates after February by 1 day."
         },
         {
+          "id": "eq27_m10_r19",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n120 + 10 − 4 × 13 ÷ 9 ?",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Smaller Angle",
+          "q": "What is the smaller angle between the hour hand and the minute hand of an analog clock at 9:30?",
           "opts": [
-            "56",
-            "48",
-            "58",
-            "52"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 120 ÷ 10 × 4 + 13 − 9 = 12 × 4 + 13 − 9 = 48 + 13 − 9 = 52.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 52.",
-          "shortcut": "BODMAS after swap: (120÷10)×4 + 13 − 9 = 52",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r21"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n81 + 9 − 7 × 18 ÷ 12 ?",
-          "opts": [
-            "69",
-            "73",
-            "65",
-            "75"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 81 ÷ 9 × 7 + 18 − 12 = 9 × 7 + 18 − 12 = 63 + 18 − 12 = 69.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 69.",
-          "shortcut": "BODMAS after swap: (81÷9)×7 + 18 − 12 = 69",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r22"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n45 + 5 − 6 × 23 ÷ 14 ?",
-          "opts": [
-            "67",
-            "63",
-            "59",
-            "69"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 45 ÷ 5 × 6 + 23 − 14 = 9 × 6 + 23 − 14 = 54 + 23 − 14 = 63.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 63.",
-          "shortcut": "BODMAS after swap: (45÷5)×6 + 23 − 14 = 63",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r23"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n99 + 11 − 5 × 16 ÷ 7 ?",
-          "opts": [
-            "58",
-            "50",
-            "54",
-            "60"
+            "95°",
+            "115°",
+            "105°",
+            "120°"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 99 ÷ 11 × 5 + 16 − 7 = 9 × 5 + 16 − 7 = 45 + 16 − 7 = 54.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 54.",
-          "shortcut": "BODMAS after swap: (99÷11)×5 + 16 − 7 = 54",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r24"
+          "shortcut": "|30(9) − 5.5(30)| = 105°.",
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×9 − 5.5×30| = 105°. Smaller angle (≤180°) = 105°.\nExam Shortcut: |30(9) − 5.5(30)| = 105°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
+          "id": "eq27_m10_r20",
           "subject": "Reasoning",
-          "topic": "Mathematical Operations",
-          "pattern": "Symbol Substitution BODMAS",
-          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n78 + 6 − 4 × 19 ÷ 10 ?",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Shortest Displacement",
+          "q": "A courier leaves the depot, travels 12 km South, then turns sharply and covers 16 km East. What is his shortest distance and direction from the depot?",
           "opts": [
-            "65",
-            "57",
-            "67",
-            "61"
+            "20 km, South-East",
+            "20 km, South",
+            "28 km, South-East",
+            "23 km, South-East"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (12, 16, 20) ⇒ 20 km South-East.",
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(12² + 16²) = 20 km in the South-East direction.\nExam Shortcut: Triplet (12, 16, 20) ⇒ 20 km South-East.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
+        },
+        {
+          "id": "eq27_m10_r21",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Total Count",
+          "q": "In a single ordered queue of delegates, Vikram stands 13th from the front and 18th from the back. How many delegates are in the queue in total?",
+          "opts": [
+            "32",
+            "30",
+            "31",
+            "29"
+          ],
+          "ans": 1,
+          "shortcut": "Total = L + R − 1 = 13 + 18 − 1 = 30.",
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 13 + 18 − 1 = 30.\nExam Shortcut: Total = L + R − 1 = 13 + 18 − 1 = 30.\nCommon Trap: Adding 13 + 18 = 31 counts Vikram twice."
+        },
+        {
+          "id": "eq27_m10_r22",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Opposite Face",
+          "q": "Two positions of the same standard cube show faces (6, 1, 2) in clockwise order in Position 1, and (6, 4, 3) in clockwise order in Position 2. Which face lies opposite 1?",
+          "opts": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "ans": 0,
+          "shortcut": "Common face 6 CW: [6,1,2] vs [6,4,3] ⇒ 1 ↔ 4.",
+          "sol": "Concept: List faces clockwise from the single common face; aligned positions are exact opposites.\nStep-by-Step: Position 1 CW: 6 → 1 → 2. Position 2 CW: 6 → 4 → 3. Therefore 1 is opposite 4.\nExam Shortcut: Common face 6 CW: [6,1,2] vs [6,4,3] ⇒ 1 ↔ 4.\nCommon Trap: Reading one view clockwise and the other anticlockwise swaps the opposite pair."
+        },
+        {
+          "id": "eq27_m10_r23",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Row Rule Grid",
+          "q": "Study the matrix and find the missing number (?):\n5  3  16\n6  4  20\n7  2  ?",
+          "opts": [
+            "43",
+            "51",
+            "45",
+            "48"
+          ],
+          "ans": 2,
+          "shortcut": "col1² − col2² = col3",
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule col1² − col2² = col3 gives 16 in Row 1 and 20 in Row 2. Row 3 yields 45.\nExam Shortcut: col1² − col2² = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
+        },
+        {
+          "id": "eq27_m10_r24",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Set Exclusion",
+          "q": "In a survey of 150 students, 85 read Hindi news, 75 read English news, and 10 read neither. How many students read ONLY Hindi news?",
+          "opts": [
+            "20",
+            "55",
+            "75",
+            "65"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: Substitute symbols: 78 ÷ 6 × 4 + 19 − 10 = 13 × 4 + 19 − 10 = 52 + 19 − 10 = 61.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 61.",
-          "shortcut": "BODMAS after swap: (78÷6)×4 + 19 − 10 = 61",
-          "shortcutWhy": "Mathematical Operations",
-          "_dbId": "t1_2027_10_r25"
+          "shortcut": "Union=140 ⇒ Both=85+75−140=20 ⇒ Only Hindi=65.",
+          "sol": "Concept: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); Only A = n(A) − n(A ∩ B).\nStep-by-Step: At least one = 150 − 10 = 140. Both = 85+75−140 = 20. Only Hindi = 85 − 20 = 65.\nExam Shortcut: Union=140 ⇒ Both=85+75−140=20 ⇒ Only Hindi=65.\nCommon Trap: Stopping at Both = 20 answers the overlap instead of 'ONLY Hindi'."
+        },
+        {
+          "id": "eq27_m10_r25",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Letter-Gap Cluster",
+          "q": "Three of the following four letter-clusters (FGJ, HIN, KLO, PQT) share the same cyclic alphabetical gap rule. Identify the odd one out.",
+          "opts": [
+            "HIN",
+            "KLO",
+            "FGJ",
+            "PQT"
+          ],
+          "ans": 0,
+          "shortcut": "3 clusters step (+1, +3); HIN breaks the second step (+5).",
+          "sol": "Concept: Convert each letter to its 1–26 number and compare cyclic differences.\nStep-by-Step: FGJ, KLO, PQT all have letter jumps (+1, +3). Only HIN has (+1, +5).\nExam Shortcut: 3 clusters step (+1, +3); HIN breaks the second step (+5).\nCommon Trap: Forgetting wrap-around past Z misreads valid cyclic jumps."
         }
       ]
     },

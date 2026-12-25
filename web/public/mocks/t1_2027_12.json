@@ -13,454 +13,404 @@
       "mins": 15,
       "questions": [
         {
-          "_dbId": "t1_2027_12_q1",
+          "id": "eq27_m12_q01",
           "subject": "Quant",
-          "topic": "Percentage",
-          "pattern": "Successive Percentage",
-          "patternId": "q27_m12_01",
-          "q": "The price of an article is increased by 30% and then decreased by 10%. What is the net percentage change?",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Centroid Distance",
+          "q": "The vertices of △ABC are A(8, 9), B(10, 13), and C(15, 14). Find the distance (in units) between its centroid G and the point P(6, 0).",
           "opts": [
-            "17% increase",
-            "19% decrease",
-            "20% increase",
-            "18.5% increase"
-          ],
-          "ans": 0,
-          "shortcut": "a - b - ab/100 = 30 - 10 - 3",
-          "shortcutWhy": "Successive Percentage",
-          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Net % change = +30 - 10 - (30×10)/100 = 17%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 17% increase."
-        },
-        {
-          "_dbId": "t1_2027_12_q2",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "Equivalent Discount",
-          "patternId": "q27_m12_02",
-          "q": "Two successive discounts of 25% and 12% are equivalent to a single discount of:",
-          "opts": [
-            "35.5%",
-            "37%",
-            "32%",
-            "34%"
-          ],
-          "ans": 3,
-          "shortcut": "d1 + d2 - d1·d2/100 = 34%",
-          "shortcutWhy": "Equivalent Discount",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Equivalent discount = 25 + 12 - (25×12)/100 = 34%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 34%."
-        },
-        {
-          "_dbId": "t1_2027_12_q3",
-          "subject": "Quant",
-          "topic": "Profit & Loss",
-          "pattern": "CP from SP",
-          "patternId": "q27_m12_03",
-          "q": "An article is sold for ₹920 at a profit of 15%. Find its cost price.",
-          "opts": [
-            "₹760",
-            "₹800",
-            "₹850",
-            "₹825"
+            "17 units",
+            "13 units",
+            "12 units",
+            "15 units"
           ],
           "ans": 1,
-          "shortcut": "CP = SP × 100/(100+15)",
-          "shortcutWhy": "CP from SP",
-          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: CP = 920 × 100 / 115 = ₹800.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹800."
+          "shortcut": "G = (11, 12), Δ = (5, 12) → Pythagorean triplet = 13.",
+          "sol": "Concept: Centroid G is the arithmetic mean of the three vertices: ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3).\nStep-by-Step: G = ((8+10+15)/3, (9+13+14)/3) = (11, 12). Distance GP = √((5)² + (12)²) = √169 = 13 units.\nExam Shortcut: G = (11, 12), Δ = (5, 12) → Pythagorean triplet = 13.\nCommon Trap: Dividing by 2 (midpoint) instead of 3 (centroid) yields wrong coordinates."
         },
         {
-          "_dbId": "t1_2027_12_q4",
+          "id": "eq27_m12_q02",
           "subject": "Quant",
-          "topic": "Simple Interest",
-          "pattern": "SI Direct",
-          "patternId": "q27_m12_04",
-          "q": "Find the simple interest on ₹8000 at 5% per annum for 3 years.",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Transverse Common Tangent",
+          "q": "Two circles of radii 7 cm and 5 cm have centres 13 cm apart. Find the length of their transverse common tangent.",
           "opts": [
-            "₹1440",
-            "₹1200",
-            "₹1320",
-            "₹1100"
-          ],
-          "ans": 1,
-          "shortcut": "SI = PRT/100 = 8000×5×3/100",
-          "shortcutWhy": "SI Direct",
-          "sol": "Concept: Quant — Simple Interest. Read carefully before computing or eliminating options.\nStep-by-Step: SI = (8000 × 5 × 3) / 100 = ₹1200.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹1200."
-        },
-        {
-          "_dbId": "t1_2027_12_q5",
-          "subject": "Quant",
-          "topic": "Compound Interest",
-          "pattern": "CI - SI for 2 Years",
-          "patternId": "q27_m12_05",
-          "q": "What is the difference between compound interest and simple interest on ₹12000 at 10% per annum for 2 years?",
-          "opts": [
-            "₹120",
-            "₹130",
-            "₹240",
-            "₹115"
-          ],
-          "ans": 0,
-          "shortcut": "Diff = P(R/100)² = 12000×(10/100)²",
-          "shortcutWhy": "CI - SI for 2 Years",
-          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: For 2 years, CI − SI = P(R/100)² = 12000 × (10/100)² = ₹120.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) ₹120."
-        },
-        {
-          "_dbId": "t1_2027_12_q6",
-          "subject": "Quant",
-          "topic": "Ratio",
-          "pattern": "Sum & Ratio Split",
-          "patternId": "q27_m12_06",
-          "q": "Two numbers are in the ratio 7:9. If their sum is 224, find the larger number.",
-          "opts": [
-            "112",
-            "98",
-            "140",
-            "126"
-          ],
-          "ans": 3,
-          "shortcut": "Larger = 224 × 9/16",
-          "shortcutWhy": "Sum & Ratio Split",
-          "sol": "Concept: Quant — Ratio. Read carefully before computing or eliminating options.\nStep-by-Step: 1 unit = 224/(7+9) = 14. Larger number = 9 × 14 = 126.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 126."
-        },
-        {
-          "_dbId": "t1_2027_12_q7",
-          "subject": "Quant",
-          "topic": "Average",
-          "pattern": "New Member Included",
-          "patternId": "q27_m12_07",
-          "q": "The average of 8 numbers is 35. When one more number is included, the average increases by 4. Find the newly included number.",
-          "opts": [
-            "75",
-            "67",
-            "71",
-            "14"
+            "6 cm",
+            "8 cm",
+            "5 cm",
+            "1 cm"
           ],
           "ans": 2,
-          "shortcut": "New = Old Avg + (n+1)×Inc = 35 + 9×4",
-          "shortcutWhy": "New Member Included",
-          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: New number = 35 + (8+1)×4 = 35 + 36 = 71.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 71."
+          "shortcut": "TCT = √(13² − (7+5)²) = 5 cm.",
+          "sol": "Concept: TCT uses the SUM of radii (R + r): TCT = √(d² − (R + r)²).\nStep-by-Step: R + r = 12 cm. TCT = √(169 − 144) = √25 = 5 cm.\nExam Shortcut: TCT = √(13² − (7+5)²) = 5 cm.\nCommon Trap: Using (R − r) gives the direct common tangent, which is always longer."
         },
         {
-          "_dbId": "t1_2027_12_q8",
+          "id": "eq27_m12_q03",
           "subject": "Quant",
-          "topic": "Time & Work",
-          "pattern": "Combined Work",
-          "patternId": "q27_m12_08",
-          "q": "A can complete a piece of work in 10 days and B can complete it in 15 days. Working together, in how many days will they finish it?",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Inradius & Circumradius",
+          "q": "A right-angled triangle has sides 8 cm, 15 cm, and 17 cm. What are its inradius (r) and circumradius (R)?",
           "opts": [
-            "10 days",
-            "6 days",
-            "8 days",
-            "12 days"
-          ],
-          "ans": 1,
-          "shortcut": "ab/(a+b) = (10×15)/(25)",
-          "shortcutWhy": "Combined Work",
-          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: Together = (10×15)/(10+15) = 150/25 = 6 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 6 days."
-        },
-        {
-          "_dbId": "t1_2027_12_q9",
-          "subject": "Quant",
-          "topic": "Pipe & Cistern",
-          "pattern": "Inlet & Outlet Together",
-          "patternId": "q27_m12_09",
-          "q": "Pipe A can fill a tank in 20 hours and Pipe B can empty it in 30 hours. If both are opened together, in how many hours will the empty tank be filled?",
-          "opts": [
-            "50 hours",
-            "65 hours",
-            "56 hours",
-            "60 hours"
-          ],
-          "ans": 3,
-          "shortcut": "ab/(b-a) = (20×30)/(10)",
-          "shortcutWhy": "Inlet & Outlet Together",
-          "sol": "Concept: Quant — Pipe & Cistern. Read carefully before computing or eliminating options.\nStep-by-Step: Net rate = 1/20 - 1/30 = 10/600. Time = 600/10 = 60 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 60 hours."
-        },
-        {
-          "_dbId": "t1_2027_12_q10",
-          "subject": "Quant",
-          "topic": "Time & Distance",
-          "pattern": "Average Speed (Equal Distance)",
-          "patternId": "q27_m12_10",
-          "q": "A car travels from city A to city B at 20 km/h and returns from B to A at 30 km/h. Find its average speed for the whole journey.",
-          "opts": [
-            "30 km/h",
-            "24 km/h",
-            "25 km/h",
-            "20 km/h"
-          ],
-          "ans": 1,
-          "shortcut": "2xy/(x+y) = 2×20×30/50",
-          "shortcutWhy": "Average Speed (Equal Distance)",
-          "sol": "Concept: Quant — Time & Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average speed = 2×20×30/(20+30) = 24 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 24 km/h."
-        },
-        {
-          "_dbId": "t1_2027_12_q11",
-          "subject": "Quant",
-          "topic": "Train",
-          "pattern": "Train Crossing Pole",
-          "patternId": "q27_m12_11",
-          "q": "A train 360 m long is running at a speed of 108 km/h. How many seconds will it take to cross a stationary pole?",
-          "opts": [
-            "12 sec",
-            "18 sec",
-            "10 sec",
-            "15 sec"
+            "r = 3 cm, R = 8.5 cm",
+            "r = 4 cm, R = 8.5 cm",
+            "r = 3 cm, R = 9.5 cm",
+            "r = 8.5 cm, R = 3 cm"
           ],
           "ans": 0,
-          "shortcut": "108 km/h = 30 m/s → 360/30",
-          "shortcutWhy": "Train Crossing Pole",
-          "sol": "Concept: Quant — Train. Read carefully before computing or eliminating options.\nStep-by-Step: Speed = 108 × 5/18 = 30 m/s. Time = 360/30 = 12 seconds.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 12 sec."
+          "shortcut": "r = (8+15−17)/2 = 3, R = 17/2 = 8.5.",
+          "sol": "Concept: For any right triangle: r = (P + B − H)/2 and R = H/2.\nStep-by-Step: Identify hypotenuse H = 17 cm. Inradius r = (8+15−17)/2 = 3 cm. Circumradius R = 17/2 = 8.5 cm.\nExam Shortcut: r = (8+15−17)/2 = 3, R = 17/2 = 8.5.\nCommon Trap: Swapping r and R always violates R ≥ 2r (Euler's inequality)."
         },
         {
-          "_dbId": "t1_2027_12_q12",
+          "id": "eq27_m12_q04",
           "subject": "Quant",
-          "topic": "Boat & Stream",
-          "pattern": "Upstream Time",
-          "patternId": "q27_m12_12",
-          "q": "The speed of a boat in still water is 14 km/h and the speed of the stream is 2 km/h. How many hours will it take to go 48 km upstream?",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · 3D Scaling %",
+          "q": "If the radius of a solid sphere is increased by 30%, by what percentage does its volume increase?",
           "opts": [
-            "3 hours",
-            "5 hours",
-            "4 hours",
-            "14"
-          ],
-          "ans": 2,
-          "shortcut": "Upstream speed = 14-2 = 12 km/h",
-          "shortcutWhy": "Upstream Time",
-          "sol": "Concept: Quant — Boat & Stream. Read carefully before computing or eliminating options.\nStep-by-Step: Upstream speed = 14 - 2 = 12 km/h. Time = 48/12 = 4 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 4 hours."
-        },
-        {
-          "_dbId": "t1_2027_12_q13",
-          "subject": "Quant",
-          "topic": "Mixture & Alligation",
-          "pattern": "Equalizing Ratio",
-          "patternId": "q27_m12_13",
-          "q": "A 90-litre mixture contains milk and water in the ratio 7:2. How many litres of water must be added to make the ratio 1:1?",
-          "opts": [
-            "54 litres",
-            "20 litres",
-            "50 litres",
-            "47 litres"
-          ],
-          "ans": 2,
-          "shortcut": "Milk=70L, Water=20L → add 70-20",
-          "shortcutWhy": "Equalizing Ratio",
-          "sol": "Concept: Quant — Mixture & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Milk = 70 L, Water = 20 L. To make ratio 1:1, water needed = 70 - 20 = 50 litres.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 50 litres."
-        },
-        {
-          "_dbId": "t1_2027_12_q14",
-          "subject": "Quant",
-          "topic": "Age",
-          "pattern": "Ratio & Difference",
-          "patternId": "q27_m12_14",
-          "q": "The present ages of A and B are in the ratio 5:7. If B is 8 years older than A, what will be A's age after 5 years?",
-          "opts": [
-            "30 years",
-            "25 years",
-            "20 years",
-            "33 years"
+            "90%",
+            "119.7%",
+            "149.7%",
+            "69%"
           ],
           "ans": 1,
-          "shortcut": "1 unit = 8/2 = 4 → A = 20+5",
-          "shortcutWhy": "Ratio & Difference",
-          "sol": "Concept: Quant — Age (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference = (7-5) units = 8 ⇒ 1 unit = 4. Present age of A = 20. After 5 yrs = 25 years.\nExam Shortcut: 1 unit = 8/2 = 4 → A = 20+5\nCommon Trap: Double-check units, signs, and what the final line actually asks (e.g., total vs remaining). Correct: (B) 25 years."
+          "shortcut": "Volume ∝ r³ ⇒ (1.3)³ − 1 = 119.7%.",
+          "sol": "Concept: 3D volumes scale as the cube of linear dimensions; surface areas scale as the square.\nStep-by-Step: New/Old volume ratio = (1 + 30/100)³ = 2.1970. Percentage increase = (2.1970 − 1) × 100 = 119.7%.\nExam Shortcut: Volume ∝ r³ ⇒ (1.3)³ − 1 = 119.7%.\nCommon Trap: Using 2x + x²/100 (69%) gives surface-area increase, not volume."
         },
         {
-          "_dbId": "t1_2027_12_q15",
+          "id": "eq27_m12_q05",
           "subject": "Quant",
-          "topic": "Partnership",
-          "pattern": "Equal Time Profit Split",
-          "patternId": "q27_m12_15",
-          "q": "A and B invest ₹40000 and ₹60000 respectively in a business for 1 year. If the total profit is ₹10000, find A's share.",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Rhombus",
+          "q": "The perimeter of a rhombus is 68 cm and one of its diagonals measures 16 cm. What is the area (in cm²) of the rhombus?",
           "opts": [
-            "₹6000",
-            "₹3500",
-            "14",
-            "₹4000"
-          ],
-          "ans": 3,
-          "shortcut": "Ratio = 2:3 → 10000×2/5",
-          "shortcutWhy": "Equal Time Profit Split",
-          "sol": "Concept: Quant — Partnership. Read carefully before computing or eliminating options.\nStep-by-Step: Investment ratio = 2:3. A's share = 10000 × 2/(2+3) = ₹4000.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) ₹4000."
-        },
-        {
-          "_dbId": "t1_2027_12_q16",
-          "subject": "Quant",
-          "topic": "Number System",
-          "pattern": "Successive Remainder",
-          "patternId": "q27_m12_16",
-          "q": "A number when divided by 24 leaves a remainder of 19. What will be the remainder when the same number is divided by 8?",
-          "opts": [
-            "3",
-            "4",
-            "0",
-            "5"
-          ],
-          "ans": 0,
-          "shortcut": "8 divides 24 → just divide 19 by 8",
-          "shortcutWhy": "Successive Remainder",
-          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Since 8 is a factor of 24, divide remainder 19 by 8: 19 = 2×8 + 3. Remainder = 3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3."
-        },
-        {
-          "_dbId": "t1_2027_12_q17",
-          "subject": "Quant",
-          "topic": "LCM & HCF",
-          "pattern": "Product = LCM × HCF",
-          "patternId": "q27_m12_17",
-          "q": "The HCF and LCM of two numbers are 12 and 120 respectively. If one of the numbers is 24, find the other number.",
-          "opts": [
-            "36",
-            "48",
-            "72",
-            "60"
-          ],
-          "ans": 3,
-          "shortcut": "Other = (HCF × LCM) / First = (12×120)/24",
-          "shortcutWhy": "Product = LCM × HCF",
-          "sol": "Concept: Quant — LCM & HCF. Read carefully before computing or eliminating options.\nStep-by-Step: Second number = (12 × 120) / 24 = 60.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 60."
-        },
-        {
-          "_dbId": "t1_2027_12_q18",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x + 1/x Identity",
-          "patternId": "q27_m12_18",
-          "q": "If x + 1/x = 8, find the value of x² + 1/x².",
-          "opts": [
-            "62",
-            "66",
-            "60",
-            "64"
-          ],
-          "ans": 0,
-          "shortcut": "k² − 2 = 8² − 2 = 62",
-          "shortcutWhy": "x + 1/x Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x² + 1/x² = (x + 1/x)² − 2 = 8² − 2 = 62.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 62."
-        },
-        {
-          "_dbId": "t1_2027_12_q19",
-          "subject": "Quant",
-          "topic": "Algebra",
-          "pattern": "x³ + 1/x³ Identity",
-          "patternId": "q27_m12_19",
-          "q": "If a + 1/a = 6, what is the value of a³ + 1/a³?",
-          "opts": [
-            "201",
-            "234",
-            "198",
-            "216"
+            "264 cm²",
+            "224 cm²",
+            "240 cm²",
+            "480 cm²"
           ],
           "ans": 2,
-          "shortcut": "k³ − 3k = 6³ − 3(6) = 198",
-          "shortcutWhy": "x³ + 1/x³ Identity",
-          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a³ + 1/a³ = k³ − 3k = 216 − 18 = 198.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 198."
+          "shortcut": "Side=17, d₁/2=8 ⇒ d₂/2=15 ⇒ Area=½×16×30=240.",
+          "sol": "Concept: Diagonals of a rhombus bisect each other at right angles, forming 4 congruent right triangles.\nStep-by-Step: Side s = 68/4 = 17 cm. Half-diagonal = 8 cm. Other half-diagonal = √(17² − 8²) = 15 cm ⇒ d₂ = 30 cm. Area = ½ × 16 × 30 = 240 cm².\nExam Shortcut: Side=17, d₁/2=8 ⇒ d₂/2=15 ⇒ Area=½×16×30=240.\nCommon Trap: Forgetting ½ in ½ × d₁ × d₂ doubles the area."
         },
         {
-          "_dbId": "t1_2027_12_q20",
+          "id": "eq27_m12_q06",
           "subject": "Quant",
           "topic": "Trigonometry",
-          "pattern": "Right Triangle Ratio",
-          "patternId": "q27_m12_20",
-          "q": "If sin θ = 7/25 (0° < θ < 90°), find the value of tan θ.",
+          "pattern": "2027 Eduquity · sec θ + tan θ",
+          "q": "If sec θ + tan θ = 5 (where θ is an acute angle), find the exact value of sin θ.",
           "opts": [
-            "24/7",
-            "25/24",
-            "24/25",
-            "7/24"
+            "14/14",
+            "13/12",
+            "12/14",
+            "12/13"
           ],
           "ans": 3,
-          "shortcut": "Triplet (7,24,25) → tan θ = P/B = 7/24",
-          "shortcutWhy": "Right Triangle Ratio",
-          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: Base = √(25² − 7²) = 24. Hence tan θ = P/B = 7/24 = 7/24.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 7/24."
+          "shortcut": "sin θ = (p²−1)/(p²+1) = (25−1)/(25+1) = 12/13.",
+          "sol": "Concept: Since sec²θ − tan²θ = 1, secθ − tanθ = 1/p.\nStep-by-Step: Add and subtract secθ + tanθ = 5 and secθ − tanθ = 1/5 ⇒ secθ = (25+1)/(2·5), tanθ = (25−1)/(2·5). Then sinθ = tanθ/secθ = 12/13.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = (25−1)/(25+1) = 12/13.\nCommon Trap: Taking cosθ = (p²−1)/(p²+1) swaps sine and cosine."
         },
         {
-          "_dbId": "t1_2027_12_q21",
+          "id": "eq27_m12_q07",
           "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Regular Polygon Interior Angle",
-          "patternId": "q27_m12_21",
-          "q": "What is the measure of each interior angle of a regular polygon with 10 sides?",
+          "topic": "Height & Distance",
+          "pattern": "2027 Eduquity · Broken Tree",
+          "q": "A vertical tree breaks due to a storm and its top touches the level ground 12 m from its base, making an angle of 45° with the ground. What was the original height of the tree?",
           "opts": [
-            "144°",
-            "132°",
-            "36°",
-            "154°"
+            "24 m",
+            "12(1 + √2) m",
+            "12√2 m",
+            "12(2 + √2) m"
+          ],
+          "ans": 1,
+          "shortcut": "Total = standing (12) + broken (12√2) = 12(1+√2) m.",
+          "sol": "Concept: Original height = standing perpendicular + broken hypotenuse.\nStep-by-Step: Standing part = 12 tan45° = 12 m. Broken slanted part = 12 sec45° = 12√2 m. Original height = 12(1 + √2) m.\nExam Shortcut: Total = standing (12) + broken (12√2) = 12(1+√2) m.\nCommon Trap: Giving only the standing vertical part ignores the fallen upper portion."
+        },
+        {
+          "id": "eq27_m12_q08",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Higher Power Ladder",
+          "q": "If x + 1/x = 5, find the exact value of (x⁵ + 1/x⁵).",
+          "opts": [
+            "2520",
+            "2530",
+            "2525",
+            "2535"
+          ],
+          "ans": 2,
+          "shortcut": "x⁵+1/x⁵ = (23)(110) − 5 = 2525.",
+          "sol": "Concept: (x²+1/x²)(x³+1/x³) expands to (x⁵+1/x⁵) + (x+1/x).\nStep-by-Step: x²+1/x² = 5²−2 = 23. x³+1/x³ = 5³−3(5) = 110. Multiply and subtract 5: 23×110 − 5 = 2525.\nExam Shortcut: x⁵+1/x⁵ = (23)(110) − 5 = 2525.\nCommon Trap: Forgetting to subtract (x+1/x) = 5 leaves 2530."
+        },
+        {
+          "id": "eq27_m12_q09",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Divisibility by 88",
+          "q": "If the 8-digit number 4x7220y8 is divisible by 88, what is (2x + y) for the LARGEST valid value of y?",
+          "opts": [
+            "10",
+            "12",
+            "5",
+            "8"
+          ],
+          "ans": 3,
+          "shortcut": "Check 0y8 ÷ 8 ⇒ max y=8; alt-sum ÷ 11 ⇒ x=0.",
+          "sol": "Concept: Divisibility by 88 requires divisibility by 8 (last 3 digits) and 11 (alternating digit-sum difference divisible by 11).\nStep-by-Step: Largest y making 0y8 divisible by 8 is 8. Balancing the odd and even place digit sums for mod 11 gives x = 0. Thus 2(0) + 8 = 8.\nExam Shortcut: Check 0y8 ÷ 8 ⇒ max y=8; alt-sum ÷ 11 ⇒ x=0.\nCommon Trap: Testing 11 with a single digit-sum like 9 is a common blunder."
+        },
+        {
+          "id": "eq27_m12_q10",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Trailing Zeroes",
+          "q": "How many trailing zeroes are there at the end of the product (250!)?",
+          "opts": [
+            "60",
+            "65",
+            "62",
+            "50"
+          ],
+          "ans": 2,
+          "shortcut": "⌊250/5⌋ + ⌊250/25⌋ + ⌊250/125⌋ = 50+10+2 = 62.",
+          "sol": "Concept: Trailing zeroes come from factors of 10 = 2×5; in factorials, factors of 5 are always fewer.\nStep-by-Step: Count powers of 5: 250//5 = 50, 250//25 = 10, 250//125 = 2. Total trailing zeroes = 62.\nExam Shortcut: ⌊250/5⌋ + ⌊250/25⌋ + ⌊250/125⌋ = 50+10+2 = 62.\nCommon Trap: Stopping at 250/5 = 50 misses extra 5s inside 25, 50, 75, 125…"
+        },
+        {
+          "id": "eq27_m12_q11",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · Least Remainder",
+          "q": "Find the least positive number which when divided by 16, 24, and 40 leaves the same remainder 9 in each case.",
+          "opts": [
+            "231",
+            "249",
+            "240",
+            "489"
+          ],
+          "ans": 1,
+          "shortcut": "LCM(16,24,40) + 9 = 240 + 9 = 249.",
+          "sol": "Concept: Same remainder r on division by a, b, c means N = k·LCM(a, b, c) + r.\nStep-by-Step: LCM of 16, 24, 40 = 240. Add remainder 9: 240 + 9 = 249.\nExam Shortcut: LCM(16,24,40) + 9 = 240 + 9 = 249.\nCommon Trap: Subtracting the remainder gives the wrong remainder (divisor − r)."
+        },
+        {
+          "id": "eq27_m12_q12",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · AB Rule",
+          "q": "The price of cooking oil increases by 10%. By what percentage should a family reduce its consumption so that total expenditure remains unchanged?",
+          "opts": [
+            "9.09%",
+            "13.09%",
+            "10%",
+            "5.09%"
           ],
           "ans": 0,
-          "shortcut": "180° − 360°/10 = 144°",
-          "shortcutWhy": "Regular Polygon Interior Angle",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Each exterior angle = 360°/10 = 36°. Interior angle = 180° − 36° = 144°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 144°."
+          "shortcut": "AB rule: +10/(100+10) = 9.09%.",
+          "sol": "Concept: When Expenditure = Price × Consumption is constant, Price and Consumption are reciprocals.\nStep-by-Step: Ratio of price goes 100 : 110. Consumption must drop from 110 to 100, a reduction of 10/110 × 100 = 9.09%.\nExam Shortcut: AB rule: +10/(100+10) = 9.09%.\nCommon Trap: Answering 10% fails because the base shifts from 100 to 110."
         },
         {
-          "_dbId": "t1_2027_12_q22",
+          "id": "eq27_m12_q13",
           "subject": "Quant",
-          "topic": "Geometry",
-          "pattern": "Chord Distance from Center",
-          "patternId": "q27_m12_22",
-          "q": "In a circle of radius 17 cm, a chord is at a distance of 8 cm from the center. Find the length of the chord.",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Equal SP ±x%",
+          "q": "A dealer sells two articles for ₹5760 each. On the first he gains 20% and on the second he loses 20%. What is his net loss in rupees?",
           "opts": [
-            "28 cm",
-            "34 cm",
-            "15 cm",
-            "30 cm"
+            "₹240",
+            "₹480",
+            "₹0 (no profit/loss)",
+            "₹960"
           ],
-          "ans": 3,
-          "shortcut": "Half-chord = √(17²−8²) = 15 → Chord = 30",
-          "shortcutWhy": "Chord Distance from Center",
-          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Half-chord = √(17² − 8²) = 15 cm. Full chord = 2 × 15 = 30 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 30 cm."
+          "ans": 1,
+          "shortcut": "Loss = 2·SP / ((100/20)² − 1) = ₹480.",
+          "sol": "Concept: Equal SP at +x% and −x% ALWAYS yields a net loss of x²/100 %.\nStep-by-Step: Net loss% = 20²/100 = 4%. Using total SP = ₹11520, actual loss = ₹480.\nExam Shortcut: Loss = 2·SP / ((100/20)² − 1) = ₹480.\nCommon Trap: Answering 'No profit, no loss' applies only when Cost Prices (not Selling Prices) are equal."
         },
         {
-          "_dbId": "t1_2027_12_q23",
+          "id": "eq27_m12_q14",
           "subject": "Quant",
-          "topic": "Mensuration 2D & 3D",
-          "pattern": "Cylinder Volume",
-          "patternId": "q27_m12_23",
-          "q": "Find the volume of a right circular cylinder of radius 7 cm and height 20 cm. (Use π = 22/7)",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Buy X Get Y + Cash Disc",
+          "q": "A store offers 'Buy 7 Get 3 Free' along with an additional 20% cash discount on the bill. What is the total effective discount percentage?",
           "opts": [
-            "3080 cm³",
-            "2926 cm³",
-            "3300 cm³",
-            "1540 cm³"
+            "40%",
+            "49%",
+            "44%",
+            "50%"
+          ],
+          "ans": 2,
+          "shortcut": "Paid ratio = (7/10) × (80/100) ⇒ Disc = 44%.",
+          "sol": "Concept: Combine 'Buy X Get Y free' and cash discount by multiplying paid-fraction ratios.\nStep-by-Step: Customer pays for 7 of 10 items and then 80% of that bill: Paid = 0.5600. Discount = (1 − 0.5600) × 100 = 44%.\nExam Shortcut: Paid ratio = (7/10) × (80/100) ⇒ Disc = 44%.\nCommon Trap: Simply adding the two discount percentages overstates the real discount."
+        },
+        {
+          "id": "eq27_m12_q15",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "2027 Eduquity · Sum Becomes N Times",
+          "q": "A sum of money at simple interest becomes 3 times itself in 10 years. In how many years will it become 5 times itself at the same rate?",
+          "opts": [
+            "20 years",
+            "16 years",
+            "23 years",
+            "18 years"
           ],
           "ans": 0,
-          "shortcut": "V = (22/7)×7²×20 = 3080",
-          "shortcutWhy": "Cylinder Volume",
-          "sol": "Concept: Quant — Mensuration 2D & 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Volume = πr²h = (22/7) × 7 × 7 × 20 = 3080 cm³.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3080 cm³."
+          "shortcut": "(n−1) grows linearly: (2)/(10) = (4)/T ⇒ T = 20 yrs.",
+          "sol": "Concept: Under SI, interest (n − 1)P is directly proportional to time T.\nStep-by-Step: Extra interest needed rises from (3-1)P = 2P to (5-1)P = 4P. So T₂ = 10 × 4/2 = 20 years.\nExam Shortcut: (n−1) grows linearly: (2)/(10) = (4)/T ⇒ T = 20 yrs.\nCommon Trap: Using CI doubling rules (n₁^k) gives completely wrong times under Simple Interest."
         },
         {
-          "_dbId": "t1_2027_12_q24",
+          "id": "eq27_m12_q16",
           "subject": "Quant",
-          "topic": "Co-ordinate Geometry",
-          "pattern": "Distance Formula",
-          "patternId": "q27_m12_24",
-          "q": "Find the distance between points A(4, 5) and B(12, 20).",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Non-Annual Compounding",
+          "q": "Calculate the compound interest (in ₹) on ₹27000 at 20% per annum for 1½ years, when interest is compounded half-yearly.",
           "opts": [
-            "19 units",
-            "16 units",
-            "23 units",
-            "17 units"
+            "₹8937",
+            "₹8787",
+            "₹8100",
+            "₹9062"
+          ],
+          "ans": 0,
+          "shortcut": "Effective cycle rate = 10%, 3 cycles → 33.1% of ₹27000 = ₹8937.",
+          "sol": "Concept: Convert annual rate to per-cycle rate and total time into number of compounding cycles.\nStep-by-Step: Rate per cycle = 10%, Cycles = 3. Total CI% = (1.1)³ − 1 = 33.1%. CI = 0.331 × 27000 = ₹8937.\nExam Shortcut: Effective cycle rate = 10%, 3 cycles → 33.1% of ₹27000 = ₹8937.\nCommon Trap: Using the annual rate for 3 cycles wildly inflates the interest."
+        },
+        {
+          "id": "eq27_m12_q17",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Income & Saving",
+          "q": "The monthly incomes of A and B are in the ratio 5 : 4 and their expenditures are in the ratio 3 : 2. If each saves ₹3200 per month, what is A's monthly income?",
+          "opts": [
+            "₹7500",
+            "₹8000",
+            "₹11200",
+            "₹6400"
+          ],
+          "ans": 1,
+          "shortcut": "Equal gap (5−3 = 4−2 = 2 units) = ₹3200 ⇒ 1 unit = ₹1600 ⇒ A = ₹8000.",
+          "sol": "Concept: When both people save the same amount, make (Income − Exp) gaps equal.\nStep-by-Step: Gap for A = 5−3 = 2 units; for B = 4−2 = 2 units. So 2 units = ₹3200 ⇒ 1 unit = ₹1600. A's income = 5 × ₹1600 = ₹8000.\nExam Shortcut: Equal gap (5−3 = 4−2 = 2 units) = ₹3200 ⇒ 1 unit = ₹1600 ⇒ A = ₹8000.\nCommon Trap: Mixing up ratio units for expenditure and income breaks the equation."
+        },
+        {
+          "id": "eq27_m12_q18",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Equalize Constant Component",
+          "q": "A 153-litre mixture contains milk and water in the ratio 7 : 2. How many litres of water must be added to change the ratio to 7 : 5?",
+          "opts": [
+            "51 L",
+            "102 L",
+            "47 L",
+            "56 L"
+          ],
+          "ans": 0,
+          "shortcut": "Milk stays 7 units; water jumps +3 units × 17 = 51 L.",
+          "sol": "Concept: When only water is added, equalize the MILK unit count across both ratios.\nStep-by-Step: 1 unit = 153/(7+2) = 17 L. Water rises from 2 to 5 units (+3 units) = 51 litres.\nExam Shortcut: Milk stays 7 units; water jumps +3 units × 17 = 51 L.\nCommon Trap: Assuming total volume stays constant gives the wrong unit scaling."
+        },
+        {
+          "id": "eq27_m12_q19",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "2027 Eduquity · Replacement Deviation",
+          "q": "The average weight of 12 persons increases by 1.5 kg when a new person replaces one weighing 62 kg. What is the weight of the new person?",
+          "opts": [
+            "65 kg",
+            "79 kg",
+            "80 kg",
+            "92 kg"
+          ],
+          "ans": 2,
+          "shortcut": "New = 62 + (12 × 1.5) = 80 kg.",
+          "sol": "Concept: Replacement keeps count N constant: New = Replaced ± (N × ΔAvg).\nStep-by-Step: Total weight rise = 12 × 1.5 = 18 kg. New person = 62 + 18 = 80 kg.\nExam Shortcut: New = 62 + (12 × 1.5) = 80 kg.\nCommon Trap: Forgetting to multiply ΔAvg by total group count N misses the key step."
+        },
+        {
+          "id": "eq27_m12_q20",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Alternate Days",
+          "q": "A can finish a task in 15 days and B in 20 days. They work on alternate days starting with A on Day 1. In how many days will the task be completed?",
+          "opts": [
+            "17.14 days",
+            "18 days",
+            "17 days",
+            "16.5 days"
+          ],
+          "ans": 2,
+          "shortcut": "LCM=60 (A=4, B=3), 2-day cycle=7 ⇒ 17 days.",
+          "sol": "Concept: Compute complete 2-day cycles up to (or below) Total Work, then finish day-by-day.\nStep-by-Step: Work = 60. In 8 cycles (16 days), work done = 56. Remaining = 4 units ⇒ finishes in 17 days.\nExam Shortcut: LCM=60 (A=4, B=3), 2-day cycle=7 ⇒ 17 days.\nCommon Trap: Directly computing 2×W/(A+B) fails whenever the final turn is fractional."
+        },
+        {
+          "id": "eq27_m12_q21",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "2027 Eduquity · Inlet with Leak",
+          "q": "A tap can fill a tank in 16 hours. Due to a leak at the bottom, it takes 24 hours to fill the tank. If the tank is completely full, in how many hours will the leak alone empty it?",
+          "opts": [
+            "54 hrs",
+            "40 hrs",
+            "8 hrs",
+            "48 hrs"
           ],
           "ans": 3,
-          "shortcut": "Triplet (8,15,17) → 17",
-          "shortcutWhy": "Distance Formula",
-          "sol": "Concept: Quant — Co-ordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = √((8)² + (15)²) = √(289) = 17 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 17 units."
+          "shortcut": "Empty time = (A×B)/(B−A) = (16×24)/8 = 48 hrs.",
+          "sol": "Concept: Net fill efficiency = Inlet efficiency − Leak efficiency.\nStep-by-Step: Leak rate = 1/16 − 1/24 = 8/(384). Time to empty = 48 hours.\nExam Shortcut: Empty time = (A×B)/(B−A) = (16×24)/8 = 48 hrs.\nCommon Trap: Subtracting 24 − 16 = 8 hrs treats times linearly instead of reciprocally."
         },
         {
-          "_dbId": "t1_2027_12_q25",
+          "id": "eq27_m12_q22",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "pattern": "2027 Eduquity · Round-Trip Distance",
+          "q": "The speed of a boat in still water is 15 km/h and the stream flows at 5 km/h. If the boat takes 6 hours to go to a place and return, what is the one-way distance?",
+          "opts": [
+            "40 km",
+            "36 km",
+            "80 km",
+            "45 km"
+          ],
+          "ans": 0,
+          "shortcut": "D = T(B²−S²)/(2B) = 6×(200)/30 = 40 km.",
+          "sol": "Concept: Downstream = B + S, Upstream = B − S; round-trip sum simplifies cleanly.\nStep-by-Step: D = 6 × (15² − 5²) / (2×15) = 6 × 200 / 30 = 40 km.\nExam Shortcut: D = T(B²−S²)/(2B) = 6×(200)/30 = 40 km.\nCommon Trap: Multiplying still-water speed × 6/2 = 45 km ignores the asymmetric current penalty."
+        },
+        {
+          "id": "eq27_m12_q23",
           "subject": "Quant",
           "topic": "Statistics & Probability",
-          "pattern": "Empirical Mode Formula",
-          "patternId": "q27_m12_25",
-          "q": "In a moderately skewed distribution, if the mean is 18 and the median is 20, find the mode.",
+          "pattern": "2027 Eduquity · Variance Scaling",
+          "q": "The standard deviation of a dataset is 8. If every observation is multiplied by 3 and then increased by 14, what is the NEW variance?",
           "opts": [
-            "24",
-            "19",
-            "26",
-            "22"
+            "1444",
+            "576",
+            "192",
+            "24"
+          ],
+          "ans": 1,
+          "shortcut": "Shift (+14) has NO effect; New SD = 8×3=24 ⇒ Var = 576.",
+          "sol": "Concept: Variance = (SD)²; shifting data preserves spread, scaling by k multiplies Variance by k².\nStep-by-Step: New SD = |3| × 8 = 24. Adding 14 changes mean only, not SD. New Variance = (24)² = 576.\nExam Shortcut: Shift (+14) has NO effect; New SD = 8×3=24 ⇒ Var = 576.\nCommon Trap: Adding the constant to SD or multiplying variance by k instead of k² are classic traps."
+        },
+        {
+          "id": "eq27_m12_q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · DI Table Comparison",
+          "q": "Study the production table (in tonnes) for 4 years:\nYear 2021: Unit A = 190, Unit B = 135\nYear 2022: Unit A = 185, Unit B = 190\nYear 2023: Unit A = 250, Unit B = 220\nYear 2024: Unit A = 270, Unit B = 230\nTotal production of Unit A over all 4 years is approximately what percentage more than that of Unit B?",
+          "opts": [
+            "15.48%",
+            "13.41%",
+            "20.48%",
+            "11.48%"
           ],
           "ans": 0,
-          "shortcut": "Mode = 3·Median − 2·Mean = 3(20) − 2(18)",
-          "shortcutWhy": "Empirical Mode Formula",
-          "sol": "Concept: Quant — Statistics & Probability. Read carefully before computing or eliminating options.\nStep-by-Step: Mode = 3 × Median − 2 × Mean = 3×20 − 2×18 = 60 − 36 = 24.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 24."
+          "shortcut": "Sum A=895, Sum B=775 ⇒ (120/775)×100 = 15.48%.",
+          "sol": "Concept: Percentage MORE than B always divides the difference by B (the reference after 'than').\nStep-by-Step: Total A = 895, Total B = 775. Difference = 120. % more = (120/775) × 100 = 15.48%.\nExam Shortcut: Sum A=895, Sum B=775 ⇒ (120/775)×100 = 15.48%.\nCommon Trap: Dividing by Total A instead of Total B answers '% less than A', not '% more than B'."
+        },
+        {
+          "id": "eq27_m12_q25",
+          "subject": "Quant",
+          "topic": "Multi-Statement Check",
+          "pattern": "2027 Eduquity · Dual Statement",
+          "q": "Consider the following statements:\nStatement I: In a right triangle with legs 9 cm and 12 cm, the circumradius is 7.5 cm.\nStatement II: If a + b + c = 0, then a³ + b³ + c³ = 0.\nWhich of the above statements is/are correct?",
+          "opts": [
+            "Both Statement I and Statement II",
+            "Only Statement II",
+            "Neither Statement I nor Statement II",
+            "Only Statement I"
+          ],
+          "ans": 3,
+          "shortcut": "Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.",
+          "sol": "Concept: Dual-statement conceptual checks test accuracy under time pressure rather than rote computation.\nStep-by-Step: Hypotenuse = 15 ⇒ R = 15/2 = 7.5 cm. If a+b+c=0, then a³+b³+c³ = 3abc (not 0).\nExam Shortcut: Verify each statement independently — Eduquity frequently pairs 1 true formula with 1 classic trap.\nCommon Trap: Never assume both statements have the same truth value; check each one explicitly."
         }
       ]
     },
@@ -470,429 +420,404 @@
       "mins": 15,
       "questions": [
         {
+          "id": "eq27_m12_r01",
           "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 9:10?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Situational Decision",
+          "q": "Statement: Rural farmers report losing harvested onions to spoilage due to inadequate cold-storage facilities near the mandi.\nCourses of Action:\nI. Order farmers to stop growing onions completely.\nII. Expand modular solar cold-storage units and publish daily slot availability transparently.\nWhich course(s) of action logically follow?",
           "opts": [
-            "160°",
-            "135°",
-            "145°",
-            "170°"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(9) − 5.5(10)| = |270 − 55.0| = 145°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 145°.",
-          "shortcut": "|30×9 − 5.5×10| = 145°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r1"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 10:20?",
-          "opts": [
-            "185°",
-            "160°",
-            "195°",
-            "170°"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(10) − 5.5(20)| = |300 − 110.0| = 170°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 170°.",
-          "shortcut": "|30×10 − 5.5×20| = 170°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r2"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 2:30?",
-          "opts": [
-            "105°",
-            "120°",
-            "95°",
-            "130°"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(2) − 5.5(30)| = |60 − 165.0| = 105°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 105°.",
-          "shortcut": "|30×2 − 5.5×30| = 105°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r3"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 6:40?",
-          "opts": [
-            "55°",
-            "40°",
-            "30°",
-            "65°"
+            "Both I and II follow",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Only I follows"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(6) − 5.5(40)| = |180 − 220.0| = 40°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 40°.",
-          "shortcut": "|30×6 − 5.5×40| = 40°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r4"
+          "shortcut": "Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.",
+          "sol": "Concept: A valid course of action must be practical, proportionate, and directly address the root problem.\nStep-by-Step: Banning a staple crop hurts livelihoods and inflation; solar cold-storage solves spoilage directly.\nExam Shortcut: Eliminate extreme, punitive, or permanent-ban actions — pick proportional operational fixes.\nCommon Trap: Overreacting with total bans/closures is almost always a trap option."
         },
         {
+          "id": "eq27_m12_r02",
           "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 11:10?",
+          "topic": "Course of Action",
+          "pattern": "2027 Eduquity · Policy Action",
+          "q": "Statement: Patients arriving at a rural clinic cannot read English-only medicine dosage labels.\nCourses of Action:\nI. Print clear pictorial and regional-language dosage instructions on every packet.\nII. Deny medicines to anyone unable to read English.\nWhich course(s) of action logically follow?",
           "opts": [
-            "100°",
-            "75°",
-            "85°",
-            "110°"
+            "Only II follows",
+            "Neither I nor II follows",
+            "Only I follows",
+            "Both I and II follow"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(11) − 5.5(10)| = |330 − 55.0| = 85°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 85°.",
-          "shortcut": "|30×11 − 5.5×10| = 85°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r5"
+          "shortcut": "Favor transparent containment, safety enforcement, and service continuity.",
+          "sol": "Concept: Evaluate feasibility and absence of new severe harm before approving an action.\nStep-by-Step: Clear local-language labels prevent accidental overdosing and improve care.\nExam Shortcut: Favor transparent containment, safety enforcement, and service continuity.\nCommon Trap: Hiding faults or ignoring risks never qualifies as a valid course of action."
         },
         {
+          "id": "eq27_m12_r03",
           "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 1:40?",
+          "topic": "Statement & Assumptions",
+          "pattern": "2027 Eduquity · Implicit Assumption",
+          "q": "Statement: 'Keep photocopies of your Aadhaar and PAN separate from original documents while travelling.' — travel tip.\nAssumptions:\nI. Photocopies are legally accepted in place of passports for international flights.\nII. Original documents may be lost or misplaced during transit.\nWhich assumption(s) are implicit?",
           "opts": [
-            "185°",
-            "160°",
-            "195°",
-            "170°"
+            "Only I is implicit",
+            "Only II is implicit",
+            "Neither I nor II is implicit",
+            "Both I and II are implicit"
+          ],
+          "ans": 1,
+          "shortcut": "Ask: 'Does the speaker silently believe this for the statement to make sense?'",
+          "sol": "Concept: An implicit assumption is an unstated premise necessary for the statement to be reasonable.\nStep-by-Step: Separating backups assumes loss risk; equating photocopies with passports is false.\nExam Shortcut: Ask: 'Does the speaker silently believe this for the statement to make sense?'\nCommon Trap: Avoid bringing outside trivia; stay strictly anchored to the statement's intent."
+        },
+        {
+          "id": "eq27_m12_r04",
+          "subject": "Reasoning",
+          "topic": "Statement & Conclusions",
+          "pattern": "2027 Eduquity · Logical Deduction",
+          "q": "Statements: The committee rejected every proposal whose budget exceeded ₹50 lakh. Proposal K had a budget of ₹62 lakh.\nConclusions:\nI. Proposal K was rejected by the committee.\nII. Proposal L with budget ₹40 lakh was definitely approved.\nWhich conclusion(s) logically follow?",
+          "opts": [
+            "Neither I nor II follows",
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow"
+          ],
+          "ans": 1,
+          "shortcut": "Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.",
+          "sol": "Concept: Logical deduction forbids adding unproven external assumptions or invalid converses.\nStep-by-Step: Budget >50 lakh guarantees rejection; ≤50 lakh does NOT guarantee approval.\nExam Shortcut: Accept ONLY conclusions 100% forced by the given text — watch for 'all/only/never' overclaims.\nCommon Trap: All A are B never guarantees All B are A."
+        },
+        {
+          "id": "eq27_m12_r05",
+          "subject": "Reasoning",
+          "topic": "Assertion & Reason",
+          "pattern": "2027 Eduquity · Cause & Explanation",
+          "q": "Assertion (A): Aircraft fly efficiently in the lower stratosphere.\nReason (R): The lower stratosphere is nearly free of weather disturbances and thunderstorms.\nChoose the correct option:",
+          "opts": [
+            "A is false, but R is true",
+            "Both A and R are true, and R explains A",
+            "A is true, but R is false",
+            "Both A and R are true, but R does not explain A"
+          ],
+          "ans": 1,
+          "shortcut": "Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.",
+          "sol": "Concept: First confirm factual truth of each line independently, then verify direct causal link.\nStep-by-Step: Calm, cloud-free air minimizes turbulence and drag.\nExam Shortcut: Check A alone, R alone, then insert 'BECAUSE' between them to verify causation.\nCommon Trap: Two true statements still fail option 1 if R doesn't actually cause A."
+        },
+        {
+          "id": "eq27_m12_r06",
+          "subject": "Reasoning",
+          "topic": "Number Rule Check",
+          "pattern": "2027 Eduquity · Validity Filter",
+          "q": "Every valid gate pass must satisfy: the each adjacent pair has an absolute difference of at least 3. Which of the following 6-digit codes is VALID?",
+          "opts": [
+            "273849",
+            "158265",
+            "485473",
+            "364582"
+          ],
+          "ans": 0,
+          "shortcut": "Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.",
+          "sol": "Concept: Eduquity rule-check items reward methodical constraint elimination over mental guessing.\nStep-by-Step: Checking each candidate against the rule 'each adjacent pair has an absolute difference of at least 3': only 273849 satisfies every condition simultaneously.\nExam Shortcut: Test the strictest constraint first (e.g. prime/even/diff) to eliminate 3 choices fast.\nCommon Trap: Stopping after checking only the first half of the condition picks a partial trap."
+        },
+        {
+          "id": "eq27_m12_r07",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Operator-Swap Delta",
+          "q": "In the expression 18 + 6 × 4 ÷ 2 − 7, if '+' and '−' are interchanged, find the net change (New Value − Original Value).",
+          "opts": [
+            "-10",
+            "-4",
+            "+10",
+            "-14"
+          ],
+          "ans": 0,
+          "shortcut": "BODMAS: Original=23, New=13 ⇒ 13−(23) = -10.",
+          "sol": "Concept: Evaluate both original and swapped expressions strictly using BODMAS (÷, × before +, −).\nStep-by-Step: Original = 23. After swapping '+' and '−', New = 13. Net change = 13 − (23) = -10.\nExam Shortcut: BODMAS: Original=23, New=13 ⇒ 13−(23) = -10.\nCommon Trap: Computing (Original − New) flips the sign of the delta."
+        },
+        {
+          "id": "eq27_m12_r08",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Sign Swap Balance",
+          "q": "Which two signs should be interchanged to make the equation correct?\n22 + 9 ÷ 3 × 4 − 5 = 65",
+          "opts": [
+            "'+' and '×'",
+            "'+' and '−'",
+            "'×' and '−'",
+            "'×' and '÷'"
+          ],
+          "ans": 0,
+          "shortcut": "Swapping '+' and '×' keeps ÷ clean and yields 65.",
+          "sol": "Concept: Always check division divisibility first when testing sign swaps.\nStep-by-Step: Interchanging '+' and '×' preserves exact integer division and evaluates the LHS directly to 65.\nExam Shortcut: Swapping '+' and '×' keeps ÷ clean and yields 65.\nCommon Trap: Trying '÷' swaps that yield fractions wastes valuable exam seconds."
+        },
+        {
+          "id": "eq27_m12_r09",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Coded Chain",
+          "q": "A $ B means A is the brother of B; A ^ B means A is the wife of B; A & B means A is the father of B. In 'P & Q $ R ^ S', how is S related to P?",
+          "opts": [
+            "Nephew",
+            "Brother-in-law",
+            "Son-in-law",
+            "Son"
+          ],
+          "ans": 2,
+          "shortcut": "Trace backwards or draw mini family tree (+ male, − female, = spouse).",
+          "sol": "Concept: Coded blood relations combine generation vertical links and sibling/spouse horizontal links.\nStep-by-Step: P is father of Q and R; R is wife of S ⇒ S is P's daughter's husband (son-in-law).\nExam Shortcut: Trace backwards or draw mini family tree (+ male, − female, = spouse).\nCommon Trap: Check the LAST person's gender — never assume gender unless the symbol explicitly states it."
+        },
+        {
+          "id": "eq27_m12_r10",
+          "subject": "Reasoning",
+          "topic": "Inequalities",
+          "pattern": "2027 Eduquity · Symbol Inequality",
+          "q": "Statement: J ≤ K ≤ L < M = N\nConclusions:\nI. J < N\nII. K ≤ L\nWhich conclusion(s) are definitely true?",
+          "opts": [
+            "Only II is true",
+            "Only I is true",
+            "Both I and II are true",
+            "Neither I nor II is true"
+          ],
+          "ans": 2,
+          "shortcut": "If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.",
+          "sol": "Concept: Follow chain monotonicity: ≥ + > gives >, ≤ + < gives <.\nStep-by-Step: Strict '<' guarantees J < N; K ≤ L is explicitly stated.\nExam Shortcut: If opposing signs appear between two letters (e.g. > then <), conclusion is NEVER definite.\nCommon Trap: When strict '>' is proved, claiming '≥' in a definite conclusion is treated as false under strict keys."
+        },
+        {
+          "id": "eq27_m12_r11",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Circular Table",
+          "q": "Six friends (Aarav, Bhavna, Charu, Dev, Esha, Farhan) sit around a circular table facing the centre. Bhavna sits immediately to the left of Aarav. Esha sits immediately to the left of Bhavna. Dev sits opposite Aarav. Charu sits immediately to the right of Farhan. Who sits opposite Bhavna?",
+          "opts": [
+            "Charu",
+            "Esha",
+            "Aarav",
+            "Farhan"
+          ],
+          "ans": 0,
+          "shortcut": "Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Charu.",
+          "sol": "Concept: Facing centre: Left = clockwise (+1), Right = anticlockwise (−1). Opposite = +3 seats.\nStep-by-Step: Placing clockwise: Aarav → Bhavna → Esha → Dev (opp Aarav) → Charu → Farhan. Seat +3 from Bhavna is Charu.\nExam Shortcut: Opposite seat in a 6-seat circle = +3 positions clockwise ⇒ Charu.\nCommon Trap: Reversing left/right for facing-centre flips the entire circle."
+        },
+        {
+          "id": "eq27_m12_r12",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Linear Row",
+          "q": "Six candidates (Kiran, Leela, Mohan, Nisha, Om, Priya) sit in a single row facing North from left (pos 1) to right (pos 6). Om sits at the extreme left end. Kiran sits exactly between Nisha and Priya. Mohan sits immediately to the left of Leela, who is at the extreme right end. Who sits at position 3 from the left?",
+          "opts": [
+            "Kiran",
+            "Nisha",
+            "Mohan",
+            "Priya"
+          ],
+          "ans": 0,
+          "shortcut": "Fix ends (Om=1, Leela=6), place Mohan=5 ⇒ middle triple is Nisha, Kiran, Priya. Pos 3 = Kiran.",
+          "sol": "Concept: Anchor extreme ends first, then slot adjacent pairs.\nStep-by-Step: Exact order (1→6): Om, Nisha, Kiran, Priya, Mohan, Leela. Position 3 is Kiran.\nExam Shortcut: Fix ends (Om=1, Leela=6), place Mohan=5 ⇒ middle triple is Nisha, Kiran, Priya. Pos 3 = Kiran.\nCommon Trap: Counting from the right end instead of the left end gives position 4."
+        },
+        {
+          "id": "eq27_m12_r13",
+          "subject": "Reasoning",
+          "topic": "Floor Puzzle",
+          "pattern": "2027 Eduquity · 5-Floor Stack",
+          "q": "Five colleagues live on floors 1 (ground) to 5 (top) of a building. Riya lives on the top floor. Tina lives on the ground floor. Sameer lives immediately above Varun and immediately below Uday. Who lives on floor 3?",
+          "opts": [
+            "Uday",
+            "Varun",
+            "Riya",
+            "Sameer"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(1) − 5.5(40)| = |30 − 220.0| = 170°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 170°.",
-          "shortcut": "|30×1 − 5.5×40| = 170°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r6"
+          "shortcut": "Top=Riya, Bottom=Tina ⇒ middle consecutive block (2,3,4) = Varun, Sameer, Uday.",
+          "sol": "Concept: Lock boundary floors first, then fit the consecutive triple into remaining floors.\nStep-by-Step: Order bottom→top: 1:Tina, 2:Varun, 3:Sameer, 4:Uday, 5:Riya. Floor 3 is Sameer.\nExam Shortcut: Top=Riya, Bottom=Tina ⇒ middle consecutive block (2,3,4) = Varun, Sameer, Uday.\nCommon Trap: Numbering top floor as 1 inverts the entire stack."
         },
         {
+          "id": "eq27_m12_r14",
           "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 4:30?",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Venn Deduction",
+          "q": "Statements: No mango is an apple. All apples are guavas. Some guavas are pears.\nConclusions:\nI. Some guavas are not mangoes.   II. No pear is a mango.\nChoose the correct option:",
           "opts": [
-            "45°",
+            "Both I and II follow",
+            "Only II follows",
+            "Neither I nor II follows",
+            "Only I follows"
+          ],
+          "ans": 3,
+          "shortcut": "Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.",
+          "sol": "Concept: Use universal subset chains (All) and exclusion rings (No) strictly.\nStep-by-Step: Apples inside guavas cannot be mangoes ⇒ Some guavas are not mangoes. Pear-Mango is unstated.\nExam Shortcut: Draw minimal overlapping circles — a conclusion fails if ANY valid diagram breaks it.\nCommon Trap: Assuming optional overlap ('Some') between unrelated circles causes false positives."
+        },
+        {
+          "id": "eq27_m12_r15",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Multi-Rule Series",
+          "q": "Identify the number that replaces the question mark (?) in the series:\n3, 10, 29, 66, 127, ?",
+          "opts": [
+            "220",
+            "218",
+            "214",
+            "216"
+          ],
+          "ans": 1,
+          "shortcut": "Rule: n³ + 2 for n=1..6 ⇒ 6³+2 = 218",
+          "sol": "Concept: Take first/second differences first; if growth roughly doubles, test ×2±k.\nStep-by-Step: Rule: n³ + 2 for n=1..6 ⇒ 6³+2 = 218. Applying this step yields 218.\nExam Shortcut: Rule: n³ + 2 for n=1..6 ⇒ 6³+2 = 218\nCommon Trap: Watch out for off-by-one increments (+4 vs +5) in ×2 + n ladders."
+        },
+        {
+          "id": "eq27_m12_r16",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Triad Pattern",
+          "q": "Select the option set sharing the same rule as:\n(6, 5, 31) and (8, 7, 57)",
+          "opts": [
+            "(9, 4, 82)",
+            "(9, 4, 74)",
+            "(9, 4, 77)",
+            "(9, 4, 79)"
+          ],
+          "ans": 2,
+          "shortcut": "a² − b = c",
+          "sol": "Concept: Test squares, differences, and weighted sums on both given triads simultaneously.\nStep-by-Step: Rule a² − b = c: 6,5 → 31 and 8,7 → 57. Applying to (9, 4) gives (9, 4, 77).\nExam Shortcut: a² − b = c\nCommon Trap: Rules that fit only one example triad fail on the second."
+        },
+        {
+          "id": "eq27_m12_r17",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Letter-Value Code",
+          "q": "In a certain code language, 'CAT' is coded as 57. Using the exact same rule, how is 'GRAIN' coded?",
+          "opts": [
+            "82",
+            "91",
+            "88",
+            "86"
+          ],
+          "ans": 3,
+          "shortcut": "sum of reverse alphabetical positions (Z=1..A=26) ⇒ 'GRAIN' = 86.",
+          "sol": "Concept: Always check plain sum (A=1..Z=26), reverse sum (27−pos), and letter-count offset.\nStep-by-Step: Rule: sum of reverse alphabetical positions (Z=1..A=26). For 'CAT' → 57. Applying to 'GRAIN' gives 86.\nExam Shortcut: sum of reverse alphabetical positions (Z=1..A=26) ⇒ 'GRAIN' = 86.\nCommon Trap: Confusing reverse position (27−p) with (26−p) shifts the total by the word length."
+        },
+        {
+          "id": "eq27_m12_r18",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Exact Day Finding",
+          "q": "What day of the week falls on 15 August 2028?",
+          "opts": [
+            "Tuesday",
+            "Sunday",
+            "Saturday",
+            "Wednesday"
+          ],
+          "ans": 0,
+          "shortcut": "Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Tuesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Summing century, year, leap-year, and month odd days modulo 7 uniquely gives Tuesday.\nExam Shortcut: Count odd days from nearest anchor (e.g. 2000 = 0 odd days) ⇒ Tuesday.\nCommon Trap: Forgetting Feb 29 in leap years shifts dates after February by 1 day."
+        },
+        {
+          "id": "eq27_m12_r19",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Smaller Angle",
+          "q": "What is the smaller angle between the hour hand and the minute hand of an analog clock at 6:20?",
+          "opts": [
+            "70°",
             "60°",
-            "35°",
-            "70°"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(4) − 5.5(30)| = |120 − 165.0| = 45°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 45°.",
-          "shortcut": "|30×4 − 5.5×30| = 45°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r7"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 7:50?",
-          "opts": [
             "80°",
-            "65°",
-            "55°",
-            "90°"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(7) − 5.5(50)| = |210 − 275.0| = 65°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 65°.",
-          "shortcut": "|30×7 − 5.5×50| = 65°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r8"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 8:10?",
-          "opts": [
-            "190°",
-            "165°",
-            "175°",
-            "200°"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(8) − 5.5(10)| = |240 − 55.0| = 175°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 175°.",
-          "shortcut": "|30×8 − 5.5×10| = 175°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r9"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Clocks & Calendars",
-          "pattern": "Clock Angle Formula",
-          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 10:50?",
-          "opts": [
-            "40°",
-            "15°",
-            "50°",
-            "25°"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Clocks & Calendars. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30H − 5.5M| = |30(10) − 5.5(50)| = |300 − 275.0| = 25°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 25°.",
-          "shortcut": "|30×10 − 5.5×50| = 25°",
-          "shortcutWhy": "Clocks & Calendars",
-          "_dbId": "t1_2027_12_r10"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 3 km North, then turns right and walks 4 km East. What is the shortest distance from the starting point?",
-          "opts": [
-            "7 km",
-            "5 km",
-            "4 km",
-            "8 km"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(3² + 4²) = √(9 + 16) = √25 = 5 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 5 km.",
-          "shortcut": "Pythagorean triplet (3, 4, 5)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r11"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 6 km North, then turns right and walks 8 km East. What is the shortest distance from the starting point?",
-          "opts": [
-            "12 km",
-            "9 km",
-            "10 km",
-            "14 km"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(6² + 8²) = √(36 + 64) = √100 = 10 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 10 km.",
-          "shortcut": "Pythagorean triplet (6, 8, 10)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r12"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 5 km North, then turns right and walks 12 km East. What is the shortest distance from the starting point?",
-          "opts": [
-            "15 km",
-            "12 km",
-            "17 km",
-            "13 km"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(5² + 12²) = √(25 + 144) = √169 = 13 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 13 km.",
-          "shortcut": "Pythagorean triplet (5, 12, 13)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r13"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 8 km North, then turns right and walks 15 km East. What is the shortest distance from the starting point?",
-          "opts": [
-            "17 km",
-            "19 km",
-            "16 km",
-            "23 km"
+            "85°"
           ],
           "ans": 0,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(8² + 15²) = √(64 + 225) = √289 = 17 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 17 km.",
-          "shortcut": "Pythagorean triplet (8, 15, 17)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r14"
+          "shortcut": "|30(6) − 5.5(20)| = 70°.",
+          "sol": "Concept: Hour hand moves 0.5°/min; minute hand moves 6°/min ⇒ net gap = |30H − 5.5M|.\nStep-by-Step: |30×6 − 5.5×20| = 70°. Smaller angle (≤180°) = 70°.\nExam Shortcut: |30(6) − 5.5(20)| = 70°.\nCommon Trap: Forgetting the hour hand's drift during M minutes misses 0.5×M degrees."
         },
         {
+          "id": "eq27_m12_r20",
           "subject": "Reasoning",
           "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 7 km North, then turns right and walks 24 km East. What is the shortest distance from the starting point?",
+          "pattern": "2027 Eduquity · Shortest Displacement",
+          "q": "A courier leaves the depot, travels 9 km South, then turns sharply and covers 40 km West. What is his shortest distance and direction from the depot?",
           "opts": [
-            "27 km",
-            "25 km",
-            "24 km",
-            "31 km"
+            "41 km, South",
+            "41 km, South-West",
+            "44 km, South-West",
+            "49 km, South-West"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(7² + 24²) = √(49 + 576) = √625 = 25 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 25 km.",
-          "shortcut": "Pythagorean triplet (7, 24, 25)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r15"
+          "shortcut": "Triplet (9, 40, 41) ⇒ 41 km South-West.",
+          "sol": "Concept: Shortest distance is the straight-line hypotenuse from start to finish.\nStep-by-Step: Net displacement = √(9² + 40²) = 41 km in the South-West direction.\nExam Shortcut: Triplet (9, 40, 41) ⇒ 41 km South-West.\nCommon Trap: Adding both segments gives total path length instead of shortest displacement."
         },
         {
+          "id": "eq27_m12_r21",
           "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 9 km North, then turns right and walks 12 km East. What is the shortest distance from the starting point?",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Total Count",
+          "q": "In a single ordered queue of swimmers, Neha stands 18th from the front and 15th from the back. How many swimmers are in the queue in total?",
           "opts": [
-            "17 km",
-            "14 km",
-            "15 km",
-            "21 km"
+            "33",
+            "34",
+            "32",
+            "31"
           ],
           "ans": 2,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(9² + 12²) = √(81 + 144) = √225 = 15 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 15 km.",
-          "shortcut": "Pythagorean triplet (9, 12, 15)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r16"
+          "shortcut": "Total = L + R − 1 = 18 + 15 − 1 = 32.",
+          "sol": "Concept: Subtract 1 so the reference item isn't double-counted from both ends.\nStep-by-Step: Total = 18 + 15 − 1 = 32.\nExam Shortcut: Total = L + R − 1 = 18 + 15 − 1 = 32.\nCommon Trap: Adding 18 + 15 = 33 counts Neha twice."
         },
         {
+          "id": "eq27_m12_r22",
           "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 12 km North, then turns right and walks 16 km East. What is the shortest distance from the starting point?",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Opposite Face",
+          "q": "Two positions of the same standard cube show faces (2, 3, 6) in clockwise order in Position 1, and (2, 5, 1) in clockwise order in Position 2. Which face lies opposite 3?",
           "opts": [
-            "22 km",
-            "19 km",
-            "28 km",
-            "20 km"
+            "2",
+            "4",
+            "5",
+            "1"
+          ],
+          "ans": 2,
+          "shortcut": "Common face 2 CW: [2,3,6] vs [2,5,1] ⇒ 3 ↔ 5.",
+          "sol": "Concept: List faces clockwise from the single common face; aligned positions are exact opposites.\nStep-by-Step: Position 1 CW: 2 → 3 → 6. Position 2 CW: 2 → 5 → 1. Therefore 3 is opposite 5.\nExam Shortcut: Common face 2 CW: [2,3,6] vs [2,5,1] ⇒ 3 ↔ 5.\nCommon Trap: Reading one view clockwise and the other anticlockwise swaps the opposite pair."
+        },
+        {
+          "id": "eq27_m12_r23",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Row Rule Grid",
+          "q": "Study the matrix and find the missing number (?):\n9  4  20\n8  3  20\n11  5  ?",
+          "opts": [
+            "27",
+            "22",
+            "30",
+            "24"
           ],
           "ans": 3,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(12² + 16²) = √(144 + 256) = √400 = 20 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 20 km.",
-          "shortcut": "Pythagorean triplet (12, 16, 20)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r17"
+          "shortcut": "4×(col1 − col2) = col3",
+          "sol": "Concept: Verify the candidate rule on BOTH complete rows before applying to Row 3.\nStep-by-Step: Rule 4×(col1 − col2) = col3 gives 20 in Row 1 and 20 in Row 2. Row 3 yields 24.\nExam Shortcut: 4×(col1 − col2) = col3\nCommon Trap: Jumping straight to Row 3 with an unverified guess causes easy errors."
         },
         {
+          "id": "eq27_m12_r24",
           "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 15 km North, then turns right and walks 20 km East. What is the shortest distance from the starting point?",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Set Exclusion",
+          "q": "In a survey of 170 students, 95 read Hindi news, 85 read English news, and 10 read neither. How many students read ONLY Hindi news?",
           "opts": [
-            "25 km",
-            "27 km",
-            "24 km",
-            "35 km"
+            "20",
+            "85",
+            "75",
+            "65"
           ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(15² + 20²) = √(225 + 400) = √625 = 25 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 25 km.",
-          "shortcut": "Pythagorean triplet (15, 20, 25)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r18"
+          "ans": 2,
+          "shortcut": "Union=160 ⇒ Both=95+85−160=20 ⇒ Only Hindi=75.",
+          "sol": "Concept: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); Only A = n(A) − n(A ∩ B).\nStep-by-Step: At least one = 170 − 10 = 160. Both = 95+85−160 = 20. Only Hindi = 95 − 20 = 75.\nExam Shortcut: Union=160 ⇒ Both=95+85−160=20 ⇒ Only Hindi=75.\nCommon Trap: Stopping at Both = 20 answers the overlap instead of 'ONLY Hindi'."
         },
         {
+          "id": "eq27_m12_r25",
           "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 10 km North, then turns right and walks 24 km East. What is the shortest distance from the starting point?",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Letter-Gap Cluster",
+          "q": "Three of the following four letter-clusters (HJO, JLS, MOT, RTY) share the same cyclic alphabetical gap rule. Identify the odd one out.",
           "opts": [
-            "28 km",
-            "26 km",
-            "25 km",
-            "34 km"
+            "MOT",
+            "JLS",
+            "RTY",
+            "HJO"
           ],
           "ans": 1,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(10² + 24²) = √(100 + 576) = √676 = 26 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 26 km.",
-          "shortcut": "Pythagorean triplet (10, 24, 26)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r19"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "A person walks 9 km North, then turns right and walks 40 km East. What is the shortest distance from the starting point?",
-          "opts": [
-            "43 km",
-            "40 km",
-            "41 km",
-            "49 km"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net displacement = √(9² + 40²) = √(81 + 1600) = √1681 = 41 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 41 km.",
-          "shortcut": "Pythagorean triplet (9, 40, 41)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r20"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "Ravi walks 7 km East, turns left and walks 4 km North, then turns left and walks 4 km West. How far is he from his starting point?",
-          "opts": [
-            "7 km",
-            "4 km",
-            "8 km",
-            "5 km"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net East = 7 − 4 = 3 km; Net North = 4 km. Shortest distance = √(3² + 4²) = 5 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 5 km.",
-          "shortcut": "Pythagorean triplet (3, 4, 5)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r21"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "Ravi walks 10 km East, turns left and walks 8 km North, then turns left and walks 4 km West. How far is he from his starting point?",
-          "opts": [
-            "10 km",
-            "12 km",
-            "9 km",
-            "14 km"
-          ],
-          "ans": 0,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net East = 10 − 4 = 6 km; Net North = 8 km. Shortest distance = √(6² + 8²) = 10 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 10 km.",
-          "shortcut": "Pythagorean triplet (6, 8, 10)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r22"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "Ravi walks 9 km East, turns left and walks 12 km North, then turns left and walks 4 km West. How far is he from his starting point?",
-          "opts": [
-            "15 km",
-            "13 km",
-            "12 km",
-            "17 km"
-          ],
-          "ans": 1,
-          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net East = 9 − 4 = 5 km; Net North = 12 km. Shortest distance = √(5² + 12²) = 13 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 13 km.",
-          "shortcut": "Pythagorean triplet (5, 12, 13)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r23"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "Ravi walks 12 km East, turns left and walks 15 km North, then turns left and walks 4 km West. How far is he from his starting point?",
-          "opts": [
-            "19 km",
-            "16 km",
-            "17 km",
-            "23 km"
-          ],
-          "ans": 2,
-          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net East = 12 − 4 = 8 km; Net North = 15 km. Shortest distance = √(8² + 15²) = 17 km.\nExam Shortcut: Pythagorean triplet (8, 15, 17)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (C) 17 km.",
-          "shortcut": "Pythagorean triplet (8, 15, 17)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r24"
-        },
-        {
-          "subject": "Reasoning",
-          "topic": "Direction Sense",
-          "pattern": "Pythagorean Shortest Distance",
-          "q": "Ravi walks 11 km East, turns left and walks 24 km North, then turns left and walks 4 km West. How far is he from his starting point?",
-          "opts": [
-            "27 km",
-            "24 km",
-            "31 km",
-            "25 km"
-          ],
-          "ans": 3,
-          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net East = 11 − 4 = 7 km; Net North = 24 km. Shortest distance = √(7² + 24²) = 25 km.\nExam Shortcut: Pythagorean triplet (7, 24, 25)\nCommon Trap: Watch direction flips, inclusive counts (+1), and extreme qualifiers like 'only'/'never'. Correct: (D) 25 km.",
-          "shortcut": "Pythagorean triplet (7, 24, 25)",
-          "shortcutWhy": "Direction Sense",
-          "_dbId": "t1_2027_12_r25"
+          "shortcut": "3 clusters step (+2, +5); JLS breaks the second step (+7).",
+          "sol": "Concept: Convert each letter to its 1–26 number and compare cyclic differences.\nStep-by-Step: HJO, MOT, RTY all have letter jumps (+2, +5). Only JLS has (+2, +7).\nExam Shortcut: 3 clusters step (+2, +5); JLS breaks the second step (+7).\nCommon Trap: Forgetting wrap-around past Z misreads valid cyclic jumps."
         }
       ]
     },
