@@ -21,6 +21,7 @@ export interface ShadowEntry {
   opts?: string[];
   ans?: number;
   sol?: string;
+  shortcut?: string;
   subject?: string;
   pattern?: string;
   createdTs?: number;

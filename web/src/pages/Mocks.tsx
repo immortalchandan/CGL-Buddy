@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, FileDown, Play, RefreshCw, RotateCcw, Star, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileDown, Play, Printer, RefreshCw, RotateCcw, Star, XCircle } from 'lucide-react';
 import {
   ACTIVE_CBT_SAVE_KEY,
   CbtRunner,
@@ -384,6 +384,16 @@ export function Mocks() {
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
               {exportingPdf ? 'Building PDF…' : 'Export Analysis PDF'}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn-subtle hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold sm:inline-flex"
+              aria-label="Print mock report"
+              title="Print clean A4 report"
+            >
+              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+              Print
             </button>
             {slowQuantItems.length > 0 && (
               <button

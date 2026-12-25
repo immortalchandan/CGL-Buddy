@@ -6,6 +6,7 @@ import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
+import { SolutionCard } from '@/components/SolutionCard';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
@@ -50,6 +51,7 @@ export function MistakesPage() {
   const [tagFilter, setTagFilter] = useState<string>('');
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);
+  const [openStarSol, setOpenStarSol] = useState<Record<string, boolean>>({});
   const retryStartRef = useRef<number>(0);
 
   const { data: pinnacle } = useQuery({
@@ -360,10 +362,8 @@ export function MistakesPage() {
                             })}
                           {retryPick !== null && (
                             <div className="space-y-2 pt-1">
-                              {s.sol && (
-                                <p className="whitespace-pre-line text-xs" style={{ color: 'var(--text-secondary)' }}>
-                                  {renderMathText(s.sol)}
-                                </p>
+                              {(s.sol || s.shortcut) && (
+                                <SolutionCard sol={s.sol} shortcut={s.shortcut} />
                               )}
                               {retryPick === s.ans && (
                                 <button
@@ -423,9 +423,23 @@ export function MistakesPage() {
                     </button>
                   </div>
                   <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
-                  <div style={{ color: 'var(--success)' }}>
-                    <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div style={{ color: 'var(--success)' }}>
+                      <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}
+                    </div>
+                    {(q.sol || q.shortcut) && (
+                      <button
+                        type="button"
+                        onClick={() => setOpenStarSol((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
+                        className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                      >
+                        {openStarSol[q.id] ? 'Hide Solution' : 'Show Solution'}
+                      </button>
+                    )}
                   </div>
+                  {openStarSol[q.id] && (q.sol || q.shortcut) && (
+                    <SolutionCard sol={q.sol} shortcut={q.shortcut} />
+                  )}
                 </div>
               ))}
             </div>

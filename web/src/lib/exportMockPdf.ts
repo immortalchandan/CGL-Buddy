@@ -1,5 +1,6 @@
 import type { CbtFinishedPayload } from '@/components/CbtRunner';
 import { computeNormalizedScore } from '@/lib/mockBuilder';
+import { pdfSafe } from '@/lib/pdfSafe';
 import { getIstDateStr } from '@/lib/types';
 
 function slugName(raw: string): string {
@@ -9,34 +10,6 @@ function slugName(raw: string): string {
     .trim()
     .replace(/\s+/g, '_')
     .slice(0, 64);
-}
-
-/** Sanitizes characters outside basic printable Latin-1 so jsPDF Helvetica never prints garbled glyphs. */
-function pdfSafe(raw: string): string {
-  return String(raw ?? '')
-    .replace(/₹/g, 'Rs. ')
-    .replace(/×/g, 'x')
-    .replace(/÷/g, '/')
-    .replace(/−/g, '-')
-    .replace(/–|—/g, '-')
-    .replace(/→|⇒/g, '->')
-    .replace(/↔/g, '<->')
-    .replace(/≤/g, '<=')
-    .replace(/≥/g, '>=')
-    .replace(/≠/g, '!=')
-    .replace(/√/g, 'sqrt')
-    .replace(/π/g, 'pi')
-    .replace(/θ/g, 'theta')
-    .replace(/∠/g, 'angle ')
-    .replace(/△/g, 'tri ')
-    .replace(/°/g, ' deg')
-    .replace(/²/g, '^2')
-    .replace(/³/g, '^3')
-    .replace(/⁴/g, '^4')
-    .replace(/½/g, '1/2')
-    .replace(/⅓/g, '1/3')
-    .replace(/⅔/g, '2/3')
-    .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, ' ');
 }
 
 export async function exportMockAnalysisPdf(

@@ -28,6 +28,7 @@ import {
   loadPinnacleBank,
 } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
+import { SolutionCard } from '@/components/SolutionCard';
 import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -864,8 +865,8 @@ export function PracticePage() {
                 type="button"
                 onClick={() => setShowKeys((v) => !v)}
                 className="btn-subtle hidden h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold sm:inline-flex"
-                aria-label="Toggle keyboard shortcuts"
-                title="Keyboard shortcuts (?)"
+                aria-label="Toggle practice key hints"
+                title="Practice key hints"
               >
                 ?
               </button>
@@ -1063,21 +1064,8 @@ export function PracticePage() {
               )}
 
               {(currentQ.shortcut || currentQ.sol) && (
-                <div
-                  className="space-y-2 rounded-xl border p-4 text-[13px] leading-relaxed"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
-                >
-                  {currentQ.shortcut && (
-                    <div>
-                      <span className="font-bold" style={{ color: 'var(--accent)' }}>Shortcut: </span>
-                      <span>{renderMathText(currentQ.shortcut)}</span>
-                    </div>
-                  )}
-                  {currentQ.sol && (
-                    <div className="whitespace-pre-line" style={{ color: 'var(--text-secondary)' }}>
-                      {renderMathText(currentQ.sol)}
-                    </div>
-                  )}
+                <div className="space-y-2">
+                  <SolutionCard sol={currentQ.sol} shortcut={currentQ.shortcut} />
                   <input
                     type="text"
                     maxLength={240}
@@ -1085,7 +1073,7 @@ export function PracticePage() {
                     placeholder="My note / trick (autosyncs)…"
                     value={questionNotes[currentQ.id] ?? ''}
                     onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
-                    className="input-studio mt-1 w-full px-2.5 py-1.5 text-[11.5px]"
+                    className="input-studio w-full max-w-[74ch] px-3 py-2 text-xs"
                   />
                 </div>
               )}

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, ExternalLink, Search, Star } from 'lucide-react';
 import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
+import { SolutionCard } from '@/components/SolutionCard';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 
@@ -315,12 +316,11 @@ export function VaultPage() {
                     </div>
                     <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
                     {isOpen && (
-                      <div className="space-y-1.5 rounded-lg border p-3 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                      <div className="space-y-1.5 pt-1 text-xs">
                         <div style={{ color: 'var(--success)' }}>
                           <strong>Answer:</strong> {renderMathText(p.opts[p.ans])}
                         </div>
-                        {p.shortcut && <div><strong style={{ color: 'var(--accent)' }}>Shortcut:</strong> {renderMathText(p.shortcut)}</div>}
-                        {p.sol && <div className="whitespace-pre-line" style={{ color: 'var(--text-secondary)' }}>{renderMathText(p.sol)}</div>}
+                        <SolutionCard sol={p.sol} shortcut={p.shortcut} />
                       </div>
                     )}
                   </div>

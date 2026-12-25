@@ -1,26 +1,5 @@
 import { getIstDateStr, type ShadowEntry } from '@/lib/types';
-
-function pdfSafe(raw: string): string {
-  return String(raw ?? '')
-    .replace(/₹/g, 'Rs. ')
-    .replace(/×/g, 'x')
-    .replace(/÷/g, '/')
-    .replace(/−|–|—/g, '-')
-    .replace(/→|⇒/g, '->')
-    .replace(/↔/g, '<->')
-    .replace(/≤/g, '<=')
-    .replace(/≥/g, '>=')
-    .replace(/≠/g, '!=')
-    .replace(/√/g, 'sqrt')
-    .replace(/π/g, 'pi')
-    .replace(/θ/g, 'theta')
-    .replace(/∠/g, 'angle ')
-    .replace(/△/g, 'tri ')
-    .replace(/°/g, ' deg')
-    .replace(/²/g, '^2')
-    .replace(/³/g, '^3')
-    .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, ' ');
-}
+import { pdfSafe } from '@/lib/pdfSafe';
 
 export async function exportMistakesRevisionPdf(
   shadows: ShadowEntry[],

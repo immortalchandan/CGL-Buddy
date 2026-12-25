@@ -226,6 +226,19 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     return () => window.clearInterval(id);
   }, [advanceSectionOrSubmit]);
 
+  useEffect(() => {
+    if (!confirmOpen && !mobPaletteOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (confirmOpen) setConfirmOpen(false);
+        else if (mobPaletteOpen) setMobPaletteOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirmOpen, mobPaletteOpen]);
+
   const goToQuestion = useCallback(
     (nextIdx: number) => {
       if (!curSec || nextIdx < 0 || nextIdx >= curSec.questions.length) return;
@@ -554,6 +567,9 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       {mobPaletteOpen && (
         <div
           className="fixed inset-0 z-50 flex items-end bg-black/50 md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Section palette"
           onClick={() => setMobPaletteOpen(false)}
         >
           <div
@@ -573,8 +589,17 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
 
       {/* Submit Confirmation Modal */}
       {confirmOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isLastSec ? 'Submit Test' : 'Submit Section'}
+          onClick={() => setConfirmOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm space-y-4 rounded-lg border border-slate-300 bg-white p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h2 className="text-base font-bold text-slate-900">
               {isLastSec ? 'Submit Test?' : 'Submit Section & Move Next?'}
             </h2>

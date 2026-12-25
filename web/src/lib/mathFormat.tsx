@@ -12,7 +12,7 @@ const SUB_VARS = new Set([
 // 4. Explicit _{...}
 // 5. Math variable + single digit subscript (e.g. x1, y2, S1, CP1, SP2, M1, D1, W1, t1, r1, L2)
 const MATH_TOKEN_RE =
-  /(\\frac\{[^{}]+\}\{[^{}]+\}|√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ+-]+|_\{[^{}]+\}|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+  /(\\frac\{[^{}]+\}\{[^{}]+\}|√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ+-]+|_\{[^{}]+\}|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
 
 /**
  * Normalizes plain-text ASCII math notations into clean Unicode exam symbols
@@ -85,6 +85,16 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
       return (
         <sub key={idx} className="math-sub">
           {renderInlineNodes(part.slice(2, -1), depth + 1)}
+        </sub>
+      );
+    }
+
+    // Unicode subscripts ₀–₉ rendered with consistent baseline math styling
+    if (/^[₀₁₂₃₄₅₆₇₈₉]+$/.test(part)) {
+      const digits = part.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(ch)));
+      return (
+        <sub key={idx} className="math-sub">
+          {digits}
         </sub>
       );
     }
