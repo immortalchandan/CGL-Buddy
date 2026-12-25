@@ -1,23 +1,35 @@
 {
-  "name": "ARISE CGL \u2014 Adaptive SSC CGL Prep",
-  "short_name": "ARISE CGL",
-  "description": "Offline-capable SSC CGL Tier-1 & Tier-2 exam prep with 6,000+ PYQs, TCS iON CBT Mocks, and Mistake Forensics.",
+  "name": "CGL-Buddy — SSC CGL Prep",
+  "short_name": "CGL-Buddy",
+  "description": "Calm, offline-capable SSC CGL Tier-1 & Tier-2 exam preparation with PYQs, daily mocks, topic practice, and mistake revision.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#05070e",
-  "theme_color": "#000000",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

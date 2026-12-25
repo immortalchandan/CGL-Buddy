@@ -1,16 +1,31 @@
-const CACHE = 'cgl-buddy-v137-calm-quality';
+const CACHE = 'cgl-buddy-v138-pro-ux';
+const MAX_RUNTIME_ENTRIES = 45;
+const NAV_TIMEOUT_MS = 4000;
+const CORE_ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png'];
+
+async function trimRuntimeCache(cache) {
+  try {
+    const keys = await cache.keys();
+    const removable = keys.filter(req => {
+      const p = new URL(req.url).pathname;
+      return !p.endsWith('/index.html') && !p.endsWith('/manifest.json') && !p.endsWith('/icon-192.png') && !p.endsWith('/icon-512.png');
+    });
+    if (removable.length > MAX_RUNTIME_ENTRIES) {
+      const excess = removable.length - MAX_RUNTIME_ENTRIES;
+      await Promise.all(removable.slice(0, excess).map(req => cache.delete(req)));
+    }
+  } catch (_) {}
+}
+
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'
 // state so any user currently taking a mock/DEST/drill is NEVER interrupted mid-test.
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then(async (cache) => {
-      try {
-        const res = await fetch(new Request('./index.html', { cache: 'no-cache' }));
-        if (res && res.ok) await cache.put('./index.html', res);
-      } catch (_) {}
-      await Promise.all(
-        ['./manifest.json', './icon-192.png', './icon-512.png'].map(u => cache.add(u).catch(() => {}))
-      );
+      const res = await fetch(new Request('./index.html', { cache: 'no-cache' }));
+      if (!res || !res.ok) throw new Error('Failed to cache index.html: ' + (res ? res.status : 'no response'));
+      await cache.put('./index.html', res);
+      await Promise.all(CORE_ASSETS.map(u => cache.add(u).catch(() => {})));
     })
   );
 });
@@ -33,20 +48,33 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  // Skip cross-origin requests (includes *.supabase.co API traffic) and sw.js itself
   if (url.origin !== self.location.origin) return;
-  if (url.hostname.endsWith('.supabase.co') || url.pathname.endsWith('/sw.js')) return;
+  if (url.pathname.endsWith('/sw.js')) return;
 
-  const isNav = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  const scopePath = new URL(self.registration.scope).pathname;
+  const isNav = e.request.mode === 'navigate' || url.pathname === scopePath || url.pathname.endsWith('/index.html');
   if (isNav) {
-    e.respondWith(
-      fetch(new Request('./index.html', { cache: 'no-cache' })).then(res => {
+    e.respondWith((async () => {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), NAV_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(new Request('./index.html', {
+          cache: 'no-cache',
+          signal: ctrl ? ctrl.signal : undefined
+        }));
         if (res && res.ok) {
           const clone = res.clone();
           caches.open(CACHE).then(c => c.put('./index.html', clone)).catch(() => {});
+          return res;
         }
-        return res;
-      }).catch(() => caches.match('./index.html').then(r => r || new Response('Offline', { status: 503 })))
-    );
+      } catch (_) {}
+      finally {
+        if (timer) clearTimeout(timer);
+      }
+      const cached = await caches.match('./index.html');
+      return cached || new Response('Offline — please reconnect and reload.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    })());
     return;
   }
 
@@ -55,7 +83,7 @@ self.addEventListener('fetch', (e) => {
       const networkFetch = fetch(e.request).then(res => {
         if (res && res.ok) {
           const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone)).catch(() => {});
+          caches.open(CACHE).then(c => c.put(e.request, clone).then(() => trimRuntimeCache(c))).catch(() => {});
         }
         return res;
       }).catch(() => cached || new Response('', { status: 504, statusText: 'Offline' }));
