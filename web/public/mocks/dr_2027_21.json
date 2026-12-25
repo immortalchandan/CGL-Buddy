@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_21",
+  "title": "Daily Reasoning Sprint 21 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w6_r_csh_055",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +3 positions in the alphabet (wrapping Z→A), how is 'HAPPY' encoded?",
+          "opts": [
+            "KDSSC",
+            "LETTC",
+            "KDSSB",
+            "JCRRA"
+          ],
+          "ans": 2,
+          "shortcut": "Shift each letter +3 (mod 26) ⇒ KDSSB.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +3 to each letter of HAPPY yields KDSSB. Verify 'KDSSB' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +3 (mod 26) ⇒ KDSSB.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_td1_008",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the rule of (16, 3, 117) and (19, 4, 135):",
+          "opts": [
+            "(21, 5, 135)",
+            "(21, 5, 234)",
+            "(21, 5, 144)",
+            "(21, 5, 153)"
+          ],
+          "ans": 2,
+          "shortcut": "(a − b)×9 = c ⇒ (21−5)×9 = 144.",
+          "sol": "Concept: Check constant multiple of the difference (a − b) on both triads.\nStep-by-Step: (21 − 5) × 9 = 144. Therefore, the correct option is '(21, 5, 144)'.\nExam Shortcut: (a − b)×9 = c ⇒ (21−5)×9 = 144.\nCommon Trap: Using (a + b) instead of (a − b) overshoots."
+        },
+        {
+          "id": "w6_r_nsp_041",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the next term (prime-gap series): 16, 18, 21, 26, 33, ?",
+          "opts": [
+            "46",
+            "43",
+            "44",
+            "42"
+          ],
+          "ans": 2,
+          "shortcut": "Gaps are primes 2,3,5,7,11 ⇒ 33+11 = 44.",
+          "sol": "Concept: Check consecutive prime differences (+2, +3, +5, +7, +11…).\nStep-by-Step: Next prime after 7 is 11. Term = 33 + 11 = 44.\nExam Shortcut: Gaps are primes 2,3,5,7,11 ⇒ 33+11 = 44.\nCommon Trap: Adding odd number 9 mistakes prime gaps for odd gaps."
+        },
+        {
+          "id": "w6_r_td1_006",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the rule of (14, 5, 63) and (17, 6, 77):",
+          "opts": [
+            "(19, 7, 182)",
+            "(19, 7, 91)",
+            "(19, 7, 77)",
+            "(19, 7, 84)"
+          ],
+          "ans": 3,
+          "shortcut": "(a − b)×7 = c ⇒ (19−7)×7 = 84.",
+          "sol": "Concept: Check constant multiple of the difference (a − b) on both triads.\nStep-by-Step: (19 − 7) × 7 = 84. Therefore, the correct option is '(19, 7, 84)'.\nExam Shortcut: (a − b)×7 = c ⇒ (19−7)×7 = 84.\nCommon Trap: Using (a + b) instead of (a − b) overshoots."
+        },
+        {
+          "id": "w6_r_cal6_075",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "If 16 February 2026 is a Monday, what weekday falls exactly 128 days later (24 June 2026)?",
+          "opts": [
+            "Wednesday",
+            "Friday",
+            "Sunday",
+            "Thursday"
+          ],
+          "ans": 0,
+          "shortcut": "128 mod 7 = 2 odd days ⇒ Wednesday.",
+          "sol": "Concept: Count modulo-7 remainder strictly from exact elapsed days.\nStep-by-Step: 128 = 7×18 + 2. Move +2 days forward from Monday → Wednesday.\nExam Shortcut: 128 mod 7 = 2 odd days ⇒ Wednesday.\nCommon Trap: Verify February has 29 days in leap years (divisible by 4)."
+        },
+        {
+          "id": "w6_r_cir6_210",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Five friends sit evenly around a circle facing the centre. Moving clockwise: B is immediately after D, C is immediately after B, E is immediately after C, and A sits immediately between E and D. Who sits immediately BEFORE D going clockwise (i.e., immediately clockwise-left)?",
+          "opts": [
+            "B",
+            "C",
+            "E",
+            "A"
+          ],
+          "ans": 3,
+          "shortcut": "Ring: D→B→C→E→A→D ⇒ before D = A.",
+          "sol": "Concept: Fix the first person at 12 o'clock and place each clue clockwise.\nStep-by-Step: Clockwise sequence: D→B→C→E→A→D. Person before D is A.\nExam Shortcut: Ring: D→B→C→E→A→D ⇒ before D = A.\nCommon Trap: Mixing clockwise with anticlockwise swaps neighbour answers."
+        },
+        {
+          "id": "w6_r_csh_061",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +4 positions in the alphabet (wrapping Z→A), how is 'OPERA' encoded?",
+          "opts": [
+            "TUJWF",
+            "RSHUD",
+            "STIVE",
+            "STIVF"
+          ],
+          "ans": 2,
+          "shortcut": "Shift each letter +4 (mod 26) ⇒ STIVE.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +4 to each letter of OPERA yields STIVE. Verify 'STIVE' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +4 (mod 26) ⇒ STIVE.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_cir6_201",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "pattern": "2027 Eduquity · Seating Arrangement",
+          "q": "Five friends sit evenly around a circle facing the centre. Moving clockwise: C is immediately after E, D is immediately after C, B is immediately after D, and A sits immediately between B and E. Who sits immediately BEFORE E going clockwise (i.e., immediately clockwise-left)?",
+          "opts": [
+            "B",
+            "A",
+            "C",
+            "D"
+          ],
+          "ans": 1,
+          "shortcut": "Ring: E→C→D→B→A→E ⇒ before E = A.",
+          "sol": "Concept: Fix the first person at 12 o'clock and place each clue clockwise.\nStep-by-Step: Clockwise sequence: E→C→D→B→A→E. Person before E is A.\nExam Shortcut: Ring: E→C→D→B→A→E ⇒ before E = A.\nCommon Trap: Mixing clockwise with anticlockwise swaps neighbour answers."
+        },
+        {
+          "id": "w6_r_cal6_084",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "If 15 February 2027 is a Monday, what weekday falls exactly 245 days later (18 October 2027)?",
+          "opts": [
+            "Thursday",
+            "Wednesday",
+            "Tuesday",
+            "Monday"
+          ],
+          "ans": 3,
+          "shortcut": "245 mod 7 = 0 odd days ⇒ Monday.",
+          "sol": "Concept: Count modulo-7 remainder strictly from exact elapsed days.\nStep-by-Step: 245 = 7×35 + 0. Move +0 days forward from Monday → Monday.\nExam Shortcut: 245 mod 7 = 0 odd days ⇒ Monday.\nCommon Trap: Verify February has 29 days in leap years (divisible by 4)."
+        },
+        {
+          "id": "w6_r_td3_019",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Identify the triad obeying (5, 5, 20) and (7, 6, 35):",
+          "opts": [
+            "(8, 7, 48)",
+            "(8, 7, 52)",
+            "(8, 7, 46)",
+            "(8, 7, 56)"
+          ],
+          "ans": 0,
+          "shortcut": "a × (b − 1) = c ⇒ 8×6 = 48.",
+          "sol": "Concept: Check factored product rule a·(b − 1) = a·b − a.\nStep-by-Step: 8 × (7 − 1) = 8 × 6 = 48. Therefore, the correct option is '(8, 7, 48)'.\nExam Shortcut: a × (b − 1) = c ⇒ 8×6 = 48. — quickly verifies '(8, 7, 48)' under exam pressure.\nCommon Trap: Computing pure a×b forgets the −a term."
+        },
+        {
+          "id": "w6_r_swp_144",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 13th from the left and Megha is 15th from the right. After swapping places, Kabir becomes 19th from the left. How many people are in the queue?",
+          "opts": [
+            "27",
+            "34",
+            "33",
+            "32"
+          ],
+          "ans": 2,
+          "shortcut": "New left + Old right − 1 = 19+15−1 = 33.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 19 + 15 − 1 = 33.\nExam Shortcut: New left + Old right − 1 = 19+15−1 = 33.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_na6_214",
+          "subject": "Reasoning",
+          "topic": "Number Analogy",
+          "pattern": "2027 Eduquity · Number Analogy",
+          "q": "Select the option related to the third number in the same way as the second is related to the first: 4 : 60 :: 6 : ?",
+          "opts": [
+            "210",
+            "180",
+            "215",
+            "222"
+          ],
+          "ans": 0,
+          "shortcut": "Rule: n → n³ − n ⇒ 6³ − 6 = 210.",
+          "sol": "Concept: Check n³ ± n whenever outputs grow steeply close to perfect cubes.\nStep-by-Step: For 4: 4³ − 4 = 64 − 4 = 60. Applying to 6: 6³ − 6 = 216 − 6 = 210.\nExam Shortcut: Rule: n → n³ − n ⇒ 6³ − 6 = 210.\nCommon Trap: Confusing n³ − n with n³ + n gives 222 instead of 210."
+        },
+        {
+          "id": "w6_r_swp_139",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 8th from the left and Megha is 10th from the right. After swapping places, Kabir becomes 13th from the left. How many people are in the queue?",
+          "opts": [
+            "17",
+            "21",
+            "23",
+            "22"
+          ],
+          "ans": 3,
+          "shortcut": "New left + Old right − 1 = 13+10−1 = 22.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 13 + 10 − 1 = 22.\nExam Shortcut: New left + Old right − 1 = 13+10−1 = 22.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_cal6_078",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "If 19 February 2021 is a Friday, what weekday falls exactly 167 days later (05 August 2021)?",
+          "opts": [
+            "Tuesday",
+            "Thursday",
+            "Wednesday",
+            "Sunday"
+          ],
+          "ans": 1,
+          "shortcut": "167 mod 7 = 6 odd days ⇒ Thursday.",
+          "sol": "Concept: Count modulo-7 remainder strictly from exact elapsed days.\nStep-by-Step: 167 = 7×23 + 6. Move +6 days forward from Friday → Thursday.\nExam Shortcut: 167 mod 7 = 6 odd days ⇒ Thursday.\nCommon Trap: Verify February has 29 days in leap years (divisible by 4)."
+        },
+        {
+          "id": "w6_r_op6_111",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 70 A 5 B 7 C 3 D 17",
+          "opts": [
+            "108",
+            "117",
+            "118",
+            "112"
+          ],
+          "ans": 3,
+          "shortcut": "70÷5×7−3+17 = 112.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 70÷5 = 14; ×7 = 98; −3+17 = 112.\nExam Shortcut: 70÷5×7−3+17 = 112. — quickly verifies '112' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_csh_056",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +4 positions in the alphabet (wrapping Z→A), how is 'INPUT' encoded?",
+          "opts": [
+            "LQSXW",
+            "MRTYY",
+            "MRTYX",
+            "NSUZY"
+          ],
+          "ans": 2,
+          "shortcut": "Shift each letter +4 (mod 26) ⇒ MRTYX.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +4 to each letter of INPUT yields MRTYX. Verify 'MRTYX' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +4 (mod 26) ⇒ MRTYX.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_ns3_036",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Complete the series: 13, 37, 109, 325, ?",
+          "opts": [
+            "977",
+            "970",
+            "975",
+            "973"
+          ],
+          "ans": 3,
+          "shortcut": "×3 − 2 ⇒ 325×3−2 = 973.",
+          "sol": "Concept: Test multiplier ×3 with constant offset −2.\nStep-by-Step: 325 × 3 − 2 = 973. Verify '973' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: ×3 − 2 ⇒ 325×3−2 = 973. — quickly verifies '973' under exam pressure.\nCommon Trap: Pure tripling overshoots by 2 at each step."
+        },
+        {
+          "id": "w6_r_csh_054",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +2 positions in the alphabet (wrapping Z→A), how is 'GIANT' encoded?",
+          "opts": [
+            "IKCPW",
+            "HJBOU",
+            "JLDQW",
+            "IKCPV"
+          ],
+          "ans": 3,
+          "shortcut": "Shift each letter +2 (mod 26) ⇒ IKCPV.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +2 to each letter of GIANT yields IKCPV. Verify 'IKCPV' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +2 (mod 26) ⇒ IKCPV.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_cl6_229",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "If today is Friday, what day of the week will it be exactly 80 days from today?",
+          "opts": [
+            "Wednesday",
+            "Monday",
+            "Saturday",
+            "Tuesday"
+          ],
+          "ans": 1,
+          "shortcut": "80 mod 7 = 3 ⇒ Friday + 3d = Monday.",
+          "sol": "Concept: Divide days by 7 and advance only by the remainder (odd days).\nStep-by-Step: 80 = 7×11 + 3. Counting 3 day(s) past Friday gives Monday.\nExam Shortcut: 80 mod 7 = 3 ⇒ Friday + 3d = Monday.\nCommon Trap: Forgetting to mod by 7 or counting backwards yields the wrong weekday."
+        },
+        {
+          "id": "w6_r_csh_067",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +5 positions in the alphabet (wrapping Z→A), how is 'UNITY' encoded?",
+          "opts": [
+            "ATOZE",
+            "ZSNYE",
+            "ZSNYD",
+            "YRMXC"
+          ],
+          "ans": 2,
+          "shortcut": "Shift each letter +5 (mod 26) ⇒ ZSNYD.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +5 to each letter of UNITY yields ZSNYD. Verify 'ZSNYD' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +5 (mod 26) ⇒ ZSNYD.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_op6_122",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 100 A 4 B 3 C 2 D 28",
+          "opts": [
+            "105",
+            "101",
+            "106",
+            "97"
+          ],
+          "ans": 1,
+          "shortcut": "100÷4×3−2+28 = 101.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 100÷4 = 25; ×3 = 75; −2+28 = 101.\nExam Shortcut: 100÷4×3−2+28 = 101. — quickly verifies '101' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_td2_016",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the set matching (14, 7, 63) and (16, 8, 80):",
+          "opts": [
+            "(18, 9, 333)",
+            "(18, 9, 99)",
+            "(18, 9, 95)",
+            "(18, 9, 102)"
+          ],
+          "ans": 1,
+          "shortcut": "b² + a = c ⇒ 9²+18 = 99.",
+          "sol": "Concept: Don't assume only the first number gets squared — test b² + a too.\nStep-by-Step: 9² + 18 = 81 + 18 = 99. Therefore, the correct option is '(18, 9, 99)'.\nExam Shortcut: b² + a = c ⇒ 9²+18 = 99. — quickly verifies '(18, 9, 99)' under exam pressure.\nCommon Trap: Squaring a instead of b gives a classic wrong option."
+        },
+        {
+          "id": "w6_r_swp_152",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 21th from the left and Megha is 14th from the right. After swapping places, Kabir becomes 27th from the left. How many people are in the queue?",
+          "opts": [
+            "40",
+            "41",
+            "39",
+            "34"
+          ],
+          "ans": 0,
+          "shortcut": "New left + Old right − 1 = 27+14−1 = 40.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 27 + 14 − 1 = 40.\nExam Shortcut: New left + Old right − 1 = 27+14−1 = 40.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_dir6_129",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A hiker walks 7 km South, turns 90° right toward West, and walks 24 km. Find the straight-line distance from camp to her final spot.",
+          "opts": [
+            "31 km",
+            "29 km",
+            "22 km",
+            "25 km"
+          ],
+          "ans": 3,
+          "shortcut": "√(7²+24²) = 25 km.",
+          "sol": "Concept: Right-angle legs form a hypotenuse distance: d = √(x² + y²).\nStep-by-Step: d = √(49 + 576) = √625 = 25 km.\nExam Shortcut: √(7²+24²) = 25 km. — quickly verifies '25 km' under exam pressure.\nCommon Trap: Total path 31 km is NOT straight-line displacement."
+        },
+        {
+          "id": "w6_r_op6_112",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 90 A 6 B 3 C 4 D 18",
+          "opts": [
+            "55",
+            "59",
+            "67",
+            "64"
+          ],
+          "ans": 1,
+          "shortcut": "90÷6×3−4+18 = 59.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 90÷6 = 15; ×3 = 45; −4+18 = 59.\nExam Shortcut: 90÷6×3−4+18 = 59. — quickly verifies '59' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        }
+      ]
+    }
+  ]
+}

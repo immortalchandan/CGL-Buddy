@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_24",
+  "title": "Daily Reasoning Sprint 24 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w6_r_op6_103",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 18 A 3 B 4 C 3 D 9",
+          "opts": [
+            "35",
+            "30",
+            "26",
+            "36"
+          ],
+          "ans": 1,
+          "shortcut": "18÷3×4−3+9 = 30.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 18÷3 = 6; ×4 = 24; −3+9 = 30.\nExam Shortcut: 18÷3×4−3+9 = 30. — quickly verifies '30' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_ns3_028",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Complete the series: 5, 13, 37, 109, ?",
+          "opts": [
+            "327",
+            "322",
+            "325",
+            "329"
+          ],
+          "ans": 2,
+          "shortcut": "×3 − 2 ⇒ 109×3−2 = 325.",
+          "sol": "Concept: Test multiplier ×3 with constant offset −2.\nStep-by-Step: 109 × 3 − 2 = 325. Verify '325' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: ×3 − 2 ⇒ 109×3−2 = 325. — quickly verifies '325' under exam pressure.\nCommon Trap: Pure tripling overshoots by 2 at each step."
+        },
+        {
+          "id": "w6_r_dir6_128",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A hiker walks 5 km East, turns 90° right toward South, and walks 12 km. Find the straight-line distance from camp to her final spot.",
+          "opts": [
+            "17 km",
+            "10 km",
+            "16 km",
+            "13 km"
+          ],
+          "ans": 3,
+          "shortcut": "√(5²+12²) = 13 km.",
+          "sol": "Concept: Right-angle legs form a hypotenuse distance: d = √(x² + y²).\nStep-by-Step: d = √(25 + 144) = √169 = 13 km.\nExam Shortcut: √(5²+12²) = 13 km. — quickly verifies '13 km' under exam pressure.\nCommon Trap: Total path 17 km is NOT straight-line displacement."
+        },
+        {
+          "id": "w6_r_td1_004",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the rule of (12, 3, 45) and (15, 4, 55):",
+          "opts": [
+            "(17, 5, 110)",
+            "(17, 5, 55)",
+            "(17, 5, 60)",
+            "(17, 5, 65)"
+          ],
+          "ans": 2,
+          "shortcut": "(a − b)×5 = c ⇒ (17−5)×5 = 60.",
+          "sol": "Concept: Check constant multiple of the difference (a − b) on both triads.\nStep-by-Step: (17 − 5) × 5 = 60. Therefore, the correct option is '(17, 5, 60)'.\nExam Shortcut: (a − b)×5 = c ⇒ (17−5)×5 = 60.\nCommon Trap: Using (a + b) instead of (a − b) overshoots."
+        },
+        {
+          "id": "w6_r_csh_062",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +5 positions in the alphabet (wrapping Z→A), how is 'PLANT' encoded?",
+          "opts": [
+            "UQFSY",
+            "VRGTZ",
+            "UQFSZ",
+            "TPERX"
+          ],
+          "ans": 0,
+          "shortcut": "Shift each letter +5 (mod 26) ⇒ UQFSY.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +5 to each letter of PLANT yields UQFSY. Verify 'UQFSY' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +5 (mod 26) ⇒ UQFSY.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_op6_109",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 36 A 3 B 5 C 5 D 15",
+          "opts": [
+            "80",
+            "66",
+            "70",
+            "75"
+          ],
+          "ans": 2,
+          "shortcut": "36÷3×5−5+15 = 70.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 36÷3 = 12; ×5 = 60; −5+15 = 70.\nExam Shortcut: 36÷3×5−5+15 = 70. — quickly verifies '70' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_op6_106",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 54 A 6 B 7 C 2 D 12",
+          "opts": [
+            "78",
+            "77",
+            "69",
+            "73"
+          ],
+          "ans": 3,
+          "shortcut": "54÷6×7−2+12 = 73.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 54÷6 = 9; ×7 = 63; −2+12 = 73.\nExam Shortcut: 54÷6×7−2+12 = 73. — quickly verifies '73' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_clk6_089",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At 03:10, calculate the exact smaller angle (in degrees) between the clock's hour and minute hands.",
+          "opts": [
+            "45°",
+            "35°",
+            "30°",
+            "40°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(3) − 5.5(10)| ⇒ 35°.",
+          "sol": "Concept: θ = |30H − 5.5M| (use smaller of θ and 360° − θ).\nStep-by-Step: Hour = 95°, Minute = 60°. Smaller gap = 35°.\nExam Shortcut: |30(3) − 5.5(10)| ⇒ 35°. — quickly verifies '35°' under exam pressure.\nCommon Trap: Forgetting the hour hand's 0.5°/min advance skews the result."
+        },
+        {
+          "id": "w6_r_csh_052",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "If every letter in a secret code shifts forward by +5 positions in the alphabet (wrapping Z→A), how is 'EQUIP' encoded?",
+          "opts": [
+            "JVZNV",
+            "JVZNU",
+            "KWAOV",
+            "IUYMT"
+          ],
+          "ans": 1,
+          "shortcut": "Shift each letter +5 (mod 26) ⇒ JVZNU.",
+          "sol": "Concept: Apply uniform Caesar shift +k cyclically modulo 26.\nStep-by-Step: Applying +5 to each letter of EQUIP yields JVZNU. Verify 'JVZNU' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Shift each letter +5 (mod 26) ⇒ JVZNU.\nCommon Trap: Check wrap-around cleanly past Z back to A."
+        },
+        {
+          "id": "w6_r_op6_104",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Using code A='÷', B='×', C='−', D='+', compute: 28 A 4 B 5 C 4 D 10",
+          "opts": [
+            "46",
+            "49",
+            "37",
+            "41"
+          ],
+          "ans": 3,
+          "shortcut": "28÷4×5−4+10 = 41.",
+          "sol": "Concept: Replace letter operators FIRST, then execute BODMAS strictly.\nStep-by-Step: 28÷4 = 7; ×5 = 35; −4+10 = 41.\nExam Shortcut: 28÷4×5−4+10 = 41. — quickly verifies '41' under exam pressure.\nCommon Trap: Check '+' and '−' signs before combining final terms."
+        },
+        {
+          "id": "w6_r_swp_150",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 19th from the left and Megha is 12th from the right. After swapping places, Kabir becomes 27th from the left. How many people are in the queue?",
+          "opts": [
+            "38",
+            "39",
+            "37",
+            "30"
+          ],
+          "ans": 0,
+          "shortcut": "New left + Old right − 1 = 27+12−1 = 38.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 27 + 12 − 1 = 38.\nExam Shortcut: New left + Old right − 1 = 27+12−1 = 38.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_na6_221",
+          "subject": "Reasoning",
+          "topic": "Number Analogy",
+          "pattern": "2027 Eduquity · Number Analogy",
+          "q": "Select the option related to the third number in the same way as the second is related to the first: 11 : 1320 :: 13 : ?",
+          "opts": [
+            "2210",
+            "2196",
+            "2184",
+            "2028"
+          ],
+          "ans": 2,
+          "shortcut": "Rule: n → n³ − n ⇒ 13³ − 13 = 2184.",
+          "sol": "Concept: Check n³ ± n whenever outputs grow steeply close to perfect cubes.\nStep-by-Step: For 11: 11³ − 11 = 1331 − 11 = 1320. Applying to 13: 13³ − 13 = 2197 − 13 = 2184.\nExam Shortcut: Rule: n → n³ − n ⇒ 13³ − 13 = 2184.\nCommon Trap: Confusing n³ − n with n³ + n gives 2210 instead of 2184."
+        },
+        {
+          "id": "w6_r_ns3_032",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Complete the series: 9, 25, 73, 217, ?",
+          "opts": [
+            "653",
+            "649",
+            "646",
+            "651"
+          ],
+          "ans": 1,
+          "shortcut": "×3 − 2 ⇒ 217×3−2 = 649.",
+          "sol": "Concept: Test multiplier ×3 with constant offset −2.\nStep-by-Step: 217 × 3 − 2 = 649. Verify '649' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: ×3 − 2 ⇒ 217×3−2 = 649. — quickly verifies '649' under exam pressure.\nCommon Trap: Pure tripling overshoots by 2 at each step."
+        },
+        {
+          "id": "w6_r_clk6_100",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At 02:50, calculate the exact smaller angle (in degrees) between the clock's hour and minute hands.",
+          "opts": [
+            "155°",
+            "145°",
+            "240°",
+            "150°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(2) − 5.5(50)| ⇒ 145°.",
+          "sol": "Concept: θ = |30H − 5.5M| (use smaller of θ and 360° − θ).\nStep-by-Step: Hour = 85°, Minute = 300°. Smaller gap = 145°.\nExam Shortcut: |30(2) − 5.5(50)| ⇒ 145°. — quickly verifies '145°' under exam pressure.\nCommon Trap: Forgetting the hour hand's 0.5°/min advance skews the result."
+        },
+        {
+          "id": "w6_r_swp_140",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 9th from the left and Megha is 11th from the right. After swapping places, Kabir becomes 15th from the left. How many people are in the queue?",
+          "opts": [
+            "24",
+            "26",
+            "25",
+            "19"
+          ],
+          "ans": 2,
+          "shortcut": "New left + Old right − 1 = 15+11−1 = 25.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 15 + 11 − 1 = 25.\nExam Shortcut: New left + Old right − 1 = 15+11−1 = 25.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_sy6_187",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Syllogism",
+          "q": "Statements: No whale is a reptile. All snakes are reptiles. Which conclusion definitely follows?",
+          "opts": [
+            "All reptiles are snakes",
+            "Some whales are snakes",
+            "All whales are snakes",
+            "No whale is a snake"
+          ],
+          "ans": 3,
+          "shortcut": "Disjoint sets keep subsets disjoint.",
+          "sol": "Concept: Verify every conclusion against all valid Venn diagrams.\nStep-by-Step: Disjoint sets keep subsets disjoint. Hence 'No whale is a snake'.\nExam Shortcut: Disjoint sets keep subsets disjoint.\nCommon Trap: Never assume the converse of 'All A are B' is 'All B are A'."
+        },
+        {
+          "id": "w6_r_ser_155",
+          "subject": "Reasoning",
+          "topic": "Rule Compliance (Eduquity)",
+          "pattern": "2027 Eduquity · Rule Compliance (Eduquity)",
+          "q": "An invoice code passes audit ONLY if: (i) starts with 2, (ii) ends with an ODD digit, (iii) contains NO zero, and (iv) digit sum is divisible by 3. Which code passes?",
+          "opts": [
+            "212349",
+            "212342",
+            "312349",
+            "212309"
+          ],
+          "ans": 0,
+          "shortcut": "Start=2, odd end, no 0, sum%3==0 ⇒ 212349.",
+          "sol": "Concept: Eliminate options instantly using first-digit, parity, and zero checks.\nStep-by-Step: 212349 starts with 2, ends in odd 9, avoids zero, and sums to 21 (÷3).\nExam Shortcut: Start=2, odd end, no 0, sum%3==0 ⇒ 212349.\nCommon Trap: Skipping the 'no zero' or divisibility check leaves multiple traps."
+        },
+        {
+          "id": "w6_r_dir6_127",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A hiker walks 8 km North, turns 90° right toward East, and walks 15 km. Find the straight-line distance from camp to her final spot.",
+          "opts": [
+            "23 km",
+            "14 km",
+            "17 km",
+            "21 km"
+          ],
+          "ans": 2,
+          "shortcut": "√(8²+15²) = 17 km.",
+          "sol": "Concept: Right-angle legs form a hypotenuse distance: d = √(x² + y²).\nStep-by-Step: d = √(64 + 225) = √289 = 17 km.\nExam Shortcut: √(8²+15²) = 17 km. — quickly verifies '17 km' under exam pressure.\nCommon Trap: Total path 23 km is NOT straight-line displacement."
+        },
+        {
+          "id": "w6_r_sy6_189",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Syllogism",
+          "q": "Statements: Some coins are gold. No gold item is cheap. Which conclusion definitely follows?",
+          "opts": [
+            "All coins are gold",
+            "Some coins are not cheap",
+            "No coin is cheap",
+            "All cheap items are coins"
+          ],
+          "ans": 1,
+          "shortcut": "Gold-overlapping coins cannot be cheap.",
+          "sol": "Concept: Verify every conclusion against all valid Venn diagrams.\nStep-by-Step: Gold-overlapping coins cannot be cheap. Hence 'Some coins are not cheap'.\nExam Shortcut: Gold-overlapping coins cannot be cheap.\nCommon Trap: Never assume the converse of 'All A are B' is 'All B are A'."
+        },
+        {
+          "id": "w6_r_td2_012",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the set matching (10, 3, 19) and (12, 4, 28):",
+          "opts": [
+            "(14, 5, 42)",
+            "(14, 5, 35)",
+            "(14, 5, 201)",
+            "(14, 5, 39)"
+          ],
+          "ans": 3,
+          "shortcut": "b² + a = c ⇒ 5²+14 = 39.",
+          "sol": "Concept: Don't assume only the first number gets squared — test b² + a too.\nStep-by-Step: 5² + 14 = 25 + 14 = 39. Therefore, the correct option is '(14, 5, 39)'.\nExam Shortcut: b² + a = c ⇒ 5²+14 = 39. — quickly verifies '(14, 5, 39)' under exam pressure.\nCommon Trap: Squaring a instead of b gives a classic wrong option."
+        },
+        {
+          "id": "w6_r_swp_149",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a queue, Kabir is 18th from the left and Megha is 11th from the right. After swapping places, Kabir becomes 25th from the left. How many people are in the queue?",
+          "opts": [
+            "28",
+            "35",
+            "36",
+            "34"
+          ],
+          "ans": 1,
+          "shortcut": "New left + Old right − 1 = 25+11−1 = 35.",
+          "sol": "Concept: After swapping, Kabir occupies Megha's exact old spot ⇒ Total = Kabir's new Left + Megha's old Right − 1.\nStep-by-Step: Total = 25 + 11 − 1 = 35.\nExam Shortcut: New left + Old right − 1 = 25+11−1 = 35.\nCommon Trap: Forgetting to subtract 1 double-counts the shared seat."
+        },
+        {
+          "id": "w6_r_cal6_069",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "If 10 February 2020 is a Monday, what weekday falls exactly 50 days later (31 March 2020)?",
+          "opts": [
+            "Saturday",
+            "Monday",
+            "Friday",
+            "Tuesday"
+          ],
+          "ans": 3,
+          "shortcut": "50 mod 7 = 1 odd days ⇒ Tuesday.",
+          "sol": "Concept: Count modulo-7 remainder strictly from exact elapsed days.\nStep-by-Step: 50 = 7×7 + 1. Move +1 days forward from Monday → Tuesday.\nExam Shortcut: 50 mod 7 = 1 odd days ⇒ Tuesday.\nCommon Trap: Verify February has 29 days in leap years (divisible by 4)."
+        },
+        {
+          "id": "w6_r_td1_002",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Find the triad matching the rule of (10, 5, 15) and (13, 6, 21):",
+          "opts": [
+            "(15, 7, 27)",
+            "(15, 7, 21)",
+            "(15, 7, 24)",
+            "(15, 7, 66)"
+          ],
+          "ans": 2,
+          "shortcut": "(a − b)×3 = c ⇒ (15−7)×3 = 24.",
+          "sol": "Concept: Check constant multiple of the difference (a − b) on both triads.\nStep-by-Step: (15 − 7) × 3 = 24. Therefore, the correct option is '(15, 7, 24)'.\nExam Shortcut: (a − b)×3 = c ⇒ (15−7)×3 = 24.\nCommon Trap: Using (a + b) instead of (a − b) overshoots."
+        },
+        {
+          "id": "w6_r_clk6_101",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At 03:20, calculate the exact smaller angle (in degrees) between the clock's hour and minute hands.",
+          "opts": [
+            "23°",
+            "30°",
+            "25°",
+            "20°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(3) − 5.5(20)| ⇒ 20°.",
+          "sol": "Concept: θ = |30H − 5.5M| (use smaller of θ and 360° − θ).\nStep-by-Step: Hour = 100°, Minute = 120°. Smaller gap = 20°.\nExam Shortcut: |30(3) − 5.5(20)| ⇒ 20°. — quickly verifies '20°' under exam pressure.\nCommon Trap: Forgetting the hour hand's 0.5°/min advance skews the result."
+        },
+        {
+          "id": "w6_r_clk6_088",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "At 02:30, calculate the exact smaller angle (in degrees) between the clock's hour and minute hands.",
+          "opts": [
+            "110°",
+            "115°",
+            "120°",
+            "105°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(2) − 5.5(30)| ⇒ 105°.",
+          "sol": "Concept: θ = |30H − 5.5M| (use smaller of θ and 360° − θ).\nStep-by-Step: Hour = 75°, Minute = 180°. Smaller gap = 105°.\nExam Shortcut: |30(2) − 5.5(30)| ⇒ 105°. — quickly verifies '105°' under exam pressure.\nCommon Trap: Forgetting the hour hand's 0.5°/min advance skews the result."
+        }
+      ]
+    }
+  ]
+}

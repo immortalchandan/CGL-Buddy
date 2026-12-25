@@ -219,7 +219,20 @@ export function MistakesPage() {
               </div>
 
               <div className="space-y-2.5">
-                {filtered.map((s) => {
+                {filtered.length === 0 ? (
+                  <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+                    <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                      No mistakes match these filters.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => { setSubjFilter(''); setTagFilter(''); }}
+                      className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                    >
+                      Reset filters
+                    </button>
+                  </div>
+                ) : filtered.map((s) => {
                   const open = retryingId === s.id;
                   const streak = s.fixStreak ?? 0;
                   return (

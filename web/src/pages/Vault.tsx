@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ExternalLink, Printer, Search, Star } from 'lucide-react';
+import { ArrowRight, Copy, ExternalLink, Printer, Search, Star } from 'lucide-react';
+import { emitToast } from '@/components/ToastHost';
 import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
@@ -259,6 +260,21 @@ export function VaultPage() {
               <div className="skeleton h-24" />
               <div className="skeleton h-24" />
             </div>
+          ) : filteredPyqs.length === 0 ? (
+            <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+              <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                No PYQs match your search or chapter filter.
+              </p>
+              {(qText || topicFilter) && (
+                <button
+                  type="button"
+                  onClick={() => { setQText(''); setTopicFilter(''); setLimit(20); }}
+                  className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
           ) : (
             <div className="space-y-2.5">
               {filteredPyqs.slice(0, limit).map((p) => {
@@ -505,6 +521,19 @@ export function VaultPage() {
               <div className="skeleton h-24" />
               <div className="skeleton h-24" />
             </div>
+          ) : formulaEntries.length === 0 ? (
+            <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+              <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                No formulas match &ldquo;{fQuery}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => setFQuery('')}
+                className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                Reset filters
+              </button>
+            </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {formulaEntries.map((f, i) => (
@@ -523,7 +552,7 @@ export function VaultPage() {
                     </div>
                     {f.tip && <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{f.tip}</p>}
                   </div>
-                  <div className="pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() =>
@@ -533,6 +562,19 @@ export function VaultPage() {
                     >
                       Drill Pattern
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(`${f.topic} (${f.typeName}): ${f.formula}`);
+                        emitToast('Formula copied', 'success');
+                      }}
+                      className="btn-ghost inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium"
+                      aria-label={`Copy formula for ${f.typeName}`}
+                      title="Copy formula"
+                    >
+                      <Copy className="h-3 w-3" aria-hidden="true" />
+                      Copy
                     </button>
                   </div>
                 </div>

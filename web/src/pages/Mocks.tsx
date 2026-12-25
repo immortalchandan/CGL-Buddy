@@ -1130,7 +1130,7 @@ export function Mocks() {
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                30 Tier-1 · 6 Tier-2 · 20 Quant · 20 Reasoning (76 papers · 4,900 unique Qs). Every question includes full 4-part beginner solutions.
+                32 Tier-1 · 7 Tier-2 · 25 Quant · 25 Reasoning (89 papers · 5,500 unique Qs). Every question includes full 4-part beginner solutions.
               </p>
             </div>
             <div

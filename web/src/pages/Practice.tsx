@@ -1454,9 +1454,22 @@ export function PracticePage() {
             Could not reach online question bank right now. Try Pinnacle (offline-ready) or reload.
           </p>
         ) : visibleChapters.length === 0 ? (
-          <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-            No matching chapters found.
-          </p>
+          <div className="space-y-2.5 py-6 text-center">
+            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+              No matching chapters found.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setChapterQuery('');
+                setMasteryFilter('all');
+                setShowAllChapters(true);
+              }}
+              className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              Reset filters
+            </button>
+          </div>
         ) : (
           <>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

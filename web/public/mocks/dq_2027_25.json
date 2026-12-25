@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_25",
+  "title": "Daily Quant Sprint 25 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w6_q_dia_127",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "How many distinct diagonals can be drawn inside a convex 12-sided polygon?",
+          "opts": [
+            "52",
+            "57",
+            "54",
+            "66"
+          ],
+          "ans": 2,
+          "shortcut": "n(n−3)/2 = 12×9/2 = 54.",
+          "sol": "Concept: Diagonals of an n-gon = n(n − 3) / 2.\nStep-by-Step: 12 × (12 − 3) / 2 = 108/2 = 54.\nExam Shortcut: n(n−3)/2 = 12×9/2 = 54. — quickly verifies '54' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 66 counts polygon sides as diagonals."
+        },
+        {
+          "id": "w6_q_bat_069",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "A batsman averages 38 runs across 9 innings. If he scores 78 runs in his next inning, what is his NEW batting average?",
+          "opts": [
+            "58",
+            "41",
+            "42",
+            "43.5"
+          ],
+          "ans": 2,
+          "shortcut": "38 + (78−38)/10 = 42.",
+          "sol": "Concept: Deviation shortcut: New Avg = Old Avg + (New Score − Old Avg) / (n + 1).\nStep-by-Step: Surplus above old avg = 78 − 38 = 40. Spread over 10 innings ⇒ 42.\nExam Shortcut: 38 + (78−38)/10 = 42. — quickly verifies '42' under exam pressure.\nCommon Trap: Averaging (38+78)/2 treats 1 new inning equal to 9 prior innings."
+        },
+        {
+          "id": "w6_q_tcp_161",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate the exact value of: sin²54° + sin²36° + tan 54° · tan 36°.",
+          "opts": [
+            "1",
+            "0",
+            "√3",
+            "2"
+          ],
+          "ans": 3,
+          "shortcut": "Pair sums: 1 + 1 = 2.",
+          "sol": "Concept: For complementary angles (A + B = 90°): sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: 54° + 36° = 90°. So sin²54°+cos²54° = 1 and tan 54°·cot 54° = 1. Sum = 2.\nExam Shortcut: Pair sums: 1 + 1 = 2. — quickly verifies '2' under exam pressure.\nCommon Trap: Misreading '+' as '×' yields 1 instead of 2."
+        },
+        {
+          "id": "w6_q_hyc_061",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the Compound Interest (in ₹) on ₹20,000 for 1 year at 20% per annum when compounded HALF-YEARLY.",
+          "opts": [
+            "₹4,400",
+            "₹4,100",
+            "₹4,200",
+            "₹4,000"
+          ],
+          "ans": 2,
+          "shortcut": "Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹4,200.",
+          "sol": "Concept: Half-yearly compounding halves the annual rate (R/2) and doubles the periods (2T).\nStep-by-Step: Per half-year rate = 10%. Effective 1-yr rate = 10+10+(10²/100) = 21%. CI = ₹4,200.\nExam Shortcut: Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹4,200.\nCommon Trap: Applying 20% once yields annual SI ₹4,000, missing half-year compounding."
+        },
+        {
+          "id": "w6_q_cer_213",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "What single effective percentage equals compound interest at 13% per annum compounded annually for 2 years?",
+          "opts": [
+            "27.69%",
+            "27.3%",
+            "26%",
+            "28.19%"
+          ],
+          "ans": 0,
+          "shortcut": "2r + r²/100 = 26 + 1.69 = 27.69%.",
+          "sol": "Concept: Two successive percentage increases of r% give effective rate = 2r + r²/100.\nStep-by-Step: 2(13) + (13²)/100 = 26 + 1.69 = 27.69%.\nExam Shortcut: 2r + r²/100 = 26 + 1.69 = 27.69%.\nCommon Trap: Simple doubling (26%) misses the interest-on-interest term r²/100."
+        },
+        {
+          "id": "w6_q_bat_076",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "A batsman averages 45 runs across 8 innings. If he scores 90 runs in his next inning, what is his NEW batting average?",
+          "opts": [
+            "50",
+            "51.5",
+            "49",
+            "67.5"
+          ],
+          "ans": 0,
+          "shortcut": "45 + (90−45)/9 = 50.",
+          "sol": "Concept: Deviation shortcut: New Avg = Old Avg + (New Score − Old Avg) / (n + 1).\nStep-by-Step: Surplus above old avg = 90 − 45 = 45. Spread over 9 innings ⇒ 50.\nExam Shortcut: 45 + (90−45)/9 = 50. — quickly verifies '50' under exam pressure.\nCommon Trap: Averaging (45+90)/2 treats 1 new inning equal to 8 prior innings."
+        },
+        {
+          "id": "w6_q_sdab_103",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If a + b = 14 and a − b = 6, find the exact product ab.",
+          "opts": [
+            "84",
+            "44",
+            "58",
+            "40"
+          ],
+          "ans": 3,
+          "shortcut": "(14² − 6²)/4 = 40.",
+          "sol": "Concept: Algebraic identity: (a + b)² − (a − b)² = 4ab.\nStep-by-Step: ab = (196 − 36) / 4 = 160/4 = 40.\nExam Shortcut: (14² − 6²)/4 = 40. — quickly verifies '40' under exam pressure.\nCommon Trap: Dividing by 2 instead of 4 computes 2ab instead of ab."
+        },
+        {
+          "id": "w6_q_fop_055",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Calculate the exact fourth proportional to 9, 18, and 16.",
+          "opts": [
+            "37",
+            "43",
+            "28",
+            "32"
+          ],
+          "ans": 3,
+          "shortcut": "(b×c)/a = (18×16)/9 = 32.",
+          "sol": "Concept: In a : b :: c : d, fourth proportional d = (b × c) / a.\nStep-by-Step: d = (18 × 16) / 9 = 288/9 = 32.\nExam Shortcut: (b×c)/a = (18×16)/9 = 32. — quickly verifies '32' under exam pressure.\nCommon Trap: Multiplying a×b instead of b×c flips the outer and inner terms."
+        },
+        {
+          "id": "w6_q_mdh_027",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "20 technicians working 6 hours/day finish a wiring project in 18 days. How many days will 15 technicians working 8 hours/day need for the identical project?",
+          "opts": [
+            "16 days",
+            "20 days",
+            "24 days",
+            "18 days"
+          ],
+          "ans": 3,
+          "shortcut": "D₂ = (20×18×6) ÷ (15×8) = 18 days.",
+          "sol": "Concept: Constant work implies M₁·D₁·H₁ = M₂·D₂·H₂.\nStep-by-Step: Total man-hours = 2160. Divide by 15×8 = 120 ⇒ 18 days.\nExam Shortcut: D₂ = (20×18×6) ÷ (15×8) = 18 days.\nCommon Trap: Dropping daily hours from either side produces the wrong day count."
+        },
+        {
+          "id": "w6_q_evn_200",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "What is the exact sum of the first 16 positive EVEN natural numbers (2 + 4 + 6 + …)?",
+          "opts": [
+            "274",
+            "240",
+            "272",
+            "256"
+          ],
+          "ans": 2,
+          "shortcut": "n(n + 1) = 16 × 17 = 272.",
+          "sol": "Concept: Sum of first n positive even natural numbers is n(n + 1).\nStep-by-Step: S = 16 × (16 + 1) = 16 × 17 = 272.\nExam Shortcut: n(n + 1) = 16 × 17 = 272. — quickly verifies '272' under exam pressure.\nCommon Trap: Using n² = 256 computes the sum of the first 16 ODD numbers instead."
+        },
+        {
+          "id": "w6_q_am3_099",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x − 1/x = 8, compute the exact value of x³ − 1/x³.",
+          "opts": [
+            "488",
+            "536",
+            "538",
+            "512"
+          ],
+          "ans": 1,
+          "shortcut": "k³ + 3k = 8³ + 3(8) = 536.",
+          "sol": "Concept: Identity: (x − 1/x)³ = x³ − 1/x³ − 3(x − 1/x) ⇒ x³ − 1/x³ = k³ + 3k.\nStep-by-Step: 8³ + 3×8 = 512 + 24 = 536.\nExam Shortcut: k³ + 3k = 8³ + 3(8) = 536. — quickly verifies '536' under exam pressure.\nCommon Trap: Subtracting 3k yields 488, which applies to x + 1/x = 8."
+        },
+        {
+          "id": "w6_q_cmp_009",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "An article costs a retailer ₹1,400. What marked price should he print so that even after offering a 30% discount he earns a 12% profit?",
+          "opts": [
+            "₹1,988",
+            "₹2,280",
+            "₹2,190",
+            "₹2,240"
+          ],
+          "ans": 3,
+          "shortcut": "MP = 1400 × (100+12)/(100−30) = ₹2,240.",
+          "sol": "Concept: Golden ratio: CP / MP = (100 − Discount%) / (100 + Profit%).\nStep-by-Step: MP = 1400 × 112/70 = ₹2,240.\nExam Shortcut: MP = 1400 × (100+12)/(100−30) = ₹2,240.\nCommon Trap: Simply adding 30+12% gives ₹1,988, ignoring discount applies on MP."
+        },
+        {
+          "id": "w6_q_odd_187",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Calculate the exact sum of the first 12 positive ODD natural numbers (1 + 3 + 5 + …).",
+          "opts": [
+            "144",
+            "156",
+            "132",
+            "147"
+          ],
+          "ans": 0,
+          "shortcut": "Sum of first n odds = n² = 12² = 144.",
+          "sol": "Concept: Sum of first n odd natural numbers is always n² (first n evens = n(n + 1)).\nStep-by-Step: S = 12² = 144.\nExam Shortcut: Sum of first n odds = n² = 12² = 144.\nCommon Trap: Computing 12×(12+1)=156 gives the sum of the first 12 EVEN numbers."
+        },
+        {
+          "id": "w6_q_sdab_101",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If a + b = 10 and a − b = 4, find the exact product ab.",
+          "opts": [
+            "25",
+            "21",
+            "40",
+            "29"
+          ],
+          "ans": 1,
+          "shortcut": "(10² − 4²)/4 = 21.",
+          "sol": "Concept: Algebraic identity: (a + b)² − (a − b)² = 4ab.\nStep-by-Step: ab = (100 − 16) / 4 = 84/4 = 21.\nExam Shortcut: (10² − 4²)/4 = 21. — quickly verifies '21' under exam pressure.\nCommon Trap: Dividing by 2 instead of 4 computes 2ab instead of ab."
+        },
+        {
+          "id": "w6_q_dia_122",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "How many distinct diagonals can be drawn inside a convex 6-sided polygon?",
+          "opts": [
+            "9",
+            "15",
+            "12",
+            "7"
+          ],
+          "ans": 0,
+          "shortcut": "n(n−3)/2 = 6×3/2 = 9.",
+          "sol": "Concept: Diagonals of an n-gon = n(n − 3) / 2.\nStep-by-Step: 6 × (6 − 3) / 2 = 18/2 = 9. Verify '9' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n(n−3)/2 = 6×3/2 = 9. — quickly verifies '9' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 15 counts polygon sides as diagonals."
+        },
+        {
+          "id": "w6_q_csa_152",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the total surface area (in cm²) of a solid cube of edge length 12 cm?",
+          "opts": [
+            "888 cm²",
+            "864 cm²",
+            "1728 cm²",
+            "576 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "6 × 12² = 864 cm².",
+          "sol": "Concept: A cube has 6 congruent square faces ⇒ TSA = 6a².\nStep-by-Step: 6 × (12 × 12) = 6 × 144 = 864 cm².\nExam Shortcut: 6 × 12² = 864 cm². — quickly verifies '864 cm²' under exam pressure.\nCommon Trap: 4a² = 576 cm² gives lateral surface area (excluding top & bottom)."
+        },
+        {
+          "id": "w6_q_hyc_064",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the Compound Interest (in ₹) on ₹25,000 for 1 year at 20% per annum when compounded HALF-YEARLY.",
+          "opts": [
+            "₹5,250",
+            "₹5,125",
+            "₹5,000",
+            "₹5,500"
+          ],
+          "ans": 0,
+          "shortcut": "Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹5,250.",
+          "sol": "Concept: Half-yearly compounding halves the annual rate (R/2) and doubles the periods (2T).\nStep-by-Step: Per half-year rate = 10%. Effective 1-yr rate = 10+10+(10²/100) = 21%. CI = ₹5,250.\nExam Shortcut: Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹5,250.\nCommon Trap: Applying 20% once yields annual SI ₹5,000, missing half-year compounding."
+        },
+        {
+          "id": "w6_q_sdab_108",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If a + b = 22 and a − b = 8, find the exact product ab.",
+          "opts": [
+            "105",
+            "137",
+            "176",
+            "109"
+          ],
+          "ans": 0,
+          "shortcut": "(22² − 8²)/4 = 105.",
+          "sol": "Concept: Algebraic identity: (a + b)² − (a − b)² = 4ab.\nStep-by-Step: ab = (484 − 64) / 4 = 420/4 = 105.\nExam Shortcut: (22² − 8²)/4 = 105. — quickly verifies '105' under exam pressure.\nCommon Trap: Dividing by 2 instead of 4 computes 2ab instead of ab."
+        },
+        {
+          "id": "w6_q_bxy_019",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A supermarket advertises 'Buy 7 soaps, Get 3 soaps FREE'. Calculate the effective discount percentage.",
+          "opts": [
+            "42.86%",
+            "30%",
+            "34%",
+            "26.5%"
+          ],
+          "ans": 1,
+          "shortcut": "Free / Total = 3/(7+3) × 100 = 30%.",
+          "sol": "Concept: Effective discount% = [Free items / (Paid + Free items)] × 100.\nStep-by-Step: Customer receives 7+3 = 10 items and gets 3 free. Discount = 3/10 × 100 = 30%.\nExam Shortcut: Free / Total = 3/(7+3) × 100 = 30%.\nCommon Trap: Dividing by paid items 7 instead of total 10 inflates the discount."
+        },
+        {
+          "id": "w6_q_odd_191",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Calculate the exact sum of the first 22 positive ODD natural numbers (1 + 3 + 5 + …).",
+          "opts": [
+            "506",
+            "487",
+            "462",
+            "484"
+          ],
+          "ans": 3,
+          "shortcut": "Sum of first n odds = n² = 22² = 484.",
+          "sol": "Concept: Sum of first n odd natural numbers is always n² (first n evens = n(n + 1)).\nStep-by-Step: S = 22² = 484.\nExam Shortcut: Sum of first n odds = n² = 22² = 484.\nCommon Trap: Computing 22×(22+1)=506 gives the sum of the first 22 EVEN numbers."
+        },
+        {
+          "id": "w6_q_tz_120",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "How many consecutive trailing zeroes appear at the end of 250! (250 factorial)?",
+          "opts": [
+            "61",
+            "64",
+            "62",
+            "50"
+          ],
+          "ans": 2,
+          "shortcut": "⌊250/5⌋ + ⌊250/25⌋ + … = 62.",
+          "sol": "Concept: Count factors of 5 in n! using Legendre's formula: Σ⌊n / 5ᵏ⌋.\nStep-by-Step: Dividing 250 repeatedly by 5 and summing integer quotients gives 62 trailing zeroes.\nExam Shortcut: ⌊250/5⌋ + ⌊250/25⌋ + … = 62.\nCommon Trap: Stopping at 250//5 = 50 misses extra factors of 5 inside multiples of 25 and 125."
+        },
+        {
+          "id": "w6_q_tcp_154",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate the exact value of: sin²18° + sin²72° + tan 18° · tan 72°.",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "√3"
+          ],
+          "ans": 2,
+          "shortcut": "Pair sums: 1 + 1 = 2.",
+          "sol": "Concept: For complementary angles (A + B = 90°): sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: 18° + 72° = 90°. So sin²18°+cos²18° = 1 and tan 18°·cot 18° = 1. Sum = 2.\nExam Shortcut: Pair sums: 1 + 1 = 2. — quickly verifies '2' under exam pressure.\nCommon Trap: Misreading '+' as '×' yields 1 instead of 2."
+        },
+        {
+          "id": "w6_q_tcp_153",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate the exact value of: sin²12° + sin²78° + tan 12° · tan 78°.",
+          "opts": [
+            "1",
+            "0",
+            "√3",
+            "2"
+          ],
+          "ans": 3,
+          "shortcut": "Pair sums: 1 + 1 = 2.",
+          "sol": "Concept: For complementary angles (A + B = 90°): sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: 12° + 78° = 90°. So sin²12°+cos²12° = 1 and tan 12°·cot 12° = 1. Sum = 2.\nExam Shortcut: Pair sums: 1 + 1 = 2. — quickly verifies '2' under exam pressure.\nCommon Trap: Misreading '+' as '×' yields 1 instead of 2."
+        },
+        {
+          "id": "w6_q_mdh_033",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "30 technicians working 5 hours/day finish a wiring project in 12 days. How many days will 18 technicians working 10 hours/day need for the identical project?",
+          "opts": [
+            "12 days",
+            "8 days",
+            "20 days",
+            "10 days"
+          ],
+          "ans": 3,
+          "shortcut": "D₂ = (30×12×5) ÷ (18×10) = 10 days.",
+          "sol": "Concept: Constant work implies M₁·D₁·H₁ = M₂·D₂·H₂.\nStep-by-Step: Total man-hours = 1800. Divide by 18×10 = 180 ⇒ 10 days.\nExam Shortcut: D₂ = (30×12×5) ÷ (18×10) = 10 days.\nCommon Trap: Dropping daily hours from either side produces the wrong day count."
+        },
+        {
+          "id": "w6_q_dia_128",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "How many distinct diagonals can be drawn inside a convex 14-sided polygon?",
+          "opts": [
+            "80",
+            "75",
+            "91",
+            "77"
+          ],
+          "ans": 3,
+          "shortcut": "n(n−3)/2 = 14×11/2 = 77.",
+          "sol": "Concept: Diagonals of an n-gon = n(n − 3) / 2.\nStep-by-Step: 14 × (14 − 3) / 2 = 154/2 = 77.\nExam Shortcut: n(n−3)/2 = 14×11/2 = 77. — quickly verifies '77' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 91 counts polygon sides as diagonals."
+        }
+      ]
+    }
+  ]
+}

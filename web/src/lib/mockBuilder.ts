@@ -68,7 +68,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v156';
+const MOCK_DATA_VERSION = 'v157';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -182,7 +182,7 @@ export async function buildDailyRankedPaper(
   // Rotate Daily Ranked papers across ALL 22 upgraded 2027 Tier-1 mocks, 3 Tier-2 papers,
   // and dedicated 25-Q Daily Quant / Reasoning Sprint papers!
   const flagshipT1Ids = new Set(
-    Array.from({ length: 28 }, (_, i) => `t1_2027_${String(i + 1).padStart(2, '0')}`)
+    Array.from({ length: 30 }, (_, i) => `t1_2027_${String(i + 1).padStart(2, '0')}`)
   );
   const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100 && (p.tier ?? 'T1') === 'T1');
   const pattern2027Pool = fullPapers.filter((p) => flagshipT1Ids.has(p.id));

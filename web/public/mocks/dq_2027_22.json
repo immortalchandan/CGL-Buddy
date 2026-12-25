@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_22",
+  "title": "Daily Quant Sprint 22 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w6_q_tz_113",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "How many consecutive trailing zeroes appear at the end of 60! (60 factorial)?",
+          "opts": [
+            "12",
+            "16",
+            "13",
+            "14"
+          ],
+          "ans": 3,
+          "shortcut": "⌊60/5⌋ + ⌊60/25⌋ + … = 14.",
+          "sol": "Concept: Count factors of 5 in n! using Legendre's formula: Σ⌊n / 5ᵏ⌋.\nStep-by-Step: Dividing 60 repeatedly by 5 and summing integer quotients gives 14 trailing zeroes.\nExam Shortcut: ⌊60/5⌋ + ⌊60/25⌋ + … = 14. — quickly verifies '14' under exam pressure.\nCommon Trap: Stopping at 60//5 = 12 misses extra factors of 5 inside multiples of 25 and 125."
+        },
+        {
+          "id": "w6_q_var_167",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "pattern": "2027 Eduquity · Statistics",
+          "q": "A data set has a Standard Deviation (SD) of 3. If 7 is added to every observation in the set, what is the NEW Variance?",
+          "opts": [
+            "3",
+            "16",
+            "9",
+            "100"
+          ],
+          "ans": 2,
+          "shortcut": "Shift doesn't change SD ⇒ Var = 3² = 9.",
+          "sol": "Concept: Adding a constant k leaves Standard Deviation & Variance UNCHANGED; Variance = SD².\nStep-by-Step: Shifting every value by +7 keeps spread identical: Variance = 3² = 9.\nExam Shortcut: Shift doesn't change SD ⇒ Var = 3² = 9.\nCommon Trap: Adding +7 to SD before squaring mistakenly treats shift as scaling."
+        },
+        {
+          "id": "w6_q_cmp_010",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "An article costs a retailer ₹1,500. What marked price should he print so that even after offering a 20% discount he earns a 20% profit?",
+          "opts": [
+            "₹2,290",
+            "₹2,100",
+            "₹2,200",
+            "₹2,250"
+          ],
+          "ans": 3,
+          "shortcut": "MP = 1500 × (100+20)/(100−20) = ₹2,250.",
+          "sol": "Concept: Golden ratio: CP / MP = (100 − Discount%) / (100 + Profit%).\nStep-by-Step: MP = 1500 × 120/80 = ₹2,250.\nExam Shortcut: MP = 1500 × (100+20)/(100−20) = ₹2,250.\nCommon Trap: Simply adding 20+20% gives ₹2,100, ignoring discount applies on MP."
+        },
+        {
+          "id": "w6_q_hyc_068",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the Compound Interest (in ₹) on ₹15,000 for 1 year at 20% per annum when compounded HALF-YEARLY.",
+          "opts": [
+            "₹3,075",
+            "₹3,300",
+            "₹3,150",
+            "₹3,000"
+          ],
+          "ans": 2,
+          "shortcut": "Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹3,150.",
+          "sol": "Concept: Half-yearly compounding halves the annual rate (R/2) and doubles the periods (2T).\nStep-by-Step: Per half-year rate = 10%. Effective 1-yr rate = 10+10+(10²/100) = 21%. CI = ₹3,150.\nExam Shortcut: Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹3,150.\nCommon Trap: Applying 20% once yields annual SI ₹3,000, missing half-year compounding."
+        },
+        {
+          "id": "w6_q_am3_093",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x − 1/x = 2, compute the exact value of x³ − 1/x³.",
+          "opts": [
+            "16",
+            "2",
+            "8",
+            "14"
+          ],
+          "ans": 3,
+          "shortcut": "k³ + 3k = 2³ + 3(2) = 14.",
+          "sol": "Concept: Identity: (x − 1/x)³ = x³ − 1/x³ − 3(x − 1/x) ⇒ x³ − 1/x³ = k³ + 3k.\nStep-by-Step: 2³ + 3×2 = 8 + 6 = 14.\nExam Shortcut: k³ + 3k = 2³ + 3(2) = 14. — quickly verifies '14' under exam pressure.\nCommon Trap: Subtracting 3k yields 2, which applies to x + 1/x = 2."
+        },
+        {
+          "id": "w6_q_hyc_063",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the Compound Interest (in ₹) on ₹12,000 for 1 year at 20% per annum when compounded HALF-YEARLY.",
+          "opts": [
+            "₹2,520",
+            "₹2,460",
+            "₹2,640",
+            "₹2,400"
+          ],
+          "ans": 0,
+          "shortcut": "Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹2,520.",
+          "sol": "Concept: Half-yearly compounding halves the annual rate (R/2) and doubles the periods (2T).\nStep-by-Step: Per half-year rate = 10%. Effective 1-yr rate = 10+10+(10²/100) = 21%. CI = ₹2,520.\nExam Shortcut: Half-yearly ⇒ r=10%, 2 cycles → 21% ⇒ ₹2,520.\nCommon Trap: Applying 20% once yields annual SI ₹2,400, missing half-year compounding."
+        },
+        {
+          "id": "w6_q_cnt_184",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the coordinates of the centroid of a triangle with vertices A(5, 8), B(9, 10), and C(13, 14).",
+          "opts": [
+            "(11, 9.67)",
+            "(9, 10.67)",
+            "(10, 10.67)",
+            "(9, 11.67)"
+          ],
+          "ans": 1,
+          "shortcut": "((Σx)/3, (Σy)/3) = (9, 10.67).",
+          "sol": "Concept: Centroid G = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3).\nStep-by-Step: x_G = (5+9+13)/3 = 9; y_G = (8+10+14)/3 = 10.67. Therefore, the correct option is '(9, 10.67)'.\nExam Shortcut: ((Σx)/3, (Σy)/3) = (9, 10.67).\nCommon Trap: Dividing by 2 computes a midpoint, not a triangle centroid."
+        },
+        {
+          "id": "w6_q_mdh_028",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "10 technicians working 5 hours/day finish a wiring project in 24 days. How many days will 15 technicians working 4 hours/day need for the identical project?",
+          "opts": [
+            "22 days",
+            "16 days",
+            "18 days",
+            "20 days"
+          ],
+          "ans": 3,
+          "shortcut": "D₂ = (10×24×5) ÷ (15×4) = 20 days.",
+          "sol": "Concept: Constant work implies M₁·D₁·H₁ = M₂·D₂·H₂.\nStep-by-Step: Total man-hours = 1200. Divide by 15×4 = 60 ⇒ 20 days.\nExam Shortcut: D₂ = (10×24×5) ÷ (15×4) = 20 days.\nCommon Trap: Dropping daily hours from either side produces the wrong day count."
+        },
+        {
+          "id": "w6_q_dia_121",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "How many distinct diagonals can be drawn inside a convex 5-sided polygon?",
+          "opts": [
+            "8",
+            "10",
+            "5",
+            "3"
+          ],
+          "ans": 2,
+          "shortcut": "n(n−3)/2 = 5×2/2 = 5.",
+          "sol": "Concept: Diagonals of an n-gon = n(n − 3) / 2.\nStep-by-Step: 5 × (5 − 3) / 2 = 10/2 = 5. Verify '5' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n(n−3)/2 = 5×2/2 = 5. — quickly verifies '5' under exam pressure.\nCommon Trap: Using n(n−1)/2 = 10 counts polygon sides as diagonals."
+        },
+        {
+          "id": "w6_q_mdh_037",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "18 technicians working 8 hours/day finish a wiring project in 16 days. How many days will 24 technicians working 4 hours/day need for the identical project?",
+          "opts": [
+            "22 days",
+            "26 days",
+            "24 days",
+            "12 days"
+          ],
+          "ans": 2,
+          "shortcut": "D₂ = (18×16×8) ÷ (24×4) = 24 days.",
+          "sol": "Concept: Constant work implies M₁·D₁·H₁ = M₂·D₂·H₂.\nStep-by-Step: Total man-hours = 2304. Divide by 24×4 = 96 ⇒ 24 days.\nExam Shortcut: D₂ = (18×16×8) ÷ (24×4) = 24 days.\nCommon Trap: Dropping daily hours from either side produces the wrong day count."
+        },
+        {
+          "id": "w6_q_rce_085",
+          "subject": "Quant",
+          "topic": "Time, Speed & Distance",
+          "pattern": "2027 Eduquity · Time, Speed & Distance",
+          "q": "In a 1000 m sprint race, runner A beats runner B by 100 m. What is the simplified ratio of A's speed to B's speed?",
+          "opts": [
+            "10 : 1",
+            "11 : 9",
+            "10 : 9",
+            "9 : 10"
+          ],
+          "ans": 2,
+          "shortcut": "1000 : (1000−100) = 10 : 9.",
+          "sol": "Concept: Over equal race time, speed ratio equals distance covered ratio: L : (L − d).\nStep-by-Step: When A finishes 1000 m, B reaches 900 m. Ratio = 1000:900 = 10:9. Therefore, the correct option is '10 : 9'.\nExam Shortcut: 1000 : (1000−100) = 10 : 9. — quickly verifies '10 : 9' under exam pressure.\nCommon Trap: Reporting 10:1 compares track length against the margin instead of B's run."
+        },
+        {
+          "id": "w6_q_sdab_102",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If a + b = 12 and a − b = 2, find the exact product ab.",
+          "opts": [
+            "35",
+            "39",
+            "37",
+            "24"
+          ],
+          "ans": 0,
+          "shortcut": "(12² − 2²)/4 = 35.",
+          "sol": "Concept: Algebraic identity: (a + b)² − (a − b)² = 4ab.\nStep-by-Step: ab = (144 − 4) / 4 = 140/4 = 35.\nExam Shortcut: (12² − 2²)/4 = 35. — quickly verifies '35' under exam pressure.\nCommon Trap: Dividing by 2 instead of 4 computes 2ab instead of ab."
+        },
+        {
+          "id": "w6_q_fop_050",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Calculate the exact fourth proportional to 4, 12, and 15.",
+          "opts": [
+            "45",
+            "31",
+            "41",
+            "50"
+          ],
+          "ans": 0,
+          "shortcut": "(b×c)/a = (12×15)/4 = 45.",
+          "sol": "Concept: In a : b :: c : d, fourth proportional d = (b × c) / a.\nStep-by-Step: d = (12 × 15) / 4 = 180/4 = 45.\nExam Shortcut: (b×c)/a = (12×15)/4 = 45. — quickly verifies '45' under exam pressure.\nCommon Trap: Multiplying a×b instead of b×c flips the outer and inner terms."
+        },
+        {
+          "id": "w6_q_cnt_181",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Find the coordinates of the centroid of a triangle with vertices A(2, 5), B(6, 7), and C(10, 11).",
+          "opts": [
+            "(6, 8.67)",
+            "(7, 7.67)",
+            "(6, 7.67)",
+            "(8, 6.67)"
+          ],
+          "ans": 2,
+          "shortcut": "((Σx)/3, (Σy)/3) = (6, 7.67).",
+          "sol": "Concept: Centroid G = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3).\nStep-by-Step: x_G = (2+6+10)/3 = 6; y_G = (5+7+11)/3 = 7.67. Therefore, the correct option is '(6, 7.67)'.\nExam Shortcut: ((Σx)/3, (Σy)/3) = (6, 7.67).\nCommon Trap: Dividing by 2 computes a midpoint, not a triangle centroid."
+        },
+        {
+          "id": "w6_q_bat_075",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "A batsman averages 28 runs across 10 innings. If he scores 72 runs in his next inning, what is his NEW batting average?",
+          "opts": [
+            "33.5",
+            "31",
+            "50",
+            "32"
+          ],
+          "ans": 3,
+          "shortcut": "28 + (72−28)/11 = 32.",
+          "sol": "Concept: Deviation shortcut: New Avg = Old Avg + (New Score − Old Avg) / (n + 1).\nStep-by-Step: Surplus above old avg = 72 − 28 = 44. Spread over 11 innings ⇒ 32.\nExam Shortcut: 28 + (72−28)/11 = 32. — quickly verifies '32' under exam pressure.\nCommon Trap: Averaging (28+72)/2 treats 1 new inning equal to 10 prior innings."
+        },
+        {
+          "id": "w6_q_cmp_015",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "An article costs a retailer ₹850. What marked price should he print so that even after offering a 15% discount he earns a 19% profit?",
+          "opts": [
+            "₹1,139",
+            "₹1,230",
+            "₹1,190",
+            "₹1,140"
+          ],
+          "ans": 2,
+          "shortcut": "MP = 850 × (100+19)/(100−15) = ₹1,190.",
+          "sol": "Concept: Golden ratio: CP / MP = (100 − Discount%) / (100 + Profit%).\nStep-by-Step: MP = 850 × 119/85 = ₹1,190.\nExam Shortcut: MP = 850 × (100+19)/(100−15) = ₹1,190.\nCommon Trap: Simply adding 15+19% gives ₹1,139, ignoring discount applies on MP."
+        },
+        {
+          "id": "w6_q_fop_052",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Calculate the exact fourth proportional to 6, 18, and 14.",
+          "opts": [
+            "38",
+            "42",
+            "47",
+            "45"
+          ],
+          "ans": 1,
+          "shortcut": "(b×c)/a = (18×14)/6 = 42.",
+          "sol": "Concept: In a : b :: c : d, fourth proportional d = (b × c) / a.\nStep-by-Step: d = (18 × 14) / 6 = 252/6 = 42.\nExam Shortcut: (b×c)/a = (18×14)/6 = 42. — quickly verifies '42' under exam pressure.\nCommon Trap: Multiplying a×b instead of b×c flips the outer and inner terms."
+        },
+        {
+          "id": "w6_q_tz_114",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "How many consecutive trailing zeroes appear at the end of 75! (75 factorial)?",
+          "opts": [
+            "18",
+            "17",
+            "15",
+            "20"
+          ],
+          "ans": 0,
+          "shortcut": "⌊75/5⌋ + ⌊75/25⌋ + … = 18.",
+          "sol": "Concept: Count factors of 5 in n! using Legendre's formula: Σ⌊n / 5ᵏ⌋.\nStep-by-Step: Dividing 75 repeatedly by 5 and summing integer quotients gives 18 trailing zeroes.\nExam Shortcut: ⌊75/5⌋ + ⌊75/25⌋ + … = 18. — quickly verifies '18' under exam pressure.\nCommon Trap: Stopping at 75//5 = 15 misses extra factors of 5 inside multiples of 25 and 125."
+        },
+        {
+          "id": "w6_q_cmp_002",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "An article costs a retailer ₹500. What marked price should he print so that even after offering a 10% discount he earns a 26% profit?",
+          "opts": [
+            "₹740",
+            "₹680",
+            "₹650",
+            "₹700"
+          ],
+          "ans": 3,
+          "shortcut": "MP = 500 × (100+26)/(100−10) = ₹700.",
+          "sol": "Concept: Golden ratio: CP / MP = (100 − Discount%) / (100 + Profit%).\nStep-by-Step: MP = 500 × 126/90 = ₹700.\nExam Shortcut: MP = 500 × (100+26)/(100−10) = ₹700.\nCommon Trap: Simply adding 10+26% gives ₹680, ignoring discount applies on MP."
+        },
+        {
+          "id": "w6_q_hyc_066",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the Compound Interest (in ₹) on ₹40,000 for 1 year at 10% per annum when compounded HALF-YEARLY.",
+          "opts": [
+            "₹4,500",
+            "₹4,000",
+            "₹3,900",
+            "₹4,100"
+          ],
+          "ans": 3,
+          "shortcut": "Half-yearly ⇒ r=5%, 2 cycles → 10.25% ⇒ ₹4,100.",
+          "sol": "Concept: Half-yearly compounding halves the annual rate (R/2) and doubles the periods (2T).\nStep-by-Step: Per half-year rate = 5%. Effective 1-yr rate = 5+5+(5²/100) = 10.25%. CI = ₹4,100.\nExam Shortcut: Half-yearly ⇒ r=5%, 2 cycles → 10.25% ⇒ ₹4,100.\nCommon Trap: Applying 10% once yields annual SI ₹4,000, missing half-year compounding."
+        },
+        {
+          "id": "w6_q_bat_078",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "A batsman averages 39 runs across 13 innings. If he scores 81 runs in his next inning, what is his NEW batting average?",
+          "opts": [
+            "42",
+            "60",
+            "41",
+            "43.5"
+          ],
+          "ans": 0,
+          "shortcut": "39 + (81−39)/14 = 42.",
+          "sol": "Concept: Deviation shortcut: New Avg = Old Avg + (New Score − Old Avg) / (n + 1).\nStep-by-Step: Surplus above old avg = 81 − 39 = 42. Spread over 14 innings ⇒ 42.\nExam Shortcut: 39 + (81−39)/14 = 42. — quickly verifies '42' under exam pressure.\nCommon Trap: Averaging (39+81)/2 treats 1 new inning equal to 13 prior innings."
+        },
+        {
+          "id": "w6_q_tcp_160",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate the exact value of: sin²49° + sin²41° + tan 49° · tan 41°.",
+          "opts": [
+            "0",
+            "√3",
+            "1",
+            "2"
+          ],
+          "ans": 3,
+          "shortcut": "Pair sums: 1 + 1 = 2.",
+          "sol": "Concept: For complementary angles (A + B = 90°): sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: 49° + 41° = 90°. So sin²49°+cos²49° = 1 and tan 49°·cot 49° = 1. Sum = 2.\nExam Shortcut: Pair sums: 1 + 1 = 2. — quickly verifies '2' under exam pressure.\nCommon Trap: Misreading '+' as '×' yields 1 instead of 2."
+        },
+        {
+          "id": "w6_q_mdh_036",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "16 technicians working 9 hours/day finish a wiring project in 15 days. How many days will 20 technicians working 6 hours/day need for the identical project?",
+          "opts": [
+            "18 days",
+            "12 days",
+            "20 days",
+            "16 days"
+          ],
+          "ans": 0,
+          "shortcut": "D₂ = (16×15×9) ÷ (20×6) = 18 days.",
+          "sol": "Concept: Constant work implies M₁·D₁·H₁ = M₂·D₂·H₂.\nStep-by-Step: Total man-hours = 2160. Divide by 20×6 = 120 ⇒ 18 days.\nExam Shortcut: D₂ = (16×15×9) ÷ (20×6) = 18 days.\nCommon Trap: Dropping daily hours from either side produces the wrong day count."
+        },
+        {
+          "id": "w6_q_tcp_158",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate the exact value of: sin²36° + sin²54° + tan 36° · tan 54°.",
+          "opts": [
+            "2",
+            "√3",
+            "0",
+            "1"
+          ],
+          "ans": 0,
+          "shortcut": "Pair sums: 1 + 1 = 2.",
+          "sol": "Concept: For complementary angles (A + B = 90°): sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: 36° + 54° = 90°. So sin²36°+cos²36° = 1 and tan 36°·cot 36° = 1. Sum = 2.\nExam Shortcut: Pair sums: 1 + 1 = 2. — quickly verifies '2' under exam pressure.\nCommon Trap: Misreading '+' as '×' yields 1 instead of 2."
+        },
+        {
+          "id": "w6_q_bxy_024",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A supermarket advertises 'Buy 15 soaps, Get 5 soaps FREE'. Calculate the effective discount percentage.",
+          "opts": [
+            "29%",
+            "25%",
+            "33.33%",
+            "21.5%"
+          ],
+          "ans": 1,
+          "shortcut": "Free / Total = 5/(15+5) × 100 = 25%.",
+          "sol": "Concept: Effective discount% = [Free items / (Paid + Free items)] × 100.\nStep-by-Step: Customer receives 15+5 = 20 items and gets 5 free. Discount = 5/20 × 100 = 25%.\nExam Shortcut: Free / Total = 5/(15+5) × 100 = 25%.\nCommon Trap: Dividing by paid items 15 instead of total 20 inflates the discount."
+        }
+      ]
+    }
+  ]
+}
