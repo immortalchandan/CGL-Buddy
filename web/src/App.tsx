@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -6,12 +7,26 @@ import { AuthModal } from '@/components/AuthModal';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { ToastHost } from '@/components/ToastHost';
 import { Dashboard } from '@/pages/Dashboard';
-import { Mocks } from '@/pages/Mocks';
-import { PracticePage } from '@/pages/Practice';
-import { MistakesPage } from '@/pages/Mistakes';
-import { OwsPage } from '@/pages/Ows';
-import { SpeedPage } from '@/pages/Speed';
-import { VaultPage } from '@/pages/Vault';
+
+const Mocks = lazy(() => import('@/pages/Mocks').then((m) => ({ default: m.Mocks })));
+const PracticePage = lazy(() => import('@/pages/Practice').then((m) => ({ default: m.PracticePage })));
+const SpeedPage = lazy(() => import('@/pages/Speed').then((m) => ({ default: m.SpeedPage })));
+const VaultPage = lazy(() => import('@/pages/Vault').then((m) => ({ default: m.VaultPage })));
+const MistakesPage = lazy(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
+const OwsPage = lazy(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
+
+function RouteFallback() {
+  return (
+    <div className="space-y-4 py-2" aria-busy="true" aria-label="Loading view">
+      <div className="skeleton h-10 w-56" />
+      <div className="skeleton h-32 w-full" />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="skeleton h-24 w-full" />
+        <div className="skeleton h-24 w-full" />
+      </div>
+    </div>
+  );
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,18 +42,20 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <ErrorBoundary>
         <HashRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Dashboard />} />
-              <Route path="practice" element={<PracticePage />} />
-              <Route path="mocks" element={<Mocks />} />
-              <Route path="speed" element={<SpeedPage />} />
-              <Route path="vault" element={<VaultPage />} />
-              <Route path="mistakes" element={<MistakesPage />} />
-              <Route path="ows" element={<OwsPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<Dashboard />} />
+                <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />
+                <Route path="mocks" element={<Suspense fallback={<RouteFallback />}><Mocks /></Suspense>} />
+                <Route path="speed" element={<Suspense fallback={<RouteFallback />}><SpeedPage /></Suspense>} />
+                <Route path="vault" element={<Suspense fallback={<RouteFallback />}><VaultPage /></Suspense>} />
+                <Route path="mistakes" element={<Suspense fallback={<RouteFallback />}><MistakesPage /></Suspense>} />
+                <Route path="ows" element={<Suspense fallback={<RouteFallback />}><OwsPage /></Suspense>} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </Routes>
+          </Suspense>
           <AuthModal />
           <UpdateBanner />
           <ToastHost />

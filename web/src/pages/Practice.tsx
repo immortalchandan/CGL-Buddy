@@ -753,7 +753,7 @@ export function PracticePage() {
     const isFast = isCorrect && elapsed <= 25;
 
     return (
-      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'}`}>
+      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'} ${picked !== null ? 'pb-14 lg:pb-0' : ''}`}>
         {/* Slim Active Bar */}
         <div className="flex items-center justify-between gap-2">
           <button

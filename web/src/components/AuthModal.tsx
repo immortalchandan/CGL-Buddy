@@ -367,67 +367,6 @@ export function AuthModal() {
                 Sign Out
               </button>
             </div>
-            <div className="border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
-              <div className="mb-2 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Appearance
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {([
-                  ['dark', 'Dark', '#0b0f17', '#eef2f7'],
-                  ['light', 'Paper', '#f3f5f8', '#0f172a'],
-                  ['sepia', 'Sepia', '#f3ede0', '#271f16'],
-                ] as const).map(([val, lbl, swatchBg, swatchInk]) => {
-                  const active = theme === val;
-                  return (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => setTheme(val)}
-                      aria-pressed={active}
-                      className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors"
-                      style={{
-                        borderColor: active ? 'var(--accent)' : 'var(--border)',
-                        backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
-                        color: active ? 'var(--text)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      <span
-                        className="h-3 w-3 rounded-full border"
-                        style={{ backgroundColor: swatchBg, borderColor: swatchInk }}
-                        aria-hidden="true"
-                      />
-                      {lbl}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
-                {([
-                  ['indigo', 'Indigo', '#818cf8'],
-                  ['emerald', 'Emerald', '#10b981'],
-                  ['slate', 'Slate', '#64748b'],
-                ] as const).map(([val, lbl, dot]) => {
-                  const active = accent === val;
-                  return (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => applyAccent(val)}
-                      aria-pressed={active}
-                      className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
-                      style={{
-                        borderColor: active ? 'var(--accent)' : 'var(--border)',
-                        backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
-                        color: active ? 'var(--text)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: dot }} aria-hidden="true" />
-                      {lbl}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         ) : (
           <form onSubmit={handleAuthSubmit} className="space-y-3.5">
@@ -507,6 +446,70 @@ export function AuthModal() {
               {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
             </button>
           </form>
+        )}
+
+        {!(usernamePromptOpen && !authOpen) && (
+          <div className="mt-4 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
+            <div className="mb-2 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+              Appearance
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                ['dark', 'Dark', '#0b0f17', '#eef2f7'],
+                ['light', 'Paper', '#f3f5f8', '#0f172a'],
+                ['sepia', 'Sepia', '#f3ede0', '#271f16'],
+              ] as const).map(([val, lbl, swatchBg, swatchInk]) => {
+                const active = theme === val;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    onClick={() => setTheme(val)}
+                    aria-pressed={active}
+                    className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors"
+                    style={{
+                      borderColor: active ? 'var(--accent)' : 'var(--border)',
+                      backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                      color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    <span
+                      className="h-3 w-3 rounded-full border"
+                      style={{ backgroundColor: swatchBg, borderColor: swatchInk }}
+                      aria-hidden="true"
+                    />
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-2.5 grid grid-cols-3 gap-2">
+              {([
+                ['indigo', 'Indigo', '#818cf8'],
+                ['emerald', 'Emerald', '#10b981'],
+                ['slate', 'Slate', '#64748b'],
+              ] as const).map(([val, lbl, dot]) => {
+                const active = accent === val;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    onClick={() => applyAccent(val)}
+                    aria-pressed={active}
+                    className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
+                    style={{
+                      borderColor: active ? 'var(--accent)' : 'var(--border)',
+                      backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                      color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: dot }} aria-hidden="true" />
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
       </div>
     </div>
