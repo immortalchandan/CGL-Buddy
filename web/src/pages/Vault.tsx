@@ -385,8 +385,8 @@ export function VaultPage() {
           {quizActive ? (
             quizDone ? (
               <div className="space-y-3 rounded-xl border p-6 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                  Formula Recall Complete
+                <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                  Formula recall complete
                 </div>
                 <div className="tabular-nums text-2xl font-bold">
                   {quizGot} Got It · {quizMiss} Retry

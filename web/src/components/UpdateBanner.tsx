@@ -10,27 +10,27 @@ export function UpdateBanner() {
 
   return (
     <div
-      className="fixed bottom-20 right-4 z-40 flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-xs shadow-lg lg:bottom-5"
+      className="topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-3 rounded-[14px] border px-3.5 py-2.5 text-xs shadow-lg lg:bottom-5"
       style={{
-        backgroundColor: 'var(--surface)',
         borderColor: 'var(--border-strong)',
+        boxShadow: 'inset 3px 0 0 var(--accent), var(--shadow)',
         color: 'var(--text)',
       }}
       role="status"
       aria-live="polite"
     >
-      <span className="font-medium">Update ready</span>
+      <span className="font-semibold">Update ready</span>
       <button
         type="button"
         onClick={() => updateServiceWorker(true)}
-        className="btn-cta rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
+        className="btn-cta px-2.5 py-1 text-[11.5px] font-semibold"
       >
         Refresh
       </button>
       <button
         type="button"
         onClick={() => setNeedRefresh(false)}
-        className="btn-subtle rounded-lg px-2 py-1 text-[11.5px]"
+        className="btn-ghost px-2 py-1 text-[11.5px]"
       >
         Later
       </button>

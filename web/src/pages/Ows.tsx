@@ -449,11 +449,11 @@ export function OwsPage() {
           </div>
 
           {loadingVocab || !curVocab ? (
-            <div className="h-32 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="skeleton h-32" />
           ) : (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+                <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   {curVocab.cat}
                 </div>
                 <div className="mt-1 flex items-center gap-2">

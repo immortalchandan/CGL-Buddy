@@ -921,8 +921,8 @@ export function Mocks() {
           style={{ borderLeft: '3px solid var(--warning)' }}
         >
           <div className="min-w-0 text-xs">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--warning)' }}>
-              Unfinished Mock Saved
+            <div className="text-[11px] font-semibold" style={{ color: 'var(--warning)' }}>
+              Unfinished mock saved
             </div>
             <div className="truncate text-[13.5px] font-semibold">
               {resumeSnap.paper.title} · Sec {resumeSnap.secIdx + 1}/{resumeSnap.paper.sections.length} · Q{resumeSnap.qIdx + 1} · {Math.floor(resumeSnap.timeLeft / 60)}m left
@@ -1032,27 +1032,27 @@ export function Mocks() {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your Rank</div>
-              <div className="tabular-nums mt-0.5 text-sm font-bold">
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your rank</div>
+              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {myRow ? `#${rows.indexOf(myRow) + 1}` : 'Not attempted'}
               </div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your Score</div>
-              <div className="tabular-nums mt-0.5 text-sm font-bold">
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your score</div>
+              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {myRow ? `${Number(myRow.score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Top Score</div>
-              <div className="tabular-nums mt-0.5 text-sm font-bold">
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Top score</div>
+              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {rows[0] ? `${Number(rows[0].score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Ranked Takers</div>
-              <div className="tabular-nums mt-0.5 text-sm font-bold">{rows.length}</div>
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Ranked takers</div>
+              <div className="font-display tabular-nums mt-0.5 text-sm font-bold">{rows.length}</div>
             </div>
           </div>
 
@@ -1442,17 +1442,17 @@ export function Mocks() {
             return (
               <>
                 <div className="grid grid-cols-3 gap-2.5">
-                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best Score %</div>
-                    <div className="tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
+                  <div className="studio-subcard p-3">
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best score %</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
                   </div>
-                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Accuracy</div>
-                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
+                  <div className="studio-subcard p-3">
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg accuracy</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
                   </div>
-                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Pace</div>
-                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
+                  <div className="studio-subcard p-3">
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
+                    <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
                   </div>
                 </div>
 

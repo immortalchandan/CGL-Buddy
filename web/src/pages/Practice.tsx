@@ -669,8 +669,8 @@ export function PracticePage() {
       <div className="page-enter mx-auto max-w-xl space-y-4">
         <div className="studio-card space-y-5 p-6 text-center">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-              Session Complete · {sessionLabel}
+            <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+              Session complete · {sessionLabel}
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
               {acc >= 80 ? 'Sharp Work!' : acc >= 50 ? 'Solid Progress!' : 'Great Warm-Up!'}
@@ -681,21 +681,21 @@ export function PracticePage() {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="studio-subcard p-3">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Score</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">{score}</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{score}</div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Pace</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">{avgSec}s</div>
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s</div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="studio-subcard p-3">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Fastest</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">{fastest}s</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{fastest}s</div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best Streak</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">{bestStreak}</div>
+            <div className="studio-subcard p-3">
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best streak</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestStreak}</div>
             </div>
           </div>
 
@@ -1449,7 +1449,7 @@ export function PracticePage() {
         {isLoading ? (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-20 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+              <div key={i} className="skeleton h-20" />
             ))}
           </div>
         ) : remoteError ? (
@@ -1478,8 +1478,8 @@ export function PracticePage() {
                         startSession(ch.topic, ch.items, ch.topic);
                       }
                     }}
-                    className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors disabled:opacity-60"
-                    style={{ backgroundColor: 'var(--bg)', borderColor: busy ? 'var(--accent)' : 'var(--border)' }}
+                    className="studio-subcard studio-card-interactive group flex flex-col justify-between p-3.5 text-left disabled:opacity-60"
+                    style={busy ? { borderColor: 'var(--accent)' } : undefined}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
