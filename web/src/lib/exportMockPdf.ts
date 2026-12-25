@@ -83,12 +83,27 @@ export async function exportMockAnalysisPdf(
 
   // Overall KPI Strip
   const pct = Math.round((Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * 100);
-  const kpis = [
-    ['Raw Score', `${report.rawScore.toFixed(2)} / ${report.maxScore} (${pct}%)`],
-    ['Accuracy', `${report.accuracy}%`],
-    ['C / W / S', `${report.correct} / ${report.wrong} / ${report.skipped}`],
-    ['Avg Pace', `${report.avgSec}s / Q`],
-  ];
+  const isT2Pdf = report.paper.tier === 'T2';
+  const meritRawPdf = isT2Pdf
+    ? report.sectionSummaries
+        .filter((s) => s.subject !== 'Computer')
+        .reduce((acc, s) => acc + (s.correct * report.paper.pos - s.wrong * report.paper.neg), 0)
+    : report.rawScore;
+  const compSecPdf = isT2Pdf ? report.sectionSummaries.find((s) => s.subject === 'Computer') : null;
+  const compMarksPdf = compSecPdf ? compSecPdf.correct * report.paper.pos - compSecPdf.wrong * report.paper.neg : 0;
+  const kpis = isT2Pdf
+    ? [
+        ['Total Score', `${report.rawScore.toFixed(1)} / ${report.maxScore} (${pct}%)`],
+        ['Paper-I Merit', `${meritRawPdf.toFixed(1)} / 390`],
+        ['Qual. Computer', `${compMarksPdf.toFixed(1)} / 60`],
+        ['Acc / Pace', `${report.accuracy}%  |  ${report.avgSec}s/Q`],
+      ]
+    : [
+        ['Raw Score', `${report.rawScore.toFixed(2)} / ${report.maxScore} (${pct}%)`],
+        ['Accuracy', `${report.accuracy}%`],
+        ['C / W / S', `${report.correct} / ${report.wrong} / ${report.skipped}`],
+        ['Avg Pace', `${report.avgSec}s / Q`],
+      ];
   const cardW = (maxW - 18) / 4;
   kpis.forEach(([label, val], i) => {
     const x = margin + i * (cardW + 6);
@@ -104,7 +119,7 @@ export async function exportMockAnalysisPdf(
   });
   y += 62;
 
-  // Section-wise Breakdown Table
+  // Section-wise Breakdown Table with inline accuracy bars
   doc.setTextColor(17, 24, 39);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11.5);
@@ -115,29 +130,38 @@ export async function exportMockAnalysisPdf(
   doc.rect(margin, y, maxW, 20, 'F');
   doc.setFontSize(8.5);
   doc.text('Section', margin + 8, y + 13);
-  doc.text('Marks', margin + 235, y + 13);
-  doc.text('Correct', margin + 315, y + 13);
-  doc.text('Wrong', margin + 370, y + 13);
-  doc.text('Skipped', margin + 418, y + 13);
-  doc.text('Acc %', margin + 474, y + 13);
+  doc.text('Marks', margin + 210, y + 13);
+  doc.text('Correct', margin + 280, y + 13);
+  doc.text('Wrong', margin + 332, y + 13);
+  doc.text('Skip', margin + 378, y + 13);
+  doc.text('Accuracy', margin + 422, y + 13);
   y += 20;
 
   doc.setFont('helvetica', 'normal');
   report.sectionSummaries.forEach((s) => {
-    ensureSpace(20);
+    ensureSpace(22);
     const marks = (s.correct * report.paper.pos - s.wrong * report.paper.neg).toFixed(1);
     const maxM = s.total * report.paper.pos;
     const acc = s.correct + s.wrong > 0 ? Math.round((s.correct / (s.correct + s.wrong)) * 100) : 0;
     doc.setDrawColor(226, 232, 240);
-    doc.line(margin, y + 18, margin + maxW, y + 18);
+    doc.line(margin, y + 20, margin + maxW, y + 20);
     doc.setTextColor(30, 41, 59);
-    doc.text(pdfSafe(s.name).slice(0, 38), margin + 8, y + 12);
-    doc.text(`${marks}/${maxM}`, margin + 235, y + 12);
-    doc.text(String(s.correct), margin + 322, y + 12);
-    doc.text(String(s.wrong), margin + 376, y + 12);
-    doc.text(String(s.skipped), margin + 428, y + 12);
-    doc.text(`${acc}%`, margin + 476, y + 12);
-    y += 18;
+    doc.text(pdfSafe(s.name).slice(0, 34), margin + 8, y + 13);
+    doc.text(`${marks}/${maxM}`, margin + 210, y + 13);
+    doc.text(String(s.correct), margin + 290, y + 13);
+    doc.text(String(s.wrong), margin + 340, y + 13);
+    doc.text(String(s.skipped), margin + 382, y + 13);
+    // Mini horizontal accuracy bar
+    doc.setFillColor(226, 232, 240);
+    doc.roundedRect(margin + 422, y + 6, 48, 7, 2, 2, 'F');
+    if (acc > 0) {
+      if (acc >= 75) doc.setFillColor(16, 185, 129);
+      else if (acc >= 50) doc.setFillColor(245, 158, 11);
+      else doc.setFillColor(244, 63, 94);
+      doc.roundedRect(margin + 422, y + 6, Math.max(4, (48 * acc) / 100), 7, 2, 2, 'F');
+    }
+    doc.text(`${acc}%`, margin + 476, y + 13);
+    y += 20;
   });
   y += 18;
 

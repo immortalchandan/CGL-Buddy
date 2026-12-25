@@ -44,6 +44,69 @@ const SUBJECTS: Array<{ id: PracticeSubject; color: string }> = [
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const QUANT_ADV_RE = /algebra|trig|height|geometry|coord|mensur|number system|lcm|hcf|simplif|stat|probab/i;
 
+const ROMAN_MAP: Record<string, string> = {
+  i: 'I', ii: 'II', iii: 'III', iv: 'IV', v: 'V', vi: 'VI', vii: 'VII',
+  viii: 'VIII', ix: 'IX', x: 'X', xi: 'XI', xii: 'XII', xiii: 'XIII',
+  xiv: 'XIV', xv: 'XV', xvi: 'XVI', xvii: 'XVII', xviii: 'XVIII',
+};
+
+const TRUNC_WORDS: Record<string, string> = {
+  functi: 'Functions',
+  questio: 'Questions',
+  equatio: 'Equations',
+  proport: 'Proportion',
+  percent: 'Percentage',
+  simplif: 'Simplification',
+  interes: 'Interest',
+  probabi: 'Probability',
+  trigono: 'Trigonometry',
+  geometr: 'Geometry',
+  mensura: 'Mensuration',
+  calcula: 'Calculation',
+  avg: 'Average',
+  pct: 'Percentage',
+  alg: 'Algebra',
+  part: 'Partnership',
+};
+
+function slugifyType(raw: string): string {
+  return String(raw ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+/** Converts legacy raw pid slugs (e.g. 'part_type_i_basic') into clean readable labels. */
+function humanizeTypeLabel(topic: string, pid: string): string {
+  const raw = String(pid ?? '').trim();
+  if (!raw) return topic;
+  // Already human-readable (has spaces or colon, no underscores)
+  if (raw.includes(' ') && !raw.includes('_')) {
+    return `${topic} · ${raw}`;
+  }
+  const typeMatch = raw.match(/(type_[a-z0-9_]+)/i);
+  const core = typeMatch ? typeMatch[1] : raw;
+  const parts = core.split('_').filter(Boolean);
+  if (parts.length >= 2 && parts[0].toLowerCase() === 'type') {
+    const roman = ROMAN_MAP[parts[1].toLowerCase()] ?? parts[1].toUpperCase();
+    const rest = parts.slice(2).map((w) => {
+      const lw = w.toLowerCase();
+      if (TRUNC_WORDS[lw]) return TRUNC_WORDS[lw];
+      return lw.charAt(0).toUpperCase() + lw.slice(1);
+    });
+    return rest.length > 0 ? `${topic} · Type ${roman}: ${rest.join(' ')}` : `${topic} · Type ${roman}`;
+  }
+  const cleaned = parts
+    .map((w) => {
+      const lw = w.toLowerCase();
+      if (ROMAN_MAP[lw]) return ROMAN_MAP[lw];
+      if (TRUNC_WORDS[lw]) return TRUNC_WORDS[lw];
+      return lw.charAt(0).toUpperCase() + lw.slice(1);
+    })
+    .join(' ');
+  return topic ? `${topic} · ${cleaned}` : cleaned;
+}
+
 type QuantTricksMap = Record<string, Array<[string, string, string]>>;
 
 async function fetchQuantTricks(): Promise<QuantTricksMap> {
@@ -472,10 +535,19 @@ export function PracticePage() {
         setLoadErr(`No questions found in Supabase for ${topic}.`);
         return;
       }
-      const lbl = targetSubj === 'Quant' ? `Aditya Ranjan · ${topic}` : `${targetSubj} · ${topic}`;
-      const filtered = initialPattern ? items.filter((qItem) => qItem.pattern === initialPattern) : items;
+      const lbl = targetSubj === 'Quant' ? `CGL PYQ · ${topic}` : `${targetSubj} · ${topic}`;
+      const normInit = initialPattern ? slugifyType(initialPattern) : '';
+      const filtered = initialPattern
+        ? items.filter((qItem) => {
+            if (qItem.pattern === initialPattern) return true;
+            if (!qItem.pattern) return false;
+            const normPat = slugifyType(qItem.pattern);
+            return normPat === normInit || normPat.startsWith(normInit) || normInit.endsWith(normPat) || normInit.includes(normPat);
+          })
+        : items;
       const queueSrc = filtered.length ? filtered : items;
-      beginQueue(lbl, queueSrc, items, filtered.length ? initialPattern : '', {
+      const matchedPattern = filtered.length ? (filtered[0].pattern || initialPattern) : '';
+      beginQueue(lbl, queueSrc, items, matchedPattern, {
         subject: targetSubj,
         quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
         topic,
@@ -703,8 +775,8 @@ export function PracticePage() {
           />
         </div>
 
-        {/* Focused Question Card */}
-        <section className="studio-card space-y-4 p-4 sm:p-6">
+        {/* Focused Reading Surface (max-w-76ch for comfortable desktop + tablet line length) */}
+        <section className="studio-card mx-auto w-full max-w-[76ch] space-y-4 p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
             <span className="min-w-0 truncate">
               {currentQ.topic}
@@ -894,8 +966,12 @@ export function PracticePage() {
                     }}
                   >
                     <span
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold"
-                      style={{ borderColor: border, color: picked !== null && isRight ? 'var(--success)' : 'var(--text-secondary)' }}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
+                      style={{
+                        borderColor: picked !== null && isRight ? 'var(--success)' : 'var(--border)',
+                        backgroundColor: 'var(--surface-2)',
+                        color: picked !== null && isRight ? 'var(--success)' : 'var(--text-secondary)',
+                      }}
                     >
                       {OPTION_KEYS[oi] ?? oi + 1}
                     </span>
@@ -1056,14 +1132,14 @@ export function PracticePage() {
           style={{ borderLeft: '3px solid var(--accent)' }}
         >
           <div className="min-w-0">
-            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-              Continue Where You Left Off
+            <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+              Continue where you left off
             </div>
             <div className="truncate text-[13.5px] font-semibold">
               {chapterResume.subject === 'Quant'
                 ? chapterResume.quantBook === 'pinnacle'
                   ? `Pinnacle · ${chapterResume.topic}`
-                  : `Aditya Ranjan · ${chapterResume.topic}`
+                  : `CGL PYQ · ${chapterResume.topic}`
                 : `${chapterResume.subject} · ${chapterResume.topic}`}
               {chapterResume.pattern ? ` · ${chapterResume.pattern}` : ''}
             </div>
@@ -1224,7 +1300,7 @@ export function PracticePage() {
                   color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
                 }}
               >
-                Aditya Ranjan ({adityaTotalQs.toLocaleString()})
+                CGL PYQ ({adityaTotalQs.toLocaleString()})
               </button>
               <button
                 type="button"
@@ -1256,8 +1332,8 @@ export function PracticePage() {
         {subject === 'Quant' && quantAnalytics.total >= 2 && (
           <div className="space-y-2.5 rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                Quant Speed &amp; Accuracy Matrix
+              <span className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                Quant speed &amp; accuracy matrix
               </span>
               <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 Tier-1 target ref: 36s/Q
@@ -1295,17 +1371,18 @@ export function PracticePage() {
             )}
             {quantAnalytics.weakTypes.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest Types:</span>
+                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest types:</span>
                 {quantAnalytics.weakTypes.map((t) => (
                   <button
                     key={`${t.topic}-${t.pid}`}
                     type="button"
                     disabled={loadingTopic !== null}
                     onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
-                    className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
-                    style={{ borderColor: 'var(--danger)', color: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)' }}
+                    className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors hover:brightness-110"
+                    style={{ borderColor: 'rgba(244,63,94,0.38)', color: 'var(--danger)', backgroundColor: 'rgba(244,63,94,0.08)' }}
+                    title={`Drill weak type: ${humanizeTypeLabel(t.topic, t.pid)}`}
                   >
-                    {t.pid.slice(0, 26)} ({t.acc}%)
+                    {humanizeTypeLabel(t.topic, t.pid)} ({t.acc}%)
                   </button>
                 ))}
               </div>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search, Volume2 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
@@ -52,6 +52,7 @@ export function OwsPage() {
   const [qIdx, setQIdx] = useState(0);
   const [qPick, setQPick] = useState<number | null>(null);
   const [qScore, setQScore] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   // Vocab quiz state
   const [vocabCat, setVocabCat] = useState('All');
@@ -313,7 +314,30 @@ export function OwsPage() {
           ) : loadingOws || !currentCard ? (
             <div className="skeleton h-36" />
           ) : (
-            <>
+            <div
+              className="space-y-5"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null || !revealed) return;
+                const dx = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+                touchStartX.current = null;
+                if (dx > 65) rateCard('good');
+                else if (dx < -65) rateCard('forgot');
+              }}
+            >
+              {/* Thin Flashcard Session Progress Bar */}
+              <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-300"
+                  style={{
+                    width: `${Math.min(100, Math.round((((cardIdx % Math.max(1, studyQueue.length)) + 1) / Math.max(1, studyQueue.length)) * 100))}%`,
+                    backgroundColor: 'var(--accent)',
+                  }}
+                />
+              </div>
+
               <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span className="tabular-nums">
                   Repeated {currentCard[4]}× · {currentCard[2]}
@@ -390,9 +414,12 @@ export function OwsPage() {
                       Knew It
                     </button>
                   </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                    Tip: swipe left (Forgot) or right (Knew It) on tablet
+                  </div>
                 </div>
               )}
-            </>
+            </div>
           )}
         </section>
       )}

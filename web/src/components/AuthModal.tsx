@@ -215,19 +215,34 @@ export function AuthModal() {
       onClick={closeAll}
     >
       <div
-        className="studio-card w-full max-w-md p-6"
+        className="studio-card hero-surface w-full max-w-md p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold tracking-tight">
-            {usernamePromptOpen && !authOpen
-              ? 'Set Your Username'
-              : session
-                ? 'Account'
-                : mode === 'signin'
-                  ? 'Sign In'
-                  : 'Create Account'}
-          </h2>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white"
+              style={{
+                background: 'linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #818cf8 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28)',
+              }}
+              aria-hidden="true"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16.5 7.5A6.5 6.5 0 1 0 16.5 16.5" />
+                <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <h2 className="text-base font-bold tracking-tight">
+              {usernamePromptOpen && !authOpen
+                ? 'Set Your Username'
+                : session
+                  ? 'Account'
+                  : mode === 'signin'
+                    ? 'Sign in to CGL-Buddy'
+                    : 'Create Account'}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={closeAll}

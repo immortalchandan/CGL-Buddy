@@ -173,7 +173,7 @@ export function VaultPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Search Aditya Ranjan &amp; Pinnacle PYQs, shortcuts, and GS News.
+            Search CGL PYQ &amp; Pinnacle PYQs, shortcuts, and GS News.
           </p>
         </div>
 
@@ -197,7 +197,7 @@ export function VaultPage() {
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
-                ['aditya', 'Aditya Ranjan (6,680+)'],
+                ['aditya', 'CGL PYQ (6,680+)'],
                 ['pinnacle', 'Pinnacle (1,190)'],
               ] as const).map(([src, lbl]) => (
                 <button

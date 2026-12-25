@@ -60,7 +60,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     ];
     const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => ({
       id: `ar-${ch.ch}`,
-      group: 'Aditya Ranjan Quant',
+      group: 'CGL PYQ Quant',
       label: ch.topic,
       hint: `${ch.count} PYQs`,
       run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`),

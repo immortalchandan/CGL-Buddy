@@ -144,7 +144,14 @@ export function MistakesPage() {
         <section className="studio-card space-y-3 p-5 sm:p-6">
           {shadows.length === 0 ? (
             <div className="py-10 text-center">
-              <h2 className="text-base font-bold">Zero Debt Today</h2>
+              <div
+                className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border"
+                style={{ backgroundColor: 'rgba(16,185,129,0.10)', borderColor: 'rgba(16,185,129,0.28)', color: 'var(--success)' }}
+                aria-hidden="true"
+              >
+                <Check className="h-6 w-6" />
+              </div>
+              <h2 className="text-base font-bold">Zero debt today</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>
                 Wrong answers from Topic Practice and Mock Tests land here automatically for quick spaced revision.
               </p>
