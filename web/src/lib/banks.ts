@@ -45,6 +45,8 @@ export interface PinnacleBank {
   }>;
 }
 
+export type BankCountsBySubject = Record<PracticeSubject, Record<string, number>>;
+
 /** Official 26 chapters of Aditya Ranjan Quant (in book order, exact Supabase counts baseline). */
 export const ADITYA_CHAPTERS: ReadonlyArray<ChapterMeta> = [
   { ch: 1, topic: 'Percentage', count: 415 },
@@ -124,10 +126,19 @@ export interface RemoteQuestionRow {
   year?: number | string | null;
 }
 
+function normalizeSubject(s?: string): PracticeSubject {
+  const low = String(s || '').trim().toLowerCase();
+  if (low === 'reasoning') return 'Reasoning';
+  if (low === 'english') return 'English';
+  if (low === 'gs') return 'GS';
+  if (low === 'computer') return 'Computer';
+  return 'Quant';
+}
+
 function mapRemoteRow(r: RemoteQuestionRow, fallbackSubject: PracticeSubject): PracticeQuestion {
   return {
     id: String(r.id),
-    subject: fallbackSubject,
+    subject: r.subject ? normalizeSubject(r.subject) : fallbackSubject,
     topic: String(r.topic || r.pattern || fallbackSubject),
     pattern: r.pattern ? String(r.pattern) : undefined,
     patternId: r.pattern_id ? String(r.pattern_id) : undefined,
@@ -147,11 +158,17 @@ function isValidRow(r: RemoteQuestionRow): boolean {
   return Boolean(r && r.q && Array.isArray(r.opts) && r.opts.length >= 2);
 }
 
-/** Fetches live exact question counts per Quant topic via paginated Supabase RPC. */
-export async function fetchAdityaChapterCounts(): Promise<Record<string, number>> {
-  const counts: Record<string, number> = {};
+/** Fetches live exact question counts across ALL 5 subjects via paginated Supabase RPC (no 1,000-row cap). */
+export async function fetchAllBankCounts(): Promise<BankCountsBySubject> {
+  const out: BankCountsBySubject = {
+    Quant: {},
+    Reasoning: {},
+    English: {},
+    GS: {},
+    Computer: {},
+  };
   const pageSize = 1000;
-  for (let page = 0; page < 10; page++) {
+  for (let page = 0; page < 20; page++) {
     const offset = page * pageSize;
     const res = await fetch(
       `${SUPABASE_URL}/rest/v1/rpc/get_question_bank_counts?limit=${pageSize}&offset=${offset}`,
@@ -165,27 +182,41 @@ export async function fetchAdityaChapterCounts(): Promise<Record<string, number>
     const rows = (await res.json()) as Array<{ subject?: string; topic?: string; cnt?: number | string }>;
     if (!Array.isArray(rows) || rows.length === 0) break;
     for (const r of rows) {
-      if (String(r.subject || '').toLowerCase() !== 'quant') continue;
-      const t = String(r.topic || '').trim().toLowerCase();
+      const subj = normalizeSubject(r.subject);
+      const t = String(r.topic || '').trim();
       if (!t) continue;
-      counts[t] = (counts[t] ?? 0) + (Number(r.cnt) || 0);
+      out[subj][t] = (out[subj][t] ?? 0) + (Number(r.cnt) || 0);
     }
     if (rows.length < pageSize) break;
   }
-  return counts;
+  return out;
 }
 
-/** Fetches ALL real questions for an Aditya Ranjan chapter from Supabase in strict book order. */
-export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500): Promise<PracticeQuestion[]> {
+/** Backwards-compatible Quant lowercase map helper. */
+export async function fetchAdityaChapterCounts(): Promise<Record<string, number>> {
+  const all = await fetchAllBankCounts();
+  const map: Record<string, number> = {};
+  for (const [k, v] of Object.entries(all.Quant)) {
+    map[k.toLowerCase()] = v;
+  }
+  return map;
+}
+
+/** Fetches ALL real questions for any subject+topic from Supabase in strict book order. */
+export async function fetchTopicQuestions(
+  subject: PracticeSubject,
+  topic: string,
+  maxRows = 2500
+): Promise<PracticeQuestion[]> {
   const pageSize = 1000;
   const maxPages = Math.max(1, Math.ceil(maxRows / pageSize));
   const collected: RemoteQuestionRow[] = [];
 
   for (let page = 0; page < maxPages; page++) {
     const offset = page * pageSize;
-    const url = `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year&subject=eq.Quant&topic=eq.${encodeURIComponent(
-      topic
-    )}&order=id.asc&limit=${pageSize}&offset=${offset}`;
+    const url = `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year&subject=eq.${encodeURIComponent(
+      subject
+    )}&topic=eq.${encodeURIComponent(topic)}&order=id.asc&limit=${pageSize}&offset=${offset}`;
     const res = await fetch(url, { headers: SB_HEADERS });
     if (!res.ok) throw new Error(`Could not fetch ${topic} (${res.status})`);
     const rows = (await res.json()) as RemoteQuestionRow[];
@@ -194,7 +225,6 @@ export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500)
     if (rows.length < pageSize) break;
   }
 
-  // Strictly preserve book order: Type stage first, then database serial ID
   const valid = collected.filter(isValidRow);
   valid.sort((a, b) => {
     const sa = getPatternStageIndex(a.pattern ?? undefined) ?? 999;
@@ -203,7 +233,34 @@ export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500)
     return (Number(a.id) || 0) - (Number(b.id) || 0);
   });
 
-  return valid.map((r, i) => ({ ...mapRemoteRow(r, 'Quant'), qNum: i + 1 }));
+  return valid.map((r, i) => ({ ...mapRemoteRow(r, subject), qNum: i + 1 }));
+}
+
+export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500): Promise<PracticeQuestion[]> {
+  return fetchTopicQuestions('Quant', topic, maxRows);
+}
+
+/** Keyword search across live Supabase question bank (used by Vault Aditya Ranjan / Global Search). */
+export async function searchRemoteQuestions(opts: {
+  query: string;
+  subject?: PracticeSubject | '';
+  topic?: string;
+  limit?: number;
+}): Promise<PracticeQuestion[]> {
+  const params = new URLSearchParams({
+    select: 'id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year',
+    order: 'id.asc',
+    limit: String(opts.limit ?? 40),
+  });
+  if (opts.subject) params.set('subject', `eq.${opts.subject}`);
+  if (opts.topic) params.set('topic', `eq.${opts.topic}`);
+  const needle = opts.query.trim();
+  if (needle) params.set('q', `ilike.*${needle.replace(/[*,()]/g, ' ')}*`);
+
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/questions?${params.toString()}`, { headers: SB_HEADERS });
+  if (!res.ok) throw new Error(`Search failed (${res.status})`);
+  const rows = (await res.json()) as RemoteQuestionRow[];
+  return (Array.isArray(rows) ? rows : []).filter(isValidRow).map((r) => mapRemoteRow(r, opts.subject || 'Quant'));
 }
 
 export async function fetchSubjectQuestions(

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
@@ -6,6 +7,7 @@ import {
   CheckCircle2,
   Flame,
   Lightbulb,
+  Play,
   RotateCcw,
   Search,
   Star,
@@ -17,13 +19,16 @@ import {
   type PracticeQuestion,
   type PracticeSubject,
   type QuantBook,
-  fetchAdityaChapterCounts,
-  fetchAdityaChapterQuestions,
-  fetchSubjectQuestions,
+  fetchAllBankCounts,
+  fetchTopicQuestions,
   getPatternStageIndex,
   loadPinnacleBank,
 } from '@/lib/banks';
+import { renderMathText } from '@/lib/mathFormat';
+import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
+
+const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
 const SUBJECTS: Array<{ id: PracticeSubject; color: string }> = [
   { id: 'Quant', color: '#6366f1' },
@@ -44,15 +49,27 @@ interface SessionResult {
 
 export function PracticePage() {
   const queryClient = useQueryClient();
-  const { solvedById = {}, starredIds = [], recordAnswer, toggleStarId } = useAppStore();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const {
+    solvedById = {},
+    starredIds = [],
+    quantBook = 'aditya',
+    setQuantBook,
+    chapterResume,
+    setChapterResume,
+    recordAnswer,
+    tagMistake,
+    toggleStarId,
+  } = useAppStore();
 
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
-  const [quantBook, setQuantBook] = useState<QuantBook>('aditya');
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [setSize, setSetSize] = useState<10 | 20 | 0>(10);
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
+  const deepLinkHandledRef = useRef<string>('');
 
   // Active session state
   const [active, setActive] = useState(false);
@@ -81,19 +98,19 @@ export function PracticePage() {
     staleTime: Infinity,
   });
 
-  const { data: adityaCounts } = useQuery({
-    queryKey: ['bank-aditya-counts'],
-    queryFn: fetchAdityaChapterCounts,
-    enabled: isAditya,
+  const { data: allCounts, isLoading: loadingCounts, isError: remoteError } = useQuery({
+    queryKey: ['bank-all-counts'],
+    queryFn: fetchAllBankCounts,
     staleTime: 10 * 60_000,
   });
 
-  const { data: remoteQs = [], isLoading: loadingRemote, isError: remoteError } = useQuery({
-    queryKey: ['bank-remote', subject],
-    queryFn: () => fetchSubjectQuestions(subject, 120),
-    enabled: !isPinnacle && !isAditya,
-    staleTime: 5 * 60_000,
-  });
+  const adityaCounts = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(allCounts?.Quant ?? {})) {
+      out[k.toLowerCase()] = v;
+    }
+    return out;
+  }, [allCounts]);
 
   // Live per-question timer
   useEffect(() => {
@@ -138,13 +155,13 @@ export function PracticePage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // Pre-count solved entries by Quant chapter (compatible with legacy solvedById schema)
-  const adityaSolvedByTopic = useMemo(() => {
+  // Pre-count solved entries by subject+topic (compatible with legacy solvedById schema)
+  const solvedBySubjectTopic = useMemo(() => {
     const map = new Map<string, number>();
     for (const [id, rec] of Object.entries(solvedById)) {
       if (id.startsWith('pin_')) continue;
-      if (rec && String(rec.subject || '').toLowerCase() === 'quant' && rec.topic) {
-        const k = String(rec.topic).trim().toLowerCase();
+      if (rec && rec.subject && rec.topic) {
+        const k = `${String(rec.subject).trim().toLowerCase()}::${String(rec.topic).trim().toLowerCase()}`;
         map.set(k, (map.get(k) ?? 0) + 1);
       }
     }
@@ -153,7 +170,7 @@ export function PracticePage() {
 
   const adityaTotalQs = useMemo(() => {
     return ADITYA_CHAPTERS.reduce((sum, c) => {
-      const live = adityaCounts?.[c.topic.toLowerCase()];
+      const live = adityaCounts[c.topic.toLowerCase()];
       return sum + (typeof live === 'number' && live > 0 ? live : c.count);
     }, 0);
   }, [adityaCounts]);
@@ -185,16 +202,16 @@ export function PracticePage() {
     if (isAditya) {
       const list = ADITYA_CHAPTERS.map((c) => {
         const keyLower = c.topic.toLowerCase();
-        const liveTotal = adityaCounts?.[keyLower];
+        const liveTotal = adityaCounts[keyLower];
         const total = typeof liveTotal === 'number' && liveTotal > 0 ? liveTotal : c.count;
-        const solved = Math.min(adityaSolvedByTopic.get(keyLower) ?? 0, total);
+        const solved = Math.min(solvedBySubjectTopic.get(`quant::${keyLower}`) ?? 0, total);
         return {
           key: `adi-${c.ch}`,
           topic: c.topic,
           total,
           solved,
           items: [] as PracticeQuestion[],
-          remoteAditya: true,
+          remoteSubject: 'Quant' as PracticeSubject,
         };
       });
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
@@ -209,7 +226,7 @@ export function PracticePage() {
           topic: c.topic,
           total: c.count,
           solved,
-          remoteAditya: false,
+          remoteSubject: null as PracticeSubject | null,
           items: qs.map<PracticeQuestion>((x) => ({
             id: x.id,
             subject: 'Quant',
@@ -229,29 +246,30 @@ export function PracticePage() {
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
-    const grouped = new Map<string, PracticeQuestion[]>();
-    remoteQs.forEach((item) => {
-      const k = item.topic || subject;
-      const arr = grouped.get(k) ?? [];
-      arr.push(item);
-      grouped.set(k, arr);
-    });
-    const list = Array.from(grouped.entries()).map(([topic, items]) => ({
-      key: `rem-${topic}`,
-      topic,
-      total: items.length,
-      solved: items.filter((x) => Boolean(solvedById[x.id])).length,
-      remoteAditya: false,
-      items,
-    }));
-    list.sort((a, b) => b.total - a.total);
+    const subjMap = allCounts?.[subject] ?? {};
+    const list = Object.entries(subjMap)
+      .map(([topic, total]) => ({
+        key: `rem-${subject}-${topic}`,
+        topic,
+        total,
+        solved: Math.min(solvedBySubjectTopic.get(`${subject.toLowerCase()}::${topic.toLowerCase()}`) ?? 0, total),
+        remoteSubject: subject as PracticeSubject | null,
+        items: [] as PracticeQuestion[],
+      }))
+      .sort((a, b) => b.total - a.total);
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
-  }, [subject, isAditya, isPinnacle, pinnacle, adityaCounts, adityaSolvedByTopic, remoteQs, chapterQuery, solvedById]);
+  }, [subject, isAditya, isPinnacle, pinnacle, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
 
   const visibleChapters = showAllChapters || chapterQuery.trim() ? chapters : chapters.slice(0, 8);
-  const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingRemote;
+  const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingCounts;
 
-  function beginQueue(label: string, items: PracticeQuestion[], poolOverride?: PracticeQuestion[], nextType = '') {
+  function beginQueue(
+    label: string,
+    items: PracticeQuestion[],
+    poolOverride?: PracticeQuestion[],
+    nextType = '',
+    resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string }
+  ) {
     if (!items.length) return;
     // Prefer unsolved questions first while keeping book order intact
     const unsolved = items.filter((x) => !solvedById[x.id]);
@@ -263,6 +281,7 @@ export function PracticePage() {
     setQueue(chosen);
     setIdx(0);
     setPicked(null);
+    setActiveTag(null);
     setShowHint(false);
     setElapsed(0);
     setResults([]);
@@ -270,27 +289,48 @@ export function PracticePage() {
     setBestStreak(0);
     setSummaryOpen(false);
     setActive(true);
+    if (resumeMeta) {
+      setChapterResume({
+        subject: resumeMeta.subject,
+        quantBook: resumeMeta.quantBook,
+        topic: resumeMeta.topic,
+        pattern: nextType || undefined,
+        lastQNum: chosen[0]?.qNum,
+        updatedAt: Date.now(),
+      });
+    }
   }
 
-  function startSession(label: string, items: PracticeQuestion[]) {
+  function startSession(label: string, items: PracticeQuestion[], resumeTopic?: string) {
     setLoadErr(null);
-    beginQueue(label, items, [], '');
+    beginQueue(
+      label,
+      items,
+      [],
+      '',
+      resumeTopic ? { subject, quantBook: subject === 'Quant' ? 'pinnacle' : undefined, topic: resumeTopic } : undefined
+    );
   }
 
-  async function startAdityaChapter(topic: string) {
+  async function startRemoteChapter(targetSubj: PracticeSubject, topic: string, book?: QuantBook) {
     setLoadErr(null);
     setLoadingTopic(topic);
     try {
       const items = await queryClient.fetchQuery({
-        queryKey: ['bank-aditya-topic', topic],
-        queryFn: () => fetchAdityaChapterQuestions(topic),
+        queryKey: ['bank-topic', targetSubj, topic],
+        queryFn: () => fetchTopicQuestions(targetSubj, topic),
         staleTime: 10 * 60_000,
       });
       if (!items.length) {
         setLoadErr(`No questions found in Supabase for ${topic}.`);
         return;
       }
-      beginQueue(`Aditya Ranjan · ${topic}`, items, items, '');
+      const lbl = targetSubj === 'Quant' ? `Aditya Ranjan · ${topic}` : `${targetSubj} · ${topic}`;
+      beginQueue(lbl, items, items, '', {
+        subject: targetSubj,
+        quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
+        topic,
+      });
     } catch {
       setLoadErr(`Could not reach Supabase for ${topic}. Try again or switch to Pinnacle (offline-ready).`);
     } finally {
@@ -301,8 +341,49 @@ export function PracticePage() {
   function handleTypeFilterChange(nextPattern: string) {
     const filtered = nextPattern ? chapterPool.filter((qItem) => qItem.pattern === nextPattern) : chapterPool;
     if (!filtered.length) return;
-    beginQueue(sessionLabel, filtered, chapterPool, nextPattern);
+    const topic = filtered[0]?.topic || '';
+    beginQueue(sessionLabel, filtered, chapterPool, nextPattern, topic ? { subject, quantBook: subject === 'Quant' ? quantBook : undefined, topic } : undefined);
   }
+
+  // Deep-link launcher: #/practice?subject=Quant&topic=Percentage&book=aditya
+  useEffect(() => {
+    const sParam = searchParams.get('subject') as PracticeSubject | null;
+    const tParam = searchParams.get('topic');
+    const bParam = searchParams.get('book') as QuantBook | null;
+    const key = `${sParam ?? ''}|${tParam ?? ''}|${bParam ?? ''}`;
+    if (!tParam || deepLinkHandledRef.current === key) return;
+    deepLinkHandledRef.current = key;
+    const targetSubj: PracticeSubject =
+      sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
+    setSubject(targetSubj);
+    if (targetSubj === 'Quant' && (bParam === 'pinnacle' || bParam === 'aditya')) {
+      setQuantBook(bParam);
+    }
+    setSearchParams({}, { replace: true });
+    if (targetSubj === 'Quant' && bParam === 'pinnacle') {
+      void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
+        const qs = pin.questions
+          .filter((x) => x.topic.toLowerCase() === tParam.toLowerCase())
+          .map<PracticeQuestion>((x) => ({
+            id: x.id,
+            subject: 'Quant',
+            topic: x.topic,
+            ch: x.ch,
+            qNum: x.qNum,
+            year: x.year,
+            shift: x.shift,
+            q: x.q,
+            opts: x.opts,
+            ans: x.ans,
+            sol: x.sol,
+            shortcut: x.shortcut,
+          }));
+        if (qs.length) startSession(tParam, qs, tParam);
+      });
+    } else {
+      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya');
+    }
+  });
 
   function handleAnswer(choice: number) {
     if (!currentQ || picked !== null) return;
@@ -340,6 +421,7 @@ export function PracticePage() {
     }
     setIdx((i) => i + 1);
     setPicked(null);
+    setActiveTag(null);
     setShowHint(false);
     setElapsed(0);
   }
@@ -527,12 +609,12 @@ export function PracticePage() {
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
             >
               <strong style={{ color: 'var(--accent)' }}>Shortcut: </strong>
-              {currentQ.shortcut}
+              {renderMathText(currentQ.shortcut)}
             </div>
           )}
 
           <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]" style={{ textWrap: 'pretty' }}>
-            {currentQ.q}
+            {renderMathText(currentQ.q)}
           </p>
 
           {/* 4 Full-Width Options */}
@@ -566,7 +648,7 @@ export function PracticePage() {
                   >
                     {OPTION_KEYS[oi] ?? oi + 1}
                   </span>
-                  <span className="min-w-0 flex-1 leading-snug">{opt}</span>
+                  <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
                   {picked !== null && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
                   {picked !== null && isSelected && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
                 </button>
@@ -574,7 +656,7 @@ export function PracticePage() {
             })}
           </div>
 
-          {/* Instant Feedback + Solution */}
+          {/* Instant Feedback + Solution + 1-Tap Mistake Tag */}
           {picked !== null && (
             <div className="space-y-3 pt-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -608,6 +690,33 @@ export function PracticePage() {
                 </button>
               </div>
 
+              {!isCorrect && (
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                  <span style={{ color: 'var(--text-muted)' }}>Why missed?</span>
+                  {MISTAKE_TAGS.map((tag) => {
+                    const selected = activeTag === tag;
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => {
+                          setActiveTag(tag);
+                          tagMistake(currentQ.id, tag);
+                        }}
+                        className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
+                        style={{
+                          borderColor: selected ? 'var(--accent)' : 'var(--border)',
+                          backgroundColor: selected ? 'var(--accent-bg)' : 'var(--bg)',
+                          color: selected ? 'var(--accent)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               {(currentQ.shortcut || currentQ.sol) && (
                 <div
                   className="space-y-2 rounded-xl border p-4 text-[13px] leading-relaxed"
@@ -616,12 +725,12 @@ export function PracticePage() {
                   {currentQ.shortcut && (
                     <div>
                       <span className="font-bold" style={{ color: 'var(--accent)' }}>Shortcut: </span>
-                      <span>{currentQ.shortcut}</span>
+                      <span>{renderMathText(currentQ.shortcut)}</span>
                     </div>
                   )}
                   {currentQ.sol && (
                     <div className="whitespace-pre-line" style={{ color: 'var(--text-secondary)' }}>
-                      {currentQ.sol}
+                      {renderMathText(currentQ.sol)}
                     </div>
                   )}
                 </div>
@@ -647,12 +756,12 @@ export function PracticePage() {
         </div>
         <button
           type="button"
-          disabled={loadingTopic !== null || (!isAditya && allSubjectItems.length === 0)}
+          disabled={loadingTopic !== null || (isPinnacle && allSubjectItems.length === 0) || (!isPinnacle && chapters.length === 0)}
           onClick={() => {
-            if (isAditya) {
-              void startAdityaChapter('Percentage');
-            } else {
+            if (isPinnacle) {
               startSession(`${subject} Mix`, allSubjectItems);
+            } else if (chapters[0]) {
+              void startRemoteChapter(subject, chapters[0].topic, subject === 'Quant' ? 'aditya' : undefined);
             }
           }}
           className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-40"
@@ -661,6 +770,64 @@ export function PracticePage() {
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+
+      {/* 1-Tap Continue Where You Left Off */}
+      {chapterResume && (
+        <div
+          className="studio-card flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+          style={{ borderLeft: '3px solid var(--accent)' }}
+        >
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              Continue Where You Left Off
+            </div>
+            <div className="truncate text-[13.5px] font-semibold">
+              {chapterResume.subject === 'Quant'
+                ? chapterResume.quantBook === 'pinnacle'
+                  ? `Pinnacle · ${chapterResume.topic}`
+                  : `Aditya Ranjan · ${chapterResume.topic}`
+                : `${chapterResume.subject} · ${chapterResume.topic}`}
+              {chapterResume.pattern ? ` · ${chapterResume.pattern}` : ''}
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={loadingTopic !== null}
+            onClick={() => {
+              const r = chapterResume;
+              setSubject(r.subject);
+              if (r.subject === 'Quant' && r.quantBook) setQuantBook(r.quantBook);
+              if (r.subject === 'Quant' && r.quantBook === 'pinnacle') {
+                void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
+                  const qs = pin.questions
+                    .filter((x) => x.topic.toLowerCase() === r.topic.toLowerCase())
+                    .map<PracticeQuestion>((x) => ({
+                      id: x.id,
+                      subject: 'Quant',
+                      topic: x.topic,
+                      ch: x.ch,
+                      qNum: x.qNum,
+                      year: x.year,
+                      shift: x.shift,
+                      q: x.q,
+                      opts: x.opts,
+                      ans: x.ans,
+                      sol: x.sol,
+                      shortcut: x.shortcut,
+                    }));
+                  if (qs.length) startSession(r.topic, qs, r.topic);
+                });
+              } else {
+                void startRemoteChapter(r.subject, r.topic, r.quantBook);
+              }
+            }}
+            className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+          >
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            Resume
+          </button>
+        </div>
+      )}
 
       <section className="studio-card space-y-4 p-4 sm:p-5">
         {/* Subject Row */}
@@ -831,10 +998,10 @@ export function PracticePage() {
                     type="button"
                     disabled={loadingTopic !== null}
                     onClick={() => {
-                      if (ch.remoteAditya) {
-                        void startAdityaChapter(ch.topic);
+                      if (ch.remoteSubject) {
+                        void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined);
                       } else {
-                        startSession(ch.topic, ch.items);
+                        startSession(ch.topic, ch.items, ch.topic);
                       }
                     }}
                     className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors disabled:opacity-60"

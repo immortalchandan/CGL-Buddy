@@ -581,33 +581,119 @@ export function Mocks() {
       )}
 
       {tab === 'history' && (
-        <section className="studio-card space-y-3 p-5 sm:p-6">
-          <h2 className="text-base font-bold">Attempt History</h2>
+        <section className="studio-card space-y-4 p-5 sm:p-6">
+          <h2 className="text-base font-bold">Attempt History &amp; Trends</h2>
           {mockHistory.length === 0 ? (
             <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
               No completed mocks yet. Launch a Daily Paper or Custom Mock to record your first benchmark.
             </p>
-          ) : (
-            <div className="space-y-2">
-              {mockHistory.map((h, i) => (
-                <div
-                  key={`${h.id ?? h.title}-${i}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
-                >
-                  <div>
-                    <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
-                    <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
-                    </div>
+          ) : (() => {
+            const recent = [...mockHistory].slice(0, 10).reverse();
+            const avgAcc = Math.round(recent.reduce((s, h) => s + (Number(h.accuracy) || 0), 0) / recent.length);
+            const avgSec = (recent.reduce((s, h) => s + (Number(h.avgSec) || 0), 0) / recent.length).toFixed(1);
+            const bestPct = Math.round(
+              Math.max(...recent.map((h) => ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100))
+            );
+            const subjMap = new Map<string, { right: number; wrong: number }>();
+            for (const h of mockHistory) {
+              for (const sec of h.sections ?? []) {
+                const cur = subjMap.get(sec.subject) ?? { right: 0, wrong: 0 };
+                cur.right += sec.correct;
+                cur.wrong += sec.wrong;
+                subjMap.set(sec.subject, cur);
+              }
+            }
+            const subjBars = Array.from(subjMap.entries()).map(([subject, v]) => ({
+              subject,
+              acc: v.right + v.wrong > 0 ? Math.round((v.right / (v.right + v.wrong)) * 100) : 0,
+            }));
+
+            // Sparkline points (normalized % score)
+            const pts = recent
+              .map((h, i) => {
+                const x = recent.length === 1 ? 150 : (i / (recent.length - 1)) * 280 + 10;
+                const pct = Math.max(0, Math.min(100, ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100));
+                const y = 60 - (pct / 100) * 48;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              })
+              .join(' ');
+
+            return (
+              <>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best Score %</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
                   </div>
-                  <div className="tabular-nums text-sm font-bold">
-                    {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Accuracy</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
+                  </div>
+                  <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg Pace</div>
+                    <div className="tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+
+                {recent.length >= 2 && (
+                  <div className="rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="mb-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Score Trend (Last {recent.length} Mocks)
+                    </div>
+                    <svg viewBox="0 0 300 68" className="h-16 w-full" aria-label="Mock score trend chart">
+                      <polyline
+                        fill="none"
+                        stroke="var(--accent)"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        points={pts}
+                      />
+                    </svg>
+                  </div>
+                )}
+
+                {subjBars.length > 0 && (
+                  <div className="space-y-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                    <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      Subject Accuracy Across Mocks
+                    </div>
+                    {subjBars.map((b) => (
+                      <div key={b.subject} className="space-y-1 text-xs">
+                        <div className="flex justify-between tabular-nums">
+                          <span className="font-medium">{b.subject}</span>
+                          <span style={{ color: 'var(--text-secondary)' }}>{b.acc}%</span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div className="h-full rounded-full" style={{ width: `${b.acc}%`, backgroundColor: 'var(--accent)' }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  {mockHistory.map((h, i) => (
+                    <div
+                      key={`${h.id ?? h.title}-${i}`}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                    >
+                      <div>
+                        <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
+                        <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                          {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                        </div>
+                      </div>
+                      <div className="tabular-nums text-sm font-bold">
+                        {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
         </section>
       )}
     </div>

@@ -1,10 +1,19 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search, Star } from 'lucide-react';
-import { loadPinnacleBank } from '@/lib/banks';
+import { ArrowRight, ExternalLink, Search, Star } from 'lucide-react';
+import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
+import { renderMathText } from '@/lib/mathFormat';
 import { useAppStore } from '@/store/useAppStore';
 
 type TricksMap = Record<string, Array<[string, string, string]>>;
+
+interface GsNewsItem {
+  tag: string;
+  title: string;
+  summary: string;
+  url?: string;
+}
 
 async function loadTricks(): Promise<TricksMap> {
   const r = await fetch('./data/quant_tricks.json');
@@ -12,9 +21,17 @@ async function loadTricks(): Promise<TricksMap> {
   return (await r.json()) as TricksMap;
 }
 
+async function loadGsNews(): Promise<GsNewsItem[]> {
+  const r = await fetch('./data/gs_news.json');
+  if (!r.ok) throw new Error('Failed to load GS News');
+  return (await r.json()) as GsNewsItem[];
+}
+
 export function VaultPage() {
+  const navigate = useNavigate();
   const { starredIds = [], toggleStarId } = useAppStore();
-  const [tab, setTab] = useState<'pyq' | 'formulas'>('pyq');
+  const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
+  const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya'>('aditya');
   const [qText, setQText] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const [limit, setLimit] = useState(20);
@@ -24,8 +41,21 @@ export function VaultPage() {
   const { data: pinnacle, isLoading: loadingPin } = useQuery({
     queryKey: ['bank-pinnacle'],
     queryFn: loadPinnacleBank,
-    enabled: tab === 'pyq',
+    enabled: tab === 'pyq' && pyqSource === 'pinnacle',
     staleTime: Infinity,
+  });
+
+  const { data: remoteSearch = [], isFetching: loadingRemote } = useQuery({
+    queryKey: ['vault-search', topicFilter, qText.trim()],
+    queryFn: () =>
+      searchRemoteQuestions({
+        query: qText.trim(),
+        subject: 'Quant',
+        topic: topicFilter || undefined,
+        limit: 40,
+      }),
+    enabled: tab === 'pyq' && pyqSource === 'aditya',
+    staleTime: 60_000,
   });
 
   const { data: tricks = {}, isLoading: loadingTricks } = useQuery({
@@ -35,7 +65,15 @@ export function VaultPage() {
     staleTime: Infinity,
   });
 
+  const { data: newsItems = [], isLoading: loadingNews } = useQuery({
+    queryKey: ['vault-gs-news'],
+    queryFn: loadGsNews,
+    enabled: tab === 'news',
+    staleTime: Infinity,
+  });
+
   const filteredPyqs = useMemo(() => {
+    if (pyqSource === 'aditya') return remoteSearch;
     const list = pinnacle?.questions ?? [];
     const needle = qText.trim().toLowerCase();
     return list.filter((p) => {
@@ -43,7 +81,7 @@ export function VaultPage() {
       if (needle && !p.q.toLowerCase().includes(needle) && !p.topic.toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [pinnacle, qText, topicFilter]);
+  }, [pyqSource, remoteSearch, pinnacle, qText, topicFilter]);
 
   const formulaEntries = useMemo(() => {
     const needle = fQuery.trim().toLowerCase();
@@ -63,13 +101,16 @@ export function VaultPage() {
     return out;
   }, [tricks, fQuery]);
 
+  const isLoadingPyq = pyqSource === 'aditya' ? loadingRemote : loadingPin;
+  const chapterOptions = pyqSource === 'aditya' ? ADITYA_CHAPTERS : pinnacle?.chapters ?? [];
+
   return (
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Searchable previous-year questions and exam shortcuts.
+            Search Aditya Ranjan &amp; Pinnacle PYQs, shortcuts, and GS News.
           </p>
         </div>
 
@@ -81,6 +122,7 @@ export function VaultPage() {
           {([
             ['pyq', 'PYQ Bank'],
             ['formulas', 'Formulas'],
+            ['news', 'GS News'],
           ] as const).map(([key, label]) => {
             const on = tab === key;
             return (
@@ -105,6 +147,35 @@ export function VaultPage() {
 
       {tab === 'pyq' && (
         <section className="studio-card space-y-3 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              className="inline-flex rounded-xl border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            >
+              {([
+                ['aditya', 'Aditya Ranjan (6,680+)'],
+                ['pinnacle', 'Pinnacle (1,190)'],
+              ] as const).map(([src, lbl]) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => {
+                    setPyqSource(src);
+                    setTopicFilter('');
+                    setLimit(20);
+                  }}
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  style={{
+                    backgroundColor: pyqSource === src ? 'var(--surface)' : 'transparent',
+                    color: pyqSource === src ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             <div className="relative min-w-[200px] flex-1">
               <Search
@@ -128,17 +199,17 @@ export function VaultPage() {
               className="input-studio px-3 py-2 text-xs"
             >
               <option value="">All Chapters</option>
-              {(pinnacle?.chapters ?? []).map((c) => (
-                <option key={c.ch} value={c.topic}>{c.topic}</option>
+              {chapterOptions.map((c) => (
+                <option key={c.topic} value={c.topic}>{c.topic}</option>
               ))}
             </select>
           </div>
 
           <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Showing {Math.min(limit, filteredPyqs.length)} of {filteredPyqs.length} PYQs
+            Showing {Math.min(limit, filteredPyqs.length)} of {filteredPyqs.length} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
           </div>
 
-          {loadingPin ? (
+          {isLoadingPyq ? (
             <div className="h-28 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
           ) : (
             <div className="space-y-2.5">
@@ -157,7 +228,8 @@ export function VaultPage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
-                        {p.topic} · {p.year}
+                        {p.topic}
+                        {p.year ? ` · ${p.year}` : ''}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -182,14 +254,14 @@ export function VaultPage() {
                         </button>
                       </div>
                     </div>
-                    <p className="text-[13.5px] font-medium leading-relaxed">{p.q}</p>
+                    <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
                     {isOpen && (
                       <div className="space-y-1.5 rounded-lg border p-3 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                         <div style={{ color: 'var(--success)' }}>
-                          <strong>Answer:</strong> {p.opts[p.ans]}
+                          <strong>Answer:</strong> {renderMathText(p.opts[p.ans])}
                         </div>
-                        {p.shortcut && <div><strong style={{ color: 'var(--accent)' }}>Shortcut:</strong> {p.shortcut}</div>}
-                        {p.sol && <div className="whitespace-pre-line" style={{ color: 'var(--text-secondary)' }}>{p.sol}</div>}
+                        {p.shortcut && <div><strong style={{ color: 'var(--accent)' }}>Shortcut:</strong> {renderMathText(p.shortcut)}</div>}
+                        {p.sol && <div className="whitespace-pre-line" style={{ color: 'var(--text-secondary)' }}>{renderMathText(p.sol)}</div>}
                       </div>
                     )}
                   </div>
@@ -235,18 +307,78 @@ export function VaultPage() {
               {formulaEntries.map((f, i) => (
                 <div
                   key={`${f.topic}-${i}`}
+                  className="flex flex-col justify-between space-y-2 rounded-xl border p-4 text-xs"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold" style={{ color: 'var(--accent)' }}>{f.topic}</span>
+                      <span className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.typeName}</span>
+                    </div>
+                    <div className="rounded-lg border px-2.5 py-2 font-mono text-[12px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                      {renderMathText(f.formula)}
+                    </div>
+                    {f.tip && <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{f.tip}</p>}
+                  </div>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(`/practice?subject=Quant&topic=${encodeURIComponent(f.topic)}&book=aditya`)
+                      }
+                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                    >
+                      Drill Pattern
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === 'news' && (
+        <section className="studio-card space-y-3 p-4 sm:p-5">
+          <div>
+            <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              High-yield static + current affairs briefs aligned for SSC CGL.
+            </p>
+          </div>
+          {loadingNews ? (
+            <div className="h-24 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+          ) : (
+            <div className="space-y-2.5">
+              {newsItems.map((it, i) => (
+                <article
+                  key={`${it.title}-${i}`}
                   className="space-y-1.5 rounded-xl border p-4 text-xs"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold" style={{ color: 'var(--accent)' }}>{f.topic}</span>
-                    <span className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.typeName}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                    >
+                      {it.tag}
+                    </span>
+                    {it.url && /^https?:\/\//i.test(it.url) && (
+                      <a
+                        href={it.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold no-underline"
+                      >
+                        Read Source
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                  <div className="rounded-lg border px-2.5 py-2 font-mono text-[12px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-                    {f.formula}
-                  </div>
-                  {f.tip && <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{f.tip}</p>}
-                </div>
+                  <h3 className="text-[14px] font-bold">{it.title}</h3>
+                  <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{it.summary}</p>
+                </article>
               ))}
             </div>
           )}

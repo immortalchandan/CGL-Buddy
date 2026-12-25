@@ -1,5 +1,6 @@
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
 
@@ -27,6 +28,9 @@ export function Dashboard() {
     patternStats,
     shadows,
     owsProgress,
+    solvedById = {},
+    dailyActivity = {},
+    chapterResume,
     dailyHours,
     setDailyHours,
     tipDismissed,
@@ -48,10 +52,50 @@ export function Dashboard() {
   const hasMock = mockHistory.length > 0 || projectedTier2 > 0;
 
   const qTarget = dailyHours === 2 ? 25 : dailyHours === 4 ? 50 : 80;
+  const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
   const srsMin = dailyHours === 2 ? 25 : dailyHours === 4 ? 45 : 60;
   const mockMin = dailyHours === 2 ? 30 : dailyHours === 4 ? 60 : 90;
   const qualMin = dailyHours === 2 ? 15 : dailyHours === 4 ? 25 : 35;
   const drillMin = Math.max(30, dailyHours * 60 - srsMin - mockMin - qualMin);
+
+  // Live Weak-Topic Radar from real solved history
+  const weakTopics = useMemo(() => {
+    const map = new Map<string, { subject: string; topic: string; total: number; wrong: number; secSum: number }>();
+    for (const rec of Object.values(solvedById)) {
+      if (!rec?.topic || !rec?.subject) continue;
+      const key = `${rec.subject}::${rec.topic}`;
+      const cur = map.get(key) ?? { subject: rec.subject, topic: rec.topic, total: 0, wrong: 0, secSum: 0 };
+      cur.total += 1;
+      if (rec.ok === false || rec.ok === 0) cur.wrong += 1;
+      cur.secSum += Number(rec.sec) || 0;
+      map.set(key, cur);
+    }
+    return Array.from(map.values())
+      .filter((x) => x.total >= 2)
+      .map((x) => ({
+        ...x,
+        acc: Math.round(((x.total - x.wrong) / x.total) * 100),
+        avgSec: Math.round(x.secSum / x.total),
+      }))
+      .sort((a, b) => a.acc - b.acc || b.avgSec - a.avgSec)
+      .slice(0, 3);
+  }, [solvedById]);
+
+  // 14-day calm activity heatmap
+  const heatmapDays = useMemo(() => {
+    const days: Array<{ date: string; count: number }> = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = getIstDateStr(-i);
+      const count =
+        d === todayStr
+          ? Math.max(Number(dailyActivity[d]) || 0, solvedToday)
+          : Number(dailyActivity[d]) || 0;
+      days.push({ date: d, count });
+    }
+    return days;
+  }, [dailyActivity, todayStr, solvedToday]);
+
+  const maxDayCount = Math.max(10, ...heatmapDays.map((d) => d.count));
 
   const steps = [
     {
@@ -94,6 +138,11 @@ export function Dashboard() {
   const doneCount = steps.filter((s) => s.done).length;
   const firstTodoIdx = steps.findIndex((s) => !s.done);
   const progressPct = Math.round((doneCount / steps.length) * 100);
+
+  // SVG daily ring math
+  const r = 17;
+  const circ = 2 * Math.PI * r;
+  const dashOffset = circ * (1 - targetPct / 100);
 
   return (
     <div className="page-enter space-y-5">
@@ -152,7 +201,7 @@ export function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)] lg:gap-5">
         {/* Left Primary Column */}
         <div className="space-y-4">
-          {/* Recommended Next Step Focus Card */}
+          {/* Recommended Next Step / Continue Focus Card */}
           <section
             className="studio-card overflow-hidden p-5 sm:p-6"
             style={{ borderLeft: '3.5px solid var(--accent)' }}
@@ -163,26 +212,46 @@ export function Dashboard() {
                   className="mb-1 text-[11px] font-bold uppercase tracking-wider"
                   style={{ color: 'var(--accent)' }}
                 >
-                  Recommended Next Step
+                  {chapterResume ? 'Continue Where You Left Off' : 'Recommended Next Step'}
                 </div>
                 <h2 className="text-lg font-bold tracking-tight sm:text-[19px]">
-                  {totalSolved === 0
-                    ? 'Start With a Calm 10-Question Practice'
-                    : dueShadows >= 5
-                      ? `Clear ${dueShadows} Due Mistakes`
-                      : `Take Today's ${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'} Daily Mock`}
+                  {chapterResume
+                    ? `${chapterResume.subject === 'Quant' ? (chapterResume.quantBook === 'pinnacle' ? 'Pinnacle' : 'Aditya Ranjan') : chapterResume.subject} · ${chapterResume.topic}`
+                    : totalSolved === 0
+                      ? 'Start With a Calm 10-Question Practice'
+                      : dueShadows >= 5
+                        ? `Clear ${dueShadows} Due Mistakes`
+                        : `Take Today's ${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'} Daily Mock`}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  {daysLeft} days to exam · {dueShadows} Mistakes · {solvedToday} Qs practiced today
+                  {daysLeft} days to exam · {dueShadows} Mistakes · {solvedToday} / {qTarget} Qs today
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => navigate(totalSolved === 0 ? '/practice' : dueShadows >= 5 ? '/mistakes' : '/mocks')}
+                onClick={() => {
+                  if (chapterResume) {
+                    const params = new URLSearchParams({
+                      subject: chapterResume.subject,
+                      topic: chapterResume.topic,
+                    });
+                    if (chapterResume.quantBook) params.set('book', chapterResume.quantBook);
+                    navigate(`/practice?${params.toString()}`);
+                  } else {
+                    navigate(totalSolved === 0 ? '/practice' : dueShadows >= 5 ? '/mistakes' : '/mocks');
+                  }
+                }}
                 className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold sm:w-auto"
               >
-                {totalSolved === 0 ? 'Start Practice' : dueShadows >= 5 ? 'Review Mistakes' : 'Open Mocks'}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {chapterResume ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
+                {chapterResume
+                  ? 'Resume Chapter'
+                  : totalSolved === 0
+                    ? 'Start Practice'
+                    : dueShadows >= 5
+                      ? 'Review Mistakes'
+                      : 'Open Mocks'}
+                {!chapterResume && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </button>
             </div>
           </section>
@@ -277,10 +346,101 @@ export function Dashboard() {
               })}
             </div>
           </section>
+
+          {/* Live Weak-Topic Radar */}
+          {weakTopics.length > 0 && (
+            <section className="studio-card p-5">
+              <h2 className="mb-3 text-[13.5px] font-bold tracking-tight">Weak-Topic Radar</h2>
+              <div className="space-y-2">
+                {weakTopics.map((wt) => (
+                  <div
+                    key={`${wt.subject}-${wt.topic}`}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold">{wt.topic}</div>
+                      <div className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                        {wt.subject} · {wt.acc}% acc · {wt.avgSec}s/Q ({wt.total} Qs)
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(
+                          `/practice?subject=${encodeURIComponent(wt.subject)}&topic=${encodeURIComponent(wt.topic)}`
+                        )
+                      }
+                      className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                    >
+                      Drill 10 Qs →
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Right Glanceable Column */}
         <div className="space-y-4">
+          {/* Daily Target Ring + 14-Day Heatmap */}
+          <section className="studio-card space-y-3 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                  Today&apos;s Target
+                </div>
+                <div className="tabular-nums mt-0.5 text-lg font-bold tracking-tight">
+                  {solvedToday} / {qTarget} Qs
+                </div>
+                <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                  {targetPct >= 100 ? 'Goal hit — keep going!' : `${qTarget - solvedToday} left for streak boost`}
+                </div>
+              </div>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" className="shrink-0">
+                <circle cx="22" cy="22" r={r} fill="none" stroke="var(--surface-2)" strokeWidth="4" />
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={r}
+                  fill="none"
+                  stroke={targetPct >= 100 ? 'var(--success)' : 'var(--accent)'}
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeDasharray={circ}
+                  strokeDashoffset={dashOffset}
+                  transform="rotate(-90 22 22)"
+                />
+                <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)">
+                  {targetPct}%
+                </text>
+              </svg>
+            </div>
+            <div>
+              <div className="mb-1.5 flex items-center justify-between text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                <span>Last 14 days</span>
+                <span>{heatmapDays.reduce((s, d) => s + d.count, 0)} Qs</span>
+              </div>
+              <div className="grid grid-cols-14 gap-1" role="img" aria-label="14-day practice activity heatmap">
+                {heatmapDays.map((d) => {
+                  const ratio = d.count === 0 ? 0 : Math.max(0.22, Math.min(1, d.count / maxDayCount));
+                  return (
+                    <div
+                      key={d.date}
+                      title={`${d.date}: ${d.count} Qs`}
+                      className="h-4 rounded-[4px]"
+                      style={{
+                        backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
+                        opacity: d.count === 0 ? 1 : ratio,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
           {/* 2x2 KPI Bento */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="studio-card p-3.5">
@@ -335,7 +495,7 @@ export function Dashboard() {
             </h3>
             <div className="space-y-2">
               {[
-                { label: 'Topic Practice', meta: 'Focused chapter-by-chapter Qs', to: '/practice' },
+                { label: 'Topic Practice', meta: 'Aditya Ranjan + Pinnacle + All Subjects', to: '/practice' },
                 { label: 'Daily Ranked Mock', meta: `${tierMode === 'T2' ? 'Tier-2' : 'Tier-1 · 15m/section'} timed test`, to: '/mocks' },
                 { label: 'Blackbook OWS', meta: 'Daily vocab active recall', to: '/ows' },
               ].map((q) => (

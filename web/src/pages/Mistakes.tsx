@@ -3,15 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
+import { renderMathText } from '@/lib/mathFormat';
+import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
+
+const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
 export function MistakesPage() {
   const navigate = useNavigate();
-  const { shadows, starredIds = [], promoteShadow, removeShadow, toggleStarId } = useAppStore();
+  const { shadows, starredIds = [], reviewShadow, tagMistake, removeShadow, toggleStarId } = useAppStore();
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState('');
+  const [tagFilter, setTagFilter] = useState<string>('');
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);
+  const [flashMsg, setFlashMsg] = useState<string | null>(null);
 
   const { data: pinnacle } = useQuery({
     queryKey: ['bank-pinnacle'],
@@ -21,9 +27,12 @@ export function MistakesPage() {
   });
 
   const filtered = useMemo(() => {
-    if (!subjFilter) return shadows;
-    return shadows.filter((s) => (s.subject ?? '').toLowerCase() === subjFilter.toLowerCase());
-  }, [shadows, subjFilter]);
+    return shadows.filter((s) => {
+      if (subjFilter && (s.subject ?? '').toLowerCase() !== subjFilter.toLowerCase()) return false;
+      if (tagFilter && (s.mistakeTag ?? '') !== tagFilter) return false;
+      return true;
+    });
+  }, [shadows, subjFilter, tagFilter]);
 
   const starredItems = useMemo(() => {
     if (!pinnacle) return [];
@@ -37,7 +46,7 @@ export function MistakesPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">Mistake Vault</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Revise missed questions and starred PYQs in one calm queue.
+            Solve each missed question right twice in a row to clear it permanently.
           </p>
         </div>
 
@@ -71,6 +80,15 @@ export function MistakesPage() {
         </div>
       </div>
 
+      {flashMsg && (
+        <div
+          className="rounded-xl border px-3.5 py-2 text-xs font-semibold"
+          style={{ borderColor: 'var(--success)', backgroundColor: 'rgba(16,185,129,0.10)', color: 'var(--success)' }}
+        >
+          {flashMsg}
+        </div>
+      )}
+
       {tab === 'mistakes' && (
         <section className="studio-card space-y-3 p-5 sm:p-6">
           {shadows.length === 0 ? (
@@ -90,19 +108,32 @@ export function MistakesPage() {
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <select
-                  aria-label="Filter mistakes by subject"
-                  value={subjFilter}
-                  onChange={(e) => setSubjFilter(e.target.value)}
-                  className="input-studio px-3 py-1.5 text-xs"
-                >
-                  <option value="">All Subjects</option>
-                  <option value="Quant">Quant</option>
-                  <option value="Reasoning">Reasoning</option>
-                  <option value="English">English</option>
-                  <option value="GS">GS</option>
-                  <option value="Computer">Computer</option>
-                </select>
+                <div className="flex flex-wrap gap-2">
+                  <select
+                    aria-label="Filter mistakes by subject"
+                    value={subjFilter}
+                    onChange={(e) => setSubjFilter(e.target.value)}
+                    className="input-studio px-3 py-1.5 text-xs"
+                  >
+                    <option value="">All Subjects</option>
+                    <option value="Quant">Quant</option>
+                    <option value="Reasoning">Reasoning</option>
+                    <option value="English">English</option>
+                    <option value="GS">GS</option>
+                    <option value="Computer">Computer</option>
+                  </select>
+                  <select
+                    aria-label="Filter mistakes by cause"
+                    value={tagFilter}
+                    onChange={(e) => setTagFilter(e.target.value)}
+                    className="input-studio px-3 py-1.5 text-xs"
+                  >
+                    <option value="">All Causes</option>
+                    {MISTAKE_TAGS.map((t) => (
+                      <option key={t} value={t}>{t}</option>
+                    ))}
+                  </select>
+                </div>
                 <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
                   {filtered.length} saved
                 </span>
@@ -111,6 +142,7 @@ export function MistakesPage() {
               <div className="space-y-2.5">
                 {filtered.map((s) => {
                   const open = retryingId === s.id;
+                  const streak = s.fixStreak ?? 0;
                   return (
                     <div
                       key={s.id}
@@ -118,18 +150,38 @@ export function MistakesPage() {
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                          style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                        >
-                          {s.subject || 'Quant'} · {s.pattern || 'Practice'}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                          >
+                            {s.subject || 'Quant'} · {s.pattern || 'Practice'}
+                          </span>
+                          <span
+                            className="tabular-nums rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
+                            style={{
+                              borderColor: streak >= 1 ? 'var(--success)' : 'var(--border)',
+                              color: streak >= 1 ? 'var(--success)' : 'var(--text-muted)',
+                            }}
+                          >
+                            {streak}/2 cleared
+                          </span>
+                          {s.mistakeTag && (
+                            <span
+                              className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                              style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--warning)' }}
+                            >
+                              {s.mistakeTag}
+                            </span>
+                          )}
+                        </div>
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => {
                               setRetryingId(open ? null : s.id);
                               setRetryPick(null);
+                              setFlashMsg(null);
                             }}
                             className="btn-cta rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
                           >
@@ -145,46 +197,89 @@ export function MistakesPage() {
                           </button>
                         </div>
                       </div>
-                      <p className="text-[13.5px] font-medium leading-relaxed">{s.q}</p>
+                      <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(s.q)}</p>
 
-                      {open && Array.isArray(s.opts) && (
-                        <div className="space-y-2 pt-1">
-                          {s.opts.map((opt, oi) => {
-                            const right = oi === s.ans;
-                            let border = 'var(--border)';
-                            let bg = 'var(--surface)';
-                            if (retryPick !== null) {
-                              if (right) { border = 'var(--success)'; bg = 'rgba(16,185,129,0.10)'; }
-                              else if (retryPick === oi) { border = 'var(--danger)'; bg = 'rgba(244,63,94,0.10)'; }
-                            }
-                            return (
-                              <button
-                                key={oi}
-                                type="button"
-                                disabled={retryPick !== null}
-                                onClick={() => {
-                                  setRetryPick(oi);
-                                  if (right) promoteShadow(s.id);
-                                }}
-                                className="w-full rounded-lg border px-3 py-2 text-left text-xs"
-                                style={{ borderColor: border, backgroundColor: bg }}
-                              >
-                                {opt}
-                              </button>
-                            );
-                          })}
+                      {open && (
+                        <div className="space-y-2.5 pt-1">
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span style={{ color: 'var(--text-muted)' }}>Cause:</span>
+                            {MISTAKE_TAGS.map((tag) => {
+                              const on = s.mistakeTag === tag;
+                              return (
+                                <button
+                                  key={tag}
+                                  type="button"
+                                  onClick={() => tagMistake(s.id, tag)}
+                                  className="rounded-full border px-2 py-0.5 font-semibold"
+                                  style={{
+                                    borderColor: on ? 'var(--accent)' : 'var(--border)',
+                                    backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface)',
+                                    color: on ? 'var(--accent)' : 'var(--text-secondary)',
+                                  }}
+                                >
+                                  {tag}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {Array.isArray(s.opts) &&
+                            s.opts.map((opt, oi) => {
+                              const right = oi === s.ans;
+                              let border = 'var(--border)';
+                              let bg = 'var(--surface)';
+                              if (retryPick !== null) {
+                                if (right) {
+                                  border = 'var(--success)';
+                                  bg = 'rgba(16,185,129,0.10)';
+                                } else if (retryPick === oi) {
+                                  border = 'var(--danger)';
+                                  bg = 'rgba(244,63,94,0.10)';
+                                }
+                              }
+                              return (
+                                <button
+                                  key={oi}
+                                  type="button"
+                                  disabled={retryPick !== null}
+                                  onClick={() => {
+                                    setRetryPick(oi);
+                                    const res = reviewShadow(s.id, right);
+                                    if (res.cleared) {
+                                      setFlashMsg('Mastered! 2× consecutive right — cleared from Mistake Vault.');
+                                      setRetryingId(null);
+                                    } else if (right) {
+                                      setFlashMsg('1/2 right — solve once more tomorrow to clear.');
+                                    } else {
+                                      setFlashMsg('Streak reset to 0/2 — check the solution below.');
+                                    }
+                                  }}
+                                  className="w-full rounded-lg border px-3 py-2 text-left text-xs"
+                                  style={{ borderColor: border, backgroundColor: bg }}
+                                >
+                                  {renderMathText(opt)}
+                                </button>
+                              );
+                            })}
                           {retryPick !== null && (
                             <div className="space-y-2 pt-1">
-                              {s.sol && <p className="whitespace-pre-line text-xs" style={{ color: 'var(--text-secondary)' }}>{s.sol}</p>}
+                              {s.sol && (
+                                <p className="whitespace-pre-line text-xs" style={{ color: 'var(--text-secondary)' }}>
+                                  {renderMathText(s.sol)}
+                                </p>
+                              )}
                               {retryPick === s.ans && (
                                 <button
                                   type="button"
-                                  onClick={() => { removeShadow(s.id); setRetryingId(null); }}
+                                  onClick={() => {
+                                    removeShadow(s.id);
+                                    setRetryingId(null);
+                                  }}
                                   className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold"
                                   style={{ color: 'var(--success)' }}
                                 >
                                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                                  Mark Mastered &amp; Clear
+                                  Clear Immediately
                                 </button>
                               )}
                             </div>
@@ -229,9 +324,9 @@ export function MistakesPage() {
                       Unstar
                     </button>
                   </div>
-                  <p className="text-[13.5px] font-medium leading-relaxed">{q.q}</p>
+                  <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
                   <div style={{ color: 'var(--success)' }}>
-                    <strong>Ans:</strong> {q.opts[q.ans]}
+                    <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}
                   </div>
                 </div>
               ))}

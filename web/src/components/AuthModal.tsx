@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Cloud, Download, RefreshCw, Upload, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { useAppStore } from '@/store/useAppStore';
+import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
+import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
 
 export function AuthModal() {
   const {
@@ -13,7 +14,13 @@ export function AuthModal() {
     setSession,
     hunterName,
     setUsername,
+    syncStatus,
+    lastSyncTs,
+    exportBackupJson,
+    importBackupJson,
   } = useAppStore();
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [nameInput, setNameInput] = useState('');
@@ -22,9 +29,12 @@ export function AuthModal() {
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Sync Supabase auth session once + prompt existing users missing username
+  // Sync Supabase auth session once + prompt existing users missing username + pull cloud save
   useEffect(() => {
     let mounted = true;
+    registerCloudPushHandler(() => {
+      void pushCloudProgress(true);
+    });
 
     async function hydrateSession() {
       const { data } = await supabase.auth.getSession();
@@ -32,6 +42,7 @@ export function AuthModal() {
       const u = data.session?.user;
       if (u?.email) {
         setSession({ userId: u.id, email: u.email });
+        void pullCloudProgress();
         const metaName = String(u.user_metadata?.display_name ?? '').trim();
         const curName = useAppStore.getState().hunterName;
         if (metaName.length >= 2) {
@@ -46,14 +57,28 @@ export function AuthModal() {
     }
     hydrateSession();
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_ev, next) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((ev, next) => {
       const u = next?.user;
-      setSession(u?.email ? { userId: u.id, email: u.email } : null);
+      if (u?.email) {
+        setSession({ userId: u.id, email: u.email });
+        if (ev === 'SIGNED_IN') void pullCloudProgress();
+      } else {
+        resetCloudSyncGuard();
+        setSession(null);
+      }
     });
+
+    const onVis = () => {
+      if (document.visibilityState === 'visible' && useAppStore.getState().session) {
+        void pullCloudProgress();
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
 
     return () => {
       mounted = false;
       sub.subscription.unsubscribe();
+      document.removeEventListener('visibilitychange', onVis);
     };
   }, [setSession, setUsername, setUsernamePromptOpen]);
 
@@ -162,8 +187,43 @@ export function AuthModal() {
     setBusy(true);
     await supabase.auth.signOut();
     setBusy(false);
+    resetCloudSyncGuard();
     setSession(null);
     setStatus('Signed out.');
+  }
+
+  function handleExportBackup() {
+    const json = exportBackupJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cgl-buddy-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatus('Backup downloaded.');
+  }
+
+  async function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const text = await file.text();
+    const res = importBackupJson(text);
+    setStatus(res.message);
+  }
+
+  async function handleManualSync() {
+    setBusy(true);
+    setStatus('Syncing with Supabase…');
+    const ok = await pullCloudProgress();
+    if (ok) {
+      await pushCloudProgress(false);
+      setStatus('Progress synced across devices.');
+    } else {
+      setStatus('Sync failed — check your connection and retry.');
+    }
+    setBusy(false);
   }
 
   const closeAll = () => {
@@ -235,9 +295,31 @@ export function AuthModal() {
           </div>
         ) : session ? (
           <div className="space-y-4">
-            <div className="rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-sm font-semibold">{session.email}</div>
-              <div className="text-xs" style={{ color: 'var(--success)' }}>Synced with Supabase</div>
+            <div className="flex items-center justify-between gap-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+              <div className="min-w-0">
+                <div className="truncate text-sm font-semibold">{session.email}</div>
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: syncStatus === 'error' ? 'var(--danger)' : 'var(--success)' }}>
+                  <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {syncStatus === 'syncing'
+                      ? 'Syncing…'
+                      : syncStatus === 'error'
+                        ? 'Sync offline — local save safe'
+                        : lastSyncTs
+                          ? `Synced ${new Date(lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                          : 'Cloud sync ready'}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={busy || syncStatus === 'syncing'}
+                onClick={() => void handleManualSync()}
+                className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              >
+                <RefreshCw className={`h-3 w-3 ${syncStatus === 'syncing' ? 'animate-spin' : ''}`} aria-hidden="true" />
+                Sync
+              </button>
             </div>
             <div>
               <label htmlFor="v2-signed-uname" className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
@@ -257,6 +339,31 @@ export function AuthModal() {
                   Save
                 </button>
               </div>
+            </div>
+            <div className="flex flex-wrap gap-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Export JSON
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                Import JSON
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleImportFile}
+              />
             </div>
             {status && <p className="text-xs" style={{ color: 'var(--accent)' }}>{status}</p>}
             <div className="flex justify-end">
@@ -342,6 +449,32 @@ export function AuthModal() {
             >
               {busy ? 'Please wait…' : mode === 'signin' ? 'Sign In' : 'Create Account'}
             </button>
+
+            <div className="flex flex-wrap gap-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11.5px] font-semibold"
+              >
+                <Download className="h-3 w-3" aria-hidden="true" />
+                Backup
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-subtle inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11.5px] font-semibold"
+              >
+                <Upload className="h-3 w-3" aria-hidden="true" />
+                Restore
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleImportFile}
+              />
+            </div>
           </form>
         )}
       </div>
