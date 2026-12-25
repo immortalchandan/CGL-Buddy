@@ -917,7 +917,7 @@ export function Mocks() {
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                18 Tier-1 papers (100 Qs · 4×15m) + 1 Tier-2 Full Paper I (150 Qs · 30+30+40+20+15m). Launch full or single section.
+                18 Tier-1 papers (100 Qs · 4×15m) + 1 Tier-2 Full Paper I (150 Qs · 30+30+40+20+15m). All papers include full 4-part detailed solutions.
               </p>
             </div>
             <div
@@ -952,7 +952,6 @@ export function Mocks() {
                 .filter((e) => tierFilter === 'ALL' || (e.tier ?? 'T1') === tierFilter)
                 .map((entry) => {
                   const isT2 = (entry.tier ?? 'T1') === 'T2';
-                  const isAiFlagship = entry.id === 't1_2027_15' || entry.id === 't1_2027_16';
                   const secBtns: Array<[string, string]> = isT2
                     ? [['Quant', 'Q'], ['Reasoning', 'R'], ['English', 'E'], ['GA', 'G'], ['Computer', 'C']]
                     : [['Quant', 'Q'], ['Reasoning', 'R'], ['English', 'E'], ['GA', 'G']];
@@ -972,14 +971,6 @@ export function Mocks() {
                                 style={{ backgroundColor: 'rgba(16,185,129,0.14)', color: 'var(--success)' }}
                               >
                                 Tier-2 · 150 Qs
-                              </span>
-                            )}
-                            {isAiFlagship && (
-                              <span
-                                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                              >
-                                AI 2027 · Detailed Sols
                               </span>
                             )}
                           </div>

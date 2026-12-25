@@ -42,7 +42,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v148';
+const MOCK_DATA_VERSION = 'v149';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
