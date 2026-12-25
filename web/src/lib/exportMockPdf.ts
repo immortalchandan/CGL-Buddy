@@ -159,7 +159,9 @@ export async function exportMockAnalysisPdf(
     ? [['UR', 325], ['OBC', 308], ['EWS', 302], ['SC', 282], ['ST', 268]] as const
     : [['UR', 148], ['OBC', 138], ['EWS', 134], ['SC', 118], ['ST', 108]] as const;
   const isFullPaper = report.maxScore >= 180;
-  const scaledScore = isFullPaper ? report.rawScore : (report.rawScore / Math.max(1, report.maxScore)) * (report.paper.tier === 'T2' ? 390 : 200);
+  const scaledScore = isFullPaper
+    ? meritRawPdf
+    : (Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * (report.paper.tier === 'T2' ? 390 : 200);
   const cutoffLine = cuts
     .map(([cat, req]) => `${cat} ${scaledScore >= req ? 'PASS' : 'MISS'} (${req})`)
     .join('  |  ');
@@ -194,7 +196,11 @@ export async function exportMockAnalysisPdf(
     y
   );
   y += 13;
-  doc.text(pdfSafe(`Projected Category Cutoffs: ${cutoffLine}`), margin, y);
+  doc.text(
+    pdfSafe(`Projected ${isT2Pdf ? 'Paper-I Merit (390)' : 'Category'} Cutoffs: ${cutoffLine}`),
+    margin,
+    y
+  );
   y += 22;
 
   // Detailed Solutions (Wrong + Skipped prioritized first, then Correct)

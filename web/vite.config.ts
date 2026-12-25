@@ -23,7 +23,7 @@ export default defineConfig({
               cacheName: 'cgl-buddy-mocks-v3',
               networkTimeoutSeconds: 4,
               expiration: {
-                maxEntries: 40,
+                maxEntries: 120,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

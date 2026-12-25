@@ -4,7 +4,12 @@
  */
 export function pdfSafe(raw: string): string {
   return String(raw ?? '')
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
     .replace(/₹/g, 'Rs. ')
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/…/g, '...')
+    .replace(/•/g, '-')
     .replace(/×/g, 'x')
     .replace(/÷/g, '/')
     .replace(/−|–|—/g, '-')
@@ -33,6 +38,8 @@ export function pdfSafe(raw: string): string {
     .replace(/⊂/g, ' subset ')
     .replace(/±/g, '+/-')
     .replace(/°/g, ' deg')
+    .replace(/⁰/g, '^0')
+    .replace(/¹/g, '^1')
     .replace(/²/g, '^2')
     .replace(/³/g, '^3')
     .replace(/⁴/g, '^4')

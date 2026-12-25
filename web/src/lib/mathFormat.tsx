@@ -5,6 +5,9 @@ const SUB_VARS = new Set([
   'x', 'y', 't', 'S', 'D', 'L', 'P', 'R', 'M', 'W', 'd', 'n', 'a', 'b', 'c', 'r', 'h', 'm', 's', 'v', 'k', 'A', 'B', 'C',
 ]);
 
+const NON_MATH_SUB_PREFIX_RE =
+  /\b(?:vitamin|vit\.?|cell|layer|module|section|tier|option|part|stage|phase|group|series|type|sheet|column|row|form|class|grade|level|formula)\s+$/i;
+
 // Combined tokenizer matching:
 // 1. \frac{num}{den}
 // 2. √(...) with up to 1 nested paren group, or √ followed by number/single var
@@ -100,8 +103,11 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
     }
 
     // Math variable + single digit subscript (e.g. x1 -> x₁, CP1 -> CP₁)
+    // Skip prose tokens like "Vitamin B1", "Cell A1", or "Layer L2".
     const subMatch = part.match(/^([A-Za-z]+)([1-9])$/);
     if (subMatch && SUB_VARS.has(subMatch[1])) {
+      const prevChunk = idx > 0 ? parts[idx - 1] ?? '' : '';
+      if (NON_MATH_SUB_PREFIX_RE.test(prevChunk)) return part;
       return (
         <span key={idx} className="math-var-sub">
           {subMatch[1]}

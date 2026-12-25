@@ -84,6 +84,15 @@ async function loadTricks(): Promise<TricksMap> {
   return (await r.json()) as TricksMap;
 }
 
+function shuffleSlice<T>(arr: T[], count: number): T[] {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, count);
+}
+
 export function VaultPage() {
   const navigate = useNavigate();
   const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
@@ -450,7 +459,7 @@ export function VaultPage() {
                   setQuizActive(false);
                   return;
                 }
-                const shuffled = formulaEntries.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+                const shuffled = shuffleSlice(formulaEntries, 10);
                 setQuizDeck(shuffled);
                 setQuizIdx(0);
                 setQuizReveal(false);
@@ -478,7 +487,7 @@ export function VaultPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      const shuffled = formulaEntries.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+                      const shuffled = shuffleSlice(formulaEntries, 10);
                       setQuizDeck(shuffled);
                       setQuizIdx(0);
                       setQuizReveal(false);
