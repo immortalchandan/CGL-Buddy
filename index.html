@@ -13269,11 +13269,12 @@ html, body {
 
   async function startRedGate() {
     rg.paperId = null;
+    rg.isReattempt = false;
     if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     const fmt = $('rgFormatSel').value;
     const accel = $('rgSpeedSel').value === 'accel';
     const qPerSec = accel ? 8 : 25;
-    const agiBonus = (state.stats.AGI - 1) * 5;
+    const agiBonus = window.__v116StrictLockActive ? 0 : (state.stats.AGI - 1) * 5;
 
     const defs = fmt === 'T2_OFFICIAL'
       ? [
@@ -13537,8 +13538,8 @@ html, body {
         const ts = q.timeSpent || 0;
         if (!slowestQ || ts > (slowestQ.timeSpent || 0)) slowestQ = q;
         if (q.userAns === null) { u++; timeSkipped += ts; }
-        else if (q.userAns === q.ans) { c++; cntCorrect++; timeCorrect += ts; recordAttempt(q, true, Math.max(5, ts)); }
-        else { w++; timeWrong += ts; recordAttempt(q, false, Math.max(5, ts)); wrongList.push(q); }
+        else if (q.userAns === q.ans) { c++; cntCorrect++; timeCorrect += ts; if (!(rg && rg.isReattempt)) recordAttempt(q, true, Math.max(5, ts)); }
+        else { w++; timeWrong += ts; if (!(rg && rg.isReattempt)) recordAttempt(q, false, Math.max(5, ts)); wrongList.push(q); }
       });
       const sc = c * pos - w * neg;
       const mx = sec.questions.length * pos;
@@ -13570,7 +13571,6 @@ html, body {
       if (typeof window.__v95OnMockFinished === 'function') { try { window.__v95OnMockFinished(rg); } catch(e) {} }
       if (typeof window.__v93OnMockFinished === 'function') { try { window.__v93OnMockFinished(rg); } catch(e) {} }
     }
-    if (typeof window.__v124OnMockFinished === 'function') { try { window.__v124OnMockFinished(rg); } catch(e) {} }
     try { localStorage.removeItem('cgl_v122_live_mock_state'); } catch(_) {}
     saveState();
     const rep = $('rgReport');
@@ -13657,6 +13657,8 @@ html, body {
       });
     });
     const exBtn = $('rgExtractAllBtn');
+    if (typeof window.__v124OnMockFinished === 'function') { try { window.__v124OnMockFinished(rg); } catch(e) {} }
+    if (typeof window.__v125RenderReportSparklines === 'function') { try { window.__v125RenderReportSparklines(rg); } catch(e) {} }
     if (exBtn) exBtn.addEventListener('click', () => {
       let added = 0;
       const existingQs = new Set((state.shadows || []).map(s => s.q));
@@ -20543,6 +20545,7 @@ create policy "Users manage own save" on public.hunter_saves
           if (fb && fb.style.display === 'none') {
             elimStreak = 0;
             if ($('elimStreak')) $('elimStreak').textContent = '0';
+            document.querySelectorAll('[data-elim-opt]').forEach(b => b.disabled = true);
             fb.style.display = 'block';
             fb.innerHTML = `<strong style="color:var(--warning)">⏰ Time Up! Ans: ${item.ans}</strong> — ${item.sol}`;
           }
@@ -23000,7 +23003,7 @@ create policy "Users manage own save" on public.hunter_saves
       // Re-queue inside this same session after 10–14 cards (or at end of session if fewer cards remain)
       const remainingCards = Math.max(0, owsSession.queue.length - owsSession.idx);
       const insertOffset = remainingCards >= 10 ? (10 + Math.floor(Math.random() * 5)) : remainingCards;
-      const insertAt = Math.min(owsSession.queue.length, owsSession.idx + Math.max(remainingCards, insertOffset));
+      const insertAt = Math.min(owsSession.queue.length, owsSession.idx + insertOffset);
       owsSession.queue.splice(insertAt, 0, wordId);
       owsSession.requeuedCount++;
     } else {
@@ -23009,7 +23012,7 @@ create policy "Users manage own save" on public.hunter_saves
         : Math.min(5, Number(rec.b || 0) + 1);
       rec.b = nextBox;
       rec.ok = (rec.ok || 0) + 1;
-      rec.due = owsAddDays(today, OWS_BOX_DAYS[nextBox]);
+      rec.due = owsAddDays(today, quality === 'hard' ? 1 : OWS_BOX_DAYS[nextBox]);
       rec.ts = Date.now();
       state.owsProgress[wordId] = rec;
       owsSession.sessionCorrect++;
@@ -23328,7 +23331,7 @@ create policy "Users manage own save" on public.hunter_saves
       list.innerHTML = '<div class="muted" style="padding:14px;text-align:center;">No Blackbook OWS entries match this filter. <button type="button" id="v124OwsResetBtn" class="btn btn-sm" style="margin-left:8px;">Reset Filter</button></div>';
       const ob = $('v124OwsResetBtn');
       if (ob) ob.addEventListener('click', () => {
-        if ($('owsSearchInp')) $('owsSearchInp').value = '';
+        if ($('owsSearchInput')) $('owsSearchInput').value = '';
         if ($('owsFilterSel')) $('owsFilterSel').value = 'all';
         window._v122OwsLimit = 60;
         renderOwsBank();
@@ -37858,6 +37861,7 @@ html[data-theme="sepia"] .v116-lobby-strip {
   function applyCbtSkin(skin) {
     currentSkin = skin === 'eduquity' ? 'eduquity' : 'tcs';
     try { localStorage.setItem(SKIN_KEY, currentSkin); } catch (_) {}
+    document.documentElement.setAttribute('data-cbt-skin', currentSkin);
     const rgActive = document.getElementById('rgActive');
     if (rgActive) {
       rgActive.classList.toggle('v116-eduquity-skin', currentSkin === 'eduquity');
@@ -39729,7 +39733,12 @@ html[data-theme="sepia"] #v119ShortcutPop {
     'cgl_v116_sync_rev',
     'cgl_v116_cbt_skin',
     'cgl_v117_live_mock_backup',
-    'cgl_v119_sim_scores_v1'
+    'cgl_v119_sim_scores_v1',
+    'cgl_v124_daily_log_v1',
+    'cgl_v122_target_post',
+    'cgl_v123_cat',
+    'cgl_exam_date_v1',
+    'cgl_v125_qnotes'
   ];
 
   function isProtectedKey(k) {
@@ -40016,7 +40025,7 @@ html[data-theme="sepia"] .v121-arena-pin {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if (k === 'a' || k === 'b' || k === 'c' || k === 'd') {
+    if (!e.shiftKey && (k === 'a' || k === 'b' || k === 'c' || k === 'd')) {
       const idx = 'abcd'.indexOf(k);
       const opt = document.querySelector(`#rgOpts .opt-btn[data-ropt="${idx}"]`);
       if (opt) { e.preventDefault(); opt.click(); }
@@ -40824,7 +40833,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
 
   function wireDashboardReactivity() {
     const refresh = () => {
-      try { renderExamDayStripAndBudget(); } catch (_) {}
+      if (!window.__v125DashOwner) { try { renderExamDayStripAndBudget(); } catch (_) {} }
       try { renderSubjectRoiCard(); } catch (_) {}
       try { renderDueTodayCard(); } catch (_) {}
     };
@@ -40877,7 +40886,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     stage.prepend(card);
     if (window.state) {
       if (!window.state.chapterExams) window.state.chapterExams = {};
-      const k = `${String(sq.subj || 'quant').toLowerCase()}::${String(sq.topic || 'all').toLowerCase()}`;
+      const bk = sq.book === 'pinnacle' ? 'pinnacle' : 'aditya';
+      const k = `${bk}::${String(sq.subj || 'quant').toLowerCase()}::${String(sq.topic || 'all').toLowerCase()}`;
       const prev = window.state.chapterExams[k] || { attempts: 0, bestPct: 0, lastAt: 0 };
       window.state.chapterExams[k] = { attempts: prev.attempts + 1, bestPct: Math.max(prev.bestPct, acc), lastAt: Date.now() };
       if (typeof window.saveState === 'function') window.saveState();
@@ -40957,8 +40967,10 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       nextBtn.dataset.v123Wired = '1';
       nextBtn.addEventListener('click', () => {
         if (localStorage.getItem('cgl_v122_autoclear_rough') === '1') {
-          const clr = document.getElementById('scratchClearBtn') || document.getElementById('v104RoughClearBtn');
-          if (clr) clr.click();
+          const c1 = document.getElementById('scratchClearBtn');
+          const c2 = document.getElementById('v104RoughClearBtn');
+          if (c1) c1.click();
+          if (c2) c2.click();
         }
       });
     }
@@ -41003,7 +41015,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
               if (!sq.missedPatterns) sq.missedPatterns = {};
               sq.missedPatterns[pKey] = (sq.missedPatterns[pKey] || 0) + 1;
             }
-            if ((sq.correct + sq.wrong) >= (sq.items || []).length) {
+            if (((sq.correct || 0) + (sq.wrong || 0) + (sq.skipped || 0)) >= (sq.items || []).length) {
               clearInterval(chExamTimer);
               sq.active = false;
               setTimeout(() => renderChapterExamScorecard(sq), 200);
@@ -41054,17 +41066,24 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         savedAt: Date.now(), format: rg.format, paperId: rg.paperId || null, paperTitle: rg.paperTitle || '',
         secIdx: rg.secIdx, qIdx: rg.qIdx, timeLeft: rg.timeLeft,
         sectionEndAt: rg.sectionEndAt || (Date.now() + rg.timeLeft * 1000),
-        frozenUntil: rg.frozenUntil || 0, sections: slimSecs
+        frozenUntil: rg.frozenUntil || 0,
+        strictLock: !!window.__v116StrictLockActive,
+        isReattempt: !!rg.isReattempt,
+        sections: slimSecs
       }));
     } catch (_) {}
   }
 
   function startMockAutoSave() {
-    // Event-driven save on option/mark/clear/nav clicks + 15s heartbeat
     const act = document.getElementById('rgActive');
     if (act && !act.dataset.v123SaveWired) {
       act.dataset.v123SaveWired = '1';
-      act.addEventListener('click', () => setTimeout(saveLiveMockCompact, 120));
+      let saveTid = null;
+      act.addEventListener('click', (e) => {
+        if (!e.target || !e.target.closest('button, .opt-btn, .pal-btn, [data-conf]')) return;
+        clearTimeout(saveTid);
+        saveTid = setTimeout(saveLiveMockCompact, 400);
+      });
     }
     setInterval(saveLiveMockCompact, 15000);
   }
@@ -41406,8 +41425,10 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   }
   .v124-ch-badge.warn { background: rgba(245,158,11,0.16); color: #f59e0b; }
   #v121PracticeKeysBtn { min-height: 30px !important; padding: 4px 10px !important; font-size: 11.5px !important; }
+  .v124-opt-wrap .opt-btn { min-width: 0; }
   @media (max-width: 1366px) and (pointer: coarse) {
-    #v77PracDock { display: flex !important; }
+    #v77PracDock.v77-dock-visible { display: flex !important; }
+    body.scratch-open #v77PracDock { display: none !important; }
   }
   /* Mocks & CBT: Two-Pass 02:00 Triage Banner + Lobby Pacing Card + Delta Scorecard */
   #v124TriageBanner {
@@ -41476,7 +41497,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
 
   function computeRecent3MockProj(attempts) {
     if (!Array.isArray(attempts) || !attempts.length) return null;
-    const recent = attempts.slice(-3);
+    const recent = attempts.slice(0, 3);
     const norms = recent.map(a => {
       const sc = Number(a.score ?? a.totalScore ?? 0);
       const mx = Number(a.maxScore || (a.format === 'T1' ? 200 : 390));
@@ -41488,7 +41509,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
 
   function findWeakestSubject(attempts) {
     const agg = {};
-    (attempts || []).slice(-5).forEach(a => {
+    (attempts || []).slice(0, 5).forEach(a => {
       const secs = a && a.sections;
       if (!secs) return;
       const entries = Array.isArray(secs)
@@ -41499,7 +41520,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         const name = String(v.subject || k);
         if (/computer/i.test(name)) return;
         const sc = Number(v.score ?? v.marks ?? 0);
-        const mins = Math.max(1, Number(v.mins || (v.timeSec ? v.timeSec / 60 : 15)));
+        const mins = Math.max(1, Number(v.time ? (v.time / 60) : (v.mins || (v.timeSec ? v.timeSec / 60 : 15))));
         if (!agg[name]) agg[name] = { sc: 0, mins: 0 };
         agg[name].sc += sc;
         agg[name].mins += mins;
@@ -41720,8 +41741,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     setTimeout(() => {
       const map = { quant: 'Quant', math: 'Quant', reasoning: 'Reasoning', english: 'English', gs: 'GS', gk: 'GS' };
       const norm = map[String(subjName || '').toLowerCase().split(/\s+/)[0]] || subjName;
-      const btn = Array.from(document.querySelectorAll('#tab-dungeon [data-subj], #dgSubjBar button')).find(b =>
-        String(b.dataset.subj || b.textContent || '').toLowerCase().includes(String(norm).toLowerCase())
+      const btn = Array.from(document.querySelectorAll('#dgQuickSubjBar [data-qsubj-start], #tab-dungeon [data-qsubj-start]')).find(b =>
+        String(b.dataset.qsubjStart || b.textContent || '').toLowerCase().includes(String(norm).toLowerCase())
       );
       if (btn) btn.click();
     }, 120);
@@ -41750,8 +41771,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     }
     // Track today's CKT & DEST completions
     document.addEventListener('click', (e) => {
-      if (e.target && e.target.id === 'v116CktSubmitBtn') window.__v124MarkTodayWork('cktDone');
-      if (e.target && (e.target.id === 'destFinishBtn' || e.target.id === 'destCheckBtn')) window.__v124MarkTodayWork('destDone');
+      if (e.target && e.target.id === 'v111CktSubmit') window.__v124MarkTodayWork('cktDone');
+      if (e.target && (e.target.id === 'destEvalSscBtn' || e.target.id === 'v104DestEvalBtn')) window.__v124MarkTodayWork('destDone');
     });
   }
 
@@ -41767,8 +41788,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     if (!st || !st.chapterExams || !ds) return;
     const book = (ds.subject === 'Quant' && ds.quantBook === 'pinnacle') ? 'pinnacle' : 'aditya';
     const subj = String(ds.subject || 'quant').toLowerCase();
-    document.querySelectorAll('#dgTopicChipsBar button, #dgChapterMapGrid [data-topic]').forEach(el => {
-      const topic = (el.dataset.topic || el.textContent || '').replace(/Best \d+%.*$/, '').trim();
+    document.querySelectorAll('#dgTopicChipsBar [data-dg-topic], #dgChapterMapGrid [data-cmap-topic]').forEach(el => {
+      const topic = (el.dataset.dgTopic || el.dataset.cmapTopic || '').trim();
       if (!topic || topic === 'All') return;
       const k = `${book}::${subj}::${topic.toLowerCase()}`;
       const rec = st.chapterExams[k];
@@ -41840,10 +41861,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           const cor = sq.correct || 0, wrg = sq.wrong || 0, skp = sq.skipped || 0;
           const netT2 = (cor * 3) - (wrg * 1);
           const acc = Math.round((cor / Math.max(1, cor + wrg)) * 100);
-          if (!window.state.chapterExams) window.state.chapterExams = {};
-          const prev = window.state.chapterExams[bkKey] || { attempts: 0, bestPct: 0, lastAt: 0 };
-          window.state.chapterExams[bkKey] = { attempts: prev.attempts + 1, bestPct: Math.max(prev.bestPct, acc), lastAt: Date.now() };
-          if (typeof window.saveState === 'function') window.saveState();
+          // Saved once canonically by renderChapterExamScorecard (no double increment)
           const sub = cards[0].querySelector('.v116-sub');
           if (sub) sub.innerHTML += ` · Skipped: <strong>${skp}</strong> · Tier-2 Net: <strong>${netT2}M</strong>`;
           renderChapterExamBadges();
@@ -41881,8 +41899,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         if (aKey !== lastAttemptKey) {
           lastAttemptKey = aKey;
           window.__v124MarkTodayWork('practiceQs', 1);
-          // Clear legacy flag so v123 clean-acc chip counts re-attempts cleanly
-          if (q._v123Counted) delete q._v123Counted;
+          // Tracked cleanly per attempt timestamp without mutating/deleting v123 flag
         }
       }
     }).observe(dgWrap, { childList: true, subtree: true });
@@ -41955,7 +41972,13 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         const rg = window.rg;
         if (!rg || !rg.active) return;
         const qs = rg.sections[rg.secIdx]?.questions || [];
-        const idx = qs.findIndex(q => !q.visited || (q.marked && q.userAns === null));
+        const n = qs.length;
+        let idx = -1;
+        for (let step = 1; step <= n; step++) {
+          const cand = (rg.qIdx + step) % n;
+          const q = qs[cand];
+          if (q && (!q.visited || (q.marked && q.userAns === null))) { idx = cand; break; }
+        }
         if (idx >= 0) {
           rg.qIdx = idx;
           if (typeof window.renderRedGateQ === 'function') window.renderRedGateQ();
@@ -41995,17 +42018,37 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     document.addEventListener('keydown', (e) => {
       const tab = document.getElementById('tab-redgate');
       if (!tab || !tab.classList.contains('active') || act.style.display === 'none') return;
-      const modal = document.getElementById('modalBackdrop');
-      if (modal && getComputedStyle(modal).display !== 'none') return;
+      const modal = document.getElementById('appModal');
+      if (modal && (modal.classList.contains('open') || getComputedStyle(modal).display !== 'none')) return;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey) return;
 
       const k = e.key.toLowerCase();
+      if (e.altKey && k === 's') {
+        const lockBtn = document.getElementById('rgLockSecBtn');
+        if (lockBtn) { e.preventDefault(); lockBtn.click(); }
+        return;
+      }
+      if (e.altKey) return;
+      if (e.key === 'ArrowRight') {
+        const nxt = document.getElementById('rgNextBtn');
+        if (nxt) { e.preventDefault(); nxt.click(); }
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        const prv = document.getElementById('rgPrevBtn');
+        if (prv) { e.preventDefault(); prv.click(); }
+        return;
+      }
       if (e.shiftKey && ['a', 'b', 'c', 'd'].includes(k)) {
         const idx = ['a', 'b', 'c', 'd'].indexOf(k);
-        const btns = act.querySelectorAll('#rgOpts .opt-btn');
-        if (btns[idx]) { e.preventDefault(); btns[idx].classList.toggle('v124-struck'); }
+        e.preventDefault();
+        if (typeof window.toggleOptionStrike === 'function') window.toggleOptionStrike(idx);
+        else {
+          const btns = act.querySelectorAll('#rgOpts .opt-btn');
+          if (btns[idx]) btns[idx].classList.toggle('v124-struck');
+        }
         return;
       }
       if (!e.shiftKey && ['1', '2', '3'].includes(k)) {
@@ -42067,22 +42110,25 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     // Mark re-attempt button clicks with rg.isReattempt = true + Tier-2 60s/Q timer + reset freeze/strictLock
     document.addEventListener('click', (e) => {
       if (e.target && e.target.id === 'v122ReattemptFilteredBtn') {
-        setTimeout(() => {
-          const rg = window.rg;
-          if (!rg) return;
+        const rg = window.rg;
+        if (rg) {
           rg.isReattempt = true;
           rg.frozenUntil = 0;
           window.__v116StrictLockActive = false;
-          if (rg.format === 'T2' && rg.sections && rg.sections[0]) {
-            const mins = Math.max(5, Math.ceil(rg.sections[0].questions.length * 1.0));
-            rg.sections[0].mins = mins;
-            rg.sections[0].durSec = mins * 60;
-            rg.timeLeft = mins * 60;
-            rg.sectionEndAt = Date.now() + rg.timeLeft * 1000;
+        }
+        setTimeout(() => {
+          const rg2 = window.rg;
+          if (!rg2 || !rg2.sections || !rg2.sections[0]) return;
+          if (rg2.format === 'T2' || rg2.format === 'T2_OFFICIAL') {
+            const mins = Math.max(5, Math.ceil(rg2.sections[0].questions.length * 1.0));
+            rg2.sections[0].mins = mins;
+            rg2.sections[0].durSec = mins * 60;
+            rg2.timeLeft = mins * 60;
+            rg2.sectionEndAt = Date.now() + rg2.timeLeft * 1000;
           }
-        }, 30);
+        }, 15);
       }
-    });
+    }, true);
   }
 
   /* =====================================================================
@@ -42176,7 +42222,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         ['pyqYearSel', 'pyqTierSel', 'pyqSubjSel', 'v124PyqBookSel'].forEach(id => {
           const el = document.getElementById(id); if (el) el.value = '';
         });
-        const kw = document.getElementById('pyqSearchInp'); if (kw) kw.value = '';
+        const kw = document.getElementById('pyqSearchInput'); if (kw) kw.value = '';
         const st = document.getElementById('v124PyqStarOnly'); if (st) st.checked = false;
         window._pyqVaultLimit = 40;
         if (typeof window.renderPyqVault === 'function') window.renderPyqVault();
@@ -42219,6 +42265,556 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     document.addEventListener('DOMContentLoaded', () => setTimeout(initV124, 650));
   } else {
     setTimeout(initV124, 650);
+  }
+})();
+</script>
+
+
+<!-- ====================================================================== -->
+<!-- CGL-BUDDY v125: ROUND-5 FIXES + TOP 3 UPGRADES ACROSS ALL 4 PAGES      -->
+<!-- ====================================================================== -->
+<style id="v125Styles">
+  .v125-sec-alloc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  @media (max-width: 640px) { .v125-sec-alloc { grid-template-columns: repeat(2, 1fr); } }
+  .v125-alloc-pill {
+    padding: 5px 7px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2, rgba(148,163,184,0.08)); font-size: 11px; line-height: 1.35;
+  }
+  .v125-spark-row { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 6px 0; overflow-x: auto; padding-bottom: 2px; }
+  .v125-spark-bar {
+    flex: 1 0 7px; max-width: 14px; border-radius: 3px 3px 0 0; cursor: pointer;
+    transition: opacity 0.15s; min-height: 4px;
+  }
+  .v125-spark-bar:hover { opacity: 0.78; }
+  .v125-note-box {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    border: 1px dashed var(--border); background: var(--surface-2, rgba(148,163,184,0.06));
+  }
+  .v125-diff-ok { color: #10b981; font-weight: 700; }
+  .v125-diff-bad { color: #ef4444; text-decoration: underline; font-weight: 700; }
+  .v125-and-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .v125-and-chip.active { background: var(--accent, #4f46e5) !important; color: #fff !important; border-color: transparent !important; }
+  .v125-mistake-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  body.v124-budget-active #dailyBlueprintList { display: none !important; }
+</style>
+
+<script id="v125Round5Engine">
+(function () {
+  'use strict';
+  window.__v125DashOwner = true;
+
+  const escH = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const readJ = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
+  const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+  /* =====================================================================
+   * 1. DASHBOARD v125: SECTION-LEVEL MARKS ALLOCATOR + POST SYNC + 7D TREND
+   * ===================================================================== */
+  const POST_SLUG_MAP = {
+    aso_mea: 'ASO in MEA / CSS',
+    iti: 'Income Tax Inspector (CBDT)',
+    excise: 'Central Excise Insp. (Ranchi Zone)',
+    aao: 'AAO / Paper-III Track',
+    ta: 'Tax Assistant (CBIC)'
+  };
+  const LABEL_TO_SLUG = Object.fromEntries(Object.entries(POST_SLUG_MAP).map(([k, v]) => [v, k]));
+
+  function enhanceDashboardV125() {
+    // Sync #dreamPostSel <-> #v123PostSel bidirectionally
+    const dreamSel = document.getElementById('dreamPostSel');
+    if (dreamSel && !dreamSel.dataset.v125Sync) {
+      dreamSel.dataset.v125Sync = '1';
+      dreamSel.addEventListener('change', () => {
+        const lbl = POST_SLUG_MAP[dreamSel.value];
+        if (lbl) {
+          try { localStorage.setItem('cgl_v122_target_post', lbl); } catch (_) {}
+          window.dispatchEvent(new CustomEvent('cgl:dash-update'));
+        }
+      });
+    }
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'v123PostSel' && dreamSel) {
+        const slug = LABEL_TO_SLUG[e.target.value];
+        if (slug && dreamSel.value !== slug) {
+          dreamSel.value = slug;
+          dreamSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+    });
+
+    // Hide empty Blueprint card shell cleanly when Daily Budget card is active
+    const bpList = document.getElementById('dailyBlueprintList');
+    if (bpList && document.getElementById('v123DailyBudgetCard')) {
+      const bpCard = bpList.closest('.card, .glass');
+      if (bpCard && !bpCard.querySelector('#jobChangeList, #roadmapList')) {
+        bpCard.style.display = 'none';
+      }
+    }
+
+    // Tier-2 Section-Level Marks-to-Cutoff Allocator inside #v122ExamDayStrip
+    const renderSecAlloc = () => {
+      const strip = document.getElementById('v122ExamDayStrip');
+      if (!strip) return;
+      const snap = typeof window.__cglDashSnapshot === 'function' ? window.__cglDashSnapshot() : null;
+      if (!snap) return;
+      const recent = (snap.attempts || []).slice(0, 3);
+      const secAvg = { Quant: [], Reasoning: [], English: [], GS: [] };
+      recent.forEach(a => {
+        const secs = a && a.sections;
+        if (!secs) return;
+        const entries = Array.isArray(secs) ? secs.map(s => [s.subject || s.name, s]) : Object.entries(secs);
+        entries.forEach(([k, v]) => {
+          if (!v || typeof v !== 'object') return;
+          const low = String(v.subject || k).toLowerCase();
+          const sc = Number(v.score ?? v.marks ?? 0);
+          const norm = a.format === 'T1' ? sc * 1.5 : sc;
+          if (low.includes('quant') || low.includes('math')) secAvg.Quant.push(norm);
+          else if (low.includes('reason')) secAvg.Reasoning.push(norm);
+          else if (low.includes('eng')) secAvg.English.push(a.format === 'T1' ? sc * 2.7 : sc);
+          else if (low.includes('gs') || low.includes('ga') || low.includes('general')) secAvg.GS.push(a.format === 'T1' ? sc * 1.5 : sc);
+        });
+      });
+      const avgOf = (arr, fb) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : fb;
+      const targets = [
+        { k: 'Quant', max: 90, tgt: 78, cur: avgOf(secAvg.Quant, 0) },
+        { k: 'Reasoning', max: 90, tgt: 81, cur: avgOf(secAvg.Reasoning, 0) },
+        { k: 'English', max: 135, tgt: 120, cur: avgOf(secAvg.English, 0) },
+        { k: 'GS', max: 75, tgt: 45, cur: avgOf(secAvg.GS, 0) }
+      ];
+      let box = document.getElementById('v125SecAllocWrap');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'v125SecAllocWrap';
+        box.className = 'v125-sec-alloc';
+        box.style.gridColumn = '1 / -1';
+        strip.appendChild(box);
+      }
+      box.innerHTML = targets.map(t => {
+        const gap = Math.max(0, t.tgt - t.cur);
+        const qNeed = Math.ceil(gap / 3);
+        return `<div class="v125-alloc-pill">
+          <strong>${t.k}</strong> <span class="muted">/${t.max}</span><br>
+          ${recent.length ? `Avg <strong>${t.cur}</strong> · Target ${t.tgt} ${gap > 0 ? `<span style="color:#f59e0b;">(+${qNeed} Qs)</span>` : `<span style="color:#10b981;">✓</span>`}` : `Target <strong>${t.tgt}/${t.max}</strong>`}
+        </div>`;
+      }).join('');
+    };
+    renderSecAlloc();
+    window.addEventListener('cgl:dash-update', () => setTimeout(renderSecAlloc, 120));
+  }
+
+  /* =====================================================================
+   * 2. TOPIC PRACTICE v125: PRE-ANSWER SKIP, MICRO-SESSION, METHOD NOTES
+   * ===================================================================== */
+  const QNOTES_KEY = 'cgl_v125_qnotes';
+  let microTarget = 0; // 0 = Open, 10 = 10Q Sprint, 25 = 25Q Set
+  let microDone = 0;
+
+  function enhancePracticeV125() {
+    const dgStage = document.getElementById('dungeonStage');
+    if (!dgStage) return;
+
+    // 2a. Move Skip (0M) into persistent toolbar BEFORE answering + complete Chapter Exam on last skip
+    const existingSkip = document.getElementById('v124SkipBtn');
+    const starBtn = document.getElementById('dgStarBtn');
+    if (starBtn && starBtn.parentElement) {
+      const skipBtn = existingSkip || document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.id = 'v124SkipBtn';
+      skipBtn.className = 'btn btn-sm';
+      skipBtn.textContent = 'Skip (0M)';
+      skipBtn.title = 'Skip unanswered question cleanly (0 marks in Chapter Exam)';
+      // Re-bind cleanly via clone
+      const freshSkip = skipBtn.cloneNode(true);
+      if (existingSkip) existingSkip.remove();
+      starBtn.insertAdjacentElement('afterend', freshSkip);
+      freshSkip.addEventListener('click', () => {
+        const ds = window.dgState;
+        if (ds && ds.answered) {
+          document.getElementById('dgNextBtn')?.click();
+          return;
+        }
+        const sq = typeof window.getSmartQueue === 'function' ? window.getSmartQueue() : null;
+        if (sq && sq.active && sq.mode === 'chapter_exam') {
+          sq.skipped = (sq.skipped || 0) + 1;
+          const totalDone = (sq.correct || 0) + (sq.wrong || 0) + (sq.skipped || 0);
+          if (totalDone >= (sq.items || []).length) {
+            sq.active = false;
+            if (typeof window.toast === 'function') window.toast('Chapter Exam finished!');
+          }
+        }
+        document.getElementById('dgNextBtn')?.click();
+      });
+    }
+
+    // 2b. Micro-Session Target Mode (Open · 10Q Sprint · 25Q Set) in #dgQueueFilterWrap
+    const qf = document.getElementById('dgQueueFilterWrap');
+    if (qf && !document.getElementById('v125MicroBar')) {
+      const mb = document.createElement('div');
+      mb.id = 'v125MicroBar';
+      mb.style.cssText = 'display:inline-flex;gap:4px;align-items:center;margin-left:6px;flex-wrap:wrap;';
+      mb.innerHTML = `
+        <span class="muted" style="font-size:11px;">Set:</span>
+        <button type="button" class="btn btn-sm btn-primary" data-mset="0">Open</button>
+        <button type="button" class="btn btn-sm" data-mset="10">10Q</button>
+        <button type="button" class="btn btn-sm" data-mset="25">25Q</button>
+        <span id="v125MicroStat" class="chip" style="display:none;font-size:11px;">0/10</span>
+      `;
+      qf.appendChild(mb);
+      mb.querySelectorAll('[data-mset]').forEach(b => {
+        b.addEventListener('click', () => {
+          microTarget = Number(b.dataset.mset || 0);
+          microDone = 0;
+          mb.querySelectorAll('[data-mset]').forEach(x => x.classList.toggle('btn-primary', x === b));
+          const st = document.getElementById('v125MicroStat');
+          if (st) {
+            st.style.display = microTarget ? 'inline-flex' : 'none';
+            st.textContent = `0/${microTarget}`;
+          }
+        });
+      });
+    }
+
+    // 2c. Disable strike buttons once answered + Contextual 1-4 HUD + Personal Method Note inside #dgSolutionBox
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    if (dgWrap) {
+      let lastMicroQ = '';
+      new MutationObserver(() => {
+        const ds = window.dgState;
+        const q = ds && ds.currentQ;
+        const answered = !!(dgWrap.querySelector('#dgOpts .opt-btn.correct, #dgOpts .opt-btn.wrong'));
+        dgWrap.querySelectorAll('.v124-strike-btn').forEach(sb => { sb.disabled = answered; });
+
+        // Contextual shortcut hint in #v121PracticeStats
+        const hud = document.getElementById('v121PracticeStats');
+        const errBar = document.getElementById('dgErrorCauseBar');
+        if (hud && !hud.textContent.includes('Chapter Exam')) {
+          const errVis = errBar && getComputedStyle(errBar).display !== 'none';
+          hud.textContent = errVis
+            ? 'Wrong Answer: Press 1–4 to tag error cause · Enter for Next Q'
+            : 'Keys: 1–4 / A–D answer · Shift+A–D strike · H hint · S star · R rough pad · Enter next';
+        }
+
+        // Micro-session progress counter
+        if (answered && microTarget > 0 && q && ds.qStartTs) {
+          const mk = `${ds.qStartTs}_${q._dbId || ''}`;
+          if (mk !== lastMicroQ) {
+            lastMicroQ = mk;
+            microDone++;
+            const st = document.getElementById('v125MicroStat');
+            if (st) st.textContent = `${microDone}/${microTarget}`;
+            if (microDone >= microTarget && typeof window.toast === 'function') {
+              window.toast(`✓ ${microTarget}Q Micro-Session Complete! Great pace.`);
+              microDone = 0;
+            }
+          }
+        }
+
+        // Question-Level 1-Line "My Method Note" inside #dgSolutionBox
+        const solBox = document.getElementById('dgSolutionBox');
+        if (solBox && q && getComputedStyle(solBox).display !== 'none') {
+          const qKey = String(q._dbId || (q.q || '').slice(0, 48));
+          let nb = document.getElementById('v125MethodNoteWrap');
+          if (!nb) {
+            nb = document.createElement('div');
+            nb.id = 'v125MethodNoteWrap';
+            nb.className = 'v125-note-box';
+            solBox.appendChild(nb);
+          }
+          if (nb.dataset.qkey !== qKey) {
+            nb.dataset.qkey = qKey;
+            const notes = readJ(QNOTES_KEY, {});
+            nb.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:11.5px;">My 1-Line Shortcut / Trap Note</strong>
+                <span id="v125NoteSaved" class="muted" style="font-size:10.5px;">${notes[qKey] ? 'Saved' : ''}</span>
+              </div>
+              <input type="text" id="v125NoteInp" class="input" style="width:100%;font-size:12px;padding:5px 8px;" placeholder="e.g. Use ratio 3:4:5 or skip if >45s..." value="${escH(notes[qKey] || '')}">
+            `;
+            document.getElementById('v125NoteInp')?.addEventListener('change', (ev) => {
+              const allN = readJ(QNOTES_KEY, {});
+              const val = ev.target.value.trim();
+              if (val) allN[qKey] = val; else delete allN[qKey];
+              writeJ(QNOTES_KEY, allN);
+              const sv = document.getElementById('v125NoteSaved');
+              if (sv) sv.textContent = val ? 'Saved ✓' : 'Cleared';
+            });
+          }
+        }
+      }).observe(dgWrap, { childList: true, subtree: true });
+    }
+  }
+
+  /* =====================================================================
+   * 3. MOCKS & CBT v125: RICH AND-COMPOSABLE REVIEW + PACING SPARKLINE
+   * ===================================================================== */
+  window.__v125RenderReportSparklines = function (rg) {
+    const rep = document.getElementById('rgReport');
+    if (!rep || !rg || !Array.isArray(rg.sections)) return;
+
+    // 3a. Per-Section Time-vs-Accuracy Pacing Sparkline
+    const oldSpark = document.getElementById('v125SparkWrap');
+    if (oldSpark) oldSpark.remove();
+    const ideal = (rg.format === 'T2' || rg.format === 'T2_OFFICIAL') ? 60 : 36;
+    const sw = document.createElement('div');
+    sw.id = 'v125SparkWrap';
+    sw.className = 'glass-soft';
+    sw.style.cssText = 'padding:12px 14px;margin:12px 0;border-radius:12px;';
+    sw.innerHTML = `<div style="font-weight:700;font-size:13px;margin-bottom:6px;">Time-vs-Accuracy Pacing Strip (Target ≤${ideal}s/Q · Click any bar to inspect)</div>` +
+      rg.sections.map((sec, si) => {
+        const bars = (sec.questions || []).map((q, qi) => {
+          const ts = Math.max(2, q.timeSpent || 0);
+          const hPct = Math.min(100, Math.round((ts / (ideal * 2.2)) * 100));
+          const col = q.userAns === null ? '#94a3b8' : (q.userAns === q.ans ? (ts > ideal * 1.5 ? '#f59e0b' : '#10b981') : '#ef4444');
+          return `<div class="v125-spark-bar" data-spark-jump="${si}_${qi}" style="height:${hPct}%;background:${col};" title="${escH(sec.name)} Q${qi+1}: ${ts}s (${q.userAns===null?'Skipped':q.userAns===q.ans?'Right':'Wrong'})"></div>`;
+        }).join('');
+        return `<div style="margin-bottom:6px;"><div class="muted" style="font-size:11px;">${escH(sec.name)}</div><div class="v125-spark-row">${bars}</div></div>`;
+      }).join('');
+    const revList = document.getElementById('rgReviewList');
+    if (revList) revList.insertAdjacentElement('beforebegin', sw);
+    else rep.appendChild(sw);
+
+    // 3b. Unified Rich AND-Composable Review Filter Engine (replaces stripped v123 filter)
+    const oldAnd = document.getElementById('v125AndFilterBar');
+    if (oldAnd) oldAnd.remove();
+    const andBar = document.createElement('div');
+    andBar.id = 'v125AndFilterBar';
+    andBar.className = 'v125-and-bar';
+    const slowThresh = (rg.format === 'T2' || rg.format === 'T2_OFFICIAL') ? 85 : 55;
+    andBar.innerHTML = `
+      <span class="muted" style="font-size:11.5px;font-weight:700;">AND Filters:</span>
+      <button type="button" class="btn btn-sm v125-and-chip" data-f="wrong">Wrong</button>
+      <button type="button" class="btn btn-sm v125-and-chip" data-f="skipped">Skipped</button>
+      <button type="button" class="btn btn-sm v125-and-chip" data-f="marked">Marked</button>
+      <button type="button" class="btn btn-sm v125-and-chip" data-f="slow">Slow ≥${slowThresh}s</button>
+      <button type="button" class="btn btn-sm v125-and-chip" data-f="hunch">Hunch</button>
+      <select id="v125SecFilt" class="select" style="width:auto;padding:4px 8px;font-size:12px;">
+        <option value="all">All Sections</option>
+        ${rg.sections.map((s, i) => `<option value="${i}">${escH(s.name)}</option>`).join('')}
+      </select>
+      <span id="v125MatchCnt" class="chip" style="font-size:11px;"></span>
+    `;
+    if (revList) revList.insertAdjacentElement('beforebegin', andBar);
+
+    const activeSet = new Set();
+    const fmtM = (t) => (typeof window.formatMathInline === 'function' ? window.formatMathInline(t) : escH(t));
+
+    const renderRich = (jumpKey) => {
+      if (!revList) return;
+      const secVal = document.getElementById('v125SecFilt')?.value || 'all';
+      const rows = [];
+      rg.sections.forEach((sec, si) => {
+        if (secVal !== 'all' && String(si) !== secVal) return;
+        (sec.questions || []).forEach((q, qi) => {
+          const st = q.userAns === null ? 'skipped' : (q.userAns === q.ans ? 'correct' : 'wrong');
+          if (activeSet.has('wrong') && st !== 'wrong') return;
+          if (activeSet.has('skipped') && st !== 'skipped') return;
+          if (activeSet.has('marked') && !q.marked) return;
+          if (activeSet.has('slow') && (q.timeSpent || 0) < slowThresh) return;
+          if (activeSet.has('hunch') && q._v116Conf !== 'hunch') return;
+          rows.push({ si, qi, secName: sec.name, q, st });
+        });
+      });
+      const cntEl = document.getElementById('v125MatchCnt');
+      if (cntEl) cntEl.textContent = `Showing ${rows.length} Qs`;
+      if (!rows.length) {
+        revList.innerHTML = `<div class="muted" style="padding:12px 0;">No questions match this AND filter combination.</div>`;
+        return;
+      }
+      revList.innerHTML = rows.map(r => {
+        const q = r.q;
+        const badge = r.st === 'correct' ? '<span class="chip chip-ok">✓ Right</span>' : (r.st === 'wrong' ? '<span class="chip chip-bad">✕ Wrong</span>' : '<span class="chip">⏭ Skipped</span>');
+        const uStr = q.userAns !== null && q.userAns !== undefined ? `${'ABCD'[q.userAns]}) ${fmtM((q.opts || [])[q.userAns] || '')}` : 'Skipped';
+        const cStr = `${'ABCD'[q.ans]}) ${fmtM((q.opts || [])[q.ans] || '')}`;
+        return `<div class="glass-soft" id="v125Rev_${r.si}_${r.qi}" style="padding:12px 14px;margin-bottom:10px;">
+          <div class="flex-between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <div style="font-size:12px;">${badge} <strong>${escH(r.secName)} · Q${r.qi + 1}</strong> · ${q.timeSpent || 0}s ${q._v116Conf ? '· ' + escH(q._v116Conf) : ''}</div>
+            <button type="button" class="btn btn-sm" data-v125-save-sh="${r.si}_${r.qi}">+ Save to Mistakes</button>
+          </div>
+          ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ''}
+          <div style="font-weight:600;margin-bottom:6px;">${fmtM(q.q)}</div>
+          <div style="font-size:12.5px;margin-bottom:4px;">Your Ans: <strong>${uStr}</strong> · <span style="color:var(--success);">Correct: <strong>${cStr}</strong></span></div>
+          ${q.sol ? `<details ${jumpKey === `${r.si}_${r.qi}` ? 'open' : ''} style="font-size:12.5px;margin-top:4px;"><summary style="cursor:pointer;color:var(--accent);">View Solution</summary><div style="margin-top:6px;">${fmtM(q.sol)}</div></details>` : ''}
+        </div>`;
+      }).join('');
+
+      revList.querySelectorAll('[data-v125-save-sh]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [si, qi] = btn.dataset.v125SaveSh.split('_').map(Number);
+          const q = rg.sections[si]?.questions[qi];
+          if (!q || !window.state) return;
+          if (!Array.isArray(window.state.shadows)) window.state.shadows = [];
+          if (!window.state.shadows.some(s => s.q === q.q)) {
+            window.state.shadows.unshift({
+              id: 'sh_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+              q: q.q, opts: q.opts, ans: q.ans, sol: q.sol || '', shortcut: q.shortcut || '',
+              subject: q.subject || 'Quant', pattern: q.pattern || q.topic || 'General',
+              level: 1, createdTs: Date.now(), nextReviewTs: Date.now() + 86400000
+            });
+            if (typeof window.saveState === 'function') window.saveState();
+          }
+          btn.textContent = '✓ Saved';
+          btn.disabled = true;
+        });
+      });
+
+      if (jumpKey) {
+        const tgt = document.getElementById(`v125Rev_${jumpKey}`);
+        if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    andBar.querySelectorAll('.v125-and-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const f = ch.dataset.f;
+        if (activeSet.has(f)) { activeSet.delete(f); ch.classList.remove('active'); }
+        else { activeSet.add(f); ch.classList.add('active'); }
+        renderRich();
+      });
+    });
+    document.getElementById('v125SecFilt')?.addEventListener('change', () => renderRich());
+    sw.querySelectorAll('[data-spark-jump]').forEach(bar => {
+      bar.addEventListener('click', () => {
+        activeSet.clear();
+        andBar.querySelectorAll('.v125-and-chip').forEach(x => x.classList.remove('active'));
+        const sf = document.getElementById('v125SecFilt');
+        if (sf) sf.value = 'all';
+        renderRich(bar.dataset.sparkJump);
+      });
+    });
+  };
+
+  /* =====================================================================
+   * 4. ARENA SUBTAB SYNC + MISTAKE VAULT FILTERS/EXPORT + OWS AUDIO/DIFF
+   * ===================================================================== */
+  function enhanceArenaMistakesOwsV125() {
+    // 4a. Fix Arena v124-subtab-bar active highlight on round-trip
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest('#tab-arena .seg-btn[data-subarena]');
+      if (!btn) return;
+      const sa = btn.dataset.subarena;
+      const pane = document.getElementById(`arena-${sa}`);
+      if (pane) {
+        pane.querySelectorAll('.v124-subtab-bar [data-v124-sub]').forEach(sb => {
+          sb.classList.toggle('btn-primary', sb.dataset.v124Sub === sa);
+        });
+      }
+    });
+
+    // 4b. Mistake Vault Search, Subject/Status Filter & CSV Export on #shadowArmyList
+    const shList = document.getElementById('shadowArmyList');
+    if (shList && !document.getElementById('v125MistakeBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'v125MistakeBar';
+      bar.className = 'v125-mistake-bar';
+      bar.innerHTML = `
+        <input type="text" id="v125ShSearch" class="input" style="flex:1;min-width:150px;padding:5px 9px;font-size:12px;" placeholder="Search mistakes or notes...">
+        <select id="v125ShSubj" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
+          <option value="">All Subjects</option>
+          <option value="Quant">Quant</option><option value="Reasoning">Reasoning</option>
+          <option value="English">English</option><option value="GS">GS</option><option value="Computer">Computer</option>
+        </select>
+        <select id="v125ShStatus" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
+          <option value="">All Status</option><option value="due">Due Now</option><option value="mastered">Mastered</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="v125ShCsvBtn">Export CSV</button>
+      `;
+      shList.insertAdjacentElement('beforebegin', bar);
+
+      const filterShadows = () => {
+        const q = (document.getElementById('v125ShSearch')?.value || '').trim().toLowerCase();
+        const sb = (document.getElementById('v125ShSubj')?.value || '').toLowerCase();
+        const st = document.getElementById('v125ShStatus')?.value || '';
+        Array.from(shList.children).forEach(card => {
+          if (card.id === 'v122ShMoreBtn' || card.querySelector('#v122ShMoreBtn')) return;
+          const txt = (card.textContent || '').toLowerCase();
+          let ok = true;
+          if (q && !txt.includes(q)) ok = false;
+          if (sb && !txt.includes(sb)) ok = false;
+          if (st === 'due' && !txt.includes('due')) ok = false;
+          if (st === 'mastered' && !txt.includes('mastered') && !txt.includes('lv 4')) ok = false;
+          card.style.display = ok ? '' : 'none';
+        });
+      };
+      document.getElementById('v125ShSearch')?.addEventListener('input', filterShadows);
+      document.getElementById('v125ShSubj')?.addEventListener('change', filterShadows);
+      document.getElementById('v125ShStatus')?.addEventListener('change', filterShadows);
+      document.getElementById('v125ShCsvBtn')?.addEventListener('click', () => {
+        const items = (window.state && window.state.shadows) || [];
+        const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+        const rows = [['Subject', 'Pattern', 'Question', 'Answer', 'My Note', 'Level'].join(',')]
+          .concat(items.map(s => [s.subject, s.pattern, s.q, (s.opts || [])[s.ans] || '', s.note || '', s.level].map(escCsv).join(',')));
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `cgl_buddy_mistakes_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+    }
+
+    // 4c. OWS Audio Pronunciation (1x & 0.75x) via speechSynthesis on #owsStageArea
+    window.__v125SpeakOws = (word, rate) => {
+      if (!('speechSynthesis' in window) || !word) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(word));
+        u.lang = 'en-IN';
+        u.rate = rate || 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    const owsStage = document.getElementById('owsStageArea');
+    if (owsStage) {
+      new MutationObserver(() => {
+        const wordEl = owsStage.querySelector('.ows-word, h3, b');
+        if (wordEl && !owsStage.querySelector('.v125-speak-btn')) {
+          const w = (wordEl.textContent || '').trim();
+          if (!w || w.length > 40) return;
+          const wrap = document.createElement('span');
+          wrap.style.cssText = 'display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle;';
+          wrap.innerHTML = `<button type="button" class="btn btn-sm v125-speak-btn" style="padding:2px 7px;font-size:11px;" title="Pronounce">🔊</button><button type="button" class="btn btn-sm v125-speak-slow" style="padding:2px 6px;font-size:11px;" title="Slow 0.75x">0.75×</button>`;
+          wordEl.insertAdjacentElement('afterend', wrap);
+          wrap.querySelector('.v125-speak-btn')?.addEventListener('click', () => window.__v125SpeakOws(w, 1.0));
+          wrap.querySelector('.v125-speak-slow')?.addEventListener('click', () => window.__v125SpeakOws(w, 0.75));
+        }
+      }).observe(owsStage, { childList: true, subtree: true });
+    }
+
+    // 4d. GS Daily Sprint Part 2 completion hook (marks done when 5 Live CA Qs are answered)
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    if (dgWrap) {
+      let caCount = 0, lastCaKey = '';
+      new MutationObserver(() => {
+        const ds = window.dgState;
+        const q = ds && ds.currentQ;
+        const ans = dgWrap.querySelector('#dgOpts .opt-btn.correct, #dgOpts .opt-btn.wrong');
+        if (ans && q && (q.patternId === 'g_live_ca' || String(q.topic || '').toLowerCase().includes('current affairs'))) {
+          const k = `${ds.qStartTs}_${q._dbId || ''}`;
+          if (k !== lastCaKey) {
+            lastCaKey = k;
+            caCount++;
+            if (caCount >= 5 && window.state && window.state.gsDailySprint && window.state.gsDailySprint.part1Done) {
+              window.state.gsDailySprint.part2Done = true;
+              window.state.gsDailySprint.done = true;
+              if (typeof window.saveState === 'function') window.saveState();
+              if (typeof window._refreshQegSuite === 'function') window._refreshQegSuite();
+              if (typeof window.toast === 'function') window.toast('✓ GS Daily Sprint Complete (Static GK + Live CA)!');
+            }
+          }
+        }
+      }).observe(dgWrap, { childList: true, subtree: true });
+    }
+  }
+
+  function initV125() {
+    try { enhanceDashboardV125(); } catch (e) { console.warn('v125 dash:', e); }
+    try { enhancePracticeV125(); } catch (e) { console.warn('v125 prac:', e); }
+    try { enhanceArenaMistakesOwsV125(); } catch (e) { console.warn('v125 arena:', e); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initV125, 800));
+  } else {
+    setTimeout(initV125, 800);
   }
 })();
 </script>
