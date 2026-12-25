@@ -24,6 +24,8 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   projectedTier2: 0,
   targetExamDate: '2027-09-15',
   shadows: [],
+  solvedById: {},
+  starredIds: [],
   mockHistory: [],
   patternStats: {},
   owsProgress: {},
@@ -38,6 +40,8 @@ function readLegacyState(): LegacyCompatibleState {
       ...DEFAULT_STATE,
       ...parsed,
       shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
+      solvedById: parsed.solvedById && typeof parsed.solvedById === 'object' ? parsed.solvedById : {},
+      starredIds: Array.isArray(parsed.starredIds) ? parsed.starredIds : [],
       mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
       patternStats: parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
       owsProgress: parsed.owsProgress && typeof parsed.owsProgress === 'object' ? parsed.owsProgress : {},
@@ -99,6 +103,18 @@ interface AppStore extends LegacyCompatibleState {
   setAuthOpen: (open: boolean) => void;
   setUsernamePromptOpen: (open: boolean) => void;
   setSession: (session: AuthSessionInfo | null) => void;
+  recordAnswer: (payload: {
+    id: string;
+    subject: string;
+    topic: string;
+    q: string;
+    opts: string[];
+    ans: number;
+    sol: string;
+    correct: boolean;
+    sec: number;
+  }) => void;
+  toggleStarId: (id: string) => void;
 }
 
 const initial = readLegacyState();
@@ -168,4 +184,56 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setAuthOpen: (authOpen) => set({ authOpen }),
   setUsernamePromptOpen: (usernamePromptOpen) => set({ usernamePromptOpen }),
   setSession: (session) => set({ session }),
+
+  recordAnswer: (p) => {
+    const st = get();
+    const today = getIstDateStr();
+    const now = Date.now();
+    const nextSolved = st.totalSolved + 1;
+    const nextCorrect = st.totalCorrect + (p.correct ? 1 : 0);
+    const nextTime = st.totalTimeSec + Math.max(0.5, Math.min(300, p.sec));
+    const nextTodayCount = st.todaySolvedDate === today ? st.todaySolvedCount + 1 : 1;
+    const nextSolvedById = {
+      ...(st.solvedById ?? {}),
+      [p.id]: { ok: p.correct, ts: now, sec: Math.round(p.sec * 10) / 10 },
+    };
+
+    let nextShadows = st.shadows;
+    if (!p.correct && !st.shadows.some((s) => s.id === p.id)) {
+      nextShadows = [
+        {
+          id: p.id,
+          q: p.q,
+          opts: p.opts,
+          ans: p.ans,
+          sol: p.sol,
+          subject: p.subject,
+          pattern: p.topic,
+          level: 0,
+          createdTs: now,
+          nextReviewTs: now + 8 * 3600 * 1000,
+        },
+        ...st.shadows,
+      ];
+    }
+
+    const patch: Partial<LegacyCompatibleState> = {
+      totalSolved: nextSolved,
+      totalCorrect: nextCorrect,
+      totalTimeSec: nextTime,
+      todaySolvedDate: today,
+      todaySolvedCount: nextTodayCount,
+      solvedById: nextSolvedById,
+      shadows: nextShadows,
+    };
+    writeLegacyPatch(patch);
+    set(patch);
+  },
+
+  toggleStarId: (id) => {
+    const cur = get().starredIds ?? [];
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
+    writeLegacyPatch({ starredIds: next });
+    set({ starredIds: next });
+  },
 }));

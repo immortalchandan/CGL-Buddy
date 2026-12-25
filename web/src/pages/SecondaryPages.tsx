@@ -34,21 +34,6 @@ function PhasePage({ title, phase, summary, items }: PlaceholderProps) {
   );
 }
 
-export function PracticePage() {
-  return (
-    <PhasePage
-      title="Topic Practice"
-      phase="Phase 2 — Lazy JSON Question Banks"
-      summary="Ultra-clean chapter practice with zero clutter, instant above-the-fold options, and an end-of-session summary card."
-      items={[
-        'Extract Aditya Ranjan Quant (26 chapters) & Pinnacle (1,190 Variety Qs) intact as lazy-loaded JSON',
-        'Single calm question card: stem + 4 full-width options + optional Hint/Star',
-        'End-of-session summary card with accuracy, avg pace, and 1-tap Retry Wrong Qs',
-      ]}
-    />
-  );
-}
-
 export function SpeedPage() {
   return (
     <PhasePage

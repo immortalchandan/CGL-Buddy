@@ -4,10 +4,10 @@ import { Layout } from '@/components/Layout';
 import { AuthModal } from '@/components/AuthModal';
 import { Dashboard } from '@/pages/Dashboard';
 import { Mocks } from '@/pages/Mocks';
+import { PracticePage } from '@/pages/Practice';
 import {
   MistakesPage,
   OwsPage,
-  PracticePage,
   SpeedPage,
   VaultPage,
 } from '@/pages/SecondaryPages';

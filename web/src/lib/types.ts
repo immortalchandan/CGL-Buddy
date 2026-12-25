@@ -15,7 +15,20 @@ export interface LegacyCompatibleState {
   todaySolvedCount: number;
   projectedTier2: number;
   targetExamDate: string;
-  shadows: Array<{ id: string; level: number; nextReviewTs?: number }>;
+  shadows: Array<{
+    id: string;
+    level: number;
+    nextReviewTs?: number;
+    q?: string;
+    opts?: string[];
+    ans?: number;
+    sol?: string;
+    subject?: string;
+    pattern?: string;
+    createdTs?: number;
+  }>;
+  solvedById?: Record<string, { ok: boolean; ts: number; sec?: number }>;
+  starredIds?: string[];
   mockHistory: Array<{ date?: string; rawScore?: number; maxScore?: number; title?: string }>;
   patternStats: Record<string, { mastered?: boolean }>;
   owsProgress?: Record<string, { due?: string }>;
