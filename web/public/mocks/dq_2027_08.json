@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_08",
+  "title": "Daily Quant Sprint 08 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w3_q_dct_035",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 16 cm and 4 cm have centres located 13 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "7 cm",
+            "1 cm",
+            "5 cm",
+            "3 cm"
+          ],
+          "ans": 2,
+          "shortcut": "DCT = √(13²−(16−4)²) = 5 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 12 cm. DCT = √(169 − 144) = √25 = 5 cm. Verify '5 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(13²−(16−4)²) = 5 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_dct_034",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 20 cm and 8 cm have centres located 20 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "14 cm",
+            "16 cm",
+            "18 cm",
+            "8 cm"
+          ],
+          "ans": 1,
+          "shortcut": "DCT = √(20²−(20−8)²) = 16 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 12 cm. DCT = √(400 − 144) = √256 = 16 cm. Verify '16 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(20²−(20−8)²) = 16 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_a4_107",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 5, calculate the exact value of (x⁴ + 1/x⁴).",
+          "opts": [
+            "527",
+            "531",
+            "523",
+            "529"
+          ],
+          "ans": 0,
+          "shortcut": "(k²−2)² − 2 = 23² − 2 = 527.",
+          "sol": "Concept: Apply the squaring shortcut twice: x²+1/x² = k²−2, then square again minus 2.\nStep-by-Step: First x²+1/x² = 5²−2 = 23. Next x⁴+1/x⁴ = 23²−2 = 527.\nExam Shortcut: (k²−2)² − 2 = 23² − 2 = 527.\nCommon Trap: Forgetting the second −2 gives 529."
+        },
+        {
+          "id": "w3_q_cub_104",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ − 3abc when a = 450, b = 451, and c = 452.",
+          "opts": [
+            "4062",
+            "4059",
+            "2706",
+            "8118"
+          ],
+          "ans": 1,
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×1353 = 4059.",
+          "sol": "Concept: Use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²] for close integers.\nStep-by-Step: Gaps are 1,1,2 ⇒ ½(1+1+4)=3. Sum=1353. Product = 3×1353 = 4059.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×1353 = 4059.\nCommon Trap: Direct cubing wastes minutes and risks arithmetic slips."
+        },
+        {
+          "id": "w3_q_c3_174",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹10000 at 20% p.a.",
+          "opts": [
+            "₹1265",
+            "₹1310",
+            "₹1280",
+            "₹400"
+          ],
+          "ans": 2,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹1280.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹400. Multiply by 3.2 ⇒ ₹1280. Verify '₹1280' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹1280.\nCommon Trap: Giving ₹400 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_pol_020",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Each exterior angle of a regular polygon measures 60°. What is the SUM of all its interior angles?",
+          "opts": [
+            "1080°",
+            "540°",
+            "900°",
+            "720°"
+          ],
+          "ans": 3,
+          "shortcut": "n = 360/60 = 6 ⇒ Sum = (6−2)×180° = 720°.",
+          "sol": "Concept: Find side count n = 360° / exterior angle, then apply (n − 2) × 180°.\nStep-by-Step: n = 6 sides. Interior angle sum = (6 − 2) × 180° = 720°.\nExam Shortcut: n = 360/60 = 6 ⇒ Sum = (6−2)×180° = 720°.\nCommon Trap: Computing n × 180° = 1080° overcounts by 360°."
+        },
+        {
+          "id": "w3_q_cd_001",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(-3, -2) and Q(0, 2).",
+          "opts": [
+            "7 units",
+            "5 units",
+            "3 units",
+            "8 units"
+          ],
+          "ans": 1,
+          "shortcut": "Triplet (Δx=3, Δy=4) ⇒ 5 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 0−(-3) = 3, Δy = 2−(-2) = 4. d = √(3²+4²) = 5 units.\nExam Shortcut: Triplet (Δx=3, Δy=4) ⇒ 5 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_dct_030",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 15 cm and 7 cm have centres located 17 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "9 cm",
+            "17 cm",
+            "15 cm",
+            "13 cm"
+          ],
+          "ans": 2,
+          "shortcut": "DCT = √(17²−(15−7)²) = 15 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 8 cm. DCT = √(289 − 64) = √225 = 15 cm. Verify '15 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(17²−(15−7)²) = 15 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_cub_099",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ − 3abc when a = 200, b = 201, and c = 202.",
+          "opts": [
+            "1809",
+            "1206",
+            "1812",
+            "3618"
+          ],
+          "ans": 0,
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×603 = 1809.",
+          "sol": "Concept: Use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²] for close integers.\nStep-by-Step: Gaps are 1,1,2 ⇒ ½(1+1+4)=3. Sum=603. Product = 3×603 = 1809.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×603 = 1809.\nCommon Trap: Direct cubing wastes minutes and risks arithmetic slips."
+        },
+        {
+          "id": "w3_q_el_145",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 60% of valid votes and won by 9900 votes. Find total polled votes.",
+          "opts": [
+            "49500",
+            "60000",
+            "55000",
+            "52000"
+          ],
+          "ans": 2,
+          "shortcut": "Total × 0.90 × 20% = 9900 ⇒ 55000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 9900 ÷ 0.20 = 49500. Total polled = 49500 ÷ 0.90 = 55000.\nExam Shortcut: Total × 0.90 × 20% = 9900 ⇒ 55000.\nCommon Trap: Selecting 49500 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_cone_054",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the exact volume (in cm³) of a solid right circular cone of base radius 14 cm and vertical height 6 cm? (Use π = 22/7)",
+          "opts": [
+            "3696 cm³",
+            "1232 cm³",
+            "1078 cm³",
+            "1386 cm³"
+          ],
+          "ans": 1,
+          "shortcut": "⅓×(22/7)×14²×6 = 1232 cm³.",
+          "sol": "Concept: Cone Volume = (1/3)πr²h (one-third of matching cylinder).\nStep-by-Step: Base area = 616 cm². V = (1/3)×616×6 = 1232 cm³.\nExam Shortcut: ⅓×(22/7)×14²×6 = 1232 cm³. — quickly verifies '1232 cm³' under exam pressure.\nCommon Trap: Omitting the (1/3) factor gives the cylinder volume 3696 cm³."
+        },
+        {
+          "id": "w3_q_cub_103",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ − 3abc when a = 400, b = 401, and c = 402.",
+          "opts": [
+            "2406",
+            "3609",
+            "3612",
+            "7218"
+          ],
+          "ans": 1,
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×1203 = 3609.",
+          "sol": "Concept: Use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²] for close integers.\nStep-by-Step: Gaps are 1,1,2 ⇒ ½(1+1+4)=3. Sum=1203. Product = 3×1203 = 3609.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×1203 = 3609.\nCommon Trap: Direct cubing wastes minutes and risks arithmetic slips."
+        },
+        {
+          "id": "w3_q_pol_021",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Each exterior angle of a regular polygon measures 45°. What is the SUM of all its interior angles?",
+          "opts": [
+            "1080°",
+            "900°",
+            "1260°",
+            "1440°"
+          ],
+          "ans": 0,
+          "shortcut": "n = 360/45 = 8 ⇒ Sum = (8−2)×180° = 1080°.",
+          "sol": "Concept: Find side count n = 360° / exterior angle, then apply (n − 2) × 180°.\nStep-by-Step: n = 8 sides. Interior angle sum = (8 − 2) × 180° = 1080°.\nExam Shortcut: n = 360/45 = 8 ⇒ Sum = (8−2)×180° = 1080°.\nCommon Trap: Computing n × 180° = 1440° overcounts by 360°."
+        },
+        {
+          "id": "w3_q_cd_018",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(14, 0) and Q(34, 48).",
+          "opts": [
+            "68 units",
+            "55 units",
+            "50 units",
+            "52 units"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (Δx=20, Δy=48) ⇒ 52 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 34−(14) = 20, Δy = 48−(0) = 48. d = √(20²+48²) = 52 units.\nExam Shortcut: Triplet (Δx=20, Δy=48) ⇒ 52 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_c3_169",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹10000 at 10% p.a.",
+          "opts": [
+            "₹100",
+            "₹340",
+            "₹295",
+            "₹310"
+          ],
+          "ans": 3,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹310.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹100. Multiply by 3.1 ⇒ ₹310. Verify '₹310' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹310.\nCommon Trap: Giving ₹100 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_c3_176",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹8000 at 5% p.a.",
+          "opts": [
+            "₹46",
+            "₹61",
+            "₹91",
+            "₹20"
+          ],
+          "ans": 1,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹61.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹20. Multiply by 3.05 ⇒ ₹61.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹61. — quickly verifies '₹61' under exam pressure.\nCommon Trap: Giving ₹20 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_sph_067",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Calculate the total surface area (in cm²) of a solid sphere having radius 17.5 cm (take π = 22/7).",
+          "opts": [
+            "1925 cm²",
+            "3850 cm²",
+            "4004 cm²",
+            "2887.5 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "4πr² = 4×962.5 = 3850 cm².",
+          "sol": "Concept: Surface Area of sphere = 4πr² (equal to 4 flat circles of same radius).\nStep-by-Step: SA = 4 × (22/7) × 17.5² = 3850 cm².\nExam Shortcut: 4πr² = 4×962.5 = 3850 cm². — quickly verifies '3850 cm²' under exam pressure.\nCommon Trap: Using 3πr² gives TSA of a solid hemisphere instead."
+        },
+        {
+          "id": "w3_q_rho_069",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 12 cm and 16 cm. Find the area of the rhombus.",
+          "opts": [
+            "96 cm²",
+            "192 cm²",
+            "84 cm²",
+            "120 cm²"
+          ],
+          "ans": 0,
+          "shortcut": "½×12×16 = 96 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Multiply diagonals and halve: ½ × 12 × 16 = 96 cm².\nExam Shortcut: ½×12×16 = 96 cm². — quickly verifies '96 cm²' under exam pressure.\nCommon Trap: Adding or subtracting ratio units directly before equalizing the reference unit value."
+        },
+        {
+          "id": "w3_q_ort_039",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 42°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "138°",
+            "84°",
+            "111°",
+            "69°"
+          ],
+          "ans": 0,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 42° = 138°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 42° = 138°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 42° = 138°.\nCommon Trap: Using 90°+A/2 = 111° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_dct_033",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 18 cm and 6 cm have centres located 20 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "18 cm",
+            "16 cm",
+            "8 cm",
+            "14 cm"
+          ],
+          "ans": 1,
+          "shortcut": "DCT = √(20²−(18−6)²) = 16 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 12 cm. DCT = √(400 − 144) = √256 = 16 cm. Verify '16 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(20²−(18−6)²) = 16 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_di3_222",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Annual revenue (₹ lakh):\nFY23: Zone X=220, Zone Y=162\nFY24: Zone X=264, Zone Y=206\nFY25: Zone X=266, Zone Y=222\nZone X's 3-year total revenue exceeds Zone Y's by approximately what percentage?",
+          "opts": [
+            "27.12%",
+            "23.12%",
+            "21.33%",
+            "31.12%"
+          ],
+          "ans": 0,
+          "shortcut": "(750−590)/590×100 = 27.12%.",
+          "sol": "Concept: Always divide the difference by the reference quantity after 'exceeds' / 'more than'.\nStep-by-Step: Sum X=750, Sum Y=590, diff=160. % = (160/590)×100 = 27.12%.\nExam Shortcut: (750−590)/590×100 = 27.12%. — quickly verifies '27.12%' under exam pressure.\nCommon Trap: Dividing by Sum X gives '% less than X'."
+        },
+        {
+          "id": "w3_q_bx_157",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "A retail outlet offers 'Buy 3 Get 1 Free' plus an extra 10% card discount. What is the single effective discount percentage?",
+          "opts": [
+            "28.5%",
+            "32.5%",
+            "35%",
+            "36.5%"
+          ],
+          "ans": 1,
+          "shortcut": "Paid = (3/4)×(90/100) ⇒ 32.5%.",
+          "sol": "Concept: Chain paid ratios for free-item schemes and cash discounts.\nStep-by-Step: Paid fraction = 0.6750. Total effective discount = 32.5%.\nExam Shortcut: Paid = (3/4)×(90/100) ⇒ 32.5%.\nCommon Trap: Adding the two percentages linearly overstates the discount."
+        },
+        {
+          "id": "w3_q_trap_077",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "A trapezium has parallel sides of lengths 14 cm and 26 cm separated by a perpendicular height of 8 cm. What is its area?",
+          "opts": [
+            "180 cm²",
+            "160 cm²",
+            "145 cm²",
+            "320 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "½×(14+26)×8 = 160 cm².",
+          "sol": "Concept: Trapezium Area = (1/2) × (sum of parallel sides) × height.\nStep-by-Step: Sum = 40 cm. Area = ½ × 40 × 8 = 160 cm².\nExam Shortcut: ½×(14+26)×8 = 160 cm². — quickly verifies '160 cm²' under exam pressure.\nCommon Trap: Forgetting ½ doubles the trapezium area."
+        },
+        {
+          "id": "w3_q_ort_047",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 74°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "148°",
+            "127°",
+            "106°",
+            "53°"
+          ],
+          "ans": 2,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 74° = 106°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 74° = 106°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 74° = 106°.\nCommon Trap: Using 90°+A/2 = 127° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_fac_124",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "How many positive integer divisors (including 1 and 1080) does 1080 have?",
+          "opts": [
+            "36",
+            "32",
+            "34",
+            "30"
+          ],
+          "ans": 1,
+          "shortcut": "Prime-factorize 1080, multiply (exponent + 1) ⇒ 32.",
+          "sol": "Concept: If N = pᵃ·qᵇ·rᶜ, total positive factors = (a+1)(b+1)(c+1).\nStep-by-Step: Listing all positive factors of 1080 via prime exponents gives exactly 32 divisors.\nExam Shortcut: Prime-factorize 1080, multiply (exponent + 1) ⇒ 32.\nCommon Trap: Excluding 1 and N gives proper divisors (cnt − 2)."
+        }
+      ]
+    }
+  ]
+}

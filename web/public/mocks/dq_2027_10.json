@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_10",
+  "title": "Daily Quant Sprint 10 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w3_q_cd_005",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(1, 2) and Q(10, 14).",
+          "opts": [
+            "13 units",
+            "21 units",
+            "15 units",
+            "18 units"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (Δx=9, Δy=12) ⇒ 15 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 10−(1) = 9, Δy = 14−(2) = 12. d = √(9²+12²) = 15 units.\nExam Shortcut: Triplet (Δx=9, Δy=12) ⇒ 15 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_lcm_126",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · LCM & HCF",
+          "q": "Two positive integers have HCF = 8 and LCM = 96. If one integer is 24, what is the other integer?",
+          "opts": [
+            "32",
+            "40",
+            "24",
+            "48"
+          ],
+          "ans": 0,
+          "shortcut": "(8 × 96) / 24 = 32.",
+          "sol": "Concept: HCF × LCM = First Number × Second Number.\nStep-by-Step: Second number = (8 × 96) ÷ 24 = 32.\nExam Shortcut: (8 × 96) / 24 = 32. — quickly verifies '32' under exam pressure.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the rule."
+        },
+        {
+          "id": "w3_q_var_210",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 5, and every observation is multiplied by 4 then increased by 10, find the NEW variance.",
+          "opts": [
+            "100",
+            "20",
+            "400",
+            "900"
+          ],
+          "ans": 2,
+          "shortcut": "Shift (+10) ignored; New SD=20 ⇒ Variance = 400.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 5×4 = 20. Variance = (20)² = 400.\nExam Shortcut: Shift (+10) ignored; New SD=20 ⇒ Variance = 400.\nCommon Trap: Reporting 20 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_c3_173",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹16000 at 5% p.a.",
+          "opts": [
+            "₹152",
+            "₹107",
+            "₹122",
+            "₹40"
+          ],
+          "ans": 2,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹122.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹40. Multiply by 3.05 ⇒ ₹122. Verify '₹122' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹122.\nCommon Trap: Giving ₹40 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_bx_161",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "A retail outlet offers 'Buy 4 Get 1 Free' plus an extra 20% card discount. What is the single effective discount percentage?",
+          "opts": [
+            "36%",
+            "32%",
+            "40%",
+            "39%"
+          ],
+          "ans": 0,
+          "shortcut": "Paid = (4/5)×(80/100) ⇒ 36%.",
+          "sol": "Concept: Chain paid ratios for free-item schemes and cash discounts.\nStep-by-Step: Paid fraction = 0.6400. Total effective discount = 36%.\nExam Shortcut: Paid = (4/5)×(80/100) ⇒ 36%.\nCommon Trap: Adding the two percentages linearly overstates the discount."
+        },
+        {
+          "id": "w3_q_tr_196",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Eduquity · Train",
+          "q": "Two trains measuring 210 m and 190 m move in opposite directions at 36 km/h and 54 km/h. How long do they take to cross each other completely?",
+          "opts": [
+            "32 s",
+            "20 s",
+            "16 s",
+            "13 s"
+          ],
+          "ans": 2,
+          "shortcut": "(400) ÷ (25 m/s) = 16 s.",
+          "sol": "Concept: Opposite direction adds speeds; total distance = L₁ + L₂.\nStep-by-Step: Relative speed = (36+54)×5/18 = 25 m/s. Time = 400/25 = 16 s.\nExam Shortcut: (400) ÷ (25 m/s) = 16 s. — quickly verifies '16 s' under exam pressure.\nCommon Trap: Leaving speeds in km/h against lengths in metres creates an 18/5 error."
+        },
+        {
+          "id": "w3_q_dct_038",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 17 cm and 2 cm have centres located 25 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "18 cm",
+            "20 cm",
+            "10 cm",
+            "22 cm"
+          ],
+          "ans": 1,
+          "shortcut": "DCT = √(25²−(17−2)²) = 20 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 15 cm. DCT = √(625 − 225) = √400 = 20 cm. Verify '20 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(25²−(17−2)²) = 20 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_di3_224",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Annual revenue (₹ lakh):\nFY23: Zone X=240, Zone Y=174\nFY24: Zone X=288, Zone Y=222\nFY25: Zone X=282, Zone Y=234\nZone X's 3-year total revenue exceeds Zone Y's by approximately what percentage?",
+          "opts": [
+            "24.57%",
+            "32.57%",
+            "22.22%",
+            "28.57%"
+          ],
+          "ans": 3,
+          "shortcut": "(810−630)/630×100 = 28.57%.",
+          "sol": "Concept: Always divide the difference by the reference quantity after 'exceeds' / 'more than'.\nStep-by-Step: Sum X=810, Sum Y=630, diff=180. % = (180/630)×100 = 28.57%.\nExam Shortcut: (810−630)/630×100 = 28.57%. — quickly verifies '28.57%' under exam pressure.\nCommon Trap: Dividing by Sum X gives '% less than X'."
+        },
+        {
+          "id": "w3_q_cd_004",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(0, 1) and Q(8, 16).",
+          "opts": [
+            "15 units",
+            "23 units",
+            "17 units",
+            "20 units"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (Δx=8, Δy=15) ⇒ 17 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 8−(0) = 8, Δy = 16−(1) = 15. d = √(8²+15²) = 17 units.\nExam Shortcut: Triplet (Δx=8, Δy=15) ⇒ 17 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_sph_060",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Calculate the total surface area (in cm²) of a solid sphere having radius 7 cm (take π = 22/7).",
+          "opts": [
+            "770 cm²",
+            "616 cm²",
+            "308 cm²",
+            "462 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "4πr² = 4×154 = 616 cm².",
+          "sol": "Concept: Surface Area of sphere = 4πr² (equal to 4 flat circles of same radius).\nStep-by-Step: SA = 4 × (22/7) × 7² = 616 cm².\nExam Shortcut: 4πr² = 4×154 = 616 cm². — quickly verifies '616 cm²' under exam pressure.\nCommon Trap: Using 3πr² gives TSA of a solid hemisphere instead."
+        },
+        {
+          "id": "w3_q_c3_171",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹15000 at 10% p.a.",
+          "opts": [
+            "₹150",
+            "₹495",
+            "₹465",
+            "₹450"
+          ],
+          "ans": 2,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹465.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹150. Multiply by 3.1 ⇒ ₹465. Verify '₹465' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹465.\nCommon Trap: Giving ₹150 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_dct_032",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Two circles with radii 13 cm and 5 cm have centres located 10 cm apart. Find the length of their direct common tangent (DCT).",
+          "opts": [
+            "4 cm",
+            "2 cm",
+            "6 cm",
+            "8 cm"
+          ],
+          "ans": 2,
+          "shortcut": "DCT = √(10²−(13−5)²) = 6 cm.",
+          "sol": "Concept: Direct Common Tangent = √(d² − (R − r)²).\nStep-by-Step: R − r = 8 cm. DCT = √(100 − 64) = √36 = 6 cm. Verify '6 cm' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: DCT = √(10²−(13−5)²) = 6 cm.\nCommon Trap: Using (R + r) gives the shorter transverse common tangent instead."
+        },
+        {
+          "id": "w3_q_cd_015",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(11, 2) and Q(32, 30).",
+          "opts": [
+            "49 units",
+            "33 units",
+            "38 units",
+            "35 units"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (Δx=21, Δy=28) ⇒ 35 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 32−(11) = 21, Δy = 30−(2) = 28. d = √(21²+28²) = 35 units.\nExam Shortcut: Triplet (Δx=21, Δy=28) ⇒ 35 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_c3_168",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹8000 at 10% p.a.",
+          "opts": [
+            "₹80",
+            "₹233",
+            "₹278",
+            "₹248"
+          ],
+          "ans": 3,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹248.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹80. Multiply by 3.1 ⇒ ₹248. Verify '₹248' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹248.\nCommon Trap: Giving ₹80 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_sec_084",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 4 (for acute angle θ), find the exact value of sin θ.",
+          "opts": [
+            "15/18",
+            "15/17",
+            "17/15",
+            "17/18"
+          ],
+          "ans": 1,
+          "shortcut": "sin θ = (p²−1)/(p²+1) = 15/17 = 15/17.",
+          "sol": "Concept: Use sec²θ − tan²θ = 1 ⇒ secθ − tanθ = 1/p, then solve simultaneously.\nStep-by-Step: secθ=(p²+1)/(2p), tanθ=(p²−1)/(2p) ⇒ sinθ = tanθ/secθ = 15/17.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = 15/17 = 15/17.\nCommon Trap: Remember cosθ = 2p/(p²+1), not (p²−1)/(p²+1)."
+        },
+        {
+          "id": "w3_q_var_207",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 5, and every observation is multiplied by 2 then increased by 10, find the NEW variance.",
+          "opts": [
+            "100",
+            "400",
+            "50",
+            "10"
+          ],
+          "ans": 0,
+          "shortcut": "Shift (+10) ignored; New SD=10 ⇒ Variance = 100.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 5×2 = 10. Variance = (10)² = 100.\nExam Shortcut: Shift (+10) ignored; New SD=10 ⇒ Variance = 100.\nCommon Trap: Reporting 10 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_tcomp_090",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate: sin²14° + sin²76° + tan 14° · tan 76° + 3.",
+          "opts": [
+            "3",
+            "5",
+            "4",
+            "6"
+          ],
+          "ans": 1,
+          "shortcut": "1 + 1 + 3 = 5 (complementary pairs collapse to 1!).",
+          "sol": "Concept: When A + B = 90°: sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: First pair = sin²14°+cos²14° = 1. Second pair = tan14°·cot14° = 1. Total = 1+1+3 = 5.\nExam Shortcut: 1 + 1 + 3 = 5 (complementary pairs collapse to 1!).\nCommon Trap: Forgetting the second complementary pair gives 4."
+        },
+        {
+          "id": "w3_q_bx_162",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "A retail outlet offers 'Buy 6 Get 2 Free' plus an extra 10% card discount. What is the single effective discount percentage?",
+          "opts": [
+            "28.5%",
+            "32.5%",
+            "36.5%",
+            "35%"
+          ],
+          "ans": 1,
+          "shortcut": "Paid = (6/8)×(90/100) ⇒ 32.5%.",
+          "sol": "Concept: Chain paid ratios for free-item schemes and cash discounts.\nStep-by-Step: Paid fraction = 0.6750. Total effective discount = 32.5%.\nExam Shortcut: Paid = (6/8)×(90/100) ⇒ 32.5%.\nCommon Trap: Adding the two percentages linearly overstates the discount."
+        },
+        {
+          "id": "w3_q_tcomp_089",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate: sin²10° + sin²80° + tan 10° · tan 80° + 3.",
+          "opts": [
+            "5",
+            "4",
+            "6",
+            "3"
+          ],
+          "ans": 0,
+          "shortcut": "1 + 1 + 3 = 5 (complementary pairs collapse to 1!).",
+          "sol": "Concept: When A + B = 90°: sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: First pair = sin²10°+cos²10° = 1. Second pair = tan10°·cot10° = 1. Total = 1+1+3 = 5.\nExam Shortcut: 1 + 1 + 3 = 5 (complementary pairs collapse to 1!).\nCommon Trap: Forgetting the second complementary pair gives 4."
+        },
+        {
+          "id": "w3_q_el_139",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 60% of valid votes and won by 4500 votes. Find total polled votes.",
+          "opts": [
+            "25000",
+            "22000",
+            "30000",
+            "22500"
+          ],
+          "ans": 0,
+          "shortcut": "Total × 0.90 × 20% = 4500 ⇒ 25000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 4500 ÷ 0.20 = 22500. Total polled = 22500 ÷ 0.90 = 25000.\nExam Shortcut: Total × 0.90 × 20% = 4500 ⇒ 25000.\nCommon Trap: Selecting 22500 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_cd_009",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(5, 1) and Q(15, 25).",
+          "opts": [
+            "26 units",
+            "24 units",
+            "34 units",
+            "29 units"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (Δx=10, Δy=24) ⇒ 26 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 15−(5) = 10, Δy = 25−(1) = 24. d = √(10²+24²) = 26 units.\nExam Shortcut: Triplet (Δx=10, Δy=24) ⇒ 26 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_tr_192",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Eduquity · Train",
+          "q": "Two trains measuring 250 m and 150 m move in opposite directions at 50 km/h and 40 km/h. How long do they take to cross each other completely?",
+          "opts": [
+            "32 s",
+            "20 s",
+            "13 s",
+            "16 s"
+          ],
+          "ans": 3,
+          "shortcut": "(400) ÷ (25 m/s) = 16 s.",
+          "sol": "Concept: Opposite direction adds speeds; total distance = L₁ + L₂.\nStep-by-Step: Relative speed = (50+40)×5/18 = 25 m/s. Time = 400/25 = 16 s.\nExam Shortcut: (400) ÷ (25 m/s) = 16 s. — quickly verifies '16 s' under exam pressure.\nCommon Trap: Leaving speeds in km/h against lengths in metres creates an 18/5 error."
+        },
+        {
+          "id": "w3_q_el_141",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 58% of valid votes and won by 5040 votes. Find total polled votes.",
+          "opts": [
+            "40000",
+            "32000",
+            "31500",
+            "35000"
+          ],
+          "ans": 3,
+          "shortcut": "Total × 0.90 × 16% = 5040 ⇒ 35000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 5040 ÷ 0.16 = 31500. Total polled = 31500 ÷ 0.90 = 35000.\nExam Shortcut: Total × 0.90 × 16% = 5040 ⇒ 35000.\nCommon Trap: Selecting 31500 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_fac_123",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "How many positive integer divisors (including 1 and 900) does 900 have?",
+          "opts": [
+            "27",
+            "25",
+            "31",
+            "29"
+          ],
+          "ans": 0,
+          "shortcut": "Prime-factorize 900, multiply (exponent + 1) ⇒ 27.",
+          "sol": "Concept: If N = pᵃ·qᵇ·rᶜ, total positive factors = (a+1)(b+1)(c+1).\nStep-by-Step: Listing all positive factors of 900 via prime exponents gives exactly 27 divisors.\nExam Shortcut: Prime-factorize 900, multiply (exponent + 1) ⇒ 27.\nCommon Trap: Excluding 1 and N gives proper divisors (cnt − 2)."
+        },
+        {
+          "id": "w3_q_tr_188",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Eduquity · Train",
+          "q": "Two trains measuring 180 m and 120 m move in opposite directions at 60 km/h and 48 km/h. How long do they take to cross each other completely?",
+          "opts": [
+            "10 s",
+            "14 s",
+            "7 s",
+            "20 s"
+          ],
+          "ans": 0,
+          "shortcut": "(300) ÷ (30 m/s) = 10 s.",
+          "sol": "Concept: Opposite direction adds speeds; total distance = L₁ + L₂.\nStep-by-Step: Relative speed = (60+48)×5/18 = 30 m/s. Time = 300/30 = 10 s.\nExam Shortcut: (300) ÷ (30 m/s) = 10 s. — quickly verifies '10 s' under exam pressure.\nCommon Trap: Leaving speeds in km/h against lengths in metres creates an 18/5 error."
+        }
+      ]
+    }
+  ]
+}

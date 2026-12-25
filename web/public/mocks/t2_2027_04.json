@@ -1,0 +1,2442 @@
+{
+  "id": "t2_2027_04",
+  "title": "2027 AI New-Pattern Tier-2 · Full Paper IV",
+  "tier": "T2",
+  "sections": [
+    {
+      "name": "Sec I · Mathematical Abilities",
+      "subject": "Quant",
+      "mins": 30,
+      "questions": [
+        {
+          "id": "w3_q_dh_155",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dishonest grocer marks goods 12% above CP and weighs only 800 g instead of 1 kg. Find his actual net profit percentage.",
+          "opts": [
+            "40%",
+            "12%",
+            "35%",
+            "45%"
+          ],
+          "ans": 0,
+          "shortcut": "(112/100)×(1000/800) ⇒ 40%.",
+          "sol": "Concept: Multiply price ratio by true-weight/false-weight ratio.\nStep-by-Step: SP/CP = 1.12 × (1000/800) = 1.4000 ⇒ Profit = 40%.\nExam Shortcut: (112/100)×(1000/800) ⇒ 40%. — quickly verifies '40%' under exam pressure.\nCommon Trap: Adding markup% + weight-cheat% ignores compounding."
+        },
+        {
+          "id": "w3_q_var_209",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 4, and every observation is multiplied by 5 then increased by 9, find the NEW variance.",
+          "opts": [
+            "20",
+            "80",
+            "841",
+            "400"
+          ],
+          "ans": 3,
+          "shortcut": "Shift (+9) ignored; New SD=20 ⇒ Variance = 400.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 4×5 = 20. Variance = (20)² = 400.\nExam Shortcut: Shift (+9) ignored; New SD=20 ⇒ Variance = 400.\nCommon Trap: Reporting 20 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_c3_175",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "2027 Eduquity · Compound Interest",
+          "q": "Calculate the 3-year difference between annual Compound Interest and Simple Interest on ₹5000 at 20% p.a.",
+          "opts": [
+            "₹670",
+            "₹200",
+            "₹625",
+            "₹640"
+          ],
+          "ans": 3,
+          "shortcut": "P(R/100)²(300+R)/100 = ₹640.",
+          "sol": "Concept: 3-year CI−SI diff scales the 2-year diff by (300 + R)/100.\nStep-by-Step: 2-yr diff = ₹200. Multiply by 3.2 ⇒ ₹640. Verify '₹640' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: P(R/100)²(300+R)/100 = ₹640.\nCommon Trap: Giving ₹200 stops at the 2-year difference."
+        },
+        {
+          "id": "w3_q_lcm_132",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · LCM & HCF",
+          "q": "Two positive integers have HCF = 16 and LCM = 192. If one integer is 48, what is the other integer?",
+          "opts": [
+            "64",
+            "48",
+            "96",
+            "80"
+          ],
+          "ans": 0,
+          "shortcut": "(16 × 192) / 48 = 64.",
+          "sol": "Concept: HCF × LCM = First Number × Second Number.\nStep-by-Step: Second number = (16 × 192) ÷ 48 = 64.\nExam Shortcut: (16 × 192) / 48 = 64. — quickly verifies '64' under exam pressure.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the rule."
+        },
+        {
+          "id": "w3_q_rho_075",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 24 cm and 32 cm. Find the area of the rhombus.",
+          "opts": [
+            "768 cm²",
+            "408 cm²",
+            "384 cm²",
+            "372 cm²"
+          ],
+          "ans": 2,
+          "shortcut": "½×24×32 = 384 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Multiply diagonals and halve: ½ × 24 × 32 = 384 cm².\nExam Shortcut: ½×24×32 = 384 cm². — quickly verifies '384 cm²' under exam pressure.\nCommon Trap: Adding or subtracting ratio units directly before equalizing the reference unit value."
+        },
+        {
+          "id": "w3_q_rho_071",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 16 cm and 30 cm. Find the area of the rhombus.",
+          "opts": [
+            "240 cm²",
+            "228 cm²",
+            "480 cm²",
+            "264 cm²"
+          ],
+          "ans": 0,
+          "shortcut": "½×16×30 = 240 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Multiply diagonals and halve: ½ × 16 × 30 = 240 cm².\nExam Shortcut: ½×16×30 = 240 cm². — quickly verifies '240 cm²' under exam pressure.\nCommon Trap: Adding or subtracting ratio units directly before equalizing the reference unit value."
+        },
+        {
+          "id": "w3_q_sec_087",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 7 (for acute angle θ), find the exact value of sin θ.",
+          "opts": [
+            "24/26",
+            "25/24",
+            "26/26",
+            "24/25"
+          ],
+          "ans": 3,
+          "shortcut": "sin θ = (p²−1)/(p²+1) = 48/50 = 24/25.",
+          "sol": "Concept: Use sec²θ − tan²θ = 1 ⇒ secθ − tanθ = 1/p, then solve simultaneously.\nStep-by-Step: secθ=(p²+1)/(2p), tanθ=(p²−1)/(2p) ⇒ sinθ = tanθ/secθ = 24/25.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = 48/50 = 24/25.\nCommon Trap: Remember cosθ = 2p/(p²+1), not (p²−1)/(p²+1)."
+        },
+        {
+          "id": "w3_q_ort_046",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 70°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "55°",
+            "125°",
+            "110°",
+            "140°"
+          ],
+          "ans": 2,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 70° = 110°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 70° = 110°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 70° = 110°.\nCommon Trap: Using 90°+A/2 = 125° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_lcm_128",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · LCM & HCF",
+          "q": "Two positive integers have HCF = 10 and LCM = 180. If one integer is 20, what is the other integer?",
+          "opts": [
+            "100",
+            "110",
+            "80",
+            "90"
+          ],
+          "ans": 3,
+          "shortcut": "(10 × 180) / 20 = 90.",
+          "sol": "Concept: HCF × LCM = First Number × Second Number.\nStep-by-Step: Second number = (10 × 180) ÷ 20 = 90.\nExam Shortcut: (10 × 180) / 20 = 90. — quickly verifies '90' under exam pressure.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the rule."
+        },
+        {
+          "id": "w3_q_el_142",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 60% of valid votes and won by 7200 votes. Find total polled votes.",
+          "opts": [
+            "45000",
+            "36000",
+            "37000",
+            "40000"
+          ],
+          "ans": 3,
+          "shortcut": "Total × 0.90 × 20% = 7200 ⇒ 40000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 7200 ÷ 0.20 = 36000. Total polled = 36000 ÷ 0.90 = 40000.\nExam Shortcut: Total × 0.90 × 20% = 7200 ⇒ 40000.\nCommon Trap: Selecting 36000 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_twl_182",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A finishes a task in 15 days and B in 30 days. Both start together, but A leaves 3 days BEFORE completion. How many total days does the task take?",
+          "opts": [
+            "10 days",
+            "11 days",
+            "13 days",
+            "12 days"
+          ],
+          "ans": 3,
+          "shortcut": "(30+6)/(3) = 12 days.",
+          "sol": "Concept: When a worker leaves 'd' days before end, ADD their d-day work to Total Work.\nStep-by-Step: LCM=30 (A=2, B=1). Adjusted work = 30+6 = 36. Time = 36/3 = 12 days.\nExam Shortcut: (30+6)/(3) = 12 days. — quickly verifies '12 days' under exam pressure.\nCommon Trap: Subtracting A's work applies to 'leaves after start', not 'before end'."
+        },
+        {
+          "id": "w3_q_tr_194",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Eduquity · Train",
+          "q": "Two trains measuring 160 m and 140 m move in opposite directions at 63 km/h and 45 km/h. How long do they take to cross each other completely?",
+          "opts": [
+            "20 s",
+            "14 s",
+            "7 s",
+            "10 s"
+          ],
+          "ans": 3,
+          "shortcut": "(300) ÷ (30 m/s) = 10 s.",
+          "sol": "Concept: Opposite direction adds speeds; total distance = L₁ + L₂.\nStep-by-Step: Relative speed = (63+45)×5/18 = 30 m/s. Time = 300/30 = 10 s.\nExam Shortcut: (300) ÷ (30 m/s) = 10 s. — quickly verifies '10 s' under exam pressure.\nCommon Trap: Leaving speeds in km/h against lengths in metres creates an 18/5 error."
+        },
+        {
+          "id": "w3_q_dh_154",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dishonest grocer marks goods 25% above CP and weighs only 900 g instead of 1 kg. Find his actual net profit percentage.",
+          "opts": [
+            "43.89%",
+            "25%",
+            "38.89%",
+            "33.89%"
+          ],
+          "ans": 2,
+          "shortcut": "(125/100)×(1000/900) ⇒ 38.89%.",
+          "sol": "Concept: Multiply price ratio by true-weight/false-weight ratio.\nStep-by-Step: SP/CP = 1.25 × (1000/900) = 1.3889 ⇒ Profit = 38.89%.\nExam Shortcut: (125/100)×(1000/900) ⇒ 38.89%.\nCommon Trap: Adding markup% + weight-cheat% ignores compounding."
+        },
+        {
+          "id": "w3_q_var_214",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 6, and every observation is multiplied by 2 then increased by 11, find the NEW variance.",
+          "opts": [
+            "12",
+            "529",
+            "72",
+            "144"
+          ],
+          "ans": 3,
+          "shortcut": "Shift (+11) ignored; New SD=12 ⇒ Variance = 144.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 6×2 = 12. Variance = (12)² = 144.\nExam Shortcut: Shift (+11) ignored; New SD=12 ⇒ Variance = 144.\nCommon Trap: Reporting 12 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_bt_199",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "pattern": "2027 Eduquity · Boat & Stream",
+          "q": "A boat travels at 15 km/h in still water while the river flows at 5 km/h. If a round trip takes 6 hours total, find the one-way distance.",
+          "opts": [
+            "40 km",
+            "44 km",
+            "45 km",
+            "80 km"
+          ],
+          "ans": 0,
+          "shortcut": "T(B²−S²)/(2B) = 40 km.",
+          "sol": "Concept: Downstream = B+S, Upstream = B−S ⇒ D = T(B²−S²)/(2B).\nStep-by-Step: D = 6×(225−25)/(2×15) = 40 km.\nExam Shortcut: T(B²−S²)/(2B) = 40 km. — quickly verifies '40 km' under exam pressure.\nCommon Trap: Multiplying 15×6/2 = 45 ignores the slower upstream penalty."
+        },
+        {
+          "id": "w3_q_tr_190",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "2027 Eduquity · Train",
+          "q": "Two trains measuring 220 m and 180 m move in opposite directions at 72 km/h and 36 km/h. How long do they take to cross each other completely?",
+          "opts": [
+            "10.33 s",
+            "17.33 s",
+            "13.33 s",
+            "26.67 s"
+          ],
+          "ans": 2,
+          "shortcut": "(400) ÷ (30 m/s) = 13.33 s.",
+          "sol": "Concept: Opposite direction adds speeds; total distance = L₁ + L₂.\nStep-by-Step: Relative speed = (72+36)×5/18 = 30 m/s. Time = 400/30 = 13.33 s.\nExam Shortcut: (400) ÷ (30 m/s) = 13.33 s. — quickly verifies '13.33 s' under exam pressure.\nCommon Trap: Leaving speeds in km/h against lengths in metres creates an 18/5 error."
+        },
+        {
+          "id": "w3_q_cone_057",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the exact volume (in cm³) of a solid right circular cone of base radius 21 cm and vertical height 5 cm? (Use π = 22/7)",
+          "opts": [
+            "2156 cm³",
+            "2310 cm³",
+            "2464 cm³",
+            "6930 cm³"
+          ],
+          "ans": 1,
+          "shortcut": "⅓×(22/7)×21²×5 = 2310 cm³.",
+          "sol": "Concept: Cone Volume = (1/3)πr²h (one-third of matching cylinder).\nStep-by-Step: Base area = 1386 cm². V = (1/3)×1386×5 = 2310 cm³.\nExam Shortcut: ⅓×(22/7)×21²×5 = 2310 cm³. — quickly verifies '2310 cm³' under exam pressure.\nCommon Trap: Omitting the (1/3) factor gives the cylinder volume 6930 cm³."
+        },
+        {
+          "id": "w3_q_el_144",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 58% of valid votes and won by 7200 votes. Find total polled votes.",
+          "opts": [
+            "55000",
+            "47000",
+            "50000",
+            "45000"
+          ],
+          "ans": 2,
+          "shortcut": "Total × 0.90 × 16% = 7200 ⇒ 50000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 7200 ÷ 0.16 = 45000. Total polled = 45000 ÷ 0.90 = 50000.\nExam Shortcut: Total × 0.90 × 16% = 7200 ⇒ 50000.\nCommon Trap: Selecting 45000 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_cd_014",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(10, 1) and Q(30, 22).",
+          "opts": [
+            "41 units",
+            "32 units",
+            "29 units",
+            "27 units"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (Δx=20, Δy=21) ⇒ 29 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 30−(10) = 20, Δy = 22−(1) = 21. d = √(20²+21²) = 29 units.\nExam Shortcut: Triplet (Δx=20, Δy=21) ⇒ 29 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_sph_062",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Calculate the total surface area (in cm²) of a solid sphere having radius 21 cm (take π = 22/7).",
+          "opts": [
+            "4158 cm²",
+            "5698 cm²",
+            "2772 cm²",
+            "5544 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "4πr² = 4×1386 = 5544 cm².",
+          "sol": "Concept: Surface Area of sphere = 4πr² (equal to 4 flat circles of same radius).\nStep-by-Step: SA = 4 × (22/7) × 21² = 5544 cm².\nExam Shortcut: 4πr² = 4×1386 = 5544 cm². — quickly verifies '5544 cm²' under exam pressure.\nCommon Trap: Using 3πr² gives TSA of a solid hemisphere instead."
+        },
+        {
+          "id": "w3_q_pol_023",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Each exterior angle of a regular polygon measures 36°. What is the SUM of all its interior angles?",
+          "opts": [
+            "1260°",
+            "1800°",
+            "1440°",
+            "1620°"
+          ],
+          "ans": 2,
+          "shortcut": "n = 360/36 = 10 ⇒ Sum = (10−2)×180° = 1440°.",
+          "sol": "Concept: Find side count n = 360° / exterior angle, then apply (n − 2) × 180°.\nStep-by-Step: n = 10 sides. Interior angle sum = (10 − 2) × 180° = 1440°.\nExam Shortcut: n = 360/36 = 10 ⇒ Sum = (10−2)×180° = 1440°.\nCommon Trap: Computing n × 180° = 1800° overcounts by 360°."
+        },
+        {
+          "id": "w3_q_var_208",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 6, and every observation is multiplied by 3 then increased by 11, find the NEW variance.",
+          "opts": [
+            "18",
+            "841",
+            "108",
+            "324"
+          ],
+          "ans": 3,
+          "shortcut": "Shift (+11) ignored; New SD=18 ⇒ Variance = 324.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 6×3 = 18. Variance = (18)² = 324.\nExam Shortcut: Shift (+11) ignored; New SD=18 ⇒ Variance = 324.\nCommon Trap: Reporting 18 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_cone_050",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the exact volume (in cm³) of a solid right circular cone of base radius 7 cm and vertical height 9 cm? (Use π = 22/7)",
+          "opts": [
+            "462 cm³",
+            "308 cm³",
+            "1386 cm³",
+            "616 cm³"
+          ],
+          "ans": 0,
+          "shortcut": "⅓×(22/7)×7²×9 = 462 cm³.",
+          "sol": "Concept: Cone Volume = (1/3)πr²h (one-third of matching cylinder).\nStep-by-Step: Base area = 154 cm². V = (1/3)×154×9 = 462 cm³.\nExam Shortcut: ⅓×(22/7)×7²×9 = 462 cm³. — quickly verifies '462 cm³' under exam pressure.\nCommon Trap: Omitting the (1/3) factor gives the cylinder volume 1386 cm³."
+        },
+        {
+          "id": "w3_q_pol_024",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Each exterior angle of a regular polygon measures 30°. What is the SUM of all its interior angles?",
+          "opts": [
+            "1620°",
+            "1980°",
+            "2160°",
+            "1800°"
+          ],
+          "ans": 3,
+          "shortcut": "n = 360/30 = 12 ⇒ Sum = (12−2)×180° = 1800°.",
+          "sol": "Concept: Find side count n = 360° / exterior angle, then apply (n − 2) × 180°.\nStep-by-Step: n = 12 sides. Interior angle sum = (12 − 2) × 180° = 1800°.\nExam Shortcut: n = 360/30 = 12 ⇒ Sum = (12−2)×180° = 1800°.\nCommon Trap: Computing n × 180° = 2160° overcounts by 360°."
+        },
+        {
+          "id": "w3_q_tcomp_091",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate: sin²18° + sin²72° + tan 18° · tan 72° + 3.",
+          "opts": [
+            "5",
+            "3",
+            "6",
+            "4"
+          ],
+          "ans": 0,
+          "shortcut": "1 + 1 + 3 = 5 (complementary pairs collapse to 1!).",
+          "sol": "Concept: When A + B = 90°: sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: First pair = sin²18°+cos²18° = 1. Second pair = tan18°·cot18° = 1. Total = 1+1+3 = 5.\nExam Shortcut: 1 + 1 + 3 = 5 (complementary pairs collapse to 1!).\nCommon Trap: Forgetting the second complementary pair gives 4."
+        },
+        {
+          "id": "w3_q_cone_059",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the exact volume (in cm³) of a solid right circular cone of base radius 21 cm and vertical height 10 cm? (Use π = 22/7)",
+          "opts": [
+            "4620 cm³",
+            "4466 cm³",
+            "13860 cm³",
+            "4774 cm³"
+          ],
+          "ans": 0,
+          "shortcut": "⅓×(22/7)×21²×10 = 4620 cm³.",
+          "sol": "Concept: Cone Volume = (1/3)πr²h (one-third of matching cylinder).\nStep-by-Step: Base area = 1386 cm². V = (1/3)×1386×10 = 4620 cm³.\nExam Shortcut: ⅓×(22/7)×21²×10 = 4620 cm³. — quickly verifies '4620 cm³' under exam pressure.\nCommon Trap: Omitting the (1/3) factor gives the cylinder volume 13860 cm³."
+        },
+        {
+          "id": "w3_q_twl_186",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A finishes a task in 12 days and B in 36 days. Both start together, but A leaves 3 days BEFORE completion. How many total days does the task take?",
+          "opts": [
+            "10.25 days",
+            "9 days",
+            "11.25 days",
+            "12.25 days"
+          ],
+          "ans": 2,
+          "shortcut": "(36+9)/(4) = 11.25 days.",
+          "sol": "Concept: When a worker leaves 'd' days before end, ADD their d-day work to Total Work.\nStep-by-Step: LCM=36 (A=3, B=1). Adjusted work = 36+9 = 45. Time = 45/4 = 11.25 days.\nExam Shortcut: (36+9)/(4) = 11.25 days. — quickly verifies '11.25 days' under exam pressure.\nCommon Trap: Subtracting A's work applies to 'leaves after start', not 'before end'."
+        },
+        {
+          "id": "w3_q_ort_042",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 54°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "117°",
+            "126°",
+            "108°",
+            "63°"
+          ],
+          "ans": 1,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 54° = 126°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 54° = 126°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 54° = 126°.\nCommon Trap: Using 90°+A/2 = 117° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_ort_043",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 58°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "116°",
+            "61°",
+            "122°",
+            "119°"
+          ],
+          "ans": 2,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 58° = 122°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 58° = 122°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 58° = 122°.\nCommon Trap: Using 90°+A/2 = 119° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_lcm_133",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "2027 Eduquity · LCM & HCF",
+          "q": "Two positive integers have HCF = 18 and LCM = 108. If one integer is 36, what is the other integer?",
+          "opts": [
+            "90",
+            "36",
+            "72",
+            "54"
+          ],
+          "ans": 3,
+          "shortcut": "(18 × 108) / 36 = 54.",
+          "sol": "Concept: HCF × LCM = First Number × Second Number.\nStep-by-Step: Second number = (18 × 108) ÷ 36 = 54.\nExam Shortcut: (18 × 108) / 36 = 54. — quickly verifies '54' under exam pressure.\nCommon Trap: Adding HCF+LCM instead of multiplying breaks the rule."
+        }
+      ]
+    },
+    {
+      "name": "Sec I · Reasoning & General Intelligence",
+      "subject": "Reasoning",
+      "mins": 30,
+      "questions": [
+        {
+          "id": "w3_r_st3_142",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the missing next number: 9, 26, 77, 230, ?",
+          "opts": [
+            "687",
+            "689",
+            "691",
+            "693"
+          ],
+          "ans": 1,
+          "shortcut": "Rule: ×3 − 1 ⇒ 230×3−1 = 689.",
+          "sol": "Concept: When values roughly triple each step, test ×3 ± c.\nStep-by-Step: Each term = previous×3 − 1 ⇒ 230×3 − 1 = 689. Verify '689' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×3 − 1 ⇒ 230×3−1 = 689.\nCommon Trap: Tripling without subtracting 1 misses the offset."
+        },
+        {
+          "id": "w3_r_clk_108",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 4:24.",
+          "opts": [
+            "36°",
+            "24°",
+            "48°",
+            "12°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(4)−5.5(24)| = 12°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |120 − 132| = 12° ⇒ smaller = 12°.\nExam Shortcut: |30(4)−5.5(24)| = 12°. — quickly verifies '12°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_cal_084",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 15 October 2022.",
+          "opts": [
+            "Thursday",
+            "Monday",
+            "Sunday",
+            "Saturday"
+          ],
+          "ans": 3,
+          "shortcut": "Odd days mod 7 ⇒ Saturday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Saturday.\nExam Shortcut: Odd days mod 7 ⇒ Saturday. — quickly verifies 'Saturday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        },
+        {
+          "id": "w3_r_rnk_219",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a ranked list (Group #17), Entry M stands 28th from top and 15th from bottom. Find total entries.",
+          "opts": [
+            "41",
+            "43",
+            "42",
+            "44"
+          ],
+          "ans": 2,
+          "shortcut": "28 + 15 − 1 = 42.",
+          "sol": "Concept: Subtract 1 so Entry M isn't double-counted.\nStep-by-Step: Total = 28 + 15 − 1 = 42. Verify '42' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 28 + 15 − 1 = 42. — quickly verifies '42' under exam pressure.\nCommon Trap: Answering 43 forgets the −1 overlap."
+        },
+        {
+          "id": "w3_r_odd_236",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Identify the odd cluster among (EGI, FHL, JLN, NPR):",
+          "opts": [
+            "NPR",
+            "JLN",
+            "EGI",
+            "FHL"
+          ],
+          "ans": 3,
+          "shortcut": "3 use (+2,+2); FHL uses (+2,+4).",
+          "sol": "Concept: Convert letters to 1–26 positions and inspect cyclic differences.\nStep-by-Step: EGI, JLN, NPR all step (+2,+2); only FHL breaks step 2.\nExam Shortcut: 3 use (+2,+2); FHL uses (+2,+4).\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
+        },
+        {
+          "id": "w3_r_mir_056",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "What time appears in a vertical plane mirror if a wall clock reads 9:16?",
+          "opts": [
+            "2:44",
+            "2:56",
+            "3:44",
+            "1:44"
+          ],
+          "ans": 0,
+          "shortcut": "11:60 − 9:16 = 2:44.",
+          "sol": "Concept: Vertical mirror reflects time symmetrically across the 12–6 axis.\nStep-by-Step: 11:60 − 9:16 = 2:44.\nExam Shortcut: 11:60 − 9:16 = 2:44. — quickly verifies '2:44' under exam pressure.\nCommon Trap: Watch borrowing 1 hr = 60 minutes."
+        },
+        {
+          "id": "w3_r_tri_150",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Select the triad matching the rule of (7, 7, 42) and (9, 8, 73):",
+          "opts": [
+            "(10, 9, 88)",
+            "(10, 9, 97)",
+            "(10, 9, 91)",
+            "(10, 9, 94)"
+          ],
+          "ans": 2,
+          "shortcut": "a² − b = c ⇒ 10²−9 = 91.",
+          "sol": "Concept: Test the candidate relation on both given triads before selecting.\nStep-by-Step: Rule a²−b=c fits both examples. For (10, 9): 100−9 = 91. Therefore, the correct option is '(10, 9, 91)'.\nExam Shortcut: a² − b = c ⇒ 10²−9 = 91. — quickly verifies '(10, 9, 91)' under exam pressure.\nCommon Trap: Unverified rules fit only one triad."
+        },
+        {
+          "id": "w3_r_clk_120",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 5:44.",
+          "opts": [
+            "128°",
+            "104°",
+            "92°",
+            "116°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(5)−5.5(44)| = 92°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |150 − 242| = 92° ⇒ smaller = 92°.\nExam Shortcut: |30(5)−5.5(44)| = 92°. — quickly verifies '92°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_clk_116",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 12:24.",
+          "opts": [
+            "144°",
+            "132°",
+            "156°",
+            "168°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(0)−5.5(24)| = 132°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |0 − 132| = 132° ⇒ smaller = 132°.\nExam Shortcut: |30(0)−5.5(24)| = 132°. — quickly verifies '132°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_mat_194",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Solve for (?) in the grid:\n6  3  39\n8  4  54\n9  5  ?",
+          "opts": [
+            "67",
+            "70",
+            "65",
+            "74"
+          ],
+          "ans": 0,
+          "shortcut": "4·c1 + c2² + 6 = c3 ⇒ 67.",
+          "sol": "Concept: Test row-wise rules on Rows 1 & 2 before solving Row 3.\nStep-by-Step: Both complete rows obey 4·c1 + c2² + 6. Row 3 gives 67.\nExam Shortcut: 4·c1 + c2² + 6 = c3 ⇒ 67. — quickly verifies '67' under exam pressure.\nCommon Trap: Forgetting to square column 2 breaks Row 2."
+        },
+        {
+          "id": "w3_r_st3_143",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the missing next number: 10, 29, 86, 257, ?",
+          "opts": [
+            "770",
+            "768",
+            "772",
+            "774"
+          ],
+          "ans": 0,
+          "shortcut": "Rule: ×3 − 1 ⇒ 257×3−1 = 770.",
+          "sol": "Concept: When values roughly triple each step, test ×3 ± c.\nStep-by-Step: Each term = previous×3 − 1 ⇒ 257×3 − 1 = 770. Verify '770' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×3 − 1 ⇒ 257×3−1 = 770.\nCommon Trap: Tripling without subtracting 1 misses the offset."
+        },
+        {
+          "id": "w3_r_wat_067",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 6:18. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "1:12",
+            "12:27",
+            "11:12",
+            "12:12"
+          ],
+          "ans": 3,
+          "shortcut": "18:30 − 6:18 = 12:12.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 6:18 gives 12:12.\nExam Shortcut: 18:30 − 6:18 = 12:12. — quickly verifies '12:12' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_scb_132",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Select the term replacing (?) in the series: 11, 18, 37, 74, 135, ?",
+          "opts": [
+            "226",
+            "232",
+            "236",
+            "220"
+          ],
+          "ans": 0,
+          "shortcut": "n³ + 10 for n=1..6 ⇒ 216 + 10 = 226.",
+          "sol": "Concept: Subtract a constant offset if values track cubes (1,8,27,64,125).\nStep-by-Step: Each term is n³ + 10. For n=6: 6³ + 10 = 226. Verify '226' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n³ + 10 for n=1..6 ⇒ 216 + 10 = 226.\nCommon Trap: Confusing 6³=216 with 6²=36 or 5³=125."
+        },
+        {
+          "id": "w3_r_op_030",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 146 ÷ 2 × 8 + 8 − 3 after interchanging '×' and '+'.",
+          "opts": [
+            "-450",
+            "-460",
+            "-455",
+            "+455"
+          ],
+          "ans": 2,
+          "shortcut": "Orig=589, New=134 ⇒ -455.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 589. Swapped = 134. Net change = 134 − (589) = -455.\nExam Shortcut: Orig=589, New=134 ⇒ -455. — quickly verifies '-455' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_cal_082",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 15 October 2021.",
+          "opts": [
+            "Friday",
+            "Saturday",
+            "Tuesday",
+            "Monday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Friday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Friday.\nExam Shortcut: Odd days mod 7 ⇒ Friday. — quickly verifies 'Friday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        },
+        {
+          "id": "w3_r_clk_113",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 9:16.",
+          "opts": [
+            "178°",
+            "202°",
+            "190°",
+            "214°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(9)−5.5(16)| = 178°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |270 − 88| = 182° ⇒ smaller = 178°.\nExam Shortcut: |30(9)−5.5(16)| = 178°. — quickly verifies '178°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_odd_232",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Identify the odd cluster among (AEG, BFJ, FJL, JNP):",
+          "opts": [
+            "JNP",
+            "BFJ",
+            "FJL",
+            "AEG"
+          ],
+          "ans": 1,
+          "shortcut": "3 use (+4,+2); BFJ uses (+4,+4).",
+          "sol": "Concept: Convert letters to 1–26 positions and inspect cyclic differences.\nStep-by-Step: AEG, FJL, JNP all step (+4,+2); only BFJ breaks step 2.\nExam Shortcut: 3 use (+4,+2); BFJ uses (+4,+4).\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
+        },
+        {
+          "id": "w3_r_tr2_164",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Identify the triad sharing the exact pattern of (11, 12, 58) and (13, 13, 65):",
+          "opts": [
+            "(15, 14, 72)",
+            "(15, 14, 77)",
+            "(15, 14, 74)",
+            "(15, 14, 68)"
+          ],
+          "ans": 0,
+          "shortcut": "2a + 3b = c ⇒ 72.",
+          "sol": "Concept: Check linear combinations 2a+3b when growth is moderate.\nStep-by-Step: 2(15) + 3(14) = 30+42 = 72. Therefore, the correct option is '(15, 14, 72)'.\nExam Shortcut: 2a + 3b = c ⇒ 72. — quickly verifies '(15, 14, 72)' under exam pressure.\nCommon Trap: Swapping weights (3a+2b) yields the wrong option."
+        },
+        {
+          "id": "w3_r_op_004",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 42 ÷ 2 × 6 + 7 − 5 after interchanging '×' and '+'.",
+          "opts": [
+            "-70",
+            "-65",
+            "+70",
+            "-75"
+          ],
+          "ans": 0,
+          "shortcut": "Orig=128, New=58 ⇒ -70.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 128. Swapped = 58. Net change = 58 − (128) = -70.\nExam Shortcut: Orig=128, New=58 ⇒ -70. — quickly verifies '-70' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_clk_109",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 5:16.",
+          "opts": [
+            "86°",
+            "74°",
+            "62°",
+            "98°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(5)−5.5(16)| = 62°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |150 − 88| = 62° ⇒ smaller = 62°.\nExam Shortcut: |30(5)−5.5(16)| = 62°. — quickly verifies '62°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_rnk_220",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a ranked list (Group #18), Entry M stands 29th from top and 18th from bottom. Find total entries.",
+          "opts": [
+            "46",
+            "48",
+            "45",
+            "47"
+          ],
+          "ans": 0,
+          "shortcut": "29 + 18 − 1 = 46.",
+          "sol": "Concept: Subtract 1 so Entry M isn't double-counted.\nStep-by-Step: Total = 29 + 18 − 1 = 46. Verify '46' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 29 + 18 − 1 = 46. — quickly verifies '46' under exam pressure.\nCommon Trap: Answering 47 forgets the −1 overlap."
+        },
+        {
+          "id": "w3_r_tr2_158",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "pattern": "2027 Eduquity · Number Set Analogy",
+          "q": "Identify the triad sharing the exact pattern of (5, 6, 28) and (7, 7, 35):",
+          "opts": [
+            "(9, 8, 42)",
+            "(9, 8, 44)",
+            "(9, 8, 38)",
+            "(9, 8, 47)"
+          ],
+          "ans": 0,
+          "shortcut": "2a + 3b = c ⇒ 42.",
+          "sol": "Concept: Check linear combinations 2a+3b when growth is moderate.\nStep-by-Step: 2(9) + 3(8) = 18+24 = 42. Therefore, the correct option is '(9, 8, 42)'.\nExam Shortcut: 2a + 3b = c ⇒ 42. — quickly verifies '(9, 8, 42)' under exam pressure.\nCommon Trap: Swapping weights (3a+2b) yields the wrong option."
+        },
+        {
+          "id": "w3_r_mat_187",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Solve for (?) in the grid:\n3  6  48\n5  7  67\n6  8  ?",
+          "opts": [
+            "83",
+            "88",
+            "92",
+            "85"
+          ],
+          "ans": 3,
+          "shortcut": "3·c1 + c2² + 3 = c3 ⇒ 85.",
+          "sol": "Concept: Test row-wise rules on Rows 1 & 2 before solving Row 3.\nStep-by-Step: Both complete rows obey 3·c1 + c2² + 3. Row 3 gives 85.\nExam Shortcut: 3·c1 + c2² + 3 = c3 ⇒ 85. — quickly verifies '85' under exam pressure.\nCommon Trap: Forgetting to square column 2 breaks Row 2."
+        },
+        {
+          "id": "w3_r_clk_118",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 2:44.",
+          "opts": [
+            "214°",
+            "190°",
+            "202°",
+            "178°"
+          ],
+          "ans": 3,
+          "shortcut": "|30(2)−5.5(44)| = 178°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |60 − 242| = 182° ⇒ smaller = 178°.\nExam Shortcut: |30(2)−5.5(44)| = 178°. — quickly verifies '178°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_clk_110",
+          "subject": "Reasoning",
+          "topic": "Clock",
+          "pattern": "2027 Eduquity · Clock",
+          "q": "Find the smaller angle between the clock hands at 6:24.",
+          "opts": [
+            "72°",
+            "48°",
+            "84°",
+            "60°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(6)−5.5(24)| = 48°.",
+          "sol": "Concept: Minute hand moves 5.5° faster per minute than the hour hand.\nStep-by-Step: |180 − 132| = 48° ⇒ smaller = 48°.\nExam Shortcut: |30(6)−5.5(24)| = 48°. — quickly verifies '48°' under exam pressure.\nCommon Trap: Ignoring hour-hand drift misses 0.5°×M."
+        },
+        {
+          "id": "w3_r_rnk_212",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a ranked list (Group #10), Entry M stands 21th from top and 22th from bottom. Find total entries.",
+          "opts": [
+            "43",
+            "41",
+            "44",
+            "42"
+          ],
+          "ans": 3,
+          "shortcut": "21 + 22 − 1 = 42.",
+          "sol": "Concept: Subtract 1 so Entry M isn't double-counted.\nStep-by-Step: Total = 21 + 22 − 1 = 42. Verify '42' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 21 + 22 − 1 = 42. — quickly verifies '42' under exam pressure.\nCommon Trap: Answering 43 forgets the −1 overlap."
+        },
+        {
+          "id": "w3_r_odd_224",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Identify the odd cluster among (GIK, HJN, LNP, PRT):",
+          "opts": [
+            "PRT",
+            "GIK",
+            "LNP",
+            "HJN"
+          ],
+          "ans": 3,
+          "shortcut": "3 use (+2,+2); HJN uses (+2,+4).",
+          "sol": "Concept: Convert letters to 1–26 positions and inspect cyclic differences.\nStep-by-Step: GIK, LNP, PRT all step (+2,+2); only HJN breaks step 2.\nExam Shortcut: 3 use (+2,+2); HJN uses (+2,+4).\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
+        },
+        {
+          "id": "w3_r_scb_125",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Select the term replacing (?) in the series: 4, 11, 30, 67, 128, ?",
+          "opts": [
+            "219",
+            "229",
+            "225",
+            "213"
+          ],
+          "ans": 0,
+          "shortcut": "n³ + 3 for n=1..6 ⇒ 216 + 3 = 219.",
+          "sol": "Concept: Subtract a constant offset if values track cubes (1,8,27,64,125).\nStep-by-Step: Each term is n³ + 3. For n=6: 6³ + 3 = 219. Verify '219' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n³ + 3 for n=1..6 ⇒ 216 + 3 = 219.\nCommon Trap: Confusing 6³=216 with 6²=36 or 5³=125."
+        },
+        {
+          "id": "w3_r_op_002",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 34 ÷ 2 × 4 + 5 − 3 after interchanging '×' and '+'.",
+          "opts": [
+            "-36",
+            "-31",
+            "-41",
+            "+36"
+          ],
+          "ans": 0,
+          "shortcut": "Orig=70, New=34 ⇒ -36.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 70. Swapped = 34. Net change = 34 − (70) = -36.\nExam Shortcut: Orig=70, New=34 ⇒ -36. — quickly verifies '-36' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_ven_182",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "Out of 330 office staff (Unit #18), 214 take Metro, 165 take Bus, and 15 walk. How many take ONLY Metro?",
+          "opts": [
+            "150",
+            "64",
+            "162",
+            "156"
+          ],
+          "ans": 0,
+          "shortcut": "Both=64 ⇒ Only Metro = 214−64 = 150.",
+          "sol": "Concept: n(A∪B) = n(A)+n(B)−n(A∩B); Only A = n(A) − n(A∩B).\nStep-by-Step: Commuters = 315. Both = 214+165−315 = 64. Only Metro = 214−64 = 150.\nExam Shortcut: Both=64 ⇒ Only Metro = 214−64 = 150.\nCommon Trap: Answering 64 reports commuters using both instead of only Metro."
+        }
+      ]
+    },
+    {
+      "name": "Sec II · English Language & Comprehension",
+      "subject": "English",
+      "mins": 40,
+      "questions": [
+        {
+          "id": "eq27_enw2_033",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Passive form of: 'The librarian lent me a rare atlas.'",
+          "opts": [
+            "I had been lent a rare atlas by the librarian.",
+            "A rare atlas is lent to me.",
+            "I was lent a rare atlas by the librarian.",
+            "I am lent a rare atlas by the librarian."
+          ],
+          "ans": 2,
+          "shortcut": "Past V2 → was/were + V3.",
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: V2 'lent' → 'was lent'. Therefore, the correct option is 'I was lent a rare atlas by the librarian.'.\nExam Shortcut: Past V2 → was/were + V3. — quickly verifies 'I was lent a rare atlas by the librarian.' under exam pressure.\nCommon Trap: Shifting to present 'am lent'."
+        },
+        {
+          "id": "eq27_enw2_109",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best preposition: 'All applicants must adhere strictly ________ the published dress code.'",
+          "opts": [
+            "with",
+            "upon",
+            "to",
+            "by"
+          ],
+          "ans": 2,
+          "shortcut": "Adhere TO.",
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Adhere TO; Comply WITH; Abide BY. Therefore, the correct option is 'to'.\nExam Shortcut: Adhere TO. — quickly verifies 'to' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_060",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "OWS: 'A person who studies birds scientifically.'",
+          "opts": [
+            "Geologist",
+            "Botanist",
+            "Ornithologist",
+            "Entomologist"
+          ],
+          "ans": 2,
+          "shortcut": "Ornith = bird (Dr. Salim Ali!).",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Ornitho = birds; Entomo = insects; Botano = plants. Therefore, the correct option is 'Ornithologist'.\nExam Shortcut: Ornith = bird (Dr. Salim Ali!).\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitute distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw2_085",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Spick and span' means:",
+          "opts": [
+            "Extremely loud and chaotic",
+            "Expensive and rare",
+            "Old and broken",
+            "Spotlessly clean and tidy"
+          ],
+          "ans": 3,
+          "shortcut": "Spick & span = spotless.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Refers to ships fresh off the dock — spotless. Therefore, the correct option is 'Spotlessly clean and tidy'.\nExam Shortcut: Spick & span = spotless. — quickly verifies 'Spotlessly clean and tidy' under exam pressure.\nCommon Trap: Thinking it means stylishly rude."
+        },
+        {
+          "id": "eq27_enw3_033",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect: The monk said, 'Kindness conquers anger.'",
+          "opts": [
+            "The monk asked if kindness conquers anger.",
+            "The monk told kindness conquered anger.",
+            "The monk said that kindness conquers anger.",
+            "The monk said that kindness conquered anger."
+          ],
+          "ans": 2,
+          "shortcut": "Proverb = NO backshift.",
+          "sol": "Concept: Convert reporting pronouns, backshift tense (unless universal truth or present reporting verb), and flip time words (now→then).\nStep-by-Step: General truths retain Simple Present. Therefore, the correct option is 'The monk said that kindness conquers anger.'.\nExam Shortcut: Proverb = NO backshift. — quickly verifies 'The monk said that kindness conquers anger.' under exam pressure.\nCommon Trap: Changing 'conquers' to 'conquered'."
+        },
+        {
+          "id": "eq27_enw3_061",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "OWS: 'A speech made to oneself alone on stage.'",
+          "opts": [
+            "Soliloquy",
+            "Dialogue",
+            "Chorus",
+            "Prologue"
+          ],
+          "ans": 0,
+          "shortcut": "soli + loq = solo talk.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Soli (alone) + loquy (speak) = Soliloquy.\nExam Shortcut: soli + loq = solo talk. — quickly verifies 'Soliloquy' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitute distractors before finalizing."
+        },
+        {
+          "id": "eq27_en_228",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "Select the most appropriate ANTONYM of 'BENIGN':",
+          "opts": [
+            "Harmless",
+            "Malignant",
+            "Gentle",
+            "Kind"
+          ],
+          "ans": 1,
+          "shortcut": "Benign ↔ Malignant.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Benign = harmless/gentle. Opposite: malignant (harmful/cancerous). Therefore, the correct option is 'Malignant'.\nExam Shortcut: Benign ↔ Malignant. — quickly verifies 'Malignant' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw3_092",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve bracketed: 'Neither Ravi nor his friends [was] invited.'",
+          "opts": [
+            "has been",
+            "were",
+            "was being",
+            "is"
+          ],
+          "ans": 1,
+          "shortcut": "Nearest noun → were.",
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: Closer subject 'friends' is plural → 'were'.\nExam Shortcut: Nearest noun → were. — quickly verifies 'were' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Sentence Improvement distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_091",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve bracketed: 'Hardly [he had finished] speaking when applause erupted.'",
+          "opts": [
+            "did he finished",
+            "has he finished",
+            "had he finished",
+            "he finished"
+          ],
+          "ans": 2,
+          "shortcut": "Hardly + had + S + V3.",
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: Negative adverbial start triggers auxiliary before subject: 'had he finished'.\nExam Shortcut: Hardly + had + S + V3. — quickly verifies 'had he finished' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Sentence Improvement distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_025",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Passive: 'She knows all the regional dialects.'",
+          "opts": [
+            "All the regional dialects is known to her.",
+            "All the regional dialects are known to her.",
+            "All the regional dialects are known by her.",
+            "All the regional dialects were known to her."
+          ],
+          "ans": 1,
+          "shortcut": "Known TO + are.",
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: 'Known' pairs with 'to' (not 'by'); plural takes 'are'. Therefore, the correct option is 'All the regional dialects are known to her.'.\nExam Shortcut: Known TO + are. — quickly verifies 'All the regional dialects are known to her.' under exam pressure.\nCommon Trap: Accidentally shifting tense (e.g. present → past) while converting Active to Passive."
+        },
+        {
+          "id": "eq27_enw2_014",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Find the error: 'He is adept in (A) / solving tough geometry problems (B) / within thirty seconds (C) / No error (D).'",
+          "opts": [
+            "(B)",
+            "(C)",
+            "(A) — in → at",
+            "(D)"
+          ],
+          "ans": 2,
+          "shortcut": "Adept AT; Proficient IN.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Standard pairing: adept AT, good AT, proficient IN. Therefore, the correct option is '(A) — in → at'.\nExam Shortcut: Adept AT; Proficient IN. — quickly verifies '(A) — in → at' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
+        },
+        {
+          "id": "eq27_enw3_029",
+          "subject": "English",
+          "topic": "Active/Passive Voice",
+          "pattern": "2027 Eduquity · Active/Passive Voice",
+          "q": "Passive: 'Nobody heard his quiet warning.'",
+          "opts": [
+            "His quiet warning had not heard.",
+            "His quiet warning was not heard.",
+            "His quiet warning is not heard.",
+            "His quiet warning was heard."
+          ],
+          "ans": 1,
+          "shortcut": "Nobody → was not + V3.",
+          "sol": "Concept: Keep exact tense intact during Active↔Passive swaps: continuous adds 'being', perfect adds 'been', modal adds 'be'.\nStep-by-Step: 'Nobody heard' → 'was NOT heard'. Therefore, the correct option is 'His quiet warning was not heard.'.\nExam Shortcut: Nobody → was not + V3. — quickly verifies 'His quiet warning was not heard.' under exam pressure.\nCommon Trap: Accidentally shifting tense (e.g. present → past) while converting Active to Passive."
+        },
+        {
+          "id": "eq27_en_252",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'The train had left before we [reach] the platform.'",
+          "opts": [
+            "had reached",
+            "will reach",
+            "reached",
+            "were reaching"
+          ],
+          "ans": 2,
+          "shortcut": "had V3 BEFORE V2.",
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: Earlier action = had + V3; later action = V2 ('reached').\nExam Shortcut: had V3 BEFORE V2. — quickly verifies 'reached' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Sentence Improvement distractors before finalizing."
+        },
+        {
+          "id": "eq27_en_163",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'The sceneries of Himachal (A) / enchanted every tourist (B) / on the coach (C) / No error (D).'",
+          "opts": [
+            "(D)",
+            "(B)",
+            "(A) — sceneries → scenery",
+            "(C)"
+          ],
+          "ans": 2,
+          "shortcut": "Scenery (never 'sceneries').",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Scenery', 'poetry', 'machinery', 'jewellery' have NO plural '-ies' form. Therefore, the correct option is '(A) — sceneries → scenery'.\nExam Shortcut: Scenery (never 'sceneries').\nCommon Trap: Pluralizing uncountable nouns."
+        },
+        {
+          "id": "eq27_enw3_038",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect: They exclaimed, 'Hurrah! Our team qualified!'",
+          "opts": [
+            "They exclaimed with joy that their team had qualified.",
+            "They exclaimed with sorrow that their team qualified.",
+            "They said hurrah their team qualified.",
+            "They exclaimed with joy that our team qualifies."
+          ],
+          "ans": 0,
+          "shortcut": "Hurrah → joy + had V3.",
+          "sol": "Concept: Convert reporting pronouns, backshift tense (unless universal truth or present reporting verb), and flip time words (now→then).\nStep-by-Step: 'Hurrah' → 'exclaimed with joy'; V2 → had V3. Therefore, the correct option is 'They exclaimed with joy that their team had qualified.'.\nExam Shortcut: Hurrah → joy + had V3. — quickly verifies 'They exclaimed with joy that their team had qualified.' under exam pressure.\nCommon Trap: Keeping 'our' instead of 'their'."
+        },
+        {
+          "id": "eq27_enw3_056",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'IMPARTIAL':",
+          "opts": [
+            "Neutral",
+            "Objective",
+            "Biased",
+            "Fair"
+          ],
+          "ans": 2,
+          "shortcut": "Impartial ↔ Biased.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Impartial = neutral and fair. Opposite = biased/prejudiced. Therefore, the correct option is 'Biased'.\nExam Shortcut: Impartial ↔ Biased. — quickly verifies 'Biased' under exam pressure.\nCommon Trap: Picking 'objective' (synonym)."
+        },
+        {
+          "id": "eq27_enw2_013",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Find the error: 'The furniture in this flat (A) / need urgent polishing (B) / before inspection (C) / No error (D).'",
+          "opts": [
+            "(C)",
+            "(D)",
+            "(A)",
+            "(B) — need → needs"
+          ],
+          "ans": 3,
+          "shortcut": "Furniture → NEEDS.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Furniture' is strictly singular uncountable → 'needs'. Therefore, the correct option is '(B) — need → needs'.\nExam Shortcut: Furniture → NEEDS. — quickly verifies '(B) — need → needs' under exam pressure.\nCommon Trap: Matching plural feel of multiple items."
+        },
+        {
+          "id": "eq27_enw3_003",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Spot the error: 'He is one of the best player (A) / that the club has ever (B) / signed in a decade (C) / No error (D).'",
+          "opts": [
+            "(A) — player → players",
+            "(B)",
+            "(D)",
+            "(C)"
+          ],
+          "ans": 0,
+          "shortcut": "One of the + plural noun.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'One of the best' selects from a group → plural 'players'. Therefore, the correct option is '(A) — player → players'.\nExam Shortcut: One of the + plural noun. — quickly verifies '(A) — player → players' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
+        },
+        {
+          "id": "eq27_en_164",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Identify the erroneous segment: 'Both Ravi as well as (A) / Suresh attended (B) / the workshop (C) / No error (D).'",
+          "opts": [
+            "(B)",
+            "(C)",
+            "(A) — as well as → and",
+            "(D)"
+          ],
+          "ans": 2,
+          "shortcut": "Both … AND.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Both' strictly pairs with 'and', never 'as well as' or 'or'. Therefore, the correct option is '(A) — as well as → and'.\nExam Shortcut: Both … AND. — quickly verifies '(A) — as well as → and' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
+        },
+        {
+          "id": "eq27_enw2_040",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect speech: Arun said, 'I have read this novel twice.'",
+          "opts": [
+            "Arun said that he had read that novel twice.",
+            "Arun said that he has read that novel twice.",
+            "Arun said that he read this novel twice.",
+            "Arun said that he had read this novel twice."
+          ],
+          "ans": 0,
+          "shortcut": "this→that; have→had.",
+          "sol": "Concept: Present perfect + demonstrative shift.\nStep-by-Step: 'have read' → 'had read'; 'this' → 'that'. Therefore, the correct option is 'Arun said that he had read that novel twice.'.\nExam Shortcut: this→that; have→had. — quickly verifies 'Arun said that he had read that novel twice.' under exam pressure.\nCommon Trap: Forgetting to change time adverbs ('today'→'that day', 'now'→'then', 'yesterday'→'the previous day')."
+        },
+        {
+          "id": "eq27_enw3_073",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Back to the drawing board' means:",
+          "opts": [
+            "Sketch modern portraits",
+            "Take a long holiday",
+            "Start planning over again after a failed attempt",
+            "Cancel a project permanently"
+          ],
+          "ans": 2,
+          "shortcut": "Drawing board = restart plan.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Redesign from scratch after setback. Therefore, the correct option is 'Start planning over again after a failed attempt'.\nExam Shortcut: Drawing board = restart plan.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw2_083",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "One-word substitute for: 'A state with no law, order, or recognized government.'",
+          "opts": [
+            "Anarchy",
+            "Oligarchy",
+            "Democracy",
+            "Monarchy"
+          ],
+          "ans": 0,
+          "shortcut": "Anarchy = no rule.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: a- (without) + archy (rule) = Anarchy.\nExam Shortcut: Anarchy = no rule. — quickly verifies 'Anarchy' under exam pressure.\nCommon Trap: Confusing with Monarchy (one ruler)."
+        },
+        {
+          "id": "eq27_enw3_052",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'CONCEDE':",
+          "opts": [
+            "Acknowledge",
+            "Accept",
+            "Admit",
+            "Deny"
+          ],
+          "ans": 3,
+          "shortcut": "Concede ↔ Deny.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Concede = admit truth reluctantly. Opposite = deny/refute. Therefore, the correct option is 'Deny'.\nExam Shortcut: Concede ↔ Deny. — quickly verifies 'Deny' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw3_015",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Spot the error: 'The teacher explained us (A) / the new theorem (B) / using a diagram (C) / No error (D).'",
+          "opts": [
+            "(C)",
+            "(A) — explained us → explained to us",
+            "(B)",
+            "(D)"
+          ],
+          "ans": 1,
+          "shortcut": "Explain X TO us.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Explain' requires 'to' before an indirect human object. Therefore, the correct option is '(A) — explained us → explained to us'.\nExam Shortcut: Explain X TO us. — quickly verifies '(A) — explained us → explained to us' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
+        },
+        {
+          "id": "eq27_enw3_050",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "SYNONYM of 'INEXORABLE':",
+          "opts": [
+            "Yielding",
+            "Relentless",
+            "Flexible",
+            "Mild"
+          ],
+          "ans": 1,
+          "shortcut": "Inexorable = Unstoppable.",
+          "sol": "Concept: Match both core meaning and grammatical tone/part of speech; eliminate exact antonyms first.\nStep-by-Step: Inexorable = impossible to stop or persuade. Therefore, the correct option is 'Relentless'.\nExam Shortcut: Inexorable = Unstoppable. — quickly verifies 'Relentless' under exam pressure.\nCommon Trap: Accidentally selecting an antonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw3_067",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Hit the sack' means:",
+          "opts": [
+            "Quit a stressful job",
+            "Punch a heavy bag",
+            "Go to bed to sleep",
+            "Finish shopping quickly"
+          ],
+          "ans": 2,
+          "shortcut": "Hit the sack = sleep.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Sack = mattress/bedroll. Therefore, the correct option is 'Go to bed to sleep'.\nExam Shortcut: Hit the sack = sleep. — quickly verifies 'Go to bed to sleep' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_036",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect: She said to him, 'Can you fix this bug now?'",
+          "opts": [
+            "She asked him if he could fix that bug then.",
+            "She told him if he could fix that bug then.",
+            "She asked him could he fix that bug then.",
+            "She asked him if he can fix this bug now."
+          ],
+          "ans": 0,
+          "shortcut": "can→could, this→that, now→then.",
+          "sol": "Concept: Convert reporting pronouns, backshift tense (unless universal truth or present reporting verb), and flip time words (now→then).\nStep-by-Step: 'can'→'could', 'this'→'that', 'now'→'then'. Therefore, the correct option is 'She asked him if he could fix that bug then.'.\nExam Shortcut: can→could, this→that, now→then.\nCommon Trap: Forgetting to change time adverbs ('today'→'that day', 'now'→'then', 'yesterday'→'the previous day')."
+        },
+        {
+          "id": "eq27_enw2_110",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "pattern": "2027 Eduquity · Fill in the Blanks",
+          "q": "Choose the best word: 'The hiker checked the ________ of the rope before rappelling down the cliff.'",
+          "opts": [
+            "tensile strength",
+            "altitude",
+            "flavor",
+            "accent"
+          ],
+          "ans": 0,
+          "shortcut": "Rope load → tensile strength.",
+          "sol": "Concept: Verify collocation, preposition pairing, and positive/negative sentence polarity before selecting.\nStep-by-Step: Rope safety depends on tensile strength.\nExam Shortcut: Rope load → tensile strength.\nCommon Trap: Double-check the exact wording of the question and rule out close Fill in the Blanks distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_053",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'PROSPER':",
+          "opts": [
+            "Boom",
+            "Flourish",
+            "Decline",
+            "Thrive"
+          ],
+          "ans": 2,
+          "shortcut": "Prosper ↔ Decline.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Thrive/flourish = prosper. Opposite = decline/wither. Therefore, the correct option is 'Decline'.\nExam Shortcut: Prosper ↔ Decline. — quickly verifies 'Decline' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw3_063",
+          "subject": "English",
+          "topic": "One-Word Substitute",
+          "pattern": "2027 Eduquity · One-Word Substitute",
+          "q": "OWS: 'A person who easily believes whatever is told without proof.'",
+          "opts": [
+            "Cynical",
+            "Sceptical",
+            "Credible",
+            "Credulous"
+          ],
+          "ans": 3,
+          "shortcut": "Credulous = gullible.",
+          "sol": "Concept: Break the target phrase into Latin/Greek roots (e.g. poly=many, -cide=kill, -phile=lover, ambi=both).\nStep-by-Step: Credulous = gullible person; Credible = believable evidence.\nExam Shortcut: Credulous = gullible. — quickly verifies 'Credulous' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close One-Word Substitute distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_006",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Spot the error: 'The cattle is grazing (A) / peacefully beside (B) / the irrigation canal (C) / No error (D).'",
+          "opts": [
+            "(B)",
+            "(C)",
+            "(A) — is → are",
+            "(D)"
+          ],
+          "ans": 2,
+          "shortcut": "Cattle → ARE.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: 'Cattle', 'police', 'poultry' look singular but always take plural verbs. Therefore, the correct option is '(A) — is → are'.\nExam Shortcut: Cattle → ARE. — quickly verifies '(A) — is → are' under exam pressure.\nCommon Trap: Missing plural/singular mismatches separated by prepositional phrases ('Each of the students... is')."
+        },
+        {
+          "id": "eq27_enw3_014",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "pattern": "2027 Eduquity · Error Spotting",
+          "q": "Spot the error: 'She is good in (A) / mental arithmetic (B) / and data tables (C) / No error (D).'",
+          "opts": [
+            "(D)",
+            "(C)",
+            "(B)",
+            "(A) — in → at"
+          ],
+          "ans": 3,
+          "shortcut": "Good AT math.",
+          "sol": "Concept: Check subject-verb agreement, tense consistency, fixed prepositions, parallel structure, and redundancy clause-by-clause.\nStep-by-Step: Skills/subjects use 'good AT', never 'good in'. Therefore, the correct option is '(A) — in → at'.\nExam Shortcut: Good AT math. — quickly verifies '(A) — in → at' under exam pressure.\nCommon Trap: Direct Hindi-to-English 'in' trap."
+        },
+        {
+          "id": "eq27_enw3_040",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect: She said, 'May you achieve all your dreams!'",
+          "opts": [
+            "She told that I might achieve all dreams.",
+            "She asked if I might achieve all dreams.",
+            "She wished that I may achieve all my dreams.",
+            "She wished that I might achieve all my dreams."
+          ],
+          "ans": 3,
+          "shortcut": "May → might.",
+          "sol": "Concept: Convert reporting pronouns, backshift tense (unless universal truth or present reporting verb), and flip time words (now→then).\nStep-by-Step: 'may' shifts to 'might' inside 'wished that'. Therefore, the correct option is 'She wished that I might achieve all my dreams.'.\nExam Shortcut: May → might. — quickly verifies 'She wished that I might achieve all my dreams.' under exam pressure.\nCommon Trap: Forgetting to change time adverbs ('today'→'that day', 'now'→'then', 'yesterday'→'the previous day')."
+        },
+        {
+          "id": "eq27_enw3_074",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Keep your chin up' means:",
+          "opts": [
+            "Act arrogantly toward peers",
+            "Stay cheerful and courageous during setbacks",
+            "Look upward while walking",
+            "Stop speaking entirely"
+          ],
+          "ans": 1,
+          "shortcut": "Chin up = stay positive.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Maintain optimism despite trouble. Therefore, the correct option is 'Stay cheerful and courageous during setbacks'.\nExam Shortcut: Chin up = stay positive. — quickly verifies 'Stay cheerful and courageous during setbacks' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_071",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'See eye to eye' means:",
+          "opts": [
+            "Work night shifts",
+            "Stare angrily at a rival",
+            "Measure height accurately",
+            "Agree completely with someone"
+          ],
+          "ans": 3,
+          "shortcut": "Eye to eye = agree.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Share identical viewpoint. Therefore, the correct option is 'Agree completely with someone'.\nExam Shortcut: Eye to eye = agree. — quickly verifies 'Agree completely with someone' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_058",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'SCARCE':",
+          "opts": [
+            "Rare",
+            "Scant",
+            "Meagre",
+            "Abundant"
+          ],
+          "ans": 3,
+          "shortcut": "Scarce ↔ Abundant.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Meagre/scant = scarce. Opposite = abundant/plentiful. Therefore, the correct option is 'Abundant'.\nExam Shortcut: Scarce ↔ Abundant. — quickly verifies 'Abundant' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw2_071",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'CULPABLE':",
+          "opts": [
+            "Liable",
+            "Innocent",
+            "Blameworthy",
+            "Guilty"
+          ],
+          "ans": 1,
+          "shortcut": "Culpable ↔ Innocent.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Culpable = deserving blame. Opposite = innocent/blameless. Therefore, the correct option is 'Innocent'.\nExam Shortcut: Culpable ↔ Innocent. — quickly verifies 'Innocent' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw3_046",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "SYNONYM of 'PROLIFIC':",
+          "opts": [
+            "Productive",
+            "Sparse",
+            "Barren",
+            "Sterile"
+          ],
+          "ans": 0,
+          "shortcut": "Prolific author = Productive.",
+          "sol": "Concept: Match both core meaning and grammatical tone/part of speech; eliminate exact antonyms first.\nStep-by-Step: Prolific = producing abundant works/results. Therefore, the correct option is 'Productive'.\nExam Shortcut: Prolific author = Productive.\nCommon Trap: Accidentally selecting an antonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_enw2_088",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Read between the lines' means:",
+          "opts": [
+            "Read quickly ignoring details",
+            "Proofread for spelling mistakes",
+            "Understand the hidden or implied meaning",
+            "Argue over minor phrasing"
+          ],
+          "ans": 2,
+          "shortcut": "Between lines = hidden sense.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Spot unstated intent beneath literal text. Therefore, the correct option is 'Understand the hidden or implied meaning'.\nExam Shortcut: Between lines = hidden sense.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_069",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "pattern": "2027 Eduquity · Idioms & Phrases",
+          "q": "Idiom 'Face the music' means:",
+          "opts": [
+            "Accept the unpleasant consequences of one's actions",
+            "Celebrate loudly",
+            "Attend a live concert",
+            "Ignore strict rules"
+          ],
+          "ans": 0,
+          "shortcut": "Face music = face fallout.",
+          "sol": "Concept: Read figuratively via the idiom's historical image, eliminating literal word-for-word distractors.\nStep-by-Step: Own up to mistakes and bear consequences. Therefore, the correct option is 'Accept the unpleasant consequences of one's actions'.\nExam Shortcut: Face music = face fallout. — quickly verifies 'Accept the unpleasant consequences of one's actions' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Idioms & Phrases distractors before finalizing."
+        },
+        {
+          "id": "eq27_enw3_035",
+          "subject": "English",
+          "topic": "Direct/Indirect Speech",
+          "pattern": "2027 Eduquity · Direct/Indirect Speech",
+          "q": "Indirect: Karan said, 'I completed the test an hour ago.'",
+          "opts": [
+            "Karan said that he completed the test an hour ago.",
+            "Karan said he had completed the test an hour ago.",
+            "Karan said he has completed the test an hour before.",
+            "Karan said that he had completed the test an hour before."
+          ],
+          "ans": 3,
+          "shortcut": "ago → before.",
+          "sol": "Concept: Convert reporting pronouns, backshift tense (unless universal truth or present reporting verb), and flip time words (now→then).\nStep-by-Step: V2 → had + V3; 'ago' → 'before'. Therefore, the correct option is 'Karan said that he had completed the test an hour before.'.\nExam Shortcut: ago → before. — quickly verifies 'Karan said that he had completed the test an hour before.' under exam pressure.\nCommon Trap: Forgetting to change time adverbs ('today'→'that day', 'now'→'then', 'yesterday'→'the previous day')."
+        },
+        {
+          "id": "eq27_enw3_097",
+          "subject": "English",
+          "topic": "Para-jumble (PQRS)",
+          "pattern": "2027 Eduquity · Para-jumble (PQRS)",
+          "q": "Arrange coherently:\nP. Therefore, solar roofs pay back their cost within four to five years.\nQ. Electricity tariffs for urban households have risen steadily over the decade.\nR. Excess daytime power can also be fed back to the grid via net metering.\nS. Rooftop solar panels help families cut monthly bills sharply.",
+          "opts": [
+            "QSRP",
+            "SQPR",
+            "PQRS",
+            "RQSP"
+          ],
+          "ans": 0,
+          "shortcut": "Issue → Fix → Bonus → Therefore.",
+          "sol": "Concept: Problem → Solution → Bonus → Conclusion.\nStep-by-Step: Q (rising tariffs) → S (solar cuts bills) → R (bonus net metering) → P ('Therefore' payback).\nExam Shortcut: Issue → Fix → Bonus → Therefore.\nCommon Trap: Starting with 'Therefore' (P)."
+        },
+        {
+          "id": "eq27_enw3_051",
+          "subject": "English",
+          "topic": "Antonyms",
+          "pattern": "2027 Eduquity · Antonyms",
+          "q": "ANTONYM of 'METICULOUS':",
+          "opts": [
+            "Precise",
+            "Careful",
+            "Sloppy",
+            "Thorough"
+          ],
+          "ans": 2,
+          "shortcut": "Meticulous ↔ Sloppy.",
+          "sol": "Concept: Confirm the word's primary sense and pick the sharpest opposite — avoid traps that are synonyms.\nStep-by-Step: Opposite of detail-obsessed meticulous = sloppy/careless. Therefore, the correct option is 'Sloppy'.\nExam Shortcut: Meticulous ↔ Sloppy. — quickly verifies 'Sloppy' under exam pressure.\nCommon Trap: Accidentally selecting a synonym distractor tucked in the choices."
+        },
+        {
+          "id": "eq27_en_148",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "pattern": "2027 Eduquity · Sentence Improvement",
+          "q": "Improve the bracketed part: 'By this time next year, she [will finish] her degree.'",
+          "opts": [
+            "will have finished",
+            "has finished",
+            "finishes",
+            "would finish"
+          ],
+          "ans": 0,
+          "shortcut": "By next year → will have + V3.",
+          "sol": "Concept: Fix the bracketed phrase grammatically while preserving the original meaning and tense.\nStep-by-Step: 'By + future time marker' requires Future Perfect ('will have + V3'). Therefore, the correct option is 'will have finished'.\nExam Shortcut: By next year → will have + V3.\nCommon Trap: Using simple future 'will finish'."
+        },
+        {
+          "id": "eq27_enw3_047",
+          "subject": "English",
+          "topic": "Synonyms",
+          "pattern": "2027 Eduquity · Synonyms",
+          "q": "SYNONYM of 'INTREPID':",
+          "opts": [
+            "Hesitant",
+            "Cowardly",
+            "Fearless",
+            "Timid"
+          ],
+          "ans": 2,
+          "shortcut": "Intrepid explorer = Fearless.",
+          "sol": "Concept: Match both core meaning and grammatical tone/part of speech; eliminate exact antonyms first.\nStep-by-Step: Intrepid = resolutely brave. Therefore, the correct option is 'Fearless'.\nExam Shortcut: Intrepid explorer = Fearless.\nCommon Trap: Accidentally selecting an antonym distractor tucked in the choices."
+        }
+      ]
+    },
+    {
+      "name": "Sec II · General Awareness",
+      "subject": "GA",
+      "mins": 20,
+      "questions": [
+        {
+          "id": "eq27_gaw3_050",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "What is the 'Human Development Index' (HDI) compiled annually by UNDP based on?",
+          "opts": [
+            "Stock market index and Forex",
+            "Health (life expectancy), Education, and Standard of Living (GNI per capita)",
+            "Military spend and Land area",
+            "GDP and Exports only"
+          ],
+          "ans": 1,
+          "shortcut": "HDI = Health + Education + Income.",
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Introduced in 1990 by Mahbub ul Haq and Amartya Sen. Therefore, the correct option is 'Health (life expectancy), Education, and Standard of Living (GNI per capita)'.\nExam Shortcut: HDI = Health + Education + Income.\nCommon Trap: Does NOT include carbon emissions or military power."
+        },
+        {
+          "id": "eq27_gaw2_071",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "Which metal is the ONLY metal that remains LIQUID at standard room temperature (25°C)?",
+          "opts": [
+            "Gallium (Ga)",
+            "Mercury (Hg)",
+            "Bromine (Br)",
+            "Sodium (Na)"
+          ],
+          "ans": 1,
+          "shortcut": "Liquid metal = Hg; Liquid non-metal = Br.",
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: Mercury is the only liquid METAL; Bromine is the only liquid NON-metal at room temperature.\nExam Shortcut: Liquid metal = Hg; Liquid non-metal = Br.\nCommon Trap: Double-check the exact wording of the question and rule out close Chemistry distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_059",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "What is the SI unit of work and energy?",
+          "opts": [
+            "Joule (J)",
+            "Watt (W)",
+            "Newton (N)",
+            "Pascal (Pa)"
+          ],
+          "ans": 0,
+          "shortcut": "Work/Energy = Joule; Power = Watt.",
+          "sol": "Concept: Tie each phenomenon to its governing law (Newton, Archimedes, Pascal, TIR, Ohm) and verify exact SI units.\nStep-by-Step: 1 Joule = 1 Newton × 1 metre. Watt (J/s) is power. Therefore, the correct option is 'Joule (J)'.\nExam Shortcut: Work/Energy = Joule; Power = Watt.\nCommon Trap: Double-check the exact wording of the question and rule out close Physics distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_062",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "What is the speed of light in vacuum (approximate)?",
+          "opts": [
+            "3 × 10⁵ m/s",
+            "1.5 × 10⁸ m/s",
+            "340 m/s",
+            "3 × 10⁸ m/s"
+          ],
+          "ans": 3,
+          "shortcut": "Light = 3×10⁸ m/s.",
+          "sol": "Concept: Tie each phenomenon to its governing law (Newton, Archimedes, Pascal, TIR, Ohm) and verify exact SI units.\nStep-by-Step: c ≈ 3×10⁸ m/s (~3 lakh km/s). Sound in air is ~343 m/s. Therefore, the correct option is '3 × 10⁸ m/s'.\nExam Shortcut: Light = 3×10⁸ m/s. — quickly verifies '3 × 10⁸ m/s' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Physics distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_061",
+          "subject": "GA",
+          "topic": "Physics",
+          "pattern": "2027 Eduquity · Physics",
+          "q": "Which phenomenon splits white sunlight into a 7-colour VIBGYOR spectrum inside a glass prism?",
+          "opts": [
+            "Reflection",
+            "Polarization",
+            "Dispersion",
+            "Echo"
+          ],
+          "ans": 2,
+          "shortcut": "Prism VIBGYOR = Dispersion.",
+          "sol": "Concept: Tie each phenomenon to its governing law (Newton, Archimedes, Pascal, TIR, Ohm) and verify exact SI units.\nStep-by-Step: Violet bends most (shortest λ, highest refractive index); Red bends least. Therefore, the correct option is 'Dispersion'.\nExam Shortcut: Prism VIBGYOR = Dispersion. — quickly verifies 'Dispersion' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Physics distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_020",
+          "subject": "GA",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Who led the 1857 Revolt in Kanpur alongside Tatya Tope?",
+          "opts": [
+            "Kunwar Singh",
+            "Rani Lakshmibai",
+            "Nana Saheb",
+            "Begum Hazrat Mahal"
+          ],
+          "ans": 2,
+          "shortcut": "Kanpur = Nana Saheb.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Kanpur=Nana Saheb, Lucknow=Begum Hazrat Mahal, Arrah (Bihar)=Kunwar Singh, Jhansi=Lakshmibai.\nExam Shortcut: Kanpur = Nana Saheb. — quickly verifies 'Nana Saheb' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Modern History distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_063",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "What is the chemical symbol for the element GOLD (from Latin 'Aurum')?",
+          "opts": [
+            "Go",
+            "Ag",
+            "Au",
+            "Gd"
+          ],
+          "ans": 2,
+          "shortcut": "Au = Gold; Ag = Silver.",
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: Au = Gold (Aurum); Ag = Silver (Argentum); Pb = Lead; Hg = Mercury; Fe = Iron.\nExam Shortcut: Au = Gold; Ag = Silver. — quickly verifies 'Au' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Chemistry distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw2_087",
+          "subject": "GA",
+          "topic": "Environment",
+          "pattern": "2027 Eduquity · Environment",
+          "q": "Which index measures daily outdoor air pollution using 8 key pollutants (including PM2.5, PM10, NO₂, SO₂, CO, O₃)?",
+          "opts": [
+            "HDI",
+            "AQI (Air Quality Index)",
+            "Gini Index",
+            "WPI"
+          ],
+          "ans": 1,
+          "shortcut": "8-pollutant scale = AQI.",
+          "sol": "Concept: GA — Environment: apply the core SSC CGL rule cleanly and verify each condition before picking an option.\nStep-by-Step: India's National AQI categorizes air from Good (0–50) to Severe (401–500). Therefore, the correct option is 'AQI (Air Quality Index)'.\nExam Shortcut: 8-pollutant scale = AQI. — quickly verifies 'AQI (Air Quality Index)' under exam pressure.\nCommon Trap: HDI tracks health, education, and income."
+        },
+        {
+          "id": "eq27_gaw3_019",
+          "subject": "GA",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "In which year was the 'Lucknow Pact' signed uniting the Indian National Congress and the All-India Muslim League?",
+          "opts": [
+            "1920",
+            "1907",
+            "1916",
+            "1932"
+          ],
+          "ans": 2,
+          "shortcut": "1916 Lucknow = Reunion + Pact.",
+          "sol": "Concept: Moderate-Extremist & INC-League unity.\nStep-by-Step: 1916 Lucknow session (A.C. Mazumdar presiding) reunited Extremists with Moderates and forged the Pact.\nExam Shortcut: 1916 Lucknow = Reunion + Pact.\nCommon Trap: Double-check the exact wording of the question and rule out close Modern History distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_039",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which state is India's largest producer of coffee (over 70% of national output, mainly Chikmagalur/Kodagu)?",
+          "opts": [
+            "Kerala",
+            "Karnataka",
+            "Assam",
+            "Tamil Nadu"
+          ],
+          "ans": 1,
+          "shortcut": "Coffee = Karnataka.",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Karnataka = Coffee; Assam = Tea; Kerala = Rubber & spices.\nExam Shortcut: Coffee = Karnataka. — quickly verifies 'Karnataka' under exam pressure.\nCommon Trap: Don't swap Coffee (KA) with Tea (AS)."
+        },
+        {
+          "id": "eq27_gaw3_038",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which soil type covers the largest total land area (~40%+) of India across the Indo-Gangetic Plains?",
+          "opts": [
+            "Black Soil",
+            "Laterite Soil",
+            "Arid Soil",
+            "Alluvial Soil"
+          ],
+          "ans": 3,
+          "shortcut": "Largest area = Alluvial (Khadar/Bhangar).",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Deposited by Himalayan rivers: Khadar (new fertile silt) and Bhangar (old kankar alluvium).\nExam Shortcut: Largest area = Alluvial (Khadar/Bhangar).\nCommon Trap: Black soil dominates the Deccan Trap only."
+        },
+        {
+          "id": "eq27_gaw3_044",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which Indian state receives the highest annual rainfall on Earth (Mawsynram & Cherrapunji)?",
+          "opts": [
+            "Meghalaya",
+            "Arunachal Pradesh",
+            "Assam",
+            "Kerala"
+          ],
+          "ans": 0,
+          "shortcut": "Mawsynram = Meghalaya (Khasi Hills).",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Funnel-shaped Khasi Hills trap moist Bay of Bengal winds. Therefore, the correct option is 'Meghalaya'.\nExam Shortcut: Mawsynram = Meghalaya (Khasi Hills).\nCommon Trap: Cherrapunji sits beside Mawsynram."
+        },
+        {
+          "id": "eq27_gaw3_068",
+          "subject": "GA",
+          "topic": "Biology",
+          "pattern": "2027 Eduquity · Biology",
+          "q": "Which molecule carries genetic hereditary instructions inside almost all living cells?",
+          "opts": [
+            "ATP",
+            "DNA (Deoxyribonucleic Acid)",
+            "Glycogen",
+            "Glucose"
+          ],
+          "ans": 1,
+          "shortcut": "Genetic code = DNA.",
+          "sol": "Concept: Distinguish organelle/hormone/vitamin functions clearly and watch common swapped pairs (xylem/phloem, pulmonary vein/artery).\nStep-by-Step: Double-helix DNA discovered by Watson & Crick (with Rosalind Franklin's X-ray data).\nExam Shortcut: Genetic code = DNA. — quickly verifies 'DNA (Deoxyribonucleic Acid)' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Biology distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_024",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "Which Mauryan ruler sent his son Mahendra and daughter Sanghamitra to Sri Lanka to spread Buddhism?",
+          "opts": [
+            "Bindusara",
+            "Dasharatha",
+            "Chandragupta Maurya",
+            "Emperor Ashoka"
+          ],
+          "ans": 3,
+          "shortcut": "Mahendra & Sanghamitra = Ashoka.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Following the 3rd Buddhist Council (Pataliputra), Ashoka dispatched missions across Asia.\nExam Shortcut: Mahendra & Sanghamitra = Ashoka.\nCommon Trap: Chandragupta Maurya embraced Jainism."
+        },
+        {
+          "id": "eq27_gaw3_073",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "2027 Eduquity · Art & Culture",
+          "q": "Mohiniyattam ('Dance of the Enchantress') is the classical dance form of which state?",
+          "opts": [
+            "Tamil Nadu",
+            "Odisha",
+            "Manipur",
+            "Kerala"
+          ],
+          "ans": 3,
+          "shortcut": "Kasavu saree dance = Mohiniyattam (Kerala).",
+          "sol": "Concept: Pair each dance, festival, monument, painting, or instrument directly with its home state, dynasty, or maestro.\nStep-by-Step: Mohiniyattam uses graceful sway and ivory-gold kasavu sarees. Therefore, the correct option is 'Kerala'.\nExam Shortcut: Kasavu saree dance = Mohiniyattam (Kerala).\nCommon Trap: Double-check the exact wording of the question and rule out close Art & Culture distractors before finalizing."
+        },
+        {
+          "id": "eq27_gaw3_011",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "What is the maximum permissible gap between two consecutive sessions of the Indian Parliament?",
+          "opts": [
+            "1 year",
+            "6 months",
+            "9 months",
+            "3 months"
+          ],
+          "ans": 1,
+          "shortcut": "Max gap = 6 months.",
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: Parliament must meet at least twice a year (usually Budget, Monsoon, Winter).\nExam Shortcut: Max gap = 6 months. — quickly verifies '6 months' under exam pressure.\nCommon Trap: 3 sessions exist traditionally, not mandatory."
+        },
+        {
+          "id": "eq27_gaw3_066",
+          "subject": "GA",
+          "topic": "Chemistry",
+          "pattern": "2027 Eduquity · Chemistry",
+          "q": "What is the atomic number of Carbon?",
+          "opts": [
+            "8",
+            "12",
+            "6",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "Z(Carbon) = 6.",
+          "sol": "Concept: Match common names to chemical formulas, acids to natural sources, and periodic trends (EN vs EA).\nStep-by-Step: Carbon has 6 protons (mass number ~12 for ¹²C isotope).\nExam Shortcut: Z(Carbon) = 6. — quickly verifies '6' under exam pressure.\nCommon Trap: 12 is mass number, not atomic number."
+        },
+        {
+          "id": "eq27_gaw3_031",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "The 'Sanchi Stupa' in Madhya Pradesh was originally commissioned by which Mauryan emperor?",
+          "opts": [
+            "Kanishka",
+            "Samudragupta",
+            "Harshavardhana",
+            "Ashoka"
+          ],
+          "ans": 3,
+          "shortcut": "Sanchi Stupa = Ashoka.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: UNESCO monument expanded later under the Shungas with ornate carved gateways (toranas).\nExam Shortcut: Sanchi Stupa = Ashoka. — quickly verifies 'Ashoka' under exam pressure.\nCommon Trap: Kanishka built the Peshawar stupa."
+        },
+        {
+          "id": "eq27_gaw3_057",
+          "subject": "GA",
+          "topic": "Economics",
+          "pattern": "2027 Eduquity · Economics",
+          "q": "Which tax is a destination-based, multi-stage INDIRECT tax subsuming excise duty, VAT, and service tax in India?",
+          "opts": [
+            "Corporate Income Tax",
+            "Securities Transaction Tax",
+            "Wealth Tax",
+            "GST (Goods and Services Tax)"
+          ],
+          "ans": 3,
+          "shortcut": "Subsumed indirect taxes = GST.",
+          "sol": "Concept: Connect fiscal/monetary tools to their exact direction of effect on liquidity, inflation, deficit, or inequality.\nStep-by-Step: Effective 1 July 2017 via 101st Amendment. Therefore, the correct option is 'GST (Goods and Services Tax)'.\nExam Shortcut: Subsumed indirect taxes = GST.\nCommon Trap: Corporate Tax is a direct tax."
+        },
+        {
+          "id": "eq27_gaw3_006",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Under the Indian Constitution, 'Financial Emergency' may be proclaimed under which Article?",
+          "opts": [
+            "Article 360",
+            "Article 352",
+            "Article 356",
+            "Article 368"
+          ],
+          "ans": 0,
+          "shortcut": "352-356-360 (+4 steps!).",
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: 352 = National; 356 = President's Rule (State); 360 = Financial (NEVER imposed in India yet!).\nExam Shortcut: 352-356-360 (+4 steps!). — quickly verifies 'Article 360' under exam pressure.\nCommon Trap: 368 is Constitutional Amendment."
+        },
+        {
+          "id": "eq27_gaw3_021",
+          "subject": "GA",
+          "topic": "Modern History",
+          "pattern": "2027 Eduquity · Modern History",
+          "q": "Which Viceroy repealed the Vernacular Press Act in 1882 and introduced the First Factory Act (1881)?",
+          "opts": [
+            "Lord Lytton",
+            "Lord Curzon",
+            "Lord Ripon",
+            "Lord Canning"
+          ],
+          "ans": 2,
+          "shortcut": "Ripon = Repealed Press Act + Factories 1881.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Lord Ripon also championed local self-government (1882 Resolution).\nExam Shortcut: Ripon = Repealed Press Act + Factories 1881.\nCommon Trap: Lytton had enacted it in 1878."
+        },
+        {
+          "id": "eq27_gaw3_025",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "pattern": "2027 Eduquity · Ancient History",
+          "q": "Who wrote the classical Sanskrit grammar treatise 'Ashtadhyayi' (8 chapters)?",
+          "opts": [
+            "Chanakya",
+            "Varahamihira",
+            "Patanjali",
+            "Panini"
+          ],
+          "ans": 3,
+          "shortcut": "Ashtadhyayi = Panini.",
+          "sol": "Concept: Anchor events to chronology, ruler/Viceroy tenure, and paired treaties/sessions/books.\nStep-by-Step: Panini wrote Ashtadhyayi (~5th century BCE); Patanjali later wrote its commentary 'Mahabhashya'.\nExam Shortcut: Ashtadhyayi = Panini. — quickly verifies 'Panini' under exam pressure.\nCommon Trap: Varahamihira was a Gupta astronomer."
+        },
+        {
+          "id": "eq27_gaw3_013",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "pattern": "2027 Eduquity · Indian Polity",
+          "q": "Who appoints the judges of the Supreme Court of India under Article 124?",
+          "opts": [
+            "Law Minister",
+            "Parliament directly",
+            "President of India",
+            "Prime Minister"
+          ],
+          "ans": 2,
+          "shortcut": "Appoint = President (Art 124).",
+          "sol": "Concept: Link each constitutional question directly to its Article, Schedule, Amendment number, or institutional mandate.\nStep-by-Step: The President appoints SC judges on the recommendation of the SC Collegium.\nExam Shortcut: Appoint = President (Art 124).\nCommon Trap: Parliament removes via impeachment, doesn't appoint."
+        },
+        {
+          "id": "eq27_gaw3_074",
+          "subject": "GA",
+          "topic": "Art & Culture",
+          "pattern": "2027 Eduquity · Art & Culture",
+          "q": "Odissi classical dance is famous for the iconic three-bend sculptural posture known as:",
+          "opts": [
+            "Tribhanga",
+            "Bhangra",
+            "Tarangam",
+            "Tandava"
+          ],
+          "ans": 0,
+          "shortcut": "Odissi = Tribhanga.",
+          "sol": "Concept: Pair each dance, festival, monument, painting, or instrument directly with its home state, dynasty, or maestro.\nStep-by-Step: Tribhanga bends head, torso, and hips into an S-curve inspired by Konark carvings.\nExam Shortcut: Odissi = Tribhanga. — quickly verifies 'Tribhanga' under exam pressure.\nCommon Trap: Tarangam (brass plate) = Kuchipudi."
+        },
+        {
+          "id": "eq27_gaw3_034",
+          "subject": "GA",
+          "topic": "Geography",
+          "pattern": "2027 Eduquity · Geography",
+          "q": "Which mountain pass links Manali (Himachal Pradesh) to Lahaul & Spiti valleys (bypassed today by the Atal Tunnel)?",
+          "opts": [
+            "Lipulekh Pass",
+            "Rohtang Pass",
+            "Zoji La",
+            "Nathu La"
+          ],
+          "ans": 1,
+          "shortcut": "Atal Tunnel = Rohtang (HP).",
+          "sol": "Concept: Visualize physical location (river direction, pass, plateau, soil/crop belt, latitude/channel) on the India/World map.\nStep-by-Step: Atal Tunnel (9.02 km) cuts right under Rohtang Pass on the Leh–Manali highway.\nExam Shortcut: Atal Tunnel = Rohtang (HP). — quickly verifies 'Rohtang Pass' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close Geography distractors before finalizing."
+        }
+      ]
+    },
+    {
+      "name": "Sec III · Computer Knowledge",
+      "subject": "Computer",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "eq27_cw2_13",
+          "subject": "Computer",
+          "topic": "MS PowerPoint",
+          "pattern": "2027 Tier-2 · MS PowerPoint",
+          "q": "In MS PowerPoint, which shortcut duplicates the currently selected slide or object?",
+          "opts": [
+            "Ctrl + N",
+            "Ctrl + D",
+            "Ctrl + M",
+            "Ctrl + K"
+          ],
+          "ans": 1,
+          "shortcut": "D = Duplicate; M = More/New slide.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Ctrl+D = Duplicate; Ctrl+M = New Slide; Ctrl+N = New Presentation; Ctrl+K = Hyperlink.\nExam Shortcut: D = Duplicate; M = More/New slide.\nCommon Trap: Ctrl+N creates an entire new file, not a slide."
+        },
+        {
+          "id": "eq27_cw2_09",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "In cryptography, what key pair setup does Asymmetric (Public-Key) Encryption like RSA use?",
+          "opts": [
+            "One shared secret key for both sides",
+            "IP addresses as encryption keys",
+            "Only usernames without passwords",
+            "One Public Key to encrypt and a matching Private Key to decrypt"
+          ],
+          "ans": 3,
+          "shortcut": "Asymmetric = 2 keys (Public + Private).",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Symmetric (AES) shares 1 secret key; Asymmetric (RSA/ECC) uses mathematically paired public + private keys.\nExam Shortcut: Asymmetric = 2 keys (Public + Private).\nCommon Trap: Confusing symmetric AES with asymmetric RSA."
+        },
+        {
+          "id": "eq27_cw3_05",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which OSI layer handles end-to-end reliable data delivery, segmentation, flow control, and port numbers (TCP/UDP)?",
+          "opts": [
+            "Presentation Layer (Layer 6)",
+            "Transport Layer (Layer 4)",
+            "Network Layer (Layer 3)",
+            "Physical Layer (Layer 1)"
+          ],
+          "ans": 1,
+          "shortcut": "TCP/UDP + reliability = Layer 4.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Layer 4 = TCP/UDP segments & reliability; Layer 3 = IP packets & routing. Therefore, the correct option is 'Transport Layer (Layer 4)'.\nExam Shortcut: TCP/UDP + reliability = Layer 4.\nCommon Trap: Layer 3 handles IP routing, not TCP ports."
+        },
+        {
+          "id": "eq27_cw3_14",
+          "subject": "Computer",
+          "topic": "MS Word & Shortcuts",
+          "pattern": "2027 Tier-2 · MS Word & Shortcuts",
+          "q": "In MS Word, what is a 'Drop Cap' primarily used for?",
+          "opts": [
+            "Removing capitalization across a sentence",
+            "Creating a large capital initial letter spanning multiple lines at a paragraph's start",
+            "Adding page numbers at the bottom",
+            "Dropping font size to 6 pt"
+          ],
+          "ans": 1,
+          "shortcut": "Big opening letter = Drop Cap.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Common in magazines/books to decorate the opening paragraph letter. Therefore, the correct option is 'Creating a large capital initial letter spanning multiple lines at a paragraph's start'.\nExam Shortcut: Big opening letter = Drop Cap.\nCommon Trap: Sentence Case fixes capitalization."
+        },
+        {
+          "id": "eq27_cw3_16",
+          "subject": "Computer",
+          "topic": "DBMS",
+          "pattern": "2027 Tier-2 · DBMS",
+          "q": "In ACID database transactions, what does the letter 'A' stand for?",
+          "opts": [
+            "Availability",
+            "Authentication",
+            "Aggregation",
+            "Atomicity (all-or-nothing execution)"
+          ],
+          "ans": 3,
+          "shortcut": "A = Atomicity (all or nothing).",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: ACID = Atomicity, Consistency, Isolation, Durability. Partial failures roll back completely.\nExam Shortcut: A = Atomicity (all or nothing).\nCommon Trap: CAP theorem uses Availability, not ACID."
+        },
+        {
+          "id": "eq27_cw3_10",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "What small text file does a website store inside your browser to remember login sessions, preferences, or shopping carts?",
+          "opts": [
+            "HTTP Cookie",
+            "Firewall Rule",
+            "Packet Header",
+            "Batch Script"
+          ],
+          "ans": 0,
+          "shortcut": "Browser session state = Cookie.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Cookies maintain stateless HTTP sessions across page loads; third-party cookies track browsing across sites.\nExam Shortcut: Browser session state = Cookie.\nCommon Trap: Cache stores images/assets, not session tokens."
+        },
+        {
+          "id": "eq27_cw2_11",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "In Windows, which keyboard shortcut opens the Task Manager directly without going through Ctrl+Alt+Del?",
+          "opts": [
+            "Ctrl + Shift + Esc",
+            "Win + E",
+            "Alt + Tab",
+            "Ctrl + W"
+          ],
+          "ans": 0,
+          "shortcut": "Direct Task Manager = Ctrl+Shift+Esc.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Ctrl+Shift+Esc launches Task Manager immediately; Alt+Tab switches open apps; Ctrl+W closes a tab.\nExam Shortcut: Direct Task Manager = Ctrl+Shift+Esc.\nCommon Trap: Ctrl+Alt+Del opens a full security menu first."
+        },
+        {
+          "id": "eq27_cw3_08",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "What malicious software encrypts a victim's files and demands payment (often cryptocurrency) to provide the decryption key?",
+          "opts": [
+            "Cookie",
+            "Ransomware",
+            "Adware",
+            "Bootloader"
+          ],
+          "ans": 1,
+          "shortcut": "Encrypt + extort = Ransomware.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Ransomware locks data via encryption and extorts ransom; Adware merely pushes unwanted ads.\nExam Shortcut: Encrypt + extort = Ransomware.\nCommon Trap: Spyware steals info secretly without locking files."
+        },
+        {
+          "id": "eq27_cw3_13",
+          "subject": "Computer",
+          "topic": "MS Word & Shortcuts",
+          "pattern": "2027 Tier-2 · MS Word & Shortcuts",
+          "q": "Which keyboard shortcut in MS Word toggles SELECTED text into Italic formatting?",
+          "opts": [
+            "Ctrl + U",
+            "Ctrl + J",
+            "Ctrl + I",
+            "Ctrl + B"
+          ],
+          "ans": 2,
+          "shortcut": "I = Italic; J = Justify.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Ctrl+B = Bold; Ctrl+I = Italic; Ctrl+U = Underline; Ctrl+J = Justify. Therefore, the correct option is 'Ctrl + I'.\nExam Shortcut: I = Italic; J = Justify. — quickly verifies 'Ctrl + I' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close MS Word & Shortcuts distractors before finalizing."
+        },
+        {
+          "id": "eq27_cw3_12",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "In Linux/Unix command line, which command prints the current working directory's full absolute path?",
+          "opts": [
+            "cd",
+            "pwd",
+            "ls",
+            "rm"
+          ],
+          "ans": 1,
+          "shortcut": "Full path = pwd.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: pwd = print working directory; ls = list files; cd = change directory; rm = remove files.\nExam Shortcut: Full path = pwd. — quickly verifies 'pwd' under exam pressure.\nCommon Trap: ls lists contents rather than printing the path."
+        },
+        {
+          "id": "eq27_cw3_09",
+          "subject": "Computer",
+          "topic": "Cyber Security",
+          "pattern": "2027 Tier-2 · Cyber Security",
+          "q": "What is a 'Zero-Day Vulnerability' in cybersecurity?",
+          "opts": [
+            "A strong password policy",
+            "A software flaw unknown to the vendor with no official patch available yet",
+            "An expired antivirus license",
+            "A flaw that expires after 24 hours"
+          ],
+          "ans": 1,
+          "shortcut": "No patch yet = Zero-day.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Attackers exploiting a flaw before the developer issues a fix have 'zero days' of defender prep.\nExam Shortcut: No patch yet = Zero-day. — quickly verifies 'A software flaw unknown to the vendor with no official patch available yet' under exam pressure.\nCommon Trap: Not related to software trial expiry."
+        },
+        {
+          "id": "eq27_cw3_01",
+          "subject": "Computer",
+          "topic": "MS Excel",
+          "pattern": "2027 Tier-2 · MS Excel",
+          "q": "Which MS Excel function returns the current system date ONLY (without the current time)?",
+          "opts": [
+            "=NOW()",
+            "=DATEVALUE()",
+            "=TIME()",
+            "=TODAY()"
+          ],
+          "ans": 3,
+          "shortcut": "Date only = TODAY(); Date+Time = NOW().",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: =TODAY() prints only the date; =NOW() prints both date and time.\nExam Shortcut: Date only = TODAY(); Date+Time = NOW().\nCommon Trap: =NOW() includes hours/minutes."
+        },
+        {
+          "id": "eq27_cw3_19",
+          "subject": "Computer",
+          "topic": "Computer Basics",
+          "pattern": "2027 Tier-2 · Computer Basics",
+          "q": "How many bits make up ONE Nibble in binary computing?",
+          "opts": [
+            "2 bits",
+            "16 bits",
+            "8 bits",
+            "4 bits (half a byte)"
+          ],
+          "ans": 3,
+          "shortcut": "Nibble = 4 bits; Byte = 8 bits.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: 1 Nibble = 4 bits (one hex digit); 1 Byte = 8 bits (2 nibbles). Therefore, the correct option is '4 bits (half a byte)'.\nExam Shortcut: Nibble = 4 bits; Byte = 8 bits.\nCommon Trap: Double-check the exact wording of the question and rule out close Computer Basics distractors before finalizing."
+        },
+        {
+          "id": "eq27_cw3_22",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "Which type of booting occurs when you restart an already powered-ON computer via the OS Restart button?",
+          "opts": [
+            "Cold Booting (Hard Boot)",
+            "Warm Booting (Soft Boot)",
+            "Dual Booting",
+            "Hibernation"
+          ],
+          "ans": 1,
+          "shortcut": "Restart while on = Warm Boot.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Cold boot starts from complete power-off; Warm boot restarts via OS while power stays applied.\nExam Shortcut: Restart while on = Warm Boot.\nCommon Trap: Cold boot starts from a shut-down state."
+        },
+        {
+          "id": "eq27_cw3_18",
+          "subject": "Computer",
+          "topic": "Computer Architecture",
+          "pattern": "2027 Tier-2 · Computer Architecture",
+          "q": "What is the purpose of the 'Program Counter (PC)' register inside a CPU?",
+          "opts": [
+            "Stores total hard-disk free space",
+            "Controls fan speed",
+            "Displays monitor refresh rate",
+            "Holds the memory address of the NEXT instruction to be fetched"
+          ],
+          "ans": 3,
+          "shortcut": "Next instruction address = PC.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: PC increments automatically after fetch to point at the next instruction address; IR holds the current instruction.\nExam Shortcut: Next instruction address = PC.\nCommon Trap: Accumulator stores ALU intermediate results."
+        },
+        {
+          "id": "eq27_cw3_07",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which hardware device regenerates and amplifies weak network signals over long cable runs at OSI Physical Layer (Layer 1)?",
+          "opts": [
+            "Bridge",
+            "Router",
+            "Gateway",
+            "Repeater"
+          ],
+          "ans": 3,
+          "shortcut": "Signal boost = Repeater (L1).",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: Repeaters boost attenuated signals; Bridges/Switches operate at Layer 2; Routers at Layer 3.\nExam Shortcut: Signal boost = Repeater (L1).\nCommon Trap: Routers inspect IP headers at Layer 3."
+        },
+        {
+          "id": "eq27_cw3_11",
+          "subject": "Computer",
+          "topic": "Operating Systems",
+          "pattern": "2027 Tier-2 · Operating Systems",
+          "q": "Which scheduling algorithm executes processes strictly in the exact order they arrive inside the ready queue?",
+          "opts": [
+            "Shortest Job First",
+            "FCFS (First-Come, First-Served)",
+            "Round Robin",
+            "Priority Scheduling"
+          ],
+          "ans": 1,
+          "shortcut": "Arrival order = FCFS (FIFO).",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: FCFS is non-preemptive FIFO; Round Robin assigns fixed time quanta. Therefore, the correct option is 'FCFS (First-Come, First-Served)'.\nExam Shortcut: Arrival order = FCFS (FIFO).\nCommon Trap: SJF picks the shortest burst time first."
+        },
+        {
+          "id": "eq27_cw3_15",
+          "subject": "Computer",
+          "topic": "MS PowerPoint",
+          "pattern": "2027 Tier-2 · MS PowerPoint",
+          "q": "In MS PowerPoint, which shortcut starts the slideshow from the CURRENT active slide (not Slide 1)?",
+          "opts": [
+            "F5",
+            "Ctrl + P",
+            "Alt + F4",
+            "Shift + F5"
+          ],
+          "ans": 3,
+          "shortcut": "Current slide = Shift+F5.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: F5 launches from Slide 1; Shift+F5 resumes from the currently displayed slide.\nExam Shortcut: Current slide = Shift+F5. — quickly verifies 'Shift + F5' under exam pressure.\nCommon Trap: Double-check the exact wording of the question and rule out close MS PowerPoint distractors before finalizing."
+        },
+        {
+          "id": "eq27_cw3_04",
+          "subject": "Computer",
+          "topic": "Networking",
+          "pattern": "2027 Tier-2 · Networking",
+          "q": "Which standard protocol is used to upload and download files between a client and remote server on TCP ports 20 and 21?",
+          "opts": [
+            "FTP (File Transfer Protocol)",
+            "SMTP",
+            "SNMP",
+            "IMAP"
+          ],
+          "ans": 0,
+          "shortcut": "File transfer = FTP (20/21).",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: FTP uses port 21 (control) and port 20 (data). SFTP uses encrypted SSH port 22.\nExam Shortcut: File transfer = FTP (20/21).\nCommon Trap: Double-check the exact wording of the question and rule out close Networking distractors before finalizing."
+        },
+        {
+          "id": "eq27_cw3_21",
+          "subject": "Computer",
+          "topic": "Email & Internet",
+          "pattern": "2027 Tier-2 · Email & Internet",
+          "q": "What does 'URL' stand for in web browsing?",
+          "opts": [
+            "Unified Record List",
+            "Universal Routing Link",
+            "Uniform Resource Locator",
+            "User Remote Login"
+          ],
+          "ans": 2,
+          "shortcut": "URL = Uniform Resource Locator.",
+          "sol": "Concept: Match Office shortcuts, Excel functions, OSI layers, ports, memory volatility, and malware roles precisely.\nStep-by-Step: URL specifies scheme (https://), domain, path, and optional query parameters.\nExam Shortcut: URL = Uniform Resource Locator.\nCommon Trap: Avoid 'Universal' — standard term is 'Uniform'."
+        }
+      ]
+    }
+  ]
+}

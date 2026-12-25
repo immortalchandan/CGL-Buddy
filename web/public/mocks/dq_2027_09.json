@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_09",
+  "title": "Daily Quant Sprint 09 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w3_q_cub_097",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "Evaluate a³ + b³ + c³ − 3abc when a = 100, b = 101, and c = 102.",
+          "opts": [
+            "912",
+            "909",
+            "1818",
+            "606"
+          ],
+          "ans": 1,
+          "shortcut": "Consecutive integers ⇒ 3×(a+b+c) = 3×303 = 909.",
+          "sol": "Concept: Use ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²] for close integers.\nStep-by-Step: Gaps are 1,1,2 ⇒ ½(1+1+4)=3. Sum=303. Product = 3×303 = 909.\nExam Shortcut: Consecutive integers ⇒ 3×(a+b+c) = 3×303 = 909.\nCommon Trap: Direct cubing wastes minutes and risks arithmetic slips."
+        },
+        {
+          "id": "w3_q_sph_066",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Calculate the total surface area (in cm²) of a solid sphere having radius 10.5 cm (take π = 22/7).",
+          "opts": [
+            "1540 cm²",
+            "693 cm²",
+            "1039.5 cm²",
+            "1386 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "4πr² = 4×346.5 = 1386 cm².",
+          "sol": "Concept: Surface Area of sphere = 4πr² (equal to 4 flat circles of same radius).\nStep-by-Step: SA = 4 × (22/7) × 10.5² = 1386 cm².\nExam Shortcut: 4πr² = 4×346.5 = 1386 cm². — quickly verifies '1386 cm²' under exam pressure.\nCommon Trap: Using 3πr² gives TSA of a solid hemisphere instead."
+        },
+        {
+          "id": "w3_q_di3_221",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "pattern": "2027 Eduquity · Data Interpretation",
+          "q": "Annual revenue (₹ lakh):\nFY23: Zone X=210, Zone Y=156\nFY24: Zone X=252, Zone Y=198\nFY25: Zone X=258, Zone Y=216\nZone X's 3-year total revenue exceeds Zone Y's by approximately what percentage?",
+          "opts": [
+            "30.32%",
+            "20.83%",
+            "22.32%",
+            "26.32%"
+          ],
+          "ans": 3,
+          "shortcut": "(720−570)/570×100 = 26.32%.",
+          "sol": "Concept: Always divide the difference by the reference quantity after 'exceeds' / 'more than'.\nStep-by-Step: Sum X=720, Sum Y=570, diff=150. % = (150/570)×100 = 26.32%.\nExam Shortcut: (720−570)/570×100 = 26.32%. — quickly verifies '26.32%' under exam pressure.\nCommon Trap: Dividing by Sum X gives '% less than X'."
+        },
+        {
+          "id": "w3_q_tcomp_092",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "Evaluate: sin²22° + sin²68° + tan 22° · tan 68° + 3.",
+          "opts": [
+            "6",
+            "3",
+            "5",
+            "4"
+          ],
+          "ans": 2,
+          "shortcut": "1 + 1 + 3 = 5 (complementary pairs collapse to 1!).",
+          "sol": "Concept: When A + B = 90°: sin²A + sin²B = 1 and tan A · tan B = 1.\nStep-by-Step: First pair = sin²22°+cos²22° = 1. Second pair = tan22°·cot22° = 1. Total = 1+1+3 = 5.\nExam Shortcut: 1 + 1 + 3 = 5 (complementary pairs collapse to 1!).\nCommon Trap: Forgetting the second complementary pair gives 4."
+        },
+        {
+          "id": "w3_q_cd_010",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "pattern": "2027 Eduquity · Coordinate Geometry",
+          "q": "Determine the exact Euclidean distance (in units) between the points P(6, 2) and Q(21, 22).",
+          "opts": [
+            "35 units",
+            "28 units",
+            "23 units",
+            "25 units"
+          ],
+          "ans": 3,
+          "shortcut": "Triplet (Δx=15, Δy=20) ⇒ 25 units.",
+          "sol": "Concept: Distance formula d = √((x₂−x₁)² + (y₂−y₁)²).\nStep-by-Step: Δx = 21−(6) = 15, Δy = 22−(2) = 20. d = √(15²+20²) = 25 units.\nExam Shortcut: Triplet (Δx=15, Δy=20) ⇒ 25 units.\nCommon Trap: Adding |Δx|+|Δy| gives grid distance instead of straight-line distance."
+        },
+        {
+          "id": "w3_q_var_205",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 3, and every observation is multiplied by 2 then increased by 8, find the NEW variance.",
+          "opts": [
+            "18",
+            "36",
+            "196",
+            "6"
+          ],
+          "ans": 1,
+          "shortcut": "Shift (+8) ignored; New SD=6 ⇒ Variance = 36.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 3×2 = 6. Variance = (6)² = 36.\nExam Shortcut: Shift (+8) ignored; New SD=6 ⇒ Variance = 36.\nCommon Trap: Reporting 6 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_el_146",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 56% of valid votes and won by 6480 votes. Find total polled votes.",
+          "opts": [
+            "60000",
+            "54000",
+            "65000",
+            "57000"
+          ],
+          "ans": 0,
+          "shortcut": "Total × 0.90 × 12% = 6480 ⇒ 60000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 6480 ÷ 0.12 = 54000. Total polled = 54000 ÷ 0.90 = 60000.\nExam Shortcut: Total × 0.90 × 12% = 6480 ⇒ 60000.\nCommon Trap: Selecting 54000 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_cone_058",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "What is the exact volume (in cm³) of a solid right circular cone of base radius 21 cm and vertical height 8 cm? (Use π = 22/7)",
+          "opts": [
+            "11088 cm³",
+            "3696 cm³",
+            "3542 cm³",
+            "3850 cm³"
+          ],
+          "ans": 1,
+          "shortcut": "⅓×(22/7)×21²×8 = 3696 cm³.",
+          "sol": "Concept: Cone Volume = (1/3)πr²h (one-third of matching cylinder).\nStep-by-Step: Base area = 1386 cm². V = (1/3)×1386×8 = 3696 cm³.\nExam Shortcut: ⅓×(22/7)×21²×8 = 3696 cm³. — quickly verifies '3696 cm³' under exam pressure.\nCommon Trap: Omitting the (1/3) factor gives the cylinder volume 11088 cm³."
+        },
+        {
+          "id": "w3_q_bx_163",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "A retail outlet offers 'Buy 5 Get 2 Free' plus an extra 15% card discount. What is the single effective discount percentage?",
+          "opts": [
+            "35.29%",
+            "43.57%",
+            "43.29%",
+            "39.29%"
+          ],
+          "ans": 3,
+          "shortcut": "Paid = (5/7)×(85/100) ⇒ 39.29%.",
+          "sol": "Concept: Chain paid ratios for free-item schemes and cash discounts.\nStep-by-Step: Paid fraction = 0.6071. Total effective discount = 39.29%.\nExam Shortcut: Paid = (5/7)×(85/100) ⇒ 39.29%.\nCommon Trap: Adding the two percentages linearly overstates the discount."
+        },
+        {
+          "id": "w3_q_a4_106",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 4, calculate the exact value of (x⁴ + 1/x⁴).",
+          "opts": [
+            "196",
+            "194",
+            "198",
+            "190"
+          ],
+          "ans": 1,
+          "shortcut": "(k²−2)² − 2 = 14² − 2 = 194.",
+          "sol": "Concept: Apply the squaring shortcut twice: x²+1/x² = k²−2, then square again minus 2.\nStep-by-Step: First x²+1/x² = 4²−2 = 14. Next x⁴+1/x⁴ = 14²−2 = 194.\nExam Shortcut: (k²−2)² − 2 = 14² − 2 = 194.\nCommon Trap: Forgetting the second −2 gives 196."
+        },
+        {
+          "id": "w3_q_rho_073",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 20 cm and 21 cm. Find the area of the rhombus.",
+          "opts": [
+            "234 cm²",
+            "420 cm²",
+            "198 cm²",
+            "210 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "½×20×21 = 210 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Multiply diagonals and halve: ½ × 20 × 21 = 210 cm².\nExam Shortcut: ½×20×21 = 210 cm². — quickly verifies '210 cm²' under exam pressure.\nCommon Trap: Adding or subtracting ratio units directly before equalizing the reference unit value."
+        },
+        {
+          "id": "w3_q_ort_045",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 66°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "132°",
+            "114°",
+            "57°",
+            "123°"
+          ],
+          "ans": 1,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 66° = 114°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 66° = 114°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 66° = 114°.\nCommon Trap: Using 90°+A/2 = 123° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_el_138",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "2027 Eduquity · Percentage",
+          "q": "In a local election, 10% of polled votes were invalid. The winning candidate got 58% of valid votes and won by 2880 votes. Find total polled votes.",
+          "opts": [
+            "17000",
+            "20000",
+            "18000",
+            "25000"
+          ],
+          "ans": 1,
+          "shortcut": "Total × 0.90 × 16% = 2880 ⇒ 20000.",
+          "sol": "Concept: Chain percentages sequentially on valid votes, never on total votes directly.\nStep-by-Step: Valid votes = 2880 ÷ 0.16 = 18000. Total polled = 18000 ÷ 0.90 = 20000.\nExam Shortcut: Total × 0.90 × 16% = 2880 ⇒ 20000.\nCommon Trap: Selecting 18000 answers valid votes instead of total polled votes."
+        },
+        {
+          "id": "w3_q_bx_159",
+          "subject": "Quant",
+          "topic": "Discount",
+          "pattern": "2027 Eduquity · Discount",
+          "q": "A retail outlet offers 'Buy 5 Get 1 Free' plus an extra 20% card discount. What is the single effective discount percentage?",
+          "opts": [
+            "29.33%",
+            "33.33%",
+            "37.33%",
+            "36.67%"
+          ],
+          "ans": 1,
+          "shortcut": "Paid = (5/6)×(80/100) ⇒ 33.33%.",
+          "sol": "Concept: Chain paid ratios for free-item schemes and cash discounts.\nStep-by-Step: Paid fraction = 0.6667. Total effective discount = 33.33%.\nExam Shortcut: Paid = (5/6)×(80/100) ⇒ 33.33%.\nCommon Trap: Adding the two percentages linearly overstates the discount."
+        },
+        {
+          "id": "w3_q_sec_082",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 2 (for acute angle θ), find the exact value of sin θ.",
+          "opts": [
+            "5/3",
+            "5/6",
+            "3/5",
+            "3/6"
+          ],
+          "ans": 2,
+          "shortcut": "sin θ = (p²−1)/(p²+1) = 3/5 = 3/5.",
+          "sol": "Concept: Use sec²θ − tan²θ = 1 ⇒ secθ − tanθ = 1/p, then solve simultaneously.\nStep-by-Step: secθ=(p²+1)/(2p), tanθ=(p²−1)/(2p) ⇒ sinθ = tanθ/secθ = 3/5.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = 3/5 = 3/5.\nCommon Trap: Remember cosθ = 2p/(p²+1), not (p²−1)/(p²+1)."
+        },
+        {
+          "id": "w3_q_a4_111",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 9, calculate the exact value of (x⁴ + 1/x⁴).",
+          "opts": [
+            "6239",
+            "6235",
+            "6243",
+            "6241"
+          ],
+          "ans": 0,
+          "shortcut": "(k²−2)² − 2 = 79² − 2 = 6239.",
+          "sol": "Concept: Apply the squaring shortcut twice: x²+1/x² = k²−2, then square again minus 2.\nStep-by-Step: First x²+1/x² = 9²−2 = 79. Next x⁴+1/x⁴ = 79²−2 = 6239.\nExam Shortcut: (k²−2)² − 2 = 79² − 2 = 6239.\nCommon Trap: Forgetting the second −2 gives 6241."
+        },
+        {
+          "id": "w3_q_var_212",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "2027 Eduquity · Statistics & Probability",
+          "q": "If the standard deviation of a dataset is 8, and every observation is multiplied by 2 then increased by 13, find the NEW variance.",
+          "opts": [
+            "256",
+            "128",
+            "841",
+            "16"
+          ],
+          "ans": 0,
+          "shortcut": "Shift (+13) ignored; New SD=16 ⇒ Variance = 256.",
+          "sol": "Concept: Adding a constant preserves spread; multiplying by k scales Variance by k².\nStep-by-Step: New SD = 8×2 = 16. Variance = (16)² = 256.\nExam Shortcut: Shift (+13) ignored; New SD=16 ⇒ Variance = 256.\nCommon Trap: Reporting 16 gives SD instead of Variance."
+        },
+        {
+          "id": "w3_q_ort_044",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 62°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "118°",
+            "121°",
+            "124°",
+            "59°"
+          ],
+          "ans": 0,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 62° = 118°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 62° = 118°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 62° = 118°.\nCommon Trap: Using 90°+A/2 = 121° computes the incentre angle, not orthocentre."
+        },
+        {
+          "id": "w3_q_trap_080",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "A trapezium has parallel sides of lengths 16 cm and 24 cm separated by a perpendicular height of 11 cm. What is its area?",
+          "opts": [
+            "220 cm²",
+            "440 cm²",
+            "240 cm²",
+            "205 cm²"
+          ],
+          "ans": 0,
+          "shortcut": "½×(16+24)×11 = 220 cm².",
+          "sol": "Concept: Trapezium Area = (1/2) × (sum of parallel sides) × height.\nStep-by-Step: Sum = 40 cm. Area = ½ × 40 × 11 = 220 cm².\nExam Shortcut: ½×(16+24)×11 = 220 cm². — quickly verifies '220 cm²' under exam pressure.\nCommon Trap: Forgetting ½ doubles the trapezium area."
+        },
+        {
+          "id": "w3_q_a4_109",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 7, calculate the exact value of (x⁴ + 1/x⁴).",
+          "opts": [
+            "2207",
+            "2209",
+            "2211",
+            "2203"
+          ],
+          "ans": 0,
+          "shortcut": "(k²−2)² − 2 = 47² − 2 = 2207.",
+          "sol": "Concept: Apply the squaring shortcut twice: x²+1/x² = k²−2, then square again minus 2.\nStep-by-Step: First x²+1/x² = 7²−2 = 47. Next x⁴+1/x⁴ = 47²−2 = 2207.\nExam Shortcut: (k²−2)² − 2 = 47² − 2 = 2207.\nCommon Trap: Forgetting the second −2 gives 2209."
+        },
+        {
+          "id": "w3_q_twl_183",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "A finishes a task in 18 days and B in 24 days. Both start together, but A leaves 4 days BEFORE completion. How many total days does the task take?",
+          "opts": [
+            "13.57 days",
+            "10.29 days",
+            "11.57 days",
+            "12.57 days"
+          ],
+          "ans": 3,
+          "shortcut": "(72+16)/(7) = 12.57 days.",
+          "sol": "Concept: When a worker leaves 'd' days before end, ADD their d-day work to Total Work.\nStep-by-Step: LCM=72 (A=4, B=3). Adjusted work = 72+16 = 88. Time = 88/7 = 12.57 days.\nExam Shortcut: (72+16)/(7) = 12.57 days. — quickly verifies '12.57 days' under exam pressure.\nCommon Trap: Subtracting A's work applies to 'leaves after start', not 'before end'."
+        },
+        {
+          "id": "w3_q_sec_088",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 8 (for acute angle θ), find the exact value of sin θ.",
+          "opts": [
+            "63/65",
+            "63/66",
+            "65/66",
+            "65/63"
+          ],
+          "ans": 0,
+          "shortcut": "sin θ = (p²−1)/(p²+1) = 63/65 = 63/65.",
+          "sol": "Concept: Use sec²θ − tan²θ = 1 ⇒ secθ − tanθ = 1/p, then solve simultaneously.\nStep-by-Step: secθ=(p²+1)/(2p), tanθ=(p²−1)/(2p) ⇒ sinθ = tanθ/secθ = 63/65.\nExam Shortcut: sin θ = (p²−1)/(p²+1) = 63/65 = 63/65.\nCommon Trap: Remember cosθ = 2p/(p²+1), not (p²−1)/(p²+1)."
+        },
+        {
+          "id": "w3_q_dh_152",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dishonest grocer marks goods 30% above CP and weighs only 900 g instead of 1 kg. Find his actual net profit percentage.",
+          "opts": [
+            "44.44%",
+            "39.44%",
+            "30%",
+            "49.44%"
+          ],
+          "ans": 0,
+          "shortcut": "(130/100)×(1000/900) ⇒ 44.44%.",
+          "sol": "Concept: Multiply price ratio by true-weight/false-weight ratio.\nStep-by-Step: SP/CP = 1.30 × (1000/900) = 1.4444 ⇒ Profit = 44.44%.\nExam Shortcut: (130/100)×(1000/900) ⇒ 44.44%.\nCommon Trap: Adding markup% + weight-cheat% ignores compounding."
+        },
+        {
+          "id": "w3_q_bt_203",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "pattern": "2027 Eduquity · Boat & Stream",
+          "q": "A boat travels at 16 km/h in still water while the river flows at 4 km/h. If a round trip takes 8 hours total, find the one-way distance.",
+          "opts": [
+            "120 km",
+            "60 km",
+            "64 km",
+            "63 km"
+          ],
+          "ans": 1,
+          "shortcut": "T(B²−S²)/(2B) = 60 km.",
+          "sol": "Concept: Downstream = B+S, Upstream = B−S ⇒ D = T(B²−S²)/(2B).\nStep-by-Step: D = 8×(256−16)/(2×16) = 60 km.\nExam Shortcut: T(B²−S²)/(2B) = 60 km. — quickly verifies '60 km' under exam pressure.\nCommon Trap: Multiplying 16×8/2 = 64 ignores the slower upstream penalty."
+        },
+        {
+          "id": "w3_q_ort_048",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "In an acute-angled △ABC, ∠A = 78°. If H is the orthocentre (intersection of altitudes), find ∠BHC.",
+          "opts": [
+            "129°",
+            "102°",
+            "51°",
+            "156°"
+          ],
+          "ans": 1,
+          "shortcut": "Orthocentre ∠BHC = 180° − A = 180° − 78° = 102°.",
+          "sol": "Concept: In any acute triangle, ∠A + ∠BHC = 180° (opposite angles in an altitude cyclic quad).\nStep-by-Step: ∠BHC = 180° − 78° = 102°.\nExam Shortcut: Orthocentre ∠BHC = 180° − A = 180° − 78° = 102°.\nCommon Trap: Using 90°+A/2 = 129° computes the incentre angle, not orthocentre."
+        }
+      ]
+    }
+  ]
+}

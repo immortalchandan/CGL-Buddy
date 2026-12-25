@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_07",
+  "title": "Daily Reasoning Sprint 07 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w3_r_mir_047",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "What time appears in a vertical plane mirror if a wall clock reads 6:16?",
+          "opts": [
+            "5:56",
+            "5:44",
+            "6:44",
+            "4:44"
+          ],
+          "ans": 1,
+          "shortcut": "11:60 − 6:16 = 5:44.",
+          "sol": "Concept: Vertical mirror reflects time symmetrically across the 12–6 axis.\nStep-by-Step: 11:60 − 6:16 = 5:44.\nExam Shortcut: 11:60 − 6:16 = 5:44. — quickly verifies '5:44' under exam pressure.\nCommon Trap: Watch borrowing 1 hr = 60 minutes."
+        },
+        {
+          "id": "w3_r_wat_068",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 6:36. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "12:54",
+            "11:09",
+            "10:54",
+            "11:54"
+          ],
+          "ans": 3,
+          "shortcut": "18:30 − 6:36 = 11:54.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 6:36 gives 11:54.\nExam Shortcut: 18:30 − 6:36 = 11:54. — quickly verifies '11:54' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_odd_231",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Identify the odd cluster among (NQV, ORY, SVA, WZE):",
+          "opts": [
+            "SVA",
+            "ORY",
+            "NQV",
+            "WZE"
+          ],
+          "ans": 1,
+          "shortcut": "3 use (+3,+5); ORY uses (+3,+7).",
+          "sol": "Concept: Convert letters to 1–26 positions and inspect cyclic differences.\nStep-by-Step: NQV, SVA, WZE all step (+3,+5); only ORY breaks step 2.\nExam Shortcut: 3 use (+3,+5); ORY uses (+3,+7).\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
+        },
+        {
+          "id": "w3_r_rnk_207",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a ranked list (Group #5), Entry M stands 16th from top and 21th from bottom. Find total entries.",
+          "opts": [
+            "35",
+            "38",
+            "36",
+            "37"
+          ],
+          "ans": 2,
+          "shortcut": "16 + 21 − 1 = 36.",
+          "sol": "Concept: Subtract 1 so Entry M isn't double-counted.\nStep-by-Step: Total = 16 + 21 − 1 = 36. Verify '36' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 16 + 21 − 1 = 36. — quickly verifies '36' under exam pressure.\nCommon Trap: Answering 37 forgets the −1 overlap."
+        },
+        {
+          "id": "w3_r_wat_071",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 8:18. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "10:12",
+            "10:27",
+            "11:12",
+            "9:12"
+          ],
+          "ans": 0,
+          "shortcut": "18:30 − 8:18 = 10:12.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 8:18 gives 10:12.\nExam Shortcut: 18:30 − 8:18 = 10:12. — quickly verifies '10:12' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_wat_072",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 8:36. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "9:54",
+            "9:09",
+            "10:54",
+            "8:54"
+          ],
+          "ans": 0,
+          "shortcut": "18:30 − 8:36 = 9:54.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 8:36 gives 9:54.\nExam Shortcut: 18:30 − 8:36 = 9:54. — quickly verifies '9:54' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_scb_133",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Select the term replacing (?) in the series: 12, 19, 38, 75, 136, ?",
+          "opts": [
+            "237",
+            "221",
+            "227",
+            "233"
+          ],
+          "ans": 2,
+          "shortcut": "n³ + 11 for n=1..6 ⇒ 216 + 11 = 227.",
+          "sol": "Concept: Subtract a constant offset if values track cubes (1,8,27,64,125).\nStep-by-Step: Each term is n³ + 11. For n=6: 6³ + 11 = 227. Verify '227' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n³ + 11 for n=1..6 ⇒ 216 + 11 = 227.\nCommon Trap: Confusing 6³=216 with 6²=36 or 5³=125."
+        },
+        {
+          "id": "w3_r_wat_059",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 2:18. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "4:27",
+            "4:12",
+            "5:12",
+            "3:12"
+          ],
+          "ans": 1,
+          "shortcut": "18:30 − 2:18 = 4:12.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 2:18 gives 4:12.\nExam Shortcut: 18:30 − 2:18 = 4:12. — quickly verifies '4:12' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_st3_144",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the missing next number: 11, 32, 95, 284, ?",
+          "opts": [
+            "855",
+            "853",
+            "849",
+            "851"
+          ],
+          "ans": 3,
+          "shortcut": "Rule: ×3 − 1 ⇒ 284×3−1 = 851.",
+          "sol": "Concept: When values roughly triple each step, test ×3 ± c.\nStep-by-Step: Each term = previous×3 − 1 ⇒ 284×3 − 1 = 851. Verify '851' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: Rule: ×3 − 1 ⇒ 284×3−1 = 851.\nCommon Trap: Tripling without subtracting 1 misses the offset."
+        },
+        {
+          "id": "w3_r_mir_042",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "What time appears in a vertical plane mirror if a wall clock reads 4:42?",
+          "opts": [
+            "6:18",
+            "7:30",
+            "8:18",
+            "7:18"
+          ],
+          "ans": 3,
+          "shortcut": "11:60 − 4:42 = 7:18.",
+          "sol": "Concept: Vertical mirror reflects time symmetrically across the 12–6 axis.\nStep-by-Step: 11:60 − 4:42 = 7:18.\nExam Shortcut: 11:60 − 4:42 = 7:18. — quickly verifies '7:18' under exam pressure.\nCommon Trap: Watch borrowing 1 hr = 60 minutes."
+        },
+        {
+          "id": "w3_r_odd_229",
+          "subject": "Reasoning",
+          "topic": "Odd One Out",
+          "pattern": "2027 Eduquity · Odd One Out",
+          "q": "Identify the odd cluster among (LPS, MQV, QUX, UYB):",
+          "opts": [
+            "LPS",
+            "MQV",
+            "QUX",
+            "UYB"
+          ],
+          "ans": 1,
+          "shortcut": "3 use (+4,+3); MQV uses (+4,+5).",
+          "sol": "Concept: Convert letters to 1–26 positions and inspect cyclic differences.\nStep-by-Step: LPS, QUX, UYB all step (+4,+3); only MQV breaks step 2.\nExam Shortcut: 3 use (+4,+3); MQV uses (+4,+5).\nCommon Trap: Double-check the exact wording of the question and rule out close Odd One Out distractors before finalizing."
+        },
+        {
+          "id": "w3_r_op_016",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 90 ÷ 5 × 6 + 4 − 3 after interchanging '×' and '+'.",
+          "opts": [
+            "-65",
+            "-70",
+            "-75",
+            "+70"
+          ],
+          "ans": 1,
+          "shortcut": "Orig=109, New=39 ⇒ -70.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 109. Swapped = 39. Net change = 39 − (109) = -70.\nExam Shortcut: Orig=109, New=39 ⇒ -70. — quickly verifies '-70' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_ven_174",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "Out of 250 office staff (Unit #10), 162 take Metro, 125 take Bus, and 5 walk. How many take ONLY Metro?",
+          "opts": [
+            "120",
+            "132",
+            "126",
+            "42"
+          ],
+          "ans": 0,
+          "shortcut": "Both=42 ⇒ Only Metro = 162−42 = 120.",
+          "sol": "Concept: n(A∪B) = n(A)+n(B)−n(A∩B); Only A = n(A) − n(A∩B).\nStep-by-Step: Commuters = 245. Both = 162+125−245 = 42. Only Metro = 162−42 = 120.\nExam Shortcut: Both=42 ⇒ Only Metro = 162−42 = 120.\nCommon Trap: Answering 42 reports commuters using both instead of only Metro."
+        },
+        {
+          "id": "w3_r_rnk_205",
+          "subject": "Reasoning",
+          "topic": "Ranking & Order",
+          "pattern": "2027 Eduquity · Ranking & Order",
+          "q": "In a ranked list (Group #3), Entry M stands 14th from top and 15th from bottom. Find total entries.",
+          "opts": [
+            "29",
+            "28",
+            "27",
+            "30"
+          ],
+          "ans": 1,
+          "shortcut": "14 + 15 − 1 = 28.",
+          "sol": "Concept: Subtract 1 so Entry M isn't double-counted.\nStep-by-Step: Total = 14 + 15 − 1 = 28. Verify '28' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: 14 + 15 − 1 = 28. — quickly verifies '28' under exam pressure.\nCommon Trap: Answering 29 forgets the −1 overlap."
+        },
+        {
+          "id": "w3_r_wat_066",
+          "subject": "Reasoning",
+          "topic": "Water Image Time",
+          "pattern": "2027 Eduquity · Water Image Time",
+          "q": "A clock shows 5:36. What approximate time appears in a horizontal water reflection below it?",
+          "opts": [
+            "11:54",
+            "1:54",
+            "12:54",
+            "12:09"
+          ],
+          "ans": 2,
+          "shortcut": "18:30 − 5:36 = 12:54.",
+          "sol": "Concept: Horizontal reflection subtracts from 18:30 (or 17:90 when minutes > 30).\nStep-by-Step: 18:30 − 5:36 gives 12:54.\nExam Shortcut: 18:30 − 5:36 = 12:54. — quickly verifies '12:54' under exam pressure.\nCommon Trap: Using 11:60 computes mirror image instead of water image."
+        },
+        {
+          "id": "w3_r_cal_091",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 22 April 2026.",
+          "opts": [
+            "Monday",
+            "Wednesday",
+            "Saturday",
+            "Friday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Wednesday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Wednesday.\nExam Shortcut: Odd days mod 7 ⇒ Wednesday. — quickly verifies 'Wednesday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        },
+        {
+          "id": "w3_r_op_021",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 110 ÷ 5 × 5 + 4 − 8 after interchanging '×' and '+'.",
+          "opts": [
+            "+72",
+            "-77",
+            "-67",
+            "-72"
+          ],
+          "ans": 3,
+          "shortcut": "Orig=106, New=34 ⇒ -72.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 106. Swapped = 34. Net change = 34 − (106) = -72.\nExam Shortcut: Orig=106, New=34 ⇒ -72. — quickly verifies '-72' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_ven_176",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "pattern": "2027 Eduquity · Venn Diagram",
+          "q": "Out of 270 office staff (Unit #12), 175 take Metro, 135 take Bus, and 15 walk. How many take ONLY Metro?",
+          "opts": [
+            "126",
+            "132",
+            "120",
+            "55"
+          ],
+          "ans": 2,
+          "shortcut": "Both=55 ⇒ Only Metro = 175−55 = 120.",
+          "sol": "Concept: n(A∪B) = n(A)+n(B)−n(A∩B); Only A = n(A) − n(A∩B).\nStep-by-Step: Commuters = 255. Both = 175+135−255 = 55. Only Metro = 175−55 = 120.\nExam Shortcut: Both=55 ⇒ Only Metro = 175−55 = 120.\nCommon Trap: Answering 55 reports commuters using both instead of only Metro."
+        },
+        {
+          "id": "w3_r_mat_192",
+          "subject": "Reasoning",
+          "topic": "Missing Number Matrix",
+          "pattern": "2027 Eduquity · Missing Number Matrix",
+          "q": "Solve for (?) in the grid:\n4  6  48\n6  7  65\n7  8  ?",
+          "opts": [
+            "85",
+            "80",
+            "89",
+            "82"
+          ],
+          "ans": 3,
+          "shortcut": "2·c1 + c2² + 4 = c3 ⇒ 82.",
+          "sol": "Concept: Test row-wise rules on Rows 1 & 2 before solving Row 3.\nStep-by-Step: Both complete rows obey 2·c1 + c2² + 4. Row 3 gives 82.\nExam Shortcut: 2·c1 + c2² + 4 = c3 ⇒ 82. — quickly verifies '82' under exam pressure.\nCommon Trap: Forgetting to square column 2 breaks Row 2."
+        },
+        {
+          "id": "w3_r_cal_099",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 22 April 2030.",
+          "opts": [
+            "Saturday",
+            "Monday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Monday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Monday.\nExam Shortcut: Odd days mod 7 ⇒ Monday. — quickly verifies 'Monday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        },
+        {
+          "id": "w3_r_mir_053",
+          "subject": "Reasoning",
+          "topic": "Clock & Mirror",
+          "pattern": "2027 Eduquity · Clock & Mirror",
+          "q": "What time appears in a vertical plane mirror if a wall clock reads 8:16?",
+          "opts": [
+            "2:44",
+            "3:44",
+            "3:56",
+            "4:44"
+          ],
+          "ans": 1,
+          "shortcut": "11:60 − 8:16 = 3:44.",
+          "sol": "Concept: Vertical mirror reflects time symmetrically across the 12–6 axis.\nStep-by-Step: 11:60 − 8:16 = 3:44.\nExam Shortcut: 11:60 − 8:16 = 3:44. — quickly verifies '3:44' under exam pressure.\nCommon Trap: Watch borrowing 1 hr = 60 minutes."
+        },
+        {
+          "id": "w3_r_cal_104",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 15 October 2032.",
+          "opts": [
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Thursday"
+          ],
+          "ans": 0,
+          "shortcut": "Odd days mod 7 ⇒ Friday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Friday.\nExam Shortcut: Odd days mod 7 ⇒ Friday. — quickly verifies 'Friday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        },
+        {
+          "id": "w3_r_op_023",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 118 ÷ 2 × 7 + 6 − 3 after interchanging '×' and '+'.",
+          "opts": [
+            "-318",
+            "-313",
+            "+318",
+            "-323"
+          ],
+          "ans": 0,
+          "shortcut": "Orig=416, New=98 ⇒ -318.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 416. Swapped = 98. Net change = 98 − (416) = -318.\nExam Shortcut: Orig=416, New=98 ⇒ -318. — quickly verifies '-318' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_op_029",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "Evaluate (New Value − Original Value) for 142 ÷ 2 × 7 + 7 − 2 after interchanging '×' and '+'.",
+          "opts": [
+            "-379",
+            "+384",
+            "-389",
+            "-384"
+          ],
+          "ans": 3,
+          "shortcut": "Orig=502, New=118 ⇒ -384.",
+          "sol": "Concept: Strict BODMAS order before and after swapping symbols.\nStep-by-Step: Original = 502. Swapped = 118. Net change = 118 − (502) = -384.\nExam Shortcut: Orig=502, New=118 ⇒ -384. — quickly verifies '-384' under exam pressure.\nCommon Trap: Reversing subtraction order flips the sign."
+        },
+        {
+          "id": "w3_r_cal_098",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "pattern": "2027 Eduquity · Calendar",
+          "q": "Identify the exact day of the week on 15 October 2029.",
+          "opts": [
+            "Wednesday",
+            "Monday",
+            "Tuesday",
+            "Friday"
+          ],
+          "ans": 1,
+          "shortcut": "Odd days mod 7 ⇒ Monday.",
+          "sol": "Concept: Ordinary year adds +1 odd day; leap year adds +2 odd days.\nStep-by-Step: Counting odd days from anchor year 2000 strictly produces Monday.\nExam Shortcut: Odd days mod 7 ⇒ Monday. — quickly verifies 'Monday' under exam pressure.\nCommon Trap: Forgetting leap day Feb 29 shifts dates from March onward."
+        }
+      ]
+    }
+  ]
+}
