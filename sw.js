@@ -1,6 +1,4 @@
-const CACHE = 'cgl-buddy-v136-skills-audit';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-
+const CACHE = 'cgl-buddy-v137-calm-quality';
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'
 // state so any user currently taking a mock/DEST/drill is NEVER interrupted mid-test.
 self.addEventListener('install', (e) => {

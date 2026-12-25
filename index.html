@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2318181b%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23312e81%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236366f1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M16%206.5L24.5%2023.5H20.8L16%2013.7L11.2%2023.5H7.5L16%206.5Z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12.2%2020.5H19.8L18.5%2018H13.5L12.2%2020.5Z%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224.2%22%20r%3D%221.4%22%20fill%3D%22%23a5b4fc%22%2F%3E%3C%2Fsvg%3E" />
-  <meta name="theme-color" content="#000000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="CGL-Buddy: Calm, distraction-free SSC CGL Tier-1 and Tier-2 exam preparation with daily ranked mocks, topic practice, spaced mistake revision, and Blackbook OWS.">
+<title>CGL-Buddy — SSC CGL Prep</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2318181b%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23312e81%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236366f1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M16%206.5L24.5%2023.5H20.8L16%2013.7L11.2%2023.5H7.5L16%206.5Z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12.2%2020.5H19.8L18.5%2018H13.5L12.2%2020.5Z%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224.2%22%20r%3D%221.4%22%20fill%3D%22%23a5b4fc%22%2F%3E%3C%2Fsvg%3E" />
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>ARISE CGL — Adaptive SSC CGL Prep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -10851,7 +10852,7 @@ html, body {
       <div class="card-header">
         <div>
           <div class="card-title"><svg class="ico" aria-hidden="true"><use href="#ico-globe"/></svg> Daily GS Current Affairs &amp; Static GK Feed</div>
-          <div class="card-sub">Auto-fetches live headlines, India polity/economy updates &amp; On-This-Day History via public CORS APIs and turns them into quizzable GS cards.</div>
+          <div class="card-sub">Daily India polity, economy, history, and science updates turned into quick quizzes.</div>
         </div>
         <div class="flex-row">
           <span class="chip chip-ok" id="gsSyncStatus"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-cloud"/></svg> Auto-Sync Feed</span>
@@ -27513,6 +27514,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (persist) writeStorage(SFX_KEY, safe);
     sfxEnabled = safe === 'on';
     syncControlsUI();
+    if (typeof window.__v137SyncSfxObs === 'function') window.__v137SyncSfxObs();
   }
 
   function syncControlsUI() {
@@ -27765,12 +27767,19 @@ create policy "Users manage own save" on public.hunter_saves
           }
         }
       });
-      obs.observe(document.body, {
-        attributes: true,
-        attributeFilter: ['class'],
-        childList: true,
-        subtree: true
-      });
+      const _syncSfxObs = function () {
+        obs.disconnect();
+        if (sfxEnabled) {
+          obs.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['class'],
+            childList: true,
+            subtree: true
+          });
+        }
+      };
+      _syncSfxObs();
+      window.__v137SyncSfxObs = _syncSfxObs;
     } catch (_) {
       // Fail silently
     }
@@ -30072,7 +30081,7 @@ create policy "Users manage own save" on public.hunter_saves
       '<div class="v93-daily-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
         '<div>' +
           '<div style="font-size:15.5px;font-weight:700;letter-spacing:-0.01em;">Daily Ranked Papers</div>' +
-          '<div id="v129DailySub" class="muted" style="font-size:12px;margin-top:2px;">Same deterministic paper for all users each day · Live Rank</div>' +
+          '<div id="v129DailySub" class="muted" style="font-size:12px;margin-top:2px;">One shared daily paper for live ranking</div>' +
         '</div>' +
         '<div class="flex-row" style="gap:6px;flex-wrap:wrap;align-items:center;">' +
           '<div id="v129DailyTierTabs" class="seg-group" role="group" aria-label="Daily Paper Tier">' +
@@ -44091,7 +44100,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           if (dupGrid) dupGrid.style.display = 'none';
         }
         // Tuck secondary deep-analytics cards into one collapsed drawer
-        const extras = ['#v116ReportEvCard', '#v121RecoverableCard', '.roi-card']
+        const extras = ['#v125SparkWrap', '#v126TrendMatrix', '#v116ReportEvCard', '#v121RecoverableCard', '.roi-card']
           .map(s => rep.querySelector(s)).filter(Boolean)
           .concat(Array.from(rep.querySelectorAll(':scope > .solution-box')));
         if (extras.length) {
@@ -44114,7 +44123,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     if (!grp || grp.dataset.v128Simplified) return;
     grp.dataset.v128Simplified = '1';
 
-    const PRIMARY = ['gym', 'sniper', 'rcsuite', 'dest', 'reflex', 'compcram'];
+    const PRIMARY = ['gym', 'sniper', 'rcsuite', 'dest'];
     const LABELS = {
       gym: 'Calc Speed',
       sniper: 'Shortcuts',
@@ -44140,6 +44149,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       const sel = document.createElement('select');
       sel.id = 'v128ArenaMoreSel';
       sel.className = 'select';
+      sel.setAttribute('aria-label', 'More drills');
       sel.style.cssText = 'width:auto;min-height:36px;padding:4px 10px;font-size:12.5px;border-radius:10px;';
       sel.innerHTML = `<option value="">More Drills ▾</option>` +
         MORE.map(m => `<option value="${m.key}">${m.label}</option>`).join('');
@@ -45955,7 +45965,7 @@ html[data-theme="sepia"] #dgFatigueBox {
       <div class="v135-plan-head">
         <div class="v135-plan-title-wrap">
           <div class="v135-plan-title">Today's Study Plan</div>
-          <div class="v135-plan-sub">${doneCount} of ${steps.length} completed · ${hrs}h daily schedule (${todayStr})</div>
+          <div class="v135-plan-sub">${doneCount} of ${steps.length} done · ${hrs}h daily plan</div>
         </div>
         <div class="v135-plan-controls">
           <div class="v135-hrs-seg" role="group" aria-label="Daily study hours">
@@ -45965,7 +45975,9 @@ html[data-theme="sepia"] #dgFatigueBox {
       </div>
       <div class="v135-prog-track"><div class="v135-prog-fill" style="width:${pct}%;"></div></div>
       <div class="v135-plan-list">
-        ${steps.map(s => `
+        ${(() => {
+          const firstTodoIdx = steps.findIndex(x => !x.done);
+          return steps.map((s, idx) => `
           <div class="v135-plan-row${s.done ? ' done' : ''}">
             <div class="v135-row-left">
               <span class="v135-check" aria-hidden="true">${s.done ? '✓' : ''}</span>
@@ -45974,9 +45986,10 @@ html[data-theme="sepia"] #dgFatigueBox {
                 <div class="v135-row-meta">${s.meta}</div>
               </div>
             </div>
-            <button type="button" class="btn btn-sm ${s.done ? '' : 'btn-primary'} v135-row-act" id="${s.id}" data-v135-tab="${s.tab}">${s.cta}</button>
+            <button type="button" class="btn btn-sm ${idx === firstTodoIdx ? 'btn-primary' : ''} v135-row-act" id="${s.id}" data-v135-tab="${s.tab}">${s.cta}</button>
           </div>
-        `).join('')}
+        `).join('');
+        })()}
       </div>
     `;
 
@@ -46045,7 +46058,8 @@ html[data-theme="sepia"] #dgFatigueBox {
   }
 
   /* 4. performance (Addy Osmani): skip off-screen layout/paint on long lists */
-  #vaultList > *,
+  #pyqListWrap > *,
+  #owsBankList > *,
   #shadowArmyList .quest-row,
   #gsLiveFeedList .feed-item,
   #rgReviewList > * {
@@ -46124,6 +46138,302 @@ html[data-theme="sepia"] #dgFatigueBox {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV136);
   else initV136();
+})();
+</script>
+
+
+<style id="v137CalmQualityStyles">
+  /* 1. WCAG 2.2 Dark-mode Accent Contrast Fix (#fff on #818cf8 = 2.98:1 FAIL -> #09090b on #818cf8 = 6.28:1 AA/AAA) */
+  :root, html[data-theme="dark"] {
+    --accent-ink: #09090b;
+  }
+  html[data-theme="light"], html[data-theme="sepia"] {
+    --accent-ink: #ffffff;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .v135-hrs-btn.active,
+  html[data-theme="dark"] .seg-btn.active {
+    color: var(--accent-ink) !important;
+  }
+
+  /* 2. Global Shell Declutter */
+  @media (min-width: 1024px) {
+    .sidebar-head .sidebar-brand-mark,
+    .sidebar-head .sidebar-brand-row {
+      display: none !important;
+    }
+  }
+  #v119SidebarStatus,
+  #coachEloChip {
+    display: none !important;
+  }
+  @media (max-width: 640px) {
+    /* Mobile topbar: #v72AppearanceBtn already handles Dark/Paper/Sepia + Font Size */
+    .topbar .hud-controls #themeToggleBtn {
+      display: none !important;
+    }
+  }
+
+  /* 3. Dashboard Calmness: Smart Hero shows 1 clear action (hide duplicate 4-bar pillars), hide redundant Roadmap 4-pillar launchpad & offline chip */
+  #v119SmartHero .v119-pillars,
+  #dashPanel-roadmap #offlineCacheChip {
+    display: none !important;
+  }
+  #dashPanel-roadmap .grid-4:has(#pillarLearnBtn) {
+    display: none !important;
+  }
+
+  /* 4. Topic Practice Calmness: hide noisy metadata badges & duplicate streak inside active practice */
+  #dungeonStage #dgAdaptiveWhyChip,
+  #dungeonStage #dgRankChip,
+  #dungeonStage #dgStreak {
+    display: none !important;
+  }
+
+  /* 5. Blackbook OWS Calmness: 5 KPI boxes -> 3 clean symmetric boxes (Due Today, Memorized, Streak) */
+  #tab-ows .ows-kpi-grid > :nth-child(2),
+  #tab-ows .ows-kpi-grid > :nth-child(3) {
+    display: none !important;
+  }
+  #tab-ows .ows-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #tab-ows .ows-kpi-grid > * {
+    grid-column: span 1 !important;
+  }
+  @media (max-width: 520px) {
+    #tab-ows .ows-kpi-grid {
+      gap: 6px !important;
+    }
+  }
+
+  /* Clean segmented sub-tab bar for OWS & Mistake Vault progressive disclosure */
+  .v137-subtabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-input, rgba(148, 163, 184, 0.10));
+    border: 1px solid var(--border-glass, rgba(148, 163, 184, 0.16));
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .v137-subtab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .v137-subtab-btn.active {
+    background: var(--accent, #4f46e5);
+    color: var(--accent-ink, #fff);
+  }
+  .v137-hidden-panel {
+    display: none !important;
+  }
+
+  /* Screen-reader only utility */
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+</style>
+<script id="v137CalmQualityScript">
+(function() {
+  'use strict';
+
+  /* 1. Ensure every input & select has an accessible name (WCAG 1.3.1 / 4.1.2) + #appModal aria-label */
+  function auditAndLabelControls() {
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+      if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return;
+      const hint = el.getAttribute('title') || el.getAttribute('placeholder') ||
+        (el.tagName === 'SELECT' && el.options && el.options[0] ? el.options[0].textContent.trim() : '') ||
+        el.id || 'Input';
+      el.setAttribute('aria-label', hint.replace(/\.{3}$/, '').trim());
+    });
+    const modal = document.getElementById('appModal');
+    if (modal && !modal.getAttribute('aria-label') && !modal.getAttribute('aria-labelledby')) {
+      modal.setAttribute('aria-label', 'Dialog');
+    }
+    if (!document.getElementById('srStatus')) {
+      const live = document.createElement('div');
+      live.id = 'srStatus';
+      live.className = 'sr-only';
+      live.setAttribute('aria-live', 'polite');
+      live.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(live);
+    }
+  }
+
+  /* 2. Lightweight WCAG 2.4.3 focus trap for #appModal */
+  function wireModalFocusTrap() {
+    if (window.__v137FocusTrapWired) return;
+    window.__v137FocusTrapWired = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const modal = document.getElementById('appModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      const focusables = Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  /* 3. Progressive Disclosure Tabs for Blackbook OWS (Daily Study | Word Bank | Prepositions) */
+  function wireOwsSubtabs() {
+    const tab = document.getElementById('tab-ows');
+    if (!tab || document.getElementById('v137OwsSubtabs')) return;
+    const cards = Array.from(tab.children).filter(el => el.classList && el.classList.contains('card'));
+    const studyCard = cards[0];
+    const prepCard = document.getElementById('engPrepSrsCard');
+    const bankCard = cards.find(c => c !== studyCard && c !== prepCard && c.querySelector('#owsBankList'));
+    if (!studyCard || (!prepCard && !bankCard)) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v137OwsSubtabs';
+    bar.className = 'v137-subtabs';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Blackbook OWS sections');
+    bar.innerHTML =
+      '<button type="button" class="v137-subtab-btn active" role="tab" aria-selected="true" data-ows-view="study">Daily Study</button>' +
+      (bankCard ? '<button type="button" class="v137-subtab-btn" role="tab" aria-selected="false" data-ows-view="bank">Word Bank</button>' : '') +
+      (prepCard ? '<button type="button" class="v137-subtab-btn" role="tab" aria-selected="false" data-ows-view="prep">Prepositions &amp; Pairs</button>' : '');
+    tab.insertBefore(bar, studyCard);
+
+    function showOwsView(view) {
+      bar.querySelectorAll('[data-ows-view]').forEach(b => {
+        const on = b.getAttribute('data-ows-view') === view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      studyCard.classList.toggle('v137-hidden-panel', view !== 'study');
+      if (bankCard) bankCard.classList.toggle('v137-hidden-panel', view !== 'bank');
+      if (prepCard) prepCard.classList.toggle('v137-hidden-panel', view !== 'prep');
+    }
+    bar.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-ows-view]') : null;
+      if (btn) showOwsView(btn.getAttribute('data-ows-view'));
+    });
+    showOwsView('study');
+  }
+
+  /* 4. Progressive Disclosure Tabs for Mistake Vault (Mistakes | Starred PYQs) */
+  function wireShadowsSubtabs() {
+    const tab = document.getElementById('tab-shadows');
+    if (!tab || document.getElementById('v137ShadowsSubtabs')) return;
+    const starred = document.getElementById('starredVaultCard');
+    const listEl = tab.querySelector('#shadowArmyList');
+    const mistakeCard = listEl ? listEl.closest('.card') : null;
+    if (!mistakeCard || !starred) return;
+    const container = mistakeCard.parentElement || tab;
+
+    const bar = document.createElement('div');
+    bar.id = 'v137ShadowsSubtabs';
+    bar.className = 'v137-subtabs';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Mistake Vault sections');
+    bar.innerHTML =
+      '<button type="button" class="v137-subtab-btn active" role="tab" aria-selected="true" data-sh-view="mistakes">Mistakes</button>' +
+      '<button type="button" class="v137-subtab-btn" role="tab" aria-selected="false" data-sh-view="starred">Starred PYQs</button>';
+    container.insertBefore(bar, mistakeCard);
+
+    const oldToggleBtn = document.getElementById('v118LegacyMistakesToggle');
+    if (oldToggleBtn && oldToggleBtn.parentElement) oldToggleBtn.parentElement.style.display = 'none';
+    mistakeCard.style.display = '';
+    function showShView(view) {
+      bar.querySelectorAll('[data-sh-view]').forEach(b => {
+        const on = b.getAttribute('data-sh-view') === view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      mistakeCard.classList.toggle('v137-hidden-panel', view !== 'mistakes');
+      starred.classList.toggle('v137-hidden-panel', view !== 'starred');
+      const dueCard = document.getElementById('v122DueTodayCard');
+      if (dueCard) dueCard.classList.toggle('v137-hidden-panel', view !== 'mistakes');
+    }
+    bar.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-sh-view]') : null;
+      if (btn) showShView(btn.getAttribute('data-sh-view'));
+    });
+    showShView('mistakes');
+  }
+
+  /* 5. Calm copy polish on Topic Practice, Dashboard sub-tabs & Arena */
+  function applyCalmCopy() {
+    const todayTab = document.querySelector('.dash-subtab-btn[data-dash-panel="today"]');
+    if (todayTab && /Today's Plan/i.test(todayTab.textContent || '')) todayTab.textContent = 'Today';
+
+    const topicLbl = document.getElementById('dgTopicChipsLabel');
+    if (topicLbl && /TAP ANY CHAPTER/i.test(topicLbl.textContent || '')) topicLbl.textContent = 'Chapters';
+
+    const subLbl = document.getElementById('dgSubTypeLabel');
+    if (subLbl && /SERIAL MASTERY LADDER/i.test(subLbl.textContent || '')) subLbl.textContent = 'Types (Book Order)';
+
+    const setupSub = document.querySelector('#dgSetupCard .card-sub');
+    if (setupSub && setupSub.textContent.length > 55) setupSub.textContent = 'Pick a subject and chapter to start.';
+
+    const pinBtn = document.querySelector('#dgQuantBookWrap [data-qbook="pinnacle"]');
+    if (pinBtn && /Variety Qs/i.test(pinBtn.textContent || '')) pinBtn.textContent = 'Pinnacle (1,190)';
+
+    const qLabels = { unsolved: 'Unsolved', wrong: 'Wrong', bookmarked: 'Bookmarked', all: 'All' };
+    document.querySelectorAll('#dgQueueFilterBar [data-qfilter]').forEach(b => {
+      const k = b.getAttribute('data-qfilter');
+      if (qLabels[k]) b.textContent = qLabels[k];
+    });
+
+    const compTitle = document.querySelector('#arena-compcram .card-title');
+    if (compTitle && /Qualifying Shield/i.test(compTitle.textContent || '')) {
+      compTitle.textContent = 'Tier-2 Computer Drill';
+    }
+
+    // Tuck #v125MicroBar and #dgPyqOnlyBtn into #v128MorePractice for cleaner Topic Practice setup
+    const morePracticeBody = document.querySelector('#v128MorePractice .v128-drawer-body');
+    if (morePracticeBody) {
+      const micro = document.getElementById('v125MicroBar');
+      const pyqOnly = document.getElementById('dgPyqOnlyBtn');
+      if (micro && micro.parentNode !== morePracticeBody) morePracticeBody.appendChild(micro);
+      if (pyqOnly && pyqOnly.parentNode !== morePracticeBody) morePracticeBody.appendChild(pyqOnly);
+    }
+  }
+
+  function initV137() {
+    auditAndLabelControls();
+    wireModalFocusTrap();
+    wireOwsSubtabs();
+    wireShadowsSubtabs();
+    applyCalmCopy();
+    setTimeout(() => { auditAndLabelControls(); applyCalmCopy(); }, 950);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV137);
+  else initV137();
 })();
 </script>
 
