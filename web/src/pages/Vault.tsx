@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Search, Star } from 'lucide-react';
 import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { useAppStore } from '@/store/useAppStore';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 type TricksMap = Record<string, Array<[string, string, string]>>;
 
@@ -176,35 +177,16 @@ export function VaultPage() {
           </p>
         </div>
 
-        <div
-          className="inline-flex gap-1 rounded-xl border p-1"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          role="tablist"
-        >
-          {([
-            ['pyq', 'PYQ Bank'],
-            ['formulas', 'Formulas'],
-            ['news', 'GS News'],
-          ] as const).map(([key, label]) => {
-            const on = tab === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setTab(key)}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
-                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel="PYQs and Formulas sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'pyq', label: 'PYQ Bank' },
+            { value: 'formulas', label: 'Formulas' },
+            { value: 'news', label: 'GS News' },
+          ]}
+        />
       </div>
 
       {tab === 'pyq' && (
@@ -272,7 +254,10 @@ export function VaultPage() {
           </div>
 
           {isLoadingPyq ? (
-            <div className="h-28 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="space-y-2.5">
+              <div className="skeleton h-24" />
+              <div className="skeleton h-24" />
+            </div>
           ) : (
             <div className="space-y-2.5">
               {filteredPyqs.slice(0, limit).map((p) => {
@@ -506,7 +491,10 @@ export function VaultPage() {
               })()
             )
           ) : loadingTricks ? (
-            <div className="h-28 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="space-y-2.5">
+              <div className="skeleton h-24" />
+              <div className="skeleton h-24" />
+            </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {formulaEntries.map((f, i) => (
@@ -553,7 +541,9 @@ export function VaultPage() {
             </p>
           </div>
           {loadingNews ? (
-            <div className="h-24 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="space-y-2.5">
+              {Array.from({ length: 3 }, (_, i) => <div key={i} className="skeleton h-24" />)}
+            </div>
           ) : (
             <div className="space-y-2.5">
               {newsItems.map((it, i) => (

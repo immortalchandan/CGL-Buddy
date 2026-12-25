@@ -380,13 +380,23 @@ export function Dashboard() {
                 {weakTopics.map((wt) => (
                   <div
                     key={`${wt.subject}-${wt.topic}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                    className="studio-subcard studio-card-interactive flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1 space-y-1">
                       <div className="truncate font-semibold">{wt.topic}</div>
-                      <div className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                        {wt.subject} · {wt.acc}% acc · {wt.avgSec}s/Q ({wt.total} Qs)
+                      <div className="flex items-center gap-2">
+                        <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              width: `${wt.acc}%`,
+                              backgroundColor: wt.acc >= 75 ? 'var(--success)' : wt.acc >= 50 ? 'var(--warning)' : 'var(--danger)',
+                            }}
+                          />
+                        </div>
+                        <span className="tabular-nums truncate" style={{ color: 'var(--text-muted)' }}>
+                          {wt.subject} · {wt.acc}% · {wt.avgSec}s/Q
+                        </span>
                       </div>
                     </div>
                     <button
@@ -413,8 +423,8 @@ export function Dashboard() {
           <section className="studio-card space-y-3 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                  Today&apos;s Target
+                <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  Today&apos;s target
                 </div>
                 <div className="tabular-nums mt-0.5 text-lg font-bold tracking-tight">
                   {solvedToday} / {qTarget} Qs
@@ -449,12 +459,12 @@ export function Dashboard() {
               </div>
               <div className="grid grid-cols-14 gap-1" role="img" aria-label="14-day practice activity heatmap">
                 {heatmapDays.map((d) => {
-                  const ratio = d.count === 0 ? 0 : Math.max(0.22, Math.min(1, d.count / maxDayCount));
+                  const ratio = d.count === 0 ? 0 : Math.max(0.24, Math.min(1, d.count / maxDayCount));
                   return (
                     <div
                       key={d.date}
                       title={`${d.date}: ${d.count} Qs`}
-                      className="h-4 rounded-[4px]"
+                      className="h-4 rounded-[5px] transition-transform hover:scale-110"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,
@@ -462,6 +472,10 @@ export function Dashboard() {
                     />
                   );
                 })}
+              </div>
+              <div className="mt-1 flex items-center justify-between text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                <span>14d ago</span>
+                <span>Today</span>
               </div>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t pt-2 text-[11px] tabular-nums" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
                 <span>
@@ -479,26 +493,26 @@ export function Dashboard() {
           {/* 2x2 KPI Bento */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="studio-card p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                Questions Solved
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Questions solved
               </div>
-              <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">{totalSolved}</div>
+              <div className="font-display tabular-nums mt-1 text-xl font-bold">{totalSolved}</div>
               <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 Accuracy: {accuracy}%
               </div>
             </div>
             <div className="studio-card p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                Avg Solve Speed
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Avg solve speed
               </div>
-              <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">{avgSec}s</div>
+              <div className="font-display tabular-nums mt-1 text-xl font-bold">{avgSec}s</div>
               <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
                 Target: ≤36s / Q
               </div>
             </div>
             <div className="studio-card p-3.5">
               <div className="flex items-center justify-between gap-1">
-                <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                   Projected Tier-2
                 </div>
                 <button
@@ -513,10 +527,19 @@ export function Dashboard() {
                   Goal {targetTier2Cutoff}
                 </button>
               </div>
-              <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
+              <div className="font-display tabular-nums mt-1 text-xl font-bold">
                 {hasMock ? `${projectedTier2} / 390` : '— / 390'}
               </div>
-              <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width]"
+                  style={{
+                    width: `${hasMock ? Math.min(100, Math.round((projectedTier2 / Math.max(1, targetTier2Cutoff)) * 100)) : 0}%`,
+                    backgroundColor: projectedTier2 >= targetTier2Cutoff ? 'var(--success)' : 'var(--accent)',
+                  }}
+                />
+              </div>
+              <div className="mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                 {hasMock
                   ? projectedTier2 >= targetTier2Cutoff
                     ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
@@ -525,14 +548,14 @@ export function Dashboard() {
               </div>
             </div>
             <div className="studio-card p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                Topics Mastered
+              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                Topics mastered
               </div>
-              <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
+              <div className="font-display tabular-nums mt-1 text-xl font-bold">
                 {mastered} / {totalPats}
               </div>
               <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                {dueShadows} Due Mistakes
+                {dueShadows} due mistakes
               </div>
             </div>
           </div>
@@ -540,10 +563,10 @@ export function Dashboard() {
           {/* Quick Jump */}
           <section className="studio-card p-4">
             <h3
-              className="mb-2.5 px-0.5 text-[11px] font-bold uppercase tracking-wider"
+              className="mb-2.5 px-0.5 text-xs font-semibold"
               style={{ color: 'var(--text-muted)' }}
             >
-              Quick Jump
+              Quick jump
             </h3>
             <div className="space-y-2">
               {[

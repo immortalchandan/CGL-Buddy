@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 type DrillMode =
   | 'mix'
@@ -219,6 +220,7 @@ export function SpeedPage() {
   const [curQ, setCurQ] = useState(() => genMathQ('mix'));
   const [inp, setInp] = useState('');
   const [lastMsg, setLastMsg] = useState<string | null>(null);
+  const [pulseState, setPulseState] = useState<'none' | 'ok' | 'err'>('none');
   const inputRef = useRef<HTMLInputElement>(null);
 
   // DEST Exam Mode state
@@ -285,10 +287,13 @@ export function SpeedPage() {
       setScore((s) => s + 1);
       setCombo((c) => c + 1);
       setLastMsg('Correct!');
+      setPulseState('ok');
     } else {
       setCombo(0);
       setLastMsg(`Missed (ans: ${curQ.opts[curQ.answer]})`);
+      setPulseState('err');
     }
+    window.setTimeout(() => setPulseState('none'), 360);
     setCurQ(genMathQ(drillMode));
   }
 
@@ -303,10 +308,13 @@ export function SpeedPage() {
       setScore((s) => s + 1);
       setCombo((c) => c + 1);
       setLastMsg('Correct!');
+      setPulseState('ok');
     } else {
       setCombo(0);
       setLastMsg(`Missed (ans: ${curQ.answer})`);
+      setPulseState('err');
     }
+    window.setTimeout(() => setPulseState('none'), 360);
     setInp('');
     setCurQ(genMathQ(drillMode));
   }
@@ -345,38 +353,23 @@ export function SpeedPage() {
           </p>
         </div>
 
-        <div
-          className="inline-flex gap-1 rounded-xl border p-1"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          role="tablist"
-        >
-          {([
-            ['calc', '60s Calc Blitz'],
-            ['dest', 'Typing (DEST)'],
-          ] as const).map(([key, label]) => {
-            const on = tab === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setTab(key)}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
-                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel="Speed and skills modes"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'calc', label: '60s Calc Blitz' },
+            { value: 'dest', label: 'Typing (DEST)' },
+          ]}
+        />
       </div>
 
       {tab === 'calc' && (
-        <section className="studio-card mx-auto max-w-[680px] space-y-5 p-6 text-center">
+        <section
+          className={`studio-card hero-surface mx-auto max-w-[680px] space-y-5 p-6 text-center transition-shadow ${
+            pulseState === 'ok' ? 'flash-ok' : pulseState === 'err' ? 'flash-err' : ''
+          }`}
+        >
           <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Drill category">
             {([
               ['mix', 'All Mix'],
@@ -416,20 +409,35 @@ export function SpeedPage() {
             })}
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Time</div>
-              <div className="tabular-nums mt-0.5 text-xl font-bold">{timeLeft}s</div>
-            </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Score</div>
-              <div className="tabular-nums mt-0.5 text-xl font-bold">{score}</div>
-            </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
-              <div className="tabular-nums mt-0.5 text-xl font-bold">
-                {modeBests[drillMode] ?? 0} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {gymBestQpm}</span>
+          {/* Sleek Single Focus HUD + Live Draining Timer Bar */}
+          <div className="studio-subcard overflow-hidden">
+            <div className="grid grid-cols-3 divide-x py-2.5 text-center" style={{ borderColor: 'var(--border)' }}>
+              <div>
+                <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Time left</div>
+                <div className="font-display tabular-nums text-lg font-bold" style={{ color: running && timeLeft <= 10 ? 'var(--danger)' : 'var(--text)' }}>
+                  {timeLeft}s
+                </div>
               </div>
+              <div style={{ borderColor: 'var(--border)' }}>
+                <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Score</div>
+                <div className="font-display tabular-nums text-lg font-bold">{score}</div>
+              </div>
+              <div style={{ borderColor: 'var(--border)' }}>
+                <div className="text-[10.5px] font-medium" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
+                <div className="font-display tabular-nums text-lg font-bold">
+                  {modeBests[drillMode] ?? 0}{' '}
+                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {gymBestQpm}</span>
+                </div>
+              </div>
+            </div>
+            <div className="h-1 w-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div
+                className="h-full transition-[width] duration-700 ease-linear"
+                style={{
+                  width: `${Math.max(0, Math.min(100, (timeLeft / 60) * 100))}%`,
+                  backgroundColor: timeLeft <= 10 ? 'var(--danger)' : timeLeft <= 25 ? 'var(--warning)' : 'var(--accent)',
+                }}
+              />
             </div>
           </div>
 

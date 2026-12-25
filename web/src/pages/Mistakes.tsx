@@ -8,6 +8,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
@@ -119,34 +120,15 @@ export function MistakesPage() {
           </p>
         </div>
 
-        <div
-          className="inline-flex gap-1 rounded-xl border p-1"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          role="tablist"
-        >
-          {([
-            ['mistakes', `Mistakes (${shadows.length})`],
-            ['starred', `Starred (${starredIds.length})`],
-          ] as const).map(([key, label]) => {
-            const on = tab === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setTab(key)}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
-                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel="Mistake Vault sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'mistakes', label: `Mistakes (${shadows.length})` },
+            { value: 'starred', label: `Starred (${starredIds.length})` },
+          ]}
+        />
       </div>
 
       {flashMsg && (

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Search, Volume2 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 type OwsTuple = [number, string, string, string, number, number, number];
 interface VocabItem {
@@ -172,57 +173,37 @@ export function OwsPage() {
           </p>
         </div>
 
-        <div
-          className="inline-flex flex-wrap gap-1 rounded-xl border p-1"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          role="tablist"
-          aria-label="Blackbook OWS sections"
-        >
-          {([
-            ['study', 'Daily Study'],
-            ['vocab', 'Vocab Vault'],
-            ['bank', 'Word Bank'],
-          ] as const).map(([key, label]) => {
-            const on = tab === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setTab(key)}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
-                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel="Blackbook OWS sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'study', label: 'Daily Study' },
+            { value: 'vocab', label: 'Vocab Vault' },
+            { value: 'bank', label: 'Word Bank' },
+          ]}
+        />
       </div>
 
       {/* Clean 3-KPI Strip */}
       <div className="grid grid-cols-3 gap-2.5">
         <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-            Due Today
+          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+            Due today
           </div>
-          <div className="tabular-nums mt-0.5 text-xl font-bold">{dueCount || Math.min(15, ows.length)}</div>
+          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{dueCount || Math.min(15, ows.length)}</div>
         </div>
         <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
             Memorized
           </div>
-          <div className="tabular-nums mt-0.5 text-xl font-bold">{memorizedCount}</div>
+          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{memorizedCount}</div>
         </div>
         <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-            Word Bank
+          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+            Word bank
           </div>
-          <div className="tabular-nums mt-0.5 text-xl font-bold">{ows.length.toLocaleString()}</div>
+          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{ows.length.toLocaleString()}</div>
         </div>
       </div>
 
@@ -330,7 +311,7 @@ export function OwsPage() {
               </div>
             )
           ) : loadingOws || !currentCard ? (
-            <div className="h-36 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="skeleton h-36" />
           ) : (
             <>
               <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -363,9 +344,9 @@ export function OwsPage() {
                   Reveal One Word
                 </button>
               ) : (
-                <div className="space-y-4">
+                <div className="reveal-pop space-y-4">
                   <div
-                    className="flex flex-col items-center gap-2 rounded-xl border p-4"
+                    className="flex flex-col items-center gap-2 rounded-[14px] border p-4"
                     style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)' }}
                   >
                     <div className="flex items-center gap-2">

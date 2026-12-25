@@ -8,6 +8,7 @@ import {
   type SavedCbtSnapshot,
 } from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
@@ -888,37 +889,17 @@ export function Mocks() {
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-bold tracking-tight">Mock Tests</h1>
-        <div
-          className="inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-xl border p-1"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          role="tablist"
-          aria-label="Mock Tests sections"
-        >
-          {([
-            ['daily', 'Daily'],
-            ['queue', 'Library'],
-            ['custom', 'Custom'],
-            ['history', 'History'],
-          ] as const).map(([key, lbl]) => {
-            const active = tab === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setTab(key)}
-                className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
-                  color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {lbl}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel="Mock Tests sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'daily', label: 'Daily' },
+            { value: 'queue', label: 'Library' },
+            { value: 'custom', label: 'Custom' },
+            { value: 'history', label: 'History' },
+          ]}
+        />
       </div>
 
       {launchError && (
@@ -1194,7 +1175,9 @@ export function Mocks() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-[13.5px] font-semibold leading-snug">{entry.title}</span>
+                            <span className="text-[13px] font-semibold leading-snug" style={{ textWrap: 'balance' }}>
+                              {entry.title}
+                            </span>
                             {isT2 && (
                               <span
                                 className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -1456,16 +1439,6 @@ export function Mocks() {
               acc: v.right + v.wrong > 0 ? Math.round((v.right / (v.right + v.wrong)) * 100) : 0,
             }));
 
-            // Sparkline points (normalized % score)
-            const pts = recent
-              .map((h, i) => {
-                const x = recent.length === 1 ? 150 : (i / (recent.length - 1)) * 280 + 10;
-                const pct = Math.max(0, Math.min(100, ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100));
-                const y = 60 - (pct / 100) * 48;
-                return `${x.toFixed(1)},${y.toFixed(1)}`;
-              })
-              .join(' ');
-
             return (
               <>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -1483,23 +1456,50 @@ export function Mocks() {
                   </div>
                 </div>
 
-                {recent.length >= 2 && (
-                  <div className="rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="mb-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                      Score Trend (Last {recent.length} Mocks)
+                {recent.length >= 2 && (() => {
+                  const coords = recent.map((h, i) => {
+                    const x = (i / (recent.length - 1)) * 280 + 10;
+                    const pct = Math.max(0, Math.min(100, ((Number(h.rawScore) || 0) / Math.max(1, Number(h.maxScore) || 200)) * 100));
+                    const y = 60 - (pct / 100) * 48;
+                    return { x, y, pct };
+                  });
+                  const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+                  const areaPts = `10,64 ${linePts} ${coords[coords.length - 1].x.toFixed(1)},64`;
+                  const cutoffY = 60 - 0.74 * 48;
+                  return (
+                    <div className="studio-subcard p-3.5">
+                      <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
+                        <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
+                          Score trend (last {recent.length} mocks)
+                        </span>
+                        <span className="text-[10.5px]" style={{ color: 'var(--success)' }}>
+                          — — 74% target
+                        </span>
+                      </div>
+                      <svg viewBox="0 0 300 70" className="h-[76px] w-full" aria-label="Mock score trend chart">
+                        <defs>
+                          <linearGradient id="mockTrendGrad" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+                            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <line x1="10" y1={cutoffY} x2="290" y2={cutoffY} stroke="var(--success)" strokeOpacity="0.45" strokeDasharray="4 4" strokeWidth="1" />
+                        <polygon points={areaPts} fill="url(#mockTrendGrad)" />
+                        <polyline
+                          fill="none"
+                          stroke="var(--accent)"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          points={linePts}
+                        />
+                        {coords.map((c, idx) => (
+                          <circle key={idx} cx={c.x} cy={c.y} r="3" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2" />
+                        ))}
+                      </svg>
                     </div>
-                    <svg viewBox="0 0 300 68" className="h-16 w-full" aria-label="Mock score trend chart">
-                      <polyline
-                        fill="none"
-                        stroke="var(--accent)"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        points={pts}
-                      />
-                    </svg>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {subjBars.length > 0 && (
                   <div className="space-y-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
