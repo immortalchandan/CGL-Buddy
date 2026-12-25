@@ -10845,9 +10845,9 @@ html, body {
   <section id="tab-vault" class="view-section">
     <div class="flex-between mb-12">
       <div class="seg-group">
-        <button class="seg-btn active" data-subvault="pyq"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-layers"/></svg> PYQ Bank (2019–2026)</button>
-        <button class="seg-btn" data-subvault="grimoire"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-book"/></svg> Formula Sheet</button>
-        <button class="seg-btn" data-subvault="livegs"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-globe"/></svg> Daily GS News</button>
+        <button class="seg-btn active" data-subvault="pyq"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-layers"/></svg> PYQ Bank</button>
+        <button class="seg-btn" data-subvault="grimoire"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-book"/></svg> Formulas</button>
+        <button class="seg-btn" data-subvault="livegs"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-globe"/></svg> GS News</button>
       </div>
       <div class="flex-row"><span class="chip chip-ok" id="cloudDbCountChip"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-cloud"/></svg> Adaptive DB Live</span><span class="chip" id="vaultCountChip">0 PYQs Stored</span></div>
     </div>
@@ -12825,7 +12825,8 @@ html, body {
     $('kpiSolved').textContent = state.totalSolved;
     $('kpiAccuracy').textContent = `Accuracy: ${acc}%`;
     $('kpiSpeed').textContent = `${avgSpd}s`;
-    const _hasScoreData = state.totalSolved > 0 || (Array.isArray(state.mockHistory) && state.mockHistory.length > 0) || state.projectedTier2 > 0;
+    const _hasMockData = Array.isArray(state.mockHistory) && state.mockHistory.length > 0;
+    const _hasScoreData = _hasMockData || state.projectedTier2 > 0;
     const _projShown = _hasScoreData ? (state.projectedTier2 || 0) : 0;
     $('kpiTier2').textContent = _hasScoreData ? `${_projShown} / 390` : '— / 390';
     const nextPost = _hasScoreData ? DREAM_POSTS.slice().reverse().find(p => p.cutoff > _projShown) : null;
@@ -22743,7 +22744,7 @@ create policy "Users manage own save" on public.hunter_saves
   nextDungeonQuestion = function() {
     stopGoldGateTimer();
     _prevNextDgSuite();
-    if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').style.display = 'inline-flex';
+    if ($('dgStopPracticeBtn')) $('dgStopPracticeBtn').style.display = 'none';
     const q = dgState && dgState.currentQ;
 
     // Blind Mode: hide Type badge & Book Q# until answered!
@@ -41327,7 +41328,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       wrap.innerHTML = `
         <span id="v122CleanAccChip" class="v116-badge v116-badge-ok">Clean: — (0) · Hint: 0</span>
         <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;cursor:pointer;">
-          <input type="checkbox" id="v122AutoClearRough" ${localStorage.getItem('cgl_v122_autoclear_rough') === '1' ? 'checked' : ''}>
+          <input type="checkbox" id="v122AutoClearRough" aria-label="Clear rough sheet on next question" ${localStorage.getItem('cgl_v122_autoclear_rough') === '1' ? 'checked' : ''}>
           Clear Rough Sheet on Next Q
         </label>
       `;
@@ -47826,6 +47827,623 @@ html[data-theme="sepia"] #dgFatigueBox {
   document.addEventListener('click', (e) => {
     if (e.target && e.target.closest && e.target.closest('#tier1Btn, #tier2Btn, .nav-btn[data-tab="command"]')) {
       setTimeout(buildBentoDashboard, 90);
+    }
+  });
+})();
+</script>
+
+
+<style id="v140MinimalHookStyles">
+  /* ==========================================================================
+     V140: HOOKED-ON-PRACTICE MINIMALIST EDITION
+     All 4 viewports fixed (1440 / 1200 / 800 / 390) · Anti-boredom tactile UX
+     Strictly preserves Active CBT (#rgActive) authenticity
+     ========================================================================== */
+
+  /* 1. FIX TABLET PORTRAIT (769px..1023px, OnePlus Pad 3 800x1200):
+        Convert broken 76px bottom-left rail into a sleek full-width bottom dock! */
+  @media (min-width: 769px) and (max-width: 1023px) {
+    body:not([data-cbt-active="1"]) .app-shell {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      padding-bottom: 84px !important;
+      margin-left: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 6px 14px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+      border-right: none !important;
+      border-top: 1px solid var(--border-glass) !important;
+      border-radius: 0 !important;
+      background: var(--bg-card) !important;
+      z-index: 95 !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .sidebar-head,
+    body:not([data-cbt-active="1"]) .main-nav-wrap .v139-nav-group {
+      display: none !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .main-nav {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-around !important;
+      width: 100% !important;
+      max-width: 720px !important;
+      gap: 4px !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .nav-btn {
+      flex: 1 1 0 !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 3px !important;
+      padding: 6px 4px !important;
+      min-height: 52px !important;
+      position: relative !important;
+      box-shadow: none !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .nav-btn.active {
+      background: var(--bg-glass-hover) !important;
+      box-shadow: inset 0 -2.5px 0 var(--accent) !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .nav-lbl {
+      display: none !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .nav-lbl-mob {
+      display: block !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      line-height: 1.1 !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav-wrap .nav-badge {
+      position: absolute !important;
+      top: 3px !important;
+      right: calc(50% - 22px) !important;
+      font-size: 9.5px !important;
+      padding: 2px 5px !important;
+      margin: 0 !important;
+    }
+  }
+
+  /* 2. FIX TOAST OCCLUSION: Never block clicks on top sub-tabs! */
+  #toastStack,
+  .toast-stack {
+    top: auto !important;
+    bottom: 24px !important;
+    left: auto !important;
+    right: 24px !important;
+    transform: none !important;
+    pointer-events: none !important;
+    max-width: 340px !important;
+    z-index: 9990 !important;
+  }
+  #toastStack > *,
+  .toast-stack > * {
+    pointer-events: none !important;
+  }
+  @media (max-width: 1023px) {
+    #toastStack,
+    .toast-stack {
+      bottom: 86px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      width: calc(100% - 24px) !important;
+      max-width: 360px !important;
+    }
+  }
+
+  /* 3. FIX MOBILE 390px ANALYTICS TABLE OVERFLOW (5x "10-Q Drill" buttons) */
+  #dashPanel-analytics .table-wrap,
+  #dashPanel-analytics table {
+    max-width: 100% !important;
+  }
+  #dashPanel-analytics .card,
+  #dashPanel-analytics .glass {
+    overflow-x: auto !important;
+  }
+  #dashPanel-analytics .v116-table {
+    width: 100%;
+    min-width: 0;
+  }
+  @media (max-width: 640px) {
+    #dashPanel-analytics .btn-sm {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #dashPanel-analytics .flex-between {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+  }
+
+  /* 4. FIX VAULT SUB-TABS: single clean horizontal row at 390px (zero wrap collision) */
+  #tab-vault > .flex-between > .seg-group {
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    overflow: hidden !important;
+  }
+  @media (max-width: 640px) {
+    #tab-vault > .flex-between > .seg-group {
+      max-width: 100% !important;
+    }
+    #tab-vault > .flex-between > .seg-group .seg-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      font-size: 12px !important;
+      padding: 8px 6px !important;
+      justify-content: center !important;
+    }
+  }
+
+  /* 5. FIX TOPIC PRACTICE: Clean, uncluttered above-the-fold question on Mobile & Desktop */
+  #dgStopPracticeBtn,
+  #v121PracticeKeysBtn,
+  #v121PracticeStats,
+  #v122AutoClearRough,
+  label:has(#v122AutoClearRough) {
+    display: none !important;
+  }
+  #dungeonStage .solution-box {
+    max-width: 820px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 640px) {
+    /* Hide noisy secondary strips during active practice so Q + A-D appear ABOVE THE FOLD */
+    #v121PracticeHud,
+    #dgActiveTrickStrip,
+    #v128MorePractice,
+    #dgChapterToolsBar,
+    #dgModeBadgeRow {
+      display: none !important;
+    }
+    #dungeonStage {
+      padding: 14px 13px !important;
+      padding-bottom: 90px !important;
+    }
+    /* Keep ONLY slim sticky action bar on mobile without duplicating top buttons */
+    #dungeonStage .v122-mob-bar,
+    #v122MobPracticeBar {
+      bottom: 66px !important;
+      z-index: 80 !important;
+    }
+    #dungeonStage #dgActions {
+      margin-bottom: 6px !important;
+    }
+  }
+
+  /* 6. ANTI-BOREDOM TACTILE FEEDBACK: Practice Options, Correct Burst & Wrong Nudge */
+  @keyframes v140CorrectPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.014); }
+    100% { transform: scale(1); }
+  }
+  @keyframes v140WrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not([data-cbt-active="1"]) .opt-btn.correct {
+      animation: v140CorrectPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+    body:not([data-cbt-active="1"]) .opt-btn.wrong {
+      animation: v140WrongShake 0.24s ease-in-out;
+    }
+  }
+  .v140-pace-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .v140-pace-fast {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+  .v140-pace-miss {
+    background: rgba(244, 63, 94, 0.12);
+    color: #fb7185;
+    border: 1px solid rgba(244, 63, 94, 0.28);
+  }
+  .v140-session-bar {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--bg-input);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .v140-session-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), #10b981);
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* 7. SUBJECT COLOR ACCENT STRIPES ON PYQ CARDS (instant scanning, anti-boredom) */
+  #pyqListWrap > .glass-soft {
+    border-left: 3px solid var(--border-strong) !important;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  #pyqListWrap > .glass-soft:hover {
+    transform: translateY(-1px);
+  }
+  #pyqListWrap > .glass-soft[data-v140-subj="quant"] { border-left-color: #6366f1 !important; }
+  #pyqListWrap > .glass-soft[data-v140-subj="reasoning"] { border-left-color: #8b5cf6 !important; }
+  #pyqListWrap > .glass-soft[data-v140-subj="english"] { border-left-color: #0ea5e9 !important; }
+  #pyqListWrap > .glass-soft[data-v140-subj="gs"] { border-left-color: #10b981 !important; }
+  #pyqListWrap > .glass-soft[data-v140-subj="computer"] { border-left-color: #f59e0b !important; }
+
+  /* 8. MOCK TESTS SIMPLIFICATION: Hide duplicate inner Tier switcher (topbar owns it!) */
+  #v93DailyMockCard #v129DailyTierTabs {
+    display: none !important;
+  }
+  /* Calm slim Custom Mock Builder advanced toggle */
+  details.v140-adv-mock {
+    margin: 10px 0 12px;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    background: var(--bg-base);
+    overflow: hidden;
+  }
+  details.v140-adv-mock > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.v140-adv-mock > summary::-webkit-details-marker { display: none; }
+  details.v140-adv-mock > summary::after { content: '▾'; opacity: 0.7; }
+  details.v140-adv-mock[open] > summary::after { transform: rotate(180deg); }
+  details.v140-adv-mock > .v140-adv-body {
+    padding: 0 12px 12px;
+  }
+
+  /* 9. BLACKBOOK OWS: Crisp audio speaker button contrast + hide Start button during active session + tactile card feel */
+  #tab-ows button[title*="Pronounce"],
+  #tab-ows button[aria-label*="Pronounce"],
+  #owsStageArea button[id*="Speak"],
+  #owsStageArea button[id*="Audio"],
+  .v126-bank-speak {
+    background: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 9px !important;
+    opacity: 1 !important;
+  }
+  #tab-ows button[title*="Pronounce"] svg,
+  #tab-ows button[aria-label*="Pronounce"] svg,
+  .v126-bank-speak svg {
+    color: var(--text-primary) !important;
+    stroke: currentColor !important;
+  }
+  #owsStageArea .glass-soft,
+  #owsStageArea .card {
+    max-width: 680px;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  #v140OwsDeckBar {
+    margin: 2px 0 14px;
+  }
+  /* Hide stray 0% empty progress badge in Prepositions & Pairs */
+  .v140-hide { display: none !important; }
+
+  /* 10. MISTAKE VAULT: Clean Zero-Debt encouraging state (hide empty filter dropdowns) */
+  #v140ZeroDebt {
+    text-align: center;
+    padding: 36px 20px;
+    border-radius: 16px;
+    border: 1px dashed var(--border-glass);
+    background: var(--bg-base);
+    margin-top: 6px;
+  }
+  .v140-zd-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+  }
+  .v140-zd-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    max-width: 380px;
+    margin: 0 auto 14px;
+    line-height: 1.5;
+  }
+
+  /* 11. SPEED & SKILLS: calmer Vocab & Root Trees (hide overlapping duplicate English Daily card) */
+  #arena-englab #engDailyCardBox {
+    display: none !important;
+  }
+
+  /* 12. Dashboard Quick Jump stays sleek & compact (optional, low visual weight) */
+  #v139DashGrid .v139-qj-btn {
+    padding: 10px 12px !important;
+  }
+  /* Compact welcoming focus ring on interactive cards */
+  #tab-command .v135-plan-row:hover {
+    border-color: var(--border-strong) !important;
+  }
+</style>
+
+<script id="v140MinimalHookScript">
+(function() {
+  'use strict';
+
+  /* 1. Sync Smart Hero "Qs practiced today" with live window.state.todaySolvedCount */
+  function syncHeroTodayQs() {
+    const heroSub = document.querySelector('#v119SmartHero .v119-hero-sub');
+    if (!heroSub || !window.state) return;
+    const todayStr = (typeof window.getIstDateStr === 'function')
+      ? window.getIstDateStr()
+      : new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+    const count = window.state.todaySolvedDate === todayStr ? Number(window.state.todaySolvedCount || 0) : 0;
+    if (/\d+\s+Qs practiced today/i.test(heroSub.textContent || '')) {
+      heroSub.textContent = heroSub.textContent.replace(/\d+\s+Qs practiced today/i, count + ' Qs practiced today');
+    }
+  }
+
+  /* 2. Upgrade Dashboard section tabs with proper role="tab" + aria-selected */
+  function fixDashTabRoles() {
+    document.querySelectorAll('.dash-subtabs .dash-subtab-btn').forEach(btn => {
+      if (btn.getAttribute('role') !== 'tab') btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', btn.classList.contains('active') ? 'true' : 'false');
+    });
+  }
+
+  /* 3. Subject color tagging on PYQ cards for effortless scanning */
+  function colorTagPyqCards() {
+    document.querySelectorAll('#pyqListWrap > .glass-soft').forEach(card => {
+      if (card.dataset.v140Subj) return;
+      const txt = (card.textContent || '').slice(0, 120).toLowerCase();
+      if (txt.includes('quant') || txt.includes('math')) card.dataset.v140Subj = 'quant';
+      else if (txt.includes('reason')) card.dataset.v140Subj = 'reasoning';
+      else if (txt.includes('english')) card.dataset.v140Subj = 'english';
+      else if (txt.includes('computer')) card.dataset.v140Subj = 'computer';
+      else card.dataset.v140Subj = 'gs';
+    });
+  }
+
+  /* 4. Unify Daily GS News: hide top duplicate Static GK card when Feed tab is active */
+  function unifyGsNewsToggle() {
+    const bar = document.getElementById('v138GsSubtabs');
+    const srsCard = document.getElementById('gsSrsCard');
+    const feedList = document.getElementById('gsLiveFeedList');
+    if (!bar || !srsCard || !feedList) return;
+    if (bar.dataset.v140Unified) return;
+    bar.dataset.v140Unified = '1';
+
+    const tab = document.getElementById('vault-livegs');
+    // Rename second tab cleanly to "Static GK Deck"
+    const gkBtn = bar.querySelector('[data-gs-view="gk"]');
+    if (gkBtn) gkBtn.textContent = 'Static GK Deck';
+
+    // Keep the tab bar cleanly at the top of #vault-livegs card body
+    if (tab && srsCard.parentElement === tab) {
+      tab.insertBefore(bar, srsCard);
+    }
+    function applyGsView(view) {
+      bar.querySelectorAll('[data-gs-view]').forEach(b => {
+        const on = b.getAttribute('data-gs-view') === view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      srsCard.classList.toggle('v138-hide', view !== 'gk');
+      feedList.classList.toggle('v138-hide', view !== 'feed');
+      // Also hide any duplicate Static GK flashcard section header injected outside srsCard
+      if (tab) {
+        tab.querySelectorAll('.v116-card, .qeg-card, .card, .glass').forEach(c => {
+          if (c !== srsCard && c !== tab && c.querySelector('.card-title') && /High-Yield Static GK/i.test(c.querySelector('.card-title').textContent || '')) {
+            c.classList.toggle('v138-hide', view !== 'gk');
+          }
+        });
+      }
+    }
+    bar.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-gs-view]') : null;
+      if (b) applyGsView(b.getAttribute('data-gs-view'));
+    }, true);
+    applyGsView('feed');
+  }
+
+  /* 5. Deduplicate Arena "More Drills" options (remove duplicates already on screen) */
+  function deduplicateArenaDropdown() {
+    const sel = document.getElementById('v128ArenaMoreSel');
+    if (!sel) return;
+    Array.from(sel.options).forEach(opt => {
+      if (opt.value === 'calcgym' || opt.value === 'elimlab') {
+        opt.remove();
+      }
+    });
+  }
+
+  /* 6. Blackbook OWS: move Deck Category Pills BELOW <h1> + hide stray 0% + hide Start while active */
+  function polishOwsHierarchy() {
+    const tab = document.getElementById('tab-ows');
+    if (!tab) return;
+    const h1 = tab.querySelector('.v138-page-h1');
+    // Move v101/deck category pill strip directly below h1
+    const deckBar = Array.from(tab.children).find(el =>
+      el !== h1 &&
+      !el.classList.contains('v137-subtabs') &&
+      !el.classList.contains('card') &&
+      /One Word Substitution/i.test(el.textContent || '') &&
+      el.querySelectorAll('button').length >= 3
+    );
+    if (h1 && deckBar && h1.nextElementSibling !== deckBar) {
+      deckBar.id = deckBar.id || 'v140OwsDeckBar';
+      h1.insertAdjacentElement('afterend', deckBar);
+    }
+
+    // Hide stray "0%" empty pill inside #engPrepSrsCard
+    const prep = document.getElementById('engPrepSrsCard');
+    if (prep) {
+      prep.querySelectorAll('.chip, span').forEach(el => {
+        if (el.children.length === 0 && (el.textContent || '').trim() === '0%') {
+          el.classList.add('v140-hide');
+        }
+      });
+    }
+
+    // Hide "Start Daily OWS" button when a session is actively running inside #owsStageArea
+    const stage = document.getElementById('owsStageArea');
+    const startBtn = document.getElementById('owsStartBtn') ||
+      Array.from(tab.querySelectorAll('button')).find(b => /Start Daily OWS/i.test(b.textContent || ''));
+    if (stage && startBtn) {
+      const hasActiveCard = Boolean(stage.querySelector('.ows-card, .opt-btn, button'));
+      startBtn.style.display = hasActiveCard ? 'none' : '';
+    }
+  }
+
+  /* 7. Mistake Vault: hide empty filter selects & show calm Zero-Debt card */
+  function polishMistakeVault() {
+    const tab = document.getElementById('tab-shadows');
+    if (!tab) return;
+    const cnt = (window.state && Array.isArray(window.state.shadows)) ? window.state.shadows.length : 0;
+    const bar = tab.querySelector('.v125-mistake-bar');
+    if (bar) bar.style.display = cnt === 0 ? 'none' : '';
+
+    const list = document.getElementById('shadowArmyList');
+    if (list && cnt === 0) {
+      // Keep the existing styled .v79-empty card as the single clean empty state (no duplicate box!)
+      if (list.querySelector('.v79-empty-title')) {
+        document.getElementById('v140ZeroDebt')?.remove();
+      } else if (!document.getElementById('v140ZeroDebt')) {
+        const oldEmpty = list.querySelector('.muted');
+        if (oldEmpty) oldEmpty.style.display = 'none';
+        const zd = document.createElement('div');
+        zd.id = 'v140ZeroDebt';
+        zd.innerHTML = `
+          <div class="v140-zd-title">Zero Debt Today</div>
+          <div class="v140-zd-sub">Wrong answers from Topic Practice and Mock Tests land here automatically for quick spaced revision.</div>
+          <button type="button" class="btn btn-primary btn-sm" id="v140ZdGoPractice">Start Topic Practice →</button>
+        `;
+        list.appendChild(zd);
+        zd.querySelector('#v140ZdGoPractice')?.addEventListener('click', () => {
+          if (typeof window.switchTab === 'function') window.switchTab('dungeon');
+          else document.querySelector('.nav-btn[data-tab="dungeon"]')?.click();
+        });
+      }
+    } else if (cnt > 0) {
+      document.getElementById('v140ZeroDebt')?.remove();
+    }
+  }
+
+  /* 8. Tuck extra Custom Mock Builder presets & topic chips inside clean "More Options" drawer */
+  function simplifyCustomMock() {
+    const hub = document.getElementById('v102MockHub');
+    if (!hub || hub.querySelector('.v140-adv-mock')) return;
+    const cards = Array.from(hub.children).filter(el => el.classList && el.classList.contains('card'));
+    const customCard = cards[1];
+    if (!customCard) return;
+    const body = customCard.querySelector('#v117CustomMockBody') || customCard;
+    // Find preset chip row (contains "Quant + Reasoning Speed") & optional topic chips
+    const presetRow = Array.from(body.querySelectorAll('div')).find(d =>
+      d.children.length >= 6 && /Quant \+ Reasoning Speed/i.test(d.textContent || '') && !d.querySelector('select')
+    );
+    if (!presetRow) return;
+    const d = document.createElement('details');
+    d.className = 'v140-adv-mock';
+    d.innerHTML = '<summary>Quick Presets (8 Templates)</summary><div class="v140-adv-body"></div>';
+    presetRow.parentNode.insertBefore(d, presetRow);
+    d.querySelector('.v140-adv-body').appendChild(presetRow);
+  }
+
+  /* 9. Tactile Session Progress Bar inside Topic Practice */
+  function injectPracticeProgressBar() {
+    const stage = document.getElementById('dungeonStage');
+    if (!stage) return;
+    let bar = document.getElementById('v140SessionBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v140SessionBar';
+      bar.className = 'v140-session-bar';
+      bar.innerHTML = '<div class="v140-session-bar-fill" style="width:0%;"></div>';
+      stage.insertBefore(bar, stage.firstChild);
+    }
+    const ds = window.dgState;
+    const fill = bar.querySelector('.v140-session-bar-fill');
+    if (ds && ds.active && fill) {
+      const done = Number(ds.sessionCount || ds.qCount || 0);
+      const pct = Math.min(100, Math.round(((done % 10) / 10) * 100));
+      fill.style.width = (pct === 0 && done > 0 ? 100 : pct) + '%';
+      bar.style.display = '';
+    } else if (bar) {
+      bar.style.display = 'none';
+    }
+  }
+
+  /* 10. Sync Daily Ranked Papers tier automatically with topbar Tier-1 / Tier-2 switch */
+  function wireTierSyncToDailyMock() {
+    ['tier1Btn', 'tier2Btn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn || btn.dataset.v140TierSync) return;
+      btn.dataset.v140TierSync = '1';
+      btn.addEventListener('click', () => {
+        const t = id === 'tier2Btn' ? 'T2' : 'T1';
+        setTimeout(() => {
+          document.querySelector(`#v129DailyTierTabs [data-daily-tier="${t}"]`)?.click();
+          syncHeroTodayQs();
+        }, 60);
+      });
+    });
+  }
+
+  function applyV140() {
+    syncHeroTodayQs();
+    fixDashTabRoles();
+    colorTagPyqCards();
+    unifyGsNewsToggle();
+    deduplicateArenaDropdown();
+    polishOwsHierarchy();
+    polishMistakeVault();
+    simplifyCustomMock();
+    injectPracticeProgressBar();
+    wireTierSyncToDailyMock();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      applyV140();
+      setTimeout(applyV140, 500);
+      setTimeout(applyV140, 1400);
+      setTimeout(applyV140, 2600);
+    });
+  } else {
+    applyV140();
+    setTimeout(applyV140, 500);
+    setTimeout(applyV140, 1400);
+    setTimeout(applyV140, 2600);
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.nav-btn, .dash-subtab-btn, .seg-btn, .v137-subtab-btn, .v138-subtab-btn, .opt-btn, #owsStartBtn, #dgNextBtn, #dgManualStartBtn')) {
+      setTimeout(applyV140, 120);
     }
   });
 })();
