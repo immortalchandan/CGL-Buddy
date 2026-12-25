@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, CheckCircle2, FileDown, Play, Printer, RefreshCw, RotateCcw, Star, XCircle } from 'lucide-react';
 import {
@@ -137,6 +137,26 @@ export function Mocks() {
   const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
   const [tab, setTab] = useState<'daily' | 'queue' | 'custom' | 'history'>('daily');
   const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2' | 'QUANT' | 'REA'>('ALL');
+  const [attemptFilter, setAttemptFilter] = useState<'ALL' | 'UNATTEMPTED' | 'ATTEMPTED'>('ALL');
+
+  const bestByPaper = useMemo(() => {
+    const map = new Map<string, { score: number; maxScore: number; accuracy: number; count: number }>();
+    for (const h of mockHistory) {
+      const keys = [h.id, h.title].filter((x): x is string => Boolean(x));
+      const score = Number(h.rawScore) || 0;
+      const maxScore = Number(h.maxScore) || 0;
+      const accuracy = Math.round(Number(h.accuracy) || 0);
+      for (const k of keys) {
+        const prev = map.get(k);
+        if (!prev || score > prev.score) {
+          map.set(k, { score, maxScore, accuracy, count: (prev?.count ?? 0) + 1 });
+        } else {
+          map.set(k, { ...prev, count: prev.count + 1 });
+        }
+      }
+    }
+    return map;
+  }, [mockHistory]);
 
   // Custom Mock Builder state
   const [customSubjs, setCustomSubjs] = useState<string[]>(['Quant', 'Reasoning']);
@@ -1133,30 +1153,57 @@ export function Mocks() {
                 32 Tier-1 · 7 Tier-2 · 25 Quant · 25 Reasoning (89 papers · 5,500 unique Qs). Every question includes full 4-part beginner solutions.
               </p>
             </div>
-            <div
-              className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-            >
-              {([
-                ['ALL', 'All'],
-                ['T1', 'Tier-1'],
-                ['T2', 'Tier-2'],
-                ['QUANT', 'Quant'],
-                ['REA', 'Reasoning'],
-              ] as const).map(([k, lbl]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setTierFilter(k)}
-                  className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                  style={{
-                    backgroundColor: tierFilter === k ? 'var(--surface)' : 'transparent',
-                    color: tierFilter === k ? 'var(--text)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {lbl}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              >
+                {([
+                  ['ALL', 'All'],
+                  ['T1', 'Tier-1'],
+                  ['T2', 'Tier-2'],
+                  ['QUANT', 'Quant'],
+                  ['REA', 'Reasoning'],
+                ] as const).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setTierFilter(k)}
+                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                    style={{
+                      backgroundColor: tierFilter === k ? 'var(--surface)' : 'transparent',
+                      color: tierFilter === k ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+              <div
+                className="inline-flex rounded-lg border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                role="group"
+                aria-label="Filter papers by attempt status"
+              >
+                {([
+                  ['ALL', 'Any'],
+                  ['UNATTEMPTED', 'Unattempted'],
+                  ['ATTEMPTED', 'Attempted'],
+                ] as const).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setAttemptFilter(k)}
+                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                    style={{
+                      backgroundColor: attemptFilter === k ? 'var(--surface)' : 'transparent',
+                      color: attemptFilter === k ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           {loadingIndex ? (
@@ -1165,17 +1212,47 @@ export function Mocks() {
                 <div key={i} className="skeleton h-[92px]" />
               ))}
             </div>
-          ) : (
+          ) : (() => {
+            const visibleEntries = mockIndex.filter((e) => {
+              const tierOk =
+                tierFilter === 'ALL'
+                  ? true
+                  : tierFilter === 'T2'
+                    ? (e.tier ?? 'T1') === 'T2'
+                    : tierFilter === 'QUANT'
+                      ? e.patternGroup === 'QUANT-SPRINT'
+                      : tierFilter === 'REA'
+                        ? e.patternGroup === 'REA-SPRINT'
+                        : (e.tier ?? 'T1') === 'T1' && e.patternGroup !== 'QUANT-SPRINT' && e.patternGroup !== 'REA-SPRINT';
+              if (!tierOk) return false;
+              const solved = Boolean(bestByPaper.get(e.id) || bestByPaper.get(e.title));
+              if (attemptFilter === 'ATTEMPTED') return solved;
+              if (attemptFilter === 'UNATTEMPTED') return !solved;
+              return true;
+            });
+            if (visibleEntries.length === 0) {
+              return (
+                <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+                  <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                    No papers match these filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTierFilter('ALL');
+                      setAttemptFilter('ALL');
+                    }}
+                    className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  >
+                    Reset filters
+                  </button>
+                </div>
+              );
+            }
+            return (
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-              {mockIndex
-                .filter((e) => {
-                  if (tierFilter === 'ALL') return true;
-                  if (tierFilter === 'T2') return (e.tier ?? 'T1') === 'T2';
-                  if (tierFilter === 'QUANT') return e.patternGroup === 'QUANT-SPRINT';
-                  if (tierFilter === 'REA') return e.patternGroup === 'REA-SPRINT';
-                  return (e.tier ?? 'T1') === 'T1' && e.patternGroup !== 'QUANT-SPRINT' && e.patternGroup !== 'REA-SPRINT';
-                })
-                .map((entry) => {
+              {visibleEntries.map((entry) => {
+                  const best = bestByPaper.get(entry.id) ?? bestByPaper.get(entry.title);
                   const isT2 = (entry.tier ?? 'T1') === 'T2';
                   const isSprint = entry.patternGroup === 'QUANT-SPRINT' || entry.patternGroup === 'REA-SPRINT';
                   const secBtns: Array<[string, string]> = isT2
@@ -1200,6 +1277,19 @@ export function Mocks() {
                                 Tier-2 · 150 Qs
                               </span>
                             )}
+                            {best && (
+                              <span
+                                className="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums"
+                                style={{
+                                  backgroundColor: best.accuracy >= 70 ? 'var(--success-bg)' : 'var(--accent-bg)',
+                                  borderColor: best.accuracy >= 70 ? 'var(--success-border)' : 'var(--border-strong)',
+                                  color: best.accuracy >= 70 ? 'var(--success)' : 'var(--accent)',
+                                }}
+                                title={`Best attempt: ${best.score}/${best.maxScore} (${best.accuracy}% accuracy)`}
+                              >
+                                Best {best.score}/{best.maxScore} · {best.accuracy}%
+                              </span>
+                            )}
                           </div>
                           <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
                             {isSprint
@@ -1222,7 +1312,7 @@ export function Mocks() {
                           }}
                           className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold"
                         >
-                          Start
+                          {best ? 'Retry' : 'Start'}
                         </button>
                       </div>
                       {!isSprint && (
@@ -1256,7 +1346,8 @@ export function Mocks() {
                   );
                 })}
             </div>
-          )}
+            );
+          })()}
         </section>
       )}
 

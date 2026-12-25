@@ -75,6 +75,7 @@ export interface LegacyCompatibleState {
   focusedMinutesByDate?: Record<string, number>;
   questionNotes?: Record<string, string>;
   flaggedIds?: string[];
+  pinnedFormulas?: string[];
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

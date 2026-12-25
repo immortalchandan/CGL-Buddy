@@ -44,6 +44,8 @@ export function Dashboard() {
 
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
+  const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
+  const [selectedHeatDate, setSelectedHeatDate] = useState<string | null>(null);
   const todayStr = getIstDateStr();
   const daysLeft = Math.max(
     0,
@@ -103,6 +105,76 @@ export function Dashboard() {
   }, [dailyActivity, todayStr, solvedToday]);
 
   const maxDayCount = Math.max(10, ...heatmapDays.map((d) => d.count));
+
+  // Smart Daily Revision Plan: auto-prioritizes due 0/2 Mistakes, weakest Quant topic, next unattempted Sprint
+  const revisionItems = useMemo(() => {
+    const zeroStreakMistakes = shadows.filter((s) => (s.fixStreak ?? 0) === 0).length;
+    const weakestQuant = weakTopics.find((w) => w.subject === 'Quant') ?? weakTopics[0] ?? null;
+    const attemptedIds = new Set(mockHistory.map((m) => m.id).filter(Boolean));
+    let nextSprintLabel = 'Daily Quant Sprint 1';
+    for (let i = 1; i <= 25; i++) {
+      const id = `dq_2027_${String(i).padStart(2, '0')}`;
+      if (!attemptedIds.has(id)) {
+        nextSprintLabel = `Daily Quant Sprint ${i}`;
+        break;
+      }
+    }
+    const items: Array<{ label: string; meta: string; cta: string; to: string; tone: 'warn' | 'accent' | 'ok' }> = [];
+    if (zeroStreakMistakes > 0) {
+      items.push({
+        label: `Clear ${zeroStreakMistakes} unstarted mistake${zeroStreakMistakes > 1 ? 's' : ''}`,
+        meta: '0/2 streak — highest retention priority',
+        cta: 'Fix now',
+        to: '/mistakes',
+        tone: 'warn',
+      });
+    } else if (dueShadows > 0) {
+      items.push({
+        label: `Finish ${dueShadows} due revision${dueShadows > 1 ? 's' : ''}`,
+        meta: 'One right answer clears them',
+        cta: 'Revise',
+        to: '/mistakes',
+        tone: 'ok',
+      });
+    }
+    if (weakestQuant) {
+      items.push({
+        label: `Drill ${weakestQuant.topic}`,
+        meta: `${weakestQuant.subject} · ${weakestQuant.acc}% acc · ${weakestQuant.avgSec}s/Q`,
+        cta: '10 Qs',
+        to: `/practice?subject=${encodeURIComponent(weakestQuant.subject)}&topic=${encodeURIComponent(weakestQuant.topic)}`,
+        tone: 'accent',
+      });
+    }
+    items.push({
+      label: nextSprintLabel,
+      meta: '25 Qs · 15 min · Eduquity pattern',
+      cta: 'Open Mocks',
+      to: '/mocks',
+      tone: 'accent',
+    });
+    if (items.length < 3) {
+      items.push({
+        label: '10-Q Quant Warmup',
+        meta: 'Calm untimed accuracy set',
+        cta: 'Practice',
+        to: '/practice?subject=Quant',
+        tone: 'accent',
+      });
+    }
+    if (items.length < 3) {
+      items.push({
+        label: dueOws > 0 ? `Review ${dueOws} Blackbook OWS` : 'Blackbook OWS Warmup',
+        meta: dueOws > 0 ? 'Due spaced-recall cards' : 'Quick 5-min vocab recall',
+        cta: 'Open OWS',
+        to: '/ows',
+        tone: 'ok',
+      });
+    }
+    return items.slice(0, 3);
+  }, [shadows, dueShadows, dueOws, weakTopics, mockHistory]);
+
+  const activeHeatDay = hoverHeatDay ?? heatmapDays.find((x) => x.date === selectedHeatDate) ?? null;
 
   // Weekly performance summary (last 7 IST days)
   const weeklySummary = useMemo(() => {
@@ -389,6 +461,49 @@ export function Dashboard() {
             </div>
           </section>
 
+          {/* Compact Smart Revision Plan */}
+          {revisionItems.length > 0 && (
+            <section className="studio-card p-4 sm:p-5">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <h2 className="text-[13.5px] font-bold tracking-tight">Smart Revision Plan</h2>
+                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  Auto-prioritized
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {revisionItems.map((it) => (
+                  <button
+                    key={it.label}
+                    type="button"
+                    onClick={() => navigate(it.to)}
+                    className="studio-subcard studio-card-interactive flex flex-col justify-between gap-2 p-3 text-left"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="text-[12.5px] font-semibold leading-snug">{it.label}</div>
+                      <div className="text-[11px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+                        {it.meta}
+                      </div>
+                    </div>
+                    <span
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold"
+                      style={{
+                        color:
+                          it.tone === 'warn'
+                            ? 'var(--warning)'
+                            : it.tone === 'ok'
+                              ? 'var(--success)'
+                              : 'var(--accent)',
+                      }}
+                    >
+                      {it.cta}
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Live Weak-Topic Radar */}
           {weakTopics.length > 0 && (
             <section className="studio-card p-5">
@@ -471,20 +586,30 @@ export function Dashboard() {
             </div>
             <div>
               <div className="mb-1.5 flex items-center justify-between text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-                <span>Last 14 days</span>
+                <span>{activeHeatDay ? `${activeHeatDay.date}: ${activeHeatDay.count} Qs` : 'Last 14 days'}</span>
                 <span>{heatmapDays.reduce((s, d) => s + d.count, 0)} Qs</span>
               </div>
-              <div className="grid grid-cols-14 gap-1" role="img" aria-label="14-day practice activity heatmap">
+              <div className="grid grid-cols-14 gap-1" role="group" aria-label="14-day practice activity heatmap">
                 {heatmapDays.map((d) => {
                   const ratio = d.count === 0 ? 0 : Math.max(0.24, Math.min(1, d.count / maxDayCount));
+                  const selected = selectedHeatDate === d.date;
                   return (
-                    <div
+                    <button
                       key={d.date}
+                      type="button"
                       title={`${d.date}: ${d.count} Qs`}
-                      className="h-4 rounded-[5px] transition-transform hover:scale-110"
+                      aria-label={`${d.date}: ${d.count} questions solved`}
+                      aria-pressed={selected}
+                      onMouseEnter={() => setHoverHeatDay(d)}
+                      onMouseLeave={() => setHoverHeatDay(null)}
+                      onFocus={() => setHoverHeatDay(d)}
+                      onBlur={() => setHoverHeatDay(null)}
+                      onClick={() => setSelectedHeatDate((prev) => (prev === d.date ? null : d.date))}
+                      className="h-4 rounded-[5px] transition-transform hover:scale-110 focus:outline-none"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,
+                        boxShadow: selected ? '0 0 0 2px var(--text)' : 'none',
                       }}
                     />
                   );

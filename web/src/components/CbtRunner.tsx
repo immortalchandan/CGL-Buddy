@@ -457,12 +457,56 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span
-            className="rounded px-3 py-1 font-mono text-sm font-bold tabular-nums text-white"
-            style={{ backgroundColor: timeLeft < 120 ? '#dc2626' : isTcs ? '#1e4e8c' : '#0f172a' }}
-          >
-            Time Left: {fmtClock(timeLeft)}
-          </span>
+          {(() => {
+            const secTotal = curSec?.questions.length ?? 0;
+            const secDone = secCounts.answered + secCounts.answered_marked;
+            const pct = secTotal > 0 ? secDone / secTotal : 0;
+            const ringR = 8;
+            const ringC = 2 * Math.PI * ringR;
+            const isLow = timeLeft <= 60;
+            const isWarn = !isLow && timeLeft <= 300;
+            return (
+              <>
+                <span
+                  className="hidden items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold tabular-nums text-slate-700 sm:inline-flex"
+                  title={`${secDone} of ${secTotal} answered in this section`}
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r={ringR} fill="none" stroke="#e2e8f0" strokeWidth="2.5" />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r={ringR}
+                      fill="none"
+                      stroke="#15803d"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray={ringC}
+                      strokeDashoffset={ringC * (1 - pct)}
+                      transform="rotate(-90 10 10)"
+                    />
+                  </svg>
+                  {secDone}/{secTotal}
+                </span>
+                <span
+                  className="rounded border px-3 py-1 font-mono text-sm font-bold tabular-nums transition-colors"
+                  style={
+                    isLow
+                      ? { backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#f87171' }
+                      : isWarn
+                        ? { backgroundColor: '#fffbeb', color: '#b45309', borderColor: '#fbbf24' }
+                        : {
+                            backgroundColor: isTcs ? '#1e4e8c' : '#0f172a',
+                            color: '#ffffff',
+                            borderColor: 'transparent',
+                          }
+                  }
+                >
+                  Time Left: {fmtClock(timeLeft)}
+                </span>
+              </>
+            );
+          })()}
           <button
             type="button"
             onClick={() => setMobPaletteOpen(true)}

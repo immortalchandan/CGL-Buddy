@@ -86,7 +86,7 @@ async function loadTricks(): Promise<TricksMap> {
 
 export function VaultPage() {
   const navigate = useNavigate();
-  const { starredIds = [], toggleStarId } = useAppStore();
+  const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
   const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya'>('aditya');
   const [qText, setQText] = useState('');
@@ -94,6 +94,7 @@ export function VaultPage() {
   const [limit, setLimit] = useState(20);
   const [openSol, setOpenSol] = useState<Record<string, boolean>>({});
   const [fQuery, setFQuery] = useState('');
+  const [formulaScope, setFormulaScope] = useState<'all' | 'pinned'>('all');
   // 10-card active recall Formula Flash-Quiz
   const [quizActive, setQuizActive] = useState(false);
   const [quizDeck, setQuizDeck] = useState<Array<{ topic: string; typeName: string; formula: string; tip: string }>>([]);
@@ -148,23 +149,48 @@ export function VaultPage() {
     });
   }, [pyqSource, remoteSearch, pinnacle, qText, topicFilter]);
 
+  const copyFormulaText = async (text: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        emitToast('Formula copied', 'success');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) emitToast('Formula copied', 'success');
+      else emitToast('Copy failed — select text manually', 'warning');
+    } catch {
+      emitToast('Copy failed — select text manually', 'warning');
+    }
+  };
+
   const formulaEntries = useMemo(() => {
     const needle = fQuery.trim().toLowerCase();
-    const out: Array<{ topic: string; typeName: string; formula: string; tip: string }> = [];
+    const out: Array<{ key: string; topic: string; typeName: string; formula: string; tip: string }> = [];
     Object.entries(tricks).forEach(([topic, rows]) => {
       rows.forEach(([typeName, formula, tip]) => {
+        const key = `${topic}::${typeName}`;
+        if (formulaScope === 'pinned' && !pinnedFormulas.includes(key)) return;
         if (
           !needle ||
           topic.toLowerCase().includes(needle) ||
           typeName.toLowerCase().includes(needle) ||
           formula.toLowerCase().includes(needle)
         ) {
-          out.push({ topic, typeName, formula, tip });
+          out.push({ key, topic, typeName, formula, tip });
         }
       });
     });
     return out;
-  }, [tricks, fQuery]);
+  }, [tricks, fQuery, formulaScope, pinnedFormulas]);
 
   const isLoadingPyq = pyqSource === 'aditya' ? loadingRemote : loadingPin;
   const chapterOptions = pyqSource === 'aditya' ? ADITYA_CHAPTERS : pinnacle?.chapters ?? [];
@@ -375,6 +401,30 @@ export function VaultPage() {
                 className="input-studio w-full py-2 pl-9 pr-3 text-xs"
               />
             </div>
+            <div
+              className="inline-flex rounded-xl border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              role="group"
+              aria-label="Filter formulas"
+            >
+              {([
+                ['all', 'All'],
+                ['pinned', `Pinned (${pinnedFormulas.length})`],
+              ] as const).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setFormulaScope(val)}
+                  className="touch-seg rounded-lg px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors"
+                  style={{
+                    backgroundColor: formulaScope === val ? 'var(--surface)' : 'transparent',
+                    color: formulaScope === val ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => window.print()}
@@ -524,11 +574,16 @@ export function VaultPage() {
           ) : formulaEntries.length === 0 ? (
             <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
               <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-                No formulas match &ldquo;{fQuery}&rdquo;.
+                {formulaScope === 'pinned' && !fQuery
+                  ? 'No pinned formulas yet — tap the star icon on any card.'
+                  : `No formulas match “${fQuery}”.`}
               </p>
               <button
                 type="button"
-                onClick={() => setFQuery('')}
+                onClick={() => {
+                  setFQuery('');
+                  setFormulaScope('all');
+                }}
                 className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
               >
                 Reset filters
@@ -536,11 +591,13 @@ export function VaultPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {formulaEntries.map((f, i) => (
+              {formulaEntries.map((f, i) => {
+                const pinned = pinnedFormulas.includes(f.key);
+                return (
                 <div
-                  key={`${f.topic}-${i}`}
+                  key={`${f.key}-${i}`}
                   className="flex flex-col justify-between space-y-2 rounded-xl border p-4 text-xs"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  style={{ borderColor: pinned ? 'var(--warning-border)' : 'var(--border)', backgroundColor: 'var(--bg)' }}
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -563,22 +620,41 @@ export function VaultPage() {
                       Drill Pattern
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void navigator.clipboard?.writeText(`${f.topic} (${f.typeName}): ${f.formula}`);
-                        emitToast('Formula copied', 'success');
-                      }}
-                      className="btn-ghost inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium"
-                      aria-label={`Copy formula for ${f.typeName}`}
-                      title="Copy formula"
-                    >
-                      <Copy className="h-3 w-3" aria-hidden="true" />
-                      Copy
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          togglePinnedFormula(f.key);
+                          emitToast(pinned ? 'Removed from pinned' : 'Formula pinned', 'success');
+                        }}
+                        className="btn-ghost inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium"
+                        aria-label={pinned ? `Unpin formula for ${f.typeName}` : `Pin formula for ${f.typeName}`}
+                        aria-pressed={pinned}
+                        title={pinned ? 'Unpin formula' : 'Pin for final-week revision'}
+                      >
+                        <Star
+                          className="h-3 w-3"
+                          fill={pinned ? 'currentColor' : 'none'}
+                          style={{ color: pinned ? 'var(--warning)' : 'inherit' }}
+                          aria-hidden="true"
+                        />
+                        {pinned ? 'Pinned' : 'Pin'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void copyFormulaText(`${f.topic} (${f.typeName}): ${f.formula}`)}
+                        className="btn-ghost inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium"
+                        aria-label={`Copy formula for ${f.typeName}`}
+                        title="Copy formula"
+                      >
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        Copy
+                      </button>
+                    </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>

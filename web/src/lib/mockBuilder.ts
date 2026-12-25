@@ -179,8 +179,8 @@ export async function buildDailyRankedPaper(
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
   const index = await loadMockIndex();
-  // Rotate Daily Ranked papers across ALL 22 upgraded 2027 Tier-1 mocks, 3 Tier-2 papers,
-  // and dedicated 25-Q Daily Quant / Reasoning Sprint papers!
+  // Rotate Daily Ranked papers across all 30 upgraded 2027 Tier-1 mocks, 7 Tier-2 papers,
+  // and 25+25 dedicated 25-Q Daily Quant / Reasoning Sprint papers!
   const flagshipT1Ids = new Set(
     Array.from({ length: 30 }, (_, i) => `t1_2027_${String(i + 1).padStart(2, '0')}`)
   );

@@ -34,6 +34,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   focusedMinutesByDate: {},
   questionNotes: {},
   flaggedIds: [],
+  pinnedFormulas: [],
   _updatedAt: 0,
   shadows: [],
   solvedById: {},
@@ -82,6 +83,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     questionNotes:
       parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
     flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds.map(String) : [],
+    pinnedFormulas: Array.isArray(parsed.pinnedFormulas) ? parsed.pinnedFormulas.map(String) : [],
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
     solvedById:
@@ -183,6 +185,7 @@ export function mergeStates(
   const starredSet = new Set([...(local.starredIds ?? []), ...(rem.starredIds ?? [])]);
   const starredMap = { ...(local.starredMap ?? {}), ...(rem.starredMap ?? {}) };
   const flaggedSet = new Set([...(local.flaggedIds ?? []), ...(rem.flaggedIds ?? [])]);
+  const pinnedFormulasSet = new Set([...(local.pinnedFormulas ?? []), ...(rem.pinnedFormulas ?? [])]);
 
   const owsProgress = { ...(local.owsProgress ?? {}) };
   for (const [k, v] of Object.entries(rem.owsProgress ?? {})) {
@@ -244,6 +247,7 @@ export function mergeStates(
     starredIds: Array.from(starredSet),
     starredMap,
     flaggedIds: Array.from(flaggedSet),
+    pinnedFormulas: Array.from(pinnedFormulasSet),
     streakFreezeCount: Math.max(local.streakFreezeCount ?? 0, rem.streakFreezeCount ?? 0),
     owsProgress,
     dailyActivity,
@@ -305,6 +309,7 @@ interface AppStore extends LegacyCompatibleState {
   addFocusedMinutes: (mins: number) => void;
   toggleStarId: (id: string, snapshot?: StarredSnapshot) => void;
   toggleFlagId: (id: string) => void;
+  togglePinnedFormula: (key: string) => void;
   setTargetTier2Cutoff: (score: number) => void;
   saveMockAttempt: (attempt: {
     id: string;
@@ -641,6 +646,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
     writeLegacyPatch({ flaggedIds: next }, true);
     set({ flaggedIds: next });
+  },
+
+  togglePinnedFormula: (key) => {
+    const cur = get().pinnedFormulas ?? [];
+    const next = cur.includes(key) ? cur.filter((x) => x !== key) : [key, ...cur];
+    writeLegacyPatch({ pinnedFormulas: next }, true);
+    set({ pinnedFormulas: next });
   },
 
   setTargetTier2Cutoff: (score) => {

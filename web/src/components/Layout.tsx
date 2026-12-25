@@ -297,7 +297,7 @@ export function Layout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className={`transition-[padding] duration-200 ${collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}`}>
+      <div className={`lg:transition-[padding] lg:duration-200 ${collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}`}>
         {/* Frosted Sticky Topbar */}
         <header className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
