@@ -203,7 +203,7 @@ export function getPaperSpec(mode: DailyMode, tier: TierMode): DailyPaperSpec {
         pos: 3,
         neg: 1,
         maxScore: 390,
-        subtitle: '150 Qs · Official Tier-2 sectional timing · +3 / −1',
+        subtitle: '130 Merit + 20 Comp Qs · Official Tier-2 timing · +3 / −1',
       }
     : {
         mode,
