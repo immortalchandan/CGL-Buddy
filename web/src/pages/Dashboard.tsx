@@ -242,14 +242,26 @@ export function Dashboard() {
                 >
                   {chapterResume ? 'Continue where you left off' : 'Recommended next step'}
                 </div>
-                <h2 className="text-lg font-bold tracking-tight sm:text-[19px]">
-                  {chapterResume
-                    ? `${chapterResume.subject === 'Quant' ? (chapterResume.quantBook === 'pinnacle' ? 'Pinnacle' : 'CGL PYQ') : chapterResume.subject} · ${chapterResume.topic}`
-                    : totalSolved === 0
-                      ? 'Start With a Calm 10-Question Practice'
-                      : dueShadows >= 5
-                        ? `Clear ${dueShadows} Due Mistakes`
-                        : `Take Today's ${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'} Daily Mock`}
+                <h2 className="text-lg font-bold sm:text-[19px]">
+                  {chapterResume ? (
+                    chapterResume.subject === 'Quant' ? (
+                      chapterResume.quantBook === 'pinnacle' ? (
+                        `Pinnacle · ${chapterResume.topic}`
+                      ) : (
+                        <>
+                          <span className="cgl-pyq">CGL PYQ</span> · {chapterResume.topic}
+                        </>
+                      )
+                    ) : (
+                      `${chapterResume.subject} · ${chapterResume.topic}`
+                    )
+                  ) : totalSolved === 0 ? (
+                    'Start With a Calm 10-Question Practice'
+                  ) : dueShadows >= 5 ? (
+                    `Clear ${dueShadows} Due Mistakes`
+                  ) : (
+                    `Take Today's ${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'} Daily Mock`
+                  )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                   {daysLeft} days to exam · {dueShadows} Mistakes · {solvedToday} / {qTarget} Qs today
@@ -604,7 +616,9 @@ export function Dashboard() {
             </h3>
             <div className="space-y-2">
               {[
-                { label: 'Topic Practice', meta: 'CGL PYQ + Pinnacle + All Subjects', to: '/practice' },
+                { label: 'Topic Practice', meta: <>
+                    <span className="cgl-pyq">CGL PYQ</span> + Pinnacle + All Subjects
+                  </>, to: '/practice' },
                 { label: 'Daily Ranked Mock', meta: `${tierMode === 'T2' ? 'Tier-2' : 'Tier-1 · 15m/section'} timed test`, to: '/mocks' },
                 { label: 'Blackbook OWS', meta: 'Daily vocab active recall', to: '/ows' },
               ].map((q) => (

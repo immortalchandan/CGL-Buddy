@@ -147,7 +147,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 >
                   <div className="min-w-0">
                     <div className="truncate font-semibold">{it.label}</div>
-                    <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>{it.group}</div>
+                    <div className={`text-[10.5px] ${it.group.includes('CGL PYQ') ? 'cgl-pyq' : ''}`} style={{ color: 'var(--text-muted)' }}>{it.group}</div>
                   </div>
                   {it.hint && (
                     <span className="tabular-nums shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>

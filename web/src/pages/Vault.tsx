@@ -173,7 +173,7 @@ export function VaultPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Search CGL PYQ &amp; Pinnacle PYQs, shortcuts, and GS News.
+            Search <span className="cgl-pyq">CGL PYQ</span> &amp; Pinnacle PYQs, shortcuts, and GS News.
           </p>
         </div>
 
@@ -197,9 +197,9 @@ export function VaultPage() {
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
-                ['aditya', 'CGL PYQ (6,680+)'],
-                ['pinnacle', 'Pinnacle (1,190)'],
-              ] as const).map(([src, lbl]) => (
+                ['aditya', 'CGL PYQ', '(6,680)'],
+                ['pinnacle', 'Pinnacle', '(1,190)'],
+              ] as const).map(([src, lbl, cnt]) => (
                 <button
                   key={src}
                   type="button"
@@ -208,13 +208,13 @@ export function VaultPage() {
                     setTopicFilter('');
                     setLimit(20);
                   }}
-                  className="rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  className="touch-seg rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
                   style={{
                     backgroundColor: pyqSource === src ? 'var(--surface)' : 'transparent',
                     color: pyqSource === src ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  {lbl}
+                  <span className={src === 'aditya' ? 'cgl-pyq' : ''}>{lbl}</span> {cnt}
                 </button>
               ))}
             </div>

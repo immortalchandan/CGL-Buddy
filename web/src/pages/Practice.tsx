@@ -1136,11 +1136,17 @@ export function PracticePage() {
               Continue where you left off
             </div>
             <div className="truncate text-[13.5px] font-semibold">
-              {chapterResume.subject === 'Quant'
-                ? chapterResume.quantBook === 'pinnacle'
-                  ? `Pinnacle · ${chapterResume.topic}`
-                  : `CGL PYQ · ${chapterResume.topic}`
-                : `${chapterResume.subject} · ${chapterResume.topic}`}
+              {chapterResume.subject === 'Quant' ? (
+                chapterResume.quantBook === 'pinnacle' ? (
+                  `Pinnacle · ${chapterResume.topic}`
+                ) : (
+                  <>
+                    <span className="cgl-pyq">CGL PYQ</span> · {chapterResume.topic}
+                  </>
+                )
+              ) : (
+                `${chapterResume.subject} · ${chapterResume.topic}`
+              )}
               {chapterResume.pattern ? ` · ${chapterResume.pattern}` : ''}
             </div>
           </div>
@@ -1236,7 +1242,7 @@ export function PracticePage() {
                     key={m}
                     type="button"
                     onClick={() => setQueueMode(m)}
-                    className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
+                    className="touch-seg rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
                     style={{
                       backgroundColor: on ? 'var(--surface)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -1261,7 +1267,7 @@ export function PracticePage() {
                     key={n}
                     type="button"
                     onClick={() => setSetSize(n)}
-                    className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
+                    className="touch-seg rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
                     style={{
                       backgroundColor: on ? 'var(--surface)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -1300,7 +1306,7 @@ export function PracticePage() {
                   color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
                 }}
               >
-                CGL PYQ ({adityaTotalQs.toLocaleString()})
+                <span className="cgl-pyq">CGL PYQ</span> ({adityaTotalQs.toLocaleString()})
               </button>
               <button
                 type="button"

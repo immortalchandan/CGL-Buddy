@@ -63,7 +63,8 @@ export function FocusTimer() {
 
       {open && (
         <div
-          className="studio-card absolute right-0 top-10 z-40 w-56 space-y-3 p-3.5 text-xs"
+          className="reveal-pop topbar-glass absolute right-0 top-11 z-40 w-56 space-y-3 rounded-[16px] border p-3.5 text-xs shadow-xl"
+          style={{ borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-hover)' }}
           role="dialog"
           aria-label="Focus timer controls"
         >
