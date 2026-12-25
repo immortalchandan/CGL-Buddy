@@ -47114,5 +47114,722 @@ html[data-theme="sepia"] #dgFatigueBox {
 })();
 </script>
 
+
+<style id="v139StudioStyles">
+  /* ==========================================================================
+     V139: STUDIO CALM DESIGN SYSTEM
+     Soft eye-friendly palettes · 2-col Bento Dashboard · Effortless Clarity
+     Strictly preserves Active CBT (#rgActive) authenticity
+     ========================================================================== */
+
+  /* 1. Soft, Eye-Friendly Theme Tokens (zero harsh OLED glare or neon noise) */
+  html[data-theme="dark"] {
+    --bg-base: #0d1117 !important;
+    --bg-elevated: #171c26 !important;
+    --bg-glass: #131821 !important;
+    --bg-glass-strong: #151b26 !important;
+    --bg-glass-hover: #1d2432 !important;
+    --bg-card: #141923 !important;
+    --bg-input: #0e131b !important;
+    --border-glass: rgba(148, 163, 184, 0.14) !important;
+    --border: rgba(148, 163, 184, 0.14) !important;
+    --border-strong: rgba(129, 140, 248, 0.42) !important;
+    --text-primary: #e6edf3 !important;
+    --text-secondary: #9da7b6 !important;
+    --text-muted: #7e8999 !important;
+    --accent: #818cf8 !important;
+    --accent-2: #6366f1 !important;
+    --accent-ink: #0d1117 !important;
+    --accent-glow: rgba(129, 140, 248, 0.18) !important;
+    --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  }
+
+  html[data-theme="light"] {
+    --bg-base: #f5f6f8 !important;
+    --bg-elevated: #f8f9fb !important;
+    --bg-glass: rgba(255, 255, 255, 0.92) !important;
+    --bg-glass-strong: #ffffff !important;
+    --bg-glass-hover: #f1f3f7 !important;
+    --bg-card: #ffffff !important;
+    --bg-input: #f3f4f6 !important;
+    --border-glass: rgba(15, 23, 42, 0.09) !important;
+    --border: rgba(15, 23, 42, 0.09) !important;
+    --border-strong: rgba(79, 70, 229, 0.34) !important;
+    --text-primary: #111827 !important;
+    --text-secondary: #4b5563 !important;
+    --text-muted: #6b7280 !important;
+    --accent: #4f46e5 !important;
+    --accent-2: #4338ca !important;
+    --accent-ink: #ffffff !important;
+    --accent-glow: rgba(79, 70, 229, 0.14) !important;
+    --shadow-glass: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03) !important;
+    --specular: none !important;
+  }
+
+  html[data-theme="sepia"] {
+    --bg-base: #f4efe4 !important;
+    --bg-elevated: #efe9dc !important;
+    --bg-glass: #fcf9f2 !important;
+    --bg-glass-strong: #fcf9f2 !important;
+    --bg-glass-hover: #ede6d6 !important;
+    --bg-card: #fcf9f2 !important;
+    --bg-input: #eee8da !important;
+    --border-glass: rgba(62, 47, 30, 0.12) !important;
+    --border: rgba(62, 47, 30, 0.12) !important;
+    --border-strong: rgba(67, 56, 202, 0.34) !important;
+    --text-primary: #2b2218 !important;
+    --text-secondary: #5c4e3e !important;
+    --text-muted: #756653 !important;
+    --accent: #4338ca !important;
+    --accent-ink: #ffffff !important;
+    --shadow-glass: 0 1px 2px rgba(62, 47, 30, 0.05), 0 6px 18px rgba(62, 47, 30, 0.04) !important;
+    --specular: none !important;
+  }
+
+  /* Calm ambient layer (subtle, zero distracting neon glare) */
+  body:not([data-cbt-active="1"]) {
+    background: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  .aurora-layer {
+    opacity: 0.16 !important;
+  }
+  html[data-theme="light"] .aurora-layer,
+  html[data-theme="sepia"] .aurora-layer {
+    opacity: 0.08 !important;
+  }
+
+  /* 2. Comfortable Reading Measure & Smooth View Transitions */
+  body:not([data-cbt-active="1"]) .view-section {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @keyframes v139FadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not([data-cbt-active="1"]) .view-section.active {
+      animation: v139FadeIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  /* 3. Refined Topbar & Sidebar Shell (calm Studio chrome) */
+  body:not([data-cbt-active="1"]) header.topbar {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    box-shadow: none !important;
+    border-radius: 14px !important;
+    backdrop-filter: none !important;
+  }
+  @media (min-width: 1024px) {
+    body:not([data-cbt-active="1"]) .main-nav-wrap {
+      background: var(--bg-card) !important;
+      border-right: 1px solid var(--border-glass) !important;
+      box-shadow: none !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav .nav-btn {
+      border-radius: 10px !important;
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      padding: 9px 12px !important;
+      color: var(--text-secondary) !important;
+      transition: background-color 0.14s ease, color 0.14s ease !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav .nav-btn:hover {
+      background: var(--bg-glass-hover) !important;
+      color: var(--text-primary) !important;
+    }
+    body:not([data-cbt-active="1"]) .main-nav .nav-btn.active {
+      background: var(--bg-glass-hover) !important;
+      color: var(--text-primary) !important;
+      font-weight: 600 !important;
+      box-shadow: inset 3px 0 0 var(--accent) !important;
+    }
+    .v139-nav-group {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 12px 4px;
+      user-select: none;
+    }
+    .sidebar-collapsed .v139-nav-group {
+      display: none !important;
+    }
+  }
+  @media (max-width: 1023px) {
+    .v139-nav-group { display: none !important; }
+  }
+
+  /* 4. Refined Card, Button & Input Surfaces (zero harsh glow) */
+  body:not([data-cbt-active="1"]) .glass.card,
+  body:not([data-cbt-active="1"]) .kpi-box,
+  body:not([data-cbt-active="1"]) .v112-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    box-shadow: var(--shadow-glass) !important;
+    border-radius: 16px !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  @media (min-width: 641px) {
+    body:not([data-cbt-active="1"]) .glass.card {
+      padding: 20px 22px !important;
+    }
+  }
+  body:not([data-cbt-active="1"]) .btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease !important;
+  }
+  body:not([data-cbt-active="1"]) .btn:active:not(:disabled) {
+    transform: scale(0.985) !important;
+  }
+  body:not([data-cbt-active="1"]) .btn-primary {
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  html[data-theme="dark"] body:not([data-cbt-active="1"]) .btn-primary {
+    background: #e6edf3 !important;
+    color: #0d1117 !important;
+  }
+  html[data-theme="dark"] body:not([data-cbt-active="1"]) .btn-primary:hover:not(:disabled) {
+    background: #ffffff !important;
+  }
+  html[data-theme="light"] body:not([data-cbt-active="1"]) .btn-primary {
+    background: #111827 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="light"] body:not([data-cbt-active="1"]) .btn-primary:hover:not(:disabled) {
+    background: #1f2937 !important;
+  }
+  html[data-theme="sepia"] body:not([data-cbt-active="1"]) .btn-primary {
+    background: #4338ca !important;
+    color: #ffffff !important;
+  }
+
+  /* 5. Calm Greeting Header & Dismissible Beginner Tip */
+  #v139DashGreet {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .v139-greet-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0;
+  }
+  .v139-greet-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+  }
+  .v139-greet-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .v139-meta-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .v139-meta-pill strong { color: var(--text-primary); }
+
+  #v139WelcomeTip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--accent-glow);
+    color: var(--text-primary);
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  #v139WelcomeTip button {
+    flex-shrink: 0;
+  }
+
+  /* 6. Instant-Clarity 2-Column Bento Dashboard */
+  #v139DashGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 1024px) {
+    #v139DashGrid {
+      grid-template-columns: minmax(0, 1.62fr) minmax(270px, 1fr);
+      gap: 18px;
+    }
+  }
+  .v139-col-main,
+  .v139-col-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  /* Hero Focus Card inside Left Column */
+  #v139DashGrid #v119SmartHero {
+    margin: 0 !important;
+    padding: 20px 22px !important;
+    border-radius: 16px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-left: 3.5px solid var(--accent) !important;
+    box-shadow: var(--shadow-glass) !important;
+  }
+  #v139DashGrid #v119SmartHero .v119-hero-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+  }
+  #v139DashGrid #v119SmartHero .v119-hero-kicker {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--accent) !important;
+    margin-bottom: 5px !important;
+  }
+  #v139DashGrid #v119SmartHero .v119-hero-title {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-primary) !important;
+    line-height: 1.25 !important;
+  }
+  #v139DashGrid #v119SmartHero .v119-hero-sub {
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    margin-top: 5px !important;
+    line-height: 1.45 !important;
+  }
+  #v139DashGrid #v119SmartActionBtn {
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Study Plan inside Left Column */
+  #v139DashGrid #v135UnifiedPlanCard {
+    margin: 0 !important;
+    padding: 20px 22px !important;
+  }
+  #v139DashGrid .v135-plan-row {
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    background: var(--bg-base) !important;
+    border: 1px solid var(--border-glass) !important;
+  }
+  #v139DashGrid .v135-plan-row.done {
+    border-color: rgba(16, 185, 129, 0.30) !important;
+    background: rgba(16, 185, 129, 0.06) !important;
+  }
+
+  /* Compact 2x2 KPI Bento inside Right Column */
+  #v139DashGrid .grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  #v139DashGrid .kpi-box {
+    padding: 14px 15px !important;
+    border-radius: 14px !important;
+  }
+  #v139DashGrid .kpi-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+  }
+  #v139DashGrid .kpi-val {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-primary) !important;
+    margin-top: 4px !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #v139DashGrid .kpi-sub {
+    font-size: 11.5px !important;
+    color: var(--text-secondary) !important;
+    margin-top: 3px !important;
+  }
+  /* Hide tiny noisy gauge arc inside compact 2x2 bento for instant number clarity */
+  #v139DashGrid #v78Tier2Arc {
+    display: none !important;
+  }
+
+  /* Right Column Quick Jump Card */
+  #v139QuickJumpCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow-glass);
+  }
+  .v139-qj-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 10px 2px;
+  }
+  .v139-qj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v139-qj-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .v139-qj-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-glass-hover);
+  }
+  .v139-qj-meta {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+  .v139-qj-arrow {
+    color: var(--text-muted);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* 7. Comfortable Reading Width inside Active Practice, GS News & OWS */
+  @media (min-width: 900px) {
+    body:not([data-cbt-active="1"]) #dungeonStage .q-stem,
+    body:not([data-cbt-active="1"]) #dungeonStage .opt-grid,
+    body:not([data-cbt-active="1"]) #dungeonStage .solution-box {
+      max-width: 820px;
+    }
+    #gsLiveFeedList {
+      max-width: 820px;
+    }
+  }
+  body:not([data-cbt-active="1"]) .opt-btn {
+    border-radius: 12px !important;
+    min-height: 48px !important;
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
+    padding: 11px 14px !important;
+  }
+  body:not([data-cbt-active="1"]) .q-stem {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Hide duplicate Dashboard h1 since greeting owns the top visually (keep sr-only for a11y!) */
+  #tab-command > .v138-page-h1 {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Calm rounded sub-tabs bar */
+  .v137-subtabs,
+  .v138-subtabs,
+  .dash-subtabs {
+    border-radius: 12px !important;
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-glass) !important;
+  }
+
+  /* Drawer refinement */
+  details.v128-drawer {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 14px !important;
+  }
+  details.v128-drawer > summary {
+    padding: 13px 16px !important;
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+  }
+  details.v128-drawer > summary:hover {
+    color: var(--text-primary) !important;
+  }
+
+  /* Mobile spacing refinement */
+  @media (max-width: 640px) {
+    .v139-greet-title { font-size: 19px; }
+    #v139DashGrid #v119SmartHero { padding: 16px !important; }
+    #v139DashGrid #v119SmartHero .v119-hero-title { font-size: 17px !important; }
+    #v139DashGrid #v119SmartActionBtn { width: 100%; }
+    #v139DashGrid #v135UnifiedPlanCard { padding: 16px !important; }
+    #v139QuickJumpCard { padding: 14px; }
+    #v139WelcomeTip { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  /* Synchronized theme switching + Formula Sheet search width */
+  html.v139-theme-snap *,
+  html.v139-theme-snap *::before,
+  html.v139-theme-snap *::after {
+    transition-duration: 0.01ms !important;
+  }
+  #grimoireSearch {
+    min-width: 240px !important;
+  }
+  /* Crisp dark-mode left-border rounding fix on Smart Hero */
+  #v139DashGrid #v119SmartHero {
+    overflow: hidden;
+  }
+</style>
+
+<script id="v139StudioScript">
+(function() {
+  'use strict';
+
+  function getGreetingPrefix() {
+    const h = new Date().getHours();
+    if (h < 12) return 'Good morning';
+    if (h < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  /* 1. Subtle grouped labels inside Desktop Sidebar */
+  function organizeSidebarGroups() {
+    const nav = document.querySelector('nav.main-nav');
+    if (!nav || nav.querySelector('.v139-nav-group')) return;
+    const first = nav.querySelector('[data-tab="command"]');
+    const buildStart = nav.querySelector('[data-tab="arena"]');
+    if (first) {
+      const g1 = document.createElement('div');
+      g1.className = 'v139-nav-group';
+      g1.textContent = 'Study';
+      nav.insertBefore(g1, first);
+    }
+    if (buildStart) {
+      const g2 = document.createElement('div');
+      g2.className = 'v139-nav-group';
+      g2.textContent = 'Build & Revise';
+      nav.insertBefore(g2, buildStart);
+    }
+  }
+
+  /* 2. Compose the Calm 2-Column Bento Dashboard without breaking any existing IDs or handlers */
+  function buildBentoDashboard() {
+    const today = document.getElementById('dashPanel-today');
+    if (!today) return;
+
+    const hero = document.getElementById('v119SmartHero');
+    const plan = document.getElementById('v135UnifiedPlanCard');
+    const kpiGrid = Array.from(today.querySelectorAll(':scope > .grid-4, #v139DashGrid .grid-4'))
+      .find(el => el.querySelector('#kpiSolved'));
+    if (!hero && !plan) return;
+
+    // Greeting strip
+    let greet = document.getElementById('v139DashGreet');
+    if (!greet) {
+      greet = document.createElement('div');
+      greet.id = 'v139DashGreet';
+      today.insertBefore(greet, today.firstChild);
+    }
+    const name = ((window.state && window.state.hunterName) || 'Aspirant').trim() || 'Aspirant';
+    const targetStr = (window.state && window.state.targetExamDate) || localStorage.getItem('cgl_buddy_target_exam_date') || '2027-09-15';
+    const daysLeft = Math.max(0, Math.ceil((new Date(targetStr + 'T09:00:00').getTime() - Date.now()) / 86400000));
+    const streak = (window.state && Number(window.state.streak)) || 0;
+    const tierLbl = (window.state && window.state.tierMode === 'T2') ? 'Tier-2' : 'Tier-1';
+    const solved = (window.state && Number(window.state.totalSolved)) || 0;
+    const safeName = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    greet.innerHTML = `
+      <div>
+        <div class="v139-greet-title">${getGreetingPrefix()}, ${safeName}</div>
+        <div class="v139-greet-sub">One calm focus at a time — steady daily reps beat cramming.</div>
+      </div>
+      <div class="v139-greet-pills">
+        <span class="v139-meta-pill"><strong>${daysLeft}d</strong> to exam</span>
+        <span class="v139-meta-pill"><strong>${streak}d</strong> streak</span>
+        <span class="v139-meta-pill">${tierLbl}</span>
+      </div>
+    `;
+
+    // Dismissible 1-line beginner orientation hint (only for brand-new users)
+    let tip = document.getElementById('v139WelcomeTip');
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('cgl_v139_tip_dismissed') === '1'; } catch (_) {}
+    if (solved === 0 && !dismissed) {
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.id = 'v139WelcomeTip';
+        tip.innerHTML = `
+          <span><strong>New here?</strong> Start with the highlighted step below — your scores, streak, and analytics fill in automatically.</span>
+          <button type="button" class="btn btn-sm" id="v139DismissTipBtn">Got it</button>
+        `;
+        greet.insertAdjacentElement('afterend', tip);
+        tip.querySelector('#v139DismissTipBtn')?.addEventListener('click', () => {
+          try { localStorage.setItem('cgl_v139_tip_dismissed', '1'); } catch (_) {}
+          tip.remove();
+        });
+      }
+    } else if (tip) {
+      tip.remove();
+    }
+
+    // 2-Column Bento Grid wrapper
+    let grid = document.getElementById('v139DashGrid');
+    let mainCol, sideCol;
+    if (!grid) {
+      grid = document.createElement('div');
+      grid.id = 'v139DashGrid';
+      mainCol = document.createElement('div');
+      mainCol.className = 'v139-col-main';
+      sideCol = document.createElement('div');
+      sideCol.className = 'v139-col-side';
+      grid.appendChild(mainCol);
+      grid.appendChild(sideCol);
+      const anchor = tip || greet;
+      anchor.insertAdjacentElement('afterend', grid);
+    } else {
+      mainCol = grid.querySelector('.v139-col-main');
+      sideCol = grid.querySelector('.v139-col-side');
+    }
+
+    // Move live nodes into Bento slots cleanly (idempotent)
+    if (hero && hero.parentNode !== mainCol) mainCol.insertBefore(hero, mainCol.firstChild);
+    if (plan && plan.parentNode !== mainCol) mainCol.appendChild(plan);
+    if (kpiGrid && kpiGrid.parentNode !== sideCol) sideCol.insertBefore(kpiGrid, sideCol.firstChild);
+
+    // Quick Jump Card inside Right Column
+    const owsEl = document.getElementById('navOwsBadge');
+    const owsCnt = owsEl && owsEl.style.display !== 'none' ? (Number(owsEl.textContent) || 0) : 0;
+    const shEl = document.getElementById('navShadowBadge');
+    const shCnt = shEl && shEl.style.display !== 'none' ? (Number(shEl.textContent) || 0) : 0;
+
+    let qj = document.getElementById('v139QuickJumpCard');
+    if (!qj) {
+      qj = document.createElement('div');
+      qj.id = 'v139QuickJumpCard';
+      sideCol.appendChild(qj);
+    }
+    qj.innerHTML = `
+      <div class="v139-qj-title">Quick Jump</div>
+      <div class="v139-qj-list">
+        <button type="button" class="v139-qj-btn" data-v139-go="dungeon">
+          <span>Topic Practice<span class="v139-qj-meta">Focused chapter-by-chapter Qs</span></span>
+          <span class="v139-qj-arrow">→</span>
+        </button>
+        <button type="button" class="v139-qj-btn" data-v139-go="redgate">
+          <span>Daily Ranked Mock<span class="v139-qj-meta">${tierLbl} timed simulation</span></span>
+          <span class="v139-qj-arrow">→</span>
+        </button>
+        <button type="button" class="v139-qj-btn" data-v139-go="ows">
+          <span>Blackbook OWS<span class="v139-qj-meta">${owsCnt > 0 ? owsCnt + ' words ready today' : 'Daily vocab recall'}</span></span>
+          <span class="v139-qj-arrow">→</span>
+        </button>
+        ${shCnt > 0 ? `
+        <button type="button" class="v139-qj-btn" data-v139-go="shadows">
+          <span>Mistake Vault<span class="v139-qj-meta">${shCnt} mistake${shCnt === 1 ? '' : 's'} due</span></span>
+          <span class="v139-qj-arrow">→</span>
+        </button>` : ''}
+      </div>
+    `;
+    qj.querySelectorAll('[data-v139-go]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-v139-go');
+        if (typeof window.switchTab === 'function') window.switchTab(tab);
+        else document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.click();
+      });
+    });
+
+    // Ensure drawer stays cleanly below the Bento grid
+    const drawer = document.getElementById('v128MoreToday');
+    if (drawer && drawer.parentNode === today) {
+      today.appendChild(drawer);
+    }
+  }
+
+  function runV139() {
+    try { organizeSidebarGroups(); } catch (_) {}
+    try { buildBentoDashboard(); } catch (_) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      runV139();
+      setTimeout(runV139, 300);
+      setTimeout(runV139, 900);
+      setTimeout(runV139, 1700);
+    });
+  } else {
+    runV139();
+    setTimeout(runV139, 300);
+    setTimeout(runV139, 900);
+    setTimeout(runV139, 1700);
+  }
+  window.addEventListener('cgl:dash-update', () => setTimeout(buildBentoDashboard, 100));
+  if (typeof MutationObserver !== 'undefined') {
+    let _snapTimer = null;
+    new MutationObserver(() => {
+      document.documentElement.classList.add('v139-theme-snap');
+      clearTimeout(_snapTimer);
+      _snapTimer = setTimeout(() => document.documentElement.classList.remove('v139-theme-snap'), 60);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#tier1Btn, #tier2Btn, .nav-btn[data-tab="command"]')) {
+      setTimeout(buildBentoDashboard, 90);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

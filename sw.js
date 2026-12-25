@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v138-pro-ux';
+const CACHE = 'cgl-buddy-v139-studio-revamp';
 const MAX_RUNTIME_ENTRIES = 45;
 const NAV_TIMEOUT_MS = 4000;
 const CORE_ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png'];
