@@ -51,7 +51,8 @@ export interface LegacyCompatibleState {
     }>;
   }>;
   patternStats: Record<string, { mastered?: boolean }>;
-  owsProgress?: Record<string, { due?: string }>;
+  owsProgress?: Record<string, { due?: string; box?: number; reps?: number }>;
+  gymBestQpm?: number;
 }
 
 export interface LeaderboardRow {

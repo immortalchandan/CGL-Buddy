@@ -1,0 +1,429 @@
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Search, Volume2 } from 'lucide-react';
+import { useAppStore } from '@/store/useAppStore';
+import { getIstDateStr } from '@/lib/types';
+
+type OwsTuple = [number, string, string, string, number, number, number];
+interface VocabItem {
+  cat: string;
+  word: string;
+  meaning: string;
+  cue?: string;
+  ex?: string;
+  opts: string[];
+}
+
+async function loadOws(): Promise<OwsTuple[]> {
+  const r = await fetch('./data/ows.json');
+  if (!r.ok) throw new Error('Failed to load Blackbook OWS');
+  return (await r.json()) as OwsTuple[];
+}
+
+async function loadVocab(): Promise<VocabItem[]> {
+  const r = await fetch('./data/vocab.json');
+  if (!r.ok) throw new Error('Failed to load Vocab Vault');
+  return (await r.json()) as VocabItem[];
+}
+
+function speakWord(word: string, rate = 0.92) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-IN';
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  } catch {
+    // ignore
+  }
+}
+
+export function OwsPage() {
+  const { owsProgress = {}, recordOwsReview } = useAppStore();
+  const [tab, setTab] = useState<'study' | 'vocab' | 'bank'>('study');
+  const [cardIdx, setCardIdx] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [bankQuery, setBankQuery] = useState('');
+  const [bankLimit, setBankLimit] = useState(40);
+
+  // Vocab quiz state
+  const [vocabCat, setVocabCat] = useState('All');
+  const [vIdx, setVIdx] = useState(0);
+  const [vPicked, setVPicked] = useState<number | null>(null);
+
+  const { data: ows = [], isLoading: loadingOws } = useQuery({
+    queryKey: ['bank-ows'],
+    queryFn: loadOws,
+    staleTime: Infinity,
+  });
+
+  const { data: vocab = [], isLoading: loadingVocab } = useQuery({
+    queryKey: ['bank-vocab'],
+    queryFn: loadVocab,
+    enabled: tab === 'vocab',
+    staleTime: Infinity,
+  });
+
+  const today = getIstDateStr();
+  const dueCount = useMemo(
+    () => Object.values(owsProgress).filter((r) => r?.due && r.due <= today).length,
+    [owsProgress, today]
+  );
+  const memorizedCount = useMemo(
+    () => Object.values(owsProgress).filter((r) => (r?.box ?? 0) >= 5).length,
+    [owsProgress]
+  );
+
+  // Build study queue: due first, then new
+  const studyQueue = useMemo(() => {
+    const due = ows.filter((w) => {
+      const p = owsProgress[String(w[0])];
+      return p?.due && p.due <= today;
+    });
+    const fresh = ows.filter((w) => !owsProgress[String(w[0])]).slice(0, 20);
+    return due.length > 0 ? [...due, ...fresh] : fresh.length > 0 ? fresh : ows.slice(0, 20);
+  }, [ows, owsProgress, today]);
+
+  const currentCard = studyQueue[cardIdx % Math.max(1, studyQueue.length)];
+  const currentBox = currentCard ? owsProgress[String(currentCard[0])]?.box ?? 1 : 1;
+
+  const filteredBank = useMemo(() => {
+    const q = bankQuery.trim().toLowerCase();
+    if (!q) return ows;
+    return ows.filter(
+      (w) => w[1].toLowerCase().includes(q) || w[3].toLowerCase().includes(q)
+    );
+  }, [ows, bankQuery]);
+
+  const filteredVocab = useMemo(() => {
+    return vocabCat === 'All' ? vocab : vocab.filter((v) => v.cat === vocabCat);
+  }, [vocab, vocabCat]);
+
+  const curVocab = filteredVocab[vIdx % Math.max(1, filteredVocab.length)];
+  const vocabOpts = useMemo(() => {
+    if (!curVocab) return [];
+    // Deterministic rotate so correct option isn't always first
+    const shift = vIdx % curVocab.opts.length;
+    return curVocab.opts.map((text, origIdx) => ({ text, isCorrect: origIdx === 0 }))
+      .map((_, i, arr) => arr[(i + shift) % arr.length]);
+  }, [curVocab, vIdx]);
+
+  function rateCard(rating: 'forgot' | 'hard' | 'good') {
+    if (!currentCard) return;
+    recordOwsReview(String(currentCard[0]), rating);
+    setRevealed(false);
+    setCardIdx((i) => i + 1);
+  }
+
+  return (
+    <div className="page-enter space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold tracking-tight">Blackbook OWS</h1>
+          <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            One focused active-recall deck at a time.
+          </p>
+        </div>
+
+        <div
+          className="inline-flex flex-wrap gap-1 rounded-xl border p-1"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+          role="tablist"
+          aria-label="Blackbook OWS sections"
+        >
+          {([
+            ['study', 'Daily Study'],
+            ['vocab', 'Vocab Vault'],
+            ['bank', 'Word Bank'],
+          ] as const).map(([key, label]) => {
+            const on = tab === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setTab(key)}
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+                style={{
+                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
+                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Clean 3-KPI Strip */}
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className="studio-card p-3.5 text-center sm:text-left">
+          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+            Due Today
+          </div>
+          <div className="tabular-nums mt-0.5 text-xl font-bold">{dueCount || Math.min(15, ows.length)}</div>
+        </div>
+        <div className="studio-card p-3.5 text-center sm:text-left">
+          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+            Memorized
+          </div>
+          <div className="tabular-nums mt-0.5 text-xl font-bold">{memorizedCount}</div>
+        </div>
+        <div className="studio-card p-3.5 text-center sm:text-left">
+          <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+            Word Bank
+          </div>
+          <div className="tabular-nums mt-0.5 text-xl font-bold">{ows.length.toLocaleString()}</div>
+        </div>
+      </div>
+
+      {/* DAILY STUDY FLASHCARD */}
+      {tab === 'study' && (
+        <section className="studio-card mx-auto max-w-[660px] space-y-5 p-6 text-center sm:p-8">
+          {loadingOws || !currentCard ? (
+            <div className="h-36 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+          ) : (
+            <>
+              <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
+                <span className="tabular-nums">
+                  Repeated {currentCard[4]}× · {currentCard[2]}
+                </span>
+                <div className="flex items-center gap-1" aria-label={`Leitner Box ${currentBox} of 5`}>
+                  {[1, 2, 3, 4, 5].map((b) => (
+                    <span
+                      key={b}
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: b <= currentBox ? 'var(--accent)' : 'var(--surface-2)' }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2 py-2">
+                <p className="text-lg font-medium leading-relaxed sm:text-xl" style={{ textWrap: 'pretty' }}>
+                  {currentCard[3]}
+                </p>
+              </div>
+
+              {!revealed ? (
+                <button
+                  type="button"
+                  onClick={() => setRevealed(true)}
+                  className="btn-cta w-full rounded-xl py-3 text-sm font-semibold sm:w-auto sm:px-8"
+                >
+                  Reveal One Word
+                </button>
+              ) : (
+                <div className="space-y-4">
+                  <div
+                    className="flex flex-col items-center gap-2 rounded-xl border p-4"
+                    style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)' }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-bold tracking-tight">{currentCard[1]}</span>
+                      <button
+                        type="button"
+                        onClick={() => speakWord(currentCard[1])}
+                        className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                        aria-label={`Pronounce ${currentCard[1]}`}
+                      >
+                        <Volume2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      ({currentCard[2]})
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => rateCard('forgot')}
+                      className="btn-subtle rounded-xl py-2.5 text-xs font-bold"
+                      style={{ color: 'var(--danger)' }}
+                    >
+                      Forgot
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rateCard('hard')}
+                      className="btn-subtle rounded-xl py-2.5 text-xs font-bold"
+                      style={{ color: 'var(--warning)' }}
+                    >
+                      Hard
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rateCard('good')}
+                      className="btn-cta rounded-xl py-2.5 text-xs font-bold"
+                    >
+                      Knew It
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      )}
+
+      {/* VOCAB VAULT QUIZ */}
+      {tab === 'vocab' && (
+        <section className="studio-card mx-auto max-w-[660px] space-y-4 p-5 sm:p-6">
+          <div className="flex flex-wrap gap-1.5">
+            {['All', 'Idioms', 'Synonyms', 'Antonyms', 'Confusing'].map((c) => {
+              const on = vocabCat === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => { setVocabCat(c); setVIdx(0); setVPicked(null); }}
+                  className="rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                  style={{
+                    backgroundColor: on ? 'var(--cta-bg)' : 'var(--bg)',
+                    color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                    borderColor: on ? 'transparent' : 'var(--border)',
+                  }}
+                >
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+
+          {loadingVocab || !curVocab ? (
+            <div className="h-32 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+          ) : (
+            <div className="space-y-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+                  {curVocab.cat}
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <h2 className="text-xl font-bold">{curVocab.word}</h2>
+                  <button
+                    type="button"
+                    onClick={() => speakWord(curVocab.word)}
+                    className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                    aria-label={`Pronounce ${curVocab.word}`}
+                  >
+                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                {vocabOpts.map((opt, oi) => {
+                  let border = 'var(--border)';
+                  let bg = 'var(--bg)';
+                  if (vPicked !== null) {
+                    if (opt.isCorrect) { border = 'var(--success)'; bg = 'rgba(16,185,129,0.10)'; }
+                    else if (vPicked === oi) { border = 'var(--danger)'; bg = 'rgba(244,63,94,0.10)'; }
+                  }
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      disabled={vPicked !== null}
+                      onClick={() => setVPicked(oi)}
+                      className="w-full rounded-xl border px-3.5 py-2.5 text-left text-sm"
+                      style={{ borderColor: border, backgroundColor: bg }}
+                    >
+                      {opt.text}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {vPicked !== null && (
+                <div className="space-y-3 rounded-xl border p-3.5 text-xs leading-relaxed" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                  <div><strong>Meaning:</strong> {curVocab.meaning}</div>
+                  {curVocab.cue && <div><strong>Memory Cue:</strong> {curVocab.cue}</div>}
+                  {curVocab.ex && <div style={{ color: 'var(--text-secondary)' }}>“{curVocab.ex}”</div>}
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => { setVPicked(null); setVIdx((i) => i + 1); }}
+                      className="btn-cta rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+                    >
+                      Next Word →
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* WORD BANK */}
+      {tab === 'bank' && (
+        <section className="studio-card space-y-3 p-4 sm:p-5">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+              style={{ color: 'var(--text-muted)' }}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label="Search Blackbook OWS words"
+              placeholder="Search word or meaning…"
+              value={bankQuery}
+              onChange={(e) => { setBankQuery(e.target.value); setBankLimit(40); }}
+              className="input-studio w-full py-2 pl-9 pr-3 text-xs sm:max-w-sm"
+            />
+          </div>
+          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+            Showing {Math.min(bankLimit, filteredBank.length)} of {filteredBank.length} words
+          </div>
+          <div className="space-y-2">
+            {filteredBank.slice(0, bankLimit).map((w) => (
+              <div
+                key={w[0]}
+                className="flex items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[13.5px] font-bold">{w[1]}</span>
+                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{w[2]}</span>
+                    <span
+                      className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums"
+                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                    >
+                      {w[4]}R
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {w[3]}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => speakWord(w[1])}
+                  className="btn-subtle inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                  aria-label={`Pronounce ${w[1]}`}
+                >
+                  <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+          {filteredBank.length > bankLimit && (
+            <button
+              type="button"
+              onClick={() => setBankLimit((l) => l + 40)}
+              className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
+            >
+              Load 40 More ({filteredBank.length - bankLimit} left)
+            </button>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

@@ -5,12 +5,10 @@ import { AuthModal } from '@/components/AuthModal';
 import { Dashboard } from '@/pages/Dashboard';
 import { Mocks } from '@/pages/Mocks';
 import { PracticePage } from '@/pages/Practice';
-import {
-  MistakesPage,
-  OwsPage,
-  SpeedPage,
-  VaultPage,
-} from '@/pages/SecondaryPages';
+import { MistakesPage } from '@/pages/Mistakes';
+import { OwsPage } from '@/pages/Ows';
+import { SpeedPage } from '@/pages/Speed';
+import { VaultPage } from '@/pages/Vault';
 
 const queryClient = new QueryClient({
   defaultOptions: {

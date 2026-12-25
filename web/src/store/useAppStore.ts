@@ -29,6 +29,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   mockHistory: [],
   patternStats: {},
   owsProgress: {},
+  gymBestQpm: 0,
 };
 
 function readLegacyState(): LegacyCompatibleState {
@@ -45,6 +46,7 @@ function readLegacyState(): LegacyCompatibleState {
       mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
       patternStats: parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
       owsProgress: parsed.owsProgress && typeof parsed.owsProgress === 'object' ? parsed.owsProgress : {},
+      gymBestQpm: Number(parsed.gymBestQpm || 0),
     };
     if (merged.targetExamDate === '2027-02-15') merged.targetExamDate = '2027-09-15';
     return merged;
@@ -144,6 +146,10 @@ interface AppStore extends LegacyCompatibleState {
       sol: string;
     }>;
   }) => void;
+  recordOwsReview: (wordId: string, rating: 'forgot' | 'hard' | 'good') => void;
+  promoteShadow: (id: string) => void;
+  removeShadow: (id: string) => void;
+  setGymBestQpm: (qpm: number) => void;
 }
 
 const initial = readLegacyState();
@@ -312,5 +318,39 @@ export const useAppStore = create<AppStore>((set, get) => ({
     };
     writeLegacyPatch(patch);
     set(patch);
+  },
+
+  recordOwsReview: (wordId, rating) => {
+    const cur = get().owsProgress ?? {};
+    const prev = cur[wordId] ?? { box: 1, reps: 0 };
+    const box = rating === 'forgot' ? 1 : rating === 'hard' ? Math.max(1, prev.box ?? 1) : Math.min(5, (prev.box ?? 1) + 1);
+    const days = rating === 'forgot' ? 0 : rating === 'hard' ? 1 : [1, 2, 4, 8, 16][box - 1] ?? 16;
+    const nextDue = getIstDateStr(days);
+    const nextOws = { ...cur, [wordId]: { box, due: nextDue, reps: (prev.reps ?? 0) + 1 } };
+    writeLegacyPatch({ owsProgress: nextOws });
+    set({ owsProgress: nextOws });
+  },
+
+  promoteShadow: (id) => {
+    const now = Date.now();
+    const next = get().shadows.map((s) =>
+      s.id === id ? { ...s, level: Math.min(4, (s.level ?? 0) + 1), nextReviewTs: now + 24 * 3600 * 1000 * Math.pow(2, s.level ?? 0) } : s
+    );
+    writeLegacyPatch({ shadows: next });
+    set({ shadows: next });
+  },
+
+  removeShadow: (id) => {
+    const next = get().shadows.filter((s) => s.id !== id);
+    writeLegacyPatch({ shadows: next });
+    set({ shadows: next });
+  },
+
+  setGymBestQpm: (qpm) => {
+    const cur = get().gymBestQpm ?? 0;
+    if (qpm > cur) {
+      writeLegacyPatch({ gymBestQpm: qpm });
+      set({ gymBestQpm: qpm });
+    }
   },
 }));
