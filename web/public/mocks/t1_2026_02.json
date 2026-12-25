@@ -60,7 +60,7 @@
           "ans": 1,
           "shortcut": "New weight = Replaced + (N × ΔAvg) = 28 + (15 × 1.2) = 28 + 18 = 46 kg",
           "shortcutWhy": "Every one of the 15 parcels gained 1.2 kg on average, so the new parcel must bring 15 × 1.2 = 18 kg extra above 28 kg.",
-          "sol": "Total weight increase = 15 × 1.2 = 18 kg.\nWeight of new parcel = 28 + 18 = 46 kg."
+          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Total weight increase = 15 × 1.2 = 18 kg.\nWeight of new parcel = 28 + 18 = 46 kg.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 46 kg."
         },
         {
           "_dbId": "v86_m2_q04",
@@ -203,7 +203,7 @@
           "ans": 1,
           "shortcut": "Differences are +3, +6, +9, +12 ⇒ next difference is +15 ⇒ 41 + 15 = 56",
           "shortcutWhy": "Checking first differences immediately exposes multiples of 3 (+3, +6, +9, +12, +15).",
-          "sol": "14−11=3, 20−14=6, 29−20=9, 41−29=12. Next difference = 15 ⇒ 41 + 15 = 56."
+          "sol": "Concept: Reasoning — Number Series. Read carefully before computing or eliminating options.\nStep-by-Step: 14−11=3, 20−14=6, 29−20=9, 41−29=12. Next difference = 15 ⇒ 41 + 15 = 56.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 56."
         },
         {
           "_dbId": "v86_m2_r02",
@@ -254,7 +254,7 @@
           "ans": 1,
           "shortcut": "Total = Top + Bottom − 1 = 17 + 28 − 1 = 44",
           "shortcutWhy": "Subtracting 1 removes the double-counting of Rohan's own position.",
-          "sol": "Total candidates = 17 + 28 − 1 = 44."
+          "sol": "Concept: Reasoning — Order & Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: Total candidates = 17 + 28 − 1 = 44.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 44."
         },
         {
           "_dbId": "v86_m2_r05",
@@ -271,7 +271,7 @@
           "ans": 3,
           "shortcut": "6³=216, 7³=343, 8³=512, but 9³ = 729 (not 728) ⇒ 9 : 728",
           "shortcutWhy": "Knowing cubes up to 15 spots 9³ = 729 vs 728 in under 4 seconds.",
-          "sol": "6³ = 216, 7³ = 343, 8³ = 512. However, 9³ = 729 ≠ 728, so 9 : 728 is the odd pair."
+          "sol": "Concept: Reasoning — Odd One Out. Read carefully before computing or eliminating options.\nStep-by-Step: 6³ = 216, 7³ = 343, 8³ = 512. However, 9³ = 729 ≠ 728, so 9 : 728 is the odd pair.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 9 : 728."
         },
         {
           "_dbId": "v86_m2_r06",
@@ -339,7 +339,7 @@
           "ans": 0,
           "shortcut": "Rule: (Col 1 × Col 2) + Col 2? Check: 4×7+5=33; 5×6+5=35 ⇒ (A×B) + 5 ⇒ 8×5 + 5 = 45",
           "shortcutWhy": "Checking A×B against C (28→33 is +5; 30→35 is +5) reveals the constant +5 offset immediately.",
-          "sol": "Row 1: 4 × 7 + 5 = 33.\nRow 2: 5 × 6 + 5 = 35.\nRow 3: 8 × 5 + 5 = 45."
+          "sol": "Concept: Reasoning — Matrix / Missing Number. Read carefully before computing or eliminating options.\nStep-by-Step: Row 1: 4 × 7 + 5 = 33.\nRow 2: 5 × 6 + 5 = 35.\nRow 3: 8 × 5 + 5 = 45.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 45."
         },
         {
           "_dbId": "v86_m2_r10",
@@ -414,7 +414,7 @@
           "ans": 1,
           "shortcut": "Modal Active (must + V1) ⇒ Modal Passive (must + be + V3)",
           "shortcutWhy": "Modals never change tense or word ('must' stays 'must', never 'should') and simply insert 'be + V3'.",
-          "sol": "Active: must + inspect → Passive: must + be + inspected."
+          "sol": "Concept: English — Active-Passive. Read carefully before computing or eliminating options.\nStep-by-Step: Active: must + inspect → Passive: must + be + inspected.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Every incoming cargo container must be inspected by the customs authorities at the port.."
         },
         {
           "_dbId": "v86_m2_e04",
@@ -448,7 +448,7 @@
           "ans": 2,
           "shortcut": "Double C + Double M: A-CC-O-MM-O-D-A-T-I-O-N",
           "shortcutWhy": "Remembering 'two Cs and two Ms' (like two rooms in an accommodation) eliminates every misspelled distractor.",
-          "sol": "The correct spelling is 'Accommodation' (double c, double m)."
+          "sol": "Concept: English — Spelling. Read carefully before computing or eliminating options.\nStep-by-Step: The correct spelling is 'Accommodation' (double c, double m).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Accommodation."
         },
         {
           "_dbId": "v86_m2_e06",

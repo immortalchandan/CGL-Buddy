@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, CheckCircle2, Play, RefreshCw, XCircle } from 'lucide-react';
 import { CbtRunner, type CbtFinishedPayload } from '@/components/CbtRunner';
+import { SolutionCard } from '@/components/SolutionCard';
+import { renderMathText } from '@/lib/mathFormat';
 import {
   type BuiltMockPaper,
   buildCustomMockPaper,
@@ -51,6 +53,8 @@ export function Mocks() {
 
   // Active CBT & Report state (persisted so reload doesn't lose Post-Mock Report)
   const [activePaper, setActivePaper] = useState<BuiltMockPaper | null>(null);
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'skipped' | 'correct'>('all');
+  const [reviewSubj, setReviewSubj] = useState<string>('');
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
     try {
       const raw = localStorage.getItem(LAST_REPORT_KEY);
@@ -261,34 +265,98 @@ export function Mocks() {
         </section>
 
         <section className="studio-card space-y-3 p-5 sm:p-6">
-          <h2 className="text-sm font-bold">Question Review</h2>
-          <div className="space-y-3">
-            {report.items.slice(0, 40).map((it, idx) => {
-              const ok = it.userAns === it.question.ans;
+          {(() => {
+            const subjs = Array.from(new Set(report.items.map((it) => it.subject)));
+            const indexed = report.items.map((it, idx) => ({ it, idx }));
+            const filtered = indexed.filter(({ it }) => {
+              if (reviewSubj && it.subject !== reviewSubj) return false;
               const skipped = it.userAns === null;
-              return (
-                <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <span className="font-bold">Q{idx + 1} · {it.question.topic}</span>
-                    <span
-                      className="inline-flex items-center gap-1 font-semibold"
-                      style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
+              const ok = it.userAns === it.question.ans;
+              if (reviewFilter === 'wrong') return !skipped && !ok;
+              if (reviewFilter === 'skipped') return skipped;
+              if (reviewFilter === 'correct') return ok;
+              return true;
+            });
+            return (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold">
+                    Detailed Solutions ({filtered.length} of {report.items.length} Qs)
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      className="inline-flex rounded-lg border p-0.5"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                     >
-                      {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
-                    </span>
-                  </div>
-                  <p className="mb-2 text-[13px] font-medium leading-relaxed">{it.question.q}</p>
-                  <div className="space-y-0.5 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
-                    <div>Correct: <strong style={{ color: 'var(--success)' }}>{it.question.opts[it.question.ans]}</strong></div>
-                    {!skipped && !ok && (
-                      <div>Your pick: <strong style={{ color: 'var(--danger)' }}>{it.question.opts[it.userAns!]}</strong></div>
-                    )}
-                    {it.question.sol && <div className="mt-1 whitespace-pre-line opacity-90">{it.question.sol}</div>}
+                      {([
+                        ['all', 'All'],
+                        ['wrong', `Wrong (${report.wrong})`],
+                        ['skipped', `Skip (${report.skipped})`],
+                        ['correct', `Right (${report.correct})`],
+                      ] as const).map(([key, lbl]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setReviewFilter(key)}
+                          className="rounded-md px-2 py-1 text-[11px] font-semibold"
+                          style={{
+                            backgroundColor: reviewFilter === key ? 'var(--surface)' : 'transparent',
+                            color: reviewFilter === key ? 'var(--text)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                    <select
+                      aria-label="Filter review by subject"
+                      value={reviewSubj}
+                      onChange={(e) => setReviewSubj(e.target.value)}
+                      className="input-studio px-2.5 py-1 text-[11.5px]"
+                    >
+                      <option value="">All Subjects</option>
+                      {subjs.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+                <div className="space-y-3">
+                  {filtered.length === 0 ? (
+                    <p className="py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                      No questions match this filter.
+                    </p>
+                  ) : (
+                    filtered.map(({ it, idx }) => {
+                      const ok = it.userAns === it.question.ans;
+                      const skipped = it.userAns === null;
+                      return (
+                        <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-4 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                          <div className="mb-1.5 flex items-center justify-between gap-2">
+                            <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
+                            <span
+                              className="inline-flex items-center gap-1 font-semibold"
+                              style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
+                            >
+                              {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
+                            </span>
+                          </div>
+                          <p className="mb-2 whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(it.question.q)}</p>
+                          <div className="space-y-1 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                            <div>Correct: <strong style={{ color: 'var(--success)' }}>{renderMathText(it.question.opts[it.question.ans])}</strong></div>
+                            {!skipped && !ok && (
+                              <div>Your pick: <strong style={{ color: 'var(--danger)' }}>{renderMathText(it.question.opts[it.userAns!])}</strong></div>
+                            )}
+                            <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </>
+            );
+          })()}
         </section>
       </div>
     );
@@ -501,7 +569,17 @@ export function Mocks() {
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-[13.5px] font-semibold">{entry.title}</div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="truncate text-[13.5px] font-semibold">{entry.title}</span>
+                      {entry.id.includes('2027_15') && (
+                        <span
+                          className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                          style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                        >
+                          AI 2027 · Detailed Sols
+                        </span>
+                      )}
+                    </div>
                     <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
                       {entry.curatedCount ?? 100} Qs · {entry.yearTag || 'Tier-1'}
                     </div>

@@ -1,1 +1,1764 @@
-{"id":"t1_2027_09","title":"2027 Target Tier-1 · Mock 09","subtitle":"Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Arithmetic Speed, Core Reasoning, Grammar & Static GK","tier":"T1","yearTag":"2027 Target","patternGroup":"2027","curatedCount":100,"sections":[{"name":"Quantitative Aptitude","subject":"Quant","mins":15,"questions":[{"_dbId":"t1_2027_09_q1","subject":"Quant","topic":"Percentage","pattern":"Successive Percentage","patternId":"q27_m9_01","q":"The price of an article is increased by 15% and then decreased by 10%. What is the net percentage change?","opts":["3.5% increase","14","5.5% decrease","5% increase"],"ans":0,"shortcut":"a - b - ab/100 = 15 - 10 - 1.5","shortcutWhy":"Successive Percentage","sol":"Net % change = +15 - 10 - (15×10)/100 = 3.5%."},{"_dbId":"t1_2027_09_q2","subject":"Quant","topic":"Profit & Loss","pattern":"Equivalent Discount","patternId":"q27_m9_02","q":"Two successive discounts of 10% and 20% are equivalent to a single discount of:","opts":["28%","26%","30%","29.5%"],"ans":0,"shortcut":"d1 + d2 - d1·d2/100 = 28%","shortcutWhy":"Equivalent Discount","sol":"Equivalent discount = 10 + 20 - (10×20)/100 = 28%."},{"_dbId":"t1_2027_09_q3","subject":"Quant","topic":"Profit & Loss","pattern":"CP from SP","patternId":"q27_m9_03","q":"An article is sold for ₹460 at a profit of 15%. Find its cost price.","opts":["₹450","₹400","₹425","₹360"],"ans":1,"shortcut":"CP = SP × 100/(100+15)","shortcutWhy":"CP from SP","sol":"CP = 460 × 100 / 115 = ₹400."},{"_dbId":"t1_2027_09_q4","subject":"Quant","topic":"Simple Interest","pattern":"SI Direct","patternId":"q27_m9_04","q":"Find the simple interest on ₹4000 at 6% per annum for 3 years.","opts":["₹960","₹840","₹720","₹620"],"ans":2,"shortcut":"SI = PRT/100 = 4000×6×3/100","shortcutWhy":"SI Direct","sol":"SI = (4000 × 6 × 3) / 100 = ₹720."},{"_dbId":"t1_2027_09_q5","subject":"Quant","topic":"Compound Interest","pattern":"CI - SI for 2 Years","patternId":"q27_m9_05","q":"What is the difference between compound interest and simple interest on ₹5000 at 10% per annum for 2 years?","opts":["₹45","₹60","₹100","₹50"],"ans":3,"shortcut":"Diff = P(R/100)² = 5000×(10/100)²","shortcutWhy":"CI - SI for 2 Years","sol":"For 2 years, CI − SI = P(R/100)² = 5000 × (10/100)² = ₹50."},{"_dbId":"t1_2027_09_q6","subject":"Quant","topic":"Ratio","pattern":"Sum & Ratio Split","patternId":"q27_m9_06","q":"Two numbers are in the ratio 3:5. If their sum is 96, find the larger number.","opts":["48","60","72","36"],"ans":1,"shortcut":"Larger = 96 × 5/8","shortcutWhy":"Sum & Ratio Split","sol":"1 unit = 96/(3+5) = 12. Larger number = 5 × 12 = 60."},{"_dbId":"t1_2027_09_q7","subject":"Quant","topic":"Average","pattern":"New Member Included","patternId":"q27_m9_07","q":"The average of 5 numbers is 24. When one more number is included, the average increases by 2. Find the newly included number.","opts":["38","34","36","14"],"ans":2,"shortcut":"New = Old Avg + (n+1)×Inc = 24 + 6×2","shortcutWhy":"New Member Included","sol":"New number = 24 + (5+1)×2 = 24 + 12 = 36."},{"_dbId":"t1_2027_09_q8","subject":"Quant","topic":"Time & Work","pattern":"Combined Work","patternId":"q27_m9_08","q":"A can complete a piece of work in 12 days and B can complete it in 24 days. Working together, in how many days will they finish it?","opts":["10 days","12 days","18 days","8 days"],"ans":3,"shortcut":"ab/(a+b) = (12×24)/(36)","shortcutWhy":"Combined Work","sol":"Together = (12×24)/(12+24) = 288/36 = 8 days."},{"_dbId":"t1_2027_09_q9","subject":"Quant","topic":"Pipe & Cistern","pattern":"Inlet & Outlet Together","patternId":"q27_m9_09","q":"Pipe A can fill a tank in 10 hours and Pipe B can empty it in 15 hours. If both are opened together, in how many hours will the empty tank be filled?","opts":["26 hours","30 hours","35 hours","25 hours"],"ans":1,"shortcut":"ab/(b-a) = (10×15)/(5)","shortcutWhy":"Inlet & Outlet Together","sol":"Net rate = 1/10 - 1/15 = 5/150. Time = 150/5 = 30 hours."},{"_dbId":"t1_2027_09_q10","subject":"Quant","topic":"Time & Distance","pattern":"Average Speed (Equal Distance)","patternId":"q27_m9_10","q":"A car travels from city A to city B at 40 km/h and returns from B to A at 60 km/h. Find its average speed for the whole journey.","opts":["48 km/h","50 km/h","44 km/h","54 km/h"],"ans":0,"shortcut":"2xy/(x+y) = 2×40×60/100","shortcutWhy":"Average Speed (Equal Distance)","sol":"Average speed = 2×40×60/(40+60) = 48 km/h."},{"_dbId":"t1_2027_09_q11","subject":"Quant","topic":"Train","pattern":"Train Crossing Pole","patternId":"q27_m9_11","q":"A train 180 m long is running at a speed of 54 km/h. How many seconds will it take to cross a stationary pole?","opts":["18 sec","15 sec","10 sec","12 sec"],"ans":3,"shortcut":"54 km/h = 15 m/s → 180/15","shortcutWhy":"Train Crossing Pole","sol":"Speed = 54 × 5/18 = 15 m/s. Time = 180/15 = 12 seconds."},{"_dbId":"t1_2027_09_q12","subject":"Quant","topic":"Boat & Stream","pattern":"Upstream Time","patternId":"q27_m9_12","q":"The speed of a boat in still water is 12 km/h and the speed of the stream is 3 km/h. How many hours will it take to go 45 km upstream?","opts":["3 hours","4 hours","6 hours","5 hours"],"ans":3,"shortcut":"Upstream speed = 12-3 = 9 km/h","shortcutWhy":"Upstream Time","sol":"Upstream speed = 12 - 3 = 9 km/h. Time = 45/9 = 5 hours."},{"_dbId":"t1_2027_09_q13","subject":"Quant","topic":"Mixture & Alligation","pattern":"Equalizing Ratio","patternId":"q27_m9_13","q":"A 60-litre mixture contains milk and water in the ratio 3:2. How many litres of water must be added to make the ratio 1:1?","opts":["24 litres","12 litres","9 litres","16 litres"],"ans":1,"shortcut":"Milk=36L, Water=24L → add 36-24","shortcutWhy":"Equalizing Ratio","sol":"Milk = 36 L, Water = 24 L. To make ratio 1:1, water needed = 36 - 24 = 12 litres."},{"_dbId":"t1_2027_09_q14","subject":"Quant","topic":"Age","pattern":"Ratio & Difference","patternId":"q27_m9_14","q":"The present ages of A and B are in the ratio 3:5. If B is 12 years older than A, what will be A's age after 5 years?","opts":["18 years","28 years","35 years","23 years"],"ans":3,"shortcut":"1 unit = 12/2 = 6 → A = 18+5","shortcutWhy":"Ratio & Difference","sol":"Difference = (5-3) units = 12 ⇒ 1 unit = 6. Present age of A = 18. After 5 yrs = 23 years."},{"_dbId":"t1_2027_09_q15","subject":"Quant","topic":"Partnership","pattern":"Equal Time Profit Split","patternId":"q27_m9_15","q":"A and B invest ₹20000 and ₹30000 respectively in a business for 1 year. If the total profit is ₹5000, find A's share.","opts":["₹1500","₹3000","₹2000","14"],"ans":2,"shortcut":"Ratio = 2:3 → 5000×2/5","shortcutWhy":"Equal Time Profit Split","sol":"Investment ratio = 2:3. A's share = 5000 × 2/(2+3) = ₹2000."},{"_dbId":"t1_2027_09_q16","subject":"Quant","topic":"Number System","pattern":"Successive Remainder","patternId":"q27_m9_16","q":"A number when divided by 12 leaves a remainder of 7. What will be the remainder when the same number is divided by 4?","opts":["14","3","0","1"],"ans":1,"shortcut":"4 divides 12 → just divide 7 by 4","shortcutWhy":"Successive Remainder","sol":"Since 4 is a factor of 12, divide remainder 7 by 4: 7 = 1×4 + 3. Remainder = 3."},{"_dbId":"t1_2027_09_q17","subject":"Quant","topic":"LCM & HCF","pattern":"Product = LCM × HCF","patternId":"q27_m9_17","q":"The HCF and LCM of two numbers are 6 and 36 respectively. If one of the numbers is 12, find the other number.","opts":["12","18","24","14"],"ans":1,"shortcut":"Other = (HCF × LCM) / First = (6×36)/12","shortcutWhy":"Product = LCM × HCF","sol":"Second number = (6 × 36) / 12 = 18."},{"_dbId":"t1_2027_09_q18","subject":"Quant","topic":"Algebra","pattern":"x + 1/x Identity","patternId":"q27_m9_18","q":"If x + 1/x = 5, find the value of x² + 1/x².","opts":["23","21","25","27"],"ans":0,"shortcut":"k² − 2 = 5² − 2 = 23","shortcutWhy":"x + 1/x Identity","sol":"x² + 1/x² = (x + 1/x)² − 2 = 5² − 2 = 23."},{"_dbId":"t1_2027_09_q19","subject":"Quant","topic":"Algebra","pattern":"x³ + 1/x³ Identity","patternId":"q27_m9_19","q":"If a + 1/a = 3, what is the value of a³ + 1/a³?","opts":["18","36","27","21"],"ans":0,"shortcut":"k³ − 3k = 3³ − 3(3) = 18","shortcutWhy":"x³ + 1/x³ Identity","sol":"a³ + 1/a³ = k³ − 3k = 27 − 9 = 18."},{"_dbId":"t1_2027_09_q20","subject":"Quant","topic":"Trigonometry","pattern":"Right Triangle Ratio","patternId":"q27_m9_20","q":"If sin θ = 3/5 (0° < θ < 90°), find the value of tan θ.","opts":["3/4","4/5","4/3","5/4"],"ans":0,"shortcut":"Triplet (3,4,5) → tan θ = P/B = 3/4","shortcutWhy":"Right Triangle Ratio","sol":"Base = √(5² − 3²) = 4. Hence tan θ = P/B = 3/4 = 3/4."},{"_dbId":"t1_2027_09_q21","subject":"Quant","topic":"Geometry","pattern":"Regular Polygon Interior Angle","patternId":"q27_m9_21","q":"What is the measure of each interior angle of a regular polygon with 6 sides?","opts":["108°","120°","60°","130°"],"ans":1,"shortcut":"180° − 360°/6 = 120°","shortcutWhy":"Regular Polygon Interior Angle","sol":"Each exterior angle = 360°/6 = 60°. Interior angle = 180° − 60° = 120°."},{"_dbId":"t1_2027_09_q22","subject":"Quant","topic":"Geometry","pattern":"Chord Distance from Center","patternId":"q27_m9_22","q":"In a circle of radius 5 cm, a chord is at a distance of 3 cm from the center. Find the length of the chord.","opts":["4 cm","12 cm","8 cm","6 cm"],"ans":2,"shortcut":"Half-chord = √(5²−3²) = 4 → Chord = 8","shortcutWhy":"Chord Distance from Center","sol":"Half-chord = √(5² − 3²) = 4 cm. Full chord = 2 × 4 = 8 cm."},{"_dbId":"t1_2027_09_q23","subject":"Quant","topic":"Mensuration 2D & 3D","pattern":"Cylinder Volume","patternId":"q27_m9_23","q":"Find the volume of a right circular cylinder of radius 7 cm and height 10 cm. (Use π = 22/7)","opts":["770 cm³","1386 cm³","1540 cm³","1760 cm³"],"ans":2,"shortcut":"V = (22/7)×7²×10 = 1540","shortcutWhy":"Cylinder Volume","sol":"Volume = πr²h = (22/7) × 7 × 7 × 10 = 1540 cm³."},{"_dbId":"t1_2027_09_q24","subject":"Quant","topic":"Co-ordinate Geometry","pattern":"Distance Formula","patternId":"q27_m9_24","q":"Find the distance between points A(1, 2) and B(4, 6).","opts":["14","7 units","5 units","4 units"],"ans":2,"shortcut":"Triplet (3,4,5) → 5","shortcutWhy":"Distance Formula","sol":"d = √((3)² + (4)²) = √(25) = 5 units."},{"_dbId":"t1_2027_09_q25","subject":"Quant","topic":"Statistics & Probability","pattern":"Empirical Mode Formula","patternId":"q27_m9_25","q":"In a moderately skewed distribution, if the mean is 20 and the median is 22, find the mode.","opts":["28","24","21","26"],"ans":3,"shortcut":"Mode = 3·Median − 2·Mean = 3(22) − 2(20)","shortcutWhy":"Empirical Mode Formula","sol":"Mode = 3 × Median − 2 × Mean = 3×22 − 2×20 = 66 − 40 = 26."}]},{"name":"General Intelligence & Reasoning","subject":"Reasoning","mins":15,"questions":[{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'LOGIC' is coded as 'MQJMH'. How will 'BRAIN' be coded in the same language?","opts":["DVGQX","CSBJO","DTCKP","CTDMS"],"ans":3,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. BRAIN → CTDMS.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r1"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'STUDY' is coded as 'TVXHD'. How will 'FOCUS' be coded in the same language?","opts":["GQFYX","HSICC","GPDVT","HQEWU"],"ans":0,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. FOCUS → GQFYX.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r2"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'SCORE' is coded as 'TERVJ'. How will 'RANKS' be coded in the same language?","opts":["TETSC","SCQOX","SBOLT","TCPMU"],"ans":1,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. RANKS → SCQOX.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r3"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'TRAIN' is coded as 'UTDMS'. How will 'TRACK' be coded in the same language?","opts":["VVGKU","USBDL","UTDGP","VTCEM"],"ans":2,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. TRACK → UTDGP.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r4"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'POWER' is coded as 'QQZIW'. How will 'FORCE' be coded in the same language?","opts":["HSXKO","GPSDF","HQTEG","GQUGJ"],"ans":3,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. FORCE → GQUGJ.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r5"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'LIGHT' is coded as 'MKJLY'. How will 'LASER' be coded in the same language?","opts":["MCVIW","NEYMB","MBTFS","NCUGT"],"ans":0,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. LASER → MCVIW.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r6"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'CLOCK' is coded as 'DNRGP'. How will 'WATCH' be coded in the same language?","opts":["YEZKR","XCWGM","XBUDI","YCVEJ"],"ans":1,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. WATCH → XCWGM.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r7"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'PAPER' is coded as 'QCSIW'. How will 'SHEET' be coded in the same language?","opts":["ULKMD","TIFFU","TJHIY","UJGGV"],"ans":2,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. SHEET → TJHIY.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r8"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'PRIME' is coded as 'QTLQJ'. How will 'DIGIT' be coded in the same language?","opts":["FMMQD","EJHJU","FKIKV","EKJMY"],"ans":3,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. DIGIT → EKJMY.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r9"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'GRAPH' is coded as 'HTDTM'. How will 'CHART' be coded in the same language?","opts":["DJDVY","ELGZD","DIBSU","EJCTV"],"ans":0,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. CHART → DJDVY.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r10"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'CLOUD' is coded as 'DNRYI'. How will 'STORM' be coded in the same language?","opts":["UXUZW","TVRVR","TUPSN","UVQTO"],"ans":1,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. STORM → TVRVR.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r11"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'EARTH' is coded as 'FCUXM'. How will 'OCEAN' be coded in the same language?","opts":["QGKIX","PDFBO","PEHES","QEGCP"],"ans":2,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. OCEAN → PEHES.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r12"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'SWIFT' is coded as 'TYLJY'. How will 'QUICK' be coded in the same language?","opts":["SYOKU","RVJDL","SWKEM","RWLGP"],"ans":3,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. QUICK → RWLGP.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r13"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'SMART' is coded as 'TODVY'. How will 'SHARP' be coded in the same language?","opts":["TJDVU","ULGZZ","TIBSQ","UJCTR"],"ans":0,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. SHARP → TJDVU.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r14"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Progressive Shift","q":"In a certain code language, 'CROWN' is coded as 'DTRAS'. How will 'ROYAL' be coded in the same language?","opts":["TSEIV","SQBEQ","SPZBM","TQACN"],"ans":1,"sol":"Progressive shift (+1, +2, +3, +4, +5) on each letter. ROYAL → SQBEQ.","shortcut":"Progressive shift: +1, +2, +3, +4, +5","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r15"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'KING' is written as 'PRMT'. How will 'GOLD' be written in that code?","opts":["UMPX","SKNV","TLOW","WOLT"],"ans":2,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). GOLD → TLOW.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r16"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'MIND' is written as 'NRMW'. How will 'SOUL' be written in that code?","opts":["IMGP","GKEN","OFLH","HLFO"],"ans":3,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SOUL → HLFO.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r17"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'TEST' is written as 'GVHG'. How will 'EXAM' be written in that code?","opts":["VCZN","WDAO","UBYM","NZCV"],"ans":0,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). EXAM → VCZN.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r18"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'BOOK' is written as 'YLLP'. How will 'NOTE' be written in that code?","opts":["NMHW","MLGV","LKFU","VGLM"],"ans":1,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). NOTE → MLGV.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r19"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'STAR' is written as 'HGZI'. How will 'MOON' be written in that code?","opts":["OMMN","MKKL","NLLM","MLLN"],"ans":2,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). MOON → NLLM.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r20"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'TIME' is written as 'GRNV'. How will 'ZONE' be written in that code?","opts":["BMNW","ZKLU","VMLA","ALMV"],"ans":3,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). ZONE → ALMV.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r21"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'CODE' is written as 'XLWV'. How will 'DATA' be written in that code?","opts":["WZGZ","XAHA","VYFY","ZGZW"],"ans":0,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). DATA → WZGZ.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r22"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'FAST' is written as 'UZHG'. How will 'SLOW' be written in that code?","opts":["IPME","HOLD","GNKC","DLOH"],"ans":1,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SLOW → HOLD.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r23"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'GAME' is written as 'TZNV'. How will 'PLAY' be written in that code?","opts":["LPAC","JNYA","KOZB","BZOK"],"ans":2,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). PLAY → KOZB.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r24"},{"subject":"Reasoning","topic":"Coding-Decoding","pattern":"Opposite Letter Pair","q":"In a certain code language, 'WORK' is written as 'DLIP'. How will 'TASK' be written in that code?","opts":["HAIQ","FYGO","PHZG","GZHP"],"ans":3,"sol":"Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). TASK → GZHP.","shortcut":"Opposite letter pair (27 - pos)","shortcutWhy":"Coding-Decoding","_dbId":"t1_2027_09_r25"}]},{"name":"English Comprehension","subject":"English","mins":15,"questions":[{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nHe said, \"If I had more time, I would attempt all mocks.\"","opts":["He said that if he has more time, he would attempt all mocks.","He said that if he had more time, he will attempt all mocks.","He said that if he had more time, he would attempt all mocks.","He said that if he had had more time, he would attempt all mocks."],"ans":2,"sol":"Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech. Correct indirect: He said that if he had more time, he would attempt all mocks.","shortcut":"Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e1"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nThe librarian said to us, \"Maintain strict silence inside.\"","opts":["The librarian instructed us maintaining strict silence inside.","The librarian told us that maintain strict silence inside.","The librarian instructed to us to maintain strict silence inside.","The librarian instructed us to maintain strict silence inside."],"ans":3,"sol":"Imperative → 'instructed + obj + to + V1'. Correct indirect: The librarian instructed us to maintain strict silence inside.","shortcut":"Imperative → 'instructed + obj + to + V1'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e2"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nShe said to me, \"Whose notebook is lying on the desk?\"","opts":["She asked me whose notebook was lying on the desk.","She asked me whose notebook is lying on the desk.","She asked me whose notebook had been lying on the desk.","She asked me that whose notebook was lying on the desk."],"ans":0,"sol":"Present Continuous → Past Continuous; no 'that' before 'whose'. Correct indirect: She asked me whose notebook was lying on the desk.","shortcut":"Present Continuous → Past Continuous; no 'that' before 'whose'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e3"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nDeepak said, \"I shall certainly clear Tier-2 this year.\"","opts":["Deepak said that he should certainly clear Tier-2 this year.","Deepak said that he would certainly clear Tier-2 that year.","Deepak said that he shall certainly clear Tier-2 that year.","Deepak said that he will certainly clear Tier-2 that year."],"ans":1,"sol":"First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'. Correct indirect: Deepak said that he would certainly clear Tier-2 that year.","shortcut":"First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e4"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nMy father said, \"Work hard if you want to succeed.\"","opts":["My father advised me to work hard if I want to succeed.","My father said to me work hard if I wanted to succeed.","My father advised me to work hard if I wanted to succeed.","My father advised me that I work hard if I wanted to succeed."],"ans":2,"sol":"Imperative + conditional clause → 'to + V1' + Simple Present → Simple Past. Correct indirect: My father advised me to work hard if I wanted to succeed.","shortcut":"Imperative + conditional clause → 'to + V1' + Simple Present → Simple Past.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e5"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nThe traveler said, \"Where is the nearest metro station?\"","opts":["The traveler inquired where was the nearest metro station.","The traveler inquired where the nearest metro station is.","The traveler inquired that where the nearest metro station was.","The traveler inquired where the nearest metro station was."],"ans":3,"sol":"Wh-question → assertive order ('where + subject + was'). Correct indirect: The traveler inquired where the nearest metro station was.","shortcut":"Wh-question → assertive order ('where + subject + was').","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e6"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nShe said, \"Thank you for sharing the revision notes.\"","opts":["She thanked me for sharing the revision notes.","She said thank you to me for sharing the revision notes.","She thanked to me for sharing the revision notes.","She told thank you for sharing the revision notes."],"ans":0,"sol":"'Thank you' → 'thanked + object + for ...'. Correct indirect: She thanked me for sharing the revision notes.","shortcut":"'Thank you' → 'thanked + object + for ...'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e7"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nHe said, \"I need not buy another grammar book.\"","opts":["He said that he needed not buy another grammar book.","He said that he need not buy another grammar book.","He said that he does not need buy another grammar book.","He said that he had not needed to buy another grammar book."],"ans":1,"sol":"Modal 'need not' remains 'need not' in indirect speech. Correct indirect: He said that he need not buy another grammar book.","shortcut":"Modal 'need not' remains 'need not' in indirect speech.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e8"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nThe coach said, \"Let them practice for another hour.\"","opts":["The coach suggested that they should practice for another hour.","The coach ordered that let them practice for another hour.","The coach said that they might be allowed to practice for another hour.","The coach told them that practice for another hour."],"ans":2,"sol":"'Let them...' (permission) → 'said that they might be allowed to + V1'. Correct indirect: The coach said that they might be allowed to practice for another hour.","shortcut":"'Let them...' (permission) → 'said that they might be allowed to + V1'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e9"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nAsha said to Dev, \"Have a safe journey back home!\"","opts":["Asha told Dev to have a safe journey back home.","Asha asked Dev to have a safe journey back home.","Asha exclaimed Dev a safe journey back home.","Asha wished Dev a safe journey back home."],"ans":3,"sol":"Good wishes → 'wished + object + noun phrase'. Correct indirect: Asha wished Dev a safe journey back home.","shortcut":"Good wishes → 'wished + object + noun phrase'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e10"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nHe said, \"Here lies the secret of high accuracy.\"","opts":["He said that there lay the secret of high accuracy.","He said that here lay the secret of high accuracy.","He said that there lies the secret of high accuracy.","He said that there had lain the secret of high accuracy."],"ans":0,"sol":"'Here' → 'there'; Simple Present 'lies' → Simple Past 'lay'. Correct indirect: He said that there lay the secret of high accuracy.","shortcut":"'Here' → 'there'; Simple Present 'lies' → Simple Past 'lay'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e11"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nShe said, \"I will be waiting at the library gate.\"","opts":["She said that she will be waiting at the library gate.","She said that she would be waiting at the library gate.","She said that she was waiting at the library gate.","She said that she would have been waiting at the library gate."],"ans":1,"sol":"Future Continuous ('will be + V-ing') → 'would be + V-ing'. Correct indirect: She said that she would be waiting at the library gate.","shortcut":"Future Continuous ('will be + V-ing') → 'would be + V-ing'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e12"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nThe teacher asked, \"Who broke the laboratory beaker?\"","opts":["The teacher asked who broke the laboratory beaker.","The teacher asked that who had broken the laboratory beaker.","The teacher asked who had broken the laboratory beaker.","The teacher asked who has broken the laboratory beaker."],"ans":2,"sol":"Simple Past 'broke' → Past Perfect 'had broken'. Correct indirect: The teacher asked who had broken the laboratory beaker.","shortcut":"Simple Past 'broke' → Past Perfect 'had broken'.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e13"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nNitin said, \"I used to wake up at five every morning.\"","opts":["Nitin said that he had used to wake up at five every morning.","Nitin said that he uses to wake up at five every morning.","Nitin said that he would used to wake up at five every morning.","Nitin said that he used to wake up at five every morning."],"ans":3,"sol":"'used to' does not change in indirect speech. Correct indirect: Nitin said that he used to wake up at five every morning.","shortcut":"'used to' does not change in indirect speech.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e14"},{"subject":"English","topic":"Direct & Indirect Narration","pattern":"Narration Transformation","q":"Select the correct indirect form of the given sentence:\nThe announcement said, \"The train has arrived on platform four.\"","opts":["The announcement said that the train had arrived on platform four.","The announcement said that the train has arrived on platform four.","The announcement said that the train arrived on platform four.","The announcement said that the train was arriving on platform four."],"ans":0,"sol":"Present Perfect → Past Perfect. Correct indirect: The announcement said that the train had arrived on platform four.","shortcut":"Present Perfect → Past Perfect.","shortcutWhy":"Direct & Indirect Narration","_dbId":"t1_2027_09_e15"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nNeither the captain (A) / nor the players (B) / was ready for (C) / the sudden rain delay. (D)","opts":["Neither the captain","nor the players","the sudden rain delay.","was ready for"],"ans":3,"sol":"Rule of Proximity: with 'Neither...nor', verb agrees with the nearer subject ('players' → 'were ready for').","shortcut":"Rule of Proximity","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e16"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nOne of the most (A) / prestigious central ministry (B) / has revised its (C) / recruitment norms recently. (D)","opts":["prestigious central ministry","One of the most","has revised its","recruitment norms recently."],"ans":0,"sol":"'One of the' is ALWAYS followed by a plural noun ('ministries') and singular verb ('has').","shortcut":"'One of the' is ALWAYS followed by a plural noun ('ministries') and singular verb ('has').","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e17"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nScarcely had the invigilator (A) / distributed the test booklets (B) / than the fire alarm (C) / began ringing loudly. (D)","opts":["Scarcely had the invigilator","than the fire alarm","distributed the test booklets","began ringing loudly."],"ans":1,"sol":"'Scarcely/Hardly' always pairs with 'when/before', never 'than' ('No sooner' pairs with 'than').","shortcut":"'Scarcely/Hardly' always pairs with 'when/before', never 'than' ('No sooner' pairs with 'than').","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e18"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nHe is senior than (A) / all other analysts (B) / in the regional (C) / audit division. (D)","opts":["all other analysts","in the regional","He is senior than","audit division."],"ans":2,"sol":"Latin comparatives (senior, junior, superior, inferior, prior, prefer) take 'to', never 'than'.","shortcut":"Latin comparatives (senior, junior, superior, inferior, prior, prefer) take 'to', never 'than'.","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e19"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nUnless you do not (A) / practice timed mocks regularly, (B) / you will struggle (C) / with sectional speed. (D)","opts":["practice timed mocks regularly,","you will struggle","with sectional speed.","Unless you do not"],"ans":3,"sol":"'Unless' is already negative; never use 'not' in the same clause ('Unless you practice...').","shortcut":"'Unless' is already negative; never use 'not' in the same clause ('Unless you practice...').","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e20"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nIt is high time (A) / that the candidates (B) / start revising their (C) / weak geometry chapters. (D)","opts":["start revising their","It is high time","that the candidates","weak geometry chapters."],"ans":0,"sol":"'It is high time + subject' always takes Simple Past (V2): 'started revising'.","shortcut":"'It is high time + subject' always takes Simple Past (V2)","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e21"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nThe committee along with (A) / its technical advisors (B) / have finalized the (C) / new exam blueprint. (D)","opts":["The committee along with","have finalized the","its technical advisors","new exam blueprint."],"ans":1,"sol":"With 'along with / as well as / together with', verb agrees with the first subject ('The committee' → 'has').","shortcut":"With 'along with / as well as / together with', verb agrees with the first subject ('The committee' → 'has').","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e22"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nWalk carefully lest (A) / you may slip (B) / on the wet (C) / marble staircase. (D)","opts":["Walk carefully lest","on the wet","you may slip","marble staircase."],"ans":2,"sol":"'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.","shortcut":"'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e23"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nHad he studied (A) / the NCERT tables carefully, (B) / he would not miss (C) / those three GS questions. (D)","opts":["Had he studied","the NCERT tables carefully,","those three GS questions.","he would not miss"],"ans":3,"sol":"Type-3 Conditional: 'Had + V3' pairs with 'would have + V3' ('would not have missed').","shortcut":"Type-3 Conditional","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e24"},{"subject":"English","topic":"Error Spotting & Grammar","pattern":"Grammar Rules","q":"Identify the segment in the sentence that contains a grammatical error:\nShe prefers solving (A) / coordinate geometry problems (B) / than memorizing (C) / lengthy historical dates. (D)","opts":["than memorizing","She prefers solving","coordinate geometry problems","lengthy historical dates."],"ans":0,"sol":"'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').","shortcut":"'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').","shortcutWhy":"Error Spotting & Grammar","_dbId":"t1_2027_09_e25"}]},{"name":"General Awareness","subject":"GA","mins":15,"questions":[{"subject":"GA","topic":"Polity","pattern":"Polity & Constitution","q":"Which writ is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction?","opts":["Mandamus","Prohibition","Quo Warranto","Habeas Corpus"],"ans":1,"sol":"Prohibition ('to forbid') stops a lower court/tribunal from exceeding its jurisdiction; Certiorari quashes an order already passed.","shortcut":"Prohibition ('to forbid') stops a lower court/tribunal from exceeding its jurisdiction; Certiorari quashes an order already passed","shortcutWhy":"Polity","_dbId":"t1_2027_09_g1"},{"subject":"GA","topic":"History","pattern":"History Core","q":"In which year did Mahatma Gandhi launch the Champaran Satyagraha against the Tinkathia indigo system?","opts":["1915","1917","1918","1919"],"ans":1,"sol":"Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India.","shortcut":"Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India","shortcutWhy":"History","_dbId":"t1_2027_09_g2"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Which Act introduced 'Dyarchy' in the provinces of British India?","opts":["Indian Councils Act 1909","Government of India Act 1919","Government of India Act 1935","Indian Independence Act 1947"],"ans":1,"sol":"The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy.","shortcut":"The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy","shortcutWhy":"History","_dbId":"t1_2027_09_g3"},{"subject":"GA","topic":"History","pattern":"History Core","q":"In which session of the INC was 'Purna Swaraj' (Complete Independence) declared as the goal?","opts":["1928 Calcutta Session","1929 Lahore Session","1931 Karachi Session","1936 Lucknow Session"],"ans":1,"sol":"At the 1929 Lahore Session (President: Jawaharlal Nehru), Purna Swaraj was adopted and 26 Jan 1930 observed as Independence Day.","shortcut":"At the 1929 Lahore Session (President: Jawaharlal Nehru), Purna Swaraj was adopted and 26 Jan 1930 observed as Independence Day","shortcutWhy":"History","_dbId":"t1_2027_09_g4"},{"subject":"GA","topic":"History","pattern":"History Core","q":"On which date did Mahatma Gandhi begin the Dandi March (Salt Satyagraha) from Sabarmati Ashram?","opts":["12 March 1930","6 April 1930","26 January 1930","8 August 1942"],"ans":0,"sol":"The 240-mile march began on 12 March 1930 with 78 followers and ended on 6 April 1930 at Dandi.","shortcut":"The 240-mile march began on 12 March 1930 with 78 followers and ended on 6 April 1930 at Dandi","shortcutWhy":"History","_dbId":"t1_2027_09_g5"},{"subject":"GA","topic":"History","pattern":"History Core","q":"The Poona Pact (1932) was signed between Mahatma Gandhi and whom?","opts":["Muhammad Ali Jinnah","Dr. B.R. Ambedkar","Lord Irwin","Subhas Chandra Bose"],"ans":1,"sol":"Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate.","shortcut":"Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate","shortcutWhy":"History","_dbId":"t1_2027_09_g6"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who founded the 'Forward Bloc' in 1939 after resigning as INC President?","opts":["Bhagat Singh","Subhas Chandra Bose","Jayaprakash Narayan","C.R. Das"],"ans":1,"sol":"Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis.","shortcut":"Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis","shortcutWhy":"History","_dbId":"t1_2027_09_g7"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who gave the slogan 'Do or Die' during the Quit India Movement in August 1942?","opts":["Subhas Chandra Bose","Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel"],"ans":1,"sol":"Mahatma Gandhi gave the 'Do or Die' call on 8 August 1942 at Gowalia Tank Maidan, Bombay.","shortcut":"Mahatma Gandhi gave the 'Do or Die' call on 8 August 1942 at Gowalia Tank Maidan, Bombay","shortcutWhy":"History","_dbId":"t1_2027_09_g8"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Which mission came to India in 1946 to formulate a plan for the transfer of power and Constituent Assembly?","opts":["Cripps Mission","Cabinet Mission","Simon Commission","Wavell Plan"],"ans":1,"sol":"The Cabinet Mission (1946: Pethick-Lawrence, Stafford Cripps, A.V. Alexander) proposed the Constituent Assembly.","shortcut":"The Cabinet Mission (1946: Pethick-Lawrence, Stafford Cripps, A","shortcutWhy":"History","_dbId":"t1_2027_09_g9"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who authored 'Poverty and Un-British Rule in India', propounding the Drain of Wealth theory?","opts":["R.C. Dutt","Dadabhai Naoroji","Gopal Krishna Gokhale","M.G. Ranade"],"ans":1,"sol":"Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory.","shortcut":"Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory","shortcutWhy":"History","_dbId":"t1_2027_09_g10"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who founded the 'Servants of India Society' in Pune in 1905?","opts":["Bal Gangadhar Tilak","Gopal Krishna Gokhale","Lala Lajpat Rai","Bipin Chandra Pal"],"ans":1,"sol":"Gopal Krishna Gokhale founded the Servants of India Society in 1905.","shortcut":"Gopal Krishna Gokhale founded the Servants of India Society in 1905","shortcutWhy":"History","_dbId":"t1_2027_09_g11"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Which Viceroy is known as the 'Father of Local Self-Government' in India for his 1882 resolution?","opts":["Lord Mayo","Lord Ripon","Lord Lytton","Lord Curzon"],"ans":1,"sol":"Lord Ripon passed the Local Self-Government Resolution (1882) and repealed the Vernacular Press Act.","shortcut":"Lord Ripon passed the Local Self-Government Resolution (1882) and repealed the Vernacular Press Act","shortcutWhy":"History","_dbId":"t1_2027_09_g12"},{"subject":"GA","topic":"History","pattern":"History Core","q":"In which year was the Partition of Bengal annulled at the Delhi Durbar?","opts":["1905","1909","1911","1916"],"ans":2,"sol":"Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi.","shortcut":"Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi","shortcutWhy":"History","_dbId":"t1_2027_09_g13"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who founded the 'Ghadar Party' in San Francisco in 1913?","opts":["Lala Hardayal & Sohan Singh Bhakna","Rash Behari Bose","Madam Bhikaji Cama","Shyamji Krishna Varma"],"ans":0,"sol":"Sohan Singh Bhakna (President) and Lala Hardayal (General Secretary) founded the Ghadar Party in 1913.","shortcut":"Sohan Singh Bhakna (President) and Lala Hardayal (General Secretary) founded the Ghadar Party in 1913","shortcutWhy":"History","_dbId":"t1_2027_09_g14"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Consider the following pairs of Books and Authors:\n1. Mudrarakshasa — Vishakhadatta\n2. Rajatarangini — Kalhana\n3. Mrichchhakatika — Kalidasa\nWhich of the above pairs is/are correctly matched?","opts":["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"ans":0,"sol":"Pairs 1 & 2 are correct. Mrichchhakatika ('The Little Clay Cart') was written by Shudraka, not Kalidasa.","shortcut":"Pairs 1 & 2 are correct","shortcutWhy":"History","_dbId":"t1_2027_09_g15"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Which medieval ruler built the 'Adhai Din Ka Jhonpra' in Ajmer?","opts":["Iltutmish","Qutb-ud-din Aibak","Alauddin Khilji","Balban"],"ans":1,"sol":"Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar.","shortcut":"Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar","shortcutWhy":"History","_dbId":"t1_2027_09_g16"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who wrote the biography 'Humayun-nama'?","opts":["Abul Fazl","Gulbadan Begum","Badauni","Faizi"],"ans":1,"sol":"Gulbadan Begum, sister of Humayun, wrote Humayun-nama.","shortcut":"Gulbadan Begum, sister of Humayun, wrote Humayun-nama","shortcutWhy":"History","_dbId":"t1_2027_09_g17"},{"subject":"GA","topic":"History","pattern":"History Core","q":"The 'Ilbert Bill Controversy' (1883) occurred during the tenure of which Viceroy?","opts":["Lord Lytton","Lord Ripon","Lord Dufferin","Lord Lansdowne"],"ans":1,"sol":"Lord Ripon introduced the Ilbert Bill to allow Indian judges to try European British subjects.","shortcut":"Lord Ripon introduced the Ilbert Bill to allow Indian judges to try European British subjects","shortcutWhy":"History","_dbId":"t1_2027_09_g18"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who was the first Governor-General of Bengal under the Regulating Act of 1773?","opts":["Robert Clive","Warren Hastings","Lord Cornwallis","Lord Wellesley"],"ans":1,"sol":"Warren Hastings became the first Governor-General of Bengal (1773); William Bentinck was first GG of India (1833).","shortcut":"Warren Hastings became the first Governor-General of Bengal (1773); William Bentinck was first GG of India (1833)","shortcutWhy":"History","_dbId":"t1_2027_09_g19"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who founded the 'Aligarh Muslim University' (originally Muhammadan Anglo-Oriental College, 1875)?","opts":["Maulana Abul Kalam Azad","Sir Syed Ahmad Khan","Hakim Ajmal Khan","Badruddin Tyabji"],"ans":1,"sol":"Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920.","shortcut":"Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920","shortcutWhy":"History","_dbId":"t1_2027_09_g20"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who was the founder of the 'Ramakrishna Mission' in 1897?","opts":["Ramakrishna Paramahamsa","Swami Vivekananda","Swami Dayananda","Debendranath Tagore"],"ans":1,"sol":"Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897.","shortcut":"Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897","shortcutWhy":"History","_dbId":"t1_2027_09_g21"},{"subject":"GA","topic":"History","pattern":"History Core","q":"The 'Khilafat Movement' (1919–1924) in India was led by which pair of brothers?","opts":["Shaukat Ali and Mohammad Ali","Hasrat Mohani and Hakim Ajmal","Syed Ahmad and Liaquat Ali","Abul Kalam and Ajmal Khan"],"ans":0,"sol":"The Ali Brothers (Mohammad Ali and Shaukat Ali) led the Khilafat Movement alongside Gandhi.","shortcut":"The Ali Brothers (Mohammad Ali and Shaukat Ali) led the Khilafat Movement alongside Gandhi","shortcutWhy":"History","_dbId":"t1_2027_09_g22"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who presided over the only INC session chaired by Mahatma Gandhi (1924)?","opts":["Belgaum Session","Kanpur Session","Lahore Session","Karachi Session"],"ans":0,"sol":"Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924.","shortcut":"Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924","shortcutWhy":"History","_dbId":"t1_2027_09_g23"},{"subject":"GA","topic":"History","pattern":"History Core","q":"The Kakori Train Action (1925) was organized by which revolutionary organization?","opts":["Anushilan Samiti","Hindustan Republican Association (HRA)","Ghadar Party","Abhinav Bharat"],"ans":1,"sol":"Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Roshan Singh of HRA executed the Kakori action.","shortcut":"Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Roshan Singh of HRA executed the Kakori action","shortcutWhy":"History","_dbId":"t1_2027_09_g24"},{"subject":"GA","topic":"History","pattern":"History Core","q":"Who wrote 'Gulamgiri' (1873) critiquing caste oppression?","opts":["Dr. B.R. Ambedkar","Jyotirao Phule","Periyar E.V. Ramasamy","Narayana Guru"],"ans":1,"sol":"Mahatma Jyotirao Phule wrote Gulamgiri in 1873.","shortcut":"Mahatma Jyotirao Phule wrote Gulamgiri in 1873","shortcutWhy":"History","_dbId":"t1_2027_09_g25"}]}]}
+{
+  "id": "t1_2027_09",
+  "title": "2027 Target Tier-1 · Mock 09",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) — Balanced Tier-1 Full Test — Arithmetic Speed, Core Reasoning, Grammar & Static GK",
+  "tier": "T1",
+  "yearTag": "2027 Target",
+  "patternGroup": "2027",
+  "curatedCount": 100,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "_dbId": "t1_2027_09_q1",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "pattern": "Successive Percentage",
+          "patternId": "q27_m9_01",
+          "q": "The price of an article is increased by 15% and then decreased by 10%. What is the net percentage change?",
+          "opts": [
+            "3.5% increase",
+            "14",
+            "5.5% decrease",
+            "5% increase"
+          ],
+          "ans": 0,
+          "shortcut": "a - b - ab/100 = 15 - 10 - 1.5",
+          "shortcutWhy": "Successive Percentage",
+          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Net % change = +15 - 10 - (15×10)/100 = 3.5%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3.5% increase."
+        },
+        {
+          "_dbId": "t1_2027_09_q2",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "Equivalent Discount",
+          "patternId": "q27_m9_02",
+          "q": "Two successive discounts of 10% and 20% are equivalent to a single discount of:",
+          "opts": [
+            "28%",
+            "26%",
+            "30%",
+            "29.5%"
+          ],
+          "ans": 0,
+          "shortcut": "d1 + d2 - d1·d2/100 = 28%",
+          "shortcutWhy": "Equivalent Discount",
+          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Equivalent discount = 10 + 20 - (10×20)/100 = 28%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 28%."
+        },
+        {
+          "_dbId": "t1_2027_09_q3",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "CP from SP",
+          "patternId": "q27_m9_03",
+          "q": "An article is sold for ₹460 at a profit of 15%. Find its cost price.",
+          "opts": [
+            "₹450",
+            "₹400",
+            "₹425",
+            "₹360"
+          ],
+          "ans": 1,
+          "shortcut": "CP = SP × 100/(100+15)",
+          "shortcutWhy": "CP from SP",
+          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: CP = 460 × 100 / 115 = ₹400.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ₹400."
+        },
+        {
+          "_dbId": "t1_2027_09_q4",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "pattern": "SI Direct",
+          "patternId": "q27_m9_04",
+          "q": "Find the simple interest on ₹4000 at 6% per annum for 3 years.",
+          "opts": [
+            "₹960",
+            "₹840",
+            "₹720",
+            "₹620"
+          ],
+          "ans": 2,
+          "shortcut": "SI = PRT/100 = 4000×6×3/100",
+          "shortcutWhy": "SI Direct",
+          "sol": "Concept: Quant — Simple Interest. Read carefully before computing or eliminating options.\nStep-by-Step: SI = (4000 × 6 × 3) / 100 = ₹720.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) ₹720."
+        },
+        {
+          "_dbId": "t1_2027_09_q5",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "pattern": "CI - SI for 2 Years",
+          "patternId": "q27_m9_05",
+          "q": "What is the difference between compound interest and simple interest on ₹5000 at 10% per annum for 2 years?",
+          "opts": [
+            "₹45",
+            "₹60",
+            "₹100",
+            "₹50"
+          ],
+          "ans": 3,
+          "shortcut": "Diff = P(R/100)² = 5000×(10/100)²",
+          "shortcutWhy": "CI - SI for 2 Years",
+          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: For 2 years, CI − SI = P(R/100)² = 5000 × (10/100)² = ₹50.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) ₹50."
+        },
+        {
+          "_dbId": "t1_2027_09_q6",
+          "subject": "Quant",
+          "topic": "Ratio",
+          "pattern": "Sum & Ratio Split",
+          "patternId": "q27_m9_06",
+          "q": "Two numbers are in the ratio 3:5. If their sum is 96, find the larger number.",
+          "opts": [
+            "48",
+            "60",
+            "72",
+            "36"
+          ],
+          "ans": 1,
+          "shortcut": "Larger = 96 × 5/8",
+          "shortcutWhy": "Sum & Ratio Split",
+          "sol": "Concept: Quant — Ratio. Read carefully before computing or eliminating options.\nStep-by-Step: 1 unit = 96/(3+5) = 12. Larger number = 5 × 12 = 60.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 60."
+        },
+        {
+          "_dbId": "t1_2027_09_q7",
+          "subject": "Quant",
+          "topic": "Average",
+          "pattern": "New Member Included",
+          "patternId": "q27_m9_07",
+          "q": "The average of 5 numbers is 24. When one more number is included, the average increases by 2. Find the newly included number.",
+          "opts": [
+            "38",
+            "34",
+            "36",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "New = Old Avg + (n+1)×Inc = 24 + 6×2",
+          "shortcutWhy": "New Member Included",
+          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: New number = 24 + (5+1)×2 = 24 + 12 = 36.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 36."
+        },
+        {
+          "_dbId": "t1_2027_09_q8",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "Combined Work",
+          "patternId": "q27_m9_08",
+          "q": "A can complete a piece of work in 12 days and B can complete it in 24 days. Working together, in how many days will they finish it?",
+          "opts": [
+            "10 days",
+            "12 days",
+            "18 days",
+            "8 days"
+          ],
+          "ans": 3,
+          "shortcut": "ab/(a+b) = (12×24)/(36)",
+          "shortcutWhy": "Combined Work",
+          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: Together = (12×24)/(12+24) = 288/36 = 8 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 8 days."
+        },
+        {
+          "_dbId": "t1_2027_09_q9",
+          "subject": "Quant",
+          "topic": "Pipe & Cistern",
+          "pattern": "Inlet & Outlet Together",
+          "patternId": "q27_m9_09",
+          "q": "Pipe A can fill a tank in 10 hours and Pipe B can empty it in 15 hours. If both are opened together, in how many hours will the empty tank be filled?",
+          "opts": [
+            "26 hours",
+            "30 hours",
+            "35 hours",
+            "25 hours"
+          ],
+          "ans": 1,
+          "shortcut": "ab/(b-a) = (10×15)/(5)",
+          "shortcutWhy": "Inlet & Outlet Together",
+          "sol": "Concept: Quant — Pipe & Cistern. Read carefully before computing or eliminating options.\nStep-by-Step: Net rate = 1/10 - 1/15 = 5/150. Time = 150/5 = 30 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 30 hours."
+        },
+        {
+          "_dbId": "t1_2027_09_q10",
+          "subject": "Quant",
+          "topic": "Time & Distance",
+          "pattern": "Average Speed (Equal Distance)",
+          "patternId": "q27_m9_10",
+          "q": "A car travels from city A to city B at 40 km/h and returns from B to A at 60 km/h. Find its average speed for the whole journey.",
+          "opts": [
+            "48 km/h",
+            "50 km/h",
+            "44 km/h",
+            "54 km/h"
+          ],
+          "ans": 0,
+          "shortcut": "2xy/(x+y) = 2×40×60/100",
+          "shortcutWhy": "Average Speed (Equal Distance)",
+          "sol": "Concept: Quant — Time & Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average speed = 2×40×60/(40+60) = 48 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 48 km/h."
+        },
+        {
+          "_dbId": "t1_2027_09_q11",
+          "subject": "Quant",
+          "topic": "Train",
+          "pattern": "Train Crossing Pole",
+          "patternId": "q27_m9_11",
+          "q": "A train 180 m long is running at a speed of 54 km/h. How many seconds will it take to cross a stationary pole?",
+          "opts": [
+            "18 sec",
+            "15 sec",
+            "10 sec",
+            "12 sec"
+          ],
+          "ans": 3,
+          "shortcut": "54 km/h = 15 m/s → 180/15",
+          "shortcutWhy": "Train Crossing Pole",
+          "sol": "Concept: Quant — Train. Read carefully before computing or eliminating options.\nStep-by-Step: Speed = 54 × 5/18 = 15 m/s. Time = 180/15 = 12 seconds.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 12 sec."
+        },
+        {
+          "_dbId": "t1_2027_09_q12",
+          "subject": "Quant",
+          "topic": "Boat & Stream",
+          "pattern": "Upstream Time",
+          "patternId": "q27_m9_12",
+          "q": "The speed of a boat in still water is 12 km/h and the speed of the stream is 3 km/h. How many hours will it take to go 45 km upstream?",
+          "opts": [
+            "3 hours",
+            "4 hours",
+            "6 hours",
+            "5 hours"
+          ],
+          "ans": 3,
+          "shortcut": "Upstream speed = 12-3 = 9 km/h",
+          "shortcutWhy": "Upstream Time",
+          "sol": "Concept: Quant — Boat & Stream. Read carefully before computing or eliminating options.\nStep-by-Step: Upstream speed = 12 - 3 = 9 km/h. Time = 45/9 = 5 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 5 hours."
+        },
+        {
+          "_dbId": "t1_2027_09_q13",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "Equalizing Ratio",
+          "patternId": "q27_m9_13",
+          "q": "A 60-litre mixture contains milk and water in the ratio 3:2. How many litres of water must be added to make the ratio 1:1?",
+          "opts": [
+            "24 litres",
+            "12 litres",
+            "9 litres",
+            "16 litres"
+          ],
+          "ans": 1,
+          "shortcut": "Milk=36L, Water=24L → add 36-24",
+          "shortcutWhy": "Equalizing Ratio",
+          "sol": "Concept: Quant — Mixture & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Milk = 36 L, Water = 24 L. To make ratio 1:1, water needed = 36 - 24 = 12 litres.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 12 litres."
+        },
+        {
+          "_dbId": "t1_2027_09_q14",
+          "subject": "Quant",
+          "topic": "Age",
+          "pattern": "Ratio & Difference",
+          "patternId": "q27_m9_14",
+          "q": "The present ages of A and B are in the ratio 3:5. If B is 12 years older than A, what will be A's age after 5 years?",
+          "opts": [
+            "18 years",
+            "28 years",
+            "35 years",
+            "23 years"
+          ],
+          "ans": 3,
+          "shortcut": "1 unit = 12/2 = 6 → A = 18+5",
+          "shortcutWhy": "Ratio & Difference",
+          "sol": "Difference = (5-3) units = 12 ⇒ 1 unit = 6. Present age of A = 18. After 5 yrs = 23 years."
+        },
+        {
+          "_dbId": "t1_2027_09_q15",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "pattern": "Equal Time Profit Split",
+          "patternId": "q27_m9_15",
+          "q": "A and B invest ₹20000 and ₹30000 respectively in a business for 1 year. If the total profit is ₹5000, find A's share.",
+          "opts": [
+            "₹1500",
+            "₹3000",
+            "₹2000",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "Ratio = 2:3 → 5000×2/5",
+          "shortcutWhy": "Equal Time Profit Split",
+          "sol": "Concept: Quant — Partnership. Read carefully before computing or eliminating options.\nStep-by-Step: Investment ratio = 2:3. A's share = 5000 × 2/(2+3) = ₹2000.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) ₹2000."
+        },
+        {
+          "_dbId": "t1_2027_09_q16",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "Successive Remainder",
+          "patternId": "q27_m9_16",
+          "q": "A number when divided by 12 leaves a remainder of 7. What will be the remainder when the same number is divided by 4?",
+          "opts": [
+            "14",
+            "3",
+            "0",
+            "1"
+          ],
+          "ans": 1,
+          "shortcut": "4 divides 12 → just divide 7 by 4",
+          "shortcutWhy": "Successive Remainder",
+          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Since 4 is a factor of 12, divide remainder 7 by 4: 7 = 1×4 + 3. Remainder = 3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 3."
+        },
+        {
+          "_dbId": "t1_2027_09_q17",
+          "subject": "Quant",
+          "topic": "LCM & HCF",
+          "pattern": "Product = LCM × HCF",
+          "patternId": "q27_m9_17",
+          "q": "The HCF and LCM of two numbers are 6 and 36 respectively. If one of the numbers is 12, find the other number.",
+          "opts": [
+            "12",
+            "18",
+            "24",
+            "14"
+          ],
+          "ans": 1,
+          "shortcut": "Other = (HCF × LCM) / First = (6×36)/12",
+          "shortcutWhy": "Product = LCM × HCF",
+          "sol": "Concept: Quant — LCM & HCF. Read carefully before computing or eliminating options.\nStep-by-Step: Second number = (6 × 36) / 12 = 18.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 18."
+        },
+        {
+          "_dbId": "t1_2027_09_q18",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "x + 1/x Identity",
+          "patternId": "q27_m9_18",
+          "q": "If x + 1/x = 5, find the value of x² + 1/x².",
+          "opts": [
+            "23",
+            "21",
+            "25",
+            "27"
+          ],
+          "ans": 0,
+          "shortcut": "k² − 2 = 5² − 2 = 23",
+          "shortcutWhy": "x + 1/x Identity",
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x² + 1/x² = (x + 1/x)² − 2 = 5² − 2 = 23.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 23."
+        },
+        {
+          "_dbId": "t1_2027_09_q19",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "x³ + 1/x³ Identity",
+          "patternId": "q27_m9_19",
+          "q": "If a + 1/a = 3, what is the value of a³ + 1/a³?",
+          "opts": [
+            "18",
+            "36",
+            "27",
+            "21"
+          ],
+          "ans": 0,
+          "shortcut": "k³ − 3k = 3³ − 3(3) = 18",
+          "shortcutWhy": "x³ + 1/x³ Identity",
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a³ + 1/a³ = k³ − 3k = 27 − 9 = 18.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 18."
+        },
+        {
+          "_dbId": "t1_2027_09_q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "Right Triangle Ratio",
+          "patternId": "q27_m9_20",
+          "q": "If sin θ = 3/5 (0° < θ < 90°), find the value of tan θ.",
+          "opts": [
+            "3/4",
+            "4/5",
+            "4/3",
+            "5/4"
+          ],
+          "ans": 0,
+          "shortcut": "Triplet (3,4,5) → tan θ = P/B = 3/4",
+          "shortcutWhy": "Right Triangle Ratio",
+          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: Base = √(5² − 3²) = 4. Hence tan θ = P/B = 3/4 = 3/4.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3/4."
+        },
+        {
+          "_dbId": "t1_2027_09_q21",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Regular Polygon Interior Angle",
+          "patternId": "q27_m9_21",
+          "q": "What is the measure of each interior angle of a regular polygon with 6 sides?",
+          "opts": [
+            "108°",
+            "120°",
+            "60°",
+            "130°"
+          ],
+          "ans": 1,
+          "shortcut": "180° − 360°/6 = 120°",
+          "shortcutWhy": "Regular Polygon Interior Angle",
+          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Each exterior angle = 360°/6 = 60°. Interior angle = 180° − 60° = 120°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 120°."
+        },
+        {
+          "_dbId": "t1_2027_09_q22",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "Chord Distance from Center",
+          "patternId": "q27_m9_22",
+          "q": "In a circle of radius 5 cm, a chord is at a distance of 3 cm from the center. Find the length of the chord.",
+          "opts": [
+            "4 cm",
+            "12 cm",
+            "8 cm",
+            "6 cm"
+          ],
+          "ans": 2,
+          "shortcut": "Half-chord = √(5²−3²) = 4 → Chord = 8",
+          "shortcutWhy": "Chord Distance from Center",
+          "sol": "Concept: Quant — Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Half-chord = √(5² − 3²) = 4 cm. Full chord = 2 × 4 = 8 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 8 cm."
+        },
+        {
+          "_dbId": "t1_2027_09_q23",
+          "subject": "Quant",
+          "topic": "Mensuration 2D & 3D",
+          "pattern": "Cylinder Volume",
+          "patternId": "q27_m9_23",
+          "q": "Find the volume of a right circular cylinder of radius 7 cm and height 10 cm. (Use π = 22/7)",
+          "opts": [
+            "770 cm³",
+            "1386 cm³",
+            "1540 cm³",
+            "1760 cm³"
+          ],
+          "ans": 2,
+          "shortcut": "V = (22/7)×7²×10 = 1540",
+          "shortcutWhy": "Cylinder Volume",
+          "sol": "Concept: Quant — Mensuration 2D & 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Volume = πr²h = (22/7) × 7 × 7 × 10 = 1540 cm³.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 1540 cm³."
+        },
+        {
+          "_dbId": "t1_2027_09_q24",
+          "subject": "Quant",
+          "topic": "Co-ordinate Geometry",
+          "pattern": "Distance Formula",
+          "patternId": "q27_m9_24",
+          "q": "Find the distance between points A(1, 2) and B(4, 6).",
+          "opts": [
+            "14",
+            "7 units",
+            "5 units",
+            "4 units"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (3,4,5) → 5",
+          "shortcutWhy": "Distance Formula",
+          "sol": "Concept: Quant — Co-ordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = √((3)² + (4)²) = √(25) = 5 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 5 units."
+        },
+        {
+          "_dbId": "t1_2027_09_q25",
+          "subject": "Quant",
+          "topic": "Statistics & Probability",
+          "pattern": "Empirical Mode Formula",
+          "patternId": "q27_m9_25",
+          "q": "In a moderately skewed distribution, if the mean is 20 and the median is 22, find the mode.",
+          "opts": [
+            "28",
+            "24",
+            "21",
+            "26"
+          ],
+          "ans": 3,
+          "shortcut": "Mode = 3·Median − 2·Mean = 3(22) − 2(20)",
+          "shortcutWhy": "Empirical Mode Formula",
+          "sol": "Concept: Quant — Statistics & Probability. Read carefully before computing or eliminating options.\nStep-by-Step: Mode = 3 × Median − 2 × Mean = 3×22 − 2×20 = 66 − 40 = 26.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 26."
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'LOGIC' is coded as 'MQJMH'. How will 'BRAIN' be coded in the same language?",
+          "opts": [
+            "DVGQX",
+            "CSBJO",
+            "DTCKP",
+            "CTDMS"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. BRAIN → CTDMS.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) CTDMS.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r1"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'STUDY' is coded as 'TVXHD'. How will 'FOCUS' be coded in the same language?",
+          "opts": [
+            "GQFYX",
+            "HSICC",
+            "GPDVT",
+            "HQEWU"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. FOCUS → GQFYX.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) GQFYX.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r2"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'SCORE' is coded as 'TERVJ'. How will 'RANKS' be coded in the same language?",
+          "opts": [
+            "TETSC",
+            "SCQOX",
+            "SBOLT",
+            "TCPMU"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. RANKS → SCQOX.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) SCQOX.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r3"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'TRAIN' is coded as 'UTDMS'. How will 'TRACK' be coded in the same language?",
+          "opts": [
+            "VVGKU",
+            "USBDL",
+            "UTDGP",
+            "VTCEM"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. TRACK → UTDGP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) UTDGP.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r4"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'POWER' is coded as 'QQZIW'. How will 'FORCE' be coded in the same language?",
+          "opts": [
+            "HSXKO",
+            "GPSDF",
+            "HQTEG",
+            "GQUGJ"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. FORCE → GQUGJ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) GQUGJ.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r5"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'LIGHT' is coded as 'MKJLY'. How will 'LASER' be coded in the same language?",
+          "opts": [
+            "MCVIW",
+            "NEYMB",
+            "MBTFS",
+            "NCUGT"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. LASER → MCVIW.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) MCVIW.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r6"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'CLOCK' is coded as 'DNRGP'. How will 'WATCH' be coded in the same language?",
+          "opts": [
+            "YEZKR",
+            "XCWGM",
+            "XBUDI",
+            "YCVEJ"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. WATCH → XCWGM.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) XCWGM.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r7"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'PAPER' is coded as 'QCSIW'. How will 'SHEET' be coded in the same language?",
+          "opts": [
+            "ULKMD",
+            "TIFFU",
+            "TJHIY",
+            "UJGGV"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. SHEET → TJHIY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) TJHIY.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r8"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'PRIME' is coded as 'QTLQJ'. How will 'DIGIT' be coded in the same language?",
+          "opts": [
+            "FMMQD",
+            "EJHJU",
+            "FKIKV",
+            "EKJMY"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. DIGIT → EKJMY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) EKJMY.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r9"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'GRAPH' is coded as 'HTDTM'. How will 'CHART' be coded in the same language?",
+          "opts": [
+            "DJDVY",
+            "ELGZD",
+            "DIBSU",
+            "EJCTV"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. CHART → DJDVY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) DJDVY.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r10"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'CLOUD' is coded as 'DNRYI'. How will 'STORM' be coded in the same language?",
+          "opts": [
+            "UXUZW",
+            "TVRVR",
+            "TUPSN",
+            "UVQTO"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. STORM → TVRVR.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) TVRVR.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r11"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'EARTH' is coded as 'FCUXM'. How will 'OCEAN' be coded in the same language?",
+          "opts": [
+            "QGKIX",
+            "PDFBO",
+            "PEHES",
+            "QEGCP"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. OCEAN → PEHES.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) PEHES.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r12"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'SWIFT' is coded as 'TYLJY'. How will 'QUICK' be coded in the same language?",
+          "opts": [
+            "SYOKU",
+            "RVJDL",
+            "SWKEM",
+            "RWLGP"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. QUICK → RWLGP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) RWLGP.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r13"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'SMART' is coded as 'TODVY'. How will 'SHARP' be coded in the same language?",
+          "opts": [
+            "TJDVU",
+            "ULGZZ",
+            "TIBSQ",
+            "UJCTR"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. SHARP → TJDVU.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) TJDVU.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r14"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Progressive Shift",
+          "q": "In a certain code language, 'CROWN' is coded as 'DTRAS'. How will 'ROYAL' be coded in the same language?",
+          "opts": [
+            "TSEIV",
+            "SQBEQ",
+            "SPZBM",
+            "TQACN"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Progressive shift (+1, +2, +3, +4, +5) on each letter. ROYAL → SQBEQ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) SQBEQ.",
+          "shortcut": "Progressive shift: +1, +2, +3, +4, +5",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r15"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'KING' is written as 'PRMT'. How will 'GOLD' be written in that code?",
+          "opts": [
+            "UMPX",
+            "SKNV",
+            "TLOW",
+            "WOLT"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). GOLD → TLOW.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) TLOW.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r16"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'MIND' is written as 'NRMW'. How will 'SOUL' be written in that code?",
+          "opts": [
+            "IMGP",
+            "GKEN",
+            "OFLH",
+            "HLFO"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SOUL → HLFO.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) HLFO.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r17"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'TEST' is written as 'GVHG'. How will 'EXAM' be written in that code?",
+          "opts": [
+            "VCZN",
+            "WDAO",
+            "UBYM",
+            "NZCV"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). EXAM → VCZN.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) VCZN.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r18"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'BOOK' is written as 'YLLP'. How will 'NOTE' be written in that code?",
+          "opts": [
+            "NMHW",
+            "MLGV",
+            "LKFU",
+            "VGLM"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). NOTE → MLGV.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) MLGV.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r19"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'STAR' is written as 'HGZI'. How will 'MOON' be written in that code?",
+          "opts": [
+            "OMMN",
+            "MKKL",
+            "NLLM",
+            "MLLN"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). MOON → NLLM.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) NLLM.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r20"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'TIME' is written as 'GRNV'. How will 'ZONE' be written in that code?",
+          "opts": [
+            "BMNW",
+            "ZKLU",
+            "VMLA",
+            "ALMV"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). ZONE → ALMV.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) ALMV.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r21"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'CODE' is written as 'XLWV'. How will 'DATA' be written in that code?",
+          "opts": [
+            "WZGZ",
+            "XAHA",
+            "VYFY",
+            "ZGZW"
+          ],
+          "ans": 0,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). DATA → WZGZ.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) WZGZ.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r22"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'FAST' is written as 'UZHG'. How will 'SLOW' be written in that code?",
+          "opts": [
+            "IPME",
+            "HOLD",
+            "GNKC",
+            "DLOH"
+          ],
+          "ans": 1,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SLOW → HOLD.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) HOLD.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r23"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'GAME' is written as 'TZNV'. How will 'PLAY' be written in that code?",
+          "opts": [
+            "LPAC",
+            "JNYA",
+            "KOZB",
+            "BZOK"
+          ],
+          "ans": 2,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). PLAY → KOZB.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) KOZB.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r24"
+        },
+        {
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "Opposite Letter Pair",
+          "q": "In a certain code language, 'WORK' is written as 'DLIP'. How will 'TASK' be written in that code?",
+          "opts": [
+            "HAIQ",
+            "FYGO",
+            "PHZG",
+            "GZHP"
+          ],
+          "ans": 3,
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). TASK → GZHP.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) GZHP.",
+          "shortcut": "Opposite letter pair (27 - pos)",
+          "shortcutWhy": "Coding-Decoding",
+          "_dbId": "t1_2027_09_r25"
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"If I had more time, I would attempt all mocks.\"",
+          "opts": [
+            "He said that if he has more time, he would attempt all mocks.",
+            "He said that if he had more time, he will attempt all mocks.",
+            "He said that if he had more time, he would attempt all mocks.",
+            "He said that if he had had more time, he would attempt all mocks."
+          ],
+          "ans": 2,
+          "sol": "Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech. Correct indirect: He said that if he had more time, he would attempt all mocks.",
+          "shortcut": "Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e1"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nThe librarian said to us, \"Maintain strict silence inside.\"",
+          "opts": [
+            "The librarian instructed us maintaining strict silence inside.",
+            "The librarian told us that maintain strict silence inside.",
+            "The librarian instructed to us to maintain strict silence inside.",
+            "The librarian instructed us to maintain strict silence inside."
+          ],
+          "ans": 3,
+          "sol": "Imperative → 'instructed + obj + to + V1'. Correct indirect: The librarian instructed us to maintain strict silence inside.",
+          "shortcut": "Imperative → 'instructed + obj + to + V1'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e2"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nShe said to me, \"Whose notebook is lying on the desk?\"",
+          "opts": [
+            "She asked me whose notebook was lying on the desk.",
+            "She asked me whose notebook is lying on the desk.",
+            "She asked me whose notebook had been lying on the desk.",
+            "She asked me that whose notebook was lying on the desk."
+          ],
+          "ans": 0,
+          "sol": "Present Continuous → Past Continuous; no 'that' before 'whose'. Correct indirect: She asked me whose notebook was lying on the desk.",
+          "shortcut": "Present Continuous → Past Continuous; no 'that' before 'whose'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e3"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nDeepak said, \"I shall certainly clear Tier-2 this year.\"",
+          "opts": [
+            "Deepak said that he should certainly clear Tier-2 this year.",
+            "Deepak said that he would certainly clear Tier-2 that year.",
+            "Deepak said that he shall certainly clear Tier-2 that year.",
+            "Deepak said that he will certainly clear Tier-2 that year."
+          ],
+          "ans": 1,
+          "sol": "First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'. Correct indirect: Deepak said that he would certainly clear Tier-2 that year.",
+          "shortcut": "First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e4"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nMy father said, \"Work hard if you want to succeed.\"",
+          "opts": [
+            "My father advised me to work hard if I want to succeed.",
+            "My father said to me work hard if I wanted to succeed.",
+            "My father advised me to work hard if I wanted to succeed.",
+            "My father advised me that I work hard if I wanted to succeed."
+          ],
+          "ans": 2,
+          "sol": "Imperative + conditional clause → 'to + V1' + Simple Present → Simple Past. Correct indirect: My father advised me to work hard if I wanted to succeed.",
+          "shortcut": "Imperative + conditional clause → 'to + V1' + Simple Present → Simple Past.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e5"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nThe traveler said, \"Where is the nearest metro station?\"",
+          "opts": [
+            "The traveler inquired where was the nearest metro station.",
+            "The traveler inquired where the nearest metro station is.",
+            "The traveler inquired that where the nearest metro station was.",
+            "The traveler inquired where the nearest metro station was."
+          ],
+          "ans": 3,
+          "sol": "Wh-question → assertive order ('where + subject + was'). Correct indirect: The traveler inquired where the nearest metro station was.",
+          "shortcut": "Wh-question → assertive order ('where + subject + was').",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e6"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"Thank you for sharing the revision notes.\"",
+          "opts": [
+            "She thanked me for sharing the revision notes.",
+            "She said thank you to me for sharing the revision notes.",
+            "She thanked to me for sharing the revision notes.",
+            "She told thank you for sharing the revision notes."
+          ],
+          "ans": 0,
+          "sol": "'Thank you' → 'thanked + object + for ...'. Correct indirect: She thanked me for sharing the revision notes.",
+          "shortcut": "'Thank you' → 'thanked + object + for ...'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e7"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"I need not buy another grammar book.\"",
+          "opts": [
+            "He said that he needed not buy another grammar book.",
+            "He said that he need not buy another grammar book.",
+            "He said that he does not need buy another grammar book.",
+            "He said that he had not needed to buy another grammar book."
+          ],
+          "ans": 1,
+          "sol": "Modal 'need not' remains 'need not' in indirect speech. Correct indirect: He said that he need not buy another grammar book.",
+          "shortcut": "Modal 'need not' remains 'need not' in indirect speech.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e8"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nThe coach said, \"Let them practice for another hour.\"",
+          "opts": [
+            "The coach suggested that they should practice for another hour.",
+            "The coach ordered that let them practice for another hour.",
+            "The coach said that they might be allowed to practice for another hour.",
+            "The coach told them that practice for another hour."
+          ],
+          "ans": 2,
+          "sol": "'Let them...' (permission) → 'said that they might be allowed to + V1'. Correct indirect: The coach said that they might be allowed to practice for another hour.",
+          "shortcut": "'Let them...' (permission) → 'said that they might be allowed to + V1'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e9"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nAsha said to Dev, \"Have a safe journey back home!\"",
+          "opts": [
+            "Asha told Dev to have a safe journey back home.",
+            "Asha asked Dev to have a safe journey back home.",
+            "Asha exclaimed Dev a safe journey back home.",
+            "Asha wished Dev a safe journey back home."
+          ],
+          "ans": 3,
+          "sol": "Good wishes → 'wished + object + noun phrase'. Correct indirect: Asha wished Dev a safe journey back home.",
+          "shortcut": "Good wishes → 'wished + object + noun phrase'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e10"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"Here lies the secret of high accuracy.\"",
+          "opts": [
+            "He said that there lay the secret of high accuracy.",
+            "He said that here lay the secret of high accuracy.",
+            "He said that there lies the secret of high accuracy.",
+            "He said that there had lain the secret of high accuracy."
+          ],
+          "ans": 0,
+          "sol": "'Here' → 'there'; Simple Present 'lies' → Simple Past 'lay'. Correct indirect: He said that there lay the secret of high accuracy.",
+          "shortcut": "'Here' → 'there'; Simple Present 'lies' → Simple Past 'lay'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e11"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"I will be waiting at the library gate.\"",
+          "opts": [
+            "She said that she will be waiting at the library gate.",
+            "She said that she would be waiting at the library gate.",
+            "She said that she was waiting at the library gate.",
+            "She said that she would have been waiting at the library gate."
+          ],
+          "ans": 1,
+          "sol": "Future Continuous ('will be + V-ing') → 'would be + V-ing'. Correct indirect: She said that she would be waiting at the library gate.",
+          "shortcut": "Future Continuous ('will be + V-ing') → 'would be + V-ing'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e12"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nThe teacher asked, \"Who broke the laboratory beaker?\"",
+          "opts": [
+            "The teacher asked who broke the laboratory beaker.",
+            "The teacher asked that who had broken the laboratory beaker.",
+            "The teacher asked who had broken the laboratory beaker.",
+            "The teacher asked who has broken the laboratory beaker."
+          ],
+          "ans": 2,
+          "sol": "Simple Past 'broke' → Past Perfect 'had broken'. Correct indirect: The teacher asked who had broken the laboratory beaker.",
+          "shortcut": "Simple Past 'broke' → Past Perfect 'had broken'.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e13"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nNitin said, \"I used to wake up at five every morning.\"",
+          "opts": [
+            "Nitin said that he had used to wake up at five every morning.",
+            "Nitin said that he uses to wake up at five every morning.",
+            "Nitin said that he would used to wake up at five every morning.",
+            "Nitin said that he used to wake up at five every morning."
+          ],
+          "ans": 3,
+          "sol": "'used to' does not change in indirect speech. Correct indirect: Nitin said that he used to wake up at five every morning.",
+          "shortcut": "'used to' does not change in indirect speech.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e14"
+        },
+        {
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "pattern": "Narration Transformation",
+          "q": "Select the correct indirect form of the given sentence:\nThe announcement said, \"The train has arrived on platform four.\"",
+          "opts": [
+            "The announcement said that the train had arrived on platform four.",
+            "The announcement said that the train has arrived on platform four.",
+            "The announcement said that the train arrived on platform four.",
+            "The announcement said that the train was arriving on platform four."
+          ],
+          "ans": 0,
+          "sol": "Present Perfect → Past Perfect. Correct indirect: The announcement said that the train had arrived on platform four.",
+          "shortcut": "Present Perfect → Past Perfect.",
+          "shortcutWhy": "Direct & Indirect Narration",
+          "_dbId": "t1_2027_09_e15"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nNeither the captain (A) / nor the players (B) / was ready for (C) / the sudden rain delay. (D)",
+          "opts": [
+            "Neither the captain",
+            "nor the players",
+            "the sudden rain delay.",
+            "was ready for"
+          ],
+          "ans": 3,
+          "sol": "Rule of Proximity: with 'Neither...nor', verb agrees with the nearer subject ('players' → 'were ready for').",
+          "shortcut": "Rule of Proximity",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e16"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nOne of the most (A) / prestigious central ministry (B) / has revised its (C) / recruitment norms recently. (D)",
+          "opts": [
+            "prestigious central ministry",
+            "One of the most",
+            "has revised its",
+            "recruitment norms recently."
+          ],
+          "ans": 0,
+          "sol": "'One of the' is ALWAYS followed by a plural noun ('ministries') and singular verb ('has').",
+          "shortcut": "'One of the' is ALWAYS followed by a plural noun ('ministries') and singular verb ('has').",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e17"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nScarcely had the invigilator (A) / distributed the test booklets (B) / than the fire alarm (C) / began ringing loudly. (D)",
+          "opts": [
+            "Scarcely had the invigilator",
+            "than the fire alarm",
+            "distributed the test booklets",
+            "began ringing loudly."
+          ],
+          "ans": 1,
+          "sol": "'Scarcely/Hardly' always pairs with 'when/before', never 'than' ('No sooner' pairs with 'than').",
+          "shortcut": "'Scarcely/Hardly' always pairs with 'when/before', never 'than' ('No sooner' pairs with 'than').",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e18"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nHe is senior than (A) / all other analysts (B) / in the regional (C) / audit division. (D)",
+          "opts": [
+            "all other analysts",
+            "in the regional",
+            "He is senior than",
+            "audit division."
+          ],
+          "ans": 2,
+          "sol": "Latin comparatives (senior, junior, superior, inferior, prior, prefer) take 'to', never 'than'.",
+          "shortcut": "Latin comparatives (senior, junior, superior, inferior, prior, prefer) take 'to', never 'than'.",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e19"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nUnless you do not (A) / practice timed mocks regularly, (B) / you will struggle (C) / with sectional speed. (D)",
+          "opts": [
+            "practice timed mocks regularly,",
+            "you will struggle",
+            "with sectional speed.",
+            "Unless you do not"
+          ],
+          "ans": 3,
+          "sol": "'Unless' is already negative; never use 'not' in the same clause ('Unless you practice...').",
+          "shortcut": "'Unless' is already negative; never use 'not' in the same clause ('Unless you practice...').",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e20"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nIt is high time (A) / that the candidates (B) / start revising their (C) / weak geometry chapters. (D)",
+          "opts": [
+            "start revising their",
+            "It is high time",
+            "that the candidates",
+            "weak geometry chapters."
+          ],
+          "ans": 0,
+          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'It is high time + subject' always takes Simple Past (V2): 'started revising'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) start revising their.",
+          "shortcut": "'It is high time + subject' always takes Simple Past (V2)",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e21"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe committee along with (A) / its technical advisors (B) / have finalized the (C) / new exam blueprint. (D)",
+          "opts": [
+            "The committee along with",
+            "have finalized the",
+            "its technical advisors",
+            "new exam blueprint."
+          ],
+          "ans": 1,
+          "sol": "With 'along with / as well as / together with', verb agrees with the first subject ('The committee' → 'has').",
+          "shortcut": "With 'along with / as well as / together with', verb agrees with the first subject ('The committee' → 'has').",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e22"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nWalk carefully lest (A) / you may slip (B) / on the wet (C) / marble staircase. (D)",
+          "opts": [
+            "Walk carefully lest",
+            "on the wet",
+            "you may slip",
+            "marble staircase."
+          ],
+          "ans": 2,
+          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) you may slip.",
+          "shortcut": "'Lest' is always followed by 'should' (or bare subjunctive), never 'may' or 'not'.",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e23"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nHad he studied (A) / the NCERT tables carefully, (B) / he would not miss (C) / those three GS questions. (D)",
+          "opts": [
+            "Had he studied",
+            "the NCERT tables carefully,",
+            "those three GS questions.",
+            "he would not miss"
+          ],
+          "ans": 3,
+          "sol": "Type-3 Conditional: 'Had + V3' pairs with 'would have + V3' ('would not have missed').",
+          "shortcut": "Type-3 Conditional",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e24"
+        },
+        {
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "pattern": "Grammar Rules",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nShe prefers solving (A) / coordinate geometry problems (B) / than memorizing (C) / lengthy historical dates. (D)",
+          "opts": [
+            "than memorizing",
+            "She prefers solving",
+            "coordinate geometry problems",
+            "lengthy historical dates."
+          ],
+          "ans": 0,
+          "sol": "Concept: English — Error Spotting & Grammar. Read carefully before computing or eliminating options.\nStep-by-Step: 'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) than memorizing.",
+          "shortcut": "'Prefer + gerund' pairs with 'to + gerund', never 'than' ('to memorizing').",
+          "shortcutWhy": "Error Spotting & Grammar",
+          "_dbId": "t1_2027_09_e25"
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "subject": "GA",
+          "topic": "Polity",
+          "pattern": "Polity & Constitution",
+          "q": "Which writ is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction?",
+          "opts": [
+            "Mandamus",
+            "Prohibition",
+            "Quo Warranto",
+            "Habeas Corpus"
+          ],
+          "ans": 1,
+          "sol": "Prohibition ('to forbid') stops a lower court/tribunal from exceeding its jurisdiction; Certiorari quashes an order already passed.",
+          "shortcut": "Prohibition ('to forbid') stops a lower court/tribunal from exceeding its jurisdiction; Certiorari quashes an order already passed",
+          "shortcutWhy": "Polity",
+          "_dbId": "t1_2027_09_g1"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "In which year did Mahatma Gandhi launch the Champaran Satyagraha against the Tinkathia indigo system?",
+          "opts": [
+            "1915",
+            "1917",
+            "1918",
+            "1919"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 1917.",
+          "shortcut": "Champaran Satyagraha (1917) in Bihar was Gandhi's first Satyagraha in India",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g2"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Which Act introduced 'Dyarchy' in the provinces of British India?",
+          "opts": [
+            "Indian Councils Act 1909",
+            "Government of India Act 1919",
+            "Government of India Act 1935",
+            "Indian Independence Act 1947"
+          ],
+          "ans": 1,
+          "sol": "The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy.",
+          "shortcut": "The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g3"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "In which session of the INC was 'Purna Swaraj' (Complete Independence) declared as the goal?",
+          "opts": [
+            "1928 Calcutta Session",
+            "1929 Lahore Session",
+            "1931 Karachi Session",
+            "1936 Lucknow Session"
+          ],
+          "ans": 1,
+          "sol": "At the 1929 Lahore Session (President: Jawaharlal Nehru), Purna Swaraj was adopted and 26 Jan 1930 observed as Independence Day.",
+          "shortcut": "At the 1929 Lahore Session (President: Jawaharlal Nehru), Purna Swaraj was adopted and 26 Jan 1930 observed as Independence Day",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g4"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "On which date did Mahatma Gandhi begin the Dandi March (Salt Satyagraha) from Sabarmati Ashram?",
+          "opts": [
+            "12 March 1930",
+            "6 April 1930",
+            "26 January 1930",
+            "8 August 1942"
+          ],
+          "ans": 0,
+          "sol": "The 240-mile march began on 12 March 1930 with 78 followers and ended on 6 April 1930 at Dandi.",
+          "shortcut": "The 240-mile march began on 12 March 1930 with 78 followers and ended on 6 April 1930 at Dandi",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g5"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "The Poona Pact (1932) was signed between Mahatma Gandhi and whom?",
+          "opts": [
+            "Muhammad Ali Jinnah",
+            "Dr. B.R. Ambedkar",
+            "Lord Irwin",
+            "Subhas Chandra Bose"
+          ],
+          "ans": 1,
+          "sol": "Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate.",
+          "shortcut": "Signed in Yerwada Jail (Sept 1932) providing reserved seats for Depressed Classes within the joint electorate",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g6"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who founded the 'Forward Bloc' in 1939 after resigning as INC President?",
+          "opts": [
+            "Bhagat Singh",
+            "Subhas Chandra Bose",
+            "Jayaprakash Narayan",
+            "C.R. Das"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Subhas Chandra Bose.",
+          "shortcut": "Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g7"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who gave the slogan 'Do or Die' during the Quit India Movement in August 1942?",
+          "opts": [
+            "Subhas Chandra Bose",
+            "Mahatma Gandhi",
+            "Jawaharlal Nehru",
+            "Sardar Patel"
+          ],
+          "ans": 1,
+          "sol": "Mahatma Gandhi gave the 'Do or Die' call on 8 August 1942 at Gowalia Tank Maidan, Bombay.",
+          "shortcut": "Mahatma Gandhi gave the 'Do or Die' call on 8 August 1942 at Gowalia Tank Maidan, Bombay",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g8"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Which mission came to India in 1946 to formulate a plan for the transfer of power and Constituent Assembly?",
+          "opts": [
+            "Cripps Mission",
+            "Cabinet Mission",
+            "Simon Commission",
+            "Wavell Plan"
+          ],
+          "ans": 1,
+          "sol": "The Cabinet Mission (1946: Pethick-Lawrence, Stafford Cripps, A.V. Alexander) proposed the Constituent Assembly.",
+          "shortcut": "The Cabinet Mission (1946: Pethick-Lawrence, Stafford Cripps, A",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g9"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who authored 'Poverty and Un-British Rule in India', propounding the Drain of Wealth theory?",
+          "opts": [
+            "R.C. Dutt",
+            "Dadabhai Naoroji",
+            "Gopal Krishna Gokhale",
+            "M.G. Ranade"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Dadabhai Naoroji.",
+          "shortcut": "Dadabhai Naoroji ('Grand Old Man of India') articulated the Drain of Wealth theory",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g10"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who founded the 'Servants of India Society' in Pune in 1905?",
+          "opts": [
+            "Bal Gangadhar Tilak",
+            "Gopal Krishna Gokhale",
+            "Lala Lajpat Rai",
+            "Bipin Chandra Pal"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Gopal Krishna Gokhale founded the Servants of India Society in 1905.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Gopal Krishna Gokhale.",
+          "shortcut": "Gopal Krishna Gokhale founded the Servants of India Society in 1905",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g11"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Which Viceroy is known as the 'Father of Local Self-Government' in India for his 1882 resolution?",
+          "opts": [
+            "Lord Mayo",
+            "Lord Ripon",
+            "Lord Lytton",
+            "Lord Curzon"
+          ],
+          "ans": 1,
+          "sol": "Lord Ripon passed the Local Self-Government Resolution (1882) and repealed the Vernacular Press Act.",
+          "shortcut": "Lord Ripon passed the Local Self-Government Resolution (1882) and repealed the Vernacular Press Act",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g12"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "In which year was the Partition of Bengal annulled at the Delhi Durbar?",
+          "opts": [
+            "1905",
+            "1909",
+            "1911",
+            "1916"
+          ],
+          "ans": 2,
+          "sol": "Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi.",
+          "shortcut": "Lord Hardinge II annulled the 1905 Partition of Bengal in 1911 and shifted the capital from Calcutta to Delhi",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g13"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who founded the 'Ghadar Party' in San Francisco in 1913?",
+          "opts": [
+            "Lala Hardayal & Sohan Singh Bhakna",
+            "Rash Behari Bose",
+            "Madam Bhikaji Cama",
+            "Shyamji Krishna Varma"
+          ],
+          "ans": 0,
+          "sol": "Sohan Singh Bhakna (President) and Lala Hardayal (General Secretary) founded the Ghadar Party in 1913.",
+          "shortcut": "Sohan Singh Bhakna (President) and Lala Hardayal (General Secretary) founded the Ghadar Party in 1913",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g14"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Consider the following pairs of Books and Authors:\n1. Mudrarakshasa — Vishakhadatta\n2. Rajatarangini — Kalhana\n3. Mrichchhakatika — Kalidasa\nWhich of the above pairs is/are correctly matched?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "sol": "Pairs 1 & 2 are correct. Mrichchhakatika ('The Little Clay Cart') was written by Shudraka, not Kalidasa.",
+          "shortcut": "Pairs 1 & 2 are correct",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g15"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Which medieval ruler built the 'Adhai Din Ka Jhonpra' in Ajmer?",
+          "opts": [
+            "Iltutmish",
+            "Qutb-ud-din Aibak",
+            "Alauddin Khilji",
+            "Balban"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Qutb-ud-din Aibak.",
+          "shortcut": "Qutb-ud-din Aibak commissioned Adhai Din Ka Jhonpra and began Qutb Minar",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g16"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who wrote the biography 'Humayun-nama'?",
+          "opts": [
+            "Abul Fazl",
+            "Gulbadan Begum",
+            "Badauni",
+            "Faizi"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Gulbadan Begum, sister of Humayun, wrote Humayun-nama.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Gulbadan Begum.",
+          "shortcut": "Gulbadan Begum, sister of Humayun, wrote Humayun-nama",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g17"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "The 'Ilbert Bill Controversy' (1883) occurred during the tenure of which Viceroy?",
+          "opts": [
+            "Lord Lytton",
+            "Lord Ripon",
+            "Lord Dufferin",
+            "Lord Lansdowne"
+          ],
+          "ans": 1,
+          "sol": "Lord Ripon introduced the Ilbert Bill to allow Indian judges to try European British subjects.",
+          "shortcut": "Lord Ripon introduced the Ilbert Bill to allow Indian judges to try European British subjects",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g18"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who was the first Governor-General of Bengal under the Regulating Act of 1773?",
+          "opts": [
+            "Robert Clive",
+            "Warren Hastings",
+            "Lord Cornwallis",
+            "Lord Wellesley"
+          ],
+          "ans": 1,
+          "sol": "Warren Hastings became the first Governor-General of Bengal (1773); William Bentinck was first GG of India (1833).",
+          "shortcut": "Warren Hastings became the first Governor-General of Bengal (1773); William Bentinck was first GG of India (1833)",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g19"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who founded the 'Aligarh Muslim University' (originally Muhammadan Anglo-Oriental College, 1875)?",
+          "opts": [
+            "Maulana Abul Kalam Azad",
+            "Sir Syed Ahmad Khan",
+            "Hakim Ajmal Khan",
+            "Badruddin Tyabji"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Sir Syed Ahmad Khan.",
+          "shortcut": "Sir Syed Ahmad Khan founded MAO College in 1875, which became AMU in 1920",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g20"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who was the founder of the 'Ramakrishna Mission' in 1897?",
+          "opts": [
+            "Ramakrishna Paramahamsa",
+            "Swami Vivekananda",
+            "Swami Dayananda",
+            "Debendranath Tagore"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Swami Vivekananda.",
+          "shortcut": "Swami Vivekananda founded the Ramakrishna Mission at Belur Math in 1897",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g21"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "The 'Khilafat Movement' (1919–1924) in India was led by which pair of brothers?",
+          "opts": [
+            "Shaukat Ali and Mohammad Ali",
+            "Hasrat Mohani and Hakim Ajmal",
+            "Syed Ahmad and Liaquat Ali",
+            "Abul Kalam and Ajmal Khan"
+          ],
+          "ans": 0,
+          "sol": "The Ali Brothers (Mohammad Ali and Shaukat Ali) led the Khilafat Movement alongside Gandhi.",
+          "shortcut": "The Ali Brothers (Mohammad Ali and Shaukat Ali) led the Khilafat Movement alongside Gandhi",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g22"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who presided over the only INC session chaired by Mahatma Gandhi (1924)?",
+          "opts": [
+            "Belgaum Session",
+            "Kanpur Session",
+            "Lahore Session",
+            "Karachi Session"
+          ],
+          "ans": 0,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Belgaum Session.",
+          "shortcut": "Mahatma Gandhi presided over only one INC session: Belgaum (Karnataka) in 1924",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g23"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "The Kakori Train Action (1925) was organized by which revolutionary organization?",
+          "opts": [
+            "Anushilan Samiti",
+            "Hindustan Republican Association (HRA)",
+            "Ghadar Party",
+            "Abhinav Bharat"
+          ],
+          "ans": 1,
+          "sol": "Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Roshan Singh of HRA executed the Kakori action.",
+          "shortcut": "Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Roshan Singh of HRA executed the Kakori action",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g24"
+        },
+        {
+          "subject": "GA",
+          "topic": "History",
+          "pattern": "History Core",
+          "q": "Who wrote 'Gulamgiri' (1873) critiquing caste oppression?",
+          "opts": [
+            "Dr. B.R. Ambedkar",
+            "Jyotirao Phule",
+            "Periyar E.V. Ramasamy",
+            "Narayana Guru"
+          ],
+          "ans": 1,
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: Mahatma Jyotirao Phule wrote Gulamgiri in 1873.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Jyotirao Phule.",
+          "shortcut": "Mahatma Jyotirao Phule wrote Gulamgiri in 1873",
+          "shortcutWhy": "History",
+          "_dbId": "t1_2027_09_g25"
+        }
+      ]
+    }
+  ]
+}

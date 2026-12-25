@@ -82,7 +82,7 @@
           "ans": 0,
           "shortcut": "Cylinder = πr²H; Cone = (1/3)πr²(3H) = πr²H. The 1/3 and ×3 cancel completely!",
           "shortcutWhy": "Substituting h_cone = 3H into (1/3)πr²h_cone gives πr²H, matching the cylinder 1 : 1.",
-          "sol": "V_cyl = πr²H. V_cone = (1/3)πr²(3H) = πr²H. Ratio = 1 : 1."
+          "sol": "Concept: Quant — Mensuration. Read carefully before computing or eliminating options.\nStep-by-Step: V_cyl = πr²H. V_cone = (1/3)πr²(3H) = πr²H. Ratio = 1 : 1.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 1 : 1."
         },
         {
           "_dbId": "m27_2_q5",
@@ -190,7 +190,7 @@
           "ans": 1,
           "shortcut": "Use a² + b² + c² = (a + b + c)² - 2(ab + bc + ca).",
           "shortcutWhy": "11² - 2(38) = 121 - 76 = 45.",
-          "sol": "a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 121 - 76 = 45."
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 121 - 76 = 45.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 45."
         },
         {
           "_dbId": "m27_2_q11",
@@ -208,7 +208,7 @@
           "ans": 1,
           "shortcut": "Direct unitary scaling: New SP = Old SP × (120 / 90) = 720 × (4/3).",
           "shortcutWhy": "90% corresponds to 720 (so 1% = 8), hence 120% = 120 × 8 = Rs. 960.",
-          "sol": "90% of CP = 720 => CP = 800. For 20% profit, SP = 800 × 1.20 = Rs. 960."
+          "sol": "Concept: Quant — Profit and Loss. Read carefully before computing or eliminating options.\nStep-by-Step: 90% of CP = 720 => CP = 800. For 20% profit, SP = 800 × 1.20 = Rs. 960.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Rs. 960."
         },
         {
           "_dbId": "m27_2_q12",
@@ -226,7 +226,7 @@
           "ans": 2,
           "shortcut": "Use M1 × D1 × H1 = M2 × D2 × H2.",
           "shortcutWhy": "18 × 20 × 6 = 15 × D2 × 8 => 2160 = 120 × D2 => D2 = 18 days.",
-          "sol": "M1 D1 H1 = M2 D2 H2 => 18 × 20 × 6 = 15 × D2 × 8 => D2 = 2160 / 120 = 18 days."
+          "sol": "Concept: Quant — Time and Work. Read carefully before computing or eliminating options.\nStep-by-Step: M1 D1 H1 = M2 D2 H2 => 18 × 20 × 6 = 15 × D2 × 8 => D2 = 2160 / 120 = 18 days.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 18 days."
         },
         {
           "_dbId": "m27_2_q13",
@@ -244,7 +244,7 @@
           "ans": 1,
           "shortcut": "Third proportional to a and b is b² / a.",
           "shortcutWhy": "18² / 12 = 324 / 12 = 27.",
-          "sol": "If 12 : 18 :: 18 : x, then x = (18 × 18) / 12 = 27."
+          "sol": "Concept: Quant — Ratio and Proportion. Read carefully before computing or eliminating options.\nStep-by-Step: If 12 : 18 :: 18 : x, then x = (18 × 18) / 12 = 27.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 27."
         },
         {
           "_dbId": "m27_2_q14",
@@ -280,7 +280,7 @@
           "ans": 1,
           "shortcut": "Take the cube root of (Amount / Principal): ∛(1331 / 1000) = 11 / 10 -> +10%.",
           "shortcutWhy": "13310 : 10000 reduces to 1331 : 1000 = 11³ : 10³, giving 10% instantly.",
-          "sol": "(1 + r/100)³ = 13310 / 10000 = 1331 / 1000 = (11/10)³ => r = 10%."
+          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: (1 + r/100)³ = 13310 / 10000 = 1331 / 1000 = (11/10)³ => r = 10%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 10%."
         },
         {
           "_dbId": "m27_2_q16",
@@ -334,7 +334,7 @@
           "ans": 2,
           "shortcut": "If x - 1/x = k, then x² + 1/x² = k² + 2.",
           "shortcutWhy": "5² + 2 = 25 + 2 = 27.",
-          "sol": "Squaring both sides: (x - 1/x)² = 25 => x² + 1/x² - 2 = 25 => x² + 1/x² = 27."
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: Squaring both sides: (x - 1/x)² = 25 => x² + 1/x² - 2 = 25 => x² + 1/x² = 27.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 27."
         },
         {
           "_dbId": "m27_2_q19",
@@ -370,7 +370,7 @@
           "ans": 2,
           "shortcut": "Check multiples of the largest number (40) that are divisible by 9 (from 36): 40 × 9 = 360.",
           "shortcutWhy": "360 is divisible by 40, 36, and 24 (180 fails 40, 240 fails 36).",
-          "sol": "Prime factors: 24 = 2³×3, 36 = 2²×3², 40 = 2³×5. LCM = 2³ × 3² × 5 = 360."
+          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Prime factors: 24 = 2³×3, 36 = 2²×3², 40 = 2³×5. LCM = 2³ × 3² × 5 = 360.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 360."
         },
         {
           "_dbId": "m27_2_q21",
@@ -388,7 +388,7 @@
           "ans": 0,
           "shortcut": "For equal distances, Average Speed = 2xy / (x + y), NEVER (x + y)/2.",
           "shortcutWhy": "(2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h.",
-          "sol": "Average speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h."
+          "sol": "Concept: Quant — Time Speed Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Average speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 48 km/h."
         },
         {
           "_dbId": "m27_2_q22",
@@ -424,7 +424,7 @@
           "ans": 1,
           "shortcut": "Price × (5/4) => Consumption × (4/5), which is a 1/5 = 20% reduction.",
           "shortcutWhy": "When price increases by +1/4, consumption must drop by 1/(4+1) = 1/5 = 20%.",
-          "sol": "Reduction% = [25 / (100 + 25)] × 100 = (25/125) × 100 = 20%."
+          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Reduction% = [25 / (100 + 25)] × 100 = (25/125) × 100 = 20%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 20%."
         },
         {
           "_dbId": "m27_2_q24",
@@ -521,7 +521,7 @@
           "ans": 0,
           "shortcut": "Swap only ÷ and ×, then apply BODMAS: (48 × 8) + (12 ÷ 3) - 4.",
           "shortcutWhy": "48 × 8 = 384, and +4 - 4 cancel to zero, giving 384 immediately.",
-          "sol": "After interchanging ÷ and ×: Y = 48 × 8 + 12 ÷ 3 - 4 = 384 + 4 - 4 = 384."
+          "sol": "Concept: Reasoning — Mathematical Operations. Read carefully before computing or eliminating options.\nStep-by-Step: After interchanging ÷ and ×: Y = 48 × 8 + 12 ÷ 3 - 4 = 384 + 4 - 4 = 384.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 384."
         },
         {
           "_dbId": "m27_2_r4",
@@ -539,7 +539,7 @@
           "ans": 1,
           "shortcut": "Compare the 3rd column against squares of the first two columns: a² + b².",
           "shortcutWhy": "7² + 5² = 49 + 25 = 74; 9² + 4² = 81 + 16 = 97; so 8² + 6² = 64 + 36 = 100.",
-          "sol": "Row pattern: (Col 1)² + (Col 2)² = Col 3. For Row 3: 8² + 6² = 64 + 36 = 100."
+          "sol": "Concept: Reasoning — Missing Number Matrix. Read carefully before computing or eliminating options.\nStep-by-Step: Row pattern: (Col 1)² + (Col 2)² = Col 3. For Row 3: 8² + 6² = 64 + 36 = 100.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 100."
         },
         {
           "_dbId": "m27_2_r5",
@@ -665,7 +665,7 @@
           "ans": 1,
           "shortcut": "Check first differences: +7, +14, +21, +28 -> multiples of 7!",
           "shortcutWhy": "Next difference is +35, so 77 + 35 = 112.",
-          "sol": "Differences are 7, 14, 21, 28, 35. Thus 77 + 35 = 112."
+          "sol": "Concept: Reasoning — Number Series. Read carefully before computing or eliminating options.\nStep-by-Step: Differences are 7, 14, 21, 28, 35. Thus 77 + 35 = 112.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 112."
         },
         {
           "_dbId": "m27_2_r12",
@@ -701,7 +701,7 @@
           "ans": 0,
           "shortcut": "Add +2 to B(2), A(1), N(14), K(11).",
           "shortcutWhy": "2+2=4, 1+2=3, 14+2=16, 11+2=13 -> '4-3-16-13'.",
-          "sol": "B(2)+2=4, A(1)+2=3, N(14)+2=16, K(11)+2=13 -> 4-3-16-13."
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: B(2)+2=4, A(1)+2=3, N(14)+2=16, K(11)+2=13 -> 4-3-16-13.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 4-3-16-13."
         },
         {
           "_dbId": "m27_2_r14",
@@ -719,7 +719,7 @@
           "ans": 0,
           "shortcut": "Chain the inequalities: S > P > R > Q > T.",
           "shortcutWhy": "S is heaviest, making P the second heaviest immediately.",
-          "sol": "From the clues: S > P > R > Q > T. The second heaviest book is P."
+          "sol": "Concept: Reasoning — Order and Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: From the clues: S > P > R > Q > T. The second heaviest book is P.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) P."
         },
         {
           "_dbId": "m27_2_r15",
@@ -791,7 +791,7 @@
           "ans": 1,
           "shortcut": "Angle = |30H - 5.5M|.",
           "shortcutWhy": "|30(8) - 5.5(20)| = |240 - 110| = 130°.",
-          "sol": "Angle = |30 × 8 - 5.5 × 20| = |240 - 110| = 130°."
+          "sol": "Concept: Reasoning — Clock. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30 × 8 - 5.5 × 20| = |240 - 110| = 130°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 130°."
         },
         {
           "_dbId": "m27_2_r19",
@@ -845,7 +845,7 @@
           "ans": 0,
           "shortcut": "Compare 720 with 9³ (729): 720 = 9³ - 9.",
           "shortcutWhy": "Apply n³ - n to 7: 7³ - 7 = 343 - 7 = 336.",
-          "sol": "Pattern: n -> n³ - n. For n = 9: 729 - 9 = 720. For n = 7: 343 - 7 = 336."
+          "sol": "Concept: Reasoning — Number Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Pattern: n -> n³ - n. For n = 9: 729 - 9 = 720. For n = 7: 343 - 7 = 336.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 336."
         },
         {
           "_dbId": "m27_2_r22",
@@ -899,7 +899,7 @@
           "ans": 1,
           "shortcut": "Root 'anemo-' = wind (Anemometer measures wind speed; Hygrometer = humidity; Fathometer = depth).",
           "shortcutWhy": "Anemometer measures wind speed directly.",
-          "sol": "A seismograph measures earthquakes; an anemometer measures wind speed."
+          "sol": "Concept: Reasoning — Word Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: A seismograph measures earthquakes; an anemometer measures wind speed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Wind Speed."
         },
         {
           "_dbId": "m27_2_r25",
@@ -996,7 +996,7 @@
           "ans": 0,
           "shortcut": "'Who + V2 (past simple)' becomes 'By whom + was/were + subject + V3'.",
           "shortcutWhy": "'guidelines' is plural, so match 'By whom were ... drafted' (eliminating singular 'was' and past-perfect 'had been').",
-          "sol": "Simple past 'Who drafted...' converts to 'By whom were [plural object] drafted...'."
+          "sol": "Concept: English — Active and Passive Voice. Read carefully before computing or eliminating options.\nStep-by-Step: Simple past 'Who drafted...' converts to 'By whom were [plural object] drafted...'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) By whom were the revised procurement guidelines drafted for the ministry?."
         },
         {
           "_dbId": "m27_2_e5",
@@ -1050,7 +1050,7 @@
           "ans": 1,
           "shortcut": "Context clue: 'sign the tariff pact' signals reconciliation after stalled talks.",
           "shortcutWhy": "'Bury the hatchet' means to stop fighting or disagreeing and restore friendly relations.",
-          "sol": "To 'bury the hatchet' is to settle a past dispute and make peace."
+          "sol": "Concept: English — Idioms and Phrases. Read carefully before computing or eliminating options.\nStep-by-Step: To 'bury the hatchet' is to settle a past dispute and make peace.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) End a quarrel and make peace."
         },
         {
           "_dbId": "m27_2_e8",
@@ -1122,7 +1122,7 @@
           "ans": 1,
           "shortcut": "Upgrading radar is a positive strengthening action -> 'bolster'.",
           "shortcutWhy": "'Bolster' means strengthen or reinforce; the other three weaken or block.",
-          "sol": "'Bolster' means to support or strengthen, fitting upgraded early-warning systems."
+          "sol": "Concept: English — Cloze Test. Read carefully before computing or eliminating options.\nStep-by-Step: 'Bolster' means to support or strengthen, fitting upgraded early-warning systems.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) bolster."
         },
         {
           "_dbId": "m27_2_e12",
@@ -1248,7 +1248,7 @@
           "ans": 0,
           "shortcut": "Root 'corrig-' = correct -> In-corrig-ible = cannot be corrected.",
           "shortcutWhy": "Indelible = cannot be erased, Infallible = never wrong, Ineffable = beyond words, leaving 'Incorrigible'.",
-          "sol": "'Incorrigible' means not able to be corrected, improved, or reformed."
+          "sol": "Concept: English — One Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: 'Incorrigible' means not able to be corrected, improved, or reformed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Incorrigible."
         },
         {
           "_dbId": "m27_2_e19",
@@ -1338,7 +1338,7 @@
           "ans": 1,
           "shortcut": "Contrast cue 'rather than optional' demands 'essential / indispensable'.",
           "shortcutWhy": "'Indispensable' means absolutely necessary, directly contrasting with 'optional'.",
-          "sol": "'Indispensable' means essential or impossible to do without."
+          "sol": "Concept: English — Cloze Test. Read carefully before computing or eliminating options.\nStep-by-Step: 'Indispensable' means essential or impossible to do without.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) indispensable."
         },
         {
           "_dbId": "m27_2_e24",
@@ -1356,7 +1356,7 @@
           "ans": 1,
           "shortcut": "Double-letter pair lock: 'Embarrass' has TWO r's AND TWO s's (like 'Accommodate' has 2 c's, 2 m's).",
           "shortcutWhy": "Match double 'r' + double 's' -> 'Embarrass'.",
-          "sol": "'Embarrass' is spelt with two r's and two s's."
+          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Embarrass' is spelt with two r's and two s's.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Embarrass."
         },
         {
           "_dbId": "m27_2_e25",
@@ -1615,7 +1615,7 @@
           "ans": 3,
           "shortcut": "Site-artifact triad: Lothal = dockyard, Mohenjo-daro = Great Bath, Kalibangan = ploughed field.",
           "shortcutWhy": "All three iconic IVC site matches are exact.",
-          "sol": "All three statements are correct regarding Lothal, Mohenjo-daro, and Kalibangan."
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: All three statements are correct regarding Lothal, Mohenjo-daro, and Kalibangan.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1, 2 and 3."
         },
         {
           "_dbId": "m27_2_g14",
@@ -1651,7 +1651,7 @@
           "ans": 2,
           "shortcut": "Memory lock: Baking soda has 'H' (NaHCO3 — Bi-carbonate = Baking); Washing soda = Na2CO3·10H2O.",
           "shortcutWhy": "Both chemical names and formulas are exact.",
-          "sol": "Both statements are correct: Washing soda is Na2CO3·10H2O and Baking soda is NaHCO3."
+          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct: Washing soda is Na2CO3·10H2O and Baking soda is NaHCO3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both Statement I and Statement II."
         },
         {
           "_dbId": "m27_2_g16",
@@ -1723,7 +1723,7 @@
           "ans": 1,
           "shortcut": "Mercury (Hg) is the only metal liquid at standard 20–25°C room temperature (Bromine is the liquid non-metal).",
           "shortcutWhy": "Mercury melts at -38.8°C, making it liquid at room temperature (Gallium melts at ~29.8°C).",
-          "sol": "Mercury (Hg) is the metal that remains liquid at standard room temperature."
+          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: Mercury (Hg) is the metal that remains liquid at standard room temperature.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Mercury."
         },
         {
           "_dbId": "m27_2_g20",
@@ -1777,7 +1777,7 @@
           "ans": 1,
           "shortcut": "Report-agency lock: IMF = World Economic Outlook; World Bank = World Development Report.",
           "shortcutWhy": "The IMF publishes the flagship World Economic Outlook.",
-          "sol": "The International Monetary Fund (IMF) publishes the World Economic Outlook report."
+          "sol": "Concept: GA — Economics. Read carefully before computing or eliminating options.\nStep-by-Step: The International Monetary Fund (IMF) publishes the World Economic Outlook report.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) International Monetary Fund (IMF)."
         },
         {
           "_dbId": "m27_2_g23",
@@ -1795,7 +1795,7 @@
           "ans": 1,
           "shortcut": "Gambit (opening sacrifice) and Stalemate (no legal moves, not in check) are classic Chess terms.",
           "shortcutWhy": "Both terms belong exclusively to Chess.",
-          "sol": "'Gambit' and 'Stalemate' are standard technical terms in Chess."
+          "sol": "Concept: GA — Sports GK. Read carefully before computing or eliminating options.\nStep-by-Step: 'Gambit' and 'Stalemate' are standard technical terms in Chess.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Chess."
         },
         {
           "_dbId": "m27_2_g24",

@@ -28,7 +28,7 @@
           "ans": 1,
           "shortcut": "Shoelace: 1/2 |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|",
           "shortcutWhy": "Direct determinant formula avoids plotting.",
-          "sol": "Area = 1/2 |1(8-2) + 5(2-4) + 9(4-8)| = 1/2 |6 - 10 - 36| = 1/2(40) = 20 sq. units."
+          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Area = 1/2 |1(8-2) + 5(2-4) + 9(4-8)| = 1/2 |6 - 10 - 36| = 1/2(40) = 20 sq. units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 20."
         },
         {
           "_dbId": "m27_3_q2",
@@ -46,7 +46,7 @@
           "ans": 2,
           "shortcut": "Half-chord = sqrt(R^2 - r^2); full chord = 2 * half-chord",
           "shortcutWhy": "Radius to point of tangency is perpendicular to the chord and bisects it.",
-          "sol": "Half-chord = sqrt(13^2 - 5^2) = sqrt(144) = 12 cm. Full chord = 2 × 12 = 24 cm."
+          "sol": "Concept: Quant — Circles & Chords. Read carefully before computing or eliminating options.\nStep-by-Step: Half-chord = sqrt(13^2 - 5^2) = sqrt(144) = 12 cm. Full chord = 2 × 12 = 24 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 24 cm."
         },
         {
           "_dbId": "m27_3_q3",
@@ -64,7 +64,7 @@
           "ans": 2,
           "shortcut": "Number of spheres = (R / r)^3",
           "shortcutWhy": "4/3 * pi cancels out in volume ratio.",
-          "sol": "Count = (6 / 2)^3 = 3^3 = 27 balls."
+          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: Count = (6 / 2)^3 = 3^3 = 27 balls.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 27."
         },
         {
           "_dbId": "m27_3_q4",
@@ -82,7 +82,7 @@
           "ans": 1,
           "shortcut": "3-yr CI - SI = P * (r/100)^2 * (3 + r/100)",
           "shortcutWhy": "Standard 3-year CI-SI identity gives instant answer.",
-          "sol": "Diff = 10000 × (0.1)^2 × (3.1) = 100 × 3.1 = Rs. 310."
+          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: Diff = 10000 × (0.1)^2 × (3.1) = 100 × 3.1 = Rs. 310.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Rs. 310."
         },
         {
           "_dbId": "m27_3_q5",
@@ -118,7 +118,7 @@
           "ans": 1,
           "shortcut": "x^3 + 1/x^3 = k^3 - 3k",
           "shortcutWhy": "Direct cubic identity avoids solving for x.",
-          "sol": "x^3 + 1/x^3 = 5^3 - 3(5) = 125 - 15 = 110."
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x^3 + 1/x^3 = 5^3 - 3(5) = 125 - 15 = 110.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 110."
         },
         {
           "_dbId": "m27_3_q7",
@@ -172,7 +172,7 @@
           "ans": 1,
           "shortcut": "Net % = a + b + ab/100 = 40 - 15 - 600/100",
           "shortcutWhy": "Successive percentage formula works for markup + discount.",
-          "sol": "Net profit % = 40 - 15 - (40×15)/100 = 25 - 6 = 19%."
+          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Net profit % = 40 - 15 - (40×15)/100 = 25 - 6 = 19%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 19%."
         },
         {
           "_dbId": "m27_3_q10",
@@ -244,7 +244,7 @@
           "ans": 2,
           "shortcut": "TSA = 2 * pi * r * (r + h)",
           "shortcutWhy": "Use factorized TSA formula for single multiplication.",
-          "sol": "TSA = 2 × (22/7) × 7 × (7 + 10) = 44 × 17 = 748 sq. cm."
+          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: TSA = 2 × (22/7) × 7 × (7 + 10) = 44 × 17 = 748 sq. cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 748 sq. cm."
         },
         {
           "_dbId": "m27_3_q14",
@@ -262,7 +262,7 @@
           "ans": 2,
           "shortcut": "New member = Old avg + (New count × avg increase)",
           "shortcutWhy": "Avoids multiplying large totals.",
-          "sol": "Teacher's weight = 48 + (16 × 2) = 48 + 32 = 80 kg."
+          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Teacher's weight = 48 + (16 × 2) = 48 + 32 = 80 kg.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 80 kg."
         },
         {
           "_dbId": "m27_3_q15",
@@ -280,7 +280,7 @@
           "ans": 3,
           "shortcut": "m1 = -A/B = 3/4 => perpendicular slope m2 = -1/m1",
           "shortcutWhy": "Product of perpendicular slopes equals -1.",
-          "sol": "Rewriting: y = (3/4)x + 3, so m1 = 3/4. Perpendicular slope m2 = -4/3."
+          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Rewriting: y = (3/4)x + 3, so m1 = 3/4. Perpendicular slope m2 = -4/3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) -4/3."
         },
         {
           "_dbId": "m27_3_q16",
@@ -298,7 +298,7 @@
           "ans": 2,
           "shortcut": "Third proportional to a, b is b^2 / a",
           "shortcutWhy": "Direct continued proportion formula.",
-          "sol": "c = 30^2 / 12 = 900 / 12 = 75."
+          "sol": "Concept: Quant — Ratio & Proportion. Read carefully before computing or eliminating options.\nStep-by-Step: c = 30^2 / 12 = 900 / 12 = 75.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 75."
         },
         {
           "_dbId": "m27_3_q17",
@@ -352,7 +352,7 @@
           "ans": 2,
           "shortcut": "For 30°-60°-90°, side opposite 60° = sqrt(3) × side opposite 30°",
           "shortcutWhy": "Ratio 1 : sqrt(3) : 2 solves without writing tan 30°.",
-          "sol": "tan 30° = 60 / d => 1/√3 = 60 / d => d = 60√3 m."
+          "sol": "Concept: Quant — Heights & Distances. Read carefully before computing or eliminating options.\nStep-by-Step: tan 30° = 60 / d => 1/√3 = 60 / d => d = 60√3 m.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 60√3 m."
         },
         {
           "_dbId": "m27_3_q20",
@@ -370,7 +370,7 @@
           "ans": 1,
           "shortcut": "Price +1/4 => Consumption -1/5 = 20%",
           "shortcutWhy": "Fraction shift +1/n => -1/(n+1).",
-          "sol": "Reduction % = (25 / 125) × 100 = 20%."
+          "sol": "Concept: Quant — Percentage. Read carefully before computing or eliminating options.\nStep-by-Step: Reduction % = (25 / 125) × 100 = 20%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 20%."
         },
         {
           "_dbId": "m27_3_q21",
@@ -388,7 +388,7 @@
           "ans": 2,
           "shortcut": "a^2+b^2+c^2 = (a+b+c)^2 - 2(ab+bc+ca)",
           "shortcutWhy": "Direct expansion identity.",
-          "sol": "a^2 + b^2 + c^2 = 9^2 - 2(26) = 81 - 52 = 29."
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: a^2 + b^2 + c^2 = 9^2 - 2(26) = 81 - 52 = 29.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 29."
         },
         {
           "_dbId": "m27_3_q22",
@@ -406,7 +406,7 @@
           "ans": 1,
           "shortcut": "Angle OAB = (1/2) × Angle APB",
           "shortcutWhy": "Standard tangent-chord theorem identity.",
-          "sol": "Angle AOB = 180° - 50° = 130°. Since OA = OB, angle OAB = (180° - 130°)/2 = 25°."
+          "sol": "Concept: Quant — Circles & Tangents. Read carefully before computing or eliminating options.\nStep-by-Step: Angle AOB = 180° - 50° = 130°. Since OA = OB, angle OAB = (180° - 130°)/2 = 25°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 25°."
         },
         {
           "_dbId": "m27_3_q23",
@@ -424,7 +424,7 @@
           "ans": 2,
           "shortcut": "Net rate = 1/15 - 1/20 = 1/60",
           "shortcutWhy": "LCM(15,20)=60 => +4 - 3 = +1 unit/hr.",
-          "sol": "Tank capacity = 60 units. A fills 4/hr, B empties 3/hr. Net = 1 unit/hr => 60 hours."
+          "sol": "Concept: Quant — Pipes & Cisterns. Read carefully before computing or eliminating options.\nStep-by-Step: Tank capacity = 60 units. A fills 4/hr, B empties 3/hr. Net = 1 unit/hr => 60 hours.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 60 hours."
         },
         {
           "_dbId": "m27_3_q24",
@@ -460,7 +460,7 @@
           "ans": 0,
           "shortcut": "A: 40×6 + 20×6 = 360; B: 60×12 = 720 => 1:2",
           "shortcutWhy": "Drop common zeros to simplify capital-months.",
-          "sol": "A's share = 4×6 + 2×6 = 36. B's share = 6×12 = 72. Ratio A : B = 36 : 72 = 1 : 2."
+          "sol": "Concept: Quant — Partnership. Read carefully before computing or eliminating options.\nStep-by-Step: A's share = 4×6 + 2×6 = 36. B's share = 6×12 = 72. Ratio A : B = 36 : 72 = 1 : 2.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 1 : 2."
         }
       ]
     },
@@ -539,7 +539,7 @@
           "ans": 1,
           "shortcut": "Greek letter shifts +1 (α->β, γ->δ); number is cubed (2->8, 3->27)",
           "shortcutWhy": "Split symbolic analogies into letter step and numeric function.",
-          "sol": "α -> β (+1), 2^3 = 8. Similarly γ -> δ (+1), 3^3 = 27 => δ27."
+          "sol": "Concept: Reasoning — Greek-Symbol Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: α -> β (+1), 2^3 = 8. Similarly γ -> δ (+1), 3^3 = 27 => δ27.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) δ27."
         },
         {
           "_dbId": "m27_3_r5",
@@ -593,7 +593,7 @@
           "ans": 2,
           "shortcut": "Let 4th = d => digits are (2d)(d+3)(3d)(d); test d=3 -> 6693",
           "shortcutWhy": "Express all positions in terms of d and plug d=1,2,3.",
-          "sol": "For d=3: 1st = 6, 2nd = 6, 3rd = 9, 4th = 3 => 6693."
+          "sol": "Concept: Reasoning — Digit-Rule Consistency. Read carefully before computing or eliminating options.\nStep-by-Step: For d=3: 1st = 6, 2nd = 6, 3rd = 9, 4th = 3 => 6693.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 6693."
         },
         {
           "_dbId": "m27_3_r8",
@@ -647,7 +647,7 @@
           "ans": 1,
           "shortcut": "Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5",
           "shortcutWhy": "Check doubling with incrementing offset.",
-          "sol": "7×2+1=15, 15×2+2=32, 32×2+3=67, 67×2+4=138, 138×2+5 = 281."
+          "sol": "Concept: Reasoning — Number Series. Read carefully before computing or eliminating options.\nStep-by-Step: 7×2+1=15, 15×2+2=32, 32×2+3=67, 67×2+4=138, 138×2+5 = 281.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 281."
         },
         {
           "_dbId": "m27_3_r11",
@@ -701,7 +701,7 @@
           "ans": 1,
           "shortcut": "Angle = |30H - 5.5M| = |120 - 110| = 10°",
           "shortcutWhy": "At 4:20, hour hand moves 20 × 0.5° = 10° past 4.",
-          "sol": "Angle = |30(4) - 5.5(20)| = |120 - 110| = 10°."
+          "sol": "Concept: Reasoning — Clock Angle. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30(4) - 5.5(20)| = |120 - 110| = 10°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 10°."
         },
         {
           "_dbId": "m27_3_r14",
@@ -719,7 +719,7 @@
           "ans": 0,
           "shortcut": "North 12 cancels South 12; East = 9 + 6 = 15 m",
           "shortcutWhy": "Track N/S and E/W components separately.",
-          "sol": "Net North-South = 12 - 12 = 0. Net East = 9 + 6 = 15 m East."
+          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Net North-South = 12 - 12 = 0. Net East = 9 + 6 = 15 m East.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 15 m East."
         },
         {
           "_dbId": "m27_3_r15",
@@ -755,7 +755,7 @@
           "ans": 0,
           "shortcut": "Rule: b = 2a + 2, c = 2b + 2",
           "shortcutWhy": "Verify both given sets before testing options.",
-          "sol": "6×2+2=14, 14×2+2=30; 8×2+2=18, 18×2+2=38. In (5, 12, 26): 5×2+2=12, 12×2+2=26."
+          "sol": "Concept: Reasoning — Number Analogy Set. Read carefully before computing or eliminating options.\nStep-by-Step: 6×2+2=14, 14×2+2=30; 8×2+2=18, 18×2+2=38. In (5, 12, 26): 5×2+2=12, 12×2+2=26.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (5, 12, 26)."
         },
         {
           "_dbId": "m27_3_r17",
@@ -773,7 +773,7 @@
           "ans": 2,
           "shortcut": "Non-overlapping: Between = Total - (Front + Back)",
           "shortcutWhy": "Check if Front + Back < Total first.",
-          "sol": "14 + 19 = 33 < 45. People between them = 45 - 33 = 12."
+          "sol": "Concept: Reasoning — Ranking & Order. Read carefully before computing or eliminating options.\nStep-by-Step: 14 + 19 = 33 < 45. People between them = 45 - 33 = 12.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 12."
         },
         {
           "_dbId": "m27_3_r18",
@@ -791,7 +791,7 @@
           "ans": 0,
           "shortcut": "Subtract from 11:60 => 11:60 - 8:35 = 3:25",
           "shortcutWhy": "11:60 rule works for all times between 1:00 and 11:59.",
-          "sol": "Mirror time = 11:60 - 8:35 = 3:25."
+          "sol": "Concept: Reasoning — Mirror Image Time. Read carefully before computing or eliminating options.\nStep-by-Step: Mirror time = 11:60 - 8:35 = 3:25.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 3:25."
         },
         {
           "_dbId": "m27_3_r19",
@@ -899,7 +899,7 @@
           "ans": 1,
           "shortcut": "Pattern: Col3 = Col1 × Col2 + 5",
           "shortcutWhy": "Check constant offset after product: ab + 5.",
-          "sol": "Row 1: 4×7 + 5 = 33. Row 2: 6×5 + 5 = 35. Row 3: 8×9 + 5 = 77."
+          "sol": "Concept: Reasoning — Missing Number Grid. Read carefully before computing or eliminating options.\nStep-by-Step: Row 1: 4×7 + 5 = 33. Row 2: 6×5 + 5 = 35. Row 3: 8×9 + 5 = 77.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 77."
         },
         {
           "_dbId": "m27_3_r25",
@@ -996,7 +996,7 @@
           "ans": 1,
           "shortcut": "Past Perfect Active (had + V3) -> Past Perfect Passive (had been + V3)",
           "shortcutWhy": "Keep tense locked to Past Perfect.",
-          "sol": "'had unearthed' converts to 'had been unearthed' in passive voice."
+          "sol": "Concept: English — Active / Passive Voice. Read carefully before computing or eliminating options.\nStep-by-Step: 'had unearthed' converts to 'had been unearthed' in passive voice.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Three bronze seals had been unearthed by the archaeological team before the monsoon arrived.."
         },
         {
           "_dbId": "m27_3_e5",
@@ -1032,7 +1032,7 @@
           "ans": 1,
           "shortcut": "Pragmatic = dealing with things sensibly and realistically",
           "shortcutWhy": "Contrast with idealistic/dogmatic.",
-          "sol": "'Pragmatic' means practical and focused on realistic outcomes."
+          "sol": "Concept: English — Synonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Pragmatic' means practical and focused on realistic outcomes.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Practical."
         },
         {
           "_dbId": "m27_3_e7",
@@ -1050,7 +1050,7 @@
           "ans": 2,
           "shortcut": "Ephemeral = short-lived; Antonym = Perpetual (everlasting)",
           "shortcutWhy": "Transient and fleeting are synonyms.",
-          "sol": "'Ephemeral' means lasting a very short time; its opposite is 'perpetual'."
+          "sol": "Concept: English — Antonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Ephemeral' means lasting a very short time; its opposite is 'perpetual'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Perpetual."
         },
         {
           "_dbId": "m27_3_e8",
@@ -1068,7 +1068,7 @@
           "ans": 1,
           "shortcut": "Stoic = endures pain or hardship without showing feelings",
           "shortcutWhy": "High-frequency SSC OWS.",
-          "sol": "A 'stoic' remains calm and indifferent to both pleasure and pain."
+          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: A 'stoic' remains calm and indifferent to both pleasure and pain.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Stoic."
         },
         {
           "_dbId": "m27_3_e9",
@@ -1086,7 +1086,7 @@
           "ans": 1,
           "shortcut": "Midnight oil = working late by lamp light",
           "shortcutWhy": "Classic SSC idiom.",
-          "sol": "'To burn the midnight oil' means to work or study diligently late into the night."
+          "sol": "Concept: English — Idiom & Phrase. Read carefully before computing or eliminating options.\nStep-by-Step: 'To burn the midnight oil' means to work or study diligently late into the night.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) To work or study late into the night."
         },
         {
           "_dbId": "m27_3_e10",
@@ -1104,7 +1104,7 @@
           "ans": 1,
           "shortcut": "'Although' signals contrast: persuasive initially vs weakened credibility",
           "shortcutWhy": "Track concession markers ('Although').",
-          "sol": "'Undermined' means weakened gradually, matching the contrast set up by 'Although'."
+          "sol": "Concept: English — Contextual Filler. Read carefully before computing or eliminating options.\nStep-by-Step: 'Undermined' means weakened gradually, matching the contrast set up by 'Although'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) undermined."
         },
         {
           "_dbId": "m27_3_e11",
@@ -1122,7 +1122,7 @@
           "ans": 1,
           "shortcut": "'Each of + plural noun' takes a SINGULAR verb ('was')",
           "shortcutWhy": "Subject is 'Each', not 'candidates'.",
-          "sol": "'Each' is singular, so segment B must be 'was asked to present'."
+          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: 'Each' is singular, so segment B must be 'was asked to present'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) were asked to present."
         },
         {
           "_dbId": "m27_3_e12",
@@ -1140,7 +1140,7 @@
           "ans": 3,
           "shortcut": "Embarrass has double 'r' AND double 's'",
           "shortcutWhy": "Double-letter traps are SSC staples.",
-          "sol": "'Embarass' is misspelt; the correct spelling is 'Embarrass'."
+          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Embarass' is misspelt; the correct spelling is 'Embarrass'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) Embarass."
         },
         {
           "_dbId": "m27_3_e13",
@@ -1176,7 +1176,7 @@
           "ans": 1,
           "shortcut": "Ubiquitous = present, appearing, or found everywhere",
           "shortcutWhy": "Root 'ubique' = everywhere.",
-          "sol": "'Ubiquitous' means found everywhere, synonymous with 'omnipresent'."
+          "sol": "Concept: English — Synonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Ubiquitous' means found everywhere, synonymous with 'omnipresent'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Omnipresent."
         },
         {
           "_dbId": "m27_3_e15",
@@ -1194,7 +1194,7 @@
           "ans": 2,
           "shortcut": "Mitigate = make less severe; Aggravate = make worse",
           "shortcutWhy": "Alleviate/Assuage/Temper are synonyms.",
-          "sol": "'Mitigate' reduces severity, while 'aggravate' intensifies a problem."
+          "sol": "Concept: English — Antonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Mitigate' reduces severity, while 'aggravate' intensifies a problem.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Aggravate."
         },
         {
           "_dbId": "m27_3_e16",
@@ -1230,7 +1230,7 @@
           "ans": 1,
           "shortcut": "Extempore = spoken or done without preparation",
           "shortcutWhy": "Distinguish from soliloquy (speaking aloud to oneself).",
-          "sol": "'Extempore' (or impromptu) denotes a speech delivered without advance preparation."
+          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: 'Extempore' (or impromptu) denotes a speech delivered without advance preparation.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Extempore."
         },
         {
           "_dbId": "m27_3_e18",
@@ -1248,7 +1248,7 @@
           "ans": 1,
           "shortcut": "Gauntlet = medieval glove thrown to challenge a rival",
           "shortcutWhy": "Historical origin makes meaning unmistakable.",
-          "sol": "'To throw down the gauntlet' means to challenge someone to a contest or argument."
+          "sol": "Concept: English — Idiom & Phrase. Read carefully before computing or eliminating options.\nStep-by-Step: 'To throw down the gauntlet' means to challenge someone to a contest or argument.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) To issue a formal challenge."
         },
         {
           "_dbId": "m27_3_e19",
@@ -1284,7 +1284,7 @@
           "ans": 1,
           "shortcut": "Both sides claiming progress -> intentionally open to multiple interpretations",
           "shortcutWhy": "Match pragmatic context to 'ambiguous'.",
-          "sol": "'Ambiguous' means open to more than one interpretation, fitting diplomatic hedging."
+          "sol": "Concept: English — Contextual Filler. Read carefully before computing or eliminating options.\nStep-by-Step: 'Ambiguous' means open to more than one interpretation, fitting diplomatic hedging.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) ambiguous."
         },
         {
           "_dbId": "m27_3_e21",
@@ -1302,7 +1302,7 @@
           "ans": 3,
           "shortcut": "'Not only' must pair with 'but also', not 'and also'",
           "shortcutWhy": "Parallel correlative conjunction check.",
-          "sol": "Segment D should read 'but also more economical'."
+          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: Segment D should read 'but also more economical'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) and also more economical."
         },
         {
           "_dbId": "m27_3_e22",
@@ -1338,7 +1338,7 @@
           "ans": 1,
           "shortcut": "'Aimed at + V-ing' is the fixed collocation",
           "shortcutWhy": "Fixed preposition + gerund rule.",
-          "sol": "Before a gerund ('reducing'), 'aimed' takes the preposition 'at'."
+          "sol": "Concept: English — Preposition Usage. Read carefully before computing or eliminating options.\nStep-by-Step: Before a gerund ('reducing'), 'aimed' takes the preposition 'at'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) at."
         },
         {
           "_dbId": "m27_3_e24",
@@ -1374,7 +1374,7 @@
           "ans": 1,
           "shortcut": "Structural fatigue requires routing traffic away -> diversion",
           "shortcutWhy": "Context demands a safety action.",
-          "sol": "'Diversion' means redirecting traffic along an alternative route for safety."
+          "sol": "Concept: English — Contextual Filler. Read carefully before computing or eliminating options.\nStep-by-Step: 'Diversion' means redirecting traffic along an alternative route for safety.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) diversion."
         }
       ]
     },
@@ -1489,7 +1489,7 @@
           "ans": 2,
           "shortcut": "42nd = Mini Constitution (Preamble words); 44th = Art 300A legal right",
           "shortcutWhy": "Both landmark amendments are verified staples.",
-          "sol": "Both statements are accurate."
+          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are accurate.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g7",
@@ -1525,7 +1525,7 @@
           "ans": 2,
           "shortcut": "Mammalian RBCs = enucleated (more Hb space); Platelets = clotting",
           "shortcutWhy": "Direct NCERT Class 11 Biology facts.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Science - Biology. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g9",
@@ -1543,7 +1543,7 @@
           "ans": 0,
           "shortcut": "Repo = RBI LENDS to banks; Reverse Repo = RBI absorbs/borrows",
           "shortcutWhy": "Repo vs Reverse Repo swap is a frequent trap.",
-          "sol": "Statement I is correct. Statement II describes Reverse Repo, not Repo rate."
+          "sol": "Concept: GA — Economy. Read carefully before computing or eliminating options.\nStep-by-Step: Statement I is correct. Statement II describes Reverse Repo, not Repo rate.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Only I."
         },
         {
           "_dbId": "m27_3_g10",
@@ -1615,7 +1615,7 @@
           "ans": 2,
           "shortcut": "Baking soda = NaHCO3; PoP = CaSO4·1/2H2O (Gypsum = 2H2O)",
           "shortcutWhy": "Classic NCERT Class 10 Chemistry pairs.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Science - Chemistry. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g14",
@@ -1777,7 +1777,7 @@
           "ans": 2,
           "shortcut": "Regur = cotton/self-ploughing; Laterite = leached tropical soil",
           "shortcutWhy": "Both NCERT Geography Class 11 soil statements are true.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Geography. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_3_g23",
@@ -1813,7 +1813,7 @@
           "ans": 1,
           "shortcut": "Capacitance = Farad; Inductance = Henry; Magnetic Flux = Weber",
           "shortcutWhy": "Keep EM units cleanly separated.",
-          "sol": "The SI unit of capacitance is the Farad (F), equal to 1 Coulomb per Volt."
+          "sol": "Concept: GA — Science - Physics. Read carefully before computing or eliminating options.\nStep-by-Step: The SI unit of capacitance is the Farad (F), equal to 1 Coulomb per Volt.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Farad."
         },
         {
           "_dbId": "m27_3_g25",

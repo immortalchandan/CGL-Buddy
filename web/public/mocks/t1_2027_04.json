@@ -28,7 +28,7 @@
           "ans": 0,
           "shortcut": "Section formula: ((m*x2 + n*x1)/(m+n), (m*y2 + n*y1)/(m+n))",
           "shortcutWhy": "Weighted average of endpoints.",
-          "sol": "x = (2×7 + 3×2)/5 = 20/5 = 4; y = (2×7 + 3×(-3))/5 = 5/5 = 1 => (4, 1)."
+          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: x = (2×7 + 3×2)/5 = 20/5 = 4; y = (2×7 + 3×(-3))/5 = 5/5 = 1 => (4, 1).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (4, 1)."
         },
         {
           "_dbId": "m27_4_q2",
@@ -64,7 +64,7 @@
           "ans": 1,
           "shortcut": "Intersecting chords theorem: AP × PB = CP × PD",
           "shortcutWhy": "Direct product equality.",
-          "sol": "6 × 8 = 4 × PD => PD = 48 / 4 = 12 cm."
+          "sol": "Concept: Quant — Circles & Chords. Read carefully before computing or eliminating options.\nStep-by-Step: 6 × 8 = 4 × PD => PD = 48 / 4 = 12 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 12 cm."
         },
         {
           "_dbId": "m27_4_q4",
@@ -100,7 +100,7 @@
           "ans": 2,
           "shortcut": "x^2 + 1/x^2 = k^2 + 2",
           "shortcutWhy": "Sign flips from - to + when squaring.",
-          "sol": "x^2 + 1/x^2 = 4^2 + 2 = 16 + 2 = 18."
+          "sol": "Concept: Quant — Algebra. Read carefully before computing or eliminating options.\nStep-by-Step: x^2 + 1/x^2 = 4^2 + 2 = 16 + 2 = 18.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 18."
         },
         {
           "_dbId": "m27_4_q6",
@@ -118,7 +118,7 @@
           "ans": 1,
           "shortcut": "8 = 2^3 => Time = 3 × 6 = 18 years",
           "shortcutWhy": "Exponential growth multiplies time by the power.",
-          "sol": "2^1 in 6 yrs => 2^3 (8 times) takes 3 × 6 = 18 years."
+          "sol": "Concept: Quant — Simple & Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: 2^1 in 6 yrs => 2^3 (8 times) takes 3 × 6 = 18 years.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 18 years."
         },
         {
           "_dbId": "m27_4_q7",
@@ -136,7 +136,7 @@
           "ans": 1,
           "shortcut": "Same SP with +x% and -x% => always (x^2 / 100)% loss",
           "shortcutWhy": "Zero calculation needed beyond 20^2 / 100.",
-          "sol": "Overall loss % = 20^2 / 100 = 4% loss."
+          "sol": "Concept: Quant — Profit & Loss. Read carefully before computing or eliminating options.\nStep-by-Step: Overall loss % = 20^2 / 100 = 4% loss.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 4% loss."
         },
         {
           "_dbId": "m27_4_q8",
@@ -154,7 +154,7 @@
           "ans": 1,
           "shortcut": "M1 D1 H1 = M2 D2 H2 => 18 × 15 × 8 = M2 × 12 × 9",
           "shortcutWhy": "Chain rule cancels cleanly.",
-          "sol": "M2 = (18 × 15 × 8) / (12 × 9) = 2160 / 108 = 20 men."
+          "sol": "Concept: Quant — Time & Work. Read carefully before computing or eliminating options.\nStep-by-Step: M2 = (18 × 15 × 8) / (12 × 9) = 2160 / 108 = 20 men.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 20."
         },
         {
           "_dbId": "m27_4_q9",
@@ -172,7 +172,7 @@
           "ans": 1,
           "shortcut": "Exterior angle = 180° - 150° = 30°; n = 360° / 30°",
           "shortcutWhy": "Always convert to exterior angle first.",
-          "sol": "Exterior angle = 30°. Number of sides n = 360 / 30 = 12."
+          "sol": "Concept: Quant — Geometry - Polygons. Read carefully before computing or eliminating options.\nStep-by-Step: Exterior angle = 30°. Number of sides n = 360 / 30 = 12.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 12."
         },
         {
           "_dbId": "m27_4_q10",
@@ -190,7 +190,7 @@
           "ans": 0,
           "shortcut": "Equal distances => Harmonic mean = 2xy / (x+y)",
           "shortcutWhy": "Never take arithmetic mean for equal distances.",
-          "sol": "Avg speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h."
+          "sol": "Concept: Quant — Speed, Time & Distance. Read carefully before computing or eliminating options.\nStep-by-Step: Avg speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 48 km/h."
         },
         {
           "_dbId": "m27_4_q11",
@@ -208,7 +208,7 @@
           "ans": 2,
           "shortcut": "First × Second = HCF × LCM",
           "shortcutWhy": "Direct product identity.",
-          "sol": "Other number = (12 × 180) / 36 = 60."
+          "sol": "Concept: Quant — Number System. Read carefully before computing or eliminating options.\nStep-by-Step: Other number = (12 × 180) / 36 = 60.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 60."
         },
         {
           "_dbId": "m27_4_q12",
@@ -226,7 +226,7 @@
           "ans": 1,
           "shortcut": "Alligation cross: (300 - 260) : (260 - 240) = 40 : 20",
           "shortcutWhy": "Alligation solves in 5 seconds.",
-          "sol": "Ratio = (300 - 260) : (260 - 240) = 40 : 20 = 2 : 1."
+          "sol": "Concept: Quant — Mixtures & Alligation. Read carefully before computing or eliminating options.\nStep-by-Step: Ratio = (300 - 260) : (260 - 240) = 40 : 20 = 2 : 1.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 2 : 1."
         },
         {
           "_dbId": "m27_4_q13",
@@ -244,7 +244,7 @@
           "ans": 1,
           "shortcut": "TSA of solid hemisphere = 3 × pi × r^2 (CSA 2πr^2 + base πr^2)",
           "shortcutWhy": "Do not forget the flat circular base.",
-          "sol": "TSA = 3 × (22/7) × 7 × 7 = 3 × 154 = 462 sq. cm."
+          "sol": "Concept: Quant — Mensuration 3D. Read carefully before computing or eliminating options.\nStep-by-Step: TSA = 3 × (22/7) × 7 × 7 = 3 × 154 = 462 sq. cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 462 sq. cm."
         },
         {
           "_dbId": "m27_4_q14",
@@ -280,7 +280,7 @@
           "ans": 1,
           "shortcut": "Remaining % = 100 - 75 = 25% = 150 => 100% = 600",
           "shortcutWhy": "Multiply by 4 directly.",
-          "sol": "Quality Control = 100% - (40% + 35%) = 25% = 150 workers. Total = 150 × 4 = 600."
+          "sol": "Concept: Quant — Data Interpretation. Read carefully before computing or eliminating options.\nStep-by-Step: Quality Control = 100% - (40% + 35%) = 25% = 150 workers. Total = 150 × 4 = 600.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 600."
         },
         {
           "_dbId": "m27_4_q16",
@@ -298,7 +298,7 @@
           "ans": 1,
           "shortcut": "dx = 8, dy = 6 => Pythagorean triple (6, 8, 10)",
           "shortcutWhy": "Recognize 6-8-10 triple immediately.",
-          "sol": "d = sqrt((5 - (-3))^2 + (-2 - 4)^2) = sqrt(64 + 36) = sqrt(100) = 10 units."
+          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: d = sqrt((5 - (-3))^2 + (-2 - 4)^2) = sqrt(64 + 36) = sqrt(100) = 10 units.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 10."
         },
         {
           "_dbId": "m27_4_q17",
@@ -316,7 +316,7 @@
           "ans": 1,
           "shortcut": "D = d1 + d2 - (d1*d2)/100 = 20 + 10 - 2",
           "shortcutWhy": "Direct successive discount formula.",
-          "sol": "Equivalent discount = 20 + 10 - (20×10)/100 = 30 - 2 = 28%."
+          "sol": "Concept: Quant — Discount. Read carefully before computing or eliminating options.\nStep-by-Step: Equivalent discount = 20 + 10 - (20×10)/100 = 30 - 2 = 28%.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 28%."
         },
         {
           "_dbId": "m27_4_q18",
@@ -334,7 +334,7 @@
           "ans": 1,
           "shortcut": "9-12-15 is a right triangle => Circumradius R = Hypotenuse / 2",
           "shortcutWhy": "Right triangle circumcenter lies at midpoint of hypotenuse.",
-          "sol": "Since 9^2 + 12^2 = 15^2, it is a right triangle. Circumradius = 15 / 2 = 7.5 cm."
+          "sol": "Concept: Quant — Geometry - Triangles. Read carefully before computing or eliminating options.\nStep-by-Step: Since 9^2 + 12^2 = 15^2, it is a right triangle. Circumradius = 15 / 2 = 7.5 cm.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 7.5 cm."
         },
         {
           "_dbId": "m27_4_q19",
@@ -352,7 +352,7 @@
           "ans": 0,
           "shortcut": "(1/2 + 1/2) / (1 + 2) = 1 / 3",
           "shortcutWhy": "Direct standard angle substitution.",
-          "sol": "Numerator = 0.5 + 0.5 = 1. Denominator = 1 + 2 = 3. Value = 1/3."
+          "sol": "Concept: Quant — Trigonometry. Read carefully before computing or eliminating options.\nStep-by-Step: Numerator = 0.5 + 0.5 = 1. Denominator = 1 + 2 = 3. Value = 1/3.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 1/3."
         },
         {
           "_dbId": "m27_4_q20",
@@ -442,7 +442,7 @@
           "ans": 1,
           "shortcut": "For odd count of consecutive AP terms, middle term = average (34)",
           "shortcutWhy": "Step +2 twice from the middle term.",
-          "sol": "Middle (3rd) number = 34. The 5 numbers are 30, 32, 34, 36, 38. Largest = 38."
+          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Middle (3rd) number = 34. The 5 numbers are 30, 32, 34, 36, 38. Largest = 38.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 38."
         },
         {
           "_dbId": "m27_4_q25",
@@ -503,7 +503,7 @@
           "ans": 2,
           "shortcut": "New: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24",
           "shortcutWhy": "Apply BODMAS strictly after swapping.",
-          "sol": "Swapping - and + gives: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24."
+          "sol": "Concept: Reasoning — Operator-Swap Delta. Read carefully before computing or eliminating options.\nStep-by-Step: Swapping - and + gives: 30 + (12 ÷ 3) - (5 × 2) = 30 + 4 - 10 = 24.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 24."
         },
         {
           "_dbId": "m27_4_r3",
@@ -593,7 +593,7 @@
           "ans": 0,
           "shortcut": "Test 5254: sum=5+2+5+4=16, 1st=3rd=5, 4th(4)=2×2nd(2)",
           "shortcutWhy": "Check sum=16 first to eliminate 3 options instantly.",
-          "sol": "5+2+5+4 = 16, 1st = 3rd = 5, and 4 = 2 × 2 => 5254."
+          "sol": "Concept: Reasoning — Digit-Rule Consistency. Read carefully before computing or eliminating options.\nStep-by-Step: 5+2+5+4 = 16, 1st = 3rd = 5, and 4 = 2 × 2 => 5254.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 5254."
         },
         {
           "_dbId": "m27_4_r8",
@@ -647,7 +647,7 @@
           "ans": 1,
           "shortcut": "Pattern: n^3 + 2 for n = 1, 2, 3, 4, 5, 6",
           "shortcutWhy": "Check proximity to perfect cubes (1, 8, 27, 64, 125, 216).",
-          "sol": "1^3+2=3, 2^3+2=10, 3^3+2=29, 4^3+2=66, 5^3+2=127, 6^3+2 = 218."
+          "sol": "Concept: Reasoning — Number Series. Read carefully before computing or eliminating options.\nStep-by-Step: 1^3+2=3, 2^3+2=10, 3^3+2=29, 4^3+2=66, 5^3+2=127, 6^3+2 = 218.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 218."
         },
         {
           "_dbId": "m27_4_r11",
@@ -701,7 +701,7 @@
           "ans": 1,
           "shortcut": "11 times in 12 hours => 22 times in 24 hours",
           "shortcutWhy": "Between 11 and 1 they coincide only once (at 12:00).",
-          "sol": "The hands coincide 11 times every 12 hours, so 22 times in a 24-hour day."
+          "sol": "Concept: Reasoning — Clock Hands. Read carefully before computing or eliminating options.\nStep-by-Step: The hands coincide 11 times every 12 hours, so 22 times in a 24-hour day.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 22."
         },
         {
           "_dbId": "m27_4_r14",
@@ -719,7 +719,7 @@
           "ans": 0,
           "shortcut": "Right triangle with legs 8 and 6 => hypotenuse 10",
           "shortcutWhy": "Pythagorean triple (6, 8, 10).",
-          "sol": "Shortest distance = sqrt(8^2 + 6^2) = sqrt(100) = 10 km."
+          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: Shortest distance = sqrt(8^2 + 6^2) = sqrt(100) = 10 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 10 km."
         },
         {
           "_dbId": "m27_4_r15",
@@ -755,7 +755,7 @@
           "ans": 0,
           "shortcut": "Pattern: b = 3a, c = a × b = 3a^2",
           "shortcutWhy": "Verify on both given sets: 4×12=48, 5×15=75.",
-          "sol": "Second = 3 × First; Third = First × Second. For (6, 18, 108): 6×3=18 and 6×18=108."
+          "sol": "Concept: Reasoning — Number Analogy Set. Read carefully before computing or eliminating options.\nStep-by-Step: Second = 3 × First; Third = First × Second. For (6, 18, 108): 6×3=18 and 6×18=108.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (6, 18, 108)."
         },
         {
           "_dbId": "m27_4_r17",
@@ -791,7 +791,7 @@
           "ans": 2,
           "shortcut": "A ≥ B > C > E => A > E; D = C ≤ F => F ≥ D",
           "shortcutWhy": "Combine via common bridge C.",
-          "sol": "A ≥ B > C > E proves A > E. D = C ≤ F proves F ≥ D. Both conclusions are true."
+          "sol": "Concept: Reasoning — Mathematical Inequality. Read carefully before computing or eliminating options.\nStep-by-Step: A ≥ B > C > E proves A > E. D = C ≤ F proves F ≥ D. Both conclusions are true.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II are true."
         },
         {
           "_dbId": "m27_4_r19",
@@ -809,7 +809,7 @@
           "ans": 0,
           "shortcut": "Whales are marine mammals; Reptiles are a distinct vertebrate class",
           "shortcutWhy": "Biological classification check.",
-          "sol": "All Whales are Mammals (subset), while Reptiles are disjoint from Mammals."
+          "sol": "Concept: Reasoning — Venn Diagram Logic. Read carefully before computing or eliminating options.\nStep-by-Step: All Whales are Mammals (subset), while Reptiles are disjoint from Mammals.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Whales inside Mammals; Reptiles completely separate."
         },
         {
           "_dbId": "m27_4_r20",
@@ -827,7 +827,7 @@
           "ans": 2,
           "shortcut": "Sum of squares: 1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14",
           "shortcutWhy": "Formula for n×n grid = n(n+1)(2n+1)/6.",
-          "sol": "Total squares = 3^2 (1×1) + 2^2 (2×2) + 1^2 (3×3) = 9 + 4 + 1 = 14."
+          "sol": "Concept: Reasoning — Counting Squares. Read carefully before computing or eliminating options.\nStep-by-Step: Total squares = 3^2 (1×1) + 2^2 (2×2) + 1^2 (3×3) = 9 + 4 + 1 = 14.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 14."
         },
         {
           "_dbId": "m27_4_r21",
@@ -881,7 +881,7 @@
           "ans": 1,
           "shortcut": "Anemometer measures wind speed; Barometer = pressure; Hygrometer = humidity",
           "shortcutWhy": "Instrument-quantity pairing.",
-          "sol": "A seismograph records earthquakes; an anemometer measures wind speed."
+          "sol": "Concept: Reasoning — Word Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: A seismograph records earthquakes; an anemometer measures wind speed.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Wind Speed."
         },
         {
           "_dbId": "m27_4_r24",
@@ -899,7 +899,7 @@
           "ans": 2,
           "shortcut": "Pattern: Col3 = Col1^2 + Col2^2",
           "shortcutWhy": "Recognize sum of squares: 9+16=25, 25+144=169.",
-          "sol": "Row 3: 6^2 + 8^2 = 36 + 64 = 100."
+          "sol": "Concept: Reasoning — Missing Number Grid. Read carefully before computing or eliminating options.\nStep-by-Step: Row 3: 6^2 + 8^2 = 36 + 64 = 100.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 100."
         },
         {
           "_dbId": "m27_4_r25",
@@ -917,7 +917,7 @@
           "ans": 0,
           "shortcut": "Each letter advances +5 across clusters: P+5=U, R+5=W, T+5=Y",
           "shortcutWhy": "Track first letters: A(1), F(6), K(11), P(16), U(21).",
-          "sol": "Every position increases by +5: P(16)+5=U(21), R(18)+5=W(23), T(20)+5=Y(25) => UWY."
+          "sol": "Concept: Reasoning — Letter Series. Read carefully before computing or eliminating options.\nStep-by-Step: Every position increases by +5: P(16)+5=U(21), R(18)+5=W(23), T(20)+5=Y(25) => UWY.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) UWY."
         }
       ]
     },
@@ -942,7 +942,7 @@
           "ans": 1,
           "shortcut": "'Did' is always followed by base verb V1 ('step'), never V2 ('stepped')",
           "shortcutWhy": "Auxiliary 'did' already carries past tense.",
-          "sol": "After 'did', use the base form 'step' instead of 'stepped'."
+          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: After 'did', use the base form 'step' instead of 'stepped'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) stepped onto the auditorium stage."
         },
         {
           "_dbId": "m27_4_e2",
@@ -996,7 +996,7 @@
           "ans": 1,
           "shortcut": "Present Perfect Active (has + V3) -> Present Perfect Passive (has been + V3); keep preposition 'with'",
           "shortcutWhy": "Never drop the phrasal preposition 'with'.",
-          "sol": "'has already tampered with' converts to 'has already been tampered with'."
+          "sol": "Concept: English — Active / Passive Voice. Read carefully before computing or eliminating options.\nStep-by-Step: 'has already tampered with' converts to 'has already been tampered with'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) The security seal on the ballot box has already been tampered with.."
         },
         {
           "_dbId": "m27_4_e5",
@@ -1032,7 +1032,7 @@
           "ans": 1,
           "shortcut": "Meticulous = showing great attention to detail",
           "shortcutWhy": "Fastidious shares the precision meaning.",
-          "sol": "'Meticulous' means extremely careful and precise, closest to 'fastidious'."
+          "sol": "Concept: English — Synonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Meticulous' means extremely careful and precise, closest to 'fastidious'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Fastidious."
         },
         {
           "_dbId": "m27_4_e7",
@@ -1050,7 +1050,7 @@
           "ans": 2,
           "shortcut": "Candid = truthful & straightforward; Antonym = Devious",
           "shortcutWhy": "Frank/Outspoken/Sincere are all synonyms.",
-          "sol": "'Candid' means open and honest; its opposite is 'devious'."
+          "sol": "Concept: English — Antonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Candid' means open and honest; its opposite is 'devious'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Devious."
         },
         {
           "_dbId": "m27_4_e8",
@@ -1068,7 +1068,7 @@
           "ans": 1,
           "shortcut": "Philatelist = stamps; Numismatist = coins",
           "shortcutWhy": "High-frequency SSC OWS distinction.",
-          "sol": "A 'philatelist' collects or studies stamps; a 'numismatist' studies coins."
+          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: A 'philatelist' collects or studies stamps; a 'numismatist' studies coins.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Philatelist."
         },
         {
           "_dbId": "m27_4_e9",
@@ -1086,7 +1086,7 @@
           "ans": 1,
           "shortcut": "On the fence = neither on one side nor the other",
           "shortcutWhy": "Visual metaphor makes it instant.",
-          "sol": "'To sit on the fence' means to delay making a decision or avoid choosing sides."
+          "sol": "Concept: English — Idiom & Phrase. Read carefully before computing or eliminating options.\nStep-by-Step: 'To sit on the fence' means to delay making a decision or avoid choosing sides.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) To remain neutral and avoid taking a side."
         },
         {
           "_dbId": "m27_4_e10",
@@ -1122,7 +1122,7 @@
           "ans": 1,
           "shortcut": "Subject joined by 'along with' agrees with the FIRST subject ('The CEO' -> singular 'is')",
           "shortcutWhy": "Parenthetical 'along with' never makes a singular subject plural.",
-          "sol": "'The CEO' is singular, so segment B should be 'is attending the global summit'."
+          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: 'The CEO' is singular, so segment B should be 'is attending the global summit'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) are attending the global summit."
         },
         {
           "_dbId": "m27_4_e12",
@@ -1140,7 +1140,7 @@
           "ans": 2,
           "shortcut": "Pronunciation (NO 'o' after 'n' — pronounce -> pronunciation)",
           "shortcutWhy": "Classic SSC spelling trap.",
-          "sol": "'Pronounciation' is incorrect; the right spelling is 'Pronunciation'."
+          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Pronounciation' is incorrect; the right spelling is 'Pronunciation'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Pronounciation."
         },
         {
           "_dbId": "m27_4_e13",
@@ -1158,7 +1158,7 @@
           "ans": 1,
           "shortcut": "Simple Future (will + V1) -> will be + V3",
           "shortcutWhy": "Agent 'by them' is omitted when generic.",
-          "sol": "'will announce' becomes 'will be announced' in passive voice."
+          "sol": "Concept: English — Active / Passive Voice. Read carefully before computing or eliminating options.\nStep-by-Step: 'will announce' becomes 'will be announced' in passive voice.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) The shortlisted fellowships will be announced tomorrow morning.."
         },
         {
           "_dbId": "m27_4_e14",
@@ -1176,7 +1176,7 @@
           "ans": 1,
           "shortcut": "Tenacious = holding firmly, not giving up easily",
           "shortcutWhy": "Persistent matches directly.",
-          "sol": "'Tenacious' means determined and persistent."
+          "sol": "Concept: English — Synonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Tenacious' means determined and persistent.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Persistent."
         },
         {
           "_dbId": "m27_4_e15",
@@ -1194,7 +1194,7 @@
           "ans": 2,
           "shortcut": "Frugal = economical; Antonym = Extravagant (wasteful)",
           "shortcutWhy": "Thrifty/Economical/Prudent are synonyms.",
-          "sol": "'Frugal' means sparing with money; its antonym is 'extravagant'."
+          "sol": "Concept: English — Antonym. Read carefully before computing or eliminating options.\nStep-by-Step: 'Frugal' means sparing with money; its antonym is 'extravagant'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Extravagant."
         },
         {
           "_dbId": "m27_4_e16",
@@ -1212,7 +1212,7 @@
           "ans": 0,
           "shortcut": "Latin comparatives (senior, junior, superior, inferior, prior) take 'to', never 'than'",
           "shortcutWhy": "Top-10 SSC grammar rule.",
-          "sol": "'Senior' takes the preposition 'to': 'senior to me'."
+          "sol": "Concept: English — Sentence Improvement. Read carefully before computing or eliminating options.\nStep-by-Step: 'Senior' takes the preposition 'to': 'senior to me'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) to me."
         },
         {
           "_dbId": "m27_4_e17",
@@ -1230,7 +1230,7 @@
           "ans": 1,
           "shortcut": "In-corrig-ible = cannot be corrected",
           "shortcutWhy": "Distinguish from infallible (never makes mistakes).",
-          "sol": "'Incorrigible' describes a person or habit that cannot be corrected or improved."
+          "sol": "Concept: English — One-Word Substitution. Read carefully before computing or eliminating options.\nStep-by-Step: 'Incorrigible' describes a person or habit that cannot be corrected or improved.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Incorrigible."
         },
         {
           "_dbId": "m27_4_e18",
@@ -1266,7 +1266,7 @@
           "ans": 1,
           "shortcut": "Universal truths DO NOT backshift tense in indirect speech",
           "shortcutWhy": "Keep present simple 'revolves'.",
-          "sol": "Universal scientific facts retain the present simple tense in indirect speech."
+          "sol": "Concept: English — Direct / Indirect Narration. Read carefully before computing or eliminating options.\nStep-by-Step: Universal scientific facts retain the present simple tense in indirect speech.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) The teacher said that the Earth revolves around the Sun.."
         },
         {
           "_dbId": "m27_4_e20",
@@ -1284,7 +1284,7 @@
           "ans": 1,
           "shortcut": "Designed to conceal -> secret / clandestine",
           "shortcutWhy": "Context clue 'conceal' locks 'clandestine'.",
-          "sol": "'Clandestine' means kept secret or done illicitly, fitting the concealment context."
+          "sol": "Concept: English — Contextual Filler. Read carefully before computing or eliminating options.\nStep-by-Step: 'Clandestine' means kept secret or done illicitly, fitting the concealment context.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) clandestine."
         },
         {
           "_dbId": "m27_4_e21",
@@ -1302,7 +1302,7 @@
           "ans": 0,
           "shortcut": "'Unless' already means 'if not' — never add 'do not' inside the unless-clause",
           "shortcutWhy": "Avoid double negative with 'unless/until'.",
-          "sol": "Segment A should be 'Unless you submit'."
+          "sol": "Concept: English — Error Detection. Read carefully before computing or eliminating options.\nStep-by-Step: Segment A should be 'Unless you submit'.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) Unless you do not submit."
         },
         {
           "_dbId": "m27_4_e22",
@@ -1320,7 +1320,7 @@
           "ans": 1,
           "shortcut": "'Acquit someone OF a charge' is the fixed legal collocation",
           "shortcutWhy": "Fixed preposition rule.",
-          "sol": "The verb 'acquit' is followed by 'of' (acquitted of all charges)."
+          "sol": "Concept: English — Preposition Usage. Read carefully before computing or eliminating options.\nStep-by-Step: The verb 'acquit' is followed by 'of' (acquitted of all charges).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) of."
         },
         {
           "_dbId": "m27_4_e23",
@@ -1417,7 +1417,7 @@
           "ans": 2,
           "shortcut": "1991 New Industrial Policy + July 1991 two-step Rupee devaluation",
           "shortcutWhy": "1991 LPG reforms were directly tested in 2026 CGL.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Economy. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g3",
@@ -1453,7 +1453,7 @@
           "ans": 3,
           "shortcut": "All three 1857 facts are accurately matched",
           "shortcutWhy": "High-yield Modern History trio.",
-          "sol": "All three statements are correct."
+          "sol": "Concept: GA — History - Modern. Read carefully before computing or eliminating options.\nStep-by-Step: All three statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1, 2 and 3."
         },
         {
           "_dbId": "m27_4_g5",
@@ -1471,7 +1471,7 @@
           "ans": 2,
           "shortcut": "Ramsar 1971 (Iran); India's first two (1981) = Chilika & Keoladeo",
           "shortcutWhy": "Core static environment pairing.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g6",
@@ -1489,7 +1489,7 @@
           "ans": 2,
           "shortcut": "Art 148 = CAG; tenure = 6 yrs or 65 yrs age",
           "shortcutWhy": "Standard constitutional body profile.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Polity. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g7",
@@ -1507,7 +1507,7 @@
           "ans": 2,
           "shortcut": "Light reaction = thylakoid (photolysis of H2O -> O2); Calvin cycle = stroma",
           "shortcutWhy": "NCERT Biology core mechanism.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Science - Biology. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g8",
@@ -1543,7 +1543,7 @@
           "ans": 2,
           "shortcut": "pH is logarithmic (base 10): each unit = 10x H+ concentration",
           "shortcutWhy": "Core Chemistry scale rule.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Science - Chemistry. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g10",
@@ -1561,7 +1561,7 @@
           "ans": 2,
           "shortcut": "Megasthenes -> Indica (Chandragupta); Rock Edict XIII -> Kalinga War",
           "shortcutWhy": "Evergreen Mauryan facts.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — History - Ancient. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g11",
@@ -1723,7 +1723,7 @@
           "ans": 2,
           "shortcut": "101st Amendment (Art 279A) = GST Council chaired by Union FM",
           "shortcutWhy": "Core indirect tax governance facts.",
-          "sol": "Both statements are correct."
+          "sol": "Concept: GA — Economy. Read carefully before computing or eliminating options.\nStep-by-Step: Both statements are correct.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Both I and II."
         },
         {
           "_dbId": "m27_4_g20",
@@ -1741,7 +1741,7 @@
           "ans": 1,
           "shortcut": "Bronze = Cu + Sn; Brass = Cu + Zn; Solder = Pb + Sn",
           "shortcutWhy": "Mnemonic: BraSS has Z (Zn? No: BroNze has N -> Sn).",
-          "sol": "Bronze is an alloy of Copper and Tin, whereas Brass is Copper and Zinc."
+          "sol": "Concept: GA — Science - Chemistry. Read carefully before computing or eliminating options.\nStep-by-Step: Bronze is an alloy of Copper and Tin, whereas Brass is Copper and Zinc.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Bronze."
         },
         {
           "_dbId": "m27_4_g21",
@@ -1777,7 +1777,7 @@
           "ans": 1,
           "shortcut": "Wildlife Protection Act = 1972; Project Tiger = April 1973 (Jim Corbett)",
           "shortcutWhy": "Do not confuse 1972 Act with 1973 Project Tiger.",
-          "sol": "Project Tiger was launched on 1 April 1973 from Jim Corbett National Park."
+          "sol": "Concept: GA — Environment. Read carefully before computing or eliminating options.\nStep-by-Step: Project Tiger was launched on 1 April 1973 from Jim Corbett National Park.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 1973."
         },
         {
           "_dbId": "m27_4_g23",
@@ -1813,7 +1813,7 @@
           "ans": 1,
           "shortcut": "Satyashodhak Samaj (1873) + Gulamgiri = Jyotirao Phule",
           "shortcutWhy": "Core 19th-century social reform movement.",
-          "sol": "Mahatma Jyotirao Phule founded the Satyashodhak Samaj in 1873 in Pune."
+          "sol": "Concept: GA — History - Modern. Read carefully before computing or eliminating options.\nStep-by-Step: Mahatma Jyotirao Phule founded the Satyashodhak Samaj in 1873 in Pune.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Jyotirao Phule."
         },
         {
           "_dbId": "m27_4_g25",

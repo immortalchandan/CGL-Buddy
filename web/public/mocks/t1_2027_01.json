@@ -82,7 +82,7 @@
           "ans": 2,
           "shortcut": "Cancel π/3 on both sides: N = (2 × R³) / (r² × h).",
           "shortcutWhy": "Hemisphere volume is (2/3)πR³ and cone volume is (1/3)πr²h, so π/3 cancels cleanly leaving (2 × 216) / (4 × 3) = 432 / 12 = 36.",
-          "sol": "Number of cones N = [(2/3)π(6³)] / [(1/3)π(2²)(3)] = (2 × 216) / 12 = 36."
+          "sol": "Concept: Quant — Mensuration. Read carefully before computing or eliminating options.\nStep-by-Step: Number of cones N = [(2/3)π(6³)] / [(1/3)π(2²)(3)] = (2 × 216) / 12 = 36.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 36."
         },
         {
           "_dbId": "m27_1_q5",
@@ -172,7 +172,7 @@
           "ans": 2,
           "shortcut": "For 2 years, CI - SI = P × (R / 100)².",
           "shortcutWhy": "12% squared is 1.44% of P = 108, so P = 108 / 0.0144 = 1080000 / 144 = Rs. 7,500.",
-          "sol": "P × (12/100)² = 108 => P × (144/10000) = 108 => P = (108 × 10000) / 144 = Rs. 7,500."
+          "sol": "Concept: Quant — Compound Interest. Read carefully before computing or eliminating options.\nStep-by-Step: P × (12/100)² = 108 => P × (144/10000) = 108 => P = (108 × 10000) / 144 = Rs. 7,500.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Rs. 7,500."
         },
         {
           "_dbId": "m27_1_q10",
@@ -226,7 +226,7 @@
           "ans": 2,
           "shortcut": "New member's value = Old Average + (New Count × Increase in Average).",
           "shortcutWhy": "Teacher's weight = 48 + (16 × 1.5) = 48 + 24 = 72 kg without computing 15 × 48.",
-          "sol": "Teacher's weight = 48 + 16 × 1.5 = 48 + 24 = 72 kg."
+          "sol": "Concept: Quant — Average. Read carefully before computing or eliminating options.\nStep-by-Step: Teacher's weight = 48 + 16 × 1.5 = 48 + 24 = 72 kg.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 72 kg."
         },
         {
           "_dbId": "m27_1_q13",
@@ -424,7 +424,7 @@
           "ans": 0,
           "shortcut": "Midpoint M = ((x1 + x2)/2, (y1 + y2)/2).",
           "shortcutWhy": "(-4 + 10)/2 = 3 and (7 - 3)/2 = 2 -> (3, 2).",
-          "sol": "Midpoint = ((-4 + 10)/2, (7 + (-3))/2) = (6/2, 4/2) = (3, 2)."
+          "sol": "Concept: Quant — Coordinate Geometry. Read carefully before computing or eliminating options.\nStep-by-Step: Midpoint = ((-4 + 10)/2, (7 + (-3))/2) = (6/2, 4/2) = (3, 2).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) (3, 2)."
         },
         {
           "_dbId": "m27_1_q24",
@@ -683,7 +683,7 @@
           "ans": 2,
           "shortcut": "Right Rank = Total - Left Rank + 1.",
           "shortcutWhy": "45 - 18 + 1 = 28th.",
-          "sol": "Position from right = 45 - 18 + 1 = 28th."
+          "sol": "Concept: Reasoning — Order and Ranking. Read carefully before computing or eliminating options.\nStep-by-Step: Position from right = 45 - 18 + 1 = 28th.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 28th."
         },
         {
           "_dbId": "m27_1_r13",
@@ -755,7 +755,7 @@
           "ans": 1,
           "shortcut": "Angle = |30H - 5.5M|.",
           "shortcutWhy": "|30(3) - 5.5(40)| = |90 - 220| = 130°.",
-          "sol": "Angle = |30 × 3 - 5.5 × 40| = |90 - 220| = 130°."
+          "sol": "Concept: Reasoning — Clock. Read carefully before computing or eliminating options.\nStep-by-Step: Angle = |30 × 3 - 5.5 × 40| = |90 - 220| = 130°.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 130°."
         },
         {
           "_dbId": "m27_1_r17",
@@ -791,7 +791,7 @@
           "ans": 0,
           "shortcut": "Spot the 6–8–10 Pythagorean triplet immediately.",
           "shortcutWhy": "6² + 8² = 100, so shortest distance = 10 km.",
-          "sol": "By Pythagoras theorem, displacement = √(6² + 8²) = √(36 + 64) = 10 km."
+          "sol": "Concept: Reasoning — Direction Sense. Read carefully before computing or eliminating options.\nStep-by-Step: By Pythagoras theorem, displacement = √(6² + 8²) = √(36 + 64) = 10 km.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (A) 10 km."
         },
         {
           "_dbId": "m27_1_r19",
@@ -827,7 +827,7 @@
           "ans": 1,
           "shortcut": "Apply alternating +1, -1, +1, -1, +1 and check the last letter first (E + 1 = F).",
           "shortcutWhy": "P+1=Q, L-1=K, A+1=B, N-1=M, E+1=F -> 'QKBMF'.",
-          "sol": "Alternating +1/-1: P(+1)=Q, L(-1)=K, A(+1)=B, N(-1)=M, E(+1)=F -> QKBMF."
+          "sol": "Concept: Reasoning — Coding-Decoding. Read carefully before computing or eliminating options.\nStep-by-Step: Alternating +1/-1: P(+1)=Q, L(-1)=K, A(+1)=B, N(-1)=M, E(+1)=F -> QKBMF.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) QKBMF."
         },
         {
           "_dbId": "m27_1_r21",
@@ -881,7 +881,7 @@
           "ans": 2,
           "shortcut": "Check (Col 1 × Col 2) + Col 2, or equivalently (Col 1 + 1) × Col 2.",
           "shortcutWhy": "(4+1)×6 = 30, (5+1)×7 = 42, so (6+1)×8 = 56.",
-          "sol": "Pattern: (Col 1 + 1) × Col 2 = Col 3. For Row 3: (6 + 1) × 8 = 56."
+          "sol": "Concept: Reasoning — Missing Number Matrix. Read carefully before computing or eliminating options.\nStep-by-Step: Pattern: (Col 1 + 1) × Col 2 = Col 3. For Row 3: (6 + 1) × 8 = 56.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) 56."
         },
         {
           "_dbId": "m27_1_r24",
@@ -917,7 +917,7 @@
           "ans": 1,
           "shortcut": "Compare 172 with 13² (169): it is n² + 3.",
           "shortcutWhy": "17² + 3 = 289 + 3 = 292.",
-          "sol": "Pattern: n -> n² + 3. Since 13² + 3 = 172, 17² + 3 = 289 + 3 = 292."
+          "sol": "Concept: Reasoning — Number Analogy. Read carefully before computing or eliminating options.\nStep-by-Step: Pattern: n -> n² + 3. Since 13² + 3 = 172, 17² + 3 = 289 + 3 = 292.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) 292."
         }
       ]
     },
@@ -1194,7 +1194,7 @@
           "ans": 1,
           "shortcut": "Real-time mandatory sensors signal a tough/strict rule.",
           "shortcutWhy": "'Stringent' means strict, precise, and exacting—directly matching 'Strict'.",
-          "sol": "'Stringent' means strict or rigorous; 'Lenient' and 'Optional' are opposites."
+          "sol": "Concept: English — Vocabulary. Read carefully before computing or eliminating options.\nStep-by-Step: 'Stringent' means strict or rigorous; 'Lenient' and 'Optional' are opposites.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Strict."
         },
         {
           "_dbId": "m27_1_e16",
@@ -1320,7 +1320,7 @@
           "ans": 1,
           "shortcut": "Fixed preposition: 'unanimous IN [doing something / an opinion]'.",
           "shortcutWhy": "Before a gerund ('rejecting'), 'unanimous' always takes 'in'.",
-          "sol": "The correct collocation is 'unanimous in + V-ing' ('unanimous in rejecting')."
+          "sol": "Concept: English — Fill in the Blanks. Read carefully before computing or eliminating options.\nStep-by-Step: The correct collocation is 'unanimous in + V-ing' ('unanimous in rejecting').\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) in."
         },
         {
           "_dbId": "m27_1_e23",
@@ -1356,7 +1356,7 @@
           "ans": 1,
           "shortcut": "'Supersede' is the ONLY common English word ending in '-sede' (not -cede or -ceed).",
           "shortcutWhy": "Lock the spelling rule: Supersede = '-sede'.",
-          "sol": "'Supersede' (to take the place of) is the only correct spelling."
+          "sol": "Concept: English — Spelling Check. Read carefully before computing or eliminating options.\nStep-by-Step: 'Supersede' (to take the place of) is the only correct spelling.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (B) Supersede."
         },
         {
           "_dbId": "m27_1_e25",
@@ -1615,7 +1615,7 @@
           "ans": 3,
           "shortcut": "All three are core August 1942 facts: Gowalia Tank (Aug 8), 'Do or Die', and Aruna Asaf Ali's flag hoisting (Aug 9).",
           "shortcutWhy": "Zero traps—all three historical facts are accurate.",
-          "sol": "All three statements are correct regarding the August 1942 Quit India Movement."
+          "sol": "Concept: GA — History. Read carefully before computing or eliminating options.\nStep-by-Step: All three statements are correct regarding the August 1942 Quit India Movement.\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (D) 1, 2 and 3."
         },
         {
           "_dbId": "m27_1_g14",
@@ -1741,7 +1741,7 @@
           "ans": 2,
           "shortcut": "Ohm's Law: R = V / I -> Volt per Ampere = Ohm (Ω).",
           "shortcutWhy": "Resistance is measured in Ohms (Volt = potential, Ampere = current, Watt = power).",
-          "sol": "The SI unit of electrical resistance is the Ohm (Ω)."
+          "sol": "Concept: GA — General Science. Read carefully before computing or eliminating options.\nStep-by-Step: The SI unit of electrical resistance is the Ohm (Ω).\nCommon Trap: Double-check signs, units, and whether the question asks for a direct match or exception (NOT/INCORRECT). Verified answer: (C) Ohm."
         },
         {
           "_dbId": "m27_1_g21",
