@@ -454,7 +454,7 @@ export function Mocks() {
           </div>
         )}
 
-        <section className="studio-card space-y-4 p-5 sm:p-6">
+        <section className="studio-card hero-surface space-y-5 p-5 sm:p-6">
           {(() => {
             const norm = computeNormalizedScore(report.rawScore, report.maxScore, report.paper.shiftTier);
             const deltaSign = norm.delta >= 0 ? '+' : '';
@@ -464,39 +464,83 @@ export function Mocks() {
                 : norm.shift === 'Easy'
                   ? { bg: 'rgba(16,185,129,0.14)', fg: 'var(--success)' }
                   : { bg: 'rgba(245,158,11,0.14)', fg: 'var(--warning)' };
+            const ringR = 34;
+            const ringC = 2 * Math.PI * ringR;
+            const ringPct = Math.max(0, Math.min(100, pct));
+            const ringOff = ringC * (1 - ringPct / 100);
+            const isT2Report = report.paper.tier === 'T2';
+            const meritSecSum = isT2Report
+              ? report.sectionSummaries
+                  .filter((s) => s.subject !== 'Computer')
+                  .reduce((acc, s) => acc + (s.correct * report.paper.pos - s.wrong * report.paper.neg), 0)
+              : null;
+            const compSec = isT2Report ? report.sectionSummaries.find((s) => s.subject === 'Computer') : null;
+            const compMarks = compSec ? compSec.correct * report.paper.pos - compSec.wrong * report.paper.neg : 0;
             return (
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                      Mock Report · {report.paper.title}
-                    </span>
-                    <span
-                      className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
-                      style={{ backgroundColor: shiftColor.bg, color: shiftColor.fg }}
-                      title="Hidden during exam — revealed only after submit to mirror real SSC shifts"
-                    >
-                      {norm.shift} Shift (revealed post-submit)
-                    </span>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex min-w-0 flex-1 items-center gap-4">
+                  {/* Inline SVG Radial Score Ring */}
+                  <div className="relative h-[82px] w-[82px] shrink-0" aria-label={`Score ${pct}%`}>
+                    <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90">
+                      <circle cx="42" cy="42" r={ringR} fill="none" stroke="var(--surface-2)" strokeWidth="7" />
+                      <circle
+                        cx="42"
+                        cy="42"
+                        r={ringR}
+                        fill="none"
+                        stroke={ringPct >= 65 ? 'var(--success)' : ringPct >= 40 ? 'var(--accent)' : 'var(--warning)'}
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                        strokeDasharray={ringC}
+                        strokeDashoffset={ringOff}
+                      />
+                    </svg>
+                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="tabular-nums text-[15px] font-bold leading-none">{pct}%</span>
+                      <span className="mt-0.5 text-[9.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                        score
+                      </span>
+                    </div>
                   </div>
-                  <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight">
-                    {report.rawScore.toFixed(2)} / {report.maxScore} ({pct}%)
-                  </h1>
-                  <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    {report.correct} Correct · {report.wrong} Wrong · {report.skipped} Skipped · {report.accuracy}% Accuracy · {report.avgSec}s/Q
-                  </p>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                        Mock report · {report.paper.title}
+                      </span>
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                        style={{ backgroundColor: shiftColor.bg, color: shiftColor.fg }}
+                        title="Hidden during exam — revealed only after submit to mirror real SSC shifts"
+                      >
+                        {norm.shift} shift (revealed post-submit)
+                      </span>
+                    </div>
+                    <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight sm:text-[26px]">
+                      {report.rawScore.toFixed(2)}{' '}
+                      <span className="text-base font-medium" style={{ color: 'var(--text-muted)' }}>
+                        / {report.maxScore}
+                      </span>
+                    </h1>
+                    <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      {report.correct} right · {report.wrong} wrong · {report.skipped} skipped · {report.accuracy}% accuracy · {report.avgSec}s/Q
+                    </p>
+                    {isT2Report && meritSecSum !== null && (
+                      <p className="tabular-nums mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                        Paper-I merit: <strong style={{ color: 'var(--text)' }}>{meritSecSum.toFixed(1)}</strong> / 390
+                        {' · '}Qualifying Computer: <strong style={{ color: 'var(--text)' }}>{compMarks.toFixed(1)}</strong> / 60
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <div
-                  className="rounded-xl border px-3.5 py-2 text-right"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
-                >
-                  <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                    Est. Normalized Score
+                <div className="studio-subcard px-4 py-2.5 text-right">
+                  <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                    Est. normalized score
                   </div>
-                  <div className="tabular-nums mt-0.5 text-base font-bold">
-                    {norm.normalized.toFixed(2)} <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>/ {report.maxScore}</span>
+                  <div className="tabular-nums mt-0.5 text-lg font-bold">
+                    {norm.normalized.toFixed(2)}{' '}
+                    <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {report.maxScore}</span>
                   </div>
-                  <div className="tabular-nums text-[10.5px] font-semibold" style={{ color: norm.delta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
+                  <div className="tabular-nums text-[11px] font-semibold" style={{ color: norm.delta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
                     {deltaSign}{norm.delta.toFixed(1)} shift adj.
                   </div>
                 </div>
@@ -504,24 +548,60 @@ export function Mocks() {
             );
           })()}
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={`grid grid-cols-2 gap-2.5 ${
+              report.sectionSummaries.length === 5
+                ? 'md:grid-cols-3 lg:grid-cols-5'
+                : report.sectionSummaries.length <= 2
+                  ? 'sm:grid-cols-2'
+                  : 'sm:grid-cols-2 lg:grid-cols-4'
+            }`}
+          >
             {report.sectionSummaries.map((s) => {
               const sMarks = (s.correct * report.paper.pos - s.wrong * report.paper.neg).toFixed(1);
               const sMax = s.total * report.paper.pos;
               const sAcc = s.correct + s.wrong > 0 ? Math.round((s.correct / (s.correct + s.wrong)) * 100) : 0;
+              const shortLabel =
+                s.subject === 'Quant'
+                  ? 'Quant'
+                  : s.subject === 'Reasoning'
+                    ? 'Reasoning'
+                    : s.subject === 'English'
+                      ? 'English'
+                      : s.subject === 'GA'
+                        ? 'General Awareness'
+                        : s.subject === 'Computer'
+                          ? 'Computer'
+                          : s.name;
+              const okW = (s.correct / Math.max(1, s.total)) * 100;
+              const badW = (s.wrong / Math.max(1, s.total)) * 100;
               return (
-                <div key={s.name} className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="truncate text-xs font-semibold">{s.name}</div>
-                  <div className="tabular-nums mt-1 text-sm font-bold">{sMarks} / {sMax}</div>
-                  <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                    ✓ {s.correct} · ✕ {s.wrong} · ○ {s.skipped} · {sAcc}% acc
+                <div key={s.name} className="studio-subcard p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold">{shortLabel}</span>
+                    {s.subject === 'Computer' && (
+                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}>
+                        Qual.
+                      </span>
+                    )}
+                  </div>
+                  <div className="tabular-nums mt-1.5 text-sm font-bold">
+                    {sMarks} <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>/ {sMax}</span>
+                  </div>
+                  {/* Stacked Correct / Wrong / Skipped micro-bar */}
+                  <div className="mt-2 flex h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                    <div style={{ width: `${okW}%`, backgroundColor: 'var(--success)' }} />
+                    <div style={{ width: `${badW}%`, backgroundColor: 'var(--danger)' }} />
+                  </div>
+                  <div className="tabular-nums mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                    {s.correct}✓ · {s.wrong}✕ · {s.skipped} skip · {sAcc}%
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Real-Exam Time-Management Diagnostic + Percentile & Cutoff Simulator */}
+          {/* Real-Exam Time-Management Diagnostic + Percentile & Cutoff Ruler */}
           {(() => {
             let fastRight = 0;
             let slowRight = 0;
@@ -537,67 +617,125 @@ export function Mocks() {
               else if (!ok && it.timeSpent > 45) timeSink++;
               if (!ok && it.timeSpent > 50) skipSaveSec += it.timeSpent - 20;
             }
+            const bucketSum = Math.max(1, fastRight + slowRight + hurryMiss + timeSink);
             const scorePct = Math.max(0, Math.min(100, (report.rawScore / Math.max(1, report.maxScore)) * 100));
             const estPctile = Math.min(99.9, Math.max(1, Math.round(scorePct * 1.12 * 10) / 10));
             const isT2 = report.paper.tier === 'T2';
+            const scaleMax = isT2 ? 390 : 200;
+            const meritRaw = isT2
+              ? report.sectionSummaries
+                  .filter((s) => s.subject !== 'Computer')
+                  .reduce((acc, s) => acc + (s.correct * report.paper.pos - s.wrong * report.paper.neg), 0)
+              : report.rawScore;
             const scaledScore =
               report.maxScore >= 180
-                ? report.rawScore
-                : (report.rawScore / Math.max(1, report.maxScore)) * (isT2 ? 390 : 200);
+                ? Math.max(0, meritRaw)
+                : (Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * scaleMax;
             const cutoffs: ReadonlyArray<[string, number]> = isT2
-              ? [['UR', 325], ['OBC', 308], ['EWS', 302], ['SC', 282], ['ST', 268]]
-              : [['UR', 148], ['OBC', 138], ['EWS', 134], ['SC', 118], ['ST', 108]];
+              ? [['ST', 268], ['SC', 282], ['EWS', 302], ['OBC', 308], ['UR', 325]]
+              : [['ST', 108], ['SC', 118], ['EWS', 134], ['OBC', 138], ['UR', 148]];
+            const userPinPct = Math.max(1, Math.min(99, (scaledScore / scaleMax) * 100));
             return (
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[10.5px]" style={{ color: 'var(--success)' }}>Fast &amp; Right (≤30s)</div>
-                    <div className="tabular-nums mt-0.5 text-base font-bold">{fastRight}</div>
+                {/* Stacked 4-segment Speed Diagnostic Bar */}
+                <div className="studio-subcard space-y-2.5 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold">Pacing breakdown</span>
+                    {skipSaveSec > 0 && (
+                      <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                        2-round skip saves ~{Math.round(skipSaveSec)}s
+                      </span>
+                    )}
                   </div>
-                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[10.5px]" style={{ color: 'var(--accent)' }}>Slow &amp; Right (&gt;45s)</div>
-                    <div className="tabular-nums mt-0.5 text-base font-bold">{slowRight}</div>
+                  <div className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                    {fastRight > 0 && <div style={{ width: `${(fastRight / bucketSum) * 100}%`, backgroundColor: 'var(--success)' }} />}
+                    {slowRight > 0 && <div style={{ width: `${(slowRight / bucketSum) * 100}%`, backgroundColor: 'var(--accent)' }} />}
+                    {hurryMiss > 0 && <div style={{ width: `${(hurryMiss / bucketSum) * 100}%`, backgroundColor: 'var(--warning)' }} />}
+                    {timeSink > 0 && <div style={{ width: `${(timeSink / bucketSum) * 100}%`, backgroundColor: 'var(--danger)' }} />}
                   </div>
-                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[10.5px]" style={{ color: 'var(--warning)' }}>Hurry Miss (≤20s)</div>
-                    <div className="tabular-nums mt-0.5 text-base font-bold">{hurryMiss}</div>
-                  </div>
-                  <div className="rounded-xl border p-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                    <div className="text-[10.5px]" style={{ color: 'var(--danger)' }}>Time Sink (&gt;45s wrong)</div>
-                    <div className="tabular-nums mt-0.5 text-base font-bold">{timeSink}</div>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11.5px] sm:grid-cols-4">
+                    {([
+                      ['Fast & right (≤30s)', fastRight, 'var(--success)'],
+                      ['Slow & right (>45s)', slowRight, 'var(--accent)'],
+                      ['Hurry miss (≤20s)', hurryMiss, 'var(--warning)'],
+                      ['Time sink (>45s wrong)', timeSink, 'var(--danger)'],
+                    ] as const).map(([label, val, col]) => (
+                      <div key={label} className="flex items-center justify-between gap-2">
+                        <span className="flex min-w-0 items-center gap-1.5 truncate" style={{ color: 'var(--text-secondary)' }}>
+                          <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: col }} />
+                          <span className="truncate">{label}</span>
+                        </span>
+                        <span className="tabular-nums font-bold">{val}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-                  <div className="space-y-0.5">
+                {/* Horizontal Cutoff Ruler */}
+                <div className="studio-subcard space-y-2.5 p-3.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-semibold">
-                      Est. Percentile: <span className="tabular-nums" style={{ color: 'var(--accent)' }}>~{estPctile}%ile</span>
-                      {skipSaveSec > 0 && (
-                        <span className="ml-2 font-normal" style={{ color: 'var(--text-secondary)' }}>
-                          · 2-Round Skip could save ~{Math.round(skipSaveSec)}s
-                        </span>
-                      )}
+                      Est. percentile:{' '}
+                      <span className="tabular-nums" style={{ color: 'var(--accent)' }}>~{estPctile}%ile</span>
+                      <span className="ml-2 text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>
+                        vs projected {isT2 ? 'Tier-2 Paper-I (390)' : 'Tier-1 (200)'} cutoffs
+                      </span>
                     </div>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                      Projected {isT2 ? 'Tier-2 (390)' : 'Tier-1 (200)'} category cutoffs (illustrative estimate):
-                    </div>
+                    <span className="tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                      You: {scaledScore.toFixed(1)} / {scaleMax}
+                    </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cutoffs.map(([cat, req]) => {
-                      const pass = scaledScore >= req;
-                      return (
-                        <span
-                          key={cat}
-                          className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold"
-                          style={{
-                            backgroundColor: pass ? 'rgba(16,185,129,0.14)' : 'rgba(244,63,94,0.12)',
-                            color: pass ? 'var(--success)' : 'var(--danger)',
-                          }}
-                        >
-                          {cat} {pass ? '✓' : '✕'} ({req})
-                        </span>
-                      );
-                    })}
+                  <div className="relative pb-4 pt-2">
+                    <div className="relative h-2 w-full rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                      <div
+                        className="h-full rounded-full transition-all"
+                        style={{
+                          width: `${userPinPct}%`,
+                          background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                        }}
+                      />
+                      {cutoffs.map(([cat, req]) => {
+                        const pos = (req / scaleMax) * 100;
+                        const pass = scaledScore >= req;
+                        return (
+                          <div
+                            key={cat}
+                            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+                            style={{ left: `${pos}%` }}
+                            title={`${cat}: ${req}`}
+                          >
+                            <div
+                              className="h-3.5 w-[2px] rounded-full"
+                              style={{ backgroundColor: pass ? 'var(--success)' : 'var(--text-muted)' }}
+                            />
+                          </div>
+                        );
+                      })}
+                      {/* User Score Pin */}
+                      <div
+                        className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow"
+                        style={{
+                          left: `${userPinPct}%`,
+                          backgroundColor: 'var(--surface)',
+                          borderColor: 'var(--accent)',
+                        }}
+                        title={`Your score: ${scaledScore.toFixed(1)}`}
+                      />
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] tabular-nums">
+                      {cutoffs.map(([cat, req]) => {
+                        const pass = scaledScore >= req;
+                        return (
+                          <span
+                            key={cat}
+                            className="font-medium"
+                            style={{ color: pass ? 'var(--success)' : 'var(--text-muted)' }}
+                          >
+                            {cat} {req} {pass ? '✓' : ''}
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1027,9 +1165,13 @@ export function Mocks() {
             </div>
           </div>
           {loadingIndex ? (
-            <div className="h-24 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="skeleton h-[92px]" />
+              ))}
+            </div>
           ) : (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
               {mockIndex
                 .filter((e) => {
                   if (tierFilter === 'ALL') return true;
@@ -1047,8 +1189,7 @@ export function Mocks() {
                   return (
                     <div
                       key={entry.id}
-                      className="flex flex-col justify-between gap-2.5 rounded-xl border p-3.5"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                      className="studio-subcard studio-card-interactive flex flex-col justify-between gap-2.5 p-3.5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">

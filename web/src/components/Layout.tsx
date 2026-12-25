@@ -56,13 +56,17 @@ const ROUTE_TITLES: Record<string, string> = {
 function BrandLogo() {
   return (
     <span
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white shadow-sm"
       style={{
-        background: 'linear-gradient(135deg, #18181b 0%, #312e81 55%, #6366f1 100%)',
+        background: 'linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #818cf8 100%)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px rgba(79,70,229,0.28)',
       }}
       aria-hidden="true"
     >
-      A
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16.5 7.5A6.5 6.5 0 1 0 16.5 16.5" />
+        <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
+      </svg>
     </span>
   );
 }
@@ -107,7 +111,7 @@ export function Layout() {
   const themeLabel = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Paper' : 'Sepia';
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="min-h-[100dvh]" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <a
         href="#main-content"
         className="fixed -top-16 left-3 z-50 rounded-lg px-3 py-2 text-xs font-semibold focus:top-3"
@@ -116,9 +120,9 @@ export function Layout() {
         Skip to main content
       </a>
 
-      {/* Desktop Left Sidebar */}
+      {/* Desktop & Landscape Tablet Left Sidebar */}
       <aside
-        className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r p-3 lg:flex"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[216px] flex-col border-r p-3 lg:flex xl:w-[236px]"
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         aria-label="Sidebar Navigation"
       >
@@ -132,9 +136,9 @@ export function Layout() {
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1" aria-label="Main Modules">
+        <nav className="flex flex-1 flex-col gap-0.5" aria-label="Main Modules">
           <div
-            className="px-2.5 pb-1 pt-2 text-[10.5px] font-bold uppercase tracking-wider"
+            className="px-2.5 pb-1 pt-2 text-[11px] font-semibold"
             style={{ color: 'var(--text-muted)' }}
           >
             Study
@@ -144,9 +148,9 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-colors"
+              className="touch-target flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors"
               style={({ isActive }) => ({
-                backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
+                backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                 color: isActive ? 'var(--text)' : 'var(--text-secondary)',
                 fontWeight: isActive ? 600 : 500,
                 boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
@@ -158,10 +162,10 @@ export function Layout() {
           ))}
 
           <div
-            className="px-2.5 pb-1 pt-5 text-[10.5px] font-bold uppercase tracking-wider"
+            className="px-2.5 pb-1 pt-5 text-[11px] font-semibold"
             style={{ color: 'var(--text-muted)' }}
           >
-            Build &amp; Revise
+            Build &amp; revise
           </div>
           {BUILD_NAV.map((item) => {
             const count = badgeFor(item.to);
@@ -169,9 +173,9 @@ export function Layout() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-colors"
+                className="touch-target flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors"
                 style={({ isActive }) => ({
-                  backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
+                  backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                   color: isActive ? 'var(--text)' : 'var(--text-secondary)',
                   fontWeight: isActive ? 600 : 500,
                   boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
@@ -208,40 +212,39 @@ export function Layout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="lg:pl-[232px]">
-        {/* Topbar */}
-        <header
-          className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b px-3 sm:px-6"
-          style={{
-            backgroundColor: 'var(--surface)',
-            borderColor: 'var(--border)',
-          }}
-        >
+      <div className="lg:pl-[216px] xl:pl-[236px]">
+        {/* Frosted Sticky Topbar */}
+        <header className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <div className="flex items-center gap-1.5 lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <BrandLogo />
               <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight min-[420px]:inline">CGL-Buddy</span>
             </div>
-            <span className="hidden text-sm font-semibold lg:inline">{pageTitle}</span>
+            <span className="hidden text-sm font-semibold tracking-tight lg:inline">{pageTitle}</span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium"
+              className="btn-ghost inline-flex h-9 items-center gap-1.5 px-2 text-xs font-medium"
               aria-label="Quick search (Ctrl+K)"
               title="Quick search (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden md:inline" style={{ color: 'var(--text-muted)' }}>Ctrl+K</span>
+              <kbd
+                className="hidden rounded border px-1.5 py-0.5 font-sans text-[10px] font-medium md:inline"
+                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+              >
+                ⌘K
+              </kbd>
             </button>
 
             <FocusTimer />
 
             <div
-              className="hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums sm:inline-flex"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+              className="hidden items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold tabular-nums sm:inline-flex"
+              style={{ color: 'var(--text-secondary)' }}
               title="Daily streak"
             >
               <Flame className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
@@ -249,7 +252,7 @@ export function Layout() {
             </div>
 
             <div
-              className="inline-flex overflow-hidden rounded-full border p-0.5"
+              className="mx-0.5 inline-flex overflow-hidden rounded-full border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               role="group"
               aria-label="Exam Tier Mode"
@@ -275,8 +278,19 @@ export function Layout() {
 
             <button
               type="button"
+              onClick={cycleTheme}
+              className="btn-ghost inline-flex h-9 w-9 items-center justify-center sm:w-auto sm:gap-1.5 sm:px-2 text-xs font-medium"
+              aria-label={`Switch theme (current: ${themeLabel})`}
+              title={`Theme: ${themeLabel} (click to switch)`}
+            >
+              <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden xl:inline">{themeLabel}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setAuthOpen(true)}
-              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              className={`${session ? 'btn-subtle' : 'btn-cta'} inline-flex h-8 items-center gap-1.5 px-3 text-xs font-semibold`}
               title={session ? `Cloud sync: ${syncStatus}` : 'Sign in to sync'}
             >
               {session && (
@@ -286,25 +300,14 @@ export function Layout() {
                   aria-hidden="true"
                 />
               )}
-              {session ? 'Account' : 'Sign In'}
-            </button>
-
-            <button
-              type="button"
-              onClick={cycleTheme}
-              className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium"
-              aria-label={`Switch theme (current: ${themeLabel})`}
-              title={`Theme: ${themeLabel} (click to switch)`}
-            >
-              <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">{themeLabel}</span>
+              {session ? 'Account' : 'Sign in'}
             </button>
           </div>
         </header>
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1120px] px-4 pb-24 pt-5 sm:px-6 lg:pb-10 lg:pt-6"
+          className="mx-auto w-full max-w-[1160px] px-4 pb-24 pt-5 sm:px-6 md:px-7 lg:pb-10 lg:pt-6"
         >
           <Outlet />
         </main>
@@ -312,8 +315,8 @@ export function Layout() {
 
       {/* Tablet Portrait & Mobile Bottom Dock */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t px-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 lg:hidden"
-        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+        className="topbar-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-b-0 border-t px-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
+        style={{ borderColor: 'var(--border)' }}
         aria-label="Mobile Navigation"
       >
         {ALL_NAV.map((item) => {
@@ -323,14 +326,14 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
-              className="relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-medium transition-colors"
+              className="touch-target relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-colors md:gap-1 md:py-2 md:text-[11px]"
               style={({ isActive }) => ({
-                backgroundColor: isActive ? 'var(--surface-hover)' : 'transparent',
+                backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
                 color: isActive ? 'var(--text)' : 'var(--text-muted)',
                 fontWeight: isActive ? 600 : 500,
               })}
             >
-              <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
               {count > 0 && (
                 <span
                   className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-bold leading-[14px]"

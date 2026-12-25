@@ -378,7 +378,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col overflow-hidden text-slate-900"
+      className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col overflow-hidden text-slate-900"
       style={{ backgroundColor: isTcs ? '#e5edf5' : '#f3f5f8', colorScheme: 'light' }}
     >
       {/* Authentic Vendor Header Bar */}
@@ -452,7 +452,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           <button
             type="button"
             onClick={() => setMobPaletteOpen(true)}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 lg:hidden"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 md:hidden"
           >
             <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
             Palette
@@ -460,8 +460,8 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
         </div>
       </div>
 
-      {/* Main 2-Column Exam Surface */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden p-3 lg:grid-cols-[minmax(0,1fr)_280px]">
+      {/* Main 2-Column Exam Surface (side-by-side palette on OnePlus Pad portrait & landscape!) */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden p-3 md:grid-cols-[minmax(0,1fr)_236px] lg:grid-cols-[minmax(0,1fr)_284px]">
         {/* Question Pane */}
         <div className="flex min-h-0 flex-col rounded border border-slate-300 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700">
@@ -483,7 +483,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 return (
                   <label
                     key={oi}
-                    className={`flex cursor-pointer items-center gap-3 rounded border px-3.5 py-2.5 transition-colors ${
+                    className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-colors ${
                       fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-sm'
                     }`}
                     style={{
@@ -543,8 +543,8 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
         </div>
 
-        {/* Desktop Right Palette */}
-        <aside className="hidden overflow-y-auto rounded border border-slate-300 bg-white p-4 lg:block">
+        {/* Tablet & Desktop Right Palette */}
+        <aside className="hidden overflow-y-auto rounded border border-slate-300 bg-white p-3.5 md:block lg:p-4">
           {paletteContent}
         </aside>
       </div>
@@ -552,7 +552,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       {/* Mobile Palette Drawer */}
       {mobPaletteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-black/50 lg:hidden"
+          className="fixed inset-0 z-50 flex items-end bg-black/50 md:hidden"
           onClick={() => setMobPaletteOpen(false)}
         >
           <div

@@ -222,22 +222,22 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* 2-Column Bento Workspace */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)] lg:gap-5">
+      {/* 2-Column Bento Workspace (balanced on OnePlus Pad portrait 7:5 & desktop) */}
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)] lg:gap-5">
         {/* Left Primary Column */}
         <div className="space-y-4">
           {/* Recommended Next Step / Continue Focus Card */}
           <section
-            className="studio-card overflow-hidden p-5 sm:p-6"
-            style={{ borderLeft: '3.5px solid var(--accent)' }}
+            className="studio-card hero-surface overflow-hidden p-5 sm:p-6"
+            style={{ boxShadow: 'var(--shadow), inset 3.5px 0 0 var(--accent)' }}
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <div
-                  className="mb-1 text-[11px] font-bold uppercase tracking-wider"
+                  className="mb-1 text-xs font-semibold"
                   style={{ color: 'var(--accent)' }}
                 >
-                  {chapterResume ? 'Continue Where You Left Off' : 'Recommended Next Step'}
+                  {chapterResume ? 'Continue where you left off' : 'Recommended next step'}
                 </div>
                 <h2 className="text-lg font-bold tracking-tight sm:text-[19px]">
                   {chapterResume
