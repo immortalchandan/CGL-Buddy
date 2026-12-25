@@ -1127,10 +1127,12 @@ export function PracticePage() {
 
       {/* 1-Tap Continue Where You Left Off */}
       {chapterResume && (
-        <div
-          className="studio-card flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-          style={{ borderLeft: '3px solid var(--accent)' }}
-        >
+        <div className="studio-card relative flex flex-wrap items-center justify-between gap-3 overflow-hidden px-4 py-3 pl-5">
+          <span
+            className="pointer-events-none absolute bottom-2.5 left-0 top-2.5 w-[3.5px] rounded-r-full"
+            style={{ backgroundColor: 'var(--accent)' }}
+            aria-hidden="true"
+          />
           <div className="min-w-0">
             <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
               Continue where you left off

@@ -370,7 +370,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
   cycleTheme: () => {
     const cur = get().theme;
     const next: ThemeMode = cur === 'dark' ? 'light' : cur === 'light' ? 'sepia' : 'dark';
-    get().setTheme(next);
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (typeof doc.startViewTransition === 'function' && !reduceMotion) {
+      doc.startViewTransition(() => get().setTheme(next));
+    } else {
+      get().setTheme(next);
+    }
   },
 
   setTierMode: (tierMode) => {
