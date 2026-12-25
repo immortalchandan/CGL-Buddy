@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Layout } from '@/components/Layout';
 import { AuthModal } from '@/components/AuthModal';
+import { UpdateBanner } from '@/components/UpdateBanner';
 import { Dashboard } from '@/pages/Dashboard';
 import { Mocks } from '@/pages/Mocks';
 import { PracticePage } from '@/pages/Practice';
@@ -35,6 +36,7 @@ export function App() {
           </Route>
         </Routes>
         <AuthModal />
+        <UpdateBanner />
       </HashRouter>
     </QueryClientProvider>
   );
