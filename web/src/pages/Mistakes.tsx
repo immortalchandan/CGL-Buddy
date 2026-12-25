@@ -3,15 +3,41 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
-import { type MistakeTag } from '@/lib/types';
+import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
+async function fetchMissingStarred(ids: string[]): Promise<StarredSnapshot[]> {
+  const numeric = ids.filter((id) => /^\d+$/.test(id)).slice(0, 60);
+  if (!numeric.length) return [];
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,year,q,opts,ans,sol,shortcut&id=in.(${numeric.join(',')})`,
+    {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+    }
+  );
+  if (!res.ok) return [];
+  const rows = (await res.json()) as Array<StarredSnapshot & { id: string | number }>;
+  return (Array.isArray(rows) ? rows : []).map((r) => ({ ...r, id: String(r.id) }));
+}
+
 export function MistakesPage() {
   const navigate = useNavigate();
-  const { shadows, starredIds = [], reviewShadow, tagMistake, removeShadow, toggleStarId } = useAppStore();
+  const {
+    shadows,
+    starredIds = [],
+    starredMap = {},
+    reviewShadow,
+    tagMistake,
+    removeShadow,
+    toggleStarId,
+  } = useAppStore();
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('');
@@ -34,11 +60,48 @@ export function MistakesPage() {
     });
   }, [shadows, subjFilter, tagFilter]);
 
+  const missingRemoteIds = useMemo(
+    () => starredIds.filter((id) => !id.startsWith('pin_') && !starredMap[id]),
+    [starredIds, starredMap]
+  );
+
+  const { data: fetchedStars = [] } = useQuery({
+    queryKey: ['starred-remote', missingRemoteIds.join(',')],
+    queryFn: () => fetchMissingStarred(missingRemoteIds),
+    enabled: tab === 'starred' && missingRemoteIds.length > 0,
+    staleTime: 10 * 60_000,
+  });
+
   const starredItems = useMemo(() => {
-    if (!pinnacle) return [];
-    const set = new Set(starredIds);
-    return pinnacle.questions.filter((q) => set.has(q.id));
-  }, [pinnacle, starredIds]);
+    const byId = new Map<string, StarredSnapshot>();
+    // 1. Snapshots stored on star click (instant offline support for ALL banks!)
+    for (const [id, snap] of Object.entries(starredMap)) {
+      if (snap?.q) byId.set(id, snap);
+    }
+    // 2. Pinnacle local JSON fallback
+    if (pinnacle) {
+      for (const q of pinnacle.questions) {
+        if (!byId.has(q.id)) {
+          byId.set(q.id, {
+            id: q.id,
+            subject: 'Quant',
+            topic: q.topic,
+            year: q.year,
+            q: q.q,
+            opts: q.opts,
+            ans: q.ans,
+            sol: q.sol,
+            shortcut: q.shortcut,
+          });
+        }
+      }
+    }
+    // 3. Supabase fetch fallback for legacy numeric starred IDs
+    for (const r of fetchedStars) {
+      if (!byId.has(r.id)) byId.set(r.id, r);
+    }
+    return starredIds.map((id) => byId.get(id)).filter((x): x is StarredSnapshot => Boolean(x));
+  }, [starredIds, starredMap, pinnacle, fetchedStars]);
 
   return (
     <div className="page-enter space-y-4">
@@ -314,7 +377,8 @@ export function MistakesPage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold" style={{ color: 'var(--accent)' }}>
-                      {q.topic} · {q.year}
+                      {q.subject} · {q.topic}
+                      {q.year ? ` · ${q.year}` : ''}
                     </span>
                     <button
                       type="button"

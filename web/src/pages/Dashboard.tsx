@@ -16,8 +16,11 @@ export function Dashboard() {
   const {
     hunterName,
     streak,
+    streakFreezeCount = 0,
     tierMode,
     targetExamDate,
+    targetTier2Cutoff = 325,
+    setTargetTier2Cutoff,
     totalSolved,
     totalCorrect,
     totalTimeSec,
@@ -166,8 +169,10 @@ export function Dashboard() {
           <span
             className="studio-card tabular-nums rounded-full px-3 py-1 text-xs font-semibold"
             style={{ color: 'var(--text-secondary)' }}
+            title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
           >
             <strong style={{ color: 'var(--text)' }}>{streak}d</strong> streak
+            {streakFreezeCount > 0 ? ` · ${streakFreezeCount}❄` : ''}
           </span>
           <span
             className="studio-card rounded-full px-3 py-1 text-xs font-semibold"
@@ -462,14 +467,31 @@ export function Dashboard() {
               </div>
             </div>
             <div className="studio-card p-3.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                Projected Tier-2
+              <div className="flex items-center justify-between gap-1">
+                <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                  Projected Tier-2
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = window.prompt('Target Tier-2 Cutoff (200–390):', String(targetTier2Cutoff));
+                    if (next && !Number.isNaN(Number(next))) setTargetTier2Cutoff(Number(next));
+                  }}
+                  className="text-[10.5px] font-semibold"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Goal {targetTier2Cutoff}
+                </button>
               </div>
               <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
                 {hasMock ? `${projectedTier2} / 390` : '— / 390'}
               </div>
               <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                {hasMock ? 'Based on mocks' : 'Take 1 mock to estimate'}
+                {hasMock
+                  ? projectedTier2 >= targetTier2Cutoff
+                    ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
+                    : `${targetTier2Cutoff - projectedTier2} below goal`
+                  : 'Take 1 mock to estimate'}
               </div>
             </div>
             <div className="studio-card p-3.5">

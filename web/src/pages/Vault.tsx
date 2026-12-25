@@ -15,16 +15,70 @@ interface GsNewsItem {
   url?: string;
 }
 
+const NEWS_CACHE_KEY = 'cgl_v2_gs_news_cache';
+
+async function loadGsNews(): Promise<GsNewsItem[]> {
+  // 1-hour cached live Wikipedia On-This-Day / Featured feed with curated fallback
+  try {
+    const raw = localStorage.getItem(NEWS_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { ts: number; items: GsNewsItem[] };
+      if (Date.now() - parsed.ts < 3600_000 && Array.isArray(parsed.items) && parsed.items.length > 0) {
+        return parsed.items;
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  const baseRes = await fetch('./data/gs_news.json');
+  const fallback = baseRes.ok ? ((await baseRes.json()) as GsNewsItem[]) : [];
+
+  try {
+    const d = new Date();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), 3500);
+    const liveRes = await fetch(
+      `https://api.wikimedia.org/feed/v1/wikipedia/en/featured/${d.getFullYear()}/${mm}/${dd}`,
+      { signal: ctrl.signal }
+    );
+    window.clearTimeout(timer);
+    if (liveRes.ok) {
+      const data = (await liveRes.json()) as {
+        news?: Array<{ story?: string; links?: Array<{ titles?: { normalized?: string }; content_urls?: { desktop?: { page?: string } } }> }>;
+      };
+      const liveItems: GsNewsItem[] = (data.news ?? []).slice(0, 5).map((n) => {
+        const firstLink = n.links?.[0];
+        const plainStory = String(n.story ?? '').replace(/<[^>]+>/g, '');
+        return {
+          tag: 'Live Current Affairs',
+          title: firstLink?.titles?.normalized || 'World & India Update',
+          summary: plainStory.slice(0, 240),
+          url: firstLink?.content_urls?.desktop?.page,
+        };
+      }).filter((x) => x.summary.length > 20);
+      if (liveItems.length > 0) {
+        const combined = [...liveItems, ...fallback].slice(0, 10);
+        try {
+          localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: combined }));
+        } catch {
+          // ignore
+        }
+        return combined;
+      }
+    }
+  } catch {
+    // graceful offline fallback
+  }
+  return fallback;
+}
+
 async function loadTricks(): Promise<TricksMap> {
   const r = await fetch('./data/quant_tricks.json');
   if (!r.ok) throw new Error('Failed to load formulas');
   return (await r.json()) as TricksMap;
-}
-
-async function loadGsNews(): Promise<GsNewsItem[]> {
-  const r = await fetch('./data/gs_news.json');
-  if (!r.ok) throw new Error('Failed to load GS News');
-  return (await r.json()) as GsNewsItem[];
 }
 
 export function VaultPage() {
@@ -234,7 +288,19 @@ export function VaultPage() {
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => toggleStarId(p.id)}
+                          onClick={() =>
+                            toggleStarId(p.id, {
+                              id: p.id,
+                              subject: 'Quant',
+                              topic: p.topic,
+                              year: p.year,
+                              q: p.q,
+                              opts: p.opts,
+                              ans: p.ans,
+                              sol: p.sol,
+                              shortcut: p.shortcut,
+                            })
+                          }
                           className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px]"
                         >
                           <Star

@@ -4,6 +4,7 @@ import {
   type DailyHours,
   type LegacyCompatibleState,
   type MistakeTag,
+  type StarredSnapshot,
   type ThemeMode,
   type TierMode,
   getIstDateStr,
@@ -18,6 +19,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   tierMode: 'T1',
   hunterName: 'Aspirant',
   streak: 1,
+  streakFreezeCount: 1,
   totalSolved: 0,
   totalCorrect: 0,
   totalTimeSec: 0,
@@ -25,13 +27,16 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   todaySolvedCount: 0,
   projectedTier2: 0,
   targetExamDate: '2027-09-15',
+  targetTier2Cutoff: 325,
   quantBook: 'aditya',
   chapterResume: null,
   dailyActivity: {},
+  flaggedIds: [],
   _updatedAt: 0,
   shadows: [],
   solvedById: {},
   starredIds: [],
+  starredMap: {},
   mockHistory: [],
   patternStats: {},
   owsProgress: {},
@@ -48,6 +53,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         ? parsed.hunterName.trim().slice(0, 24)
         : 'Aspirant',
     streak: Math.max(0, Number(parsed.streak) || 1),
+    streakFreezeCount: Math.max(0, Math.min(3, parsed.streakFreezeCount ?? 1)),
     totalSolved: Math.max(0, Number(parsed.totalSolved) || 0),
     totalCorrect: Math.max(0, Number(parsed.totalCorrect) || 0),
     totalTimeSec: Math.max(0, Number(parsed.totalTimeSec) || 0),
@@ -59,6 +65,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       typeof parsed.targetExamDate === 'string' && parsed.targetExamDate !== '2027-02-15'
         ? parsed.targetExamDate
         : '2027-09-15',
+    targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
     quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
     chapterResume:
       parsed.chapterResume && typeof parsed.chapterResume === 'object' && parsed.chapterResume.topic
@@ -66,11 +73,14 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : null,
     dailyActivity:
       parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+    flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds.map(String) : [],
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
     solvedById:
       parsed.solvedById && typeof parsed.solvedById === 'object' ? parsed.solvedById : {},
     starredIds: Array.isArray(parsed.starredIds) ? parsed.starredIds.map(String) : [],
+    starredMap:
+      parsed.starredMap && typeof parsed.starredMap === 'object' ? parsed.starredMap : {},
     mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : [],
     patternStats:
       parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
@@ -168,6 +178,8 @@ export function mergeStates(
   }
 
   const starredSet = new Set([...(local.starredIds ?? []), ...(rem.starredIds ?? [])]);
+  const starredMap = { ...(local.starredMap ?? {}), ...(rem.starredMap ?? {}) };
+  const flaggedSet = new Set([...(local.flaggedIds ?? []), ...(rem.flaggedIds ?? [])]);
 
   const owsProgress = { ...(local.owsProgress ?? {}) };
   for (const [k, v] of Object.entries(rem.owsProgress ?? {})) {
@@ -220,6 +232,9 @@ export function mergeStates(
     solvedById,
     shadows: Array.from(shadowMap.values()),
     starredIds: Array.from(starredSet),
+    starredMap,
+    flaggedIds: Array.from(flaggedSet),
+    streakFreezeCount: Math.max(local.streakFreezeCount ?? 0, rem.streakFreezeCount ?? 0),
     owsProgress,
     dailyActivity,
     mockHistory,
@@ -272,7 +287,9 @@ interface AppStore extends LegacyCompatibleState {
     mistakeTag?: MistakeTag;
   }) => void;
   tagMistake: (id: string, tag: MistakeTag) => void;
-  toggleStarId: (id: string) => void;
+  toggleStarId: (id: string, snapshot?: StarredSnapshot) => void;
+  toggleFlagId: (id: string) => void;
+  setTargetTier2Cutoff: (score: number) => void;
   saveMockAttempt: (attempt: {
     id: string;
     title: string;
@@ -414,10 +431,14 @@ export const useAppStore = create<AppStore>((set, get) => ({
       quantBook: st.quantBook,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
+      flaggedIds: st.flaggedIds,
+      streakFreezeCount: st.streakFreezeCount,
+      targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
       shadows: st.shadows,
       solvedById: st.solvedById,
       starredIds: st.starredIds,
+      starredMap: st.starredMap,
       mockHistory: st.mockHistory,
       patternStats: st.patternStats,
       owsProgress: st.owsProgress,
@@ -467,12 +488,22 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextFixStreak = !p.correct ? 0 : prevRec?.needFix || prevRec?.ok === false || prevRec?.ok === 0 ? prevStreak + 1 : 0;
     const nextNeedFix = !p.correct ? true : (prevRec?.needFix ? nextFixStreak < 2 : false);
 
-    // Update streak if first solve today after yesterday
+    // Update streak with automatic 1-day freeze protection + earn freeze at 50 Qs/day
     const yesterday = getIstDateStr(-1);
+    const twoDaysAgo = getIstDateStr(-2);
     let nextStreak = st.streak || 1;
+    let nextFreeze = st.streakFreezeCount ?? 0;
     if (st.todaySolvedDate !== today) {
-      nextStreak = st.todaySolvedDate === yesterday ? nextStreak + 1 : 1;
+      if (st.todaySolvedDate === yesterday) {
+        nextStreak += 1;
+      } else if (st.todaySolvedDate === twoDaysAgo && nextFreeze > 0) {
+        nextFreeze -= 1;
+        nextStreak += 1;
+      } else {
+        nextStreak = 1;
+      }
     }
+    if (nextTodayCount === 50 && nextFreeze < 3) nextFreeze += 1;
 
     const nextDailyActivity = {
       ...(st.dailyActivity ?? {}),
@@ -516,6 +547,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
     const patch: Partial<LegacyCompatibleState> = {
       streak: nextStreak,
+      streakFreezeCount: nextFreeze,
       totalSolved: nextSolved,
       totalCorrect: nextCorrect,
       totalTimeSec: nextTime,
@@ -546,11 +578,28 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set(patch);
   },
 
-  toggleStarId: (id) => {
+  toggleStarId: (id, snapshot) => {
     const cur = get().starredIds ?? [];
+    const removing = cur.includes(id);
+    const next = removing ? cur.filter((x) => x !== id) : [id, ...cur];
+    const nextMap = { ...(get().starredMap ?? {}) };
+    if (removing) delete nextMap[id];
+    else if (snapshot) nextMap[id] = snapshot;
+    writeLegacyPatch({ starredIds: next, starredMap: nextMap }, true);
+    set({ starredIds: next, starredMap: nextMap });
+  },
+
+  toggleFlagId: (id) => {
+    const cur = get().flaggedIds ?? [];
     const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
-    writeLegacyPatch({ starredIds: next }, true);
-    set({ starredIds: next });
+    writeLegacyPatch({ flaggedIds: next }, true);
+    set({ flaggedIds: next });
+  },
+
+  setTargetTier2Cutoff: (score) => {
+    const clean = Math.max(200, Math.min(390, Math.round(score)));
+    writeLegacyPatch({ targetTier2Cutoff: clean }, true);
+    set({ targetTier2Cutoff: clean });
   },
 
   saveMockAttempt: (a) => {

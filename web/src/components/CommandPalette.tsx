@@ -1,0 +1,142 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Search } from 'lucide-react';
+import { ADITYA_CHAPTERS } from '@/lib/banks';
+import { useAppStore } from '@/store/useAppStore';
+
+interface CmdItem {
+  id: string;
+  group: string;
+  label: string;
+  hint?: string;
+  run: () => void;
+}
+
+export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const navigate = useNavigate();
+  const { cycleTheme, setTierMode, tierMode } = useAppStore();
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setQuery('');
+      window.setTimeout(() => inputRef.current?.focus(), 20);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const items = useMemo<CmdItem[]>(() => {
+    const pages: CmdItem[] = [
+      { id: 'p-home', group: 'Navigate', label: 'Dashboard', hint: 'Home', run: () => navigate('/') },
+      { id: 'p-prac', group: 'Navigate', label: 'Topic Practice', hint: 'All 5 subjects', run: () => navigate('/practice') },
+      { id: 'p-mock', group: 'Navigate', label: 'Mock Tests', hint: 'Daily Ranked & CBT', run: () => navigate('/mocks') },
+      { id: 'p-speed', group: 'Navigate', label: 'Speed & Skills', hint: 'Calc Blitz & DEST', run: () => navigate('/speed') },
+      { id: 'p-vault', group: 'Navigate', label: 'PYQs & Formulas', hint: 'Search & GS News', run: () => navigate('/vault') },
+      { id: 'p-mist', group: 'Navigate', label: 'Mistake Vault', hint: '2× revision & starred', run: () => navigate('/mistakes') },
+      { id: 'p-ows', group: 'Navigate', label: 'Blackbook OWS', hint: 'Flashcards & quiz', run: () => navigate('/ows') },
+      { id: 'a-theme', group: 'Action', label: 'Switch Theme', hint: 'Dark / Paper / Sepia', run: () => cycleTheme() },
+      {
+        id: 'a-tier',
+        group: 'Action',
+        label: `Switch to ${tierMode === 'T1' ? 'Tier-2' : 'Tier-1'} Mode`,
+        hint: 'Exam preset',
+        run: () => setTierMode(tierMode === 'T1' ? 'T2' : 'T1'),
+      },
+    ];
+    const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => ({
+      id: `ar-${ch.ch}`,
+      group: 'Aditya Ranjan Quant',
+      label: ch.topic,
+      hint: `${ch.count} PYQs`,
+      run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`),
+    }));
+    const all = [...pages, ...chapters];
+    const q = query.trim().toLowerCase();
+    if (!q) return all.slice(0, 14);
+    return all.filter(
+      (it) =>
+        it.label.toLowerCase().includes(q) ||
+        it.group.toLowerCase().includes(q) ||
+        (it.hint ?? '').toLowerCase().includes(q)
+    ).slice(0, 16);
+  }, [query, navigate, cycleTheme, setTierMode, tierMode]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 p-4 pt-[12vh] backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick search command palette"
+      onClick={onClose}
+    >
+      <div
+        className="studio-card w-full max-w-lg overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-2 border-b px-3.5 py-2.5" style={{ borderColor: 'var(--border)' }}>
+          <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && items[0]) {
+                e.preventDefault();
+                items[0].run();
+                onClose();
+              }
+            }}
+            placeholder="Jump to page or chapter… (e.g. Geometry, DEST, OWS)"
+            className="w-full bg-transparent text-sm outline-none"
+            style={{ color: 'var(--text)' }}
+          />
+          <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
+            Esc
+          </kbd>
+        </div>
+        <div className="max-h-[55vh] overflow-y-auto p-1.5">
+          {items.length === 0 ? (
+            <div className="py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+              No matches found.
+            </div>
+          ) : (
+            items.map((it) => (
+              <button
+                key={it.id}
+                type="button"
+                onClick={() => {
+                  it.run();
+                  onClose();
+                }}
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors hover:bg-black/5"
+                style={{ color: 'var(--text)' }}
+              >
+                <div className="min-w-0">
+                  <div className="truncate font-semibold">{it.label}</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>{it.group}</div>
+                </div>
+                {it.hint && (
+                  <span className="tabular-nums shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                    {it.hint}
+                  </span>
+                )}
+              </button>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

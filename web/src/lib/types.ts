@@ -40,11 +40,24 @@ export interface SolvedRecord {
   mistakeTag?: MistakeTag;
 }
 
+export interface StarredSnapshot {
+  id: string;
+  subject: string;
+  topic: string;
+  year?: number | string;
+  q: string;
+  opts: string[];
+  ans: number;
+  sol?: string;
+  shortcut?: string;
+}
+
 export interface LegacyCompatibleState {
   theme: ThemeMode;
   tierMode: TierMode;
   hunterName: string;
   streak: number;
+  streakFreezeCount?: number;
   totalSolved: number;
   totalCorrect: number;
   totalTimeSec: number;
@@ -52,13 +65,16 @@ export interface LegacyCompatibleState {
   todaySolvedCount: number;
   projectedTier2: number;
   targetExamDate: string;
+  targetTier2Cutoff?: number;
   quantBook?: 'aditya' | 'pinnacle';
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
+  flaggedIds?: string[];
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;
   starredIds?: string[];
+  starredMap?: Record<string, StarredSnapshot>;
   mockHistory: Array<{
     id?: string;
     date?: string;

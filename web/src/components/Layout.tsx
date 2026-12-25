@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -8,11 +9,13 @@ import {
   RotateCcw,
   BookMarked,
   Flame,
+  Search,
   Sun,
   Moon,
   BookText,
   User,
 } from 'lucide-react';
+import { CommandPalette } from '@/components/CommandPalette';
 import { useAppStore } from '@/store/useAppStore';
 
 type NavItem = {
@@ -72,8 +75,24 @@ export function Layout() {
     streak,
     hunterName,
     session,
+    syncStatus,
     setAuthOpen,
   } = useAppStore();
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const syncDotColor =
+    syncStatus === 'synced' ? '#10b981' : syncStatus === 'syncing' ? '#f59e0b' : syncStatus === 'error' ? '#fb7185' : '#94a3b8';
 
   const pageTitle = ROUTE_TITLES[pathname] ?? 'Dashboard';
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : BookText;
@@ -179,15 +198,26 @@ export function Layout() {
             borderColor: 'var(--border)',
           }}
         >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="flex items-center gap-1.5 lg:hidden">
               <BrandLogo />
-              <span className="text-sm font-bold tracking-tight">CGL-Buddy</span>
+              <span className="hidden whitespace-nowrap text-sm font-bold tracking-tight min-[420px]:inline">CGL-Buddy</span>
             </div>
             <span className="hidden text-sm font-semibold lg:inline">{pageTitle}</span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium"
+              aria-label="Quick search (Ctrl+K)"
+              title="Quick search (Ctrl+K)"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline" style={{ color: 'var(--text-muted)' }}>Ctrl+K</span>
+            </button>
+
             <div
               className="hidden items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums sm:inline-flex"
               style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
@@ -225,8 +255,16 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              title={session ? `Cloud sync: ${syncStatus}` : 'Sign in to sync'}
             >
+              {session && (
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: syncDotColor }}
+                  aria-hidden="true"
+                />
+              )}
               {session ? 'Account' : 'Sign In'}
             </button>
 
@@ -274,6 +312,7 @@ export function Layout() {
           </NavLink>
         ))}
       </nav>
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
     </div>
   );
 }

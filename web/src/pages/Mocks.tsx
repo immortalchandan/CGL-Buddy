@@ -32,6 +32,8 @@ async function fetchLeaderboard(weekId: string): Promise<LeaderboardRow[]> {
   return Array.isArray(data) ? data : [];
 }
 
+const LAST_REPORT_KEY = 'cgl_v2_last_mock_report';
+
 const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
 
 export function Mocks() {
@@ -47,9 +49,16 @@ export function Mocks() {
   const [perSubj, setPerSubj] = useState<number>(15);
   const [minsPerSubj, setMinsPerSubj] = useState<number>(15);
 
-  // Active CBT & Report state
+  // Active CBT & Report state (persisted so reload doesn't lose Post-Mock Report)
   const [activePaper, setActivePaper] = useState<BuiltMockPaper | null>(null);
-  const [report, setReport] = useState<CbtFinishedPayload | null>(null);
+  const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
+    try {
+      const raw = localStorage.getItem(LAST_REPORT_KEY);
+      return raw ? (JSON.parse(raw) as CbtFinishedPayload) : null;
+    } catch {
+      return null;
+    }
+  });
   const [launching, setLaunching] = useState(false);
   const [launchError, setLaunchError] = useState<string | null>(null);
 
@@ -92,6 +101,11 @@ export function Mocks() {
   async function handleFinishMock(res: CbtFinishedPayload) {
     setActivePaper(null);
     setReport(res);
+    try {
+      localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(res));
+    } catch {
+      // ignore quota
+    }
 
     saveMockAttempt({
       id: res.paper.id,
@@ -166,20 +180,59 @@ export function Mocks() {
   // ---------------- POST-MOCK REPORT VIEW ----------------
   if (report) {
     const pct = Math.round((Math.max(0, report.rawScore) / Math.max(1, report.maxScore)) * 100);
+    const wrongOnlyItems = report.items.filter((it) => it.userAns !== null && it.userAns !== it.question.ans);
     return (
       <div className="page-enter space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => setReport(null)}
+            onClick={() => {
+              setReport(null);
+              try {
+                localStorage.removeItem(LAST_REPORT_KEY);
+              } catch {
+                // ignore
+              }
+            }}
             className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Mock Tests
           </button>
-          <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-            {report.paper.title}
-          </span>
+          <div className="flex items-center gap-2">
+            {wrongOnlyItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const retryPaper: BuiltMockPaper = {
+                    id: `retry-${Date.now()}`,
+                    title: `${report.paper.title} · Wrong Only`,
+                    tier: report.paper.tier,
+                    pos: report.paper.pos,
+                    neg: report.paper.neg,
+                    maxScore: wrongOnlyItems.length * report.paper.pos,
+                    sections: [
+                      {
+                        name: 'Wrong Questions Retry',
+                        subject: wrongOnlyItems[0].subject,
+                        mins: Math.max(2, wrongOnlyItems.length),
+                        questions: wrongOnlyItems.map((it) => it.question),
+                      },
+                    ],
+                  };
+                  setReport(null);
+                  setActivePaper(retryPaper);
+                }}
+                className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                <Play className="h-3 w-3" aria-hidden="true" />
+                Retry {wrongOnlyItems.length} Wrong
+              </button>
+            )}
+            <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+              {report.paper.title}
+            </span>
+          </div>
         </div>
 
         <section className="studio-card space-y-4 p-5 sm:p-6">

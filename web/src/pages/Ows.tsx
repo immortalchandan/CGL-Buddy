@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search, Volume2 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
@@ -44,8 +44,13 @@ export function OwsPage() {
   const [tab, setTab] = useState<'study' | 'vocab' | 'bank'>('study');
   const [cardIdx, setCardIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [mostRepeatedFirst, setMostRepeatedFirst] = useState(true);
   const [bankQuery, setBankQuery] = useState('');
   const [bankLimit, setBankLimit] = useState(40);
+  const [quizActive, setQuizActive] = useState(false);
+  const [qIdx, setQIdx] = useState(0);
+  const [qPick, setQPick] = useState<number | null>(null);
+  const [qScore, setQScore] = useState(0);
 
   // Vocab quiz state
   const [vocabCat, setVocabCat] = useState('All');
@@ -75,15 +80,56 @@ export function OwsPage() {
     [owsProgress]
   );
 
-  // Build study queue: due first, then new
+  // Build study queue: due first, then new (optional Most Repeated First sort)
   const studyQueue = useMemo(() => {
     const due = ows.filter((w) => {
       const p = owsProgress[String(w[0])];
       return p?.due && p.due <= today;
     });
-    const fresh = ows.filter((w) => !owsProgress[String(w[0])]).slice(0, 20);
-    return due.length > 0 ? [...due, ...fresh] : fresh.length > 0 ? fresh : ows.slice(0, 20);
-  }, [ows, owsProgress, today]);
+    const freshRaw = ows.filter((w) => !owsProgress[String(w[0])]);
+    const fresh = mostRepeatedFirst
+      ? [...freshRaw].sort((a, b) => (b[4] || 0) - (a[4] || 0)).slice(0, 25)
+      : freshRaw.slice(0, 25);
+    return due.length > 0 ? [...due, ...fresh] : fresh.length > 0 ? fresh : ows.slice(0, 25);
+  }, [ows, owsProgress, today, mostRepeatedFirst]);
+
+  // 10-Q MCQ Quiz built from top study cards
+  const quizDeck = useMemo(() => {
+    if (ows.length < 4) return [];
+    const base = studyQueue.slice(0, 10);
+    return base.map((item, i) => {
+      const distractors: string[] = [];
+      let step = (i * 7 + 3) % ows.length;
+      while (distractors.length < 3) {
+        const cand = ows[step % ows.length][1];
+        if (cand !== item[1] && !distractors.includes(cand)) distractors.push(cand);
+        step += 5;
+      }
+      const rawOpts = [item[1], ...distractors];
+      const shift = i % 4;
+      const opts = rawOpts.map((_, oi) => rawOpts[(oi + shift) % 4]);
+      return { item, opts, ans: opts.indexOf(item[1]) };
+    });
+  }, [ows, studyQueue]);
+
+  // Keyboard shortcuts on Daily Study flashcards: Space flip, 1/2/3 rate
+  useEffect(() => {
+    if (tab !== 'study' || quizActive || !studyQueue.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setRevealed((v) => !v);
+      } else if (revealed) {
+        if (e.key === '1') rateCard('forgot');
+        else if (e.key === '2') rateCard('hard');
+        else if (e.key === '3') rateCard('good');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   const currentCard = studyQueue[cardIdx % Math.max(1, studyQueue.length)];
   const currentBox = currentCard ? owsProgress[String(currentCard[0])]?.box ?? 1 : 1;
@@ -180,10 +226,110 @@ export function OwsPage() {
         </div>
       </div>
 
-      {/* DAILY STUDY FLASHCARD */}
+      {/* DAILY STUDY FLASHCARD / 10-Q QUIZ */}
       {tab === 'study' && (
         <section className="studio-card mx-auto max-w-[660px] space-y-5 p-6 text-center sm:p-8">
-          {loadingOws || !currentCard ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMostRepeatedFirst((v) => !v);
+                setCardIdx(0);
+              }}
+              className="rounded-full border px-2.5 py-1 text-[11px] font-semibold"
+              style={{
+                borderColor: mostRepeatedFirst ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: mostRepeatedFirst ? 'var(--accent-bg)' : 'var(--bg)',
+                color: mostRepeatedFirst ? 'var(--accent)' : 'var(--text-secondary)',
+              }}
+            >
+              {mostRepeatedFirst ? 'Most Repeated First' : 'Book Order'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setQuizActive((v) => !v);
+                setQIdx(0);
+                setQPick(null);
+                setQScore(0);
+              }}
+              className="btn-subtle rounded-lg px-3 py-1 text-[11.5px] font-semibold"
+            >
+              {quizActive ? 'Back to Flashcards' : '10-Q Quiz Mode'}
+            </button>
+          </div>
+
+          {quizActive && quizDeck.length > 0 ? (
+            qIdx >= quizDeck.length ? (
+              <div className="space-y-3 py-4">
+                <div className="text-2xl font-bold tabular-nums">
+                  {qScore} / {quizDeck.length}
+                </div>
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  OWS Quiz complete! Great active recall session.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQIdx(0);
+                    setQPick(null);
+                    setQScore(0);
+                  }}
+                  className="btn-cta rounded-xl px-5 py-2 text-xs font-semibold"
+                >
+                  Retry Quiz
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4 text-left">
+                <div className="flex justify-between text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  <span>Q {qIdx + 1} / {quizDeck.length}</span>
+                  <span>Score: {qScore}</span>
+                </div>
+                <p className="text-base font-semibold leading-relaxed sm:text-lg">
+                  {quizDeck[qIdx].item[3]}
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {quizDeck[qIdx].opts.map((opt, oi) => {
+                    const right = oi === quizDeck[qIdx].ans;
+                    let border = 'var(--border)';
+                    let bg = 'var(--bg)';
+                    if (qPick !== null) {
+                      if (right) { border = 'var(--success)'; bg = 'rgba(16,185,129,0.10)'; }
+                      else if (qPick === oi) { border = 'var(--danger)'; bg = 'rgba(244,63,94,0.10)'; }
+                    }
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={qPick !== null}
+                        onClick={() => {
+                          setQPick(oi);
+                          if (right) setQScore((s) => s + 1);
+                          recordOwsReview(String(quizDeck[qIdx].item[0]), right ? 'good' : 'forgot');
+                        }}
+                        className="rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium"
+                        style={{ borderColor: border, backgroundColor: bg }}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+                {qPick !== null && (
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => { setQIdx((i) => i + 1); setQPick(null); }}
+                      className="btn-cta rounded-xl px-4 py-2 text-xs font-semibold"
+                    >
+                      {qIdx + 1 >= quizDeck.length ? 'Finish Quiz' : 'Next →'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )
+          ) : loadingOws || !currentCard ? (
             <div className="h-36 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--surface-2)' }} />
           ) : (
             <>

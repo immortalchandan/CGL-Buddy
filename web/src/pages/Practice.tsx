@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Flag,
   Flame,
   Lightbulb,
   Play,
@@ -53,6 +54,7 @@ export function PracticePage() {
   const {
     solvedById = {},
     starredIds = [],
+    flaggedIds = [],
     quantBook = 'aditya',
     setQuantBook,
     chapterResume,
@@ -60,12 +62,14 @@ export function PracticePage() {
     recordAnswer,
     tagMistake,
     toggleStarId,
+    toggleFlagId,
   } = useAppStore();
 
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [setSize, setSetSize] = useState<10 | 20 | 0>(10);
+  const [queueMode, setQueueMode] = useState<'unseen' | 'serial' | 'wrong'>('unseen');
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
@@ -148,7 +152,17 @@ export function PracticePage() {
       }
       if (k === 's') {
         e.preventDefault();
-        toggleStarId(currentQ.id);
+        toggleStarId(currentQ.id, {
+          id: currentQ.id,
+          subject: currentQ.subject,
+          topic: currentQ.topic,
+          year: currentQ.year,
+          q: currentQ.q,
+          opts: currentQ.opts,
+          ans: currentQ.ans,
+          sol: currentQ.sol,
+          shortcut: currentQ.shortcut,
+        });
       }
     };
     window.addEventListener('keydown', onKey);
@@ -271,9 +285,23 @@ export function PracticePage() {
     resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string }
   ) {
     if (!items.length) return;
-    // Prefer unsolved questions first while keeping book order intact
-    const unsolved = items.filter((x) => !solvedById[x.id]);
-    const orderedPool = unsolved.length > 0 ? unsolved : items;
+    let orderedPool = items;
+    if (queueMode === 'unseen') {
+      const unsolved = items.filter((x) => !solvedById[x.id]);
+      orderedPool = unsolved.length > 0 ? unsolved : items;
+    } else if (queueMode === 'wrong') {
+      const wrong = items.filter((x) => {
+        const rec = solvedById[x.id];
+        return rec && (rec.ok === false || rec.ok === 0 || rec.needFix);
+      });
+      if (!wrong.length) {
+        setLoadErr('No missed questions in this chapter yet — switching to Unseen.');
+        const unsolved = items.filter((x) => !solvedById[x.id]);
+        orderedPool = unsolved.length > 0 ? unsolved : items;
+      } else {
+        orderedPool = wrong;
+      }
+    }
     const chosen = setSize > 0 ? orderedPool.slice(0, setSize) : orderedPool;
     setSessionLabel(label);
     if (poolOverride !== undefined) setChapterPool(poolOverride);
@@ -588,7 +616,19 @@ export function PracticePage() {
               )}
               <button
                 type="button"
-                onClick={() => toggleStarId(currentQ.id)}
+                onClick={() =>
+                  toggleStarId(currentQ.id, {
+                    id: currentQ.id,
+                    subject: currentQ.subject,
+                    topic: currentQ.topic,
+                    year: currentQ.year,
+                    q: currentQ.q,
+                    opts: currentQ.opts,
+                    ans: currentQ.ans,
+                    sol: currentQ.sol,
+                    shortcut: currentQ.shortcut,
+                  })
+                }
                 className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
                 aria-label={isStarred ? 'Remove star' : 'Star question'}
               >
@@ -599,6 +639,19 @@ export function PracticePage() {
                   aria-hidden="true"
                 />
                 {isStarred ? 'Starred' : 'Star'}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleFlagId(currentQ.id)}
+                className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
+                aria-label={flaggedIds.includes(currentQ.id) ? 'Unflag typo' : 'Flag possible typo'}
+                title="Flag possible typo"
+              >
+                <Flag
+                  className="h-3 w-3"
+                  style={{ color: flaggedIds.includes(currentQ.id) ? 'var(--danger)' : 'inherit' }}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
@@ -864,29 +917,60 @@ export function PracticePage() {
             })}
           </div>
 
-          <div
-            className="inline-flex rounded-lg border p-0.5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-            role="group"
-            aria-label="Session length"
-          >
-            {([10, 20, 0] as const).map((n) => {
-              const on = setSize === n;
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => setSetSize(n)}
-                  className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
-                  style={{
-                    backgroundColor: on ? 'var(--surface)' : 'transparent',
-                    color: on ? 'var(--text)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {n === 0 ? 'All' : `${n} Qs`}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="inline-flex rounded-lg border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              role="group"
+              aria-label="Queue order mode"
+            >
+              {([
+                ['unseen', 'Unseen'],
+                ['serial', 'Serial'],
+                ['wrong', 'Wrong'],
+              ] as const).map(([m, label]) => {
+                const on = queueMode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setQueueMode(m)}
+                    className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
+                    style={{
+                      backgroundColor: on ? 'var(--surface)' : 'transparent',
+                      color: on ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="inline-flex rounded-lg border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+              role="group"
+              aria-label="Session length"
+            >
+              {([10, 20, 0] as const).map((n) => {
+                const on = setSize === n;
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setSetSize(n)}
+                    className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
+                    style={{
+                      backgroundColor: on ? 'var(--surface)' : 'transparent',
+                      color: on ? 'var(--text)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {n === 0 ? 'All' : `${n} Qs`}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
