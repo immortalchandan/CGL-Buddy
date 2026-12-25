@@ -1175,17 +1175,55 @@ export function Mocks() {
                     </tr>
                   </thead>
                   <tbody className="tabular-nums">
-                    {rows.slice(0, 20).map((r, i) => (
-                      <tr key={`${r.user_id ?? r.display_name}-${i}`} className="border-b last:border-0" style={{ borderColor: 'var(--border)' }}>
-                        <td className="py-2 pr-3 font-semibold">#{i + 1}</td>
-                        <td className="py-2 pr-3">{r.display_name || 'Aspirant'}</td>
-                        <td className="py-2 pr-3 font-semibold">
-                          {Number(r.score).toFixed(2)} / {r.max_score}
-                        </td>
-                        <td className="py-2 pr-3">{Math.round(r.accuracy || 0)}%</td>
-                        <td className="py-2">{Math.round(r.avg_sec || 0)}s</td>
-                      </tr>
-                    ))}
+                    {rows.slice(0, 20).map((r, i) => {
+                      const isMe =
+                        (session?.userId && r.user_id === session.userId) ||
+                        String(r.display_name || '').trim().toLowerCase() === String(hunterName || '').trim().toLowerCase();
+                      const medalStyle: React.CSSProperties | undefined =
+                        i === 0
+                          ? { backgroundColor: 'rgba(245, 158, 11, 0.16)', color: '#d97706' }
+                          : i === 1
+                            ? { backgroundColor: 'rgba(148, 163, 184, 0.22)', color: 'var(--text)' }
+                            : i === 2
+                              ? { backgroundColor: 'rgba(180, 83, 9, 0.16)', color: '#b45309' }
+                              : undefined;
+                      return (
+                        <tr
+                          key={`${r.user_id ?? r.display_name}-${i}`}
+                          className="border-b last:border-0"
+                          style={{
+                            borderColor: 'var(--border)',
+                            backgroundColor: isMe ? 'var(--accent-bg)' : undefined,
+                          }}
+                        >
+                          <td className="py-2 pr-3 font-semibold">
+                            {medalStyle ? (
+                              <span className="inline-flex h-5 min-w-[26px] items-center justify-center rounded-full px-1.5 text-[10.5px] font-bold" style={medalStyle}>
+                                #{i + 1}
+                              </span>
+                            ) : (
+                              `#${i + 1}`
+                            )}
+                          </td>
+                          <td className="py-2 pr-3">
+                            <span className={isMe ? 'font-semibold' : undefined}>{r.display_name || 'Aspirant'}</span>
+                            {isMe && (
+                              <span
+                                className="ml-1.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}
+                              >
+                                You
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-2 pr-3 font-semibold">
+                            {Number(r.score).toFixed(2)} / {r.max_score}
+                          </td>
+                          <td className="py-2 pr-3">{Math.round(r.accuracy || 0)}%</td>
+                          <td className="py-2">{Math.round(r.avg_sec || 0)}s</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

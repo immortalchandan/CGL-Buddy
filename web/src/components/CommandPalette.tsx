@@ -14,7 +14,7 @@ interface CmdItem {
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate();
-  const { cycleTheme, setTierMode, tierMode } = useAppStore();
+  const { cycleTheme, setTierMode, tierMode, solvedById = {} } = useAppStore();
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -64,13 +64,22 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         run: () => setTierMode(tierMode === 'T1' ? 'T2' : 'T1'),
       },
     ];
-    const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => ({
-      id: `ar-${ch.ch}`,
-      group: 'CGL PYQ Quant',
-      label: ch.topic,
-      hint: `${ch.count} PYQs`,
-      run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`),
-    }));
+    const solvedByTopic = new Map<string, number>();
+    for (const [id, rec] of Object.entries(solvedById)) {
+      if (id.startsWith('pin_') || !rec || rec.subject !== 'Quant' || !rec.topic) continue;
+      solvedByTopic.set(rec.topic, (solvedByTopic.get(rec.topic) ?? 0) + 1);
+    }
+    const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => {
+      const done = solvedByTopic.get(ch.topic) ?? 0;
+      const pct = ch.count > 0 ? Math.min(100, Math.round((done / ch.count) * 100)) : 0;
+      return {
+        id: `ar-${ch.ch}`,
+        group: 'CGL PYQ Quant',
+        label: ch.topic,
+        hint: done > 0 ? `${pct}% · ${ch.count} PYQs` : `${ch.count} PYQs`,
+        run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`),
+      };
+    });
     const all = [...pages, ...chapters];
     const q = query.trim().toLowerCase();
     if (!q) return all.slice(0, 14);
@@ -80,7 +89,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         it.group.toLowerCase().includes(q) ||
         (it.hint ?? '').toLowerCase().includes(q)
     ).slice(0, 16);
-  }, [query, navigate, cycleTheme, setTierMode, tierMode]);
+  }, [query, navigate, cycleTheme, setTierMode, tierMode, solvedById]);
 
   if (!open) return null;
 

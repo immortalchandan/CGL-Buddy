@@ -718,6 +718,32 @@ export function PracticePage() {
             </div>
           </div>
 
+          {total > 0 && (
+            <div className="space-y-1.5 text-left">
+              <div className="flex items-center justify-between text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <span>Time per question (vs 36s target)</span>
+                <span className="tabular-nums">{results.filter((r) => r.sec > 36).length} slow</span>
+              </div>
+              <div className="flex h-10 items-end gap-1 rounded-xl border px-2.5 pb-1.5 pt-2" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                {(() => {
+                  const maxSec = Math.max(40, ...results.map((r) => r.sec));
+                  return results.map((r, ri) => (
+                    <div
+                      key={ri}
+                      title={`Q${ri + 1}: ${r.sec.toFixed(1)}s (${r.correct ? 'Right' : 'Wrong'})`}
+                      className="min-w-0 flex-1 rounded-t-sm"
+                      style={{
+                        height: `${Math.max(18, Math.round((r.sec / maxSec) * 100))}%`,
+                        backgroundColor: !r.correct ? 'var(--danger)' : r.sec > 36 ? 'var(--warning)' : 'var(--success)',
+                        opacity: 0.88,
+                      }}
+                    />
+                  ));
+                })()}
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {wrongItems.length > 0 && (
               <button

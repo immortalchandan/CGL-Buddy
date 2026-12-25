@@ -702,11 +702,21 @@ export function VaultPage() {
 
       {tab === 'news' && (
         <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div>
-            <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>
-            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              High-yield static + current affairs briefs aligned for SSC CGL.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                High-yield static + current affairs briefs aligned for SSC CGL.
+              </p>
+            </div>
+            {!loadingNews && newsItems.length > 0 && !newsItems.some((it) => it.tag === 'Live Current Affairs') && (
+              <span
+                className="rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold"
+                style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+              >
+                Showing cached digest
+              </span>
+            )}
           </div>
           {loadingNews ? (
             <div className="space-y-2.5">
