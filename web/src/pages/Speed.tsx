@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { renderMathText } from '@/lib/mathFormat';
 
 type DrillMode =
   | 'mix'
@@ -445,7 +446,7 @@ export function SpeedPage() {
             curQ.opts ? (
               <div className="space-y-4">
                 <div className="tabular-nums text-2xl font-bold tracking-tight sm:text-3xl">
-                  {curQ.prompt}
+                  {renderMathText(curQ.prompt)}
                 </div>
                 <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
                   {curQ.opts.map((opt, oi) => (
@@ -455,7 +456,7 @@ export function SpeedPage() {
                       onClick={() => pickMcq(oi)}
                       className="btn-subtle rounded-xl border px-3 py-3 text-sm font-bold tabular-nums transition-colors"
                     >
-                      {opt}
+                      {renderMathText(opt)}
                     </button>
                   ))}
                 </div>
@@ -467,10 +468,10 @@ export function SpeedPage() {
             ) : (
               <form onSubmit={submitCalc} className="space-y-4">
                 <div className="tabular-nums text-3xl font-bold tracking-tight sm:text-4xl">
-                  {curQ.prompt}
+                  {renderMathText(curQ.prompt)}
                 </div>
                 {curQ.hint && (
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{curQ.hint}</div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{renderMathText(curQ.hint)}</div>
                 )}
                 <input
                   ref={inputRef}

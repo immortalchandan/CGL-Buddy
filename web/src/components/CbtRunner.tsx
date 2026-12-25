@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Grid3X3, Maximize2, Minimize2, X } from 'lucide-react';
 import type { BuiltMockPaper } from '@/lib/mockBuilder';
+import { renderMathText } from '@/lib/mathFormat';
 
 export interface CbtResultItem {
   sectionName: string;
@@ -475,7 +476,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                 fontScale === 'sm' ? 'text-[13.5px]' : fontScale === 'lg' ? 'text-[17.5px]' : 'text-[15px] sm:text-base'
               }`}
             >
-              {curQ?.q}
+              {renderMathText(curQ?.q)}
             </p>
             <div className="space-y-2.5">
               {curQ?.opts.map((opt, oi) => {
@@ -498,7 +499,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                       onChange={() => selectOption(oi)}
                       className="h-4 w-4 accent-blue-700"
                     />
-                    <span className="font-medium text-slate-900">{opt}</span>
+                    <span className="font-medium text-slate-900">{renderMathText(opt)}</span>
                   </label>
                 );
               })}

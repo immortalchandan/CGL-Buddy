@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Cloud, RefreshCw, X } from 'lucide-react';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
@@ -24,6 +25,7 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const isOnline = useOnlineStatus();
 
   // Sync Supabase auth session once + prompt existing users missing username + pull cloud save
   useEffect(() => {
@@ -285,19 +287,24 @@ export function AuthModal() {
           </div>
         ) : session ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2 rounded-xl border p-3.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="studio-subcard flex items-center justify-between gap-2 p-3.5">
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold">{session.email}</div>
-                <div className="flex items-center gap-1.5 text-xs" style={{ color: syncStatus === 'error' ? 'var(--danger)' : 'var(--success)' }}>
+                <div
+                  className="flex items-center gap-1.5 text-xs"
+                  style={{ color: !isOnline ? 'var(--warning)' : syncStatus === 'error' ? 'var(--danger)' : 'var(--success)' }}
+                >
                   <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {syncStatus === 'syncing'
-                      ? 'Syncing…'
-                      : syncStatus === 'error'
-                        ? 'Sync offline — local save safe'
-                        : lastSyncTs
-                          ? `Synced ${new Date(lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                          : 'Cloud sync ready'}
+                    {!isOnline
+                      ? 'Offline — saved locally'
+                      : syncStatus === 'syncing'
+                        ? 'Syncing…'
+                        : syncStatus === 'error'
+                          ? 'Sync offline — local save safe'
+                          : lastSyncTs
+                            ? `Synced ${new Date(lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                            : 'Online · Auto-sync ready'}
                   </span>
                 </div>
               </div>

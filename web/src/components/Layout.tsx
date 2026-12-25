@@ -17,10 +17,12 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Keyboard,
+  WifiOff,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FocusTimer } from '@/components/FocusTimer';
 import { ShortcutModal } from '@/components/ShortcutModal';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -92,6 +94,7 @@ export function Layout() {
   } = useAppStore();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
+  const isOnline = useOnlineStatus();
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('cgl_sidebar_collapsed') === '1';
@@ -306,6 +309,16 @@ export function Layout() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            {!isOnline && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                style={{ borderColor: 'rgba(245,158,11,0.35)', backgroundColor: 'rgba(245,158,11,0.12)', color: 'var(--warning)' }}
+                title="Working offline — progress saves locally and syncs automatically when reconnected"
+              >
+                <WifiOff className="h-3 w-3" aria-hidden="true" />
+                <span className="hidden sm:inline">Offline</span>
+              </span>
+            )}
             <button
               type="button"
               onClick={() => setCmdOpen(true)}

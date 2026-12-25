@@ -236,8 +236,8 @@ export function Dashboard() {
               style={{ backgroundColor: 'var(--accent)' }}
               aria-hidden="true"
             />
-            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="min-w-0 w-full flex-1">
                 <div
                   className="mb-1 text-xs font-semibold"
                   style={{ color: 'var(--accent)' }}
@@ -283,7 +283,7 @@ export function Dashboard() {
                     navigate(totalSolved === 0 ? '/practice' : dueShadows >= 5 ? '/mistakes' : '/mocks');
                   }
                 }}
-                className="btn-cta inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                className="btn-cta inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center"
               >
                 {chapterResume ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
                 {chapterResume

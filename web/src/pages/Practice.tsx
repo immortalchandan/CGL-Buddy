@@ -900,7 +900,7 @@ export function PracticePage() {
               {quantTricks[currentQ.topic].slice(0, 4).map(([typeName, formula], fi) => (
                 <div key={fi} className="flex flex-wrap gap-x-2">
                   <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>{typeName}:</span>
-                  <span className="font-mono" style={{ color: 'var(--text)' }}>{renderMathText(formula)}</span>
+                  <span className="math-formula" style={{ color: 'var(--text)' }}>{renderMathText(formula)}</span>
                 </div>
               ))}
             </div>

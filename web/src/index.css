@@ -122,11 +122,6 @@ html[data-theme="sepia"] {
     word-spacing: 0.03em;
   }
 
-  .cgl-pyq {
-    letter-spacing: 0.01em;
-    word-spacing: 0.28em;
-  }
-
   ::selection {
     background-color: var(--accent-bg);
     color: var(--text);
@@ -293,6 +288,108 @@ html[data-theme="sepia"] {
   .touch-target {
     min-height: 44px;
     min-width: 44px;
+  }
+}
+
+.cgl-pyq {
+  letter-spacing: 0.01em;
+  word-spacing: 0.28em;
+}
+
+/* Textbook math typography & equation helpers */
+.math-formula {
+  font-family: "Cambria Math", "STIX Two Math", "Georgia", "Inter", serif;
+  font-size: 0.96em;
+  letter-spacing: 0.01em;
+  line-height: 1.75;
+}
+.math-sup,
+.math-sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.math-sup {
+  top: -0.45em;
+  padding-left: 0.04em;
+}
+.math-sub {
+  bottom: -0.22em;
+  padding-left: 0.03em;
+}
+.math-radical {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.math-radical-sign {
+  font-size: 1.02em;
+  line-height: 1;
+  margin-right: 0.06em;
+}
+.math-radical-body {
+  border-top: 1px solid currentColor;
+  padding-top: 0.04em;
+  padding-left: 0.08em;
+  padding-right: 0.08em;
+  line-height: 1.25;
+}
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.16em;
+  font-size: 0.85em;
+  line-height: 1.1;
+}
+.math-frac-num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.22em 0.08em;
+}
+.math-frac-den {
+  padding: 0.08em 0.22em 0;
+}
+
+/* Clean A4 print stylesheet for Reports, Mistake Vault, and Formula sheets */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+  aside,
+  header,
+  nav[aria-label="Mobile Navigation"],
+  .no-print,
+  button,
+  [role="status"] {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .lg\:pl-\[216px\],
+  .lg\:pl-\[68px\],
+  .xl\:pl-\[236px\] {
+    padding-left: 0 !important;
+  }
+  .studio-card,
+  .studio-subcard {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 

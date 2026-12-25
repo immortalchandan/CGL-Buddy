@@ -440,7 +440,7 @@ export function VaultPage() {
                     </div>
                     {quizReveal ? (
                       <div className="space-y-3">
-                        <div className="rounded-lg border px-3 py-2.5 text-center font-mono text-[13px] font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                        <div className="math-formula rounded-lg border px-3.5 py-3 text-center text-[15px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                           {renderMathText(card.formula)}
                         </div>
                         {card.tip && (
@@ -508,7 +508,7 @@ export function VaultPage() {
                       <span className="font-bold" style={{ color: 'var(--accent)' }}>{f.topic}</span>
                       <span className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>{f.typeName}</span>
                     </div>
-                    <div className="rounded-lg border px-2.5 py-2 font-mono text-[12px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                    <div className="math-formula rounded-lg border px-3 py-2 text-[13.5px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                       {renderMathText(f.formula)}
                     </div>
                     {f.tip && <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{f.tip}</p>}
