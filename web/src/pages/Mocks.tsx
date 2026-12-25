@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, FileDown, Play, Printer, RefreshCw, RotateCcw, Star, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileDown, Play, Printer, RefreshCw, RotateCcw, Search, Star, XCircle } from 'lucide-react';
 import {
   ACTIVE_CBT_SAVE_KEY,
   CbtRunner,
@@ -608,26 +608,66 @@ export function Mocks() {
                           : s.name;
               const okW = (s.correct / Math.max(1, s.total)) * 100;
               const badW = (s.wrong / Math.max(1, s.total)) * 100;
+              const secAttemptItems = report.items.filter((it) => it.sectionName === s.name && it.userAns !== null);
+              const secAvgSec =
+                secAttemptItems.length > 0
+                  ? Math.round(secAttemptItems.reduce((sum, it) => sum + it.timeSpent, 0) / secAttemptItems.length)
+                  : null;
+              const timeColor =
+                secAvgSec === null
+                  ? 'var(--text-muted)'
+                  : secAvgSec <= 36
+                    ? 'var(--success)'
+                    : secAvgSec <= 50
+                      ? 'var(--warning)'
+                      : 'var(--danger)';
+              const timeBg =
+                secAvgSec === null
+                  ? 'var(--surface-2)'
+                  : secAvgSec <= 36
+                    ? 'var(--success-bg)'
+                    : secAvgSec <= 50
+                      ? 'var(--warning-bg)'
+                      : 'var(--danger-bg)';
               return (
                 <div key={s.name} className="studio-subcard p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold">{shortLabel}</span>
-                    {s.subject === 'Computer' && (
+                    {s.subject === 'Computer' ? (
                       <span className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}>
                         Qual.
                       </span>
+                    ) : (
+                      secAvgSec !== null && (
+                        <span
+                          className="tabular-nums rounded px-1.5 py-0.5 text-[9.5px] font-semibold"
+                          style={{ backgroundColor: timeBg, color: timeColor }}
+                          title="Average time per attempted Q (Tier-1 benchmark: 36s)"
+                        >
+                          {secAvgSec}s/Q
+                        </span>
+                      )
                     )}
                   </div>
                   <div className="tabular-nums mt-1.5 text-sm font-bold">
                     {sMarks} <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>/ {sMax}</span>
                   </div>
-                  {/* Stacked Correct / Wrong / Skipped micro-bar */}
-                  <div className="mt-2 flex h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                  {/* Stacked Correct / Wrong / Skipped micro-bar with 75% target notch */}
+                  <div className="relative mt-2 flex h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                     <div style={{ width: `${okW}%`, backgroundColor: 'var(--success)' }} />
                     <div style={{ width: `${badW}%`, backgroundColor: 'var(--danger)' }} />
+                    <span
+                      className="pointer-events-none absolute inset-y-0 w-[1.5px]"
+                      style={{ left: '75%', backgroundColor: 'var(--text-muted)', opacity: 0.55 }}
+                      title="75% accuracy target"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <div className="tabular-nums mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                    {s.correct}✓ · {s.wrong}✕ · {s.skipped} skip · {sAcc}%
+                  <div className="tabular-nums mt-1.5 flex items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                    <span>{s.correct}✓ · {s.wrong}✕ · {s.skipped} skip</span>
+                    <span className="font-semibold" style={{ color: sAcc >= 75 ? 'var(--success)' : sAcc >= 55 ? 'var(--text)' : 'var(--warning)' }}>
+                      {sAcc}%
+                    </span>
                   </div>
                 </div>
               );
@@ -1232,7 +1272,14 @@ export function Mocks() {
             });
             if (visibleEntries.length === 0) {
               return (
-                <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+                <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+                  <div
+                    className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
+                    style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                    aria-hidden="true"
+                  >
+                    <Search className="h-5 w-5" />
+                  </div>
                   <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                     No papers match these filters.
                   </p>

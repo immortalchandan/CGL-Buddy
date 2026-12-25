@@ -1455,7 +1455,14 @@ export function PracticePage() {
             Could not reach online question bank right now. Try Pinnacle (offline-ready) or reload.
           </p>
         ) : visibleChapters.length === 0 ? (
-          <div className="space-y-2.5 py-6 text-center">
+          <div className="space-y-2.5 py-8 text-center">
+            <div
+              className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
+              style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+              aria-hidden="true"
+            >
+              <Search className="h-5 w-5" />
+            </div>
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
               No matching chapters found.
             </p>

@@ -289,6 +289,12 @@ html[data-theme="sepia"] {
   .flash-err {
     animation: flashErr 0.38s ease-out;
   }
+  .modal-backdrop {
+    animation: modalFadeIn 0.16s ease-out;
+  }
+  .modal-panel {
+    animation: modalPanelIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
 }
 
 /* OnePlus Pad & touch tablet ergonomics (coarse pointer >= 44px targets) */
@@ -434,4 +440,14 @@ html[data-theme="sepia"] {
 @keyframes flashErr {
   0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.45), var(--shadow); }
   100% { box-shadow: 0 0 0 8px rgba(251, 113, 133, 0), var(--shadow); }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPanelIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }

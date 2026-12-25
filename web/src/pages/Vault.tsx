@@ -287,7 +287,14 @@ export function VaultPage() {
               <div className="skeleton h-24" />
             </div>
           ) : filteredPyqs.length === 0 ? (
-            <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+            <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+              <div
+                className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
+                style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                aria-hidden="true"
+              >
+                <Search className="h-5 w-5" />
+              </div>
               <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                 No PYQs match your search or chapter filter.
               </p>
@@ -572,7 +579,14 @@ export function VaultPage() {
               <div className="skeleton h-24" />
             </div>
           ) : formulaEntries.length === 0 ? (
-            <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+            <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+              <div
+                className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
+                style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                aria-hidden="true"
+              >
+                <Search className="h-5 w-5" />
+              </div>
               <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                 {formulaScope === 'pinned' && !fQuery
                   ? 'No pinned formulas yet — tap the star icon on any card.'

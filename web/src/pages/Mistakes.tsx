@@ -159,7 +159,7 @@ export function MistakesPage() {
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <select
                     aria-label="Filter mistakes by subject"
                     value={subjFilter}
@@ -173,17 +173,29 @@ export function MistakesPage() {
                     <option value="GS">GS</option>
                     <option value="Computer">Computer</option>
                   </select>
-                  <select
-                    aria-label="Filter mistakes by cause"
-                    value={tagFilter}
-                    onChange={(e) => setTagFilter(e.target.value)}
-                    className="input-studio px-3 py-1.5 text-xs"
-                  >
-                    <option value="">All Causes</option>
-                    {MISTAKE_TAGS.map((t) => (
-                      <option key={t} value={t}>{t}</option>
-                    ))}
-                  </select>
+                  <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter mistakes by cause">
+                    {(['', ...MISTAKE_TAGS] as const).map((t) => {
+                      const cnt = t === ''
+                        ? shadows.filter((s) => !subjFilter || s.subject === subjFilter).length
+                        : shadows.filter((s) => (!subjFilter || s.subject === subjFilter) && s.mistakeTag === t).length;
+                      const active = tagFilter === t;
+                      return (
+                        <button
+                          key={t || 'all'}
+                          type="button"
+                          onClick={() => setTagFilter(t)}
+                          className="tabular-nums rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                          style={{
+                            borderColor: active ? 'var(--accent)' : 'var(--border)',
+                            backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                            color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {t || 'All'} ({cnt})
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>

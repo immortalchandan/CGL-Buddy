@@ -210,14 +210,14 @@ export function AuthModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={usernamePromptOpen && !authOpen ? 'Set Your Username' : session ? 'Account' : 'Sign In'}
       onClick={closeAll}
     >
       <div
-        className="studio-card hero-surface w-full max-w-md p-6"
+        className="modal-panel studio-card hero-surface w-full max-w-md p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-2">

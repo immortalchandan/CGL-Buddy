@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
+import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { emitToast } from '@/components/ToastHost';
 
 function greetingForNow(): string {
@@ -46,6 +47,16 @@ export function Dashboard() {
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
   const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
   const [selectedHeatDate, setSelectedHeatDate] = useState<string | null>(null);
+  const [savedMock, setSavedMock] = useState<SavedCbtSnapshot | null>(() => {
+    try {
+      const raw = localStorage.getItem(ACTIVE_CBT_SAVE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as SavedCbtSnapshot;
+      return parsed?.paper?.title ? parsed : null;
+    } catch {
+      return null;
+    }
+  });
   const todayStr = getIstDateStr();
   const daysLeft = Math.max(
     0,
@@ -301,6 +312,52 @@ export function Dashboard() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)] lg:gap-5">
         {/* Left Primary Column */}
         <div className="space-y-4">
+          {/* Active In-Progress Mock Banner */}
+          {savedMock && (
+            <section
+              className="studio-card flex flex-wrap items-center justify-between gap-3 border px-4 py-3 text-xs"
+              style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)' }}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold" style={{ color: 'var(--warning)' }}>
+                  Unfinished Mock Saved
+                </div>
+                <div className="mt-0.5 truncate text-[13px] font-bold">
+                  {savedMock.paper.title}
+                </div>
+                <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  Section {(savedMock.secIdx ?? 0) + 1}/{savedMock.paper.sections.length} ·{' '}
+                  {Math.floor(Math.max(0, savedMock.timeLeft) / 60)}m {Math.floor(Math.max(0, savedMock.timeLeft) % 60)}s left
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      localStorage.removeItem(ACTIVE_CBT_SAVE_KEY);
+                    } catch {
+                      // ignore
+                    }
+                    setSavedMock(null);
+                    emitToast('Saved mock discarded', 'info');
+                  }}
+                  className="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                >
+                  Discard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/mocks')}
+                  className="btn-cta inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                  Resume
+                </button>
+              </div>
+            </section>
+          )}
+
           {/* Recommended Next Step / Continue Focus Card */}
           <section className="studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7">
             <span
@@ -355,7 +412,7 @@ export function Dashboard() {
                     navigate(totalSolved === 0 ? '/practice' : dueShadows >= 5 ? '/mistakes' : '/mocks');
                   }
                 }}
-                className="btn-cta inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center"
+                className="btn-cta group inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center"
               >
                 {chapterResume ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
                 {chapterResume
@@ -365,8 +422,21 @@ export function Dashboard() {
                     : dueShadows >= 5
                       ? 'Review Mistakes'
                       : 'Open Mocks'}
-                {!chapterResume && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                {!chapterResume && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
               </button>
+            </div>
+            <div
+              className="absolute inset-x-0 bottom-0 h-[3px]"
+              style={{ backgroundColor: 'var(--surface-2)' }}
+              aria-hidden="true"
+            >
+              <div
+                className="h-full transition-[width] duration-300"
+                style={{
+                  width: `${targetPct}%`,
+                  background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                }}
+              />
             </div>
           </section>
 

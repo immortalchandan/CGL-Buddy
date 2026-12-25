@@ -198,9 +198,8 @@ export function Layout() {
               key={item.to}
               to={item.to}
               end={item.end}
-              title={collapsed ? item.label : undefined}
               aria-label={collapsed ? item.label : undefined}
-              className={`touch-target flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
+              className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
                 collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
               }`}
               style={({ isActive }) => ({
@@ -212,6 +211,15 @@ export function Layout() {
             >
               <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="truncate">{item.label}</span>}
+              {collapsed && (
+                <span
+                  className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)', color: 'var(--text)' }}
+                  aria-hidden="true"
+                >
+                  {item.label}
+                </span>
+              )}
             </NavLink>
           ))}
 
@@ -230,9 +238,8 @@ export function Layout() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                title={collapsed ? item.label : undefined}
                 aria-label={collapsed ? item.label : undefined}
-                className={`touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
+                className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
                   collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
                 }`}
                 style={({ isActive }) => ({
@@ -258,6 +265,16 @@ export function Layout() {
                     style={{ backgroundColor: 'var(--accent)' }}
                     aria-hidden="true"
                   />
+                )}
+                {collapsed && (
+                  <span
+                    className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)', color: 'var(--text)' }}
+                    aria-hidden="true"
+                  >
+                    {item.label}
+                    {count > 0 ? ` (${count})` : ''}
+                  </span>
                 )}
               </NavLink>
             );
