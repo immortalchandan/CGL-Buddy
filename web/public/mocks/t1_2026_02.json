@@ -1,7 +1,7 @@
 {
   "id": "t1_2026_02",
   "title": "2026 New-Pattern Tier-1 · Mock 02",
-  "subtitle": "Moderate-Hard 2026 Shift · Concept Quant, Analytical Puzzles & Multi-Statement GS",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + beginner-friendly solutions",
   "tier": "T1",
   "era": "2026 New Pattern",
   "difficulty": "Moderate-Hard",
@@ -9,7 +9,6 @@
     {
       "name": "Quantitative Aptitude",
       "subject": "Quant",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m2_q01",
@@ -180,13 +179,267 @@
           "shortcut": "LCM(15,20,30) = 60 units ⇒ A=+4, B=+3, C=−2 ⇒ Net = +5 u/hr ⇒ Time = 60/5 = 12 hours",
           "shortcutWhy": "Assigning tank capacity = LCM(15,20,30) = 60 turns fraction addition into integer rates (4+3−2 = 5).",
           "sol": "Let tank capacity = 60 units.\nA fills +4 u/h, B fills +3 u/h, C empties −2 u/h.\nCombined rate = 4 + 3 − 2 = +5 u/h.\nTime to fill = 60 / 5 = 12 hours."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch21_q005",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "year": 2025,
+          "shift": "",
+          "q": "Jonathan had borrowed a sum of money 3 years ago at 10% interest per annum compounded annually for a 5-year period, with the amount to be paid at the end of the period being ₹1,61,051. However, there is no prepayment penalty and Jonathan has received some bonus payment now, with which he has decided to clear his debt. How much does Jonathan have to pay now to clear his debt?",
+          "opts": [
+            "₹1,33,100",
+            "₹1,33,200",
+            "₹1,33,000",
+            "₹1,32,900"
+          ],
+          "ans": 0,
+          "shortcut": "Discount back 2 years: 1,61,051 / 1.21 = ₹1,33,100 (or recognize 11⁵ = 161051 → 11³×10²).",
+          "sol": "Concept: Quant — Compound Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: There are 5 − 3 = 2 years remaining before maturity at 10% p.a.\nAmount payable now = A₅ / (1.10)² = 161051 × (10/11)²\n= 161051 × (100/121) = 1331 × 100 = ₹1,33,100\nExam Shortcut: Discount back 2 years: 1,61,051 / 1.21 = ₹1,33,100 (or recognize 11⁵ = 161051 → 11³×10²)."
+        },
+        {
+          "id": "u26m2_q_a_pin_ch04_q059",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "year": 2025,
+          "shift": "",
+          "q": "If θ = 9°, then what is the value of cot θ · cot 2θ · cot 3θ · cot 4θ · cot 5θ · cot 6θ · cot 7θ · cot 8θ · cot 9θ?",
+          "opts": [
+            "√3 - 1",
+            "1",
+            "√3",
+            "1/√3"
+          ],
+          "ans": 1,
+          "shortcut": "Symmetric around cot 45° = 1, all other pairs multiply to 1 ⇒ answer = 1.",
+          "sol": "Concept: Quant — Trigonometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute θ = 9°: cot 9° · cot 18° · cot 27° · cot 36° · cot 45° · cot 54° · cot 63° · cot 72° · cot 81°.\nPair complementary angles (cot A cot B = 1 when A + B = 90°): four pairs = 1 each.\nMiddle term cot 45° = 1 ⇒ total product = 1.\nExam Shortcut: Symmetric around cot 45° = 1, all other pairs multiply to 1 ⇒ answer = 1."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch02_q015",
+          "subject": "Quant",
+          "topic": "HCF and LCM",
+          "year": 2025,
+          "shift": "",
+          "q": "The highest common factor of 108, 72 and 5a is a. What can be the least common multiple of 108, 72 and a?",
+          "opts": [
+            "432",
+            "324",
+            "108",
+            "216"
+          ],
+          "ans": 3,
+          "shortcut": "Since a divides 108 & 72, LCM(108, 72, a) = LCM(108, 72) = 216 directly!",
+          "sol": "Concept: Quant — HCF and LCM (SSC CGL 2025/26 pattern).\nStep-by-Step: Since HCF(108, 72, 5a) = a, a must divide both 108 and 72.\nHCF(108, 72) = 36, so a = 36 (check: HCF(108, 72, 180) = 36 ✓).\nLCM(108, 72, 36) = LCM(108, 72) = 216.\nExam Shortcut: Since a divides 108 & 72, LCM(108, 72, a) = LCM(108, 72) = 216 directly!"
+        },
+        {
+          "id": "u26m2_q_r_pin_ch14_q011",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "year": 2025,
+          "shift": "",
+          "q": "If a person walks at 18 km/hr instead of 12 km/hr, he would have walked 24 km more. What is the actual distance travelled by him?",
+          "opts": [
+            "52 km",
+            "60 km",
+            "55 km",
+            "48 km"
+          ],
+          "ans": 3,
+          "shortcut": "Speeds 12:18 = 2:3 → diff 1 = 24 km ⇒ actual (2) = 48 km.",
+          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Same time ⇒ Distance ∝ Speed.\nSpeed ratio (actual : new) = 12 : 18 = 2 : 3 → distance ratio = 2 : 3.\nDifference = 1 unit = 24 km.\nActual distance (2 units) = 2 × 24 = 48 km.\nExam Shortcut: Speeds 12:18 = 2:3 → diff 1 = 24 km ⇒ actual (2) = 48 km."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch13_q024",
+          "subject": "Quant",
+          "topic": "Pipe and Cistern",
+          "year": 2025,
+          "shift": "",
+          "q": "Pipes A and B are filling pipes while C is an emptying pipe. A and B can fill a tank in 72 and 90 minutes respectively. When all the three pipes are opened together, the tank gets filled in 2 hours. A and B are opened together for 12 minutes, then closed and C is opened. The tank will be empty (in min) after:",
+          "opts": [
+            "15",
+            "18",
+            "12",
+            "16"
+          ],
+          "ans": 1,
+          "shortcut": "LCM 360 → A=5, B=4, net=3 ⇒ C=−6. 12×9 / 6 = 18 min.",
+          "sol": "Concept: Quant — Pipe and Cistern (SSC CGL 2025/26 pattern).\nStep-by-Step: 2 hours = 120 minutes. Let capacity = LCM(72, 90, 120) = 360 units.\nRates: A = +5, B = +4, (A+B+C) = +3 units/min ⇒ C = 3 − 9 = −6 units/min.\nWater filled by (A+B) in 12 minutes = 12 × (5 + 4) = 108 units.\nTime for C to empty it = 108/6 = 18 minutes.\nExam Shortcut: LCM 360 → A=5, B=4, net=3 ⇒ C=−6. 12×9 / 6 = 18 min."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch25_q012",
+          "subject": "Quant",
+          "topic": "Mean, Median & Mode",
+          "year": 2025,
+          "shift": "",
+          "q": "In the data given below, the number of sixes and the batsmen who hit them has been shown:\nNumber of Sixes | Number of batsmen\n1 | 2\n2 | 3\n3 | 1\n4 | 3\n5 | 2\nWhat is the median of the number of sixes?",
+          "opts": [
+            "3",
+            "5",
+            "4",
+            "4.5"
+          ],
+          "ans": 0,
+          "shortcut": "N = 11 → 6th term. CF: 2, 5, 6 → 6th term is 3 sixes.",
+          "sol": "Concept: Quant — Mean, Median & Mode (SSC CGL 2025/26 pattern).\nStep-by-Step: Total batsmen N = 2 + 3 + 1 + 3 + 2 = 11\nMedian position = (N + 1)/2 = 12/2 = 6th observation\nCumulative frequency: 1 → 2, 2 → 5, 3 → 6, 4 → 9, 5 → 11\nSince the 6th observation corresponds to cumulative frequency 6, the median is 3\nExam Shortcut: N = 11 → 6th term. CF: 2, 5, 6 → 6th term is 3 sixes."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch09_q033",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "year": 2025,
+          "shift": "",
+          "q": "In a party hall, there are people in blue and red dresses. The ratio of men in blue to women in red is 3 : 7. The ratio of men in red to women in blue is 2 : 1. If the ratio of people in blue to people in red is 35 : 76, then what is the ratio of men to women?",
+          "opts": [
+            "47 : 51",
+            "40 : 43",
+            "62 : 57",
+            "52 : 59"
+          ],
+          "ans": 3,
+          "shortcut": "Cross-product: (228−245)x = (70−76)y → x:y = 6:17 → Men = 18+34 = 52, Women = 42+17 = 59.",
+          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Let men in blue = 3x, women in red = 7x; men in red = 2y, women in blue = y.\nBlue / Red = (3x + y)/(7x + 2y) = 35/76.\nCross-multiply: 228x + 76y = 245x + 70y → 6y = 17x → x/y = 6/17.\nTake x = 6, y = 17: Men = 3(6) + 2(17) = 52; Women = 7(6) + 17 = 59 → ratio = 52 : 59.\nExam Shortcut: Cross-product: (228−245)x = (70−76)y → x:y = 6:17 → Men = 18+34 = 52, Women = 42+17 = 59."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch14_q003",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "year": 2025,
+          "shift": "Higher Secondary 30/07/2025 (Shift - 2)",
+          "q": "A cyclist rides from town X to town Z, which is 80 km away, at a speed of 20 km/h. After reaching town Z, the cyclist immediately turns back and rides towards town X at a speed of 12 km/h. What is the cyclist's average speed for the entire journey?",
+          "opts": [
+            "42 km/h",
+            "32 km/h",
+            "15 km/h",
+            "17 km/h"
+          ],
+          "ans": 2,
+          "shortcut": "Equal distance: 2ab/(a+b) = (2×20×12)/32 = 15 km/h.",
+          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: For equal distances at speeds a and b, average speed = 2ab/(a + b).\nHere a = 20 km/h and b = 12 km/h.\nAverage speed = (2 × 20 × 12)/(20 + 12) = 480/32 = 15 km/h.\nExam Shortcut: Equal distance: 2ab/(a+b) = (2×20×12)/32 = 15 km/h."
+        },
+        {
+          "id": "u26m2_q_a_pin_ch07_q121",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "Tangents AB and AC are drawn to a circle from a point A such that ∠BAC = 40°. A chord CP is drawn parallel to BA. The measure of ∠CBP is:",
+          "opts": [
+            "55°",
+            "45°",
+            "35°",
+            "40°"
+          ],
+          "ans": 3,
+          "shortcut": "Direct property: when chord CP ∥ tangent AB, ∠CBP = ∠BAC = 40°.",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Since AB = AC (equal tangents from A), ∠ABC = ∠ACB = (180° − 40°)/2 = 70°.\nBy Alternate Segment Theorem, ∠BPC = ∠ABC = 70°.\nSince CP ∥ BA, alternate interior angle ∠BCP = ∠ABC = 70°.\nIn △BCP, ∠CBP = 180° − 70° − 70° = 40°.\nExam Shortcut: Direct property: when chord CP ∥ tangent AB, ∠CBP = ∠BAC = 40°."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch10_q011",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "year": 2025,
+          "shift": "",
+          "q": "A is a working partner and B is a sleeping partner in a business. A invested ₹30,000 and B invested ₹50,000. A receives 20% of the profit for managing the business, and the rest is divided in proportion to their capital. What does B get out of a profit of ₹10,000?",
+          "opts": [
+            "₹5,500",
+            "₹5,000",
+            "₹4,500",
+            "₹4,000"
+          ],
+          "ans": 1,
+          "shortcut": "Remaining profit = 80% of 10k = 8k. Split 3:5 → B gets (5/8) × 8k = ₹5,000.",
+          "sol": "Concept: Quant — Partnership (SSC CGL 2025/26 pattern).\nStep-by-Step: A's management fee = 20% of ₹10,000 = ₹2,000.\nRemaining profit to split = 10,000 − 2,000 = ₹8,000.\nCapital ratio A : B = 30,000 : 50,000 = 3 : 5 (total 8 parts).\nB's share = ₹8,000 × (5/8) = ₹5,000.\nExam Shortcut: Remaining profit = 80% of 10k = 8k. Split 3:5 → B gets (5/8) × 8k = ₹5,000."
+        },
+        {
+          "id": "u26m2_q_a_pin_ch08_q028",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "year": 2025,
+          "shift": "",
+          "q": "If x > 0 and x⁴ + 1/x⁴ = 254, what is the value of x⁵ + 1/x⁵?",
+          "opts": [
+            "717√2",
+            "723√2",
+            "720√2",
+            "726√2"
+          ],
+          "ans": 0,
+          "shortcut": "254+2=256→16; 16+2=18→3√2. Then (45×16 − 3)√2 = (720 − 3)√2 = 717√2.",
+          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: Step down ladder: x² + 1/x² = √(254 + 2) = √256 = 16.\nStep down again: x + 1/x = √(16 + 2) = √18 = 3√2.\nCube: x³ + 1/x³ = (3√2)³ − 3(3√2) = 54√2 − 9√2 = 45√2.\nPower 5: x⁵ + 1/x⁵ = (x³ + 1/x³)(x² + 1/x²) − (x + 1/x) = (45√2)(16) − 3√2 = 720√2 − 3√2 = 717√2.\nExam Shortcut: 254+2=256→16; 16+2=18→3√2. Then (45×16 − 3)√2 = (720 − 3)√2 = 717√2."
+        },
+        {
+          "id": "u26m2_q_r_pin_ch11_q018",
+          "subject": "Quant",
+          "topic": "Mixture and Alligation",
+          "year": 2025,
+          "shift": "",
+          "q": "Babulal runs a juice corner and sells giloy juice (giloy + water). Initially he had 19 litres of juice with giloy and water in the ratio 2 : 9. He sold 2 1/2 litres of juice. Later, he added some water so the ratio became 1 : 5. How much water was added?",
+          "opts": [
+            "1 1/2 litres",
+            "1/2 litre",
+            "2 litres",
+            "1 litre"
+          ],
+          "ans": 0,
+          "shortcut": "Remaining = 16.5 L (11 parts → 1 part = 1.5 L). Ratio 2:9 → 2:10 (+1 part) = 1 1/2 litres!",
+          "sol": "Concept: Quant — Mixture and Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Remaining juice after selling 2.5 L = 19 − 2.5 = 16.5 L (ratio 2 : 9, sum 11 → 1 part = 1.5 L).\nSo Giloy = 2 parts = 3 L and Water = 9 parts = 13.5 L.\nTo make the ratio 1 : 5 (i.e., 2 : 10), giloy stays 2 parts while water rises from 9 to 10 parts.\nWater added = +1 part = 1.5 L = 1 1/2 litres.\nExam Shortcut: Remaining = 16.5 L (11 parts → 1 part = 1.5 L). Ratio 2:9 → 2:10 (+1 part) = 1 1/2 litres!"
+        },
+        {
+          "id": "u26m2_q_a_pin_ch07_q103",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "If each interior angle of a regular polygon is (128 4/7)°, then what is the sum of the number of its diagonals and the number of its sides?",
+          "opts": [
+            "15",
+            "19",
+            "17",
+            "21"
+          ],
+          "ans": 3,
+          "shortcut": "Spot 51 3/7° = 360°/7 → n = 7 (heptagon). Sum of sides + diagonals = n(n−1)/2 = 7×6/2 = 21!",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Each exterior angle = 180° − 128 4/7° = 51 3/7° = 360°/7.\nNumber of sides n = 360° / (360°/7) = 7.\nNumber of diagonals = n(n − 3)/2 = 7(4)/2 = 14.\nRequired sum = n + diagonals = 7 + 14 = 21.\nExam Shortcut: Spot 51 3/7° = 360°/7 → n = 7 (heptagon). Sum of sides + diagonals = n(n−1)/2 = 7×6/2 = 21!"
+        },
+        {
+          "id": "u26m2_q_a_pin_ch07_q124",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "In △ABC, the sides are AB = 16 cm, AC = 63 cm, and BC = 65 cm. From A, a straight line AM is drawn up to the midpoint M of side BC. Then the length of AM (in cm) is:",
+          "opts": [
+            "32.5",
+            "24.5",
+            "23.5",
+            "31.5"
+          ],
+          "ans": 0,
+          "shortcut": "Spot (16, 63, 65) Pythagorean triplet! Median to hypotenuse = H/2 = 65/2 = 32.5 cm.",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Check Pythagoras: 16² + 63² = 256 + 3969 = 4225 = 65², so △ABC is right-angled at A.\nIn a right-angled triangle, the median to the hypotenuse equals half the hypotenuse.\nTherefore, AM = BC/2 = 65/2 = 32.5 cm.\nExam Shortcut: Spot (16, 63, 65) Pythagorean triplet! Median to hypotenuse = H/2 = 65/2 = 32.5 cm."
+        },
+        {
+          "id": "u26m2_q_a_pin_ch08_q070",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "year": 2025,
+          "shift": "",
+          "q": "If 16x² + 9y² + 4z² = 24(x − y + z) − 61, then the value of (xy + 2z) is:",
+          "opts": [
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "ans": 3,
+          "shortcut": "Coefficient-completion rule: x = 12/16 = 3/4, y = −12/9 = −4/3, z = 12/4 = 3 → (−1) + 6 = 5.",
+          "sol": "Concept: Quant — Algebra (SSC CGL 2025/26 pattern).\nStep-by-Step: Bring all terms to LHS and group into three perfect squares (since 9 + 16 + 36 = 61):\n(16x² − 24x + 9) + (9y² + 24y + 16) + (4z² − 24z + 36) = 0.\n(4x − 3)² + (3y + 4)² + (2z − 6)² = 0 → x = 3/4, y = −4/3, z = 3.\nEvaluate: xy + 2z = (3/4)(−4/3) + 2(3) = −1 + 6 = 5.\nExam Shortcut: Coefficient-completion rule: x = 12/16 = 3/4, y = −12/9 = −4/3, z = 12/4 = 3 → (−1) + 6 = 5."
         }
       ]
     },
     {
       "name": "General Intelligence & Reasoning",
       "subject": "Reasoning",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m2_r01",
@@ -357,13 +610,267 @@
           "shortcut": "I directly remedies the root infrastructure fault; II is disproportionate and destructive ⇒ Only I follows",
           "shortcutWhy": "In SSC Course of Action questions, practical remedial fixes follow while extreme shutdowns never follow.",
           "sol": "Course I is practical and directly addresses the root cause (power reliability). Course II is extreme and harmful to the economy."
+        },
+        {
+          "id": "u26m2_r_36908",
+          "subject": "Reasoning",
+          "topic": "Counting Triangles",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 03",
+          "q": "How many triangles are formed in a square when both diagonals and one mid-segment connecting the midpoints of two opposite sides are drawn?",
+          "opts": [
+            "8",
+            "10",
+            "12",
+            "14"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Counting Triangles (SSC CGL 2025/26 pattern).\nStep-by-Step: A square with both diagonals has 8 triangles (4 small + 4 half-square). Drawing one mid-segment through the center splits two opposite small triangles into 2+2 = 4 extra triangles => 12 total."
+        },
+        {
+          "id": "u26m2_r_37871",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "A person walks 15 km North, then turns right and walks 20 km East. What is the shortest distance from the starting point?",
+          "opts": [
+            "25 km",
+            "27 km",
+            "24 km",
+            "35 km"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net displacement = √(15² + 20²) = √(225 + 400) = √625 = 25 km."
+        },
+        {
+          "id": "u26m2_r_37858",
+          "subject": "Reasoning",
+          "topic": "Clocks & Calendars",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 11:10?",
+          "opts": [
+            "100°",
+            "75°",
+            "85°",
+            "110°"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Clocks & Calendars (SSC CGL 2025/26 pattern).\nStep-by-Step: Angle = |30H − 5.5M| = |30(11) − 5.5(10)| = |330 − 55.0| = 85°."
+        },
+        {
+          "id": "u26m2_r_36793",
+          "subject": "Reasoning",
+          "topic": "Course of Action",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "A regional cooperative bank's internal audit detects repeated unauthorized small-value transfers from dormant customer accounts over the past two weeks. What should the branch manager do FIRST?",
+          "opts": [
+            "Freeze the affected accounts, preserve audit logs, and escalate immediately to the fraud-risk and cyber cell",
+            "Quietly reverse the entries without informing headquarters to avoid panic",
+            "Close the entire branch for a month and suspend all customer withdrawals",
+            "Wait until a dormant account holder files a written complaint"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Course of Action (SSC CGL 2025/26 pattern).\nStep-by-Step: Option A contains ongoing losses, preserves forensic evidence, and triggers proper institutional escalation. Options B, C, and D are either non-compliant, disproportionate, or negligent."
+        },
+        {
+          "id": "u26m2_r_36798",
+          "subject": "Reasoning",
+          "topic": "Dice and Cube",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Two views of a single cube are given: View 1 shows Top=4, Front=2, Right=6; View 2 shows Top=4, Front=5, Right=1. Which number lies on the face opposite to 6?",
+          "opts": [
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Dice and Cube (SSC CGL 2025/26 pattern).\nStep-by-Step: Since 4 occupies the Top face in both views, moving clockwise from 4 gives (6 -> 2) in View 1 and (1 -> 5) in View 2. Wait: actually same position means opposite faces! Let's verify clockwise: Top=4, looking from top: Front=2, Right=6 (clockwise: 4 -> 6 -> 2); View 2: Front=5, Right=1 (clockwise: 4 -> 1 -> 5). So 6 is opposite 1, 2 is opposite 5, and 4 is opposite 3."
+        },
+        {
+          "id": "u26m2_r_36719",
+          "subject": "Reasoning",
+          "topic": "Number Analogy",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Select the option related to the third number in the same way as the second is related to the first: 13 : 172 :: 17 : ?",
+          "opts": [
+            "289",
+            "292",
+            "295",
+            "301"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Number Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Pattern: n -> n² + 3. Since 13² + 3 = 172, 17² + 3 = 289 + 3 = 292."
+        },
+        {
+          "id": "u26m2_r_37885",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "In a row of students facing North, Amit ranks 15th from the left end and 23th from the right end. How many students are there in the row?",
+          "opts": [
+            "38",
+            "36",
+            "37",
+            "39"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 15 + 23 − 1 = 37."
+        },
+        {
+          "id": "u26m2_r_36705",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Select the cluster that replaces the question mark: BDF, GIK, LNP, QSU, ?",
+          "opts": [
+            "VXZ",
+            "VWZ",
+            "UWY",
+            "WYA"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Letter Series (SSC CGL 2025/26 pattern).\nStep-by-Step: Each position advances by +5: B(2)+5=G(7)+5=L(12)+5=Q(17)+5=V(22). Internal gaps are +2, giving VXZ."
+        },
+        {
+          "id": "u26m2_r_36809",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "What day of the week was 1 January 2026 if 1 January 2027 is a Friday?",
+          "opts": [
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Calendar (SSC CGL 2025/26 pattern).\nStep-by-Step: 2026 is a non-leap year (365 days = 52 weeks + 1 odd day). Stepping back from Friday gives Thursday."
+        },
+        {
+          "id": "u26m2_r_36989",
+          "subject": "Reasoning",
+          "topic": "Mixed-Case Coding",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 04",
+          "q": "In a code language, 'BRIDGE' is coded as '2rIdG5'. How will 'CASTLE' be coded in that language?",
+          "opts": [
+            "3aStL5",
+            "3AsTl5",
+            "3aStE5",
+            "4aStL5"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mixed-Case Coding (SSC CGL 2025/26 pattern).\nStep-by-Step: B=2, E=5, inner R-I-D-G -> r-I-d-G. Similarly C=3, E=5, inner A-S-T-L -> a-S-t-L => 3aStL5."
+        },
+        {
+          "id": "u26m2_r_36807",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Which relationship best represents: 'Doctors, Surgeons, Pilots'?",
+          "opts": [
+            "All Surgeons are Doctors, while Pilots form a separate circle",
+            "Three completely overlapping circles",
+            "Three completely disjoint circles",
+            "All Pilots are Doctors, and Surgeons are separate"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Venn Diagram (SSC CGL 2025/26 pattern).\nStep-by-Step: All surgeons are doctors (subset), whereas pilots belong to a separate profession circle."
+        },
+        {
+          "id": "u26m2_r_37820",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n90 + 15 − 9 × 22 ÷ 14 ?",
+          "opts": [
+            "66",
+            "58",
+            "68",
+            "62"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 90 ÷ 15 × 9 + 22 − 14 = 6 × 9 + 22 − 14 = 54 + 22 − 14 = 62."
+        },
+        {
+          "id": "u26m2_r_37730",
+          "subject": "Reasoning",
+          "topic": "Number Set Analogy",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "Select the set in which the numbers are related in the same way as the numbers of the following sets:\n(3, 9, 36) and (5, 13, 54)",
+          "opts": [
+            "(4, 10, 46)",
+            "(4, 10, 39)",
+            "(4, 10, 49)",
+            "(4, 10, 42)"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Number Set Analogy (SSC CGL 2025/26 pattern).\nStep-by-Step: Rule: Third = (First + Second) × 3. Check (4, 10, 42): matches exactly."
+        },
+        {
+          "id": "u26m2_r_37004",
+          "subject": "Reasoning",
+          "topic": "Mathematical Inequality",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 04",
+          "q": "Statements: A ≥ B > C = D; E < C ≤ F.\nConclusions:\nI. A > E\nII. F ≥ D",
+          "opts": [
+            "Only I is true",
+            "Only II is true",
+            "Both I and II are true",
+            "Neither is true"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Inequality (SSC CGL 2025/26 pattern).\nStep-by-Step: A ≥ B > C > E proves A > E. D = C ≤ F proves F ≥ D. Both conclusions are true."
+        },
+        {
+          "id": "u26m2_r_36799",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Statements: All routers are modems. Some modems are switches. No switch is a cable.\nConclusions: I. Some modems are not cables. II. All routers being switches is a possibility.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Syllogism (SSC CGL 2025/26 pattern).\nStep-by-Step: The modems that are switches cannot be cables, so 'Some modems are not cables' (I) definitely follows. Since there is no negative link between routers and switches, 'All routers being switches' (II) is a valid possibility."
         }
       ]
     },
     {
       "name": "English Comprehension",
       "subject": "English",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m2_e01",
@@ -534,13 +1041,267 @@
           "shortcut": "Fixed pair: abstain FROM / refrain FROM",
           "shortcutWhy": "Both 'abstain' and 'refrain' strictly take 'from + V-ing'.",
           "sol": "The verb 'abstain' is always followed by the preposition 'from' ('abstain from voting')."
+        },
+        {
+          "id": "u26m2_e_37345",
+          "subject": "English",
+          "topic": "Synonyms & Antonyms",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate SYNONYM of the given word:\nFASTIDIOUS",
+          "opts": [
+            "Fussy",
+            "Easygoing",
+            "Careless",
+            "Sloppy"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Fastidious = very attentive to accuracy and detail (fussy)."
+        },
+        {
+          "id": "u26m2_e_37131",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nThe grandmother said to me, \"May God bless you with success!\"",
+          "opts": [
+            "The grandmother prayed that God may bless me with success.",
+            "The grandmother prayed that God might bless me with success.",
+            "The grandmother told me that God might bless me with success.",
+            "The grandmother wished me that God blessed me with success."
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Optative sentence ('May God...') → 'prayed that + subject + might + V1'. Correct indirect: The grandmother prayed that God might bless me with success."
+        },
+        {
+          "id": "u26m2_e_36728",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Select the most appropriate option to fill the blank: 'The central bank's revised liquidity framework is aimed at insulating rural cooperatives ___ sudden interest-rate shocks.'",
+          "opts": [
+            "with",
+            "against",
+            "from",
+            "into"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Sentence Improvement (SSC CGL 2025/26 pattern).\nStep-by-Step: The standard prepositional collocation is 'insulate X from Y' (protect X from experiencing Y)."
+        },
+        {
+          "id": "u26m2_e_37252",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nOne who doubts the sincerity of human motives",
+          "opts": [
+            "Stoic",
+            "Optimist",
+            "Philanthropist",
+            "Cynic"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Cynic: One who doubts the sincerity of human motives."
+        },
+        {
+          "id": "u26m2_e_36724",
+          "subject": "English",
+          "topic": "Narration",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Select the correct indirect speech: The examiner said to the candidates, 'Do not turn the booklet page until the bell rings.'",
+          "opts": [
+            "The examiner instructed the candidates not to turn the booklet page until the bell rang.",
+            "The examiner instructed the candidates to not turned the booklet page until the bell rings.",
+            "The examiner told to the candidates that do not turn the booklet page until the bell rang.",
+            "The examiner asked the candidates whether they turn the booklet page until the bell rang."
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Imperative 'Do not turn' becomes 'instructed ... not to turn', and present simple 'rings' backshifts to past simple 'rang'."
+        },
+        {
+          "id": "u26m2_e_37082",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct passive form of the given sentence:\n\"The rose smells fragrant.\"",
+          "opts": [
+            "The rose was fragrant when smelt.",
+            "Fragrant is smelt by the rose.",
+            "The rose is being smelt fragrant.",
+            "The rose is fragrant when it is smelt."
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Quasi-passive verb → 'is fragrant when it is smelt'. Correct passive: The rose is fragrant when it is smelt."
+        },
+        {
+          "id": "u26m2_e_36720",
+          "subject": "English",
+          "topic": "Error Detection",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Identify the segment with a grammatical error: 'Neither the regional director nor the senior engineers working on the coastal metro corridor was aware that the revised safety protocol had already been circulated yesterday.'",
+          "opts": [
+            "Neither the regional director",
+            "nor the senior engineers working on the coastal metro corridor",
+            "was aware that the revised safety protocol",
+            "had already been circulated yesterday."
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: With 'neither...nor', verb agreement follows the closer noun ('the senior engineers' — plural). Hence 'was aware' should be 'were aware'."
+        },
+        {
+          "id": "u26m2_e_37310",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate meaning of the given idiom:\n\"Flogging a dead horse\"",
+          "opts": [
+            "Working very efficiently",
+            "Training a stubborn animal",
+            "Reviving a profitable business",
+            "Wasting effort on something that cannot succeed"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Flogging a dead horse\" means: Wasting effort on something that cannot succeed."
+        },
+        {
+          "id": "u26m2_e_37078",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct passive form of the given sentence:\n\"Your consistent progress pleases your mentor.\"",
+          "opts": [
+            "Your mentor is pleased by your consistent progress.",
+            "Your mentor was pleased with your consistent progress.",
+            "Your mentor is being pleased with your consistent progress.",
+            "Your mentor is pleased with your consistent progress."
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Fixed preposition: 'pleased' takes 'with' in passive voice. Correct passive: Your mentor is pleased with your consistent progress."
+        },
+        {
+          "id": "u26m2_e_37146",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nArjun said, \"I had already solved this paper before.\"",
+          "opts": [
+            "Arjun said that he had already solved that paper before.",
+            "Arjun said that he has already solved that paper before.",
+            "Arjun said that he had already solved this paper before.",
+            "Arjun said that he already solved that paper before."
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Past Perfect remains Past Perfect; 'this' → 'that'. Correct indirect: Arjun said that he had already solved that paper before."
+        },
+        {
+          "id": "u26m2_e_37286",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nA person who is easily deceived or tricked",
+          "opts": [
+            "Credible",
+            "Gullible",
+            "Plausible",
+            "Shrewd"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Gullible: A person who is easily deceived or tricked."
+        },
+        {
+          "id": "u26m2_e_37306",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate meaning of the given idiom:\n\"Crocodile tears\"",
+          "opts": [
+            "Deep genuine sorrow",
+            "Sudden outburst of anger",
+            "Tears of joy",
+            "Insincere or hypocritical display of grief"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Crocodile tears\" means: Insincere or hypocritical display of grief."
+        },
+        {
+          "id": "u26m2_e_37309",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate meaning of the given idiom:\n\"Face the music\"",
+          "opts": [
+            "Attend a live concert",
+            "Ignore harsh criticism",
+            "Accept the unpleasant consequences of one's actions",
+            "Celebrate an easy win"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Face the music\" means: Accept the unpleasant consequences of one's actions."
+        },
+        {
+          "id": "u26m2_e_37356",
+          "subject": "English",
+          "topic": "Synonyms & Antonyms",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate ANTONYM of the given word:\nDORMANT",
+          "opts": [
+            "Latent",
+            "Inactive",
+            "Sluggish",
+            "Active"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Dormant (sleeping/inactive) is Active."
+        },
+        {
+          "id": "u26m2_e_37163",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nDeepak said, \"I shall certainly clear Tier-2 this year.\"",
+          "opts": [
+            "Deepak said that he should certainly clear Tier-2 this year.",
+            "Deepak said that he would certainly clear Tier-2 that year.",
+            "Deepak said that he shall certainly clear Tier-2 that year.",
+            "Deepak said that he will certainly clear Tier-2 that year."
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: First-person future 'I shall' shifts to third-person 'he would'; 'this year' → 'that year'. Correct indirect: Deepak said that he would certainly clear Tier-2 that year."
         }
       ]
     },
     {
       "name": "General Awareness",
-      "subject": "GS",
-      "mins": 15,
+      "subject": "GA",
       "questions": [
         {
           "_dbId": "v86_m2_g01",
@@ -711,6 +1472,261 @@
           "shortcut": "Ozone Layer & Jet flights = Stratosphere (Weather = Troposphere; Meteors burn = Mesosphere)",
           "shortcutWhy": "Stratosphere houses ~90% of atmospheric ozone (15–35 km altitude), absorbing harmful UV-B radiation.",
           "sol": "The ozone layer is located primarily in the lower Stratosphere, where it absorbs most of the Sun's ultraviolet radiation."
+        },
+        {
+          "id": "u26m2_g_36558",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "2027 Multi-Statement",
+          "q": "Consider the following statements regarding the Government of India Act, 1935:\n1. It abolished dyarchy in the provinces and introduced provincial autonomy.\n2. It provided for the establishment of a Federal Court.\n3. It granted complete independence to British India.\nWhich of the statements given above are correct?",
+          "opts": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 2 are correct (Federal Court set up in 1937). Complete independence came with the Indian Independence Act, 1947."
+        },
+        {
+          "id": "u26m2_g_37379",
+          "subject": "GA",
+          "topic": "Polity",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which Schedule of the Indian Constitution contains provisions regarding disqualification on grounds of defection (Anti-Defection Law)?",
+          "opts": [
+            "Eighth Schedule",
+            "Ninth Schedule",
+            "Tenth Schedule",
+            "Eleventh Schedule"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: The Tenth Schedule was added by the 52nd Amendment Act, 1985."
+        },
+        {
+          "id": "u26m2_g_37531",
+          "subject": "GA",
+          "topic": "Geography & Environment",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Marble is a metamorphic rock formed from which parent sedimentary rock?",
+          "opts": [
+            "Sandstone",
+            "Limestone",
+            "Shale",
+            "Coal"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Limestone → Marble; Sandstone → Quartzite; Shale → Slate."
+        },
+        {
+          "id": "u26m2_g_37481",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who founded the 'Forward Bloc' in 1939 after resigning as INC President?",
+          "opts": [
+            "Bhagat Singh",
+            "Subhas Chandra Bose",
+            "Jayaprakash Narayan",
+            "C.R. Das"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Subhas Chandra Bose founded the Forward Bloc in May 1939 after the Tripuri crisis."
+        },
+        {
+          "id": "u26m2_g_37645",
+          "subject": "GA",
+          "topic": "Economics & Static GK",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Where is the headquarters of the International Court of Justice (ICJ) located?",
+          "opts": [
+            "Geneva, Switzerland",
+            "The Hague, Netherlands",
+            "New York, USA",
+            "Vienna, Austria"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: ICJ is the only principal UN organ located outside New York—at the Peace Palace, The Hague."
+        },
+        {
+          "id": "u26m2_g_37461",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which Mughal emperor's reign is considered the 'Golden Age of Mughal Painting'?",
+          "opts": [
+            "Akbar",
+            "Jahangir",
+            "Shah Jahan",
+            "Aurangzeb"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Jahangir's court featured master painters like Ustad Mansur and Abul Hasan; Shah Jahan's reign was the golden age of architecture."
+        },
+        {
+          "id": "u26m2_g_36559",
+          "subject": "GA",
+          "topic": "Science",
+          "year": 2027,
+          "shift": "2027 Multi-Statement",
+          "q": "Assertion (A): Concave mirrors are used in solar cookers and vehicle headlights.\nReason (R): A concave mirror converges parallel rays of light to its principal focus.\nChoose the correct option:",
+          "opts": [
+            "Both A and R are true, and R is the correct explanation of A",
+            "Both A and R are true, but R is NOT the correct explanation of A",
+            "A is true, but R is false",
+            "A is false, but R is true"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Concave mirrors converge parallel rays to the focus (solar cookers) and, conversely, project parallel beams from a bulb placed at the focus (headlights)."
+        },
+        {
+          "id": "u26m2_g_37444",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who authored 'Indica', an account of Mauryan administration and society?",
+          "opts": [
+            "Kautilya",
+            "Megasthenes",
+            "Fa-Hien",
+            "Hiuen Tsang"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Megasthenes, Seleucus Nicator's ambassador to Chandragupta Maurya's court, wrote Indica."
+        },
+        {
+          "id": "u26m2_g_37502",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who was the first Indian to qualify for the Indian Civil Service (ICS) in 1863?",
+          "opts": [
+            "Surendranath Banerjee",
+            "Satyendranath Tagore",
+            "Subhas Chandra Bose",
+            "Romesh Chunder Dutt"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Satyendranath Tagore (elder brother of Rabindranath Tagore) cleared ICS in 1863."
+        },
+        {
+          "id": "u26m2_g_37421",
+          "subject": "GA",
+          "topic": "Polity",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who was the Chairman of the Drafting Committee of the Constituent Assembly?",
+          "opts": [
+            "Dr. Rajendra Prasad",
+            "Jawaharlal Nehru",
+            "Dr. B.R. Ambedkar",
+            "Sardar Vallabhbhai Patel"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Dr. B.R. Ambedkar chaired the 7-member Drafting Committee formed on 29 August 1947."
+        },
+        {
+          "id": "u26m2_g_36548",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "2027 Multi-Statement",
+          "q": "Match the Social Reform Organization with its Founder:\nA. Brahmo Samaj        1. Swami Dayanand Saraswati\nB. Arya Samaj          2. Raja Ram Mohan Roy\nC. Ramakrishna Mission 3. Swami Vivekananda\nD. Prarthana Samaj     4. Atmaram Pandurang",
+          "opts": [
+            "A-2, B-1, C-3, D-4",
+            "A-1, B-2, C-3, D-4",
+            "A-2, B-3, C-1, D-4",
+            "A-4, B-1, C-3, D-2"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Brahmo Samaj (Raja Ram Mohan Roy, 1828), Arya Samaj (Dayanand Saraswati, 1875), Ramakrishna Mission (Vivekananda, 1897), Prarthana Samaj (Atmaram Pandurang, 1867)."
+        },
+        {
+          "id": "u26m2_g_36537",
+          "subject": "GA",
+          "topic": "Art & Culture · Dances, Festivals & Gharanas",
+          "year": 2027,
+          "shift": "Static Track",
+          "q": "'Sarhul', a major spring festival celebrating the Sal tree and nature, is primarily celebrated in:",
+          "opts": [
+            "Jharkhand",
+            "Kerala",
+            "Punjab",
+            "Rajasthan"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — Art & Culture · Dances, Festivals & Gharanas (SSC CGL 2025/26 pattern).\nStep-by-Step: Sarhul is the premier tribal New Year and spring festival of Jharkhand (Oraon, Munda, and Ho communities)."
+        },
+        {
+          "id": "u26m2_g_36755",
+          "subject": "GA",
+          "topic": "Geography",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Consider the following statements regarding Indian soils:\nStatement I: Black soil (Regur) is rich in clay, retains moisture well, and is ideal for cotton cultivation in the Deccan Trap.\nStatement II: Laterite soil develops under high temperature and heavy rainfall with intense leaching.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only Statement I",
+            "Only Statement II",
+            "Both Statement I and Statement II",
+            "Neither Statement I nor Statement II"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct. Regur (black) soil is self-ploughing and ideal for cotton; laterite soil forms through intense leaching in hot, wet tropical regions."
+        },
+        {
+          "id": "u26m2_g_37436",
+          "subject": "GA",
+          "topic": "Polity",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "What is the retirement age of a Judge of a High Court in India?",
+          "opts": [
+            "60 years",
+            "62 years",
+            "65 years",
+            "67 years"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: High Court judges retire at 62 years (15th Amendment); Supreme Court judges retire at 65 years."
+        },
+        {
+          "id": "u26m2_g_36855",
+          "subject": "GA",
+          "topic": "General Science",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Consider the following statements regarding Chemistry in everyday life:\nStatement I: Washing soda is chemically sodium carbonate decahydrate (Na2CO3·10H2O).\nStatement II: Baking soda is chemically sodium hydrogen carbonate (NaHCO3).\nWhich of the above is/are correct?",
+          "opts": [
+            "Only Statement I",
+            "Only Statement II",
+            "Both Statement I and Statement II",
+            "Neither Statement I nor Statement II"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Both statements are correct: Washing soda is Na2CO3·10H2O and Baking soda is NaHCO3."
         }
       ]
     }

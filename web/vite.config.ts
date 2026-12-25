@@ -17,12 +17,36 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /\/(?:data|mocks)\/.*\.json$/i,
-            handler: 'CacheFirst',
+            urlPattern: /\/mocks\/.*\.json(?:\?.*)?$/i,
+            handler: 'NetworkFirst',
             options: {
-              cacheName: 'cgl-buddy-banks-v2',
+              cacheName: 'cgl-buddy-mocks-v3',
+              networkTimeoutSeconds: 4,
               expiration: {
-                maxEntries: 35,
+                maxEntries: 40,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /\/data\/gs_news\.json(?:\?.*)?$/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'cgl-buddy-news-v3',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 5,
+                maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+            },
+          },
+          {
+            urlPattern: /\/data\/.*\.json(?:\?.*)?$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'cgl-buddy-static-v3',
+              expiration: {
+                maxEntries: 20,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

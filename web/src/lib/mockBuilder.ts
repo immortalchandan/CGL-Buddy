@@ -42,9 +42,11 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
+const MOCK_DATA_VERSION = 'v145';
+
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
-  const res = await fetch('./mocks/index.json');
+  const res = await fetch(`./mocks/index.json?v=${MOCK_DATA_VERSION}`);
   if (!res.ok) throw new Error(`Could not load mock index (${res.status})`);
   const data = (await res.json()) as { papers?: MockIndexEntry[] };
   cachedIndex = Array.isArray(data.papers) ? data.papers : [];
@@ -68,13 +70,13 @@ function normQuestion(raw: Record<string, unknown>, fallbackSubj: string, idx: n
 }
 
 export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMockPaper> {
-  const res = await fetch(`./${entry.file}`);
+  const res = await fetch(`./${entry.file}?v=${MOCK_DATA_VERSION}`);
   if (!res.ok) throw new Error(`Failed to load paper (${res.status})`);
   const json = (await res.json()) as {
     id: string;
     title: string;
     tier?: TierMode;
-    sections?: Array<{ name: string; subject: string; questions?: Array<Record<string, unknown>> }>;
+    sections?: Array<{ name: string; subject: string; mins?: number; questions?: Array<Record<string, unknown>> }>;
   };
   const tier: TierMode = json.tier === 'T2' ? 'T2' : 'T1';
   const pos = tier === 'T2' ? 3 : 2;
@@ -83,10 +85,12 @@ export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMock
     const questions = (sec.questions ?? [])
       .map((q, i) => normQuestion(q, sec.subject, i))
       .filter((x): x is MockQuestion => x !== null);
+    const defaultT2Mins =
+      sec.subject === 'English' ? 40 : sec.subject === 'GA' || sec.subject === 'GS' ? 20 : sec.subject === 'Computer' ? 15 : 30;
     return {
       name: sec.name,
       subject: sec.subject,
-      mins: tier === 'T1' ? 15 : 30,
+      mins: Number(sec.mins) > 0 ? Number(sec.mins) : tier === 'T1' ? 15 : defaultT2Mins,
       questions,
     };
   });
@@ -99,6 +103,22 @@ export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMock
     neg,
     maxScore: totalQs * pos,
     sections,
+  };
+}
+
+export async function loadSectionalFromPaper(entry: MockIndexEntry, subject: string): Promise<BuiltMockPaper> {
+  const full = await loadCuratedPaper(entry);
+  const norm = subject === 'GS' ? 'GA' : subject;
+  const sec = full.sections.find((s) => s.subject === subject || s.subject === norm);
+  if (!sec) throw new Error(`Section ${subject} not found in ${entry.title}`);
+  return {
+    id: `${full.id}_sec_${norm.toLowerCase()}`,
+    title: `${full.title} · ${sec.name}`,
+    tier: full.tier,
+    pos: full.pos,
+    neg: full.neg,
+    maxScore: sec.questions.length * full.pos,
+    sections: [sec],
   };
 }
 
@@ -131,9 +151,9 @@ export async function buildDailyRankedPaper(
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
   const index = await loadMockIndex();
-  const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100);
+  const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100 && (p.tier ?? 'T1') === 'T1');
   const pickIdx = fullPapers.length ? hashSeed(`${dateStr}|${tier}`) % fullPapers.length : 0;
-  const chosenEntry = fullPapers[pickIdx] ?? index[0];
+  const chosenEntry = fullPapers[pickIdx] ?? index.find((p) => (p.tier ?? 'T1') === 'T1') ?? index[0];
   const basePaper = await loadCuratedPaper(chosenEntry);
 
   const bySubj: Record<string, MockQuestion[]> = { Quant: [], Reasoning: [], English: [], GA: [], Computer: [] };

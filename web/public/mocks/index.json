@@ -1,15 +1,35 @@
 {
-  "version": "v144-17-tier1-ai-2027",
+  "version": "v145-19-mocks-t1-t2-ai",
   "papers": [
+    {
+      "id": "t2_2027_01",
+      "title": "2027 AI New-Pattern Tier-2 · Full Paper I",
+      "subtitle": "Official 150-Q Tier-2 blueprint (30Q 30m + 30R 30m + 45E 40m + 25GA 20m + 20 Computer 15m) — real 2025/26 PYQs + beginner solutions",
+      "tier": "T2",
+      "yearTag": "Tier-2 Official Blueprint · 150 Qs",
+      "patternGroup": "2027-T2",
+      "curatedCount": 150,
+      "file": "mocks/t2_2027_01.json"
+    },
     {
       "id": "t1_2027_15",
       "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 01",
-      "subtitle": "Full 100-Q (25×4 · 15m/section) built on 2025/26 Eduquity new pattern: multi-statement GA, situational Reasoning, 5-Q Cloze & 5-Q RC, Coordinate/Circle/3D Quant — beginner step-by-step solutions",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) built on 2025/26 Eduquity new pattern — beginner Concept / Step / Shortcut / Trap solutions",
       "tier": "T1",
       "yearTag": "2027 AI New Pattern · Detailed Sols",
       "patternGroup": "2027",
       "curatedCount": 100,
       "file": "mocks/t1_2027_15.json"
+    },
+    {
+      "id": "t1_2027_16",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 02",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) weighted to real 2025 Pinnacle Advance Maths (40%), multi-statement GA & fresh 5-Q Cloze/RC",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern · Detailed Sols",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_16.json"
     },
     {
       "id": "t1_2027_01",
@@ -35,21 +55,23 @@
       "id": "t1_2026_01",
       "file": "mocks/t1_2026_01.json",
       "title": "2026 New-Pattern Tier-1 · Mock 01",
-      "subtitle": "Balanced 2026 Shift · Hard Sectional Locks · Statement GS & Long-Stem English",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + detailed solutions",
       "tier": "T1",
       "era": "2026 New Pattern",
       "difficulty": "Moderate",
-      "curatedCount": 40
+      "curatedCount": 100,
+      "yearTag": "2026 Upgraded · Full 100 Qs"
     },
     {
       "id": "t1_2026_02",
       "file": "mocks/t1_2026_02.json",
       "title": "2026 New-Pattern Tier-1 · Mock 02",
-      "subtitle": "Moderate-Hard 2026 Shift · Concept Quant, Analytical Puzzles & Multi-Statement GS",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + detailed solutions",
       "tier": "T1",
       "era": "2026 New Pattern",
       "difficulty": "Moderate-Hard",
-      "curatedCount": 40
+      "curatedCount": 100,
+      "yearTag": "2026 Upgraded · Full 100 Qs"
     },
     {
       "id": "t1_2027_03",

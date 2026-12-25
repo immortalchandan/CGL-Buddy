@@ -1,7 +1,7 @@
 {
   "id": "t1_2026_01",
   "title": "2026 New-Pattern Tier-1 · Mock 01",
-  "subtitle": "Balanced 2026 Shift · Hard Sectional Locks · Statement GS & Long-Stem English",
+  "subtitle": "Full 100-Q (25×4 · 15m/section) upgraded with real 2025 Pinnacle & SSC CGL PYQs + beginner-friendly solutions",
   "tier": "T1",
   "era": "2026 New Pattern",
   "difficulty": "Moderate",
@@ -9,7 +9,6 @@
     {
       "name": "Quantitative Aptitude",
       "subject": "Quant",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m1_q01",
@@ -180,13 +179,267 @@
           "shortcut": "72 = 8×9. 9y6 ÷ 8 ⇒ y = 3 or 7. Sum 26+x+y ≡ 0 (mod 9): y=3 ⇒ x=7 (x>y) ⇒ 2(7)+3(3) = 23",
           "shortcutWhy": "Splitting 72 into coprime 8 and 9 locks y from the last 3 digits first, then forces x from digit sum mod 9.",
           "sol": "Divisible by 72 means divisible by both 8 and 9.\nFor 8: 9y6 divisible by 8 ⇒ y = 3 (936/8 = 117) or y = 7 (976/8 = 122).\nDigit sum = 5+4+x+2+9+y+6 = 26 + x + y.\nIf y = 3: 29 + x ≡ 0 (mod 9) ⇒ x = 7 (satisfies x > y). Then 2x + 3y = 14 + 9 = 23.\nIf y = 7: 33 + x ≡ 0 (mod 9) ⇒ x = 3 (fails x > y)."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch01_q027",
+          "subject": "Quant",
+          "topic": "Number System",
+          "year": 2025,
+          "shift": "",
+          "q": "Two numbers, when divided by a certain divisor, leave the remainder 57 each. When the sum of the two numbers is divided by the same divisor, the remainder is 49. The divisor is:",
+          "opts": [
+            "56",
+            "57",
+            "49",
+            "65"
+          ],
+          "ans": 3,
+          "shortcut": "Direct formula: d = 57 + 57 - 49 = 65.",
+          "sol": "Concept: Quant — Number System (SSC CGL 2025/26 pattern).\nStep-by-Step: Use the divisor rule: Divisor = r₁ + r₂ - r_sum.\nHere r₁ = 57, r₂ = 57, and r_sum = 49.\nRequired divisor = 57 + 57 - 49 = 114 - 49 = 65.\nExam Shortcut: Direct formula: d = 57 + 57 - 49 = 65."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch13_q015",
+          "subject": "Quant",
+          "topic": "Pipe and Cistern",
+          "year": 2025,
+          "shift": "",
+          "q": "A tank is to be filled completely with water for which 8 pipes of the same kind are used. The tank gets filled in 1 hour and 40 minutes. If 10 pipes of the same kind, as mentioned above are used, in how much time (in hours and minutes) will the tank be completely filled?",
+          "opts": [
+            "1 hour 30 minutes",
+            "1 hour 20 minutes",
+            "1 hour 45 minutes",
+            "2 hours 5 minutes"
+          ],
+          "ans": 1,
+          "shortcut": "8 × 100 = 10 × T ⇒ T = 80 min = 1 hr 20 min.",
+          "sol": "Concept: Quant — Pipe and Cistern (SSC CGL 2025/26 pattern).\nStep-by-Step: 1 hour 40 minutes = 100 minutes.\nUsing P₁T₁ = P₂T₂: 8 × 100 = 10 × T.\nT = 80 minutes = 1 hour 20 minutes.\nExam Shortcut: 8 × 100 = 10 × T ⇒ T = 80 min = 1 hr 20 min."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch09_q016",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "year": 2025,
+          "shift": "",
+          "q": "Ram has 12 hens and 5 cows, Shyam has 18 hens and 9 cows, Preetham has 4 hens and 8 cows, and Vinay has 10 hens and 7 cows. Who has the greatest ratio of hens to cows?",
+          "opts": [
+            "Shyam",
+            "Preetham",
+            "Vinay",
+            "Ram"
+          ],
+          "ans": 3,
+          "shortcut": "Only Ram has hens > 2 × cows (12 > 10); everyone else is ≤ 2× → Ram.",
+          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Compute the hens-to-cows ratio for each person:\nRam = 12/5 = 2.4; Shyam = 18/9 = 2.0.\nPreetham = 4/8 = 0.5; Vinay = 10/7 ≈ 1.43.\nSince 2.4 is the largest, Ram has the greatest ratio.\nExam Shortcut: Only Ram has hens > 2 × cows (12 > 10); everyone else is ≤ 2× → Ram."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch11_q021",
+          "subject": "Quant",
+          "topic": "Mixture and Alligation",
+          "year": 2025,
+          "shift": "",
+          "q": "A vessel contains a 32-litre solution of acid and water in the ratio 5 : 3. If 12 litres of the solution are taken out and 7 1/2 litres of water are added, what is the ratio of acid to water in the resulting solution?",
+          "opts": [
+            "4 : 7",
+            "5 : 6",
+            "4 : 9",
+            "8 : 11"
+          ],
+          "ans": 1,
+          "shortcut": "1 part = 20/8 = 2.5 L → added 7.5 L water = +3 parts! Acid:Water = 5 : (3+3) = 5 : 6.",
+          "sol": "Concept: Quant — Mixture and Alligation (SSC CGL 2025/26 pattern).\nStep-by-Step: Remaining solution = 32 − 12 = 20 L, still in the ratio 5 : 3 (8 parts → 1 part = 2.5 L).\nAcid = 5 × 2.5 = 12.5 L; Water = 3 × 2.5 = 7.5 L.\nAfter adding 7.5 L of water: Acid = 12.5 L, Water = 7.5 + 7.5 = 15 L.\nNew ratio = 12.5 : 15 = 5 : 6.\nExam Shortcut: 1 part = 20/8 = 2.5 L → added 7.5 L water = +3 parts! Acid:Water = 5 : (3+3) = 5 : 6."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch23_q033",
+          "subject": "Quant",
+          "topic": "Average",
+          "year": 2025,
+          "shift": "",
+          "q": "The average weight of students of section A and B having 40 students each is 45.5 kg and 44.2 kg respectively. Two students of section A having average weight 48.75 kg were shifted to B and 2 students of section B were shifted to section A, making the average weight of both the sections equal. What is the average weight (in kg) of the students who were shifted from section B to section A?",
+          "opts": [
+            "34.5",
+            "35",
+            "35.75",
+            "34.25"
+          ],
+          "ans": 2,
+          "shortcut": "To equalize 40 students differing by 1.3 kg, swap net = (40×1.3)/2 = 26 kg → avg diff = 13 → 48.75 − 13 = 35.75.",
+          "sol": "Concept: Quant — Average (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference in averages = 45.5 − 44.2 = 1.3 kg.\nTotal weight difference = 40 × 1.3 = 52 kg.\nTo equalize both sections, A must lose 52/2 = 26 kg net (and B gains 26 kg).\nSince 2 students are swapped, difference per student = 26/2 = 13 kg.\nAverage weight of the 2 students from B to A = 48.75 − 13 = 35.75 kg.\nExam Shortcut: To equalize 40 students differing by 1.3 kg, swap net = (40×1.3)/2 = 26 kg → avg diff = 13 → 48.75 − 13 = 35.75."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch06_q035",
+          "subject": "Quant",
+          "topic": "Mensuration",
+          "year": 2025,
+          "shift": "",
+          "q": "A square and a rhombus have the same base and the rhombus is inclined at 45°. What is the ratio of the area of the square to the area of the rhombus?",
+          "opts": [
+            "√3 : 1",
+            "1 : √3",
+            "2 : √3",
+            "√2 : 1"
+          ],
+          "ans": 3,
+          "shortcut": "Ratio = 1 : sin 45° = 1 : (1/√2) = √2 : 1.",
+          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: Area of square = a².\nArea of rhombus = a² sin 45° = a² / √2.\nRatio = a² : (a²/√2) = √2 : 1.\nExam Shortcut: Ratio = 1 : sin 45° = 1 : (1/√2) = √2 : 1."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch06_q059",
+          "subject": "Quant",
+          "topic": "Mensuration",
+          "year": 2025,
+          "shift": "",
+          "q": "The circumference of a circle is 'aπ' units and the area of the circle is 'bπ' square units. If a : b is equal to 4 : 5, then the radius of the circle is:",
+          "opts": [
+            "3 cm",
+            "2.5 cm",
+            "5 cm",
+            "2 cm"
+          ],
+          "ans": 1,
+          "shortcut": "Use direct ratio a/b = 2/r. So 4/5 = 2/r ⇒ r = 10/4 = 2.5 cm.",
+          "sol": "Concept: Quant — Mensuration (SSC CGL 2025/26 pattern).\nStep-by-Step: Circumference = 2πr = aπ ⇒ a = 2r.\nArea = πr² = bπ ⇒ b = r².\nRatio a : b = 2r : r² = 2 : r.\nGiven 2 : r = 4 : 5 ⇒ r = (2 × 5)/4 = 2.5 cm.\nExam Shortcut: Use direct ratio a/b = 2/r. So 4/5 = 2/r ⇒ r = 10/4 = 2.5 cm."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch07_q029",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "ABC is a right-angled triangle, right-angled at A, such that AB = AC and the bisector of ∠B intersects side AC at D. DM is perpendicular to BC, intersecting BC at M. If AB = 12 cm and BC = 12√2 cm, then find the length of side AD.",
+          "opts": [
+            "12(√2 + 2) cm",
+            "12(√2 − 1) cm",
+            "12(√2 − 2) cm",
+            "12(√2 + 1) cm"
+          ],
+          "ans": 1,
+          "shortcut": "Standard isosceles right-triangle angle-bisector property: AD = BC − AB = 12√2 − 12 = 12(√2 − 1) cm.",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: By AAS congruence (∠ABD = ∠MBD, ∠A = ∠M = 90°, BD common), △DAB ≅ △DMB.\nTherefore BM = AB = 12 cm and DM = AD.\nNow MC = BC − BM = 12√2 − 12 = 12(√2 − 1) cm.\nSince ∠C = 45° and ∠DMC = 90°, △DMC is isosceles right-angled, so AD = DM = MC = 12(√2 − 1) cm.\nExam Shortcut: Standard isosceles right-triangle angle-bisector property: AD = BC − AB = 12√2 − 12 = 12(√2 − 1) cm."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch20_q015",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "year": 2025,
+          "shift": "",
+          "q": "The simple interest on a certain sum for 3 years at 8% per annum is ₹9,120 less than the simple interest on the same sum for 7 years at 8% per annum. Find the sum.",
+          "opts": [
+            "₹28,500",
+            "₹28,250",
+            "₹28,750",
+            "₹28,000"
+          ],
+          "ans": 0,
+          "shortcut": "Δ(RT)% = 4 × 8 = 32% = ₹9,120 → P = 9120 / 0.32 = ₹28,500.",
+          "sol": "Concept: Quant — Simple Interest (SSC CGL 2025/26 pattern).\nStep-by-Step: Difference in SI% = (7 − 3) × 8% = 32%\nGiven 32% of P = ₹9,120\nP = (9120/32) × 100 = 285 × 100 = ₹28,500\nExam Shortcut: Δ(RT)% = 4 × 8 = 32% = ₹9,120 → P = 9120 / 0.32 = ₹28,500."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch07_q040",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "Which of the following statements is NOT true?",
+          "opts": [
+            "If the sides of a triangle are in the ratio 13 : 5 : 12, then two of its angles are acute angles.",
+            "The triangle formed by connecting the midpoints of the sides of a triangle has one-fourth area of the bigger triangle.",
+            "The area of a triangle with the largest side l always has an area less than l²/2.",
+            "The area of an isosceles triangle with sides 2a, 2a, and 3a is (3√3 a²)/2."
+          ],
+          "ans": 3,
+          "shortcut": "Check the fishy formula in (d): h = √(4 − 2.25)a = (√7/2)a → Area = (3√7/4)a², not (3√3/2)a².",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: Check option (d): isosceles triangle with equal sides 2a, 2a and base 3a.\nAltitude h = √((2a)² − (3a/2)²) = √(4a² − 9a²/4) = √(7a²/4) = (√7 a)/2.\nActual area = (1/2) × 3a × (√7 a)/2 = (3√7 a²)/4, NOT (3√3 a²)/2.\nOptions (a), (b), and (c) are all true; therefore (d) is NOT true.\nExam Shortcut: Check the fishy formula in (d): h = √(4 − 2.25)a = (√7/2)a → Area = (3√7/4)a², not (3√3/2)a²."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch03_q002",
+          "subject": "Quant",
+          "topic": "Simplification",
+          "year": 2025,
+          "shift": "Graduate Level 29/08/2025 (Shift - 1)",
+          "q": "Choose the incorrect relation(s) from the following:\nI. √7 + √3 = √6 + √3\nII. √7 + √3 < √6 + √3\nIII. √7 + √3 > √6 + √3",
+          "opts": [
+            "II",
+            "I and II",
+            "I",
+            "II and III"
+          ],
+          "ans": 1,
+          "shortcut": "Cancel common √3 from both sides: √7 > √6 directly ⇒ only III is true, so I and II are incorrect.",
+          "sol": "Concept: Quant — Simplification (SSC CGL 2025/26 pattern).\nStep-by-Step: Both expressions share the same term √3, so simply compare √7 and √6.\nSince 7 > 6, we have √7 > √6, hence √7 + √3 > √6 + √3.\nTherefore, statement III is correct, and statements I and II are incorrect.\nExam Shortcut: Cancel common √3 from both sides: √7 > √6 directly ⇒ only III is true, so I and II are incorrect."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch17_q023",
+          "subject": "Quant",
+          "topic": "Percentage",
+          "year": 2025,
+          "shift": "",
+          "q": "Harsha's expenditure is 45% of her income. If the income from the next month is increased by 15% and the amount she saved each month remains the same, then find the percentage increase in her expenditure (rounded off to 2 decimal places).",
+          "opts": [
+            "33.33%",
+            "15.00%",
+            "45.00%",
+            "27.50%"
+          ],
+          "ans": 0,
+          "shortcut": "All extra income goes to expenditure: +15 / 45 = 1/3 = 33.33%.",
+          "sol": "Concept: Quant — Percentage (SSC CGL 2025/26 pattern).\nStep-by-Step: Let Income = 100 → Expenditure = 45, Savings = 55\nNew Income = 115; Savings unchanged = 55 → New Expenditure = 115 − 55 = 60\n% increase in expenditure = ((60 − 45)/45) × 100 = (15/45) × 100 = 33.33%\nExam Shortcut: All extra income goes to expenditure: +15 / 45 = 1/3 = 33.33%."
+        },
+        {
+          "id": "u26m1_q_a_pin_ch07_q138",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "year": 2025,
+          "shift": "",
+          "q": "ABCD is a cyclic quadrilateral in which ∠A = 67° and ∠B = 92°. What is the difference between the measures of ∠C and ∠D?",
+          "opts": [
+            "29°",
+            "27°",
+            "19°",
+            "25°"
+          ],
+          "ans": 3,
+          "shortcut": "Cyclic difference trick: |∠C − ∠D| = |∠B − ∠A| = 92° − 67° = 25° (skip subtracting from 180°!).",
+          "sol": "Concept: Quant — Geometry (SSC CGL 2025/26 pattern).\nStep-by-Step: In cyclic quadrilateral ABCD: ∠C = 180° − ∠A = 180° − 67° = 113°.\nSimilarly, ∠D = 180° − ∠B = 180° − 92° = 88°.\nDifference: ∠C − ∠D = 113° − 88° = 25°.\nExam Shortcut: Cyclic difference trick: |∠C − ∠D| = |∠B − ∠A| = 92° − 67° = 25° (skip subtracting from 180°!)."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch09_q010",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "year": 2025,
+          "shift": "",
+          "q": "What is the ratio of the mean proportional of 1.21 and 0.09 to the mean proportional of 0.16 and 0.36?",
+          "opts": [
+            "11 : 8",
+            "13 : 8",
+            "13 : 12",
+            "11 : 13"
+          ],
+          "ans": 0,
+          "shortcut": "Square-root each separately: (1.1×0.3) : (0.4×0.6) = 33 : 24 = 11 : 8.",
+          "sol": "Concept: Quant — Ratio and Proportion (SSC CGL 2025/26 pattern).\nStep-by-Step: Mean proportional of a and b is √(ab).\nFirst: √(1.21 × 0.09) = 1.1 × 0.3 = 0.33.\nSecond: √(0.16 × 0.36) = 0.4 × 0.6 = 0.24.\nRequired ratio: 0.33 : 0.24 = 33 : 24 = 11 : 8.\nExam Shortcut: Square-root each separately: (1.1×0.3) : (0.4×0.6) = 33 : 24 = 11 : 8."
+        },
+        {
+          "id": "u26m1_q_r_pin_ch14_q020",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "year": 2025,
+          "shift": "",
+          "q": "Anil and Tirath drove between two points A and B 192 km apart. Anil started the journey from point A at 8:20 a.m., drove at a speed of 64 km/h, reached point B and immediately returned to A at the same speed. Tirath started the journey from point A at 9:50 a.m., drove at a speed of 96 km/h, reached point B and immediately returned to A at the same speed. At what time did Anil and Tirath first meet each other?",
+          "opts": [
+            "11 : 38 a.m.",
+            "11 : 28 a.m.",
+            "11 : 43 a.m.",
+            "11 : 33 a.m."
+          ],
+          "ans": 0,
+          "shortcut": "Anil hits B at 11:20; Tirath at 144 km (48 km away). 48/(64+96) hr = 18 min → 11:38 a.m.",
+          "sol": "Concept: Quant — Time, Speed and Distance (SSC CGL 2025/26 pattern).\nStep-by-Step: Anil reaches B in 192/64 = 3 hours, i.e., at 8:20 + 3 hr = 11:20 a.m.\nBy 11:20 a.m., Tirath (started 9:50 a.m., ran 1.5 hr) is at 96 × 1.5 = 144 km from A.\nDistance between them at 11:20 a.m. = 192 − 144 = 48 km.\nMoving towards each other, relative speed = 64 + 96 = 160 km/h → time = (48/160) × 60 = 18 min.\nMeeting time = 11:20 a.m. + 18 min = 11:38 a.m.\nExam Shortcut: Anil hits B at 11:20; Tirath at 144 km (48 km away). 48/(64+96) hr = 18 min → 11:38 a.m."
         }
       ]
     },
     {
       "name": "General Intelligence & Reasoning",
       "subject": "Reasoning",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m1_r01",
@@ -357,13 +610,267 @@
           "shortcut": "Policy relies on price deterrence (I is implicit); II is an extreme/absurd claim not required by the statement.",
           "shortcutWhy": "Valid assumptions bridge the action to its stated goal; extreme absolutes like 'zero' are almost always invalid in SSC analytical reasoning.",
           "sol": "Doubling fees to cut congestion assumes commuters respond to higher cost by reducing private car usage (I is implicit). Assumption II is extreme and contradicts the feasibility of shifting commuters."
+        },
+        {
+          "id": "u26m1_r_37895",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "In a row of students facing North, Amit ranks 17th from the left end and 24th from the right end. How many students are there in the row?",
+          "opts": [
+            "40",
+            "41",
+            "39",
+            "42"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 17 + 24 − 1 = 40."
+        },
+        {
+          "id": "u26m1_r_36817",
+          "subject": "Reasoning",
+          "topic": "Dictionary Order",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Which word comes THIRD when arranged in dictionary order? 1. Pristine  2. Priority  3. Prism  4. Private  5. Privilege",
+          "opts": [
+            "Priority",
+            "Prism",
+            "Pristine",
+            "Privilege"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Dictionary Order (SSC CGL 2025/26 pattern).\nStep-by-Step: Alphabetical order: 1. Priority, 2. Prism, 3. Pristine, 4. Private, 5. Privilege. The third word is Pristine."
+        },
+        {
+          "id": "u26m1_r_37005",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Logic",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 04",
+          "q": "Which relationship best represents: 'Mammals, Whales, Reptiles'?",
+          "opts": [
+            "Whales inside Mammals; Reptiles completely separate",
+            "Three intersecting circles",
+            "Whales inside Reptiles; Mammals separate",
+            "Three separate circles"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Venn Diagram Logic (SSC CGL 2025/26 pattern).\nStep-by-Step: All Whales are Mammals (subset), while Reptiles are disjoint from Mammals."
+        },
+        {
+          "id": "u26m1_r_36906",
+          "subject": "Reasoning",
+          "topic": "Mirror Image Time",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 03",
+          "q": "A wall clock shows 8:35. What time will it appear to show in a vertical plane mirror?",
+          "opts": [
+            "3:25",
+            "4:25",
+            "3:35",
+            "2:25"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mirror Image Time (SSC CGL 2025/26 pattern).\nStep-by-Step: Mirror time = 11:60 - 8:35 = 3:25."
+        },
+        {
+          "id": "u26m1_r_36493",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "year": 2027,
+          "shift": "High-Trap Variety",
+          "q": "In a code, 'DELHI' is written as '73541' and 'CALCUTTA' as '82589662'. How is 'CALICUT' written?",
+          "opts": [
+            "8251896",
+            "8251869",
+            "8521896",
+            "8258196"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Direct letter-digit substitution: C=8, A=2, L=5, I=1, C=8, U=9, T=6 -> 8251896."
+        },
+        {
+          "id": "u26m1_r_36448",
+          "subject": "Reasoning",
+          "topic": "Syllogism (100-50 & Venn)",
+          "year": 2027,
+          "shift": "Type-Wise Track",
+          "q": "Statements: Only gold is metal. Some gold is silver.\nConclusions: I. Some metal is silver. II. No metal is silver.",
+          "opts": [
+            "Only I follows",
+            "Only II follows",
+            "Either I or II follows",
+            "Neither follows"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Syllogism (100-50 & Venn) (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Only gold is metal' means All metal is gold AND metal cannot relate to anything else -> No metal is silver (II follows)."
+        },
+        {
+          "id": "u26m1_r_37845",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n114 + 6 − 5 × 13 ÷ 9 ?",
+          "opts": [
+            "99",
+            "103",
+            "95",
+            "105"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 114 ÷ 6 × 5 + 13 − 9 = 19 × 5 + 13 − 9 = 95 + 13 − 9 = 99."
+        },
+        {
+          "id": "u26m1_r_37868",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "A person walks 7 km North, then turns right and walks 24 km East. What is the shortest distance from the starting point?",
+          "opts": [
+            "27 km",
+            "25 km",
+            "24 km",
+            "31 km"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net displacement = √(7² + 24²) = √(49 + 576) = √625 = 25 km."
+        },
+        {
+          "id": "u26m1_r_37891",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "In a row of students facing North, Amit ranks 11th from the left end and 29th from the right end. How many students are there in the row?",
+          "opts": [
+            "39",
+            "40",
+            "38",
+            "41"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 11 + 29 − 1 = 39."
+        },
+        {
+          "id": "u26m1_r_36795",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "If Y = 48 ÷ 8 + 12 × 3 - 4, what is the new value of Y when '÷' and '×' are interchanged?",
+          "opts": [
+            "384",
+            "386",
+            "388",
+            "390"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: After interchanging ÷ and ×: Y = 48 × 8 + 12 ÷ 3 - 4 = 384 + 4 - 4 = 384."
+        },
+        {
+          "id": "u26m1_r_37873",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "A person walks 9 km North, then turns right and walks 40 km East. What is the shortest distance from the starting point?",
+          "opts": [
+            "43 km",
+            "40 km",
+            "41 km",
+            "49 km"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Direction Sense (SSC CGL 2025/26 pattern).\nStep-by-Step: Net displacement = √(9² + 40²) = √(81 + 1600) = √1681 = 41 km."
+        },
+        {
+          "id": "u26m1_r_37795",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "In a certain code language, 'MIND' is written as 'NRMW'. How will 'SOUL' be written in that code?",
+          "opts": [
+            "IMGP",
+            "GKEN",
+            "OFLH",
+            "HLFO"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Coding-Decoding (SSC CGL 2025/26 pattern).\nStep-by-Step: Each letter is replaced by its opposite pair (A↔Z, B↔Y, sum = 27). SOUL → HLFO."
+        },
+        {
+          "id": "u26m1_r_37886",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "In a row of students facing North, Amit ranks 9th from the left end and 27th from the right end. How many students are there in the row?",
+          "opts": [
+            "36",
+            "34",
+            "37",
+            "35"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Order & Ranking (SSC CGL 2025/26 pattern).\nStep-by-Step: Total = Left + Right − 1 = 9 + 27 − 1 = 35."
+        },
+        {
+          "id": "u26m1_r_37825",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n81 + 9 − 7 × 18 ÷ 12 ?",
+          "opts": [
+            "69",
+            "73",
+            "65",
+            "75"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 81 ÷ 9 × 7 + 18 − 12 = 9 × 7 + 18 − 12 = 63 + 18 − 12 = 69."
+        },
+        {
+          "id": "u26m1_r_37848",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "year": 2027,
+          "shift": "Reasoning Mastery Pack",
+          "q": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', what is the value of:\n162 + 9 − 4 × 17 ÷ 12 ?",
+          "opts": [
+            "81",
+            "73",
+            "83",
+            "77"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: Reasoning — Mathematical Operations (SSC CGL 2025/26 pattern).\nStep-by-Step: Substitute symbols: 162 ÷ 9 × 4 + 17 − 12 = 18 × 4 + 17 − 12 = 72 + 17 − 12 = 77."
         }
       ]
     },
     {
       "name": "English Comprehension",
       "subject": "English",
-      "mins": 15,
       "questions": [
         {
           "_dbId": "v86_m1_e01",
@@ -534,13 +1041,267 @@
           "shortcut": "'Although' signals contrast with 'systematic calibration drift' (error) ⇒ need positive word 'flawless'",
           "shortcutWhy": "The contrast conjunction 'Although' flips the polarity of the second clause ('drift' = flawed), forcing the exact opposite ('flawless').",
           "sol": "'Although' introduces a contrast: because ground radar later found a drift (error), the early data must have initially appeared accurate or 'flawless'."
+        },
+        {
+          "id": "u26m1_e_37315",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate meaning of the given idiom:\n\"Jump on the bandwagon\"",
+          "opts": [
+            "Join a popular trend or activity",
+            "Lead a protest march",
+            "Reject public opinion",
+            "Travel by train"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Jump on the bandwagon\" means: Join a popular trend or activity."
+        },
+        {
+          "id": "u26m1_e_37029",
+          "subject": "English",
+          "topic": "Direct / Indirect Narration",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 04",
+          "q": "Convert to Indirect Speech: The teacher said, 'The Earth revolves around the Sun.'",
+          "opts": [
+            "The teacher said that the Earth revolved around the Sun.",
+            "The teacher said that the Earth revolves around the Sun.",
+            "The teacher told that the Earth is revolving around the Sun.",
+            "The teacher asked that the Earth revolves around the Sun."
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Direct / Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Universal scientific facts retain the present simple tense in indirect speech."
+        },
+        {
+          "id": "u26m1_e_37239",
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nI prefer tea (A) / more than coffee (B) / during late-night (C) / revision sessions. (D)",
+          "opts": [
+            "I prefer tea",
+            "during late-night",
+            "revision sessions.",
+            "more than coffee"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Prefer' already implies comparison and takes 'to': 'prefer tea to coffee'."
+        },
+        {
+          "id": "u26m1_e_37012",
+          "subject": "English",
+          "topic": "Error Detection",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 04",
+          "q": "Identify the segment with a grammatical error: 'No sooner did the keynote speaker (A) / stepped onto the auditorium stage (B) / than the entire audience erupted (C) / into thunderous applause. (D)'",
+          "opts": [
+            "No sooner did the keynote speaker",
+            "stepped onto the auditorium stage",
+            "than the entire audience erupted",
+            "into thunderous applause"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Error Detection (SSC CGL 2025/26 pattern).\nStep-by-Step: After 'did', use the base form 'step' instead of 'stepped'."
+        },
+        {
+          "id": "u26m1_e_37357",
+          "subject": "English",
+          "topic": "Synonyms & Antonyms",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate ANTONYM of the given word:\nEXPLICIT",
+          "opts": [
+            "Vague",
+            "Clear",
+            "Direct",
+            "Obvious"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Antonym of Explicit is Vague."
+        },
+        {
+          "id": "u26m1_e_37089",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct passive form of the given sentence:\n\"Have you verified the biometric attendance log?\"",
+          "opts": [
+            "Have the biometric attendance log been verified by you?",
+            "Was the biometric attendance log verified by you?",
+            "Has the biometric attendance log been verified by you?",
+            "Had the biometric attendance log been verified by you?"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Present Perfect interrogative → Has/Have + object + been + V3 (singular 'log' takes 'Has'). Correct passive: Has the biometric attendance log been verified by you?"
+        },
+        {
+          "id": "u26m1_e_37244",
+          "subject": "English",
+          "topic": "Error Spotting & Grammar",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Identify the segment in the sentence that contains a grammatical error:\nThe majority of (A) / the questions was (B) / directly based on (C) / NCERT Class 9–10 concepts. (D)",
+          "opts": [
+            "the questions was",
+            "The majority of",
+            "directly based on",
+            "NCERT Class 9–10 concepts."
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Error Spotting & Grammar (SSC CGL 2025/26 pattern).\nStep-by-Step: 'The majority of + plural noun' takes a plural verb ('were')."
+        },
+        {
+          "id": "u26m1_e_37264",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nA person who walks in sleep",
+          "opts": [
+            "Somniloquist",
+            "Insomniac",
+            "Egotist",
+            "Somnambulist"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Somnambulist: A person who walks in sleep."
+        },
+        {
+          "id": "u26m1_e_37166",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nShe said, \"Thank you for sharing the revision notes.\"",
+          "opts": [
+            "She thanked me for sharing the revision notes.",
+            "She said thank you to me for sharing the revision notes.",
+            "She thanked to me for sharing the revision notes.",
+            "She told thank you for sharing the revision notes."
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: 'Thank you' → 'thanked + object + for ...'. Correct indirect: She thanked me for sharing the revision notes."
+        },
+        {
+          "id": "u26m1_e_37137",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"I have been preparing for CGL since January.\"",
+          "opts": [
+            "He said that he has been preparing for CGL since January.",
+            "He said that he was preparing for CGL since January.",
+            "He said that he had prepared for CGL since January.",
+            "He said that he had been preparing for CGL since January."
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Present Perfect Continuous → Past Perfect Continuous. Correct indirect: He said that he had been preparing for CGL since January."
+        },
+        {
+          "id": "u26m1_e_37092",
+          "subject": "English",
+          "topic": "Active & Passive Voice",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct passive form of the given sentence:\n\"I remember my grandfather taking me to the library.\"",
+          "opts": [
+            "I remember to be taken to the library by my grandfather.",
+            "I remember being taken to the library by my grandfather.",
+            "My grandfather is remembered taking me to the library.",
+            "I was remembered being taken to the library by my grandfather."
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Active & Passive Voice (SSC CGL 2025/26 pattern).\nStep-by-Step: Gerund passive: 'V-ing' → 'being + V3'. Correct passive: I remember being taken to the library by my grandfather."
+        },
+        {
+          "id": "u26m1_e_37335",
+          "subject": "English",
+          "topic": "Synonyms & Antonyms",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate SYNONYM of the given word:\nDILIGENT",
+          "opts": [
+            "Lethargic",
+            "Negligent",
+            "Industrious",
+            "Indifferent"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Synonyms & Antonyms (SSC CGL 2025/26 pattern).\nStep-by-Step: Diligent = hard-working and careful (industrious)."
+        },
+        {
+          "id": "u26m1_e_37263",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the option that can be used as a one-word substitute for the given group of words:\nAbsence of government and absolute disorder",
+          "opts": [
+            "Autocracy",
+            "Despotism",
+            "Anarchy",
+            "Feudalism"
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — One-Word Substitution (SSC CGL 2025/26 pattern).\nStep-by-Step: Anarchy: Absence of government and absolute disorder."
+        },
+        {
+          "id": "u26m1_e_37160",
+          "subject": "English",
+          "topic": "Direct & Indirect Narration",
+          "year": 2027,
+          "shift": "English Mastery Pack",
+          "q": "Select the correct indirect form of the given sentence:\nHe said, \"If I had more time, I would attempt all mocks.\"",
+          "opts": [
+            "He said that if he has more time, he would attempt all mocks.",
+            "He said that if he had more time, he will attempt all mocks.",
+            "He said that if he had more time, he would attempt all mocks.",
+            "He said that if he had had more time, he would attempt all mocks."
+          ],
+          "ans": 2,
+          "shortcut": "",
+          "sol": "Concept: English — Direct & Indirect Narration (SSC CGL 2025/26 pattern).\nStep-by-Step: Type-2 conditional ('If + Past, would + V1') does not shift tense in indirect speech. Correct indirect: He said that if he had more time, he would attempt all mocks."
+        },
+        {
+          "id": "u26m1_e_37316",
+          "subject": "English",
+          "topic": "Idioms & Phrases",
+          "year": 2027,
+          "shift": "English Vocab Expansion",
+          "q": "Select the most appropriate meaning of the given idiom:\n\"Kill two birds with one stone\"",
+          "opts": [
+            "Waste double resources",
+            "Achieve two goals with a single effort",
+            "Hunt in the forest",
+            "Make two mistakes at once"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: English — Idioms & Phrases (SSC CGL 2025/26 pattern).\nStep-by-Step: \"Kill two birds with one stone\" means: Achieve two goals with a single effort."
         }
       ]
     },
     {
       "name": "General Awareness",
-      "subject": "GS",
-      "mins": 15,
+      "subject": "GA",
       "questions": [
         {
           "_dbId": "v86_m1_g01",
@@ -711,6 +1472,261 @@
           "shortcut": "Urea breakdown (CO(NH₂)₂ + H₂O) ⇒ Ammonia (NH₃)",
           "shortcutWhy": "Everyday-science trigger frequently asked in 2025–2026 GS: bacterial urease converts nitrogen-rich urea into pungent NH₃.",
           "sol": "Bacteria break down urea in urine via the enzyme urease into ammonia (NH₃) and carbon dioxide, producing the characteristic pungent odour."
+        },
+        {
+          "id": "u26m1_g_37434",
+          "subject": "GA",
+          "topic": "Polity",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which Part of the Indian Constitution deals with Citizenship?",
+          "opts": [
+            "Part I",
+            "Part II",
+            "Part III",
+            "Part IV"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Part II (Articles 5–11) deals with Citizenship."
+        },
+        {
+          "id": "u26m1_g_36761",
+          "subject": "GA",
+          "topic": "Geography",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 01",
+          "q": "Which Indian state has the longest mainland coastline?",
+          "opts": [
+            "Tamil Nadu",
+            "Andhra Pradesh",
+            "Maharashtra",
+            "Gujarat"
+          ],
+          "ans": 3,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Gujarat has the longest coastline among Indian states (~1,214.7 km / ~1,600 km under updated surveys), followed by Andhra Pradesh and Tamil Nadu."
+        },
+        {
+          "id": "u26m1_g_37462",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "The Treaty of Purandar (1665) was signed between Chhatrapati Shivaji Maharaj and whom?",
+          "opts": [
+            "Shaista Khan",
+            "Raja Jai Singh I",
+            "Afzal Khan",
+            "Aurangzeb personally"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Raja Jai Singh I (representing Aurangzeb) signed the Treaty of Purandar with Shivaji in 1665."
+        },
+        {
+          "id": "u26m1_g_36859",
+          "subject": "GA",
+          "topic": "General Science",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 02",
+          "q": "Which metal is liquid at standard room temperature?",
+          "opts": [
+            "Gallium",
+            "Mercury",
+            "Sodium",
+            "Cesium"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Mercury (Hg) is the metal that remains liquid at standard room temperature."
+        },
+        {
+          "id": "u26m1_g_37612",
+          "subject": "GA",
+          "topic": "General Science",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which bacteria helps in nitrogen fixation in the root nodules of leguminous plants?",
+          "opts": [
+            "Lactobacillus",
+            "Rhizobium",
+            "E. coli",
+            "Streptococcus"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — General Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Rhizobium converts atmospheric N2 into usable ammonia in legume root nodules."
+        },
+        {
+          "id": "u26m1_g_37553",
+          "subject": "GA",
+          "topic": "Geography & Environment",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which wetland convention was signed in Iran in 1971 for conservation of wetlands of international importance?",
+          "opts": [
+            "Bonn Convention",
+            "Ramsar Convention",
+            "Basel Convention",
+            "Stockholm Convention"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Ramsar Convention (2 Feb 1971, Ramsar, Iran); World Wetlands Day is observed on 2 February."
+        },
+        {
+          "id": "u26m1_g_37522",
+          "subject": "GA",
+          "topic": "Geography & Environment",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "The 'Chipko Movement' (1973) for forest conservation originated in which present-day state?",
+          "opts": [
+            "Himachal Pradesh",
+            "Uttarakhand",
+            "Jharkhand",
+            "Madhya Pradesh"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography & Environment (SSC CGL 2025/26 pattern).\nStep-by-Step: Originated in Chamoli district (Uttarakhand), associated with Gaura Devi, Chandi Prasad Bhatt, and Sunderlal Bahuguna."
+        },
+        {
+          "id": "u26m1_g_37676",
+          "subject": "GA",
+          "topic": "Economics & Static GK",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "What is the 'Cash Reserve Ratio (CRR)'?",
+          "opts": [
+            "Percentage of deposits banks must keep as cash with the RBI",
+            "Percentage of deposits banks keep in gold/G-secs with themselves",
+            "Interest rate charged on personal loans",
+            "Tax on bank profits"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: CRR = cash parked with RBI (earns no interest); SLR = liquid assets kept by banks themselves."
+        },
+        {
+          "id": "u26m1_g_37477",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Which Act introduced 'Dyarchy' in the provinces of British India?",
+          "opts": [
+            "Indian Councils Act 1909",
+            "Government of India Act 1919",
+            "Government of India Act 1935",
+            "Indian Independence Act 1947"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: The Montagu–Chelmsford Reforms (GOI Act 1919) introduced provincial dyarchy; GOI Act 1935 abolished it and introduced provincial autonomy."
+        },
+        {
+          "id": "u26m1_g_36543",
+          "subject": "GA",
+          "topic": "Science",
+          "year": 2027,
+          "shift": "2027 Multi-Statement",
+          "q": "Consider the following statements about human blood:\n1. Red Blood Cells (RBCs) in adult humans lack a nucleus.\n2. Hemoglobin contains Magnesium as its central metal atom.\n3. Platelets play a crucial role in blood clotting.\nWhich of the statements given above are correct?",
+          "opts": [
+            "1 and 2 only",
+            "1 and 3 only",
+            "2 and 3 only",
+            "1, 2 and 3"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Science (SSC CGL 2025/26 pattern).\nStep-by-Step: Statements 1 and 3 are correct. Hemoglobin contains IRON (not Magnesium; Magnesium is in Chlorophyll)."
+        },
+        {
+          "id": "u26m1_g_36949",
+          "subject": "GA",
+          "topic": "Geography",
+          "year": 2027,
+          "shift": "2027 Target Tier-1 · Mock 03",
+          "q": "Which of the following National Parks is famous as the only floating national park in the world, located on Loktak Lake?",
+          "opts": [
+            "Kaziranga National Park",
+            "Keibul Lamjao National Park",
+            "Namdapha National Park",
+            "Dachigam National Park"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Geography (SSC CGL 2025/26 pattern).\nStep-by-Step: Keibul Lamjao National Park in Manipur floats on Loktak Lake and is the natural habitat of the brow-antlered Sangai deer."
+        },
+        {
+          "id": "u26m1_g_37668",
+          "subject": "GA",
+          "topic": "Economics & Static GK",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "In which sport is the 'Santosh Trophy' awarded in India?",
+          "opts": [
+            "Hockey",
+            "Football",
+            "Cricket",
+            "Badminton"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — Economics & Static GK (SSC CGL 2025/26 pattern).\nStep-by-Step: Santosh Trophy & Durand Cup = Football; Ranji/Deodhar = Cricket; Sultan Azlan Shah/Beighton Cup = Hockey."
+        },
+        {
+          "id": "u26m1_g_37473",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who presided over the historic 1907 Surat Session of INC where the Moderate–Extremist split occurred?",
+          "opts": [
+            "Dadabhai Naoroji",
+            "Rash Behari Ghosh",
+            "Bal Gangadhar Tilak",
+            "Gopal Krishna Gokhale"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Rash Behari Ghosh presided over the 1907 Surat Session."
+        },
+        {
+          "id": "u26m1_g_37470",
+          "subject": "GA",
+          "topic": "History",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Who founded the Arya Samaj in Bombay in 1875 and gave the slogan 'Go back to the Vedas'?",
+          "opts": [
+            "Swami Vivekananda",
+            "Swami Dayananda Saraswati",
+            "Atmaram Pandurang",
+            "Jyotirao Phule"
+          ],
+          "ans": 1,
+          "shortcut": "",
+          "sol": "Concept: GA — History (SSC CGL 2025/26 pattern).\nStep-by-Step: Swami Dayananda Saraswati founded Arya Samaj (1875) and wrote Satyarth Prakash."
+        },
+        {
+          "id": "u26m1_g_37410",
+          "subject": "GA",
+          "topic": "Polity",
+          "year": 2027,
+          "shift": "GS Mastery Pack",
+          "q": "Consider the following statements regarding the Vice-President of India:\nStatement I: The Vice-President is the ex-officio Chairman of the Rajya Sabha.\nStatement II: Only elected members of Parliament participate in the election of the Vice-President.\nWhich of the above is/are correct?",
+          "opts": [
+            "Only I",
+            "Only II",
+            "Both I and II",
+            "Neither I nor II"
+          ],
+          "ans": 0,
+          "shortcut": "",
+          "sol": "Concept: GA — Polity (SSC CGL 2025/26 pattern).\nStep-by-Step: Statement I is correct (Article 64). Statement II is incorrect: BOTH elected and nominated members of Parliament vote in the Vice-President's election."
         }
       ]
     }
