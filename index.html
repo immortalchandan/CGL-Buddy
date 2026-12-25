@@ -6237,10 +6237,12 @@ button:hover .v72-kbd {
   }
   .topbar .hud-controls #v72AppearanceBtn,
   .topbar .hud-controls #themeToggleBtn,
-  .topbar .hud-controls #cmdkTriggerBtn {
-    width: 32px !important;
-    height: 32px !important;
+  .topbar .hud-controls #cmdkTopBtn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
     padding: 0 !important;
+    flex-shrink: 0 !important;
   }
 }
 
@@ -9489,7 +9491,7 @@ html, body {
     <div class="brand-cluster">
       <div class="brand-sigil" aria-label="ARISE CGL"><svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" style="display:block;border-radius:inherit;"><defs><linearGradient id="v73BrandGradTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#v73BrandGradTb)"/><path d="M16 6.5L24.5 23.5H20.8L16 13.7L11.2 23.5H7.5L16 6.5Z" fill="#ffffff"/><path d="M12.2 20.5H19.8L18.5 18H13.5L12.2 20.5Z" fill="#c7d2fe"/><circle cx="16" cy="24.2" r="1.4" fill="#a5b4fc"/></svg></div>
       <div>
-        <div class="brand-title">ARISE CGL</div>
+        <div class="brand-title">CGL-Buddy</div>
         <div class="hunter-line">
           <button id="editNameBtn" class="hunter-name-btn" title="Edit Your Name">Aspirant</button>
           <span id="hudRankBadge" class="rank-badge rpg-hidden">E-Rank</span>
@@ -10621,7 +10623,7 @@ html, body {
         <span class="stat-pill mono" id="sniperTimer"><svg class="ico ico-sm" aria-hidden="true"><use href="#ico-clock"/></svg> 0.0s (Target ≤10s)</span>
       </div>
       <div id="sniperQuestionBox">
-        <p class="muted">Click <strong>New Target</strong> to generate an infinite &lt;10-second shortcut challenge.</p>
+        <p class="muted">Click <strong>Next Question</strong> to generate an infinite &lt;10-second shortcut challenge.</p>
       </div>
       <div id="sniperSolBox" class="solution-box" style="display:none;"></div>
     </div>
@@ -13933,7 +13935,7 @@ html, body {
     const passCpt = err <= 5 && wpm >= 27;
     const banner = $('destResultBanner');
     banner.style.display = 'block';
-    banner.innerHTML = `<strong>${passCpt ? '🏆 CPT & DEST Boss Cleared!' : '⌨️ DEST Raid Complete'}</strong><br>Net WPM: <strong>${wpm}</strong> · Key Depressions: <strong>${$('destKeys').textContent}</strong> · Error %: <strong>${err}%</strong> (${err <= 5 ? 'CPT Pass ≤5%' : err <= 20 ? 'UR Pass ≤20%' : 'Retry Needed'}).`;
+    banner.innerHTML = `<strong>${passCpt ? '🏆 CPT & DEST Boss Cleared!' : '⌨️ DEST Session Complete'}</strong><br>Net WPM: <strong>${wpm}</strong> · Key Depressions: <strong>${$('destKeys').textContent}</strong> · Error %: <strong>${err}%</strong> (${err <= 5 ? 'CPT Pass ≤5%' : err <= 20 ? 'UR Pass ≤20%' : 'Retry Needed'}).`;
     awardRewards(passCpt ? 90 : 45, passCpt ? 45 : 20, '⌨️ DEST Raid Logged'); incrementDailyQuest('dq2', 1);
   }
 
@@ -14125,9 +14127,12 @@ html, body {
     }
     if ($('clearMasteredShadowsBtn')) {
       $('clearMasteredShadowsBtn').addEventListener('click', () => {
+        const cnt = state.shadows.filter(s => s.level >= 4).length;
+        if (!cnt) { toast('No mastered mistakes to clear.'); return; }
+        if (!window.confirm(`Permanently clear ${cnt} mastered mistake(s)?`)) return;
         state.shadows = state.shadows.filter(s => s.level < 4);
         saveState(); renderShadowArmy(); renderHud();
-        toast('🧹 Cleared mastered mistakes!');
+        toast(`Cleared ${cnt} mastered mistake(s).`);
       });
     }
     wrap.querySelectorAll('[data-rebattle]').forEach(b => {
@@ -16125,6 +16130,7 @@ ${a} × ${b} + ${c}`,
     if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     _v91LastCustomIds = nextLastIds;
     rg.active = true;
+    rg.isReattempt = false;
     rg.format = tier;
     rg.paperId = null;
     rg.paperTitle = `Custom ${tier === 'T2' ? 'Tier-2' : 'Tier-1'} Mock (${subj} · ${count} Qs)`;
@@ -18633,22 +18639,44 @@ create policy "Users manage own save" on public.hunter_saves
   // 4. OFFICIAL SSC DEST TYPING AUDIT (2,000 KD / 15m + FULL vs HALF MISTAKES)
   // -------------------------------------------------------------------------
   function computeOfficialSscDestAudit(refText, typedText) {
-    const refWords = refText.trim().split(/\s+/).filter(Boolean);
+    const refAll = refText.trim().split(/\s+/).filter(Boolean);
     const typedWords = typedText.trim().split(/\s+/).filter(Boolean);
     const n = typedWords.length;
-    let full = 0, half = 0;
-    for (let i = 0; i < n; i++) {
-      const r = refWords[i] || '';
-      const t = typedWords[i] || '';
-      if (!r) { full++; continue; } // extra word addition
-      if (t === r) continue;
-      if (t.toLowerCase() === r.toLowerCase()) { half++; continue; } // capitalization error = half mistake
-      const rClean = r.replace(/[.,;:!?"'()-]/g, '');
-      const tClean = t.replace(/[.,;:!?"'()-]/g, '');
-      if (tClean.toLowerCase() === rClean.toLowerCase()) { half++; continue; } // punctuation = half mistake
-      full++; // substitution / spelling error = full mistake
+    if (!n) return { full: 0, half: 0, errPct: 0, typedWords: 0 };
+    const cleanW = (w) => w.toLowerCase().replace(/[.,;:!?"'()-]/g, '');
+    const m = Math.min(refAll.length, n + 12);
+    const refWords = refAll.slice(0, m);
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = cleanW(refWords[i]) === cleanW(typedWords[j])
+          ? 1 + dp[i + 1][j + 1]
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
     }
-    // Check double spaces (half mistake each)
+    const ops = [];
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (cleanW(refWords[i]) === cleanW(typedWords[j])) {
+        ops.push({ type: refWords[i] === typedWords[j] ? 'ok' : 'half' });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ type: 'omit' }); i++;
+      } else {
+        ops.push({ type: 'extra' }); j++;
+      }
+    }
+    while (j < n) { ops.push({ type: 'extra' }); j++; }
+    let full = 0, half = 0;
+    for (let k = 0; k < ops.length; k++) {
+      const op = ops[k], nxt = ops[k + 1];
+      if (op.type === 'half') half++;
+      else if (nxt && ((op.type === 'omit' && nxt.type === 'extra') || (op.type === 'extra' && nxt.type === 'omit'))) {
+        full++; k++;
+      } else if (op.type === 'omit' || op.type === 'extra') {
+        full++;
+      }
+    }
     const extraSpaces = (typedText.match(/ {2,}/g) || []).length;
     half += extraSpaces;
     const totalWords = Math.max(1, n);
@@ -20704,8 +20732,10 @@ create policy "Users manage own save" on public.hunter_saves
         const heatHtml = activeOps.map(renderOp).join(' ');
         const totalErr = fullMistakes + 0.5 * halfMistakes;
         const errPct = ((totalErr / Math.max(1, typedWords.length)) * 100).toFixed(2);
+        const cat = (window.state && window.state.category) || localStorage.getItem('cgl_v123_cat') || 'UR';
+        const catLim = cat === 'UR' ? 20 : ((cat === 'OBC' || cat === 'EWS') ? 25 : 30);
         const cptPass = Number(errPct) <= 5.0;
-        const destPass = Number(errPct) <= 20.0;
+        const destPass = Number(errPct) <= catLim;
         outEl.innerHTML = `
           <div class="flex-row" style="flex-wrap:wrap;gap:8px;margin-top:4px;">
             <span class="chip">Words Typed: <strong>${typedWords.length} / ${refWords.length}</strong></span>
@@ -20714,7 +20744,7 @@ create policy "Users manage own save" on public.hunter_saves
             ${trailingOmitted > 0 ? `<span class="chip">Remaining Unattempted: <strong>${trailingOmitted}w</strong></span>` : ''}
             <span class="chip ${cptPass ? 'chip-ok' : 'chip-warn'}">SSC Error %: <strong>${errPct}%</strong></span>
             <span class="chip ${cptPass ? 'chip-ok' : 'chip-bad'}">CPT (≤5%): <strong>${cptPass ? 'PASS' : 'FAIL'}</strong></span>
-            <span class="chip ${destPass ? 'chip-ok' : 'chip-bad'}">DEST UR (≤20%): <strong>${destPass ? 'PASS' : 'FAIL'}</strong></span>
+            <span class="chip ${destPass ? 'chip-ok' : 'chip-bad'}">DEST ${esc(cat)} (≤${catLim}%): <strong>${destPass ? 'PASS' : 'FAIL'}</strong></span>
           </div>
           <div class="v122-dest-heat">${heatHtml}</div>`;
       });
@@ -23188,7 +23218,14 @@ create policy "Users manage own save" on public.hunter_saves
       if ($('owsSpellCheckBtn')) $('owsSpellCheckBtn').addEventListener('click', () => handleSpell(false));
       if ($('owsSpellSkipBtn')) $('owsSpellSkipBtn').addEventListener('click', () => handleSpell(true));
       if (inp) {
-        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSpell(false); });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            if (owsSession.answered) { advanceOwsCard(); return; }
+            handleSpell(false);
+            if ($('owsSpellCheckBtn')) $('owsSpellCheckBtn').disabled = true;
+            if ($('owsSpellSkipBtn')) $('owsSpellSkipBtn').disabled = true;
+          }
+        });
         try { inp.focus(); } catch (_) {}
       }
       return;
@@ -38084,6 +38121,10 @@ html[data-theme="sepia"] .v116-lobby-strip {
         if (!Array.isArray(q.eliminated)) q.eliminated = [];
         if (isNowStruck) {
           if (!q.eliminated.includes(idx)) q.eliminated.push(idx);
+          if (q.userAns === idx) {
+            q.userAns = null;
+            btn.classList.remove('selected');
+          }
         } else {
           q.eliminated = q.eliminated.filter((x) => x !== idx);
         }
@@ -41256,6 +41297,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     let activeMode = 'all';
 
     const extra = document.createElement('div');
+    extra.id = 'v122ReportExtraBar';
     extra.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;width:100%;';
     extra.innerHTML = `
       <button type="button" class="btn btn-sm" id="v122FiltSlow">Slow (≥${slowThresh}s)</button>
@@ -41959,6 +42001,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     // Keyboard Shift+A/B/C/D option strike-through in Topic Practice
     document.addEventListener('keydown', (e) => {
       if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
       const tab = document.getElementById('tab-dungeon');
       if (!tab || !tab.classList.contains('active')) return;
       const idx = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
@@ -42122,7 +42166,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       const traps = Object.entries((window.state && window.state.egoTraps) || {})
         .sort((a, b) => (b[1] || 0) - (a[1] || 0)).slice(0, 3);
       const snap = typeof window.__cglDashSnapshot === 'function' ? window.__cglDashSnapshot() : { attempts: [] };
-      const last = snap.attempts[snap.attempts.length - 1];
+      const last = snap.attempts[0];
       peek.innerHTML = `
         <summary style="cursor:pointer;font-weight:700;font-size:13px;">Exam-Day Pacing &amp; Top Ego-Trap Peek (Click to expand)</summary>
         <div style="margin-top:8px;font-size:12.5px;line-height:1.6;">
@@ -42366,6 +42410,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     aso_mea: 'ASO in MEA / CSS',
     iti: 'Income Tax Inspector (CBDT)',
     excise: 'Central Excise Insp. (Ranchi Zone)',
+    os_cbdt: 'Office Superintendent (CBDT)',
     aao: 'AAO / Paper-III Track',
     ta: 'Tax Assistant (CBIC)'
   };
@@ -42432,11 +42477,15 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       const adjCut = Math.max(210, urCut + catOff);
       const ratio = adjCut / 324;
       const avgOf = (arr, fb) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : fb;
+      const tQ = Math.min(90, Math.round(78 * ratio));
+      const tR = Math.min(90, Math.round(81 * ratio));
+      const tG = Math.min(75, Math.round(45 * ratio));
+      const tE = Math.min(135, Math.max(0, adjCut - tQ - tR - tG));
       const targets = [
-        { k: 'Quant', max: 90, tgt: Math.min(90, Math.round(78 * ratio)), cur: avgOf(secAvg.Quant, 0) },
-        { k: 'Reasoning', max: 90, tgt: Math.min(90, Math.round(81 * ratio)), cur: avgOf(secAvg.Reasoning, 0) },
-        { k: 'English', max: 135, tgt: Math.min(135, Math.round(120 * ratio)), cur: avgOf(secAvg.English, 0) },
-        { k: 'GS', max: 75, tgt: Math.min(75, Math.round(45 * ratio)), cur: avgOf(secAvg.GS, 0) }
+        { k: 'Quant', max: 90, tgt: tQ, cur: avgOf(secAvg.Quant, 0) },
+        { k: 'Reasoning', max: 90, tgt: tR, cur: avgOf(secAvg.Reasoning, 0) },
+        { k: 'English', max: 135, tgt: tE, cur: avgOf(secAvg.English, 0) },
+        { k: 'GS', max: 75, tgt: tG, cur: avgOf(secAvg.GS, 0) }
       ];
       let box = document.getElementById('v125SecAllocWrap');
       if (!box) {
@@ -42580,22 +42629,16 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           }
           if (nb.dataset.qkey !== qKey) {
             nb.dataset.qkey = qKey;
-            const notes = readJ(QNOTES_KEY, {});
+            const existingNote = (window.cglQNotes && typeof window.cglQNotes.get === 'function')
+              ? window.cglQNotes.get(qKey)
+              : (readJ(QNOTES_KEY, {})[qKey] || '');
             nb.innerHTML = `
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="font-size:11.5px;">My 1-Line Shortcut / Trap Note</strong>
-                <span id="v125NoteSaved" class="muted" style="font-size:10.5px;">${notes[qKey] ? 'Saved' : ''}</span>
+                <span id="v125NoteSaved" class="muted" style="font-size:10.5px;">${existingNote ? 'Saved' : ''}</span>
               </div>
-              <input type="text" id="v125NoteInp" class="input" style="width:100%;font-size:12px;padding:5px 8px;" placeholder="e.g. Use ratio 3:4:5 or skip if >45s..." value="${escH(notes[qKey] || '')}">
+              <input type="text" id="v125NoteInp" class="input" style="width:100%;font-size:12px;padding:6px 10px;" placeholder="e.g. Use ratio 3:4:5 or skip if >45s..." value="${escH(existingNote)}">
             `;
-            document.getElementById('v125NoteInp')?.addEventListener('change', (ev) => {
-              const allN = readJ(QNOTES_KEY, {});
-              const val = ev.target.value.trim();
-              if (val) allN[qKey] = val; else delete allN[qKey];
-              writeJ(QNOTES_KEY, allN);
-              const sv = document.getElementById('v125NoteSaved');
-              if (sv) sv.textContent = val ? 'Saved ✓' : 'Cleared';
-            });
           }
         }
       }).observe(dgWrap, { childList: true, subtree: true });
@@ -42639,7 +42682,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     andBar.className = 'v125-and-bar';
     const slowThresh = (rg.format === 'T2' || rg.format === 'T2_OFFICIAL') ? 85 : 55;
     andBar.innerHTML = `
-      <span class="muted" style="font-size:11.5px;font-weight:700;">AND Filters:</span>
+      <span class="muted" style="font-size:11.5px;font-weight:700;">Filters:</span>
       <button type="button" class="btn btn-sm v125-and-chip" data-f="wrong">Wrong</button>
       <button type="button" class="btn btn-sm v125-and-chip" data-f="skipped">Skipped</button>
       <button type="button" class="btn btn-sm v125-and-chip" data-f="marked">Marked</button>
@@ -42650,6 +42693,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         ${rg.sections.map((s, i) => `<option value="${i}">${escH(s.name)}</option>`).join('')}
       </select>
       <span id="v125MatchCnt" class="chip" style="font-size:11px;"></span>
+      <button type="button" class="btn btn-primary btn-sm" id="v127ReattemptProxyBtn">Re-attempt Wrong &amp; Slow</button>
     `;
     if (revList) revList.insertAdjacentElement('beforebegin', andBar);
 
@@ -42686,7 +42730,10 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         return `<div class="glass-soft" id="v125Rev_${r.si}_${r.qi}" style="padding:12px 14px;margin-bottom:10px;">
           <div class="flex-between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px;">
             <div style="font-size:12px;">${badge} <strong>${escH(r.secName)} · Q${r.qi + 1}</strong> · ${q.timeSpent || 0}s ${q._v116Conf ? '· ' + escH(q._v116Conf) : ''}</div>
-            <button type="button" class="btn btn-sm" data-v125-save-sh="${r.si}_${r.qi}">+ Save to Mistakes</button>
+            <div class="flex-row" style="gap:6px;flex-wrap:wrap;">
+              ${q.topic ? `<button type="button" class="btn btn-sm" data-drill-subj="${escH(q.subj || 'Quant')}" data-drill-topic="${escH(q.topic)}">Drill 5 Similar</button>` : ''}
+              <button type="button" class="btn btn-sm" data-v125-save-sh="${r.si}_${r.qi}">+ Save to Mistakes</button>
+            </div>
           </div>
           ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ''}
           <div style="font-weight:600;margin-bottom:6px;">${fmtM(q.q)}</div>
@@ -42772,7 +42819,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           <option value="English">English</option><option value="GS">GS</option><option value="Computer">Computer</option>
         </select>
         <select id="v125ShStatus" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
-          <option value="">All Status</option><option value="due">Due Now</option><option value="mastered">Mastered</option>
+          <option value="">All Status</option><option value="due">Due Now</option><option value="stable">Stable</option><option value="mastered">Mastered</option>
         </select>
         <button type="button" class="btn btn-sm" id="v125ShCsvBtn">Export CSV</button>
       `;
@@ -42910,16 +42957,32 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
   window.__v126SpellDiff = function (typed, target) {
     const a = String(typed || '').trim();
     const b = String(target || '').trim();
-    let out = '';
-    const maxLen = Math.max(a.length, b.length);
-    for (let i = 0; i < maxLen; i++) {
-      const ca = a[i] || '';
-      const cb = b[i] || '';
-      if (ca.toLowerCase() === cb.toLowerCase() && ca) {
-        out += `<span class="v125-diff-ok">${escH(cb)}</span>`;
-      } else if (cb) {
-        out += `<span class="v125-diff-bad">${escH(cb)}</span>`;
+    const m = a.length, n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = a[i].toLowerCase() === b[j].toLowerCase()
+          ? 1 + dp[i + 1][j + 1]
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
       }
+    }
+    const matchedTarget = new Set();
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (a[i].toLowerCase() === b[j].toLowerCase()) {
+        matchedTarget.add(j);
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+    let out = '';
+    for (let k = 0; k < n; k++) {
+      out += matchedTarget.has(k)
+        ? `<span class="v125-diff-ok">${escH(b[k])}</span>`
+        : `<span class="v125-diff-bad">${escH(b[k])}</span>`;
     }
     return out;
   };
@@ -43095,51 +43158,62 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     const rcStage = document.getElementById('rcSuiteStage');
     if (!rcStage) return;
     let extraIdx = 0;
-    new MutationObserver(() => {
+    let activePassage = null;
+
+    const renderExtraCloze = () => {
+      const p = V126_EXTRA_CLOZE[extraIdx % V126_EXTRA_CLOZE.length];
+      extraIdx++;
+      activePassage = p;
+      rcStage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="chip chip-ok">${escH(p.title)}</span>
+          <button type="button" id="v126NextClozeBtn" class="btn btn-sm btn-primary">Next Cloze Passage →</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start;">
+          <div class="glass-soft" style="padding:16px;font-size:14px;line-height:1.8;">${escH(p.passage)}</div>
+          <div>${p.blanks.map((b, bi) => `
+            <div class="glass-soft" style="padding:12px;margin-bottom:8px;">
+              <div style="font-weight:700;margin-bottom:6px;">Blank [${b.num}]</div>
+              <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
+                ${b.opts.map((o, oi) => `<button type="button" class="btn btn-sm" data-v126-cz="${bi}_${oi}">${escH(o)}</button>`).join('')}
+              </div>
+              <div id="v126CzFb_${bi}" style="display:none;margin-top:6px;font-size:12px;"></div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+    };
+
+    if (!rcStage.dataset.v127Delegated) {
+      rcStage.dataset.v127Delegated = '1';
+      rcStage.addEventListener('click', (e) => {
+        if (e.target.closest('#v126NextClozeBtn')) {
+          renderExtraCloze();
+          return;
+        }
+        const optBtn = e.target.closest('[data-v126-cz]');
+        if (optBtn && activePassage) {
+          const [bi, oi] = optBtn.dataset.v126Cz.split('_').map(Number);
+          const b = activePassage.blanks[bi];
+          const fb = document.getElementById(`v126CzFb_${bi}`);
+          if (!b || !fb) return;
+          fb.style.display = 'block';
+          fb.innerHTML = oi === b.ans
+            ? `<span style="color:var(--success);font-weight:700;">✓ Correct!</span> ${escH(b.sol)}`
+            : `<span style="color:var(--danger);font-weight:700;">✕ Correct: ${escH(b.opts[b.ans])}</span> · ${escH(b.sol)}`;
+        }
+      });
+    }
+
+    const ensureNextBtn = () => {
       if (rcStage.querySelector('[id^="clozeFb_"]') && !document.getElementById('v126NextClozeBtn')) {
         const hdr = document.createElement('div');
         hdr.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:8px;';
         hdr.innerHTML = `<button type="button" id="v126NextClozeBtn" class="btn btn-sm btn-primary">Next Cloze Passage →</button>`;
         rcStage.prepend(hdr);
-        document.getElementById('v126NextClozeBtn')?.addEventListener('click', () => {
-          const p = V126_EXTRA_CLOZE[extraIdx % V126_EXTRA_CLOZE.length];
-          extraIdx++;
-          rcStage.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="chip chip-ok">${escH(p.title)}</span>
-              <button type="button" id="v126NextClozeBtn" class="btn btn-sm btn-primary">Next Cloze Passage →</button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;">
-              <div class="glass-soft" style="padding:16px;font-size:14px;line-height:1.8;">${escH(p.passage)}</div>
-              <div>${p.blanks.map((b, bi) => `
-                <div class="glass-soft" style="padding:12px;margin-bottom:8px;">
-                  <div style="font-weight:700;margin-bottom:6px;">Blank [${b.num}]</div>
-                  <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
-                    ${b.opts.map((o, oi) => `<button type="button" class="btn btn-sm" data-v126-cz="${bi}_${oi}">${escH(o)}</button>`).join('')}
-                  </div>
-                  <div id="v126CzFb_${bi}" style="display:none;margin-top:6px;font-size:12px;"></div>
-                </div>`).join('')}
-              </div>
-            </div>`;
-          rcStage.querySelectorAll('[data-v126-cz]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const [bi, oi] = btn.dataset.v126Cz.split('_').map(Number);
-              const b = p.blanks[bi];
-              const fb = document.getElementById(`v126CzFb_${bi}`);
-              if (fb && fb.dataset.locked === '1') return;
-              const ok = oi === b.ans;
-              if (fb) {
-                fb.dataset.locked = '1';
-                btn.parentElement.querySelectorAll('button').forEach(x => { x.disabled = true; });
-                btn.style.borderColor = ok ? 'var(--success)' : 'var(--danger)';
-                fb.style.display = 'block';
-                fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✓ Correct' : '✕ Ans: ' + escH(b.opts[b.ans])}</strong> · ${escH(b.sol)}`;
-              }
-            });
-          });
-        });
       }
-    }).observe(rcStage, { childList: true });
+    };
+    ensureNextBtn();
+    new MutationObserver(ensureNextBtn).observe(rcStage, { childList: true, subtree: true });
   }
 
   function initV126() {
@@ -43154,6 +43228,260 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     document.addEventListener('DOMContentLoaded', () => setTimeout(initV126, 900));
   } else {
     setTimeout(initV126, 900);
+  }
+})();
+</script>
+
+
+<!-- ====================================================================== -->
+<!-- CGL-BUDDY v127: ROUND-7 PREMIUM MINIMALIST POLISH & MULTI-DEVICE FIXES -->
+<!-- ====================================================================== -->
+<style id="v127Styles">
+  /* 1. Premium Minimalist Surface & Typography Calm */
+  #v122ExamDayStrip .v122-strip-box {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #v122ResumeBlockBtn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  /* Keep OWS bank speak buttons crisp & never collapsed across viewports */
+  .v126-bank-speak {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+  /* Fix DEST passage dropdown clipping on mobile 390px */
+  #v104DestSel {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Fix Lobby daily streak pills overflowing on 390px mobile */
+  #rgLobby .v93-days-row,
+  #v93DailyMockCard .flex-row {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Fix Report table horizontal containment on mobile */
+  #rgReport .table-wrap {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Comfortable touch targets on Tablet (OnePlus Pad 3) & Mobile */
+  @media (pointer: coarse), (max-width: 900px) {
+    .btn-sm,
+    .dash-subtab-btn,
+    .v101-pill,
+    #v123CatSel,
+    #v123PostSel,
+    #v124PyqBookSel,
+    #v116LogFreshDest,
+    #v116LogPostDest,
+    #v118LegacyMistakesToggle,
+    #v121PracticeKeysBtn {
+      min-height: 36px !important;
+    }
+    .v124-strike-btn {
+      flex: 0 0 40px !important;
+      min-width: 40px !important;
+      min-height: 38px !important;
+    }
+    /* Single-row horizontally scrollable filter strip on Topic Practice mobile/tablet */
+    #dgQueueFilterWrap {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    #dgQueueFilterWrap > * {
+      flex-shrink: 0 !important;
+    }
+    /* Calm #v121PracticeHud keyboard legend on mobile/tablet */
+    #v121PracticeStats {
+      display: none !important;
+    }
+  }
+  /* Mobile 390px Topbar zero-clip & compact CBT header */
+  @media (max-width: 640px) {
+    header.topbar {
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    .topbar .hud-controls {
+      overflow-x: visible !important;
+      flex-wrap: nowrap !important;
+      justify-content: space-between !important;
+      gap: 4px !important;
+    }
+    .topbar .hud-controls .stat-pill {
+      padding: 0 7px !important;
+      font-size: 11.5px !important;
+    }
+    .topbar .hud-controls #cloudSyncBtn {
+      padding: 0 8px !important;
+      font-size: 11.5px !important;
+    }
+    .topbar .hud-controls .seg-btn {
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+    }
+    #v104DestSel {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    /* Tighten active CBT top chrome on mobile so question + options stay higher */
+    #v116CbtBar {
+      padding: 6px 10px !important;
+      gap: 6px !important;
+    }
+    #rgActive > .card:first-of-type {
+      padding: 10px 12px !important;
+      margin-bottom: 8px !important;
+    }
+  }
+</style>
+
+<script id="v127Round7Polish">
+(function () {
+  'use strict';
+
+  /* 1. Mutually exclusive Wrong/Skipped chips + Re-attempt proxy + Drill 5 Similar delegation in #rgReport */
+  function wireReportV127() {
+    const rep = document.getElementById('rgReport');
+    if (!rep || rep.dataset.v127Wired) return;
+    rep.dataset.v127Wired = '1';
+
+    rep.addEventListener('click', (e) => {
+      // Proxy Re-attempt Wrong & Slow button to legacy handler
+      if (e.target.closest('#v127ReattemptProxyBtn')) {
+        const legacyBtn = document.getElementById('v122ReattemptFilteredBtn');
+        if (legacyBtn) legacyBtn.click();
+        return;
+      }
+      // Prevent mutually exclusive Wrong + Skipped trap in #v125AndFilterBar
+      const chip = e.target.closest('#v125AndFilterBar .v125-and-chip');
+      if (chip) {
+        const f = chip.dataset.f;
+        if (f === 'wrong' || f === 'skipped') {
+          const other = f === 'wrong' ? 'skipped' : 'wrong';
+          const otherBtn = document.querySelector(`#v125AndFilterBar .v125-and-chip[data-f="${other}"]`);
+          if (otherBtn && otherBtn.classList.contains('btn-primary')) {
+            otherBtn.click();
+          }
+        }
+      }
+    }, true);
+  }
+
+  /* 2. Hide #v124SkipBtn when idle or already answered in Topic Practice */
+  function wireSkipVisibilityV127() {
+    const dgWrap = document.getElementById('dgQuestionWrap');
+    if (!dgWrap) return;
+    const syncSkip = () => {
+      const skipBtn = document.getElementById('v124SkipBtn');
+      if (!skipBtn) return;
+      const ds = window.dgState;
+      const answered = !!dgWrap.querySelector('#dgOpts .opt-btn.correct, #dgOpts .opt-btn.wrong');
+      const hasOpts = !!dgWrap.querySelector('#dgOpts .opt-btn');
+      const show = Boolean(ds && ds.active && hasOpts && !answered);
+      skipBtn.style.display = show ? '' : 'none';
+    };
+    new MutationObserver(syncSkip).observe(dgWrap, { childList: true, subtree: true });
+    setTimeout(syncSkip, 400);
+  }
+
+  /* 3. Expand Mistake Vault slice when search/filter is active so matches beyond index 40 appear */
+  function wireFullMistakeFilterV127() {
+    const bar = document.getElementById('v125MistakeBar');
+    if (!bar || bar.dataset.v127FullWired) return;
+    bar.dataset.v127FullWired = '1';
+    const triggerFull = () => {
+      const q = (document.getElementById('v125ShSearch')?.value || '').trim();
+      const sb = document.getElementById('v125ShSubj')?.value || '';
+      const st = document.getElementById('v125ShStatus')?.value || '';
+      if ((q || sb || st) && window.state && Array.isArray(window.state.shadows)) {
+        const total = window.state.shadows.length;
+        if ((window._v122ShadowLimit || 40) < total) {
+          window._v122ShadowLimit = total;
+          if (typeof window.renderShadowArmy === 'function') window.renderShadowArmy();
+        }
+      }
+    };
+    bar.addEventListener('input', triggerFull);
+    bar.addEventListener('change', triggerFull);
+  }
+
+  /* 4. Add speak button inside OWS MCQ feedback state when revealed */
+  function wireOwsMcqAudioV127() {
+    const stage = document.getElementById('owsStageArea');
+    if (!stage || stage.dataset.v127Audio) return;
+    stage.dataset.v127Audio = '1';
+    new MutationObserver(() => {
+      const rev = stage.querySelector('.ows-reveal-box');
+      if (!rev || rev.querySelector('.v125-speak-btn') || rev.querySelector('[data-ows-word]')) return;
+      const bEl = rev.querySelector('b');
+      const word = (bEl && bEl.textContent || '').trim();
+      if (!word || word.length < 2) return;
+      bEl.setAttribute('data-ows-word', word);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm v125-speak-btn';
+      btn.style.cssText = 'margin-left:8px;padding:2px 8px;font-size:12px;';
+      btn.textContent = '🔊';
+      btn.title = `Pronounce ${word}`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = 'en-IN';
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      });
+      bEl.insertAdjacentElement('afterend', btn);
+    }).observe(stage, { childList: true, subtree: true });
+  }
+
+  /* 5. Compact #v123PostSel labels on narrow viewports to avoid mid-word truncation */
+  function polishPostLabelsV127() {
+    const sel = document.getElementById('v123PostSel');
+    if (!sel) return;
+    Array.from(sel.options).forEach(opt => {
+      if (opt.textContent.includes('Central Excise Insp. (Ranchi Zone)')) {
+        opt.textContent = opt.textContent.replace('Central Excise Insp. (Ranchi Zone)', 'Excise Insp. · Ranchi');
+      } else if (opt.textContent.includes('Income Tax Inspector (CBDT)')) {
+        opt.textContent = opt.textContent.replace('Income Tax Inspector (CBDT)', 'Income Tax Insp. (CBDT)');
+      } else if (opt.textContent.includes('Office Superintendent (CBDT)')) {
+        opt.textContent = opt.textContent.replace('Office Superintendent (CBDT)', 'Office Supdt. (CBDT)');
+      }
+    });
+  }
+
+  function initV127() {
+    wireReportV127();
+    wireSkipVisibilityV127();
+    wireFullMistakeFilterV127();
+    wireOwsMcqAudioV127();
+    polishPostLabelsV127();
+    window.addEventListener('cgl:dash-update', () => setTimeout(polishPostLabelsV127, 40));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initV127, 250));
+  } else {
+    setTimeout(initV127, 250);
   }
 })();
 </script>
