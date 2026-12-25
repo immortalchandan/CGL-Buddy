@@ -1,5 +1,5 @@
 {
-  "version": "v154-50papers-3700qs",
+  "version": "v155-63papers-4300qs",
   "papers": [
     {
       "id": "t2_2027_01",
@@ -40,6 +40,16 @@
       "patternGroup": "2027-T2",
       "curatedCount": 150,
       "file": "mocks/t2_2027_04.json"
+    },
+    {
+      "id": "t2_2027_05",
+      "title": "2027 AI New-Pattern Tier-2 · Full Paper V",
+      "subtitle": "Official 150-Q Tier-2 Paper V — 100% unique Qs (0 Pinnacle reuse, 0 duplicates) + 4-part detailed solutions",
+      "tier": "T2",
+      "yearTag": "Tier-2 Official Blueprint",
+      "patternGroup": "2027-T2",
+      "curatedCount": 150,
+      "file": "mocks/t2_2027_05.json"
     },
     {
       "id": "t1_2027_15",
@@ -140,6 +150,26 @@
       "patternGroup": "2027",
       "curatedCount": 100,
       "file": "mocks/t1_2027_24.json"
+    },
+    {
+      "id": "t1_2027_25",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 11",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) 2025/26 Eduquity new pattern — 100% unique Qs + 4-part detailed solutions",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_25.json"
+    },
+    {
+      "id": "t1_2027_26",
+      "title": "2027 AI New-Pattern Tier-1 · Flagship Mock 12",
+      "subtitle": "Full 100-Q (25×4 · 15m/section) 2025/26 Eduquity new pattern — 100% unique Qs + 4-part detailed solutions",
+      "tier": "T1",
+      "yearTag": "2027 AI New Pattern",
+      "patternGroup": "2027",
+      "curatedCount": 100,
+      "file": "mocks/t1_2027_26.json"
     },
     {
       "id": "t1_2027_01",
@@ -496,6 +526,106 @@
       "patternGroup": "REA-SPRINT",
       "curatedCount": 25,
       "file": "mocks/dr_2027_10.json"
+    },
+    {
+      "id": "dq_2027_11",
+      "title": "Daily Quant Sprint 11 · 2027 Pattern",
+      "subtitle": "25-Q Quant sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Quant Sprint",
+      "patternGroup": "QUANT-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dq_2027_11.json"
+    },
+    {
+      "id": "dq_2027_12",
+      "title": "Daily Quant Sprint 12 · 2027 Pattern",
+      "subtitle": "25-Q Quant sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Quant Sprint",
+      "patternGroup": "QUANT-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dq_2027_12.json"
+    },
+    {
+      "id": "dq_2027_13",
+      "title": "Daily Quant Sprint 13 · 2027 Pattern",
+      "subtitle": "25-Q Quant sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Quant Sprint",
+      "patternGroup": "QUANT-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dq_2027_13.json"
+    },
+    {
+      "id": "dq_2027_14",
+      "title": "Daily Quant Sprint 14 · 2027 Pattern",
+      "subtitle": "25-Q Quant sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Quant Sprint",
+      "patternGroup": "QUANT-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dq_2027_14.json"
+    },
+    {
+      "id": "dq_2027_15",
+      "title": "Daily Quant Sprint 15 · 2027 Pattern",
+      "subtitle": "25-Q Quant sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Quant Sprint",
+      "patternGroup": "QUANT-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dq_2027_15.json"
+    },
+    {
+      "id": "dr_2027_11",
+      "title": "Daily Reasoning Sprint 11 · 2027 Pattern",
+      "subtitle": "25-Q Reasoning sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Reasoning Sprint",
+      "patternGroup": "REA-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dr_2027_11.json"
+    },
+    {
+      "id": "dr_2027_12",
+      "title": "Daily Reasoning Sprint 12 · 2027 Pattern",
+      "subtitle": "25-Q Reasoning sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Reasoning Sprint",
+      "patternGroup": "REA-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dr_2027_12.json"
+    },
+    {
+      "id": "dr_2027_13",
+      "title": "Daily Reasoning Sprint 13 · 2027 Pattern",
+      "subtitle": "25-Q Reasoning sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Reasoning Sprint",
+      "patternGroup": "REA-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dr_2027_13.json"
+    },
+    {
+      "id": "dr_2027_14",
+      "title": "Daily Reasoning Sprint 14 · 2027 Pattern",
+      "subtitle": "25-Q Reasoning sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Reasoning Sprint",
+      "patternGroup": "REA-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dr_2027_14.json"
+    },
+    {
+      "id": "dr_2027_15",
+      "title": "Daily Reasoning Sprint 15 · 2027 Pattern",
+      "subtitle": "25-Q Reasoning sprint (15 min · +2 / −0.5) — 100% unique Eduquity Qs + full 4-part solutions",
+      "tier": "T1",
+      "yearTag": "Reasoning Sprint",
+      "patternGroup": "REA-SPRINT",
+      "curatedCount": 25,
+      "file": "mocks/dr_2027_15.json"
     }
   ]
 }

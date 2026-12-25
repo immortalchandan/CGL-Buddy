@@ -1,0 +1,414 @@
+{
+  "id": "dr_2027_14",
+  "title": "Daily Reasoning Sprint 14 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w4_r_trd_004",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Choose the triad following the exact pattern of (7, 6, 46) and (9, 7, 67):",
+          "opts": [
+            "(10, 8, 84)",
+            "(10, 8, 89)",
+            "(10, 8, 86)",
+            "(10, 8, 81)"
+          ],
+          "ans": 0,
+          "shortcut": "a×b + 4 = c ⇒ 10×8+4 = 84.",
+          "sol": "Concept: Verify the candidate rule on both example triads before picking.\nStep-by-Step: Rule c = a×b + 4 matches both examples. For (10, 8): 80 + 4 = 84. Therefore, the correct option is '(10, 8, 84)'.\nExam Shortcut: a×b + 4 = c ⇒ 10×8+4 = 84. — quickly verifies '(10, 8, 84)' under exam pressure.\nCommon Trap: Unverified rules fit only one triad."
+        },
+        {
+          "id": "w4_r_cod_110",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a code language, each letter takes its reverse alphabet value (Z=1, Y=2, …, A=26) plus a fixed bonus of 5 for the whole word. What is the code for 'RIVER'?",
+          "opts": [
+            "65",
+            "77",
+            "72",
+            "68"
+          ],
+          "ans": 3,
+          "shortcut": "Σ(27−pos) + 5 = 68.",
+          "sol": "Concept: Reverse position of any letter = 27 − forward position (A=1..Z=26).\nStep-by-Step: Sum of reverse values of RIVER = 63. Add bonus 5 ⇒ 68.\nExam Shortcut: Σ(27−pos) + 5 = 68. — quickly verifies '68' under exam pressure.\nCommon Trap: Using forward alphabet sums gives the wrong total."
+        },
+        {
+          "id": "w4_r_br_197",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "pattern": "2027 Eduquity · Blood Relations",
+          "q": "B is the wife of C. C is the brother of D. E is the daughter of D. How is B related to E?",
+          "opts": [
+            "Sister",
+            "Aunt",
+            "Mother",
+            "Grandmother"
+          ],
+          "ans": 1,
+          "shortcut": "B is wife of E's father's brother ⇒ Aunt.",
+          "sol": "Concept: Build a quick top-down family tree marking generation & gender.\nStep-by-Step: Trace step by step: B is wife of E's father's brother ⇒ Aunt.\nExam Shortcut: B is wife of E's father's brother ⇒ Aunt.\nCommon Trap: Stop assuming unspecified genders or swapping maternal/paternal sides."
+        },
+        {
+          "id": "w4_r_clk_135",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "Find the smaller angle (in degrees) between the hour and minute hands of an analog clock at 05:20.",
+          "opts": [
+            "40°",
+            "47.5°",
+            "55°",
+            "30°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(5) − 5.5(20)| = 40° → min = 40°.",
+          "sol": "Concept: Clock angle formula: θ = |30H − 5.5M|; choose 360° − θ if > 180°.\nStep-by-Step: θ = |150 − 110| = 40°. Smaller angle = 40°.\nExam Shortcut: |30(5) − 5.5(20)| = 40° → min = 40°.\nCommon Trap: Ignoring the hour hand's 0.5°/min drift gives an incorrect angle."
+        },
+        {
+          "id": "w4_r_clk_133",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "Find the smaller angle (in degrees) between the hour and minute hands of an analog clock at 04:10.",
+          "opts": [
+            "60°",
+            "65°",
+            "72.5°",
+            "80°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(4) − 5.5(10)| = 65° → min = 65°.",
+          "sol": "Concept: Clock angle formula: θ = |30H − 5.5M|; choose 360° − θ if > 180°.\nStep-by-Step: θ = |120 − 55| = 65°. Smaller angle = 65°.\nExam Shortcut: |30(4) − 5.5(10)| = 65° → min = 65°.\nCommon Trap: Ignoring the hour hand's 0.5°/min drift gives an incorrect angle."
+        },
+        {
+          "id": "w4_r_rnk_173",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a row of 54 candidates, Ananya stands 11th from the left end. What is her rank from the right end?",
+          "opts": [
+            "45th",
+            "43th",
+            "47th",
+            "44th"
+          ],
+          "ans": 3,
+          "shortcut": "54 − 11 + 1 = 44th.",
+          "sol": "Concept: Total = Left + Right − 1 ⇒ Right = Total − Left + 1.\nStep-by-Step: Right = 54 − 11 + 1 = 44th.\nExam Shortcut: 54 − 11 + 1 = 44th. — quickly verifies '44th' under exam pressure.\nCommon Trap: Computing 54−11=43 forgets Ananya herself is counted from both ends."
+        },
+        {
+          "id": "w4_r_dir_151",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A courier rides 5 km South, makes a 90° turn toward West, and rides another 12 km. What is his shortest straight-line distance from the start?",
+          "opts": [
+            "17 km",
+            "11 km",
+            "13 km",
+            "16 km"
+          ],
+          "ans": 2,
+          "shortcut": "Triplet (5, 12) ⇒ 13 km.",
+          "sol": "Concept: Perpendicular legs form a right triangle; shortest distance = √(x² + y²).\nStep-by-Step: d = √(5² + 12²) = √169 = 13 km.\nExam Shortcut: Triplet (5, 12) ⇒ 13 km. — quickly verifies '13 km' under exam pressure.\nCommon Trap: Adding 5+12=17 km gives total path walked, not displacement."
+        },
+        {
+          "id": "w4_r_nsc_060",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the missing next term: -1, 6, 25, 62, 123, ?",
+          "opts": [
+            "217",
+            "220",
+            "214",
+            "210"
+          ],
+          "ans": 2,
+          "shortcut": "n³ + (-2) at n=6 ⇒ 216+(-2) = 214.",
+          "sol": "Concept: Recognize shifted perfect cubes n³ ± k.\nStep-by-Step: Every term equals n³ + (-2) for n = 1..5. At n = 6: 216 + (-2) = 214. Verify '214' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n³ + (-2) at n=6 ⇒ 216+(-2) = 214.\nCommon Trap: Don't misread 6³ as 36 or 196."
+        },
+        {
+          "id": "w4_r_dic_210",
+          "subject": "Reasoning",
+          "topic": "Dice & Cubes",
+          "pattern": "2027 Eduquity · Dice & Cubes",
+          "q": "Two views of a standard six-faced die show faces (6, 2, 5) and (6, 4, 1) (listed clockwise from the common face 6). Which face lies OPPOSITE 2?",
+          "opts": [
+            "1",
+            "3",
+            "4",
+            "2"
+          ],
+          "ans": 2,
+          "shortcut": "Rotate clockwise from 6: 2 ↔ 4.",
+          "sol": "Concept: Single-common-face rule: list both views clockwise from the common face and pair corresponding positions.\nStep-by-Step: View 1: 6→2→5. View 2: 6→4→1. Pairing gives 2 opposite 4.\nExam Shortcut: Rotate clockwise from 6: 2 ↔ 4.\nCommon Trap: Listing one view anticlockwise flips the opposite pairs."
+        },
+        {
+          "id": "w4_r_clk_140",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "Find the smaller angle (in degrees) between the hour and minute hands of an analog clock at 08:40.",
+          "opts": [
+            "27.5°",
+            "0°",
+            "20°",
+            "35°"
+          ],
+          "ans": 2,
+          "shortcut": "|30(8) − 5.5(40)| = 20° → min = 20°.",
+          "sol": "Concept: Clock angle formula: θ = |30H − 5.5M|; choose 360° − θ if > 180°.\nStep-by-Step: θ = |240 − 220| = 20°. Smaller angle = 20°.\nExam Shortcut: |30(8) − 5.5(40)| = 20° → min = 20°.\nCommon Trap: Ignoring the hour hand's 0.5°/min drift gives an incorrect angle."
+        },
+        {
+          "id": "w4_r_nsc_062",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "pattern": "2027 Eduquity · Number Series",
+          "q": "Find the missing next term: 2, 9, 28, 65, 126, ?",
+          "opts": [
+            "217",
+            "220",
+            "213",
+            "223"
+          ],
+          "ans": 0,
+          "shortcut": "n³ + (1) at n=6 ⇒ 216+(1) = 217.",
+          "sol": "Concept: Recognize shifted perfect cubes n³ ± k.\nStep-by-Step: Every term equals n³ + (1) for n = 1..5. At n = 6: 216 + (1) = 217. Verify '217' satisfies every condition stated in the stem before moving to the next question.\nExam Shortcut: n³ + (1) at n=6 ⇒ 216+(1) = 217.\nCommon Trap: Don't misread 6³ as 36 or 196."
+        },
+        {
+          "id": "w4_r_cod_096",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a code language, each letter takes its reverse alphabet value (Z=1, Y=2, …, A=26) plus a fixed bonus of 6 for the whole word. What is the code for 'DREAM'?",
+          "opts": [
+            "104",
+            "100",
+            "97",
+            "47"
+          ],
+          "ans": 1,
+          "shortcut": "Σ(27−pos) + 6 = 100.",
+          "sol": "Concept: Reverse position of any letter = 27 − forward position (A=1..Z=26).\nStep-by-Step: Sum of reverse values of DREAM = 94. Add bonus 6 ⇒ 100.\nExam Shortcut: Σ(27−pos) + 6 = 100. — quickly verifies '100' under exam pressure.\nCommon Trap: Using forward alphabet sums gives the wrong total."
+        },
+        {
+          "id": "w4_r_clk_137",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "Find the smaller angle (in degrees) between the hour and minute hands of an analog clock at 06:10.",
+          "opts": [
+            "132.5°",
+            "125°",
+            "120°",
+            "140°"
+          ],
+          "ans": 1,
+          "shortcut": "|30(6) − 5.5(10)| = 125° → min = 125°.",
+          "sol": "Concept: Clock angle formula: θ = |30H − 5.5M|; choose 360° − θ if > 180°.\nStep-by-Step: θ = |180 − 55| = 125°. Smaller angle = 125°.\nExam Shortcut: |30(6) − 5.5(10)| = 125° → min = 125°.\nCommon Trap: Ignoring the hour hand's 0.5°/min drift gives an incorrect angle."
+        },
+        {
+          "id": "w4_r_ls_033",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "pattern": "2027 Eduquity · Letter Series",
+          "q": "Find the next letter-cluster in the series: IKN, KMP, MOR, OQT, ?",
+          "opts": [
+            "PRU",
+            "QSV",
+            "SUX",
+            "RTW"
+          ],
+          "ans": 1,
+          "shortcut": "Each letter shifts +2 (mod 26) ⇒ QSV.",
+          "sol": "Concept: Convert each letter to A=1..Z=26 position and track constant cyclic step.\nStep-by-Step: Constant step +2 per letter: OQT + 2 → QSV.\nExam Shortcut: Each letter shifts +2 (mod 26) ⇒ QSV.\nCommon Trap: Wrap cleanly past Z back to A (mod 26)."
+        },
+        {
+          "id": "w4_r_trds_011",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Select the set sharing the relationship of (8, 2, 68) and (9, 4, 97):",
+          "opts": [
+            "(11, 3, 137)",
+            "(11, 3, 130)",
+            "(11, 3, 128)",
+            "(11, 3, 134)"
+          ],
+          "ans": 1,
+          "shortcut": "a² + b² = c ⇒ 11²+3² = 130.",
+          "sol": "Concept: Test square-sum pattern a² + b² = c on both sample sets.\nStep-by-Step: (11)² + (3)² = 121 + 9 = 130. Therefore, the correct option is '(11, 3, 130)'.\nExam Shortcut: a² + b² = c ⇒ 11²+3² = 130. — quickly verifies '(11, 3, 130)' under exam pressure.\nCommon Trap: Multiplying (a+b)² adds an extra 2ab term."
+        },
+        {
+          "id": "w4_r_syl_234",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Syllogism",
+          "q": "Statements: All cups are bowls. All bowls are plates. Which conclusion definitely follows?",
+          "opts": [
+            "No plate is a cup",
+            "All plates are cups",
+            "Some plates are cups",
+            "Some cups are not plates"
+          ],
+          "ans": 2,
+          "shortcut": "All A are C ⇒ Some C are A always holds.",
+          "sol": "Concept: Draw minimal overlapping Venn circles; reject conclusions that fail in ANY valid diagram.\nStep-by-Step: By Venn logic: All A are C ⇒ Some C are A always holds. Hence 'Some plates are cups'.\nExam Shortcut: All A are C ⇒ Some C are A always holds.\nCommon Trap: Assuming the converse of 'All A are B' is the #1 syllogism error."
+        },
+        {
+          "id": "w4_r_ls_041",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "pattern": "2027 Eduquity · Letter Series",
+          "q": "Find the next letter-cluster in the series: QSV, SUX, UWZ, WYB, ?",
+          "opts": [
+            "ACF",
+            "YAD",
+            "ZBE",
+            "XZC"
+          ],
+          "ans": 1,
+          "shortcut": "Each letter shifts +2 (mod 26) ⇒ YAD.",
+          "sol": "Concept: Convert each letter to A=1..Z=26 position and track constant cyclic step.\nStep-by-Step: Constant step +2 per letter: WYB + 2 → YAD.\nExam Shortcut: Each letter shifts +2 (mod 26) ⇒ YAD.\nCommon Trap: Wrap cleanly past Z back to A (mod 26)."
+        },
+        {
+          "id": "w4_r_op_077",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "pattern": "2027 Eduquity · Mathematical Operations",
+          "q": "If '+' means '÷', '×' means '−', '÷' means '+', and '−' means '×', evaluate: 28 + 4 − 6 ÷ 6 × 1",
+          "opts": [
+            "52",
+            "47",
+            "45",
+            "50"
+          ],
+          "ans": 1,
+          "shortcut": "Rewrite: 28÷4×6+6−1 = 47.",
+          "sol": "Concept: Substitute every operator FIRST, then strictly apply BODMAS.\nStep-by-Step: 28 ÷ 4 = 7; × 6 = 42; + 6 − 1 = 47.\nExam Shortcut: Rewrite: 28÷4×6+6−1 = 47. — quickly verifies '47' under exam pressure.\nCommon Trap: Evaluating left-to-right ignores multiplication/division priority."
+        },
+        {
+          "id": "w4_r_dir_154",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "pattern": "2027 Eduquity · Direction Sense",
+          "q": "A courier rides 12 km East, makes a 90° turn toward South, and rides another 16 km. What is his shortest straight-line distance from the start?",
+          "opts": [
+            "18 km",
+            "20 km",
+            "23 km",
+            "28 km"
+          ],
+          "ans": 1,
+          "shortcut": "Triplet (12, 16) ⇒ 20 km.",
+          "sol": "Concept: Perpendicular legs form a right triangle; shortest distance = √(x² + y²).\nStep-by-Step: d = √(12² + 16²) = √400 = 20 km.\nExam Shortcut: Triplet (12, 16) ⇒ 20 km. — quickly verifies '20 km' under exam pressure.\nCommon Trap: Adding 12+16=28 km gives total path walked, not displacement."
+        },
+        {
+          "id": "w4_r_cod_103",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "pattern": "2027 Eduquity · Coding-Decoding",
+          "q": "In a code language, each letter takes its reverse alphabet value (Z=1, Y=2, …, A=26) plus a fixed bonus of 3 for the whole word. What is the code for 'KNIFE'?",
+          "opts": [
+            "93",
+            "97",
+            "48",
+            "90"
+          ],
+          "ans": 0,
+          "shortcut": "Σ(27−pos) + 3 = 93.",
+          "sol": "Concept: Reverse position of any letter = 27 − forward position (A=1..Z=26).\nStep-by-Step: Sum of reverse values of KNIFE = 90. Add bonus 3 ⇒ 93.\nExam Shortcut: Σ(27−pos) + 3 = 93. — quickly verifies '93' under exam pressure.\nCommon Trap: Using forward alphabet sums gives the wrong total."
+        },
+        {
+          "id": "w4_r_cal_119",
+          "subject": "Reasoning",
+          "topic": "Calendar & Dates",
+          "pattern": "2027 Eduquity · Calendar & Dates",
+          "q": "If 09 January 2026 falls on a Friday, what day of the week falls exactly 106 days later?",
+          "opts": [
+            "Wednesday",
+            "Monday",
+            "Saturday",
+            "Tuesday"
+          ],
+          "ans": 2,
+          "shortcut": "106 mod 7 = 1 odd days ⇒ Saturday.",
+          "sol": "Concept: Divide day offset by 7; only the remainder shifts the weekday.\nStep-by-Step: 106 = 7×15 + 1. Shift 1 days forward from Friday → Saturday.\nExam Shortcut: 106 mod 7 = 1 odd days ⇒ Saturday.\nCommon Trap: Counting months as 30 days blindly introduces off-by-one errors."
+        },
+        {
+          "id": "w4_r_trdm_017",
+          "subject": "Reasoning",
+          "topic": "Number Triad Analogy",
+          "pattern": "2027 Eduquity · Number Triad Analogy",
+          "q": "Identify the triad obeying the rule of (5, 3, 16) and (7, 4, 22):",
+          "opts": [
+            "(9, 5, 28)",
+            "(9, 5, 32)",
+            "(9, 5, 30)",
+            "(9, 5, 26)"
+          ],
+          "ans": 0,
+          "shortcut": "(a + b)×2 = c ⇒ (9+5)×2 = 28.",
+          "sol": "Concept: Check constant multiplier on (a + b) across both pairs.\nStep-by-Step: (9 + 5) × 2 = 28. Therefore, the correct option is '(9, 5, 28)'.\nExam Shortcut: (a + b)×2 = c ⇒ (9+5)×2 = 28.\nCommon Trap: Check subtraction vs addition inside parentheses first."
+        },
+        {
+          "id": "w4_r_clk_141",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "pattern": "2027 Eduquity · Clocks",
+          "q": "Find the smaller angle (in degrees) between the hour and minute hands of an analog clock at 09:20.",
+          "opts": [
+            "160°",
+            "167.5°",
+            "150°",
+            "175°"
+          ],
+          "ans": 0,
+          "shortcut": "|30(9) − 5.5(20)| = 160° → min = 160°.",
+          "sol": "Concept: Clock angle formula: θ = |30H − 5.5M|; choose 360° − θ if > 180°.\nStep-by-Step: θ = |270 − 110| = 160°. Smaller angle = 160°.\nExam Shortcut: |30(9) − 5.5(20)| = 160° → min = 160°.\nCommon Trap: Ignoring the hour hand's 0.5°/min drift gives an incorrect angle."
+        },
+        {
+          "id": "w4_r_syl_241",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "pattern": "2027 Eduquity · Syllogism",
+          "q": "Statements: No glass is wood. All mirrors are glass. Which conclusion definitely follows?",
+          "opts": [
+            "All glass are mirrors",
+            "Some mirrors are wood",
+            "No mirror is wood",
+            "All wood are mirrors"
+          ],
+          "ans": 2,
+          "shortcut": "Mirrors lie fully inside glass, disjoint from wood.",
+          "sol": "Concept: Draw minimal overlapping Venn circles; reject conclusions that fail in ANY valid diagram.\nStep-by-Step: By Venn logic: Mirrors lie fully inside glass, disjoint from wood. Hence 'No mirror is wood'.\nExam Shortcut: Mirrors lie fully inside glass, disjoint from wood.\nCommon Trap: Assuming the converse of 'All A are B' is the #1 syllogism error."
+        },
+        {
+          "id": "w4_r_rnk_172",
+          "subject": "Reasoning",
+          "topic": "Order & Ranking",
+          "pattern": "2027 Eduquity · Order & Ranking",
+          "q": "In a row of 52 candidates, Ananya stands 9th from the left end. What is her rank from the right end?",
+          "opts": [
+            "43th",
+            "47th",
+            "45th",
+            "44th"
+          ],
+          "ans": 3,
+          "shortcut": "52 − 9 + 1 = 44th.",
+          "sol": "Concept: Total = Left + Right − 1 ⇒ Right = Total − Left + 1.\nStep-by-Step: Right = 52 − 9 + 1 = 44th.\nExam Shortcut: 52 − 9 + 1 = 44th. — quickly verifies '44th' under exam pressure.\nCommon Trap: Computing 52−9=43 forgets Ananya herself is counted from both ends."
+        }
+      ]
+    }
+  ]
+}

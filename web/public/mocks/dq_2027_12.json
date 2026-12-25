@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_12",
+  "title": "Daily Quant Sprint 12 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w4_q_rho_231",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 20 cm and 48 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "500 cm²",
+            "960 cm²",
+            "68 cm²",
+            "480 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "½×20×48 = 480 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 20 × 48 = 480 cm².\nExam Shortcut: ½×20×48 = 480 cm². — quickly verifies '480 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 960 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_alg2_155",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x − 1/x = 7, calculate the exact value of x² + 1/x².",
+          "opts": [
+            "53",
+            "47",
+            "49",
+            "51"
+          ],
+          "ans": 3,
+          "shortcut": "k² + 2 = 7² + 2 = 51.",
+          "sol": "Concept: Squaring (x − 1/x) yields x² + 1/x² − 2 = k² ⇒ x² + 1/x² = k² + 2.\nStep-by-Step: x² + 1/x² = 7² + 2 = 49 + 2 = 51.\nExam Shortcut: k² + 2 = 7² + 2 = 51. — quickly verifies '51' under exam pressure.\nCommon Trap: Subtracting 2 gives 47, which is for x + 1/x = 7."
+        },
+        {
+          "id": "w4_q_chd_257",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "A chord lies 15 cm from the centre of a circle of radius 25 cm. What is the FULL length of this chord?",
+          "opts": [
+            "40 cm",
+            "20 cm",
+            "50 cm",
+            "38 cm"
+          ],
+          "ans": 0,
+          "shortcut": "Half = √(25²−15²) = 20 ⇒ Full = 40 cm.",
+          "sol": "Concept: Perpendicular from the centre bisects the chord; use Pythagoras then DOUBLE the result.\nStep-by-Step: Half-chord = √(625 − 225) = 20 cm. Full chord = 2 × 20 = 40 cm.\nExam Shortcut: Half = √(25²−15²) = 20 ⇒ Full = 40 cm.\nCommon Trap: Stopping at 20 cm returns only half the chord length."
+        },
+        {
+          "id": "w4_q_ud_164",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 3^131.",
+          "opts": [
+            "7",
+            "1",
+            "9",
+            "4"
+          ],
+          "ans": 0,
+          "shortcut": "131 mod 4 = 3 ⇒ 3^3 ends in 7.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 131 by 4 → remainder 3. Unit digit of 3^3 = 7.\nExam Shortcut: 131 mod 4 = 3 ⇒ 3^3 ends in 7.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_hem_237",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "pattern": "2027 Eduquity · Mensuration 3D",
+          "q": "Calculate the TOTAL surface area (in cm²) of a solid hemisphere of radius 14 cm. (Use π = 22/7)",
+          "opts": [
+            "2002 cm²",
+            "2464 cm²",
+            "1232 cm²",
+            "1848 cm²"
+          ],
+          "ans": 3,
+          "shortcut": "TSA = 3πr² = 3×(22/7)×14² = 1848 cm².",
+          "sol": "Concept: Solid hemisphere TSA = Curved surface (2πr²) + flat circular base (πr²) = 3πr².\nStep-by-Step: 3 × (22/7) × 14 × 14 = 1848 cm².\nExam Shortcut: TSA = 3πr² = 3×(22/7)×14² = 1848 cm².\nCommon Trap: Using 2πr² = 1232 cm² misses the circular base face."
+        },
+        {
+          "id": "w4_q_alg2_157",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x − 1/x = 9, calculate the exact value of x² + 1/x².",
+          "opts": [
+            "81",
+            "83",
+            "79",
+            "85"
+          ],
+          "ans": 1,
+          "shortcut": "k² + 2 = 9² + 2 = 83.",
+          "sol": "Concept: Squaring (x − 1/x) yields x² + 1/x² − 2 = k² ⇒ x² + 1/x² = k² + 2.\nStep-by-Step: x² + 1/x² = 9² + 2 = 81 + 2 = 83.\nExam Shortcut: k² + 2 = 9² + 2 = 83. — quickly verifies '83' under exam pressure.\nCommon Trap: Subtracting 2 gives 79, which is for x + 1/x = 9."
+        },
+        {
+          "id": "w4_q_ud_177",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 9^142.",
+          "opts": [
+            "3",
+            "1",
+            "8",
+            "5"
+          ],
+          "ans": 1,
+          "shortcut": "142 mod 4 = 2 ⇒ 9^2 ends in 1.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 142 by 4 → remainder 2. Unit digit of 9^2 = 1.\nExam Shortcut: 142 mod 4 = 2 ⇒ 9^2 ends in 1.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_rtm_109",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Find the exact positive mean proportional between 12 and 48.",
+          "opts": [
+            "23",
+            "30",
+            "26",
+            "24"
+          ],
+          "ans": 3,
+          "shortcut": "√(12×48) = √576 = 24.",
+          "sol": "Concept: Mean proportional between a and b is √(a·b).\nStep-by-Step: a·b = 12 × 48 = 576. Taking square root gives 24.\nExam Shortcut: √(12×48) = √576 = 24. — quickly verifies '24' under exam pressure.\nCommon Trap: Computing arithmetic mean (12+48)/2 = 30 confuses mean proportional with average."
+        },
+        {
+          "id": "w4_q_avg_130",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "The average weight of 8 crew members rises by 2.5 kg when a member weighing 62 kg is replaced by a newcomer. What is the newcomer's weight?",
+          "opts": [
+            "86 kg",
+            "64.5 kg",
+            "82 kg",
+            "80 kg"
+          ],
+          "ans": 2,
+          "shortcut": "62 + (8×2.5) = 82 kg.",
+          "sol": "Concept: Newcomer weight = Outgoing weight + (Group size × Average increase).\nStep-by-Step: Total weight gain = 8 × 2.5 = 20 kg. Newcomer = 62 + 20 = 82 kg.\nExam Shortcut: 62 + (8×2.5) = 82 kg. — quickly verifies '82 kg' under exam pressure.\nCommon Trap: Adding only +2.5 kg ignores that ALL 8 people share the higher average."
+        },
+        {
+          "id": "w4_q_bs_070",
+          "subject": "Quant",
+          "topic": "Boats & Streams",
+          "pattern": "2027 Eduquity · Boats & Streams",
+          "q": "A motorboat travels at 21 km/h in still water against a river current of 3 km/h. What is the TOTAL time for a round trip to a jetty 144 km downstream and back?",
+          "opts": [
+            "15 h",
+            "14 h",
+            "12.5 h",
+            "13.71 h"
+          ],
+          "ans": 1,
+          "shortcut": "T = 144/24 + 144/18 = 14 h.",
+          "sol": "Concept: Downstream speed = b + s; Upstream speed = b − s. Sum both leg times.\nStep-by-Step: Downstream = 24 km/h (6 h). Upstream = 18 km/h (8 h). Total = 14 h.\nExam Shortcut: T = 144/24 + 144/18 = 14 h. — quickly verifies '14 h' under exam pressure.\nCommon Trap: Computing 2d/b = 13.71 h assumes the current cancels out—it always adds net delay."
+        },
+        {
+          "id": "w4_q_rho_226",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 10 cm and 24 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "240 cm²",
+            "34 cm²",
+            "120 cm²",
+            "130 cm²"
+          ],
+          "ans": 2,
+          "shortcut": "½×10×24 = 120 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 10 × 24 = 120 cm².\nExam Shortcut: ½×10×24 = 120 cm². — quickly verifies '120 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 240 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_pl2_124",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 22% on the first and loses 22% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "4.84% loss",
+            "9.68% loss",
+            "4.84% gain",
+            "0% (no profit, no loss)"
+          ],
+          "ans": 0,
+          "shortcut": "Same SP & ±22% ⇒ ALWAYS 22²/100 = 4.84% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(22)²/100 = −4.84% ⇒ 4.84% loss.\nExam Shortcut: Same SP & ±22% ⇒ ALWAYS 22²/100 = 4.84% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        },
+        {
+          "id": "w4_q_alg3_147",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 6, find the exact value of x³ + 1/x³.",
+          "opts": [
+            "216",
+            "198",
+            "234",
+            "192"
+          ],
+          "ans": 1,
+          "shortcut": "k³ − 3k = 6³ − 3(6) = 198.",
+          "sol": "Concept: Algebraic identity: (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x).\nStep-by-Step: x³ + 1/x³ = 6³ − 3×6 = 216 − 18 = 198.\nExam Shortcut: k³ − 3k = 6³ − 3(6) = 198. — quickly verifies '198' under exam pressure.\nCommon Trap: Adding +3k applies only when the given equation is x − 1/x = k."
+        },
+        {
+          "id": "w4_q_rho_234",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 16 cm and 28 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "240 cm²",
+            "224 cm²",
+            "44 cm²",
+            "448 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "½×16×28 = 224 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 16 × 28 = 224 cm².\nExam Shortcut: ½×16×28 = 224 cm². — quickly verifies '224 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 448 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_mp_005",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A trader marks his inventory 40% above cost price and allows a festival discount of 25%. Find his net profit percentage.",
+          "opts": [
+            "15%",
+            "5%",
+            "3.5%",
+            "7.5%"
+          ],
+          "ans": 1,
+          "shortcut": "40 − 25 − (40×25)/100 = 5%.",
+          "sol": "Concept: Successive change formula: net% = m − d − (m·d)/100.\nStep-by-Step: Assume CP = 100. MP = 140. SP = 140×0.75 = 105. Net profit = 5%.\nExam Shortcut: 40 − 25 − (40×25)/100 = 5%. — quickly verifies '5%' under exam pressure.\nCommon Trap: Subtracting 40−25=15% forgets the discount applies on MP, not CP."
+        },
+        {
+          "id": "w4_q_pip_057",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 14 h and 21 h respectively, while drain pipe R empties it in 42 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "8.4 h",
+            "11.5 h",
+            "9.5 h",
+            "21/2 h"
+          ],
+          "ans": 3,
+          "shortcut": "Net = 3+2−1 = 4 u/h ⇒ 42/4 = 21/2 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(14,21,42) = 42 u. Rates: P=+3, Q=+2, R=−1. Net = 4 u/h. Time = 42/4 = 21/2 h.\nExam Shortcut: Net = 3+2−1 = 4 u/h ⇒ 42/4 = 21/2 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_inr_212",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Find the inradius (r, in cm) of a right-angled triangle whose sides measure 7 cm, 24 cm, and hypotenuse 25 cm.",
+          "opts": [
+            "3 cm",
+            "4 cm",
+            "5 cm",
+            "12.5 cm"
+          ],
+          "ans": 0,
+          "shortcut": "r = (a + b − c)/2 = (7+24−25)/2 = 3 cm.",
+          "sol": "Concept: In any right triangle, inradius r = (base + perpendicular − hypotenuse) / 2.\nStep-by-Step: r = (7 + 24 − 25) / 2 = 6/2 = 3 cm.\nExam Shortcut: r = (a + b − c)/2 = (7+24−25)/2 = 3 cm.\nCommon Trap: Taking hypotenuse/2 = 12.5 cm gives the circumradius R, not inradius r."
+        },
+        {
+          "id": "w4_q_rho_227",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 12 cm and 16 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "192 cm²",
+            "96 cm²",
+            "28 cm²",
+            "108 cm²"
+          ],
+          "ans": 1,
+          "shortcut": "½×12×16 = 96 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 12 × 16 = 96 cm².\nExam Shortcut: ½×12×16 = 96 cm². — quickly verifies '96 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 192 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_rho_230",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 18 cm and 24 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "234 cm²",
+            "42 cm²",
+            "216 cm²",
+            "432 cm²"
+          ],
+          "ans": 2,
+          "shortcut": "½×18×24 = 216 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 18 × 24 = 216 cm².\nExam Shortcut: ½×18×24 = 216 cm². — quickly verifies '216 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 432 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_pl2_118",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 10% on the first and loses 10% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "2% loss",
+            "1% gain",
+            "1% loss",
+            "0% (no profit, no loss)"
+          ],
+          "ans": 2,
+          "shortcut": "Same SP & ±10% ⇒ ALWAYS 10²/100 = 1% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(10)²/100 = −1% ⇒ 1% loss.\nExam Shortcut: Same SP & ±10% ⇒ ALWAYS 10²/100 = 1% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        },
+        {
+          "id": "w4_q_avg_133",
+          "subject": "Quant",
+          "topic": "Averages",
+          "pattern": "2027 Eduquity · Averages",
+          "q": "The average weight of 15 crew members rises by 1.2 kg when a member weighing 64 kg is replaced by a newcomer. What is the newcomer's weight?",
+          "opts": [
+            "65.2 kg",
+            "80 kg",
+            "82 kg",
+            "86 kg"
+          ],
+          "ans": 2,
+          "shortcut": "64 + (15×1.2) = 82 kg.",
+          "sol": "Concept: Newcomer weight = Outgoing weight + (Group size × Average increase).\nStep-by-Step: Total weight gain = 15 × 1.2 = 18 kg. Newcomer = 64 + 18 = 82 kg.\nExam Shortcut: 64 + (15×1.2) = 82 kg. — quickly verifies '82 kg' under exam pressure.\nCommon Trap: Adding only +1.2 kg ignores that ALL 15 people share the higher average."
+        },
+        {
+          "id": "w4_q_trig_201",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 3/2 (for acute θ), determine the exact value of sec θ.",
+          "opts": [
+            "5/12",
+            "1.58",
+            "3/2",
+            "13/12"
+          ],
+          "ans": 3,
+          "shortcut": "sec θ = (3/2 + 2/3)/2 = 13/12.",
+          "sol": "Concept: Identity sec²θ − tan²θ = 1 implies sec θ − tan θ = 1/(sec θ + tan θ).\nStep-by-Step: sec θ + tan θ = 3/2; sec θ − tan θ = 2/3. Adding and dividing by 2 yields sec θ = 13/12.\nExam Shortcut: sec θ = (3/2 + 2/3)/2 = 13/12.\nCommon Trap: Subtracting the two equations yields tan θ instead of sec θ."
+        },
+        {
+          "id": "w4_q_bs_064",
+          "subject": "Quant",
+          "topic": "Boats & Streams",
+          "pattern": "2027 Eduquity · Boats & Streams",
+          "q": "A motorboat travels at 15 km/h in still water against a river current of 3 km/h. What is the TOTAL time for a round trip to a jetty 72 km downstream and back?",
+          "opts": [
+            "9.6 h",
+            "8.5 h",
+            "10 h",
+            "11 h"
+          ],
+          "ans": 2,
+          "shortcut": "T = 72/18 + 72/12 = 10 h.",
+          "sol": "Concept: Downstream speed = b + s; Upstream speed = b − s. Sum both leg times.\nStep-by-Step: Downstream = 18 km/h (4 h). Upstream = 12 km/h (6 h). Total = 10 h.\nExam Shortcut: T = 72/18 + 72/12 = 10 h. — quickly verifies '10 h' under exam pressure.\nCommon Trap: Computing 2d/b = 9.6 h assumes the current cancels out—it always adds net delay."
+        },
+        {
+          "id": "w4_q_pip_052",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 16 h and 24 h respectively, while drain pipe R empties it in 48 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "12 h",
+            "9.6 h",
+            "13 h",
+            "11 h"
+          ],
+          "ans": 0,
+          "shortcut": "Net = 3+2−1 = 4 u/h ⇒ 48/4 = 12 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(16,24,48) = 48 u. Rates: P=+3, Q=+2, R=−1. Net = 4 u/h. Time = 48/4 = 12 h.\nExam Shortcut: Net = 3+2−1 = 4 u/h ⇒ 48/4 = 12 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_ud_170",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 7^155.",
+          "opts": [
+            "5",
+            "0",
+            "3",
+            "7"
+          ],
+          "ans": 2,
+          "shortcut": "155 mod 4 = 3 ⇒ 7^3 ends in 3.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 155 by 4 → remainder 3. Unit digit of 7^3 = 3.\nExam Shortcut: 155 mod 4 = 3 ⇒ 7^3 ends in 3.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        }
+      ]
+    }
+  ]
+}

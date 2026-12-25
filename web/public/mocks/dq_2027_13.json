@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_13",
+  "title": "Daily Quant Sprint 13 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w4_q_trig_196",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 6 (for acute θ), determine the exact value of sec θ.",
+          "opts": [
+            "35/12",
+            "3.58",
+            "37/12",
+            "6"
+          ],
+          "ans": 2,
+          "shortcut": "sec θ = (6 + 1/6)/2 = 37/12.",
+          "sol": "Concept: Identity sec²θ − tan²θ = 1 implies sec θ − tan θ = 1/(sec θ + tan θ).\nStep-by-Step: sec θ + tan θ = 6; sec θ − tan θ = 1/6. Adding and dividing by 2 yields sec θ = 37/12.\nExam Shortcut: sec θ = (6 + 1/6)/2 = 37/12.\nCommon Trap: Subtracting the two equations yields tan θ instead of sec θ."
+        },
+        {
+          "id": "w4_q_tr_085",
+          "subject": "Quant",
+          "topic": "Trains & Relative Speed",
+          "pattern": "2027 Eduquity · Trains & Relative Speed",
+          "q": "Two express trains of lengths 210 m and 150 m travel toward each other on parallel tracks at 63 km/h and 45 km/h respectively. How many seconds do they take to cross completely?",
+          "opts": [
+            "12 s",
+            "72 s",
+            "15 s",
+            "10 s"
+          ],
+          "ans": 0,
+          "shortcut": "(360) ÷ ((108)×5/18) = 12 s.",
+          "sol": "Concept: Opposite motion adds speeds; convert km/h to m/s by multiplying by 5/18.\nStep-by-Step: Total distance = 210+150 = 360 m. Relative speed = 108×5/18 = 30 m/s. Time = 12 s.\nExam Shortcut: (360) ÷ ((108)×5/18) = 12 s.\nCommon Trap: Subtracting speeds applies only when trains run in the SAME direction."
+        },
+        {
+          "id": "w4_q_pl2_129",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 40% on the first and loses 40% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "16% gain",
+            "32% loss",
+            "0% (no profit, no loss)",
+            "16% loss"
+          ],
+          "ans": 3,
+          "shortcut": "Same SP & ±40% ⇒ ALWAYS 40²/100 = 16% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(40)²/100 = −16% ⇒ 16% loss.\nExam Shortcut: Same SP & ±40% ⇒ ALWAYS 40²/100 = 16% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        },
+        {
+          "id": "w4_q_rho_235",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "pattern": "2027 Eduquity · Mensuration 2D",
+          "q": "The two diagonals of a rhombus measure 22 cm and 14 cm. Calculate its exact area (in cm²).",
+          "opts": [
+            "176 cm²",
+            "308 cm²",
+            "154 cm²",
+            "36 cm²"
+          ],
+          "ans": 2,
+          "shortcut": "½×22×14 = 154 cm².",
+          "sol": "Concept: Ratios compare quantities in the same units. Equalize the shared or unchanged term before combining or subtracting.\nStep-by-Step: Area = ½ × 22 × 14 = 154 cm².\nExam Shortcut: ½×22×14 = 154 cm². — quickly verifies '154 cm²' under exam pressure.\nCommon Trap: Forgetting the ½ factor yields 308 cm² (double the actual area)."
+        },
+        {
+          "id": "w4_q_inr_206",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Find the inradius (r, in cm) of a right-angled triangle whose sides measure 3 cm, 4 cm, and hypotenuse 5 cm.",
+          "opts": [
+            "3 cm",
+            "2.5 cm",
+            "1 cm",
+            "2 cm"
+          ],
+          "ans": 2,
+          "shortcut": "r = (a + b − c)/2 = (3+4−5)/2 = 1 cm.",
+          "sol": "Concept: In any right triangle, inradius r = (base + perpendicular − hypotenuse) / 2.\nStep-by-Step: r = (3 + 4 − 5) / 2 = 2/2 = 1 cm.\nExam Shortcut: r = (a + b − c)/2 = (3+4−5)/2 = 1 cm.\nCommon Trap: Taking hypotenuse/2 = 2.5 cm gives the circumradius R, not inradius r."
+        },
+        {
+          "id": "w4_q_tw_040",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "Ravi completes a project in 24 days and Meena in 40 days. They work together for 8 days, after which Ravi leaves. How many more days does Meena need to finish the remaining work?",
+          "opts": [
+            "26 days",
+            "17.67 days",
+            "19.67 days",
+            "56/3 days"
+          ],
+          "ans": 3,
+          "shortcut": "Total=120u, (5+3)×8=64u done; 56/3 = 56/3 d.",
+          "sol": "Concept: LCM method converts fractions into clean integer work units per day.\nStep-by-Step: Let total work = LCM(24,40) = 120 units. Rates: Ravi=5, Meena=3 u/day. In 8 days: 64 u done. Left = 56 u. Meena alone = 56/3 = 56/3 days.\nExam Shortcut: Total=120u, (5+3)×8=64u done; 56/3 = 56/3 d.\nCommon Trap: Adding the initial 8 days gives TOTAL duration instead of remaining days."
+        },
+        {
+          "id": "w4_q_ci3_031",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the difference (in ₹) between annual Compound Interest and Simple Interest on ₹40,000 at 5% per annum for 3 years.",
+          "opts": [
+            "₹300",
+            "₹305",
+            "₹255",
+            "₹705"
+          ],
+          "ans": 1,
+          "shortcut": "D₃ = P(r/100)²(3 + r/100) = ₹305.",
+          "sol": "Concept: Three-year difference formula: CI − SI = P·(r/100)²·(3 + r/100).\nStep-by-Step: P(r/100)² = 100. Multiply by (3 + 0.05) = ₹305.\nExam Shortcut: D₃ = P(r/100)²(3 + r/100) = ₹305.\nCommon Trap: Using factor 3 alone omits the interest-on-interest-on-interest term."
+        },
+        {
+          "id": "w4_q_pt_219",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "From an external point P, tangent PT touches a circle at T and secant PAB meets it at A and B. If PA = 4 cm and AB = 12 cm, find PT.",
+          "opts": [
+            "16 cm",
+            "8 cm",
+            "11 cm",
+            "13 cm"
+          ],
+          "ans": 1,
+          "shortcut": "PT = √(PA·PB) = √(4×16) = 8 cm.",
+          "sol": "Concept: Tangent-Secant Theorem: PT² = PA × PB (where PB = PA + AB).\nStep-by-Step: PB = 4 + 12 = 16 cm. PT² = 4×16 = 64 ⇒ PT = 8 cm.\nExam Shortcut: PT = √(PA·PB) = √(4×16) = 8 cm.\nCommon Trap: Multiplying PA×AB instead of PA×PB ignores the internal segment."
+        },
+        {
+          "id": "w4_q_alg3_150",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 9, find the exact value of x³ + 1/x³.",
+          "opts": [
+            "756",
+            "702",
+            "729",
+            "693"
+          ],
+          "ans": 1,
+          "shortcut": "k³ − 3k = 9³ − 3(9) = 702.",
+          "sol": "Concept: Algebraic identity: (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x).\nStep-by-Step: x³ + 1/x³ = 9³ − 3×9 = 729 − 27 = 702.\nExam Shortcut: k³ − 3k = 9³ − 3(9) = 702. — quickly verifies '702' under exam pressure.\nCommon Trap: Adding +3k applies only when the given equation is x − 1/x = k."
+        },
+        {
+          "id": "w4_q_si_251",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "At what annual Simple Interest rate does a sum of money become 5 times itself in 20 years?",
+          "opts": [
+            "22.5%",
+            "25%",
+            "20%",
+            "18%"
+          ],
+          "ans": 2,
+          "shortcut": "r = (5−1)×100/20 = 20%.",
+          "sol": "Concept: Principal = P, Amount = m·P ⇒ Interest earned = (m−1)·P = P·r·t/100.\nStep-by-Step: r = (5 − 1) × 100 / 20 = 20% p.a.\nExam Shortcut: r = (5−1)×100/20 = 20%. — quickly verifies '20%' under exam pressure.\nCommon Trap: Computing 5×100/20 counts the principal itself as interest."
+        },
+        {
+          "id": "w4_q_si_242",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "At what annual Simple Interest rate does a sum of money become 2 times itself in 4 years?",
+          "opts": [
+            "23%",
+            "25%",
+            "50%",
+            "27.5%"
+          ],
+          "ans": 1,
+          "shortcut": "r = (2−1)×100/4 = 25%.",
+          "sol": "Concept: Principal = P, Amount = m·P ⇒ Interest earned = (m−1)·P = P·r·t/100.\nStep-by-Step: r = (2 − 1) × 100 / 4 = 25% p.a.\nExam Shortcut: r = (2−1)×100/4 = 25%. — quickly verifies '25%' under exam pressure.\nCommon Trap: Computing 2×100/4 counts the principal itself as interest."
+        },
+        {
+          "id": "w4_q_ud_178",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 9^155.",
+          "opts": [
+            "1",
+            "3",
+            "6",
+            "9"
+          ],
+          "ans": 3,
+          "shortcut": "155 mod 4 = 3 ⇒ 9^3 ends in 9.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 155 by 4 → remainder 3. Unit digit of 9^3 = 9.\nExam Shortcut: 155 mod 4 = 3 ⇒ 9^3 ends in 9.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_pt_218",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "From an external point P, tangent PT touches a circle at T and secant PAB meets it at A and B. If PA = 4 cm and AB = 5 cm, find PT.",
+          "opts": [
+            "11 cm",
+            "6 cm",
+            "5 cm",
+            "9 cm"
+          ],
+          "ans": 1,
+          "shortcut": "PT = √(PA·PB) = √(4×9) = 6 cm.",
+          "sol": "Concept: Tangent-Secant Theorem: PT² = PA × PB (where PB = PA + AB).\nStep-by-Step: PB = 4 + 5 = 9 cm. PT² = 4×9 = 36 ⇒ PT = 6 cm.\nExam Shortcut: PT = √(PA·PB) = √(4×9) = 6 cm.\nCommon Trap: Multiplying PA×AB instead of PA×PB ignores the internal segment."
+        },
+        {
+          "id": "w4_q_alg2_156",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x − 1/x = 8, calculate the exact value of x² + 1/x².",
+          "opts": [
+            "64",
+            "68",
+            "62",
+            "66"
+          ],
+          "ans": 3,
+          "shortcut": "k² + 2 = 8² + 2 = 66.",
+          "sol": "Concept: Squaring (x − 1/x) yields x² + 1/x² − 2 = k² ⇒ x² + 1/x² = k² + 2.\nStep-by-Step: x² + 1/x² = 8² + 2 = 64 + 2 = 66.\nExam Shortcut: k² + 2 = 8² + 2 = 66. — quickly verifies '66' under exam pressure.\nCommon Trap: Subtracting 2 gives 62, which is for x + 1/x = 8."
+        },
+        {
+          "id": "w4_q_alg3_149",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "pattern": "2027 Eduquity · Algebra",
+          "q": "If x + 1/x = 8, find the exact value of x³ + 1/x³.",
+          "opts": [
+            "480",
+            "512",
+            "536",
+            "488"
+          ],
+          "ans": 3,
+          "shortcut": "k³ − 3k = 8³ − 3(8) = 488.",
+          "sol": "Concept: Algebraic identity: (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x).\nStep-by-Step: x³ + 1/x³ = 8³ − 3×8 = 512 − 24 = 488.\nExam Shortcut: k³ − 3k = 8³ − 3(8) = 488. — quickly verifies '488' under exam pressure.\nCommon Trap: Adding +3k applies only when the given equation is x − 1/x = k."
+        },
+        {
+          "id": "w4_q_ci3_030",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the difference (in ₹) between annual Compound Interest and Simple Interest on ₹30,000 at 10% per annum for 3 years.",
+          "opts": [
+            "₹930",
+            "₹880",
+            "₹900",
+            "₹1,230"
+          ],
+          "ans": 0,
+          "shortcut": "D₃ = P(r/100)²(3 + r/100) = ₹930.",
+          "sol": "Concept: Three-year difference formula: CI − SI = P·(r/100)²·(3 + r/100).\nStep-by-Step: P(r/100)² = 300. Multiply by (3 + 0.10) = ₹930.\nExam Shortcut: D₃ = P(r/100)²(3 + r/100) = ₹930.\nCommon Trap: Using factor 3 alone omits the interest-on-interest-on-interest term."
+        },
+        {
+          "id": "w4_q_ci3_025",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the difference (in ₹) between annual Compound Interest and Simple Interest on ₹8,000 at 5% per annum for 3 years.",
+          "opts": [
+            "₹141",
+            "₹11",
+            "₹60",
+            "₹61"
+          ],
+          "ans": 3,
+          "shortcut": "D₃ = P(r/100)²(3 + r/100) = ₹61.",
+          "sol": "Concept: Three-year difference formula: CI − SI = P·(r/100)²·(3 + r/100).\nStep-by-Step: P(r/100)² = 20. Multiply by (3 + 0.05) = ₹61.\nExam Shortcut: D₃ = P(r/100)²(3 + r/100) = ₹61.\nCommon Trap: Using factor 3 alone omits the interest-on-interest-on-interest term."
+        },
+        {
+          "id": "w4_q_mp_011",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A trader marks his inventory 60% above cost price and allows a festival discount of 30%. Find his net profit percentage.",
+          "opts": [
+            "12%",
+            "30%",
+            "10.5%",
+            "14.5%"
+          ],
+          "ans": 0,
+          "shortcut": "60 − 30 − (60×30)/100 = 12%.",
+          "sol": "Concept: Successive change formula: net% = m − d − (m·d)/100.\nStep-by-Step: Assume CP = 100. MP = 160. SP = 160×0.70 = 112. Net profit = 12%.\nExam Shortcut: 60 − 30 − (60×30)/100 = 12%.\nCommon Trap: Subtracting 60−30=30% forgets the discount applies on MP, not CP."
+        },
+        {
+          "id": "w4_q_pip_058",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 15 h and 25 h respectively, while drain pipe R empties it in 30 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "14.64 h",
+            "12.64 h",
+            "9.38 h",
+            "150/11 h"
+          ],
+          "ans": 3,
+          "shortcut": "Net = 10+6−5 = 11 u/h ⇒ 150/11 = 150/11 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(15,25,30) = 150 u. Rates: P=+10, Q=+6, R=−5. Net = 11 u/h. Time = 150/11 = 150/11 h.\nExam Shortcut: Net = 10+6−5 = 11 u/h ⇒ 150/11 = 150/11 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_pip_060",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 20 h and 24 h respectively, while drain pipe R empties it in 40 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "15 h",
+            "10.91 h",
+            "14 h",
+            "16 h"
+          ],
+          "ans": 0,
+          "shortcut": "Net = 6+5−3 = 8 u/h ⇒ 120/8 = 15 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(20,24,40) = 120 u. Rates: P=+6, Q=+5, R=−3. Net = 8 u/h. Time = 120/8 = 15 h.\nExam Shortcut: Net = 6+5−3 = 8 u/h ⇒ 120/8 = 15 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_inr_213",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Find the inradius (r, in cm) of a right-angled triangle whose sides measure 9 cm, 40 cm, and hypotenuse 41 cm.",
+          "opts": [
+            "20.5 cm",
+            "6 cm",
+            "5 cm",
+            "4 cm"
+          ],
+          "ans": 3,
+          "shortcut": "r = (a + b − c)/2 = (9+40−41)/2 = 4 cm.",
+          "sol": "Concept: In any right triangle, inradius r = (base + perpendicular − hypotenuse) / 2.\nStep-by-Step: r = (9 + 40 − 41) / 2 = 8/2 = 4 cm.\nExam Shortcut: r = (a + b − c)/2 = (9+40−41)/2 = 4 cm.\nCommon Trap: Taking hypotenuse/2 = 20.5 cm gives the circumradius R, not inradius r."
+        },
+        {
+          "id": "w4_q_inr_217",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "Find the inradius (r, in cm) of a right-angled triangle whose sides measure 16 cm, 30 cm, and hypotenuse 34 cm.",
+          "opts": [
+            "7 cm",
+            "8 cm",
+            "6 cm",
+            "17 cm"
+          ],
+          "ans": 2,
+          "shortcut": "r = (a + b − c)/2 = (16+30−34)/2 = 6 cm.",
+          "sol": "Concept: In any right triangle, inradius r = (base + perpendicular − hypotenuse) / 2.\nStep-by-Step: r = (16 + 30 − 34) / 2 = 12/2 = 6 cm.\nExam Shortcut: r = (a + b − c)/2 = (16+30−34)/2 = 6 cm.\nCommon Trap: Taking hypotenuse/2 = 17 cm gives the circumradius R, not inradius r."
+        },
+        {
+          "id": "w4_q_pip_049",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 10 h and 12 h respectively, while drain pipe R empties it in 15 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "60/7 h",
+            "9.57 h",
+            "5.45 h",
+            "7.57 h"
+          ],
+          "ans": 0,
+          "shortcut": "Net = 6+5−4 = 7 u/h ⇒ 60/7 = 60/7 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(10,12,15) = 60 u. Rates: P=+6, Q=+5, R=−4. Net = 7 u/h. Time = 60/7 = 60/7 h.\nExam Shortcut: Net = 6+5−4 = 7 u/h ⇒ 60/7 = 60/7 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_ud_169",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 7^142.",
+          "opts": [
+            "6",
+            "9",
+            "1",
+            "3"
+          ],
+          "ans": 1,
+          "shortcut": "142 mod 4 = 2 ⇒ 7^2 ends in 9.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 142 by 4 → remainder 2. Unit digit of 7^2 = 9.\nExam Shortcut: 142 mod 4 = 2 ⇒ 7^2 ends in 9.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_rtm_111",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Find the exact positive mean proportional between 16 and 36.",
+          "opts": [
+            "27",
+            "26",
+            "24",
+            "23"
+          ],
+          "ans": 2,
+          "shortcut": "√(16×36) = √576 = 24.",
+          "sol": "Concept: Mean proportional between a and b is √(a·b).\nStep-by-Step: a·b = 16 × 36 = 576. Taking square root gives 24.\nExam Shortcut: √(16×36) = √576 = 24. — quickly verifies '24' under exam pressure.\nCommon Trap: Computing arithmetic mean (16+36)/2 = 26 confuses mean proportional with average."
+        }
+      ]
+    }
+  ]
+}

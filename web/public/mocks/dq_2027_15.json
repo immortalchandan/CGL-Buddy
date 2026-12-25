@@ -1,0 +1,414 @@
+{
+  "id": "dq_2027_15",
+  "title": "Daily Quant Sprint 15 · 2027 Pattern",
+  "tier": "T1",
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "w4_q_mix_102",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "A vat holds 90 L of pure milk. 9 L are drawn out and replaced with water. This operation is repeated once more (2 times total). How many litres of pure milk remain?",
+          "opts": [
+            "72.9 L",
+            "75.3 L",
+            "72 L",
+            "71.3 L"
+          ],
+          "ans": 0,
+          "shortcut": "90×(81/90)² = 72.9 L.",
+          "sol": "Concept: Remaining pure quantity after n equal replacements = V·(1 − x/V)ⁿ.\nStep-by-Step: Fraction kept per cycle = 81/90. After 2 cycles: 90×(0.9)² = 72.9 L.\nExam Shortcut: 90×(81/90)² = 72.9 L. — quickly verifies '72.9 L' under exam pressure.\nCommon Trap: Simple subtraction 90−18=72 L ignores water also being removed on cycle 2."
+        },
+        {
+          "id": "w4_q_rtm_112",
+          "subject": "Quant",
+          "topic": "Ratio & Proportion",
+          "pattern": "2027 Eduquity · Ratio & Proportion",
+          "q": "Find the exact positive mean proportional between 18 and 32.",
+          "opts": [
+            "26",
+            "25",
+            "24",
+            "23"
+          ],
+          "ans": 2,
+          "shortcut": "√(18×32) = √576 = 24.",
+          "sol": "Concept: Mean proportional between a and b is √(a·b).\nStep-by-Step: a·b = 18 × 32 = 576. Taking square root gives 24.\nExam Shortcut: √(18×32) = √576 = 24. — quickly verifies '24' under exam pressure.\nCommon Trap: Computing arithmetic mean (18+32)/2 = 25 confuses mean proportional with average."
+        },
+        {
+          "id": "w4_q_pl2_123",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 20% on the first and loses 20% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "0% (no profit, no loss)",
+            "4% gain",
+            "4% loss",
+            "8% loss"
+          ],
+          "ans": 2,
+          "shortcut": "Same SP & ±20% ⇒ ALWAYS 20²/100 = 4% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(20)²/100 = −4% ⇒ 4% loss.\nExam Shortcut: Same SP & ±20% ⇒ ALWAYS 20²/100 = 4% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        },
+        {
+          "id": "w4_q_tw_033",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "Ravi completes a project in 12 days and Meena in 18 days. They work together for 4 days, after which Ravi leaves. How many more days does Meena need to finish the remaining work?",
+          "opts": [
+            "8 days",
+            "12 days",
+            "7 days",
+            "9 days"
+          ],
+          "ans": 0,
+          "shortcut": "Total=36u, (3+2)×4=20u done; 16/2 = 8 d.",
+          "sol": "Concept: LCM method converts fractions into clean integer work units per day.\nStep-by-Step: Let total work = LCM(12,18) = 36 units. Rates: Ravi=3, Meena=2 u/day. In 4 days: 20 u done. Left = 16 u. Meena alone = 16/2 = 8 days.\nExam Shortcut: Total=36u, (3+2)×4=20u done; 16/2 = 8 d.\nCommon Trap: Adding the initial 4 days gives TOTAL duration instead of remaining days."
+        },
+        {
+          "id": "w4_q_pt_223",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "From an external point P, tangent PT touches a circle at T and secant PAB meets it at A and B. If PA = 9 cm and AB = 16 cm, find PT.",
+          "opts": [
+            "13 cm",
+            "15 cm",
+            "25 cm",
+            "18 cm"
+          ],
+          "ans": 1,
+          "shortcut": "PT = √(PA·PB) = √(9×25) = 15 cm.",
+          "sol": "Concept: Tangent-Secant Theorem: PT² = PA × PB (where PB = PA + AB).\nStep-by-Step: PB = 9 + 16 = 25 cm. PT² = 9×25 = 225 ⇒ PT = 15 cm.\nExam Shortcut: PT = √(PA·PB) = √(9×25) = 15 cm.\nCommon Trap: Multiplying PA×AB instead of PA×PB ignores the internal segment."
+        },
+        {
+          "id": "w4_q_tr_084",
+          "subject": "Quant",
+          "topic": "Trains & Relative Speed",
+          "pattern": "2027 Eduquity · Trains & Relative Speed",
+          "q": "Two express trains of lengths 130 m and 230 m travel toward each other on parallel tracks at 44 km/h and 28 km/h respectively. How many seconds do they take to cross completely?",
+          "opts": [
+            "16 s",
+            "18 s",
+            "21 s",
+            "81 s"
+          ],
+          "ans": 1,
+          "shortcut": "(360) ÷ ((72)×5/18) = 18 s.",
+          "sol": "Concept: Opposite motion adds speeds; convert km/h to m/s by multiplying by 5/18.\nStep-by-Step: Total distance = 130+230 = 360 m. Relative speed = 72×5/18 = 20 m/s. Time = 18 s.\nExam Shortcut: (360) ÷ ((72)×5/18) = 18 s. — quickly verifies '18 s' under exam pressure.\nCommon Trap: Subtracting speeds applies only when trains run in the SAME direction."
+        },
+        {
+          "id": "w4_q_pip_055",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 10 h and 15 h respectively, while drain pipe R empties it in 30 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "6.5 h",
+            "15/2 h",
+            "6 h",
+            "8.5 h"
+          ],
+          "ans": 1,
+          "shortcut": "Net = 3+2−1 = 4 u/h ⇒ 30/4 = 15/2 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(10,15,30) = 30 u. Rates: P=+3, Q=+2, R=−1. Net = 4 u/h. Time = 30/4 = 15/2 h.\nExam Shortcut: Net = 3+2−1 = 4 u/h ⇒ 30/4 = 15/2 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_pip_051",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 15 h and 20 h respectively, while drain pipe R empties it in 30 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "13 h",
+            "12 h",
+            "8.57 h",
+            "11 h"
+          ],
+          "ans": 1,
+          "shortcut": "Net = 4+3−2 = 5 u/h ⇒ 60/5 = 12 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(15,20,30) = 60 u. Rates: P=+4, Q=+3, R=−2. Net = 5 u/h. Time = 60/5 = 12 h.\nExam Shortcut: Net = 4+3−2 = 5 u/h ⇒ 60/5 = 12 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_si_244",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "At what annual Simple Interest rate does a sum of money become 2 times itself in 8 years?",
+          "opts": [
+            "15%",
+            "25%",
+            "10.5%",
+            "12.5%"
+          ],
+          "ans": 3,
+          "shortcut": "r = (2−1)×100/8 = 12.5%.",
+          "sol": "Concept: Principal = P, Amount = m·P ⇒ Interest earned = (m−1)·P = P·r·t/100.\nStep-by-Step: r = (2 − 1) × 100 / 8 = 12.5% p.a.\nExam Shortcut: r = (2−1)×100/8 = 12.5%. — quickly verifies '12.5%' under exam pressure.\nCommon Trap: Computing 2×100/8 counts the principal itself as interest."
+        },
+        {
+          "id": "w4_q_trig_199",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 9 (for acute θ), determine the exact value of sec θ.",
+          "opts": [
+            "5.06",
+            "9",
+            "40/9",
+            "41/9"
+          ],
+          "ans": 3,
+          "shortcut": "sec θ = (9 + 1/9)/2 = 41/9.",
+          "sol": "Concept: Identity sec²θ − tan²θ = 1 implies sec θ − tan θ = 1/(sec θ + tan θ).\nStep-by-Step: sec θ + tan θ = 9; sec θ − tan θ = 1/9. Adding and dividing by 2 yields sec θ = 41/9.\nExam Shortcut: sec θ = (9 + 1/9)/2 = 41/9. — quickly verifies '41/9' under exam pressure.\nCommon Trap: Subtracting the two equations yields tan θ instead of sec θ."
+        },
+        {
+          "id": "w4_q_lcm_191",
+          "subject": "Quant",
+          "topic": "HCF & LCM",
+          "pattern": "2027 Eduquity · HCF & LCM",
+          "q": "Three traffic signals flash simultaneously at 08:00 AM and repeat every 20 s, 25 s, and 30 s respectively. After how many seconds do they flash together again?",
+          "opts": [
+            "300 s",
+            "150 s",
+            "75 s",
+            "320 s"
+          ],
+          "ans": 0,
+          "shortcut": "LCM(20,25,30) = 300 s.",
+          "sol": "Concept: Simultaneous future repetition occurs at the Least Common Multiple (LCM) of individual intervals.\nStep-by-Step: Prime-factorize 20, 25, 30 and take highest powers ⇒ LCM = 300 s.\nExam Shortcut: LCM(20,25,30) = 300 s. — quickly verifies '300 s' under exam pressure.\nCommon Trap: Adding 20+25+30=75 s or taking HCF never produces a simultaneous cycle."
+        },
+        {
+          "id": "w4_q_ud_165",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 3^142.",
+          "opts": [
+            "6",
+            "1",
+            "3",
+            "9"
+          ],
+          "ans": 3,
+          "shortcut": "142 mod 4 = 2 ⇒ 3^2 ends in 9.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 142 by 4 → remainder 2. Unit digit of 3^2 = 9.\nExam Shortcut: 142 mod 4 = 2 ⇒ 3^2 ends in 9.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_pip_054",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 20 h and 30 h respectively, while drain pipe R empties it in 60 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "16 h",
+            "14 h",
+            "15 h",
+            "12 h"
+          ],
+          "ans": 2,
+          "shortcut": "Net = 3+2−1 = 4 u/h ⇒ 60/4 = 15 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(20,30,60) = 60 u. Rates: P=+3, Q=+2, R=−1. Net = 4 u/h. Time = 60/4 = 15 h.\nExam Shortcut: Net = 3+2−1 = 4 u/h ⇒ 60/4 = 15 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_mp_010",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A trader marks his inventory 60% above cost price and allows a festival discount of 25%. Find his net profit percentage.",
+          "opts": [
+            "18.5%",
+            "20%",
+            "35%",
+            "22.5%"
+          ],
+          "ans": 1,
+          "shortcut": "60 − 25 − (60×25)/100 = 20%.",
+          "sol": "Concept: Successive change formula: net% = m − d − (m·d)/100.\nStep-by-Step: Assume CP = 100. MP = 160. SP = 160×0.75 = 120. Net profit = 20%.\nExam Shortcut: 60 − 25 − (60×25)/100 = 20%.\nCommon Trap: Subtracting 60−25=35% forgets the discount applies on MP, not CP."
+        },
+        {
+          "id": "w4_q_ci2_018",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Calculate the exact difference (in ₹) between annual Compound Interest and Simple Interest on ₹8,000 at 15% p.a. for 2 years.",
+          "opts": [
+            "₹300",
+            "₹140",
+            "₹360",
+            "₹180"
+          ],
+          "ans": 3,
+          "shortcut": "D₂ = P(r/100)² = 8000×(15/100)² = ₹180.",
+          "sol": "Concept: For 2 years, CI − SI equals simple interest on Year-1 interest: P(r/100)².\nStep-by-Step: Year-1 SI = ₹1200. Extra CI in Year-2 = 15% of 1200 = ₹180.\nExam Shortcut: D₂ = P(r/100)² = 8000×(15/100)² = ₹180.\nCommon Trap: Doubling the Year-2 extra interest overcounts Year 1 where CI equals SI."
+        },
+        {
+          "id": "w4_q_mp_001",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A trader marks his inventory 25% above cost price and allows a festival discount of 12%. Find his net profit percentage.",
+          "opts": [
+            "12.5%",
+            "8.5%",
+            "13%",
+            "10%"
+          ],
+          "ans": 3,
+          "shortcut": "25 − 12 − (25×12)/100 = 10%.",
+          "sol": "Concept: Successive change formula: net% = m − d − (m·d)/100.\nStep-by-Step: Assume CP = 100. MP = 125. SP = 125×0.88 = 110. Net profit = 10%.\nExam Shortcut: 25 − 12 − (25×12)/100 = 10%.\nCommon Trap: Subtracting 25−12=13% forgets the discount applies on MP, not CP."
+        },
+        {
+          "id": "w4_q_tw_035",
+          "subject": "Quant",
+          "topic": "Time & Work",
+          "pattern": "2027 Eduquity · Time & Work",
+          "q": "Ravi completes a project in 16 days and Meena in 24 days. They work together for 4 days, after which Ravi leaves. How many more days does Meena need to finish the remaining work?",
+          "opts": [
+            "14 days",
+            "13 days",
+            "15 days",
+            "18 days"
+          ],
+          "ans": 0,
+          "shortcut": "Total=48u, (3+2)×4=20u done; 28/2 = 14 d.",
+          "sol": "Concept: LCM method converts fractions into clean integer work units per day.\nStep-by-Step: Let total work = LCM(16,24) = 48 units. Rates: Ravi=3, Meena=2 u/day. In 4 days: 20 u done. Left = 28 u. Meena alone = 28/2 = 14 days.\nExam Shortcut: Total=48u, (3+2)×4=20u done; 28/2 = 14 d.\nCommon Trap: Adding the initial 4 days gives TOTAL duration instead of remaining days."
+        },
+        {
+          "id": "w4_q_mix_099",
+          "subject": "Quant",
+          "topic": "Mixture & Alligation",
+          "pattern": "2027 Eduquity · Mixture & Alligation",
+          "q": "A vat holds 100 L of pure milk. 20 L are drawn out and replaced with water. This operation is repeated once more (2 times total). How many litres of pure milk remain?",
+          "opts": [
+            "66.4 L",
+            "62.4 L",
+            "64 L",
+            "60 L"
+          ],
+          "ans": 2,
+          "shortcut": "100×(80/100)² = 64 L.",
+          "sol": "Concept: Remaining pure quantity after n equal replacements = V·(1 − x/V)ⁿ.\nStep-by-Step: Fraction kept per cycle = 80/100. After 2 cycles: 100×(0.8)² = 64 L.\nExam Shortcut: 100×(80/100)² = 64 L. — quickly verifies '64 L' under exam pressure.\nCommon Trap: Simple subtraction 100−40=60 L ignores water also being removed on cycle 2."
+        },
+        {
+          "id": "w4_q_ud_172",
+          "subject": "Quant",
+          "topic": "Number System",
+          "pattern": "2027 Eduquity · Number System",
+          "q": "Find the exact unit digit of the exponential expression 8^131.",
+          "opts": [
+            "4",
+            "9",
+            "6",
+            "2"
+          ],
+          "ans": 3,
+          "shortcut": "131 mod 4 = 3 ⇒ 8^3 ends in 2.",
+          "sol": "Concept: Power-cycle of last digits repeats every 4 (use exponent remainder mod 4, treating 0 as 4).\nStep-by-Step: Divide 131 by 4 → remainder 3. Unit digit of 8^3 = 2.\nExam Shortcut: 131 mod 4 = 3 ⇒ 8^3 ends in 2.\nCommon Trap: Using remainder 0 directly as power 0 falsely returns unit digit 1."
+        },
+        {
+          "id": "w4_q_pt_224",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "pattern": "2027 Eduquity · Geometry",
+          "q": "From an external point P, tangent PT touches a circle at T and secant PAB meets it at A and B. If PA = 3 cm and AB = 24 cm, find PT.",
+          "opts": [
+            "9 cm",
+            "27 cm",
+            "12 cm",
+            "14 cm"
+          ],
+          "ans": 0,
+          "shortcut": "PT = √(PA·PB) = √(3×27) = 9 cm.",
+          "sol": "Concept: Tangent-Secant Theorem: PT² = PA × PB (where PB = PA + AB).\nStep-by-Step: PB = 3 + 24 = 27 cm. PT² = 3×27 = 81 ⇒ PT = 9 cm.\nExam Shortcut: PT = √(PA·PB) = √(3×27) = 9 cm.\nCommon Trap: Multiplying PA×AB instead of PA×PB ignores the internal segment."
+        },
+        {
+          "id": "w4_q_ci3_032",
+          "subject": "Quant",
+          "topic": "Simple & Compound Interest",
+          "pattern": "2027 Eduquity · Simple & Compound Interest",
+          "q": "Find the difference (in ₹) between annual Compound Interest and Simple Interest on ₹50,000 at 10% per annum for 3 years.",
+          "opts": [
+            "₹2,050",
+            "₹1,550",
+            "₹4,550",
+            "₹1,500"
+          ],
+          "ans": 1,
+          "shortcut": "D₃ = P(r/100)²(3 + r/100) = ₹1,550.",
+          "sol": "Concept: Three-year difference formula: CI − SI = P·(r/100)²·(3 + r/100).\nStep-by-Step: P(r/100)² = 500. Multiply by (3 + 0.10) = ₹1,550.\nExam Shortcut: D₃ = P(r/100)²(3 + r/100) = ₹1,550.\nCommon Trap: Using factor 3 alone omits the interest-on-interest-on-interest term."
+        },
+        {
+          "id": "w4_q_pl2_121",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 16% on the first and loses 16% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "0% (no profit, no loss)",
+            "2.56% loss",
+            "5.12% loss",
+            "2.56% gain"
+          ],
+          "ans": 1,
+          "shortcut": "Same SP & ±16% ⇒ ALWAYS 16²/100 = 2.56% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(16)²/100 = −2.56% ⇒ 2.56% loss.\nExam Shortcut: Same SP & ±16% ⇒ ALWAYS 16²/100 = 2.56% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        },
+        {
+          "id": "w4_q_trig_200",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "pattern": "2027 Eduquity · Trigonometry",
+          "q": "If sec θ + tan θ = 10 (for acute θ), determine the exact value of sec θ.",
+          "opts": [
+            "99/20",
+            "5.55",
+            "101/20",
+            "10"
+          ],
+          "ans": 2,
+          "shortcut": "sec θ = (10 + 1/10)/2 = 101/20.",
+          "sol": "Concept: Identity sec²θ − tan²θ = 1 implies sec θ − tan θ = 1/(sec θ + tan θ).\nStep-by-Step: sec θ + tan θ = 10; sec θ − tan θ = 1/10. Adding and dividing by 2 yields sec θ = 101/20.\nExam Shortcut: sec θ = (10 + 1/10)/2 = 101/20.\nCommon Trap: Subtracting the two equations yields tan θ instead of sec θ."
+        },
+        {
+          "id": "w4_q_pip_053",
+          "subject": "Quant",
+          "topic": "Pipes & Cisterns",
+          "pattern": "2027 Eduquity · Pipes & Cisterns",
+          "q": "Inlet pipes P and Q fill a reservoir in 18 h and 24 h respectively, while drain pipe R empties it in 36 h. If all three open together, how long until the empty reservoir fills?",
+          "opts": [
+            "13.4 h",
+            "15.4 h",
+            "10.29 h",
+            "72/5 h"
+          ],
+          "ans": 3,
+          "shortcut": "Net = 4+3−2 = 5 u/h ⇒ 72/5 = 72/5 h.",
+          "sol": "Concept: Assign positive LCM rate to inlets and negative rate to the drain pipe.\nStep-by-Step: Capacity = LCM(18,24,36) = 72 u. Rates: P=+4, Q=+3, R=−2. Net = 5 u/h. Time = 72/5 = 72/5 h.\nExam Shortcut: Net = 4+3−2 = 5 u/h ⇒ 72/5 = 72/5 h.\nCommon Trap: Adding the drain rate instead of subtracting makes the tank fill unrealistically fast."
+        },
+        {
+          "id": "w4_q_pl2_122",
+          "subject": "Quant",
+          "topic": "Profit & Loss",
+          "pattern": "2027 Eduquity · Profit & Loss",
+          "q": "A dealer sells two laptops at the exact SAME selling price. He gains 18% on the first and loses 18% on the second. Find his overall net gain or loss percentage.",
+          "opts": [
+            "0% (no profit, no loss)",
+            "3.24% loss",
+            "3.24% gain",
+            "6.48% loss"
+          ],
+          "ans": 1,
+          "shortcut": "Same SP & ±18% ⇒ ALWAYS 18²/100 = 3.24% loss.",
+          "sol": "Concept: When two items share the same SP with equal gain% and loss% x%, net result is ALWAYS x²/100% loss.\nStep-by-Step: Net% = −(18)²/100 = −3.24% ⇒ 3.24% loss.\nExam Shortcut: Same SP & ±18% ⇒ ALWAYS 18²/100 = 3.24% loss.\nCommon Trap: Assuming '+x% and −x% cancel to 0%' holds only when COST prices are equal, not selling prices."
+        }
+      ]
+    }
+  ]
+}
