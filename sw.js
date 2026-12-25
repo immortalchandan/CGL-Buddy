@@ -1,4 +1,4 @@
-const CACHE = 'cgl-buddy-v131-round11-polish';
+const CACHE = 'cgl-buddy-v132-round12-minimal';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Exam-safe install: cache the new version in the background and STAY in 'waiting'
