@@ -46009,5 +46009,123 @@ html[data-theme="sepia"] #dgFatigueBox {
 })();
 </script>
 
+
+<style id="v136SkillAuditStyles">
+  /* 1. web-design-guidelines: color-scheme synced per theme for native scrollbars/inputs/selects */
+  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="light"],
+  html[data-theme="sepia"] { color-scheme: light; }
+
+  /* 2. web-design-guidelines: overscroll-behavior: contain on modals, drawers & popovers */
+  #appModal,
+  #appModal .modal-card,
+  #v72AppearancePopover,
+  #v79ShortcutBackdrop,
+  #v79ShortcutModal,
+  #rgScratchDrawer,
+  .v128-drawer-body {
+    overscroll-behavior: contain;
+  }
+
+  /* 3. web-design-guidelines + frontend-design: balanced headings & tabular numerals */
+  .card-title,
+  .v135-plan-title,
+  .v119-hero-title,
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  .v135-plan-sub,
+  .v135-min,
+  .v129-dk-val,
+  #rgTimerPill,
+  #pomoClock,
+  .stat-val,
+  .ows-kpi-val {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 4. performance (Addy Osmani): skip off-screen layout/paint on long lists */
+  #vaultList > *,
+  #shadowArmyList .quest-row,
+  #gsLiveFeedList .feed-item,
+  #rgReviewList > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 110px;
+  }
+
+  /* 5. web-design-guidelines + WCAG 2.2: keyboard Skip-to-Content link */
+  .v136-skip-link {
+    position: fixed;
+    top: -64px;
+    left: 12px;
+    z-index: 99999;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--accent, #4f46e5);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    transition: top .15s ease;
+  }
+  .v136-skip-link:focus-visible {
+    top: 12px;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+</style>
+<script id="v136SkillAuditScript">
+(function() {
+  'use strict';
+
+  const THEME_COLORS = {
+    dark: '#090d16',
+    light: '#f8fafc',
+    sepia: '#f6f1e7'
+  };
+
+  function syncThemeColorMeta() {
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const col = THEME_COLORS[theme] || THEME_COLORS.dark;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
+    if (meta.getAttribute('content') !== col) {
+      meta.setAttribute('content', col);
+    }
+  }
+
+  function injectSkipLink() {
+    if (document.querySelector('.v136-skip-link')) return;
+    const main = document.querySelector('main, .main-content, #tab-command');
+    if (!main) return;
+    if (!main.id) main.id = 'mainContent';
+    const a = document.createElement('a');
+    a.href = '#' + main.id;
+    a.className = 'v136-skip-link';
+    a.textContent = 'Skip to main content';
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+
+  function initV136() {
+    syncThemeColorMeta();
+    injectSkipLink();
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(syncThemeColorMeta).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV136);
+  else initV136();
+})();
+</script>
+
 </body>
 </html>
