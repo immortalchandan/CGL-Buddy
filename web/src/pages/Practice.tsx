@@ -152,6 +152,24 @@ export function PracticePage() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
   const [showKeys, setShowKeys] = useState(false);
+  const [wideReading, setWideReading] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cgl_practice_wide') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleWideReading = () => {
+    setWideReading((v) => {
+      const next = !v;
+      try {
+        localStorage.setItem('cgl_practice_wide', next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const deepLinkHandledRef = useRef<string>('');
 
   // Active session state
@@ -737,7 +755,7 @@ export function PracticePage() {
     const isFast = isCorrect && elapsed <= 25;
 
     return (
-      <div className="page-enter mx-auto max-w-[780px] space-y-3">
+      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'}`}>
         {/* Slim Active Bar */}
         <div className="flex items-center justify-between gap-2">
           <button
@@ -778,8 +796,8 @@ export function PracticePage() {
           />
         </div>
 
-        {/* Focused Reading Surface (max-w-76ch for comfortable desktop + tablet line length) */}
-        <section className="studio-card mx-auto w-full max-w-[76ch] space-y-4 p-4 sm:p-6">
+        {/* Focused Reading Surface (narrow 76ch default or wide toggle for tablet/ultrawide) */}
+        <section className={`studio-card mx-auto w-full space-y-4 p-4 sm:p-6 ${wideReading ? 'max-w-none' : 'max-w-[76ch]'}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
             <span className="min-w-0 truncate">
               {currentQ.topic}
@@ -813,6 +831,16 @@ export function PracticePage() {
                   Formula
                 </button>
               )}
+              <button
+                type="button"
+                onClick={toggleWideReading}
+                className="btn-subtle hidden items-center rounded-lg px-2 py-1 text-[11px] font-medium lg:inline-flex"
+                aria-label={wideReading ? 'Switch to narrow reading width' : 'Switch to wide reading width'}
+                aria-pressed={wideReading}
+                title={wideReading ? 'Narrow focus width' : 'Wide reading width'}
+              >
+                {wideReading ? 'Narrow' : 'Wide'}
+              </button>
               {currentQ.shortcut && (
                 <button
                   type="button"
@@ -1081,6 +1109,18 @@ export function PracticePage() {
               )}
             </div>
           )}
+          <div
+            className="hidden items-center justify-center gap-3 border-t pt-2.5 text-[10.5px] lg:flex"
+            style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          >
+            <span>A–D / 1–4 Pick</span>
+            <span>·</span>
+            <span>H Hint</span>
+            <span>·</span>
+            <span>S Star</span>
+            <span>·</span>
+            <span>Enter / → Next</span>
+          </div>
         </section>
       </div>
     );
@@ -1422,22 +1462,25 @@ export function PracticePage() {
             aria-label="Chapter mastery filter"
           >
             {([
-              ['all', 'All'],
-              ['active', 'In Progress'],
-              ['mastered', 'Mastered'],
-              ['untouched', 'New'],
-            ] as const).map(([m, lbl]) => (
+              ['all', 'All', chapters.length],
+              ['active', 'In Progress', chapters.filter((c) => {
+                const p = c.total > 0 ? (c.solved / c.total) * 100 : 0;
+                return c.solved > 0 && p < 80;
+              }).length],
+              ['mastered', 'Mastered', chapters.filter((c) => (c.total > 0 ? (c.solved / c.total) * 100 : 0) >= 80).length],
+              ['untouched', 'New', chapters.filter((c) => c.solved === 0).length],
+            ] as const).map(([m, lbl, cnt]) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMasteryFilter(m)}
-                className="rounded-md px-2 py-1 text-[11px] font-semibold"
+                className="tabular-nums rounded-md px-2 py-1 text-[11px] font-semibold"
                 style={{
                   backgroundColor: masteryFilter === m ? 'var(--surface)' : 'transparent',
                   color: masteryFilter === m ? 'var(--text)' : 'var(--text-secondary)',
                 }}
               >
-                {lbl}
+                {lbl} ({cnt})
               </button>
             ))}
           </div>

@@ -8,6 +8,7 @@ import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { ScrollTopButton } from '@/components/ScrollTopButton';
 
 type TricksMap = Record<string, Array<[string, string, string]>>;
 
@@ -730,6 +731,7 @@ export function VaultPage() {
           )}
         </section>
       )}
+      <ScrollTopButton />
     </div>
   );
 }

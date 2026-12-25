@@ -312,6 +312,22 @@ export function Layout() {
             </div>
           )}
         </button>
+        {!collapsed && (
+          <div
+            className="mt-2 flex items-center justify-between px-1.5 text-[10.5px] tabular-nums"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <span>v2 · 89 mocks</span>
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: isOnline ? 'var(--success)' : 'var(--warning)' }}
+                aria-hidden="true"
+              />
+              {isOnline ? 'Offline-ready' : 'Offline'}
+            </span>
+          </div>
+        )}
       </aside>
 
       {/* Main Content Area */}

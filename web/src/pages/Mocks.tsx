@@ -9,6 +9,7 @@ import {
 } from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
+import { ScrollTopButton } from '@/components/ScrollTopButton';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
@@ -1326,7 +1327,7 @@ export function Mocks() {
                             )}
                             {best && (
                               <span
-                                className="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
                                 style={{
                                   backgroundColor: best.accuracy >= 70 ? 'var(--success-bg)' : 'var(--accent-bg)',
                                   borderColor: best.accuracy >= 70 ? 'var(--success-border)' : 'var(--border-strong)',
@@ -1334,7 +1335,22 @@ export function Mocks() {
                                 }}
                                 title={`Best attempt: ${best.score}/${best.maxScore} (${best.accuracy}% accuracy)`}
                               >
-                                Best {best.score}/{best.maxScore} · {best.accuracy}%
+                                <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+                                  <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="2.2" />
+                                  <circle
+                                    cx="8"
+                                    cy="8"
+                                    r="6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeDasharray={2 * Math.PI * 6}
+                                    strokeDashoffset={2 * Math.PI * 6 * (1 - Math.max(0, Math.min(100, best.accuracy)) / 100)}
+                                    transform="rotate(-90 8 8)"
+                                  />
+                                </svg>
+                                {best.score}/{best.maxScore} · {best.accuracy}%
                               </span>
                             )}
                           </div>
@@ -1747,6 +1763,7 @@ export function Mocks() {
           })()}
         </section>
       )}
+      <ScrollTopButton />
     </div>
   );
 }

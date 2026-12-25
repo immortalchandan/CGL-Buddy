@@ -415,11 +415,23 @@ export function OwsPage() {
                       Knew It
                     </button>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                  <div className="text-[10.5px] lg:hidden" style={{ color: 'var(--text-muted)' }}>
                     Tip: swipe left (Forgot) or right (Knew It) on tablet
                   </div>
                 </div>
               )}
+              <div
+                className="hidden items-center justify-center gap-3 border-t pt-2.5 text-[10.5px] lg:flex"
+                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+              >
+                <span>Space Reveal</span>
+                <span>·</span>
+                <span>1 Forgot</span>
+                <span>·</span>
+                <span>2 Hard</span>
+                <span>·</span>
+                <span>3 Knew It</span>
+              </div>
             </div>
           )}
         </section>
