@@ -9854,6 +9854,7 @@ html, body {
             <option value="aso_mea">Dream Post: ASO in MEA (338 UR)</option>
             <option value="iti">Dream Post: Income Tax Inspector (332 UR)</option>
             <option value="excise" selected>Dream Post: Excise / GST Inspector (322 UR)</option>
+            <option value="os_cbdt">Dream Post: Office Superintendent CBDT (317 UR)</option>
             <option value="aao">Dream Post: AAO / Paper-III Track (315 UR)</option>
             <option value="ta">Dream Post: Tax Assistant (304 UR)</option>
           </select>
@@ -13340,9 +13341,10 @@ html, body {
 
   window.__v86LaunchPaper = async function(paper, _unused, singleSubject) {
     if (!paper || !Array.isArray(paper.sections) || !paper.sections.length) return;
+    rg.isReattempt = false;
     if (typeof window.__v122ResetMockSession === 'function') window.__v122ResetMockSession();
     const fmt = (String(paper.tier || 'T1').toUpperCase().indexOf('2') !== -1) ? 'T2' : 'T1';
-    const agiBonus = (state && state.stats && state.stats.AGI) ? (state.stats.AGI - 1) * 5 : 0;
+    const agiBonus = window.__v116StrictLockActive ? 0 : ((state && state.stats && state.stats.AGI) ? (state.stats.AGI - 1) * 5 : 0);
     const defaultTargetPerSec = 25;
     const selectedSections = singleSubject
       ? paper.sections.filter(s => String(s.subject || '').toLowerCase() === String(singleSubject).toLowerCase())
@@ -14095,13 +14097,13 @@ html, body {
     }
     const masteredCnt = state.shadows.filter(s => s.level >= 4).length;
     const shLim = window._v122ShadowLimit || 40;
-    const headerBar = `<div class="flex-between mb-8"><span class="muted" style="font-size:12px;">Showing ${Math.min(shLim, state.shadows.length)} of ${state.shadows.length} mistakes</span>${masteredCnt > 0 ? `<button type="button" id="clearMasteredShadowsBtn" class="btn btn-sm">Clear ${masteredCnt} Mastered</button>` : ''}</div>`;
+    const headerBar = `<div id="shHeaderBar" class="flex-between mb-8"><span class="muted" style="font-size:12px;">Showing ${Math.min(shLim, state.shadows.length)} of ${state.shadows.length} mistakes</span>${masteredCnt > 0 ? `<button type="button" id="clearMasteredShadowsBtn" class="btn btn-sm">Clear ${masteredCnt} Mastered</button>` : ''}</div>`;
     wrap.innerHTML = headerBar + state.shadows.slice(0, shLim).map(s => {
       const due = s.level < 4 && Date.now() >= s.nextReviewTs;
       const statusChip = s.level >= 4 ? `<span class="chip chip-ok">Mastered ✓</span>`
         : (due ? `<span class="chip chip-bad">Due for Revision</span>` : `<span class="chip chip-warn">Stable · ${SHADOW_RANKS[s.level]}</span>`);
       return `
-        <div class="quest-row" style="align-items:flex-start;flex-direction:column;">
+        <div class="quest-row" data-subject="${escapeHtmlSafe(String(s.subject || '').toLowerCase())}" data-status="${s.level >= 4 ? 'mastered' : (due ? 'due' : 'stable')}" style="align-items:flex-start;flex-direction:column;">
           <div class="flex-between" style="width:100%;">
             <div class="flex-row">${statusChip}<span class="chip">${s.subject} · ${s.pattern}</span></div>
             <div class="flex-row" style="gap:6px;">
@@ -14116,7 +14118,7 @@ html, body {
     }).join('');
     if (state.shadows.length > shLim) {
       const mBtn = document.createElement('button');
-      mBtn.type = 'button'; mBtn.className = 'btn btn-sm'; mBtn.style.marginTop = '8px';
+      mBtn.type = 'button'; mBtn.id = 'shLoadMoreBtn'; mBtn.className = 'btn btn-sm'; mBtn.style.marginTop = '8px';
       mBtn.textContent = `Load More (${state.shadows.length - shLim} remaining)`;
       mBtn.addEventListener('click', () => { window._v122ShadowLimit = shLim + 40; renderShadowArmy(); });
       wrap.appendChild(mBtn);
@@ -16088,6 +16090,8 @@ ${a} × ${b} + ${c}`,
 
   // Custom Targeted Mock Launcher (100% 2027-Pattern Question Pool — zero book questions)
   $('launchCustomMockBtn').addEventListener('click', async () => {
+    rg.isReattempt = false;
+    window.__v116StrictLockActive = false;
     const tier = ($('cmTierSel') && $('cmTierSel').value === 'T2') ? 'T2' : 'T1';
     const subj = $('cmSubjSel').value;
     const count = Number($('cmCountSel').value);
@@ -19361,7 +19365,7 @@ create policy "Users manage own save" on public.hunter_saves
 
   // Desktop Keyboard Shortcuts in Topic Practice (1-4 / A-D to answer, Enter/Space for Next, H for Hint, Esc to close modals)
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
     if ($('ariseConfirmModal') && $('ariseConfirmModal').classList.contains('open')) return;
@@ -20507,8 +20511,8 @@ create policy "Users manage own save" on public.hunter_saves
       }
       if (type === 1) {
         // Unit digit check on product
-        const a = 123 + Math.floor(Math.random() * 80) * 10 + 7;
-        const b = 45 + Math.floor(Math.random() * 40) * 10 + 9;
+        const a = 120 + Math.floor(Math.random() * 80) * 10 + 7;
+        const b = 40 + Math.floor(Math.random() * 40) * 10 + 9;
         const prod = a * b;
         const opts = shuffle([prod, prod + 2, prod - 4, prod + 5]);
         return { tag: 'Unit Digit Check (3s)', q: `Evaluate ${a} × ${b} without multiplying in full:`, ans: String(prod), opts: opts.map(String), sol: `3s Trick: Unit digit of 7 × 9 = 63 → ends in 3! Only ${prod} ends in 3.` };
@@ -20678,10 +20682,19 @@ create policy "Users manage own save" on public.hunter_saves
         let fullMistakes = 0, halfMistakes = 0;
         const esc = (s) => s.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]));
         // Score EVERY aligned word across the full 15-min passage (never truncated at 180)
-        activeOps.forEach((op) => {
-          if (op.type === 'half') halfMistakes++;
-          else if (op.type === 'omit' || op.type === 'extra') fullMistakes++;
-        });
+        for (let k = 0; k < activeOps.length; k++) {
+          const op = activeOps[k];
+          const nxt = activeOps[k + 1];
+          if (op.type === 'half') {
+            halfMistakes++;
+          } else if (nxt && ((op.type === 'omit' && nxt.type === 'extra') || (op.type === 'extra' && nxt.type === 'omit'))) {
+            // SSC rule: single-word substitution/spelling error = 1 full mistake (not 2)
+            fullMistakes++;
+            k++;
+          } else if (op.type === 'omit' || op.type === 'extra') {
+            fullMistakes++;
+          }
+        }
         const renderOp = (op) => {
           if (op.type === 'ok') return `<span class="v123-dh-ok">${esc(op.typed)}</span>`;
           if (op.type === 'half') return `<span class="v123-dh-half" title="Half mistake (case/punct): expected ${esc(op.ref)}">${esc(op.typed)}</span>`;
@@ -23117,7 +23130,7 @@ create policy "Users manage own save" on public.hunter_saves
     if (owsSession.mode === 'flashcard') {
       const revealBlock = owsSession.revealed ? `
         <div class="ows-reveal-box">
-          <div class="ows-word-big">${escapeHtmlSafe(word)} <span class="muted" style="font-size:1rem;font-weight:600;">(${escapeHtmlSafe(pos)})</span></div>
+          <div class="ows-word-big" data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)} <span class="muted" style="font-size:1rem;font-weight:600;">(${escapeHtmlSafe(pos)})</span></div>
           <div class="muted" style="font-size:12.5px;margin-top:4px;">${isSpell ? '⚠️ Also asked as a Spelling PYQ in SSC — pay close attention to every letter!' : 'Lock the word + phrase pair into memory.'}</div>
           <div class="ows-rate-row">
             <button type="button" id="owsRateForgot" class="btn btn-danger">❌ Forgot (Repeat in 10–14 cards)</button>
@@ -23163,9 +23176,10 @@ create policy "Users manage own save" on public.hunter_saves
           fb.innerHTML = `
             <div class="ows-reveal-box" style="${ok ? '' : 'background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.4);'}">
               <div style="font-weight:800;font-size:1.15rem;color:${ok ? '#10b981' : '#f87171'};">
-                ${ok ? '✅ Exact Spelling!' : '❌ Missed — Re-queued in 5–7 cards!'}
+                ${ok ? '✅ Exact Spelling!' : '❌ Missed — Re-queued in 10–14 cards!'}
               </div>
-              <div style="margin-top:4px;">Correct Word: <b>${escapeHtmlSafe(word)}</b> <span class="muted">(${escapeHtmlSafe(pos)})</span></div>
+              <div style="margin-top:4px;">Correct Word: <b data-ows-word="${escapeHtmlSafe(word)}">${escapeHtmlSafe(word)}</b> <span class="muted">(${escapeHtmlSafe(pos)})</span></div>
+              ${!ok && val ? `<div style="margin-top:6px;font-size:13px;">Diff: ${window.__v126SpellDiff ? window.__v126SpellDiff(val, word) : escapeHtmlSafe(val)}</div>` : ''}
               <button type="button" id="owsNextAfterSpell" class="btn btn-primary btn-sm" style="margin-top:10px;">Next Word →</button>
             </div>`;
           if ($('owsNextAfterSpell')) $('owsNextAfterSpell').addEventListener('click', advanceOwsCard);
@@ -32212,12 +32226,41 @@ create policy "Users manage own save" on public.hunter_saves
       v100Prog: loadJSON(V100_PROG_KEY, {}),
       mistakeVault: loadJSON(MV_KEY, { items: {} }),
       blackbookHub: loadJSON(BB_KEY, { idioms: {}, synant: {}, spelling: {} }),
-      secCursor: loadJSON(SEC_CUR_KEY, {})
+      secCursor: loadJSON(SEC_CUR_KEY, {}),
+      v126Sync: {
+        dailyLog: loadJSON('cgl_v124_daily_log_v1', null),
+        targetPost: localStorage.getItem('cgl_v122_target_post') || '',
+        cat: localStorage.getItem('cgl_v123_cat') || '',
+        examDate: localStorage.getItem('cgl_exam_date_v1') || '',
+        simScores: loadJSON('cgl_v119_sim_scores_v1', null),
+        qnotes: loadJSON('cgl_v125_qnotes', {})
+      }
     };
   };
 
   window.__v101MergeExtras = function(remote) {
     if (!remote || typeof remote !== 'object') return;
+    // 0. Merge v126 synced dashboard/practice preferences & notes
+    if (remote.v126Sync && typeof remote.v126Sync === 'object') {
+      try {
+        var r26 = remote.v126Sync;
+        if (r26.dailyLog && r26.dailyLog.date) {
+          var l26 = loadJSON('cgl_v124_daily_log_v1', null);
+          if (!l26 || r26.dailyLog.date > l26.date || (r26.dailyLog.date === l26.date && (r26.dailyLog.practiceQs || 0) > (l26.practiceQs || 0))) {
+            localStorage.setItem('cgl_v124_daily_log_v1', JSON.stringify(r26.dailyLog));
+          }
+        }
+        if (r26.targetPost && !localStorage.getItem('cgl_v122_target_post')) localStorage.setItem('cgl_v122_target_post', r26.targetPost);
+        if (r26.cat && !localStorage.getItem('cgl_v123_cat')) localStorage.setItem('cgl_v123_cat', r26.cat);
+        if (r26.examDate && !localStorage.getItem('cgl_exam_date_v1')) localStorage.setItem('cgl_exam_date_v1', r26.examDate);
+        if (r26.simScores && !localStorage.getItem('cgl_v119_sim_scores_v1')) localStorage.setItem('cgl_v119_sim_scores_v1', JSON.stringify(r26.simScores));
+        if (r26.qnotes && typeof r26.qnotes === 'object') {
+          var ln = loadJSON('cgl_v125_qnotes', {});
+          Object.keys(r26.qnotes).forEach(function(k) { if (!ln[k]) ln[k] = r26.qnotes[k]; });
+          localStorage.setItem('cgl_v125_qnotes', JSON.stringify(ln));
+        }
+      } catch (_) {}
+    }
     // 1. Merge v100 chapter progress
     if (remote.v100Prog && typeof remote.v100Prog === 'object') {
       var lp = loadJSON(V100_PROG_KEY, {});
@@ -38016,18 +38059,23 @@ html[data-theme="sepia"] .v116-lobby-strip {
     }
 
     applyCbtSkin(currentSkin);
+    window.toggleOptionStrike = toggleOptionStrike;
   }
 
   /* =====================================================================
    * 2A. Touch-Hold & Right-Click Option Elimination Strikethrough
    * ===================================================================== */
-  function toggleOptionStrike(btn) {
+  function toggleOptionStrike(btnOrIdx) {
+    const btn = typeof btnOrIdx === 'number'
+      ? document.querySelector(`#rgOpts .opt-btn[data-ropt="${btnOrIdx}"]`)
+      : btnOrIdx;
     if (!btn) return;
     const idx = Number(btn.dataset.ropt);
     const isNowStruck = !(btn.classList.contains('v116-struck') || btn.classList.contains('eliminated'));
     btn.classList.toggle('v116-struck', isNowStruck);
     btn.classList.toggle('eliminated', isNowStruck);
     btn.classList.remove('v110-struck');
+    window.toggleOptionStrike = toggleOptionStrike;
     if (navigator.vibrate) { try { navigator.vibrate(18); } catch (_) {} }
     const rg = window.rg;
     if (rg && rg.sections && rg.sections[rg.secIdx] && !Number.isNaN(idx)) {
@@ -40903,6 +40951,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     });
   }
 
+  window.__v126FinishChapterExam = function (sq) { clearInterval(chExamTimer); if (sq) { sq.active = false; renderChapterExamScorecard(sq); } };
   window.__v122StartChapterExamTimer = function (secTotal, topic) {
     clearInterval(chExamTimer);
     const endAt = Date.now() + secTotal * 1000;
@@ -41125,6 +41174,8 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
       rg.secIdx = snap.secIdx || 0;
       rg.qIdx = snap.qIdx || 0;
       rg.frozenUntil = snap.frozenUntil || 0;
+      rg.isReattempt = !!snap.isReattempt;
+      window.__v116StrictLockActive = !!snap.strictLock;
       rg.active = true;
       lobby.style.display = 'none';
       const act = document.getElementById('rgActive');
@@ -41560,7 +41611,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     lastDashHash = hash;
 
     // 1. Live refresh Smart Hero subtitle with IST days + due queue
-    const daysLeft = Math.max(1, Math.ceil((new Date(examDate + 'T09:00:00+05:30').getTime() - Date.now()) / 86400000));
+    const daysLeft = Math.max(0, Math.ceil((new Date(examDate + 'T09:00:00+05:30').getTime() - Date.now()) / 86400000));
     const heroSub = hero.querySelector('.v119-hero-sub, .muted, p');
     if (heroSub && !heroSub.dataset.v124Orig) heroSub.dataset.v124Orig = heroSub.textContent;
     if (heroSub) {
@@ -41810,6 +41861,7 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
 
     // Snap #v123PaceFill immediately to 0% on Next Q & restore HUD if exam ended
     document.getElementById('dgNextBtn')?.addEventListener('click', () => {
+      if (window.dgState && window.dgState.currentQ && window.dgState.currentQ._v123Counted) delete window.dgState.currentQ._v123Counted;
       const fill = document.getElementById('v123PaceFill');
       if (fill) {
         fill.style.transition = 'none';
@@ -42367,27 +42419,32 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           if (!v || typeof v !== 'object') return;
           const low = String(v.subject || k).toLowerCase();
           const sc = Number(v.score ?? v.marks ?? 0);
-          const norm = a.format === 'T1' ? sc * 1.5 : sc;
-          if (low.includes('quant') || low.includes('math')) secAvg.Quant.push(norm);
-          else if (low.includes('reason')) secAvg.Reasoning.push(norm);
+          if (low.includes('quant') || low.includes('math')) secAvg.Quant.push(a.format === 'T1' ? sc * 1.8 : sc);
+          else if (low.includes('reason') || low.includes('intelligence')) secAvg.Reasoning.push(a.format === 'T1' ? sc * 1.8 : sc);
           else if (low.includes('eng')) secAvg.English.push(a.format === 'T1' ? sc * 2.7 : sc);
-          else if (low.includes('gs') || low.includes('ga') || low.includes('general')) secAvg.GS.push(a.format === 'T1' ? sc * 1.5 : sc);
+          else if (low.includes('gs') || low.includes('ga') || low.includes('awareness') || low.includes('general')) secAvg.GS.push(a.format === 'T1' ? sc * 1.5 : sc);
         });
       });
+      const post = localStorage.getItem('cgl_v122_target_post') || 'Central Excise Insp. (Ranchi Zone)';
+      const cat = localStorage.getItem('cgl_v123_cat') || 'UR';
+      const urCut = (window.CGL_RANCHI_CUTOFFS && window.CGL_RANCHI_CUTOFFS[post]) || 322;
+      const catOff = ({ UR: 0, OBC: -8, EWS: -10, SC: -32, ST: -45 })[cat] || 0;
+      const adjCut = Math.max(210, urCut + catOff);
+      const ratio = adjCut / 324;
       const avgOf = (arr, fb) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : fb;
       const targets = [
-        { k: 'Quant', max: 90, tgt: 78, cur: avgOf(secAvg.Quant, 0) },
-        { k: 'Reasoning', max: 90, tgt: 81, cur: avgOf(secAvg.Reasoning, 0) },
-        { k: 'English', max: 135, tgt: 120, cur: avgOf(secAvg.English, 0) },
-        { k: 'GS', max: 75, tgt: 45, cur: avgOf(secAvg.GS, 0) }
+        { k: 'Quant', max: 90, tgt: Math.min(90, Math.round(78 * ratio)), cur: avgOf(secAvg.Quant, 0) },
+        { k: 'Reasoning', max: 90, tgt: Math.min(90, Math.round(81 * ratio)), cur: avgOf(secAvg.Reasoning, 0) },
+        { k: 'English', max: 135, tgt: Math.min(135, Math.round(120 * ratio)), cur: avgOf(secAvg.English, 0) },
+        { k: 'GS', max: 75, tgt: Math.min(75, Math.round(45 * ratio)), cur: avgOf(secAvg.GS, 0) }
       ];
       let box = document.getElementById('v125SecAllocWrap');
       if (!box) {
         box = document.createElement('div');
         box.id = 'v125SecAllocWrap';
         box.className = 'v125-sec-alloc';
-        box.style.gridColumn = '1 / -1';
-        strip.appendChild(box);
+        box.style.marginBottom = '10px';
+        strip.insertAdjacentElement('afterend', box);
       }
       box.innerHTML = targets.map(t => {
         const gap = Math.max(0, t.tgt - t.cur);
@@ -42438,8 +42495,9 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
           sq.skipped = (sq.skipped || 0) + 1;
           const totalDone = (sq.correct || 0) + (sq.wrong || 0) + (sq.skipped || 0);
           if (totalDone >= (sq.items || []).length) {
-            sq.active = false;
-            if (typeof window.toast === 'function') window.toast('Chapter Exam finished!');
+            if (typeof window.__v126FinishChapterExam === 'function') window.__v126FinishChapterExam(sq);
+            else sq.active = false;
+            return;
           }
         }
         document.getElementById('dgNextBtn')?.click();
@@ -42725,16 +42783,19 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
         const sb = (document.getElementById('v125ShSubj')?.value || '').toLowerCase();
         const st = document.getElementById('v125ShStatus')?.value || '';
         Array.from(shList.children).forEach(card => {
-          if (card.id === 'v122ShMoreBtn' || card.querySelector('#v122ShMoreBtn')) return;
+          if (card.id === 'shLoadMoreBtn' || card.id === 'shHeaderBar') return;
           const txt = (card.textContent || '').toLowerCase();
+          const cSubj = card.getAttribute('data-subject') || '';
+          const cStat = card.getAttribute('data-status') || '';
           let ok = true;
           if (q && !txt.includes(q)) ok = false;
-          if (sb && !txt.includes(sb)) ok = false;
-          if (st === 'due' && !txt.includes('due')) ok = false;
-          if (st === 'mastered' && !txt.includes('mastered') && !txt.includes('lv 4')) ok = false;
+          if (sb && cSubj !== sb) ok = false;
+          if (st && cStat !== st) ok = false;
           card.style.display = ok ? '' : 'none';
         });
       };
+      window.__v126FilterShadows = filterShadows;
+      new MutationObserver(() => filterShadows()).observe(shList, { childList: true });
       document.getElementById('v125ShSearch')?.addEventListener('input', filterShadows);
       document.getElementById('v125ShSubj')?.addEventListener('change', filterShadows);
       document.getElementById('v125ShStatus')?.addEventListener('change', filterShadows);
@@ -42765,9 +42826,9 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     const owsStage = document.getElementById('owsStageArea');
     if (owsStage) {
       new MutationObserver(() => {
-        const wordEl = owsStage.querySelector('.ows-word, h3, b');
-        if (wordEl && !owsStage.querySelector('.v125-speak-btn')) {
-          const w = (wordEl.textContent || '').trim();
+        const wordEl = owsStage.querySelector('[data-ows-word]');
+        if (wordEl && !wordEl.parentElement.querySelector('.v125-speak-btn')) {
+          const w = (wordEl.getAttribute('data-ows-word') || '').trim();
           if (!w || w.length > 40) return;
           const wrap = document.createElement('span');
           wrap.style.cssText = 'display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle;';
@@ -42815,6 +42876,284 @@ html[data-theme="light"] .v122-strip-box { background: #f8fafc; color: #0f172a; 
     document.addEventListener('DOMContentLoaded', () => setTimeout(initV125, 800));
   } else {
     setTimeout(initV125, 800);
+  }
+})();
+</script>
+
+
+<!-- ====================================================================== -->
+<!-- CGL-BUDDY v126: ROUND-6 FIXES + TOP 3 UPGRADES ACROSS ALL 4 PAGES      -->
+<!-- ====================================================================== -->
+<style id="v126Styles">
+  .v124-strike-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+  /* Hide duplicate legacy report filter bars so v126 unified console is single source of truth */
+  #rgReport #rgRevFilterBar,
+  #rgReport #v122ReportExtraBar { display: none !important; }
+  /* Wrap narrow phone CBT action bars */
+  #rgActive .flex-between, #rgActive .flex-row { flex-wrap: wrap; }
+  /* Auto-collapse orphaned .grid-2 when a card is hidden */
+  #cglGrowthLoopsGrid.v126-single-col,
+  #cglProInsightsGrid.v126-single-col { grid-template-columns: 1fr !important; }
+</style>
+
+<script id="v126Round6Engine">
+(function () {
+  'use strict';
+
+  const escH = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const readJ = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
+  const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+  /* =====================================================================
+   * 1. OWS CHARACTER-LEVEL SPELLING DIFF + BANK ROW SPEAK BUTTONS
+   * ===================================================================== */
+  window.__v126SpellDiff = function (typed, target) {
+    const a = String(typed || '').trim();
+    const b = String(target || '').trim();
+    let out = '';
+    const maxLen = Math.max(a.length, b.length);
+    for (let i = 0; i < maxLen; i++) {
+      const ca = a[i] || '';
+      const cb = b[i] || '';
+      if (ca.toLowerCase() === cb.toLowerCase() && ca) {
+        out += `<span class="v125-diff-ok">${escH(cb)}</span>`;
+      } else if (cb) {
+        out += `<span class="v125-diff-bad">${escH(cb)}</span>`;
+      }
+    }
+    return out;
+  };
+
+  function wireOwsBankAudio() {
+    const bank = document.getElementById('owsBankList');
+    if (!bank) return;
+    const injectBtns = () => {
+      bank.querySelectorAll('.ows-bank-row').forEach(row => {
+        if (row.querySelector('.v126-bank-speak')) return;
+        const bEl = row.querySelector('b');
+        const word = (bEl && bEl.textContent || '').trim();
+        if (!word) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm v126-bank-speak';
+        btn.style.cssText = 'padding:2px 6px;font-size:11px;margin-right:4px;';
+        btn.textContent = '🔊';
+        btn.title = `Pronounce ${word}`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (typeof window.__v125SpeakOws === 'function') window.__v125SpeakOws(word, 1.0);
+        });
+        const drillBtn = row.querySelector('[data-ows-drill]');
+        if (drillBtn) drillBtn.insertAdjacentElement('beforebegin', btn);
+      });
+    };
+    injectBtns();
+    new MutationObserver(injectBtns).observe(bank, { childList: true });
+  }
+
+  /* =====================================================================
+   * 2. UNIFIED QUESTION-NOTE LEDGER (v104 + v125) + DEBOUNCED INPUT SAVE
+   * ===================================================================== */
+  window.cglQNotes = {
+    get(key) {
+      const n125 = readJ('cgl_v125_qnotes', {});
+      if (n125[key]) return n125[key];
+      const n104 = readJ('arise_cgl_v104_q_notes', {});
+      return n104[key] || '';
+    },
+    set(key, val) {
+      const n125 = readJ('cgl_v125_qnotes', {});
+      const v = String(val || '').trim();
+      if (v) n125[key] = v; else delete n125[key];
+      writeJ('cgl_v125_qnotes', n125);
+    }
+  };
+
+  function wireDebouncedMethodNotes() {
+    let tid = null;
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'v125NoteInp') {
+        const wrap = document.getElementById('v125MethodNoteWrap');
+        const qKey = wrap && wrap.dataset.qkey;
+        if (!qKey) return;
+        clearTimeout(tid);
+        tid = setTimeout(() => {
+          window.cglQNotes.set(qKey, e.target.value);
+          const sv = document.getElementById('v125NoteSaved');
+          if (sv) sv.textContent = e.target.value.trim() ? 'Saved ✓' : 'Cleared';
+        }, 250);
+      }
+    });
+  }
+
+  /* =====================================================================
+   * 3. DASHBOARD ORPHANED GRID COLLAPSE + LOBBY PEEK REFRESH + 5-MOCK MATRIX
+   * ===================================================================== */
+  function fixOrphanedDashboardGrids() {
+    ['cglGrowthLoopsGrid', 'cglProInsightsGrid'].forEach(id => {
+      const g = document.getElementById(id);
+      if (!g) return;
+      const visibleCards = Array.from(g.children).filter(c => getComputedStyle(c).display !== 'none');
+      g.classList.toggle('v126-single-col', visibleCards.length <= 1);
+    });
+  }
+
+  function enhanceMockReportMatrixAndLobby() {
+    // Refresh #v124LobbyPeekCard whenever returning to Lobby
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'rgBackLobbyBtn') {
+        const old = document.getElementById('v124LobbyPeekCard');
+        if (old) {
+          const traps = Object.entries((window.state && window.state.egoTraps) || {})
+            .sort((a, b) => (b[1] || 0) - (a[1] || 0)).slice(0, 3);
+          const snap = typeof window.__cglDashSnapshot === 'function' ? window.__cglDashSnapshot() : { attempts: [] };
+          const last = snap.attempts[0];
+          old.innerHTML = `
+            <summary style="cursor:pointer;font-weight:700;font-size:13px;">Exam-Day Pacing &amp; Top Ego-Trap Peek (Click to expand)</summary>
+            <div style="margin-top:8px;font-size:12.5px;line-height:1.6;">
+              <div><strong>Top Ego Traps to Skip at 45s:</strong> ${traps.length ? traps.map(([p, c]) => `<span class="chip chip-bad">${escH(p)} (${c}×)</span>`).join(' ') : '<span class="muted">None logged yet.</span>'}</div>
+              <div style="margin-top:6px;"><strong>Latest Mock Reference:</strong> ${last ? `Score <strong>${last.score ?? last.totalScore ?? 0}/${last.maxScore || 200}</strong> · Target Pass-1 ≤38s/Q.` : '<span class="muted">Log your first mock to calibrate section pacing.</span>'}</div>
+            </div>
+          `;
+        }
+      }
+    });
+
+    // Inject Clear Filters button & Last-5-Mocks Matrix into #rgReport whenever #v125AndFilterBar mounts
+    const rep = document.getElementById('rgReport');
+    if (rep) {
+      new MutationObserver(() => {
+        const bar = document.getElementById('v125AndFilterBar');
+        if (bar && !document.getElementById('v126ClearFiltBtn')) {
+          const clr = document.createElement('button');
+          clr.type = 'button';
+          clr.id = 'v126ClearFiltBtn';
+          clr.className = 'btn btn-sm';
+          clr.textContent = 'Clear';
+          clr.addEventListener('click', () => {
+            bar.querySelectorAll('.v125-and-chip.active').forEach(c => c.click());
+            const sf = document.getElementById('v125SecFilt');
+            if (sf && sf.value !== 'all') { sf.value = 'all'; sf.dispatchEvent(new Event('change')); }
+          });
+          bar.appendChild(clr);
+        }
+        // Last 5 Mocks Trend Matrix
+        if (rep.style.display !== 'none' && !document.getElementById('v126TrendMatrix')) {
+          const snap = typeof window.__cglDashSnapshot === 'function' ? window.__cglDashSnapshot() : { attempts: [] };
+          const last5 = (snap.attempts || []).slice(0, 5);
+          if (last5.length >= 2) {
+            const mx = document.createElement('div');
+            mx.id = 'v126TrendMatrix';
+            mx.className = 'glass-soft';
+            mx.style.cssText = 'padding:10px 14px;margin:10px 0;border-radius:12px;font-size:12px;';
+            mx.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">Last ${last5.length} Mocks Score Trend</div>` +
+              `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
+              last5.map((a, idx) => {
+                const sc = Number(a.score ?? a.totalScore ?? 0);
+                const prev = last5[idx + 1] ? Number(last5[idx + 1].score ?? last5[idx + 1].totalScore ?? 0) : null;
+                const delta = prev !== null ? (sc - prev) : null;
+                const dTxt = delta !== null ? ` (${delta >= 0 ? '+' : ''}${delta.toFixed(1)})` : '';
+                return `<span class="chip">${escH(a.format || 'Mock')} #${last5.length - idx}: <strong>${sc.toFixed(1)}/${a.maxScore || 200}</strong>${dTxt}</span>`;
+              }).join('') + `</div>`;
+            const spark = document.getElementById('v125SparkWrap');
+            if (spark) spark.insertAdjacentElement('afterend', mx);
+          }
+        }
+      }).observe(rep, { childList: true, attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  /* =====================================================================
+   * 4. MULTI-PASSAGE CLOZE SWITCHER IN #arena-rcsuite (5 SSC PASSAGES)
+   * ===================================================================== */
+  const V126_EXTRA_CLOZE = [
+    {
+      title: 'SSC Tier-2 Cloze #2: Digital Public Infrastructure',
+      passage: 'India\'s digital public infrastructure has [1] _____ how citizens access banking and welfare. By building open protocols instead of closed silos, startups can [2] _____ rapidly on top of verified identity rails. However, sustaining public trust demands strict [3] _____ safeguards and transparent [4] _____ whenever an automated system makes a [5] _____ error.',
+      blanks: [
+        { num: 1, opts: ['transformed', 'delayed', 'ignored', 'concealed'], ans: 0, sol: '"Transformed" fits sweeping modernization.' },
+        { num: 2, opts: ['retreat', 'innovate', 'hesitate', 'forfeit'], ans: 1, sol: 'Open protocols let startups "innovate" rapidly.' },
+        { num: 3, opts: ['privacy', 'trivial', 'optional', 'redundant'], ans: 0, sol: 'Public trust in digital rails requires "privacy" safeguards.' },
+        { num: 4, opts: ['grievance', 'redressal', 'secrecy', 'inertia'], ans: 1, sol: 'Transparent "redressal" resolves automated errors.' },
+        { num: 5, opts: ['deliberate', 'costly', 'welcome', 'harmless'], ans: 1, sol: 'Automated failures cause "costly" errors for citizens.' }
+      ]
+    },
+    {
+      title: 'SSC Tier-2 Cloze #3: Urban Heat Islands',
+      passage: 'Rapid concrete expansion turns metropolitan centers into urban heat islands that [1] _____ solar radiation long after sunset. Replacing permeable soil with asphalt reduces natural [2] _____ and strains power grids during peak summer afternoons. Planners now [3] _____ shaded transit corridors and reflective roofs to [4] _____ ambient temperatures by several degrees and protect [5] _____ outdoor workers.',
+      blanks: [
+        { num: 1, opts: ['retain', 'evaporate', 'reflect', 'abolish'], ans: 0, sol: 'Concrete surfaces "retain" heat after sunset.' },
+        { num: 2, opts: ['congestion', 'cooling', 'noise', 'erosion'], ans: 1, sol: 'Soil and vegetation provide natural "cooling".' },
+        { num: 3, opts: ['ban', 'advocate', 'abandon', 'mock'], ans: 1, sol: 'Planners "advocate" heat-mitigation measures.' },
+        { num: 4, opts: ['amplify', 'lower', 'ignore', 'double'], ans: 1, sol: 'Reflective roofs "lower" ambient temperatures.' },
+        { num: 5, opts: ['vulnerable', 'remote', 'retired', 'wealthy'], ans: 0, sol: 'Heatwaves hit "vulnerable" outdoor workers hardest.' }
+      ]
+    }
+  ];
+
+  function wireExtraClozeButton() {
+    const rcStage = document.getElementById('rcSuiteStage');
+    if (!rcStage) return;
+    let extraIdx = 0;
+    new MutationObserver(() => {
+      if (rcStage.querySelector('[id^="clozeFb_"]') && !document.getElementById('v126NextClozeBtn')) {
+        const hdr = document.createElement('div');
+        hdr.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:8px;';
+        hdr.innerHTML = `<button type="button" id="v126NextClozeBtn" class="btn btn-sm btn-primary">Next Cloze Passage →</button>`;
+        rcStage.prepend(hdr);
+        document.getElementById('v126NextClozeBtn')?.addEventListener('click', () => {
+          const p = V126_EXTRA_CLOZE[extraIdx % V126_EXTRA_CLOZE.length];
+          extraIdx++;
+          rcStage.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="chip chip-ok">${escH(p.title)}</span>
+              <button type="button" id="v126NextClozeBtn" class="btn btn-sm btn-primary">Next Cloze Passage →</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;">
+              <div class="glass-soft" style="padding:16px;font-size:14px;line-height:1.8;">${escH(p.passage)}</div>
+              <div>${p.blanks.map((b, bi) => `
+                <div class="glass-soft" style="padding:12px;margin-bottom:8px;">
+                  <div style="font-weight:700;margin-bottom:6px;">Blank [${b.num}]</div>
+                  <div class="flex-row" style="flex-wrap:wrap;gap:6px;">
+                    ${b.opts.map((o, oi) => `<button type="button" class="btn btn-sm" data-v126-cz="${bi}_${oi}">${escH(o)}</button>`).join('')}
+                  </div>
+                  <div id="v126CzFb_${bi}" style="display:none;margin-top:6px;font-size:12px;"></div>
+                </div>`).join('')}
+              </div>
+            </div>`;
+          rcStage.querySelectorAll('[data-v126-cz]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const [bi, oi] = btn.dataset.v126Cz.split('_').map(Number);
+              const b = p.blanks[bi];
+              const fb = document.getElementById(`v126CzFb_${bi}`);
+              if (fb && fb.dataset.locked === '1') return;
+              const ok = oi === b.ans;
+              if (fb) {
+                fb.dataset.locked = '1';
+                btn.parentElement.querySelectorAll('button').forEach(x => { x.disabled = true; });
+                btn.style.borderColor = ok ? 'var(--success)' : 'var(--danger)';
+                fb.style.display = 'block';
+                fb.innerHTML = `<strong style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✓ Correct' : '✕ Ans: ' + escH(b.opts[b.ans])}</strong> · ${escH(b.sol)}`;
+              }
+            });
+          });
+        });
+      }
+    }).observe(rcStage, { childList: true });
+  }
+
+  function initV126() {
+    try { wireOwsBankAudio(); } catch (e) { console.warn('v126 ows:', e); }
+    try { wireDebouncedMethodNotes(); } catch (e) { console.warn('v126 notes:', e); }
+    try { fixOrphanedDashboardGrids(); } catch (e) { console.warn('v126 grids:', e); }
+    try { enhanceMockReportMatrixAndLobby(); } catch (e) { console.warn('v126 mocks:', e); }
+    try { wireExtraClozeButton(); } catch (e) { console.warn('v126 cloze:', e); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initV126, 900));
+  } else {
+    setTimeout(initV126, 900);
   }
 })();
 </script>
