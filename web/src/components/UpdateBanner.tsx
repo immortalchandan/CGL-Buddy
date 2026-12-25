@@ -10,7 +10,7 @@ export function UpdateBanner() {
 
   return (
     <div
-      className="topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-3 rounded-[14px] border px-3.5 py-2.5 text-xs shadow-lg lg:bottom-5"
+      className="reveal-pop topbar-glass fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 z-40 flex items-center gap-3 rounded-[14px] border px-3.5 py-2.5 text-xs shadow-lg lg:bottom-5 lg:left-[calc(236px+1.25rem)]"
       style={{
         borderColor: 'var(--border-strong)',
         boxShadow: 'inset 3px 0 0 var(--accent), var(--shadow)',

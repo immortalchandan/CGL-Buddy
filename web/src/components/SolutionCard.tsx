@@ -37,7 +37,7 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
 
   return (
     <div
-      className="mt-2.5 max-w-[74ch] space-y-2 rounded-[12px] border p-3.5 text-[13px] leading-[1.65]"
+      className="mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 text-[13px] leading-[1.65]"
       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
     >
       {structuredBlocks.map((blk, i) => {

@@ -99,6 +99,16 @@ const SB_HEADERS = {
   Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
 };
 
+async function fetchWithTimeout(url: string, init?: RequestInit, timeoutMs = 12_000): Promise<Response> {
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 let cachedPinnacle: PinnacleBank | null = null;
 
 export async function loadPinnacleBank(): Promise<PinnacleBank> {
@@ -170,7 +180,7 @@ export async function fetchAllBankCounts(): Promise<BankCountsBySubject> {
   const pageSize = 1000;
   for (let page = 0; page < 20; page++) {
     const offset = page * pageSize;
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${SUPABASE_URL}/rest/v1/rpc/get_question_bank_counts?limit=${pageSize}&offset=${offset}`,
       {
         method: 'POST',
@@ -217,7 +227,7 @@ export async function fetchTopicQuestions(
     const url = `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year&subject=eq.${encodeURIComponent(
       subject
     )}&topic=eq.${encodeURIComponent(topic)}&order=id.asc&limit=${pageSize}&offset=${offset}`;
-    const res = await fetch(url, { headers: SB_HEADERS });
+    const res = await fetchWithTimeout(url, { headers: SB_HEADERS });
     if (!res.ok) throw new Error(`Could not fetch ${topic} (${res.status})`);
     const rows = (await res.json()) as RemoteQuestionRow[];
     if (!Array.isArray(rows) || rows.length === 0) break;
@@ -255,9 +265,9 @@ export async function searchRemoteQuestions(opts: {
   if (opts.subject) params.set('subject', `eq.${opts.subject}`);
   if (opts.topic) params.set('topic', `eq.${opts.topic}`);
   const needle = opts.query.trim();
-  if (needle) params.set('q', `ilike.*${needle.replace(/[*,()]/g, ' ')}*`);
+  if (needle) params.set('q', `ilike.*${needle.replace(/[*,()\\]/g, ' ')}*`);
 
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/questions?${params.toString()}`, { headers: SB_HEADERS });
+  const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/questions?${params.toString()}`, { headers: SB_HEADERS });
   if (!res.ok) throw new Error(`Search failed (${res.status})`);
   const rows = (await res.json()) as RemoteQuestionRow[];
   return (Array.isArray(rows) ? rows : []).filter(isValidRow).map((r) => mapRemoteRow(r, opts.subject || 'Quant'));
@@ -270,7 +280,7 @@ export async function fetchSubjectQuestions(
   const url = `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year&subject=eq.${encodeURIComponent(
     subject
   )}&limit=${limit}`;
-  const res = await fetch(url, { headers: SB_HEADERS });
+  const res = await fetchWithTimeout(url, { headers: SB_HEADERS });
   if (!res.ok) throw new Error(`Could not fetch ${subject} questions (${res.status})`);
   const rows = (await res.json()) as RemoteQuestionRow[];
   return (Array.isArray(rows) ? rows : []).filter(isValidRow).map((r) => mapRemoteRow(r, subject));

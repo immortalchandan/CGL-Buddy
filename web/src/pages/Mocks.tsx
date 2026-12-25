@@ -10,6 +10,7 @@ import {
 import { SolutionCard } from '@/components/SolutionCard';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
+import { emitToast } from '@/components/ToastHost';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
@@ -1000,7 +1001,7 @@ export function Mocks() {
               Unfinished mock saved
             </div>
             <div className="truncate text-[13.5px] font-semibold">
-              {resumeSnap.paper.title} · Sec {resumeSnap.secIdx + 1}/{resumeSnap.paper.sections.length} · Q{resumeSnap.qIdx + 1} · {Math.floor(resumeSnap.timeLeft / 60)}m left
+              {resumeSnap.paper.title} · Sec {resumeSnap.secIdx + 1}/{resumeSnap.paper.sections.length} · Q{resumeSnap.qIdx + 1} · {Math.floor(Math.max(0, resumeSnap.timeLeft) / 60)}m {Math.floor(Math.max(0, resumeSnap.timeLeft) % 60)}s left
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -1013,6 +1014,7 @@ export function Mocks() {
                 } catch {
                   // ignore
                 }
+                emitToast('Saved mock discarded', 'info');
               }}
               className="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-semibold"
             >
