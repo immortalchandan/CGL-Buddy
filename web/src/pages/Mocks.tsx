@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Calendar, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, X, XCircle } from 'lucide-react';
 import {
@@ -15,7 +16,18 @@ import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
-import { buildWeakTopicsRecoveryPaper } from '@/lib/similarQuestions';
+import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts } from '@/lib/banks';
+import {
+  buildChapterwiseTest,
+  chapterMasteryKey,
+  computeChapterRetentionPlan,
+  getLastTestedInfo,
+} from '@/lib/chapterTests';
+import {
+  buildWeakTopicsRecoveryPaper,
+  mapMockSubjectToPractice,
+  mapMockTopicToChapter,
+} from '@/lib/similarQuestions';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -145,11 +157,27 @@ const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
 
 export function Mocks() {
   const qc = useQueryClient();
-  const { tierMode, hunterName, session, mockHistory, saveMockAttempt, starredIds = [], toggleStarId } = useAppStore();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const {
+    tierMode,
+    hunterName,
+    session,
+    mockHistory,
+    saveMockAttempt,
+    starredIds = [],
+    toggleStarId,
+    solvedById = {},
+    patternStats = {},
+    toggleChapterMastered,
+  } = useAppStore();
 
   const [mode, setMode] = useState<DailyMode>('FULL');
   const [dateStr, setDateStr] = useState(() => getIstDateStr(0));
-  const [tab, setTab] = useState<'daily' | 'queue' | 'custom' | 'history'>('daily');
+  const [tab, setTab] = useState<'daily' | 'queue' | 'chapter' | 'custom' | 'history'>('daily');
+  const [chSubj, setChSubj] = useState<PracticeSubject>('Quant');
+  const [chCount, setChCount] = useState<15 | 20 | 25>(15);
+  const [chQuery, setChQuery] = useState('');
+  const deepLinkRef = useRef('');
   const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2' | 'QUANT' | 'REA'>('ALL');
   const [attemptFilter, setAttemptFilter] = useState<'ALL' | 'UNATTEMPTED' | 'ATTEMPTED'>('ALL');
   const [similarSource, setSimilarSource] = useState<MockQuestion | null>(null);
@@ -235,6 +263,45 @@ export function Mocks() {
     enabled: tab === 'daily',
     staleTime: Infinity,
   });
+
+  const { data: allBankCounts } = useQuery({
+    queryKey: ['bank-all-counts'],
+    queryFn: fetchAllBankCounts,
+    enabled: tab === 'chapter',
+    staleTime: 10 * 60_000,
+  });
+
+  const retentionPlan = useMemo(
+    () => computeChapterRetentionPlan(solvedById, patternStats, mockHistory, getIstDateStr(), allBankCounts),
+    [solvedById, patternStats, mockHistory, allBankCounts]
+  );
+
+  // Support /mocks?tab=chapter&subject=Quant&topic=Percentage&autostart=1 deep-link from Dashboard
+  useEffect(() => {
+    const tParam = searchParams.get('tab');
+    const sParam = searchParams.get('subject') as PracticeSubject | null;
+    const topicParam = searchParams.get('topic');
+    const autoParam = searchParams.get('autostart');
+    if (!tParam && !topicParam) return;
+    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}`;
+    if (deepLinkRef.current === key) return;
+    deepLinkRef.current = key;
+    if (tParam === 'chapter') setTab('chapter');
+    if (sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam)) {
+      setChSubj(sParam);
+    }
+    setSearchParams({}, { replace: true });
+    if (tParam === 'chapter' && topicParam && autoParam === '1') {
+      const targetSubj: PracticeSubject =
+        sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
+      setLaunching(true);
+      setLaunchError(null);
+      buildChapterwiseTest({ subject: targetSubj, chapter: topicParam, count: 15, mins: 10 })
+        .then((p) => setActivePaper(p))
+        .catch(() => setLaunchError(`Could not load chapterwise test for ${topicParam}.`))
+        .finally(() => setLaunching(false));
+    }
+  }, [searchParams, setSearchParams]);
 
   const myRow = rows.find(
     (r) =>
@@ -1166,6 +1233,7 @@ export function Mocks() {
           items={[
             { value: 'daily', label: 'Daily' },
             { value: 'queue', label: 'Library' },
+            { value: 'chapter', label: 'Chapter' },
             { value: 'custom', label: 'Custom' },
             { value: 'history', label: 'History' },
           ]}
@@ -1871,6 +1939,220 @@ export function Mocks() {
             );
           })()}
         </section>
+        );
+      })()}
+
+      {tab === 'chapter' && (() => {
+        const subjSummary = retentionPlan.bySubject[chSubj];
+        const baseChapters: Array<{ topic: string; total: number }> =
+          chSubj === 'Quant'
+            ? ADITYA_CHAPTERS.map((c) => ({ topic: c.topic, total: c.count }))
+            : Object.entries(allBankCounts?.[chSubj] ?? {}).map(([topic, count]) => ({
+                topic,
+                total: Number(count) || 40,
+              }));
+        // Merge in any manually mastered or touched chapters if Supabase counts are still loading/offline
+        const seenTopics = new Set(baseChapters.map((c) => c.topic.toLowerCase()));
+        for (const m of subjSummary.masteredChapters) {
+          if (!seenTopics.has(m.topic.toLowerCase())) {
+            baseChapters.push({ topic: m.topic, total: m.total });
+            seenTopics.add(m.topic.toLowerCase());
+          }
+        }
+        const qTok = chQuery.trim().toLowerCase();
+        const visibleCh = baseChapters.filter((c) => !qTok || c.topic.toLowerCase().includes(qTok));
+        const minsForCount = chCount === 15 ? 10 : chCount === 20 ? 14 : 18;
+        const solvedMap = new Map<string, number>();
+        for (const rec of Object.values(solvedById)) {
+          if (!rec?.subject || !rec?.topic) continue;
+          const subj = mapMockSubjectToPractice(rec.subject);
+          if (subj !== chSubj) continue;
+          const chName = subj === 'Quant' ? mapMockTopicToChapter('Quant', rec.topic) : rec.topic;
+          solvedMap.set(chName, (solvedMap.get(chName) ?? 0) + 1);
+        }
+
+        return (
+          <section className="tab-panel-enter studio-card overflow-hidden">
+            <div className="space-y-3 border-b border-[var(--border)] p-5 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold">Chapterwise Retention Tests</h2>
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {subjSummary.allMastered
+                      ? `All ${subjSummary.totalChapters} ${chSubj} chapters mastered — switch to full mocks.`
+                      : `${subjSummary.masteredChapters.length} / ${subjSummary.totalChapters} ${chSubj} chapters mastered · ${
+                          subjSummary.nextDue
+                            ? `Next due retention test: ${subjSummary.nextDue.topic}`
+                            : 'Mark or master a chapter (≥80% solved) to add it to Today’s Plan'
+                        }`}
+                  </p>
+                </div>
+                <div
+                  className="inline-flex rounded-lg border p-0.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                  role="group"
+                  aria-label="Chapterwise test question count"
+                >
+                  {([
+                    [15, '15 Qs · 10m'],
+                    [20, '20 Qs · 14m'],
+                    [25, '25 Qs · 18m'],
+                  ] as const).map(([n, lbl]) => (
+                    <button
+                      key={n}
+                      type="button"
+                      aria-pressed={chCount === n}
+                      onClick={() => setChCount(n)}
+                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: chCount === n ? 'var(--surface)' : 'transparent',
+                        color: chCount === n ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                >
+                  {(['Quant', 'Reasoning', 'English', 'GS', 'Computer'] as PracticeSubject[]).map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => setChSubj(s)}
+                      className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: chSubj === s ? 'var(--surface)' : 'transparent',
+                        color: chSubj === s ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                <div className="relative min-w-[160px] flex-1 sm:w-[200px] sm:flex-none">
+                  <Search
+                    className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+                    style={{ color: 'var(--text-muted)' }}
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    aria-label="Filter chapters"
+                    placeholder="Filter chapters…"
+                    value={chQuery}
+                    onChange={(e) => setChQuery(e.target.value)}
+                    className="input-studio w-full py-1.5 pl-8 pr-2.5 text-[11.5px]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {visibleCh.length === 0 ? (
+              <div className="px-5 py-10 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                {chSubj === 'Quant'
+                  ? 'No chapters match that filter.'
+                  : `Connect online once to list all ${chSubj} chapters, or start practicing ${chSubj} in Topic Practice.`}
+              </div>
+            ) : (
+              <div className="grid-stagger -mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+                {visibleCh.map((ch) => {
+                  const solved = solvedMap.get(ch.topic) ?? 0;
+                  const pct = ch.total > 0 ? Math.min(100, Math.round((solved / ch.total) * 100)) : 0;
+                  const autoMastered = ch.total > 0 && solved / ch.total >= 0.8;
+                  const manualMastered = Boolean(patternStats[chapterMasteryKey(chSubj, ch.topic)]?.mastered);
+                  const isMastered = autoMastered || manualMastered;
+                  const isDueNext = subjSummary.nextDue?.topic === ch.topic;
+                  const { lastTestedDate, bestPct } = getLastTestedInfo(mockHistory, chSubj, ch.topic);
+
+                  return (
+                    <div
+                      key={`${chSubj}-${ch.topic}`}
+                      className="flex flex-col justify-between gap-2.5 border-b border-r border-[var(--border)] p-4 transition-colors hover:bg-[var(--surface-hover)]"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[13px] font-semibold leading-snug">{ch.topic}</span>
+                            {isMastered && (
+                              <span
+                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+                              >
+                                {isDueNext ? 'Due test' : 'Mastered'}
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-1 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                            <span className="whitespace-nowrap">
+                              {solved}/{ch.total} solved ({pct}%)
+                            </span>
+                            {' · '}
+                            <span className="whitespace-nowrap">
+                              {lastTestedDate
+                                ? `Tested ${lastTestedDate}${bestPct !== null ? ` (${bestPct}%)` : ''}`
+                                : 'Never tested'}
+                            </span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={launching}
+                          onClick={async () => {
+                            setLaunching(true);
+                            setLaunchError(null);
+                            try {
+                              setActivePaper(
+                                await buildChapterwiseTest({
+                                  subject: chSubj,
+                                  chapter: ch.topic,
+                                  count: chCount,
+                                  mins: minsForCount,
+                                })
+                              );
+                            } catch {
+                              setLaunchError(`No questions found yet for ${chSubj} · ${ch.topic}.`);
+                            } finally {
+                              setLaunching(false);
+                            }
+                          }}
+                          className={`${isDueNext ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold`}
+                        >
+                          Start Test
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              width: `${isMastered ? Math.max(pct, 100) : pct}%`,
+                              backgroundColor: isMastered ? 'var(--success)' : 'var(--accent)',
+                            }}
+                          />
+                        </div>
+                        {!autoMastered && (
+                          <button
+                            type="button"
+                            onClick={() => toggleChapterMastered(chSubj, ch.topic)}
+                            className="shrink-0 text-[10.5px] font-semibold transition-opacity hover:opacity-80"
+                            style={{ color: manualMastered ? 'var(--success)' : 'var(--text-muted)' }}
+                          >
+                            {manualMastered ? 'Mastered ✓' : 'Mark mastered'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
         );
       })()}
 

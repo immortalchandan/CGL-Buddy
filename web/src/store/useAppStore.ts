@@ -312,6 +312,7 @@ interface AppStore extends LegacyCompatibleState {
   togglePinnedFormula: (key: string) => void;
   setTargetTier2Cutoff: (score: number) => void;
   setTargetExamDate: (isoDate: string) => void;
+  toggleChapterMastered: (subject: string, chapter: string) => void;
   saveMockAttempt: (attempt: {
     id: string;
     title: string;
@@ -678,6 +679,15 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
     writeLegacyPatch({ targetExamDate: isoDate }, true);
     set({ targetExamDate: isoDate });
+  },
+
+  toggleChapterMastered: (subject, chapter) => {
+    const key = `ch::${subject}::${chapter}`;
+    const cur = get().patternStats ?? {};
+    const nextVal = !cur[key]?.mastered;
+    const nextStats = { ...cur, [key]: { ...(cur[key] ?? {}), mastered: nextVal } };
+    writeLegacyPatch({ patternStats: nextStats }, true);
+    set({ patternStats: nextStats });
   },
 
   saveMockAttempt: (a) => {

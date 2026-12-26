@@ -4,6 +4,7 @@ import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
+import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 
@@ -227,6 +228,13 @@ export function Dashboard() {
     return { qCount, focusMins, mockCount, acc };
   }, [heatmapDays, focusedMinutesByDate, mockHistory, solvedById]);
 
+  const retention = useMemo(
+    () => computeChapterRetentionPlan(solvedById, patternStats, mockHistory, todayStr),
+    [solvedById, patternStats, mockHistory, todayStr]
+  );
+
+  const dueRetention = retention.primaryDue;
+
   const steps = [
     {
       title: 'Revise Due Mistakes & Blackbook OWS',
@@ -239,6 +247,30 @@ export function Dashboard() {
       cta: 'Revise',
       to: dueShadows > 0 ? '/mistakes' : '/ows',
     },
+    ...(dueRetention
+      ? (() => {
+          const shownChapter = dueRetention.doneToday && dueRetention.doneChapter
+            ? dueRetention.doneChapter
+            : dueRetention.chapter;
+          const metaText = dueRetention.doneToday
+            ? `Tested today (${dueRetention.subject} ${dueRetention.masteredCount}/${dueRetention.totalChapters}) · Next: ${dueRetention.chapter.topic}`
+            : `Mastered ${dueRetention.subject} (${dueRetention.masteredCount}/${dueRetention.totalChapters}) · ${
+                dueRetention.chapter.lastTestedDate
+                  ? `Last ${dueRetention.chapter.lastTestedDate}`
+                  : 'Never tested'
+              } · rotating oldest first`;
+          return [
+            {
+              title: `Chapterwise Test · ${shownChapter.topic}`,
+              mins: 10,
+              meta: metaText,
+              done: dueRetention.doneToday,
+              cta: dueRetention.doneToday ? 'Retake' : 'Start Test',
+              to: `/mocks?tab=chapter&subject=${encodeURIComponent(dueRetention.subject)}&topic=${encodeURIComponent(shownChapter.topic)}&autostart=1`,
+            },
+          ];
+        })()
+      : []),
     {
       title: 'Topic Practice Drill',
       mins: drillMin,
@@ -251,7 +283,12 @@ export function Dashboard() {
       title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
       mins: mockMin,
       meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
-      done: mockHistory.some((m) => String(m.date ?? '').slice(0, 10) === todayStr),
+      done: mockHistory.some(
+        (m) =>
+          String(m.date ?? '').slice(0, 10) === todayStr &&
+          !String(m.id ?? '').startsWith('CHTEST-') &&
+          !String(m.id ?? '').startsWith('RECOVERY-')
+      ),
       cta: 'Start Mock',
       to: '/mocks',
     },

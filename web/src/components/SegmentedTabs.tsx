@@ -52,7 +52,7 @@ export function SegmentedTabs<T extends string>({
   return (
     <div
       ref={wrapRef}
-      className={`relative inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[12px] border ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
+      className={`relative inline-flex max-w-full flex-nowrap gap-0.5 sm:gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-[12px] border ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
       style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
       role="tablist"
       aria-label={ariaLabel}
@@ -85,7 +85,7 @@ export function SegmentedTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(item.value)}
             className={`relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
-              size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+              size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs'
             }`}
             style={{
               backgroundColor: 'transparent',

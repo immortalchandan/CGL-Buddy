@@ -1,0 +1,344 @@
+import { ADITYA_CHAPTERS, type BankCountsBySubject, type PracticeSubject, fetchTopicQuestions } from '@/lib/banks';
+import {
+  type BuiltMockPaper,
+  type MockQuestion,
+  loadCuratedPaper,
+  loadMockIndex,
+} from '@/lib/mockBuilder';
+import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
+import type { LegacyCompatibleState, SolvedRecord } from '@/lib/types';
+
+export const CHAPTER_KEY_PREFIX = 'ch::';
+
+export function chapterMasteryKey(subject: PracticeSubject, chapter: string): string {
+  return `${CHAPTER_KEY_PREFIX}${subject}::${chapter}`;
+}
+
+export function slugifyChapter(raw: string): string {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+export function chapterTestIdPrefix(subject: PracticeSubject, chapter: string): string {
+  return `CHTEST-${subject}-${slugifyChapter(chapter)}`;
+}
+
+export interface MasteredChapterInfo {
+  subject: PracticeSubject;
+  topic: string;
+  solved: number;
+  total: number;
+  pct: number;
+  manual: boolean;
+  auto: boolean;
+  lastTestedDate: string | null;
+  bestPct: number | null;
+}
+
+export interface SubjectRetentionSummary {
+  subject: PracticeSubject;
+  totalChapters: number;
+  masteredChapters: MasteredChapterInfo[];
+  allMastered: boolean;
+  /** Oldest-tested (or never-tested) mastered chapter due next for retention. */
+  nextDue: MasteredChapterInfo | null;
+  /** Chapter actually tested today, if any (prevents misleadingly showing nextDue as Done). */
+  doneChapterToday: MasteredChapterInfo | null;
+  doneToday: boolean;
+}
+
+export function getLastTestedInfo(
+  mockHistory: LegacyCompatibleState['mockHistory'],
+  subject: PracticeSubject,
+  chapter: string
+): { lastTestedDate: string | null; bestPct: number | null } {
+  const prefix = chapterTestIdPrefix(subject, chapter);
+  let lastTestedDate: string | null = null;
+  let bestPct: number | null = null;
+  for (const h of mockHistory) {
+    const id = String(h?.id ?? '');
+    if (!id.startsWith(`${prefix}-`) && id !== prefix) continue;
+    const d = String(h?.date ?? '').slice(0, 10);
+    if (d && (!lastTestedDate || d > lastTestedDate)) lastTestedDate = d;
+    const pct = Math.round(((Number(h?.rawScore) || 0) / Math.max(1, Number(h?.maxScore) || 1)) * 100);
+    if (bestPct === null || pct > bestPct) bestPct = pct;
+  }
+  return { lastTestedDate, bestPct };
+}
+
+/** Computes mastered chapters and next due chapterwise retention test per subject. */
+export function computeChapterRetentionPlan(
+  solvedById: Record<string, SolvedRecord>,
+  patternStats: LegacyCompatibleState['patternStats'],
+  mockHistory: LegacyCompatibleState['mockHistory'],
+  todayStr: string,
+  bankCounts?: BankCountsBySubject
+): {
+  bySubject: Record<PracticeSubject, SubjectRetentionSummary>;
+  primaryDue: {
+    subject: PracticeSubject;
+    chapter: MasteredChapterInfo;
+    doneChapter: MasteredChapterInfo | null;
+    masteredCount: number;
+    totalChapters: number;
+    doneToday: boolean;
+    activeSubjectsCount: number;
+  } | null;
+} {
+  const solvedCountBySubjTopic = new Map<string, number>();
+  for (const rec of Object.values(solvedById ?? {})) {
+    if (!rec?.subject || !rec?.topic) continue;
+    const subj = mapMockSubjectToPractice(rec.subject);
+    const ch = subj === 'Quant' ? mapMockTopicToChapter('Quant', rec.topic) : rec.topic;
+    const key = `${subj}::${ch}`;
+    solvedCountBySubjTopic.set(key, (solvedCountBySubjTopic.get(key) ?? 0) + 1);
+  }
+
+  // Known chapters per subject: all 26 Quant chapters + bankCounts / touched / manually mastered topics
+  const chaptersBySubj: Record<PracticeSubject, Array<{ topic: string; total: number }>> = {
+    Quant: ADITYA_CHAPTERS.map((c) => ({ topic: c.topic, total: c.count })),
+    Reasoning: [],
+    English: [],
+    GS: [],
+    Computer: [],
+  };
+
+  const ensureSubjTopic = (subj: PracticeSubject, topic: string, fallbackTotal = 40) => {
+    if (!topic) return;
+    const existing = chaptersBySubj[subj].find((c) => c.topic.toLowerCase() === topic.toLowerCase());
+    if (existing) {
+      if (fallbackTotal > 0 && existing.total !== fallbackTotal) existing.total = fallbackTotal;
+      return;
+    }
+    chaptersBySubj[subj].push({ topic, total: fallbackTotal });
+  };
+
+  if (bankCounts) {
+    for (const s of ['Reasoning', 'English', 'GS', 'Computer'] as PracticeSubject[]) {
+      for (const [t, cnt] of Object.entries(bankCounts[s] ?? {})) {
+        if (cnt > 0) ensureSubjTopic(s, t, cnt);
+      }
+    }
+  }
+
+  for (const key of solvedCountBySubjTopic.keys()) {
+    const [s, t] = key.split('::');
+    if (s && t && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(s)) {
+      ensureSubjTopic(s as PracticeSubject, t);
+    }
+  }
+  for (const [k, v] of Object.entries(patternStats ?? {})) {
+    if (!k.startsWith(CHAPTER_KEY_PREFIX) || !v?.mastered) continue;
+    const rest = k.slice(CHAPTER_KEY_PREFIX.length);
+    const sep = rest.indexOf('::');
+    if (sep > 0) {
+      const s = rest.slice(0, sep) as PracticeSubject;
+      const t = rest.slice(sep + 2);
+      if (['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(s)) {
+        ensureSubjTopic(s, t);
+      }
+    }
+  }
+
+  const subjects: PracticeSubject[] = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
+  const bySubject = {} as Record<PracticeSubject, SubjectRetentionSummary>;
+  const candidates: Array<{
+    subject: PracticeSubject;
+    chapter: MasteredChapterInfo;
+    doneChapter: MasteredChapterInfo | null;
+    masteredCount: number;
+    totalChapters: number;
+    doneToday: boolean;
+  }> = [];
+
+  for (const subj of subjects) {
+    const list = chaptersBySubj[subj];
+    const masteredChapters: MasteredChapterInfo[] = [];
+
+    for (const ch of list) {
+      const solved = solvedCountBySubjTopic.get(`${subj}::${ch.topic}`) ?? 0;
+      const pct = ch.total > 0 ? Math.min(100, Math.round((solved / ch.total) * 100)) : 0;
+      const auto = ch.total > 0 && solved / ch.total >= 0.8;
+      const manual = Boolean(patternStats?.[chapterMasteryKey(subj, ch.topic)]?.mastered);
+      if (auto || manual) {
+        const { lastTestedDate, bestPct } = getLastTestedInfo(mockHistory, subj, ch.topic);
+        masteredChapters.push({
+          subject: subj,
+          topic: ch.topic,
+          solved,
+          total: ch.total,
+          pct,
+          manual,
+          auto,
+          lastTestedDate,
+          bestPct,
+        });
+      }
+    }
+
+    // Oldest tested (or never tested) first
+    masteredChapters.sort((a, b) => {
+      if (!a.lastTestedDate && b.lastTestedDate) return -1;
+      if (a.lastTestedDate && !b.lastTestedDate) return 1;
+      if (a.lastTestedDate && b.lastTestedDate && a.lastTestedDate !== b.lastTestedDate) {
+        return a.lastTestedDate.localeCompare(b.lastTestedDate);
+      }
+      return a.topic.localeCompare(b.topic);
+    });
+
+    const hasKnownTotal = subj === 'Quant' || Boolean(bankCounts && Object.keys(bankCounts[subj] ?? {}).length > 0);
+    const totalChapters = subj === 'Quant' ? ADITYA_CHAPTERS.length : Math.max(list.length, masteredChapters.length);
+    const allMastered = hasKnownTotal && totalChapters > 0 && masteredChapters.length >= totalChapters;
+    const doneTodayEntry = mockHistory.find(
+      (h) => String(h?.id ?? '').startsWith(`CHTEST-${subj}-`) && String(h?.date ?? '').slice(0, 10) === todayStr
+    );
+    const doneToday = Boolean(doneTodayEntry);
+    const doneChapterToday = doneTodayEntry
+      ? masteredChapters.find((m) => {
+          const p = chapterTestIdPrefix(subj, m.topic);
+          const id = String(doneTodayEntry.id ?? '');
+          return id === p || id.startsWith(`${p}-`);
+        }) ?? null
+      : null;
+    const nextDue = !allMastered && masteredChapters.length > 0 ? masteredChapters[0] : null;
+
+    bySubject[subj] = {
+      subject: subj,
+      totalChapters,
+      masteredChapters,
+      allMastered,
+      nextDue,
+      doneChapterToday,
+      doneToday,
+    };
+
+    if (nextDue) {
+      candidates.push({
+        subject: subj,
+        chapter: nextDue,
+        doneChapter: doneChapterToday,
+        masteredCount: masteredChapters.length,
+        totalChapters,
+        doneToday,
+      });
+    }
+  }
+
+  // Prefer not-yet-done-today subject with the oldest-tested mastered chapter
+  candidates.sort((a, b) => {
+    if (a.doneToday !== b.doneToday) return a.doneToday ? 1 : -1;
+    const ad = a.chapter.lastTestedDate ?? '';
+    const bd = b.chapter.lastTestedDate ?? '';
+    if (ad !== bd) return ad.localeCompare(bd);
+    return a.subject === 'Quant' ? -1 : b.subject === 'Quant' ? 1 : 0;
+  });
+
+  return {
+    bySubject,
+    primaryDue: candidates.length > 0 ? { ...candidates[0], activeSubjectsCount: candidates.length } : null,
+  };
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * Builds a timed Chapterwise Retention Test from BOTH the uploaded 2027 mock/daily bank
+ * (offline-ready, exact micro-patterns) AND Supabase CGL PYQ bank (when online).
+ */
+export async function buildChapterwiseTest(opts: {
+  subject: PracticeSubject;
+  chapter: string;
+  count: number;
+  mins: number;
+}): Promise<BuiltMockPaper> {
+  const { subject, chapter, count, mins } = opts;
+  const mockSubj = subject === 'GS' ? 'GA' : subject;
+  const pool: MockQuestion[] = [];
+  const seenStems = new Set<string>();
+
+  const pushUnique = (q: MockQuestion) => {
+    const key = q.q.trim().toLowerCase();
+    if (!key || seenStems.has(key) || q.opts.length < 2) return;
+    seenStems.add(key);
+    pool.push(q);
+  };
+
+  // 1. Pull matching questions from uploaded 2027 mock & daily bank (works 100% offline!)
+  if (mockSubj !== 'Computer') {
+    try {
+      const index = await loadMockIndex();
+      const targetLow = chapter.trim().toLowerCase();
+      for (const entry of index) {
+        if (pool.length >= count * 2) break;
+        const paper = await loadCuratedPaper(entry);
+        for (const sec of paper.sections) {
+          const sKey = sec.subject === 'GS' ? 'GA' : sec.subject;
+          if (sKey !== mockSubj) continue;
+          for (const q of sec.questions) {
+            const mapped = subject === 'Quant' ? mapMockTopicToChapter('Quant', q.topic) : q.topic;
+            const qLow = q.topic.toLowerCase();
+            if (mapped.toLowerCase() === targetLow || qLow.includes(targetLow) || targetLow.includes(qLow)) {
+              pushUnique(q);
+            }
+          }
+        }
+      }
+    } catch {
+      // ignore offline read errors
+    }
+  }
+
+  // 2. Top up / enrich from Supabase Topic Practice bank (CGL PYQ 6,680 etc.) when online
+  if (pool.length < count) {
+    try {
+      const remote = await fetchTopicQuestions(subject, chapter);
+      for (const rq of shuffle(remote)) {
+        if (pool.length >= count * 2) break;
+        pushUnique({
+          id: String(rq.id),
+          subject: mockSubj,
+          topic: rq.topic || chapter,
+          subTopic: rq.pattern ?? undefined,
+          q: rq.q,
+          opts: rq.opts,
+          ans: rq.ans,
+          sol: rq.sol || '',
+          shortcut: rq.shortcut ?? undefined,
+        });
+      }
+    } catch {
+      // fallback gracefully to whatever matched offline
+    }
+  }
+
+  if (pool.length === 0) {
+    throw new Error(`No questions found yet for ${subject} · ${chapter}`);
+  }
+
+  const chosen = shuffle(pool).slice(0, count);
+  return {
+    id: `${chapterTestIdPrefix(subject, chapter)}-${Date.now()}`,
+    title: `Chapterwise Test · ${chapter}`,
+    tier: 'T1',
+    pos: 2,
+    neg: 0.5,
+    maxScore: chosen.length * 2,
+    sections: [
+      {
+        name: `${subject} · ${chapter}`,
+        subject: mockSubj,
+        mins,
+        questions: chosen,
+      },
+    ],
+  };
+}
