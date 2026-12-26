@@ -241,26 +241,162 @@ export function computeChapterRetentionPlan(
   };
 }
 
-function shuffle<T>(arr: T[]): T[] {
-  const out = arr.slice();
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
+export function getTypeKey(raw: string | undefined, fallbackChapter: string): string {
+  const s = String(raw ?? '').trim() || fallbackChapter;
+  return s.toLowerCase().replace(/\s+/g, ' ');
+}
+
+export interface SeenTypeStat {
+  seenCount: number;
+  lastSeenOrder: number;
+  lastSeenDate: string;
+}
+
+/**
+ * Extracts per-type (subTopic/pattern) test recency for a chapter from `mockHistory`.
+ * `mockHistory` is stored newest-first, so we reverse it so higher `lastSeenOrder` = more recent.
+ */
+export function getSeenTypeStats(
+  mockHistory: LegacyCompatibleState['mockHistory'],
+  subject: PracticeSubject,
+  chapter: string
+): Map<string, SeenTypeStat> {
+  const prefix = chapterTestIdPrefix(subject, chapter);
+  const stats = new Map<string, SeenTypeStat>();
+  const oldestFirst = mockHistory.slice().reverse();
+  let order = 0;
+
+  for (const h of oldestFirst) {
+    const id = String(h?.id ?? '');
+    if (!id.startsWith(`${prefix}-`) && id !== prefix) continue;
+    order += 1;
+    const d = String(h?.date ?? '').slice(0, 10);
+    const seenInAttempt = new Set<string>();
+    for (const ts of h?.topicStats ?? []) {
+      const tKey = getTypeKey(ts?.subTopic || ts?.topic, chapter);
+      if (seenInAttempt.has(tKey)) continue;
+      seenInAttempt.add(tKey);
+      const prev = stats.get(tKey);
+      stats.set(tKey, {
+        seenCount: (prev?.seenCount ?? 0) + 1,
+        lastSeenOrder: order,
+        lastSeenDate: d && (!prev?.lastSeenDate || d > prev.lastSeenDate) ? d : prev?.lastSeenDate ?? '',
+      });
+    }
   }
-  return out;
+  return stats;
+}
+
+/**
+ * Selects `count` questions balancing ALL distinct types in the pool:
+ * 1. Never-tested types first (random order, non-linear).
+ * 2. Least-recently tested types next (so overflow types rotate onto next day's test).
+ * 3. Fewest times tested as tie-breaker.
+ * Round-robins 1 Q per type before taking a 2nd Q from any type, then shuffles final order.
+ * Within each type bucket, unsolved questions come before already-solved questions.
+ */
+export function selectTypeBalancedQuestions(
+  pool: MockQuestion[],
+  count: number,
+  chapter: string,
+  seenStats: Map<string, SeenTypeStat>,
+  solvedIds?: Set<string>,
+  rng: () => number = Math.random
+): { chosen: MockQuestion[]; coveredTypes: number; totalTypes: number; newTypesPicked: number } {
+  const shuffleWith = <T,>(arr: T[]): T[] => {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+
+  const buckets = new Map<string, MockQuestion[]>();
+  for (const q of pool) {
+    const k = getTypeKey(q.subTopic || q.topic, chapter);
+    const list = buckets.get(k);
+    if (list) list.push(q);
+    else buckets.set(k, [q]);
+  }
+
+  // Randomize within each bucket, putting unsolved questions ahead of already-solved ones
+  for (const [k, list] of buckets.entries()) {
+    if (solvedIds && solvedIds.size > 0) {
+      const unsolved = shuffleWith(list.filter((q) => !solvedIds.has(String(q.id))));
+      const solved = shuffleWith(list.filter((q) => solvedIds.has(String(q.id))));
+      buckets.set(k, [...unsolved, ...solved]);
+    } else {
+      buckets.set(k, shuffleWith(list));
+    }
+  }
+
+  // Sort type keys by fairness (unseen -> oldest tested -> fewest seen), with random tie-break
+  const orderedKeys = Array.from(buckets.keys())
+    .map((key) => {
+      const st = seenStats.get(key);
+      return {
+        key,
+        seenCount: st?.seenCount ?? 0,
+        lastSeenOrder: st?.lastSeenOrder ?? 0,
+        tie: rng(),
+      };
+    })
+    .sort((a, b) => {
+      const aUnseen = a.seenCount === 0;
+      const bUnseen = b.seenCount === 0;
+      if (aUnseen !== bUnseen) return aUnseen ? -1 : 1;
+      if (a.lastSeenOrder !== b.lastSeenOrder) return a.lastSeenOrder - b.lastSeenOrder;
+      if (a.seenCount !== b.seenCount) return a.seenCount - b.seenCount;
+      return a.tie - b.tie;
+    })
+    .map((x) => x.key);
+
+  const chosen: MockQuestion[] = [];
+  const pickedTypes = new Set<string>();
+  let newTypesPicked = 0;
+  let round = 0;
+
+  while (chosen.length < count) {
+    let addedInRound = 0;
+    for (const key of orderedKeys) {
+      if (chosen.length >= count) break;
+      const bucket = buckets.get(key);
+      if (!bucket || round >= bucket.length) continue;
+      chosen.push(bucket[round]);
+      if (!pickedTypes.has(key)) {
+        pickedTypes.add(key);
+        if ((seenStats.get(key)?.seenCount ?? 0) === 0) newTypesPicked += 1;
+      }
+      addedInRound += 1;
+    }
+    if (addedInRound === 0) break;
+    round += 1;
+  }
+
+  return {
+    chosen: shuffleWith(chosen),
+    coveredTypes: pickedTypes.size,
+    totalTypes: orderedKeys.length,
+    newTypesPicked,
+  };
 }
 
 /**
  * Builds a timed Chapterwise Retention Test from BOTH the uploaded 2027 mock/daily bank
  * (offline-ready, exact micro-patterns) AND Supabase CGL PYQ bank (when online).
+ * Uses type-balanced round-robin selection so every test covers distinct types and
+ * overflow types rotate automatically into subsequent days' chapter tests.
  */
 export async function buildChapterwiseTest(opts: {
   subject: PracticeSubject;
   chapter: string;
   count: number;
   mins: number;
-}): Promise<BuiltMockPaper> {
-  const { subject, chapter, count, mins } = opts;
+  mockHistory?: LegacyCompatibleState['mockHistory'];
+  solvedById?: Record<string, SolvedRecord>;
+}): Promise<BuiltMockPaper & { coveredTypes: number; totalTypes: number; newTypesPicked: number }> {
+  const { subject, chapter, count, mins, mockHistory = [], solvedById } = opts;
   const mockSubj = subject === 'GS' ? 'GA' : subject;
   const pool: MockQuestion[] = [];
   const seenStems = new Set<string>();
@@ -269,16 +405,18 @@ export async function buildChapterwiseTest(opts: {
     const key = q.q.trim().toLowerCase();
     if (!key || seenStems.has(key) || q.opts.length < 2) return;
     seenStems.add(key);
-    pool.push(q);
+    pool.push({
+      ...q,
+      subTopic: String(q.subTopic ?? '').trim() || String(q.topic ?? '').trim() || chapter,
+    });
   };
 
-  // 1. Pull matching questions from uploaded 2027 mock & daily bank (works 100% offline!)
+  // 1. Pull ALL matching questions from uploaded 2027 mock & daily bank (works 100% offline!)
   if (mockSubj !== 'Computer') {
     try {
       const index = await loadMockIndex();
       const targetLow = chapter.trim().toLowerCase();
       for (const entry of index) {
-        if (pool.length >= count * 2) break;
         const paper = await loadCuratedPaper(entry);
         for (const sec of paper.sections) {
           const sKey = sec.subject === 'GS' ? 'GA' : sec.subject;
@@ -297,34 +435,40 @@ export async function buildChapterwiseTest(opts: {
     }
   }
 
-  // 2. Top up / enrich from Supabase Topic Practice bank (CGL PYQ 6,680 etc.) when online
-  if (pool.length < count) {
-    try {
-      const remote = await fetchTopicQuestions(subject, chapter);
-      for (const rq of shuffle(remote)) {
-        if (pool.length >= count * 2) break;
-        pushUnique({
-          id: String(rq.id),
-          subject: mockSubj,
-          topic: rq.topic || chapter,
-          subTopic: rq.pattern ?? undefined,
-          q: rq.q,
-          opts: rq.opts,
-          ans: rq.ans,
-          sol: rq.sol || '',
-          shortcut: rq.shortcut ?? undefined,
-        });
-      }
-    } catch {
-      // fallback gracefully to whatever matched offline
+  // 2. Always enrich with Supabase Topic Practice bank (official Type I..XX patterns) when online
+  try {
+    const remote = await fetchTopicQuestions(subject, chapter);
+    for (const rq of remote) {
+      pushUnique({
+        id: String(rq.id),
+        subject: mockSubj,
+        topic: rq.topic || chapter,
+        subTopic: rq.pattern ?? rq.topic ?? chapter,
+        q: rq.q,
+        opts: rq.opts,
+        ans: rq.ans,
+        sol: rq.sol || '',
+        shortcut: rq.shortcut ?? undefined,
+      });
     }
+  } catch {
+    // fallback gracefully to offline mock pool
   }
 
   if (pool.length === 0) {
     throw new Error(`No questions found yet for ${subject} · ${chapter}`);
   }
 
-  const chosen = shuffle(pool).slice(0, count);
+  const seenStats = getSeenTypeStats(mockHistory, subject, chapter);
+  const solvedIds = solvedById ? new Set(Object.keys(solvedById)) : undefined;
+  const { chosen, coveredTypes, totalTypes, newTypesPicked } = selectTypeBalancedQuestions(
+    pool,
+    count,
+    chapter,
+    seenStats,
+    solvedIds
+  );
+
   return {
     id: `${chapterTestIdPrefix(subject, chapter)}-${Date.now()}`,
     title: `Chapterwise Test · ${chapter}`,
@@ -332,9 +476,12 @@ export async function buildChapterwiseTest(opts: {
     pos: 2,
     neg: 0.5,
     maxScore: chosen.length * 2,
+    coveredTypes,
+    totalTypes,
+    newTypesPicked,
     sections: [
       {
-        name: `${subject} · ${chapter}`,
+        name: `${subject} · ${chapter} · ${coveredTypes} type${coveredTypes === 1 ? '' : 's'}`,
         subject: mockSubj,
         mins,
         questions: chosen,

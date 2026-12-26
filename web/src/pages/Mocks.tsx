@@ -22,6 +22,7 @@ import {
   chapterMasteryKey,
   computeChapterRetentionPlan,
   getLastTestedInfo,
+  getSeenTypeStats,
 } from '@/lib/chapterTests';
 import {
   buildWeakTopicsRecoveryPaper,
@@ -296,12 +297,27 @@ export function Mocks() {
         sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
       setLaunching(true);
       setLaunchError(null);
-      buildChapterwiseTest({ subject: targetSubj, chapter: topicParam, count: 15, mins: 10 })
-        .then((p) => setActivePaper(p))
+      buildChapterwiseTest({
+        subject: targetSubj,
+        chapter: topicParam,
+        count: 15,
+        mins: 10,
+        mockHistory,
+        solvedById,
+      })
+        .then((p) => {
+          setActivePaper(p);
+          emitToast(
+            `${p.coveredTypes} of ${p.totalTypes} types sampled${
+              p.newTypesPicked > 0 ? ` (${p.newTypesPicked} new)` : ' (rotating oldest)'
+            }`,
+            'info'
+          );
+        })
         .catch(() => setLaunchError(`Could not load chapterwise test for ${topicParam}.`))
         .finally(() => setLaunching(false));
     }
-  }, [searchParams, setSearchParams]);
+  }, [searchParams, setSearchParams, mockHistory, solvedById]);
 
   const myRow = rows.find(
     (r) =>
@@ -2069,6 +2085,7 @@ export function Mocks() {
                   const isMastered = autoMastered || manualMastered;
                   const isDueNext = subjSummary.nextDue?.topic === ch.topic;
                   const { lastTestedDate, bestPct } = getLastTestedInfo(mockHistory, chSubj, ch.topic);
+                  const seenTypeCount = getSeenTypeStats(mockHistory, chSubj, ch.topic).size;
 
                   return (
                     <div
@@ -2095,7 +2112,9 @@ export function Mocks() {
                             {' · '}
                             <span className="whitespace-nowrap">
                               {lastTestedDate
-                                ? `Tested ${lastTestedDate}${bestPct !== null ? ` (${bestPct}%)` : ''}`
+                                ? `Tested ${lastTestedDate}${bestPct !== null ? ` (${bestPct}%)` : ''}${
+                                    seenTypeCount > 0 ? ` · ${seenTypeCount} types` : ''
+                                  }`
                                 : 'Never tested'}
                             </span>
                           </div>
@@ -2107,13 +2126,20 @@ export function Mocks() {
                             setLaunching(true);
                             setLaunchError(null);
                             try {
-                              setActivePaper(
-                                await buildChapterwiseTest({
-                                  subject: chSubj,
-                                  chapter: ch.topic,
-                                  count: chCount,
-                                  mins: minsForCount,
-                                })
+                              const p = await buildChapterwiseTest({
+                                subject: chSubj,
+                                chapter: ch.topic,
+                                count: chCount,
+                                mins: minsForCount,
+                                mockHistory,
+                                solvedById,
+                              });
+                              setActivePaper(p);
+                              emitToast(
+                                `${p.coveredTypes} of ${p.totalTypes} types sampled${
+                                  p.newTypesPicked > 0 ? ` (${p.newTypesPicked} new)` : ' (rotating oldest)'
+                                }`,
+                                'info'
                               );
                             } catch {
                               setLaunchError(`No questions found yet for ${chSubj} · ${ch.topic}.`);
