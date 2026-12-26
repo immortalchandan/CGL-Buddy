@@ -126,7 +126,7 @@ export function Dashboard() {
     const weakestQuant = weakTopics.find((w) => w.subject === 'Quant') ?? weakTopics[0] ?? null;
     const attemptedIds = new Set(mockHistory.map((m) => m.id).filter(Boolean));
     let nextSprintLabel = 'SSC CGL 2027 Tier\u2011I · Full Mock 01';
-    for (let i = 1; i <= 2; i++) {
+    for (let i = 1; i <= 4; i++) {
       const id = `cgl2027_t1_${String(i).padStart(2, '0')}`;
       if (!attemptedIds.has(id)) {
         nextSprintLabel = `SSC CGL 2027 Tier\u2011I · Full Mock ${String(i).padStart(2, '0')}`;

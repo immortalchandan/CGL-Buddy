@@ -1,0 +1,1900 @@
+{
+  "id": "cgl2027_t1_04",
+  "title": "SSC CGL 2027 Tier-I · Full Mock 04",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 200,
+  "totalMins": 60,
+  "sections": [
+    {
+      "name": "General Intelligence and Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M4_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Even-Position Shift with Visual Traps",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a certain code language, 'PARLIAMENT' is written as 'PBRMIBMFNU'. How will 'GOVERNMENT' be written in the same code?",
+          "opts": [
+            "GPVFROMFNU",
+            "GPVFSPMFNU",
+            "GPWFROMFNU",
+            "GPVFROMGNU"
+          ],
+          "ans": 0,
+          "sol": "Comparing PARLIAMENT and PBRMIBMFNU shows positions 1, 3, 5, 7, 9 remain unchanged while positions 2, 4, 6, 8, 10 advance by $+1$. Applying to GOVERNMENT gives G, O+1=P, V, E+1=F, R, N+1=O, M, E+1=F, N, T+1=U = GPVFROMFNU.",
+          "shortcut": "Odd positions stay IDENTICAL (`G_V_R_M_N_`); even positions shift $+1$ (`O->P, E->F, N->O, E->F, T->U`). Check odd slots 3 (`V`, kills C), 5 (`R`, kills B), and even slot 8 (`E+1=F`, kills D) -> `GPVFROMFNU`."
+        },
+        {
+          "id": "M4_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Dual Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'dEfGh' is coded as 'eHgJi'. Following the exact same pattern, how will 'pQrSt' be coded?",
+          "opts": [
+            "qTsVu",
+            "qTrVu",
+            "qUsVu",
+            "rTsVu"
+          ],
+          "ans": 0,
+          "sol": "In dEfGh -> eHgJi, lowercase letters (positions 1, 3, 5) shift $+1$ while uppercase letters (positions 2, 4) shift $+3$. Applying this to pQrSt yields qTsVu.",
+          "shortcut": "Lowercase $+1$, UPPERCASE $+3$: `p->q`, `Q(17)+3=T(20)`, `r->s`, `S(19)+3=V(22)`, `t->u` -> `qTsVu`."
+        },
+        {
+          "id": "M4_R03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Word-Number Deciphering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a code language, '472' means 'COLD DARK NIGHT', '739' means 'VERY COLD STORM', and '385' means 'STORM AND RAIN'. Which digit stands for 'VERY'?",
+          "opts": [
+            "7",
+            "3",
+            "9",
+            "4"
+          ],
+          "ans": 2,
+          "sol": "Comparing '472' and '739' isolates common word COLD = 7. Comparing '739' and '385' isolates common word STORM = 3. The remaining digit in '739' is 9, which represents VERY.",
+          "shortcut": "Look solely at `'739' = VERY COLD STORM`: `7` appears in line 1 (= COLD), `3` appears in line 3 (= STORM), so leftover `9` = VERY!"
+        },
+        {
+          "id": "M4_R04",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Positions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If all letters of the word 'HISTORY' are rearranged in reverse alphabetical order from left to right, how many letters remain in their exact original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 2,
+          "sol": "Sorting H, I, S, T, O, R, Y in descending alphabetical order gives Y, T, S, R, O, I, H. Comparing position-by-position against H-I-S-T-O-R-Y shows S (3rd) and O (5th) stay fixed, totaling 2 letters.",
+          "shortcut": "Stack vertically: `H I S T O R Y` over `Y T S R O I H`. Matches at slot 3 (`S`) and slot 5 (`O`) -> Count = 2."
+        },
+        {
+          "id": "M4_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In the letter string 'MKQMKPMKRMKSMKPMKTKM', how many 'K's are immediately preceded by 'M' and NOT immediately followed by 'P'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning every 'MK' pair in MKQ-MKP-MKR-MKS-MKP-MKT-KM: the valid triples not followed by P are MKQ, MKR, MKS, and MKT, giving exactly 4 instances.",
+          "shortcut": "Chunk visually on `MK`: `MKQ` (YES 1), `MKP` (NO), `MKR` (YES 2), `MKS` (YES 3), `MKP` (NO), `MKT` (YES 4), trailing `KM` (not preceded by M). Total = 4."
+        },
+        {
+          "id": "M4_R06",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Quadratic Pattern",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the missing number in the following series: 37, 81, 151, ?, 393, 577",
+          "opts": [
+            "241",
+            "253",
+            "261",
+            "273"
+          ],
+          "ans": 1,
+          "sol": "Each term follows $a_n = n^3 + n^2 + 1$ for $n = 3, 4, 5, 6, 7, 8$: $3^3+3^2+1=37$, $4^3+4^2+1=81$, $5^3+5^2+1=151$, $6^3+6^2+1=253$, $7^3+7^2+1=393$, and $8^3+8^2+1=577$.",
+          "shortcut": "Spot $n^3 + n^2 + 1$ near cubes ($27+9+1=37$, $64+16+1=81$, $125+25+1=151$). Next is $6^3 + 6^2 + 1 = 216 + 36 + 1 = 253$ (verify $7^3+7^2+1 = 393$)."
+        },
+        {
+          "id": "M4_R07",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Even-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing term in the series: 3, 4, 18, 9, 144, 16, 1440, 25, ?",
+          "opts": [
+            "15840",
+            "17280",
+            "18720",
+            "36"
+          ],
+          "ans": 1,
+          "sol": "Even positions are squares ($2^2, 3^2, 4^2, 5^2$). Odd positions follow $3 \\times 6 = 18$, $18 \\times 8 = 144$, $144 \\times 10 = 1440$, so the next odd-position term is $1440 \\times 12 = 17280$.",
+          "shortcut": "Odd positions multiply by consecutive even numbers $6, 8, 10, 12$: $1440 \\times 12 = 144 \\times 120 = 12^3 \\times 10 = 17280$!"
+        },
+        {
+          "id": "M4_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square-Plus-Linear Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "The numbers in the 3x3 matrix follow a consistent column-wise rule. Find the missing number (?): Row 1 = [6, 8, 7]; Row 2 = [11, 9, 14]; Row 3 = [47, 73, ?].",
+          "opts": [
+            "59",
+            "61",
+            "63",
+            "65"
+          ],
+          "ans": 2,
+          "sol": "Every column obeys $(\\text{Row 1})^2 + \\text{Row 2} = \\text{Row 3}$: Col 1 gives $6^2 + 11 = 47$; Col 2 gives $8^2 + 9 = 73$; Col 3 gives $7^2 + 14 = 49 + 14 = 63$.",
+          "shortcut": "Check Row 3 minus Row 2 down each column: $47-11=36 (6^2)$, $73-9=64 (8^2)$. Therefore Col 3 $= 7^2 + 14 = 49 + 14 = 63$."
+        },
+        {
+          "id": "M4_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "In the 5-column table below, which three columns share exact constant multiplicative relationships across all five rows? Row 1: [2, 7, 6, 11, 8]; Row 2: [5, 13, 15, 19, 20]; Row 3: [3, 10, 9, 13, 12]; Row 4: [7, 17, 21, 26, 28]; Row 5: [4, 11, 12, 16, 16].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, III and V",
+            "Columns I, III and IV"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col III} = 3 \\times \\text{Col I}$ (6, 15, 9, 21, 12) and $\\text{Col V} = 4 \\times \\text{Col I}$ (8, 20, 12, 28, 16), whereas Columns II and IV vary irregularly. Thus Columns I, III, and V are connected.",
+          "shortcut": "Check Row 1 ratios against Col I (2): Col III = 6 ($\\times 3$) and Col V = 8 ($\\times 4$). Confirm Row 2 (5 -> 15, 20) and Row 4 (7 -> 21, 28) -> Columns I, III and V."
+        },
+        {
+          "id": "M4_R10",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Pairwise Letter Swap Position",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If the 1st and 2nd letters of the word 'COMPUTER' are interchanged, similarly the 3rd and 4th, 5th and 6th, and 7th and 8th letters are interchanged, which letter will be 3rd from the RIGHT end?",
+          "opts": [
+            "T",
+            "U",
+            "R",
+            "E"
+          ],
+          "ans": 1,
+          "sol": "Pairwise swapping CO-MP-UT-ER produces OC-PM-TU-RE (`OCPMTURE`). Counting from the right: 1st = E, 2nd = R, 3rd = U.",
+          "shortcut": "Skip the first 4 letters completely! Swap only the last two pairs: `UT` + `ER` -> `TU` + `RE` -> 3rd from right is `U` (counting right-to-left: E, R, U)."
+        },
+        {
+          "id": "M4_R11",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Number Set Difference of Squares",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the set of numbers that follows the exact same relationship as the two reference sets: (7, 11, 72) and (5, 9, 56).",
+          "opts": [
+            "(4, 8, 44)",
+            "(8, 12, 76)",
+            "(6, 10, 64)",
+            "(3, 7, 36)"
+          ],
+          "ans": 2,
+          "sol": "Both reference sets obey $c = b^2 - a^2$: $11^2 - 7^2 = 121 - 49 = 72$ and $9^2 - 5^2 = 81 - 25 = 56$. Testing options, only (6, 10, 64) satisfies $10^2 - 6^2 = 64$.",
+          "shortcut": "Spot $b^2 - a^2 = (b+a)(b-a)$: $11^2 - 7^2 = 72$, $9^2 - 5^2 = 56$. For `(6, 10, 64)`: $10^2 - 6^2 = 100 - 36 = 64$!"
+        },
+        {
+          "id": "M4_R12",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign Interchange Equation Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which two mathematical signs should be interchanged to make the following equation correct? $48 - 8 \\times 3 + 12 \\div 4 = 26$",
+          "opts": [
+            "- and /",
+            "+ and -",
+            "* and /",
+            "+ and *"
+          ],
+          "ans": 0,
+          "sol": "Interchanging $-$ and $\\div$ converts the left-hand side to $48 \\div 8 \\times 3 + 12 - 4 = 6 \\times 3 + 12 - 4 = 18 + 12 - 4 = 26$. The other three swaps yield 69, 93.33, and 49 respectively.",
+          "shortcut": "Divisibility instinct: `48 / 8 = 6` is super clean! Test `- and /` first: $48 \\div 8 \\times 3 + 12 - 4 = 18 + 8 = 26$. Exact match!"
+        },
+        {
+          "id": "M4_R13",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Unit Digit of Exponential Product",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "What is the unit digit of the product $(317)^{43} \\times (428)^{37} \\times (519)^{22}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 1,
+          "sol": "Only unit digits affect the final unit digit: $7^n$ cycles every 4 ($7, 9, 3, 1$), so $7^{43} \\equiv 7^3 \\equiv 3$; $8^n$ cycles every 4 ($8, 4, 2, 6$), so $8^{37} \\equiv 8^1 \\equiv 8$; and any even power of 9 ends in 1. Product of unit digits $= 3 \\times 8 \\times 1 = 24$, giving 4.",
+          "shortcut": "Cyclicity-4 on last digits only: $7^{43\\bmod 4} = 7^3 \\to 3$; $8^{37\\bmod 4} = 8^1 \\to 8$; $9^{\\text{even}} \\to 1$. Multiply: $3 \\times 8 \\times 1 = 24 \\to$ unit digit 4."
+        },
+        {
+          "id": "M4_R14",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Opposite-Direction Trains Crossing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Two trains of lengths 180 m and 220 m travel toward each other on parallel tracks at 54 km/h and 36 km/h respectively. How many seconds will they take to cross each other completely?",
+          "opts": [
+            "12 seconds",
+            "14 seconds",
+            "16 seconds",
+            "18 seconds"
+          ],
+          "ans": 2,
+          "sol": "Combined distance $= 180 + 220 = 400$ m. Relative speed $= (54 + 36)\\text{ km/h} = 90 \\times \\frac{5}{18} = 25$ m/s. Crossing time $= \\frac{400}{25} = 16$ seconds.",
+          "shortcut": "Opposite directions = ADD both lengths ($400$ m) and speeds ($90$ km/h $= 25$ m/s). Time $= 400 / 25 = 16$ s."
+        },
+        {
+          "id": "M4_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Six officers A, B, C, D, E, and F sit in a straight row facing North: (1) B sits 2nd from the left end. (2) Exactly two persons sit between B and E. (3) D sits immediately to the right of E. (4) A is not adjacent to B. (5) C sits at one of the extreme ends. Who sits immediately between B and A?",
+          "opts": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "ans": 3,
+          "sol": "With slots 1 to 6 left-to-right: Clue 1 sets B=2; Clue 2 forces E=5; Clue 3 forces D=6. Among open slots 1, 3, 4, Clue 4 excludes A from 1 and 3, locking A=4. Clue 5 places C at the open extreme end (slot 1), leaving F at slot 3. The unique order is C-B-F-A-E-D, so F sits between B and A.",
+          "shortcut": "Lock 6 slots fast: B=2 -> E=5 -> D=6. A not adjacent to B(2) forces A=4. C at an extreme end forces C=1 -> sole remaining slot 3 = F (immediately between B and A)."
+        },
+        {
+          "id": "M4_R16",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Two-Couple Tree",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a three-generation family of six persons (P, Q, R, S, T, U) containing two married couples: U is the father of R and S; S is the unmarried sister of R; T is the mother of S; Q is the wife of R; and P is the son of Q. How is U related to Q?",
+          "opts": [
+            "Father",
+            "Uncle",
+            "Father-in-law",
+            "Brother-in-law"
+          ],
+          "ans": 2,
+          "sol": "Couple 1 is U(M)-T(F) in Generation 1; their children are R(M) and unmarried S(F). Couple 2 is R(M)-Q(F), with son P(M). Because U is the father of Q's husband R, U is Q's father-in-law.",
+          "shortcut": "Skip P and S: Q is wife of R, and U is father of R -> father of one's husband is Father-in-law (C)."
+        },
+        {
+          "id": "M4_R17",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Applied Three-Premise Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Statements: 1. All patients with hypertension benefit from regular brisk walking. 2. Some patients with hypertension are unable to perform brisk walking due to knee arthritis. 3. Dr. Sen's patient has hypertension and no knee arthritis. Conclusions: I. Dr. Sen's patient benefits from regular brisk walking. II. Every patient with hypertension who lacks knee arthritis is legally required to walk briskly every morning.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "By universal instantiation from Statements 1 and 3, Dr. Sen's patient belongs to the set of hypertension patients and therefore benefits from regular brisk walking (Conclusion I). Conclusion II introduces an unsupported mandatory/legal claim and fails.",
+          "shortcut": "Statement 1 applies to ALL hypertension patients -> Dr. Sen's patient has hypertension -> I strictly follows. Statement never mentions any legal requirement -> II fails."
+        },
+        {
+          "id": "M4_R18",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions (Paradox)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statement: National adult literacy rates have risen steadily over the past decade, yet primary-school dropout rates in several rural belts have remained persistently high. Conclusions: I. Primary schools have failed to build basic classrooms anywhere in the country. II. In this context, rising aggregate literacy rates and primary-school retention rates do not automatically move in direct proportion.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Nothing in the premise supports a blanket failure of classroom infrastructure nationwide (I fails). Because literacy increased while primary dropout remained high, Conclusion II validly observes that the two indicators are not moving in direct proportion here.",
+          "shortcut": "Extreme word 'anywhere in the country' kills I immediately. Conclusion II simply captures the stated divergence between rising overall literacy and high rural dropout -> B."
+        },
+        {
+          "id": "M4_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement A: An unusually severe heatwave across northern wheat belts reduced average grain weight during the March flowering stage. Statement B: Wholesale wheat prices rose by 14% across domestic agricultural mandis in April. Identify the correct relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of independent causes"
+          ],
+          "ans": 0,
+          "sol": "A weather shock reducing crop yield in March constrains harvest supply, directly driving wholesale agricultural prices upward in April; hence Statement A is the cause and Statement B is its effect.",
+          "shortcut": "Supply-shock chronology: March heatwave cutting grain output (A) directly triggers April mandi price jump (B) -> A causes B."
+        },
+        {
+          "id": "M4_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken the Argument",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "After a software company introduced unlimited paid leave, voluntary employee resignations dropped by 19% over the following year. HR executives concluded that unlimited paid leave directly caused the improvement in retention. Which of the following, if true, most seriously weakens their conclusion?",
+          "opts": [
+            "Employees took an average of two additional vacation days compared with the previous year.",
+            "During that exact year, an industry-wide hiring freeze led competing tech firms to cut external recruitment by 60%.",
+            "Internal staff newsletters frequently highlighted the new leave policy.",
+            "Senior engineers reported higher satisfaction with flexible holiday scheduling."
+          ],
+          "ans": 1,
+          "sol": "If competitors sharply froze external hiring during the same year, employees had far fewer exit opportunities regardless of internal leave policies—directly weakening HR's causal attribution.",
+          "shortcut": "Look for the external market factor killing outside job offers: a 60% drop in rival hiring (B) explains fewer resignations without crediting the leave policy."
+        },
+        {
+          "id": "M4_R21",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Workplace Empathy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "At an office farewell dinner, you notice a colleague who recently suffered a family bereavement sitting quietly alone and appearing visibly overwhelmed. What is the most appropriate response?",
+          "opts": [
+            "Publicly announce over the microphone that everyone should cheer them up.",
+            "Ignore them completely so you do not interrupt the festive mood.",
+            "Discreetly check in with them privately, express warm support, and offer to step out for fresh air or leave early together if they wish.",
+            "Tell them they should have stayed home instead of dampening the event."
+          ],
+          "ans": 2,
+          "sol": "Emotionally intelligent workplace behaviour respects a grieving colleague's privacy by offering quiet, non-intrusive support and an easy exit option without drawing unwanted attention.",
+          "shortcut": "Eliminate public embarrassment (A), coldness (B), and insensitivity (D); pick private, low-pressure empathy (C)."
+        },
+        {
+          "id": "M4_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Peer Conduct Without Supervisory Authority",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "You observe a teammate arriving late and leaving early for several days. Another peer jokes aloud that the manager should 'catch them red-handed.' You do NOT hold a supervisory role. What is the most appropriate response?",
+          "opts": [
+            "Join the mocking banter because light office gossip builds team bonding.",
+            "Email the director immediately demanding formal disciplinary action against your teammate.",
+            "Refrain from joining the gossip, avoid policing your peer publicly, and discuss deliverable handoffs privately and professionally if your shared work is affected.",
+            "Begin arriving late yourself to maintain informal fairness."
+          ],
+          "ans": 2,
+          "sol": "Without supervisory authority, policing attendance or participating in gossip undermines team trust. Maintaining professionalism and privately coordinating on shared work deliverables is the constructive course.",
+          "shortcut": "Non-supervisory boundary rule: neither gossip (A), retaliate (D), nor jump straight to punitive escalation (B) when you lack supervisory authority -> professional peer dialogue (C)."
+        },
+        {
+          "id": "M4_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Safety Emergency Response",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "While travelling on an intercity bus, you spot thick acrid smoke rising near the rear wheel well while the driver appears unaware. What is the most appropriate immediate action?",
+          "opts": [
+            "Wait until the next scheduled toll stop to avoid delaying other passengers.",
+            "Alert the driver or conductor immediately so the vehicle can be pulled over safely and passengers evacuated calmly.",
+            "Pull the emergency window latch and jump out while the bus is moving.",
+            "Record a video for social media without notifying anyone."
+          ],
+          "ans": 1,
+          "sol": "Smoke near a wheel well indicates potential brake overheating or electrical fire. Promptly informing the driver or conductor enables a safe, controlled stop and orderly evacuation without causing panic or injury.",
+          "shortcut": "Immediate safety protocol: alert the operator immediately for controlled pull-over and calm evacuation (B)."
+        },
+        {
+          "id": "M4_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Ethical Governance vs Target Pressure",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 35,
+          "q": "A regional sales office exceeds its quarterly revenue targets using high-pressure pitches that technically satisfy written scripts but mislead elderly clients into buying unsuitable products. As regional head, what is the best course of action?",
+          "opts": [
+            "Reward the office with performance bonuses since no written rule was technically breached.",
+            "Review the branch's sales practices thoroughly, mandate clear client disclosures, and realign performance incentives with ethical consumer-protection standards.",
+            "Transfer all complainants to a separate call centre without changing branch incentives.",
+            "Blame senior headquarters publicly while keeping the current branch bonus formula intact."
+          ],
+          "ans": 1,
+          "sol": "Technical compliance that harms vulnerable customers creates severe reputational and regulatory risk. Auditing practices, correcting disclosures, and redesigning incentives addresses the root behavioural cause.",
+          "shortcut": "True leadership aligns incentives with ethics rather than hiding behind technical loopholes -> B."
+        },
+        {
+          "id": "M4_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Multi-Constraint Venue Selection",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Devika is hosting her birthday gathering and wants to ensure her introverted friend Meenakshi—who dislikes loud crowds and enjoys books, specialty coffee, and quiet conversation—attends comfortably. Which venue should Devika choose?",
+          "opts": [
+            "A crowded nightclub featuring high-decibel DJ music and dance floors",
+            "A quiet independent bookstore-cafe offering artisan coffee and a cozy conversation corner",
+            "A packed stadium rock concert",
+            "A noisy multi-level video-game arcade inside a weekend mall"
+          ],
+          "ans": 1,
+          "sol": "Only the independent bookstore-cafe satisfies Meenakshi's preferences for books, coffee, and a calm, low-crowd conversational atmosphere.",
+          "shortcut": "Match all three criteria (books + coffee + quiet setting) directly to Option B."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M4_G01",
+          "subject": "GA",
+          "topic": "Current Affairs (Appointments)",
+          "subTopic": "Top Civil & Military Leadership",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following pairings of senior Indian public officials: 1. Cabinet Secretary of India - Dr. T. V. Somanathan; 2. Chief of the Army Staff - General Upendra Dwivedi; 3. Chief of the Air Staff - Air Chief Marshal Amar Preet Singh. How many of the pairs given above are correctly matched?",
+          "opts": [
+            "Only one pair",
+            "Only two pairs",
+            "All three pairs",
+            "None of the pairs"
+          ],
+          "ans": 2,
+          "sol": "All three appointments are correctly matched: Dr. T. V. Somanathan heads the civil services as Cabinet Secretary, General Upendra Dwivedi serves as Chief of the Army Staff, and Air Chief Marshal Amar Preet Singh serves as Chief of the Air Staff.",
+          "shortcut": "Verify all three top posts: Cabinet Secretary = T. V. Somanathan, COAS = Gen Upendra Dwivedi, CAS = ACM Amar Preet Singh. All three exact -> C."
+        },
+        {
+          "id": "M4_G02",
+          "subject": "GA",
+          "topic": "Current Affairs (Awards)",
+          "subTopic": "68th Ramon Magsaysay Award 2026",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Who were named the recipients of the 68th Ramon Magsaysay Award announced on 31 August 2026?",
+          "opts": [
+            "Tommy Koh (Singapore), Runa Khan (Bangladesh), and Bo Kyi (Myanmar)",
+            "Hayao Miyazaki (Japan), Karma Phuntsho (Bhutan), and Farwiza Farhan (Indonesia)",
+            "Ravi Kannan (India), Korvi Rakshand (Bangladesh), and Eugenio Lemos (Timor-Leste)",
+            "Sotheara Chhim (Cambodia), Bernadette Madrid (Philippines), and Gary Bencheghib (Indonesia)"
+          ],
+          "ans": 0,
+          "sol": "Announced on 31 August 2026, the 68th Ramon Magsaysay Award honoured diplomat Tommy Koh of Singapore, humanitarian Runa Khan of Bangladesh, and human-rights defender Bo Kyi of Myanmar.",
+          "shortcut": "Eliminate prior years fast: Miyazaki = 2024, Ravi Kannan = 2023, Sotheara Chhim = 2022 -> leaves 68th edition (2026): Tommy Koh, Runa Khan, Bo Kyi (A)."
+        },
+        {
+          "id": "M4_G03",
+          "subject": "GA",
+          "topic": "Current Affairs (Cinema Awards)",
+          "subTopic": "98th Academy Awards (Oscars 2026)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "At the 98th Academy Awards held in March 2026, which film won Best Picture, Best Director (Paul Thomas Anderson), and the inaugural Oscar for Best Casting?",
+          "opts": [
+            "Sinners",
+            "Hamnet",
+            "One Battle After Another",
+            "Sentimental Value"
+          ],
+          "ans": 2,
+          "sol": "Paul Thomas Anderson's 'One Battle After Another' swept six awards at the 98th Academy Awards (15 March 2026), including Best Picture, Best Director, and the Academy's inaugural Best Casting category.",
+          "shortcut": "Match Oscars 2026 facts: Sinners = Best Actor (Michael B. Jordan), Hamnet = Best Actress (Jessie Buckley), Sentimental Value = International Feature (Norway), One Battle After Another = Best Picture + Director + 1st Best Casting (6 Oscars total) -> C."
+        },
+        {
+          "id": "M4_G04",
+          "subject": "GA",
+          "topic": "Current Affairs (Literature)",
+          "subTopic": "Bal Sahitya Puraskar 2025 (Urdu)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Which Urdu children's book authored by Ghazanfar Iqbal received the Sahitya Akademi Bal Sahitya Puraskar 2025?",
+          "opts": [
+            "Safar Jaari Hai",
+            "Qaumi Sitare",
+            "Jeete Jee Allahabad",
+            "Dada Seerisu Tande"
+          ],
+          "ans": 1,
+          "sol": "Ghazanfar Iqbal won the Sahitya Akademi Bal Sahitya Puraskar 2025 in Urdu for his book 'Qaumi Sitare'.",
+          "shortcut": "Eliminate main Sahitya Akademi 2025 winners (Safar Jaari Hai = Urdu poetry by Pritpal Singh Betab; Jeete Jee Allahabad = Hindi; Dada Seerisu Tande = Kannada) -> leaves Qaumi Sitare (B)."
+        },
+        {
+          "id": "M4_G05",
+          "subject": "GA",
+          "topic": "Current Affairs (Sports Venues)",
+          "subTopic": "Hockey Asia Cup & Cricket Test Venues 2025",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding major 2025 international sports events: 1. The 2025 Men's Hockey Asia Cup—where India won its fourth title and secured direct qualification for the 2026 FIH World Cup—was hosted at Bihar Sports University Hockey Stadium, Rajgir. 2. The second Test of India's tour of England (2-6 July 2025) under the 2025-27 ICC WTC cycle was played at Edgbaston, Birmingham. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are accurate. Rajgir's Bihar Sports University Hockey Stadium hosted the 2025 Men's Hockey Asia Cup (29 Aug–7 Sep 2025), and Edgbaston, Birmingham staged the second Test between England and India from 2–6 July 2025.",
+          "shortcut": "Both verified 2025 sports venues tested heavily by SSC: Rajgir (Bihar) hosted Men's Hockey Asia Cup 2025 (Aug-Sep 2025) and Edgbaston hosted 2nd Test Jul 2025 -> C."
+        },
+        {
+          "id": "M4_G06",
+          "subject": "GA",
+          "topic": "Current Affairs (Defence)",
+          "subTopic": "DAC Approvals & Yudh Abhyas 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding Indian defence developments in 2026: 1. In July 2026, the Defence Acquisition Council (DAC) granted Acceptance of Necessity (AoN) for indigenous systems including the AKASH TARANG Anti-UAV Electronic Warfare System and Multi Influence Ground Mines (MIGM). 2. The 2026 edition of the India-US bilateral military exercise Yudh Abhyas concluded in September 2026 with roughly 1,200 troops participating. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are accurate: the July 2026 DAC meeting cleared AoN proposals including AKASH TARANG Anti-UAV EW and MIGM systems, and Exercise Yudh Abhyas 2026 wrapped up on 27 September 2026 after three weeks of joint India-US training with 1,200 personnel.",
+          "shortcut": "Verify both 2026 defence anchors: Jul 2026 DAC AoN included AKASH TARANG, MIGM, FW-HAPS, MPATGM; Sep 2026 Yudh Abhyas (India-US) involved ~1,200 troops -> C."
+        },
+        {
+          "id": "M4_G07",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNS Section 14 (Mistake of Fact vs Law)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which legal maxim accurately states the boundary of protection under Section 14 of the Bharatiya Nyaya Sanhita (BNS), 2023?",
+          "opts": [
+            "Both mistake of fact and mistake of law excuse criminal liability automatically.",
+            "A good-faith mistake of fact believing oneself bound by law excuses liability, whereas mistake or ignorance of law does not excuse (ignorantia juris non excusat).",
+            "Only mistake of law excuses public servants, whereas mistake of fact never applies.",
+            "Neither mistake of fact nor mistake of law is recognized anywhere in Chapter III of BNS."
+          ],
+          "ans": 1,
+          "sol": "Section 14 of BNS 2023 expressly protects acts done in good faith 'by reason of a mistake of fact and not by reason of a mistake of law' by a person believing themselves bound by law, codifying the doctrine ignorantia juris non excusat.",
+          "shortcut": "Core criminal-law rule in BNS Sections 14 & 17 (old IPC 76 & 79): 'Mistake of FACT in good faith = excused; Mistake of LAW = NEVER excused' -> B."
+        },
+        {
+          "id": "M4_G08",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BSA Sections 9 & 106 (Burden of Proof on Alibi)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Consider the following statements under the Bharatiya Sakshya Adhiniyam (BSA), 2023: 1. Under Section 9, facts inconsistent with a fact in issue—including a plea of alibi—become relevant. 2. Under Section 106, the burden of proving the plea of alibi lies on the accused who asserts it, yet failure to prove an alibi does not relieve the prosecution of proving guilt beyond reasonable doubt. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements accurately reflect BSA 2023 and settled Supreme Court jurisprudence: Section 9 governs relevancy of inconsistent facts (alibi), and Section 106 requires the accused to prove their alibi without lowering the State's burden to establish guilt beyond reasonable doubt.",
+          "shortcut": "BSA Section 9 (old IEA 11) makes alibi relevant; Section 106 (old IEA 103) places burden of specific fact on asserter, while prosecution's primary burden never vanishes -> C."
+        },
+        {
+          "id": "M4_G09",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "subTopic": "Article 1 (Union of States)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "According to Dr. B. R. Ambedkar's constitutional exposition, describing India as a 'Union of States' under Article 1 implies that:",
+          "opts": [
+            "Indian states entered into a voluntary treaty and may secede by referendum.",
+            "The Indian federation is not the result of an agreement among states, and no state has any right to secede from the Union.",
+            "Parliament cannot reorganize state boundaries under any circumstance.",
+            "Only Union Territories are governed directly by the Constitution."
+          ],
+          "ans": 1,
+          "sol": "Dr. Ambedkar explained in the Constituent Assembly that 'Union of States' in Article 1 signifies two core principles: India's federation did not arise from an agreement among independent states, and constituent states possess no right to secede.",
+          "shortcut": "Ambedkar's two famous reasons for 'Union' over 'Federation' under Art 1: (1) NOT by agreement among states, (2) NO right to secede -> B."
+        },
+        {
+          "id": "M4_G10",
+          "subject": "GA",
+          "topic": "Polity and Governance",
+          "subTopic": "Public Healthcare Schemes",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which flagship mission of the Government of India seeks to ensure equitable, affordable, and quality healthcare services across rural and urban populations, subsuming sub-initiatives like Janani Suraksha Yojana?",
+          "opts": [
+            "National Health Mission (NHM)",
+            "Rashtriya Arogya Nidhi (RAN)",
+            "PM SVANidhi",
+            "Deen Dayal Upadhyaya Grameen Kaushalya Yojana"
+          ],
+          "ans": 0,
+          "sol": "The National Health Mission (NHM) integrates the National Rural Health Mission and National Urban Health Mission to deliver accessible, affordable primary and maternal healthcare, including Janani Suraksha Yojana.",
+          "shortcut": "Umbrella rural/urban healthcare delivery mission housing NRHM, NUHM, and JSY = National Health Mission (NHM)."
+        },
+        {
+          "id": "M4_G11",
+          "subject": "GA",
+          "topic": "Polity and Statutory Bodies",
+          "subTopic": "Higher Education Regulation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which statutory higher-education regulator in India did Prof. M. Jagadesh Kumar head as Chairperson before completing his tenure?",
+          "opts": [
+            "All India Council for Technical Education (AICTE)",
+            "University Grants Commission (UGC)",
+            "National Medical Commission (NMC)",
+            "Bar Council of India (BCI)"
+          ],
+          "ans": 1,
+          "sol": "Prof. M. Jagadesh Kumar served as Chairperson of the University Grants Commission (UGC), the statutory body established under the UGC Act, 1956 to coordinate and maintain university education standards.",
+          "shortcut": "Former JNU Vice-Chancellor M. Jagadesh Kumar served as Chairperson of the University Grants Commission (UGC) -> B."
+        },
+        {
+          "id": "M4_G12",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "subTopic": "Four Vedas (Incorrect Match)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which of the following pairs matching the four Vedas to their primary content is INCORRECTLY matched?",
+          "opts": [
+            "Rigveda - Collection of hymns and invocations to deities",
+            "Samaveda - Melodies and musical chants derived largely from Rigvedic verses",
+            "Yajurveda - Sacrificial formulas and ritual procedures",
+            "Atharvaveda - Exclusive technical manual of ancient maritime navigation and naval warfare"
+          ],
+          "ans": 3,
+          "sol": "Rigveda (hymns), Samaveda (chants/music), and Yajurveda (sacrificial rituals) are correctly paired. Atharvaveda comprises hymns, healing charms, and everyday life customs rather than naval warfare.",
+          "shortcut": "Atharvaveda deals with daily-life charms, healing/Ayurveda roots, spells, and household rituals—NOT naval warfare! Mark D."
+        },
+        {
+          "id": "M4_G13",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "subTopic": "Mughal Architecture Chronology",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In which year did Mughal Emperor Shah Jahan commission the construction of the Taj Mahal in Agra in memory of Mumtaz Mahal?",
+          "opts": [
+            "1605 CE",
+            "1628 CE",
+            "1632 CE",
+            "1658 CE"
+          ],
+          "ans": 2,
+          "sol": "Following Mumtaz Mahal's death in 1631 CE, Emperor Shah Jahan commissioned the Taj Mahal on the southern bank of the Yamuna in Agra in 1632 CE.",
+          "shortcut": "Mumtaz Mahal died in 1631 CE; construction of the Taj Mahal was commissioned in 1632 CE (completed ~1648-1653)."
+        },
+        {
+          "id": "M4_G14",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "Regional Folk Traditions Match",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Consider the following pairs of traditional Indian folk arts and their home states: 1. Dedh Satara (double-flute wind instrument) - Rajasthan; 2. Matki (earthen-pot folk dance) - Madhya Pradesh; 3. Jakari (traditional folk song) - Haryana. How many pairs are correctly matched?",
+          "opts": [
+            "Only one pair",
+            "Only two pairs",
+            "All three pairs",
+            "None of the pairs"
+          ],
+          "ans": 2,
+          "sol": "All three cultural pairings are exact: Dedh Satara is a traditional Rajasthani double flute, Matki is a signature folk dance of the Malwa region of Madhya Pradesh, and Jakari is a traditional folk song form of Haryana.",
+          "shortcut": "All three verified 2026 CGL culture anchors: Dedh Satara (Manganiyars/Langas of Rajasthan), Matki (Malwa, MP), Jakari (Haryana). All three exact -> C."
+        },
+        {
+          "id": "M4_G15",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "Indian Literary Awards Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding major Indian literary honours: 1. Malayalam poet G. Sankara Kurup was the first recipient of the Jnanpith Award in 1965. 2. The Saraswati Samman, instituted by the K. K. Birla Foundation in 1991, carries a prize of Rs. 15 lakh and was first awarded to Harivansh Rai Bachchan. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are accurate: G. Sankara Kurup won the inaugural 1965 Jnanpith Award for Odakkuzhal, and Harivansh Rai Bachchan received the inaugural 1991 Saraswati Samman (presently carrying Rs. 15 lakh).",
+          "shortcut": "Check static benchmarks: 1st Jnanpith (1965) = G. Sankara Kurup (Rs. 11 lakh); 1st Saraswati Samman (1991, KK Birla) = Harivansh Rai Bachchan (Rs. 15 lakh). Both true -> C."
+        },
+        {
+          "id": "M4_G16",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Public Finance Deficits",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Which fiscal deficit concept specifically refers to the portion of a government's budget shortfall financed through direct creation of high-powered money via central bank purchases of government securities?",
+          "opts": [
+            "Primary Deficit",
+            "Monetised Deficit",
+            "Effective Revenue Deficit",
+            "Trade Deficit"
+          ],
+          "ans": 1,
+          "sol": "Monetised deficit measures the net increase in RBI credit to the Central Government (via direct acquisition of dated securities or treasury bills), expanding base money supply.",
+          "shortcut": "Cue 'direct creation of money via RBI purchase of government securities' = MONETISED Deficit (monetizing debt) -> B."
+        },
+        {
+          "id": "M4_G17",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Cost Accounting Break-Even Chart",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In economics and industrial management, a Break-Even Chart graphically illustrates the relationship among:",
+          "opts": [
+            "Foreign exchange reserves and inflation rates",
+            "Volume of output/sales, Total Costs (fixed and variable), and Total Revenue/Profit",
+            "Repo rate, Cash Reserve Ratio, and commercial bank liquidity",
+            "Demographic birth rates and dependency ratios"
+          ],
+          "ans": 1,
+          "sol": "A Break-Even Chart plots output/sales volume on the horizontal axis against monetary Total Costs (fixed plus variable) and Total Revenue on the vertical axis to identify the zero-profit break-even threshold.",
+          "shortcut": "Break-Even point is where Total Revenue curve intersects Total Cost curve across Output volume -> B."
+        },
+        {
+          "id": "M4_G18",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "1991 Economic Crisis RBI Leadership",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Who served as the Governor of the Reserve Bank of India during India's 1991 balance-of-payments crisis and launch of economic liberalization?",
+          "opts": [
+            "C. Rangarajan",
+            "S. Venkitaramanan",
+            "Bimal Jalan",
+            "I. G. Patel"
+          ],
+          "ans": 1,
+          "sol": "S. Venkitaramanan served as the 18th Governor of the Reserve Bank of India from December 1990 to December 1992, steering reserve management and gold-pledging operations during the 1991 crisis alongside Finance Minister Dr. Manmohan Singh.",
+          "shortcut": "Don't fall for the C. Rangarajan trap (Rangarajan succeeded him in Dec 1992)! During the 1991 crisis (Dec 1990–Dec 1992), the 18th RBI Governor was S. Venkitaramanan -> B."
+        },
+        {
+          "id": "M4_G19",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Coastal vs Landlocked States of India",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Identify the landlocked Indian state (possessing no marine coastline) from the following four options:",
+          "opts": [
+            "Gujarat",
+            "Odisha",
+            "Maharashtra",
+            "Madhya Pradesh"
+          ],
+          "ans": 3,
+          "sol": "India has nine coastal states; Gujarat, Maharashtra, and Odisha lie on the coast, whereas Madhya Pradesh is centrally situated and entirely landlocked.",
+          "shortcut": "Gujarat, Maharashtra (Arabian Sea) and Odisha (Bay of Bengal) are coastal states; central Madhya Pradesh is completely landlocked -> D."
+        },
+        {
+          "id": "M4_G20",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Himalayan Mountain Ranges",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Which mountain range is the longest and most prominent range of the Lesser Himalayas (Himachal), traversing Jammu & Kashmir and Himachal Pradesh?",
+          "opts": [
+            "Zaskar Range",
+            "Pir Panjal Range",
+            "Ladakh Range",
+            "Karakoram Range"
+          ],
+          "ans": 1,
+          "sol": "The Pir Panjal Range is the longest and most important range of the Lesser Himalayas (Himachal), housing key passes such as Banihal Pass and Pir Panjal Pass.",
+          "shortcut": "NCERT Class 9 Geography line-for-line: Karakoram/Ladakh/Zaskar = Trans-Himalayas; longest Lesser Himalayan range = Pir Panjal Range (B)."
+        },
+        {
+          "id": "M4_G21",
+          "subject": "GA",
+          "topic": "Environment and Ecology",
+          "subTopic": "Biodiversity Hierarchy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which statement best distinguishes 'ecosystem diversity' from 'species diversity'?",
+          "opts": [
+            "Ecosystem diversity counts genetic mutations within a single population, while species diversity counts rainfall zones.",
+            "Ecosystem diversity refers to the variety of habitats, biotic communities, and ecological processes across a region, whereas species diversity refers to the richness and relative abundance of biological species in an area.",
+            "Ecosystem diversity applies exclusively to marine coral reefs, whereas species diversity applies only to terrestrial forests.",
+            "Both terms are identical synonyms used interchangeably in ecology."
+          ],
+          "ans": 1,
+          "sol": "Ecological hierarchy separates genetic diversity, species diversity (number and relative abundance of species), and ecosystem diversity (range of distinct habitats such as deserts, wetlands, rainforests, and their ecological processes).",
+          "shortcut": "Three levels of biodiversity: Genetic (genes within species) -> Species (richness/evenness of species) -> Ecosystem (variety of habitats/communities/processes) -> B."
+        },
+        {
+          "id": "M4_G22",
+          "subject": "GA",
+          "topic": "General Science (Physics)",
+          "subTopic": "Uniform Circular Motion Kinematics",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Which statement accurately describes the motion of an object travelling in uniform circular motion?",
+          "opts": [
+            "Both speed and velocity remain strictly constant with zero acceleration.",
+            "Speed remains constant, while velocity continuously changes direction under a centripetal acceleration directed toward the centre.",
+            "Velocity remains constant while speed continuously increases.",
+            "Both speed and kinetic energy fluctuate periodically at every quadrant."
+          ],
+          "ans": 1,
+          "sol": "In uniform circular motion, the magnitude of velocity (speed) and kinetic energy stay constant, but because the velocity vector continuously rotates tangentially, the body undergoes continuous centripetal acceleration directed radially inward.",
+          "shortcut": "Scalar speed = constant; vector velocity = changes continuously because direction turns -> therefore accelerated motion (centripetal acceleration toward centre) -> B."
+        },
+        {
+          "id": "M4_G23",
+          "subject": "GA",
+          "topic": "General Science and Space Tech",
+          "subTopic": "Gaganyaan Vyommitra & SpaDeX Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding ISRO programmes: 1. The first uncrewed orbital Gaganyaan mission (G1) is configured to carry the half-humanoid robot 'Vyommitra' to validate life-support and crew-module systems. 2. ISRO's SpaDeX mission demonstrated autonomous in-orbit docking technology essential for future space-station assembly. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are correct: Gaganyaan's G1 uncrewed flight validates crew-module environmental systems using the Vyommitra humanoid before human flights, while SpaDeX proved autonomous docking capability in January 2025.",
+          "shortcut": "Gaganyaan G1 = uncrewed orbital test with Vyommitra; SpaDeX = autonomous docking demonstrator (Jan 2025). Both exact -> C."
+        },
+        {
+          "id": "M4_G24",
+          "subject": "GA",
+          "topic": "Static GK (Sports)",
+          "subTopic": "Indian Olympic & Football Milestones",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Consider the following statements regarding Indian sports history: 1. Bhavani Devi became the first Indian fencer to qualify for the Olympic Games. 2. Track legend P. T. Usha is popularly known as the 'Payyoli Express'. 3. The first-ever Santosh Trophy football final in 1941 was played in Kolkata. How many of the statements are correct?",
+          "opts": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "ans": 2,
+          "sol": "All three Indian sports milestones are accurate: C. A. Bhavani Devi made Olympic fencing history in 2021, P. T. Usha's hometown inspired her nickname 'Payyoli Express', and Kolkata hosted the inaugural 1941 Santosh Trophy final.",
+          "shortcut": "Bhavani Devi = 1st Indian Olympic fencer (Tokyo 2020); P. T. Usha = Payyoli Express; 1941 Santosh Trophy final = Kolkata. All three true -> C."
+        },
+        {
+          "id": "M4_G25",
+          "subject": "GA",
+          "topic": "Static GK (Awards & Sports)",
+          "subTopic": "Tulsi Gowda, Ranji & Paris Hockey Match",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Consider the following pairs: 1. Tulsi Gowda (Padma Shri environmentalist, Karnataka) - 'Encyclopedia of the Forest'; 2. First Ranji Trophy (1934-35) winner - Bombay (Mumbai); 3. Indian Men's Hockey Team at Paris 2024 Olympics - Bronze Medal. How many of the pairs are correctly matched?",
+          "opts": [
+            "Only one pair",
+            "Only two pairs",
+            "All three pairs",
+            "None of the pairs"
+          ],
+          "ans": 2,
+          "sol": "All three pairs are verified: Padma Shri awardee Tulsi Gowda of Karnataka earned the sobriquet 'Encyclopedia of the Forest' for planting tens of thousands of saplings, Bombay won the inaugural 1934-35 Ranji Trophy, and India secured hockey bronze at Paris 2024.",
+          "shortcut": "Tulsi Gowda = Encyclopedia of the Forest; 1st Ranji (1934-35) = Bombay/Mumbai; Paris 2024 Men's Hockey = back-to-back Bronze. All three exact -> C."
+        }
+      ]
+    },
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M4_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Selling Price Adjustment After Cost Rise",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A merchant currently sells his goods at a 25% profit. If his cost price increases by 12% and he wishes to earn a 20% profit on the new cost price, by what exact percentage must he raise his original selling price?",
+          "opts": [
+            "6.80%",
+            "7.20%",
+            "7.52%",
+            "8.40%"
+          ],
+          "ans": 2,
+          "sol": "Let $\\text{CP}_1 = 100$, so $\\text{SP}_1 = 125$. After a 12% rise, $\\text{CP}_2 = 112$, and desired $\\text{SP}_2 = 112 \\times 1.20 = 134.4$. Required percentage increase in SP $= \\frac{134.4 - 125}{125} \\times 100 = \\frac{9.4}{125} \\times 100 = 7.52\\%$.",
+          "shortcut": "Base CP = 100 -> Old SP = 125. New CP = 112 -> New SP $= 112 \\times 1.2 = 134.4$. Rise $= 9.4$ on 125. Multiply numerator & denominator by 8: $\\frac{9.4 \\times 8}{1000} \\times 100 = 7.52\\%$!"
+        },
+        {
+          "id": "M4_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Double Dishonest Trader with Discount",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "A dishonest wholesaler cheats both ways: while buying, he procures 1,200 g for the price of 1,000 g; while selling, he delivers only 800 g for every 1,000 g billed, yet claims to give a 10% discount on the cost-labelled price per kg. Find his exact net profit percentage.",
+          "opts": [
+            "30%",
+            "32.5%",
+            "35%",
+            "40%"
+          ],
+          "ans": 2,
+          "sol": "Let labelled cost of 1,000 g be Rs. 1,000. Actual buying rate $= \\frac{1000}{1200} = \\text{Rs. } \\frac{5}{6}$ per gram. Selling 800 g at 10% discount fetches Rs. 900, giving selling rate $= \\frac{900}{800} = \\text{Rs. } \\frac{9}{8}$ per gram. Profit $\\% = \\left(\\frac{9/8}{5/6} - 1\\right) \\times 100 = \\left(\\frac{27}{20} - 1\\right) \\times 100 = 35\\%$.",
+          "shortcut": "Chain all three multipliers (always `what he gets / what he gives`): Buy cheat $\\frac{1200}{1000} \\times$ Sell cheat $\\frac{1000}{800} \\times$ Discount $\\frac{9}{10} = \\frac{12}{8} \\times \\frac{9}{10} = \\frac{27}{20} = 1.35 \\implies 35\\%$ profit!"
+        },
+        {
+          "id": "M4_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Hypothetical Cost-Selling Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A dealer sells a cabinet at an 18% profit. Had he purchased it for 15% less and sold it for Rs. 60 less, he would have earned a 30% profit. What was the original cost price?",
+          "opts": [
+            "Rs. 720",
+            "Rs. 750",
+            "Rs. 800",
+            "Rs. 840"
+          ],
+          "ans": 2,
+          "sol": "Let original $\\text{CP} = 100x$, so $\\text{SP}_1 = 118x$. New $\\text{CP}_2 = 85x$ and $\\text{SP}_2 = 85x \\times 1.30 = 110.5x$. Given $118x - 110.5x = 60 \\implies 7.5x = 60 \\implies x = 8$, so $\\text{CP} = \\text{Rs. } 800$.",
+          "shortcut": "Base CP = 100 -> Old SP = 118. New CP = 85 -> New SP $= 85 \\times 1.3 = 110.5$. Difference $= 7.5$ units $= \\text{Rs. } 60 \\implies 1\\text{ unit} = 8 \\implies \\text{CP} = \\text{Rs. } 800$."
+        },
+        {
+          "id": "M4_Q04",
+          "subject": "Quant",
+          "topic": "Mixtures and Replacement",
+          "subTopic": "Double Water Plus Pure Solute Replacement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "A tank contains 800 litres of a 45% brine (salt-water) solution by volume. First, 160 litres is removed and replaced with pure water; this exact water-replacement operation is repeated once more. Next, 80 litres of the resulting solution is removed and replaced with 80 litres of pure liquid salt solute. Find the final salt percentage by volume.",
+          "opts": [
+            "34.48%",
+            "35.12%",
+            "35.92%",
+            "36.80%"
+          ],
+          "ans": 2,
+          "sol": "Initial salt $= 45\\%$ of $800 = 360$ L. After two 160 L water replacements: $360 \\times (\\frac{4}{5})^2 = 230.4$ L. Removing 80 L ($\frac{1}{10}$) leaves $230.4 \\times 0.9 = 207.36$ L; adding 80 L pure salt brings salt to $287.36$ L. Final concentration $= \\frac{287.36}{800} \\times 100 = 35.92\\%$.",
+          "shortcut": "Stay strictly in percentages! 160/800 = 20% swap ($\\times 0.8$ twice); 80/800 = 10% swap ($\\times 0.9$ then $+10\\%$ pure salt): $45 \\times 0.64 \\times 0.9 + 10 = 28.8 \\times 0.9 + 10 = 25.92 + 10 = 35.92\\%$!"
+        },
+        {
+          "id": "M4_Q05",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Multi-Bottle Chemical Dilution",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A laboratory blends 3 bottles of 600 mL each containing 12% acid, 2 bottles of 900 mL each containing 18% acid, and 400 mL of pure distilled water. What is the final acid concentration in the resulting mixture?",
+          "opts": [
+            "12.5%",
+            "13.0%",
+            "13.5%",
+            "14.2%"
+          ],
+          "ans": 2,
+          "sol": "Volume A $= 3 \\times 600 = 1800$ mL (acid $= 216$ mL); Volume B $= 2 \\times 900 = 1800$ mL (acid $= 324$ mL); Water $= 400$ mL. Total volume $= 4000$ mL and total acid $= 540$ mL. Concentration $= \\frac{540}{4000} \\times 100 = 13.5\\%$.",
+          "shortcut": "Notice equal volumes: 1800 mL at 12% + 1800 mL at 18% average instantly to 3600 mL at 15%! Adding 400 mL water dilutes 3600 -> 4000 ($\\times \\frac{9}{10}$): $15\\% \\times 0.9 = 13.5\\%$!"
+        },
+        {
+          "id": "M4_Q06",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Three-Slab Progressive Income Tax",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Under a three-slab annual income tax system: earnings up to Rs. 6,00,000 are tax-exempt (0%), earnings from Rs. 6,00,000 to Rs. 12,00,000 are taxed at 10%, and earnings above Rs. 12,00,000 are taxed at 25%. If an executive pays total annual tax of Rs. 2,60,000, what percentage of gross income is paid as tax?",
+          "opts": [
+            "12.0%",
+            "12.5%",
+            "13.0%",
+            "14.5%"
+          ],
+          "ans": 2,
+          "sol": "Tax on Rs. 0–6 lakh $= 0$; tax on Rs. 6–12 lakh $= 10\\%$ of $6,00,000 = \\text{Rs. } 60,000$. Remaining tax $= 2,60,000 - 60,000 = \\text{Rs. } 2,00,000 = 25\\%$ of excess income, so excess income $= \\text{Rs. } 8,00,000$. Gross income $= 12,00,000 + 8,00,000 = \\text{Rs. } 20,00,000$. Effective tax rate $= \\frac{2,60,000}{20,00,000} \\times 100 = 13.0\\%$.",
+          "shortcut": "Work in lakhs: Slab 1 = 0; Slab 2 (6L at 10%) = 0.6L. Remaining tax $= 2.6 - 0.6 = 2.0$L at 25% ($\\frac{1}{4}$) -> excess income $= 8$L -> Gross $= 12 + 8 = 20$L. Rate $= \\frac{2.6}{20} = 13.0\\%$!"
+        },
+        {
+          "id": "M4_Q07",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "subTopic": "Three-Firm Profit Ratio",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "The revenues of three companies P, Q, and R are in the ratio 7:9:12, and their expenditures are in the ratio 8:9:15. If Company P earns a profit equal to $\\frac{2}{7}$ of its own revenue, find the ratio of the profits of P, Q, and R.",
+          "opts": [
+            "16:27:21",
+            "14:27:21",
+            "16:25:21",
+            "16:27:19"
+          ],
+          "ans": 0,
+          "sol": "Let revenues be $7x, 9x, 12x$ and expenditures be $8y, 9y, 15y$. Given $7x - 8y = \\frac{2}{7}(7x) = 2x \\implies 5x = 8y \\implies \\frac{x}{y} = \\frac{8}{5}$. Setting $x = 8, y = 5$ gives profits $P = 56 - 40 = 16$, $Q = 72 - 45 = 27$, and $R = 96 - 75 = 21$, yielding $16:27:21$.",
+          "shortcut": "For P, Profit $= \\frac{2}{7}$ of Rev $\\implies$ Exp $= \\frac{5}{7}$ of Rev, so $7x : 8y = 7 : 5 \\implies x : y = 8 : 5$! Plug $x=8, y=5$: $P = 56-40=16$, $Q = 72-45=27$, $R = 96-75=21$ -> `16:27:21`!"
+        },
+        {
+          "id": "M4_Q08",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Quarterly Compounding (16% p.a.)",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 52,
+          "q": "Find the exact compound interest earned on Rs. 62,500 invested at 16% per annum for 1 year, compounded quarterly.",
+          "opts": [
+            "Rs. 10,000.00",
+            "Rs. 10,416.16",
+            "Rs. 10,616.16",
+            "Rs. 10,816.00"
+          ],
+          "ans": 2,
+          "sol": "Quarterly rate $r = 16\\% / 4 = 4\\%$ for $n = 4$ quarters. $A = 62,500(1.04)^4 = 62,500 \\times 1.16985856 = \\text{Rs. } 73,116.16$. Compound Interest $= 73,116.16 - 62,500 = \\text{Rs. } 10,616.16$.",
+          "shortcut": "Pascal `4, 6, 4, 1` at 4% per quarter! Sequential 4% slices of 62,500: $s_1 = 2500$, $s_2 = 100$, $s_3 = 4$, $s_4 = 0.16$. Multiply: $4(2500) + 6(100) + 4(4) + 1(0.16) = 10000 + 600 + 16 + 0.16 = \\text{Rs. } 10,616.16$!"
+        },
+        {
+          "id": "M4_Q09",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Strict Boundary Minimum Full Years Trap",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Rs. 1,00,000 is invested at 10% per annum compounded annually. What is the MINIMUM number of complete years required for the accumulated amount to reach AT LEAST Rs. 1,46,500?",
+          "opts": [
+            "3 years",
+            "4 years",
+            "5 years",
+            "6 years"
+          ],
+          "ans": 2,
+          "sol": "At 10% p.a. annual compounding: after 4 years, $A_4 = 1,00,000(1.1)^4 = \\text{Rs. } 1,46,410 < \\text{Rs. } 1,46,500$ (strictly insufficient). After 5 years, $A_5 = 1,00,000(1.1)^5 = \\text{Rs. } 1,61,051 \\ge \\text{Rs. } 1,46,500$. Thus 5 complete years are required.",
+          "shortcut": "Memorize powers of 1.1: $(1.1)^4 = 1.4641 \\implies \\text{Rs. } 1,46,410$. That falls Rs. 90 SHORT of 'AT LEAST Rs. 1,46,500'! Never round loosely—minimum full years MUST be 5 years (Rs. 1,61,051)!"
+        },
+        {
+          "id": "M4_Q10",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Exponential Growth Base-Drop",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Under annual compound interest, a sum of money becomes 4 times itself in 6 years. In how many years will it become 32 times itself at the same annual rate?",
+          "opts": [
+            "12 years",
+            "15 years",
+            "18 years",
+            "24 years"
+          ],
+          "ans": 1,
+          "sol": "From $(1 + r)^6 = 4 = 2^2$, taking square roots gives $(1 + r)^3 = 2$. Raising to the 5th power yields $(1 + r)^{15} = 2^5 = 32$. Hence the sum becomes 32 times itself in 15 years.",
+          "shortcut": "Express both multiples in common base 2: $4 = 2^2$ takes 6 years $\\implies$ each power of 2 takes 3 years. Since $32 = 2^5$, time $= 5 \\times 3 = 15$ years!"
+        },
+        {
+          "id": "M4_Q11",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Workers Leaving After Start and Before Finish",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "A, B, and C can individually complete a work in 18, 24, and 36 days respectively. All three start together; A leaves after 4 days, and B leaves 3 days before completion of the work. In how many total days is the entire work completed?",
+          "opts": [
+            "11 days",
+            "12 days",
+            "13 days",
+            "14 days"
+          ],
+          "ans": 2,
+          "sol": "Let total work $= 72$ units (daily rates $A=4, B=3, C=2$) and total duration be $D$ days. Work balance: $4(4) + 3(D - 3) + 2D = 72 \\implies 16 + 3D - 9 + 2D = 72 \\implies 5D = 65 \\implies D = 13$ days.",
+          "shortcut": "LCM = 72 (rates A=4, B=3, C=2). Don't let B leave early—add B's missing 3 days ($+9$ units) and remove A's 4 completed days ($-16$ units): remaining $72 - 16 + 9 = 65$ units divided by $(B + C = 5) = 13$ days!"
+        },
+        {
+          "id": "M4_Q12",
+          "subject": "Quant",
+          "topic": "Boats and Streams",
+          "subTopic": "Simultaneous Upstream-Downstream System",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "A motorboat travels 30 km upstream and 44 km downstream in 10 hours. In another trip, it travels 40 km upstream and 55 km downstream in 13 hours. Find the speed of the stream.",
+          "opts": [
+            "2 km/h",
+            "3 km/h",
+            "4 km/h",
+            "5 km/h"
+          ],
+          "ans": 1,
+          "sol": "Let upstream speed be $u$ and downstream speed be $d$. Solving $\\frac{30}{u} + \\frac{44}{d} = 10$ and $\\frac{40}{u} + \\frac{55}{d} = 13$ by elimination yields $u = 5$ km/h and $d = 11$ km/h. Stream speed $= \\frac{d - u}{2} = \\frac{11 - 5}{2} = 3$ km/h.",
+          "shortcut": "HCF Hit-and-Trial beats algebra in 10 seconds! Notice $\\text{HCF}(44, 55) = 11 \\implies$ try downstream $d = 11$ km/h (gives 4 hrs & 5 hrs). Remaining upstream times are 6 hrs (30 km) and 8 hrs (40 km) $\\implies u = 5$ km/h (exact match!). Stream $= \\frac{11 - 5}{2} = 3$ km/h!"
+        },
+        {
+          "id": "M4_Q13",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Direct Common Tangent Length",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Two circles with radii 15 cm and 7 cm have their centres 17 cm apart. Find the length of a direct common tangent to the two circles.",
+          "opts": [
+            "12 cm",
+            "14 cm",
+            "15 cm",
+            "16 cm"
+          ],
+          "ans": 2,
+          "sol": "Length of direct common tangent $= \\sqrt{d^2 - (r_1 - r_2)^2} = \\sqrt{17^2 - (15 - 7)^2} = \\sqrt{289 - 64} = \\sqrt{225} = 15$ cm.",
+          "shortcut": "Difference of radii $= 15 - 7 = 8$ cm, centre distance $= 17$ cm -> triplet $(8, 15, 17)$ gives Direct Common Tangent $= 15$ cm instantly!"
+        },
+        {
+          "id": "M4_Q14",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Secant-Tangent Power of a Point",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "From an external point P, a tangent PT of length 12 cm is drawn to a circle, and a secant PAB intersects the circle at A and B with $PA = 8$ cm. Find the length of chord AB.",
+          "opts": [
+            "8 cm",
+            "10 cm",
+            "14 cm",
+            "18 cm"
+          ],
+          "ans": 1,
+          "sol": "By the Secant-Tangent Theorem, $PT^2 = PA \\times PB \\implies 12^2 = 8 \\times (8 + AB) \\implies 144 = 64 + 8AB \\implies 8AB = 80 \\implies AB = 10$ cm.",
+          "shortcut": "$PA \\times PB = PT^2 \\implies 8 \\times PB = 144 \\implies PB = 18$. Watch trap D (18 cm): subtract $PA = 8$ to get chord $AB = 18 - 8 = 10$ cm!"
+        },
+        {
+          "id": "M4_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Circumradius and Inradius of Right Triangle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A triangle has sides 16 cm, 30 cm, and 34 cm. Find the sum of its circumradius ($R$) and inradius ($r$).",
+          "opts": [
+            "21 cm",
+            "23 cm",
+            "24 cm",
+            "25 cm"
+          ],
+          "ans": 1,
+          "sol": "Since $16^2 + 30^2 = 256 + 900 = 1156 = 34^2$, the triangle is right-angled. Circumradius $R = \\frac{c}{2} = 17$ cm, and inradius $r = \\frac{a + b - c}{2} = \\frac{16 + 30 - 34}{2} = 6$ cm. Therefore, $R + r = 17 + 6 = 23$ cm.",
+          "shortcut": "Spot right triangle $(8, 15, 17) \\times 2$! Golden Right-Triangle Identity: $R + r = \\frac{a + b}{2} = \\frac{16 + 30}{2} = 23$ cm in 5 seconds (hypotenuse cancels completely)!"
+        },
+        {
+          "id": "M4_Q16",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Hemispherical Bowl Painting Cost",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "The inner diameter of a hemispherical metallic bowl is 21 cm. Find the cost of tin-plating its inner curved surface at the rate of Rs. 20 per sq cm. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "Rs. 12,860",
+            "Rs. 13,200",
+            "Rs. 13,860",
+            "Rs. 14,420"
+          ],
+          "ans": 2,
+          "sol": "Inner radius $r = \\frac{21}{2}$ cm. Inner curved surface area $= 2\\pi r^2 = 2 \\times \\frac{22}{7} \\times \\frac{21}{2} \\times \\frac{21}{2} = 693$ sq cm. Total plating cost $= 693 \\times 20 = \\text{Rs. } 13,860$.",
+          "shortcut": "Write $r = \\frac{21}{2}$ (never 10.5!): $\\text{Cost} = 2 \\times \\frac{22}{7} \\times \\frac{21}{2} \\times \\frac{21}{2} \\times 20 = 11 \\times 3 \\times 21 \\times 20 = 693 \\times 20 = \\text{Rs. } 13,860$ (divisibility by 11 check: $1+8+0 - (3+6) = 0$!)."
+        },
+        {
+          "id": "M4_Q17",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Melting Sphere into Small Cones",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A solid metallic sphere of radius 9 cm is melted and recast into identical solid right circular cones each of base radius 3 cm and height 6 cm. How many cones are formed?",
+          "opts": [
+            "36",
+            "48",
+            "54",
+            "72"
+          ],
+          "ans": 2,
+          "sol": "Volume of sphere $= \\frac{4}{3}\\pi(9)^3$; volume of one cone $= \\frac{1}{3}\\pi(3)^2(6)$. Number of cones $= \\frac{\\frac{4}{3}\\pi(729)}{\\frac{1}{3}\\pi(54)} = \\frac{4 \\times 729}{54} = 54$.",
+          "shortcut": "Cancel $\\frac{\\pi}{3}$ from both formulas right away: $N = \\frac{4 R^3}{r^2 h} = \\frac{4 \\times 9 \\times 9 \\times 9}{9 \\times 6} = 2 \\times 27 = 54$ cones!"
+        },
+        {
+          "id": "M4_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Parallelogram Two Altitudes",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "The adjacent sides of a parallelogram measure 24 cm and 15 cm. If the perpendicular distance between the longer parallel sides is 10 cm, find the perpendicular distance between the shorter parallel sides.",
+          "opts": [
+            "12 cm",
+            "14 cm",
+            "16 cm",
+            "18 cm"
+          ],
+          "ans": 2,
+          "sol": "Area of a parallelogram equals base times corresponding altitude: $A = b_1 h_1 = b_2 h_2 \\implies 24 \\times 10 = 15 \\times h_2 \\implies h_2 = \\frac{240}{15} = 16$ cm.",
+          "shortcut": "Equate area instantly: $24 \\times 10 = 15 \\times h \\implies h = 240 / 15 = 16$ cm."
+        },
+        {
+          "id": "M4_Q19",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Complementary Angle Identity Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Evaluate the exact value of: $(\\sin 23^\\circ \\cos 67^\\circ + \\cos 23^\\circ \\sin 67^\\circ) + (\\tan 15^\\circ \\tan 35^\\circ \\tan 55^\\circ \\tan 75^\\circ) + (\\sec^2 40^\\circ - \\cot^2 50^\\circ)$",
+          "opts": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "ans": 2,
+          "sol": "Block 1 equals $\\sin(23^\\circ + 67^\\circ) = \\sin 90^\\circ = 1$. Block 2 pairs $\\tan 15^\\circ \\cot 15^\\circ = 1$ and $\\tan 35^\\circ \\cot 35^\\circ = 1$. Block 3 converts $\\cot 50^\\circ = \\tan 40^\\circ$, giving $\\sec^2 40^\\circ - \\tan^2 40^\\circ = 1$. Total $= 1 + 1 + 1 = 3$.",
+          "shortcut": "Three 1-second identity blocks: $\\sin(23^\\circ+67^\\circ) = \\sin 90^\\circ = 1$; complementary tan pairs cancel to $1 \\times 1 = 1$; $\\sec^2 40^\\circ - \\tan^2 40^\\circ = 1$. Sum $= 1 + 1 + 1 = 3$!"
+        },
+        {
+          "id": "M4_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Building and Pole)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "From the roof of a 60 m tall building, the angles of depression to the top and bottom of a vertical pole standing on the same level ground are 30 degrees and 60 degrees respectively. Find the height of the pole.",
+          "opts": [
+            "20 m",
+            "30 m",
+            "40 m",
+            "45 m"
+          ],
+          "ans": 2,
+          "sol": "Let horizontal distance be $d$. From the foot of the pole, $\\tan 60^\\circ = \\frac{60}{d} \\implies d = \\frac{60}{\\sqrt{3}} = 20\\sqrt{3}$ m. Drop from roof to top of pole $= d\\tan 30^\\circ = 20\\sqrt{3} \\times \\frac{1}{\\sqrt{3}} = 20$ m. Pole height $= 60 - 20 = 40$ m.",
+          "shortcut": "30-60 Ratio Shortcut: Building height (60-deg leg) $= 3$ units $= 60$ m; drop to pole top (30-deg leg) $= 1$ unit $= 20$ m. Remaining pole height $= 3 - 1 = 2$ units $= 40$ m!"
+        },
+        {
+          "id": "M4_Q21",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Symmetric Three-Variable Cubic Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If $x + y + z = 12$ and $xy + yz + zx = 44$, find the exact value of $x^3 + y^3 + z^3 - 3xyz$.",
+          "opts": [
+            "120",
+            "132",
+            "144",
+            "156"
+          ],
+          "ans": 2,
+          "sol": "Using $x^3 + y^3 + z^3 - 3xyz = (x + y + z)[(x + y + z)^2 - 3(xy + yz + zx)]$: substituting $x+y+z=12$ and $xy+yz+zx=44$ gives $12[144 - 132] = 12 \\times 12 = 144$.",
+          "shortcut": "Direct CGL identity: $S(S^2 - 3P) = 12(12^2 - 3 \\times 44) = 12(144 - 132) = 12 \\times 12 = 144$!"
+        },
+        {
+          "id": "M4_Q22",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "Divisibility by 72",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If the 8-digit number $748x529y$ is completely divisible by 72, find the exact value of $(3x + 2y)$.",
+          "opts": [
+            "20",
+            "22",
+            "24",
+            "26"
+          ],
+          "ans": 2,
+          "sol": "Divisibility by 72 requires divisibility by both 8 and 9. For 8, the last three digits $29y$ must be divisible by 8, uniquely fixing $y = 6$ ($296 \\div 8 = 37$). Digit sum $= 7+4+8+x+5+2+9+6 = 41 + x$; divisibility by 9 uniquely fixes $x = 4$ ($45 \\div 9 = 5$). Thus $3x + 2y = 12 + 12 = 24$.",
+          "shortcut": "$72 = 8 \\times 9$. Div by 8 on last 3 digits `29y`: $296 = 8 \\times 37 \\implies y = 6$ uniquely! Cast out 9s for digit sum: $(7+2)+(5+4)+9 = 0$, leftover $8 + 6 + x = 14 + x \\implies x = 4$. Compute $3(4) + 2(6) = 24$."
+        },
+        {
+          "id": "M4_Q23",
+          "subject": "Quant",
+          "topic": "Algebra (Conceptual)",
+          "subTopic": "Validity Condition for Algebraic Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A student claims that $(a + b)^2 = a^2 + b^2$ holds for real numbers $a$ and $b$. Which condition is BOTH necessary and sufficient for this equality to hold?",
+          "opts": [
+            "Both $a$ and $b$ must be positive integers.",
+            "$a$ and $b$ must be equal ($a = b$).",
+            "$ab = 0$ (at least one of $a$ or $b$ equals zero).",
+            "$a + b = 1$."
+          ],
+          "ans": 2,
+          "sol": "Expanding the left side gives $a^2 + 2ab + b^2 = a^2 + b^2$, which reduces to $2ab = 0$, i.e., $ab = 0$. Over the real numbers, this holds if and only if at least one of $a$ or $b$ is zero.",
+          "shortcut": "Expand $(a+b)^2 - (a^2+b^2) = 2ab = 0 \\iff ab = 0$ -> Option C."
+        },
+        {
+          "id": "M4_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Internal Section Formula and Origin Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Point P divides the line segment joining $A(1, 8)$ and $B(6, -2)$ internally in the ratio 2:3. What is the distance of point P from the origin $(0, 0)$?",
+          "opts": [
+            "4 units",
+            "5 units",
+            "6 units",
+            "7 units"
+          ],
+          "ans": 1,
+          "sol": "Using internal section formula with $m=2, n=3$: $P = \\left(\\frac{2(6) + 3(1)}{2+3}, \\frac{2(-2) + 3(8)}{2+3}\\right) = \\left(\\frac{15}{5}, \\frac{20}{5}\\right) = (3, 4)$. Distance from origin $= \\sqrt{3^2 + 4^2} = 5$ units.",
+          "shortcut": "Section cross-multiply: $x = \\frac{2(6)+3(1)}{5} = 3$, $y = \\frac{2(-2)+3(8)}{5} = 4$. Triplet $(3, 4, 5)$ gives distance $= 5$ units immediately!"
+        },
+        {
+          "id": "M4_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation and Statistics",
+          "subTopic": "Grouped Arithmetic Mean",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Test scores of 60 candidates are grouped into five intervals: 0-10 (8), 10-20 (12), 20-30 (20), 30-40 (15), and 40-50 (5). Calculate the exact arithmetic mean score of the grouped distribution.",
+          "opts": [
+            "23.5 marks",
+            "24.0 marks",
+            "24.5 marks",
+            "25.0 marks"
+          ],
+          "ans": 2,
+          "sol": "Class midpoints are $5, 15, 25, 35, 45$. Weighted sum $\\Sigma fx = 8(5) + 12(15) + 20(25) + 15(35) + 5(45) = 40 + 180 + 500 + 525 + 225 = 1,470$. Mean $= \\frac{1470}{60} = 24.5$ marks.",
+          "shortcut": "Assumed Mean Shortcut around middle class midpoint $A = 25$! Step deviations `(-2, -1, 0, +1, +2)` $\\times$ frequencies `(8, 12, 20, 15, 5)`: $\\Sigma f u = -16 - 12 + 0 + 15 + 10 = -3$. Mean $= 25 + \\frac{-3}{60} \\times 10 = 25 - 0.5 = 24.5$ marks in 15 seconds!"
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M4_E01",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Adverb",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate adverb for blank (1) in passage M4_CLOZE_1.",
+          "opts": [
+            "continually",
+            "barely",
+            "reluctantly",
+            "falsely"
+          ],
+          "ans": 0,
+          "sol": "'Continually' conveys repeated, ongoing transformation over two decades, whereas 'barely', 'reluctantly', and 'falsely' contradict the scientific progress described.",
+          "shortcut": "Ongoing progress 'over the past two decades' pairs naturally with `continually reshaped` (A).",
+          "passage": {
+            "id": "M4_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Deep-sea hydrothermal vents, marine biodiversity, and ocean stewardship",
+            "text": "Robotic submersibles equipped with high-resolution sonar have (1)________ reshaped marine scientists' understanding of the abyssal ocean floor over the past two decades. (2)________, crushing hydrostatic pressure, near-freezing temperatures, and total darkness still leave vast stretches of the seabed uncharted. Around volcanic hydrothermal vents miles below the surface, mineral-rich plumes (3)________ thriving ecosystems powered entirely by chemosynthesis rather than sunlight. Microbes, giant tube worms, and translucent crustaceans flourish (4)________ extreme chemical toxicity that would rapidly extinguish surface-dwelling life. As commercial interest grows in harvesting polymetallic nodules from deep ocean basins, marine biologists warn that disturbing slow-growing benthic habitats could cause irreversible biodiversity loss before baseline species inventories are even completed. Protecting these fragile abyssal frontiers demands cautious international (5)________ grounded in transparent ecological monitoring."
+          }
+        },
+        {
+          "id": "M4_E02",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contrast Connector",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate transition word for blank (2) in passage M4_CLOZE_1.",
+          "opts": [
+            "Furthermore",
+            "Consequently",
+            "Nevertheless",
+            "Likewise"
+          ],
+          "ans": 2,
+          "sol": "'Nevertheless' introduces the sharp contrast between technological advances in ocean mapping and the severe physical barriers keeping much of the seabed unexplored.",
+          "shortcut": "Sentence 1 celebrates sonar discoveries; Sentence 2 pivots to remaining uncharted stretches -> contrast adverb `Nevertheless` (C).",
+          "passage": {
+            "id": "M4_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Deep-sea hydrothermal vents, marine biodiversity, and ocean stewardship",
+            "text": "Robotic submersibles equipped with high-resolution sonar have (1)________ reshaped marine scientists' understanding of the abyssal ocean floor over the past two decades. (2)________, crushing hydrostatic pressure, near-freezing temperatures, and total darkness still leave vast stretches of the seabed uncharted. Around volcanic hydrothermal vents miles below the surface, mineral-rich plumes (3)________ thriving ecosystems powered entirely by chemosynthesis rather than sunlight. Microbes, giant tube worms, and translucent crustaceans flourish (4)________ extreme chemical toxicity that would rapidly extinguish surface-dwelling life. As commercial interest grows in harvesting polymetallic nodules from deep ocean basins, marine biologists warn that disturbing slow-growing benthic habitats could cause irreversible biodiversity loss before baseline species inventories are even completed. Protecting these fragile abyssal frontiers demands cautious international (5)________ grounded in transparent ecological monitoring."
+          }
+        },
+        {
+          "id": "M4_E03",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Verb",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate verb for blank (3) in passage M4_CLOZE_1.",
+          "opts": [
+            "sustain",
+            "obliterate",
+            "forbid",
+            "postpone"
+          ],
+          "ans": 0,
+          "sol": "'Sustain' (support or keep alive) accurately describes how mineral-rich hydrothermal plumes power deep-sea chemosynthetic ecosystems.",
+          "shortcut": "Mineral-rich plumes support ('sustain') thriving chemosynthetic ecosystems -> eliminates negative verbs B, C, D.",
+          "passage": {
+            "id": "M4_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Deep-sea hydrothermal vents, marine biodiversity, and ocean stewardship",
+            "text": "Robotic submersibles equipped with high-resolution sonar have (1)________ reshaped marine scientists' understanding of the abyssal ocean floor over the past two decades. (2)________, crushing hydrostatic pressure, near-freezing temperatures, and total darkness still leave vast stretches of the seabed uncharted. Around volcanic hydrothermal vents miles below the surface, mineral-rich plumes (3)________ thriving ecosystems powered entirely by chemosynthesis rather than sunlight. Microbes, giant tube worms, and translucent crustaceans flourish (4)________ extreme chemical toxicity that would rapidly extinguish surface-dwelling life. As commercial interest grows in harvesting polymetallic nodules from deep ocean basins, marine biologists warn that disturbing slow-growing benthic habitats could cause irreversible biodiversity loss before baseline species inventories are even completed. Protecting these fragile abyssal frontiers demands cautious international (5)________ grounded in transparent ecological monitoring."
+          }
+        },
+        {
+          "id": "M4_E04",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Concessive Preposition",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate preposition for blank (4) in passage M4_CLOZE_1.",
+          "opts": [
+            "because of",
+            "despite",
+            "instead of",
+            "according to"
+          ],
+          "ans": 1,
+          "sol": "'Despite' properly expresses concession between thriving organisms and the hostile chemical toxicity that would kill surface life.",
+          "shortcut": "Organisms 'flourish' IN SPITE OF ('despite') extreme toxicity -> concessive preposition `despite` (B).",
+          "passage": {
+            "id": "M4_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Deep-sea hydrothermal vents, marine biodiversity, and ocean stewardship",
+            "text": "Robotic submersibles equipped with high-resolution sonar have (1)________ reshaped marine scientists' understanding of the abyssal ocean floor over the past two decades. (2)________, crushing hydrostatic pressure, near-freezing temperatures, and total darkness still leave vast stretches of the seabed uncharted. Around volcanic hydrothermal vents miles below the surface, mineral-rich plumes (3)________ thriving ecosystems powered entirely by chemosynthesis rather than sunlight. Microbes, giant tube worms, and translucent crustaceans flourish (4)________ extreme chemical toxicity that would rapidly extinguish surface-dwelling life. As commercial interest grows in harvesting polymetallic nodules from deep ocean basins, marine biologists warn that disturbing slow-growing benthic habitats could cause irreversible biodiversity loss before baseline species inventories are even completed. Protecting these fragile abyssal frontiers demands cautious international (5)________ grounded in transparent ecological monitoring."
+          }
+        },
+        {
+          "id": "M4_E05",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Abstract Noun",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate noun for blank (5) in passage M4_CLOZE_1.",
+          "opts": [
+            "stewardship",
+            "exploitation",
+            "negligence",
+            "rivalry"
+          ],
+          "ans": 0,
+          "sol": "'Stewardship' means responsible supervision and protection of valuable natural resources, matching the closing call for ecological monitoring.",
+          "shortcut": "'Protecting these fragile abyssal frontiers' requires responsible guardianship -> `stewardship` (A).",
+          "passage": {
+            "id": "M4_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Deep-sea hydrothermal vents, marine biodiversity, and ocean stewardship",
+            "text": "Robotic submersibles equipped with high-resolution sonar have (1)________ reshaped marine scientists' understanding of the abyssal ocean floor over the past two decades. (2)________, crushing hydrostatic pressure, near-freezing temperatures, and total darkness still leave vast stretches of the seabed uncharted. Around volcanic hydrothermal vents miles below the surface, mineral-rich plumes (3)________ thriving ecosystems powered entirely by chemosynthesis rather than sunlight. Microbes, giant tube worms, and translucent crustaceans flourish (4)________ extreme chemical toxicity that would rapidly extinguish surface-dwelling life. As commercial interest grows in harvesting polymetallic nodules from deep ocean basins, marine biologists warn that disturbing slow-growing benthic habitats could cause irreversible biodiversity loss before baseline species inventories are even completed. Protecting these fragile abyssal frontiers demands cautious international (5)________ grounded in transparent ecological monitoring."
+          }
+        },
+        {
+          "id": "M4_E06",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Central Argument",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "What is the central thesis of passage M4_RC_1?",
+          "opts": [
+            "International aviation should be halted permanently to stop zoonotic diseases.",
+            "In a hyper-connected world, resilient public health depends on sustained preventive surveillance and prophylaxis rather than purely reactive emergency hospital expansion.",
+            "Primary health centres cannot conduct diagnostic testing during regional outbreaks.",
+            "Herd immunity eliminates any need for cross-border data sharing."
+          ],
+          "ans": 1,
+          "sol": "The passage argues that fast global travel makes reactive hospital expansion inadequate, advocating continuous preventive prophylaxis, surveillance, and peacetime funding.",
+          "shortcut": "Match the closing sentence ('sustained peacetime funding rather than episodic emergency spending') + prophylaxis focus -> B.",
+          "passage": {
+            "id": "M4_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Public health infrastructures, global interconnectedness, and disease prophylaxis",
+            "text": "Global aviation and dense urban transit networks have knitted distant regions together more tightly than at any earlier point in human history. While rapid cross-border mobility fuels trade and scientific exchange, the unpredictable nature of zoonotic outbreaks presents a formidable test for national public health infrastructures. Pathogens that once remained confined to isolated forest margins can now cross continents within hours, long before clinical symptoms appear in travellers. Epidemiologists therefore stress that purely reactive hospital expansion is an insufficient defence against emerging infectious diseases. Instead, resilient health systems prioritize prophylaxis—coordinated preventive measures including wastewater genomic surveillance, timely vaccination drives, and transparent cross-border data sharing. When communities achieve broad herd immunity alongside rapid diagnostic testing at primary health centres, minor clusters can be contained locally without paralysing regional economies. Strengthening disease prevention thus requires sustained peacetime funding rather than episodic emergency spending after a crisis has already escalated."
+          }
+        },
+        {
+          "id": "M4_E07",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Literal Detail",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "According to passage M4_RC_1, why can pathogens now spread across continents so rapidly?",
+          "opts": [
+            "Because clinical symptoms always appear before boarding an aircraft.",
+            "Because dense aviation and transit networks allow travellers to cross continents within hours before symptoms appear.",
+            "Because wastewater surveillance accelerates pathogen transmission.",
+            "Because forest margins have disappeared worldwide."
+          ],
+          "ans": 1,
+          "sol": "Sentence 3 explicitly explains that rapid aviation and transit connectivity let infected travellers cross continents within hours prior to symptom onset.",
+          "shortcut": "Direct scan in sentence 3: 'cross continents within hours, long before clinical symptoms appear in travellers' -> B.",
+          "passage": {
+            "id": "M4_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Public health infrastructures, global interconnectedness, and disease prophylaxis",
+            "text": "Global aviation and dense urban transit networks have knitted distant regions together more tightly than at any earlier point in human history. While rapid cross-border mobility fuels trade and scientific exchange, the unpredictable nature of zoonotic outbreaks presents a formidable test for national public health infrastructures. Pathogens that once remained confined to isolated forest margins can now cross continents within hours, long before clinical symptoms appear in travellers. Epidemiologists therefore stress that purely reactive hospital expansion is an insufficient defence against emerging infectious diseases. Instead, resilient health systems prioritize prophylaxis—coordinated preventive measures including wastewater genomic surveillance, timely vaccination drives, and transparent cross-border data sharing. When communities achieve broad herd immunity alongside rapid diagnostic testing at primary health centres, minor clusters can be contained locally without paralysing regional economies. Strengthening disease prevention thus requires sustained peacetime funding rather than episodic emergency spending after a crisis has already escalated."
+          }
+        },
+        {
+          "id": "M4_E08",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Vocabulary in Context (Prophylaxis)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "As used in passage M4_RC_1, what does the term 'prophylaxis' mean?",
+          "opts": [
+            "Palliative care administered after terminal illness",
+            "Preventive action taken to guard against disease before it spreads",
+            "Surgical reconstruction after accidental injury",
+            "Economic stimulus distributed after a recession"
+          ],
+          "ans": 1,
+          "sol": "'Prophylaxis' denotes preventive medical and public-health measures designed to avert disease or block its spread, explicitly glossed in the passage.",
+          "shortcut": "Em-dash definition right in sentence 5: 'prophylaxis—coordinated PREVENTIVE measures' -> B!",
+          "passage": {
+            "id": "M4_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Public health infrastructures, global interconnectedness, and disease prophylaxis",
+            "text": "Global aviation and dense urban transit networks have knitted distant regions together more tightly than at any earlier point in human history. While rapid cross-border mobility fuels trade and scientific exchange, the unpredictable nature of zoonotic outbreaks presents a formidable test for national public health infrastructures. Pathogens that once remained confined to isolated forest margins can now cross continents within hours, long before clinical symptoms appear in travellers. Epidemiologists therefore stress that purely reactive hospital expansion is an insufficient defence against emerging infectious diseases. Instead, resilient health systems prioritize prophylaxis—coordinated preventive measures including wastewater genomic surveillance, timely vaccination drives, and transparent cross-border data sharing. When communities achieve broad herd immunity alongside rapid diagnostic testing at primary health centres, minor clusters can be contained locally without paralysing regional economies. Strengthening disease prevention thus requires sustained peacetime funding rather than episodic emergency spending after a crisis has already escalated."
+          }
+        },
+        {
+          "id": "M4_E09",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Inference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 25,
+          "q": "What can be inferred from passage M4_RC_1 about episodic emergency spending after an outbreak escalates?",
+          "opts": [
+            "It is less cost-effective and less protective than continuous peacetime investment in prevention and early detection.",
+            "It completely prevents regional economic paralysis every time.",
+            "It replaces the need for vaccination drives entirely.",
+            "It is recommended by epidemiologists as the sole public-health strategy."
+          ],
+          "ans": 0,
+          "sol": "By contrasting local containment through peacetime preventive systems against crisis-driven spending after escalation, the passage implies reactive emergency funding is less effective and more disruptive.",
+          "shortcut": "Final sentence explicitly prefers 'sustained peacetime funding rather than episodic emergency spending' to avoid economic paralysis -> A.",
+          "passage": {
+            "id": "M4_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Public health infrastructures, global interconnectedness, and disease prophylaxis",
+            "text": "Global aviation and dense urban transit networks have knitted distant regions together more tightly than at any earlier point in human history. While rapid cross-border mobility fuels trade and scientific exchange, the unpredictable nature of zoonotic outbreaks presents a formidable test for national public health infrastructures. Pathogens that once remained confined to isolated forest margins can now cross continents within hours, long before clinical symptoms appear in travellers. Epidemiologists therefore stress that purely reactive hospital expansion is an insufficient defence against emerging infectious diseases. Instead, resilient health systems prioritize prophylaxis—coordinated preventive measures including wastewater genomic surveillance, timely vaccination drives, and transparent cross-border data sharing. When communities achieve broad herd immunity alongside rapid diagnostic testing at primary health centres, minor clusters can be contained locally without paralysing regional economies. Strengthening disease prevention thus requires sustained peacetime funding rather than episodic emergency spending after a crisis has already escalated."
+          }
+        },
+        {
+          "id": "M4_E10",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Grammar in Passage (Head Noun SVA)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In the clause 'the unpredictable nature of zoonotic outbreaks presents a formidable test' from passage M4_RC_1, why is the singular verb 'presents' grammatically required?",
+          "opts": [
+            "Because 'outbreaks' is an uncountable singular noun.",
+            "Because the grammatical head noun of the subject phrase is the singular noun 'nature'.",
+            "Because 'formidable test' follows the verb.",
+            "Because 'presents' is in the past participle form."
+          ],
+          "ans": 1,
+          "sol": "In English syntax, the verb agrees with the head noun of the subject ('nature', singular) rather than the plural object of the preposition ('outbreaks').",
+          "shortcut": "Ignore prepositional phrase `of zoonotic outbreaks`: true subject = singular `nature` -> takes singular `presents` (B).",
+          "passage": {
+            "id": "M4_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Public health infrastructures, global interconnectedness, and disease prophylaxis",
+            "text": "Global aviation and dense urban transit networks have knitted distant regions together more tightly than at any earlier point in human history. While rapid cross-border mobility fuels trade and scientific exchange, the unpredictable nature of zoonotic outbreaks presents a formidable test for national public health infrastructures. Pathogens that once remained confined to isolated forest margins can now cross continents within hours, long before clinical symptoms appear in travellers. Epidemiologists therefore stress that purely reactive hospital expansion is an insufficient defence against emerging infectious diseases. Instead, resilient health systems prioritize prophylaxis—coordinated preventive measures including wastewater genomic surveillance, timely vaccination drives, and transparent cross-border data sharing. When communities achieve broad herd immunity alongside rapid diagnostic testing at primary health centres, minor clusters can be contained locally without paralysing regional economies. Strengthening disease prevention thus requires sustained peacetime funding rather than episodic emergency spending after a crisis has already escalated."
+          }
+        },
+        {
+          "id": "M4_E11",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Simple Present Passive to Active",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Convert accurately into active voice: 'The flight engineers are expected by Director Rao to thoroughly test the cryogenic valves before launch.'",
+          "opts": [
+            "Director Rao expected the flight engineers to thoroughly test the cryogenic valves before launch.",
+            "Director Rao expects the flight engineers to thoroughly test the cryogenic valves before launch.",
+            "The flight engineers expect Director Rao to thoroughly test the cryogenic valves before launch.",
+            "Director Rao is expecting the cryogenic valves to be tested by the flight engineers."
+          ],
+          "ans": 1,
+          "sol": "Retaining Simple Present tense and restoring 'Director Rao' as subject produces: 'Director Rao expects the flight engineers to thoroughly test the cryogenic valves before launch.'",
+          "shortcut": "`are expected` (Simple Present Passive) strictly converts to Simple Present Active `expects` with agent `Director Rao` as subject -> B."
+        },
+        {
+          "id": "M4_E12",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Multi-Verb Past-to-Past-Perfect Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Convert into indirect speech: Avani said to Meera, 'I immediately remembered that during my childhood I followed my aunt around our orchard while she sang folk ballads.'",
+          "opts": [
+            "Avani told Meera that she immediately remembered that during her childhood she followed her aunt around their orchard while she sang folk ballads.",
+            "Avani told Meera that she had immediately remembered that during her childhood she had followed her aunt around their orchard while she had sung folk ballads.",
+            "Avani told Meera that she had immediately remembered that during my childhood she had followed her aunt around our orchard while she had sung folk ballads.",
+            "Avani asked Meera that she had immediately remembered that during her childhood she followed her aunt around their orchard while she was singing folk ballads."
+          ],
+          "ans": 1,
+          "sol": "Under past reporting verb 'said to' (-> 'told'), first-person pronouns shift ('I'->'she', 'my'->'her', 'our'->'their') and Simple Past verbs backshift consistently to Past Perfect ('had remembered', 'had followed', 'had sung').",
+          "shortcut": "Check pronoun + tense checkpoints: `my -> her` and `our -> their` kills C; `asked that` kills D; full Simple Past -> Past Perfect backshift (`had remembered`, `had followed`, `had sung`) selects B."
+        },
+        {
+          "id": "M4_E13",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Negative Adverbial Inversion (Indirect to Direct)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Convert into direct speech: She remarked that barely had she stepped onto the veranda when the hailstorm began.",
+          "opts": [
+            "'Barely had I stepped onto the veranda when the hailstorm began,' she said.",
+            "'Barely I had stepped onto the veranda when the hailstorm began,' she said.",
+            "'Barely had I stepped onto the veranda than the hailstorm began,' she said.",
+            "'Barely have I stepped onto the veranda when the hailstorm begins,' she said."
+          ],
+          "ans": 0,
+          "sol": "Preserving formal inversion after 'Barely', converting 'she' to 'I', and keeping the paired conjunction 'when' with Simple Past 'began' yields Option A.",
+          "shortcut": "Correlative `Barely ... WHEN` (kills C: `than`) + mandatory inversion `Barely HAD I` (kills B) + past tense (kills D) -> A!"
+        },
+        {
+          "id": "M4_E14",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Modal Perfect Active to Passive",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Convert into passive voice: 'The regional auditor must have submitted the compliance dossier by Friday.'",
+          "opts": [
+            "The compliance dossier must be submitted by the regional auditor by Friday.",
+            "The compliance dossier must have been submitted by the regional auditor by Friday.",
+            "The compliance dossier had to be submitted by the regional auditor by Friday.",
+            "The compliance dossier should have been submitted by the regional auditor by Friday."
+          ],
+          "ans": 1,
+          "sol": "In passive voice, a modal perfect verb phrase (`modal + have + V3`) transforms into `modal + have + been + V3`, giving 'must have been submitted'.",
+          "shortcut": "Modal Perfect (`must have V3`) strictly converts to `must have been V3` -> Option B."
+        },
+        {
+          "id": "M4_E15",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Verb Complementation (Insist)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Identify the segment with a grammatical error: 'The station master insisted me to verify (1) / the passenger manifest twice (2) / before signalling departure (3) / for the midnight express. (4)'",
+          "opts": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "ans": 0,
+          "sol": "The verb 'insist' is intransitive and cannot take a direct personal object followed by a to-infinitive; it requires 'insisted that I verify' or 'insisted on my verifying'. Segment (1) is incorrect.",
+          "shortcut": "`Insist` NEVER takes `object + to-infinitive` (`insisted me to verify` is wrong—must be `insisted that I verify` or `insisted on my verifying`) -> Error in (1)."
+        },
+        {
+          "id": "M4_E16",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Collective Noun Subject-Verb Agreement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the grammatically INCORRECT sentence among the four options.",
+          "opts": [
+            "The jury has delivered a unanimous verdict after six hours of deliberation.",
+            "Every member of the audit panel was supplied with a printed briefing.",
+            "Neither the chairperson nor the secretary has signed the minutes yet.",
+            "The selection committee have unanimously decided to postpone the interview."
+          ],
+          "ans": 3,
+          "sol": "When a collective noun ('committee') acts unanimously as a single entity, standard grammar requires a singular verb ('has unanimously decided'). Option D improperly uses plural 'have'.",
+          "shortcut": "Keyword `unanimously` proves `The selection committee` acts as ONE unified body -> requires singular `has decided`, NOT plural `have decided` -> Mark D!"
+        },
+        {
+          "id": "M4_E17",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Past Perfect vs Simple Past Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Improve the italicized segment: 'The junior architect *rewrote the structural blueprint three times before the municipal board had approved* the final permit.'",
+          "opts": [
+            "had rewritten the structural blueprint three times before the municipal board approved",
+            "was rewriting the structural blueprint three times before the municipal board had approved",
+            "has rewritten the structural blueprint three times before the municipal board approved",
+            "No improvement required"
+          ],
+          "ans": 0,
+          "sol": "When two completed past actions occur sequentially, the earlier action takes Past Perfect ('had rewritten') and the later action takes Simple Past ('approved').",
+          "shortcut": "Two past events rule: EARLIER action = Past Perfect (`had rewritten`), LATER action = Simple Past (`approved`) -> A!"
+        },
+        {
+          "id": "M4_E18",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Fixed Preposition (Died Of)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Improve the italicized segment: 'Before antibiotics became widespread, thousands of patients *died from pneumonia* every winter.'",
+          "opts": [
+            "died by pneumonia",
+            "died of pneumonia",
+            "were died of pneumonia",
+            "No improvement required"
+          ],
+          "ans": 1,
+          "sol": "Standard English idiom uses 'die of' directly before the name of an illness or disease ('died of pneumonia').",
+          "shortcut": "Classic SSC preposition rule: death caused directly by a disease takes `died OF` (`died of pneumonia/cancer`), whereas external cause takes `died from` (e.g., overwork/wounds) -> B."
+        },
+        {
+          "id": "M4_E19",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Passive Policy Sentence Ordering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Rearrange P, Q, R, S into a coherent sentence: (P) for coastal climate adaptation | (Q) are being implemented | (R) Several mangrove-restoration projects | (S) by state forestry departments.",
+          "opts": [
+            "RQSP",
+            "RSQP",
+            "QRSP",
+            "RPQS"
+          ],
+          "ans": 0,
+          "sol": "Arranging Subject R + Verb Q + Agent S + Prepositional purpose P gives: 'Several mangrove-restoration projects are being implemented by state forestry departments for coastal climate adaptation.'",
+          "shortcut": "Passive spine: Subject R + Passive Verb Q + Agent S (`by state forestry departments`) + Purpose P (`for coastal climate adaptation`) -> RQSP."
+        },
+        {
+          "id": "M4_E20",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "subTopic": "Phrasal Verb Collocation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Fill in the blank: 'Community volunteers visited twelve neighbouring villages to ________ public support for the lake-desilting drive.'",
+          "opts": [
+            "drum up",
+            "pass out",
+            "wear off",
+            "fall through"
+          ],
+          "ans": 0,
+          "sol": "The phrasal verb 'drum up' means to work energetically to gather support, enthusiasm, or business ('drum up public support').",
+          "shortcut": "`Drum up` = actively rally/generate support or interest (`pass out` = faint, `wear off` = fade, `fall through` = fail to materialize) -> A."
+        },
+        {
+          "id": "M4_E21",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "High-Register Synonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate SYNONYM of the word BELLICOSE.",
+          "opts": [
+            "Peaceful",
+            "Aggressive",
+            "Passive",
+            "Conciliatory"
+          ],
+          "ans": 1,
+          "sol": "'Bellicose' means demonstrating aggression and willingness to fight, directly synonymous with 'Aggressive'.",
+          "shortcut": "Latin root `bellum` = war (`bellicose` = eager to fight). Three peaceful opposites leave only Aggressive (B)."
+        },
+        {
+          "id": "M4_E22",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "High-Register Antonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate ANTONYM of the word PERNICIOUS.",
+          "opts": [
+            "Harmful",
+            "Destructive",
+            "Beneficial",
+            "Noxious"
+          ],
+          "ans": 2,
+          "sol": "'Pernicious' means having a highly harmful or destructive effect, especially gradually or subtly. Its direct antonym is 'Beneficial'.",
+          "shortcut": "Three negative synonyms (Harmful, Destructive, Noxious) isolate the single positive antonym: Beneficial (C)."
+        },
+        {
+          "id": "M4_E23",
+          "subject": "English",
+          "topic": "Idioms and Phrases",
+          "subTopic": "Idiom Meaning",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate meaning of the idiom: 'At one's beck and call'.",
+          "opts": [
+            "Completely unavailable during emergencies",
+            "Constantly ready and willing to obey someone's orders immediately",
+            "Reluctant to respond to official correspondence",
+            "Speaking loudly to draw public attention"
+          ],
+          "ans": 1,
+          "sol": "To be 'at someone's beck and call' means to be always available and ready to carry out every command or wish immediately.",
+          "shortcut": "'Beck' (beckoning gesture) + 'call' = always at someone's immediate command -> B."
+        },
+        {
+          "id": "M4_E24",
+          "subject": "English",
+          "topic": "Vocabulary (Homonyms)",
+          "subTopic": "Contextual Meaning Shift (Grave)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Select the sentence in which the word 'grave' is used with a DIFFERENT meaning from the reference sentence. Reference: 'The statutory auditor flagged a grave procedural lapse in the bridge tender.'",
+          "opts": [
+            "The foreign ministry expressed grave concern over maritime shipping disruptions.",
+            "Ignoring early structural cracks can have grave consequences for commuter safety.",
+            "Mourners placed white jasmine wreaths beside the poet's quiet grave.",
+            "The magistrate spoke in a grave, measured tone while reading the order."
+          ],
+          "ans": 2,
+          "sol": "In the reference and options A, B, and D, 'grave' is an adjective denoting seriousness or solemnity; in Option C it is a noun referring to a burial place.",
+          "shortcut": "Reference, A, B, and D use adjective `grave` (serious/solemn); C uses noun `grave` (burial site) -> C."
+        },
+        {
+          "id": "M4_E25",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "High-Register Misspelt Word",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the INCORRECTLY spelt word from the given options.",
+          "opts": [
+            "Hegemony",
+            "Panache",
+            "Languorous",
+            "Epiphanny"
+          ],
+          "ans": 3,
+          "sol": "Option D incorrectly doubles the letter 'n'; the correct spelling is 'Epiphany'. Hegemony, Panache, and Languorous are all correctly spelt.",
+          "shortcut": "Greek noun `Epiphany` takes a SINGLE `n`, not double `nn` (`Epiphanny` is wrong) -> Mark D."
+        }
+      ]
+    }
+  ]
+}

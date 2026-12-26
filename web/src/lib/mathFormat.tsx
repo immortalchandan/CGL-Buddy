@@ -6,7 +6,7 @@ const SUB_VARS = new Set([
 ]);
 
 const SUB_WORD_VARS = new Set([
-  'R', 'T', 'S', 'V', 'P', 'Q', 'A', 'B', 'C', 'D', 'L', 'M', 'N', 'W', 'H',
+  'R', 'T', 'S', 'V', 'P', 'Q', 'A', 'B', 'C', 'D', 'L', 'M', 'N', 'W', 'H', 'ℵ',
   'x', 'y', 'z', 'a', 'b', 'c', 'd', 'h', 'k', 'l', 'm', 'n', 'r', 's', 't', 'u', 'v',
   'CP', 'SP', 'MP', 'SI', 'CI', 'Speed', 'Rate', 'Time', 'Sum', 'Area', 'Vol', 'Avg', 'Dist', 'Eff',
 ]);
@@ -23,7 +23,7 @@ const UNIT_PROSE_SLASH_RE =
 
 // Single-token inline math primitives (radicals, superscripts, subscripts, var+digit, var_label)
 const ATOM_TOKEN_RE =
-  /(√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+  /(√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|ℵ_[0-9a-zA-Z]+|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
 
 /** Finds matching closing brace `}` for `{` at `openIdx`. */
 function findMatchingBrace(text: string, openIdx: number): number {
@@ -57,6 +57,25 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\div\b/g, '÷')
     .replace(/\\pm\b/g, '±')
     .replace(/\\mp\b/g, '∓')
+    .replace(/\\mathbb\{R\}/g, 'ℝ')
+    .replace(/\\mathbb\{Q\}/g, 'ℚ')
+    .replace(/\\mathbb\{N\}/g, 'ℕ')
+    .replace(/\\mathbb\{Z\}/g, 'ℤ')
+    .replace(/\\mathbb\{C\}/g, 'ℂ')
+    .replace(/\\mathbb\{([^{}]*)\}/g, '$1')
+    .replace(/\\setminus\b/g, ' ∖ ')
+    .replace(/\\aleph(?![A-Za-z])/g, 'ℵ')
+    .replace(/\\lceil(?![A-Za-z])/g, '⌈')
+    .replace(/\\rceil(?![A-Za-z])/g, '⌉')
+    .replace(/\\Sigma(?![A-Za-z])/g, 'Σ')
+    .replace(/\\Delta(?![A-Za-z])/g, 'Δ')
+    .replace(/\\delta(?![A-Za-z])/g, 'δ')
+    .replace(/\\pi(?![A-Za-z])/g, 'π')
+    .replace(/\\theta(?![A-Za-z])/g, 'θ')
+    .replace(/\\alpha(?![A-Za-z])/g, 'α')
+    .replace(/\\beta(?![A-Za-z])/g, 'β')
+    .replace(/\\gamma(?![A-Za-z])/g, 'γ')
+    .replace(/\\phi(?![A-Za-z])/g, 'φ')
     .replace(/\\text\{([^{}]*)\}/g, '$1')
     .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
     .replace(/\\mathbf\{([^{}]*)\}/g, '$1')
@@ -76,20 +95,12 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\sim\b/g, '∼')
     .replace(/\\cong\b/g, '≅')
     .replace(/\\triangle\b/g, '△')
-    .replace(/\\Delta\b/g, 'Δ')
-    .replace(/\\delta\b/g, 'δ')
     .replace(/\\angle\b/g, '∠')
     .replace(/\\degree\b|\^\s*\\circ|\^\{\\circ\}|\\circ\b/g, '°')
     .replace(/\\cap\b/g, '∩')
     .replace(/\\cup\b/g, '∪')
     .replace(/\\in\b/g, '∈')
     .replace(/\\subset\b/g, '⊂')
-    .replace(/\\pi\b/g, 'π')
-    .replace(/\\theta\b/g, 'θ')
-    .replace(/\\alpha\b/g, 'α')
-    .replace(/\\beta\b/g, 'β')
-    .replace(/\\gamma\b/g, 'γ')
-    .replace(/\\phi\b/g, 'φ')
     .replace(/\\sum\b/g, 'Σ')
     .replace(/\\infty\b/g, '∞')
     .replace(/\\sin\b/g, 'sin')
@@ -430,7 +441,7 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    const underMatch = part.match(/^([A-Za-z]{1,6})_([A-Za-z0-9]{1,4})$/);
+    const underMatch = part.match(/^([A-Za-zℵ]{1,6})_([A-Za-z0-9]{1,4})$/);
     if (underMatch && SUB_WORD_VARS.has(underMatch[1])) {
       return (
         <span key={idx} className="math-var-sub">

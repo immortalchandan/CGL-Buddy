@@ -1,7 +1,7 @@
 {
-  "version": "v158-2mocks-200qs",
-  "totalPapers": 2,
-  "totalQuestions": 200,
+  "version": "v159-4mocks-400qs",
+  "totalPapers": 4,
+  "totalQuestions": 400,
   "papers": [
     {
       "id": "cgl2027_t1_01",
@@ -21,6 +21,26 @@
       "yearTag": "2027 Pattern · Mock 02",
       "patternGroup": "2027-FULL",
       "file": "mocks/cgl2027_t1_02.json",
+      "curatedCount": 100
+    },
+    {
+      "id": "cgl2027_t1_03",
+      "title": "SSC CGL 2027 Tier-I · Full Mock 03",
+      "subtitle": "Full-length 100 Qs · 4 × 15m locked sections",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Mock 03",
+      "patternGroup": "2027-FULL",
+      "file": "mocks/cgl2027_t1_03.json",
+      "curatedCount": 100
+    },
+    {
+      "id": "cgl2027_t1_04",
+      "title": "SSC CGL 2027 Tier-I · Full Mock 04",
+      "subtitle": "Full-length 100 Qs · 4 × 15m locked sections",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Mock 04",
+      "patternGroup": "2027-FULL",
+      "file": "mocks/cgl2027_t1_04.json",
       "curatedCount": 100
     }
   ]

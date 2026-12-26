@@ -1,0 +1,1900 @@
+{
+  "id": "cgl2027_t1_03",
+  "title": "SSC CGL 2027 Tier-I · Full Mock 03",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 200,
+  "totalMins": 60,
+  "sections": [
+    {
+      "name": "General Intelligence and Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M3_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'PLATFORM' is coded as '16laTFO18M'. Following the exact same rule, how will 'KEYBOARD' be coded?",
+          "opts": [
+            "11eyBOA18D",
+            "11EYboa18D",
+            "11eyBOA17D",
+            "12eyBOA18D"
+          ],
+          "ans": 0,
+          "sol": "In PLATFORM -> 16laTFO18M, letters at positions 1 (P=16) and 7 (R=18) are replaced by their alphabetical rank numbers, positions 2-3 convert to lowercase, and positions 4-6 and 8 stay uppercase. Applying this to KEYBOARD gives K(11) + ey + BOA + R(18) + D = 11eyBOA18D.",
+          "shortcut": "Match slots 1 and 7 directly to alphabet ranks: K=11, R=18 (eliminates C and D); slots 2-3 lowercase (`ey`) and slots 4-6 UPPERCASE (`BOA`) eliminates B -> `11eyBOA18D`."
+        },
+        {
+          "id": "M3_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Reversal with Boundary Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "In a certain code language, 'UNDERSTAND' is coded as 'ENATSREDNV'. How will 'GOVERNMENT' be coded in that language?",
+          "opts": [
+            "TNEMNREVOG",
+            "UNEMNREVOH",
+            "UNEMNREVOG",
+            "TNEMNREVOH"
+          ],
+          "ans": 1,
+          "sol": "Reverse the original word completely, then shift the first and last characters of the reversed string forward by $+1$ while keeping all interior letters unchanged. Reversing GOVERNMENT produces TNEMNREVOG; shifting T+1=U and G+1=H yields UNEMNREVOH.",
+          "shortcut": "Read backwards from the end of UNDERSTAND: DNATSREDNU -> only the two boundary letters shift $+1$ (D->E, U->V). Reverse GOVERNMENT (`TNEMNREVOG`) and bump ends $+1$ (T->U, G->H) -> `UNEMNREVOH`."
+        },
+        {
+          "id": "M3_R03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Casing Rule",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing code, A, B, C, and D are written in UPPERCASE, while from E onwards the alphabet strictly alternates between lowercase and UPPERCASE (i.e., A, B, C, D, e, F, g, H, ...). According to this rule, how will 'DECEMBER' be written?",
+          "opts": [
+            "DeCemBeR",
+            "DecEmBeR",
+            "DeCeMBeR",
+            "deCemBeR"
+          ],
+          "ans": 0,
+          "sol": "Assigning case letter-by-letter: D(4)->D, E(5, odd)->e, C(3)->C, E(5, odd)->e, M(13, odd)->m, B(2)->B, E(5, odd)->e, R(18, even)->R. Combining gives DeCemBeR.",
+          "shortcut": "Rule shortcut: A-D = UPPER; from E(5) onward, odd rank = lowercase and even rank = UPPERCASE. Check M(13, odd -> `m`) and R(18, even -> `R`), with D/C/B upper and E(5) lower -> `DeCemBeR`."
+        },
+        {
+          "id": "M3_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Even-Cube Difference Series",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the missing number in the following series: 105, 321, ?, 1833, 3561",
+          "opts": [
+            "785",
+            "833",
+            "849",
+            "913"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences equal cubes of consecutive even integers ($6^3, 8^3, 10^3, 12^3$): $105 + 216 = 321$; $321 + 512 = 833$; $833 + 1000 = 1833$; $1833 + 1728 = 3561$. The missing term is 833.",
+          "shortcut": "Spot the cubes in the differences immediately: $321 - 105 = 216 = 6^3$, and $3561 - 1833 = 1728 = 12^3$. Missing jumps must be $8^3 = 512$ and $10^3 = 1000$: $321 + 512 = 833$ (verify $833 + 1000 = 1833$)."
+        },
+        {
+          "id": "M3_R05",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Fast-Growing Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number that replaces the question mark (?): 5, 8, 30, 14, 210, 22, 1680, 32, ?",
+          "opts": [
+            "13440",
+            "15120",
+            "16800",
+            "44"
+          ],
+          "ans": 1,
+          "sol": "The sequence interleaves two independent series. Even positions add $+6, +8, +10$ ($8, 14, 22, 32$). Odd positions follow $5 \\times 6 = 30$, $30 \\times 7 = 210$, $210 \\times 8 = 1680$, so the next odd-position term is $1680 \\times 9 = 15120$.",
+          "shortcut": "Odd positions multiply by $6, 7, 8, 9$. Multiply $1680 \\times 9$ via $(1700 - 20) \\times 9 = 15300 - 180 = 15120$ (or check tens digit: $8 \\times 9 = 72 \\to$ ends in `20`, uniquely 15120)."
+        },
+        {
+          "id": "M3_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Four-Letter Cyclic Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Select the letter-cluster that replaces the question mark (?): PZRM, LCNP, HFJS, DIFV, ?",
+          "opts": [
+            "ZLBY",
+            "YLBY",
+            "ZLCY",
+            "ZLBX"
+          ],
+          "ans": 0,
+          "sol": "Each column shifts cyclically by $(-4, +3, -4, +3)$: $D(4)-4=Z(26)$, $I(9)+3=L(12)$, $F(6)-4=B(2)$, $V(22)+3=Y(25)$, giving ZLBY.",
+          "shortcut": "Pattern $(-4, +3, -4, +3)$ wrapping cyclically: 1st letter $D(4)-4 = Z(26)$ (kills B); 3rd letter $F(6)-4 = B(2)$ (kills C); 4th letter $V(22)+3 = Y(25)$ (kills D) -> ZLBY."
+        },
+        {
+          "id": "M3_R07",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Number Set Cube-Difference Similarity",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Select the set in which the numbers are related in the exact same way as the given set: (5, 6, 14, 41)",
+          "opts": [
+            "(7, 8, 16, 40)",
+            "(4, 5, 13, 38)",
+            "(9, 10, 18, 45)",
+            "(8, 9, 15, 42)"
+          ],
+          "ans": 2,
+          "sol": "In the reference set, consecutive differences are $6-5=1 (1^3)$, $14-6=8 (2^3)$, and $41-14=27 (3^3)$. Testing Option C: $10-9=1$, $18-10=8$, and $45-18=27$, matching the rule identically.",
+          "shortcut": "Differences in `(5, 6, 14, 41)` are $+1, +8, +27$ ($1^3, 2^3, 3^3$). Check only the final gap $= +27$: $45 - 18 = 27$ holds for C (check $9+1=10, 10+8=18$)."
+        },
+        {
+          "id": "M3_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Linear Combination Row Rule",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "The numbers in the 3x3 matrix follow a consistent row-wise rule. Find the missing number (?): Row 1 = [11, 4, 34]; Row 2 = [9, 7, 39]; Row 3 = [13, 6, ?].",
+          "opts": [
+            "42",
+            "44",
+            "46",
+            "48"
+          ],
+          "ans": 1,
+          "sol": "Each row obeys $c_3 = 2c_1 + 3c_2$: Row 1 gives $2(11) + 3(4) = 34$; Row 2 gives $2(9) + 3(7) = 39$. Applying to Row 3 yields $2(13) + 3(6) = 26 + 18 = 44$.",
+          "shortcut": "Test simple multiples $2c_1 + 3c_2$: Row 1 $= 22 + 12 = 34$, Row 2 $= 18 + 21 = 39$, Row 3 $= 26 + 18 = 44$."
+        },
+        {
+          "id": "M3_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Exact Ratio Table",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "In the 5-column table below, which three columns are linked by exact constant multiplicative relationships across all five rows? Row 1: [3, 12, 11, 15, 10]; Row 2: [6, 24, 19, 30, 17]; Row 3: [4, 16, 15, 20, 13]; Row 4: [8, 32, 26, 40, 23]; Row 5: [5, 20, 17, 25, 14].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, III and V",
+            "Columns I, II and IV",
+            "Columns II, IV and V"
+          ],
+          "ans": 2,
+          "sol": "Across all five rows, $\\text{Col II} = 4 \\times \\text{Col I}$ (12, 24, 16, 32, 20) and $\\text{Col IV} = 5 \\times \\text{Col I}$ (15, 30, 20, 40, 25), whereas Columns III and V have non-constant ratios. Thus Columns I, II, and IV are linked.",
+          "shortcut": "From Row 1 (Col I = 3), only Col II = 12 ($\\times 4$) and Col IV = 15 ($\\times 5$) are exact multiples. Verify Row 2 (6 -> 24, 30) and Row 4 (8 -> 32, 40) -> Columns I, II and IV."
+        },
+        {
+          "id": "M3_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+3)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Three of the four number pairs follow the exact same mathematical relationship and one does not. Select the odd number pair.",
+          "opts": [
+            "16, 304",
+            "21, 504",
+            "24, 648",
+            "19, 422"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey the rule $n : n(n+3)$: $16(19)=304$, $21(24)=504$, $24(27)=648$. For Option D, $19(22)=418 \\neq 422$, making (19, 422) the odd pair.",
+          "shortcut": "Divide second by first: $304/16 = 19 (=16+3)$, $504/21 = 24 (=21+3)$, $648/24 = 27 (=24+3)$. For 19, $19 \\times 22$ ends in 8 (418), NOT 2 (422) -> Mark D."
+        },
+        {
+          "id": "M3_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "If 'P' denotes $+$, 'Q' denotes $-$, 'R' denotes $\\times$, and 'S' denotes $\\div$, evaluate: [(144 S 8) R (13 P 5)] Q [(19 R 4) P (96 S 6)].",
+          "opts": [
+            "224",
+            "228",
+            "232",
+            "240"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(144 \\div 8) \\times (13 + 5)] - [(19 \\times 4) + (96 \\div 6)]$. Evaluating by BODMAS: $[18 \\times 18] - [76 + 16] = 324 - 92 = 232$.",
+          "shortcut": "Left bracket $= 18 \\times 18 = 324$; Right bracket $= 76 + 16 = 92$. Subtract: $324 - 92 = 232$."
+        },
+        {
+          "id": "M3_R12",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Value Shift on Operator Replacement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Let $X = 36 \\div 4 \\times 5 + 12 - 7$. If the division sign ($\\div$) is replaced by a multiplication sign ($\\times$), by how much does the value of $X$ increase?",
+          "opts": [
+            "625",
+            "675",
+            "715",
+            "725"
+          ],
+          "ans": 1,
+          "sol": "Original $X = (36 \\div 4) \\times 5 + 12 - 7 = 45 + 5 = 50$. New $X = 36 \\times 4 \\times 5 + 12 - 7 = 720 + 5 = 725$. Increase $= 725 - 50 = 675$.",
+          "shortcut": "Ignore `+ 12 - 7` completely—it cancels out in the difference! Compare only $(36 \\times 4 \\times 5) - (36 \\div 4 \\times 5) = 720 - 45 = 675$!"
+        },
+        {
+          "id": "M3_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Total Exclusives",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 40,
+          "q": "Among 150 software engineers, 72 know Python, 64 know SQL, and 58 know Java. Exactly 24 know both Python and SQL, 20 know SQL and Java, 22 know Python and Java, and 8 know all three languages. How many engineers know ONLY ONE of these three languages?",
+          "opts": [
+            "78",
+            "82",
+            "86",
+            "90"
+          ],
+          "ans": 2,
+          "sol": "Compute each exclusive region separately: Only Python $= 72 - (24 + 22 - 8) = 34$; Only SQL $= 64 - (24 + 20 - 8) = 28$; Only Java $= 58 - (20 + 22 - 8) = 24$. Total knowing exactly one language $= 34 + 28 + 24 = 86$.",
+          "shortcut": "Master 3-Set Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All Three}) = (72+64+58) - 2(24+20+22) + 3(8) = 194 - 132 + 24 = 86$!"
+        },
+        {
+          "id": "M3_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Clockwise Angle from Hour Hand",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "What is the exact angle measured in the CLOCKWISE direction from the hour hand to the minute hand at 2:36 PM?",
+          "opts": [
+            "132 degrees",
+            "138 degrees",
+            "144 degrees",
+            "222 degrees"
+          ],
+          "ans": 1,
+          "sol": "Measured clockwise from 12 o'clock at 2:36 PM, the hour hand is at $2 \\times 30^\\circ + 36 \\times 0.5^\\circ = 78^\\circ$ and the minute hand is at $36 \\times 6^\\circ = 216^\\circ$. Moving clockwise from the hour hand to the minute hand sweeps $216^\\circ - 78^\\circ = 138^\\circ$.",
+          "shortcut": "Minute position $= 6(36) = 216^\\circ$; Hour position $= 30(2) + 0.5(36) = 78^\\circ$. Since minute hand is ahead clockwise, angle $= 216 - 78 = 138^\\circ$."
+        },
+        {
+          "id": "M3_R15",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Position Interchange Total Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a straight row of cadets, Karan is 11th from the left end and Rohit is 18th from the right end. After they interchange their positions, Karan becomes 24th from the left end. How many cadets are in the row?",
+          "opts": [
+            "39",
+            "40",
+            "41",
+            "42"
+          ],
+          "ans": 2,
+          "sol": "After swapping, Karan occupies Rohit's original seat, which is simultaneously 24th from the left and 18th from the right. Total cadets $= 24 + 18 - 1 = 41$.",
+          "shortcut": "Interchange shortcut: $\\text{New rank of swapped person} + \\text{Old rank of other person} - 1 = 24 + 18 - 1 = 41$."
+        },
+        {
+          "id": "M3_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few + Negative + Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Statements: 1. Only a few tablets are capsules. 2. No capsule is a syrup. 3. All syrups are tonics. Conclusions: I. Some tablets are not syrups. II. All tablets being capsules is a possibility. III. Some tonics are not capsules.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, the tablets that are capsules cannot be syrups, proving Conclusion I. Because 'only a few tablets are capsules' implies some tablets are not capsules, Conclusion II is impossible. From Statements 2 and 3, all syrups lie inside tonics and remain disjoint from capsules, so those tonics are not capsules, proving Conclusion III.",
+          "shortcut": "'Only a few' immediately kills II (some tablets are not capsules). Capsules exclude syrups, so tablets-inside-capsules aren't syrups (I TRUE) and tonics-containing-syrups aren't capsules (III TRUE) -> B."
+        },
+        {
+          "id": "M3_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or Condition",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: $M > N \\ge O = P \\ge Q$ and $R < S \\le Q = T$. Conclusions: I. $N > R$; II. $P > T$; III. $P = T$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Reversing the second chain yields $T = Q \\ge S > R$. Combined with the first chain: $M > N \\ge O = P \\ge Q = T \\ge S > R$. Hence $N > R$ is definitely true (I). Because $P \\ge T$, neither $P > T$ nor $P = T$ holds individually, but exactly one of II or III must be true.",
+          "shortcut": "Merge at Q: $M > N \\ge O = P \\ge Q = T \\ge S > R$. Strict `>` gives $N > R$ (I TRUE). Between P and T lies `>=`, splitting cleanly into complementary Either `P > T` (II) OR `P = T` (III) -> C."
+        },
+        {
+          "id": "M3_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Four-Generation Lineage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a family, P is the mother of Q, Q is the mother of R, S is the brother of P, and T is the mother of S. How is T related to R?",
+          "opts": [
+            "Maternal grandmother",
+            "Paternal grandmother",
+            "Maternal great-grandmother",
+            "Great-aunt"
+          ],
+          "ans": 2,
+          "sol": "Since S is the brother of P and T is the mother of S, T is also the mother of P. Tracing downward: T (Gen 1, female) -> P (Gen 2, female) -> Q (Gen 3, female) -> R (Gen 4). Thus T is R's maternal great-grandmother.",
+          "shortcut": "Count maternal hops up from R: R -> mother Q (1) -> mother P (2) -> mother T (3, since T is mother of P's brother S). 3 hops up on mother's side = Maternal great-grandmother."
+        },
+        {
+          "id": "M3_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Identify the option that is IDENTICAL to: 'Lt. Col. R. K. Verma, Plot 47/B, Phase IX, Cantt Area, Dehradun (UK) - 248001'",
+          "opts": [
+            "Lt. Col. R. K. Verma, Plot 47/B, Phase XI, Cantt Area, Dehradun (UK) - 248001",
+            "Lt. Col. R. K. Verma, Plot 47/B, Phase IX, Cant Area, Dehradun (UK) - 248001",
+            "Lt. Col. R. K. Verma, Plot 47/B, Phase IX, Cantt Area, Dehradun (UK) - 248010",
+            "Lt. Col. R. K. Verma, Plot 47/B, Phase IX, Cantt Area, Dehradun (UK) - 248001"
+          ],
+          "ans": 3,
+          "sol": "Option A reverses Roman numeral IX to XI, Option B misspells Cantt as Cant, and Option C alters the PIN code from 248001 to 248010. Option D is an exact character-for-character match.",
+          "shortcut": "High-yield diff check: A swaps `XI`, B drops a `t` in `Cant`, C swaps PIN `248010` -> only D matches identically."
+        },
+        {
+          "id": "M3_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken the Causal Claim",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "After a coastal city introduced dynamic congestion pricing on three downtown bridges, weekday evening delays fell 26% over four months. Transport officials concluded that congestion pricing directly cut commuter car trips. Which of the following, if true, most seriously weakens the officials' conclusion?",
+          "opts": [
+            "Electronic toll gantries operated with 99.8% billing accuracy during the four-month trial.",
+            "During the exact same four months, the city's largest technology park—employing 45% of downtown bridge commuters—mandated a four-day remote workweek.",
+            "Local bus operators praised the shorter evening journey times across the three bridges.",
+            "Revenue collected from the bridge tolls was earmarked for pedestrian sidewalk upgrades."
+          ],
+          "ans": 1,
+          "sol": "A confounding policy removing nearly half of bridge commuters from weekday travel during the identical four-month window provides a powerful alternative cause for the 26% delay drop, directly weakening the causal claim for congestion pricing.",
+          "shortcut": "Hunt the external confounder occurring in the SAME 4-month window: 45% of bridge commuters switching to remote work (B) directly explains the 26% drop independent of tolls."
+        },
+        {
+          "id": "M3_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Three Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Statement: After summer blackouts disrupted industrial estates, the regional power grid deployed AI load-forecasting tools and doubled grid-scale battery storage. Inferences: I. Summer blackouts will never occur again in the region. II. Grid operators seek to strengthen supply reliability during peak loads. III. Past power outages adversely impacted industrial estates.",
+          "opts": [
+            "Only Inference II follows",
+            "Only Inferences I and II follow",
+            "Only Inferences II and III follow",
+            "All Inferences I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "The premise does not guarantee permanent elimination of blackouts (I fails). Deploying forecasting and storage clearly implies an aim to improve peak reliability (II), and the opening clause directly confirms industrial disruption from past outages (III).",
+          "shortcut": "Eliminate extreme certainty 'never occur again' (I FALSE). Both II (purpose of forecasting/storage) and III (direct restatement of 'disrupted industrial estates') follow -> C."
+        },
+        {
+          "id": "M3_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Municipal transit authorities have introduced an evening-only feeder minibus linking Metro Station X to Residential Sector 9. Assumptions: I. There is commuter demand for last-mile transit between Metro Station X and Sector 9 during evening hours. II. All residents of Sector 9 have permanently abandoned private cars.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "Launching a targeted evening feeder route presupposes evening commuter demand along that corridor (I is implicit), but does not require total abandonment of private vehicles by all residents (II is not implicit).",
+          "shortcut": "Negation test: without evening commuter demand (I), launching an evening-only route makes no sense. Extreme claim 'All residents permanently abandoned private cars' (II) is absurd -> A."
+        },
+        {
+          "id": "M3_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Integrity and Procurement Ethics",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 38,
+          "q": "You supervise a district disaster-relief warehouse. Ahead of a review, a senior officer privately hints that you should classify 150 intact, within-expiry emergency kits as 'damaged' so a preferred local vendor can be granted an urgent single-source replacement contract. What is the most appropriate response?",
+          "opts": [
+            "Follow the senior officer's verbal hint quietly to avoid workplace friction.",
+            "Politely decline, record the verified intact stock accurately in the official ledger, and insist on transparent procurement rules if future replenishment is needed.",
+            "Distribute the 150 kits to warehouse staff so the shelves appear empty during inspection.",
+            "Resign from your post immediately without documenting the inventory status."
+          ],
+          "ans": 1,
+          "sol": "Public administration ethics strictly prohibits falsifying stock records or bypassing open tendering. Documenting intact inventory transparently and upholding procurement regulations protects public funds and institutional integrity.",
+          "shortcut": "Reject complicity (A), misappropriation (C), and passive abandonment (D); choose calm refusal + accurate official documentation + rule-bound procurement (B)."
+        },
+        {
+          "id": "M3_R24",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Multi-Condition Eligibility with Exceptions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Research Fellowship Criteria: (i) Doctoral degree (PhD); (ii) At least 3 peer-reviewed papers in the past 2 years; (iii) Active institutional affiliation. Exception A: Meets (i) and (iii) with 2 papers plus at least 1 granted patent -> Refer to Technical Review Board. Exception B: Meets (ii) and (iii) with a Master's degree plus 5 years lab experience -> Refer to Director. Case: Dr. Vikram holds a PhD, is affiliated with a national institute, published 2 peer-reviewed papers in the past 2 years, and holds 1 granted patent. What decision should be taken?",
+          "opts": [
+            "Approve fellowship directly",
+            "Reject application",
+            "Refer to the Technical Review Board",
+            "Refer to the Director"
+          ],
+          "ans": 2,
+          "sol": "Dr. Vikram fulfills conditions (i) and (iii) but falls one paper short of condition (ii). Because he has 2 peer-reviewed papers and 1 granted patent, his case squarely satisfies Exception A and must be referred to the Technical Review Board.",
+          "shortcut": "Checklist scan: (i) PhD YES, (iii) Affiliation YES, (ii) 2 papers < 3 NO -> has 1 granted patent -> exact match to Exception A (Technical Review Board)."
+        },
+        {
+          "id": "M3_R25",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Unfolded Cube Net Opposite Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A cross-shaped 2D cube net consists of a vertical column of four squares labelled top-to-bottom as P, Q, R, and S, with square T attached to the left edge of Q and square U attached to the right edge of Q. When folded into a closed cube, which face lies directly opposite to face P?",
+          "opts": [
+            "Q",
+            "R",
+            "S",
+            "T"
+          ],
+          "ans": 1,
+          "sol": "When folding a 4-square straight strip `P-Q-R-S` around four sides of a cube, alternate faces land on opposite sides: P opposes R, Q opposes S, and the two side flaps T and U fold onto the remaining opposite ends.",
+          "shortcut": "Alternate-Square Rule along any straight strip of a cube net: in `P - Q - R - S`, skip one square -> `P` is opposite `R` and `Q` is opposite `S` (and wings `T` opposite `U`)."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M3_G01",
+          "subject": "GA",
+          "topic": "Current Affairs (Awards)",
+          "subTopic": "Sahitya Akademi Award 2025 Multi-Statement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Consider the following statements regarding the Sahitya Akademi Award 2025 (ceremony held in March 2026): 1. Navtej Sarna won in English for his novel 'Crimson Spring'. 2. Mamta Kalia won in Hindi for her memoir 'Jeete Jee Allahabad'. 3. Amaresh Nugadoni won in Kannada for his short-story collection 'Dada Seerisu Tande'. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 2 and 3",
+            "Only 1 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "sol": "Announced for 24 languages in March 2026, the Sahitya Akademi Award 2025 honoured Navtej Sarna (Crimson Spring, English), Mamta Kalia (Jeete Jee Allahabad, Hindi), and Amaresh Nugadoni (Dada Seerisu Tande, Kannada). All three statements are correct.",
+          "shortcut": "Verify all three flagship 2025 Sahitya Akademi winners: English = Navtej Sarna (Crimson Spring), Hindi = Mamta Kalia (Jeete Jee Allahabad), Kannada = Amaresh Nugadoni (Dada Seerisu Tande). All three match -> D."
+        },
+        {
+          "id": "M3_G02",
+          "subject": "GA",
+          "topic": "Current Affairs (Awards & Sports)",
+          "subTopic": "Dadasaheb Phalke & National Sports Awards",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Consider the following statements: 1. Veteran Kannada actor Anant Nag was conferred the Dadasaheb Phalke Award (for 2024) at the 72nd National Film Awards in Ekta Nagar, Gujarat in September 2026. 2. Under the National Sports Awards 2025 announced in August 2026, no Major Dhyan Chand Khel Ratna Award was conferred, while 17 athletes including Divya Deshmukh and Vidit Gujarathi received Arjuna Awards. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "President Droupadi Murmu presented the Dadasaheb Phalke Award (for 2024) to Anant Nag on 22 September 2026 at Ekta Nagar, Gujarat. Separately, the National Sports Awards 2025 (announced 18 August 2026) named no Khel Ratna laureate and 17 Arjuna awardees including chess stars Divya Deshmukh and Vidit Gujarathi.",
+          "shortcut": "Anchor 2026 honours: Dadasaheb Phalke (for 2024) = Anant Nag at 72nd NFA (Kevadia/Ekta Nagar); 2025 Sports Awards = 0 Khel Ratna + 17 Arjuna (Divya, Vidit, Tejaswin, Gayatri). Both true -> C."
+        },
+        {
+          "id": "M3_G03",
+          "subject": "GA",
+          "topic": "Current Affairs (Literature)",
+          "subTopic": "Booker & 60th Jnanpith Multi-Statement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Consider the following statements regarding literary honours of 2025-26: 1. 'Heart Lamp' by Banu Mushtaq, translated from Kannada by Deepa Bhasthi, won the International Booker Prize 2025. 2. 'Flesh' by David Szalay won the Booker Prize 2025. 3. Tamil poet-lyricist R. Vairamuthu was selected for the 60th Jnanpith Award (for 2025). How many of the statements given above are correct?",
+          "opts": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "ans": 2,
+          "sol": "All three literary honours are accurate: Banu Mushtaq and Deepa Bhasthi won the 2025 International Booker Prize for Heart Lamp, David Szalay won the 2025 Booker Prize for Flesh, and R. Vairamuthu became the third Tamil writer to win the Jnanpith Award (60th edition, for 2025).",
+          "shortcut": "Three verified landmarks: Int'l Booker 2025 = Heart Lamp (Kannada), Booker 2025 = Flesh (David Szalay), 60th Jnanpith = R. Vairamuthu (announced Mar 2026). All three true -> C."
+        },
+        {
+          "id": "M3_G04",
+          "subject": "GA",
+          "topic": "Current Affairs (Space Tech)",
+          "subTopic": "ISRO Human Spaceflight Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding India's human spaceflight milestones: 1. Group Captain Shubhanshu Shukla became the first Indian to visit the International Space Station (ISS) aboard the Axiom-4 mission in June-July 2025. 2. Dr. V. Narayanan serves as Chairman of ISRO and Secretary, Department of Space. 3. India targets making the Bharatiya Antariksh Station (BAS) operational by 2035. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 2 and 3",
+            "Only 1 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "sol": "Group Captain Shubhanshu Shukla flew as pilot on Axiom-4 (25 June to 15 July 2025) to become the first Indian aboard the ISS; Dr. V. Narayanan heads ISRO and the Department of Space; and India's five-module Bharatiya Antariksh Station is targeted for 2035.",
+          "shortcut": "Check all three ISRO anchors: Shukla = Axiom-4 ISS (Jun-Jul 2025); Chairman = Dr. V. Narayanan; BAS operational target = 2035 (Moon landing target = 2040). All three true -> D."
+        },
+        {
+          "id": "M3_G05",
+          "subject": "GA",
+          "topic": "Current Affairs (Sports)",
+          "subTopic": "Indian Chess 2025-26 Multi-Statement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding Indian chess achievements: 1. Divya Deshmukh won the 2025 FIDE Women's World Cup in Batumi, Georgia, defeating Koneru Humpy in the final to become India's 88th Grandmaster. 2. At the 46th Chess Olympiad (Women) in Samarkand in September 2026, India won team bronze while Divya Deshmukh claimed the board-three silver medal. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "In July 2025 in Batumi, Divya Deshmukh defeated Koneru Humpy 2.5-1.5 after rapid tiebreaks to win the FIDE Women's World Cup and gain the GM title (India's 88th). In September 2026 at the 46th Olympiad in Samarkand, she scored 6.5/10 on board three for individual silver as India took women's team bronze.",
+          "shortcut": "Both Batumi 2025 (first Indian Women's World Cup champ, 88th GM) and Samarkand Sep 2026 (women's team bronze + board-3 silver) are exact verified milestones -> C."
+        },
+        {
+          "id": "M3_G06",
+          "subject": "GA",
+          "topic": "Current Affairs (Defence)",
+          "subTopic": "Military Exercises & Naval Leadership Match",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following pairs: 1. Admiral Krishna Swaminathan - 27th Chief of the Naval Staff (assumed charge May 2026); 2. Exercise Yudh Abhyas 2026 - India and United States bilateral exercise; 3. Exercise Mitra Shakti 2025 - India and Sri Lanka bilateral exercise. How many of the pairs given above are correctly matched?",
+          "opts": [
+            "Only one pair",
+            "Only two pairs",
+            "All three pairs",
+            "None of the pairs"
+          ],
+          "ans": 2,
+          "sol": "All three pairs are accurately matched: Admiral Krishna Swaminathan took over as 27th Chief of the Naval Staff on 31 May 2026; Yudh Abhyas is the flagship India-US Army bilateral exercise; and Mitra Shakti is the India-Sri Lanka bilateral military exercise.",
+          "shortcut": "CNS from 31 May 2026 = Adm Krishna Swaminathan (succeeding Dinesh Kumar Tripathi); Yudh Abhyas = India-US; Mitra Shakti = India-Sri Lanka. All three exact -> C."
+        },
+        {
+          "id": "M3_G07",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNS 2023 Section 14 Scenario",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "An officer of a Court, ordered by a valid arrest warrant to arrest Y, conducts due enquiry and in good faith believes Z to be Y, and consequently arrests Z. What is the accurate legal position under Section 14 of the Bharatiya Nyaya Sanhita (BNS), 2023?",
+          "opts": [
+            "The officer has committed no offence because he acted in good faith under a mistake of fact believing himself bound by law.",
+            "The officer is strictly guilty of wrongful confinement because mistake of fact is never a defence.",
+            "The officer is protected only if he proves a mistake of law rather than a mistake of fact.",
+            "The officer must pay mandatory compensation equal to two years' salary under Section 14."
+          ],
+          "ans": 0,
+          "sol": "Section 14 of BNS 2023 provides a complete general exception where a person acts in good faith under a mistake of fact (not mistake of law) believing themselves bound by law. Illustration (b) explicitly covers a court officer arresting Z after due enquiry believing Z to be Y.",
+          "shortcut": "Verbatim statutory illustration (b) of Section 14 BNS (old Sec 76 IPC): good-faith mistake of FACT (never law) by someone believing himself bound by law = NO offence (A)."
+        },
+        {
+          "id": "M3_G08",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BSA 2023 Section 9 Alibi Scenario",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "In a criminal trial concerning an offence committed in Chennai on a specific date, the accused produces verified travel and biometric records proving he was in Ladakh on that exact day. Under Section 9 of the Bharatiya Sakshya Adhiniyam (BSA), 2023, why does this fact become relevant?",
+          "opts": [
+            "Because it constitutes a dying declaration under Chapter II.",
+            "Because it is inconsistent with the fact in issue (plea of alibi).",
+            "Because travel records override all prosecution witnesses automatically without proof.",
+            "Because only facts occurring within 50 km of a crime scene are admissible."
+          ],
+          "ans": 1,
+          "sol": "Under Section 9(1) of the Bharatiya Sakshya Adhiniyam, 2023, facts not otherwise relevant become relevant if they are inconsistent with any fact in issue or relevant fact. Illustration (a) specifically cites being in Ladakh on the day of a crime in Chennai as the classic plea of alibi.",
+          "shortcut": "BSA Section 9 (old IEA Section 11) Illustration (a) updates Calcutta/Lahore to Chennai/Ladakh: presence elsewhere is relevant because it is 'inconsistent with any fact in issue' -> B."
+        },
+        {
+          "id": "M3_G09",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNSS 2023 Multi-Statement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Consider the following statements regarding the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023: 1. Excluded chapters of BNSS can be applied to specified tribal areas by State Government notification with supplemental or consequential modifications. 2. Under Section 258, judgment after completion of arguments is ordinarily pronounced within 30 days (extendable up to 45 days for recorded reasons). 3. Bailable and non-bailable offences are classified in the First Schedule. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 2 and 3",
+            "Only 1 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "sol": "All three statements accurately state BNSS 2023 law: Section 1(2) permits State Governments to extend excluded provisions to tribal areas with modifications; Section 258 sets a 30-day judgment period extendable to 45 days; and the First Schedule lists bailable and non-bailable offences.",
+          "shortcut": "Verify all three BNSS pillars: Sec 1(2) state notification for tribal areas (TRUE), Sec 258 30/45-day judgment timeline (TRUE), First Schedule bailable/non-bailable classification (TRUE) -> D."
+        },
+        {
+          "id": "M3_G10",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "subTopic": "Parliament & Rajya Sabha Powers",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding the Parliament of India: 1. The Rajya Sabha can authorize Parliament to legislate on a State List subject under Article 249. 2. The Rajya Sabha can directly amend a Money Bill and detain it for up to six months. 3. The Speaker of the Lok Sabha presides over a joint sitting of both Houses. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 1 and 3",
+            "Only 2 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 1,
+          "sol": "Statements 1 (Article 249) and 3 (Article 118(4)) are constitutionally accurate. Statement 2 is false because under Article 109, the Rajya Sabha can only make recommendations on a Money Bill and must return it within 14 days.",
+          "shortcut": "Trap check on Statement 2: Rajya Sabha CANNOT amend or reject a Money Bill and can delay it for at most 14 days (not 6 months!). Eliminating 2 leaves Only 1 and 3 (B)."
+        },
+        {
+          "id": "M3_G11",
+          "subject": "GA",
+          "topic": "Polity and Governance",
+          "subTopic": "Flagship Statutory Schemes Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding major Indian public welfare initiatives: 1. The National Food Security Act (NFSA), 2013 legally entitles targeted beneficiaries to subsidized foodgrains for food and nutritional security. 2. Pradhan Mantri Kaushal Vikas Yojana (PMKVY) is a core youth-skilling scheme under the Skill India Mission. 3. The SVAMITVA scheme utilizes drone-surveying technology to map inhabited rural lands (abadi areas) and provide property cards. How many of the statements are correct?",
+          "opts": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "ans": 2,
+          "sol": "All three statements accurately define their respective statutory acts and flagship central schemes: NFSA 2013 (subsidized food entitlement), PMKVY (Skill India youth certification), and SVAMITVA (Ministry of Panchayati Raj drone mapping of rural abadi plots).",
+          "shortcut": "NFSA 2013 = subsidized grains, PMKVY = Skill India flagship, SVAMITVA = rural drone mapping for property cards. All three accurate -> C."
+        },
+        {
+          "id": "M3_G12",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "subTopic": "Prehistory, Harappan & Mahajanapada Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding Ancient India: 1. Bagor in Rajasthan is a prominent Mesolithic archaeological site. 2. Around 1900 BCE, Mature Harappan urban centres declined and transformed into regional Late Harappan cultures. 3. Magadha's rise as the premier Mahajanapada was aided by its strategic location between the Ganga and Son rivers. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 2 and 3",
+            "Only 1 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 3,
+          "sol": "All three statements reflect standard NCERT historiography: Bagor (Bhilwara, Rajasthan) is one of India's largest Mesolithic sites; Mature Harappan urbanism declined around 1900 BCE; and Magadha enjoyed fertile alluvial plains, iron ores, and natural riverine defences along the Ganga and Son.",
+          "shortcut": "NCERT Ancient History staples: Bagor = Mesolithic (Rajasthan), ~1900 BCE = Mature Harappan decline, Magadha = Ganga-Son strategic confluence. All three true -> D."
+        },
+        {
+          "id": "M3_G13",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "subTopic": "Mughal & Vijayanagara Governance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding medieval Indian administration: 1. In Mughal provincial (suba) governance, the Subedar headed executive law and order while the independently appointed Diwan headed revenue. 2. In the Vijayanagara Empire, amara-nayakas were military commanders granted territories by the raya who remitted annual tribute and appeared personally in court. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements accurately describe medieval statecraft: Akbar separated executive (Subedar) and fiscal (Diwan) authority in every suba to prevent rebellion, while Vijayanagara's amara-nayaka system assigned territories to military commanders obligated to maintain troops and pay annual tribute.",
+          "shortcut": "Mughal check-and-balance = Subedar (executive/military) vs Diwan (revenue); Vijayanagara = military commanders (amara-nayakas, NOT farmers!). Both statements accurate -> C."
+        },
+        {
+          "id": "M3_G14",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "Ancient Texts & Temple Architecture",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Consider the following statements: 1. The ancient Sanskrit encyclopaedic text 'Manasollasa' gives detailed rules and strategies for traditional Indian wrestling (Malla-yuddha). 2. In Panchayatana temple architecture, a principal shrine sits centrally flanked by four subsidiary shrines at the corners of a plinth. 3. The innermost sanctum housing the chief deity of a Hindu temple is termed the Garbhagriha. How many of these statements are correct?",
+          "opts": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "ans": 2,
+          "sol": "All three cultural statements are accurate: Someshvara III's 12th-century treatise Manasollasa details Malla-yuddha wrestling techniques, Panchayatana refers to five-shrine temple complexes, and Garbhagriha is the sacred inner sanctum.",
+          "shortcut": "Manasollasa (Someshvara III) -> Malla-yuddha; Panchayatana -> 1 main + 4 corner shrines; Garbhagriha -> sanctum sanctorum. All three verified -> C."
+        },
+        {
+          "id": "M3_G15",
+          "subject": "GA",
+          "topic": "Modern History",
+          "subTopic": "British Constitutional Acts (Incorrect Match)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Which of the following British enactments and constitutional milestones is INCORRECTLY matched?",
+          "opts": [
+            "Regulating Act, 1773 - Designated the Governor of Bengal as Governor-General of Bengal",
+            "Pitt's India Act, 1784 - Established a Board of Control to supervise political affairs",
+            "Charter Act, 1833 - Designated the Governor-General of Bengal as Governor-General of India",
+            "Regulating Act, 1773 - Completely abolished the East India Company's commercial monopoly in India"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C correctly match each enactment. Option D is incorrect because the Regulating Act of 1773 merely regulated the East India Company's governance without ending its trade monopoly, which was curtailed in 1813 and terminated in 1833.",
+          "shortcut": "Trade monopoly timeline: Charter Act 1813 ended monopoly (except tea & China); Charter Act 1833 ended commercial activities completely—NOT Regulating Act 1773! Mark D."
+        },
+        {
+          "id": "M3_G16",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Currency in Circulation & 1991 Banking Reforms",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Consider the following statements: 1. According to Finance Ministry data shared in Parliament, India's currency in circulation grew roughly 142% over the decade after demonetisation to Rs. 43.46 lakh crore by October 2026, though its five-year CAGR (FY22-FY26) moderated to 7.35%. 2. Under the 1991 economic reforms, the Narasimham Committee recommended a four-tier structure for India's banking sector. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Written Lok Sabha replies by the Ministry of Finance confirmed currency in circulation (notes, coins, and e-rupee) reached Rs. 43.46 lakh crore as of 15 October 2026 (+142% over 10 years) with a moderated 7.35% five-year CAGR. Statement 2 accurately reflects the 1991 Narasimham Committee banking recommendations.",
+          "shortcut": "Both facts are verified parliamentary/economic benchmarks: Rs. 17.97L cr (Nov 2016) -> Rs. 43.46L cr (Oct 2026, +142%, 5-yr CAGR 7.35% vs pre-2016 11.74%) and Narasimham 4-tier banking structure -> C."
+        },
+        {
+          "id": "M3_G17",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Fiscal Deficit & Five-Year Plans",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements: 1. Primary Deficit equals Fiscal Deficit minus Interest Payments. 2. The Third Five-Year Plan suffered severe disruption due to wars, food crisis, and the 1966 rupee devaluation. 3. Fiscal Deficit is defined as total expenditure minus total receipts INCLUDING borrowings. Which of the statements given above are correct?",
+          "opts": [
+            "Only 1 and 2",
+            "Only 2 and 3",
+            "Only 1 and 3",
+            "1, 2 and 3"
+          ],
+          "ans": 0,
+          "sol": "Statements 1 and 2 are accurate. Statement 3 is false because Fiscal Deficit specifically measures the government's total borrowing requirement, defined as Total Expenditure minus Total Receipts excluding borrowings.",
+          "shortcut": "Watch the killer keyword in Statement 3: Fiscal Deficit = Total Expenditure minus Total Receipts EXCLUDING borrowings (not including!). Eliminating 3 leaves Only 1 and 2 (A)."
+        },
+        {
+          "id": "M3_G18",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Natural Capital & Social Sector Investment",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following conceptual economic statements: 1. Comparing 'natural capital' to money deposited in a bank implies that depleting ecosystems faster than they regenerate erodes the asset base needed for future ecological flows. 2. Cutting public investment in education and healthcare threatens sustainable development by worsening inequities and weakening human capital. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Just as spending bank principal shrinks future interest income, over-extracting natural resources shrinks long-run ecological services (Statement 1). Likewise, reducing social-sector public investment deepens inequalities in health and education, undermining productivity (Statement 2).",
+          "shortcut": "Both reflect standard NCERT/2026 conceptual economics reasoning: sustainable yield preserves principal (natural capital), while social investment builds equitable human capital -> C."
+        },
+        {
+          "id": "M3_G19",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "RBI Governance & FDI vs FII",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements: 1. Sanjay Malhotra assumed office as the 26th Governor of the Reserve Bank of India in December 2024. 2. Foreign Direct Investment (FDI) involves a lasting management interest in an enterprise, whereas Foreign Institutional Investment (FII/FPI) targets financial market securities without direct operational control. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Sanjay Malhotra took charge as 26th RBI Governor in December 2024. Economically, FDI represents long-term equity participation with management influence, whereas FII/FPI consists of more liquid portfolio investments in stocks and bonds.",
+          "shortcut": "26th RBI Governor = Sanjay Malhotra (Dec 2024, succeeding Shaktikanta Das); FDI = direct operational control vs FII/FPI = portfolio capital. Both true -> C."
+        },
+        {
+          "id": "M3_G20",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Geophysics & Interior of Earth",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding Earth's internal structure: 1. The ductile, partially molten asthenosphere in the upper mantle enables the motion of rigid lithospheric tectonic plates. 2. The inability of transverse seismic S-waves to traverse Earth's outer core proves that the outer core is liquid. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are foundational NCERT geophysics: tectonic plates of the rigid lithosphere move over the mechanically weak asthenosphere, and the global S-wave shadow zone confirms a liquid metallic outer core.",
+          "shortcut": "Physical geography essentials: plates glide on weak/ductile asthenosphere (TRUE); S-waves fail in fluids -> liquid outer core (TRUE). Mark C."
+        },
+        {
+          "id": "M3_G21",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Indian Physical Geography (Incorrect Match)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Which of the following Indian physical-geography pairings is INCORRECTLY matched?",
+          "opts": [
+            "Saddle Peak - North Andaman",
+            "Mount Thuiller - Great Nicobar (642 m)",
+            "Balpakram National Park - Meghalaya",
+            "Chenab River origin - Rohtang Pass"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C are accurately matched. Option D is incorrect because the Chenab River is formed by the Chandra and Bhaga rivers originating near Bara Lacha Pass in Himachal Pradesh, whereas Rohtang Pass lies near the sources of the Beas and Ravi.",
+          "shortcut": "Chenab (Chandra + Bhaga streams) originates near BARA LACHA PASS in Lahaul-Spiti, NOT Rohtang Pass (which is associated with Ravi and Beas)! Mark D."
+        },
+        {
+          "id": "M3_G22",
+          "subject": "GA",
+          "topic": "Geography and Environment",
+          "subTopic": "Climate Vulnerability & Green Wall",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Consider the following statements: 1. According to Lancet climate-exposure estimates, roughly 18 million Indians live in coastal regions less than 1 metre above sea level. 2. The Aravalli Green Wall Initiative targets combating desertification, carbon sequestration, and groundwater recharge rather than commercial monoculture farming. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are correct. Climate assessments published in The Lancet estimate approximately 18 million Indians inhabit low-lying zones under 1 m elevation, and the Aravalli Green Wall Initiative prioritizes native ecological restoration, carbon capture, and aquifer recharge over monoculture.",
+          "shortcut": "Both verified against 2026 CGL environmental items: Lancet <1m sea-level figure = 18 million Indians; Aravalli Green Wall opposes monoculture and builds native ecological buffers -> C."
+        },
+        {
+          "id": "M3_G23",
+          "subject": "GA",
+          "topic": "General Science (Chemistry)",
+          "subTopic": "Electrochemistry Moving-Boundary Method",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 25,
+          "q": "In physical chemistry's moving-boundary method for determining an ion's transport number, what is the primary purpose of adding an indicator electrolyte to the principal electrolyte?",
+          "opts": [
+            "To neutralize all cations in the solution chemically",
+            "To form a sharp and visible boundary for accurately measuring ion migration",
+            "To eliminate electrical resistance inside the glass tube completely",
+            "To convert the electrolyte into a solid precipitate"
+          ],
+          "ans": 1,
+          "sol": "In the moving-boundary apparatus, an indicator electrolyte sharing a common ion (with lower mobility and distinct refractive index or colour) is layered beneath the principal electrolyte to maintain a crisp, observable boundary whose displacement yields the transport number.",
+          "shortcut": "Read the name literally: 'Moving-BOUNDARY method' + 'INDICATOR electrolyte' -> creates a sharp, visible boundary to track migration velocity (B)."
+        },
+        {
+          "id": "M3_G24",
+          "subject": "GA",
+          "topic": "General Science and Space Tech",
+          "subTopic": "Venus VSAR & NISAR Radar Payloads",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Consider the following statements regarding orbital radar instruments: 1. A 20-30 m resolution Venus Synthetic Aperture Radar (VSAR) enables mapping of impact craters with detailed ejecta and melt features beneath Venus's opaque clouds. 2. The NASA-ISRO NISAR mission carries an L-band radar from NASA paired with an S-band radar from ISRO. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Radar penetrates Venus's dense cloud cover to resolve geological impact craters and melt flows (Statement 1), while NISAR is the first dual-frequency Earth-observation radar satellite uniting NASA's L-band and ISRO's S-band radars (Statement 2).",
+          "shortcut": "VSAR penetrates thick Venusian clouds to map surface craters/ejecta (not real-time weather!), and NISAR = NASA L-band + ISRO S-band. Both true -> C."
+        },
+        {
+          "id": "M3_G25",
+          "subject": "GA",
+          "topic": "Current Affairs (International Awards)",
+          "subTopic": "2026 Global Honours (Incorrect Match)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which of the following 2026 international awards and winners is INCORRECTLY matched?",
+          "opts": [
+            "98th Academy Awards (Oscars 2026) Best Picture - One Battle After Another",
+            "98th Academy Awards Best International Feature - Sentimental Value (Norway)",
+            "Pulitzer Prize 2026 (Fiction) - Angel Down by Daniel Kraus",
+            "International Booker Prize 2026 - Heart Lamp by Banu Mushtaq"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C accurately list 2026 laureates. Option D is incorrect because Banu Mushtaq's Heart Lamp won the 2025 International Booker Prize, whereas the 2026 International Booker Prize was awarded to Taiwan Travelogue by Yang Shuang-zi (translated by Lin King).",
+          "shortcut": "Year-swap trap! 'Heart Lamp' won International Booker 2025; International Booker 2026 went to 'Taiwan Travelogue' (Yang Shuang-zi, tr. Lin King). Mark D."
+        }
+      ]
+    },
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M3_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Algebraic Successive Discounts",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "A merchant prices an item so that after granting two successive discounts of $x\\%$ and $2x\\%$ on the marked price, he earns a net profit equal to $x\\%$ of the cost price. If the ratio of marked price to cost price is $10:3$, find $x$.",
+          "opts": [
+            "15",
+            "20",
+            "25",
+            "30"
+          ],
+          "ans": 2,
+          "sol": "Let $t = \\frac{x}{100}$, $\\text{CP} = 3$, $\\text{MP} = 10$. Equating Selling Price: $10(1 - t)(1 - 2t) = 3(1 + t) \\implies 10(1 - 3t + 2t^2) = 3 + 3t \\implies 20t^2 - 33t + 7 = 0 \\implies (4t - 1)(5t - 7) = 0$. Since discount $2x\\% < 100\\%$, $t = \\frac{1}{4} = 0.25 \\implies x = 25$.",
+          "shortcut": "Option plugging beats quadratic factoring! Try $x = 25$: $\\frac{10}{3} \\times \\frac{3}{4} \\times \\frac{1}{2} = \\frac{5}{4} = 1.25$ ($+25\\%$ profit). Instant match in 12 seconds!"
+        },
+        {
+          "id": "M3_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Dishonest Trader Unknown Markup",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "A trader marks up his goods by $x\\%$ above cost price, grants a 16% discount on the marked price, and uses a faulty weight showing 1 kg while delivering only 800 g. If his net profit is 47%, find $x$.",
+          "opts": [
+            "35",
+            "38",
+            "40",
+            "45"
+          ],
+          "ans": 2,
+          "sol": "Let CP of 1,000 g be Rs. 1,000 (Re. 1/g). Selling price charged for nominal 1 kg $= 1000(1 + \\frac{x}{100})(0.84)$, while actual cost of 800 g delivered is Rs. 800. Given 47% profit: $840(1 + \\frac{x}{100}) = 800 \\times 1.47 = 1176 \\implies 1 + \\frac{x}{100} = 1.40 \\implies x = 40$.",
+          "shortcut": "Chain multiplier: $(1 + \\frac{x}{100}) \\times 0.84 \\times \\frac{1000}{800} = 1.47$. Note $0.84 \\times 1.25 = 1.05$, and $1.47 / 1.05 = 1.40 \\implies x = 40\\%$."
+        },
+        {
+          "id": "M3_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Two Articles Sold at Same SP",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A dealer sells two industrial generators for Rs. 11,880 each, gaining 20% on the first and losing 10% on the second. Determine the dealer's overall gain or loss.",
+          "opts": [
+            "Profit of Rs. 660",
+            "Loss of Rs. 660",
+            "Profit of Rs. 480",
+            "Loss of Rs. 480"
+          ],
+          "ans": 0,
+          "sol": "$\\text{CP}_1 = \\frac{11880}{1.20} = \\text{Rs. } 9,900$ and $\\text{CP}_2 = \\frac{11880}{0.90} = \\text{Rs. } 13,200$. Total $\\text{CP} = 23,100$ and Total $\\text{SP} = 2 \\times 11,880 = 23,760$. Net gain $= 23,760 - 23,100 = \\text{Rs. } 660$ profit.",
+          "shortcut": "Fractions: $+20\\% = 5 \\to 6$, $-10\\% = 10 \\to 9$. Equalize SP to 18: Item 1 $= 15 \\to 18$; Item 2 $= 20 \\to 18$. Total $= 35 \\to 36$ ($+1$ unit profit!). Since $18\\text{ units} = 11,880$, $1\\text{ unit} = 11880 / 18 = \\text{Rs. } 660$ profit!"
+        },
+        {
+          "id": "M3_Q04",
+          "subject": "Quant",
+          "topic": "Ratio and Percentages",
+          "subTopic": "Three-Sibling Shopping Expenditure",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Three siblings A, B, and C jointly hold Rs. 1,11,000. On a shopping trip, they spend 45%, 25%, and 20% of their respective amounts. If the amounts remaining with A, B, and C are in the ratio 22:27:28, how much money did C have initially?",
+          "opts": [
+            "Rs. 32,000",
+            "Rs. 35,000",
+            "Rs. 36,000",
+            "Rs. 40,000"
+          ],
+          "ans": 1,
+          "sol": "Remaining shares are $0.55A = 22k \\implies A = 40k$, $0.75B = 27k \\implies B = 36k$, and $0.80C = 28k \\implies C = 35k$. Total initial money $= (40 + 36 + 35)k = 111k = 1,11,000 \\implies k = 1,000$. Thus C initially had $35(1,000) = \\text{Rs. } 35,000$.",
+          "shortcut": "Divide remaining ratio by remaining fractions ($\\frac{11}{20}, \\frac{3}{4}, \\frac{4}{5}$): $A = 22 \\times \\frac{20}{11} = 40$; $B = 27 \\times \\frac{4}{3} = 36$; $C = 28 \\times \\frac{5}{4} = 35$. Sum $= 40+36+35 = 111$ parts $= 1,11,000 \\implies C = \\text{Rs. } 35,000$!"
+        },
+        {
+          "id": "M3_Q05",
+          "subject": "Quant",
+          "topic": "Ratio and Percentages",
+          "subTopic": "Warehouse Stock Transfer",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Warehouses A and B hold inventories in the ratio 4:7. Exactly 5% of A's items and 10% of B's items are defective. If $\\frac{2}{7}$ of B's total stock (preserving B's defect rate) is transferred to A, what is the resulting ratio of non-defective items in A to those remaining in B?",
+          "opts": [
+            "52:45",
+            "56:45",
+            "11:9",
+            "28:25"
+          ],
+          "ans": 1,
+          "sol": "Let initial totals be $A = 400$ and $B = 700$. Non-defective counts are $0.95(400) = 380$ in A and $0.90(700) = 630$ in B. Transferred lot $= \\frac{2}{7}(700) = 200$ items, carrying $0.90(200) = 180$ non-defective items. Final non-defective counts are $380 + 180 = 560$ in A and $630 - 180 = 450$ in B, giving ratio $560:450 = 56:45$.",
+          "shortcut": "Assume $A = 400$, $B = 700$. Good items: $A = 380$, $B = 630$. Transfer $\\frac{2}{7}$ of B ($= 200$, containing $180$ good): New A good $= 380 + 180 = 560$; New B good $= 630 - 180 = 450$. Ratio $= 56:45$."
+        },
+        {
+          "id": "M3_Q06",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Three-Vessel Alcohol Mixing",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Three vessels X, Y, and Z contain alcohol and water in the ratios 2:3, 9:1, and 3:2 respectively. Liquids are drawn in the volume ratio $a:b:c$ to yield a final 7:3 alcohol-to-water mixture. If the volume drawn from Z is 1.5 times that drawn from X ($c = 1.5a$), find $a:b:c$.",
+          "opts": [
+            "2:5:3",
+            "4:9:6",
+            "4:7:6",
+            "2:7:3"
+          ],
+          "ans": 1,
+          "sol": "Alcohol fractions are $X = 0.4$, $Y = 0.9$, $Z = 0.6$, and target $= 0.7$. Putting $c = 1.5a$ into $0.4a + 0.9b + 0.6c = 0.7(a + b + c)$ yields $0.4a + 0.9b + 0.9a = 0.7(2.5a + b) \\implies 1.3a + 0.9b = 1.75a + 0.7b \\implies 0.2b = 0.45a \\implies b = 2.25a$. Scaling by 4 gives $a:b:c = 4:9:6$.",
+          "shortcut": "Alcohol %: X=40%, Y=90%, Z=60%, Target=70%. Set $a = 2, c = 3$: deviations from 70% are $2(-30) + 3(-10) = -90$. Since Y has $+20$ deviation per unit, $20b = 90 \\implies b = 4.5$. Double `(2, 4.5, 3)` -> `4:9:6`!"
+        },
+        {
+          "id": "M3_Q07",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "subTopic": "Multi-Party Revenue-Expenditure-Profit",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "The annual revenues of three firms A, B, and C are in the ratio 5:8:10, while their expenditures are in the ratio 4:7:9. If Firm A's profit equals $\\frac{1}{4}$ of its own revenue, find the ratio of the profits of A, B, and C.",
+          "opts": [
+            "20:23:25",
+            "15:21:25",
+            "20:24:25",
+            "16:23:25"
+          ],
+          "ans": 0,
+          "sol": "Let revenues be $5x, 8x, 10x$ and expenditures be $4y, 7y, 9y$. Given $5x - 4y = \\frac{1}{4}(5x) \\implies \\frac{15}{4}x = 4y \\implies \\frac{x}{y} = \\frac{16}{15}$. Setting $x = 16, y = 15$ gives profits $A = 80 - 60 = 20$, $B = 128 - 105 = 23$, and $C = 160 - 135 = 25$, yielding $20:23:25$.",
+          "shortcut": "For A, $\\text{Rev}:\\text{Exp} = 4:3$ (since profit is $\\frac{1}{4}$ of Rev). Scale Rev row (`5:8:10`) by $\\frac{4}{5}$ and Exp row (`4:7:9`) by $\\frac{3}{4}$ -> equivalently multiply Rev by 16 and Exp by 15! Profits: $80-60=20$, $128-105=23$, $160-135=25$ -> `20:23:25`."
+        },
+        {
+          "id": "M3_Q08",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Quarterly Compounding (Exact Two Decimals)",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 50,
+          "q": "Find the exact compound interest earned on Rs. 1,25,000 invested at 8% per annum for 1 year, compounded quarterly.",
+          "opts": [
+            "Rs. 10,000.00",
+            "Rs. 10,204.02",
+            "Rs. 10,304.02",
+            "Rs. 10,412.08"
+          ],
+          "ans": 2,
+          "sol": "Quarterly rate $r = \\frac{8\\%}{4} = 2\\%$ for $n = 4$ quarters. $A = 1,25,000(1.02)^4 = 1,25,000 \\times 1.08243216 = \\text{Rs. } 1,35,304.02$. Compound Interest $= 1,35,304.02 - 1,25,000 = \\text{Rs. } 10,304.02$.",
+          "shortcut": "Pascal's 4-period row `4, 6, 4, 1` at 2% per quarter! Compute sequential 2% slices of 1,25,000: $s_1 = 2500$, $s_2 = 50$, $s_3 = 1$, $s_4 = 0.02$. Multiply by `4, 6, 4, 1`: $10000 + 300 + 4 + 0.02 = \\text{Rs. } 10,304.02$ in 15 seconds!"
+        },
+        {
+          "id": "M3_Q09",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "subTopic": "Fractional Rates Equal Payable Amounts",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Person A borrows Rs. 21,000 at $14\\frac{2}{7}\\%$ p.a. simple interest and Person B borrows Rs. 27,000 at $8\\frac{1}{3}\\%$ p.a. simple interest on the same date. At the exact time when their payable amounts become equal, what is the combined simple interest payable by A and B together?",
+          "opts": [
+            "Rs. 38,000",
+            "Rs. 40,000",
+            "Rs. 42,000",
+            "Rs. 44,000"
+          ],
+          "ans": 2,
+          "sol": "Annual SI for A $= 21,000 \\times \\frac{1}{7} = \\text{Rs. } 3,000$; for B $= 27,000 \\times \\frac{1}{12} = \\text{Rs. } 2,250$. Equating amounts: $21,000 + 3,000t = 27,000 + 2,250t \\implies 750t = 6,000 \\implies t = 8$ years. Total SI $= (3,000 + 2,250) \\times 8 = \\text{Rs. } 42,000$.",
+          "shortcut": "Convert mixed % to exact unit fractions! $14\\frac{2}{7}\\% = \\frac{1}{7} \\implies$ A pays $3,000$/yr; $8\\frac{1}{3}\\% = \\frac{1}{12} \\implies$ B pays $2,250$/yr. Principal gap $6,000$ closes at $750$/yr -> $t = 8$ yrs. Combined SI $= (3000 + 2250) \\times 8 = 5250 \\times 8 = \\text{Rs. } 42,000$."
+        },
+        {
+          "id": "M3_Q10",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "subTopic": "Combined SI Rate Across Two Deposits",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "An investor deposits Rs. 1,50,000 for 6 years and Rs. 90,000 for 8 years at the same annual simple interest rate $R\\%$. If the combined simple interest received from both deposits is Rs. 1,37,700, find $R$.",
+          "opts": [
+            "7.5%",
+            "8.0%",
+            "8.5%",
+            "9.0%"
+          ],
+          "ans": 2,
+          "sol": "Total SI $= \\frac{150000 \\times R \\times 6}{100} + \\frac{90000 \\times R \\times 8}{100} = 9000R + 7200R = 16200R$. Setting $16200R = 137700$ gives $R = \\frac{1377}{162} = 8.5\\%$.",
+          "shortcut": "Effective 1-year principal $= 1.5(6) + 0.9(8) = 9.0 + 7.2 = 16.2$ lakhs -> 1% yields Rs. 16,200. Divide $1,37,700 / 16,200 = 8.5\\%$."
+        },
+        {
+          "id": "M3_Q11",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Man-Hours Work Scaling",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Sixteen technicians working 7.5 hours per day complete an assembly contract in 18 days. How many hours per day must 20 technicians work to complete 1.25 times the original work in 15 days?",
+          "opts": [
+            "8 hours",
+            "9 hours",
+            "9.5 hours",
+            "10 hours"
+          ],
+          "ans": 1,
+          "sol": "Total work for original contract $= 16 \\times 18 \\times 7.5 = 2,160$ man-hours. Scaled target $= 1.25 \\times 2,160 = 2,700$ man-hours. With 20 workers over 15 days ($300$ man-days), required hours/day $= \\frac{2700}{300} = 9$ hours.",
+          "shortcut": "Chain rule $\\frac{M_1 D_1 H_1}{W_1} = \\frac{M_2 D_2 H_2}{W_2}$: $H_2 = \\frac{16 \\times 18 \\times 7.5 \\times 1.25}{20 \\times 15}$. Cancel $7.5/15 = 1/2$ and $16 \\times 1.25 = 20$ (cancels 20!) -> $18 / 2 = 9$ hrs/day!"
+        },
+        {
+          "id": "M3_Q12",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Variable Speed Two-Scenario Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "A logistics truck covers a fixed highway distance at constant speed. If its speed were reduced by 10 km/h, the trip would take 2 hours longer; if its speed were increased by 15 km/h, the trip would take 2 hours less. Find the distance.",
+          "opts": [
+            "540 km",
+            "600 km",
+            "660 km",
+            "720 km"
+          ],
+          "ans": 1,
+          "sol": "From $(v - 10)(t + 2) = vt \\implies v - 5t = 10$, and $(v + 15)(t - 2) = vt \\implies -v + 7.5t = 15$. Adding both equations yields $2.5t = 25 \\implies t = 10$ hours, so $v = 60$ km/h and $D = vt = 600$ km.",
+          "shortcut": "Equal-time-shift shortcut ($\\Delta t = 2$ both ways!): $v = \\frac{2 s_1 s_2}{s_2 - s_1} = \\frac{2(10)(15)}{15 - 10} = 60$ km/h! Then $t = 2 \\times \\frac{60 - 10}{10} = 10$ hrs -> $D = 60 \\times 10 = 600$ km."
+        },
+        {
+          "id": "M3_Q13",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Chord Length via Inscribed Angle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a circle of radius 12 cm, a minor chord AB subtends an angle of 60 degrees at a point on the major arc. What is the exact length of chord AB?",
+          "opts": [
+            "$12$ cm",
+            "$12\\sqrt{2}$ cm",
+            "$12\\sqrt{3}$ cm",
+            "$18$ cm"
+          ],
+          "ans": 2,
+          "sol": "The angle subtended by a chord at the centre is double the angle subtended on the major arc: $\\theta = 2(60^\\circ) = 120^\\circ$. Applying chord length $= 2r\\sin(\\theta/2) = 2(12)\\sin 60^\\circ = 24 \\times \\frac{\\sqrt{3}}{2} = 12\\sqrt{3}$ cm.",
+          "shortcut": "Inscribed $60^\\circ \\implies$ central angle $120^\\circ$. Memorized chord rule for $120^\\circ$ at centre: chord $= r\\sqrt{3} = 12\\sqrt{3}$ cm!"
+        },
+        {
+          "id": "M3_Q14",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Parallel Tangent and Chord Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A tangent is drawn at point A to a circle of radius 17 cm. Chord BC is drawn parallel to this tangent at a perpendicular distance of 9 cm from the tangent, such that the centre of the circle lies on the opposite side of BC from A. Find the length of chord BC.",
+          "opts": [
+            "15 cm",
+            "24 cm",
+            "30 cm",
+            "32 cm"
+          ],
+          "ans": 2,
+          "sol": "The radius $OA = 17$ cm meets the tangent at $90^\\circ$ and therefore meets parallel chord BC perpendicularly at its midpoint M. Since M lies between A and O at $AM = 9$ cm, $OM = 17 - 9 = 8$ cm. Half-chord $BM = \\sqrt{17^2 - 8^2} = 15$ cm, so $BC = 2(15) = 30$ cm.",
+          "shortcut": "Radius OA is perpendicular to both tangent and chord BC. Since O and A straddle BC, distance from O to BC $= 17 - 9 = 8$ cm. Triplet $(8, 15, 17) \\implies$ half-chord $= 15 \\implies BC = 30$ cm."
+        },
+        {
+          "id": "M3_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Angle Between Altitude and Angle Bisector",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In $\\triangle ABC$, $\\angle B = 72^\\circ$ and $\\angle C = 44^\\circ$. Segment AD is perpendicular to BC and ray AE bisects $\\angle BAC$. Find the measure of $\\angle DAE$.",
+          "opts": [
+            "12 degrees",
+            "14 degrees",
+            "16 degrees",
+            "28 degrees"
+          ],
+          "ans": 1,
+          "sol": "$\\angle BAC = 180^\\circ - (72^\\circ + 44^\\circ) = 64^\\circ$, so $\\angle BAE = 32^\\circ$. In right $\\triangle ABD$, $\\angle BAD = 90^\\circ - 72^\\circ = 18^\\circ$. Therefore, $\\angle DAE = \\angle BAE - \\angle BAD = 32^\\circ - 18^\\circ = 14^\\circ$.",
+          "shortcut": "Standard CGL theorem: $\\angle DAE = \\frac{|\\angle B - \\angle C|}{2} = \\frac{72^\\circ - 44^\\circ}{2} = 14^\\circ$ in 5 seconds!"
+        },
+        {
+          "id": "M3_Q16",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Regular Hexagonal Tiling with Breakage",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 52,
+          "q": "A hall floor of area 18 sq m is to be paved using regular hexagonal tiles of side 12 cm each. If 5% of the purchased tiles break during installation, what is the minimum whole number of tiles that must be purchased? (Take $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "482",
+            "500",
+            "507",
+            "514"
+          ],
+          "ans": 2,
+          "sol": "Area per hexagonal tile $= \\frac{3\\sqrt{3}}{2} \\times 12^2 = 216 \\times 1.732 = 374.112$ sq cm. Accounting for 5% breakage, effective covered area per purchased tile $= 374.112 \\times 0.95 = 355.4064$ sq cm. Minimum tiles $= \\lceil 180000 / 355.4064 \\rceil = \\lceil 506.46 \\rceil = 507$.",
+          "shortcut": "Floor $= 1,80,000$ sq cm. One hexagon $= 6 \\times \\frac{\\sqrt{3}}{4}(144) = 216(1.732) \\approx 374.11$ sq cm. Effective usable area $= 0.95 \\times 374.11 \\approx 355.41$. Estimate $180000 / 355.41 \\approx 506.5 \\implies$ round UP to 507!"
+        },
+        {
+          "id": "M3_Q17",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Square Prism Volume Scaling",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If the base side of a right square prism is increased by 25% and its height is decreased by 20%, what is the ratio of the new volume to the original volume?",
+          "opts": [
+            "1:1",
+            "5:4",
+            "25:16",
+            "4:5"
+          ],
+          "ans": 1,
+          "sol": "Original volume $V_1 = a^2 h$. New side $a_2 = 1.25a = \\frac{5}{4}a$ and new height $h_2 = 0.80h = \\frac{4}{5}h$. New volume $V_2 = (\\frac{5}{4}a)^2(\\frac{4}{5}h) = \\frac{5}{4}a^2 h$, so $V_2 : V_1 = 5 : 4$.",
+          "shortcut": "$V \\propto a^2 h$: use fractions $(\\frac{5}{4})^2 \\times \\frac{4}{5} = \\frac{5}{4} \\implies 5:4$!"
+        },
+        {
+          "id": "M3_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 2D and Surds",
+          "subTopic": "Square Area with Radical Side",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "A square glass panel has side length $(\\sqrt{7} + 2)\\sqrt{5}$ metres. What is the exact area of the panel in square metres?",
+          "opts": [
+            "$35 + 20\\sqrt{7}$",
+            "$55 + 10\\sqrt{7}$",
+            "$55 + 20\\sqrt{7}$",
+            "$65 + 20\\sqrt{7}$"
+          ],
+          "ans": 2,
+          "sol": "$\\text{Area} = [(\\sqrt{7} + 2)\\sqrt{5}]^2 = (\\sqrt{7} + 2)^2 \\times 5 = (7 + 4 + 4\\sqrt{7}) \\times 5 = (11 + 4\\sqrt{7}) \\times 5 = 55 + 20\\sqrt{7}$ sq m.",
+          "shortcut": "Square both factors separately: $(\\sqrt{7}+2)^2 = 11 + 4\\sqrt{7}$, and $(\\sqrt{5})^2 = 5$. Multiply: $5(11 + 4\\sqrt{7}) = 55 + 20\\sqrt{7}$."
+        },
+        {
+          "id": "M3_Q19",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Sec-Tan Reciprocal System",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If $\\sec\\theta + \\tan\\theta = 4$ for an acute angle $\\theta$, find the exact value of $17\\sin\\theta$.",
+          "opts": [
+            "8",
+            "12",
+            "15",
+            "16"
+          ],
+          "ans": 2,
+          "sol": "Since $\\sec^2\\theta - \\tan^2\\theta = 1$, $\\sec\\theta - \\tan\\theta = \\frac{1}{4}$. Adding and subtracting gives $2\\sec\\theta = \\frac{17}{4} \\implies \\cos\\theta = \\frac{8}{17}$, and $2\\tan\\theta = \\frac{15}{4} \\implies \\tan\\theta = \\frac{15}{8}$. Thus $\\sin\\theta = \\tan\\theta\\cos\\theta = \\frac{15}{17}$, and $17\\sin\\theta = 15$.",
+          "shortcut": "Universal CGL shortcut: if $\\sec\\theta + \\tan\\theta = k$, then $\\sin\\theta = \\frac{k^2 - 1}{k^2 + 1}$! For $k=4$: $\\sin\\theta = \\frac{15}{17} \\implies 17\\sin\\theta = 15$ in 5 seconds!"
+        },
+        {
+          "id": "M3_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Rising Balloon Speed)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "A weather balloon ascends vertically at constant speed. From an observation post 60 m away on level ground, its angle of elevation rises from 30 degrees to 60 degrees in 12 seconds. Find the height gained and vertical speed of the balloon. (Take $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "69.28 m, 5.77 m/s",
+            "51.96 m, 4.33 m/s",
+            "69.28 m, 6.25 m/s",
+            "103.92 m, 8.66 m/s"
+          ],
+          "ans": 0,
+          "sol": "Initial height $h_1 = 60\\tan 30^\\circ = 20\\sqrt{3}$ m; final height $h_2 = 60\\tan 60^\\circ = 60\\sqrt{3}$ m. Height gained $= 40\\sqrt{3} = 40(1.732) = 69.28$ m. Vertical speed $= \\frac{69.28}{12} \\approx 5.77$ m/s.",
+          "shortcut": "Vertical climb $= 60(\\tan 60^\\circ - \\tan 30^\\circ) = 60(\\sqrt{3} - \\frac{1}{\\sqrt{3}}) = 40\\sqrt{3} = 40(1.732) = 69.28$ m. Speed $= 69.28 / 12 \\approx 5.77$ m/s."
+        },
+        {
+          "id": "M3_Q21",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Linear System Inconsistency Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "For which exact real value(s) of $k$ does the system of linear equations $kx + 4y = 12$ and $9x + ky = 18$ have NO solution?",
+          "opts": [
+            "$k = 6$ only",
+            "$k = -6$ only",
+            "$k = 6$ or $k = -6$",
+            "$k = 0$ only"
+          ],
+          "ans": 1,
+          "sol": "A linear system $a_1x + b_1y = c_1, a_2x + b_2y = c_2$ has no solution iff $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$. Here $\\frac{k}{9} = \\frac{4}{k} \\implies k^2 = 36 \\implies k = \\pm 6$. Testing $k = 6$ gives $\\frac{6}{9} = \\frac{4}{6} = \\frac{12}{18} = \\frac{2}{3}$ (infinitely many solutions). Testing $k = -6$ gives $-\\frac{2}{3} = -\\frac{2}{3} \\neq \\frac{2}{3}$ (parallel distinct lines, no solution).",
+          "shortcut": "Watch the killer 2026 trap! $\\frac{k}{9} = \\frac{4}{k} \\implies k = \\pm 6$. MUST verify $\\neq \\frac{12}{18} (= \\frac{2}{3})$: $k = +6$ gives $\\frac{6}{9} = \\frac{2}{3}$ (INFINITE solutions!), whereas $k = -6$ gives $-\\frac{2}{3} \\neq \\frac{2}{3}$ (NO solution!). Answer = B."
+        },
+        {
+          "id": "M3_Q22",
+          "subject": "Quant",
+          "topic": "Number System (Conceptual)",
+          "subTopic": "Cardinality of Rationals vs Irrationals",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which statement accurately compares the cardinality (size) of the set of rational numbers ($\\mathbb{Q}$) and the set of irrational numbers ($\\mathbb{R}\\setminus\\mathbb{Q}$)?",
+          "opts": [
+            "Both sets are finite because decimals terminate or repeat.",
+            "Both sets are countably infinite and have identical cardinality.",
+            "$\\mathbb{Q}$ is countably infinite whereas $\\mathbb{R}\\setminus\\mathbb{Q}$ is uncountably infinite, possessing strictly greater cardinality.",
+            "$\\mathbb{Q}$ is uncountably infinite whereas $\\mathbb{R}\\setminus\\mathbb{Q}$ is countably infinite."
+          ],
+          "ans": 2,
+          "sol": "Every rational number can be enumerated as a pair of integers, making $\\mathbb{Q}$ countably infinite (cardinality $\\aleph_0$). By Cantor's diagonal argument, $\\mathbb{R}$ is uncountable; removing the countable subset $\\mathbb{Q}$ leaves $\\mathbb{R}\\setminus\\mathbb{Q}$ uncountably infinite with strictly larger cardinality.",
+          "shortcut": "Cantor's core result (directly tested in CGL 2026!): $\\mathbb{Q}$ is countable ($\\aleph_0$), while $\\mathbb{R}$ and irrationals $\\mathbb{R}\\setminus\\mathbb{Q}$ are uncountable ($c > \\aleph_0$) -> C."
+        },
+        {
+          "id": "M3_Q23",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Trinomial Square Coefficient Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the algebraic expansion of $(2x - 3y + 5z)^2$, what is the sum of the coefficients of the cross-terms $xy$, $yz$, and $zx$?",
+          "opts": [
+            "-22",
+            "-12",
+            "12",
+            "22"
+          ],
+          "ans": 0,
+          "sol": "Using $(a+b+c)^2 = a^2+b^2+c^2+2ab+2bc+2ca$ with $a=2x, b=-3y, c=5z$: coefficient of $xy$ is $2(2)(-3)=-12$; of $yz$ is $2(-3)(5)=-30$; of $zx$ is $2(5)(2)=+20$. Sum $= -12 - 30 + 20 = -22$.",
+          "shortcut": "Plug $x=y=z=1$ for ALL coefficients $(2-3+5)^2 = 16$, then subtract square-term coefficients $(4+9+25 = 38)$: $16 - 38 = -22$! Zero cross-term expansion needed!"
+        },
+        {
+          "id": "M3_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Perpendicular Line Y-Intercept",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A straight line passes through the point $(4, 7)$ and is perpendicular to the line $2x + 3y = 11$. What is the y-intercept of this perpendicular line?",
+          "opts": [
+            "-1",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 1,
+          "sol": "Slope of $2x + 3y = 11$ is $m_1 = -\\frac{2}{3}$, so perpendicular slope is $m_2 = \\frac{3}{2}$. Equation through $(4, 7)$: $y - 7 = \\frac{3}{2}(x - 4) \\implies y = \\frac{3}{2}x + 1$. Setting $x = 0$ gives y-intercept $c = 1$.",
+          "shortcut": "Perpendicular line swaps coefficients and flips middle sign: $3x - 2y = k$. Plug $(4, 7)$: $k = 12 - 14 = -2$. Set $x = 0$: $-2y = -2 \\implies y = 1$."
+        },
+        {
+          "id": "M3_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Portfolio Weighted Return Table",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "An investor allocates Rs. 80,000 across five assets A, B, C, D, and E: exactly 35% is placed in Asset A, and the remaining capital is split equally among B, C, D, and E. Their 1-year annualized returns are: A = 12%, B = 8%, C = 15%, D = 10%, E = 11%. Calculate the total annual profit across the entire portfolio.",
+          "opts": [
+            "Rs. 8,840",
+            "Rs. 8,960",
+            "Rs. 9,080",
+            "Rs. 9,240"
+          ],
+          "ans": 2,
+          "sol": "Investment in A $= 35\\%$ of $80,000 = \\text{Rs. } 28,000$, earning $28,000 \\times 0.12 = \\text{Rs. } 3,360$. Remaining Rs. 52,000 divided equally gives Rs. 13,000 each in B, C, D, and E. Their profits are $1,040 + 1,950 + 1,300 + 1,430 = \\text{Rs. } 5,720$. Total profit $= 3,360 + 5,720 = \\text{Rs. } 9,080$.",
+          "shortcut": "Don't compute B, C, D, E separately—sum their returns first! $A = 28,000 \\times 12\\% = 3,360$. Equal slices B-E $= 13,000$ each; combined return sum $= 8+15+10+11 = 44\\% \\implies 13,000 \\times 0.44 = 5,720$. Total $= 3,360 + 5,720 = \\text{Rs. } 9,080$!"
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M3_E01",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Central Thesis",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 35,
+          "q": "Which statement best captures the central argument of passage M3_RC_1?",
+          "opts": [
+            "The 1967 Outer Space Treaty already provides enforceable traffic rules for private mega-constellations.",
+            "Because commercial dual-use mega-constellations and orbital debris have outpaced Cold War treaties, space diplomacy must establish verifiable, binding governance treating low Earth orbit as a shared commons.",
+            "Emerging spacefaring nations should prohibit private aerospace firms from launching broadband satellites.",
+            "Voluntary de-orbiting guidelines have permanently eliminated the risk of cascading orbital collisions."
+          ],
+          "ans": 1,
+          "sol": "The passage explains how private dual-use mega-constellations and orbital debris have rendered Cold War assumptions obsolete and argues for binding traffic-management and liability frameworks treating LEO as a finite commons.",
+          "shortcut": "Match the opening contrast (1967 premise fractured) + closing thesis ('establish verifiable traffic-management... finite global commons') -> uniquely B.",
+          "passage": {
+            "id": "M3_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Space diplomacy, orbital debris governance, and dual-use commercial mega-constellations",
+            "text": "For half a century after the 1967 Outer Space Treaty, orbital governance remained the exclusive province of a handful of sovereign spacefaring states. Treaties negotiated during the Cold War presumed that satellites were scarce, state-owned assets launched primarily for meteorological monitoring, telecommunications, or strategic deterrence. That institutional premise has fractured over the past decade as private aerospace corporations deployed thousands of low-Earth-orbit mega-constellations delivering commercial broadband, precision navigation, and high-resolution imagery. Because many of these privately financed networks simultaneously serve civilian commerce and military reconnaissance, legal scholars describe them as dual-use ventures that blur traditional boundaries between statecraft and corporate liability. Rapid congestion in low Earth orbit has also magnified the peril of orbital debris: even a centimetre-wide paint fleck travelling at seven kilometres per second can disable an operational spacecraft, triggering a cascading chain of collisions known as the Kessler syndrome. Although major space agencies now endorse voluntary post-mission de-orbiting guidelines, compliance remains uneven because binding international enforcement mechanisms lag far behind launch cadences. Emerging spacefaring nations face an acute diplomatic dilemma: overly rigid orbital-slot quotas could entrench early corporate monopolies, yet laissez-faire deregulation risks rendering crucial altitude bands unusable for newcomers altogether. Modern space diplomacy must therefore move beyond symbolic soft-power gestures and establish verifiable traffic-management standards, shared collision-avoidance registries, and enforceable liability regimes that treat low Earth orbit as a finite global commons rather than an unregulated commercial frontier."
+          }
+        },
+        {
+          "id": "M3_E02",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Inference (Emerging Nations' Dilemma)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "What can be logically inferred from passage M3_RC_1 regarding emerging spacefaring nations?",
+          "opts": [
+            "They favour complete deregulation of low Earth orbit regardless of debris risks.",
+            "They must navigate between strict slot caps that freeze incumbent monopolies and unchecked congestion that could lock them out of usable orbits.",
+            "They possess full legal authority to fine foreign commercial mega-constellations.",
+            "They reject shared collision-avoidance registries as a threat to sovereignty."
+          ],
+          "ans": 1,
+          "sol": "The passage explicitly highlights that emerging nations face a dual threat: rigid slot quotas risk cementing early commercial monopolies, whereas deregulation risks debris congestion blocking usable orbits altogether.",
+          "shortcut": "Pinpoint sentence 6 ('acute diplomatic dilemma'): rigid quotas = entrench monopolies; laissez-faire = unusable altitude bands -> Option B paraphrases both horns cleanly.",
+          "passage": {
+            "id": "M3_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Space diplomacy, orbital debris governance, and dual-use commercial mega-constellations",
+            "text": "For half a century after the 1967 Outer Space Treaty, orbital governance remained the exclusive province of a handful of sovereign spacefaring states. Treaties negotiated during the Cold War presumed that satellites were scarce, state-owned assets launched primarily for meteorological monitoring, telecommunications, or strategic deterrence. That institutional premise has fractured over the past decade as private aerospace corporations deployed thousands of low-Earth-orbit mega-constellations delivering commercial broadband, precision navigation, and high-resolution imagery. Because many of these privately financed networks simultaneously serve civilian commerce and military reconnaissance, legal scholars describe them as dual-use ventures that blur traditional boundaries between statecraft and corporate liability. Rapid congestion in low Earth orbit has also magnified the peril of orbital debris: even a centimetre-wide paint fleck travelling at seven kilometres per second can disable an operational spacecraft, triggering a cascading chain of collisions known as the Kessler syndrome. Although major space agencies now endorse voluntary post-mission de-orbiting guidelines, compliance remains uneven because binding international enforcement mechanisms lag far behind launch cadences. Emerging spacefaring nations face an acute diplomatic dilemma: overly rigid orbital-slot quotas could entrench early corporate monopolies, yet laissez-faire deregulation risks rendering crucial altitude bands unusable for newcomers altogether. Modern space diplomacy must therefore move beyond symbolic soft-power gestures and establish verifiable traffic-management standards, shared collision-avoidance registries, and enforceable liability regimes that treat low Earth orbit as a finite global commons rather than an unregulated commercial frontier."
+          }
+        },
+        {
+          "id": "M3_E03",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Inference (Dual-Use Ventures)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Why do legal scholars characterize modern private mega-constellations as 'dual-use ventures' in passage M3_RC_1?",
+          "opts": [
+            "They orbit simultaneously at both low Earth and geostationary altitudes.",
+            "They combine commercial civilian applications with military reconnaissance capabilities, complicating state versus corporate accountability.",
+            "They are jointly funded by the 1967 treaty signatories and the United Nations.",
+            "They can repair damaged spacecraft while removing paint flecks."
+          ],
+          "ans": 1,
+          "sol": "Dual-use denotes technologies serving both civilian commercial markets and military intelligence/reconnaissance functions, blurring the traditional legal distinction between state responsibility and private liability.",
+          "shortcut": "Direct clue in sentence 4: 'simultaneously serve civilian commerce and military reconnaissance... blur statecraft and corporate liability' -> B.",
+          "passage": {
+            "id": "M3_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Space diplomacy, orbital debris governance, and dual-use commercial mega-constellations",
+            "text": "For half a century after the 1967 Outer Space Treaty, orbital governance remained the exclusive province of a handful of sovereign spacefaring states. Treaties negotiated during the Cold War presumed that satellites were scarce, state-owned assets launched primarily for meteorological monitoring, telecommunications, or strategic deterrence. That institutional premise has fractured over the past decade as private aerospace corporations deployed thousands of low-Earth-orbit mega-constellations delivering commercial broadband, precision navigation, and high-resolution imagery. Because many of these privately financed networks simultaneously serve civilian commerce and military reconnaissance, legal scholars describe them as dual-use ventures that blur traditional boundaries between statecraft and corporate liability. Rapid congestion in low Earth orbit has also magnified the peril of orbital debris: even a centimetre-wide paint fleck travelling at seven kilometres per second can disable an operational spacecraft, triggering a cascading chain of collisions known as the Kessler syndrome. Although major space agencies now endorse voluntary post-mission de-orbiting guidelines, compliance remains uneven because binding international enforcement mechanisms lag far behind launch cadences. Emerging spacefaring nations face an acute diplomatic dilemma: overly rigid orbital-slot quotas could entrench early corporate monopolies, yet laissez-faire deregulation risks rendering crucial altitude bands unusable for newcomers altogether. Modern space diplomacy must therefore move beyond symbolic soft-power gestures and establish verifiable traffic-management standards, shared collision-avoidance registries, and enforceable liability regimes that treat low Earth orbit as a finite global commons rather than an unregulated commercial frontier."
+          }
+        },
+        {
+          "id": "M3_E04",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Author's Tone",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Which term best describes the author's tone throughout passage M3_RC_1?",
+          "opts": [
+            "Sarcastic and dismissive",
+            "Analytical and prescriptive",
+            "Nostalgic and sentimental",
+            "Indifferent and fatalistic"
+          ],
+          "ans": 1,
+          "sol": "The author evaluates historical treaties, corporate disruption, and debris physics analytically, then prescribes verifiable traffic-management and liability rules.",
+          "shortcut": "Diagnoses structural problems objectively (analytical) + recommends concrete policy remedies ('must therefore move beyond...') (prescriptive) -> B.",
+          "passage": {
+            "id": "M3_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Space diplomacy, orbital debris governance, and dual-use commercial mega-constellations",
+            "text": "For half a century after the 1967 Outer Space Treaty, orbital governance remained the exclusive province of a handful of sovereign spacefaring states. Treaties negotiated during the Cold War presumed that satellites were scarce, state-owned assets launched primarily for meteorological monitoring, telecommunications, or strategic deterrence. That institutional premise has fractured over the past decade as private aerospace corporations deployed thousands of low-Earth-orbit mega-constellations delivering commercial broadband, precision navigation, and high-resolution imagery. Because many of these privately financed networks simultaneously serve civilian commerce and military reconnaissance, legal scholars describe them as dual-use ventures that blur traditional boundaries between statecraft and corporate liability. Rapid congestion in low Earth orbit has also magnified the peril of orbital debris: even a centimetre-wide paint fleck travelling at seven kilometres per second can disable an operational spacecraft, triggering a cascading chain of collisions known as the Kessler syndrome. Although major space agencies now endorse voluntary post-mission de-orbiting guidelines, compliance remains uneven because binding international enforcement mechanisms lag far behind launch cadences. Emerging spacefaring nations face an acute diplomatic dilemma: overly rigid orbital-slot quotas could entrench early corporate monopolies, yet laissez-faire deregulation risks rendering crucial altitude bands unusable for newcomers altogether. Modern space diplomacy must therefore move beyond symbolic soft-power gestures and establish verifiable traffic-management standards, shared collision-avoidance registries, and enforceable liability regimes that treat low Earth orbit as a finite global commons rather than an unregulated commercial frontier."
+          }
+        },
+        {
+          "id": "M3_E05",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Contextual Vocabulary",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In passage M3_RC_1, the phrase 'entrench early corporate monopolies' most nearly means:",
+          "opts": [
+            "Dismantle existing commercial advantages",
+            "Firmly establish and perpetuate early corporate dominance",
+            "Tax foreign satellite launches heavily",
+            "Delay commercial broadband trials temporarily"
+          ],
+          "ans": 1,
+          "sol": "To 'entrench' means to establish an attitude, habit, or market dominance so firmly that change becomes very difficult.",
+          "shortcut": "'Entrench' = dig in deeply / make permanent and hard to dislodge -> B.",
+          "passage": {
+            "id": "M3_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Space diplomacy, orbital debris governance, and dual-use commercial mega-constellations",
+            "text": "For half a century after the 1967 Outer Space Treaty, orbital governance remained the exclusive province of a handful of sovereign spacefaring states. Treaties negotiated during the Cold War presumed that satellites were scarce, state-owned assets launched primarily for meteorological monitoring, telecommunications, or strategic deterrence. That institutional premise has fractured over the past decade as private aerospace corporations deployed thousands of low-Earth-orbit mega-constellations delivering commercial broadband, precision navigation, and high-resolution imagery. Because many of these privately financed networks simultaneously serve civilian commerce and military reconnaissance, legal scholars describe them as dual-use ventures that blur traditional boundaries between statecraft and corporate liability. Rapid congestion in low Earth orbit has also magnified the peril of orbital debris: even a centimetre-wide paint fleck travelling at seven kilometres per second can disable an operational spacecraft, triggering a cascading chain of collisions known as the Kessler syndrome. Although major space agencies now endorse voluntary post-mission de-orbiting guidelines, compliance remains uneven because binding international enforcement mechanisms lag far behind launch cadences. Emerging spacefaring nations face an acute diplomatic dilemma: overly rigid orbital-slot quotas could entrench early corporate monopolies, yet laissez-faire deregulation risks rendering crucial altitude bands unusable for newcomers altogether. Modern space diplomacy must therefore move beyond symbolic soft-power gestures and establish verifiable traffic-management standards, shared collision-avoidance registries, and enforceable liability regimes that treat low Earth orbit as a finite global commons rather than an unregulated commercial frontier."
+          }
+        },
+        {
+          "id": "M3_E06",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contrastive Discourse Connector",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate transition word for blank (1) in passage M3_CLOZE_1.",
+          "opts": [
+            "Consequently",
+            "Moreover",
+            "Conversely",
+            "Similarly"
+          ],
+          "ans": 2,
+          "sol": "'Conversely' cleanly introduces the opposite extreme—contrasting over-active judicial intervention with excessive judicial deference.",
+          "shortcut": "Sentence 2 warns against excess activism; Sentence 3 flips to the opposite danger (excessive deference) -> contrastive marker `Conversely` (C).",
+          "passage": {
+            "id": "M3_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Judicial restraint versus institutional inertia in constitutional democracies",
+            "text": "In a constitutional democracy, the legitimacy of judicial review rests on a delicate balance between principled courage and measured restraint. Critics of excessive judicial activism rightly caution that unelected courts should not usurp legislative policy choices or dictate routine fiscal priorities. (1)________, an overly deferential judiciary risks sliding from admirable restraint into quiet (2)________ with executive inertia whenever fundamental rights are systematically eroded. Scholars argue that constitutional courts must therefore (3)________ deference to democratic majorities with vigilant protection of vulnerable minorities. When statutory safeguards are repeatedly ignored, timely judicial intervention serves a (4)________ function, preventing minor administrative lapses from hardening into entrenched systemic injustice. Ultimately, the enduring authority of any apex court (5)________ not on coercive force, but on public confidence in its impartiality and reasoned fidelity to constitutional text."
+          }
+        },
+        {
+          "id": "M3_E07",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "High-Register Contextual Noun",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Select the most appropriate word for blank (2) in passage M3_CLOZE_1.",
+          "opts": [
+            "complicity",
+            "neutrality",
+            "eloquence",
+            "animosity"
+          ],
+          "ans": 0,
+          "sol": "'Complicity' (involvement with others in an improper or harmful act/omission) captures how passive judicial deference tacitly enables executive inertia.",
+          "shortcut": "Collocation cue: `complicity WITH` executive inertia (quietly enabling/sanctioning inaction when rights are eroded) -> A.",
+          "passage": {
+            "id": "M3_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Judicial restraint versus institutional inertia in constitutional democracies",
+            "text": "In a constitutional democracy, the legitimacy of judicial review rests on a delicate balance between principled courage and measured restraint. Critics of excessive judicial activism rightly caution that unelected courts should not usurp legislative policy choices or dictate routine fiscal priorities. (1)________, an overly deferential judiciary risks sliding from admirable restraint into quiet (2)________ with executive inertia whenever fundamental rights are systematically eroded. Scholars argue that constitutional courts must therefore (3)________ deference to democratic majorities with vigilant protection of vulnerable minorities. When statutory safeguards are repeatedly ignored, timely judicial intervention serves a (4)________ function, preventing minor administrative lapses from hardening into entrenched systemic injustice. Ultimately, the enduring authority of any apex court (5)________ not on coercive force, but on public confidence in its impartiality and reasoned fidelity to constitutional text."
+          }
+        },
+        {
+          "id": "M3_E08",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Verb Collocation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate verb for blank (3) in passage M3_CLOZE_1.",
+          "opts": [
+            "discard",
+            "reconcile",
+            "postpone",
+            "isolate"
+          ],
+          "ans": 1,
+          "sol": "'Reconcile ... with' means bringing two competing constitutional values into compatible balance.",
+          "shortcut": "Collocation `reconcile X WITH Y` (balancing democratic deference with minority protection) -> B.",
+          "passage": {
+            "id": "M3_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Judicial restraint versus institutional inertia in constitutional democracies",
+            "text": "In a constitutional democracy, the legitimacy of judicial review rests on a delicate balance between principled courage and measured restraint. Critics of excessive judicial activism rightly caution that unelected courts should not usurp legislative policy choices or dictate routine fiscal priorities. (1)________, an overly deferential judiciary risks sliding from admirable restraint into quiet (2)________ with executive inertia whenever fundamental rights are systematically eroded. Scholars argue that constitutional courts must therefore (3)________ deference to democratic majorities with vigilant protection of vulnerable minorities. When statutory safeguards are repeatedly ignored, timely judicial intervention serves a (4)________ function, preventing minor administrative lapses from hardening into entrenched systemic injustice. Ultimately, the enduring authority of any apex court (5)________ not on coercive force, but on public confidence in its impartiality and reasoned fidelity to constitutional text."
+          }
+        },
+        {
+          "id": "M3_E09",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Academic Adjective",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Select the most appropriate adjective for blank (4) in passage M3_CLOZE_1.",
+          "opts": [
+            "prophylactic",
+            "punitive",
+            "redundant",
+            "ceremonial"
+          ],
+          "ans": 0,
+          "sol": "'Prophylactic' means intended to prevent a harmful condition from developing, matching the clause explaining how timely intervention prevents minor lapses from becoming systemic injustice.",
+          "shortcut": "Context clue immediately after blank: 'PREVENTING minor lapses from hardening into systemic injustice' -> `prophylactic` = preventive!",
+          "passage": {
+            "id": "M3_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Judicial restraint versus institutional inertia in constitutional democracies",
+            "text": "In a constitutional democracy, the legitimacy of judicial review rests on a delicate balance between principled courage and measured restraint. Critics of excessive judicial activism rightly caution that unelected courts should not usurp legislative policy choices or dictate routine fiscal priorities. (1)________, an overly deferential judiciary risks sliding from admirable restraint into quiet (2)________ with executive inertia whenever fundamental rights are systematically eroded. Scholars argue that constitutional courts must therefore (3)________ deference to democratic majorities with vigilant protection of vulnerable minorities. When statutory safeguards are repeatedly ignored, timely judicial intervention serves a (4)________ function, preventing minor administrative lapses from hardening into entrenched systemic injustice. Ultimately, the enduring authority of any apex court (5)________ not on coercive force, but on public confidence in its impartiality and reasoned fidelity to constitutional text."
+          }
+        },
+        {
+          "id": "M3_E10",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Complex Subject-Verb Agreement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate verb form for blank (5) in passage M3_CLOZE_1.",
+          "opts": [
+            "rest",
+            "rests",
+            "resting",
+            "have rested"
+          ],
+          "ans": 1,
+          "sol": "The grammatical subject is the singular abstract noun 'authority', requiring the singular Simple Present verb 'rests' ('rests not on coercive force, but on public confidence').",
+          "shortcut": "Identify singular head noun: 'the enduring AUTHORITY (of any apex court)' -> singular Simple Present verb `rests` (B).",
+          "passage": {
+            "id": "M3_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Judicial restraint versus institutional inertia in constitutional democracies",
+            "text": "In a constitutional democracy, the legitimacy of judicial review rests on a delicate balance between principled courage and measured restraint. Critics of excessive judicial activism rightly caution that unelected courts should not usurp legislative policy choices or dictate routine fiscal priorities. (1)________, an overly deferential judiciary risks sliding from admirable restraint into quiet (2)________ with executive inertia whenever fundamental rights are systematically eroded. Scholars argue that constitutional courts must therefore (3)________ deference to democratic majorities with vigilant protection of vulnerable minorities. When statutory safeguards are repeatedly ignored, timely judicial intervention serves a (4)________ function, preventing minor administrative lapses from hardening into entrenched systemic injustice. Ultimately, the enduring authority of any apex court (5)________ not on coercive force, but on public confidence in its impartiality and reasoned fidelity to constitutional text."
+          }
+        },
+        {
+          "id": "M3_E11",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Double Passive to Active",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Convert accurately into active voice: 'It had been acknowledged that the diplomatic pouch was being rerouted without clearance.'",
+          "opts": [
+            "The diplomatic pouch acknowledged rerouting itself without clearance.",
+            "Authorities had acknowledged that someone was rerouted the diplomatic pouch without clearance.",
+            "Officials had acknowledged that someone was rerouting the diplomatic pouch without clearance.",
+            "The rerouting of the diplomatic pouch had been acknowledged to be unauthorized."
+          ],
+          "ans": 2,
+          "sol": "Both passive clauses must convert to active while keeping Past Perfect ('had acknowledged') and Past Continuous ('was rerouting') intact, yielding Option C.",
+          "shortcut": "Two clauses, both past: `had been acknowledged` -> `had acknowledged`; `was being rerouted` -> `was rerouting`. Kills A (absurd subject), B (`was rerouted` passive), D (still passive) -> C."
+        },
+        {
+          "id": "M3_E12",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Inverted Correlative Indirect to Direct",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Convert into direct speech: The prosecutor stated that not only had the broker forged the ledger, but he had also concealed the offshore account.",
+          "opts": [
+            "The prosecutor said, 'Not only the broker forged the ledger, but he also concealed the offshore account.'",
+            "The prosecutor said, 'Not only did the broker forge the ledger, but he also concealed the offshore account.'",
+            "The prosecutor said, 'Not only had the broker forge the ledger, but he also concealed the offshore account.'",
+            "The prosecutor said, 'Not only does the broker forge the ledger, but he also conceals the offshore account.'"
+          ],
+          "ans": 1,
+          "sol": "Starting a clause with the negative adverbial 'Not only' requires subject-auxiliary inversion. Reverting Past Perfect indirect reporting to Simple Past direct speech yields 'Not only did the broker forge..., but he also concealed...'.",
+          "shortcut": "Past Perfect (`had forged`) reverts to Simple Past with mandatory inversion after initial `Not only`: `Not only DID the broker FORGE...` -> kills A (no inversion), C (`had + V1` ungrammatical), D (wrong tense) -> B."
+        },
+        {
+          "id": "M3_E13",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Long Exclamatory Direct to Indirect",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Convert into indirect speech: Rhea said to Kabir, 'How truly astonishing it is that the glacier resembles a silver ribbon that will shimmer under dawn light before the valley mist swallows it!'",
+          "opts": [
+            "Rhea exclaimed to Kabir with wonder that it was truly astonishingly that the glacier resembled a silver ribbon that would shimmer under dawn light before the valley mist swallowed it.",
+            "Rhea exclaimed to Kabir with wonder that it was truly astonishing that the glacier was resembling a silver ribbon that would shimmer under dawn light before the valley mist swallowed it.",
+            "Rhea exclaimed to Kabir with wonder that it was truly astonishing that the glacier resembled a silver ribbon that would have shimmered under dawn light before the valley mist swallowed it.",
+            "Rhea exclaimed to Kabir with wonder that it was truly astonishing that the glacier resembled a silver ribbon that would shimmer under dawn light before the valley mist swallowed it."
+          ],
+          "ans": 3,
+          "sol": "Converting direct exclamatory speech under past reporting verb 'said to' retains predicate adjective 'astonishing', shifts Simple Present verbs ('resembles' -> 'resembled', 'swallows' -> 'swallowed'), and shifts 'will shimmer' -> 'would shimmer'.",
+          "shortcut": "Vertical 4-checkpoint scan: `astonishing` kills A (`astonishingly`); stative `resembled` kills B (`was resembling`); `would shimmer` kills C (`would have shimmered`). Leaves D in 12 seconds!"
+        },
+        {
+          "id": "M3_E14",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Interrogative Modal Passive to Active",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Convert into active voice: 'Could the encrypted telemetry logs have been altered by an insider?'",
+          "opts": [
+            "Could an insider alter the encrypted telemetry logs?",
+            "Could an insider have altered the encrypted telemetry logs?",
+            "Did an insider alter the encrypted telemetry logs?",
+            "Has an insider been altering the encrypted telemetry logs?"
+          ],
+          "ans": 1,
+          "sol": "Retaining the modal perfect tense and interrogative order converts 'Could [object] have been altered by [agent]?' to 'Could [agent] have altered [object]?'.",
+          "shortcut": "Modal Perfect Passive (`Could ... have been V3`) strictly maps to Modal Perfect Active (`Could ... have V3`) -> B."
+        },
+        {
+          "id": "M3_E15",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Separable Phrasal Verb Pronoun Order",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Identify the segment containing a grammatical error: (P) Determined to draw up them before the statutory audit commenced, | (Q) the treasury directorate convened an overnight review | (R) of all pending procurement schedules | (S) across five regional offices.",
+          "opts": [
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "ans": 0,
+          "sol": "With separable transitive phrasal verbs like 'draw up', a personal pronoun object must stand between the verb and the adverbial particle ('draw them up'). Segment P is grammatically incorrect.",
+          "shortcut": "Separable phrasal verb + personal pronoun object (`them/it/him/her`) MUST place the pronoun IN THE MIDDLE: `draw THEM up`, never `draw up them` -> Error in P!"
+        },
+        {
+          "id": "M3_E16",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Missing Particle in Three-Part Phrasal Verb",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Identify the segment containing a grammatical error: (P) After three consecutive quarters of declining exports, | (Q) the industrial consortium was finally compelled to face up the reality | (R) that its legacy supply chains required | (S) rapid digital restructuring.",
+          "opts": [
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "ans": 1,
+          "sol": "The idiomatic phrasal verb meaning 'confront and accept an unpleasant truth' is 'face up to' ('face up to the reality'). Omitting 'to' makes segment Q erroneous.",
+          "shortcut": "Three-part phrasal verb is `face up TO` (accept a difficult fact)—missing `to` in `face up the reality` -> Error in Q!"
+        },
+        {
+          "id": "M3_E17",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Comparative Exclusion (Any Other)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Improve the italicized segment: 'When commissioned in 2024, the tidal generator delivered steadier baseload output *than any marine turbine* along the western coast.'",
+          "opts": [
+            "than any other marine turbine",
+            "to any other marine turbine",
+            "than all marine turbine",
+            "No improvement required"
+          ],
+          "ans": 0,
+          "sol": "Comparing a member against other members of the same class requires 'other' ('than any other marine turbine') to avoid illogical self-comparison.",
+          "shortcut": "The tidal generator IS a marine turbine along that coast, so exclude itself from the comparison group via `than any OTHER` -> A."
+        },
+        {
+          "id": "M3_E18",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Plural Demonstrative Comparison",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Improve the italicized segment: 'The thermal insulation metrics of the ceramic composite *is markedly superior to that of* conventional mineral wool.'",
+          "opts": [
+            "is markedly superior to those of",
+            "are markedly superior to that of",
+            "are markedly superior to those of",
+            "No improvement required"
+          ],
+          "ans": 2,
+          "sol": "The plural head noun 'metrics' governs both the verb ('are') and the pronoun referring back to it in comparison ('those of', not singular 'that of').",
+          "shortcut": "Plural subject `metrics` demands BOTH plural verb `are` AND plural demonstrative `those of` -> C."
+        },
+        {
+          "id": "M3_E19",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Dense Sociolinguistics Clause Order",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Rearrange P, Q, R, S into a coherent sentence: (P) against linguistic homogenisation | (Q) Indigenous language collectives | (R) reassert cultural autonomy | (S) through community-led digital archiving.",
+          "opts": [
+            "QRSP",
+            "QRPS",
+            "QPRS",
+            "RQSP"
+          ],
+          "ans": 0,
+          "sol": "Subject Q ('Indigenous language collectives') + verb phrase R ('reassert cultural autonomy') + instrumental modifier S ('through community-led digital archiving') + prepositional purpose/opposition P ('against linguistic homogenisation') forms the cohesive sentence QRSP.",
+          "shortcut": "Subject Q + Verb/Object R ('reassert cultural autonomy') + Method S ('through... archiving') + Opposition target P ('against linguistic homogenisation') -> QRSP."
+        },
+        {
+          "id": "M3_E20",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Multi-Clause Policy Argument",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Rearrange P, Q, R, S to follow the fixed opening: 'With global shipping fleets facing stricter carbon-intensity caps,' | (P) while smaller port authorities struggle to finance | (Q) major maritime carriers are retrofitting vessels for green methanol, | (R) creating an uneven transition across emerging trade corridors | (S) shore-side bunkering infrastructure on tight municipal budgets.",
+          "opts": [
+            "QPSR",
+            "QSPR",
+            "PQSR",
+            "RQPS"
+          ],
+          "ans": 0,
+          "sol": "Q supplies the main clause following the opening phrase; P introduces the contrasting challenge ending in transitive verb 'finance', which strictly takes S as its direct object; R concludes by summarizing the combined effect ('creating an uneven transition').",
+          "shortcut": "Link main clause Q after opening comma -> contrast clause P ('struggle to finance') needs direct object S ('shore-side bunkering infrastructure') -> summary participle R ('creating an uneven transition') -> QPSR!"
+        },
+        {
+          "id": "M3_E21",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "GRE-Tier Antonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate ANTONYM of the word INVETERATE.",
+          "opts": [
+            "Chronic",
+            "Habitual",
+            "Deep-rooted",
+            "Occasional"
+          ],
+          "ans": 3,
+          "sol": "'Inveterate' means long-established, habitual, and unlikely to change. Its direct antonym is 'Occasional'.",
+          "shortcut": "Three options (Chronic, Habitual, Deep-rooted) are exact synonyms of INVETERATE -> sole antonym is Occasional (D)."
+        },
+        {
+          "id": "M3_E22",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "GRE-Tier Antonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate ANTONYM of the word SOMNIFEROUS.",
+          "opts": [
+            "Soporific",
+            "Sedative",
+            "Stimulating",
+            "Sleep-inducing"
+          ],
+          "ans": 2,
+          "sol": "'Somniferous' describes something that induces sleep or drowsiness (synonymous with soporific and sedative). Its direct antonym is 'Stimulating'.",
+          "shortcut": "Latin root `somnus` = sleep (`somniferous` = tending to induce sleep). Eliminate synonyms A, B, D -> opposite is Stimulating (C)."
+        },
+        {
+          "id": "M3_E23",
+          "subject": "English",
+          "topic": "Vocabulary (Heteronyms)",
+          "subTopic": "Contextual Heteronym Shift (Tear)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the sentence in which the word 'tear' is used with a DIFFERENT meaning from the reference sentence. Reference: 'A single tear rolled down the veteran's cheek during the farewell parade.'",
+          "opts": [
+            "She quickly wiped a tear from her eye before reading the citation aloud.",
+            "The mountaineer feared the jagged ice ridge might tear his insulated jacket.",
+            "Not a single tear fell as the stoic commander addressed the regiment.",
+            "Smoke from the hearth brought a sudden tear to the baker's eye."
+          ],
+          "ans": 1,
+          "sol": "'Tear' is a heteronym: in the reference and options A, C, and D it is a noun denoting a drop from the eye, whereas in Option B it is a verb meaning to rip or pull apart forcibly.",
+          "shortcut": "Reference, A, C, and D use noun `tear` (drop of saline fluid from the eye); B uses verb `tear` (rip/shred fabric) -> B."
+        },
+        {
+          "id": "M3_E24",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "GRE-Tier Misspelt Word",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Identify the INCORRECTLY spelt word from the given options.",
+          "opts": [
+            "Discomfiture",
+            "Abnegation",
+            "Perspicacity",
+            "Efflugence"
+          ],
+          "ans": 3,
+          "sol": "Option D transposes 'u' and 'l'; the correct spelling is 'Effulgence' (radiant splendour). Discomfiture, Abnegation, and Perspicacity are all spelt correctly.",
+          "shortcut": "Latin root `fulgere` (to shine) -> `Ef-ful-gence`, NOT `Efflugence` (transposed `lu` vs `ul`) -> Mark D."
+        },
+        {
+          "id": "M3_E25",
+          "subject": "English",
+          "topic": "Vocabulary (Homonyms)",
+          "subTopic": "Multi-Domain False Definition (Draft)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "The word 'draft' carries distinct established meanings across publishing, architecture, and governance/finance. Which of the following is NOT a valid dictionary meaning of 'draft'?",
+          "opts": [
+            "A preliminary version of a written text, bill, or blueprint",
+            "A current of cool air flowing through an enclosed room or chimney",
+            "Compulsory recruitment of citizens for military service, or a written bank order for payment",
+            "The permanent geological folding of continental plates along a subduction trench"
+          ],
+          "ans": 3,
+          "sol": "Standard dictionaries attest 'draft' as a preliminary version of a document (A), an air current (B), and military conscription or a financial payment order (C). It has no geological meaning denoting tectonic plate folding (D).",
+          "shortcut": "A (rough copy), B (air current), and C (military draft / bank demand draft) are all standard meanings; tectonic plate folding (D) is fabricated -> Mark D."
+        }
+      ]
+    }
+  ]
+}

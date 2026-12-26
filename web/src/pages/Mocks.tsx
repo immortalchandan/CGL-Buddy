@@ -1453,7 +1453,11 @@ export function Mocks() {
             )}
             <div
               className={`grid-stagger -mb-px -mr-px grid grid-cols-1 ${
-                visibleEntries.length === 1 ? '' : visibleEntries.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 xl:grid-cols-3'
+                visibleEntries.length === 1
+                  ? ''
+                  : visibleEntries.length === 2 || visibleEntries.length === 4
+                    ? 'sm:grid-cols-2'
+                    : 'sm:grid-cols-2 xl:grid-cols-3'
               }`}
             >
               {visibleEntries.map((entry) => {
