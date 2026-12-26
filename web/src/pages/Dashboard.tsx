@@ -363,7 +363,7 @@ export function Dashboard() {
       {/* 2-Column Bento Workspace (balanced on OnePlus Pad portrait 7:5 & desktop) */}
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)] lg:gap-5">
         {/* Left Primary Column */}
-        <div className="space-y-4">
+        <div className="motion-stagger space-y-4">
           {/* Active In-Progress Mock Banner */}
           {savedMock && (
             <section
@@ -411,7 +411,7 @@ export function Dashboard() {
           )}
 
           {/* Recommended Next Step / Continue Focus Card */}
-          <section className="studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7">
+          <section className="studio-card hero-surface hero-sheen relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7">
             <span
               className="pointer-events-none absolute bottom-4 left-0 top-4 w-[3.5px] rounded-r-full"
               style={{ backgroundColor: 'var(--accent)' }}
@@ -679,7 +679,7 @@ export function Dashboard() {
         </div>
 
         {/* Right Glanceable Column */}
-        <div className="space-y-4">
+        <div className="motion-stagger space-y-4">
           {/* Daily Target Ring + 14-Day Heatmap */}
           <section
             className="studio-card space-y-3 p-4"
@@ -718,6 +718,7 @@ export function Dashboard() {
                   strokeDasharray={circ}
                   strokeDashoffset={dashOffset}
                   transform="rotate(-90 22 22)"
+                  className="transition-[stroke-dashoffset] duration-700 ease-out"
                 />
                 <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)">
                   {targetPct}%

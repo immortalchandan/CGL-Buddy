@@ -232,7 +232,7 @@ export function VaultPage() {
       </div>
 
       {tab === 'pyq' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="space-y-3 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
             <div
@@ -417,7 +417,7 @@ export function VaultPage() {
       )}
 
       {tab === 'formulas' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search
@@ -703,7 +703,7 @@ export function VaultPage() {
       )}
 
       {tab === 'news' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div>
               <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>

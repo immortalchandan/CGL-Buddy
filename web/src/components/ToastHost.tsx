@@ -56,7 +56,7 @@ export function ToastHost() {
         return (
           <div
             key={t.id}
-            className="reveal-pop topbar-glass pointer-events-auto flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg"
+            className="toast-enter topbar-glass pointer-events-auto relative flex items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg"
             style={{
               borderColor: 'var(--border-strong)',
               boxShadow: `inset 3px 0 0 ${accent}, var(--shadow)`,
@@ -65,6 +65,11 @@ export function ToastHost() {
           >
             <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} aria-hidden="true" />
             <span>{t.message}</span>
+            <span
+              className="toast-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-65"
+              style={{ backgroundColor: accent }}
+              aria-hidden="true"
+            />
           </div>
         );
       })}

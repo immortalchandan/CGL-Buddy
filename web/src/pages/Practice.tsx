@@ -829,7 +829,7 @@ export function PracticePage() {
         </div>
 
         {/* Focused Reading Surface (narrow 76ch default or wide toggle for tablet/ultrawide) */}
-        <section className={`studio-card mx-auto w-full space-y-4 p-4 sm:p-6 ${wideReading ? 'max-w-none' : 'max-w-[76ch]'}`}>
+        <section key={currentQ.id} className={`tab-panel-enter studio-card mx-auto w-full space-y-4 p-4 sm:p-6 ${wideReading ? 'max-w-none' : 'max-w-[76ch]'}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
             <span className="min-w-0 truncate">
               {currentQ.topic}

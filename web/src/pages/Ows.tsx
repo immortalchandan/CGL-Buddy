@@ -212,7 +212,7 @@ export function OwsPage() {
 
       {/* DAILY STUDY FLASHCARD / 10-Q QUIZ */}
       {tab === 'study' && (
-        <section className="studio-card mx-auto max-w-[660px] space-y-5 p-6 text-center sm:p-8">
+        <section className="tab-panel-enter studio-card mx-auto max-w-[660px] space-y-5 p-6 text-center sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
@@ -440,7 +440,7 @@ export function OwsPage() {
 
       {/* VOCAB VAULT QUIZ */}
       {tab === 'vocab' && (
-        <section className="studio-card mx-auto max-w-[660px] space-y-4 p-5 sm:p-6">
+        <section className="tab-panel-enter studio-card mx-auto max-w-[660px] space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap gap-1.5">
             {['All', 'Idioms', 'Synonyms', 'Antonyms', 'Confusing'].map((c) => {
               const on = vocabCat === c;
@@ -532,7 +532,7 @@ export function OwsPage() {
 
       {/* WORD BANK */}
       {tab === 'bank' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="space-y-2.5 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="relative">
               <Search

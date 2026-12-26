@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
 export interface SegmentedTabItem<T extends string> {
   value: T;
   label: string;
@@ -11,7 +13,7 @@ interface SegmentedTabsProps<T extends string> {
   size?: 'sm' | 'md';
 }
 
-/** Shared accessible segmented pill bar with unified height, shadow-raised active pill, and coarse-pointer ergonomics. */
+/** Shared accessible segmented pill bar with a GPU-gliding active indicator pill and coarse-pointer ergonomics. */
 export function SegmentedTabs<T extends string>({
   items,
   value,
@@ -19,29 +21,75 @@ export function SegmentedTabs<T extends string>({
   ariaLabel,
   size = 'md',
 }: SegmentedTabsProps<T>) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [indicator, setIndicator] = useState<{ x: number; w: number; ready: boolean }>({ x: 0, w: 0, ready: false });
+  const mountedRef = useRef(false);
+
+  const measure = useCallback(() => {
+    const idx = items.findIndex((it) => it.value === value);
+    const el = btnRefs.current[idx];
+    if (!el) return;
+    setIndicator({ x: el.offsetLeft, w: el.offsetWidth, ready: mountedRef.current });
+  }, [items, value]);
+
+  useLayoutEffect(() => {
+    measure();
+    const raf = requestAnimationFrame(() => {
+      mountedRef.current = true;
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [measure]);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [measure]);
+
   return (
     <div
-      className={`inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[12px] border ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
+      ref={wrapRef}
+      className={`relative inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[12px] border ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
       style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
       role="tablist"
       aria-label={ariaLabel}
     >
-      {items.map((item) => {
+      {indicator.w > 0 && (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-0 rounded-[8px] ${size === 'sm' ? 'bottom-0.5 top-0.5' : 'bottom-1 top-1'}`}
+          style={{
+            backgroundColor: 'var(--cta-bg)',
+            boxShadow: 'var(--btn-cta-shadow)',
+            transform: `translateX(${indicator.x}px)`,
+            width: `${indicator.w}px`,
+            transition: indicator.ready
+              ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'none',
+          }}
+        />
+      )}
+      {items.map((item, i) => {
         const active = value === item.value;
         return (
           <button
             key={item.value}
+            ref={(el) => {
+              btnRefs.current[i] = el;
+            }}
             type="button"
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.value)}
-            className={`shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-all ${
+            className={`relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
               size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
             }`}
             style={{
-              backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
+              backgroundColor: 'transparent',
               color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
-              boxShadow: active ? '0 1px 3px rgba(0,0,0,0.18)' : 'none',
             }}
           >
             {item.label}

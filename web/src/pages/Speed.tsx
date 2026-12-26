@@ -377,7 +377,7 @@ export function SpeedPage() {
 
       {tab === 'calc' && (
         <section
-          className={`studio-card hero-surface mx-auto max-w-[680px] space-y-5 p-6 text-center transition-shadow ${
+          className={`tab-panel-enter studio-card hero-surface mx-auto max-w-[680px] space-y-5 p-6 text-center transition-shadow ${
             pulseState === 'ok' ? 'flash-ok' : pulseState === 'err' ? 'flash-err' : ''
           }`}
         >
@@ -536,7 +536,7 @@ export function SpeedPage() {
       )}
 
       {tab === 'dest' && (
-        <section className="studio-card space-y-4 p-5 sm:p-6">
+        <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <select
               aria-label="Select DEST passage"

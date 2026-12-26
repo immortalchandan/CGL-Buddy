@@ -318,21 +318,27 @@ html[data-theme="sepia"][data-accent="slate"] {
   border: 1px solid var(--border);
   border-radius: var(--r-ctrl);
   box-shadow: var(--hairline-top);
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-subtle:hover:not(:disabled) {
   background-color: var(--surface-hover);
   border-color: var(--border-strong);
 }
+.btn-subtle:active:not(:disabled) {
+  transform: scale(0.975);
+}
 
 .btn-ghost {
   color: var(--text-secondary);
   border-radius: var(--r-ctrl);
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-ghost:hover:not(:disabled) {
   background-color: var(--surface-hover);
   color: var(--text);
+}
+.btn-ghost:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .input-studio {
@@ -362,10 +368,47 @@ html[data-theme="sepia"][data-accent="slate"] {
     animation: shimmer 1.4s ease-in-out infinite;
   }
   .page-enter {
-    animation: pageEnter 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tab-panel-enter {
+    animation: tabPanelEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .motion-stagger > * {
+    animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .motion-stagger > *:nth-child(1) { animation-delay: 20ms; }
+  .motion-stagger > *:nth-child(2) { animation-delay: 65ms; }
+  .motion-stagger > *:nth-child(3) { animation-delay: 110ms; }
+  .motion-stagger > *:nth-child(4) { animation-delay: 155ms; }
+  .motion-stagger > *:nth-child(n+5) { animation-delay: 195ms; }
+  .timer-beacon {
+    animation: timerBeacon 2.2s ease-in-out infinite;
+  }
+  .toast-enter {
+    animation: toastEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .toast-progress {
+    animation: toastProgress 2.8s linear forwards;
+  }
+  .hero-sheen {
+    position: relative;
+  }
+  .hero-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.045) 50%, transparent 65%);
+    background-size: 260% 100%;
+    animation: heroSheen 9s ease-in-out infinite;
+  }
+  html[data-theme="light"] .hero-sheen::before,
+  html[data-theme="sepia"] .hero-sheen::before {
+    background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
+    background-size: 260% 100%;
   }
   .reveal-pop {
-    animation: revealPop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: revealPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .flash-ok {
     animation: flashOk 0.38s ease-out;
@@ -542,8 +585,33 @@ html[data-accent="slate"] .brand-logo {
 }
 
 @keyframes pageEnter {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tabPanelEnter {
+  from { opacity: 0; transform: translateY(4px) scale(0.996); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes timerBeacon {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent-bg); opacity: 1; }
+  50% { box-shadow: 0 0 0 6px transparent; opacity: 0.72; }
+}
+
+@keyframes heroSheen {
+  0%, 72% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
 }
 
 @keyframes revealPop {

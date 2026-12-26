@@ -1062,7 +1062,7 @@ export function Mocks() {
       )}
 
       {tab === 'daily' && (
-        <section className="studio-card space-y-4 p-5 sm:p-6">
+        <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1252,7 +1252,7 @@ export function Mocks() {
       )}
 
       {tab === 'queue' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-5 sm:px-6">
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
@@ -1528,7 +1528,7 @@ export function Mocks() {
       )}
 
       {tab === 'custom' && (
-        <section className="studio-card space-y-4 p-5 sm:p-6">
+        <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <div>
             <h2 className="text-base font-bold">Custom Mock Builder</h2>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1693,7 +1693,7 @@ export function Mocks() {
       )}
 
       {tab === 'history' && (
-        <section className="studio-card space-y-4 p-5 sm:p-6">
+        <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <h2 className="text-base font-bold">Attempt History &amp; Trends</h2>
           {mockHistory.length === 0 ? (
             <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>

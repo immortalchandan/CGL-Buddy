@@ -142,7 +142,7 @@ export function MistakesPage() {
       </div>
 
       {tab === 'mistakes' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           {shadows.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <div
@@ -436,7 +436,7 @@ export function MistakesPage() {
       )}
 
       {tab === 'starred' && (
-        <section className="studio-card overflow-hidden">
+        <section className="tab-panel-enter studio-card overflow-hidden">
           {starredIds.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <div

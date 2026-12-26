@@ -73,8 +73,8 @@ export function FocusTimer() {
       >
         {running && (
           <span
-            className="h-1.5 w-1.5 shrink-0 rounded-full"
-            style={{ backgroundColor: 'var(--accent)', boxShadow: '0 0 0 3px var(--accent-bg)' }}
+            className="timer-beacon h-1.5 w-1.5 shrink-0 rounded-full"
+            style={{ backgroundColor: 'var(--accent)' }}
             aria-hidden="true"
           />
         )}
