@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, FileDown, Play, Printer, RefreshCw, RotateCcw, Search, Star, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, XCircle } from 'lucide-react';
 import {
   ACTIVE_CBT_SAVE_KEY,
   CbtRunner,
@@ -8,6 +8,7 @@ import {
   type SavedCbtSnapshot,
 } from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
+import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 import { CountUp } from '@/components/CountUp';
@@ -16,6 +17,7 @@ import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   type BuiltMockPaper,
+  type MockQuestion,
   buildBalancedQuantDrill,
   buildCustomMockPaper,
   buildDailyRankedPaper,
@@ -148,6 +150,7 @@ export function Mocks() {
   const [tab, setTab] = useState<'daily' | 'queue' | 'custom' | 'history'>('daily');
   const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2' | 'QUANT' | 'REA'>('ALL');
   const [attemptFilter, setAttemptFilter] = useState<'ALL' | 'UNATTEMPTED' | 'ATTEMPTED'>('ALL');
+  const [similarSource, setSimilarSource] = useState<MockQuestion | null>(null);
 
   const bestByPaper = useMemo(() => {
     const map = new Map<string, { score: number; maxScore: number; accuracy: number; count: number }>();
@@ -958,6 +961,21 @@ export function Mocks() {
                                 />
                                 {isStarred ? 'Saved' : 'Star'}
                               </button>
+                              {!ok && (
+                                <button
+                                  type="button"
+                                  onClick={() => setSimilarSource(it.question)}
+                                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold transition-colors hover:opacity-85"
+                                  style={{
+                                    borderColor: 'var(--border-strong)',
+                                    backgroundColor: 'var(--accent-bg)',
+                                    color: 'var(--accent)',
+                                  }}
+                                >
+                                  <Layers className="h-3 w-3" aria-hidden="true" />
+                                  Practice similar
+                                </button>
+                              )}
                               <span
                                 className="inline-flex items-center gap-1 font-semibold"
                                 style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
@@ -996,6 +1014,12 @@ export function Mocks() {
             );
           })()}
         </section>
+        {similarSource && (
+          <SimilarPracticeModal
+            source={similarSource}
+            onClose={() => setSimilarSource(null)}
+          />
+        )}
       </div>
     );
   }

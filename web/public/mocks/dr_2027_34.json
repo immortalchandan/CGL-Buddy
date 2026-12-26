@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_34",
+  "title": "Daily Reasoning Set 34",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_34",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D34_R01",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Greek Letter Plus Square-Minus-One Analogy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the pattern and select the missing term: $\\alpha 0 : \\beta 3 :: \\gamma 8 : ?$",
+          "opts": [
+            "$\\delta 12$",
+            "$\\delta 15$",
+            "$\\delta 16$",
+            "$\\varepsilon 15$"
+          ],
+          "ans": 1,
+          "sol": "The first four Greek letters ($\\alpha, \\beta, \\gamma, \\delta$) take ordinal positions $n = 1, 2, 3, 4$, paired with $n^2 - 1$: $0, 3, 8, 15$. Thus the fourth term is $\\delta 15$.",
+          "shortcut": "Greek alphabet rank paired with $n^2 - 1$: $\\alpha(1) \\to 1^2-1=0$, $\\beta(2) \\to 2^2-1=3$, $\\gamma(3) \\to 3^2-1=8$, so 4th Greek letter $\\delta(4) \\to 4^2 - 1 = 15$ -> $\\delta 15$!"
+        },
+        {
+          "id": "D34_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'PLATFORM' is written as '16laTFO18M'. Following the exact same pattern, how will 'DELIVERY' be written?",
+          "opts": [
+            "4elIVE18Y",
+            "4ELive18Y",
+            "4elIVE17Y",
+            "5elIVE18Y"
+          ],
+          "ans": 0,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (D=4, R=18), positions 2-3 become lowercase (el), and positions 4-6 and 8 stay uppercase (IVE, Y), yielding 4elIVE18Y.",
+          "shortcut": "Pos 1 & 7 convert to alphabet ranks (`D=4`, `R=18`, kills C & D); pos 2-3 lowercase (`el`), pos 4-6 & 8 UPPER (`IVE`, `Y`, kills B) -> `4elIVE18Y`."
+        },
+        {
+          "id": "D34_R03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Word-Number Deciphering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a code language, '492' means 'BRIGHT GREEN HILL', '953' means 'GREEN TALL TREE', and '317' means 'TREE AND LEAF'. Which digit stands for 'TALL'?",
+          "opts": [
+            "9",
+            "5",
+            "3",
+            "1"
+          ],
+          "ans": 1,
+          "sol": "Comparing lines 1 and 2 isolates GREEN = 9; comparing lines 2 and 3 isolates TREE = 3. The sole remaining digit in '953' is 5, which represents TALL.",
+          "shortcut": "Look at `'953' = GREEN TALL TREE`: `9` repeats in line 1 (= GREEN), `3` repeats in line 3 (= TREE), so leftover `5` = TALL!"
+        },
+        {
+          "id": "D34_R04",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd One Out by Digital Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Choose the odd number out from the four alternatives strictly based on the sum of digits (digital sum):",
+          "opts": [
+            "38",
+            "56",
+            "74",
+            "85"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C each have a digit sum of 11, whereas Option D (85) has a digit sum of $8 + 5 = 13$.",
+          "shortcut": "Digital sums: $3+8=11$, $5+6=11$, $7+4=11$, but $8+5=13$ -> Mark D immediately!"
+        },
+        {
+          "id": "D34_R05",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Squares-Plus-Three Difference",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 10, 14, 21, ?, 52, 80",
+          "opts": [
+            "31",
+            "33",
+            "35",
+            "37"
+          ],
+          "ans": 1,
+          "sol": "Adding $n^2 + 3$ sequentially: $10+4=14$, $14+7=21$, $21+12=33$, $33+19=52$, and $52+28=80$. Missing term is 33.",
+          "shortcut": "Differences follow $n^2 + 3$ for $n = 1, 2, 3, 4, 5$: $+4, +7, +12, +19, +28$! Compute $21 + 12 = 33$ (verify $33 + 19 = 52$, $52 + 28 = 80$)!"
+        },
+        {
+          "id": "D34_R06",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 8, 17, 24, 26, 120, 37, 840, 50, ?",
+          "opts": [
+            "65",
+            "6720",
+            "7560",
+            "8400"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+9, +11, +13$. Odd positions follow $8\\times 3=24$, $24\\times 5=120$, $120\\times 7=840$, so next odd term is $840 \\times 9 = 7560$.",
+          "shortcut": "Odd slots multiply by $3, 5, 7, 9$: $840 \\times 9 = 8400 - 840 = 7560$!"
+        },
+        {
+          "id": "D34_R07",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Complete the letter-cluster series: BZD, FWF, JTH, NQJ, ?",
+          "opts": [
+            "RNL",
+            "RML",
+            "QNL",
+            "RNM"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift by $+4, -3, +2$: N->R, Q->N, J->L, yielding RNL.",
+          "shortcut": "Shifts $(+4, -3, +2)$: $N(14)+4=R(18)$ (kills C), $Q(17)-3=N(14)$ (kills B), $J(10)+2=L(12)$ (kills D) -> RNL."
+        },
+        {
+          "id": "D34_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Difference of Squares",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [8, 12, 20]; Row 2 = [17, 37, 29]; Row 3 = [225, 1225, ?].",
+          "opts": [
+            "400",
+            "441",
+            "484",
+            "529"
+          ],
+          "ans": 1,
+          "sol": "Each column obeys $(\\text{Row 2})^2 - (\\text{Row 1})^2 = \\text{Row 3}$: $17^2-8^2=225$, $37^2-12^2=1225$, and $29^2 - 20^2 = 841 - 400 = 441$.",
+          "shortcut": "Spot Pythagorean triplets down every column! $(8, 15, 17) \\implies 15^2=225$; $(12, 35, 37) \\implies 35^2=1225$; $(20, 21, 29) \\implies 21^2=441$!"
+        },
+        {
+          "id": "D34_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 15, 11, 13, 9]; Row 2: [5, 25, 19, 22, 15]; Row 3: [4, 20, 14, 17, 12]; Row 4: [6, 30, 23, 25, 18]; Row 5: [7, 35, 26, 31, 21].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, IV and V"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 5 \\times \\text{Col I}$ and $\\text{Col V} = 3 \\times \\text{Col I}$, whereas Columns III and IV vary irregularly. Thus Columns I, II, and V are linked.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col II = 15 ($\\times 5$) and Col V = 9 ($\\times 3$). Verify Row 2 (5 -> 25, 15) -> Columns I, II and V."
+        },
+        {
+          "id": "D34_R10",
+          "subject": "Reasoning",
+          "topic": "Alphanumeric Series",
+          "subTopic": "Identify Wrong Term in Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Identify the ODD (incorrect) term in the dual alphanumeric progression: 6B, 12E, 18H, 24K, 30O.",
+          "opts": [
+            "12E",
+            "18H",
+            "24K",
+            "30O"
+          ],
+          "ans": 3,
+          "sol": "Positionally, B(2), E(5), H(8), K(11) advance by $+3$, requiring the fifth letter to be N(14), not O(15). Thus 30O is the odd term.",
+          "shortcut": "Numbers add $+6$ (`6, 12, 18, 24, 30`); letters add $+3$ (`B, E, H, K, N`). Final term shows `30O` instead of `30N` -> Mark D!"
+        },
+        {
+          "id": "D34_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Custom Defined Operator",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If the binary operator $\\star$ is defined as $A \\star B = A^2 - AB + B^2$, find the exact value of $12 \\star 7$.",
+          "opts": [
+            "105",
+            "109",
+            "113",
+            "119"
+          ],
+          "ans": 1,
+          "sol": "Substituting $A = 12$ and $B = 7$ gives $12^2 - 12(7) + 7^2 = 144 - 84 + 49 = 109$.",
+          "shortcut": "Direct plug: $144 - 84 + 49 = 60 + 49 = 109$."
+        },
+        {
+          "id": "D34_R12",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign Interchange Equation Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which two mathematical signs must be interchanged to make the following equation correct? $56 - 8 \\times 5 + 16 \\div 4 = 47$",
+          "opts": [
+            "- and /",
+            "+ and -",
+            "* and /",
+            "+ and *"
+          ],
+          "ans": 0,
+          "sol": "Interchanging $-$ and $\\div$ converts LHS to $56 \\div 8 \\times 5 + 16 - 4 = 7 \\times 5 + 12 = 47$ (True). Swaps B, C, and D yield 92, 118.4, and 68 respectively.",
+          "shortcut": "Divisibility instinct (`56 / 8 = 7`!): test `- and /` first -> $56 \\div 8 \\times 5 + 16 - 4 = 35 + 12 = 47$. Instant match!"
+        },
+        {
+          "id": "D34_R13",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Overlapping Minimum Total",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In a straight row of cadets, Nikhil is 27th from the left end and Omkar is 31st from the right end. If exactly 11 cadets sit between them, what is the MINIMUM possible number of cadets in the row?",
+          "opts": [
+            "43",
+            "45",
+            "47",
+            "69"
+          ],
+          "ans": 1,
+          "sol": "Since $\\text{Between } 11 < \\min(27, 31) - 2$, overlapping is valid and yields $\\text{Min Total} = 27 + 31 - 11 - 2 = 45$.",
+          "shortcut": "Overlapping minimum formula: $L + R - \\text{Between} - 2 = 27 + 31 - 11 - 2 = 45$ (skip non-overlapping max trap D = 69!)."
+        },
+        {
+          "id": "D34_R14",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Five Persons Facing South",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Five colleagues V, W, X, Y, and Z sit in a straight row facing SOUTH: (1) V sits exactly in the middle. (2) W sits immediately to the right of V. (3) X sits at an extreme end and is not adjacent to W. (4) Y sits immediately to the right of X. Who sits 2nd to the right of Y?",
+          "opts": [
+            "V",
+            "W",
+            "Z",
+            "X"
+          ],
+          "ans": 1,
+          "sol": "Label slots 1 (West) to 5 (East). Facing South puts each person's right toward lower indices: V=3, W=2, X=5 (not next to W), Y=4, Z=1 (`Z-W-V-Y-X`). Two slots right of Y(4) is slot 2, occupied by W.",
+          "shortcut": "Facing SOUTH means their RIGHT goes LEFT on paper! V=3 -> W=2 (left of V on paper) -> X at extreme end away from W forces X=5 -> Y immediately right of X (left on paper) forces Y=4 -> Z=1. Row `Z-W-V-Y-X`. 2nd right of Y(4) moves 2 slots left -> W(2)!"
+        },
+        {
+          "id": "D34_R15",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Both A and B But Not C",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a sports club of 150 members, 68 play Chess, 62 play Table Tennis, and 54 play Carrom. Exactly 31 play both Chess & Table Tennis, 22 play Table Tennis & Carrom, 20 play Chess & Carrom, and 11 play all three. How many members play BOTH Chess and Table Tennis, but NOT Carrom?",
+          "opts": [
+            "16",
+            "18",
+            "20",
+            "31"
+          ],
+          "ans": 2,
+          "sol": "Subtracting the triple intersection from the Chess-Table Tennis overlap gives $n(Ch \\cap TT \\text{ only}) = 31 - 11 = 20$.",
+          "shortcut": "Ignore single-game counts! $\\text{Ch \\& TT only} = n(Ch \\cap TT) - n(\\text{All 3}) = 31 - 11 = 20$ in 5 seconds!"
+        },
+        {
+          "id": "D34_R16",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Indirect Gender Clue Family Tree",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a family of six (A, B, C, D, E, F): B is the daughter of C, but C is not the mother of B; A is married to C; D is the brother of A; E is the son of A; and F is the sister of B. How is D related to E?",
+          "opts": [
+            "Father",
+            "Paternal uncle",
+            "Maternal uncle",
+            "Brother"
+          ],
+          "ans": 2,
+          "sol": "Since C is B's parent and not the mother, C is the father and spouse A is the mother. E is their son, and D is the brother of E's mother A, making D E's maternal uncle.",
+          "shortcut": "'B is daughter of C, C is not mother' -> locks C as FATHER! Thus spouse A is MOTHER, E is son of A, and D is brother of mother A = Maternal uncle (C)!"
+        },
+        {
+          "id": "D34_R17",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Possibility",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few cables are ducts. 2. No duct is a valve. 3. All valves are pipes. Conclusions: I. Some cables are not valves. II. All ducts being cables is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "From Statements 1 and 2, cables overlapping ducts cannot be valves (I follows). Because Statement 1 places no restriction preventing all ducts from lying inside cables, Conclusion II also follows.",
+          "shortcut": "Cables-inside-ducts cannot touch valves (I TRUE). Watch II: 'Only a few A are B' blocks 'All A can be B', NEVER 'All B can be A' -> All ducts inside cables IS possible (II TRUE) -> C!"
+        },
+        {
+          "id": "D34_R18",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Opposite-Gate Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Assuming $M \\ge N > O = P \\le Q < R$ is true, decide which conclusions definitely follow. Conclusions: I. $M > P$; II. $O < R$; III. $N > Q$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "From the chain, $M \\ge N > O = P \\implies M > P$ (I) and $O = P \\le Q < R \\implies O < R$ (II), while opposing inequalities between N and Q make III indeterminate.",
+          "shortcut": "Between M and P (`>=, >, =`) -> strict `>` gives I TRUE; between O and R (`=, <=, <`) -> strict `<` gives II TRUE; opposing signs `>` and `<=` between N and Q kill III -> A."
+        },
+        {
+          "id": "D34_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Modulo Remainder Code Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Three-digit centre codes follow the rule: Middle Digit = Remainder when the First Digit is divided by the Last Digit. Identify the INCONSISTENT code.",
+          "opts": [
+            "918",
+            "835",
+            "734",
+            "926"
+          ],
+          "ans": 3,
+          "sol": "Testing $\\text{Middle} = \\text{First} \\pmod{\\text{Last}}$: 918 ($1=1$), 835 ($3=3$), 734 ($3=3$), whereas 926 gives $9 \\bmod 6 = 3 \\neq 2$.",
+          "shortcut": "Check remainders mentally: $9\\bmod 8 = 1$ (OK), $8\\bmod 5 = 3$ (OK), $7\\bmod 4 = 3$ (OK), $9\\bmod 6 = 3 \\neq 2$ (FAIL) -> Mark D."
+        },
+        {
+          "id": "D34_R20",
+          "subject": "Reasoning",
+          "topic": "Scheduling Puzzle",
+          "subTopic": "Four-Day City Workshop Schedule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Four technical workshops are scheduled on Monday, Tuesday, Wednesday, and Thursday across Kochi, Thrissur, Kozhikode, and Kannur (one city per day): (1) Thrissur's workshop is immediately before Kozhikode's. (2) Kochi's workshop is not on Monday. (3) Kannur's workshop is on Thursday. Which city hosts on Wednesday?",
+          "opts": [
+            "Thrissur",
+            "Kozhikode",
+            "Kochi",
+            "Kannur"
+          ],
+          "ans": 2,
+          "sol": "With Thursday fixed as Kannur, the consecutive block (Thrissur, Kozhikode) takes Mon-Tue or Tue-Wed. Excluding Kochi from Monday forces Kochi=Wednesday, Thrissur=Monday, and Kozhikode=Tuesday.",
+          "shortcut": "Kannur=Thu leaves Mon-Tue-Wed for [Thrissur, Kozhikode] + Kochi. Since Kochi != Mon, Kochi MUST take Wed (forcing Thrissur=Mon, Kozhikode=Tue)!"
+        },
+        {
+          "id": "D34_R21",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Plot 724-D, Jubilee Tech Park Phase XIV, Madhapur, Hyderabad (TS) - 500081'",
+          "opts": [
+            "Plot 724-D, Jubilee Tech Park Phase XVI, Madhapur, Hyderabad (TS) - 500081",
+            "Plot 724-D, Jubliee Tech Park Phase XIV, Madhapur, Hyderabad (TS) - 500081",
+            "Plot 724-D, Jubilee Tech Park Phase XIV, Madhapur, Hyderabad (TS) - 500018",
+            "Plot 724-D, Jubilee Tech Park Phase XIV, Madhapur, Hyderabad (TS) - 500081"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase XIV, Jubilee, and PIN 500081 respectively. Option D is identical.",
+          "shortcut": "A swaps `XVI`, B transposes `il` (`Jubliee`), C swaps PIN (`500018`) -> only D matches identically."
+        },
+        {
+          "id": "D34_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "After a retail chain installed citrus aroma diffusers near store entrances in October, weekend customer footfall jumped 29%. Executives credited the citrus scent directly. Which fact most weakens their claim?",
+          "opts": [
+            "The aroma diffusers consumed minimal electricity per outlet.",
+            "Throughout October, the chain advertised a massive 50% festive clearance sale across all stores.",
+            "Store staff liked the fresh citrus fragrance near entry doors.",
+            "Weekend store operating hours stayed unchanged in October."
+          ],
+          "ans": 1,
+          "sol": "Running an advertised 50% festive clearance sale during October offers a far stronger economic driver for the 29% surge in weekend shoppers than aroma diffusers.",
+          "shortcut": "Spot the massive concurrent price confounder: an advertised 50% festive clearance sale across every outlet in the exact same month (B)."
+        },
+        {
+          "id": "D34_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: A highway authority replaced printed paper toll slips with instant SMS receipts to reduce paper waste at busy expressway plazas. Assumptions: I. Switching to SMS receipts can measurably lower paper consumption at toll plazas. II. Zero vehicles pass through expressway toll plazas.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "The transition presupposes measurable paper savings via digital receipts (I is implicit), whereas Assumption II directly contradicts the premise.",
+          "shortcut": "Switching to SMS receipts to cut waste presupposes lower paper usage (I), while II contradicts busy expressway plazas -> A."
+        },
+        {
+          "id": "D34_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Forged Tender Certificate Governance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During technical evaluation of a district hospital equipment tender, you verify with the issuing agency that the lowest bidder submitted a forged ISO quality certificate. What is the most ethical course of action?",
+          "opts": [
+            "Overlook the forged certificate because the bid price is the lowest.",
+            "Disqualify the bid strictly per tender conditions, document the verified forgery in the official evaluation minutes, and initiate blacklisting/legal action through prescribed channels.",
+            "Ask the bidder privately to submit a different certificate next week.",
+            "Cancel the entire hospital equipment tender without recording the forgery."
+          ],
+          "ans": 1,
+          "sol": "Allowing fraudulent quality certifications into hospital procurement endangers patients and violates GFR rules; disqualification, documentation, and debarment uphold public integrity.",
+          "shortcut": "Document forgery in healthcare procurement is zero-tolerance: disqualify per rules + record verified proof + initiate statutory debarment (B)."
+        },
+        {
+          "id": "D34_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Festival Fair Fire Safety",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "During a crowded civic fair, a loose LPG hose at a temporary food stall catches a small open flame near families walking past. As safety duty officer, what is your immediate best response?",
+          "opts": [
+            "Pour buckets of water blindly onto the pressurized gas flame while visitors crowd closer.",
+            "Remain calm, clear visitors upwind immediately, shut off the cylinder regulator valve safely or deploy a dry-chemical/CO2 fire extinguisher, and summon the on-site fire tender.",
+            "Run away without alerting adjacent stall operators.",
+            "Film the flame on your phone to attach to tomorrow's report."
+          ],
+          "ans": 1,
+          "sol": "Pressurized LPG fires require clearing bystanders upwind, cutting fuel supply at the regulator or using an appropriate Class B/C extinguisher, and alerting emergency fire responders immediately.",
+          "shortcut": "Immediate evacuation upwind + cut gas supply / use proper dry-powder or CO2 extinguisher + summon fire brigade (B)."
+        }
+      ]
+    }
+  ]
+}

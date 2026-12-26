@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_32",
+  "title": "Daily Reasoning Set 32",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_32",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D32_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (-2, +4)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'PROTOCOL' is coded as 'NVMXMGMP'. Following the exact same pattern, how will 'STANDARD' be coded?",
+          "opts": [
+            "QXYRBEPH",
+            "QXYRBEQH",
+            "QXZRBEPH",
+            "RXYRBEPH"
+          ],
+          "ans": 0,
+          "sol": "Applying alternating shifts $(-2, +4)$ cyclically to STANDARD: S-2=Q, T+4=X, A-2=Y, N+4=R, D-2=B, A+4=E, R-2=P, D+4=H, yielding QXYRBEPH.",
+          "shortcut": "Odd slots $-2$ (cyclic), even slots $+4$: check slot 1 (`S-2=Q`, kills D), slot 3 (`A-2=Y`, kills C), slot 7 (`R-2=P`, kills B) -> `QXYRBEPH`."
+        },
+        {
+          "id": "D32_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from L",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through K are written in UPPERCASE, while from L(12) onwards letters alternate lowercase and UPPERCASE (A..K, l, M, n, O, ...; e.g., 'PLATFORM' -> 'plAtFOrM'). How will 'COMPUTER' be written?",
+          "opts": [
+            "COMpUtEr",
+            "COMpUTEr",
+            "CoMpUtEr",
+            "COMpUtER"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of COMPUTER: C(3)->C, O(15,odd)->O, M(13,odd)->M, P(16,even)->p, U(21,odd)->U, T(20,even)->t, E(5)->E, R(18,even)->r = COMpUtEr.",
+          "shortcut": "Rule: A-K UPPER; from L(12) onward, EVEN rank = lowercase, ODD rank = UPPER! Check O(15,odd->`O`), M(13,odd->`M`), P(16,even->`p`), U(21,odd->`U`), T(20,even->`t`), R(18,even->`r`) -> `COMpUtEr`."
+        },
+        {
+          "id": "D32_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Minus-Triple-Linear Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the next number in the series: 20, 22, 40, 92, 202, ?",
+          "opts": [
+            "390",
+            "400",
+            "410",
+            "420"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences follow $n^3 - 3n$ for $n = 2, 3, 4, 5, 6$: $20+2=22$, $22+18=40$, $40+52=92$, $92+110=202$, and $202 + 198 = 400$.",
+          "shortcut": "Spot $n^3 - 3n$ in differences: $+2 (8-6)$, $+18 (27-9)$, $+52 (64-12)$, $+110 (125-15)$. Next diff $= 6^3 - 18 = 198 \\implies 202 + 198 = 400$!"
+        },
+        {
+          "id": "D32_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 9, 16, 45, 27, 315, 40, 2835, 55, ?",
+          "opts": [
+            "72",
+            "28350",
+            "31185",
+            "34020"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+11, +13, +15$. Odd positions follow $9\\times 5=45$, $45\\times 7=315$, $315\\times 9=2835$, so next odd term is $2835 \\times 11 = 31185$.",
+          "shortcut": "Odd slots multiply by $5, 7, 9, 11$: $2835 \\times 11 = 28350 + 2835 = 31185$!"
+        },
+        {
+          "id": "D32_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Weighted Difference of Squares Number Set",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the number set sharing the exact same relationship as (4, 5, 23) and (5, 6, 39):",
+          "opts": [
+            "(7, 8, 79)",
+            "(7, 8, 83)",
+            "(7, 8, 87)",
+            "(6, 7, 63)"
+          ],
+          "ans": 1,
+          "sol": "Both reference sets satisfy $c = 3a^2 - b^2$. Testing options, only (7, 8, 83) satisfies $3(7^2) - 8^2 = 147 - 64 = 83$.",
+          "shortcut": "Rule $3a^2 - b^2 = c$: $3(16) - 25 = 23$, $3(25) - 36 = 39$. Check B: $3(49) - 64 = 147 - 64 = 83$!"
+        },
+        {
+          "id": "D32_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the sequence 'WXZWXYWXVWXZWXUWXTW', how many 'X's are immediately preceded by 'W' and NOT immediately followed by 'Z'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning all six `WX` pairs excludes the two `WXZ` triples, leaving WXY, WXV, WXU, and WXT — exactly 4 matches.",
+          "shortcut": "Chunk on `WX`: `WXZ`(no), `WXY`(1), `WXV`(2), `WXZ`(no), `WXU`(3), `WXT`(4) -> Total = 4."
+        },
+        {
+          "id": "D32_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'PLANETS' are arranged in reverse alphabetical order from left to right, how many letters remain in their exact original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 1,
+          "sol": "Sorting PLANETS in descending alphabetical order produces T-S-P-N-L-E-A. Comparing slot-by-slot against P-L-A-N-E-T-S shows only 'N' at position 4 remains unchanged.",
+          "shortcut": "Stack `P L A N E T S` over `T S P N L E A`: only slot 4 (`N`) matches -> Count = 1!"
+        },
+        {
+          "id": "D32_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Minus Four-Times Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [8, 10, 12]; Row 2 = [5, 7, 9]; Row 3 = [44, 72, ?].",
+          "opts": [
+            "104",
+            "108",
+            "112",
+            "116"
+          ],
+          "ans": 1,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1})^2 - 4(\\text{Row 2})$. For Column 3, $12^2 - 4(9) = 144 - 36 = 108$.",
+          "shortcut": "Compare $(\\text{Row 1})^2$ against Row 3: $64-44=20 (=4\\times 5)$, $100-72=28 (=4\\times 7)$. Thus Col 3 $= 12^2 - 4(9) = 144 - 36 = 108$!"
+        },
+        {
+          "id": "D32_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 10, 9, 13, 18]; Row 2: [5, 17, 15, 22, 30]; Row 3: [4, 13, 12, 17, 24]; Row 4: [6, 19, 18, 25, 36]; Row 5: [7, 23, 21, 29, 42].",
+          "opts": [
+            "Columns I, III and V",
+            "Columns I, II and V",
+            "Columns I, III and IV",
+            "Columns II, III and V"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col III} = 3 \\times \\text{Col I}$ and $\\text{Col V} = 6 \\times \\text{Col I}$, whereas Columns II and IV vary irregularly. Thus Columns I, III, and V are linked.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col III = 9 ($\\times 3$) and Col V = 18 ($\\times 6$). Verify Row 2 (5 -> 15, 30) -> Columns I, III and V."
+        },
+        {
+          "id": "D32_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (n-2)^2 + 2",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three of the four number pairs obey the exact same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "10, 66",
+            "13, 123",
+            "16, 198",
+            "19, 295"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : (n - 2)^2 + 2$. For Option D, $17^2 + 2 = 291 \\neq 295$, making (19, 295) the odd pair.",
+          "shortcut": "Recognize $(n - 2)^2 + 2$: $8^2+2=66$, $11^2+2=123$, $14^2+2=198$. For 19: $17^2 + 2 = 291 \\neq 295$ -> Mark D!"
+        },
+        {
+          "id": "D32_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 120 \\div 10 \\times 7 + 19 - 11$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "8,232",
+            "8,280",
+            "8,316",
+            "8,400"
+          ],
+          "ans": 2,
+          "sol": "Original $X = 12(7) + 8 = 92$. New $X = 120(10)(7) + 8 = 8,408$. Increase $= 8,408 - 92 = 8,316$.",
+          "shortcut": "Ignore `+ 19 - 11` (cancels out!). Delta $= (120 \\times 10 - 120 \\div 10) \\times 7 = (1200 - 12) \\times 7 = 1188 \\times 7 = 8,316$!"
+        },
+        {
+          "id": "D32_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(617)^{59} \\times (724)^{42} \\times (813)^{37}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 1,
+          "sol": "Individual unit digits are $7^{59} \\equiv 3$, $4^{42} \\equiv 6$, and $3^{37} \\equiv 3$. Product $3 \\times 6 \\times 3 = 54$ ends in 4.",
+          "shortcut": "Cyclicity check: $7^{59\\bmod 4} = 7^3 \\to 3$; $4^{\\text{even}} \\to 6$; $3^{37\\bmod 4} = 3^1 \\to 3$. Multiply: $3 \\times 6 \\times 3 = 54 \\to 4$!"
+        },
+        {
+          "id": "D32_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Tool",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 240 analysts, 102 use Excel, 94 use SQL, and 86 use PowerBI. Exactly 34 use Excel & SQL, 30 use SQL & PowerBI, 32 use Excel & PowerBI, and 16 use all three. How many analysts use ONLY ONE of these three tools?",
+          "opts": [
+            "130",
+            "134",
+            "138",
+            "142"
+          ],
+          "ans": 2,
+          "sol": "Only Excel $= 102 - (34+32-16) = 52$; Only SQL $= 94 - (34+30-16) = 46$; Only PowerBI $= 86 - (30+32-16) = 40$. Sum $= 52 + 46 + 40 = 138$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (102+94+86) - 2(34+30+32) + 48 = 282 - 192 + 48 = 138$!"
+        },
+        {
+          "id": "D32_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Leap-Crossing Day",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 25 October 2027 is a Monday, what day of the week will 18 May 2029 be?",
+          "opts": [
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "ans": 2,
+          "sol": "From 25 Oct 2027 to 25 Oct 2028 spans 366 days (+2 odd days -> Wednesday). Remaining days to 18 May 2029 = $6+30+31+31+28+31+30+18 = 205$ days $= 29(7) + 2$ odd days. Wednesday $+ 2$ days = Friday.",
+          "shortcut": "25 Oct 2027 (Mon) -> 25 Oct 2028 crosses 29 Feb 2028 (+2 odd days = Wed). Odd days 25 Oct 2028 to 18 May 2029: Oct(6)+Nov(2)+Dec(3)+Jan(3)+Feb(0)+Mar(3)+Apr(2)+May(18->4) $= 23 \\equiv 2$. Wed + 2 = Friday!"
+        },
+        {
+          "id": "D32_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts R, S, T, U, V, W, X sit in a straight row facing North: (1) V sits exactly in the middle. (2) Two sit between V and S, with S to the right of V. (3) W sits immediately to the left of S. (4) R sits 2nd to the left of V. (5) T sits at an extreme end. (6) U is not adjacent to W. Who sits 3rd to the right of R?",
+          "opts": [
+            "U",
+            "V",
+            "X",
+            "W"
+          ],
+          "ans": 2,
+          "sol": "Locking slots 1-7 sequentially yields T(1)-R(2)-U(3)-V(4)-X(5)-W(6)-S(7). Three seats right of R(2) is X(5).",
+          "shortcut": "7 slots: V=4 -> S=7 -> W=6 -> R=2 -> T=1. Remaining slots 3 and 5: U not adjacent to W(6) forces U=3 and X=5 -> Row `T-R-U-V-X-W-S`. 3rd right of R(2) is slot 5 = X!"
+        },
+        {
+          "id": "D32_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few pistons are valves. 2. No valve is a gasket. 3. All gaskets are seals. Conclusions: I. Some pistons are not gaskets. II. All pistons being valves is a possibility. III. Some seals are not valves.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, pistons that are valves cannot be gaskets (I follows); 'only a few' precludes all pistons being valves (II fails); gaskets inside seals are excluded from valves, proving III.",
+          "shortcut": "'Only a few pistons are valves' kills II immediately. Disjointness of Valves & Gaskets proves pistons-in-valves aren't gaskets (I TRUE) and seals-containing-gaskets aren't valves (III TRUE) -> B."
+        },
+        {
+          "id": "D32_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $C > D \\ge E = F \\ge G$ and $H < I \\le G = J$. Conclusions: I. $D > H$; II. $F > J$; III. $F = J$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both chains yields $C > D \\ge E = F \\ge G = J \\ge I > H$, establishing $D > H$ (I) definitely while guaranteeing exactly one of $F > J$ (II) or $F = J$ (III).",
+          "shortcut": "Merge at G: $C > D \\ge E = F \\ge G = J \\ge I > H$. Strict `>` confirms $D > H$ (I TRUE). Non-strict $F \\ge J$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D32_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Male Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (A, B, C, D, E, F) containing two married couples: A is the father of C and D; B is the mother-in-law of E; C is the only son of A; D is the unmarried sister of C; E is the wife of C; and F is the son of E. How many MALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 1,
+          "sol": "Genders: A=Male (father), B=Female (mother-in-law, wife of A), C=Male (only son), D=Female (sister), E=Female (wife), F=Male (son). Total males = 3.",
+          "shortcut": "Couple 1 = A(M)-B(F); Couple 2 = C(M)-E(F); unmarried D(F) and son F(M). Males = A, C, F -> 3!"
+        },
+        {
+          "id": "D32_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a highway authority installed green reflective road studs along a 40-km expressway stretch, night-time fatal collisions dropped 34% over six months. Officials credited the green studs directly. Which fact most weakens their claim?",
+          "opts": [
+            "The reflective studs remained visible even during light drizzle.",
+            "During the exact same six months, highway police activated automated speed-enforcement gantries and round-the-clock sobriety checkpoints along that 40-km stretch.",
+            "Truck drivers appreciated the brighter lane outlines.",
+            "Toll rates along the expressway stayed unchanged."
+          ],
+          "ans": 1,
+          "sol": "Deploying automated speed gantries and sobriety checkpoints directly curtails speeding and drunk driving, offering a far stronger cause for the 34% drop in fatal collisions.",
+          "shortcut": "Spot the massive concurrent enforcement confounder: automated speed cameras + sobriety checkpoints along that exact stretch in the same 6 months (B)."
+        },
+        {
+          "id": "D32_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Mandatory digital e-stamping cut average urban property-deed registration time from 14 days to 1 day, although contested ancestral inheritance transfers still require civil court verification. Inferences: I. Digital e-stamping substantially accelerated routine property registrations. II. Civil courts no longer hear any ancestral inheritance disputes.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Cutting routine registration wait times from 14 days to 1 day confirms Inference I, whereas continued court review for contested inheritance directly contradicts Inference II.",
+          "shortcut": "14 days -> 1 day validates I; 'still require civil court verification' directly disproves II -> A."
+        },
+        {
+          "id": "D32_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: A metro corporation doubled its electric-bus charging depots over two years, yet private two-wheeler registrations across the city rose 12% annually. Conclusions: I. Expanding bus charging depots alone does not automatically curb private two-wheeler growth unless frequent last-mile bus routes and reliable timetables match commuter needs. II. Electric buses carried zero passengers over those two years.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Doubling charging depots without curbing private two-wheelers indicates infrastructure alone cannot shift commuters without high-frequency, reliable last-mile service (I follows); II is unsupported.",
+          "shortcut": "Extreme claim 'carried zero passengers' kills II; I cleanly reconciles depot expansion with continued private scooter growth -> A."
+        },
+        {
+          "id": "D32_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward on Payout Spike",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During a treasury audit review, your Finance Secretary sharply questions a sudden Rs. 50 lakh spike in district solar-pump subsidies this month. You verify the surge occurred solely because a backlog of prior-quarter claims cleared together after a delayed technical verification batch. What is the best response?",
+          "opts": [
+            "Argue defensively that the Finance Secretary should check technical logs before questioning your unit.",
+            "Calmly present the verified quarter-wise reconciliation showing the exact cleared backlog, confirm overall annual outlays remain within budget, and propose smoothing verification cutoffs to prevent future spikes.",
+            "Defer half the cleared farmer subsidies artificially to next month to flatten the graph.",
+            "Stay silent and leave the variance unexplained."
+          ],
+          "ans": 1,
+          "sol": "Effective financial upward management resolves leadership scrutiny through clear reconciliation without delaying rightful farmer disbursements or being defensive.",
+          "shortcut": "Calm factual backlog reconciliation + budget-cap confirmation + preventive cutoff fix (B)."
+        },
+        {
+          "id": "D32_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Fire Safety Certification Integrity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Twenty-four hours before the grand inauguration of a newly constructed 800-seat public auditorium, your fire-safety inspection reveals a padlocked rear emergency exit and unpressurized overhead sprinklers. Event organizers plead for a temporary NOC so VIP schedules are not disrupted. What is the most ethical action?",
+          "opts": [
+            "Withhold the fire-safety NOC immediately, issue a formal written defect order requiring unlocked panic-bar exits and certified sprinkler pressure re-testing before any public entry, and brief senior authorities promptly.",
+            "Grant a temporary one-day NOC if organizers station two guards near the locked door.",
+            "Sign the NOC now and inspect the sprinklers next month.",
+            "Ask a junior inspector to sign the clearance on your behalf."
+          ],
+          "ans": 0,
+          "sol": "Packing 800 citizens into an auditorium with a locked exit and dry sprinklers risks catastrophic loss of life; enforcing mandatory compliance prior to clearance is an absolute ethical duty.",
+          "shortcut": "Public crowd life-safety allows zero compromise: withhold NOC + formal defect notice + certified fix & pressure retest + escalate cleanly (A)."
+        },
+        {
+          "id": "D32_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Cross-Unit Schema Deadlock",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Disputes between the field-survey team and data-governance unit over household-ID validation formats have stalled monthly ration-card portability updates for five days. As programme coordinator, what is your best action?",
+          "opts": [
+            "Suspend ration-card portability across the state indefinitely.",
+            "Convene both leads together to lock one canonical ID-validation specification, deploy an automated pre-upload format checker, and enforce a fixed monthly cut-off SLA.",
+            "Upload unvalidated field records directly into production without checks.",
+            "Issue public warning notices blaming both units."
+          ],
+          "ans": 1,
+          "sol": "Aligning field and governance units around a single machine-validated schema restores timely citizen food-security updates while safeguarding data integrity.",
+          "shortcut": "Canonical shared spec + automated pre-upload checker + fixed cut-off SLA (B) eliminates recurring format friction."
+        },
+        {
+          "id": "D32_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Agri-Drone Grant",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Agri-Drone Custom Hiring Grant Rules: (i) Registered FPO operating >= 3 years; (ii) At least 150 farmer members; (iii) Certified DGCA remote pilot on payroll. Exception A: Meets (i) and (iii), having 100-149 members AND located in a rainfed drought-prone block -> Refer to State Agri Panel. Exception B: Meets (ii) and (iii), operating 2 years AND women-led FPO -> Refer to Nodal Officer. Case: 'Narmada Mahila FPO' has operated for 2 years, has 180 farmer members, employs a certified DGCA remote pilot, and is women-led. Decision?",
+          "opts": [
+            "Approve grant directly",
+            "Reject application",
+            "Refer to State Agri Panel",
+            "Refer to Nodal Officer"
+          ],
+          "ans": 3,
+          "sol": "Narmada Mahila FPO fulfills criteria (ii) and (iii) and satisfies both conditions of Exception B (2 years of operation plus women-led governance), requiring referral to the Nodal Officer.",
+          "shortcut": "Tick rules: (ii) 180 >= 150 YES, (iii) DGCA pilot YES, (i) 2 yrs < 3 yrs NO -> 2 yrs + women-led triggers Exception B -> Nodal Officer (D)!"
+        }
+      ]
+    }
+  ]
+}

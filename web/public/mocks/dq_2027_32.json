@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_32",
+  "title": "Daily Quant Set 32",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_32",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D32_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Algebraic Successive Discounts",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "A merchant prices an item such that after granting two successive discounts of $x\\%$ and $1.2x\\%$ on the marked price, he earns a net profit of $x\\%$ on the cost price. If $MP:CP = 50:21$, find the value of $x$.",
+          "opts": [
+            "15",
+            "20",
+            "25",
+            "30"
+          ],
+          "ans": 2,
+          "sol": "Let $t = x/100$. Equating $\\frac{50}{21}(1 - t)(1 - 1.2t) = 1 + t$ gives $60t^2 - 131t + 29 = 0 \\implies (4t - 1)(15t - 29) = 0$. Since $1.2t < 1$, the unique valid root is $t = 0.25 \\implies x = 25$.",
+          "shortcut": "Option-plug in 10 seconds! Try $x = 25$ (discounts 25% & 30%): $\\frac{50}{21} \\times \\frac{3}{4} \\times \\frac{7}{10} = \\frac{5}{4} = 1.25$ ($+25\\%$ profit!). Instant match!"
+        },
+        {
+          "id": "D32_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Double Dishonest Trader with Discount",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "A dishonest wholesaler procures 1,440 g for the price of 1,000 g, delivers only 900 g for every 1,000 g billed, and offers a 15% discount on labelled cost per kg. Find his exact net profit percentage.",
+          "opts": [
+            "32%",
+            "34%",
+            "36%",
+            "40%"
+          ],
+          "ans": 2,
+          "sol": "Actual CP/g $= \\frac{1000}{1440} = \\frac{25}{36}$ and SP/g $= \\frac{850}{900} = \\frac{17}{18}$. Net ratio $= \\frac{17/18}{25/36} = \\frac{34}{25} = 1.36$, giving 36% profit.",
+          "shortcut": "Chain factors: $\\frac{1440}{1000} \\times \\frac{1000}{900} \\times \\frac{85}{100} = 1.6 \\times 0.85 = 1.36 \\implies 36\\%$ profit!"
+        },
+        {
+          "id": "D32_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Same SP Equal Profit/Loss Percent",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A dealer sells two precision printers for Rs. 21,600 each, gaining 20% on one and losing 20% on the other. Determine the dealer's overall gain or loss.",
+          "opts": [
+            "Loss of Rs. 1,600",
+            "Loss of Rs. 1,800",
+            "Profit of Rs. 1,800",
+            "No profit, no loss"
+          ],
+          "ans": 1,
+          "sol": "$\\text{CP}_1 = 21600/1.20 = 18,000$ and $\\text{CP}_2 = 21600/0.80 = 27,000$. Total CP $= 45,000$ vs Total SP $= 43,200$, yielding a net loss of Rs. 1,800.",
+          "shortcut": "Equal $+20\\%/-20\\%$ on equal SP ALWAYS gives $\\frac{20^2}{100} = 4\\%$ net loss ($\\text{SP} = 96\\%$ of CP)! Total SP $= 43,200 = 96\\% \\implies 1\\% = 450 \\implies 4\\%\\text{ loss} = \\text{Rs. } 1,800$!"
+        },
+        {
+          "id": "D32_Q04",
+          "subject": "Quant",
+          "topic": "Ratio and Percentages",
+          "subTopic": "Three-Sibling Shopping Expenditure",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three siblings A, B, and C jointly hold Rs. 1,43,000. They spend 30%, 25%, and 20% of their individual amounts respectively, leaving remaining amounts in the ratio 28:36:44. How much money did C have initially?",
+          "opts": [
+            "Rs. 48,000",
+            "Rs. 52,000",
+            "Rs. 55,000",
+            "Rs. 60,000"
+          ],
+          "ans": 2,
+          "sol": "$0.70A=28k \\implies A=40k$; $0.75B=36k \\implies B=48k$; $0.80C=44k \\implies C=55k$. Total $143k = 1,43,000 \\implies k = 1,000$, so $C = \\text{Rs. } 55,000$.",
+          "shortcut": "Divide remaining parts by retention fractions ($\\frac{7}{10}, \\frac{3}{4}, \\frac{4}{5}$): $A=40, B=48, C=55$! Sum $= 143$ parts $= 1,43,000 \\implies C = \\text{Rs. } 55,000$!"
+        },
+        {
+          "id": "D32_Q05",
+          "subject": "Quant",
+          "topic": "Ratio and Percentages",
+          "subTopic": "Warehouse Stock Transfer",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Depots A and B hold stocks in the ratio 6:7, with defect rates of 5% in A and 10% in B. If $\\frac{2}{7}$ of B's stock (maintaining its 10% defect rate) is transferred to A, find the new ratio of non-defective items in A to those remaining in B.",
+          "opts": [
+            "3:2",
+            "5:3",
+            "7:4",
+            "8:5"
+          ],
+          "ans": 1,
+          "sol": "With $A=600, B=700$, initial non-defective stocks are $0.95(600)=570$ and $0.90(700)=630$. Transferring 200 items shifts 180 good items, yielding $750:450 = 5:3$.",
+          "shortcut": "Set $A=600, B=700$. Good items: $A=570, B=630$. Move $\\frac{2}{7}$ of B (200 items, 180 good): New A good $= 570+180 = 750$; New B good $= 630-180 = 450$. Ratio $750:450 = 5:3$!"
+        },
+        {
+          "id": "D32_Q06",
+          "subject": "Quant",
+          "topic": "Mixtures and Replacement",
+          "subTopic": "Double Water Plus Pure Solute Replacement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 40,
+          "q": "A 750-litre tank holds a 45% brine solution. First, 150 litres is removed and replaced with pure water; this exact water replacement is repeated once more. Next, 150 litres of the resulting solution is removed and replaced with 150 litres of pure liquid salt solute. Find the final salt percentage.",
+          "opts": [
+            "41.44%",
+            "42.24%",
+            "43.04%",
+            "44.04%"
+          ],
+          "ans": 2,
+          "sol": "Initial salt $= 337.5$ L. After two 150 L water replacements: $337.5(0.8)^2 = 216$ L. Removing 150 L ($20\\%$) leaves $172.8$ L; adding 150 L pure salt gives $322.8$ L out of 750 L $= 43.04\\%$.",
+          "shortcut": "Percentage chain! Every 150/750 = 20% swap multiplies by $0.8$; final swap adds $+20\\%$ pure salt: $45(0.8)^3 + 20 = 45(0.512) + 20 = 23.04 + 20 = 43.04\\%$!"
+        },
+        {
+          "id": "D32_Q07",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Three-Slab Progressive Income Tax",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Annual earnings up to Rs. 6,00,000 are tax-exempt (0%), Rs. 6,00,000 to Rs. 16,00,000 are taxed at 10%, and earnings above Rs. 16,00,000 are taxed at 25%. If total annual tax paid is Rs. 4,50,000, what percentage of gross income is paid as tax?",
+          "opts": [
+            "14.0%",
+            "14.5%",
+            "15.0%",
+            "16.0%"
+          ],
+          "ans": 2,
+          "sol": "Tax on Rs. 6-16L $= \\text{Rs. } 1,00,000$. Excess tax $= 4,50,000 - 1,00,000 = \\text{Rs. } 3,50,000 = 25\\%$ of excess income -> excess $= \\text{Rs. } 14,00,000$. Gross $= 30,00,000$; rate $= 15.0\\%$.",
+          "shortcut": "In lakhs: Slab 2 (10L at 10%) $= 1.0$. Excess tax $= 4.5 - 1.0 = 3.5$ at 25% ($\\frac{1}{4}$) -> excess income $= 14$L -> Gross $= 30$L. Rate $= \\frac{4.5}{30} = 15.0\\%$!"
+        },
+        {
+          "id": "D32_Q08",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Quarterly Compounding Exact Two Decimals",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 52,
+          "q": "Calculate the exact compound interest earned on Rs. 62,500 invested at 8% per annum for 1 year, compounded quarterly.",
+          "opts": [
+            "Rs. 5,000.00",
+            "Rs. 5,102.01",
+            "Rs. 5,152.01",
+            "Rs. 5,204.02"
+          ],
+          "ans": 2,
+          "sol": "Quarterly rate $r = 2\\%$ for $n = 4$ quarters. $A = 62,500(1.02)^4 = 62,500(1.08243216) = \\text{Rs. } 67,652.01$, so CI $= \\text{Rs. } 5,152.01$.",
+          "shortcut": "Pascal `4, 6, 4, 1` at 2% per quarter! Sequential 2% slices of 62,500: $s_1=1250, s_2=25, s_3=0.50, s_4=0.01$. Multiply: $5000 + 150 + 2 + 0.01 = \\text{Rs. } 5,152.01$!"
+        },
+        {
+          "id": "D32_Q09",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Strict Boundary Minimum Full Years",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Rs. 1,00,000 is invested at 9% per annum compounded annually. What is the MINIMUM number of complete years required for the accumulated amount to reach AT LEAST Rs. 1,29,510?",
+          "opts": [
+            "2 years",
+            "3 years",
+            "4 years",
+            "5 years"
+          ],
+          "ans": 2,
+          "sol": "After 3 years, $A_3 = 1,00,000(1.09)^3 = \\text{Rs. } 1,29,502.90 < 1,29,510$ (strictly insufficient). After 4 years, $A_4 = \\text{Rs. } 1,41,158.16 \\ge 1,29,510$, requiring 4 complete years.",
+          "shortcut": "Check 3 years carefully: $(1.09)^3 = 1.295029 \\implies \\text{Rs. } 1,29,502.90$, falling Rs. 7.10 SHORT of 'AT LEAST Rs. 1,29,510'! Minimum full years MUST be 4!"
+        },
+        {
+          "id": "D32_Q10",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Variable 3-Year Multi-Frequency CI",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 55,
+          "q": "Rs. 80,000 is invested for 3 years under variable compounding: 15% p.a. compounded annually in Year 1, 12% p.a. compounded half-yearly in Year 2, and 5% p.a. compounded annually in Year 3. Find the exact compound interest earned.",
+          "opts": [
+            "Rs. 27,840.00",
+            "Rs. 28,249.76",
+            "Rs. 28,539.76",
+            "Rs. 28,939.76"
+          ],
+          "ans": 2,
+          "sol": "$A = 80000 \\times 1.15 \\times (1.06)^2 \\times 1.05 = 92000 \\times 1.1236 \\times 1.05 = 1,03,371.20 \\times 1.05 = \\text{Rs. } 1,08,539.76$. Compound Interest $= 1,08,539.76 - 80,000 = \\text{Rs. } 28,539.76$.",
+          "shortcut": "Step cleanly! Yr 1 ($+15\\%$): 92,000. Yr 2 ($6\\%$ twice $= 1.1236$): $92,000(1 + 0.12 + 0.0036) = 92,000 + 11,040 + 331.20 = 1,03,371.20$. Yr 3 ($+5\\% = +\\frac{1}{20}$): $+5,168.56 \\implies 1,08,539.76$. Subtract 80,000 -> Rs. 28,539.76!"
+        },
+        {
+          "id": "D32_Q11",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Leaving After Start and Before Finish",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A, B, and C complete a job individually in 24, 36, and 72 days. All three start together; A leaves after 6 days, and B leaves 3 days before completion. Find total days taken to complete the job.",
+          "opts": [
+            "18 days",
+            "19 days",
+            "20 days",
+            "21 days"
+          ],
+          "ans": 2,
+          "sol": "Let total duration be $D$: $3(6) + 2(D-3) + 1(D) = 72 \\implies 18 + 3D - 6 = 72 \\implies 3D = 60 \\implies D = 20$ days.",
+          "shortcut": "LCM=72 (rates 3, 2, 1). Remove A's 6 days ($-18$), add B's missing 3 days ($+6$): $60 / (B+C = 3) = 20$ days!"
+        },
+        {
+          "id": "D32_Q12",
+          "subject": "Quant",
+          "topic": "Boats and Streams",
+          "subTopic": "Simultaneous Upstream-Downstream",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "A motorboat covers 48 km upstream and 64 km downstream in 10 hours, and covers 64 km upstream and 48 km downstream in 11 hours. Find the speed of the stream.",
+          "opts": [
+            "3 km/h",
+            "4 km/h",
+            "5 km/h",
+            "6 km/h"
+          ],
+          "ans": 1,
+          "sol": "Solving $\\frac{48}{u} + \\frac{64}{d} = 10$ and $\\frac{64}{u} + \\frac{48}{d} = 11$ yields $u = 8$ km/h and $d = 16$ km/h. Stream speed $= \\frac{16 - 8}{2} = 4$ km/h.",
+          "shortcut": "HCF Hit-and-Trial: $\\text{HCF}(64, 48) = 16 \\implies d = 16$ km/h (4h & 3h). Remaining upstream times 6h (48 km) and 8h (64 km) BOTH give $u = 8$ km/h! Stream $= \\frac{16 - 8}{2} = 4$ km/h!"
+        },
+        {
+          "id": "D32_Q13",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Direct Common Tangent",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two circles of radii 35 cm and 15 cm have their centres 52 cm apart. Find the length of their direct common tangent.",
+          "opts": [
+            "44 cm",
+            "46 cm",
+            "48 cm",
+            "50 cm"
+          ],
+          "ans": 2,
+          "sol": "Direct common tangent $= \\sqrt{d^2 - (r_1 - r_2)^2} = \\sqrt{52^2 - 20^2} = \\sqrt{2304} = 48$ cm.",
+          "shortcut": "$r_1 - r_2 = 20$, $d = 52$ -> scaled triplet $(5, 12, 13) \\times 4$ gives 48 cm instantly!"
+        },
+        {
+          "id": "D32_Q14",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Secant-Tangent Power of a Point",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "From external point P, tangent $PT = 30$ cm and secant PAB meets the circle at A and B with $PA = 18$ cm. Find chord length AB.",
+          "opts": [
+            "28 cm",
+            "30 cm",
+            "32 cm",
+            "50 cm"
+          ],
+          "ans": 2,
+          "sol": "By Secant-Tangent Theorem, $30^2 = 18(18 + AB) \\implies 18 + AB = 50 \\implies AB = 32$ cm.",
+          "shortcut": "$PB = 900 / 18 = 50$ cm -> subtract $PA=18 \\implies AB = 32$ cm (skip trap D = 50!)."
+        },
+        {
+          "id": "D32_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Right Triangle R + r",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A triangle has side lengths 36 cm, 77 cm, and 85 cm. Find the sum of its circumradius ($R$) and inradius ($r$).",
+          "opts": [
+            "54.5 cm",
+            "55.5 cm",
+            "56.5 cm",
+            "57.5 cm"
+          ],
+          "ans": 2,
+          "sol": "Since $36^2 + 77^2 = 7225 = 85^2$, $R = 42.5$ cm and $r = (36+77-85)/2 = 14$ cm, giving $R + r = 56.5$ cm.",
+          "shortcut": "Triplet $(36, 77, 85)$ is right-angled! Golden Identity $R + r = \\frac{a + b}{2} = \\frac{36 + 77}{2} = 56.5$ cm!"
+        },
+        {
+          "id": "D32_Q16",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Hexagonal Tiling with 6% Breakage",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 50,
+          "q": "A 30 sq m hall floor is paved using regular hexagonal tiles of side 12 cm each. If 6% of purchased tiles break during installation, find the minimum whole number of tiles to purchase. (Take $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "844",
+            "849",
+            "854",
+            "860"
+          ],
+          "ans": 2,
+          "sol": "Area per tile $= \\frac{3\\sqrt{3}}{2}(144) = 374.112$ sq cm. Effective area $= 374.112 \\times 0.94 = 351.66528$ sq cm. Minimum tiles $= \\lceil 300000 / 351.66528 \\rceil = 854$.",
+          "shortcut": "Tile $= 216(1.732) = 374.11$ sq cm; usable $= 0.94(374.11) = 351.67$. Estimate $3,00,000 / 351.67 \\approx 853.08 \\implies$ ceiling 854!"
+        },
+        {
+          "id": "D32_Q17",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Hemispherical Bowl Costing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "The inner diameter of a hemispherical metallic bowl is 63 cm. Find the cost of tin-plating its inner curved surface at Rs. 12 per sq cm. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "Rs. 72,468",
+            "Rs. 73,656",
+            "Rs. 74,844",
+            "Rs. 76,120"
+          ],
+          "ans": 2,
+          "sol": "Inner radius $r = \\frac{63}{2}$ cm. Inner CSA $= 2\\pi r^2 = 2 \\times \\frac{22}{7} \\times \\frac{3969}{4} = 6,237$ sq cm. Total cost $= 6,237 \\times 12 = \\text{Rs. } 74,844$.",
+          "shortcut": "Keep $r = \\frac{63}{2}$: $\\text{Cost} = 2(\\frac{22}{7})(\\frac{63}{2})(\\frac{63}{2})(12) = 11 \\times 9 \\times 63 \\times 12 = 99 \\times 756 = 75,600 - 756 = \\text{Rs. } 74,844$!"
+        },
+        {
+          "id": "D32_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Sphere Recast into Cylinders",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A solid metallic sphere of radius 18 cm is melted and recast into identical solid cylinders of radius 3 cm and height 12 cm. How many cylinders are formed?",
+          "opts": [
+            "54",
+            "64",
+            "72",
+            "81"
+          ],
+          "ans": 2,
+          "sol": "Number of cylinders $= \\frac{\\frac{4}{3}\\pi(18)^3}{\\pi(3)^2(12)} = \\frac{7776}{108} = 72$.",
+          "shortcut": "Cancel $\\pi$: $N = \\frac{\\frac{4}{3}(18)(18)(18)}{9 \\times 12} = \\frac{4(6)(324)}{108} = 24 \\times 3 = 72$ cylinders!"
+        },
+        {
+          "id": "D32_Q19",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Sec-Tan Identity System",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If $\\sec\\theta + \\tan\\theta = 11$ for an acute angle $\\theta$, find the exact value of $(61\\sin\\theta - 61\\cos\\theta)$.",
+          "opts": [
+            "45",
+            "47",
+            "49",
+            "51"
+          ],
+          "ans": 2,
+          "sol": "From $\\sec\\theta + \\tan\\theta = 11$ and $\\sec\\theta - \\tan\\theta = \\frac{1}{11}$, adding gives $\\sec\\theta = \\frac{61}{11} \\implies \\cos\\theta = \\frac{11}{61}$ and $\\sin\\theta = \\frac{60}{61}$. Thus $61\\sin\\theta - 61\\cos\\theta = 60 - 11 = 49$.",
+          "shortcut": "Shortcut $\\sin\\theta = \\frac{k^2-1}{k^2+1} = \\frac{120}{122} = \\frac{60}{61} \\implies \\cos\\theta = \\frac{11}{61}$. Compute $60 - 11 = 49$!"
+        },
+        {
+          "id": "D32_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Opposite Sides)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "From the top of a 150 m tall lighthouse, the angles of depression of two ships on OPPOSITE sides of the lighthouse in line with its base are 30 degrees and 45 degrees. Find the distance between the two ships. (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "109.8 m",
+            "259.8 m",
+            "409.8 m",
+            "418.2 m"
+          ],
+          "ans": 2,
+          "sol": "Distances from base are $150\\cot 30^\\circ = 259.8$ m and $150\\cot 45^\\circ = 150$ m. Since the ships lie on opposite sides, total distance $= 259.8 + 150 = 409.8$ m.",
+          "shortcut": "OPPOSITE sides = ADD horizontal distances: $150(\\sqrt{3} + 1) = 150(2.732) = 409.8$ m (skip same-side trap A!)."
+        },
+        {
+          "id": "D32_Q21",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Linear System Inconsistency Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "For which exact real value(s) of $k$ does the linear system $kx + 81y = 243$ and $4x + ky = 54$ have NO solution?",
+          "opts": [
+            "$k = 18$ only",
+            "$k = -18$ only",
+            "$k = 18$ or $k = -18$",
+            "$k = 0$ only"
+          ],
+          "ans": 1,
+          "sol": "No solution requires $\\frac{k}{4} = \\frac{81}{k} \\neq \\frac{243}{54}$. Only $k = -18$ gives $-\\frac{9}{2} = -\\frac{9}{2} \\neq \\frac{9}{2}$; $k = +18$ produces coincident lines.",
+          "shortcut": "$k^2 = 324 \\implies k = \\pm 18$. Check against $\\frac{243}{54} = \\frac{9}{2}$: $k = +18$ gives $\\frac{18}{4} = \\frac{9}{2}$ (INFINITE solutions!), whereas $k = -18$ gives $-\\frac{9}{2} \\neq \\frac{9}{2}$ (NO solution!) -> B."
+        },
+        {
+          "id": "D32_Q22",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "Divisibility by 72",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If the 8-digit number $684x571y$ is completely divisible by 72, find the exact value of $(6x + 5y)$.",
+          "opts": [
+            "24",
+            "26",
+            "28",
+            "30"
+          ],
+          "ans": 2,
+          "sol": "Divisibility by 8 requires $71y$ divisible by 8 $\\implies y = 2$. Digit sum $= 33 + x$ divisible by 9 $\\implies x = 3$ uniquely. Thus $6x + 5y = 18 + 10 = 28$.",
+          "shortcut": "Div by 8 on `71y`: `712 = 8 * 89`, uniquely $y = 2$! Cast out 9s: $(4+5)+(8+1) = 0$, leftover $6+7+2+x = 15+x \\implies x = 3$ (18). Compute $6(3) + 5(2) = 28$!"
+        },
+        {
+          "id": "D32_Q23",
+          "subject": "Quant",
+          "topic": "Number System (Conceptual)",
+          "subTopic": "Sum of Consecutive Integers Property",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "The sum of ANY five consecutive integers is ALWAYS divisible by which largest guaranteed positive integer?",
+          "opts": [
+            "2",
+            "3",
+            "5",
+            "10"
+          ],
+          "ans": 2,
+          "sol": "Letting the middle integer be $n$, the sum of five consecutive integers equals $5n$, which is always a multiple of 5 (and equals 5 itself for $-1, 0, 1, 2, 3$, ruling out any larger universal divisor).",
+          "shortcut": "Write as $(n-2)+(n-1)+n+(n+1)+(n+2) = 5n$! Plug $n=1 \\to 5$ (kills 2, 3, and 10) -> Answer = 5!"
+        },
+        {
+          "id": "D32_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Perpendicular Line Y-Intercept",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A straight line passes through $(16, -5)$ and is perpendicular to $8x + 3y = 11$. Find its y-intercept.",
+          "opts": [
+            "-13",
+            "-11",
+            "11",
+            "-9"
+          ],
+          "ans": 1,
+          "sol": "Slope of $8x + 3y = 11$ is $-\\frac{8}{3}$, so perpendicular slope is $\\frac{3}{8}$. Line through $(16, -5)$: $3x - 8y = 88$. At $x = 0$, y-intercept $= -11$.",
+          "shortcut": "Swap coefficients & flip middle sign: $3x - 8y = k$. Plug $(16, -5)$: $k = 48 + 40 = 88$. Set $x = 0 \\implies -8y = 88 \\implies y = -11$!"
+        },
+        {
+          "id": "D32_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Portfolio Weighted Return",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "An investor allocates Rs. 3,60,000 across five assets A, B, C, D, E: 25% is placed in Asset A, and the remaining capital is split equally among B, C, D, and E. Their 1-year returns are A=16%, B=8%, C=10%, D=12%, E=14%. Find total annual profit.",
+          "opts": [
+            "Rs. 42,900",
+            "Rs. 43,500",
+            "Rs. 44,100",
+            "Rs. 44,700"
+          ],
+          "ans": 2,
+          "sol": "Asset A receives $25\\%$ of $3,60,000 = \\text{Rs. } 90,000$ (profit Rs. 14,400). Remaining Rs. 2,70,000 splits into Rs. 67,500 each across B, C, D, E, earning $5,400 + 6,750 + 8,100 + 9,450 = \\text{Rs. } 29,700$. Total profit $= \\text{Rs. } 44,100$.",
+          "shortcut": "Sum equal-weight returns B-E first (`8+10+12+14 = 44%`)! A $= 90,000 \\times 16\\% = 14,400$; B-E slice $= 67,500 \\times 44\\% = 29,700$. Total $= 14,400 + 29,700 = \\text{Rs. } 44,100$!"
+        }
+      ]
+    }
+  ]
+}

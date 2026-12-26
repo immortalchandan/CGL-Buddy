@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_31",
+  "title": "Daily Reasoning Set 31",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_31",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D31_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'PLATINUM' is written as '16laTIN21M'. Following the exact same pattern, how will 'SPECTRUM' be written?",
+          "opts": [
+            "19peCTR21M",
+            "19PEctr21M",
+            "19peCTR20M",
+            "18peCTR21M"
+          ],
+          "ans": 0,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (S=19, U=21), positions 2-3 become lowercase (pe), and positions 4-6 and 8 stay uppercase (CTR, M), yielding 19peCTR21M.",
+          "shortcut": "Pos 1 & 7 convert to alphabet ranks (`S=19`, `U=21`, kills C & D); pos 2-3 lowercase (`pe`), pos 4-6 & 8 UPPER (`CTR`, `M`, kills B) -> `19peCTR21M`."
+        },
+        {
+          "id": "D31_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Double-Apply Alternating Shift Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a code language, 'BRIDGE' is coded as 'DOKAIB'. Using the exact same coding rule, how will 'DOKAIB' be coded?",
+          "opts": [
+            "BRIDGE",
+            "FLMXKY",
+            "FLMYKY",
+            "FMMXKY"
+          ],
+          "ans": 1,
+          "sol": "Odd positions shift $+2$ and even positions shift $-3$ cyclically. Applying this forward to DOKAIB produces F-L-M-X-K-Y = FLMXKY.",
+          "shortcut": "Rule is alternating $+2, -3$ (`B+2=D, R-3=O, I+2=K, D-3=A, G+2=I, E-3=B`). Apply $+2, -3$ forward to `DOKAIB` (don't decode!): $D+2=F, O-3=L, K+2=M, A-3=X, I+2=K, B-3=Y$ -> `FLMXKY`."
+        },
+        {
+          "id": "D31_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Even-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 4, 15, 24, 24, 192, 35, 1920, 48, ?",
+          "opts": [
+            "63",
+            "21120",
+            "23040",
+            "24960"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+9, +11, +13$. Odd positions follow $4\\times 6=24$, $24\\times 8=192$, $192\\times 10=1920$, so next odd term is $1920 \\times 12 = 23040$.",
+          "shortcut": "Odd slots multiply by $6, 8, 10, 12$: $1920 \\times 12 = 19200 + 3840 = 23040$!"
+        },
+        {
+          "id": "D31_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Quadratic Difference Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the next number in the series: 5, 13, 24, 40, 63, ?",
+          "opts": [
+            "93",
+            "95",
+            "97",
+            "99"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences obey $n^2 + 7$ for $n = 1, 2, 3, 4, 5$: $+8, +11, +16, +23, +32$. Hence $63 + 32 = 95$.",
+          "shortcut": "Differences: $+8, +11, +16, +23$ (second diffs $+3, +5, +7$, next $+9 \\implies +32$!). Add $63 + 32 = 95$."
+        },
+        {
+          "id": "D31_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Complete the letter-cluster series: ZCM, VFK, RII, NLG, ?",
+          "opts": [
+            "JOE",
+            "JNE",
+            "JOF",
+            "IOE"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift by $-4, +3, -2$: N->J, L->O, G->E, yielding JOE.",
+          "shortcut": "Shifts $(-4, +3, -2)$: $N(14)-4=J(10)$ (kills D), $L(12)+3=O(15)$ (kills B), $G(7)-2=E(5)$ (kills C) -> JOE."
+        },
+        {
+          "id": "D31_R06",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Shifted-Product Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [2, 4, 6]; Row 2 = [5, 7, 4]; Row 3 = [40, 70, ?].",
+          "opts": [
+            "44",
+            "48",
+            "52",
+            "56"
+          ],
+          "ans": 1,
+          "sol": "Every column satisfies $\\text{Row 3} = (\\text{Row 1} + 6) \\times \\text{Row 2}$. For Column 3, $(6 + 6) \\times 4 = 48$.",
+          "shortcut": "Divide Row 3 by Row 2: $40/5 = 8 (=2+6)$, $70/7 = 10 (=4+6)$. Thus Col 3 $= (6+6) \\times 4 = 48$."
+        },
+        {
+          "id": "D31_R07",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [2, 8, 7, 12, 11]; Row 2: [5, 20, 18, 30, 27]; Row 3: [3, 12, 11, 18, 17]; Row 4: [6, 24, 23, 36, 31]; Row 5: [4, 16, 15, 24, 23].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, II and V",
+            "Columns I, III and IV",
+            "Columns II, III and IV"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col II} = 4 \\times \\text{Col I}$ (8, 20, 12, 24, 16) and $\\text{Col IV} = 6 \\times \\text{Col I}$ (12, 30, 18, 36, 24), while Columns III and V vary irregularly. Thus Columns I, II, and IV are linked.",
+          "shortcut": "Row 1 (Col I = 2): exact multiples are Col II = 8 ($\\times 4$) and Col IV = 12 ($\\times 6$). Verify Row 2 (5 -> 20, 30) -> Columns I, II and IV."
+        },
+        {
+          "id": "D31_R08",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+6)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three of the four number pairs follow the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "11, 187",
+            "14, 280",
+            "17, 391",
+            "20, 516"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n(n+6)$. In Option D, $20(26) = 520$, not 516, making (20, 516) the odd pair.",
+          "shortcut": "Divide second by first: $187/11=17, 280/14=20, 391/17=23$ (all $n + 6$). For 20: $20 \\times 26 = 520 \\neq 516$ -> Mark D."
+        },
+        {
+          "id": "D31_R09",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If '#' means $+$, '@' means $-$, '$' means $\\times$, and '%' means $\\div$, evaluate: [(252 % 14) $ (12 # 5)] @ [(27 $ 4) # (135 % 9)].",
+          "opts": [
+            "179",
+            "183",
+            "187",
+            "191"
+          ],
+          "ans": 1,
+          "sol": "Substituting operators gives $[(252 \\div 14) \\times (12 + 5)] - [(27 \\times 4) + (135 \\div 9)] = [18 \\times 17] - [108 + 15] = 306 - 123 = 183$.",
+          "shortcut": "Left bracket $= 18 \\times 17 = 306$; Right bracket $= 108 + 15 = 123$. Subtract: $306 - 123 = 183$."
+        },
+        {
+          "id": "D31_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Product-Triple Digit Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid three-digit passcodes (ABC) obey the rule: $A \\times B = 3 \\times C$. Identify the INCONSISTENT passcode.",
+          "opts": [
+            "366",
+            "468",
+            "636",
+            "547"
+          ],
+          "ans": 3,
+          "sol": "In 366, 468, and 636, the product of the first two digits equals triple the last digit; in 547, $5(4) = 20$ whereas $3(7) = 21$.",
+          "shortcut": "Check $A \\times B$ vs $3C$: `366` ($18=18$), `468` ($24=24$), `636` ($18=18$), `547` ($5 \\times 4 = 20 \\neq 21$) -> Mark D."
+        },
+        {
+          "id": "D31_R11",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exclusive Subject",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a batch of 190 students, 80 study Math, 72 study Statistics, and 68 study Economics. Exactly 28 study Math & Statistics, 22 study Statistics & Economics, 24 study Math & Economics, and 11 study all three. How many study ONLY Statistics?",
+          "opts": [
+            "29",
+            "31",
+            "33",
+            "35"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only Statistics}) = n(S) - [n(M \\cap S) + n(S \\cap E) - n(M \\cap S \\cap E)] = 72 - (28 + 22 - 11) = 33$.",
+          "shortcut": "Extract Statistics numbers only: $72 - (28 + 22 - 11) = 72 - 39 = 33$."
+        },
+        {
+          "id": "D31_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "OR-AND Work Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 16 men or 24 women can complete a job in 35 days, in how many days will 12 men and 12 women together complete the same job?",
+          "opts": [
+            "24 days",
+            "26 days",
+            "28 days",
+            "30 days"
+          ],
+          "ans": 2,
+          "sol": "$16M = 24W \\implies 2M = 3W \\implies 12W = 8M$. Combined group $= 12M + 8M = 20M$. Time $= \\frac{16 \\times 35}{20} = 28$ days.",
+          "shortcut": "OR-AND Formula: $\\frac{35}{\\frac{12}{16} + \\frac{12}{24}} = \\frac{35}{0.75 + 0.50} = \\frac{35}{1.25} = 28$ days!"
+        },
+        {
+          "id": "D31_R13",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Clockwise Angle from Hour Hand",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the exact angle measured CLOCKWISE from the hour hand to the minute hand at 3:54 PM.",
+          "opts": [
+            "153 degrees",
+            "201 degrees",
+            "207 degrees",
+            "213 degrees"
+          ],
+          "ans": 2,
+          "sol": "At 3:54 PM, the hour hand is at $3(30) + 54(0.5) = 117^\\circ$ and the minute hand is at $54(6) = 324^\\circ$, sweeping $324^\\circ - 117^\\circ = 207^\\circ$ clockwise.",
+          "shortcut": "Minute $= 6(54) = 324^\\circ$; Hour $= 90 + 27 = 117^\\circ$. Clockwise sweep $= 324 - 117 = 207^\\circ$ (skip reflex complement trap A = 153!)."
+        },
+        {
+          "id": "D31_R14",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A six-faced cube numbered 121 to 126 shows View 1: Top=122, Front=125, Right=124; View 2: Top=122, Front=124, Right=126. Which face lies opposite to 125?",
+          "opts": [
+            "121",
+            "123",
+            "124",
+            "126"
+          ],
+          "ans": 3,
+          "sol": "Keeping Top fixed at 122 and rotating View 1 by 90 degrees clockwise moves Right(124) to Front and Back to Right(126). Thus Back=126 lies opposite Front=125.",
+          "shortcut": "Two shared faces (122 and 124) immediately pair the remaining visible faces 125 and 126 as opposites."
+        },
+        {
+          "id": "D31_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Suite 316-C, Sapphire Towers Phase XIV, Gachibowli, Hyderabad (TS) - 500032'",
+          "opts": [
+            "Suite 316-C, Sapphire Towers Phase XVI, Gachibowli, Hyderabad (TS) - 500032",
+            "Suite 316-C, Saphire Towers Phase XIV, Gachibowli, Hyderabad (TS) - 500032",
+            "Suite 316-C, Sapphire Towers Phase XIV, Gachibowli, Hyderabad (TS) - 500023",
+            "Suite 316-C, Sapphire Towers Phase XIV, Gachibowli, Hyderabad (TS) - 500032"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase XIV, Sapphire, and PIN 500032 respectively. Option D is identical.",
+          "shortcut": "A swaps `XVI`, B drops a `p` (`Saphire`), C swaps PIN (`500023`) -> only D matches identically."
+        },
+        {
+          "id": "D31_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Outer Superset",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few cables are wires. 2. All wires are conductors. Conclusions: I. All cables being conductors is a possibility. II. All cables being wires is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Statement 1 implies some cables are not wires, making Conclusion II impossible. Because conductors can enclose both wires and all cables without violating either premise, Conclusion I follows.",
+          "shortcut": "'Only a few cables are wires' kills 'All cables inside wires' (II FALSE), but NEVER stops all cables sitting inside the LARGER superset 'conductors' (I TRUE) -> A!"
+        },
+        {
+          "id": "D31_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Merged Two-Chain Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statements: $F > G \\ge H = I \\ge J$ and $K < L \\le I$. Conclusions: I. $G > K$; II. $L \\le H$; III. $F = L$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Combining both statements at $I$ yields $F > G \\ge H = I \\ge L > K$, establishing I and II while disproving III ($F > L$).",
+          "shortcut": "Merge at I: $F > G \\ge H = I \\ge L > K$. Strict `>` validates $G > K$ (I) and kills $F = L$ (III); non-strict chain validates $H \\ge L$ (II) -> A."
+        },
+        {
+          "id": "D31_R18",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Six officers P, Q, R, S, T, U sit in a straight row facing North: (1) S sits 2nd from the left end. (2) Exactly two sit between S and P. (3) T sits immediately to the left of S. (4) Q sits at an extreme end. (5) R is not adjacent to P. Who sits 2nd to the right of R?",
+          "opts": [
+            "U",
+            "P",
+            "Q",
+            "S"
+          ],
+          "ans": 1,
+          "sol": "Locking clues sequentially to slots 1-6 yields T(1)-S(2)-R(3)-U(4)-P(5)-Q(6). Two positions right of R(3) is P(5).",
+          "shortcut": "6 slots: S=2 -> P=5 -> T=1 -> Q=6. Remaining slots 3 & 4: R not adjacent to P(5) forces R=3 and U=4 -> Row `T-S-R-U-P-Q`. 2nd right of R(3) is slot 5 = P!"
+        },
+        {
+          "id": "D31_R19",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Coded Family Expression",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 'A + B' = father, 'A - B' = mother, 'A * B' = brother, and 'A / B' = sister, how is G related to K in 'G * H - J / K'?",
+          "opts": [
+            "Father",
+            "Paternal uncle",
+            "Maternal uncle",
+            "Brother"
+          ],
+          "ans": 2,
+          "sol": "Since J is sister of K and H is mother of J, H is also mother of K. Because G is brother of H, G is K's maternal uncle.",
+          "shortcut": "G is brother of H, H is mother of J (sister of K -> H is mother of K) -> mother's brother = Maternal uncle (C)."
+        },
+        {
+          "id": "D31_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "After a university library placed lavender aroma diffusers across reading rooms in November, daily quiet-study hours rose 25%. Librarians credited the lavender aroma directly. Which fact most weakens their conclusion?",
+          "opts": [
+            "Students noticed the faint floral fragrance on entering the reading hall.",
+            "The university's semester-end final examinations were scheduled throughout November and early December.",
+            "Diffuser refills cost less than Rs. 2,000 per month.",
+            "Library seating capacity remained identical throughout the year."
+          ],
+          "ans": 1,
+          "sol": "Semester-end final examinations naturally drive a sharp surge in silent library study hours, providing a far stronger cause than lavender diffusers.",
+          "shortcut": "Spot the massive concurrent academic calendar confounder: final exams occurring in the exact same month (B)."
+        },
+        {
+          "id": "D31_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: The municipal water utility is offering free acoustic leak-detection surveys to gated residential societies to curb treated-water loss. Assumptions: I. Societies informed of underground leaks are likely to repair them once located. II. Zero residential societies currently receive piped water.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "Free diagnostic leak surveys achieve water savings only if housing societies proceed with repairs once leaks are pinpointed (I is implicit); Assumption II is absurd.",
+          "shortcut": "Locating leaks only cuts wastage if societies actually act to fix them (I), while II contradicts offering leak surveys -> A."
+        },
+        {
+          "id": "D31_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement A: Heavy unseasonal rainfall flooded coastal salt pans across Gujarat during peak April harvesting. Statement B: Wholesale industrial and edible salt prices rose 19% across national trading hubs in May. Identify the relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of independent causes"
+          ],
+          "ans": 0,
+          "sol": "Flooding Gujarat's primary salt-producing pans during peak harvest curtailed supply, directly driving wholesale salt prices higher the following month; hence A causes B.",
+          "shortcut": "April flooding of Gujarat salt pans (A) cuts national salt harvest and directly pushes May wholesale prices up 19% (B) -> A causes B."
+        },
+        {
+          "id": "D31_R23",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Candidate Screening",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A coastal marine wildlife unit needs a field veterinary responder experienced in stabilizing live stranded dolphins and whales along open beaches. Who is the strongest candidate?",
+          "opts": [
+            "Alok, 10 years running an urban small-breed pet grooming salon",
+            "Meenakshi, 4 years leading coastal cetacean stranding rescues and triage with a marine biology institute",
+            "Rohan, university gold medallist in marine insurance",
+            "Kavita, freelance ocean-wildlife sketch artist"
+          ],
+          "ans": 1,
+          "sol": "Four years of hands-on coastal stranding triage for whales and dolphins directly fulfills the unit's emergency veterinary criteria.",
+          "shortcut": "Exact marine cetacean emergency triage domain match uniquely selects Meenakshi (B)."
+        },
+        {
+          "id": "D31_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Vendor Billing Discrepancy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "While clearing quarterly maintenance invoices, you detect an accidental Rs. 18,000 arithmetic overcharge submitted by a long-standing civil contractor. What is the most appropriate course of action?",
+          "opts": [
+            "Pass the inflated bill quietly so maintenance timelines stay smooth.",
+            "Hold the Rs. 18,000 excess transparently, notify the contractor in writing to submit a corrected invoice, and log the audit adjustment cleanly.",
+            "Terminate the contractor permanently without seeking clarification.",
+            "Overwrite the contractor's signed invoice by hand without logging."
+          ],
+          "ans": 1,
+          "sol": "Public procurement governance corrects genuine arithmetic errors transparently by withholding the excess amount and logging a corrected invoice.",
+          "shortcut": "Transparent hold + formal corrected invoice + clean audit log (B) avoids laxity (A), tampering (D), and disproportionate penalty (C)."
+        },
+        {
+          "id": "D31_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Policy Rule Application",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Co-Working Hub Policy: A single day pass costs Rs. 400; a 5-day bundle costs Rs. 1,600; a 20-day bundle costs Rs. 5,600, UNLESS the buyer is a DPIIT-registered startup, which receives a flat 20% discount on any multi-day bundle. Scenario: A DPIIT-registered startup buys a 5-day bundle. What fee applies?",
+          "opts": [
+            "Rs. 1,200",
+            "Rs. 1,280",
+            "Rs. 1,440",
+            "Rs. 1,600"
+          ],
+          "ans": 1,
+          "sol": "Because a 5-day bundle is a multi-day bundle (Rs. 1,600) and the buyer is a DPIIT-registered startup, applying the 20% discount yields $1,600 \\times 0.80 = \\text{Rs. } 1,280$.",
+          "shortcut": "Base 5-day bundle = Rs. 1,600; DPIIT startup gets 20% off ($1600 \\times 0.80$) -> Rs. 1,280!"
+        }
+      ]
+    }
+  ]
+}
