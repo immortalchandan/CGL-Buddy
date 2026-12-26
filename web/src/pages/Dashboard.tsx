@@ -21,6 +21,7 @@ export function Dashboard() {
     streakFreezeCount = 0,
     tierMode,
     targetExamDate,
+    setTargetExamDate,
     targetTier2Cutoff = 325,
     setTargetTier2Cutoff,
     totalSolved,
@@ -44,6 +45,7 @@ export function Dashboard() {
   } = useAppStore();
 
   const [editingGoal, setEditingGoal] = useState(false);
+  const [editingDate, setEditingDate] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
   const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
   const [selectedHeatDate, setSelectedHeatDate] = useState<string | null>(null);
@@ -276,8 +278,38 @@ export function Dashboard() {
           <h1 className="text-[23px] font-bold sm:text-[26px]">
             {greetingForNow()}, {hunterName}
           </h1>
-          <p className="tabular-nums mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            <strong className="font-semibold" style={{ color: 'var(--text)' }}>{daysLeft} days</strong> to SSC CGL
+          <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-0 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            {editingDate ? (
+              <input
+                type="date"
+                autoFocus
+                defaultValue={targetExamDate}
+                aria-label="Target SSC CGL exam date"
+                onBlur={(e) => {
+                  if (e.target.value && e.target.value !== targetExamDate) {
+                    setTargetExamDate(e.target.value);
+                    emitToast(`Exam date updated to ${e.target.value}`, 'success');
+                  }
+                  setEditingDate(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setEditingDate(false);
+                  else if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+                }}
+                className="input-studio mr-1.5 px-2 py-0.5 text-xs tabular-nums"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditingDate(true)}
+                className="rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                style={{ color: 'var(--text)' }}
+                title={`Target date: ${targetExamDate} (click to edit)`}
+              >
+                {daysLeft} days
+              </button>
+            )}
+            <span className="ml-1">to SSC CGL</span>
             <span className="mx-2 opacity-40">·</span>
             <span>{tierMode === 'T2' ? 'Tier-2 mode' : 'Tier-1 mode'}</span>
             <span className="mx-2 opacity-40">·</span>
@@ -510,7 +542,8 @@ export function Dashboard() {
                 return (
                   <div
                     key={s.title}
-                    className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+                    onClick={() => navigate(s.to)}
+                    className="flex cursor-pointer items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
                     style={{
                       backgroundColor: s.done ? 'var(--success-bg)' : undefined,
                     }}
@@ -541,7 +574,10 @@ export function Dashboard() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => navigate(s.to)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(s.to);
+                      }}
                       className={`${isNext ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold`}
                     >
                       {s.cta}

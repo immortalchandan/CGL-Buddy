@@ -12,7 +12,15 @@ interface CmdItem {
   run: () => void;
 }
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CommandPalette({
+  open,
+  onClose,
+  onOpenShortcuts,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onOpenShortcuts?: () => void;
+}) {
   const navigate = useNavigate();
   const { cycleTheme, setTierMode, tierMode, solvedById = {} } = useAppStore();
   const [query, setQuery] = useState('');
@@ -63,6 +71,17 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         hint: 'Exam preset',
         run: () => setTierMode(tierMode === 'T1' ? 'T2' : 'T1'),
       },
+      ...(onOpenShortcuts
+        ? [
+            {
+              id: 'a-keys',
+              group: 'Action',
+              label: 'Keyboard Shortcuts',
+              hint: '?',
+              run: () => onOpenShortcuts(),
+            },
+          ]
+        : []),
     ];
     const solvedByTopic = new Map<string, number>();
     for (const [id, rec] of Object.entries(solvedById)) {
@@ -89,7 +108,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         it.group.toLowerCase().includes(q) ||
         (it.hint ?? '').toLowerCase().includes(q)
     ).slice(0, 16);
-  }, [query, navigate, cycleTheme, setTierMode, tierMode, solvedById]);
+  }, [query, navigate, cycleTheme, setTierMode, tierMode, solvedById, onOpenShortcuts]);
 
   if (!open) return null;
 

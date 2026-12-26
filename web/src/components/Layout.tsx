@@ -8,7 +8,6 @@ import {
   BookOpen,
   RotateCcw,
   BookMarked,
-  Flame,
   Search,
   Sun,
   Moon,
@@ -16,7 +15,6 @@ import {
   User,
   PanelLeftClose,
   PanelLeftOpen,
-  Keyboard,
   WifiOff,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -92,7 +90,6 @@ export function Layout() {
     cycleTheme,
     tierMode,
     setTierMode,
-    streak,
     hunterName,
     session,
     syncStatus,
@@ -378,11 +375,14 @@ export function Layout() {
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="btn-ghost inline-flex h-9 items-center gap-1.5 px-2 text-xs font-medium"
-              aria-label="Quick search (Ctrl+K)"
-              title="Quick search (Ctrl+K)"
+              className="btn-subtle inline-flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium md:w-[196px] md:justify-between"
+              aria-label="Search or jump (Ctrl+K)"
+              title="Search or jump (Ctrl+K)"
             >
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
+                <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden md:inline">Search…</span>
+              </span>
               <kbd
                 className="hidden rounded border px-1.5 py-0.5 font-sans text-[10px] font-medium md:inline"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
@@ -391,26 +391,7 @@ export function Layout() {
               </kbd>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setKeysOpen(true)}
-              className="btn-ghost hidden h-9 w-9 items-center justify-center sm:inline-flex"
-              aria-label="Keyboard shortcuts (?)"
-              title="Keyboard shortcuts (?)"
-            >
-              <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-
             <FocusTimer />
-
-            <div
-              className="hidden items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold tabular-nums sm:inline-flex"
-              style={{ color: 'var(--text-secondary)' }}
-              title="Daily streak"
-            >
-              <Flame className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-              <span>{streak}d</span>
-            </div>
 
             <div
               className="mx-0.5 inline-flex overflow-hidden rounded-full border p-0.5"
@@ -520,7 +501,11 @@ export function Layout() {
           );
         })}
       </nav>
-      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onOpenShortcuts={() => setKeysOpen(true)}
+      />
       <ShortcutModal open={keysOpen} onClose={() => setKeysOpen(false)} />
     </div>
   );

@@ -186,6 +186,7 @@ export function Mocks() {
   const [reviewSubj, setReviewSubj] = useState<string>('');
   const [hoverDot, setHoverDot] = useState<string | null>(null);
   const [histSort, setHistSort] = useState<'date' | 'score' | 'acc'>('date');
+  const [paperQuery, setPaperQuery] = useState('');
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
     try {
       const raw = localStorage.getItem(LAST_REPORT_KEY);
@@ -1260,6 +1261,21 @@ export function Mocks() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <div className="relative min-w-[160px] flex-1 sm:w-[190px] sm:flex-none">
+                <Search
+                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+                  style={{ color: 'var(--text-muted)' }}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Search mock papers"
+                  placeholder="Search papers…"
+                  value={paperQuery}
+                  onChange={(e) => setPaperQuery(e.target.value)}
+                  className="input-studio w-full py-1.5 pl-8 pr-2.5 text-[11.5px]"
+                />
+              </div>
               <div
                 className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
@@ -1319,6 +1335,7 @@ export function Mocks() {
               ))}
             </div>
           ) : (() => {
+            const tokens = paperQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
             const visibleEntries = mockIndex.filter((e) => {
               const tierOk =
                 tierFilter === 'ALL'
@@ -1331,11 +1348,16 @@ export function Mocks() {
                         ? e.patternGroup === 'REA-SPRINT'
                         : (e.tier ?? 'T1') === 'T1' && e.patternGroup !== 'QUANT-SPRINT' && e.patternGroup !== 'REA-SPRINT';
               if (!tierOk) return false;
+              if (tokens.length > 0) {
+                const hay = `${e.title} ${e.yearTag ?? ''} ${e.tier ?? 'T1'} ${e.patternGroup ?? ''}`.toLowerCase();
+                if (!tokens.every((tok) => hay.includes(tok))) return false;
+              }
               const solved = Boolean(bestByPaper.get(e.id) || bestByPaper.get(e.title));
               if (attemptFilter === 'ATTEMPTED') return solved;
               if (attemptFilter === 'UNATTEMPTED') return !solved;
               return true;
             });
+            const nextUnattempted = visibleEntries.find((e) => !bestByPaper.get(e.id) && !bestByPaper.get(e.title));
             if (visibleEntries.length === 0) {
               return (
                 <div className="px-4 py-12 text-center">
@@ -1354,6 +1376,7 @@ export function Mocks() {
                     onClick={() => {
                       setTierFilter('ALL');
                       setAttemptFilter('ALL');
+                      setPaperQuery('');
                     }}
                     className="btn-subtle mt-3 rounded-lg px-3 py-1.5 text-xs font-semibold"
                   >
@@ -1363,6 +1386,36 @@ export function Mocks() {
               );
             }
             return (
+            <>
+            {nextUnattempted && attemptFilter !== 'ATTEMPTED' && (
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6"
+                style={{ backgroundColor: 'var(--accent-bg)' }}
+              >
+                <span className="truncate font-medium" style={{ color: 'var(--text)' }}>
+                  <span className="mr-1.5 font-semibold" style={{ color: 'var(--accent)' }}>Up next</span>
+                  {nextUnattempted.title}
+                </span>
+                <button
+                  type="button"
+                  disabled={launching}
+                  onClick={async () => {
+                    setLaunching(true);
+                    try {
+                      setActivePaper(await loadCuratedPaper(nextUnattempted));
+                    } catch {
+                      setLaunchError('Failed to load mock paper.');
+                    } finally {
+                      setLaunching(false);
+                    }
+                  }}
+                  className="shrink-0 font-semibold transition-opacity hover:opacity-80"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Start now →
+                </button>
+              </div>
+            )}
             <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
               {visibleEntries.map((entry) => {
                   const best = bestByPaper.get(entry.id) ?? bestByPaper.get(entry.title);
@@ -1374,7 +1427,7 @@ export function Mocks() {
                   return (
                     <div
                       key={entry.id}
-                      className="flex h-full min-h-[116px] flex-col justify-between gap-2.5 border-b border-r border-[var(--border)] p-4 transition-colors hover:bg-[var(--surface-hover)] sm:p-5"
+                      className="flex h-full min-h-[108px] flex-col justify-between gap-2.5 border-b border-r border-[var(--border)] p-4 transition-colors hover:bg-[var(--surface-hover)] sm:p-5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
@@ -1382,14 +1435,6 @@ export function Mocks() {
                             <span className="text-[13px] font-semibold leading-snug" style={{ textWrap: 'balance' }}>
                               {entry.title}
                             </span>
-                            {isT2 && (
-                              <span
-                                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
-                              >
-                                Tier-2 · 150 Qs
-                              </span>
-                            )}
                             {best && (
                               <span
                                 className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
@@ -1419,10 +1464,12 @@ export function Mocks() {
                               </span>
                             )}
                           </div>
-                          <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
+                          <div className="mt-1 truncate text-xs" style={{ color: 'var(--text-muted)' }}>
                             {isSprint
-                              ? `${entry.curatedCount ?? 25} Qs · 15 min · +2 / −0.5`
-                              : `${entry.curatedCount ?? 100} Qs · ${(entry.yearTag || 'Tier-1').replace(/\s*·\s*\d+\s*Qs/i, '')}`}
+                              ? `${entry.curatedCount ?? 25} Qs · 15m`
+                              : isT2
+                                ? `${entry.curatedCount ?? 150} Qs · Tier-2`
+                                : `${entry.curatedCount ?? 100} Qs · Tier-1`}
                           </div>
                         </div>
                         <button
@@ -1438,20 +1485,20 @@ export function Mocks() {
                               setLaunching(false);
                             }
                           }}
-                          className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                          className={`${best ? 'btn-subtle' : 'btn-cta'} shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold`}
                         >
                           {best ? 'Retry' : 'Start'}
                         </button>
                       </div>
                       {!isSprint && (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Sectional:</span>
+                      <div className="flex flex-wrap items-center gap-1" role="group" aria-label={`Sectionals for ${entry.title}`}>
                         {secBtns.map(([subj, short]) => (
                           <button
                             key={subj}
                             type="button"
                             disabled={launching}
-                            title={`Launch ${subj} sectional mock`}
+                            aria-label={`${subj} sectional for ${entry.title}`}
+                            title={`${subj} sectional`}
                             onClick={async () => {
                               setLaunching(true);
                               setLaunchError(null);
@@ -1463,7 +1510,7 @@ export function Mocks() {
                                 setLaunching(false);
                               }
                             }}
-                            className="btn-subtle rounded-md px-2 py-0.5 text-[10.5px] font-semibold"
+                            className="btn-ghost rounded-md border border-[var(--border)] px-2 py-0.5 text-[11px] font-semibold"
                           >
                             {short}
                           </button>
@@ -1474,6 +1521,7 @@ export function Mocks() {
                   );
                 })}
             </div>
+            </>
             );
           })()}
         </section>

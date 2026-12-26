@@ -1627,16 +1627,24 @@ export function PracticePage() {
                           {ch.topic}
                         </span>
                         <span
-                          className="tabular-nums shrink-0 text-[11px] font-medium"
+                          className="tabular-nums inline-flex shrink-0 items-center gap-1 text-[11px] font-medium"
                           style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
                         >
                           {busy ? 'Loading…' : ch.total}
+                          {!busy && (
+                            <span
+                              className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
+                          )}
                         </span>
                       </div>
                       <div className="mt-3">
                         <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                          <span>{ch.solved} solved</span>
-                          <span>{pct}%</span>
+                          <span>{ch.solved > 0 ? `${ch.solved} solved` : 'Not started'}</span>
+                          <span>{ch.solved > 0 ? `${pct}%` : ''}</span>
                         </div>
                         <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                           <div

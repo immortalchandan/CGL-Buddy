@@ -311,6 +311,7 @@ interface AppStore extends LegacyCompatibleState {
   toggleFlagId: (id: string) => void;
   togglePinnedFormula: (key: string) => void;
   setTargetTier2Cutoff: (score: number) => void;
+  setTargetExamDate: (isoDate: string) => void;
   saveMockAttempt: (attempt: {
     id: string;
     title: string;
@@ -659,6 +660,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const clean = Math.max(200, Math.min(390, Math.round(score)));
     writeLegacyPatch({ targetTier2Cutoff: clean }, true);
     set({ targetTier2Cutoff: clean });
+  },
+
+  setTargetExamDate: (isoDate) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
+    writeLegacyPatch({ targetExamDate: isoDate }, true);
+    set({ targetExamDate: isoDate });
   },
 
   saveMockAttempt: (a) => {
