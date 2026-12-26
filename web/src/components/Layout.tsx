@@ -334,7 +334,7 @@ export function Layout() {
         </button>
         {!collapsed && (
           <div
-            className="mt-2 flex items-center justify-between px-1.5 text-[10.5px] tabular-nums"
+            className="mt-2 flex items-center justify-between px-1.5 text-xs tabular-nums"
             style={{ color: 'var(--text-muted)' }}
           >
             <span>v2 · 89 mocks</span>

@@ -658,7 +658,7 @@ export function Dashboard() {
                   <span>Today&apos;s target</span>
                   {targetPct >= 100 && (
                     <span
-                      className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                      className="rounded-full px-1.5 py-0.5 text-[11px] font-bold"
                       style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
                     >
                       Goal complete
@@ -692,7 +692,7 @@ export function Dashboard() {
               </svg>
             </div>
             <div>
-              <div className="mb-1.5 flex items-center justify-between text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+              <div className="mb-1.5 flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span>{activeHeatDay ? `${activeHeatDay.date}: ${activeHeatDay.count} Qs` : 'Last 14 days'}</span>
                 <span>{heatmapDays.reduce((s, d) => s + d.count, 0)} Qs</span>
               </div>
@@ -722,7 +722,7 @@ export function Dashboard() {
                   );
                 })}
               </div>
-              <div className="mt-1 flex items-center justify-between text-[10px]" style={{ color: 'var(--text-muted)' }}>
+              <div className="mt-1 flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span>14d ago</span>
                 <span>Today</span>
               </div>
@@ -800,7 +800,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="text-[10.5px] font-semibold hover:underline"
+                    className="text-xs font-semibold hover:underline"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}
@@ -811,7 +811,7 @@ export function Dashboard() {
                 <span>{hasMock ? `${projectedTier2} / 390` : '— / 390'}</span>
                 {mockTrendBadge && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 font-sans text-[9.5px] font-bold tabular-nums"
+                    className="rounded-full px-1.5 py-0.5 font-sans text-[11px] font-bold tabular-nums"
                     style={{
                       backgroundColor: mockTrendBadge.diff >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
                       color: mockTrendBadge.diff >= 0 ? 'var(--success)' : 'var(--danger)',

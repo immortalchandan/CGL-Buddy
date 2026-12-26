@@ -539,7 +539,7 @@ export function Mocks() {
                     </svg>
                     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                       <span className="tabular-nums text-[15px] font-bold leading-none">{pct}%</span>
-                      <span className="mt-0.5 text-[9.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                      <span className="mt-0.5 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                         score
                       </span>
                     </div>
@@ -567,10 +567,20 @@ export function Mocks() {
                       {report.correct} right · {report.wrong} wrong · {report.skipped} skipped · {report.accuracy}% accuracy · {report.avgSec}s/Q
                     </p>
                     {isT2Report && meritSecSum !== null && (
-                      <p className="tabular-nums mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        Paper-I merit: <strong style={{ color: 'var(--text)' }}>{meritSecSum.toFixed(1)}</strong> / 390
-                        {' · '}Qualifying Computer: <strong style={{ color: 'var(--text)' }}>{compMarks.toFixed(1)}</strong> / 60
-                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs tabular-nums">
+                        <span
+                          className="rounded-lg border px-2.5 py-1 font-medium"
+                          style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
+                        >
+                          Paper-I merit: <strong>{meritSecSum.toFixed(1)}</strong> / 390
+                        </span>
+                        <span
+                          className="rounded-lg border border-dashed px-2.5 py-1"
+                          style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                        >
+                          Qualifying Computer: <strong style={{ color: 'var(--text)' }}>{compMarks.toFixed(1)}</strong> / 60 (not in rank)
+                        </span>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -638,22 +648,26 @@ export function Mocks() {
                     : secAvgSec <= 50
                       ? 'var(--warning-bg)'
                       : 'var(--danger-bg)';
+              const paceWord = secAvgSec === null ? '' : secAvgSec <= 36 ? 'Fast' : secAvgSec <= 50 ? 'OK' : 'Slow';
               return (
-                <div key={s.name} className="studio-subcard p-3">
+                <div
+                  key={s.name}
+                  className={`studio-subcard p-3 ${s.subject === 'Computer' ? 'border-dashed' : ''}`}
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold">{shortLabel}</span>
                     {s.subject === 'Computer' ? (
-                      <span className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}>
+                      <span className="rounded px-1.5 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}>
                         Qual.
                       </span>
                     ) : (
                       secAvgSec !== null && (
                         <span
-                          className="tabular-nums rounded px-1.5 py-0.5 text-[9.5px] font-semibold"
+                          className="tabular-nums rounded px-1.5 py-0.5 text-[11px] font-semibold"
                           style={{ backgroundColor: timeBg, color: timeColor }}
                           title="Average time per attempted Q (Tier-1 benchmark: 36s)"
                         >
-                          {secAvgSec}s/Q
+                          {secAvgSec}s · {paceWord}
                         </span>
                       )
                     )}
@@ -718,13 +732,13 @@ export function Mocks() {
               : [['ST', 108], ['SC', 118], ['EWS', 134], ['OBC', 138], ['UR', 148]];
             const userPinPct = Math.max(1, Math.min(99, (scaledScore / scaleMax) * 100));
             return (
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 {/* Stacked 4-segment Speed Diagnostic Bar */}
                 <div className="studio-subcard space-y-2.5 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold">Pacing breakdown</span>
                     {skipSaveSec > 0 && (
-                      <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
                         2-round skip saves ~{Math.round(skipSaveSec)}s
                       </span>
                     )}
@@ -735,7 +749,7 @@ export function Mocks() {
                     {hurryMiss > 0 && <div style={{ width: `${(hurryMiss / bucketSum) * 100}%`, backgroundColor: 'var(--warning)' }} />}
                     {timeSink > 0 && <div style={{ width: `${(timeSink / bucketSum) * 100}%`, backgroundColor: 'var(--danger)' }} />}
                   </div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11.5px] sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                     {([
                       ['Fast & right (≤30s)', fastRight, 'var(--success)'],
                       ['Slow & right (>45s)', slowRight, 'var(--accent)'],
@@ -759,15 +773,15 @@ export function Mocks() {
                     <div className="font-semibold">
                       Est. percentile:{' '}
                       <span className="tabular-nums" style={{ color: 'var(--accent)' }}>~{estPctile}%ile</span>
-                      <span className="ml-2 text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>
-                        vs projected {isT2 ? 'Tier-2 Paper-I (390)' : 'Tier-1 (200)'} cutoffs
+                      <span className="ml-2 text-xs font-normal" style={{ color: 'var(--text-muted)' }}>
+                        vs {isT2 ? 'Paper-I (390)' : 'Tier-1 (200)'}
                       </span>
                     </div>
-                    <span className="tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="tabular-nums text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       You: {scaledScore.toFixed(1)} / {scaleMax}
                     </span>
                   </div>
-                  <div className="relative pb-4 pt-2">
+                  <div className="relative pb-2 pt-2">
                     <div className="relative h-2 w-full rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                       <div
                         className="h-full rounded-full transition-all"
@@ -804,16 +818,20 @@ export function Mocks() {
                         title={`Your score: ${scaledScore.toFixed(1)}`}
                       />
                     </div>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] tabular-nums">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
                       {cutoffs.map(([cat, req]) => {
                         const pass = scaledScore >= req;
+                        const gap = Math.round(scaledScore - req);
                         return (
                           <span
                             key={cat}
                             className="font-medium"
                             style={{ color: pass ? 'var(--success)' : 'var(--text-muted)' }}
                           >
-                            {cat} {req} {pass ? '✓' : ''}
+                            {cat} {req}{' '}
+                            <span className="text-[11px] font-semibold">
+                              {pass ? 'Cleared' : `(${gap})`}
+                            </span>
                           </span>
                         );
                       })}

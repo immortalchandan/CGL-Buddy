@@ -422,7 +422,7 @@ export function OwsPage() {
                 </div>
               )}
               <div
-                className="hidden items-center justify-center gap-3 border-t pt-2.5 text-[10.5px] lg:flex"
+                className="hidden items-center justify-center gap-3 border-t pt-2.5 text-xs lg:flex"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
               >
                 <span>Space Reveal</span>
