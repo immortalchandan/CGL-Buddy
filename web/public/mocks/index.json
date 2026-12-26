@@ -263,5 +263,52 @@
       "file": "mocks/dr_2027_10.json",
       "curatedCount": 25
     }
-  ]
+  ],
+  "scheduleAnchorDate": "2026-12-26",
+  "dailySchedule": {
+    "2026-12-26": {
+      "FULL": "cgl2027_t1_01",
+      "QUANT": "dq_2027_01",
+      "REASONING": "dr_2027_01"
+    },
+    "2026-12-27": {
+      "FULL": "cgl2027_t1_02",
+      "QUANT": "dq_2027_02",
+      "REASONING": "dr_2027_02"
+    },
+    "2026-12-28": {
+      "FULL": "cgl2027_t1_03",
+      "QUANT": "dq_2027_03",
+      "REASONING": "dr_2027_03"
+    },
+    "2026-12-29": {
+      "FULL": "cgl2027_t1_04",
+      "QUANT": "dq_2027_04",
+      "REASONING": "dr_2027_04"
+    },
+    "2026-12-30": {
+      "QUANT": "dq_2027_05",
+      "REASONING": "dr_2027_05"
+    },
+    "2026-12-31": {
+      "QUANT": "dq_2027_06",
+      "REASONING": "dr_2027_06"
+    },
+    "2027-01-01": {
+      "QUANT": "dq_2027_07",
+      "REASONING": "dr_2027_07"
+    },
+    "2027-01-02": {
+      "QUANT": "dq_2027_08",
+      "REASONING": "dr_2027_08"
+    },
+    "2027-01-03": {
+      "QUANT": "dq_2027_09",
+      "REASONING": "dr_2027_09"
+    },
+    "2027-01-04": {
+      "QUANT": "dq_2027_10",
+      "REASONING": "dr_2027_10"
+    }
+  }
 }

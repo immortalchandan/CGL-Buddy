@@ -78,17 +78,46 @@ export interface MockIndexEntry {
   curatedCount?: number;
 }
 
+export type DailyScheduleMap = Record<string, Partial<Record<DailyMode, string>>>;
+
+interface MockIndexPayload {
+  version?: string;
+  scheduleAnchorDate?: string;
+  dailySchedule?: DailyScheduleMap;
+  papers?: MockIndexEntry[];
+}
+
 let cachedIndex: MockIndexEntry[] | null = null;
+let cachedSchedule: DailyScheduleMap = {};
+let cachedAnchorDate = '2026-12-26';
 
-const MOCK_DATA_VERSION = 'v162';
+const MOCK_DATA_VERSION = 'v163';
 
-export async function loadMockIndex(): Promise<MockIndexEntry[]> {
-  if (cachedIndex) return cachedIndex;
+async function loadMockIndexPayload(): Promise<{ papers: MockIndexEntry[]; dailySchedule: DailyScheduleMap; anchorDate: string }> {
+  if (cachedIndex) {
+    return { papers: cachedIndex, dailySchedule: cachedSchedule, anchorDate: cachedAnchorDate };
+  }
   const res = await fetch(`./mocks/index.json?v=${MOCK_DATA_VERSION}`);
   if (!res.ok) throw new Error(`Could not load mock index (${res.status})`);
-  const data = (await res.json()) as { papers?: MockIndexEntry[] };
+  const data = (await res.json()) as MockIndexPayload;
   cachedIndex = Array.isArray(data.papers) ? data.papers : [];
-  return cachedIndex;
+  cachedSchedule = data.dailySchedule && typeof data.dailySchedule === 'object' ? data.dailySchedule : {};
+  cachedAnchorDate = typeof data.scheduleAnchorDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.scheduleAnchorDate)
+    ? data.scheduleAnchorDate
+    : '2026-12-26';
+  return { papers: cachedIndex, dailySchedule: cachedSchedule, anchorDate: cachedAnchorDate };
+}
+
+export async function loadMockIndex(): Promise<MockIndexEntry[]> {
+  const { papers } = await loadMockIndexPayload();
+  return papers;
+}
+
+function dayOffsetFromAnchor(dateStr: string, anchorStr: string): number {
+  const d = Date.parse(`${dateStr}T00:00:00Z`);
+  const a = Date.parse(`${anchorStr}T00:00:00Z`);
+  if (Number.isNaN(d) || Number.isNaN(a)) return 0;
+  return Math.max(0, Math.floor((d - a) / 86_400_000));
 }
 
 function normQuestion(raw: Record<string, unknown>, fallbackSubj: string, idx: number): MockQuestion | null {
@@ -236,7 +265,7 @@ export async function buildDailyRankedPaper(
 ): Promise<BuiltMockPaper> {
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
-  const index = await loadMockIndex();
+  const { papers: index, dailySchedule, anchorDate } = await loadMockIndexPayload();
   if (!index.length) {
     throw new Error('No mock papers uploaded yet.');
   }
@@ -246,15 +275,22 @@ export async function buildDailyRankedPaper(
   const reaSprintPool = index.filter((p) => p.patternGroup === 'REA-SPRINT');
   const t2Papers = index.filter((p) => (p.tier ?? 'T1') === 'T2');
 
+  // 1. Honor immutable pinned date->paper mapping first (never shifts when new papers are added!)
+  const pinnedId = tier === 'T1' ? dailySchedule[dateStr]?.[mode] : undefined;
+  const pinnedEntry = pinnedId ? index.find((p) => p.id === pinnedId) : undefined;
+  const dayOffset = dayOffsetFromAnchor(dateStr, anchorDate);
+
   let chosenEntry: MockIndexEntry;
-  if (tier === 'T2' && t2Papers.length) {
-    chosenEntry = t2Papers[hashSeed(`${dateStr}|T2`) % t2Papers.length];
+  if (pinnedEntry) {
+    chosenEntry = pinnedEntry;
+  } else if (tier === 'T2' && t2Papers.length) {
+    chosenEntry = t2Papers[dayOffset % t2Papers.length];
   } else if (mode === 'QUANT' && quantSprintPool.length) {
-    chosenEntry = quantSprintPool[hashSeed(`${dateStr}|DQ`) % quantSprintPool.length];
+    chosenEntry = quantSprintPool[dayOffset % quantSprintPool.length];
   } else if (mode === 'REASONING' && reaSprintPool.length) {
-    chosenEntry = reaSprintPool[hashSeed(`${dateStr}|DR`) % reaSprintPool.length];
+    chosenEntry = reaSprintPool[dayOffset % reaSprintPool.length];
   } else {
-    chosenEntry = dailyPool[hashSeed(`${dateStr}|${tier}`) % dailyPool.length] ?? index[0];
+    chosenEntry = dailyPool[dayOffset % dailyPool.length] ?? index[0];
   }
   const basePaper = await loadCuratedPaper(chosenEntry);
 
