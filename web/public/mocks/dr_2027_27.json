@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_27",
+  "title": "Daily Reasoning Set 27",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_27",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D27_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (+3, -2)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'PLATFORM' is coded as 'SJDRIMUK'. Following the exact same pattern, how will 'FIRMWARE' be coded?",
+          "opts": [
+            "IGUKZYUC",
+            "IGUKZYUD",
+            "IGULZYUC",
+            "JGUKZYUC"
+          ],
+          "ans": 0,
+          "sol": "Applying alternating shifts $(+3, -2)$ cyclically to FIRMWARE: F+3=I, I-2=G, R+3=U, M-2=K, W+3=Z, A-2=Y, R+3=U, E-2=C, yielding IGUKZYUC.",
+          "shortcut": "Odd slots $+3$, even slots $-2$ (cyclic): check slot 1 (`F+3=I`, kills D), slot 4 (`M-2=K`, kills C), slot 8 (`E-2=C`, kills B) -> `IGUKZYUC`."
+        },
+        {
+          "id": "D27_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from K",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through J are written in UPPERCASE, while from K(11) onwards letters alternate lowercase and UPPERCASE (A..J, k, L, m, N, ...; e.g., 'KEYBOARD' -> 'kEyBoARD'). How will 'COMPILER' be written?",
+          "opts": [
+            "ComPILER",
+            "CoMPILER",
+            "ComPIlER",
+            "ComPILEr"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of COMPILER: C(3)->C, O(15,odd)->o, M(13,odd)->m, P(16,even)->P, I(9)->I, L(12,even)->L, E(5)->E, R(18,even)->R = ComPILER.",
+          "shortcut": "Rule: A-J UPPER; from K(11) onward, ODD rank = lowercase, EVEN rank = UPPER! Check O(15,odd->`o`), M(13,odd->`m`), P(16,even->`P`), L(12,even->`L`), R(18,even->`R`) -> `ComPILER`."
+        },
+        {
+          "id": "D27_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Plus-Triple-Linear Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the next number in the series: 11, 15, 29, 65, 141, ?",
+          "opts": [
+            "271",
+            "276",
+            "281",
+            "291"
+          ],
+          "ans": 2,
+          "sol": "Consecutive differences follow $n^3 + 3n$ for $n = 1, 2, 3, 4, 5$: $11+4=15$, $15+14=29$, $29+36=65$, $65+76=141$, and $141 + 140 = 281$.",
+          "shortcut": "Spot $n^3 + 3n$ in differences: $+4 (1+3)$, $+14 (8+6)$, $+36 (27+9)$, $+76 (64+12)$. Next diff $= 5^3 + 15 = 140 \\implies 141 + 140 = 281$!"
+        },
+        {
+          "id": "D27_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 7, 14, 21, 24, 105, 36, 735, 50, ?",
+          "opts": [
+            "66",
+            "5880",
+            "6615",
+            "7350"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+10, +12, +14$. Odd positions follow $7\\times 3=21$, $21\\times 5=105$, $105\\times 7=735$, so next odd term is $735 \\times 9 = 6615$.",
+          "shortcut": "Odd slots multiply by $3, 5, 7, 9$: $735 \\times 9 = 7350 - 735 = 6615$!"
+        },
+        {
+          "id": "D27_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Weighted Sum of Squares Number Set",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the number set sharing the exact same relationship as (5, 4, 57) and (7, 3, 67):",
+          "opts": [
+            "(6, 5, 81)",
+            "(6, 5, 86)",
+            "(6, 5, 91)",
+            "(5, 6, 89)"
+          ],
+          "ans": 1,
+          "sol": "Both reference sets satisfy $c = a^2 + 2b^2$. Testing options, only (6, 5, 86) satisfies $6^2 + 2(5^2) = 36 + 50 = 86$.",
+          "shortcut": "Rule $a^2 + 2b^2 = c$: $25 + 2(16) = 57$, $49 + 2(9) = 67$. Check B: $6^2 + 2(5^2) = 36 + 50 = 86$!"
+        },
+        {
+          "id": "D27_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the sequence 'LMNLMOLMPLMNLMQLMRM', how many 'M's are immediately preceded by 'L' and NOT immediately followed by 'N'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning all six `LM` pairs excludes the two `LMN` triples, leaving LMO, LMP, LMQ, and LMR — exactly 4 matches.",
+          "shortcut": "Chunk on `LM`: `LMN`(no), `LMO`(1), `LMP`(2), `LMN`(no), `LMQ`(3), `LMR`(4), trailing `M` preceded by `R` (no) -> Total = 4."
+        },
+        {
+          "id": "D27_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'DIGITAL' are arranged in reverse alphabetical order from left to right, how many letters remain in their exact original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 1,
+          "sol": "Sorting DIGITAL in descending alphabetical order produces T-L-I-I-G-D-A. Comparing slot-by-slot against D-I-G-I-T-A-L shows only 'I' at position 4 remains unchanged.",
+          "shortcut": "Stack `D I G I T A L` over `T L I I G D A`: only slot 4 (`I`) matches -> Count = 1!"
+        },
+        {
+          "id": "D27_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Plus Four-Times Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [5, 7, 9]; Row 2 = [6, 5, 8]; Row 3 = [49, 69, ?].",
+          "opts": [
+            "109",
+            "111",
+            "113",
+            "117"
+          ],
+          "ans": 2,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1})^2 + 4(\\text{Row 2})$. For Column 3, $9^2 + 4(8) = 81 + 32 = 113$.",
+          "shortcut": "Subtract $(\\text{Row 1})^2$ from Row 3: $49-25=24 (=4\\times 6)$, $69-49=20 (=4\\times 5)$. Thus Col 3 $= 9^2 + 4(8) = 81 + 32 = 113$!"
+        },
+        {
+          "id": "D27_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [2, 6, 9, 11, 14]; Row 2: [4, 12, 15, 19, 28]; Row 3: [5, 15, 18, 22, 35]; Row 4: [3, 9, 11, 14, 21]; Row 5: [6, 18, 23, 25, 42].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, II and III",
+            "Columns I, IV and V",
+            "Columns II, III and V"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col II} = 3 \\times \\text{Col I}$ and $\\text{Col V} = 7 \\times \\text{Col I}$, whereas Columns III and IV vary irregularly. Thus Columns I, II, and V are linked.",
+          "shortcut": "Row 1 (Col I = 2): exact multiples are Col II = 6 ($\\times 3$) and Col V = 14 ($\\times 7$). Verify Row 3 (5 -> 15, 35) -> Columns I, II and V."
+        },
+        {
+          "id": "D27_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (n+2)^2 - 1",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three of the four number pairs obey the exact same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "8, 99",
+            "11, 168",
+            "14, 255",
+            "17, 364"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : (n + 2)^2 - 1$. For Option D, $19^2 - 1 = 360 \\neq 364$, making (17, 364) the odd pair.",
+          "shortcut": "Recognize $(n + 2)^2 - 1$: $10^2-1=99$, $13^2-1=168$, $16^2-1=255$. For 17: $19^2 - 1 = 360 \\neq 364$ -> Mark D!"
+        },
+        {
+          "id": "D27_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 108 \\div 9 \\times 8 + 25 - 14$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "7,560",
+            "7,640",
+            "7,680",
+            "7,776"
+          ],
+          "ans": 2,
+          "sol": "Original $X = 12(8) + 11 = 107$. New $X = 108(9)(8) + 11 = 7,787$. Increase $= 7,787 - 107 = 7,680$.",
+          "shortcut": "Ignore `+ 25 - 14` (cancels out!). Delta $= (108 \\times 9 - 108 \\div 9) \\times 8 = (972 - 12) \\times 8 = 960 \\times 8 = 7,680$!"
+        },
+        {
+          "id": "D27_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(518)^{47} \\times (629)^{36} \\times (737)^{53}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 1,
+          "sol": "Individual unit digits are $8^{47} \\equiv 2$, $9^{36} \\equiv 1$, and $7^{53} \\equiv 7$. Product $2 \\times 1 \\times 7 = 14$ ends in 4.",
+          "shortcut": "Cyclicity check: $8^{47\\bmod 4} = 8^3 \\to 2$; $9^{\\text{even}} \\to 1$; $7^{53\\bmod 4} = 7^1 \\to 7$. Multiply: $2 \\times 1 \\times 7 = 14 \\to 4$!"
+        },
+        {
+          "id": "D27_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Platform",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 230 cloud engineers, 98 use AWS, 90 use Azure, and 82 use GCP. Exactly 32 use AWS & Azure, 28 use Azure & GCP, 30 use AWS & GCP, and 14 use all three. How many engineers use ONLY ONE of these three platforms?",
+          "opts": [
+            "124",
+            "128",
+            "132",
+            "136"
+          ],
+          "ans": 2,
+          "sol": "Only AWS $= 98 - (32+30-14) = 50$; Only Azure $= 90 - (32+28-14) = 44$; Only GCP $= 82 - (28+30-14) = 38$. Sum $= 50 + 44 + 38 = 132$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (98+90+82) - 2(32+28+30) + 42 = 270 - 180 + 42 = 132$!"
+        },
+        {
+          "id": "D27_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Leap-Crossing Day",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 14 September 2027 is a Tuesday, what day of the week will 22 April 2029 be?",
+          "opts": [
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Monday"
+          ],
+          "ans": 2,
+          "sol": "From 14 Sep 2027 to 14 Sep 2028 spans 366 days (+2 odd days -> Thursday). Remaining days to 22 Apr 2029 = $16+31+30+31+31+28+31+22 = 220$ days $= 31(7) + 3$ odd days. Thursday $+ 3$ days = Sunday.",
+          "shortcut": "14 Sep 2027 (Tue) -> 14 Sep 2028 crosses 29 Feb 2028 (+2 odd days = Thu). Odd days 14 Sep 2028 to 22 Apr 2029: Sep(16->2)+Oct(3)+Nov(2)+Dec(3)+Jan(3)+Feb(0)+Mar(3)+Apr(22->1) $= 17 \\equiv 3$. Thu + 3 = Sunday!"
+        },
+        {
+          "id": "D27_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts M, N, O, P, Q, R, S sit in a straight row facing North: (1) P sits exactly in the middle. (2) Two sit between P and M, with M to the left of P. (3) Q sits 2nd to the right of M. (4) S sits immediately to the right of P. (5) N sits at an extreme end. (6) O is not adjacent to S. Who sits 3rd to the left of R?",
+          "opts": [
+            "O",
+            "Q",
+            "P",
+            "M"
+          ],
+          "ans": 1,
+          "sol": "Locking slots 1-7 sequentially yields M(1)-O(2)-Q(3)-P(4)-S(5)-R(6)-N(7). Three seats left of R(6) is Q(3).",
+          "shortcut": "7 slots: P=4 -> M=1 -> Q=3 -> S=5 -> N=7. Remaining slots 2 and 6: O not adjacent to S(5) forces O=2 and R=6 -> Row `M-O-Q-P-S-R-N`. 3rd left of R(6) is slot 3 = Q!"
+        },
+        {
+          "id": "D27_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few anchors are buoys. 2. No buoy is a mast. 3. All masts are spars. Conclusions: I. Some anchors are not masts. II. All anchors being buoys is a possibility. III. Some spars are not buoys.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, anchors that are buoys cannot be masts (I follows); 'only a few' precludes all anchors being buoys (II fails); masts inside spars are excluded from buoys, proving III.",
+          "shortcut": "'Only a few anchors are buoys' kills II immediately. Disjointness of Buoys & Masts proves anchors-in-buoys aren't masts (I TRUE) and spars-containing-masts aren't buoys (III TRUE) -> B."
+        },
+        {
+          "id": "D27_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $P > Q \\ge R = S \\ge T$ and $U < V \\le T = W$. Conclusions: I. $Q > U$; II. $S > W$; III. $S = W$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both chains yields $P > Q \\ge R = S \\ge T = W \\ge V > U$, establishing $Q > U$ (I) definitely while guaranteeing exactly one of $S > W$ (II) or $S = W$ (III).",
+          "shortcut": "Merge at T: $P > Q \\ge R = S \\ge T = W \\ge V > U$. Strict `>` confirms $Q > U$ (I TRUE). Non-strict $S \\ge W$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D27_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Female Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (V, W, X, Y, Z, K) containing two married couples: V is the father of X and Z; W is the mother-in-law of Y; X is the only son of V; Z is the unmarried sister of X; Y is the wife of X; and K is the son of Y. How many FEMALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 1,
+          "sol": "Genders: V=Male (father), W=Female (mother-in-law, wife of V), X=Male (only son), Z=Female (sister), Y=Female (wife), K=Male (son). Total females = 3.",
+          "shortcut": "Couple 1 = V(M)-W(F); Couple 2 = X(M)-Y(F); unmarried Z(F) and son K(M). Females = W, Y, Z -> 3!"
+        },
+        {
+          "id": "D27_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a suburban rail division hung potted ferns along station concourses, ticketless travel fines dropped 26% over four months. Officials credited calmer commuter behaviour induced by greenery. Which fact most weakens their claim?",
+          "opts": [
+            "Station gardeners watered the hanging ferns every morning.",
+            "During the exact same four months, the division installed automated QR turnstile gates at every platform entrance and exit.",
+            "Commuters remarked positively on the greener concourses.",
+            "Monthly pass prices remained unchanged during those four months."
+          ],
+          "ans": 1,
+          "sol": "Installing automated turnstile gates physically blocks ticketless entry and offers a direct operational explanation for the 26% drop in ticketless fines.",
+          "shortcut": "Spot the massive concurrent physical enforcement confounder: automated QR turnstile gates installed at every entry/exit in the exact same 4 months (B)."
+        },
+        {
+          "id": "D27_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Migrating pensioner life-certificate renewals to doorstep biometric face authentication reduced elderly bank-branch visits by 64%, though pensioners in remote zero-signal hamlets still rely on manual sub-postmaster visits. Inferences: I. Face authentication substantially lowered routine branch visits for most pensioners. II. Manual life-certificate verification has been permanently discontinued everywhere.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Cutting elderly branch visits by 64% confirms Inference I, whereas continued manual visits in zero-signal hamlets directly contradict Inference II.",
+          "shortcut": "64% drop validates I; 'still rely on manual sub-postmaster visits' directly disproves II -> A."
+        },
+        {
+          "id": "D27_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Urban bicycle lane mileage tripled over four years, yet morning car commute volumes along parallel arterial avenues declined by under 2%. Conclusions: I. Adding bike lanes alone does not automatically shift car commuters unless safe shaded intersections, secure parking, and extreme-heat alternatives also exist. II. Zero residents own bicycles anywhere in the city.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Tripling bike lanes with minimal car reduction indicates lane mileage alone is insufficient without complementary safety and climate infrastructure (I follows); II is unsupported.",
+          "shortcut": "Extreme claim 'Zero residents own bicycles' kills II; I cleanly explains why expanding lanes yielded minimal car shift -> A."
+        },
+        {
+          "id": "D27_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward on Audit Exception",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During a state finance review, your Principal Secretary sharply questions a Rs. 60 lakh variance in rural school repair outlays on your dashboard. You verify the gap arose because two newly carved districts were mapped under a legacy census code in the treasury feed. What is the best response?",
+          "opts": [
+            "Blame the treasury software engineers loudly and close the dashboard.",
+            "Stay composed, state the verified district-code mapping root cause clearly, provide the reconciled totals immediately, and coordinate a permanent code-table patch with the treasury desk.",
+            "Hide the two newly carved districts from the dashboard table.",
+            "Guess an approximate figure verbally without checking."
+          ],
+          "ans": 1,
+          "sol": "Effective upward management resolves leadership scrutiny through objective root-cause explanation, instant verified totals, and permanent master-data remediation.",
+          "shortcut": "Calm factual diagnosis + immediate reconciled totals + permanent schema fix (B)."
+        },
+        {
+          "id": "D27_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Drinking-Water Plant Safety",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During a surprise night audit of a municipal water-treatment plant, you find residual chlorine dosing has fallen below statutory potable-safety limits due to a clogged injector valve. The plant operator begs you not to halt supply before morning peak hours. What is the most ethical action?",
+          "opts": [
+            "Halt unsafe distribution from the affected line immediately, log the statutory breach transparently, switch supply to the certified standby dosing train/reserve tank, and repair and re-test the valve before reopening.",
+            "Allow untreated water to flow until noon so residents do not complain.",
+            "Manually enter compliant chlorine values in the shift register.",
+            "Leave the plant without notifying the municipal engineer."
+          ],
+          "ans": 0,
+          "sol": "Supplying under-chlorinated drinking water risks epidemic outbreaks; switching to certified standby capacity while isolating and repairing the faulty dosing valve safeguards both health and continuity.",
+          "shortcut": "Public waterborne-disease safety allows zero compromise: isolate faulty line + activate certified standby train + log transparently + repair & re-test (A)."
+        },
+        {
+          "id": "D27_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Inter-Unit Release Bottleneck",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Disputes between the QA testing unit and backend engineering team over bug-severity definitions have delayed a critical citizen-scholarship portal patch for six days. As delivery director, what is your best action?",
+          "opts": [
+            "Ship the unverified patch directly to production without QA sign-off.",
+            "Convene QA and backend leads together to ratify one objective severity rubric (P0/P1/P2), resolve blocking P0 defects immediately, and schedule non-blocking P2 fixes into the next sprint.",
+            "Freeze the scholarship portal for the rest of the academic year.",
+            "Send reprimand emails to both leads without defining severity rules."
+          ],
+          "ans": 1,
+          "sol": "Establishing concrete severity thresholds aligns QA and engineering objectively so critical citizen patches ship safely without unnecessary paralysis.",
+          "shortcut": "Objective shared severity rubric + immediate fix of true release blockers + structured sprint backlog for minor bugs (B)."
+        },
+        {
+          "id": "D27_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Cold-Chain Grant",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Agri Cold-Chain Grant Rules: (i) Registered cooperative operating >= 3 years; (ii) Storage capacity >= 1,000 metric tonnes; (iii) Audited profit in the past 2 financial years. Exception A: Meets (i) and (iii), capacity 600-999 MT AND located in a Northeast/hilly state -> Refer to Regional Horticulture Mission. Exception B: Meets (ii) and (iii), operating 2 years AND solar-hybrid powered -> Refer to Ministry Appraisal Panel. Case: 'Sikkim Fresh Co-op' has operated for 4 years, has 750 MT capacity, posted audited profits for 2 years, and operates in Sikkim (Northeast). Decision?",
+          "opts": [
+            "Approve grant directly",
+            "Reject application",
+            "Refer to Regional Horticulture Mission",
+            "Refer to Ministry Appraisal Panel"
+          ],
+          "ans": 2,
+          "sol": "Sikkim Fresh Co-op meets criteria (i) and (iii) and satisfies both sub-conditions of Exception A (750 MT within 600–999 MT plus Northeast state location), requiring referral to the Regional Horticulture Mission.",
+          "shortcut": "Tick rules: (i) 4 yrs >= 3 YES, (iii) 2-yr profit YES, (ii) 750 < 1,000 NO -> 600-999 MT + Northeast state hits Exception A -> Regional Horticulture Mission (C)!"
+        }
+      ]
+    }
+  ]
+}

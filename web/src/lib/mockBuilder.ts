@@ -91,7 +91,7 @@ let cachedIndex: MockIndexEntry[] | null = null;
 let cachedSchedule: DailyScheduleMap = {};
 let cachedAnchorDate = '2026-12-26';
 
-const MOCK_DATA_VERSION = 'v165';
+const MOCK_DATA_VERSION = 'v166';
 
 async function loadMockIndexPayload(): Promise<{ papers: MockIndexEntry[]; dailySchedule: DailyScheduleMap; anchorDate: string }> {
   if (cachedIndex) {

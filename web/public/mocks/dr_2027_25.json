@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_25",
+  "title": "Daily Reasoning Set 25",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_25",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D25_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Two orientations of a six-faced die numbered 101 to 106 are observed: View 1 has Top=102, Front=104, Right=105; View 2 has Top=102, Front=105, Right=106. Which number lies opposite to 104?",
+          "opts": [
+            "101",
+            "103",
+            "105",
+            "106"
+          ],
+          "ans": 3,
+          "sol": "Keeping Top fixed at 102 and rotating View 1 by 90 degrees clockwise from above moves Right(105) to Front and Back to Right(106). Thus Back=106 lies directly opposite Front=104.",
+          "shortcut": "Two-Common-Face Rule: faces 102 and 105 appear in both views, so the remaining visible pair (104 and 106) are automatically opposite each other."
+        },
+        {
+          "id": "D25_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Tripling Plus One",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 3, 10, 31, 94, 283, ?",
+          "opts": [
+            "848",
+            "849",
+            "850",
+            "852"
+          ],
+          "ans": 2,
+          "sol": "Each term obeys $a_{k+1} = 3a_k + 1$: $3(3)+1=10$, $3(10)+1=31$, $3(31)+1=94$, $3(94)+1=283$, so the next term is $3(283) + 1 = 849 + 1 = 850$.",
+          "shortcut": "Pattern is $3n + 1$. Unit digit check: $3 \\times 3 + 1 = 10$ (ends in 0) -> uniquely picks 850!"
+        },
+        {
+          "id": "D25_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubes Minus Three",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the missing number in the series: 5, 24, 61, 122, ?, 340",
+          "opts": [
+            "211",
+            "213",
+            "215",
+            "219"
+          ],
+          "ans": 1,
+          "sol": "The series follows $n^3 - 3$ for $n = 2, 3, 4, 5, 6, 7$: $2^3-3=5$, $3^3-3=24$, $4^3-3=61$, $5^3-3=122$, $6^3-3=213$, and $7^3-3=340$.",
+          "shortcut": "Add 3 mentally to spot cubes: 8, 27, 64, 125, ?, 343. Missing term $= 6^3 - 3 = 213$."
+        },
+        {
+          "id": "D25_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the letter-cluster that replaces the question mark (?): CZB, FWD, ITF, LQH, ?",
+          "opts": [
+            "ONJ",
+            "OMJ",
+            "NNJ",
+            "ONK"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift by $+3, -3, +2$: L->O, Q->N, H->J, yielding ONJ.",
+          "shortcut": "Shifts $(+3, -3, +2)$: $L(12)+3=O(15)$ (kills C), $Q(17)-3=N(14)$ (kills B), $H(8)+2=J(10)$ (kills D) -> ONJ."
+        },
+        {
+          "id": "D25_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Backward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a certain code language, 'PLANET' is written as 'NJYLCR'. How will 'VECTOR' be written in that code?",
+          "opts": [
+            "TCARMP",
+            "TCARMQ",
+            "TCBRMP",
+            "UCARMP"
+          ],
+          "ans": 0,
+          "sol": "Shifting every letter of VECTOR backward by $-2$ gives V->T, E->C, C->A, T->R, O->M, R->P = TCARMP.",
+          "shortcut": "Uniform $-2$ cyclic shift (P->N, A->Y). Check slots 1, 3, 6 of VECTOR: $V-2=T$ (kills D), $C-2=A$ (kills C), $R-2=P$ (kills B) -> TCARMP."
+        },
+        {
+          "id": "D25_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alphabetical Rank Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a numeric code language, 'MOON' is coded as '57' and 'STAR' is coded as '58'. Following the exact same rule, how will 'COMET' be coded?",
+          "opts": [
+            "52",
+            "54",
+            "56",
+            "58"
+          ],
+          "ans": 2,
+          "sol": "MOON $= 13+15+15+14 = 57$ and STAR $= 19+20+1+18 = 58$. Applying the rank sum to COMET yields $3 + 15 + 13 + 5 + 20 = 56$.",
+          "shortcut": "Sum of A=1..Z=26 ranks: $C(3)+O(15)+M(13)+E(5)+T(20) = 18 + 18 + 20 = 56$."
+        },
+        {
+          "id": "D25_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (Squares Minus Two)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Three of the four number pairs follow the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "12, 142",
+            "15, 223",
+            "18, 322",
+            "21, 443"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 - 2$. In Option D, $21^2 - 2 = 439$, not 443, making (21, 443) the odd pair.",
+          "shortcut": "Rule is $n : n^2 - 2$: $12^2-2=142$, $15^2-2=223$, $18^2-2=322$. For 21: $21^2 - 2 = 439 \\neq 443$ -> Mark D."
+        },
+        {
+          "id": "D25_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Sum Multiple",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the missing number (?) in the row-patterned 3x3 matrix: Row 1 = [2, 3, 35]; Row 2 = [4, 5, 63]; Row 3 = [6, 7, ?].",
+          "opts": [
+            "84",
+            "88",
+            "91",
+            "98"
+          ],
+          "ans": 2,
+          "sol": "Each row obeys $c_3 = 7(c_1 + c_2)$. Applying to Row 3 yields $7(6 + 7) = 7 \\times 13 = 91$.",
+          "shortcut": "Add first two entries and multiply by 7: $(2+3)\\times 7=35$, $(4+5)\\times 7=63$, $(6+7)\\times 7 = 91$."
+        },
+        {
+          "id": "D25_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which three columns in the 5-column table share exact constant multiplicative relationships across all five rows? Row 1: [2, 8, 9, 11, 12]; Row 2: [5, 20, 17, 23, 30]; Row 3: [3, 12, 14, 15, 18]; Row 4: [6, 24, 21, 29, 36]; Row 5: [4, 16, 15, 19, 24].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and V",
+            "Columns I, IV and V",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col II} = 4 \\times \\text{Col I}$ (8, 20, 12, 24, 16) and $\\text{Col V} = 6 \\times \\text{Col I}$ (12, 30, 18, 36, 24), while Columns III and IV vary irregularly. Thus Columns I, II, and V are linked.",
+          "shortcut": "Row 1 (Col I = 2): exact multiples are Col II = 8 ($\\times 4$) and Col V = 12 ($\\times 6$). Verify Row 2 (5 -> 20, 30) -> Columns I, II and V."
+        },
+        {
+          "id": "D25_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 'P' denotes $+$, 'Q' denotes $-$, 'R' denotes $\\times$, and 'S' denotes $\\div$, evaluate: [(180 S 15) R (9 P 6)] Q [(17 R 5) P (96 S 8)].",
+          "opts": [
+            "79",
+            "81",
+            "83",
+            "87"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(180 \\div 15) \\times (9 + 6)] - [(17 \\times 5) + (96 \\div 8)] = [12 \\times 15] - [85 + 12] = 180 - 97 = 83$.",
+          "shortcut": "Left bracket $= 12 \\times 15 = 180$; Right bracket $= 85 + 12 = 97$. Subtract: $180 - 97 = 83$."
+        },
+        {
+          "id": "D25_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If signs $+$ and $\\times$ are interchanged, AND numbers 3 and 8 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "3 + 8 x 7 = 31",
+            "3 x 8 + 7 = 31",
+            "8 + 3 x 9 = 31",
+            "3 + 7 x 8 = 31"
+          ],
+          "ans": 0,
+          "sol": "Applying $+ \\leftrightarrow \\times$ and $3 \\leftrightarrow 8$: (A) $8 \\times 3 + 7 = 31$ (True); (B) $8 + 3 \\times 7 = 29 \\neq 31$; (C) $3 \\times 8 + 9 = 33 \\neq 31$; (D) $8 \\times 7 + 3 = 59 \\neq 31$.",
+          "shortcut": "Test Option A directly: swap 3/8 and $+$/$\\times$ -> $8 \\times 3 + 7 = 24 + 7 = 31$. Exact match on the first check!"
+        },
+        {
+          "id": "D25_R12",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Cross-Rule Code Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid examination centre codes follow the format AB-CD where $A \\times C = B + D$. Identify the INCONSISTENT code.",
+          "opts": [
+            "49-33",
+            "58-22",
+            "69-39",
+            "47-34"
+          ],
+          "ans": 3,
+          "sol": "Testing $A \\times C = B + D$: 49-33 gives $12=12$; 58-22 gives $10=10$; 69-39 gives $18=18$; 47-34 gives $12 \\neq 11$.",
+          "shortcut": "Compare $A \\times C$ vs $B + D$: A ($12=12$), B ($10=10$), C ($18=18$), D ($4 \\times 3 = 12 \\neq 7 + 4 = 11$) -> Mark D."
+        },
+        {
+          "id": "D25_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a sports club of 130 students, 78 play Cricket, 66 play Badminton, and 32 play both sports. How many students play ONLY Cricket?",
+          "opts": [
+            "34",
+            "42",
+            "46",
+            "48"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only Cricket}) = n(\\text{Cricket}) - n(\\text{Cricket} \\cap \\text{Badminton}) = 78 - 32 = 46$.",
+          "shortcut": "Ignore total 130 and Badminton 66: $\\text{Only Cricket} = 78 - 32 = 46$."
+        },
+        {
+          "id": "D25_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Smaller Angle Between Hands",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "What is the smaller angle formed between the hour hand and the minute hand of a clock at 9:40 PM?",
+          "opts": [
+            "45 degrees",
+            "50 degrees",
+            "55 degrees",
+            "60 degrees"
+          ],
+          "ans": 1,
+          "sol": "At 9:40 PM, hour hand sits at $30(9) + 0.5(40) = 290^\\circ$ and minute hand sits at $6(40) = 240^\\circ$. Smaller angle $= 290^\\circ - 240^\\circ = 50^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M| = |270 - 220| = 50^\\circ$ in 5 seconds!"
+        },
+        {
+          "id": "D25_R15",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Interval Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a row of 350 numbered auditorium seats (1 to 350), every 10th seat carries a white ribbon and every 15th seat carries a gold sticker. How many seats carry BOTH?",
+          "opts": [
+            "10",
+            "11",
+            "12",
+            "14"
+          ],
+          "ans": 1,
+          "sol": "Seats carrying both markings occur at multiples of $\\text{LCM}(10, 15) = 30$. Up to 350, the exact count is $\\lfloor 350 / 30 \\rfloor = 11$.",
+          "shortcut": "$\\text{LCM}(10, 15) = 30$. Divide $\\lfloor 350 / 30 \\rfloor = 11$ ($30 \\times 11 = 330$)."
+        },
+        {
+          "id": "D25_R16",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Opposite End",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "In a merit list of 92 candidates, Ishan ranks 33rd from the top. What is his rank from the bottom?",
+          "opts": [
+            "59th",
+            "60th",
+            "61st",
+            "58th"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Top} + \\text{Bottom} - 1$: $\\text{Bottom} = 92 + 1 - 33 = 60\\text{th}$.",
+          "shortcut": "$\\text{Total} + 1 - \\text{Rank} = 93 - 33 = 60\\text{th}$."
+        },
+        {
+          "id": "D25_R17",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Cost Price from Loss Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A merchant sells a power drill for Rs. 1,620 at a 10% loss. What was its cost price?",
+          "opts": [
+            "Rs. 1,760",
+            "Rs. 1,782",
+            "Rs. 1,800",
+            "Rs. 1,840"
+          ],
+          "ans": 2,
+          "sol": "Given $0.90\\,\\text{CP} = 1,620$, $\\text{CP} = \\frac{1620}{0.90} = \\text{Rs. } 1,800$.",
+          "shortcut": "10% loss means $\\text{SP} = \\frac{9}{10}\\text{CP}$. Since $162 / 9 = 18$, $\\text{CP} = 180 \\times 10 = \\text{Rs. } 1,800$!"
+        },
+        {
+          "id": "D25_R18",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Right-Angle Shortest Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Nisha walks 15 m East from a station gate, turns left, and walks 20 m. Find her shortest distance and direction from the station gate.",
+          "opts": [
+            "25 m, South-East",
+            "25 m, North-East",
+            "35 m, North-East",
+            "25 m, North-West"
+          ],
+          "ans": 1,
+          "sol": "Walking 15 m East followed by 20 m North forms a right triangle with hypotenuse $\\sqrt{15^2 + 20^2} = 25$ m in the North-East direction.",
+          "shortcut": "East then left = North! Scaled triplet $(3, 4, 5) \\times 5$ gives 25 m North-East immediately."
+        },
+        {
+          "id": "D25_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'House No. 314-B, Sector XV, Navrangpura, Ahmedabad (GJ) - 380009'",
+          "opts": [
+            "House No. 314-B, Sector XVI, Navrangpura, Ahmedabad (GJ) - 380009",
+            "House No. 314-B, Sector XV, Navrngpura, Ahmedabad (GJ) - 380009",
+            "House No. 314-B, Sector XV, Navrangpura, Ahmedabad (GJ) - 380090",
+            "House No. 314-B, Sector XV, Navrangpura, Ahmedabad (GJ) - 380009"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Sector XV, Navrangpura, and PIN 380009 respectively. Option D is identical character-for-character.",
+          "shortcut": "Check Roman numeral, locality spelling, PIN: A changes `XVI`, B drops `a` (`Navrngpura`), C swaps PIN `380090` -> only D matches."
+        },
+        {
+          "id": "D25_R20",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Statements: 1. All quartz are silicates. 2. All silicates are minerals. Conclusions: I. All quartz are minerals. II. Some minerals are quartz.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "By transitivity all quartz are minerals (I follows), and by immediate conversion some minerals are quartz (II follows).",
+          "shortcut": "Concentric sets (Quartz inside Silicates inside Minerals): inside->out gives All (I), outside->in gives Some (II) -> C."
+        },
+        {
+          "id": "D25_R21",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Pointing to a man in a photograph, Meera says, 'He is the son of the only daughter of my paternal grandfather.' How is the man related to Meera?",
+          "opts": [
+            "Brother",
+            "Uncle",
+            "Cousin",
+            "Nephew"
+          ],
+          "ans": 2,
+          "sol": "The only daughter of Meera's paternal grandfather is the sister of Meera's father (paternal aunt), so her son is Meera's cousin.",
+          "shortcut": "`only daughter of my paternal grandfather` = Meera's paternal aunt -> her `son` = Meera's Cousin (C)."
+        },
+        {
+          "id": "D25_R22",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Measuring Instruments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Tachometer : Rotational Speed :: Altimeter : ?",
+          "opts": [
+            "Altitude",
+            "Electric Current",
+            "Atmospheric Pressure",
+            "Rainfall"
+          ],
+          "ans": 0,
+          "sol": "A tachometer measures rotational speed (RPM), whereas an altimeter measures altitude above a fixed reference level.",
+          "shortcut": "Latin root `altus` = height -> Altimeter measures Altitude (A)."
+        },
+        {
+          "id": "D25_R23",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Two Disjoint Subsets",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which Venn diagram layout best represents the relationship among 'Birds', 'Eagle', and 'Penguin'?",
+          "opts": [
+            "Three concentric circles",
+            "Two completely separate non-overlapping circles both inside one larger circle",
+            "Three completely separate circles",
+            "Two partially overlapping circles outside a third circle"
+          ],
+          "ans": 1,
+          "sol": "Eagles and penguins are mutually distinct species groups belonging to the broader biological class of birds.",
+          "shortcut": "Both Eagle and Penguin are distinct Birds -> two disjoint inner circles inside one outer Birds circle (B)."
+        },
+        {
+          "id": "D25_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement: After a state agriculture board subsidized solar micro-irrigation pumps, participating smallholders reduced seasonal diesel expenses by 55%. Conclusions: I. Diesel fuel will vanish completely from all farms across the country. II. Solar micro-irrigation pumps can help farmers reduce fuel expenditure.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "A 55% drop in seasonal diesel costs directly supports Conclusion II, without establishing total elimination of diesel nationwide (I fails).",
+          "shortcut": "Extreme claim 'vanish completely from all farms' kills I; hedged Conclusion II matches the 55% expense reduction -> B."
+        },
+        {
+          "id": "D25_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Senior Citizen Counter Support",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "At a post-office savings counter, an elderly pensioner with trembling hands struggles to fill out a mandatory KYC renewal form. As counter clerk, what is the most appropriate response?",
+          "opts": [
+            "Ask him impatiently to bring a family member next week.",
+            "Politely fill out the form per his spoken details, read every entry back aloud for his confirmation, and obtain his valid signature or witnessed thumb impression per SOP.",
+            "Approve the KYC renewal without completing the form.",
+            "Skip him and call the next customer while he stands waiting."
+          ],
+          "ans": 1,
+          "sol": "Compassionate public service combines practical assistance with full regulatory verification so elderly citizens complete KYC accurately and with dignity.",
+          "shortcut": "Respectful hands-on assistance + read-back verification + SOP compliance -> B."
+        }
+      ]
+    }
+  ]
+}

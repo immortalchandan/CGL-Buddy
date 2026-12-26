@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_28",
+  "title": "Daily Quant Set 28",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_28",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D28_Q01",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Cyclic Quadrilateral with Diameter",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "ABCD is a cyclic quadrilateral in which side AB is a diameter of the circle. If $\\angle CAB = 23^\\circ$, find the exact measure of $\\angle ADC$.",
+          "opts": [
+            "107 degrees",
+            "113 degrees",
+            "117 degrees",
+            "157 degrees"
+          ],
+          "ans": 1,
+          "sol": "Since AB is a diameter, $\\angle ACB = 90^\\circ$, giving $\\angle ABC = 90^\\circ - 23^\\circ = 67^\\circ$. Opposite angles of cyclic quad ABCD sum to $180^\\circ$, so $\\angle ADC = 180^\\circ - 67^\\circ = 113^\\circ$.",
+          "shortcut": "Direct diameter-cyclic shortcut: $\\angle ADC = 90^\\circ + \\angle CAB = 90^\\circ + 23^\\circ = 113^\\circ$!"
+        },
+        {
+          "id": "D28_Q02",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Angle Bisector Theorem",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In $\\triangle ABC$, the interior angle bisector of $\\angle A$ intersects BC at D. If $AB = 32$ cm, $AC = 40$ cm, and $BC = 54$ cm, find the length of DC.",
+          "opts": [
+            "24 cm",
+            "27 cm",
+            "30 cm",
+            "32 cm"
+          ],
+          "ans": 2,
+          "sol": "By the Angle Bisector Theorem, $\\frac{BD}{DC} = \\frac{32}{40} = \\frac{4}{5}$, so $DC = \\frac{5}{9} \\times 54 = 30$ cm.",
+          "shortcut": "$BD:DC = AB:AC = 32:40 = 4:5$ (9 parts $= 54$ cm $\\implies 1\\text{u}=6$). $DC = 5 \\times 6 = 30$ cm!"
+        },
+        {
+          "id": "D28_Q03",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "External Secants Theorem",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two secants PAB and PCD intersect externally at point P. If $PA = 15$ cm, $AB = 21$ cm, and $PC = 18$ cm, find the length of chord CD.",
+          "opts": [
+            "10 cm",
+            "12 cm",
+            "15 cm",
+            "30 cm"
+          ],
+          "ans": 1,
+          "sol": "$PB = 15 + 21 = 36$ cm. By the Secant-Secant Theorem, $15(36) = 18(18 + CD) \\implies 540 = 324 + 18CD \\implies CD = 12$ cm.",
+          "shortcut": "$PA \\times PB = PC \\times PD \\implies 15 \\times 36 = 18 \\times PD \\implies PD = 30$. Subtract $PC = 18 \\implies CD = 12$ cm (skip trap D = 30!)."
+        },
+        {
+          "id": "D28_Q04",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Centroid Distance in Right Triangle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In right-angled $\\triangle ABC$ (right-angled at B), $AB = 27$ cm and $BC = 36$ cm. If G is the centroid of $\\triangle ABC$, find the exact length of BG.",
+          "opts": [
+            "13.5 cm",
+            "15 cm",
+            "18 cm",
+            "22.5 cm"
+          ],
+          "ans": 1,
+          "sol": "Hypotenuse $AC = \\sqrt{27^2 + 36^2} = 45$ cm. Median $BM = 22.5$ cm, and centroid G divides BM in $2:1$, giving $BG = \\frac{2}{3}(22.5) = 15$ cm.",
+          "shortcut": "Scaled triplet $(3, 4, 5) \\times 9$ gives hypotenuse $AC = 45$. Golden shortcut: $BG = \\frac{\\text{Hypotenuse}}{3} = \\frac{45}{3} = 15$ cm!"
+        },
+        {
+          "id": "D28_Q05",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Transverse Common Tangent Length",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two non-intersecting circles of radii 17 cm and 11 cm have centres 53 cm apart. Find the length of a transverse common tangent.",
+          "opts": [
+            "42 cm",
+            "44 cm",
+            "45 cm",
+            "48 cm"
+          ],
+          "ans": 2,
+          "sol": "Transverse common tangent $= \\sqrt{d^2 - (r_1 + r_2)^2} = \\sqrt{53^2 - 28^2} = \\sqrt{2025} = 45$ cm.",
+          "shortcut": "Sum of radii $= 17 + 11 = 28$, $d = 53$ -> triplet $(28, 45, 53)$ gives 45 cm!"
+        },
+        {
+          "id": "D28_Q06",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Perimeter of Circular Sector",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the perimeter of a 60-degree circular sector of radius 42 cm. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "44 cm",
+            "86 cm",
+            "128 cm",
+            "132 cm"
+          ],
+          "ans": 2,
+          "sol": "Arc length $= \\frac{60}{360} \\times 2 \\times \\frac{22}{7} \\times 42 = 44$ cm. Perimeter $= \\text{Arc} + 2r = 44 + 84 = 128$ cm.",
+          "shortcut": "One-sixth circumference $= \\frac{1}{6}(264) = 44$ cm. Add BOTH straight radii ($2 \\times 42 = 84$) -> $44 + 84 = 128$ cm (skip trap A = 44)!"
+        },
+        {
+          "id": "D28_Q07",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Hollow Cylindrical Pipe Volume",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the volume of metal in a hollow cylindrical pipe of outer radius 16 cm, inner radius 12 cm, and length 28 cm. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "9,408 cu cm",
+            "9,680 cu cm",
+            "9,856 cu cm",
+            "10,120 cu cm"
+          ],
+          "ans": 2,
+          "sol": "Volume $= \\pi h(R^2 - r^2) = \\frac{22}{7}(28)(16^2 - 12^2) = 88 \\times 112 = 9,856$ cu cm.",
+          "shortcut": "$R^2 - r^2 = 256 - 144 = 112$! $\\frac{22}{7}(28)(112) = 88 \\times 112 = 88(100 + 12) = 8800 + 1056 = 9,856$ cu cm!"
+        },
+        {
+          "id": "D28_Q08",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Regular Hexagonal Prism Volume",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Calculate the exact volume of a right prism whose base is a regular hexagon of side 14 cm and whose height is 10 cm.",
+          "opts": [
+            "$2,640\\sqrt{3}$ cu cm",
+            "$2,800\\sqrt{3}$ cu cm",
+            "$2,940\\sqrt{3}$ cu cm",
+            "$3,120\\sqrt{3}$ cu cm"
+          ],
+          "ans": 2,
+          "sol": "Base area $= \\frac{3\\sqrt{3}}{2} a^2 = 294\\sqrt{3}$ sq cm. Volume $= 294\\sqrt{3} \\times 10 = 2,940\\sqrt{3}$ cu cm.",
+          "shortcut": "Base $= \\frac{3\\sqrt{3}}{2}(196) = 294\\sqrt{3}$ sq cm. Multiply by 10 -> $2,940\\sqrt{3}$ cu cm!"
+        },
+        {
+          "id": "D28_Q09",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Cylinder Melted into Sphere",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A solid metallic cylinder of base radius 15 cm and height 20 cm is melted and recast into a solid sphere. Find the radius of the sphere.",
+          "opts": [
+            "12 cm",
+            "15 cm",
+            "18 cm",
+            "20 cm"
+          ],
+          "ans": 1,
+          "sol": "Equating volumes: $\\frac{4}{3}\\pi R^3 = \\pi(15)^2(20) \\implies R^3 = 225 \\times 15 = 3,375 \\implies R = 15$ cm.",
+          "shortcut": "Cancel $\\pi$: $\\frac{4}{3}R^3 = 15^2 \\times 20 \\implies R^3 = 15^2 \\times 15 = 15^3 \\implies R = 15$ cm in 5 seconds!"
+        },
+        {
+          "id": "D28_Q10",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Cubic Reciprocal Tan-Cot Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "If $\\tan x + \\cot x = 8$, find the exact numerical value of $\\tan^3 x + \\cot^3 x$.",
+          "opts": [
+            "480",
+            "488",
+            "496",
+            "512"
+          ],
+          "ans": 1,
+          "sol": "Cubing $\\tan x + \\cot x = 8$ gives $\\tan^3 x + \\cot^3 x + 3(\\tan x \\cot x)(\\tan x + \\cot x) = 512 \\implies \\tan^3 x + \\cot^3 x = 512 - 24 = 488$.",
+          "shortcut": "Since $\\tan x \\cdot \\cot x = 1$, apply $k^3 - 3k = 8^3 - 3(8) = 512 - 24 = 488$!"
+        },
+        {
+          "id": "D28_Q11",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Maximum and Minimum Linear Form",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the maximum and minimum possible values of the expression $(16\\sin x + 30\\cos x - 12)$.",
+          "opts": [
+            "22 and -46",
+            "24 and -48",
+            "20 and -44",
+            "34 and -58"
+          ],
+          "ans": 0,
+          "sol": "Amplitude of $16\\sin x + 30\\cos x$ is $\\sqrt{16^2 + 30^2} = 34$. Subtracting 12 yields Maximum $= 22$ and Minimum $= -46$.",
+          "shortcut": "Scaled triplet $(8, 15, 17) \\times 2$ gives amplitude $\\pm 34$: Max $= -12 + 34 = 22$, Min $= -12 - 34 = -46$!"
+        },
+        {
+          "id": "D28_Q12",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Two Equal Poles)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Two vertical poles of equal height stand opposite each other across a 320 m wide avenue. From a point on the road between them, the angles of elevation of their tops are 60 degrees and 30 degrees. Find the height of each pole. (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "121.24 m",
+            "130.40 m",
+            "138.56 m",
+            "160.00 m"
+          ],
+          "ans": 2,
+          "sol": "$h(\\cot 60^\\circ + \\cot 30^\\circ) = \\frac{4h}{\\sqrt{3}} = 320 \\implies h = 80\\sqrt{3} = 138.56$ m.",
+          "shortcut": "30-60 Opposite-Poles Ratio: road splits `1 : 3` (4 parts $= 320$ m $\\implies 1\\text{u}=80$ m). Height $= 80\\sqrt{3} = 80(1.732) = 138.56$ m!"
+        },
+        {
+          "id": "D28_Q13",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Three-Variable Cubic Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If $a + b + c = 16$ and $a^2 + b^2 + c^2 = 106$, find the exact value of $a^3 + b^3 + c^3 - 3abc$.",
+          "opts": [
+            "464",
+            "480",
+            "496",
+            "512"
+          ],
+          "ans": 2,
+          "sol": "From $(a+b+c)^2 = a^2+b^2+c^2 + 2(ab+bc+ca)$, $ab+bc+ca = 75$. Therefore $a^3+b^3+c^3-3abc = 16(106 - 75) = 496$.",
+          "shortcut": "$ab+bc+ca = \\frac{16^2 - 106}{2} = \\frac{150}{2} = 75$. Plug into $S(Q - P) = 16(106 - 75) = 16 \\times 31 = 496$!"
+        },
+        {
+          "id": "D28_Q14",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Nested Surd Reciprocal Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If $x = 17 + 2\\sqrt{72}$, find the exact value of $\\sqrt{x} + \\frac{1}{\\sqrt{x}}$.",
+          "opts": [
+            "$4\\sqrt{2}$",
+            "6",
+            "$6\\sqrt{2}$",
+            "8"
+          ],
+          "ans": 1,
+          "sol": "Writing $17 + 2\\sqrt{72} = (3 + 2\\sqrt{2})^2$ gives $\\sqrt{x} = 3 + 2\\sqrt{2}$ and $\\frac{1}{\\sqrt{x}} = 3 - 2\\sqrt{2}$. Summing yields 6.",
+          "shortcut": "Factor 72 summing to 17 = $(9, 8) \\implies \\sqrt{x} = \\sqrt{9} + \\sqrt{8} = 3 + 2\\sqrt{2}$! Since $9 - 8 = 1$, $\\frac{1}{\\sqrt{x}} = 3 - 2\\sqrt{2}$. Sum $= 6$!"
+        },
+        {
+          "id": "D28_Q15",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Sum of Cubes of Quadratic Roots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If $\\alpha$ and $\\beta$ are the roots of $x^2 - 12x + 27 = 0$, find $\\alpha^3 + \\beta^3$.",
+          "opts": [
+            "729",
+            "756",
+            "783",
+            "810"
+          ],
+          "ans": 1,
+          "sol": "By Vieta's formulas, $\\alpha + \\beta = 12$ and $\\alpha\\beta = 27$. Thus $\\alpha^3 + \\beta^3 = 12^3 - 3(27)(12) = 1,728 - 972 = 756$.",
+          "shortcut": "Instant factor roots are 3 and 9 ($3+9=12, 3\\times 9=27$)! Compute $3^3 + 9^3 = 27 + 729 = 756$!"
+        },
+        {
+          "id": "D28_Q16",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "Modular Remainder Theorem",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the exact remainder when $6^{98}$ is divided by 215.",
+          "opts": [
+            "1",
+            "6",
+            "36",
+            "179"
+          ],
+          "ans": 2,
+          "sol": "Since $6^3 = 216 = 215 + 1 \\equiv 1 \\pmod{215}$, writing $98 = 3(32) + 2$ gives $6^{98} \\equiv 6^2 = 36 \\pmod{215}$.",
+          "shortcut": "Spot $6^3 = 216 \\equiv 1 \\pmod{215}$! Split $6^{98} = (6^3)^{32} \\cdot 6^2 \\equiv 1^{32} \\cdot 36 = 36$!"
+        },
+        {
+          "id": "D28_Q17",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "Trailing Zeros in Factorial",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "How many trailing zeros appear at the end of $400!$?",
+          "opts": [
+            "80",
+            "96",
+            "99",
+            "100"
+          ],
+          "ans": 2,
+          "sol": "By Legendre's formula, trailing zeros $= \\lfloor 400/5 \\rfloor + \\lfloor 400/25 \\rfloor + \\lfloor 400/125 \\rfloor = 80 + 16 + 3 = 99$.",
+          "shortcut": "Divide repeatedly by 5: $400/5 = 80 \\to 80/5 = 16 \\to \\lfloor 16/5 \\rfloor = 3$. Sum $= 80 + 16 + 3 = 99$!"
+        },
+        {
+          "id": "D28_Q18",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Triangle Enclosed with Axes",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the area and perimeter of the triangle enclosed by the coordinate axes and the straight line $12x + 35y = 420$.",
+          "opts": [
+            "210 sq units, 80 units",
+            "210 sq units, 84 units",
+            "420 sq units, 84 units",
+            "210 sq units, 88 units"
+          ],
+          "ans": 1,
+          "sol": "Writing $\\frac{x}{35} + \\frac{y}{12} = 1$ gives legs 35 and 12 and hypotenuse 37, yielding Area $= 210$ sq units and Perimeter $= 84$ units.",
+          "shortcut": "Intercepts: $x=35, y=12$ -> right triplet $(12, 35, 37)$! Area $= \\frac{1}{2}(12)(35) = 210$; Perimeter $= 12+35+37 = 84$!"
+        },
+        {
+          "id": "D28_Q19",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Reflection Across Vertical Line",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the coordinates of the reflection of point $(-3, 8)$ across the vertical line $x = 4$.",
+          "opts": [
+            "(11, 8)",
+            "(9, 8)",
+            "(-3, 0)",
+            "(5, 8)"
+          ],
+          "ans": 0,
+          "sol": "Point $(-3, 8)$ lies 7 units left of $x = 4$, so its mirror image lies 7 units right of $x = 4$ at $(4 + 7, 8) = (11, 8)$.",
+          "shortcut": "Vertical mirror $x = k$ keeps $y$ fixed and maps $x \\to 2k - x$: $x' = 2(4) - (-3) = 11$, $y' = 8$ -> $(11, 8)$!"
+        },
+        {
+          "id": "D28_Q20",
+          "subject": "Quant",
+          "topic": "Probability",
+          "subTopic": "Two Fair Dice Sum At Most 5",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two unbiased six-sided dice are rolled simultaneously. What is the probability that the sum of the two faces is AT MOST 5?",
+          "opts": [
+            "1/4",
+            "5/18",
+            "1/3",
+            "7/18"
+          ],
+          "ans": 1,
+          "sol": "Out of 36 outcomes, sums $\\le 5$ occur for 2 (1 way), 3 (2 ways), 4 (3 ways), and 5 (4 ways) — 10 favourable outcomes, giving probability $\\frac{10}{36} = \\frac{5}{18}$.",
+          "shortcut": "Count ways from bottom up: Sum 2(1) + 3(2) + 4(3) + 5(4) $= 10$ out of 36 $= \\frac{5}{18}$!"
+        },
+        {
+          "id": "D28_Q21",
+          "subject": "Quant",
+          "topic": "Probability",
+          "subTopic": "Different-Colour Draw Without Replacement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "A bag contains 8 red, 5 blue, and 3 green balls. Two balls are drawn simultaneously at random without replacement. Find the probability that the two balls are of DIFFERENT colours.",
+          "opts": [
+            "41/120",
+            "77/120",
+            "79/120",
+            "81/120"
+          ],
+          "ans": 2,
+          "sol": "Total pairs $= \\frac{16 \\times 15}{2} = 120$. Pairs of identical colour $= 28 + 10 + 3 = 41$. Therefore $P(\\text{different colours}) = \\frac{120 - 41}{120} = \\frac{79}{120}$.",
+          "shortcut": "Complement trick! Total $\\binom{16}{2} = 120$; same-colour pairs $= \\binom{8}{2}+\\binom{5}{2}+\\binom{3}{2} = 28+10+3 = 41$. Different $= 1 - \\frac{41}{120} = \\frac{79}{120}$!"
+        },
+        {
+          "id": "D28_Q22",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "subTopic": "Population Standard Deviation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Calculate the exact population standard deviation of the dataset {12, 28, 36, 44, 60}.",
+          "opts": [
+            "14.0",
+            "15.0",
+            "16.0",
+            "256.0"
+          ],
+          "ans": 2,
+          "sol": "Mean $\\mu = 180/5 = 36$. Squared deviations sum to $576+64+0+64+576 = 1,280$. Population variance $= 1280/5 = 256$, so population standard deviation $= \\sqrt{256} = 16.0$.",
+          "shortcut": "Symmetric around middle value 36! Deviations `(-24, -8, 0, +8, +24)` -> sum of squares $= 2(576 + 64) = 1,280$. Variance $= 1280/5 = 256 \\implies \\text{SD} = 16.0$!"
+        },
+        {
+          "id": "D28_Q23",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Three-Year CI Minus SI at 5%",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "The difference between 3-year annual compound interest and simple interest on a principal at 5% per annum is Rs. 1,830. Find the principal.",
+          "opts": [
+            "Rs. 2,00,000",
+            "Rs. 2,20,000",
+            "Rs. 2,40,000",
+            "Rs. 2,50,000"
+          ],
+          "ans": 2,
+          "sol": "At 5% ($\\frac{1}{20}$) for 3 years, $\\text{CI} - \\text{SI} = P[3(\\frac{1}{20})^2 + (\\frac{1}{20})^3] = P(\\frac{61}{8000})$. Setting $\\frac{61}{8000}P = 1,830$ yields $P = \\text{Rs. } 2,40,000$.",
+          "shortcut": "Fraction $5\\% = \\frac{1}{20}$: 3-yr gap formula $\\frac{3r + 1}{r^3} = \\frac{61}{8000}$! Spot $1830 / 61 = 30 \\implies P = 30 \\times 8,000 = \\text{Rs. } 2,40,000$!"
+        },
+        {
+          "id": "D28_Q24",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Transitive Linear Race",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a 1,000 m race, A beats B by 120 m, and in a separate 1,000 m race, B beats C by 150 m. By how many metres will A beat C in a 1,000 m race?",
+          "opts": [
+            "240 m",
+            "252 m",
+            "260 m",
+            "270 m"
+          ],
+          "ans": 1,
+          "sol": "When A finishes 1,000 m, B is at 880 m. Since C runs $0.85$ of B's distance, C reaches $880 \\times 0.85 = 748$ m, so A beats C by $1,000 - 748 = 252$ m.",
+          "shortcut": "Chain retention factors: $1000 \\times 0.88 \\times 0.85 = 748$ m covered by C! Margin $= 1,000 - 748 = 252$ m (skip 270 m additive trap!)."
+        },
+        {
+          "id": "D28_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation and Statistics",
+          "subTopic": "Grouped Mode from Frequency Table",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Inspection durations (in minutes) for 120 consignments are grouped as: 0-10 (10), 10-20 (19), 20-30 (45), 30-40 (31), 40-50 (15). Calculate the exact modal inspection duration.",
+          "opts": [
+            "25.5 minutes",
+            "26.0 minutes",
+            "26.5 minutes",
+            "27.0 minutes"
+          ],
+          "ans": 2,
+          "sol": "With modal class 20-30 ($L=20, f_1=45, f_0=19, f_2=31, h=10$): $\\text{Mode} = 20 + \\frac{45 - 19}{90 - 19 - 31} \\times 10 = 20 + \\frac{26}{40} \\times 10 = 26.5$ minutes.",
+          "shortcut": "Modal class 20-30 ($f_1 = 45$): left gap $d_1 = 45 - 19 = 26$, right gap $d_2 = 45 - 31 = 14$ (sum $= 40$). $\\text{Mode} = 20 + \\frac{26}{40} \\times 10 = 20 + 6.5 = 26.5$ min!"
+        }
+      ]
+    }
+  ]
+}
