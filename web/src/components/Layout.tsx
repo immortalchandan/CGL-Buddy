@@ -203,7 +203,7 @@ export function Layout() {
         <nav className="flex flex-1 flex-col gap-0.5" aria-label="Main Modules">
           {!collapsed && (
             <div
-              className="px-2.5 pb-1 pt-2 text-[11px] font-semibold"
+              className="px-2.5 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.06em]"
               style={{ color: 'var(--text-muted)' }}
             >
               Study
@@ -217,15 +217,11 @@ export function Layout() {
               onMouseEnter={() => prefetchRoute(item.to)}
               onPointerDown={() => prefetchRoute(item.to)}
               aria-label={collapsed ? item.label : undefined}
-              className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
-                collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
-              }`}
-              style={({ isActive }) => ({
-                backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
-                color: isActive ? 'var(--text)' : 'var(--text-secondary)',
-                fontWeight: isActive ? 600 : 500,
-                boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
-              })}
+              className={({ isActive }) =>
+                `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors ${
+                  collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+                } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
+              }
             >
               <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="truncate">{item.label}</span>}
@@ -243,7 +239,7 @@ export function Layout() {
 
           {!collapsed && (
             <div
-              className="px-2.5 pb-1 pt-5 text-[11px] font-semibold"
+              className="mt-4 border-t border-[var(--border)] px-2.5 pb-1.5 pt-4 text-[10.5px] font-semibold uppercase tracking-[0.06em]"
               style={{ color: 'var(--text-muted)' }}
             >
               Build &amp; revise
@@ -259,15 +255,11 @@ export function Layout() {
                 onMouseEnter={() => prefetchRoute(item.to)}
                 onPointerDown={() => prefetchRoute(item.to)}
                 aria-label={collapsed ? item.label : undefined}
-                className={`group touch-target relative flex items-center rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors ${
-                  collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
-                }`}
-                style={({ isActive }) => ({
-                  backgroundColor: isActive ? 'var(--accent-bg)' : 'transparent',
-                  color: isActive ? 'var(--text)' : 'var(--text-secondary)',
-                  fontWeight: isActive ? 600 : 500,
-                  boxShadow: isActive ? 'inset 3px 0 0 var(--accent)' : 'none',
-                })}
+                className={({ isActive }) =>
+                  `group touch-target relative flex items-center rounded-[10px] py-2 text-[13.5px] transition-colors ${
+                    collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+                  } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
+                }
               >
                 <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
@@ -358,8 +350,8 @@ export function Layout() {
           style={
             scrolled
               ? {
-                  borderBottomColor: 'var(--border-strong)',
-                  boxShadow: '0 4px 18px rgba(0,0,0,0.12)',
+                  borderBottomColor: 'var(--border)',
+                  boxShadow: 'var(--topbar-shadow)',
                 }
               : undefined
           }
@@ -503,16 +495,27 @@ export function Layout() {
                 fontWeight: isActive ? 600 : 500,
               })}
             >
-              <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
-              {count > 0 && (
-                <span
-                  className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-bold leading-[14px]"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
-                >
-                  {count > 9 ? '9+' : count}
-                </span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <span
+                      className="absolute top-0 h-[2px] w-5 rounded-b-full"
+                      style={{ backgroundColor: 'var(--accent)' }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <item.icon className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" aria-hidden="true" />
+                  {count > 0 && (
+                    <span
+                      className="tabular-nums absolute right-1.5 top-0.5 h-3.5 min-w-[14px] rounded-full px-1 text-center text-[9px] font-bold leading-[14px]"
+                      style={{ backgroundColor: 'var(--accent)', color: 'var(--cta-ink)' }}
+                    >
+                      {count > 9 ? '9+' : count}
+                    </span>
+                  )}
+                  <span className="truncate">{item.mob}</span>
+                </>
               )}
-              <span className="truncate">{item.mob}</span>
             </NavLink>
           );
         })}

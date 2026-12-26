@@ -732,9 +732,9 @@ export function Mocks() {
               : [['ST', 108], ['SC', 118], ['EWS', 134], ['OBC', 138], ['UR', 148]];
             const userPinPct = Math.max(1, Math.min(99, (scaledScore / scaleMax) * 100));
             return (
-              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <div className="grid grid-cols-1 divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
                 {/* Stacked 4-segment Speed Diagnostic Bar */}
-                <div className="studio-subcard space-y-2.5 p-3.5">
+                <div className="space-y-2.5 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold">Pacing breakdown</span>
                     {skipSaveSec > 0 && (
@@ -768,7 +768,7 @@ export function Mocks() {
                 </div>
 
                 {/* Horizontal Cutoff Ruler */}
-                <div className="studio-subcard space-y-2.5 p-3.5 text-xs">
+                <div className="space-y-2.5 p-4 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-semibold">
                       Est. percentile:{' '}
@@ -843,7 +843,7 @@ export function Mocks() {
           })()}
         </section>
 
-        <section className="studio-card space-y-3 p-5 sm:p-6">
+        <section className="studio-card overflow-hidden">
           {(() => {
             const subjs = Array.from(new Set(report.items.map((it) => it.subject)));
             const indexed = report.items.map((it, idx) => ({ it, idx }));
@@ -858,7 +858,7 @@ export function Mocks() {
             });
             return (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-4 sm:px-6">
                   <h2 className="text-sm font-bold">
                     Detailed Solutions ({filtered.length} of {report.items.length} Qs)
                   </h2>
@@ -900,9 +900,9 @@ export function Mocks() {
                     </select>
                   </div>
                 </div>
-                <div className="space-y-3">
+                <div className="divide-y divide-[var(--border)]">
                   {filtered.length === 0 ? (
-                    <p className="py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <p className="py-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
                       No questions match this filter.
                     </p>
                   ) : (
@@ -912,7 +912,7 @@ export function Mocks() {
                       const skipAdvice = !skipped && !ok && it.timeSpent > 50;
                       const isStarred = starredIds.includes(it.question.id);
                       return (
-                        <div key={`${it.question.id}-${idx}`} className="rounded-xl border p-4 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                        <div key={`${it.question.id}-${idx}`} className="px-5 py-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-6">
                           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
@@ -1133,26 +1133,26 @@ export function Mocks() {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="studio-subcard p-3">
+          <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
+            <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your rank</div>
               <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {myRow ? `#${rows.indexOf(myRow) + 1}` : 'Not attempted'}
               </div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Your score</div>
               <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {myRow ? `${Number(myRow.score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Top score</div>
               <div className="font-display tabular-nums mt-0.5 text-sm font-bold">
                 {rows[0] ? `${Number(rows[0].score).toFixed(2)} / ${spec.maxScore}` : `— / ${spec.maxScore}`}
               </div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Ranked takers</div>
               <div className="font-display tabular-nums mt-0.5 text-sm font-bold">{rows.length}</div>
             </div>
@@ -1251,8 +1251,8 @@ export function Mocks() {
       )}
 
       {tab === 'queue' && (
-        <section className="studio-card space-y-3 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section className="studio-card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-5 sm:px-6">
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1313,7 +1313,7 @@ export function Mocks() {
             </div>
           </div>
           {loadingIndex ? (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2.5 p-5 sm:grid-cols-2 sm:p-6 xl:grid-cols-3">
               {Array.from({ length: 6 }, (_, i) => (
                 <div key={i} className="skeleton h-[92px]" />
               ))}
@@ -1338,7 +1338,7 @@ export function Mocks() {
             });
             if (visibleEntries.length === 0) {
               return (
-                <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+                <div className="px-4 py-12 text-center">
                   <div
                     className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
                     style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
@@ -1363,7 +1363,7 @@ export function Mocks() {
               );
             }
             return (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
               {visibleEntries.map((entry) => {
                   const best = bestByPaper.get(entry.id) ?? bestByPaper.get(entry.title);
                   const isT2 = (entry.tier ?? 'T1') === 'T2';
@@ -1374,7 +1374,7 @@ export function Mocks() {
                   return (
                     <div
                       key={entry.id}
-                      className="studio-subcard studio-card-interactive flex h-full min-h-[116px] flex-col justify-between gap-2.5 p-3.5"
+                      className="flex h-full min-h-[116px] flex-col justify-between gap-2.5 border-b border-r border-[var(--border)] p-4 transition-colors hover:bg-[var(--surface-hover)] sm:p-5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
@@ -1678,16 +1678,16 @@ export function Mocks() {
 
             return (
               <>
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div className="studio-subcard p-3">
+                <div className="grid grid-cols-3 divide-x divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                  <div className="p-3.5">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best score %</div>
                     <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
                   </div>
-                  <div className="studio-subcard p-3">
+                  <div className="p-3.5">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg accuracy</div>
                     <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
                   </div>
-                  <div className="studio-subcard p-3">
+                  <div className="p-3.5">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
                     <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s/Q</div>
                   </div>
@@ -1804,8 +1804,8 @@ export function Mocks() {
                   </div>
                 )}
 
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5">
                     <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                       Completed attempts ({mockHistory.length})
                     </span>
@@ -1835,6 +1835,7 @@ export function Mocks() {
                       ))}
                     </div>
                   </div>
+                  <div className="divide-y divide-[var(--border)]">
                   {[...mockHistory]
                     .sort((a, b) => {
                       if (histSort === 'score') {
@@ -1848,7 +1849,7 @@ export function Mocks() {
                     .map((h, i) => (
                       <div
                         key={`${h.id ?? h.title}-${i}`}
-                        className="studio-subcard studio-card-interactive flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div>
                           <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
@@ -1861,6 +1862,7 @@ export function Mocks() {
                         </div>
                       </div>
                     ))}
+                  </div>
                 </div>
               </>
             );
