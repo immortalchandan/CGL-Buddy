@@ -554,8 +554,8 @@ export function VaultPage() {
                           {renderMathText(card.formula)}
                         </div>
                         {card.tip && (
-                          <p className="text-center text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {card.tip}
+                          <p className="text-center text-xs leading-[1.9]" style={{ color: 'var(--text-secondary)' }}>
+                            {renderMathText(card.tip)}
                           </p>
                         )}
                         <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -649,7 +649,7 @@ export function VaultPage() {
                     <div className="math-formula rounded-lg border px-3 py-2 text-[13.5px] font-medium" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                       {renderMathText(f.formula)}
                     </div>
-                    {f.tip && <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{f.tip}</p>}
+                    {f.tip && <p className="leading-[1.9]" style={{ color: 'var(--text-secondary)' }}>{renderMathText(f.tip)}</p>}
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button

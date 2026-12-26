@@ -597,9 +597,9 @@ html[data-accent="slate"] .brand-logo {
 /* Textbook math typography & equation helpers */
 .math-formula {
   font-family: "Cambria Math", "STIX Two Math", "Georgia", "Inter", serif;
-  font-size: 0.96em;
-  letter-spacing: 0.01em;
-  line-height: 1.75;
+  font-size: 1.03em;
+  letter-spacing: 0.012em;
+  line-height: 2.25;
 }
 .math-sup,
 .math-sub {
@@ -614,23 +614,24 @@ html[data-accent="slate"] .brand-logo {
 }
 .math-sub {
   bottom: -0.22em;
-  padding-left: 0.03em;
+  padding-left: 0.04em;
 }
 .math-radical {
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
+  margin: 0 0.08em;
 }
 .math-radical-sign {
-  font-size: 1.02em;
+  font-size: 1.05em;
   line-height: 1;
-  margin-right: 0.06em;
+  margin-right: 0.04em;
 }
 .math-radical-body {
-  border-top: 1px solid currentColor;
-  padding-top: 0.04em;
-  padding-left: 0.08em;
-  padding-right: 0.08em;
+  border-top: 1.2px solid currentColor;
+  padding-top: 0.06em;
+  padding-left: 0.1em;
+  padding-right: 0.1em;
   line-height: 1.25;
 }
 .math-frac {
@@ -638,16 +639,22 @@ html[data-accent="slate"] .brand-logo {
   flex-direction: column;
   align-items: center;
   vertical-align: middle;
-  margin: 0 0.16em;
-  font-size: 0.85em;
-  line-height: 1.1;
+  margin: 0.12em 0.24em;
+  font-size: 0.9em;
+  line-height: 1.2;
+}
+.math-frac .math-frac {
+  font-size: 0.86em;
+  margin: 0.06em 0.12em;
 }
 .math-frac-num {
-  border-bottom: 1px solid currentColor;
-  padding: 0 0.22em 0.08em;
+  border-bottom: 1.25px solid currentColor;
+  padding: 0 0.3em 0.12em;
+  white-space: nowrap;
 }
 .math-frac-den {
-  padding: 0.08em 0.22em 0;
+  padding: 0.12em 0.3em 0;
+  white-space: nowrap;
 }
 
 /* Clean A4 print stylesheet for Reports, Mistake Vault, and Formula sheets */
