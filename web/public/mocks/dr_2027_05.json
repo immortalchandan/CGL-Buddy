@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_05",
+  "title": "Daily Reasoning Set 05",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_05",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D5_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (-1, +2)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'DOCUMENT' is coded as 'CQBWLGMV'. How will 'MINISTRY' be coded in that language?",
+          "opts": [
+            "LKMKRVQZ",
+            "LKMKRVQA",
+            "LKMLRVQA",
+            "LLMKRVQA"
+          ],
+          "ans": 1,
+          "sol": "Applying alternating shifts $(-1, +2)$ to MINISTRY: M-1=L, I+2=K, N-1=M, I+2=K, S-1=R, T+2=V, R-1=Q, Y+2=A, yielding LKMKRVQA.",
+          "shortcut": "Odd slots $-1$, even slots $+2$ (wrapping past Z). Check slot 2 ($I+2=K$), slot 4 ($I+2=K$), and slot 8 ($Y(25)+2=A(1)$) -> `LKMKRVQA`."
+        },
+        {
+          "id": "D5_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from F",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through E are written in UPPERCASE, while from F onwards letters alternate lowercase and UPPERCASE (A, B, C, D, E, f, G, h, I, ...; e.g., 'FEBRUARY' -> 'fEBrUArY'). How is 'SEPTEMBER' written?",
+          "opts": [
+            "SEptEMBEr",
+            "SePtEMBEr",
+            "SEptEmBEr",
+            "SEptEMBER"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of SEPTEMBER: S(19,odd)->S, E(5)->E, P(16,even)->p, T(20,even)->t, E(5)->E, M(13,odd)->M, B(2)->B, E(5)->E, R(18,even)->r, giving SEptEMBEr.",
+          "shortcut": "Rule: A-E = UPPER; from F(6) onward, EVEN rank = lowercase, ODD rank = UPPER! Check M(13, odd->`M`), P(16, even->`p`), T(20, even->`t`), R(18, even->`r`) -> `SEptEMBEr`."
+        },
+        {
+          "id": "D5_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Odd-Cube Difference Series",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Find the missing number in the series: 50, 77, 202, ?, 1274",
+          "opts": [
+            "525",
+            "535",
+            "545",
+            "565"
+          ],
+          "ans": 2,
+          "sol": "Consecutive differences equal cubes of consecutive odd integers ($3^3, 5^3, 7^3, 9^3$): $50+27=77$, $77+125=202$, $202+343=545$, and $545+729=1274$.",
+          "shortcut": "Differences are $+27 (3^3), +125 (5^3)$. Next jump $= 7^3 = 343 \\implies 202 + 343 = 545$ (verify $+9^3=729 \\to 1274$)."
+        },
+        {
+          "id": "D5_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Even-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the next number in the series: 6, 15, 24, 24, 144, 35, 1152, 48, ?",
+          "opts": [
+            "9216",
+            "11520",
+            "13824",
+            "63"
+          ],
+          "ans": 1,
+          "sol": "Even positions add $+9, +11, +13$. Odd positions follow $6\\times 4=24$, $24\\times 6=144$, $144\\times 8=1152$, so next term is $1152 \\times 10 = 11520$.",
+          "shortcut": "Odd positions multiply by $4, 6, 8, 10$: $1152 \\times 10 = 11520$!"
+        },
+        {
+          "id": "D5_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Sum of Squares Number Set",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the set sharing the exact same relationship as (4, 7, 65) and (6, 9, 117):",
+          "opts": [
+            "(5, 8, 85)",
+            "(3, 8, 71)",
+            "(5, 8, 89)",
+            "(7, 8, 111)"
+          ],
+          "ans": 2,
+          "sol": "In both reference sets, the third number is the sum of the squares of the first two ($4^2+7^2=65$, $6^2+9^2=117$). Only (5, 8, 89) satisfies $5^2 + 8^2 = 89$.",
+          "shortcut": "Rule $a^2 + b^2 = c$: $16+49=65$, $36+81=117$. Check C: $25 + 64 = 89$!"
+        },
+        {
+          "id": "D5_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In the sequence 'QRPQRSRQRTQRPQRUQRV', how many 'R's are immediately preceded by 'Q' and NOT immediately followed by 'P'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Checking all `QR` occurrences: QRP (excluded), QRS (valid), QRT (valid), QRP (excluded), QRU (valid), QRV (valid) — exactly 4 matches.",
+          "shortcut": "Scan every `QR`: `QRP`(no), `QRS`(1), `QRT`(2), `QRP`(no), `QRU`(3), `QRV`(4) -> Total = 4."
+        },
+        {
+          "id": "D5_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'VICTORY' are arranged in reverse alphabetical order from left to right, how many letters remain in their original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 1,
+          "sol": "Sorting VICTORY in descending alphabetical order yields Y-V-T-R-O-I-C. Only 'O' at position 5 remains unchanged.",
+          "shortcut": "Stack `V I C T O R Y` over `Y V T R O I C`: only slot 5 (`O`) matches -> Count = 1."
+        },
+        {
+          "id": "D5_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Minus Linear",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned matrix: Row 1 = [9, 7, 11]; Row 2 = [15, 12, 25]; Row 3 = [66, 37, ?].",
+          "opts": [
+            "92",
+            "94",
+            "96",
+            "100"
+          ],
+          "ans": 2,
+          "sol": "Down each column, $\\text{Row 3} = (\\text{Row 1})^2 - \\text{Row 2}$. For Column 3, $11^2 - 25 = 121 - 25 = 96$.",
+          "shortcut": "Rule $(\\text{Row 1})^2 - \\text{Row 2} = \\text{Row 3}$: $81-15=66$, $49-12=37$, $121-25=96$."
+        },
+        {
+          "id": "D5_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns in the 5-column table share constant multiplicative relationships across all five rows? Row 1: [3, 15, 10, 12, 17]; Row 2: [7, 35, 22, 28, 31]; Row 3: [4, 20, 15, 16, 19]; Row 4: [6, 30, 21, 24, 29]; Row 5: [5, 25, 18, 20, 23].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, II and III",
+            "Columns I, III and V",
+            "Columns II, IV and V"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 5 \\times \\text{Col I}$ and $\\text{Col IV} = 4 \\times \\text{Col I}$, whereas Columns III and V have irregular ratios. Thus Columns I, II, and IV are connected.",
+          "shortcut": "Row 1 (Col I = 3): Col II = 15 ($\\times 5$) and Col IV = 12 ($\\times 4$). Confirm Row 2 (7->35, 28) -> Columns I, II and IV."
+        },
+        {
+          "id": "D5_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (n^2+n+1)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three of the four number pairs follow the exact same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "11, 133",
+            "14, 211",
+            "17, 307",
+            "19, 385"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 + n + 1$. For Option D, $19^2 + 19 + 1 = 381 \\neq 385$, making (19, 385) the odd pair.",
+          "shortcut": "Compare with $n(n+1)$: $11(12)+1=133$, $14(15)+1=211$, $17(18)+1=307$. For 19: $19(20)+1 = 381 \\neq 385$ -> Mark D!"
+        },
+        {
+          "id": "D5_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 48 \\div 6 \\times 7 + 15 - 9$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "1,904",
+            "1,940",
+            "1,960",
+            "2,016"
+          ],
+          "ans": 2,
+          "sol": "Original $X = 8(7) + 6 = 62$. New $X = 48(6)(7) + 6 = 2,022$. Increase $= 2,022 - 62 = 1,960$.",
+          "shortcut": "Ignore `+ 15 - 9` (cancels out!). Delta $= (48 \\times 6 - 48 \\div 6) \\times 7 = (288 - 8) \\times 7 = 280 \\times 7 = 1,960$!"
+        },
+        {
+          "id": "D5_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(243)^{47} \\times (618)^{26} \\times (734)^{39}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 0,
+          "sol": "Unit digits of individual factors are $3^3 \\equiv 7$, $8^2 \\equiv 4$, and $4^{39} \\equiv 4$. Their product $7 \\times 4 \\times 4 = 112$ ends in 2.",
+          "shortcut": "Cyclicity-4: $3^{47\\bmod 4} = 3^3 \\to 7$; $8^{26\\bmod 4} = 8^2 \\to 4$; $4^{\\text{odd}} \\to 4$. Multiply: $7 \\times 4 \\times 4 = 112 \\to 2$!"
+        },
+        {
+          "id": "D5_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Language",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 160 developers, 76 code in C++, 68 in Go, and 62 in Rust. Exactly 26 use C++ & Go, 22 use Go & Rust, 24 use C++ & Rust, and 10 use all three. How many developers use ONLY ONE of these three languages?",
+          "opts": [
+            "84",
+            "88",
+            "92",
+            "96"
+          ],
+          "ans": 2,
+          "sol": "Only C++ $= 76 - (26+24-10) = 36$; Only Go $= 68 - (26+22-10) = 30$; Only Rust $= 62 - (22+24-10) = 26$. Sum $= 36 + 30 + 26 = 92$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (76+68+62) - 2(26+22+24) + 30 = 206 - 144 + 30 = 92$!"
+        },
+        {
+          "id": "D5_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Leap-Crossing Day",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 10 March 2027 is a Wednesday, what day of the week will 14 November 2028 be?",
+          "opts": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "ans": 1,
+          "sol": "Total days from 10 Mar 2027 to 10 Mar 2028 = 366 (2 odd days -> Friday). From 10 Mar to 14 Nov 2028 = $21+30+31+30+31+31+30+31+14 = 249$ days $= 35(7) + 4$ odd days. Friday $+ 4$ days = Tuesday.",
+          "shortcut": "10 Mar 2027 (Wed) -> 10 Mar 2028 adds $+2$ odd days (crosses 29 Feb 2028!) -> Friday. Odd days 10 Mar to 14 Nov: Mar(21->0)+Apr(2)+May(3)+Jun(2)+Jul(3)+Aug(3)+Sep(2)+Oct(3)+Nov(14->0) = $18 \\equiv 4$. Fri + 4 = Tuesday!"
+        },
+        {
+          "id": "D5_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts A, B, C, D, E, F, G sit in a row facing North: (1) D sits exactly in the middle. (2) Two sit between D and A, with A to the left of D. (3) B sits 2nd right of A. (4) F sits immediate right of D. (5) G sits at an extreme end. (6) C is not adjacent to F. Who sits 3rd to the left of E?",
+          "opts": [
+            "C",
+            "B",
+            "D",
+            "A"
+          ],
+          "ans": 1,
+          "sol": "Locking positions 1-7 left-to-right: D=4, A=1, B=3, F=5, G=7. Since C cannot occupy slot 6 (next to F=5), C=2 and E=6. Three seats left of E(6) is B(3).",
+          "shortcut": "7 slots: D=4 -> A=1 -> B=3 -> F=5 -> G=7. Remaining slots 2 and 6: C not adjacent to F(5) forces C=2 and E=6 -> Row `A-C-B-D-F-E-G`. 3rd left of E(6) is slot 3 = B!"
+        },
+        {
+          "id": "D5_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few bonds are shares. 2. No share is a tariff. 3. All tariffs are levies. Conclusions: I. Some bonds are not tariffs. II. All bonds being shares is a possibility. III. Some levies are not shares.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, bonds that are shares cannot be tariffs (I follows); 'only a few' precludes all bonds being shares (II fails); tariffs inside levies are excluded from shares, proving III.",
+          "shortcut": "'Only a few bonds are shares' kills II immediately. Disjointness of Shares & Tariffs ensures bonds-in-shares aren't tariffs (I TRUE) and levies-containing-tariffs aren't shares (III TRUE) -> B."
+        },
+        {
+          "id": "D5_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $W > X \\ge Y = Z \\ge P$ and $Q < R \\le P = S$. Conclusions: I. $X > Q$; II. $Z > S$; III. $Z = S$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both chains yields $W > X \\ge Y = Z \\ge P = S \\ge R > Q$. Thus $X > Q$ is definitely true, while $Z \\ge S$ guarantees exactly one of $Z > S$ (II) or $Z = S$ (III) holds.",
+          "shortcut": "Merge at P: $W > X \\ge Y = Z \\ge P = S \\ge R > Q$. Strict `>` gives $X > Q$ (I TRUE). Non-strict $Z \\ge S$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D5_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Male Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (P, Q, R, S, T, U) with two married couples: P is father of R; Q is mother-in-law of S; R is the only son of P; T is the unmarried sister of R; U is the grandson of Q. How many MALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "ans": 1,
+          "sol": "Genders: P=Male (father), Q=Female (mother-in-law, wife of P), R=Male (only son), S=Female (wife of R), T=Female (sister), U=Male (grandson). Total males = 3.",
+          "shortcut": "Couples are P(M)-Q(F) and R(M)-S(F); unmarried T(F) and grandson U(M). Males = P, R, U -> 3!"
+        },
+        {
+          "id": "D5_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a city added 200 public EV charging kiosks, annual electric-vehicle registrations jumped 40%. Planners credited the kiosks directly. Which fact most weakens this conclusion?",
+          "opts": [
+            "The kiosks operated 24 hours a day with digital payment QR codes.",
+            "During that exact year, the state launched a Rs. 1.5 lakh direct purchase subsidy and 100% road-tax exemption on all new EVs.",
+            "Taxi unions welcomed faster charging availability near airports.",
+            "Maintenance costs for the 200 kiosks remained within budget."
+          ],
+          "ans": 1,
+          "sol": "A large state purchase subsidy and full road-tax exemption during the identical 12-month period provide a far stronger economic driver for the 40% EV surge than 200 kiosks alone.",
+          "shortcut": "Identify the massive concurrent financial confounder: Rs. 1.5L subsidy + 100% road-tax waiver (B) in the exact same year."
+        },
+        {
+          "id": "D5_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Installing automated smart water meters in 50 apartment complexes reduced non-revenue leakage by 28%, though residents initially raised privacy concerns about hourly usage tracking. Inferences: I. Smart metering can help identify and reduce residential water leakage. II. Residents raised zero reservations about smart meters.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "A 28% drop in leakage supports Inference I, while the stated privacy concerns directly falsify Inference II.",
+          "shortcut": "Premise directly validates leakage reduction (I) and explicitly contradicts 'zero reservations' (II) -> A."
+        },
+        {
+          "id": "D5_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Regional broadband speeds tripled over three years, yet rural telehealth consultations grew by under 4%. Conclusions: I. Faster broadband alone does not automatically guarantee rapid rural telehealth uptake without complementary clinic and literacy support. II. Rural physicians refuse to use any digital tools.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Tripling bandwidth with minimal telehealth growth indicates connectivity alone is insufficient (I follows), whereas nothing in the statement alleges physician refusal (II fails).",
+          "shortcut": "Extreme claim 'refuse to use any digital tools' kills II; I cleanly explains the stated speed-vs-uptake gap -> A."
+        },
+        {
+          "id": "D5_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward Under Scrutiny",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During a tense review, your director sharply questions a budget projection in your slide deck that was updated overnight by the central economics cell. What is the best response?",
+          "opts": [
+            "Argue loudly and blame the central economics cell in front of external visitors.",
+            "Stay composed, explain factually that the figure reflects the overnight central economics cell revision, and offer to circulate the comparative reconciliation sheet right after the meeting.",
+            "Promise to lower the forecast arbitrarily to end the discussion.",
+            "Walk out of the conference room silently."
+          ],
+          "ans": 1,
+          "sol": "Managing upward professionally requires staying composed, stating verified provenance without public blame-shifting, and offering structured post-meeting reconciliation.",
+          "shortcut": "Calm factual clarification + structured follow-up reconciliation (B) beats defensiveness (A), fabrication (C), or avoidance (D)."
+        },
+        {
+          "id": "D5_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Infrastructure Safety",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "As a civil-works quality inspector, you catch substandard cement being mixed for a rural school roof pour while the contractor begs you to approve it before monsoon rains arrive. What is the most ethical action?",
+          "opts": [
+            "Halt the pour immediately, log a formal non-conformance report, send batch samples for lab testing, and require compliant material before resuming.",
+            "Approve the pour quickly to beat the rain.",
+            "Accept a verbal promise to apply thicker roof plaster later.",
+            "Leave the site without recording your observation."
+          ],
+          "ans": 0,
+          "sol": "Compromising structural concrete on a school roof risks catastrophic collapse; immediate stoppage, formal documentation, and material testing are non-negotiable ethical duties.",
+          "shortcut": "Life-safety structural defect = zero compromise: halt pour + document formally + lab test + enforce specs (A)."
+        },
+        {
+          "id": "D5_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Resolving Peer Deadlock",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Two senior engineers on your team refuse to share test scripts due to a personal rift, delaying software integration by three days. As project lead, what should you do?",
+          "opts": [
+            "Side publicly with whichever engineer has longer seniority.",
+            "Facilitate a structured mediation centred on shared delivery milestones, enforce a centralized code repository protocol, and set brief daily check-ins.",
+            "Cancel the integration deadline indefinitely.",
+            "Transfer both engineers immediately without hearing either side."
+          ],
+          "ans": 1,
+          "sol": "Effective team leadership redirects personal friction back to shared objectives while putting objective collaboration processes (centralized repository, daily check-ins) in place.",
+          "shortcut": "Fix both the interpersonal impasse (mediation) and the structural root cause (shared repository protocol) -> B."
+        },
+        {
+          "id": "D5_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Export Credit Rules",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Export Credit Rules: (i) >=3 years continuous exports; (ii) Clean customs record; (iii) Verified orders >= Rs. 5 crore. Exception A: Meets (ii) and (iii), with 2 years export history AND GI-tagged handicrafts -> Refer to Regional Export Board. Exception B: Meets (i) and (ii), with Rs. 3-4.99 cr orders AND ISO-9001 certified -> Refer to Credit Committee. Case: 'Kutch Weaves' has 2 years export history, clean customs record, Rs. 6.2 cr verified orders, and exports GI-tagged shawls. Decision?",
+          "opts": [
+            "Approve directly",
+            "Reject application",
+            "Refer to Regional Export Board",
+            "Refer to Credit Committee"
+          ],
+          "ans": 2,
+          "sol": "Kutch Weaves satisfies criteria (ii) and (iii) and meets both conditions of Exception A (2 years export history plus GI-tagged handicraft products), requiring referral to the Regional Export Board.",
+          "shortcut": "Tick rules: (ii) Clean YES, (iii) 6.2cr >= 5cr YES, (i) 2 yrs < 3 yrs NO -> 2 yrs + GI-tagged matches Exception A -> Regional Export Board (C)!"
+        }
+      ]
+    }
+  ]
+}

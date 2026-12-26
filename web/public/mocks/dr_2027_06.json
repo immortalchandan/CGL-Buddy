@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_06",
+  "title": "Daily Reasoning Set 06",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_06",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D6_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Reversal with Vowel/Consonant Dual Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a certain code language, 'SYSTEM' is written as 'LFSRXR'. Following the exact same pattern, how will 'PYTHON' be written?",
+          "opts": [
+            "MPGSXO",
+            "MOGSXO",
+            "MPHSXO",
+            "NPGSXO"
+          ],
+          "ans": 0,
+          "sol": "Reversing SYSTEM yields METSYS; shifting vowels $+1$ (E->F) and consonants $-1$ gives LFSRXR. Reversing PYTHON yields NOHTYP; shifting O+1=P and consonants $-1$ yields MPGSXO.",
+          "shortcut": "Reverse word first (`METSYS`), then Vowels $+1$, Consonants $-1$ (`LFSRXR`)! Reverse `PYTHON` -> `NOHTYP`: N-1=M, O+1=P, H-1=G, T-1=S, Y-1=X, P-1=O -> `MPGSXO`!"
+        },
+        {
+          "id": "D6_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Prime Squares Minus Prime",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Find the next number in the series: 2, 6, 20, 42, 110, ?",
+          "opts": [
+            "132",
+            "144",
+            "156",
+            "182"
+          ],
+          "ans": 2,
+          "sol": "Terms follow $p^2 - p = p(p - 1)$ for consecutive prime numbers $p = 2, 3, 5, 7, 11, 13$. For $p = 13$, $13^2 - 13 = 169 - 13 = 156$.",
+          "shortcut": "Factor into $n(n-1)$: $2(1), 3(2), 5(4), 7(6), 11(10)$ — prime sequence `2, 3, 5, 7, 11, 13`! Next $= 13 \\times 12 = 156$!"
+        },
+        {
+          "id": "D6_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Half-Step Decimal Multiplier",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the next number in the series: 16, 8, 8, 12, 24, ?",
+          "opts": [
+            "48",
+            "60",
+            "72",
+            "96"
+          ],
+          "ans": 1,
+          "sol": "Consecutive ratios increase by $+0.5$: $16(0.5)=8$, $8(1)=8$, $8(1.5)=12$, $12(2)=24$, and $24(2.5) = 60$.",
+          "shortcut": "Classic drop-then-climb signature! Multipliers are $\\times 0.5, \\times 1, \\times 1.5, \\times 2, \\times 2.5 \\implies 24 \\times 2.5 = 60$."
+        },
+        {
+          "id": "D6_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Repeating 5-Letter Cycle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the letter sequence completing the repeating pattern: a _ c d b a b _ d b _ b c _ b",
+          "opts": [
+            "bacd",
+            "bcad",
+            "bcda",
+            "cbad"
+          ],
+          "ans": 1,
+          "sol": "Partitioning into three 5-letter blocks reveals the cycle `abcdb`: `a[b]cdb | ab[c]db | [a]bc[d]b`, giving `bcad`.",
+          "shortcut": "15 chars split into 3 blocks of 5: `a_cdb | ab_db | _bc_b` -> repeating unit `abcdb` -> blanks read `b, c, a, d` -> `bcad`!"
+        },
+        {
+          "id": "D6_R05",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Difference of Squares",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the row-patterned matrix: Row 1 = [9, 5, 56]; Row 2 = [11, 6, 85]; Row 3 = [13, 8, ?].",
+          "opts": [
+            "95",
+            "101",
+            "105",
+            "115"
+          ],
+          "ans": 2,
+          "sol": "Each row satisfies $c_3 = c_1^2 - c_2^2$: $81-25=56$, $121-36=85$, and $13^2 - 8^2 = 169 - 64 = 105$.",
+          "shortcut": "Row rule $c_1^2 - c_2^2 = (c_1+c_2)(c_1-c_2)$: Row 3 $= (13+8)(13-8) = 21 \\times 5 = 105$!"
+        },
+        {
+          "id": "D6_R06",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share constant multiplicative relationships across all five rows? Row 1: [2, 9, 12, 7, 6]; Row 2: [4, 17, 24, 15, 12]; Row 3: [5, 23, 30, 19, 15]; Row 4: [3, 14, 18, 11, 9]; Row 5: [7, 31, 42, 25, 21].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, III and V",
+            "Columns I, III and IV",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across every row, $\\text{Col III} = 6 \\times \\text{Col I}$ and $\\text{Col V} = 3 \\times \\text{Col I}$, while Columns II and IV vary irregularly. Thus Columns I, III, and V are linked.",
+          "shortcut": "Row 1 (Col I = 2): Col III = 12 ($\\times 6$) and Col V = 6 ($\\times 3$). Confirm Row 5 (7 -> 42, 21) -> Columns I, III and V."
+        },
+        {
+          "id": "D6_R07",
+          "subject": "Reasoning",
+          "topic": "Word Formation",
+          "subTopic": "Numbered Anagram Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Six letters are numbered R-1, T-2, M-3, A-4, I-5, X-6. Choose the number sequence forming a meaningful English word.",
+          "opts": [
+            "3, 4, 2, 1, 5, 6",
+            "3, 4, 1, 2, 5, 6",
+            "4, 3, 2, 1, 5, 6",
+            "3, 2, 4, 1, 5, 6"
+          ],
+          "ans": 0,
+          "sol": "Mapping indices 3-4-2-1-5-6 produces M-A-T-R-I-X (MATRIX).",
+          "shortcut": "Unscramble `R T M A I X` -> `MATRIX` = `3, 4, 2, 1, 5, 6` -> Option A."
+        },
+        {
+          "id": "D6_R08",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Eight-Person Circular Table",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 48,
+          "q": "Eight officers A, B, C, D, E, F, G, H sit around a circular table facing the centre: (1) A sits opposite E. (2) B sits 2nd right of A. (3) C sits 3rd left of B. (4) G sits opposite C. (5) D sits immediate right of E. (6) F sits directly between A and B. Who sits directly opposite H?",
+          "opts": [
+            "B",
+            "D",
+            "F",
+            "G"
+          ],
+          "ans": 0,
+          "sol": "Assigning clockwise indices 0-7 facing inward gives the unique ring `A(0)-C(1)-H(2)-D(3)-E(4)-G(5)-B(6)-F(7)`. Directly opposite H(2) sits B(6).",
+          "shortcut": "Number seats 0-7 clockwise (left=$+1$, right=$-1$): A=0, E=4, B=6, C=$(6+3)\\bmod 8 = 1$, G=5, D=3, F=7 -> leftover H=2! Opposite H(2) is seat 6 = B!"
+        },
+        {
+          "id": "D6_R09",
+          "subject": "Reasoning",
+          "topic": "Puzzles",
+          "subTopic": "Six-Floor Building Arrangement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Six officers P, Q, R, S, T, U live on floors 1 (bottom) to 6 (top): (1) P lives on Floor 4. (2) Two floors separate P and Q. (3) R lives immediately above S, both live above Q, and neither lives on Floor 6. (4) T does not live on Floor 6. Who lives on Floor 6?",
+          "opts": [
+            "R",
+            "S",
+            "T",
+            "U"
+          ],
+          "ans": 3,
+          "sol": "Floor 4=P and two intervening floors lock Floor 1=Q. The consecutive pair (S below R) above Q and below Floor 6 must occupy Floors 2 and 3. With Floor 6 excluded for T, T takes Floor 5 and U occupies Floor 6.",
+          "shortcut": "P=4 -> two floors between locks Q=1 (cannot go above 6). Open slots above Q excluding Floor 6 for adjacent [S, R] are ONLY Floors 2 and 3 (S=2, R=3). Since T != 6, T=5 -> Floor 6 = U!"
+        },
+        {
+          "id": "D6_R10",
+          "subject": "Reasoning",
+          "topic": "Data Sufficiency",
+          "subTopic": "Five-Box Weight Ranking",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Five boxes V, W, X, Y, Z have distinct weights. Which box is the heaviest? Statement I: V is heavier than both W and X, and Z is lighter than Y. Statement II: Y is lighter than X, and Z is the lightest box.",
+          "opts": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both Statements I and II together are necessary",
+            "Even both statements together are insufficient"
+          ],
+          "ans": 2,
+          "sol": "Statement I gives $V > W, V > X, Y > Z$ (Y could exceed V). Statement II gives $X > Y > Z$ (no link to V or W). Combining links $V > X > Y > Z$ alongside $V > W$, uniquely establishing V as heaviest.",
+          "shortcut": "I alone leaves Y vs V unknown; II alone omits V and W. Combined: $V > X > Y > Z$ AND $V > W$, proving V uniquely heaviest -> C."
+        },
+        {
+          "id": "D6_R11",
+          "subject": "Reasoning",
+          "topic": "Data Sufficiency",
+          "subTopic": "Distance and Direction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "How far and in which direction is Point M from Point K? Statement I: Point L is 6 m East of K, and Point M is 8 m North of L. Statement II: Point N is 4 m South of K.",
+          "opts": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both Statements I and II together are necessary",
+            "Neither statement is sufficient"
+          ],
+          "ans": 0,
+          "sol": "Statement I places M at $(+6\\text{ E}, +8\\text{ N})$ relative to K, uniquely yielding 10 m North-East. Statement II provides no information on M.",
+          "shortcut": "Statement I directly builds a 6-8-10 right triangle from K to M (10 m North-East) -> Statement I alone suffices!"
+        },
+        {
+          "id": "D6_R12",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Outer Superset Possibility",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Statements: 1. Only a few cubes are spheres. 2. All spheres are cones. 3. No cone is a prism. Conclusions: I. No sphere is a prism. II. Some cubes are not prisms. III. All cubes being cones is a possibility.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusions I and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 3,
+          "sol": "Since all spheres lie inside cones and no cone is a prism, no sphere is a prism (I) and the cubes overlapping spheres cannot be prisms (II). Moreover, placing the entire Cubes set inside Cones while overlapping only part of Spheres satisfies all three premises, proving III.",
+          "shortcut": "Spheres inside Cones disjoint from Prisms -> I & II TRUE. Watch the classic III trap: 'Only a few cubes are spheres' blocks All Cubes inside Spheres, NOT All Cubes inside the LARGER circle Cones! All 3 follow -> D!"
+        },
+        {
+          "id": "D6_R13",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Three-Statement Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statements: $A = B \\ge C > D$, $E \\le F < D$, and $G > A$. Conclusions: I. $G > E$; II. $B > F$; III. $E \\ge C$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Aligning all three chains produces $G > A = B \\ge C > D > F \\ge E$, proving I and II definitely true and III definitely false.",
+          "shortcut": "Full merged chain: $G > A = B \\ge C > D > F \\ge E$. Immediately confirms $G > E$ (I) and $B > F$ (II), while $C > E$ disproves $E \\ge C$ (III) -> A."
+        },
+        {
+          "id": "D6_R14",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Four-Operator Coded Expression",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If 'A - B' = father, 'A * B' = brother, 'A + B' = sister, and 'A / B' = mother, how is P related to T in 'P - Q * R + S / T'?",
+          "opts": [
+            "Father",
+            "Paternal grandfather",
+            "Maternal grandfather",
+            "Uncle"
+          ],
+          "ans": 2,
+          "sol": "P is father of Q; Q is brother of R; R is sister of S (hence P is father of S); S is mother of T. Therefore P is T's maternal grandfather.",
+          "shortcut": "`Q * R + S` are siblings, so P (`P - Q`) is father of S; `S / T` makes S the mother of T -> mother's father = Maternal grandfather (C)!"
+        },
+        {
+          "id": "D6_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Matching",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Block 7-F, Cyber City Tower XIX, DLF Phase III, Gurugram - 122002'",
+          "opts": [
+            "Block 7-F, Cyber City Tower XXI, DLF Phase III, Gurugram - 122002",
+            "Block 7-F, Cyber City Tower XIX, DLF Phase II, Gurugram - 122002",
+            "Block 7-F, Cyber City Tower XIX, DLF Phase III, Gurugram - 122020",
+            "Block 7-F, Cyber City Tower XIX, DLF Phase III, Gurugram - 122002"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C modify Tower XIX, Phase III, and PIN 122002 respectively. Only Option D is identical.",
+          "shortcut": "A swaps `XXI`, B drops an `I` (`Phase II`), C swaps PIN `122020` -> only D matches identically."
+        },
+        {
+          "id": "D6_R16",
+          "subject": "Reasoning",
+          "topic": "Cubes and Cuboids",
+          "subTopic": "Painted Cube Cutting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A solid 4 cm x 4 cm x 4 cm cube painted red on all six faces is sliced into 64 identical 1 cm unit cubes. How many unit cubes have EXACTLY TWO faces painted red?",
+          "opts": [
+            "16",
+            "24",
+            "32",
+            "8"
+          ],
+          "ans": 1,
+          "sol": "With edge division $n = 4$, each of the 12 edges contributes $(n - 2) = 2$ middle edge cubes having exactly two painted faces, totaling $12 \\times 2 = 24$.",
+          "shortcut": "2-face-painted cubes sit along the 12 edges excluding corners: $12(n - 2) = 12(4 - 2) = 24$!"
+        },
+        {
+          "id": "D6_R17",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Mirror Image Time",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "A wall clock shows the actual time as 4:25. What time will appear in its reflection in a vertical plane mirror?",
+          "opts": [
+            "7:25",
+            "6:35",
+            "7:35",
+            "8:35"
+          ],
+          "ans": 2,
+          "sol": "For mirror time of any clock reading between 1:00 and 11:00, subtract from 11 hours 60 minutes: $(11-4):(60-25) = 7:35$.",
+          "shortcut": "Subtract from 11:60 directly: $11:60 - 4:25 = 7:35$."
+        },
+        {
+          "id": "D6_R18",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Neither Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a cohort of 200 students, 90 study Economics, 80 study Statistics, and 70 study Law; 30 study E & S, 25 study S & L, 20 study E & L, and 10 study all three. How many study NONE of the three?",
+          "opts": [
+            "20",
+            "25",
+            "30",
+            "35"
+          ],
+          "ans": 1,
+          "sol": "$n(E \\cup S \\cup L) = 90 + 80 + 70 - 30 - 25 - 20 + 10 = 175$. Students studying none $= 200 - 175 = 25$.",
+          "shortcut": "Inclusion-Exclusion: Union $= (90+80+70) - (30+25+20) + 10 = 240 - 75 + 10 = 175$. None $= 200 - 175 = 25$."
+        },
+        {
+          "id": "D6_R19",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Identical Future Calendar Year",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which future year will have the EXACT same calendar (every date falling on the same day of the week) as the year 2027?",
+          "opts": [
+            "2033",
+            "2034",
+            "2038",
+            "2039"
+          ],
+          "ans": 2,
+          "sol": "Between 1 Jan 2027 and 1 Jan 2038 lie 11 years including 3 leap years (2028, 2032, 2036), contributing $11 + 3 = 14 \\equiv 0 \\pmod 7$ odd days. Because both 2027 and 2038 are ordinary years starting on Friday, their full calendars match identically.",
+          "shortcut": "Calendar Repeat Rule: Leap -> $+28$, Leap+1 -> $+6$, Leap+2 or Leap+3 -> $+11$! Since $2027 = 2024 + 3$, add $+11 \\implies 2038$!"
+        },
+        {
+          "id": "D6_R20",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "One Common Face Clockwise Rotation",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Two views of a single six-faced die numbered 1 to 6 show: View 1 (Top=2, Front=3, Right=5) and View 2 (Top=4, Front=2, Right=1). Which number lies directly opposite to face 3?",
+          "opts": [
+            "1",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 0,
+          "sol": "Face 2 is adjacent to 3, 5, 4, and 1 (so 6 is opposite 2). Looking directly onto face 2, View 1 places 3 clockwise after 5 (`5->3`) and View 2 places 1 clockwise after 4 (`4->1`). The sole circular sequence satisfying both is `5-3-4-1`, placing 1 directly opposite 3 (and 4 opposite 5).",
+          "shortcut": "Clockwise ring around common face 2: looking down onto Top=2 in View 1 gives `Right(5) -> Front(3)`; looking straight at Front=2 in View 2 gives `Top(4) -> Right(1)`. Unique 4-face clockwise ring around 2 is `5 -> 3 -> 4 -> 1`, making `3` opposite `1`!"
+        },
+        {
+          "id": "D6_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Necessary Assumption",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: To curb rising antibiotic resistance, the health board has mandated prescription-only biometric dispensing for all broad-spectrum antibiotics. Which assumption is necessary for this policy to succeed?",
+          "opts": [
+            "Unverified over-the-counter dispensing contributes significantly to antibiotic misuse and resistance.",
+            "Biometric scanners directly destroy drug-resistant bacteria.",
+            "Hospitals currently dispense zero antibiotics.",
+            "Physicians will stop prescribing antibiotics completely."
+          ],
+          "ans": 0,
+          "sol": "A policy blocking non-prescription dispensing presupposes that informal over-the-counter antibiotic access is a material driver of resistance (Option A).",
+          "shortcut": "Restricting unprescribed dispensing only curbs resistance if unprescribed dispensing is actually driving misuse (A)."
+        },
+        {
+          "id": "D6_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Strengthen Causal Conclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "A state installed solar-powered cold rooms at 120 rural vegetable mandis and saw farmer distress sales drop 29%. Which fact most strengthens the claim that the cold rooms caused this drop?",
+          "opts": [
+            "Solar panels require periodic dust cleaning during summer.",
+            "Vegetable wholesale prices fluctuate mildly every festival week.",
+            "Comparable neighbouring mandis that did NOT receive solar cold rooms saw no decline in distress sales over the identical harvest season.",
+            "Traders appreciated brighter lighting inside the mandi sheds."
+          ],
+          "ans": 2,
+          "sol": "Demonstrating that comparable control mandis without cold rooms experienced no reduction in distress sales during the same season isolates the cold rooms as the causal driver.",
+          "shortcut": "Control-group confirmation: matching mandis without cold rooms showed zero drop (C), ruling out wider seasonal price trends."
+        },
+        {
+          "id": "D6_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Course of Action",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: Portal analytics show 22% of scholarship applicants drop out at the document-upload step due to rigid 100 KB PDF limits and cryptic error codes. Courses of Action: I. Raise upload size caps with automatic client-side compression and replace cryptic codes with clear guidance. II. Shut down online applications and require all students to apply in person at the state capital.",
+          "opts": [
+            "Only Course of Action I follows",
+            "Only Course of Action II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Relaxing size caps, adding compression, and clarifying error messages directly fix the diagnosed drop-off cause without disenfranchising rural applicants.",
+          "shortcut": "I directly resolves both stated UX bottlenecks; II imposes massive hardship -> A."
+        },
+        {
+          "id": "D6_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Exam Centre Crisis Management",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Two hours before a district CBT exam starts, a localized fibre cut disables biometric tablets at 3 of 18 centres. As district coordinator, what is the best response?",
+          "opts": [
+            "Cancel the exam across all 18 centres immediately.",
+            "Activate pre-approved cellular backup hotspots and SOP manual verification registers at the 3 affected centres while updating central control so testing starts on schedule.",
+            "Admit candidates at the 3 centres without any identity checks.",
+            "Blame the telecom vendor on social media and wait passively."
+          ],
+          "ans": 1,
+          "sol": "Operational resilience calls for deploying sanctioned backup connectivity and manual verification SOPs transparently with central oversight rather than unnecessary cancellation or security lapses.",
+          "shortcut": "Execute approved contingency SOP + keep central command informed + maintain security and schedule -> B."
+        },
+        {
+          "id": "D6_R25",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Dual Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "If signs $-$ and $\\div$ are interchanged, AND numbers 8 and 4 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "40 - 8 + 4 x 3 = 30",
+            "32 - 8 + 4 x 5 = 48",
+            "24 - 8 + 4 x 3 = 26",
+            "16 - 8 + 4 x 6 = 50"
+          ],
+          "ans": 1,
+          "sol": "Applying $- \\leftrightarrow \\div$ and $8 \\leftrightarrow 4$: (A) $40 \\div 4 + 8 \\times 3 = 34 \\neq 30$; (B) $32 \\div 4 + 8 \\times 5 = 8 + 40 = 48$ (True); (C) $24 \\div 4 + 8 \\times 3 = 30 \\neq 26$; (D) $16 \\div 4 + 8 \\times 6 = 52 \\neq 50$.",
+          "shortcut": "Test B: `32 / 4 + 8 x 5 = 8 + 40 = 48` -> exact match! (A gives 34, C gives 30, D gives 52.)"
+        }
+      ]
+    }
+  ]
+}

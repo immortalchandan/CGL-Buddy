@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_03",
+  "title": "Daily Reasoning Set 03",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_03",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D3_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two orientations of a six-faced die numbered 31 to 36 are shown: View 1 has Top=31, Front=33, Right=35; View 2 has Top=31, Front=35, Right=36. Which number lies opposite to 33?",
+          "opts": [
+            "32",
+            "34",
+            "36",
+            "35"
+          ],
+          "ans": 2,
+          "sol": "Keeping Top fixed at 31 and rotating View 1 by 90 degrees clockwise from above moves Right(35) to Front and Back to Right(36). Therefore Back=36 lies directly opposite Front=33.",
+          "shortcut": "Two common faces (31 and 35) appear in both views, so the remaining visible pair (33 and 36) are automatically opposite."
+        },
+        {
+          "id": "D3_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Doubling Plus One",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the next number in the series: 4, 9, 19, 39, 79, ?",
+          "opts": [
+            "157",
+            "158",
+            "159",
+            "161"
+          ],
+          "ans": 2,
+          "sol": "Each term follows $a_{k+1} = 2a_k + 1$: $4(2)+1=9$, $9(2)+1=19$, $19(2)+1=39$, $39(2)+1=79$, so $79(2)+1=159$.",
+          "shortcut": "Pattern is $2n+1$. Check unit digit: $9 \\times 2 + 1 = 19$ (ends in 9), uniquely picking 159."
+        },
+        {
+          "id": "D3_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubes Plus One",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the missing number in the series: 9, 28, 65, 126, ?, 344",
+          "opts": [
+            "215",
+            "217",
+            "219",
+            "225"
+          ],
+          "ans": 1,
+          "sol": "The series follows $n^3 + 1$ for $n = 2, 3, 4, 5, 6, 7$. For $n = 6$, $6^3 + 1 = 216 + 1 = 217$.",
+          "shortcut": "Subtract 1 mentally to spot cubes: 8, 27, 64, 125, ?, 343. Missing term $= 6^3 + 1 = 217$."
+        },
+        {
+          "id": "D3_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Uniform Triple Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Complete the letter-cluster series: BDF, EGI, HJL, KMO, ?",
+          "opts": [
+            "NPR",
+            "NPS",
+            "MPR",
+            "NQR"
+          ],
+          "ans": 0,
+          "sol": "Each position shifts forward by $+3$ between consecutive clusters: K->N, M->P, O->R, yielding NPR.",
+          "shortcut": "Every letter jumps $+3$: $K(11)+3=N$, $M(13)+3=P$, $O(15)+3=R$ -> NPR."
+        },
+        {
+          "id": "D3_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Forward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a code language, 'SILVER' is coded as 'UKNXGT'. How will 'GOLDEN' be coded?",
+          "opts": [
+            "IQNFGP",
+            "IQMFGP",
+            "IQNFGO",
+            "HQNFGP"
+          ],
+          "ans": 0,
+          "sol": "Shifting each letter of GOLDEN by $+2$ yields G->I, O->Q, L->N, D->F, E->G, N->P, i.e., IQNFGP.",
+          "shortcut": "Every letter shifts $+2$. Check 1st ($G+2=I$), 3rd ($L+2=N$), and 6th ($N+2=P$) to isolate IQNFGP instantly."
+        },
+        {
+          "id": "D3_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Opposite Alphabet Pair",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a certain code language, 'TRAIN' is coded as 'GIZRM'. How is 'CLOCK' coded in that language?",
+          "opts": [
+            "XOLXQ",
+            "XOLXP",
+            "XPLXP",
+            "YOLXP"
+          ],
+          "ans": 1,
+          "sol": "Each letter is replaced by its opposite alphabet letter ($27 - \\text{rank}$): C->X, L->O, O->L, C->X, K->P, giving XOLXP.",
+          "shortcut": "Opposite-letter pairs summing to 27 (T+G=27, R+I=27). Check ends of CLOCK: C(3)->X(24) and K(11)->P(16), with L(12)->O(15) -> XOLXP."
+        },
+        {
+          "id": "D3_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (Cubes)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the odd number pair out from the given alternatives:",
+          "opts": [
+            "6, 216",
+            "7, 343",
+            "8, 512",
+            "9, 719"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : n^3$. In Option D, $9^3 = 729$, not 719, making (9, 719) the odd pair.",
+          "shortcut": "Standard cubes: $6^3=216, 7^3=343, 8^3=512$, but $9^3=729 \\neq 719$. Mark D."
+        },
+        {
+          "id": "D3_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Sum Multiple",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the missing number (?) in the 3x3 matrix: Row 1 = [4, 5, 27]; Row 2 = [7, 6, 39]; Row 3 = [8, 9, ?].",
+          "opts": [
+            "48",
+            "51",
+            "54",
+            "57"
+          ],
+          "ans": 1,
+          "sol": "Each row follows $c_3 = 3(c_1 + c_2)$. Applying to Row 3 gives $3(8 + 9) = 3 \\times 17 = 51$.",
+          "shortcut": "Add first two entries and triple: $(4+5)\\times 3=27$, $(7+6)\\times 3=39$, $(8+9)\\times 3=51$."
+        },
+        {
+          "id": "D3_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which three columns in the 5-column table share constant multiplicative relationships across all five rows? Row 1: [2, 6, 9, 7, 10]; Row 2: [4, 12, 13, 11, 20]; Row 3: [5, 15, 18, 14, 25]; Row 4: [3, 9, 11, 10, 15]; Row 5: [6, 18, 21, 17, 30].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and V",
+            "Columns I, IV and V",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across all rows, $\\text{Col II} = 3 \\times \\text{Col I}$ and $\\text{Col V} = 5 \\times \\text{Col I}$, while Columns III and IV lack constant ratios. Thus Columns I, II, and V are connected.",
+          "shortcut": "From Row 1 (Col I = 2), exact multiples are Col II = 6 ($\\times 3$) and Col V = 10 ($\\times 5$). Confirm on Row 3 (5->15, 25) -> Columns I, II and V."
+        },
+        {
+          "id": "D3_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 'P' denotes $+$, 'Q' denotes $-$, 'R' denotes $\\times$, and 'S' denotes $\\div$, evaluate: [(120 S 8) R (7 P 5)] Q [(16 R 5) P (56 S 7)].",
+          "opts": [
+            "88",
+            "90",
+            "92",
+            "96"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(120 \\div 8) \\times (7 + 5)] - [(16 \\times 5) + (56 \\div 7)] = [15 \\times 12] - [80 + 8] = 180 - 88 = 92$.",
+          "shortcut": "Left bracket $= 15 \\times 12 = 180$; Right bracket $= 80 + 8 = 88$. Subtract: $180 - 88 = 92$."
+        },
+        {
+          "id": "D3_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If signs $-$ and $\\div$ are interchanged, AND numbers 6 and 9 are interchanged, which equation becomes correct?",
+          "opts": [
+            "54 - 6 + 9 x 3 = 24",
+            "36 - 6 + 9 x 2 = 20",
+            "72 - 6 + 9 x 4 = 36",
+            "45 - 6 + 9 x 5 = 40"
+          ],
+          "ans": 0,
+          "sol": "Applying $- \\leftrightarrow \\div$ and $6 \\leftrightarrow 9$: (A) $54 \\div 9 + 6 \\times 3 = 24$ (True); (B) $36 \\div 9 + 6 \\times 2 = 16 \\neq 20$; (C) $72 \\div 9 + 6 \\times 4 = 32 \\neq 36$; (D) $45 \\div 9 + 6 \\times 5 = 35 \\neq 40$.",
+          "shortcut": "Test Option A directly: $54 \\div 9 + 6 \\times 3 = 6 + 18 = 24$. Exact match on the first check."
+        },
+        {
+          "id": "D3_R12",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Alternate Digit Sum Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid centre codes follow the format AB-CD where $A + C = B + D$. Identify the INCONSISTENT code.",
+          "opts": [
+            "38-61",
+            "47-52",
+            "29-81",
+            "56-47"
+          ],
+          "ans": 3,
+          "sol": "Testing $A + C = B + D$: 38-61 gives $3+6=8+1=9$; 47-52 gives $4+5=7+2=9$; 29-81 gives $2+8=9+1=10$; 56-47 gives $9 \\neq 13$.",
+          "shortcut": "Check pairs: A ($9=9$), B ($9=9$), C ($10=10$), D ($5+4=9 \\neq 6+7=13$). Mark D."
+        },
+        {
+          "id": "D3_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In an academy of 80 students, 48 learn Music, 38 learn Dance, and 18 learn both. How many students learn ONLY Dance?",
+          "opts": [
+            "18",
+            "20",
+            "22",
+            "30"
+          ],
+          "ans": 1,
+          "sol": "$n(\\text{Only Dance}) = n(\\text{Dance}) - n(\\text{Music} \\cap \\text{Dance}) = 38 - 18 = 20$.",
+          "shortcut": "Ignore total 80 and Music 48: $\\text{Only Dance} = 38 - 18 = 20$."
+        },
+        {
+          "id": "D3_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Angle Between Hands",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 4:10 PM?",
+          "opts": [
+            "55 degrees",
+            "60 degrees",
+            "65 degrees",
+            "70 degrees"
+          ],
+          "ans": 2,
+          "sol": "At 4:10 PM, hour hand is at $30(4) + 0.5(10) = 125^\\circ$ and minute hand is at $6(10) = 60^\\circ$. Angle $= 125^\\circ - 60^\\circ = 65^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M| = |120 - 55| = 65^\\circ$."
+        },
+        {
+          "id": "D3_R15",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Seat Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a row of 180 stadium seats numbered 1 to 180, every 5th seat is painted red and every 9th seat is marked blue. How many seats carry both markings?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Seats carrying both markings occur at multiples of $\\text{LCM}(5, 9) = 45$, namely 45, 90, 135, and 180, totaling 4 seats.",
+          "shortcut": "$\\text{LCM}(5, 9) = 45$. Count $= 180 / 45 = 4$."
+        },
+        {
+          "id": "D3_R16",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Bottom",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "In a merit list of 64 candidates, Neeraj ranks 19th from the top. What is his rank from the bottom?",
+          "opts": [
+            "45th",
+            "46th",
+            "47th",
+            "44th"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Top} + \\text{Bottom} - 1$: $\\text{Bottom} = 64 + 1 - 19 = 46\\text{th}$.",
+          "shortcut": "$\\text{Total} + 1 - \\text{Rank} = 65 - 19 = 46\\text{th}$."
+        },
+        {
+          "id": "D3_R17",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Selling Price Calculation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A trader buys an office chair for Rs. 1,500 and sells it at a 16% profit. What is the selling price?",
+          "opts": [
+            "Rs. 1,700",
+            "Rs. 1,720",
+            "Rs. 1,740",
+            "Rs. 1,760"
+          ],
+          "ans": 2,
+          "sol": "$\\text{SP} = 1500 \\times (1 + 0.16) = 1500 \\times 1.16 = \\text{Rs. } 1,740$.",
+          "shortcut": "$16\\%$ of $1,500 = 16 \\times 15 = 240 \\implies 1,500 + 240 = \\text{Rs. } 1,740$."
+        },
+        {
+          "id": "D3_R18",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Right-Angle Displacement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Rohan walks 6 m South from a gate, turns right, and walks 8 m. What is his shortest distance and direction from the gate?",
+          "opts": [
+            "10 m, South-East",
+            "10 m, South-West",
+            "14 m, South-West",
+            "10 m, North-West"
+          ],
+          "ans": 1,
+          "sol": "Walking 6 m South followed by a right turn (West) of 8 m yields a right triangle with hypotenuse $\\sqrt{6^2 + 8^2} = 10$ m in the South-West direction.",
+          "shortcut": "Facing South, turning right moves West. Net $= 6$ m South, $8$ m West -> triplet $(6, 8, 10)$ gives 10 m South-West."
+        },
+        {
+          "id": "D3_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the option identical to: 'B-204, Lotus Residency, Phase VI, Salt Lake, Kolkata - 700091'",
+          "opts": [
+            "B-204, Lotus Residency, Phase IV, Salt Lake, Kolkata - 700091",
+            "B-204, Lotus Resideny, Phase VI, Salt Lake, Kolkata - 700091",
+            "B-204, Lotus Residency, Phase VI, Salt Lake, Kolkata - 700091",
+            "B-204, Lotus Residency, Phase VI, Salt Lake, Kolkata - 700019"
+          ],
+          "ans": 2,
+          "sol": "Options A, B, and D alter Phase VI, Residency, and PIN 700091 respectively. Only Option C is identical.",
+          "shortcut": "Check Roman numeral, spelling, PIN: A swaps `IV`, B drops `c` in `Resideny`, D swaps `700019` -> C."
+        },
+        {
+          "id": "D3_R20",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Statements: 1. All flutes are woodwinds. 2. All woodwinds are instruments. Conclusions: I. All flutes are instruments. II. Some instruments are flutes.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "By transitivity all flutes are instruments (I follows), and by immediate conversion some instruments are flutes (II follows).",
+          "shortcut": "Concentric sets (Flutes inside Woodwinds inside Instruments): inside->out gives All (I true), outside->in gives Some (II true) -> C."
+        },
+        {
+          "id": "D3_R21",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Pointing to a woman, Kabir says, 'She is the only daughter of my father's mother.' How is the woman related to Kabir?",
+          "opts": [
+            "Paternal aunt",
+            "Mother",
+            "Sister",
+            "Maternal aunt"
+          ],
+          "ans": 0,
+          "sol": "The only daughter of Kabir's paternal grandmother is the sister of Kabir's father, i.e., Kabir's paternal aunt.",
+          "shortcut": "`my father's mother` = paternal grandmother -> her `only daughter` = father's sister = Paternal aunt (A)."
+        },
+        {
+          "id": "D3_R22",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Scientific Instruments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Barometer : Atmospheric Pressure :: Hygrometer : ?",
+          "opts": [
+            "Humidity",
+            "Wind Speed",
+            "Earthquake Intensity",
+            "Electric Current"
+          ],
+          "ans": 0,
+          "sol": "A barometer measures atmospheric pressure, whereas a hygrometer measures atmospheric humidity.",
+          "shortcut": "Root `hygro-` = moisture -> Hygrometer measures Humidity (A)."
+        },
+        {
+          "id": "D3_R23",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Subset Plus Disjoint Set",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which Venn diagram layout best represents the relationship among 'Doctors', 'Surgeons', and 'Nurses'?",
+          "opts": [
+            "Three concentric circles",
+            "One circle inside a second circle, with a third completely separate circle",
+            "Three mutually overlapping circles",
+            "Three completely separate circles"
+          ],
+          "ans": 1,
+          "sol": "Every surgeon belongs to the broader class of doctors (subset), whereas nurses form a distinct, non-overlapping professional category.",
+          "shortcut": "All Surgeons are Doctors (nested pair); Nurses are a separate medical profession (disjoint circle) -> B."
+        },
+        {
+          "id": "D3_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement: A public library extended evening opening hours until 10 PM, after which overall student study attendance rose by 45%. Conclusions: I. No student visits the library during daytime hours anymore. II. Extending evening hours helped boost overall student study attendance.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Higher overall attendance after extending evening hours supports Conclusion II, but gives zero basis for claiming daytime visits fell to zero (I fails).",
+          "shortcut": "Extreme claim 'No student visits during daytime' kills I; Conclusion II directly mirrors the 45% attendance jump -> B."
+        },
+        {
+          "id": "D3_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Citizen Service Empathy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "An elderly pensioner travels 25 km by bus to your municipal verification counter but lacks one required photocopy of her passbook. What is the most appropriate response?",
+          "opts": [
+            "Tell her curtly to return next month with complete papers.",
+            "Politely help her obtain the photocopy via the office helpdesk or nearby kiosk and process her verification promptly.",
+            "Approve the pension without checking any passbook details.",
+            "Leave her waiting until closing time without guidance."
+          ],
+          "ans": 1,
+          "sol": "Public-service ethics balances procedural compliance with citizen compassion by helping the elderly visitor get the copy promptly rather than turning her away or skipping mandatory checks.",
+          "shortcut": "Combine empathy with compliance: facilitate the missing copy politely while still verifying documents properly -> B."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_03",
+  "title": "Daily Quant Set 03",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_03",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D3_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Markup and Single Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A shopkeeper marks goods 40% above cost price and allows a 15% discount. Find the profit percentage.",
+          "opts": [
+            "17%",
+            "19%",
+            "21%",
+            "25%"
+          ],
+          "ans": 1,
+          "sol": "Let $\\text{CP}=100$, so $\\text{MP}=140$ and $\\text{SP}=140 \\times 0.85 = 119$. Profit $= 119 - 100 = 19\\%$.",
+          "shortcut": "Successive formula: $40 - 15 - \\frac{40 \\times 15}{100} = 25 - 6 = 19\\%$."
+        },
+        {
+          "id": "D3_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Quantity Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "If the cost price of 20 books equals the selling price of 16 books, find the profit percentage.",
+          "opts": [
+            "20%",
+            "22.5%",
+            "25%",
+            "30%"
+          ],
+          "ans": 2,
+          "sol": "$20\\,\\text{CP} = 16\\,\\text{SP} \\implies \\frac{\\text{SP}}{\\text{CP}} = \\frac{20}{16} = \\frac{5}{4}$, giving $\\frac{5-4}{4} \\times 100 = 25\\%$ profit.",
+          "shortcut": "$\\text{Profit}\\% = \\frac{20 - 16}{16} \\times 100 = \\frac{1}{4} \\times 100 = 25\\%$."
+        },
+        {
+          "id": "D3_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Equivalent Successive Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the single discount equivalent to two successive discounts of 25% and 12%.",
+          "opts": [
+            "33%",
+            "34%",
+            "35%",
+            "37%"
+          ],
+          "ans": 1,
+          "sol": "On base 100, final price $= 100 \\times 0.75 \\times 0.88 = 66$, so single discount $= 100 - 66 = 34\\%$.",
+          "shortcut": "$25 + 12 - \\frac{25 \\times 12}{100} = 37 - 3 = 34\\%$."
+        },
+        {
+          "id": "D3_Q04",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Ratio from Equal Percentages",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If 30% of X equals 45% of Y, and $X + Y = 250$, find the value of $(X - Y)$.",
+          "opts": [
+            "50",
+            "60",
+            "75",
+            "100"
+          ],
+          "ans": 0,
+          "sol": "From $0.30X = 0.45Y$, $X:Y = 3:2$. Let $X = 3k, Y = 2k$. Then $5k = 250 \\implies k = 50$, so $X - Y = k = 50$.",
+          "shortcut": "$30X = 45Y \\implies X:Y = 3:2$ (sum 5 parts $= 250$, diff 1 part $= 50$)."
+        },
+        {
+          "id": "D3_Q05",
+          "subject": "Quant",
+          "topic": "Ratio and Ages",
+          "subTopic": "Equal Ratio Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Present ages of A and B are in the ratio 4:7. Eight years hence, their ages will be in the ratio 2:3. Find B's present age.",
+          "opts": [
+            "21 years",
+            "24 years",
+            "28 years",
+            "35 years"
+          ],
+          "ans": 2,
+          "sol": "From $\\frac{4x+8}{7x+8} = \\frac{2}{3}$, cross-multiplying yields $12x + 24 = 14x + 16 \\implies 2x = 8 \\implies x = 4$. Thus B is $7(4) = 28$ years old.",
+          "shortcut": "Match ratio gap (3 units) by scaling `2:3` to `6:9`! Jump is `+2 units = 8 yrs` ($1\\text{u} = 4$) -> $B = 7 \\times 4 = 28$ yrs."
+        },
+        {
+          "id": "D3_Q06",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "subTopic": "Profit Distribution",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "P invests Rs. 45,000 for 8 months and Q invests Rs. 30,000 for 10 months. Out of a total profit of Rs. 55,000, what is P's share?",
+          "opts": [
+            "Rs. 25,000",
+            "Rs. 30,000",
+            "Rs. 32,000",
+            "Rs. 35,000"
+          ],
+          "ans": 1,
+          "sol": "Profit ratio $= (45000 \\times 8) : (30000 \\times 10) = 360:300 = 6:5$. P's share $= \\frac{6}{11} \\times 55,000 = \\text{Rs. } 30,000$.",
+          "shortcut": "Cancel Rs. 15,000 & 2 months: $P:Q = (3 \\times 4) : (2 \\times 5) = 6:5$ (sum 11 parts $= 55,000$) -> P $= 6 \\times 5,000 = \\text{Rs. } 30,000$."
+        },
+        {
+          "id": "D3_Q07",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Adding Water to Change Ratio",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A 60-litre mixture contains milk and water in the ratio 7:5. How many litres of water must be added to change the ratio to 7:8?",
+          "opts": [
+            "12 litres",
+            "15 litres",
+            "18 litres",
+            "20 litres"
+          ],
+          "ans": 1,
+          "sol": "Initial milk $= 60 \\times \\frac{7}{12} = 35$ L and water $= 25$ L. For ratio $7:8$ with 35 L milk, final water must be 40 L, requiring $40 - 25 = 15$ litres.",
+          "shortcut": "Milk is already equal (7 parts)! $7+5=12$ parts $= 60$ L ($1\\text{ part} = 5$ L). Water increases $5 \\to 8$ ($+3$ parts) $= 15$ L!"
+        },
+        {
+          "id": "D3_Q08",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "subTopic": "Direct SI Calculation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the simple interest on Rs. 18,000 at 7.5% per annum for 4 years.",
+          "opts": [
+            "Rs. 4,800",
+            "Rs. 5,200",
+            "Rs. 5,400",
+            "Rs. 5,600"
+          ],
+          "ans": 2,
+          "sol": "$SI = \\frac{18000 \\times 7.5 \\times 4}{100} = 180 \\times 30 = \\text{Rs. } 5,400$.",
+          "shortcut": "$7.5\\% \\times 4 = 30\\%$. $30\\%$ of $18,000 = \\text{Rs. } 5,400$."
+        },
+        {
+          "id": "D3_Q09",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "2-Year Annual Compounding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Calculate the compound interest on Rs. 25,000 at 8% per annum for 2 years, compounded annually.",
+          "opts": [
+            "Rs. 4,000",
+            "Rs. 4,160",
+            "Rs. 4,240",
+            "Rs. 4,320"
+          ],
+          "ans": 1,
+          "sol": "$A = 25000(1.08)^2 = 25000(1.1664) = \\text{Rs. } 29,160$. Compound Interest $= 29,160 - 25,000 = \\text{Rs. } 4,160$.",
+          "shortcut": "Effective 2-yr rate $= 8 + 8 + 0.64 = 16.64\\%$. Multiply by $25,000 = \\frac{1,00,000}{4}$: $16640 / 4 = \\text{Rs. } 4,160$!"
+        },
+        {
+          "id": "D3_Q10",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Two Workers Combined",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "A finishes a task in 15 days and B finishes it in 30 days. Together, how many days will they take?",
+          "opts": [
+            "10 days",
+            "12 days",
+            "15 days",
+            "9 days"
+          ],
+          "ans": 0,
+          "sol": "Total work $= 30$ units; rates $A=2, B=1$, combined $= 3$/day -> $30/3 = 10$ days.",
+          "shortcut": "Product-over-Sum: $\\frac{15 \\times 30}{15 + 30} = \\frac{450}{45} = 10$ days."
+        },
+        {
+          "id": "D3_Q11",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Average Speed Over Two Legs",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A car covers 180 km at 45 km/h and the next 120 km at 60 km/h. What is its average speed for the entire journey?",
+          "opts": [
+            "48 km/h",
+            "50 km/h",
+            "52.5 km/h",
+            "54 km/h"
+          ],
+          "ans": 1,
+          "sol": "Time for leg 1 $= 180/45 = 4$ h; time for leg 2 $= 120/60 = 2$ h. Average speed $= \\frac{180 + 120}{4 + 2} = \\frac{300}{6} = 50$ km/h.",
+          "shortcut": "Total distance $= 300$ km; total time $= 4 + 2 = 6$ hrs -> $300 / 6 = 50$ km/h."
+        },
+        {
+          "id": "D3_Q12",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Consecutive Even Numbers",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "The average of nine consecutive even numbers is 44. What is the smallest of these nine numbers?",
+          "opts": [
+            "36",
+            "38",
+            "34",
+            "40"
+          ],
+          "ans": 0,
+          "sol": "The average (44) is the 5th (middle) even integer. Stepping down 4 even steps gives $44 - 2(4) = 36$.",
+          "shortcut": "Smallest of $n$ consecutive even numbers $= \\text{Average} - (n - 1) = 44 - 8 = 36$."
+        },
+        {
+          "id": "D3_Q13",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Chord Distance from Centre",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A chord of length 24 cm is drawn in a circle of radius 15 cm. Find its perpendicular distance from the centre.",
+          "opts": [
+            "8 cm",
+            "9 cm",
+            "10 cm",
+            "12 cm"
+          ],
+          "ans": 1,
+          "sol": "Perpendicular from centre bisects the chord into 12 cm halves. Distance $= \\sqrt{15^2 - 12^2} = \\sqrt{81} = 9$ cm.",
+          "shortcut": "Half-chord $= 12$, radius $= 15$ -> triplet $(9, 12, 15)$ gives distance $= 9$ cm."
+        },
+        {
+          "id": "D3_Q14",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Triangle Angle Ratio",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "The interior angles of a triangle are in the ratio 2:3:4. Find the difference between the largest and smallest angles.",
+          "opts": [
+            "30 degrees",
+            "40 degrees",
+            "50 degrees",
+            "60 degrees"
+          ],
+          "ans": 1,
+          "sol": "Angles are $40^\\circ, 60^\\circ, 80^\\circ$. Difference between largest and smallest $= 80^\\circ - 40^\\circ = 40^\\circ$.",
+          "shortcut": "Sum $= 9$ parts $= 180^\\circ$ ($1\\text{ part}=20^\\circ$). Difference $= (4 - 2) \\times 20^\\circ = 40^\\circ$."
+        },
+        {
+          "id": "D3_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Exterior Angle Property",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Side BC of $\\triangle ABC$ is extended to point D such that exterior $\\angle ACD = 118^\\circ$. If $\\angle A = 52^\\circ$, find $\\angle B$.",
+          "opts": [
+            "56 degrees",
+            "62 degrees",
+            "66 degrees",
+            "68 degrees"
+          ],
+          "ans": 2,
+          "sol": "By the Exterior Angle Theorem, $\\angle ACD = \\angle A + \\angle B \\implies \\angle B = 118^\\circ - 52^\\circ = 66^\\circ$.",
+          "shortcut": "Exterior angle equals sum of opposite interiors: $\\angle B = 118^\\circ - 52^\\circ = 66^\\circ$."
+        },
+        {
+          "id": "D3_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Tangent Length from External Point",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "From an external point P located 25 cm from the centre O of a circle of radius 7 cm, a tangent PT is drawn. Find PT.",
+          "opts": [
+            "18 cm",
+            "20 cm",
+            "24 cm",
+            "22 cm"
+          ],
+          "ans": 2,
+          "sol": "Since radius OT is perpendicular to tangent PT, $PT = \\sqrt{OP^2 - OT^2} = \\sqrt{25^2 - 7^2} = \\sqrt{576} = 24$ cm.",
+          "shortcut": "Triplet $(7, 24, 25)$ gives $PT = 24$ cm instantly."
+        },
+        {
+          "id": "D3_Q17",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Equilateral Triangle Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Find the exact area of an equilateral triangle whose side length is 12 cm.",
+          "opts": [
+            "$24\\sqrt{3}$ sq cm",
+            "$36\\sqrt{3}$ sq cm",
+            "$48\\sqrt{3}$ sq cm",
+            "$72\\sqrt{3}$ sq cm"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Area} = \\frac{\\sqrt{3}}{4} a^2$ with $a = 12$: $\\frac{\\sqrt{3}}{4}(144) = 36\\sqrt{3}$ sq cm.",
+          "shortcut": "$\\frac{\\sqrt{3}}{4}(12^2) = 36\\sqrt{3}$ sq cm."
+        },
+        {
+          "id": "D3_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Cuboid Total Surface Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the total surface area of a rectangular cuboid measuring $12\\text{ cm} \\times 8\\text{ cm} \\times 5\\text{ cm}$.",
+          "opts": [
+            "360 sq cm",
+            "384 sq cm",
+            "392 sq cm",
+            "480 sq cm"
+          ],
+          "ans": 2,
+          "sol": "$\\text{TSA} = 2(lb + bh + hl) = 2(12\\cdot 8 + 8\\cdot 5 + 5\\cdot 12) = 2(96 + 40 + 60) = 392$ sq cm.",
+          "shortcut": "$2(96 + 40 + 60) = 2(196) = 392$ sq cm."
+        },
+        {
+          "id": "D3_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Sphere Surface Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Calculate the surface area of a solid sphere of radius 7 cm. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "528 sq cm",
+            "616 sq cm",
+            "648 sq cm",
+            "704 sq cm"
+          ],
+          "ans": 1,
+          "sol": "$\\text{Surface Area} = 4\\pi r^2 = 4 \\times \\frac{22}{7} \\times 7^2 = 4 \\times 154 = 616$ sq cm.",
+          "shortcut": "Memorize circle area $r=7 \\to 154$; sphere TSA $= 4 \\times 154 = 616$ sq cm!"
+        },
+        {
+          "id": "D3_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Right-Triangle Ratio Evaluation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If $\\sin\\theta = \\frac{5}{13}$ for an acute angle $\\theta$, find the exact value of $(12\\tan\\theta + 13\\cos\\theta)$.",
+          "opts": [
+            "13",
+            "15",
+            "17",
+            "19"
+          ],
+          "ans": 2,
+          "sol": "With opposite $= 5$ and hypotenuse $= 13$, adjacent $= \\sqrt{13^2 - 5^2} = 12$. Thus $12(\\frac{5}{12}) + 13(\\frac{12}{13}) = 5 + 12 = 17$.",
+          "shortcut": "Triplet $(5, 12, 13)$: $\\tan\\theta = \\frac{5}{12}$ and $\\cos\\theta = \\frac{12}{13}$. Denominators cancel cleanly: $5 + 12 = 17$!"
+        },
+        {
+          "id": "D3_Q21",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Ladder)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A 20 m ladder leans against a vertical wall making an angle of 60 degrees with the level ground. How high up the wall does the ladder reach? (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "10.00 m",
+            "17.32 m",
+            "14.14 m",
+            "18.66 m"
+          ],
+          "ans": 1,
+          "sol": "In the right triangle formed by wall, ground, and ladder, $\\sin 60^\\circ = \\frac{h}{20} \\implies h = 20 \\times \\frac{\\sqrt{3}}{2} = 10(1.732) = 17.32$ m.",
+          "shortcut": "$h = 20\\sin 60^\\circ = 10\\sqrt{3} = 17.32$ m."
+        },
+        {
+          "id": "D3_Q22",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Difference-Cube Reciprocal",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "If $x - \\frac{1}{x} = 4$, find the exact value of $x^3 - \\frac{1}{x^3}$.",
+          "opts": [
+            "52",
+            "64",
+            "76",
+            "80"
+          ],
+          "ans": 2,
+          "sol": "Cubing $x - \\frac{1}{x} = 4$ gives $x^3 - \\frac{1}{x^3} - 3(x - \\frac{1}{x}) = 64 \\implies x^3 - \\frac{1}{x^3} = 64 + 12 = 76$.",
+          "shortcut": "Direct identity $k^3 + 3k = 4^3 + 3(4) = 64 + 12 = 76$."
+        },
+        {
+          "id": "D3_Q23",
+          "subject": "Quant",
+          "topic": "Simplification",
+          "subTopic": "Difference of Squares",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Evaluate: $\\frac{(6.4)^2 - (3.6)^2}{2.8}$",
+          "opts": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "ans": 1,
+          "sol": "Using $a^2 - b^2 = (a - b)(a + b)$: $\\frac{(6.4 - 3.6)(6.4 + 3.6)}{2.8} = \\frac{2.8 \\times 10}{2.8} = 10$.",
+          "shortcut": "Spot $6.4 - 3.6 = 2.8$ cancelling the denominator! Leaves $6.4 + 3.6 = 10$."
+        },
+        {
+          "id": "D3_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Midpoint and Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the distance of the midpoint of the segment joining $(4, -6)$ and $(10, 12)$ from the point $(4, -1)$.",
+          "opts": [
+            "5 units",
+            "6 units",
+            "7 units",
+            "8 units"
+          ],
+          "ans": 0,
+          "sol": "Midpoint $M = (\\frac{4+10}{2}, \\frac{-6+12}{2}) = (7, 3)$. Distance to $(4, -1) = \\sqrt{(7-4)^2 + (3-(-1))^2} = \\sqrt{9 + 16} = 5$ units.",
+          "shortcut": "Midpoint $= (7, 3)$. Gaps to $(4, -1)$ are $(3, 4)$ -> triplet $(3, 4, 5)$ gives 5 units!"
+        },
+        {
+          "id": "D3_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Standalone Table Share",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Daily units produced by five factory departments are: A=80, B=120, C=100, D=140, E=60. What percentage of total output was produced by departments B and D together?",
+          "opts": [
+            "48%",
+            "50%",
+            "52%",
+            "54%"
+          ],
+          "ans": 2,
+          "sol": "Total output $= 80 + 120 + 100 + 140 + 60 = 500$. Combined B and D $= 120 + 140 = 260$. Share $= \\frac{260}{500} \\times 100 = 52\\%$.",
+          "shortcut": "Total $= 500$; B+D $= 260$. Double numerator over 1000: $520/1000 = 52\\%$."
+        }
+      ]
+    }
+  ]
+}

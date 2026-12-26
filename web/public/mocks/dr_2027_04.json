@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_04",
+  "title": "Daily Reasoning Set 04",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_04",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D4_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'ENGINEER' is written as '5ngINE5R' and 'DATABASE' is written as '4atABA19E'. How will 'NETWORKS' be written?",
+          "opts": [
+            "14etWOR10S",
+            "14etWOR11S",
+            "14ETwor11S",
+            "13etWOR11S"
+          ],
+          "ans": 1,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (N=14, K=11), positions 2-3 become lowercase, and positions 4-6 and 8 remain uppercase, producing 14etWOR11S.",
+          "shortcut": "Pos 1 & 7 become numbers (`N=14, K=11`), pos 2-3 lowercase (`et`), pos 4-6 & 8 UPPER (`WOR`, `S`) -> `14etWOR11S`."
+        },
+        {
+          "id": "D4_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Double-Apply Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a code language, 'FOREST' is coded as 'HQTGUV'. Following the exact same rule, how will 'HQTGUV' be coded?",
+          "opts": [
+            "FOREST",
+            "JSVIWW",
+            "JSVIWX",
+            "JSVHVX"
+          ],
+          "ans": 2,
+          "sol": "Each letter of FOREST advances by $+2$ to yield HQTGUV. Applying $+2$ to HQTGUV yields H->J, Q->S, T->V, G->I, U->W, V->X = JSVIWX.",
+          "shortcut": "Trap check: CODE `HQTGUV` forward by $+2$ (don't decode back to FOREST!). Check ends: H+2=J, U+2=W, V+2=X -> `JSVIWX`."
+        },
+        {
+          "id": "D4_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing term in the series: 4, 11, 20, 16, 140, 23, 1260, 32, ?",
+          "opts": [
+            "12600",
+            "13860",
+            "15120",
+            "43"
+          ],
+          "ans": 1,
+          "sol": "Even positions add $+5, +7, +9$. Odd positions follow $4 \\times 5 = 20$, $20 \\times 7 = 140$, $140 \\times 9 = 1260$, and $1260 \\times 11 = 13860$.",
+          "shortcut": "Odd positions multiply by $5, 7, 9, 11$: $1260 \\times 11 = 12600 + 1260 = 13860$."
+        },
+        {
+          "id": "D4_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubes Minus One Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "Find the next number in the series: 10, 17, 43, 106, ?",
+          "opts": [
+            "210",
+            "224",
+            "230",
+            "236"
+          ],
+          "ans": 2,
+          "sol": "Consecutive differences follow $n^3 - 1$ for $n = 2, 3, 4, 5$: $10+7=17$, $17+26=43$, $43+63=106$, and $106 + (5^3 - 1) = 106 + 124 = 230$.",
+          "shortcut": "Differences are $+7 (2^3-1), +26 (3^3-1), +63 (4^3-1)$. Next jump $= 5^3 - 1 = 124 \\implies 106 + 124 = 230$."
+        },
+        {
+          "id": "D4_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Cyclic Mixed Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the cluster that completes the series: ZPK, WSM, TVO, QYQ, ?",
+          "opts": [
+            "NBS",
+            "NCS",
+            "MBS",
+            "NBR"
+          ],
+          "ans": 0,
+          "sol": "Across clusters, columns shift by $(-3, +3, +2)$ cyclically: Q->N, Y->B, Q->S, giving NBS.",
+          "shortcut": "Shifts $(-3, +3, +2)$: $Q(17)-3=N(14)$, $Y(25)+3=B(2)$ wrapping past Z, $Q(17)+2=S(19)$ -> NBS."
+        },
+        {
+          "id": "D4_R06",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Product Plus Top",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned matrix: Row 1 = [5, 6, 7]; Row 2 = [4, 7, 6]; Row 3 = [25, 48, ?].",
+          "opts": [
+            "42",
+            "48",
+            "49",
+            "56"
+          ],
+          "ans": 2,
+          "sol": "Every column satisfies $\\text{Row 3} = \\text{Row 1} \\times (\\text{Row 2} + 1)$. For Column 3, $7 \\times (6 + 1) = 49$.",
+          "shortcut": "Factor Row 3 by Row 1: $25 = 5(4+1)$, $48 = 6(7+1)$ -> Col 3 $= 7(6+1) = 49$."
+        },
+        {
+          "id": "D4_R07",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns in the 5-column table share constant multiplicative relationships across all five rows? Row 1: [3, 10, 6, 21, 14]; Row 2: [5, 16, 10, 35, 22]; Row 3: [4, 11, 8, 28, 19]; Row 4: [6, 19, 12, 42, 25]; Row 5: [2, 7, 4, 14, 9].",
+          "opts": [
+            "Columns I, III and IV",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col III} = 2 \\times \\text{Col I}$ and $\\text{Col IV} = 7 \\times \\text{Col I}$, whereas Columns II and V vary irregularly. Thus Columns I, III, and IV are linked.",
+          "shortcut": "Row 1 (Col I = 3): Col III = 6 ($\\times 2$) and Col IV = 21 ($\\times 7$). Confirm Row 2 (5->10, 35) -> Columns I, III and IV."
+        },
+        {
+          "id": "D4_R08",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+4)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the odd number pair out from the given alternatives:",
+          "opts": [
+            "12, 192",
+            "15, 285",
+            "18, 396",
+            "21, 520"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n(n+4)$: $12(16)=192$, $15(19)=285$, $18(22)=396$. In D, $21(25)=525 \\neq 520$.",
+          "shortcut": "Divide second by first: $192/12=16, 285/15=19, 396/18=22$ (all $n+4$). For 21, $21 \\times 25 = 525 \\neq 520$ -> Mark D."
+        },
+        {
+          "id": "D4_R09",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If '#' means $+$, '@' means $-$, '$' means $\\times$, and '%' means $\\div$, evaluate: [(168 % 12) $ (9 # 6)] @ [(19 $ 4) # (96 % 8)].",
+          "opts": [
+            "118",
+            "122",
+            "126",
+            "130"
+          ],
+          "ans": 1,
+          "sol": "Substituting gives $[(168 \\div 12) \\times (9 + 6)] - [(19 \\times 4) + (96 \\div 8)] = [14 \\times 15] - [76 + 12] = 210 - 88 = 122$.",
+          "shortcut": "Left $= 14 \\times 15 = 210$; Right $= 76 + 12 = 88$. Subtract: $210 - 88 = 122$."
+        },
+        {
+          "id": "D4_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Arithmetic Progression Digit Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid three-digit passcodes obey the rule: First Digit + Last Digit = $2 \\times$ Middle Digit. Identify the INCONSISTENT passcode.",
+          "opts": [
+            "369",
+            "456",
+            "258",
+            "743"
+          ],
+          "ans": 3,
+          "sol": "In 369, 456, and 258, outer digits sum to twice the middle digit; in 743, $7+3=10$ whereas $2(4)=8$.",
+          "shortcut": "Check outer sum vs double middle: A ($12=12$), B ($10=10$), C ($10=10$), D ($7+3=10 \\neq 8$). Mark D."
+        },
+        {
+          "id": "D4_R11",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a club of 110 students, 50 play Chess, 45 play Carrom, and 42 play Ludo. Exactly 16 play Chess & Carrom, 14 play Carrom & Ludo, 12 play Chess & Ludo, and 5 play all three. How many play ONLY Carrom?",
+          "opts": [
+            "18",
+            "20",
+            "22",
+            "25"
+          ],
+          "ans": 1,
+          "sol": "$n(\\text{Only Carrom}) = n(\\text{Carrom}) - [n(C \\cap Ca) + n(Ca \\cap L) - n(\\text{All 3})] = 45 - (16 + 14 - 5) = 20$.",
+          "shortcut": "Extract Carrom terms only: $45 - (16 + 14 - 5) = 45 - 25 = 20$."
+        },
+        {
+          "id": "D4_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "OR-AND Work Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 12 men or 18 women can finish a task in 24 days, in how many days will 8 men and 12 women together finish it?",
+          "opts": [
+            "15 days",
+            "16 days",
+            "18 days",
+            "20 days"
+          ],
+          "ans": 2,
+          "sol": "$12M = 18W \\implies 2M = 3W \\implies 12W = 8M$. Group $= 8M + 8M = 16M$. Time $= \\frac{12 \\times 24}{16} = 18$ days.",
+          "shortcut": "OR-AND Formula: $\\frac{24}{\\frac{8}{12} + \\frac{12}{18}} = \\frac{24}{\\frac{2}{3} + \\frac{2}{3}} = \\frac{24}{4/3} = 18$ days!"
+        },
+        {
+          "id": "D4_R13",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Clockwise Angle from Hour Hand",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the exact angle measured CLOCKWISE from the hour hand to the minute hand at 3:44 PM.",
+          "opts": [
+            "148 degrees",
+            "152 degrees",
+            "156 degrees",
+            "208 degrees"
+          ],
+          "ans": 1,
+          "sol": "From 12 o'clock at 3:44 PM, hour hand sits at $3(30) + 44(0.5) = 112^\\circ$ and minute hand sits at $44(6) = 264^\\circ$, giving $264^\\circ - 112^\\circ = 152^\\circ$ clockwise.",
+          "shortcut": "Minute $= 6(44) = 264^\\circ$; Hour $= 90 + 22 = 112^\\circ$. Clockwise sweep $= 264 - 112 = 152^\\circ$."
+        },
+        {
+          "id": "D4_R14",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Numbered 31-36 Opposite Face",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A cube numbered 31 to 36 shows View 1: Top=32, Front=34, Right=36; View 2: Top=32, Front=36, Right=31. Which face is opposite 34?",
+          "opts": [
+            "31",
+            "33",
+            "35",
+            "36"
+          ],
+          "ans": 0,
+          "sol": "Rotating View 1 by 90 degrees clockwise around fixed Top=32 moves Right(36) to Front and Back to Right(31). Thus Back=31 is opposite Front=34.",
+          "shortcut": "Two common faces (32 and 36) appear across both views -> remaining visible faces 34 and 31 are directly opposite."
+        },
+        {
+          "id": "D4_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Apt 11-A, Palm Grove Phase VIII, Baner Road, Pune - 411045'",
+          "opts": [
+            "Apt 11-A, Palm Grove Phase VII, Baner Road, Pune - 411045",
+            "Apt 11-A, Palm Groove Phase VIII, Baner Road, Pune - 411045",
+            "Apt 11-A, Palm Grove Phase VIII, Baner Road, Pune - 411054",
+            "Apt 11-A, Palm Grove Phase VIII, Baner Road, Pune - 411045"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C modify Phase VIII, Grove, and PIN 411045 respectively. Option D is an exact match.",
+          "shortcut": "A drops an `I` (`VII`), B misspells `Groove`, C swaps PIN `411054` -> only D matches."
+        },
+        {
+          "id": "D4_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Possibility",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statements: 1. Only a few printers are scanners. 2. All scanners are peripherals. Conclusions: I. All printers being scanners is a possibility. II. All scanners being printers is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Statement 1 implies some printers are not scanners, ruling out Conclusion I. Because no constraint stops all scanners from lying within printers, Conclusion II follows.",
+          "shortcut": "'Only a few A are B' blocks 'All A can be B' (I FALSE) but allows 'All B can be A' (II TRUE) -> B."
+        },
+        {
+          "id": "D4_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Merged Two-Chain Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statements: $A > B \\ge C = D \\ge E$ and $F < G \\le E$. Conclusions: I. $B > F$; II. $G \\le C$; III. $A = E$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Combining both statements at $E$ yields $A > B \\ge C = D \\ge E \\ge G > F$, validating I ($B > F$) and II ($G \\le C$) while falsifying III ($A = E$).",
+          "shortcut": "Merged chain: $A > B \\ge C = D \\ge E \\ge G > F$. Strict `>` gives $B > F$ (I TRUE); non-strict chain gives $C \\ge G$ (II TRUE); $A > E$ kills III -> A."
+        },
+        {
+          "id": "D4_R18",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Six officers A, B, C, D, E, F sit in a row facing North: (1) C sits 3rd from left. (2) Two sit between C and F. (3) E is immediate left of F. (4) A sits at an extreme end. (5) B is immediate right of A. Who sits 2nd to the right of B?",
+          "opts": [
+            "C",
+            "E",
+            "D",
+            "F"
+          ],
+          "ans": 2,
+          "sol": "Placing clues sequentially on slots 1-6 gives C=3, F=6, E=5, A=1, B=2, and D=4 (`A-B-C-D-E-F`). Two positions right of B(2) is slot 4 (D).",
+          "shortcut": "Lock 6 slots: C=3 -> F=6 -> E=5. Extreme end A=1 -> B=2 -> leftover D=4. Row `A-B-C-D-E-F`. 2nd right of B(2) is D(4)!"
+        },
+        {
+          "id": "D4_R19",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Coded Generation Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 'A $ B' means A is the father of B and 'A @ B' means A is the sister of B, how is K related to N in 'K $ L $ M @ N'?",
+          "opts": [
+            "Father",
+            "Paternal grandfather",
+            "Maternal grandfather",
+            "Uncle"
+          ],
+          "ans": 1,
+          "sol": "K is father of L, L is father of M, and M is sister of N (so L is also father of N). Thus K is N's paternal grandfather.",
+          "shortcut": "Two father links (`K` father of `L`, `L` father of `M`, sister of `N`) -> father's father = Paternal grandfather (B)."
+        },
+        {
+          "id": "D4_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "After an electronics plant painted its assembly hall pale green, product defects fell 15% over three months. Managers attributed the improvement to the calming wall colour. Which of the following most seriously weakens their claim?",
+          "opts": [
+            "Workers appreciated the bright appearance of the newly painted walls.",
+            "The paint dried completely over a single weekend shutdown.",
+            "During the same three months, the plant replaced manual screwdrivers with auto-calibrated digital torque tools.",
+            "Neighbouring plants painted their exterior walls white."
+          ],
+          "ans": 2,
+          "sol": "Introducing calibrated automated torque tools during the identical three-month period offers a direct mechanical explanation for fewer assembly defects, seriously weakening the wall-colour claim.",
+          "shortcut": "Find the concurrent technical confounder directly reducing assembly defects: automated calibrated torque tools (C)."
+        },
+        {
+          "id": "D4_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: The metro rail corporation is installing real-time coach-occupancy screens on suburban platforms to distribute passengers more evenly across train cars. Assumptions: I. Commuters will notice the displays and shift toward less crowded coaches. II. Suburban trains currently run empty during rush hours.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "The display intervention works only if passengers use the occupancy information when choosing boarding zones (I is implicit). Assumption II is contradicted by the need to distribute passengers evenly.",
+          "shortcut": "Installing screens to balance boarding strictly presupposes commuters act on them (I), while II contradicts uneven crowding -> A."
+        },
+        {
+          "id": "D4_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement A: A severe coastal cyclone disrupted high-voltage power substations across three districts for four days. Statement B: Cold-storage facilities in those districts reported substantial spoilage of perishable seafood. Identify the relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of independent causes"
+          ],
+          "ans": 0,
+          "sol": "Extended electricity loss from damaged substations disabled refrigeration units, directly resulting in seafood spoilage; hence A is the cause and B is its effect.",
+          "shortcut": "4-day power outage (A) directly cuts refrigeration and causes cold-storage spoilage (B) -> A causes B."
+        },
+        {
+          "id": "D4_R23",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Candidate Screening",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A trauma hospital needs a night-shift emergency triage coordinator able to manage high-volume accident admissions under stress. Who is the best fit?",
+          "opts": [
+            "Raj, 9 years scheduling routine daytime dental checkups",
+            "Kavita, 5 years coordinating emergency trauma intake at a high-volume metropolitan ER",
+            "Neil, university topper in corporate finance",
+            "Sonal, freelance anatomical illustrator"
+          ],
+          "ans": 1,
+          "sol": "Five years of direct trauma-intake coordination in a busy ER precisely satisfies the operational demands of night-shift emergency triage.",
+          "shortcut": "Match exact high-stress ER triage domain: Kavita (B) directly fits despite Raj's longer unrelated tenure."
+        },
+        {
+          "id": "D4_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Invoice Audit Integrity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "While auditing final contractor bills for a public park project, you discover an accidental Rs. 8,500 duplicate billing entry from an otherwise reliable vendor. What is the best action?",
+          "opts": [
+            "Approve the duplicate charge quietly to preserve goodwill.",
+            "Flag the duplicate line item transparently, withhold the Rs. 8,500 pending a corrected invoice, and log the audit adjustment.",
+            "Blacklist the vendor permanently without seeking clarification.",
+            "Tear out the invoice annexure page."
+          ],
+          "ans": 1,
+          "sol": "Sound financial governance corrects honest billing errors transparently by withholding the duplicate sum and recording the adjustment without unfair permanent blacklisting.",
+          "shortcut": "Reject laxity (A), disproportionate punishment (C), and tampering (D); apply transparent, proportionate correction (B)."
+        },
+        {
+          "id": "D4_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Policy Rule Application",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Baggage Policy: Checked bags above 15 kg up to 20 kg incur a Rs. 600 excess fee; bags above 20 kg require cargo booking (Rs. 2,000), unless the passenger holds Gold status, which waives excess fees up to 22 kg. Scenario: A non-Gold passenger checks an 18 kg bag. What applies?",
+          "opts": [
+            "Rs. 600 excess fee",
+            "Rs. 2,000 cargo booking",
+            "No fee (free allowance)",
+            "Bag rejected"
+          ],
+          "ans": 0,
+          "sol": "Since 18 kg lies between 15 kg and 20 kg and the passenger does not hold Gold status, the standard Rs. 600 excess-baggage fee applies.",
+          "shortcut": "Non-Gold + 18 kg falls strictly in the `(15, 20]` bracket -> Rs. 600 excess fee (A)."
+        }
+      ]
+    }
+  ]
+}
