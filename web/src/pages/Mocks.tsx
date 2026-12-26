@@ -830,7 +830,7 @@ export function Mocks() {
                           >
                             {cat} {req}{' '}
                             <span className="text-[11px] font-semibold">
-                              {pass ? 'Cleared' : `(${gap})`}
+                              {pass ? 'Cleared' : `(−${Math.abs(gap)})`}
                             </span>
                           </span>
                         );

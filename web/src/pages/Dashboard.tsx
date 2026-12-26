@@ -269,49 +269,43 @@ export function Dashboard() {
   const dashOffset = circ * (1 - targetPct / 100);
 
   return (
-    <div className="page-enter space-y-5">
-      {/* Greeting Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="page-enter space-y-6">
+      {/* Calm Editorial Greeting Header (single readiness line, zero pill clutter) */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight">
+          <h1 className="text-[23px] font-bold sm:text-[26px]">
             {greetingForNow()}, {hunterName}
           </h1>
-          <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            One calm focus at a time — steady daily reps beat cramming.
+          <p className="tabular-nums mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            <strong className="font-semibold" style={{ color: 'var(--text)' }}>{daysLeft} days</strong> to SSC CGL
+            <span className="mx-2 opacity-40">·</span>
+            <span>{tierMode === 'T2' ? 'Tier-2 mode' : 'Tier-1 mode'}</span>
+            <span className="mx-2 opacity-40">·</span>
+            <span
+              title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
+            >
+              <strong className="font-semibold" style={{ color: 'var(--text)' }}>{streak}d</strong> streak
+              {streakFreezeCount > 0 ? ` · ${streakFreezeCount} freeze` : ''}
+            </span>
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="studio-card tabular-nums rounded-full px-3 py-1 text-xs font-semibold"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <strong style={{ color: 'var(--text)' }}>{daysLeft}d</strong> to exam
-          </span>
-          <span
-            className="studio-card inline-flex items-center gap-2 tabular-nums rounded-full px-3 py-1 text-xs font-semibold"
-            style={{ color: 'var(--text-secondary)' }}
-            title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
-          >
-            <span>
-              <strong style={{ color: 'var(--text)' }}>{streak}d</strong> streak
-              {streakFreezeCount > 0 ? ` · ${streakFreezeCount}❄` : ''}
-            </span>
-            <span className="hidden items-center gap-0.5 sm:inline-flex" aria-hidden="true">
-              {heatmapDays.slice(-7).map((d) => (
-                <span
-                  key={d.date}
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: d.count > 0 ? 'var(--accent)' : 'var(--border-strong)', opacity: d.count > 0 ? 1 : 0.45 }}
-                />
-              ))}
-            </span>
-          </span>
-          <span
-            className="studio-card rounded-full px-3 py-1 text-xs font-semibold"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            {tierMode === 'T2' ? 'Tier-2' : 'Tier-1'}
-          </span>
+        <div
+          className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 sm:inline-flex"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          title="Last 7 days practice rhythm"
+          aria-label={`Last 7 days activity: ${heatmapDays.slice(-7).filter((d) => d.count > 0).length} active days`}
+        >
+          <span className="mr-1 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>7d</span>
+          {heatmapDays.slice(-7).map((d) => (
+            <span
+              key={d.date}
+              className="h-2 w-2 rounded-full transition-opacity"
+              style={{
+                backgroundColor: d.count > 0 ? 'var(--accent)' : 'var(--border-strong)',
+                opacity: d.count > 0 ? 1 : 0.35,
+              }}
+            />
+          ))}
         </div>
       </div>
 
@@ -467,57 +461,58 @@ export function Dashboard() {
           </section>
 
           {/* Unified Today's Study Plan */}
-          <section className="studio-card p-5 sm:p-6">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
-                <p className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
-                  {doneCount} of {steps.length} done · {dailyHours}h daily plan
-                </p>
+          <section className="studio-card overflow-hidden">
+            <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
+                  <p className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {doneCount} of {steps.length} done · {dailyHours}h daily plan
+                  </p>
+                </div>
+                <div
+                  className="inline-flex rounded-lg border p-0.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                  role="group"
+                  aria-label="Daily study hours"
+                >
+                  {([2, 4, 6] as DailyHours[]).map((h) => {
+                    const active = dailyHours === h;
+                    return (
+                      <button
+                        key={h}
+                        type="button"
+                        onClick={() => setDailyHours(h)}
+                        className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
+                        style={{
+                          backgroundColor: active ? 'var(--accent)' : 'transparent',
+                          color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {h}h
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div
-                className="inline-flex rounded-lg border p-0.5"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-                role="group"
-                aria-label="Daily study hours"
-              >
-                {([2, 4, 6] as DailyHours[]).map((h) => {
-                  const active = dailyHours === h;
-                  return (
-                    <button
-                      key={h}
-                      type="button"
-                      onClick={() => setDailyHours(h)}
-                      className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
-                      style={{
-                        backgroundColor: active ? 'var(--accent)' : 'transparent',
-                        color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      {h}h
-                    </button>
-                  );
-                })}
+
+              <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-300"
+                  style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
+                />
               </div>
             </div>
 
-            <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-              <div
-                className="h-full rounded-full transition-[width] duration-300"
-                style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
-              />
-            </div>
-
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
               {steps.map((s, idx) => {
                 const isNext = idx === firstTodoIdx;
                 return (
                   <div
                     key={s.title}
-                    className="flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition-colors"
+                    className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
                     style={{
-                      backgroundColor: s.done ? 'var(--success-bg)' : 'var(--bg)',
-                      borderColor: s.done ? 'var(--success-border)' : 'var(--border)',
+                      backgroundColor: s.done ? 'var(--success-bg)' : undefined,
                     }}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -559,29 +554,29 @@ export function Dashboard() {
 
           {/* Compact Smart Revision Plan */}
           {revisionItems.length > 0 && (
-            <section className="studio-card p-4 sm:p-5">
-              <div className="mb-2.5 flex items-center justify-between gap-2">
+            <section className="studio-card overflow-hidden">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
                 <h2 className="text-[13.5px] font-bold tracking-tight">Smart Revision Plan</h2>
-                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
                   Auto-prioritized
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {revisionItems.map((it) => (
                   <button
                     key={it.label}
                     type="button"
                     onClick={() => navigate(it.to)}
-                    className="studio-subcard studio-card-interactive flex flex-col justify-between gap-2 p-3 text-left"
+                    className="group flex flex-col justify-between gap-2.5 p-4 text-left transition-colors hover:bg-[var(--surface-hover)]"
                   >
-                    <div className="space-y-0.5">
-                      <div className="text-[12.5px] font-semibold leading-snug">{it.label}</div>
-                      <div className="text-[11px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+                    <div className="space-y-1">
+                      <div className="text-[13px] font-semibold leading-snug">{it.label}</div>
+                      <div className="text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
                         {it.meta}
                       </div>
                     </div>
                     <span
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold"
+                      className="inline-flex items-center gap-1 text-xs font-semibold"
                       style={{
                         color:
                           it.tone === 'warn'
@@ -592,7 +587,7 @@ export function Dashboard() {
                       }}
                     >
                       {it.cta}
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </button>
                 ))}
@@ -602,16 +597,18 @@ export function Dashboard() {
 
           {/* Live Weak-Topic Radar */}
           {weakTopics.length > 0 && (
-            <section className="studio-card p-5">
-              <h2 className="mb-3 text-[13.5px] font-bold tracking-tight">Weak-Topic Radar</h2>
-              <div className="space-y-2">
+            <section className="studio-card overflow-hidden">
+              <h2 className="border-b border-[var(--border)] px-5 py-3 text-[13.5px] font-bold tracking-tight">
+                Weak-Topic Radar
+              </h2>
+              <div className="divide-y divide-[var(--border)]">
                 {weakTopics.map((wt) => (
                   <div
                     key={`${wt.subject}-${wt.topic}`}
-                    className="studio-subcard studio-card-interactive flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-xs transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="truncate font-semibold">{wt.topic}</div>
+                      <div className="truncate text-[13px] font-semibold">{wt.topic}</div>
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                           <div
@@ -634,7 +631,7 @@ export function Dashboard() {
                           `/practice?subject=${encodeURIComponent(wt.subject)}&topic=${encodeURIComponent(wt.topic)}`
                         )
                       }
-                      className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                      className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
                     >
                       Drill 10 Qs →
                     </button>
@@ -739,29 +736,29 @@ export function Dashboard() {
             </div>
           </section>
 
-          {/* 2x2 KPI Bento */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="studio-card p-3.5">
-              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+          {/* Unified Architectural 2x2 KPI Matrix (razor hairline cross-grid) */}
+          <section className="studio-card grid grid-cols-2 overflow-hidden">
+            <div className="border-b border-r p-4" style={{ borderColor: 'var(--border)' }}>
+              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 Questions solved
               </div>
-              <div className="font-display tabular-nums mt-1 text-xl font-bold">{totalSolved}</div>
-              <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                Accuracy: {accuracy}%
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{totalSolved}</div>
+              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                {accuracy}% accuracy
               </div>
             </div>
-            <div className="studio-card p-3.5">
-              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+            <div className="border-b p-4" style={{ borderColor: 'var(--border)' }}>
+              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 Avg solve speed
               </div>
-              <div className="font-display tabular-nums mt-1 text-xl font-bold">{avgSec}s</div>
-              <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                Target: ≤36s / Q
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{avgSec}s</div>
+              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Target ≤36s / Q
               </div>
             </div>
-            <div className="studio-card p-3.5">
+            <div className="border-r p-4" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center justify-between gap-1">
-                <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   Projected Tier-2
                 </div>
                 {editingGoal ? (
@@ -790,7 +787,7 @@ export function Dashboard() {
                         if (e.key === 'Escape') setEditingGoal(false);
                       }}
                       aria-label="Target Tier-2 cutoff"
-                      className="input-studio w-14 px-1.5 py-0.5 text-[10.5px] tabular-nums"
+                      className="input-studio w-14 px-1.5 py-0.5 text-xs tabular-nums"
                     />
                   </form>
                 ) : (
@@ -807,8 +804,9 @@ export function Dashboard() {
                   </button>
                 )}
               </div>
-              <div className="font-display tabular-nums mt-1 flex flex-wrap items-center gap-1.5 text-xl font-bold">
-                <span>{hasMock ? `${projectedTier2} / 390` : '— / 390'}</span>
+              <div className="font-display tabular-nums mt-1.5 flex flex-wrap items-center gap-1.5 text-[22px] font-bold leading-none">
+                <span>{hasMock ? `${projectedTier2}` : '—'}</span>
+                <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
                 {mockTrendBadge && (
                   <span
                     className="rounded-full px-1.5 py-0.5 font-sans text-[11px] font-bold tabular-nums"
@@ -819,11 +817,11 @@ export function Dashboard() {
                   >
                     {mockTrendBadge.isPb
                       ? 'PB'
-                      : `${mockTrendBadge.diff >= 0 ? '+' : ''}${mockTrendBadge.diff}% vs last`}
+                      : `${mockTrendBadge.diff >= 0 ? '+' : ''}${mockTrendBadge.diff}%`}
                   </span>
                 )}
               </div>
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="mt-2 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                 <div
                   className="h-full rounded-full transition-[width]"
                   style={{
@@ -832,7 +830,7 @@ export function Dashboard() {
                   }}
                 />
               </div>
-              <div className="mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {hasMock
                   ? projectedTier2 >= targetTier2Cutoff
                     ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
@@ -840,28 +838,28 @@ export function Dashboard() {
                   : 'Take 1 mock to estimate'}
               </div>
             </div>
-            <div className="studio-card p-3.5">
-              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+            <div className="p-4">
+              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 Topics mastered
               </div>
-              <div className="font-display tabular-nums mt-1 text-xl font-bold">
-                {mastered} / {totalPats}
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
+                {mastered} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {totalPats}</span>
               </div>
-              <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+              <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {dueShadows} due mistakes
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Quick Jump */}
-          <section className="studio-card p-4">
+          {/* Clean Hairline-Divided Quick Jump List */}
+          <section className="studio-card overflow-hidden">
             <h3
-              className="mb-2.5 px-0.5 text-xs font-semibold"
-              style={{ color: 'var(--text-muted)' }}
+              className="border-b px-4 py-2.5 text-xs font-semibold"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
             >
               Quick jump
             </h3>
-            <div className="space-y-2">
+            <div className="divide-y divide-[var(--border)]">
               {[
                 { label: 'Topic Practice', meta: <>
                     <span className="cgl-pyq">CGL PYQ</span> + Pinnacle + All Subjects
@@ -873,16 +871,15 @@ export function Dashboard() {
                   key={q.to}
                   type="button"
                   onClick={() => navigate(q.to)}
-                  className="flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors"
-                  style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+                  className="group flex w-full items-center justify-between gap-2 px-4 py-3 text-left transition-colors hover:bg-[var(--surface-hover)]"
                 >
                   <div>
                     <div className="text-[13px] font-semibold">{q.label}</div>
-                    <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {q.meta}
                     </div>
                   </div>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
                 </button>
               ))}
             </div>
