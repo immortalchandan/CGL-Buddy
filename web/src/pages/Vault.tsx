@@ -232,8 +232,9 @@ export function VaultPage() {
       </div>
 
       {tab === 'pyq' && (
-        <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section className="studio-card overflow-hidden">
+          <div className="space-y-3 border-b border-[var(--border)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
             <div
               className="inline-flex rounded-xl border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
@@ -294,14 +295,15 @@ export function VaultPage() {
           <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
             Showing {Math.min(limit, filteredPyqs.length)} of {filteredPyqs.length} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
           </div>
+          </div>
 
           {isLoadingPyq ? (
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 p-4 sm:p-5">
               <div className="skeleton h-24" />
               <div className="skeleton h-24" />
             </div>
           ) : filteredPyqs.length === 0 ? (
-            <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+            <div className="px-4 py-12 text-center">
               <div
                 className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
                 style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
@@ -323,19 +325,15 @@ export function VaultPage() {
               )}
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border)]">
               {filteredPyqs.slice(0, limit).map((p) => {
                 const isOpen = !!openSol[p.id];
                 const starred = starredIds.includes(p.id);
                 return (
                   <div
                     key={p.id}
-                    className="space-y-2 rounded-xl border border-l-[3px] p-4 text-xs"
-                    style={{
-                      borderColor: 'var(--border)',
-                      borderLeftColor: 'var(--accent)',
-                      backgroundColor: 'var(--bg)',
-                    }}
+                    className={`space-y-2 px-4 py-4 text-xs transition-colors sm:px-5 ${isOpen ? '' : 'hover:bg-[var(--surface-hover)]'}`}
+                    style={isOpen ? { backgroundColor: 'var(--bg)' } : undefined}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
@@ -405,20 +403,22 @@ export function VaultPage() {
           )}
 
           {filteredPyqs.length > limit && (
-            <button
-              type="button"
-              onClick={() => setLimit((l) => l + 20)}
-              className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
-            >
-              Load 20 More ({filteredPyqs.length - limit} left)
-            </button>
+            <div className="border-t border-[var(--border)] p-4 sm:px-5">
+              <button
+                type="button"
+                onClick={() => setLimit((l) => l + 20)}
+                className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
+              >
+                Load 20 More ({filteredPyqs.length - limit} left)
+              </button>
+            </div>
           )}
         </section>
       )}
 
       {tab === 'formulas' && (
-        <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section className="studio-card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
@@ -492,7 +492,8 @@ export function VaultPage() {
           </div>
 
           {quizActive ? (
-            quizDone ? (
+            <div className="p-4 sm:p-5">
+            {quizDone ? (
               <div className="space-y-3 rounded-xl border p-6 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
                 <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   Formula recall complete
@@ -598,14 +599,15 @@ export function VaultPage() {
                   </div>
                 );
               })()
-            )
+            )}
+            </div>
           ) : loadingTricks ? (
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 p-4 sm:p-5">
               <div className="skeleton h-24" />
               <div className="skeleton h-24" />
             </div>
           ) : formulaEntries.length === 0 ? (
-            <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+            <div className="px-4 py-12 text-center">
               <div
                 className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
                 style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
@@ -630,14 +632,14 @@ export function VaultPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="-mb-px grid grid-cols-1 md:grid-cols-2">
               {formulaEntries.map((f, i) => {
                 const pinned = pinnedFormulas.includes(f.key);
                 return (
                 <div
                   key={`${f.key}-${i}`}
-                  className="flex flex-col justify-between space-y-2 rounded-xl border p-4 text-xs"
-                  style={{ borderColor: pinned ? 'var(--warning-border)' : 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  className="flex flex-col justify-between space-y-2 border-b border-[var(--border)] p-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:p-5 md:odd:border-r"
+                  style={pinned ? { backgroundColor: 'var(--warning-bg)' } : undefined}
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -701,8 +703,8 @@ export function VaultPage() {
       )}
 
       {tab === 'news' && (
-        <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section className="studio-card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-4 sm:p-5">
             <div>
               <h2 className="text-sm font-bold">Curated GS &amp; Current Affairs Digest</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -719,16 +721,15 @@ export function VaultPage() {
             )}
           </div>
           {loadingNews ? (
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 p-4 sm:p-5">
               {Array.from({ length: 3 }, (_, i) => <div key={i} className="skeleton h-24" />)}
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border)]">
               {newsItems.map((it, i) => (
                 <article
                   key={`${it.title}-${i}`}
-                  className="space-y-1.5 rounded-xl border p-4 text-xs"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  className="space-y-1.5 px-4 py-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span

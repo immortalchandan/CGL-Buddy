@@ -142,9 +142,9 @@ export function MistakesPage() {
       </div>
 
       {tab === 'mistakes' && (
-        <section className="studio-card space-y-3 p-5 sm:p-6">
+        <section className="studio-card overflow-hidden">
           {shadows.length === 0 ? (
-            <div className="py-10 text-center">
+            <div className="px-6 py-12 text-center">
               <div
                 className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border"
                 style={{ backgroundColor: 'var(--success-bg)', borderColor: 'var(--success-border)', color: 'var(--success)' }}
@@ -166,7 +166,7 @@ export function MistakesPage() {
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <select
                     aria-label="Filter mistakes by subject"
@@ -238,9 +238,9 @@ export function MistakesPage() {
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[var(--border)]">
                 {filtered.length === 0 ? (
-                  <div className="rounded-xl border border-dashed px-4 py-8 text-center" style={{ borderColor: 'var(--border)' }}>
+                  <div className="px-4 py-10 text-center">
                     <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                       No mistakes match these filters.
                     </p>
@@ -258,10 +258,10 @@ export function MistakesPage() {
                   return (
                     <div
                       key={s.id}
-                      className="space-y-2.5 rounded-xl border p-4 text-xs"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                      className={`space-y-2.5 px-5 py-4 text-xs transition-colors sm:px-6 ${open ? '' : 'hover:bg-[var(--surface-hover)]'}`}
+                      style={open ? { backgroundColor: 'var(--bg)' } : undefined}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
@@ -436,9 +436,9 @@ export function MistakesPage() {
       )}
 
       {tab === 'starred' && (
-        <section className="studio-card space-y-3 p-5 sm:p-6">
+        <section className="studio-card overflow-hidden">
           {starredIds.length === 0 ? (
-            <div className="py-10 text-center">
+            <div className="px-6 py-12 text-center">
               <div
                 className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border"
                 style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--warning)' }}
@@ -459,12 +459,11 @@ export function MistakesPage() {
               </button>
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border)]">
               {starredItems.map((q) => (
                 <div
                   key={q.id}
-                  className="space-y-1.5 rounded-xl border p-4 text-xs"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                  className="space-y-1.5 px-5 py-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold" style={{ color: 'var(--accent)' }}>
@@ -480,7 +479,7 @@ export function MistakesPage() {
                     </button>
                   </div>
                   <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
                     <div style={{ color: 'var(--success)' }}>
                       <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}
                     </div>

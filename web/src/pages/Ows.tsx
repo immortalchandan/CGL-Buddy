@@ -188,25 +188,25 @@ export function OwsPage() {
         />
       </div>
 
-      {/* Clean 3-KPI Strip */}
-      <div className="grid grid-cols-3 gap-2.5">
-        <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+      {/* Unified Hairline 3-KPI Strip */}
+      <div className="studio-card grid grid-cols-3 divide-x divide-[var(--border)] overflow-hidden">
+        <div className="p-3.5 text-center sm:px-5 sm:text-left">
+          <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Due today
           </div>
-          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{dueCount || Math.min(15, ows.length)}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{dueCount || Math.min(15, ows.length)}</div>
         </div>
-        <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+        <div className="p-3.5 text-center sm:px-5 sm:text-left">
+          <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Memorized
           </div>
-          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{memorizedCount}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{memorizedCount}</div>
         </div>
-        <div className="studio-card p-3.5 text-center sm:text-left">
-          <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
+        <div className="p-3.5 text-center sm:px-5 sm:text-left">
+          <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Word bank
           </div>
-          <div className="font-display tabular-nums mt-0.5 text-xl font-bold">{ows.length.toLocaleString()}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{ows.length.toLocaleString()}</div>
         </div>
       </div>
 
@@ -532,28 +532,30 @@ export function OwsPage() {
 
       {/* WORD BANK */}
       {tab === 'bank' && (
-        <section className="studio-card space-y-3 p-4 sm:p-5">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
-              style={{ color: 'var(--text-muted)' }}
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              aria-label="Search Blackbook OWS words"
-              placeholder="Search word or meaning…"
-              value={bankQuery}
-              onChange={(e) => { setBankQuery(e.target.value); setBankLimit(40); }}
-              className="input-studio w-full py-2 pl-9 pr-3 text-xs sm:max-w-sm"
-            />
+        <section className="studio-card overflow-hidden">
+          <div className="space-y-2.5 border-b border-[var(--border)] p-4 sm:p-5">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+                style={{ color: 'var(--text-muted)' }}
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                aria-label="Search Blackbook OWS words"
+                placeholder="Search word or meaning…"
+                value={bankQuery}
+                onChange={(e) => { setBankQuery(e.target.value); setBankLimit(40); }}
+                className="input-studio w-full py-2 pl-9 pr-3 text-xs sm:max-w-sm"
+              />
+            </div>
+            <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              Showing {Math.min(bankLimit, filteredBank.length)} of {filteredBank.length} words
+            </div>
           </div>
-          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Showing {Math.min(bankLimit, filteredBank.length)} of {filteredBank.length} words
-          </div>
-          <div className="space-y-2">
+          <div className="divide-y divide-[var(--border)]">
             {filteredBank.length === 0 ? (
-              <div className="rounded-xl border border-dashed px-4 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+              <div className="px-4 py-12 text-center">
                 <div
                   className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border"
                   style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
@@ -578,8 +580,7 @@ export function OwsPage() {
             ) : filteredBank.slice(0, bankLimit).map((w) => (
               <div
                 key={w[0]}
-                className="flex items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                className="flex items-start justify-between gap-3 px-4 py-3 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-5"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -608,13 +609,15 @@ export function OwsPage() {
             ))}
           </div>
           {filteredBank.length > bankLimit && (
-            <button
-              type="button"
-              onClick={() => setBankLimit((l) => l + 40)}
-              className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
-            >
-              Load 40 More ({filteredBank.length - bankLimit} left)
-            </button>
+            <div className="border-t border-[var(--border)] p-4 sm:px-5">
+              <button
+                type="button"
+                onClick={() => setBankLimit((l) => l + 40)}
+                className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold"
+              >
+                Load 40 More ({filteredBank.length - bankLimit} left)
+              </button>
+            </div>
           )}
         </section>
       )}

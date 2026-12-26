@@ -421,7 +421,7 @@ export function SpeedPage() {
           </div>
 
           {/* Sleek Single Focus HUD + Live Draining Timer Bar */}
-          <div className="studio-subcard overflow-hidden">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
             <div className="grid grid-cols-3 py-2.5 text-center">
               <div className="border-r" style={{ borderColor: 'var(--border)' }}>
                 <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Time left</div>
@@ -563,31 +563,31 @@ export function SpeedPage() {
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+          <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
+            <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Speed</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">{wpm} WPM</div>
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{wpm} WPM</div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Error %</div>
               <div
-                className="tabular-nums mt-0.5 text-lg font-bold"
+                className="font-display tabular-nums mt-0.5 text-lg font-bold"
                 style={{ color: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)' }}
               >
                 {errPct}%
               </div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Key Depressions</div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">
                 {typed.length} / {examMode ? '2000' : passage.text.length}
               </div>
             </div>
-            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+            <div className="p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 {examMode ? 'Time Left' : 'Accuracy'}
               </div>
-              <div className="tabular-nums mt-0.5 text-lg font-bold">
+              <div className="font-display tabular-nums mt-0.5 text-lg font-bold">
                 {examMode ? `${mm}:${ss}` : `${accuracyPct}%`}
               </div>
             </div>

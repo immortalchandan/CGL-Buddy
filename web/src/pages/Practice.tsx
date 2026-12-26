@@ -699,20 +699,20 @@ export function PracticePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="studio-subcard p-3">
+          <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
+            <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Score</div>
               <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{score}</div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="border-b border-[var(--border)] p-3.5 sm:border-b-0 sm:border-r">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg pace</div>
               <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgSec}s</div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="border-r border-[var(--border)] p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Fastest</div>
               <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{fastest}s</div>
             </div>
-            <div className="studio-subcard p-3">
+            <div className="p-3.5">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best streak</div>
               <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestStreak}</div>
             </div>
@@ -1443,8 +1443,8 @@ export function PracticePage() {
         )}
 
         {subject === 'Quant' && quantAnalytics.total >= 2 && (
-          <div className="space-y-2.5 rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
               <span className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                 Quant speed &amp; accuracy matrix
               </span>
@@ -1452,52 +1452,56 @@ export function PracticePage() {
                 Tier-1 target ref: 36s/Q
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-                <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Arithmetic ({quantAnalytics.arith.count} Qs)</div>
+            <div className="grid grid-cols-2 divide-x divide-[var(--border)]">
+              <div className="px-3.5 py-2.5">
+                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Arithmetic ({quantAnalytics.arith.count} Qs)</div>
                 <div className="tabular-nums mt-0.5 text-sm font-bold">
                   {quantAnalytics.arith.acc}% acc · <span style={{ color: quantAnalytics.arith.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.arith.avgSec}s/Q</span>
                 </div>
               </div>
-              <div className="rounded-lg border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-                <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>Advance Maths ({quantAnalytics.adv.count} Qs)</div>
+              <div className="px-3.5 py-2.5">
+                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Advance Maths ({quantAnalytics.adv.count} Qs)</div>
                 <div className="tabular-nums mt-0.5 text-sm font-bold">
                   {quantAnalytics.adv.acc}% acc · <span style={{ color: quantAnalytics.adv.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.adv.avgSec}s/Q</span>
                 </div>
               </div>
             </div>
-            {quantAnalytics.slowChapters.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Slowest:</span>
-                {quantAnalytics.slowChapters.map((c) => (
-                  <button
-                    key={c.topic}
-                    type="button"
-                    disabled={loadingTopic !== null}
-                    onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya')}
-                    className="btn-subtle tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                  >
-                    {c.topic} · {c.avgSec}s ({c.acc}%)
-                  </button>
-                ))}
-              </div>
-            )}
-            {quantAnalytics.weakTypes.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest types:</span>
-                {quantAnalytics.weakTypes.map((t) => (
-                  <button
-                    key={`${t.topic}-${t.pid}`}
-                    type="button"
-                    disabled={loadingTopic !== null}
-                    onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
-                    className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors hover:brightness-110"
-                    style={{ borderColor: 'var(--danger-border)', color: 'var(--danger)', backgroundColor: 'var(--danger-bg)' }}
-                    title={`Drill weak type: ${humanizeTypeLabel(t.topic, t.pid)}`}
-                  >
-                    {humanizeTypeLabel(t.topic, t.pid)} ({t.acc}%)
-                  </button>
-                ))}
+            {(quantAnalytics.slowChapters.length > 0 || quantAnalytics.weakTypes.length > 0) && (
+              <div className="space-y-1.5 border-t border-[var(--border)] px-3.5 py-2.5">
+                {quantAnalytics.slowChapters.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Slowest:</span>
+                    {quantAnalytics.slowChapters.map((c) => (
+                      <button
+                        key={c.topic}
+                        type="button"
+                        disabled={loadingTopic !== null}
+                        onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya')}
+                        className="btn-subtle tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                      >
+                        {c.topic} · {c.avgSec}s ({c.acc}%)
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {quantAnalytics.weakTypes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest types:</span>
+                    {quantAnalytics.weakTypes.map((t) => (
+                      <button
+                        key={`${t.topic}-${t.pid}`}
+                        type="button"
+                        disabled={loadingTopic !== null}
+                        onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
+                        className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors hover:brightness-110"
+                        style={{ borderColor: 'var(--danger-border)', color: 'var(--danger)', backgroundColor: 'var(--danger-bg)' }}
+                        title={`Drill weak type: ${humanizeTypeLabel(t.topic, t.pid)}`}
+                      >
+                        {humanizeTypeLabel(t.topic, t.pid)} ({t.acc}%)
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -1598,61 +1602,65 @@ export function PracticePage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {visibleChapters.map((ch) => {
-                const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
-                const busy = loadingTopic === ch.topic;
-                return (
-                  <button
-                    key={ch.key}
-                    type="button"
-                    disabled={loadingTopic !== null}
-                    onClick={() => {
-                      if (ch.remoteSubject) {
-                        void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined);
-                      } else {
-                        startSession(ch.topic, ch.items, ch.topic);
-                      }
-                    }}
-                    className="studio-subcard studio-card-interactive group flex flex-col justify-between p-3.5 text-left disabled:opacity-60"
-                    style={busy ? { borderColor: 'var(--accent)' } : undefined}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
-                        {ch.topic}
-                      </span>
-                      <span
-                        className="tabular-nums shrink-0 text-[11px] font-medium"
-                        style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
-                      >
-                        {busy ? 'Loading…' : ch.total}
-                      </span>
-                    </div>
-                    <div className="mt-3">
-                      <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                        <span>{ch.solved} solved</span>
-                        <span>{pct}%</span>
+            <div className={`-mx-4 overflow-hidden border-t border-[var(--border)] sm:-mx-5 ${chapters.length > 8 && !chapterQuery.trim() ? '' : '-mb-4 sm:-mb-5'}`}>
+              <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+                {visibleChapters.map((ch) => {
+                  const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
+                  const busy = loadingTopic === ch.topic;
+                  return (
+                    <button
+                      key={ch.key}
+                      type="button"
+                      disabled={loadingTopic !== null}
+                      onClick={() => {
+                        if (ch.remoteSubject) {
+                          void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined);
+                        } else {
+                          startSession(ch.topic, ch.items, ch.topic);
+                        }
+                      }}
+                      className="group flex flex-col justify-between border-b border-r border-[var(--border)] p-4 text-left transition-colors hover:bg-[var(--surface-hover)] disabled:opacity-60"
+                      style={busy ? { backgroundColor: 'var(--accent-bg)' } : undefined}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
+                          {ch.topic}
+                        </span>
+                        <span
+                          className="tabular-nums shrink-0 text-[11px] font-medium"
+                          style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
+                        >
+                          {busy ? 'Loading…' : ch.total}
+                        </span>
                       </div>
-                      <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                        <div
-                          className="h-full rounded-full"
-                          style={{ width: `${pct}%`, backgroundColor: 'var(--accent)' }}
-                        />
+                      <div className="mt-3">
+                        <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          <span>{ch.solved} solved</span>
+                          <span>{pct}%</span>
+                        </div>
+                        <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div
+                            className="h-full rounded-full"
+                            style={{ width: `${pct}%`, backgroundColor: 'var(--accent)' }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {chapters.length > 8 && !chapterQuery.trim() && (
-              <button
-                type="button"
-                onClick={() => setShowAllChapters((v) => !v)}
-                className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
-              >
-                {showAllChapters ? 'Show fewer chapters' : `Show all ${chapters.length} chapters`}
-              </button>
+              <div className="border-t border-[var(--border)] pt-3">
+                <button
+                  type="button"
+                  onClick={() => setShowAllChapters((v) => !v)}
+                  className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  {showAllChapters ? 'Show fewer chapters' : `Show all ${chapters.length} chapters`}
+                </button>
+              </div>
             )}
           </>
         )}
