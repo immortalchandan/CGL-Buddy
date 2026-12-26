@@ -965,7 +965,20 @@ export function Mocks() {
                               </span>
                             </div>
                           </div>
-                          <p className="mb-2 whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(it.question.q)}</p>
+                          {it.question.passage && (
+                            <details className="mb-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[12px]">
+                              <summary className="cursor-pointer select-none font-semibold" style={{ color: 'var(--accent)' }}>
+                                {it.question.passage.type === 'CLOZE_TEST' ? 'Cloze Test Passage' : 'Reading Comprehension Passage'}
+                                {it.question.passage.theme ? ` · ${it.question.passage.theme}` : ''}
+                              </summary>
+                              <p className="mt-2 whitespace-pre-line leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                {it.question.passage.text}
+                              </p>
+                            </details>
+                          )}
+                          <p className="mb-2 whitespace-pre-line text-[13.5px] font-medium leading-relaxed">
+                            {renderMathText(it.question.passage ? it.question.q.replace(/\bpassage\s+[A-Z0-9]+_[A-Z0-9_]+\b/g, 'the passage above') : it.question.q)}
+                          </p>
                           <div className="space-y-1 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
                             <div>Correct: <strong style={{ color: 'var(--success)' }}>{renderMathText(it.question.opts[it.question.ans])}</strong></div>
                             {!skipped && !ok && (
@@ -1075,7 +1088,11 @@ export function Mocks() {
                 </span>
               </div>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {spec.subtitle} · Same 2027 Eduquity-pattern paper for all users on {dateStr}
+                {spec.subtitle} · Same 2027-pattern paper for all users on {dateStr}
+                {(mode === 'QUANT' || mode === 'REASONING') &&
+                !mockIndex.some((p) => p.patternGroup === (mode === 'QUANT' ? 'QUANT-SPRINT' : 'REA-SPRINT'))
+                  ? ' (drawn from uploaded Tier‑1 mocks)'
+                  : ''}
               </p>
             </div>
             <select
@@ -1251,13 +1268,35 @@ export function Mocks() {
         </section>
       )}
 
-      {tab === 'queue' && (
+      {tab === 'queue' && (() => {
+        const t2Count = mockIndex.filter((e) => (e.tier ?? 'T1') === 'T2').length;
+        const quantCount = mockIndex.filter((e) => e.patternGroup === 'QUANT-SPRINT').length;
+        const reaCount = mockIndex.filter((e) => e.patternGroup === 'REA-SPRINT').length;
+        const t1Count = mockIndex.length - t2Count - quantCount - reaCount;
+        const totalQs = mockIndex.reduce((s, e) => s + (e.curatedCount ?? 0), 0);
+        const summaryParts: string[] = [];
+        if (t1Count > 0) summaryParts.push(`${t1Count} Tier-1`);
+        if (t2Count > 0) summaryParts.push(`${t2Count} Tier-2`);
+        if (quantCount > 0) summaryParts.push(`${quantCount} Quant`);
+        if (reaCount > 0) summaryParts.push(`${reaCount} Reasoning`);
+        const filterChips: Array<readonly ['ALL' | 'T1' | 'T2' | 'QUANT' | 'REA', string]> = [
+          ['ALL', 'All'],
+          ...(t1Count > 0 ? [['T1', 'Tier-1'] as const] : []),
+          ...(t2Count > 0 ? [['T2', 'Tier-2'] as const] : []),
+          ...(quantCount > 0 ? [['QUANT', 'Quant'] as const] : []),
+          ...(reaCount > 0 ? [['REA', 'Reasoning'] as const] : []),
+        ];
+        return (
         <section className="tab-panel-enter studio-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] p-5 sm:px-6">
             <div>
               <h2 className="text-base font-bold">Full &amp; Sectional Paper Library</h2>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                32 Tier-1 · 7 Tier-2 · 25 Quant · 25 Reasoning (89 papers · 5,500 unique Qs). Every question includes full 4-part beginner solutions.
+                {loadingIndex
+                  ? 'Loading paper library…'
+                  : mockIndex.length === 0
+                    ? 'No mock papers uploaded yet.'
+                    : `${summaryParts.join(' · ')} (${mockIndex.length} ${mockIndex.length === 1 ? 'paper' : 'papers'} · ${totalQs.toLocaleString()} unique Qs). Every question includes shortcut & step-by-step solutions.`}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -1276,17 +1315,12 @@ export function Mocks() {
                   className="input-studio w-full py-1.5 pl-8 pr-2.5 text-[11.5px]"
                 />
               </div>
+              {filterChips.length > 2 && (
               <div
                 className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               >
-                {([
-                  ['ALL', 'All'],
-                  ['T1', 'Tier-1'],
-                  ['T2', 'Tier-2'],
-                  ['QUANT', 'Quant'],
-                  ['REA', 'Reasoning'],
-                ] as const).map(([k, lbl]) => (
+                {filterChips.map(([k, lbl]) => (
                   <button
                     key={k}
                     type="button"
@@ -1301,6 +1335,7 @@ export function Mocks() {
                   </button>
                 ))}
               </div>
+              )}
               <div
                 className="inline-flex rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
@@ -1416,7 +1451,11 @@ export function Mocks() {
                 </button>
               </div>
             )}
-            <div className="grid-stagger -mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+            <div
+              className={`grid-stagger -mb-px -mr-px grid grid-cols-1 ${
+                visibleEntries.length === 1 ? '' : visibleEntries.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 xl:grid-cols-3'
+              }`}
+            >
               {visibleEntries.map((entry) => {
                   const best = bestByPaper.get(entry.id) ?? bestByPaper.get(entry.title);
                   const isT2 = (entry.tier ?? 'T1') === 'T2';
@@ -1433,7 +1472,7 @@ export function Mocks() {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[13px] font-semibold leading-snug" style={{ textWrap: 'balance' }}>
-                              {entry.title.replace(/Tier-(\d)/g, 'Tier\u2011$1')}
+                              {entry.title.replace(/Tier-([IVX\d]+)/g, 'Tier\u2011$1')}
                             </span>
                             {best && (
                               <span
@@ -1525,7 +1564,8 @@ export function Mocks() {
             );
           })()}
         </section>
-      )}
+        );
+      })()}
 
       {tab === 'custom' && (
         <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">

@@ -606,6 +606,11 @@ html[data-accent="slate"] .brand-logo {
 }
 
 /* Textbook math typography & equation helpers */
+.math-inline-latex {
+  font-family: "Cambria Math", "STIX Two Math", "Georgia", "Inter", serif;
+  font-size: 1.03em;
+  letter-spacing: 0.01em;
+}
 .math-formula {
   font-family: "Cambria Math", "STIX Two Math", "Georgia", "Inter", serif;
   font-size: 1.03em;

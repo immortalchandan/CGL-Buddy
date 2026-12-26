@@ -1,10 +1,21 @@
 import { fetchSubjectQuestions } from './banks';
 import { type DailyMode, type TierMode, getPaperSpec } from './types';
 
+export interface MockPassage {
+  id: string;
+  type?: string;
+  theme?: string;
+  text: string;
+}
+
 export interface MockQuestion {
   id: string;
   subject: string;
   topic: string;
+  subTopic?: string;
+  passTag?: string;
+  timeSec?: number;
+  passage?: MockPassage;
   q: string;
   opts: string[];
   ans: number;
@@ -68,7 +79,7 @@ export interface MockIndexEntry {
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v157';
+const MOCK_DATA_VERSION = 'v158';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -83,16 +94,35 @@ function normQuestion(raw: Record<string, unknown>, fallbackSubj: string, idx: n
   const q = String(raw.q ?? '').trim();
   const opts = Array.isArray(raw.opts) ? raw.opts.map(String) : [];
   if (!q || opts.length < 2) return null;
+  const rawPassage = raw.passage as Record<string, unknown> | undefined;
+  const passage: MockPassage | undefined =
+    rawPassage && typeof rawPassage.text === 'string' && rawPassage.text.trim()
+      ? {
+          id: String(rawPassage.id ?? ''),
+          type: rawPassage.type ? String(rawPassage.type) : undefined,
+          theme: rawPassage.theme ? String(rawPassage.theme) : undefined,
+          text: rawPassage.text.trim(),
+        }
+      : undefined;
   return {
     id: String(raw._dbId ?? raw.id ?? `${fallbackSubj}_${idx}`),
     subject: String(raw.subject ?? fallbackSubj),
     topic: String(raw.topic ?? raw.pattern ?? fallbackSubj),
+    subTopic: raw.subTopic ? String(raw.subTopic) : undefined,
+    passTag: raw.passTag ? String(raw.passTag) : undefined,
+    timeSec: typeof raw.timeSec === 'number' ? raw.timeSec : undefined,
+    passage,
     q,
     opts,
     ans: Number(raw.ans) || 0,
     sol: String(raw.sol ?? ''),
     shortcut: raw.shortcut ? String(raw.shortcut) : undefined,
   };
+}
+
+function parseShiftTier(raw: unknown, seed: string): ShiftTier {
+  if (raw === 'Easy' || raw === 'Moderate' || raw === 'Hard') return raw;
+  return assignHiddenShift(seed);
 }
 
 export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMockPaper> {
@@ -102,6 +132,7 @@ export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMock
     id: string;
     title: string;
     tier?: TierMode;
+    shiftTier?: ShiftTier;
     sections?: Array<{ name: string; subject: string; mins?: number; questions?: Array<Record<string, unknown>> }>;
   };
   const tier: TierMode = json.tier === 'T2' ? 'T2' : 'T1';
@@ -121,14 +152,15 @@ export async function loadCuratedPaper(entry: MockIndexEntry): Promise<BuiltMock
     };
   });
   const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  const paperId = json.id || entry.id;
   return {
-    id: json.id || entry.id,
+    id: paperId,
     title: json.title || entry.title,
     tier,
     pos,
     neg,
     maxScore: totalQs * pos,
-    shiftTier: assignHiddenShift(json.id || entry.id),
+    shiftTier: parseShiftTier(json.shiftTier, paperId),
     sections,
   };
 }
@@ -179,14 +211,11 @@ export async function buildDailyRankedPaper(
   const spec = getPaperSpec(mode, tier);
   const weekId = `DAILY-${dateStr}-${tier}-${mode}`;
   const index = await loadMockIndex();
-  // Rotate Daily Ranked papers across all 30 upgraded 2027 Tier-1 mocks, 7 Tier-2 papers,
-  // and 25+25 dedicated 25-Q Daily Quant / Reasoning Sprint papers!
-  const flagshipT1Ids = new Set(
-    Array.from({ length: 30 }, (_, i) => `t1_2027_${String(i + 1).padStart(2, '0')}`)
-  );
+  if (!index.length) {
+    throw new Error('No mock papers uploaded yet.');
+  }
   const fullPapers = index.filter((p) => (p.curatedCount ?? 0) >= 100 && (p.tier ?? 'T1') === 'T1');
-  const pattern2027Pool = fullPapers.filter((p) => flagshipT1Ids.has(p.id));
-  const dailyPool = pattern2027Pool.length ? pattern2027Pool : fullPapers;
+  const dailyPool = fullPapers.length ? fullPapers : index;
   const quantSprintPool = index.filter((p) => p.patternGroup === 'QUANT-SPRINT');
   const reaSprintPool = index.filter((p) => p.patternGroup === 'REA-SPRINT');
   const t2Papers = index.filter((p) => (p.tier ?? 'T1') === 'T2');

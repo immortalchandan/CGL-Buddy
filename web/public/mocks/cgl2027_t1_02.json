@@ -1,0 +1,1870 @@
+{
+  "id": "cgl2027_t1_02",
+  "title": "SSC CGL 2027 Tier-I · Full Mock 02",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 200,
+  "totalMins": 60,
+  "sections": [
+    {
+      "name": "General Intelligence and Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M2_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'HOSPITAL' is written as '8osPIT1L'. Following the exact same pattern, how will 'CALENDAR' be written?",
+          "opts": [
+            "3alEND1R",
+            "3ALend1R",
+            "3alEND2R",
+            "3alENd1R"
+          ],
+          "ans": 0,
+          "sol": "In HOSPITAL -> 8osPIT1L, position 1 (H=8) and position 7 (A=1) are replaced by alphabetical rank numbers, positions 2-3 become lowercase, and positions 4-6 and 8 stay uppercase. Applying this to CALENDAR yields C(3) + al + END + A(1) + R = 3alEND1R.",
+          "shortcut": "Match slots directly: Pos 1 & 7 become numbers (C=3, A=1), Pos 2-3 lowercase (`al`), Pos 4-6 & 8 UPPERCASE (`END`, `R`) -> `3alEND1R`."
+        },
+        {
+          "id": "M2_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Double-Apply Coding Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a code language, 'GARDEN' is coded as 'HBSEFO'. Using the exact same coding rule, how is 'HBSEFO' coded?",
+          "opts": [
+            "GARDEN",
+            "ICTFGP",
+            "ICTFGO",
+            "IBTFGP"
+          ],
+          "ans": 1,
+          "sol": "Each letter of GARDEN shifts forward by $+1$ to produce HBSEFO. Applying the same $+1$ shift to HBSEFO gives: H->I, B->C, S->T, E->F, F->G, O->P, yielding ICTFGP.",
+          "shortcut": "Watch the trap: it asks to CODE 'HBSEFO' forward (+1), NOT decode it back to GARDEN! H+1=I, O+1=P -> ICTFGP."
+        },
+        {
+          "id": "M2_R03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Case-Preserved Alternating Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a specific code language, 'LIGHTS' is written as 'LjGiTt'. How will 'MARKET' be written in that code?",
+          "opts": [
+            "MbRlEu",
+            "NbSlFu",
+            "MbRkEu",
+            "MaRlEt"
+          ],
+          "ans": 0,
+          "sol": "In LIGHTS -> LjGiTt, odd-positioned letters (1, 3, 5) remain unchanged in uppercase, while even-positioned letters (2, 4, 6) shift $+1$ and convert to lowercase. For MARKET: M, A+1=b, R, K+1=l, E, T+1=u -> MbRlEu.",
+          "shortcut": "Odd positions stay identical UPPERCASE (`M_R_E_`); even positions shift $+1$ in lowercase (`A->b`, `K->l`, `T->u`) -> `MbRlEu`."
+        },
+        {
+          "id": "M2_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Fast-Growing Series",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Find the missing number in the series: 4, 9, 28, 16, 252, 25, 2772, 36, ?",
+          "opts": [
+            "33264",
+            "36036",
+            "38808",
+            "49"
+          ],
+          "ans": 1,
+          "sol": "Even positions are squares ($3^2=9, 4^2=16, 5^2=25, 6^2=36$). Odd positions follow $4 \\times 7 = 28$, $28 \\times 9 = 252$, $252 \\times 11 = 2772$, so the next odd-position term is $2772 \\times 13 = 36036$.",
+          "shortcut": "Two alternate series: odd terms multiply by $7, 9, 11, 13$. Unit digit check: $2772 \\times 13$ ends in $2 \\times 3 = 6$ -> only 36036 ends in 6!"
+        },
+        {
+          "id": "M2_R05",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Quadratic Difference Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 11, 13, 18, 28, ?, 71",
+          "opts": [
+            "43",
+            "45",
+            "47",
+            "49"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences follow $n^2 + 1$: $13-11=2$, $18-13=5$, $28-18=10$. Next difference for $n=4$ is $4^2+1=17$, giving $28+17=45$. Checking $n=5$: $45+(5^2+1)=45+26=71$.",
+          "shortcut": "Take differences: $+2, +5, +10, ?$ (these are $1^2+1, 2^2+1, 3^2+1$). Next diff $= 4^2+1 = 17 \\implies 28 + 17 = 45$ (verify: $45 + 26 = 71$)."
+        },
+        {
+          "id": "M2_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Cyclic Wrap-Around Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Select the letter-cluster that completes the series: LOM, ISJ, FWG, CAD, ?",
+          "opts": [
+            "ZEA",
+            "YEA",
+            "ZFA",
+            "ZEB"
+          ],
+          "ans": 0,
+          "sol": "Positional shifts are $(-3, +4, -3)$ with circular alphabet wrap-around: $C(3)-3=Z(26)$, $A(1)+4=E(5)$, $D(4)-3=A(1)$, giving ZEA.",
+          "shortcut": "Check 1st letter $-3$ wrapping around A: $C(3) - 3 = Z(26)$ (kills B); 2nd letter $+4$: $A(1) + 4 = E(5)$ (kills C); 3rd $-3$: $D(4) - 3 = A(1)$ -> ZEA."
+        },
+        {
+          "id": "M2_R07",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Difference of Squares",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "The numbers in the 3x3 grid follow a column-wise rule. Find the missing number (?): Row 1 = [5, 6, 8]; Row 2 = [13, 10, 17]; Row 3 = [144, 64, ?].",
+          "opts": [
+            "196",
+            "215",
+            "225",
+            "256"
+          ],
+          "ans": 2,
+          "sol": "Each column satisfies $(\\text{Row 2})^2 - (\\text{Row 1})^2 = \\text{Row 3}$: Col 1 gives $13^2 - 5^2 = 169 - 25 = 144$; Col 2 gives $10^2 - 6^2 = 100 - 36 = 64$; Col 3 gives $17^2 - 8^2 = 289 - 64 = 225$.",
+          "shortcut": "Spot Pythagorean triplets down every column! $(5, 12, 13) \\implies 12^2=144$; $(6, 8, 10) \\implies 8^2=64$; $(8, 15, 17) \\implies 15^2=225$."
+        },
+        {
+          "id": "M2_R08",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Which three columns in the 5-column table are linked by consistent multiplicative rules across all five rows? Row 1: [4, 12, 11, 9, 8]; Row 2: [7, 21, 19, 15, 14]; Row 3: [5, 15, 14, 12, 10]; Row 4: [8, 24, 25, 21, 16]; Row 5: [6, 18, 17, 16, 12].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, III and V",
+            "Columns II, III and IV",
+            "Columns I, II and IV"
+          ],
+          "ans": 0,
+          "sol": "Across every row, $\\text{Col II} = 3 \\times \\text{Col I}$ and $\\text{Col V} = 2 \\times \\text{Col I}$, whereas Columns III and IV show irregular ratios. Hence Columns I, II, and V are connected.",
+          "shortcut": "Check Row 1 ratios to Col I (4): Col II = 12 ($\\times 3$), Col V = 8 ($\\times 2$). Verify on Row 2 (7 -> 21, 14) and Row 5 (6 -> 18, 12) -> Columns I, II and V."
+        },
+        {
+          "id": "M2_R09",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+1)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Three of the following four number pairs follow the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "32, 1056",
+            "24, 600",
+            "19, 380",
+            "27, 760"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n(n+1)$: $32\\times 33=1056$, $24\\times 25=600$, $19\\times 20=380$. For D, $27\\times 28=756 \\neq 760$, making (27, 760) the odd pair.",
+          "shortcut": "Spot $n(n+1)$ from 24->600 ($24\\times 25$) and 19->380 ($19\\times 20$). Unit digit check for 27: $27 \\times 28$ must end in 6 (756), NOT 0 (760). Mark D."
+        },
+        {
+          "id": "M2_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If '#' means $+$, '@' means $-$, '$' means $\\times$, and '%' means $\\div$, find the value of: [(108 % 9) $ (8 # 7)] @ [(16 $ 3) # (84 % 7)].",
+          "opts": [
+            "110",
+            "116",
+            "120",
+            "124"
+          ],
+          "ans": 2,
+          "sol": "Substituting symbols: $[(108 \\div 9) \\times (8 + 7)] - [(16 \\times 3) + (84 \\div 7)] = [12 \\times 15] - [48 + 12] = 180 - 60 = 120$.",
+          "shortcut": "Left bracket $= 12 \\times 15 = 180$; Right bracket $= 48 + 12 = 60$. Result $= 180 - 60 = 120$."
+        },
+        {
+          "id": "M2_R11",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a survey of 100 college athletes, 55 play Basketball, 48 play Cricket, and 45 play Tennis. Exactly 20 play both Basketball and Cricket, 18 play Cricket and Tennis, 15 play Basketball and Tennis, and 8 play all three. How many play ONLY Tennis?",
+          "opts": [
+            "16",
+            "18",
+            "20",
+            "22"
+          ],
+          "ans": 2,
+          "sol": "Using inclusion-exclusion on the Tennis circle: $n(\\text{Only Tennis}) = n(T) - [n(C \\cap T) + n(B \\cap T) - n(B \\cap C \\cap T)] = 45 - (18 + 15 - 8) = 45 - 25 = 20$.",
+          "shortcut": "Pull only Tennis numbers: $\\text{Only T} = 45 - (18 + 15 - 8) = 45 - 25 = 20$. Ignore Basketball/Cricket totals completely."
+        },
+        {
+          "id": "M2_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Men and Women Work Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 15 men or 20 women can complete a construction job in 24 days, in how many days will 12 men and 16 women together complete the same job?",
+          "opts": [
+            "12 days",
+            "14 days",
+            "15 days",
+            "18 days"
+          ],
+          "ans": 2,
+          "sol": "Work equivalence: $15M = 20W \\implies 3M = 4W \\implies 16W = 12M$. Combined group $= 12M + 12M = 24M$. Total work $= 15M \\times 24 = 360$ man-days. Time $= 360 \\div 24 = 15$ days.",
+          "shortcut": "OR-AND Shortcut: $\\text{Days} = \\frac{24}{\\frac{12}{15} + \\frac{16}{20}} = \\frac{24}{\\frac{4}{5} + \\frac{4}{5}} = \\frac{24}{8/5} = 15$ days!"
+        },
+        {
+          "id": "M2_R13",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Roll-Number Consistency Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid exam roll numbers follow the format A-B-C where $C = (A + B) \\times 2$. Identify the INCONSISTENT roll number.",
+          "opts": [
+            "3-5-16",
+            "4-7-22",
+            "6-3-18",
+            "5-8-24"
+          ],
+          "ans": 3,
+          "sol": "Checking $C = 2(A+B)$: (A) $2(8)=16$; (B) $2(11)=22$; (C) $2(9)=18$; (D) $2(13)=26 \\neq 24$. Hence 5-8-24 is inconsistent.",
+          "shortcut": "Sum and double: $(3+5)\\times 2=16$, $(4+7)\\times 2=22$, $(6+3)\\times 2=18$, $(5+8)\\times 2=26 \\neq 24$. Mark D."
+        },
+        {
+          "id": "M2_R14",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Numbered 12-17 Opposite Face",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A six-faced die has faces numbered 12 to 17. View 1 shows Top = 12, Front = 15, Right = 14. View 2 shows Top = 12, Front = 14, Right = 17. Which number lies on the face opposite to 15?",
+          "opts": [
+            "13",
+            "14",
+            "16",
+            "17"
+          ],
+          "ans": 3,
+          "sol": "Keeping Top = 12 fixed and rotating View 1 by 90 degrees clockwise moves Right (14) to Front and Back to Right (17). Thus Back = 17 is directly opposite Front = 15.",
+          "shortcut": "Two common faces (12 and 14) appear in both views, so the remaining visible pair (15 and 17) must be opposite each other."
+        },
+        {
+          "id": "M2_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Choose the option that matches the given address identically: 'Suite 19C, Royal Plaza Block XI, Connaught Place, New Delhi - 110001'",
+          "opts": [
+            "Suite 19C, Royal Plaza Block XII, Connaught Place, New Delhi - 110001",
+            "Suite 19C, Royal Plaza Block XI, Connought Place, New Delhi - 110001",
+            "Suite 19C, Royal Plaza Block XI, Connaught Place, New Delhi - 110001",
+            "Suite 19C, Royal Plaza Block XI, Connaught Place, New Delhi - 110010"
+          ],
+          "ans": 2,
+          "sol": "Option A changes 'XI' to 'XII', Option B misspells 'Connaught' as 'Connought', and Option D changes PIN '110001' to '110010'. Only Option C is identical.",
+          "shortcut": "Check Roman numeral + PIN + spelling: A alters `XII`, D alters `110010`, B misspells `Connought` -> leaves C."
+        },
+        {
+          "id": "M2_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few and Possibility",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few laptops are tablets. 2. All tablets are devices. Conclusions: I. All laptops being tablets is a possibility. II. All tablets being laptops is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Statement 1 means some laptops are tablets and some laptops are NOT tablets, making Conclusion I impossible. However, no restriction prevents the entire set of tablets from lying inside the laptops set, so Conclusion II is a valid possibility.",
+          "shortcut": "'Only a few A are B' blocks 'All A can be B' (I FALSE) but NEVER blocks 'All B can be A' (II TRUE). Answer = B in 10 seconds."
+        },
+        {
+          "id": "M2_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Three-Conclusion Evaluation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statements: $P > Q \\ge R = S \\ge T$ and $U < V \\le T$. Conclusions: I. $Q > U$; II. $V \\le R$; III. $P = T$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Reversing the second statement gives $T \\ge V > U$. Merging at $T$ yields $P > Q \\ge R = S \\ge T \\ge V > U$. Thus $Q > U$ (I) and $V \\le R$ (II) are definitely true, whereas $P > T$ makes $P = T$ (III) definitely false.",
+          "shortcut": "Merged chain: $P > Q \\ge R = S \\ge T \\ge V > U$. Strict `>` between Q and U -> I TRUE; only `>=` and `=` between R and V -> II TRUE; strict `>` between P and T kills $P=T$ (III FALSE)."
+        },
+        {
+          "id": "M2_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Coded Family Expression",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If 'A + B' means A is the brother of B, 'A - B' means A is the mother of B, and 'A x B' means A is the sister of B, which expression shows that M is the maternal uncle of R?",
+          "opts": [
+            "M - K + R",
+            "M + K - R",
+            "M x K - R",
+            "R - K + M"
+          ],
+          "ans": 1,
+          "sol": "For M to be the maternal uncle of R, M must be the brother of R's mother. In 'M + K - R', M is the brother of K and K is the mother of R, establishing M as R's maternal uncle.",
+          "shortcut": "Gender filter: Maternal uncle MUST be male, so M must be followed by `+` (brother). Only Option B starts with `M +`!"
+        },
+        {
+          "id": "M2_R19",
+          "subject": "Reasoning",
+          "topic": "Seating and Scheduling",
+          "subTopic": "Date Ordering Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three policy seminars are held on 12th, 14th, and 16th June in Pune, Surat, and Nagpur (one city per date). Pune's seminar is held immediately before Surat's seminar, and Nagpur's seminar is not on 12th June. On which date is Surat's seminar held?",
+          "opts": [
+            "12th June",
+            "14th June",
+            "16th June",
+            "Cannot be determined"
+          ],
+          "ans": 1,
+          "sol": "The consecutive pair (Pune, Surat) can occupy either (12th, 14th) or (14th, 16th). Because Nagpur cannot be on 12th June, Nagpur must take 16th June, forcing Pune = 12th June and Surat = 14th June.",
+          "shortcut": "Block [Pune, Surat] takes two consecutive slots. Since Nagpur != 12th, Nagpur must be 16th -> Pune = 12th, Surat = 14th."
+        },
+        {
+          "id": "M2_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken the Conclusion",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "A retail chain played curated ambient music across 10 flagship stores for two months and observed a 22% rise in weekend sales. Executives concluded that ambient music directly caused the sales jump. Which of the following, if true, most seriously weakens this conclusion?",
+          "opts": [
+            "Customers reported enjoying the pleasant atmosphere inside the flagship stores.",
+            "During the same two months, those 10 flagship stores ran an exclusive 30% weekend clearance discount.",
+            "Staff members found the music easy to operate through existing store speakers.",
+            "Competitor chains did not install ambient music systems during that quarter."
+          ],
+          "ans": 1,
+          "sol": "To weaken a causal claim, introduce a plausible alternative cause occurring concurrently in the same group. An exclusive 30% weekend discount at those 10 flagship stores directly undercuts attributing the 22% surge to ambient music.",
+          "shortcut": "Hunt the confounding cause: a 30% clearance discount (B) in those exact 10 stores provides a far stronger alternative driver of the 22% sales spike."
+        },
+        {
+          "id": "M2_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Statement: The city council should offer corporate tax rebates to offices that adopt a four-day workweek to reduce total building electricity consumption. Assumptions: I. Adopting a four-day workweek can measurably lower office electricity consumption. II. Financial tax rebates can motivate businesses to adjust their weekly operating schedules.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both Assumptions I and II are implicit",
+            "Neither Assumption I nor II is implicit"
+          ],
+          "ans": 2,
+          "sol": "Recommending tax rebates to achieve lower building electricity usage via a four-day workweek logically presupposes both that the schedule cuts power consumption (I) and that firms respond to financial incentives (II).",
+          "shortcut": "Negation test: if a 4-day week didn't save power (I) OR tax rebates didn't motivate firms (II), the proposal collapses. Thus both are implicit."
+        },
+        {
+          "id": "M2_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement A: Mandatory empathy and de-escalation workshops were conducted for all front-desk municipal helpline staff in January. Statement B: Formal citizen complaints regarding helpline staff rudeness declined by 42% over the next quarter. Choose the correct relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of a common cause"
+          ],
+          "ans": 0,
+          "sol": "Training staff in empathy and de-escalation in January is a direct behavioural intervention whose measurable outcome is a subsequent 42% reduction in staff-misbehaviour complaints; therefore A is the cause and B is its effect.",
+          "shortcut": "Chronology + mechanism: January training (A) precedes and directly explains the subsequent quarterly drop in rudeness complaints (B)."
+        },
+        {
+          "id": "M2_R23",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Candidate Screening",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "A wildlife rehabilitation centre needs an assistant handler specializing in injured, aggressive raptors (birds of prey). Who is the strongest candidate?",
+          "opts": [
+            "Dev, who has 8 years of experience grooming calm indoor household cats.",
+            "Meera, who has 4 years of hands-on experience rehabilitating rescued raptors at a high-volume avian sanctuary.",
+            "Rohan, a fresh botany graduate with university gold-medal honours.",
+            "Tara, an amateur landscape photographer who enjoys birdwatching on weekends."
+          ],
+          "ans": 1,
+          "sol": "Handling injured, aggressive birds of prey requires specialized avian safety and rehabilitation skills. Four years of direct sanctuary work with rescued raptors directly matches the job requirement far better than domestic pet grooming, botany degrees, or hobby photography.",
+          "shortcut": "Match exact domain risk ('injured, aggressive raptors'): ignore general tenure (A) and unrelated academic medals (C); only Meera (B) has direct raptor-handling experience."
+        },
+        {
+          "id": "M2_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Ethical Responsibility",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "While auditing third-party code, a software engineer uncovers a critical security vulnerability in a rival company's hospital scheduling software that could expose millions of patient medical records. What is the most ethical course of action?",
+          "opts": [
+            "Publish the exploit publicly on social media to embarrass the rival company.",
+            "Ignore the flaw because fixing it would benefit a commercial competitor.",
+            "Privately report the vulnerability through responsible disclosure channels so the rival can patch it promptly and protect patients.",
+            "Sell the vulnerability details anonymously to third-party data brokers."
+          ],
+          "ans": 2,
+          "sol": "Under professional engineering ethics, protecting public safety and sensitive patient data takes precedence over competitive advantage. Coordinated private disclosure enables rapid patching while minimizing exposure to malicious actors.",
+          "shortcut": "Public safety overrides commercial rivalry; responsible private disclosure (C) prevents patient harm without enabling immediate exploitation (A)."
+        },
+        {
+          "id": "M2_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Policy Rule Application",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Store Policy: Items returned within 30 days WITHOUT a receipt qualify for store credit provided original tags remain intact. Cash refunds require BOTH a receipt and return within 15 days. No other exceptions apply. Scenario: A customer returns an item on Day 22 without a receipt, with original tags intact. What applies?",
+          "opts": [
+            "Full cash refund",
+            "Store credit only",
+            "Neither cash refund nor store credit",
+            "Half cash refund and half store credit"
+          ],
+          "ans": 1,
+          "sol": "Because the return occurs after 15 days and lacks a receipt, it is ineligible for a cash refund. However, it satisfies every condition for store credit (within 30 days, without receipt, tags intact).",
+          "shortcut": "Day 22 <= 30 + No receipt + Tags intact -> exact match to Store Credit rule (cash fails on both Day > 15 and no receipt)."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M2_G01",
+          "subject": "GA",
+          "topic": "Current Affairs (Summits)",
+          "subTopic": "2026 Global Summits Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding major international summits of 2026: 1. The UN Climate Change Conference (COP31) in November 2026 was held in Antalya, Turkiye. 2. The 2026 G20 Leaders' Summit in December 2026 was hosted in Miami, United States. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are correct: COP31 took place in Antalya, Turkiye from 9-20 November 2026 (concluding 22 November), and the United States hosted the G20 Leaders' Summit in Miami on 14-15 December 2026.",
+          "shortcut": "2026 summit grid: BRICS = New Delhi, SCO = Bishkek, COP31 = Antalya (Turkiye), G20 = Miami (USA). Both statements match."
+        },
+        {
+          "id": "M2_G02",
+          "subject": "GA",
+          "topic": "Current Affairs (Awards)",
+          "subTopic": "Nobel Prize in Chemistry 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Who won the 2026 Nobel Prize in Chemistry 'for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis'?",
+          "opts": [
+            "Susumu Kitagawa, Richard Robson and Omar M. Yaghi",
+            "Henri B. Kagan and Kenso Soai",
+            "Francis Halzen",
+            "David Baker and Demis Hassabis"
+          ],
+          "ans": 1,
+          "sol": "French chemist Henri B. Kagan and Japanese chemist Kenso Soai shared the 2026 Nobel Prize in Chemistry (announced 7 October 2026) for discovering non-linear effects and asymmetric autocatalysis explaining chemical homochirality.",
+          "shortcut": "Filter by year/field: Kitagawa/Yaghi = Chem 2025 (MOFs), Baker/Hassabis = Chem 2024, Halzen = Physics 2026 -> leaves Kagan & Soai (Chem 2026)."
+        },
+        {
+          "id": "M2_G03",
+          "subject": "GA",
+          "topic": "Current Affairs (Sports)",
+          "subTopic": "FIFA World Cup 2026 Top Scorer",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Who finished as the top goalscorer of the 2026 FIFA World Cup with 10 goals?",
+          "opts": [
+            "Ferran Torres",
+            "Lionel Messi",
+            "Kylian Mbappe",
+            "Lamine Yamal"
+          ],
+          "ans": 2,
+          "sol": "Kylian Mbappe of France finished as top scorer of the expanded 48-team 2026 FIFA World Cup with 10 goals, as France placed fourth behind England, Argentina, and champions Spain.",
+          "shortcut": "Ferran Torres scored the final winner (Man of the Match), while France's Kylian Mbappe led the 2026 tournament charts with 10 goals."
+        },
+        {
+          "id": "M2_G04",
+          "subject": "GA",
+          "topic": "Current Affairs (Environment)",
+          "subTopic": "2026 Ramsar Additions Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding India's Ramsar Site milestones in 2026: 1. Surha Tal (Jai Prakash Narayan Bird Sanctuary) in Uttar Pradesh became India's 100th Ramsar Site in June 2026. 2. Glaw Lake became Arunachal Pradesh's first Ramsar Site (101st in India) in August 2026. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are accurate. Surha Tal in Ballia (UP) took India's Ramsar tally to 100 on World Environment Day (June 2026), followed by Glaw Lake in Lohit district as Arunachal Pradesh's inaugural Ramsar Site (101st) in August 2026.",
+          "shortcut": "2026 sequence: 100th = Surha Tal (Ballia, UP), 101st = Glaw Lake (Arunachal's first), 102nd = Sukhna (Chandigarh's first), 103rd = Sauj Jheel (UP). Both true."
+        },
+        {
+          "id": "M2_G05",
+          "subject": "GA",
+          "topic": "Current Affairs (Space Tech)",
+          "subTopic": "NISAR Launch Vehicle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Which ISRO launch vehicle successfully placed the NASA-ISRO NISAR satellite into a Sun-synchronous polar orbit on 30 July 2025, marking the rocket family's first-ever flight to SSPO?",
+          "opts": [
+            "PSLV-C60",
+            "GSLV-F16",
+            "LVM3-M5",
+            "SSLV-D3"
+          ],
+          "ans": 1,
+          "sol": "ISRO's GSLV-F16 (GSLV Mk-II) launched the joint NASA-ISRO Synthetic Aperture Radar (NISAR) satellite from Satish Dhawan Space Centre on 30 July 2025 into a ~747 km Sun-synchronous polar orbit—the first GSLV mission to SSPO.",
+          "shortcut": "Match missions: PSLV-C60 = SpaDeX, LVM3-M5 = CMS-03, SSLV-D3 = EOS-08, GSLV-F16 = NISAR."
+        },
+        {
+          "id": "M2_G06",
+          "subject": "GA",
+          "topic": "Polity and Appointments",
+          "subTopic": "Vice-President of India",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Who assumed office on 12 September 2025 as the Vice-President of India and ex officio Chairman of the Rajya Sabha?",
+          "opts": [
+            "Jagdeep Dhankhar",
+            "C. P. Radhakrishnan",
+            "Harivansh Narayan Singh",
+            "Om Birla"
+          ],
+          "ans": 1,
+          "sol": "C. P. Radhakrishnan assumed office as the Vice-President of India (Rank 2 in the Order of Precedence) on 12 September 2025.",
+          "shortcut": "Eliminate: Om Birla = Lok Sabha Speaker, Harivansh = Deputy Chairman RS, Dhankhar = former VP -> C. P. Radhakrishnan (since Sep 2025)."
+        },
+        {
+          "id": "M2_G07",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNSS 2023 Trial in Absentia",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Which newly introduced section of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 empowers courts to conduct an inquiry, trial, and pronounce judgment in absentia against an absconding proclaimed offender?",
+          "opts": [
+            "Section 105",
+            "Section 173",
+            "Section 258",
+            "Section 356"
+          ],
+          "ans": 3,
+          "sol": "Section 356 of BNSS 2023 introduces the statutory framework for conducting a trial in absentia of a proclaimed offender who has absconded to evade trial and has no immediate prospect of arrest.",
+          "shortcut": "BNSS key sections: 105 = AV search/seizure, 173 = Zero/e-FIR, 258 = 30/45-day judgment, 356 = Trial in absentia."
+        },
+        {
+          "id": "M2_G08",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNS 2023 Petty Organised Crime",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Under the Bharatiya Nyaya Sanhita (BNS), 2023, the unauthorized selling of public examination question papers by a member of a group or gang is explicitly brought under which section?",
+          "opts": [
+            "Section 111 (Organised Crime)",
+            "Section 112 (Petty Organised Crime)",
+            "Section 152 (Acts Endangering Sovereignty)",
+            "Section 318 (Cheating)"
+          ],
+          "ans": 1,
+          "sol": "Section 112 of BNS 2023 defines petty organised crime by a group or gang—explicitly including the selling of public examination question papers—punishable with 1 to 7 years' imprisonment and fine.",
+          "shortcut": "High-yield exam hook: BNS Section 112 (Petty Organised Crime) expressly lists theft, snatching, unauthorised ticket sales, betting, and 'selling of public examination question papers'."
+        },
+        {
+          "id": "M2_G09",
+          "subject": "GA",
+          "topic": "Polity and Governance",
+          "subTopic": "Constitutional and Defence Heads",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements: 1. K. Sanjay Murthy serves as the Comptroller and Auditor General (CAG) of India. 2. General N. S. Raja Subramani assumed office as Chief of Defence Staff (CDS) on 1 June 2026. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "K. Sanjay Murthy took office as CAG of India on 21 November 2024, and General N. S. Raja Subramani assumed charge as Chief of Defence Staff on 1 June 2026.",
+          "shortcut": "Verify both top appointments: CAG = K. Sanjay Murthy (since Nov 2024); CDS = Gen N. S. Raja Subramani (since Jun 2026). Both true."
+        },
+        {
+          "id": "M2_G10",
+          "subject": "GA",
+          "topic": "Polity and Governance",
+          "subTopic": "E-Governance Single Window System",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Which of the following best describes the primary feature of a 'Single Window System' in public governance and ease of doing business?",
+          "opts": [
+            "Replacing all state regulations with a single central tax",
+            "Providing integrated access to multiple regulatory approvals and clearances through a unified interface",
+            "Conducting physical inspections without digital paperwork",
+            "Restricting industrial licensing to a single month each year"
+          ],
+          "ans": 1,
+          "sol": "A Single Window System streamlines administrative compliance by offering investors and citizens integrated electronic access to multiple departmental approvals, licences, and clearances through one unified portal.",
+          "shortcut": "Keyword match: 'Single Window' = unified interface integrating multiple approvals/clearances (B)."
+        },
+        {
+          "id": "M2_G11",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "subTopic": "Article 20 Negative Selection",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Which of the following legal principles is NOT covered under Article 20 of the Constitution of India?",
+          "opts": [
+            "Protection against ex-post facto criminal laws",
+            "Principle of double jeopardy",
+            "Protection against self-incrimination",
+            "Principle of legitimate expectation"
+          ],
+          "ans": 3,
+          "sol": "Article 20 guarantees three criminal-justice protections (ex-post facto laws, double jeopardy, and self-incrimination). The doctrine of legitimate expectation is a judge-made administrative-law principle linked to Article 14, not Article 20.",
+          "shortcut": "Art 20 has 3 clauses only: 20(1) Ex-post facto, 20(2) Double jeopardy, 20(3) Self-incrimination. 'Legitimate expectation' is an administrative-law doctrine under Art 14."
+        },
+        {
+          "id": "M2_G12",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "subTopic": "Maratha Forts Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding the Maratha Military Landscapes inscribed by UNESCO in 2025: 1. Chhatrapati Shivaji Maharaj's coronation (Rajyabhishek) took place at Raigad Fort in 1674 CE. 2. Shivneri Fort is the birthplace of Chhatrapati Shivaji Maharaj, while Sindhudurg and Suvarnadurg are island sea forts. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are correct. Raigad Fort served as the permanent capital where Shivaji's coronation took place in 1674 CE; Shivneri Fort (Pune district) is his birthplace; and Sindhudurg, Suvarnadurg, and Khanderi are classified as island forts in the UNESCO dossier.",
+          "shortcut": "Check three iconic Maratha anchors: Raigad = 1674 coronation capital, Shivneri = birthplace, Sindhudurg/Suvarnadurg = island naval forts. Both true."
+        },
+        {
+          "id": "M2_G13",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "subTopic": "Nagarjunakonda Temple Architecture",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 20,
+          "q": "Excavated early brick shrines at the ancient site of Nagarjunakonda (Andhra Pradesh) are architecturally distinguished by which ground plan?",
+          "opts": [
+            "Apsidal horseshoe plan",
+            "Octagonal domed plan",
+            "Cruciform Latin cross plan",
+            "Circular stepped ziggurat plan"
+          ],
+          "ans": 0,
+          "sol": "Archaeological excavations at Nagarjunakonda revealed early brick temples and Buddhist chaityagrihas constructed on a characteristic apsidal (horseshoe-shaped) ground plan.",
+          "shortcut": "Ikshvaku/Buddhist-Brahmanical early brick architecture at Nagarjunakonda = Apsidal (horseshoe/chaitya-shaped) plan."
+        },
+        {
+          "id": "M2_G14",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "Musicians and Instruments (Incorrect Match)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Which of the following pairs of renowned Indian musicians and their associated musical instruments is INCORRECTLY matched?",
+          "opts": [
+            "Kumar Gandharva - Guitar",
+            "Dwaram Venkataswamy Naidu - Violin",
+            "Vikku Vinayakram - Ghatam",
+            "Pandit Nikhil Jyoti Ghosh - Tabla"
+          ],
+          "ans": 0,
+          "sol": "Pandit Kumar Gandharva was a legendary Hindustani classical vocalist famous for his innovative Nirguni bhajans and ragas, not a guitar player. The other three musician-instrument pairings are accurate.",
+          "shortcut": "Kumar Gandharva is one of India's most celebrated Hindustani classical VOCALISTS, not a guitarist -> A is immediately incorrect."
+        },
+        {
+          "id": "M2_G15",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "Indian Harvest Festivals Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Consider the following statements: 1. Pongal is celebrated primarily in Tamil Nadu as a harvest festival. 2. Lohri is celebrated widely in Punjab marking the passing of the winter solstice and the harvest of Rabi crops. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Pongal is Tamil Nadu's four-day harvest thanksgiving festival in mid-January, and Lohri is Punjab's traditional winter bonfire festival linked to winter solstice and winter crops such as sugarcane and wheat.",
+          "shortcut": "Both harvest-festival statements (Pongal -> Tamil Nadu; Lohri -> Punjab winter harvest) are standard NCERT/Static facts -> C."
+        },
+        {
+          "id": "M2_G16",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Union Budget 2026-27 Multi-Statement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 25,
+          "q": "Consider the following statements regarding Union Budget 2026-27 (BE): 1. Effective capital expenditure (including grants-in-aid to states for creation of capital assets) is estimated at Rs. 17.15 lakh crore (4.4% of GDP). 2. Nominal GDP is projected to grow by 10.0% in FY 2026-27. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "In BE 2026-27, central capital expenditure is Rs. 12.22 lakh crore and grants-in-aid for creation of capital assets are Rs. 4.93 lakh crore, giving effective capital expenditure of Rs. 17.15 lakh crore (4.4% of GDP) on an assumed 10.0% nominal GDP growth rate.",
+          "shortcut": "Check Budget 2026-27 math: Central Capex 12.22L cr + State Capex Grants 4.93L cr = 17.15L cr (4.4% GDP), Nominal GDP growth = 10.0%. Both true."
+        },
+        {
+          "id": "M2_G17",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Medium-Term Debt-to-GDP Anchor",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In Union Budget 2026-27, central government debt-to-GDP is estimated at 55.6% (BE), progressing toward what medium-term debt target by FY 2030-31?",
+          "opts": [
+            "40% (+/- 1%) of GDP",
+            "45% (+/- 1%) of GDP",
+            "50% (+/- 1%) of GDP",
+            "55% (+/- 1%) of GDP"
+          ],
+          "ans": 2,
+          "sol": "Shifting from a pure fiscal-deficit rule to a debt-to-GDP anchor, the Central Government targets reducing outstanding central liabilities to $50 \\pm 1\\%$ of GDP by 2030-31, down from 56.1% (FY26 RE) and 55.6% (FY27 BE).",
+          "shortcut": "Flagship fiscal anchor: reduce Centre's debt-to-GDP from 55.6% (FY27) to $50 \\pm 1\\%$ by March 2031 (FY30-31)."
+        },
+        {
+          "id": "M2_G18",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "World Happiness Report Indicators",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In the World Happiness Report, what does the key explanatory variable 'social support' measure?",
+          "opts": [
+            "Per capita government expenditure on unemployment pensions",
+            "Whether a person has relatives or friends to count on in times of trouble",
+            "Total number of registered non-governmental organizations per million residents",
+            "Percentage of workers enrolled in formal social security schemes"
+          ],
+          "ans": 1,
+          "sol": "In the Gallup World Poll dataset underlying the World Happiness Report, 'social support' is the national average of binary responses to whether a respondent has relatives or friends they can count on for help in times of trouble.",
+          "shortcut": "World Happiness Report uses Gallup World Poll survey questions—'social support' is strictly personal: having someone (friends/relatives) to count on in trouble (B)."
+        },
+        {
+          "id": "M2_G19",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Third Five-Year Plan Trade Policy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "During India's Third Five-Year Plan (1961-66), which trade policy orientation was emphasized alongside industrialization to strengthen foreign exchange earnings?",
+          "opts": [
+            "Complete abolition of import tariffs",
+            "Export promotion",
+            "Full capital account convertibility",
+            "Unrestricted foreign portfolio inflows"
+          ],
+          "ans": 1,
+          "sol": "Recognizing severe balance-of-payments pressures, the Third Five-Year Plan emphasized export promotion measures to expand India's foreign exchange earnings while retaining strict import controls.",
+          "shortcut": "1961-66 predated 1991 liberalization (kills A, C, D immediately!) -> Export promotion."
+        },
+        {
+          "id": "M2_G20",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Andaman and Nicobar Mountain Peaks",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 22,
+          "q": "Which of the following mountain peak and altitude pairings in the Andaman and Nicobar Islands is correctly matched?",
+          "opts": [
+            "Mount Thuiller - 642 m",
+            "Saddle Peak - 410 m",
+            "Mount Harriet - 980 m",
+            "Mount Diavolo - 890 m"
+          ],
+          "ans": 0,
+          "sol": "Mount Thuiller on Great Nicobar Island stands at 642 m, making it the highest peak of the Nicobar group (and second highest in the Andaman & Nicobar archipelago after Saddle Peak at ~732 m).",
+          "shortcut": "Recall the two Nicobar/Andaman benchmarks: Saddle Peak = 732 m (kills B), Mount Thuiller (Great Nicobar's highest) = 642 m -> Option A."
+        },
+        {
+          "id": "M2_G21",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Mineral Belts of Maharashtra",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Which pair of districts in Maharashtra is well known for iron-ore mining?",
+          "opts": [
+            "Mumbai and Pune",
+            "Nagpur and Nashik",
+            "Bhandara and Ratnagiri",
+            "Satara and Solapur"
+          ],
+          "ans": 2,
+          "sol": "In Maharashtra, major iron-ore deposits are concentrated in the eastern Vidarbha districts (such as Chandrapur, Gadchiroli, and Bhandara) and coastal Ratnagiri-Sindhudurg belt.",
+          "shortcut": "Maharashtra's iron-ore belt sits in Vidarbha (Chandrapur, Gadchiroli, Bhandara) and Konkan (Ratnagiri, Sindhudurg) -> C."
+        },
+        {
+          "id": "M2_G22",
+          "subject": "GA",
+          "topic": "Environment",
+          "subTopic": "Kigali Amendment & NAQI Multi-Statement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements: 1. The Kigali Amendment to the Montreal Protocol was adopted in 2016 and entered into force in 2019 to phase down hydrofluorocarbons (HFCs). 2. India's National Air Quality Index (NAQI) tracks 8 major pollutants. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Adopted in Kigali, Rwanda in October 2016 and effective from 1 January 2019, the Kigali Amendment phases down climate-warming HFCs. India's NAQI tracks exactly 8 pollutants (PM10, PM2.5, NO2, SO2, CO, O3, NH3, and Pb).",
+          "shortcut": "Kigali = 2016 adopted / 2019 in force (HFCs); NAQI = 8 pollutants (PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb). Both true."
+        },
+        {
+          "id": "M2_G23",
+          "subject": "GA",
+          "topic": "General Science (Physics)",
+          "subTopic": "Thermodynamics SI Units",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "What is the SI unit of entropy?",
+          "opts": [
+            "Joule per kilogram",
+            "Joule per kelvin",
+            "Watt per kelvin",
+            "Pascal per kelvin"
+          ],
+          "ans": 1,
+          "sol": "From the thermodynamic definition $dS = \\frac{\\delta Q_{\\text{rev}}}{T}$, entropy has dimensions of energy divided by temperature, giving the SI unit joule per kelvin ($\\text{J}\\cdot\\text{K}^{-1}$).",
+          "shortcut": "Formula $\\Delta S = \\frac{Q}{T}$ -> Heat (Joule) divided by Absolute Temperature (kelvin) = Joule per kelvin ($\\text{J/K}$)."
+        },
+        {
+          "id": "M2_G24",
+          "subject": "GA",
+          "topic": "General Science (Biology)",
+          "subTopic": "Nobel Prize in Medicine 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Karl Deisseroth, Peter Hegemann, and Georg Nagel won the 2026 Nobel Prize in Physiology or Medicine for their discoveries concerning:",
+          "opts": [
+            "mRNA nucleoside modifications",
+            "Peripheral immune tolerance",
+            "Light-gated ion channels and optogenetics",
+            "MicroRNA post-transcriptional regulation"
+          ],
+          "ans": 2,
+          "sol": "Announced on 5 October 2026, the 2026 Nobel Prize in Physiology or Medicine honoured Karl Deisseroth, Peter Hegemann, and Georg Nagel for discovering light-gated ion channels and developing optogenetics to control neuronal activity with light.",
+          "shortcut": "Deisseroth + Hegemann + Nagel = Optogenetics (controlling neurons via light-sensitive algal channelrhodopsin proteins)."
+        },
+        {
+          "id": "M2_G25",
+          "subject": "GA",
+          "topic": "Static GK (Literature)",
+          "subTopic": "Indian Novels and Authors",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Who authored the celebrated 1956 historical novel 'Train to Pakistan'?",
+          "opts": [
+            "Mulk Raj Anand",
+            "Khushwant Singh",
+            "R. K. Narayan",
+            "Vikram Seth"
+          ],
+          "ans": 1,
+          "sol": "'Train to Pakistan' (1956), set in the fictional border village of Mano Majra during the 1947 Partition, was written by Indian author and journalist Khushwant Singh.",
+          "shortcut": "Classic Indian Partition novel 'Train to Pakistan' = Khushwant Singh."
+        }
+      ]
+    },
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M2_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Dishonest Retailer with Discount & Faulty Weight",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A wholesaler gives a 20% discount on the marked price to a retailer. The retailer sells the goods to customers at a 10% discount on the marked price, while using a faulty balance weighing 900 g for every 1 kg. What is the retailer's exact profit percentage?",
+          "opts": [
+            "20%",
+            "22.5%",
+            "25%",
+            "28%"
+          ],
+          "ans": 2,
+          "sol": "Let marked price of 1,000 g be Rs. 100. Retailer buys 1,000 g for Rs. 80 (Rs. 0.08/g) and sells 900 g for Rs. 90 (Rs. 0.10/g). Overall profit $\\% = \\frac{0.10 - 0.08}{0.08} \\times 100 = 25\\%$.",
+          "shortcut": "Let MP = Rs. 100 for 1000 g. Retailer CP $= 80/1000 = 0.08$/g; Retailer SP $= 90/900 = 0.10$/g. Gain $= \\frac{2}{8} = 25\\%$."
+        },
+        {
+          "id": "M2_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Markup with Two Successive Discounts",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "A merchant marks an item 80% above cost price and then offers two successive discounts of 25% and 20%. Find the net profit percentage.",
+          "opts": [
+            "6%",
+            "8%",
+            "10%",
+            "12%"
+          ],
+          "ans": 1,
+          "sol": "Let $\\text{CP} = 100$. $\\text{MP} = 180$. After 25% discount: $180 \\times 0.75 = 135$. After 20% discount: $135 \\times 0.80 = 108$. Net profit $= 108 - 100 = 8\\%$.",
+          "shortcut": "Chain fractions: $\\frac{9}{5} \\times \\frac{3}{4} \\times \\frac{4}{5} = \\frac{27}{25} = 1.08 \\implies 8\\%$ profit."
+        },
+        {
+          "id": "M2_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Hypothetical CP and SP Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A trader sells an item at a 20% profit. Had he bought it for 10% less and sold it for Rs. 18 less, he would have gained 30%. Find the original cost price.",
+          "opts": [
+            "Rs. 500",
+            "Rs. 550",
+            "Rs. 600",
+            "Rs. 650"
+          ],
+          "ans": 2,
+          "sol": "Let original $\\text{CP} = 100x$, so $\\text{SP}_1 = 120x$. New $\\text{CP}_2 = 90x$ and new $\\text{SP}_2 = 90x \\times 1.30 = 117x$. Given $120x - 117x = 18 \\implies 3x = 18 \\implies x = 6$. Original $\\text{CP} = 100(6) = \\text{Rs. } 600$.",
+          "shortcut": "Let CP = 100 -> SP1 = 120. New CP = 90 -> SP2 $= 90 \\times 1.3 = 117$. Drop of 3 units $= \\text{Rs. } 18 \\implies 1\\text{ unit} = 6 \\implies \\text{CP} = \\text{Rs. } 600$."
+        },
+        {
+          "id": "M2_Q04",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Progressive Income Tax Model",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Under a progressive annual tax structure, income up to Rs. 8,00,000 is taxed at 5%, and any income above Rs. 8,00,000 is taxed at 20%. If a consultant pays total annual tax of Rs. 2,00,000, what percentage of gross income is paid as tax?",
+          "opts": [
+            "10.0%",
+            "12.5%",
+            "14.0%",
+            "15.0%"
+          ],
+          "ans": 1,
+          "sol": "Tax on first Rs. 8,00,000 $= 5\\% \\times 8,00,000 = \\text{Rs. } 40,000$. Remaining tax $= 2,00,000 - 40,000 = \\text{Rs. } 1,60,000$, which equals 20% of excess income -> excess income $= \\text{Rs. } 8,00,000$. Gross income $= 16,00,000$, so tax rate $= \\frac{2,00,000}{16,00,000} \\times 100 = 12.5\\%$.",
+          "shortcut": "Work in lakhs: Base tax $= 5\\%$ of $8 = 0.4$. Excess tax $= 2.0 - 0.4 = 1.6$. At 20% ($\\frac{1}{5}$), excess income $= 1.6 \\times 5 = 8$ lakhs -> Gross $= 16$ lakhs. Rate $= \\frac{2}{16} = 12.5\\%$."
+        },
+        {
+          "id": "M2_Q05",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Three-Stage Startup Funnel",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "An incubator screens startups across three sequential rounds: 20% are eliminated in Round 1, 25% of the remaining are dropped in Round 2, and 10% of the then-remaining fail compliance in Round 3. If 81 startups secure funding, how many entered the initial cohort?",
+          "opts": [
+            "120",
+            "140",
+            "150",
+            "160"
+          ],
+          "ans": 2,
+          "sol": "Let initial cohort be $N$. Surviving startups $= N(1 - 0.20)(1 - 0.25)(1 - 0.10) = N(0.8)(0.75)(0.9) = 0.54N$. Setting $0.54N = 81$ yields $N = \\frac{81}{0.54} = 150$.",
+          "shortcut": "Retention fractions: $\\frac{4}{5} \\times \\frac{3}{4} \\times \\frac{9}{10} = \\frac{27}{50}$. Since $27 \\times 3 = 81$, initial cohort $= 50 \\times 3 = 150$."
+        },
+        {
+          "id": "M2_Q06",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Evaporation Constant-Solute Ratio",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A textile artisan's vat contains 96 litres of an indigo dye-to-water mixture in the ratio 5:19. Water is evaporated by boiling until the dye-to-water ratio becomes 1:3. How many litres of water were evaporated?",
+          "opts": [
+            "12 litres",
+            "16 litres",
+            "18 litres",
+            "20 litres"
+          ],
+          "ans": 1,
+          "sol": "Total parts $= 5 + 19 = 24$, so initial dye $= 96 \\times \\frac{5}{24} = 20$ L and initial water $= 76$ L. Evaporation leaves dye fixed at 20 L. For new ratio $1:3$, final water $= 3 \\times 20 = 60$ L. Evaporated water $= 76 - 60 = 16$ litres.",
+          "shortcut": "Keep Dye constant at 5 parts! Initial `5 : 19` (total 24 parts = 96 L -> 1 part = 4 L). Scale final `1 : 3` to `5 : 15`. Water dropped $19 - 15 = 4$ parts $= 4 \\times 4 = 16$ L."
+        },
+        {
+          "id": "M2_Q07",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Three-Metal Alloy Alligation",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Alloy 1 contains 60% zinc, 30% copper, and 10% tin by weight. Alloy 2, containing only zinc and tin (0% copper), is melted and mixed with Alloy 1. The resulting alloy contains 50% zinc and 18% copper. Find the percentage of zinc in Alloy 2.",
+          "opts": [
+            "30%",
+            "35%",
+            "38%",
+            "40%"
+          ],
+          "ans": 1,
+          "sol": "Using copper concentration to find weight ratio $w_1 : w_2$: $30w_1 + 0w_2 = 18(w_1 + w_2) \\implies 12w_1 = 18w_2 \\implies w_1 : w_2 = 3 : 2$. Balancing zinc mass: $\\frac{60(3) + z(2)}{5} = 50 \\implies 180 + 2z = 250 \\implies z = 35\\%$.",
+          "shortcut": "Alligate on Copper first (30% & 0% -> 18%): mixing ratio $= 18 : 12 = 3 : 2$. Now balance Zinc deviations from 50%: Alloy 1 has $+10 \\times 3 = +30$, so Alloy 2 must offset $-30 / 2 = -15 \\implies 50 - 15 = 35\\%$."
+        },
+        {
+          "id": "M2_Q08",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "subTopic": "Management Fee Plus Profit Split",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a partnership between A and B, A receives 20% of the annual profit for managing operations, and the remaining profit is shared between A and B in the ratio 2:3. If A's total share exceeds B's share by Rs. 3,600, find the total annual profit.",
+          "opts": [
+            "Rs. 72,000",
+            "Rs. 80,000",
+            "Rs. 90,000",
+            "Rs. 96,000"
+          ],
+          "ans": 2,
+          "sol": "After A's 20% fee, 80% remains. A's share of remainder $= \\frac{2}{5} \\times 80\\% = 32\\%$, giving total A $= 52\\%$. B's total share $= \\frac{3}{5} \\times 80\\% = 48\\%$. Difference $= 52\\% - 48\\% = 4\\% = \\text{Rs. } 3,600$, so Total Profit $= \\frac{3600}{0.04} = \\text{Rs. } 90,000$.",
+          "shortcut": "Split remaining 80% in 2:3 -> A gets 32%, B gets 48%. Total A $= 20\\% + 32\\% = 52\\%$; B $= 48\\%$. Diff $= 4\\% = 3,600 \\implies 100\\% = \\text{Rs. } 90,000$."
+        },
+        {
+          "id": "M2_Q09",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "subTopic": "Income, Expenditure and Savings",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "The monthly incomes of A, B, and C are in the ratio 5:8:10, and their monthly expenditures are in the ratio 4:7:9. If A earns Rs. 35,000 and saves Rs. 11,000, find the combined monthly savings of B and C.",
+          "opts": [
+            "Rs. 26,000",
+            "Rs. 28,000",
+            "Rs. 30,000",
+            "Rs. 34,000"
+          ],
+          "ans": 2,
+          "sol": "Income scale: $5x = 35,000 \\implies x = 7,000$, so combined income of B and C $= (8+10)(7,000) = \\text{Rs. } 1,26,000$. A's expenditure $= 35,000 - 11,000 = 24,000 = 4y \\implies y = 6,000$, so combined expenditure of B and C $= (7+9)(6,000) = \\text{Rs. } 96,000$. Combined savings $= 1,26,000 - 96,000 = \\text{Rs. } 30,000$.",
+          "shortcut": "Work in thousands: A income 5u = 35 -> 1u = 7 -> B+C income $= 18 \\times 7 = 126$. A exp $= 35 - 11 = 24 = 4v \\implies 1v = 6 \\implies$ B+C exp $= 16 \\times 6 = 96$. Savings $= 126 - 96 = \\text{Rs. } 30,000$."
+        },
+        {
+          "id": "M2_Q10",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Half-Yearly Compounding (1.5 Years)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Calculate the compound interest on Rs. 16,000 at 10% per annum for 1.5 years, compounded half-yearly.",
+          "opts": [
+            "Rs. 2,400",
+            "Rs. 2,480",
+            "Rs. 2,522",
+            "Rs. 2,560"
+          ],
+          "ans": 2,
+          "sol": "Half-yearly rate $r = 5\\%$ for $n = 3$ periods. $A = 16000(1.05)^3 = 16000 \\times \\frac{9261}{8000} = 2 \\times 9261 = \\text{Rs. } 18,522$. Compound Interest $= 18,522 - 16,000 = \\text{Rs. } 2,522$.",
+          "shortcut": "3 half-years at 5% ($\\frac{1}{20}$): $20^3 = 8000 \\to 21^3 = 9261$ (CI $= 1261$). Since $P = 16,000 = 2 \\times 8,000$, CI $= 2 \\times 1261 = \\text{Rs. } 2,522$!"
+        },
+        {
+          "id": "M2_Q11",
+          "subject": "Quant",
+          "topic": "Simple and Compound Interest",
+          "subTopic": "Dual-Scheme Amount Ratio",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Riya invests Rs. $P$ in Scheme A offering 12% p.a. simple interest for 5 years, and Rs. $(P + 2,000)$ in Scheme B offering 20% p.a. compound interest for 2 years compounded annually. If the ratio of final amounts from Scheme A to Scheme B is 5:6, find $P$.",
+          "opts": [
+            "Rs. 5,000",
+            "Rs. 5,500",
+            "Rs. 6,000",
+            "Rs. 7,500"
+          ],
+          "ans": 2,
+          "sol": "Amount from Scheme A $= P(1 + 0.12 \\times 5) = 1.6P$. Amount from Scheme B $= (P + 2000)(1.2)^2 = 1.44(P + 2000)$. Setting $\\frac{1.6P}{1.44(P+2000)} = \\frac{5}{6}$ gives $9.6P = 7.2P + 14,400 \\implies 2.4P = 14,400 \\implies P = \\text{Rs. } 6,000$.",
+          "shortcut": "Multipliers: $A = 1.60P$, $B = 1.44(P+2000)$. Ratio $\\frac{1.60P}{1.44(P+2000)} = \\frac{10P}{9(P+2000)} = \\frac{5}{6} \\implies \\frac{2P}{3(P+2000)} = \\frac{1}{2} \\implies 4P = 3P + 6000 \\implies P = 6,000$."
+        },
+        {
+          "id": "M2_Q12",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Altered Machine Speeds",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Machine A and Machine B working together print a batch in 10 hours. If Machine A runs at half its normal speed and Machine B runs at double its normal speed, both together finish the same batch in 8 hours. How long does Machine A alone take at normal speed?",
+          "opts": [
+            "16 hours",
+            "18 hours",
+            "20 hours",
+            "24 hours"
+          ],
+          "ans": 2,
+          "sol": "Let normal work rates be $a$ and $b$ batches/hour: $a + b = \\frac{1}{10}$ and $\\frac{a}{2} + 2b = \\frac{1}{8}$. Eliminating $b$ via $2(a + b) - (\\frac{a}{2} + 2b) = \\frac{2}{10} - \\frac{1}{8} \\implies \\frac{3a}{2} = \\frac{3}{40} \\implies a = \\frac{1}{20}$. Thus A alone takes 20 hours.",
+          "shortcut": "Assume total work $= \\text{LCM}(10, 8) = 40$ units. Rates: $A + B = 4$ and $0.5A + 2B = 5$. Double eq 1 ($2A + 2B = 8$) and subtract eq 2: $1.5A = 3 \\implies A = 2$/hr -> $40/2 = 20$ hrs."
+        },
+        {
+          "id": "M2_Q13",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Alternate Days Partial Target",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "M can complete a job in 12 days and N in 18 days. Working on alternate days starting with M on Day 1, in how many days will 75% of the job be completed?",
+          "opts": [
+            "$10\\frac{1}{3}$ days",
+            "$10\\frac{2}{3}$ days",
+            "$11\\frac{1}{3}$ days",
+            "11 days"
+          ],
+          "ans": 1,
+          "sol": "Let total work $= \\text{LCM}(12, 18) = 36$ units; target $= 75\\%$ of $36 = 27$ units. Daily rates are $M = 3$ and $N = 2$ (5 units per 2-day cycle). After 5 cycles (10 days), 25 units are complete. On Day 11, M finishes the remaining 2 units in $\\frac{2}{3}$ day, totaling $10\\frac{2}{3}$ days.",
+          "shortcut": "LCM = 36 -> 75% = 27 units. Rates M=3, N=2 (5 units / 2 days). 5 cycles (10 days) = 25 units. Remaining 2 units by M (rate 3) = $\\frac{2}{3}$ day -> $10\\frac{2}{3}$ days."
+        },
+        {
+          "id": "M2_Q14",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Player Replacement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "The average weight of 16 players in a squad is 65 kg. When the captain weighing 81 kg is replaced by a new player, the team's average weight drops by 0.5 kg. Find the weight of the new player.",
+          "opts": [
+            "71 kg",
+            "72 kg",
+            "73 kg",
+            "74 kg"
+          ],
+          "ans": 2,
+          "sol": "Since the average of 16 players decreases by 0.5 kg, total team weight falls by $16 \\times 0.5 = 8$ kg. Therefore, the incoming player weighs $81 - 8 = 73$ kg.",
+          "shortcut": "Total drop $= 16 \\times 0.5 = 8$ kg. New player $= 81 - 8 = 73$ kg."
+        },
+        {
+          "id": "M2_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Transverse Common Tangent",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Two non-intersecting circles with centres P and Q have radii 10 cm and 5 cm respectively. A transverse common tangent touches them at A and C and cuts segment PQ at B. If AB = 24 cm, find the length of PQ.",
+          "opts": [
+            "36 cm",
+            "38 cm",
+            "39 cm",
+            "42 cm"
+          ],
+          "ans": 2,
+          "sol": "In right $\\triangle PAB$, $PB = \\sqrt{10^2 + 24^2} = \\sqrt{676} = 26$ cm. Since $\\triangle PAB \\sim \\triangle QCB$, $\\frac{QB}{PB} = \\frac{QC}{PA} = \\frac{5}{10} = \\frac{1}{2} \\implies QB = 13$ cm. Hence $PQ = 26 + 13 = 39$ cm.",
+          "shortcut": "Triplet $(10, 24, 26)$ gives $PB = 26$ cm. Similar triangles with radius ratio $10:5 = 2:1$ give $QB = 13$ cm. $PQ = 26 + 13 = 39$ cm."
+        },
+        {
+          "id": "M2_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Parallel Chords on Same Side",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a circle of radius 25 cm, two parallel chords of lengths 48 cm and 14 cm lie on the SAME side of the centre. Find the perpendicular distance between the two chords.",
+          "opts": [
+            "17 cm",
+            "24 cm",
+            "31 cm",
+            "15 cm"
+          ],
+          "ans": 0,
+          "sol": "Half-chords are 24 cm and 7 cm. Distances from centre are $d_1 = \\sqrt{25^2 - 24^2} = 7$ cm and $d_2 = \\sqrt{25^2 - 7^2} = 24$ cm. Because both chords lie on the same side of the centre, distance between them $= 24 - 7 = 17$ cm.",
+          "shortcut": "Both chords use triplet $(7, 24, 25)$! Half-chords are 24 and 7 -> distances from centre are 7 and 24. SAME side = subtract: $24 - 7 = 17$ cm."
+        },
+        {
+          "id": "M2_Q17",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Parallel Line Through Incentre",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In $\\triangle ABC$, $AB = 16$ cm, $AC = 22$ cm, and $BC = 25$ cm. The interior angle bisectors of $\\angle B$ and $\\angle C$ intersect at I, and a line through I parallel to BC meets AB at P and AC at Q. Find the perimeter of $\\triangle APQ$.",
+          "opts": [
+            "38 cm",
+            "41 cm",
+            "47 cm",
+            "63 cm"
+          ],
+          "ans": 0,
+          "sol": "Since $PQ \\parallel BC$, alternate interior angles yield $\\angle PIB = \\angle IBC = \\angle IBP$, making $\\triangle PBI$ isosceles ($PI = PB$). Similarly $QI = QC$. Thus $\\text{Perimeter}(\\triangle APQ) = AP + PI + IQ + QA = (AP + PB) + (AQ + QC) = AB + AC = 16 + 22 = 38$ cm.",
+          "shortcut": "Standard 2026 CGL result: $PQ$ folds cleanly onto $PB$ and $QC$, so $\\text{Perimeter}(\\triangle APQ) = AB + AC = 16 + 22 = 38$ cm. Ignore BC = 25!"
+        },
+        {
+          "id": "M2_Q18",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Altitude to Hypotenuse",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A triangle has side lengths 21 cm, 28 cm, and 35 cm. Find the length of the altitude drawn to its longest side.",
+          "opts": [
+            "14.4 cm",
+            "15.6 cm",
+            "16.8 cm",
+            "17.5 cm"
+          ],
+          "ans": 2,
+          "sol": "Since $21^2 + 28^2 = 441 + 784 = 1225 = 35^2$, the triangle is right-angled with hypotenuse 35 cm. Equating area gives $\\frac{1}{2}(21)(28) = \\frac{1}{2}(35)(h) \\implies h = \\frac{588}{35} = 16.8$ cm.",
+          "shortcut": "Scaled $(3, 4, 5) \\times 7$ right triangle! Altitude $= \\frac{21 \\times 28}{35} = \\frac{3 \\times 28}{5} = \\frac{84}{5} = 16.8$ cm."
+        },
+        {
+          "id": "M2_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Right Triangular Prism",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A right prism of height 15 cm has a triangular base whose sides are in the ratio 3:4:5. If the lateral surface area of the prism is 540 sq cm, find its volume.",
+          "opts": [
+            "640 cu cm",
+            "720 cu cm",
+            "810 cu cm",
+            "900 cu cm"
+          ],
+          "ans": 2,
+          "sol": "$\\text{LSA} = \\text{Base Perimeter} \\times h \\implies (3x+4x+5x)(15) = 540 \\implies 180x = 540 \\implies x = 3$. Base sides are 9, 12, 15 cm (right triangle), so $\\text{Base Area} = \\frac{1}{2}(9)(12) = 54$ sq cm and $\\text{Volume} = 54 \\times 15 = 810$ cu cm.",
+          "shortcut": "Base perimeter $= 540 / 15 = 36$ cm. Ratio `3:4:5` sums to 12 -> scale factor $x = 3$ -> legs 9 and 12 -> Base Area $= 54$ -> Vol $= 54 \\times 15 = 810$ cu cm."
+        },
+        {
+          "id": "M2_Q20",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Regular Square Pyramid TSA",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A regular right pyramid has a square base of side 16 cm and a vertical height of 6 cm. Find its total surface area.",
+          "opts": [
+            "512 sq cm",
+            "544 sq cm",
+            "576 sq cm",
+            "640 sq cm"
+          ],
+          "ans": 2,
+          "sol": "Slant height of each triangular face $l = \\sqrt{h^2 + (a/2)^2} = \\sqrt{6^2 + 8^2} = 10$ cm. $\\text{Base Area} = 16^2 = 256$ sq cm; $\\text{LSA} = \\frac{1}{2}(4 \\times 16)(10) = 320$ sq cm. $\\text{TSA} = 256 + 320 = 576$ sq cm.",
+          "shortcut": "Half-base = 8, height = 6 -> triplet $(6, 8, 10)$ gives slant height $l = 10$ cm. $\\text{TSA} = a(a + 2l) = 16(16 + 20) = 16 \\times 36 = 576$ sq cm."
+        },
+        {
+          "id": "M2_Q21",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Rhombus Diagonals to Rectangle Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A rhombus has a perimeter of 68 cm and one diagonal measuring 30 cm. A rectangle has sides equal to the two diagonals of this rhombus. Find the area of the rectangle.",
+          "opts": [
+            "240 sq cm",
+            "420 sq cm",
+            "480 sq cm",
+            "510 sq cm"
+          ],
+          "ans": 2,
+          "sol": "Side of rhombus $a = 68 \\div 4 = 17$ cm. Since rhombus diagonals bisect at right angles, $(d_2/2)^2 = 17^2 - 15^2 = 289 - 225 = 64 \\implies d_2 = 16$ cm. Area of rectangle $= d_1 \\times d_2 = 30 \\times 16 = 480$ sq cm.",
+          "shortcut": "Side $= 68/4 = 17$, half-diagonal $= 15$ -> triplet $(8, 15, 17)$ gives other half-diagonal $= 8 \\implies d_2 = 16$. Rectangle area $= 30 \\times 16 = 480$ sq cm."
+        },
+        {
+          "id": "M2_Q22",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances with Observer Eye-Height",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "An observer 1.6 m tall stands 30 m away from a vertical tower on level ground. The angle of elevation of the top of the tower from her eyes is 60 degrees. Find the total height of the tower. (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "51.96 m",
+            "53.56 m",
+            "54.20 m",
+            "55.16 m"
+          ],
+          "ans": 1,
+          "sol": "Let $h$ be the height of the tower above the observer's eyes. $\\tan 60^\\circ = \\frac{h}{30} \\implies h = 30\\sqrt{3} = 30(1.732) = 51.96$ m. Total tower height $= 51.96 + 1.6 = 53.56$ m.",
+          "shortcut": "Height above eyes $= 30\\sqrt{3} = 30 \\times 1.732 = 51.96$ m. Don't stop at trap A—add eye height $1.6$ m -> $53.56$ m."
+        },
+        {
+          "id": "M2_Q23",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Sum of Cubes Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Evaluate: $\\frac{(3.8)^3 + (1.2)^3}{(3.8)^2 - 4.56 + (1.2)^2}$",
+          "opts": [
+            "2.6",
+            "4.0",
+            "5.0",
+            "5.2"
+          ],
+          "ans": 2,
+          "sol": "Let $a = 3.8$ and $b = 1.2$, so $ab = 4.56$. Applying $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$, the denominator cancels completely, leaving $a + b = 3.8 + 1.2 = 5.0$.",
+          "shortcut": "Spot $3.8 \\times 1.2 = 4.56$, matching $\\frac{a^3 + b^3}{a^2 - ab + b^2} = a + b = 3.8 + 1.2 = 5.0$ in 5 seconds!"
+        },
+        {
+          "id": "M2_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Distance from Triangle Centroid",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "The vertices of $\\triangle ABC$ are $A(1, 4)$, $B(7, -2)$, and $C(4, 10)$. Find the distance between the centroid of $\\triangle ABC$ and the point $P(-2, 12)$.",
+          "opts": [
+            "8 units",
+            "10 units",
+            "12 units",
+            "14 units"
+          ],
+          "ans": 1,
+          "sol": "Centroid $G = \\left(\\frac{1+7+4}{3}, \\frac{4-2+10}{3}\\right) = (4, 4)$. Distance $GP = \\sqrt{(4 - (-2))^2 + (4 - 12)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10$ units.",
+          "shortcut": "Centroid $G = (12/3, 12/3) = (4, 4)$. Differences to $P(-2, 12)$ are $\\Delta x = 6, \\Delta y = 8$ -> triplet $(6, 8, 10)$ gives 10 units!"
+        },
+        {
+          "id": "M2_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation and Statistics",
+          "subTopic": "Grouped Median from Frequency Table",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Resolution times (in minutes) for 120 municipal helpline tickets are grouped as: 0-10 min (16), 10-20 min (20), 20-30 min (32), 30-40 min (34), 40-50 min (18). Calculate the exact median resolution time.",
+          "opts": [
+            "25.0 minutes",
+            "26.25 minutes",
+            "27.5 minutes",
+            "28.75 minutes"
+          ],
+          "ans": 2,
+          "sol": "Total $N = 120$, so $\\frac{N}{2} = 60$. Cumulative frequencies are 16, 36, 68, 102, 120, locating the median class at 20-30 ($L = 20, cf = 36, f = 32, h = 10$). $\\text{Median} = 20 + \\frac{60 - 36}{32} \\times 10 = 20 + \\frac{24}{32} \\times 10 = 20 + 7.5 = 27.5$ minutes.",
+          "shortcut": "Half total $N/2 = 60$. Running sum: `16, 36, 68` -> hits 60 inside 20-30. Needed inside class $= 60 - 36 = 24$ out of 32 $= \\frac{3}{4}$ of width 10 $= 7.5 \\implies 20 + 7.5 = 27.5$ min."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M2_E01",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Central Idea / Main Theme",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Which statement best summarizes the central message of passage M2_RC_1?",
+          "opts": [
+            "Public agencies should ban all algorithmic tools because manual inspections are always faster.",
+            "Algorithmic tools improve public administration only when balanced with transparent oversight, independent audits, and human accountability.",
+            "Historical municipal ledgers are universally free of regional bias.",
+            "Trained caseworkers should never override automated risk scores."
+          ],
+          "ans": 1,
+          "sol": "The passage acknowledges the speed of algorithmic tools but stresses that avoiding bias and preserving trust requires independent audits, appeal channels, and caseworker oversight, captured accurately by Option B.",
+          "shortcut": "Read the closing thesis ('Ultimately... reconcile computational speed with transparent oversight') -> matches B directly while eliminating extremes A, C, D.",
+          "passage": {
+            "id": "M2_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Algorithmic governance and human accountability in public administration",
+            "text": "Public agencies worldwide are rapidly deploying algorithmic decision-support tools to detect tax evasion, triage citizen grievances, and allocate municipal maintenance budgets. Proponents rightly note that automated models can process millions of records in seconds, flagging anomalies that manual inspections routinely overlook. Yet administrative scholars warn that opaque software cannot serve as a neutral substitute for institutional accountability. When automated risk scores are trained on incomplete historical ledgers, existing regional blind spots are silently replicated at scale rather than corrected. Even more troubling is automation bias—the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence. To prevent algorithmic tools from eroding public trust, regulatory bodies are increasingly mandating independent pre-deployment audits, clear plain-language explanations for affected citizens, and accessible human appeal channels. Experience from early municipal pilots shows that software performs best when paired with trained caseworkers who retain authority to override flawed outputs. Ultimately, digital modernization succeeds not when algorithms replace human judgment entirely, but when agencies reconcile computational speed with transparent oversight and enforceable civic responsibility."
+          }
+        },
+        {
+          "id": "M2_E02",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Literal Detail",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "According to passage M2_RC_1, what is 'automation bias'?",
+          "opts": [
+            "The cost of upgrading legacy municipal computers",
+            "The tendency of overworked officials to accept software recommendations uncritically without verifying underlying evidence",
+            "A deliberate coding error inserted by outside vendors",
+            "The reluctance of citizens to file online grievances"
+          ],
+          "ans": 1,
+          "sol": "The passage explicitly defines automation bias as 'the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence.'",
+          "shortcut": "Keyword scan for 'automation bias' in sentence 5 directly yields the em-dash definition -> Option B.",
+          "passage": {
+            "id": "M2_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Algorithmic governance and human accountability in public administration",
+            "text": "Public agencies worldwide are rapidly deploying algorithmic decision-support tools to detect tax evasion, triage citizen grievances, and allocate municipal maintenance budgets. Proponents rightly note that automated models can process millions of records in seconds, flagging anomalies that manual inspections routinely overlook. Yet administrative scholars warn that opaque software cannot serve as a neutral substitute for institutional accountability. When automated risk scores are trained on incomplete historical ledgers, existing regional blind spots are silently replicated at scale rather than corrected. Even more troubling is automation bias—the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence. To prevent algorithmic tools from eroding public trust, regulatory bodies are increasingly mandating independent pre-deployment audits, clear plain-language explanations for affected citizens, and accessible human appeal channels. Experience from early municipal pilots shows that software performs best when paired with trained caseworkers who retain authority to override flawed outputs. Ultimately, digital modernization succeeds not when algorithms replace human judgment entirely, but when agencies reconcile computational speed with transparent oversight and enforceable civic responsibility."
+          }
+        },
+        {
+          "id": "M2_E03",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Inference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "What can be logically inferred from passage M2_RC_1 about training an algorithmic risk-scoring model on incomplete historical ledgers?",
+          "opts": [
+            "The model will automatically discover and erase past regional blind spots.",
+            "The model may reproduce and amplify pre-existing regional inequities unless audited.",
+            "The model will stop operating until all paper records are digitized.",
+            "The model guarantees identical outcomes across every municipal ward."
+          ],
+          "ans": 1,
+          "sol": "Because automated models trained on flawed or incomplete historical records silently replicate blind spots at scale, one can infer they risk reproducing and magnifying regional inequities without active audits.",
+          "shortcut": "Sentence 4 explicitly states 'existing regional blind spots are silently replicated at scale rather than corrected' -> direct inference is Option B.",
+          "passage": {
+            "id": "M2_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Algorithmic governance and human accountability in public administration",
+            "text": "Public agencies worldwide are rapidly deploying algorithmic decision-support tools to detect tax evasion, triage citizen grievances, and allocate municipal maintenance budgets. Proponents rightly note that automated models can process millions of records in seconds, flagging anomalies that manual inspections routinely overlook. Yet administrative scholars warn that opaque software cannot serve as a neutral substitute for institutional accountability. When automated risk scores are trained on incomplete historical ledgers, existing regional blind spots are silently replicated at scale rather than corrected. Even more troubling is automation bias—the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence. To prevent algorithmic tools from eroding public trust, regulatory bodies are increasingly mandating independent pre-deployment audits, clear plain-language explanations for affected citizens, and accessible human appeal channels. Experience from early municipal pilots shows that software performs best when paired with trained caseworkers who retain authority to override flawed outputs. Ultimately, digital modernization succeeds not when algorithms replace human judgment entirely, but when agencies reconcile computational speed with transparent oversight and enforceable civic responsibility."
+          }
+        },
+        {
+          "id": "M2_E04",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Vocabulary in Context",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In the final sentence of passage M2_RC_1, the verb 'reconcile' most nearly means:",
+          "opts": [
+            "Abandon completely",
+            "Bring into harmonious balance",
+            "Postpone indefinitely",
+            "Isolate strictly"
+          ],
+          "ans": 1,
+          "sol": "In 'reconcile computational speed with transparent oversight', 'reconcile' means to harmonize or balance two distinct objectives so they work together effectively.",
+          "shortcut": "Context cue: 'reconcile computational speed WITH transparent oversight' = balance two goals harmoniously (B).",
+          "passage": {
+            "id": "M2_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Algorithmic governance and human accountability in public administration",
+            "text": "Public agencies worldwide are rapidly deploying algorithmic decision-support tools to detect tax evasion, triage citizen grievances, and allocate municipal maintenance budgets. Proponents rightly note that automated models can process millions of records in seconds, flagging anomalies that manual inspections routinely overlook. Yet administrative scholars warn that opaque software cannot serve as a neutral substitute for institutional accountability. When automated risk scores are trained on incomplete historical ledgers, existing regional blind spots are silently replicated at scale rather than corrected. Even more troubling is automation bias—the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence. To prevent algorithmic tools from eroding public trust, regulatory bodies are increasingly mandating independent pre-deployment audits, clear plain-language explanations for affected citizens, and accessible human appeal channels. Experience from early municipal pilots shows that software performs best when paired with trained caseworkers who retain authority to override flawed outputs. Ultimately, digital modernization succeeds not when algorithms replace human judgment entirely, but when agencies reconcile computational speed with transparent oversight and enforceable civic responsibility."
+          }
+        },
+        {
+          "id": "M2_E05",
+          "subject": "English",
+          "topic": "Reading Comprehension",
+          "subTopic": "Grammar / Voice in Passage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Identify the tense and voice of the clause 'existing regional blind spots are silently replicated at scale' in passage M2_RC_1.",
+          "opts": [
+            "Simple Present Tense, Active Voice",
+            "Present Continuous Tense, Passive Voice",
+            "Simple Present Tense, Passive Voice",
+            "Simple Past Tense, Passive Voice"
+          ],
+          "ans": 2,
+          "sol": "The auxiliary 'are' combined with the past participle 'replicated' forms the Simple Present Tense in Passive Voice.",
+          "shortcut": "Structure `are + (adverb) + V3 (replicated)` with no `-ing` = Simple Present Passive (C).",
+          "passage": {
+            "id": "M2_RC_1",
+            "type": "READING_COMPREHENSION",
+            "theme": "Algorithmic governance and human accountability in public administration",
+            "text": "Public agencies worldwide are rapidly deploying algorithmic decision-support tools to detect tax evasion, triage citizen grievances, and allocate municipal maintenance budgets. Proponents rightly note that automated models can process millions of records in seconds, flagging anomalies that manual inspections routinely overlook. Yet administrative scholars warn that opaque software cannot serve as a neutral substitute for institutional accountability. When automated risk scores are trained on incomplete historical ledgers, existing regional blind spots are silently replicated at scale rather than corrected. Even more troubling is automation bias—the tendency of overworked officials to accept a software recommendation uncritically instead of verifying underlying evidence. To prevent algorithmic tools from eroding public trust, regulatory bodies are increasingly mandating independent pre-deployment audits, clear plain-language explanations for affected citizens, and accessible human appeal channels. Experience from early municipal pilots shows that software performs best when paired with trained caseworkers who retain authority to override flawed outputs. Ultimately, digital modernization succeeds not when algorithms replace human judgment entirely, but when agencies reconcile computational speed with transparent oversight and enforceable civic responsibility."
+          }
+        },
+        {
+          "id": "M2_E06",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Past Continuous Active to Passive",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Convert into passive voice: 'The volunteers were sanitizing the examination hall before noon.'",
+          "opts": [
+            "The examination hall was sanitized by the volunteers before noon.",
+            "The examination hall is being sanitized by the volunteers before noon.",
+            "The examination hall was being sanitized by the volunteers before noon.",
+            "The examination hall had been sanitized by the volunteers before noon."
+          ],
+          "ans": 2,
+          "sol": "Past Continuous Passive follows `Subject + was/were + being + V3`. With singular subject 'The examination hall', the correct conversion is 'was being sanitized by the volunteers before noon'.",
+          "shortcut": "Past Continuous (`were sanitizing`) strictly maps to `was/were + being + V3` (`was being sanitized`)."
+        },
+        {
+          "id": "M2_E07",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Participle Passive to Active",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 25,
+          "q": "Convert into active voice: 'She was heard being praised by the chief architect during the briefing.'",
+          "opts": [
+            "The chief architect heard her being praised during the briefing.",
+            "Someone heard the chief architect praising her during the briefing.",
+            "She praised the chief architect who was heard during the briefing.",
+            "People heard the chief architect being praised by her during the briefing."
+          ],
+          "ans": 1,
+          "sol": "In the passive sentence, an unspecified listener ('someone') heard the action in which 'the chief architect' praised 'her'. Converting both layers to active yields: 'Someone heard the chief architect praising her during the briefing.'",
+          "shortcut": "Unpack the two agents: `Someone` heard + `the chief architect` praising `her` -> Option B preserves exact meaning and voice."
+        },
+        {
+          "id": "M2_E08",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Direct to Indirect (Modal & Time Marker)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Convert into indirect speech: Tanvi said, 'I shall turn twenty-two tomorrow.'",
+          "opts": [
+            "Tanvi said that she will turn twenty-two tomorrow.",
+            "Tanvi said that she shall turn twenty-two the next day.",
+            "Tanvi said that she would turn twenty-two the next day.",
+            "Tanvi said that she would turn twenty-two tomorrow."
+          ],
+          "ans": 2,
+          "sol": "With a past reporting verb ('said'), first-person 'I' shifts to 'she', modal 'shall' shifts to 'would' in third person, and time marker 'tomorrow' shifts to 'the next day'.",
+          "shortcut": "Check two checkpoints: `shall -> would` (kills A, B) and `tomorrow -> the next day` (kills D). Pick C in 6 seconds."
+        },
+        {
+          "id": "M2_E09",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Indirect to Direct Interrogative",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Convert into direct speech: Ananya asked whether Rohan had shortlisted those candidates for the fellowship.",
+          "opts": [
+            "Ananya asked, 'Did Rohan shortlist these candidates for the fellowship?'",
+            "Ananya asked, 'Has Rohan shortlisted these candidates for the fellowship?'",
+            "Ananya asked, 'Has Rohan shortlisted those candidates for the fellowship?'",
+            "Ananya asked, 'Had Rohan shortlisted those candidates for the fellowship?'"
+          ],
+          "ans": 1,
+          "sol": "Reversing indirect speech shifts Past Perfect ('had shortlisted') back to Present Perfect ('Has Rohan shortlisted') and distal demonstrative 'those' back to proximal 'these' inside direct quotation marks.",
+          "shortcut": "Back-convert both clues: Past Perfect (`had shortlisted`) -> Present Perfect (`Has ... shortlisted`) and `those -> these` -> Option B."
+        },
+        {
+          "id": "M2_E10",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Countable vs Uncountable Quantifiers",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the segment with a grammatical error: 'There are less than twenty applicants (1) / who meet all eligibility benchmarks (2) / specified in the fellowship circular (3) / for this academic cycle. (4)'",
+          "opts": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "ans": 0,
+          "sol": "Standard prescriptive English uses 'fewer' with countable plural nouns ('fewer than twenty applicants') and reserves 'less' for uncountable nouns or single quantities.",
+          "shortcut": "Countable plural noun (`twenty applicants`) strictly takes `FEWER than`, never `less than` -> Error in (1)."
+        },
+        {
+          "id": "M2_E11",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Missing Phrasal Verb Particle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Identify the segment with a grammatical error: 'All shortlisted candidates must report early (1) / and fill the necessary verification forms (2) / before submitting their dossiers (3) / at the registration desk. (4)'",
+          "opts": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "ans": 1,
+          "sol": "To complete documentary forms, English requires the phrasal verb 'fill out' or 'fill in' ('fill out the necessary verification forms'). Omitting the particle in segment (2) is an idiomatic grammar error.",
+          "shortcut": "Completing a form requires phrasal verb `fill OUT` or `fill IN` (plain `fill` means pour liquid into a container) -> Error in (2)."
+        },
+        {
+          "id": "M2_E12",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Parenthetical As Well As SVA",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Improve the italicized segment: 'The chief geologist, as well as her field assistants, *were invited to present their* findings at the symposium.'",
+          "opts": [
+            "was invited to present her",
+            "were invited to present her",
+            "was invited to present their",
+            "No improvement required"
+          ],
+          "ans": 0,
+          "sol": "When two subjects are joined by 'as well as', both the verb and possessive pronoun agree strictly with the first subject ('The chief geologist', singular feminine): 'was invited to present her'.",
+          "shortcut": "Ignore everything inside `, as well as ...,` -> singular subject `The chief geologist` takes singular verb `was` AND singular pronoun `her` -> A."
+        },
+        {
+          "id": "M2_E13",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Double Comparative Redundancy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Improve the italicized segment: 'The upgraded fibre backbone routes telemetry packets *more faster than* the legacy copper link.'",
+          "opts": [
+            "most faster than",
+            "much more faster than",
+            "faster than",
+            "No improvement required"
+          ],
+          "ans": 2,
+          "sol": "Using 'more' together with the inflectional comparative '-er' ('more faster') is grammatically redundant; the correct form is 'faster than'.",
+          "shortcut": "Never stack `more` onto an `-er` comparative (`more faster` is double-comparative error) -> `faster than` (C)."
+        },
+        {
+          "id": "M2_E14",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Policy Clause Ordering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Rearrange P, Q, R, S into a coherent sentence: (P) under precarious digital contracts | (Q) Urban gig workers | (R) face erratic algorithmic scheduling | (S) without formal social-security protection.",
+          "opts": [
+            "QRPS",
+            "QPRS",
+            "RQPS",
+            "QRSP"
+          ],
+          "ans": 0,
+          "sol": "Subject Q followed by main verb phrase R and successive modifying prepositional phrases P and S yields: 'Urban gig workers face erratic algorithmic scheduling under precarious digital contracts without formal social-security protection.'",
+          "shortcut": "Subject Q ('Urban gig workers') + Verb/Object R ('face erratic algorithmic scheduling') + Condition P ('under precarious...') + Exclusion S ('without...') -> QRPS."
+        },
+        {
+          "id": "M2_E15",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Complex Introductory Clause",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 28,
+          "q": "Rearrange P, Q, R, S to follow the fixed opening: 'As coastal ports expanded automated freight handling,' | (P) forcing regional planners to invest | (Q) legacy road approaches grew severely congested, | (R) daily container volumes doubled within four years, | (S) in dedicated rail-freight corridors.",
+          "opts": [
+            "RQPS",
+            "RPQS",
+            "QRPS",
+            "PRQS"
+          ],
+          "ans": 0,
+          "sol": "Opening cause ('As coastal ports expanded...') leads to main clause R ('daily container volumes doubled...'), followed by effect Q ('legacy road approaches grew severely congested,'), participle P ('forcing regional planners to invest'), and complement S ('in dedicated rail-freight corridors').",
+          "shortcut": "Introductory 'As...' clause needs main clause R first (volumes doubled) -> consequence Q (roads congested) -> participle P ('forcing... to invest') -> prepositional object S ('in dedicated rail corridors') -> RQPS."
+        },
+        {
+          "id": "M2_E16",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "subTopic": "Phrasal Verb Meaning",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Fill in the blank: 'After months of relentless overtime without support, the project coordinator finally ________ under sustained stress.'",
+          "opts": [
+            "broke into",
+            "broke down",
+            "broke away",
+            "broke out"
+          ],
+          "ans": 1,
+          "sol": "The phrasal verb 'break down' means to suffer a physical or emotional collapse under extreme pressure, fitting the sentence context precisely.",
+          "shortcut": "Mental/physical collapse = `break down` (`break into` = enter forcibly, `break out` = start suddenly like war/fire)."
+        },
+        {
+          "id": "M2_E17",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "subTopic": "Adjectival Collocation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Fill in the blank: 'Despite intense political pressure, the ombudsman remained ________ in her defence of the whistleblower.'",
+          "opts": [
+            "steadfast",
+            "standfast",
+            "fast-standing",
+            "standing firming"
+          ],
+          "ans": 0,
+          "sol": "'Steadfast' (resolutely firm and unwavering) is the standard adjective that collocates with 'in one's defence of'.",
+          "shortcut": "Standard English adjective collocation: `steadfast in + noun` (distractors B, C, D are non-standard coinages)."
+        },
+        {
+          "id": "M2_E18",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Synonym in Context",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate SYNONYM of the highlighted word: 'The district collector took a *pragmatic* approach to resolving the water-sharing dispute.'",
+          "opts": [
+            "Idealistic",
+            "Practical",
+            "Emotional",
+            "Theoretical"
+          ],
+          "ans": 1,
+          "sol": "'Pragmatic' means dealing with problems sensibly and realistically rather than theoretically, matching 'Practical'.",
+          "shortcut": "Pragmatic = grounded in real-world results = Practical (Idealistic and Theoretical are opposites)."
+        },
+        {
+          "id": "M2_E19",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Antonym in Context",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate ANTONYM of the highlighted word: 'Forensic logs provided *corroborative* evidence supporting the witness's timeline.'",
+          "opts": [
+            "Supporting",
+            "Confirming",
+            "Contradictory",
+            "Validating"
+          ],
+          "ans": 2,
+          "sol": "'Corroborative' means confirming or giving support to a statement or finding. Its direct antonym is 'Contradictory'.",
+          "shortcut": "Three options (Supporting, Confirming, Validating) are near-synonyms -> odd opposite out is Contradictory (C)."
+        },
+        {
+          "id": "M2_E20",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Antonym in Context",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate ANTONYM of the highlighted word: 'The basketball scout looked for a *lanky* defender to guard the perimeter.'",
+          "opts": [
+            "Tall",
+            "Gaunt",
+            "Thin",
+            "Stocky"
+          ],
+          "ans": 3,
+          "sol": "'Lanky' describes someone ungracefully thin and tall. 'Stocky' (broad and sturdily built) is its direct antonym.",
+          "shortcut": "Lanky = tall and thin; eliminate synonyms Tall, Gaunt, Thin -> opposite build is Stocky (short, broad, sturdy)."
+        },
+        {
+          "id": "M2_E21",
+          "subject": "English",
+          "topic": "Idioms and Phrases",
+          "subTopic": "Theatre / Literary Idiom",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate meaning of the idiom: 'To break the fourth wall'.",
+          "opts": [
+            "To demolish an old stage curtain",
+            "To address the audience directly from within a performance",
+            "To cancel a theatrical show midway",
+            "To memorize dialogue without rehearsal"
+          ],
+          "ans": 1,
+          "sol": "'Breaking the fourth wall' is a dramatic convention in which a character acknowledges the audience directly, stepping momentarily outside the fictional illusion.",
+          "shortcut": "In theatre/cinema, the imaginary 'fourth wall' separates actors from viewers; breaking it means speaking directly to the audience (B)."
+        },
+        {
+          "id": "M2_E22",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "subTopic": "Style of Writing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the one-word substitute for: 'The quality or habit of using far more words than are necessary to express an idea'.",
+          "opts": [
+            "Brevity",
+            "Verbosity",
+            "Euphony",
+            "Soliloquy"
+          ],
+          "ans": 1,
+          "sol": "'Verbosity' refers to excessive wordiness beyond what is needed for clarity; 'Brevity' denotes conciseness, 'Euphony' pleasant sound, and 'Soliloquy' speaking one's thoughts aloud alone.",
+          "shortcut": "Latin root `verbum` (word) -> Verbosity (wordiness). Brevity is its opposite (conciseness)."
+        },
+        {
+          "id": "M2_E23",
+          "subject": "English",
+          "topic": "Vocabulary (Homonyms)",
+          "subTopic": "Contextual Meaning Shift (Rostrum)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 25,
+          "q": "Select the sentence in which the word 'rostrum' is used with a DIFFERENT meaning from the reference sentence. Reference: 'The marine biologist measured the elongated beaklike rostrum of the dolphin skull.'",
+          "opts": [
+            "The anatomist examined the bony rostrum near the nasal cavity.",
+            "The cetologist photographed damage along the whale's narrow rostrum.",
+            "The keynote speaker stepped onto the wooden rostrum to address the assembly.",
+            "The dissection revealed a minor fracture at the tip of the rostrum."
+          ],
+          "ans": 2,
+          "sol": "'Rostrum' has two distinct dictionary meanings: (1) a beaklike anatomical projection/snout (used in the reference, A, B, and D), and (2) a raised platform or dais for a public speaker (used in Option C).",
+          "shortcut": "Reference + A, B, D are all biological anatomy (snout/beak); C uses 'rostrum' as a raised speaker's platform/podium -> C."
+        },
+        {
+          "id": "M2_E24",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "High-Register Misspelt Word",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 20,
+          "q": "Identify the INCORRECTLY spelt word from the given options.",
+          "opts": [
+            "Deliquesce",
+            "Ennui",
+            "Surreptious",
+            "Halcyon"
+          ],
+          "ans": 2,
+          "sol": "Option C is misspelt; the correct spelling is 'Surreptitious' (kept secret or stealthy). 'Deliquesce', 'Ennui', and 'Halcyon' are all correctly spelt.",
+          "shortcut": "Check the `-titi-` syllable: `Sur-rep-ti-tious` (missing `-ti-` in `Surreptious`). Mark C."
+        },
+        {
+          "id": "M2_E25",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "Scientific Terminology Spelling",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the CORRECTLY spelt scientific term referring to the study of atomic arrangements in crystalline solids.",
+          "opts": [
+            "Crystallography",
+            "Crystalography",
+            "Crystallograpy",
+            "Chrystallography"
+          ],
+          "ans": 0,
+          "sol": "'Crystallography' is spelt with a single 'C' (no 'h'), double 'l' before 'o', and the standard Greek suffix '-graphy'.",
+          "shortcut": "Check double `ll` + `-graphy` with no `h` after C: `Crys-tal-lo-gra-phy` -> Option A."
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,84 @@
 /**
- * Converts Unicode math & currency symbols to crisp printable ASCII equivalents
- * so jsPDF's built-in Helvetica font never prints garbled glyphs or blank holes.
+ * Converts Unicode math, LaTeX ($...$), and currency symbols to crisp printable
+ * ASCII equivalents so jsPDF's built-in Helvetica font never prints raw markup
+ * or blank holes.
  */
+function expandLatexFracs(input: string): string {
+  let out = input;
+  for (let pass = 0; pass < 4; pass++) {
+    const next = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)');
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+}
+
+function expandLatexSqrts(input: string): string {
+  let out = input;
+  for (let pass = 0; pass < 3; pass++) {
+    const next = out.replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)');
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+}
+
 export function pdfSafe(raw: string): string {
-  return String(raw ?? '')
-    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
+  let s = String(raw ?? '');
+  // Strip paired $...$ math delimiters while preserving quoted '$' and spaced operator ' $ '
+  s = s.replace(/(?<!['"])\$(?!['"\s])([^$\n]+?)(?<!['"\s])\$(?!['"])/g, '$1');
+  s = expandLatexFracs(s);
+  s = expandLatexSqrts(s);
+  return s
+    .replace(/\\%/g, '%')
+    .replace(/\\leftrightarrow\b/g, '<->')
+    .replace(/\\implies\b/g, '=>')
+    .replace(/\\iff\b/g, '<=>')
+    .replace(/\\to\b|\\rightarrow\b/g, '->')
+    .replace(/\\leftarrow\b/g, '<-')
+    .replace(/\\cdot\b/g, ' * ')
+    .replace(/\\times\b/g, 'x')
+    .replace(/\\div\b/g, '/')
+    .replace(/\\pm\b/g, '+/-')
+    .replace(/\\text\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathbf\{([^{}]*)\}/g, '$1')
+    .replace(/\\left(?![A-Za-z])\s*/g, '')
+    .replace(/\\right(?![A-Za-z])\s*/g, '')
+    .replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)')
+    .replace(/\\bmod\b/g, ' mod ')
+    .replace(/\\ge\b|\\geq\b/g, '>=')
+    .replace(/\\le\b|\\leq\b/g, '<=')
+    .replace(/\\neq\b|\\ne\b/g, '!=')
+    .replace(/\\approx\b/g, '~')
+    .replace(/\\equiv\b/g, '=')
+    .replace(/\\propto\b/g, ' prop to ')
+    .replace(/\\parallel\b/g, '||')
+    .replace(/\\perp\b/g, ' perp ')
+    .replace(/\\sim\b/g, '~')
+    .replace(/\\cong\b/g, '~=')
+    .replace(/\\triangle\b/g, 'tri ')
+    .replace(/\\Delta\b/g, 'Delta ')
+    .replace(/\\delta\b/g, 'delta ')
+    .replace(/\\angle\b/g, 'angle ')
+    .replace(/\\degree\b|\^\s*\\circ|\^\{\\circ\}|\\circ\b/g, ' deg')
+    .replace(/\\cap\b/g, ' n ')
+    .replace(/\\cup\b/g, ' U ')
+    .replace(/\\in\b/g, ' in ')
+    .replace(/\\subset\b/g, ' subset ')
+    .replace(/\\pi\b/g, 'pi')
+    .replace(/\\theta\b/g, 'theta')
+    .replace(/\\alpha\b/g, 'alpha')
+    .replace(/\\beta\b/g, 'beta')
+    .replace(/\\phi\b/g, 'phi')
+    .replace(/\\sin\b/g, 'sin')
+    .replace(/\\cos\b/g, 'cos')
+    .replace(/\\tan\b/g, 'tan')
+    .replace(/\\cot\b/g, 'cot')
+    .replace(/\\sec\b/g, 'sec')
+    .replace(/\\log\b/g, 'log')
+    .replace(/\\,/g, ' ')
+    .replace(/`([^`\n]+)`/g, '$1')
     .replace(/₹/g, 'Rs. ')
     .replace(/[“”]/g, '"')
     .replace(/[‘’]/g, "'")
@@ -22,6 +96,8 @@ export function pdfSafe(raw: string): string {
     .replace(/≡/g, '=')
     .replace(/≈/g, '~')
     .replace(/∝/g, ' prop to ')
+    .replace(/∥/g, '||')
+    .replace(/∼/g, '~')
     .replace(/√/g, 'sqrt')
     .replace(/π/g, 'pi')
     .replace(/θ/g, 'theta')

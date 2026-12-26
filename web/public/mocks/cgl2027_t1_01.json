@@ -1,0 +1,1870 @@
+{
+  "id": "cgl2027_t1_01",
+  "title": "SSC CGL 2027 Tier-I · Full Mock 01",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 200,
+  "totalMins": 60,
+  "sections": [
+    {
+      "name": "General Intelligence and Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M1_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Opposite Face",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two positions of a standard six-faced cube numbered 1 to 6 are observed: Position 1 shows Top = 2, Front = 4, Right = 6; Position 2 shows Top = 2, Front = 6, Right = 3. Which number is on the face opposite to 4?",
+          "opts": [
+            "1",
+            "3",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Keeping Top fixed at 2, rotating Position 1 by 90 degrees clockwise from above moves Right (6) to Front and Back to Right. Since Position 2 shows Right = 3, the Back face in Position 1 is 3, which is directly opposite Front (4).",
+          "shortcut": "Two-Common-Face Rule: both views share faces 2 and 6, so the remaining two visible faces (4 and 3) must be opposite each other."
+        },
+        {
+          "id": "M1_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Multiplication Plus Constant",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 5, 11, 23, 47, 95, ?",
+          "opts": [
+            "189",
+            "190",
+            "191",
+            "193"
+          ],
+          "ans": 2,
+          "sol": "Each term equals twice the previous term plus 1: $5(2)+1=11$, $11(2)+1=23$, $23(2)+1=47$, $47(2)+1=95$. Hence the next term is $95(2)+1=191$.",
+          "shortcut": "Pattern is $2n+1$. Check unit digit only: $5 \\times 2 + 1 = 11$ (ends in 1). Among values near 190, only 191 ends in 1."
+        },
+        {
+          "id": "M1_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Squares Minus One",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the missing number in the series: 120, 143, 168, ?, 224, 255",
+          "opts": [
+            "193",
+            "195",
+            "196",
+            "199"
+          ],
+          "ans": 1,
+          "sol": "The series follows $n^2 - 1$ for $n = 11, 12, 13, 14, 15, 16$: $11^2-1=120$, $12^2-1=143$, $13^2-1=168$, $14^2-1=195$, $15^2-1=224$, and $16^2-1=255$.",
+          "shortcut": "Add 1 to each term mentally to spot perfect squares: 121, 144, 169, ?, 225, 256. Missing term is $14^2 - 1 = 196 - 1 = 195$."
+        },
+        {
+          "id": "M1_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Select the letter-cluster that replaces the question mark (?): ANK, CMM, ELO, GKQ, ?",
+          "opts": [
+            "IJS",
+            "IKS",
+            "HJS",
+            "IJR"
+          ],
+          "ans": 0,
+          "sol": "Letter positions shift by $(+2, -1, +2)$ at each step: 1st letter $G(7)+2=I(9)$; 2nd letter $K(11)-1=J(10)$; 3rd letter $Q(17)+2=S(19)$. Combining yields IJS.",
+          "shortcut": "Check 1st and 2nd letters only: 1st moves $+2$ (A, C, E, G -> I) and 2nd moves $-1$ (N, M, L, K -> J). Only A and D start with IJ; 3rd moves $+2$ (Q -> S), giving IJS."
+        },
+        {
+          "id": "M1_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Backward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a certain code language, 'MARKET' is written as 'LZQJDS'. How will 'BRIDGE' be written in that code?",
+          "opts": [
+            "AQHCFD",
+            "CSJEHF",
+            "AQHCED",
+            "APHCED"
+          ],
+          "ans": 0,
+          "sol": "Applying a $-1$ alphabetical shift to each letter of BRIDGE gives: B->A, R->Q, I->H, D->C, G->F, E->D, resulting in AQHCFD.",
+          "shortcut": "Every letter shifts $-1$ (M->L, T->S). For BRIDGE, check first and last letters: B-1=A and E-1=D (keeps A, C, D); 5th letter G-1=F uniquely picks AQHCFD."
+        },
+        {
+          "id": "M1_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Digit-Squaring Code",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a numeric code, '213' is coded as '040109' and '738' is coded as '490964'. Following the same rule, how is '825' coded?",
+          "opts": [
+            "640425",
+            "644025",
+            "640225",
+            "160425"
+          ],
+          "ans": 0,
+          "sol": "In 213 -> 04-01-09 and 738 -> 49-09-64, each digit $d$ is replaced by its zero-padded two-digit square $d^2$. For 825: $8^2=64$, $2^2=04$, $5^2=25$, producing 640425.",
+          "shortcut": "Each digit is squared as a two-digit block: $8^2=64$, $2^2=04$, $5^2=25$ -> 640425."
+        },
+        {
+          "id": "M1_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (Squares)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the odd number pair out from the given alternatives:",
+          "opts": [
+            "19, 361",
+            "23, 529",
+            "27, 729",
+            "29, 831"
+          ],
+          "ans": 3,
+          "sol": "In options A, B, and C, the second number is the exact square of the first number ($n : n^2$). For option D, $29^2 = 841$, not 831, making (29, 831) the odd pair.",
+          "shortcut": "Memorized squares up to 30: $19^2=361$, $23^2=529$, $27^2=729$, but $29^2=841 \\neq 831$. Mark D immediately."
+        },
+        {
+          "id": "M1_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Arithmetic Pattern",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "The numbers in the 3x3 grid follow a row-wise pattern. Find the missing number (?): Row 1 = [6, 8, 42]; Row 2 = [9, 5, 36]; Row 3 = [7, 11, ?].",
+          "opts": [
+            "66",
+            "70",
+            "74",
+            "77"
+          ],
+          "ans": 1,
+          "sol": "Across each row, $c_3 = (c_1 \\times c_2) - c_1 = c_1(c_2 - 1)$. Check Row 1: $6(8-1)=42$. Check Row 2: $9(5-1)=36$. Applying to Row 3: $7(11-1) = 7 \\times 10 = 70$.",
+          "shortcut": "Factor each Row 3rd entry by Column 1: $42=6\\times 7$, $36=9\\times 4$. Multiplier is always $(c_2-1)$, so Row 3 $= 7 \\times (11-1) = 70$."
+        },
+        {
+          "id": "M1_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "In the 5-column table below, which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 6, 11, 15, 9]; Row 2: [5, 10, 14, 25, 16]; Row 3: [4, 8, 17, 20, 13]; Row 4: [7, 14, 22, 35, 20]; Row 5: [6, 12, 19, 30, 25].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and IV",
+            "Columns II, IV and V",
+            "Columns I, III and V"
+          ],
+          "ans": 1,
+          "sol": "Checking ratios relative to Column I across all five rows: $\\text{Col II} = 2 \\times \\text{Col I}$ (6, 10, 8, 14, 12) and $\\text{Col IV} = 5 \\times \\text{Col I}$ (15, 25, 20, 35, 30). Columns III and V do not maintain a constant ratio with Column I. Thus Columns I, II, and IV are linked.",
+          "shortcut": "Scan Row 1 against Col I (3): Col II = 6 ($\\times 2$), Col IV = 15 ($\\times 5$). Verify quickly on Row 2 (5 -> 10, 25) and Row 4 (7 -> 14, 35). Answer = Columns I, II and IV."
+        },
+        {
+          "id": "M1_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If 'A' means $+$, 'B' means $-$, 'C' means $\\times$, and 'D' means $\\div$, evaluate: [(72 D 6) C (9 A 3)] B [(14 C 3) A (48 D 8)].",
+          "opts": [
+            "84",
+            "92",
+            "96",
+            "104"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(72 \\div 6) \\times (9 + 3)] - [(14 \\times 3) + (48 \\div 8)]$. By BODMAS: $[12 \\times 12] - [42 + 6] = 144 - 48 = 96$.",
+          "shortcut": "Evaluate the two main brackets independently: Left $= 12 \\times 12 = 144$; Right $= 42 + 6 = 48$. Subtract: $144 - 48 = 96$."
+        },
+        {
+          "id": "M1_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If the signs $+$ and $\\times$ are interchanged, and the numbers 4 and 6 are interchanged, which of the following equations becomes correct?",
+          "opts": [
+            "4 + 6 x 8 = 32",
+            "4 x 6 + 8 = 32",
+            "6 + 4 x 5 = 30",
+            "4 + 8 x 6 = 50"
+          ],
+          "ans": 0,
+          "sol": "Applying both interchanges ($+ \\leftrightarrow \\times$ and $4 \\leftrightarrow 6$): (A) $6 \\times 4 + 8 = 32$ (True); (B) $6 + 4 \\times 8 = 38 \\neq 32$; (C) $4 \\times 6 + 5 = 29 \\neq 30$; (D) $6 \\times 8 + 4 = 52 \\neq 50$. Only Option A holds.",
+          "shortcut": "Test Option A directly: swap 4/6 and $+$/$\\times$ -> $6 \\times 4 + 8 = 24 + 8 = 32$. Exact match on the first check."
+        },
+        {
+          "id": "M1_R12",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a sports club of 50 students, 32 like Cricket, 26 like Football, and 14 like both sports. How many students like ONLY Cricket?",
+          "opts": [
+            "12",
+            "16",
+            "18",
+            "20"
+          ],
+          "ans": 2,
+          "sol": "Let $C$ be the set of students who like Cricket and $F$ those who like Football. $n(\\text{Only } C) = n(C) - n(C \\cap F) = 32 - 14 = 18$.",
+          "shortcut": "Ignore total (50) and Football (26) completely: $\\text{Only Cricket} = \\text{Total Cricket} - \\text{Both} = 32 - 14 = 18$."
+        },
+        {
+          "id": "M1_R13",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Angle Between Hands",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "What is the smaller angle formed between the hour hand and the minute hand of a clock at 3:20 PM?",
+          "opts": [
+            "15 degrees",
+            "20 degrees",
+            "25 degrees",
+            "30 degrees"
+          ],
+          "ans": 1,
+          "sol": "At $H = 3$ and $M = 20$, the hour hand moves $30(3) + 0.5(20) = 100^\\circ$ from 12, and the minute hand moves $6(20) = 120^\\circ$ from 12. The angle between them is $|120^\\circ - 100^\\circ| = 20^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M|$: $|90 - 110| = 20$ degrees in 5 seconds."
+        },
+        {
+          "id": "M1_R14",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Interval Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a row of 120 auditorium seats numbered 1 to 120, every 4th seat carries a sticker and every 6th seat has a cushion. How many seats have both a sticker and a cushion?",
+          "opts": [
+            "8",
+            "10",
+            "12",
+            "15"
+          ],
+          "ans": 1,
+          "sol": "A seat receives both items iff its number is divisible by both 4 and 6, i.e., a multiple of $\\text{LCM}(4, 6) = 12$. From 1 to 120, the count of multiples of 12 is $120 \\div 12 = 10$.",
+          "shortcut": "Take $\\text{LCM}(4, 6) = 12$. Divide $120 / 12 = 10$ seats."
+        },
+        {
+          "id": "M1_R15",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Opposite End",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a class of 48 students, Riya is ranked 14th from the top. What is her rank from the bottom?",
+          "opts": [
+            "34th",
+            "35th",
+            "36th",
+            "33rd"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Top Rank} + \\text{Bottom Rank} - 1$: $48 = 14 + \\text{Bottom Rank} - 1 \\implies \\text{Bottom Rank} = 48 - 13 = 35\\text{th}$.",
+          "shortcut": "Mental formula: $\\text{Total} + 1 - \\text{Rank} = 49 - 14 = 35\\text{th}$."
+        },
+        {
+          "id": "M1_R16",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Profit and Cost Price",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A shopkeeper sells a wristwatch for Rs. 960 and earns a profit of 20%. What was the cost price of the wristwatch?",
+          "opts": [
+            "Rs. 768",
+            "Rs. 780",
+            "Rs. 800",
+            "Rs. 820"
+          ],
+          "ans": 2,
+          "sol": "Given $\\text{SP} = \\text{Rs. } 960$ and profit $= 20\\%$: $\\text{CP} = \\frac{\\text{SP}}{1 + 0.20} = \\frac{960}{1.20} = \\text{Rs. } 800$.",
+          "shortcut": "20% profit means $\\text{SP} = 6$ parts and $\\text{CP} = 5$ parts. Since $6 \\text{ parts} = 960$ ($1\\text{ part}=160$), $\\text{CP} = 5 \\times 160 = \\text{Rs. } 800$."
+        },
+        {
+          "id": "M1_R17",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Number Rule Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three-digit centre codes follow the rule: Middle Digit = Remainder when the First Digit is divided by the Last Digit. Identify the INCONSISTENT code.",
+          "opts": [
+            "713",
+            "914",
+            "826",
+            "735"
+          ],
+          "ans": 3,
+          "sol": "Testing the rule $\\text{Middle} = \\text{First} \\pmod{\\text{Last}}$: 713 gives $7 \\div 3$ rem 1; 914 gives $9 \\div 4$ rem 1; 826 gives $8 \\div 6$ rem 2; 735 gives $7 \\div 5$ rem 2, whereas its middle digit is 3. Thus 735 violates the rule.",
+          "shortcut": "Check remainders mentally: $7\\bmod 3 = 1$ (OK), $9\\bmod 4 = 1$ (OK), $8\\bmod 6 = 2$ (OK), $7\\bmod 5 = 2 \\neq 3$ (FAIL). Mark D."
+        },
+        {
+          "id": "M1_R18",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Matching",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the option that is IDENTICAL to the target address: 'H.No. 42-C, Shastri Nagar, Near Bus Stand, Jaipur, Rajasthan - 302016'",
+          "opts": [
+            "H.No. 42-G, Shastri Nagar, Near Bus Stand, Jaipur, Rajasthan - 302016",
+            "H.No. 42-C, Shastry Nagar, Near Bus Stand, Jaipur, Rajasthan - 302016",
+            "H.No. 42-C, Shastri Nagar, Near Bus Stand, Jaipur, Rajasthan - 302061",
+            "H.No. 42-C, Shastri Nagar, Near Bus Stand, Jaipur, Rajasthan - 302016"
+          ],
+          "ans": 3,
+          "sol": "Comparing character by character against the target: Option A changes '42-C' to '42-G'; Option B changes 'Shastri' to 'Shastry'; Option C transposes the PIN digits '302016' to '302061'. Option D matches identically.",
+          "shortcut": "Scan high-error fields first (PIN code & house code): C fails PIN (`302061`), A fails house code (`42-G`), B misspells `Shastry`. Only D survives."
+        },
+        {
+          "id": "M1_R19",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Statements: 1. All mangoes are fruits. 2. All fruits are nutritious. Conclusions: I. All mangoes are nutritious. II. Some nutritious things are fruits.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "From Statements 1 and 2, the set of Mangoes is a subset of Fruits, which is a subset of Nutritious things. By transitivity, all mangoes are nutritious (I follows), and by immediate conversion of 'All fruits are nutritious', some nutritious things are fruits (II follows).",
+          "shortcut": "Concentric circles: Mangoes inside Fruits inside Nutritious. Moving inside->out gives 'All' (I true); moving outside->in gives 'Some' (II true). Both follow."
+        },
+        {
+          "id": "M1_R20",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Six-Member Family Gender Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a family of six members (A, B, C, D, E, F): A and B are a married couple, A is the father of C, C is the son of B, E is the brother of C, F is the daughter of C, and D is the sister of A. How many female members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "ans": 1,
+          "sol": "Assigning genders from each clue: A = Male (father), B = Female (wife of A), C = Male (son of B), E = Male (brother of C), F = Female (daughter of C), D = Female (sister of A). The female members are B, D, and F, giving 3 females.",
+          "shortcut": "Tally female indicators fast: A is father -> spouse B is female (1); D is sister (2); F is daughter (3). Remaining three (A=father, C=son, E=brother) are all male. Count = 3."
+        },
+        {
+          "id": "M1_R21",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Instrument and Profession",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the option related to the third word in the same way as the second word is related to the first: Theodolite : Surveyor :: Stethoscope : ?",
+          "opts": [
+            "Physician",
+            "Architect",
+            "Astronomer",
+            "Metallurgist"
+          ],
+          "ans": 0,
+          "sol": "A theodolite is a precision optical instrument used by a surveyor to measure angles. Analogously, a stethoscope is a primary diagnostic instrument used by a physician.",
+          "shortcut": "Tool -> User mapping: Surveyor uses a Theodolite; Physician uses a Stethoscope."
+        },
+        {
+          "id": "M1_R22",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Angular Rotation Analogy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the direction related to the third term in the same way as the second is related to the first: North : South-East :: East : ?",
+          "opts": [
+            "North-West",
+            "South-West",
+            "North-East",
+            "West"
+          ],
+          "ans": 1,
+          "sol": "Moving clockwise on a compass, North ($0^\\circ$) to South-East ($135^\\circ$) is a rotation of $135^\\circ$ clockwise. Applying the same $135^\\circ$ clockwise rotation from East ($90^\\circ$) reaches $225^\\circ$, which is South-West.",
+          "shortcut": "North to South-East is $+135^\\circ$ clockwise (90 to East + 45 to SE). Rotate East $+135^\\circ$ clockwise (90 to South + 45 to South-West)."
+        },
+        {
+          "id": "M1_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: A district energy audit found that households using solar water heaters recorded lower average monthly electricity bills than households using electric geysers. Conclusions: I. Solar water heaters reduce monthly electricity bills to zero for all users. II. Solar water heaters can help households reduce electricity bills.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "The audit reports lower average bills, not zero bills, so Conclusion I is an invalid over-generalization. Conclusion II directly and cautiously reflects the empirical finding in the statement.",
+          "shortcut": "Extreme-Word Filter: Conclusion I contains 'to zero for all users' -> immediately eliminate. Conclusion II uses hedged 'can help' matching the premise -> B."
+        },
+        {
+          "id": "M1_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Conflict Resolution",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "You are a school teacher conducting a parent-teacher meeting. Two parents begin arguing loudly in the classroom, disturbing other families. What is the most appropriate response?",
+          "opts": [
+            "Ask both parents to leave the school immediately without listening to their concerns.",
+            "Ignore the argument and continue talking loudly to other parents.",
+            "Calmly intervene, request both parents to step into a quiet adjacent room, and listen to their concerns respectfully.",
+            "Take the side of the parent whose child scores higher marks."
+          ],
+          "ans": 2,
+          "sol": "Effective conflict management in public service requires maintaining composure, protecting the wider group environment from disruption, and addressing stakeholders privately and neutrally, as described in Option C.",
+          "shortcut": "SJT Golden Rule: reject abrupt dismissal (A), passive avoidance (B), and bias (D); choose calm private de-escalation (C)."
+        },
+        {
+          "id": "M1_R25",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Categorical Inclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which Venn diagram layout accurately represents the logical relationship among: 'Electronics', 'Laptop', and 'Microwave Oven'?",
+          "opts": [
+            "Three completely separate non-overlapping circles",
+            "Three concentric circles one inside another",
+            "Two separate non-overlapping circles both completely inside one larger circle",
+            "Two partially overlapping circles outside a third circle"
+          ],
+          "ans": 2,
+          "sol": "All laptops are electronics and all microwave ovens are electronics, so both sets sit completely inside the superset 'Electronics'. Because no laptop is a microwave oven, the two inner circles are mutually disjoint.",
+          "shortcut": "Both Laptop and Microwave Oven are distinct types of Electronics -> two disjoint inner circles inside one outer Electronics circle (C)."
+        }
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "subject": "GA",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M1_G01",
+          "subject": "GA",
+          "topic": "Current Affairs (Sports)",
+          "subTopic": "FIFA World Cup 2026 Final",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which country won the 2026 FIFA World Cup final at MetLife Stadium, New Jersey on 19 July 2026, defeating Argentina 1-0 after extra time via a 106th-minute goal by Ferran Torres?",
+          "opts": [
+            "France",
+            "Spain",
+            "England",
+            "Brazil"
+          ],
+          "ans": 1,
+          "sol": "Spain defeated defending champion Argentina 1-0 after extra time in the 2026 FIFA World Cup final at MetLife Stadium on 19 July 2026, with Ferran Torres scoring in the 106th minute to secure Spain's second World Cup crown after 2010.",
+          "shortcut": "Ferran Torres plays for Spain—also Spain became the first nation to simultaneously hold the Men's (2026) and Women's (2023) FIFA World Cup titles."
+        },
+        {
+          "id": "M1_G02",
+          "subject": "GA",
+          "topic": "Current Affairs (Summits)",
+          "subTopic": "18th BRICS Summit 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "At which venue did India host the 18th BRICS Summit on 12-13 September 2026 under the theme 'Building for Resilience, Innovation, Cooperation and Sustainability'?",
+          "opts": [
+            "Vigyan Bhawan, New Delhi",
+            "Bharat Mandapam, New Delhi",
+            "Mahatma Mandir, Gandhinagar",
+            "Jio World Centre, Mumbai"
+          ],
+          "ans": 1,
+          "sol": "Under its fourth BRICS Chairship (2026), India hosted the 18th BRICS Leaders' Summit on 12-13 September 2026 at Bharat Mandapam, Pragati Maidan, New Delhi, adopting the New Delhi Declaration.",
+          "shortcut": "Flagship New Delhi multilateral convention centre (also hosted G20 2023) = Bharat Mandapam."
+        },
+        {
+          "id": "M1_G03",
+          "subject": "GA",
+          "topic": "Current Affairs (Awards)",
+          "subTopic": "Nobel Peace Prize 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Who was awarded the 2026 Nobel Peace Prize by the Norwegian Nobel Committee for her efforts to promote peace and international law?",
+          "opts": [
+            "Maria Corina Machado",
+            "Anne Carson",
+            "Navanethem 'Navi' Pillay",
+            "Narges Mohammadi"
+          ],
+          "ans": 2,
+          "sol": "South African international jurist Navanethem 'Navi' Pillay won the 2026 Nobel Peace Prize on 9 October 2026 for her lifelong work advancing international law, justice, and global peace.",
+          "shortcut": "Eliminate by year/category: Machado = Peace 2025, Mohammadi = Peace 2023, Anne Carson = Literature 2026 -> leaves Navi Pillay (Peace 2026)."
+        },
+        {
+          "id": "M1_G04",
+          "subject": "GA",
+          "topic": "Current Affairs (Sports)",
+          "subTopic": "ICC Women's T20 World Cup 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which team defeated England by 7 wickets in the final at Lord's, London on 5 July 2026 to lift its record seventh ICC Women's T20 World Cup title?",
+          "opts": [
+            "New Zealand",
+            "India",
+            "South Africa",
+            "Australia"
+          ],
+          "ans": 3,
+          "sol": "Australia chased down England's 150/4 in 17.1 overs (153/3) at Lord's on 5 July 2026 to win by 7 wickets, claiming their 7th Women's T20 World Cup trophy with Beth Mooney named both Player of the Match and Player of the Series.",
+          "shortcut": "Cue 'record seventh title' immediately identifies Australia (far ahead of any other team in Women's T20 World Cups)."
+        },
+        {
+          "id": "M1_G05",
+          "subject": "GA",
+          "topic": "Current Affairs (Space Tech)",
+          "subTopic": "ISRO SpaDeX Mission",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Following the successful orbital docking under ISRO's SpaDeX mission on 16 January 2025, India became the ______ country in the world to achieve space docking.",
+          "opts": [
+            "Third",
+            "Fourth",
+            "Fifth",
+            "Sixth"
+          ],
+          "ans": 1,
+          "sol": "Launched aboard PSLV-C60 on 30 December 2024, ISRO's SpaDeX spacecraft achieved India's first autonomous in-orbit docking on 16 January 2025, making India the fourth nation globally after the US, Russia, and China.",
+          "shortcut": "Club of 4 space-docking nations: USA, Russia (USSR), China, and now India (4th)."
+        },
+        {
+          "id": "M1_G06",
+          "subject": "GA",
+          "topic": "Current Affairs (Environment)",
+          "subTopic": "Ramsar Sites Tally 2026",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Following the designation of Sukhna Wetland (Chandigarh) and Sauj Jheel (Uttar Pradesh) on 15 October 2026, what is the total number of Ramsar Sites in India?",
+          "opts": [
+            "85",
+            "96",
+            "100",
+            "103"
+          ],
+          "ans": 3,
+          "sol": "India added seven Ramsar sites in 2026—crossing 100 with Surha Tal in June and reaching 103 designated Wetlands of International Importance on 15 October 2026 with Sukhna Wetland and Sauj Jheel, ranking 1st in Asia and 3rd globally.",
+          "shortcut": "Recall the 2026 milestone sequence: Surha Tal = 100th (June), Glaw Lake = 101st (Aug), Sukhna = 102nd, Sauj Jheel = 103rd (Oct 2026)."
+        },
+        {
+          "id": "M1_G07",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BNS 2023 Section 103(2)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Under Section 103(2) of the Bharatiya Nyaya Sanhita (BNS), 2023, murder committed by a group of five or more persons acting in concert on grounds such as race, caste, community, sex, language, or personal belief codifies which offence for the first time?",
+          "opts": [
+            "Mob lynching",
+            "Petty organised crime",
+            "Snatching",
+            "Cyber terrorism"
+          ],
+          "ans": 0,
+          "sol": "Section 103(1) of BNS 2023 prescribes punishment for murder, while newly introduced Section 103(2) specifically codifies mob lynching by a group of five or more persons acting in concert on specified identity grounds, punishable with death or life imprisonment and fine.",
+          "shortcut": "Anchor: 'Section 103 = Murder (old IPC 302)'; subsection 103(2) with '5 or more persons on identity grounds' = Mob lynching."
+        },
+        {
+          "id": "M1_G08",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "subTopic": "Article 64 (Vice-President)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "According to Article 64 of the Constitution of India, the Vice-President of India is the ex officio Chairman of the:",
+          "opts": [
+            "Lok Sabha",
+            "Council of States (Rajya Sabha)",
+            "NITI Aayog",
+            "Inter-State Council"
+          ],
+          "ans": 1,
+          "sol": "Article 64 of the Indian Constitution stipulates that the Vice-President shall be ex officio Chairman of the Council of States (Rajya Sabha) and shall not hold any other office of profit.",
+          "shortcut": "Art 63 creates Vice-President; Art 64 makes VP ex officio Chairman of Rajya Sabha (Council of States)."
+        },
+        {
+          "id": "M1_G09",
+          "subject": "GA",
+          "topic": "Polity and Appointments",
+          "subTopic": "Chief Justice of India",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Who assumed office on 24 November 2025 as the Chief Justice of India?",
+          "opts": [
+            "Justice Sanjiv Khanna",
+            "Justice B. R. Gavai",
+            "Justice Surya Kant",
+            "Justice D. Y. Chandrachud"
+          ],
+          "ans": 2,
+          "sol": "Justice Surya Kant assumed office as the Chief Justice of India on 24 November 2025, holding Rank 6 in the Indian Order of Precedence alongside the Speaker of the Lok Sabha.",
+          "shortcut": "CJI succession timeline: Chandrachud -> Sanjiv Khanna -> B. R. Gavai -> Surya Kant (from Nov 2025)."
+        },
+        {
+          "id": "M1_G10",
+          "subject": "GA",
+          "topic": "Indian Polity",
+          "subTopic": "Constitutional Amendments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which Constitutional Amendment Act granted constitutional status to Urban Local Bodies (Municipalities) in India?",
+          "opts": [
+            "42nd Amendment",
+            "73rd Amendment",
+            "74th Amendment",
+            "86th Amendment"
+          ],
+          "ans": 2,
+          "sol": "The 74th Constitutional Amendment Act, 1992 added Part IX-A and the Twelfth Schedule to the Constitution, establishing a constitutional framework for urban local governance (Nagar Panchayats, Municipal Councils, and Municipal Corporations).",
+          "shortcut": "73rd = Panchayats (Rural, 11th Schedule); 74th = Municipalities (Urban, 12th Schedule)."
+        },
+        {
+          "id": "M1_G11",
+          "subject": "GA",
+          "topic": "Polity and Legal Codes",
+          "subTopic": "BSA 2023 Electronic Evidence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Under Section 57 of the Bharatiya Sakshya Adhiniyam (BSA), 2023, electronic and digital records (such as emails, SMS, and cloud logs) are expressly recognized as:",
+          "opts": [
+            "Hearsay evidence only",
+            "Primary evidence",
+            "Circumstantial evidence only",
+            "Inadmissible unless handwritten"
+          ],
+          "ans": 1,
+          "sol": "Section 57 of the Bharatiya Sakshya Adhiniyam, 2023 expands the scope of primary evidence by explicitly treating electronic or digital records created, stored, or transmitted electronically as primary evidence, subject to certification rules under Section 63.",
+          "shortcut": "BSA 2023 flagship upgrade over the 1872 Evidence Act: digital/electronic records elevated directly to Primary Evidence (Sec 57)."
+        },
+        {
+          "id": "M1_G12",
+          "subject": "GA",
+          "topic": "Ancient History",
+          "subTopic": "Literary Composition of Puranas",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "During which historical period were the 18 major Puranas compiled largely into their present written form?",
+          "opts": [
+            "Mauryan period",
+            "Gupta period",
+            "Kushana period",
+            "Chola period"
+          ],
+          "ans": 1,
+          "sol": "Historians trace the final compilation and redaction of the 18 Mahapuranas into their present written Sanskrit form primarily to the Gupta period (4th to 6th centuries CE).",
+          "shortcut": "Golden Age of classical Sanskrit compilation (epics + 18 Puranas finalized) = Gupta period."
+        },
+        {
+          "id": "M1_G13",
+          "subject": "GA",
+          "topic": "Medieval History",
+          "subTopic": "Delhi Sultanate (Barani Quote)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Regarding which Delhi Sultan did historian Ziauddin Barani write: 'When he attained Kingship, he was fully independent of the rules and orders of Shariat'?",
+          "opts": [
+            "Iltutmish",
+            "Ghiyasuddin Balban",
+            "Alauddin Khalji",
+            "Firoz Shah Tughlaq"
+          ],
+          "ans": 2,
+          "sol": "In Tarikh-i-Firuz Shahi, Ziauddin Barani noted that Alauddin Khalji prioritized political expediency over ulema directives, remarking that upon attaining kingship he acted independently of Shariat rules.",
+          "shortcut": "Separating statecraft from ulema/Shariat advice (famous dialogue with Qazi Mughisuddin) = Alauddin Khalji."
+        },
+        {
+          "id": "M1_G14",
+          "subject": "GA",
+          "topic": "Modern History",
+          "subTopic": "Constitutional Acts (1784)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which British parliamentary enactment created the Board of Control to oversee political affairs of the East India Company alongside the Court of Directors?",
+          "opts": [
+            "Regulating Act, 1773",
+            "Pitt's India Act, 1784",
+            "Charter Act, 1813",
+            "Charter Act, 1853"
+          ],
+          "ans": 1,
+          "sol": "Pitt's India Act of 1784 separated commercial and political functions of the East India Company, leaving commerce with the Court of Directors while establishing a six-member Board of Control for political and civil administration.",
+          "shortcut": "Dual control (Court of Directors for commerce + Board of Control for politics) = Pitt's India Act, 1784."
+        },
+        {
+          "id": "M1_G15",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "UNESCO 44th World Heritage Site",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Inscribed in July 2025 as India's 44th UNESCO World Heritage Site, the 'Maratha Military Landscapes of India' comprises 12 forts—11 in Maharashtra and 1 (Gingee Fort) in which other state?",
+          "opts": [
+            "Karnataka",
+            "Gujarat",
+            "Tamil Nadu",
+            "Goa"
+          ],
+          "ans": 2,
+          "sol": "At the 47th UNESCO World Heritage Committee session in Paris (July 2025), 12 Maratha fortifications (Salher, Shivneri, Lohagad, Khanderi, Raigad, Rajgad, Pratapgad, Suvarnadurg, Panhala, Vijaydurg, Sindhudurg in Maharashtra, and Gingee Fort in Tamil Nadu) were inscribed as India's 44th World Heritage Site.",
+          "shortcut": "Gingee Fort (Villupuram district) is in Tamil Nadu—the lone non-Maharashtra fort in the 12-fort Maratha serial nomination."
+        },
+        {
+          "id": "M1_G16",
+          "subject": "GA",
+          "topic": "Art and Culture",
+          "subTopic": "59th Jnanpith Award",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which eminent Hindi writer—author of 'Deewar Mein Ek Khirkee Rehti Thi' and 'Naukar Ki Kameez'—became the first laureate from Chhattisgarh to receive the 59th Jnanpith Award?",
+          "opts": [
+            "Gulzar",
+            "Vinod Kumar Shukla",
+            "Kedarnath Singh",
+            "Krishna Sobti"
+          ],
+          "ans": 1,
+          "sol": "Renowned Hindi novelist and poet Vinod Kumar Shukla (1937-2025) was selected for the 59th Jnanpith Award in March 2025 (presented in November 2025), becoming the 12th Hindi author and first writer from Chhattisgarh to win India's highest literary honour.",
+          "shortcut": "58th Jnanpith = Gulzar & Rambhadracharya; 59th Jnanpith (Chhattisgarh's first, author of Naukar Ki Kameez) = Vinod Kumar Shukla."
+        },
+        {
+          "id": "M1_G17",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "Union Budget 2026-27 Fiscal Deficit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In the Union Budget 2026-27 (Budget Estimates), the Central Government targeted the Fiscal Deficit at what percentage of GDP?",
+          "opts": [
+            "4.8%",
+            "4.5%",
+            "4.4%",
+            "4.3%"
+          ],
+          "ans": 3,
+          "sol": "Presented on 1 February 2026, Union Budget 2026-27 pegged the fiscal deficit at Rs. 16,95,768 crore, equal to 4.3% of estimated nominal GDP, down from 4.4% in FY 2025-26 Revised Estimates.",
+          "shortcut": "Consolidation glide path: FY25 Actual 4.8% -> FY26 RE 4.4% -> FY27 BE 4.3%."
+        },
+        {
+          "id": "M1_G18",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "1991 Economic Reforms",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Under India's 1991 economic reforms (LPG framework), tax reforms were primarily concerned with which branch of government policy?",
+          "opts": [
+            "Monetary policy",
+            "Fiscal policy",
+            "Foreign exchange policy",
+            "Agricultural price policy"
+          ],
+          "ans": 1,
+          "sol": "Taxation and public expenditure constitute the core tools of fiscal policy. The 1991 tax reforms (guided by the Chelliah Committee) rationalized direct and indirect tax structures as part of India's fiscal policy overhaul.",
+          "shortcut": "Taxes + Public Expenditure = Fiscal Policy (Government); Interest Rates + Money Supply = Monetary Policy (RBI)."
+        },
+        {
+          "id": "M1_G19",
+          "subject": "GA",
+          "topic": "Economics",
+          "subTopic": "16th Finance Commission & Direct Tax",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Consider the following statements: 1. The 16th Finance Commission retained the states' vertical share in central taxes at 41%. 2. The Income-tax Act, 2025 replaced the 1961 Act with effect from 1 April 2026. Which of the statements given above is/are correct?",
+          "opts": [
+            "Only 1",
+            "Only 2",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "ans": 2,
+          "sol": "Both statements are accurate. The 16th Finance Commission (2026-31 award period) kept vertical tax devolution to states at 41%, and the Income-tax Act, 2025 came into force on 1 April 2026 to replace the Income-tax Act, 1961.",
+          "shortcut": "Check both 2026 landmark facts: 16th FC vertical share stayed 41% (TRUE); new Income-tax Act 2025 took effect 1 Apr 2026 (TRUE). Mark C."
+        },
+        {
+          "id": "M1_G20",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Indian Agriculture",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which of the following crops is widely cultivated in India as both a food crop and a fodder crop?",
+          "opts": [
+            "Maize",
+            "Tea",
+            "Rubber",
+            "Jute"
+          ],
+          "ans": 0,
+          "sol": "Maize (Zea mays) is a versatile Kharif crop in India used directly as a staple food grain for humans and extensively as green fodder and dry feed for livestock.",
+          "shortcut": "Instant elimination: Tea, Rubber, and Jute are plantation/fibre cash crops; only Maize feeds both humans and livestock."
+        },
+        {
+          "id": "M1_G21",
+          "subject": "GA",
+          "topic": "Geography",
+          "subTopic": "Energy Infrastructure (Negative Selection)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which of the following is NOT a major coal-based thermal power station in India?",
+          "opts": [
+            "Vindhyachal",
+            "Mundra",
+            "Korba",
+            "Tarapur"
+          ],
+          "ans": 3,
+          "sol": "Vindhyachal (Madhya Pradesh), Mundra (Gujarat), and Korba (Chhattisgarh) are major coal-fired thermal power plants, whereas Tarapur Atomic Power Station in Maharashtra is a nuclear power plant.",
+          "shortcut": "Tarapur (Maharashtra) is India's first nuclear power station (1969), not a thermal station."
+        },
+        {
+          "id": "M1_G22",
+          "subject": "GA",
+          "topic": "Environment",
+          "subTopic": "National Air Quality Index",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Under India's National Air Quality Index (NAQI), an AQI score in the range of 301-400 corresponds to which category?",
+          "opts": [
+            "Moderate",
+            "Poor",
+            "Very Poor",
+            "Severe"
+          ],
+          "ans": 2,
+          "sol": "India's NAQI classifies air quality into six bands tracking 8 pollutants; scores between 301 and 400 fall in the 'Very Poor' band, warning of respiratory illness on prolonged exposure.",
+          "shortcut": "NAQI 6-band ladder: 0-50 Good, 51-100 Satisfactory, 101-200 Moderate, 201-300 Poor, 301-400 Very Poor, 401-500 Severe."
+        },
+        {
+          "id": "M1_G23",
+          "subject": "GA",
+          "topic": "General Science (Physics)",
+          "subTopic": "SI Units",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "What is the SI derived unit of magnetic flux density?",
+          "opts": [
+            "Weber",
+            "Tesla",
+            "Henry",
+            "Farad"
+          ],
+          "ans": 1,
+          "sol": "Magnetic flux density (magnetic field $B$) is measured in Tesla ($1\\text{ T} = 1\\text{ Wb/m}^2$). Weber measures total magnetic flux, Henry measures inductance, and Farad measures electrical capacitance.",
+          "shortcut": "Weber = magnetic flux; Tesla = flux DENSITY ($\\text{Wb/m}^2$); Henry = inductance; Farad = capacitance."
+        },
+        {
+          "id": "M1_G24",
+          "subject": "GA",
+          "topic": "General Science (Biology)",
+          "subTopic": "Algae and Nutrition",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which microscopic blue-green alga (cyanobacterium) is renowned as a single-cell dietary supplement exceptionally rich in protein?",
+          "opts": [
+            "Ulva",
+            "Sargassum",
+            "Spirulina",
+            "Laminaria"
+          ],
+          "ans": 2,
+          "sol": "Spirulina (Arthrospira) is a protein-rich cyanobacterium containing roughly 55-70% protein by dry weight, widely used as a nutritional supplement.",
+          "shortcut": "NCERT/SSC staple: Spirulina (and Chlorella) = high-protein single-cell food supplement (even used by space travellers)."
+        },
+        {
+          "id": "M1_G25",
+          "subject": "GA",
+          "topic": "Static GK (Sports)",
+          "subTopic": "Indian Tennis Firsts",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Who became the first Indian tennis player to win a Grand Slam title?",
+          "opts": [
+            "Leander Paes",
+            "Mahesh Bhupathi",
+            "Vijay Amritraj",
+            "Rohan Bopanna"
+          ],
+          "ans": 1,
+          "sol": "Mahesh Bhupathi became the first Indian to win a Grand Slam tennis title by capturing the 1997 French Open mixed doubles crown alongside Japan's Rika Hiraki.",
+          "shortcut": "Watch the Paes trap: Mahesh Bhupathi won first (1997 French Open Mixed Doubles with Rika Hiraki), before Paes won his first in 1999."
+        }
+      ]
+    },
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M1_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Markup and Single Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A retailer marks an article 50% above its cost price and allows a 20% discount on the marked price. What is the retailer's profit percentage?",
+          "opts": [
+            "15%",
+            "20%",
+            "25%",
+            "30%"
+          ],
+          "ans": 1,
+          "sol": "Let $\\text{CP} = 100$. Marked Price $= 100 \\times 1.50 = 150$. Selling Price after 20% discount $= 150 \\times 0.80 = 120$. Profit $= 120 - 100 = 20$, so Profit $\\% = 20\\%$.",
+          "shortcut": "Successive formula $x + y + \\frac{xy}{100}$: $50 - 20 - \\frac{1000}{100} = 20\\%$."
+        },
+        {
+          "id": "M1_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Quantity Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If the cost price of 15 pens is equal to the selling price of 12 pens, what is the profit percentage?",
+          "opts": [
+            "20%",
+            "22.5%",
+            "25%",
+            "30%"
+          ],
+          "ans": 2,
+          "sol": "Given $15 \\times \\text{CP} = 12 \\times \\text{SP} \\implies \\frac{\\text{SP}}{\\text{CP}} = \\frac{15}{12} = \\frac{5}{4}$. Therefore, $\\text{Profit}\\% = \\frac{5-4}{4} \\times 100 = 25\\%$.",
+          "shortcut": "Ratio flip: $\\text{CP}:\\text{SP} = 12:15 = 4:5$. Gain of 1 on 4 $= 25\\%$."
+        },
+        {
+          "id": "M1_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Equivalent Successive Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the single equivalent discount percentage equal to two successive discounts of 20% and 10%.",
+          "opts": [
+            "26%",
+            "28%",
+            "29%",
+            "30%"
+          ],
+          "ans": 1,
+          "sol": "For a base price of 100, price after 20% discount is 80, and after a further 10% discount is $80 \\times 0.90 = 72$. Net single discount $= 100 - 72 = 28\\%$.",
+          "shortcut": "Formula $a + b - \\frac{ab}{100}$: $20 + 10 - 2 = 28\\%$."
+        },
+        {
+          "id": "M1_Q04",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Salary Allocation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "An employee earns a monthly salary of Rs. 40,000. She spends 35% on rent, 25% on food, and saves Rs. 10,000. How much does she spend on other expenses?",
+          "opts": [
+            "Rs. 4,000",
+            "Rs. 5,000",
+            "Rs. 6,000",
+            "Rs. 8,000"
+          ],
+          "ans": 2,
+          "sol": "Rent $= 35\\%$ of $40,000 = 14,000$; Food $= 25\\%$ of $40,000 = 10,000$; Savings $= 10,000$. Sum $= 34,000$. Other expenses $= 40,000 - 34,000 = \\text{Rs. } 6,000$.",
+          "shortcut": "Rent + Food = 60%, Savings = Rs. 10,000 out of Rs. 40,000 = 25%. Remainder $= 100\\% - 85\\% = 15\\%$ of $40,000 = \\text{Rs. } 6,000$."
+        },
+        {
+          "id": "M1_Q05",
+          "subject": "Quant",
+          "topic": "Ratio and Ages",
+          "subTopic": "Equal Ratio Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "The present ages of A and B are in the ratio 5:7. Six years hence, the ratio of their ages will become 7:9. Find the present age of A.",
+          "opts": [
+            "12 years",
+            "15 years",
+            "18 years",
+            "21 years"
+          ],
+          "ans": 1,
+          "sol": "Let present ages be $5x$ and $7x$. Then $\\frac{5x+6}{7x+6} = \\frac{7}{9} \\implies 45x + 54 = 49x + 42 \\implies 4x = 12 \\implies x = 3$. Present age of A $= 5(3) = 15$ years.",
+          "shortcut": "Both terms increase equally by 2 ratio units (`5->7` and `7->9`). So $2\\text{ units} = 6\\text{ yrs} \\implies 1\\text{ unit} = 3\\text{ yrs} \\implies A = 5 \\times 3 = 15$ years."
+        },
+        {
+          "id": "M1_Q06",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "subTopic": "Capital-Time Profit Share",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "X and Y enter a business with capitals in the ratio 4:5. After 9 months, X withdraws his capital. If their final profit ratio is 3:5, for how many months was Y's capital invested?",
+          "opts": [
+            "10 months",
+            "11 months",
+            "12 months",
+            "15 months"
+          ],
+          "ans": 2,
+          "sol": "Using $\\frac{P_X}{P_Y} = \\frac{C_X \\times T_X}{C_Y \\times T_Y}$: $\\frac{3}{5} = \\frac{4 \\times 9}{5 \\times T_Y} \\implies 3 T_Y = 36 \\implies T_Y = 12$ months.",
+          "shortcut": "Since capital and profit both have 5 for Y, cancel 5 instantly: $\\frac{4 \\times 9}{T_Y} = 3 \\implies T_Y = 12$ months."
+        },
+        {
+          "id": "M1_Q07",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Dishonest Milkman",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A dishonest milkman adds water to pure milk, sells the mixture at the cost price of pure milk, and gains 25%. What is the percentage of water in the mixture?",
+          "opts": [
+            "16.67%",
+            "20%",
+            "25%",
+            "30%"
+          ],
+          "ans": 1,
+          "sol": "A 25% profit at cost price implies 25 units of free water are mixed with 100 units of milk (total 125 units). Percentage of water in mixture $= \\frac{25}{125} \\times 100 = 20\\%$.",
+          "shortcut": "Gain 25% $= \\frac{1}{4}$ means Water : Milk $= 1 : 4$. Water share of total mixture $= \\frac{1}{1+4} = \\frac{1}{5} = 20\\%$."
+        },
+        {
+          "id": "M1_Q08",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "subTopic": "Direct SI Evaluation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Calculate the simple interest on Rs. 15,000 invested at 8% per annum for 3.5 years.",
+          "opts": [
+            "Rs. 3,800",
+            "Rs. 4,000",
+            "Rs. 4,200",
+            "Rs. 4,500"
+          ],
+          "ans": 2,
+          "sol": "Using $SI = \\frac{P \\times R \\times T}{100}$: $SI = \\frac{15000 \\times 8 \\times 3.5}{100} = 150 \\times 28 = \\text{Rs. } 4,200$.",
+          "shortcut": "Combine rate and time first: $8\\% \\times 3.5 = 28\\%$. Compute $28 \\times 150 = 14 \\times 300 = \\text{Rs. } 4,200$."
+        },
+        {
+          "id": "M1_Q09",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "2-Year Annual Compounding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the compound interest on Rs. 12,000 at 10% per annum for 2 years, compounded annually.",
+          "opts": [
+            "Rs. 2,400",
+            "Rs. 2,520",
+            "Rs. 2,640",
+            "Rs. 2,700"
+          ],
+          "ans": 1,
+          "sol": "$A = 12000(1 + 0.10)^2 = 12000 \\times 1.21 = \\text{Rs. } 14,520$. Compound Interest $= 14,520 - 12,000 = \\text{Rs. } 2,520$.",
+          "shortcut": "Effective 2-year CI rate at 10% $= 10 + 10 + 1 = 21\\%$. Compute $21\\%$ of $12,000 = 2,400 + 120 = \\text{Rs. } 2,520$."
+        },
+        {
+          "id": "M1_Q10",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Two Workers Together",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A can complete a task in 12 days and B can complete the same task in 18 days. Working together, in how many days will they finish the task?",
+          "opts": [
+            "6.8 days",
+            "7.2 days",
+            "7.5 days",
+            "8.0 days"
+          ],
+          "ans": 1,
+          "sol": "Let total work $= \\text{LCM}(12, 18) = 36$ units. Efficiency of A $= 3$/day and B $= 2$/day. Combined efficiency $= 5$/day. Time $= \\frac{36}{5} = 7.2$ days.",
+          "shortcut": "Product-over-Sum formula: $\\frac{12 \\times 18}{12 + 18} = \\frac{216}{30} = 7.2$ days."
+        },
+        {
+          "id": "M1_Q11",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Train Crossing Platform",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A train 200 m long running at 72 km/h crosses a 240 m long platform. Find the time taken to cross the platform completely.",
+          "opts": [
+            "18 seconds",
+            "20 seconds",
+            "22 seconds",
+            "24 seconds"
+          ],
+          "ans": 2,
+          "sol": "Speed in m/s $= 72 \\times \\frac{5}{18} = 20$ m/s. Total distance covered $= 200 + 240 = 440$ m. Time $= \\frac{440}{20} = 22$ seconds.",
+          "shortcut": "$72\\text{ km/h} = 4 \\times 5 = 20\\text{ m/s}$. Total distance $= 200 + 240 = 440$ m. Time $= 440 / 20 = 22$ s."
+        },
+        {
+          "id": "M1_Q12",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Consecutive Odd Numbers",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "The average of seven consecutive odd numbers is 31. What is the largest of these seven numbers?",
+          "opts": [
+            "35",
+            "37",
+            "39",
+            "41"
+          ],
+          "ans": 1,
+          "sol": "For an odd count of consecutive odd integers, the average (31) is the middle (4th) term. Stepping up three odd integers gives $31 + 2(3) = 37$.",
+          "shortcut": "For $n$ consecutive odd numbers, largest $= \\text{Average} + (n - 1) = 31 + 6 = 37$."
+        },
+        {
+          "id": "M1_Q13",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Circle Chord Length",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a circle of radius 13 cm, a chord is located at a perpendicular distance of 5 cm from the centre. What is the length of the chord?",
+          "opts": [
+            "12 cm",
+            "18 cm",
+            "24 cm",
+            "26 cm"
+          ],
+          "ans": 2,
+          "sol": "Half-chord $= \\sqrt{r^2 - d^2} = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ cm. Since the perpendicular from the centre bisects the chord, full length $= 2 \\times 12 = 24$ cm.",
+          "shortcut": "Triplet $(5, 12, 13)$ gives half-chord $= 12$ cm -> double for full chord $= 24$ cm."
+        },
+        {
+          "id": "M1_Q14",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Common Tangents to Circles",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Two distinct coplanar circles have radii $r$ and $2r$, and the distance between their centres is $3r$. How many common tangents can be drawn to these two circles?",
+          "opts": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "ans": 2,
+          "sol": "Because the centre distance $d = 3r$ equals the sum of the radii $r + 2r$, the two circles touch each other externally at a single point, admitting exactly 3 common tangents.",
+          "shortcut": "Check $d$ vs $r_1 + r_2$: $3r = r + 2r$, so circles touch externally -> always exactly 3 common tangents (2 direct + 1 transverse)."
+        },
+        {
+          "id": "M1_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Incentre Angle Property",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In $\\triangle ABC$, the interior angle bisectors of $\\angle B$ and $\\angle C$ meet at point I. If $\\angle A = 56^\\circ$, what is the measure of $\\angle BIC$?",
+          "opts": [
+            "112 degrees",
+            "118 degrees",
+            "124 degrees",
+            "128 degrees"
+          ],
+          "ans": 1,
+          "sol": "In $\\triangle ABC$, $\\angle B + \\angle C = 180^\\circ - 56^\\circ = 124^\\circ$. In $\\triangle BIC$, $\\angle BIC = 180^\\circ - \\frac{\\angle B + \\angle C}{2} = 180^\\circ - 62^\\circ = 118^\\circ$.",
+          "shortcut": "Direct theorem: $\\angle BIC = 90^\\circ + \\frac{\\angle A}{2} = 90^\\circ + 28^\\circ = 118^\\circ$."
+        },
+        {
+          "id": "M1_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Complementary Angles",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Two complementary angles differ by 24 degrees. What are the measures of the two angles?",
+          "opts": [
+            "57 degrees, 33 degrees",
+            "54 degrees, 36 degrees",
+            "62 degrees, 28 degrees",
+            "60 degrees, 30 degrees"
+          ],
+          "ans": 0,
+          "sol": "Let the angles be $x$ and $y$ with $x + y = 90^\\circ$ and $x - y = 24^\\circ$. Adding yields $2x = 114^\\circ \\implies x = 57^\\circ$ and $y = 90^\\circ - 57^\\circ = 33^\\circ$.",
+          "shortcut": "Sum $= 90$, Diff $= 24$: Larger $= \\frac{90+24}{2} = 57$, Smaller $= \\frac{90-24}{2} = 33$."
+        },
+        {
+          "id": "M1_Q17",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Square Inscribed in Circle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the area of the largest square that can be inscribed inside a circle of radius 14 cm.",
+          "opts": [
+            "196 sq cm",
+            "294 sq cm",
+            "392 sq cm",
+            "784 sq cm"
+          ],
+          "ans": 2,
+          "sol": "The diagonal of the inscribed square equals the circle's diameter: $d = 2r = 28$ cm. Area of square $= \\frac{d^2}{2} = \\frac{28^2}{2} = \\frac{784}{2} = 392$ sq cm.",
+          "shortcut": "Area of inscribed square $= 2r^2 = 2(14^2) = 2(196) = 392$ sq cm."
+        },
+        {
+          "id": "M1_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Ratio of Cone Volumes",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two right circular cones have base radii in the ratio 2:3 and heights in the ratio 3:1. Find the ratio of their volumes.",
+          "opts": [
+            "2:3",
+            "3:4",
+            "4:3",
+            "4:9"
+          ],
+          "ans": 2,
+          "sol": "Since $V = \\frac{1}{3}\\pi r^2 h$, the ratio $\\frac{V_1}{V_2} = \\left(\\frac{r_1}{r_2}\\right)^2 \\left(\\frac{h_1}{h_2}\\right) = \\left(\\frac{2}{3}\\right)^2 \\left(\\frac{3}{1}\\right) = \\frac{4}{9} \\times 3 = \\frac{4}{3}$.",
+          "shortcut": "Volume $\\propto r^2 h$: $(2^2 \\times 3) : (3^2 \\times 1) = 12 : 9 = 4 : 3$."
+        },
+        {
+          "id": "M1_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Cylinder Volume from Base Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Calculate the volume of a right circular cylinder whose circular base area is 154 sq cm and whose height is 15 cm.",
+          "opts": [
+            "2,150 cu cm",
+            "2,310 cu cm",
+            "2,460 cu cm",
+            "2,540 cu cm"
+          ],
+          "ans": 1,
+          "sol": "Volume of a cylinder $= \\text{Base Area} \\times \\text{Height} = 154 \\times 15 = 2,310$ cu cm.",
+          "shortcut": "Do NOT find radius! Multiply directly: $154 \\times 15 = 1540 + 770 = 2,310$ cu cm."
+        },
+        {
+          "id": "M1_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Standard Angle Evaluation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If $2\\cos\\theta = \\sqrt{3}$ for an acute angle $\\theta$, find the exact value of $\\sin^2\\theta + \\tan^2\\theta$.",
+          "opts": [
+            "5/12",
+            "7/12",
+            "11/12",
+            "13/12"
+          ],
+          "ans": 1,
+          "sol": "From $2\\cos\\theta = \\sqrt{3}$, we obtain $\\cos\\theta = \\frac{\\sqrt{3}}{2}$, so acute angle $\\theta = 30^\\circ$. Thus $\\sin 30^\\circ = \\frac{1}{2}$ and $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$, yielding $\\sin^2 30^\\circ + \\tan^2 30^\\circ = \\frac{1}{4} + \\frac{1}{3} = \\frac{7}{12}$.",
+          "shortcut": "$\\cos\\theta = \\frac{\\sqrt{3}}{2} \\implies \\theta = 30^\\circ$. Plug directly: $(\\frac{1}{2})^2 + (\\frac{1}{\\sqrt{3}})^2 = \\frac{1}{4} + \\frac{1}{3} = \\frac{7}{12}$."
+        },
+        {
+          "id": "M1_Q21",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Shadow)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "When the angle of elevation of the Sun is 30 degrees, what is the length of the shadow cast on level ground by a 50 m tall vertical tower? (Take $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "28.87 m",
+            "50.00 m",
+            "86.60 m",
+            "100.00 m"
+          ],
+          "ans": 2,
+          "sol": "Let shadow length be $x$. In the right triangle, $\\tan 30^\\circ = \\frac{50}{x} \\implies \\frac{1}{\\sqrt{3}} = \\frac{50}{x} \\implies x = 50\\sqrt{3} = 50 \\times 1.732 = 86.60$ m.",
+          "shortcut": "At $30^\\circ$, shadow is $\\sqrt{3}$ times height: $50 \\times 1.732 = 100 \\times 0.866 = 86.60$ m."
+        },
+        {
+          "id": "M1_Q22",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Cubic Reciprocal Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "If $x + \\frac{1}{x} = 5$, find the value of $x^3 + \\frac{1}{x^3}$.",
+          "opts": [
+            "100",
+            "110",
+            "115",
+            "125"
+          ],
+          "ans": 1,
+          "sol": "Cubing $x + \\frac{1}{x} = 5$ gives $x^3 + \\frac{1}{x^3} + 3(x + \\frac{1}{x}) = 125 \\implies x^3 + \\frac{1}{x^3} = 125 - 15 = 110$.",
+          "shortcut": "Identity $k^3 - 3k = 5^3 - 3(5) = 125 - 15 = 110$."
+        },
+        {
+          "id": "M1_Q23",
+          "subject": "Quant",
+          "topic": "Number System and Simplification",
+          "subTopic": "Decimal Square Roots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Evaluate: $\\sqrt{0.16} + \\sqrt{0.64} + \\sqrt{1.44} + \\sqrt{0.0009}$",
+          "opts": [
+            "2.40",
+            "2.43",
+            "2.70",
+            "3.43"
+          ],
+          "ans": 1,
+          "sol": "Evaluating each square root: $\\sqrt{0.16}=0.4$, $\\sqrt{0.64}=0.8$, $\\sqrt{1.44}=1.2$, and $\\sqrt{0.0009}=0.03$. Summing gives $0.4 + 0.8 + 1.2 + 0.03 = 2.43$.",
+          "shortcut": "Halve the decimal places under each root: $0.4 + 0.8 + 1.2 + 0.03 = 2.43$."
+        },
+        {
+          "id": "M1_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Centroid of Triangle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the coordinates of the centroid of the triangle whose vertices are $A(3, 4)$, $B(7, -2)$, and $C(5, 7)$.",
+          "opts": [
+            "(5, 2)",
+            "(5, 3)",
+            "(4, 3)",
+            "(6, 3)"
+          ],
+          "ans": 1,
+          "sol": "Centroid $G = \\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right) = \\left(\\frac{3+7+5}{3}, \\frac{4-2+7}{3}\\right) = \\left(\\frac{15}{3}, \\frac{9}{3}\\right) = (5, 3)$.",
+          "shortcut": "Average x's and y's separately: $x = 15/3 = 5$, $y = 9/3 = 3$ -> $(5, 3)$."
+        },
+        {
+          "id": "M1_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Standalone Table Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Monthly product sales (in units) across five retail stores are: Store A = 120, Store B = 150, Store C = 180, Store D = 90, Store E = 60. What percentage of total combined sales came from Store C and Store D together?",
+          "opts": [
+            "40%",
+            "42%",
+            "45%",
+            "48%"
+          ],
+          "ans": 2,
+          "sol": "Total sales $= 120 + 150 + 180 + 90 + 60 = 600$ units. Combined sales of C and D $= 180 + 90 = 270$ units. Share $= \\frac{270}{600} \\times 100 = 45\\%$.",
+          "shortcut": "Divide everything by 30 mentally: `4, 5, 6, 3, 2` (total = 20). C+D = `6+3 = 9`. $\\frac{9}{20} = 45\\%$."
+        }
+      ]
+    },
+    {
+      "name": "English Comprehension",
+      "subject": "English",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "M1_E01",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Verb Form and Context",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the most appropriate option to fill in blank (1) of passage M1_CLOZE_1.",
+          "opts": [
+            "transform",
+            "transforming",
+            "transformed",
+            "transforms"
+          ],
+          "ans": 2,
+          "sol": "In Present Perfect Active voice ('have' + adverb + V3), the past participle 'transformed' is grammatically mandatory.",
+          "shortcut": "Auxiliary 'have' strictly takes Past Participle (V3): 'have quietly transformed'.",
+          "passage": {
+            "id": "M1_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Decentralized solar microgrids in rural craft clusters",
+            "text": "Over the past five years, decentralized solar microgrids have quietly (1)________ rural craft workshops across eastern India. Previously, frequent voltage drops forced weavers and potters to halt production after dusk or rely (2)________ costly diesel generators. Today, community-managed solar panels supply (3)________ daytime electricity to power electric looms, cold-storage rooms, and grain mills. (4)________, local youth trained as grid technicians earn steady salaries by maintaining batteries and collecting digital tariff payments. By cutting fuel expenditure and extending working hours safely into the evening, clean microgrids help village cooperatives (5)________ both monthly household incomes and product quality without degrading local air."
+          }
+        },
+        {
+          "id": "M1_E02",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Fixed Preposition",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate option to fill in blank (2) of passage M1_CLOZE_1.",
+          "opts": [
+            "with",
+            "on",
+            "for",
+            "from"
+          ],
+          "ans": 1,
+          "sol": "The verb 'rely' collocates strictly with the preposition 'on' to express dependence ('rely on costly diesel generators').",
+          "shortcut": "Fixed phrasal collocation: 'rely ON' (or upon). Mark B instantly.",
+          "passage": {
+            "id": "M1_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Decentralized solar microgrids in rural craft clusters",
+            "text": "Over the past five years, decentralized solar microgrids have quietly (1)________ rural craft workshops across eastern India. Previously, frequent voltage drops forced weavers and potters to halt production after dusk or rely (2)________ costly diesel generators. Today, community-managed solar panels supply (3)________ daytime electricity to power electric looms, cold-storage rooms, and grain mills. (4)________, local youth trained as grid technicians earn steady salaries by maintaining batteries and collecting digital tariff payments. By cutting fuel expenditure and extending working hours safely into the evening, clean microgrids help village cooperatives (5)________ both monthly household incomes and product quality without degrading local air."
+          }
+        },
+        {
+          "id": "M1_E03",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Adjective",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate option to fill in blank (3) of passage M1_CLOZE_1.",
+          "opts": [
+            "erratic",
+            "reliable",
+            "fragile",
+            "obsolete"
+          ],
+          "ans": 1,
+          "sol": "The passage contrasts past power instability with steady solar supply; 'reliable' matches the positive context while 'erratic', 'fragile', and 'obsolete' contradict it.",
+          "shortcut": "Contrast cue: 'Previously frequent voltage drops' vs 'Today ...' demands a positive stability adjective -> 'reliable'.",
+          "passage": {
+            "id": "M1_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Decentralized solar microgrids in rural craft clusters",
+            "text": "Over the past five years, decentralized solar microgrids have quietly (1)________ rural craft workshops across eastern India. Previously, frequent voltage drops forced weavers and potters to halt production after dusk or rely (2)________ costly diesel generators. Today, community-managed solar panels supply (3)________ daytime electricity to power electric looms, cold-storage rooms, and grain mills. (4)________, local youth trained as grid technicians earn steady salaries by maintaining batteries and collecting digital tariff payments. By cutting fuel expenditure and extending working hours safely into the evening, clean microgrids help village cooperatives (5)________ both monthly household incomes and product quality without degrading local air."
+          }
+        },
+        {
+          "id": "M1_E04",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Discourse Connector",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate option to fill in blank (4) of passage M1_CLOZE_1.",
+          "opts": [
+            "However",
+            "Otherwise",
+            "Moreover",
+            "Conversely"
+          ],
+          "ans": 2,
+          "sol": "'Moreover' introduces a complementary supporting point (local employment), whereas 'However', 'Conversely', and 'Otherwise' signal contrast or negative condition.",
+          "shortcut": "Sentence adds a second positive benefit (youth jobs alongside workshop power) -> additive connector 'Moreover'.",
+          "passage": {
+            "id": "M1_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Decentralized solar microgrids in rural craft clusters",
+            "text": "Over the past five years, decentralized solar microgrids have quietly (1)________ rural craft workshops across eastern India. Previously, frequent voltage drops forced weavers and potters to halt production after dusk or rely (2)________ costly diesel generators. Today, community-managed solar panels supply (3)________ daytime electricity to power electric looms, cold-storage rooms, and grain mills. (4)________, local youth trained as grid technicians earn steady salaries by maintaining batteries and collecting digital tariff payments. By cutting fuel expenditure and extending working hours safely into the evening, clean microgrids help village cooperatives (5)________ both monthly household incomes and product quality without degrading local air."
+          }
+        },
+        {
+          "id": "M1_E05",
+          "subject": "English",
+          "topic": "Cloze Test",
+          "subTopic": "Contextual Verb",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Select the most appropriate option to fill in blank (5) of passage M1_CLOZE_1.",
+          "opts": [
+            "boost",
+            "curtail",
+            "abandon",
+            "delay"
+          ],
+          "ans": 0,
+          "sol": "The verb 'boost' (increase or improve) fits the positive economic impact on incomes and quality, while the other choices convey reduction or hindrance.",
+          "shortcut": "Positive outcome ('both monthly household incomes and product quality') eliminates three negative verbs (curtail, abandon, delay) -> 'boost'.",
+          "passage": {
+            "id": "M1_CLOZE_1",
+            "type": "CLOZE_TEST",
+            "theme": "Decentralized solar microgrids in rural craft clusters",
+            "text": "Over the past five years, decentralized solar microgrids have quietly (1)________ rural craft workshops across eastern India. Previously, frequent voltage drops forced weavers and potters to halt production after dusk or rely (2)________ costly diesel generators. Today, community-managed solar panels supply (3)________ daytime electricity to power electric looms, cold-storage rooms, and grain mills. (4)________, local youth trained as grid technicians earn steady salaries by maintaining batteries and collecting digital tariff payments. By cutting fuel expenditure and extending working hours safely into the evening, clean microgrids help village cooperatives (5)________ both monthly household incomes and product quality without degrading local air."
+          }
+        },
+        {
+          "id": "M1_E06",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Simple Past Active to Passive",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Convert into passive voice: 'The sudden storm uprooted three century-old banyan trees.'",
+          "opts": [
+            "Three century-old banyan trees are uprooted by the sudden storm.",
+            "Three century-old banyan trees were uprooted by the sudden storm.",
+            "Three century-old banyan trees had been uprooted by the sudden storm.",
+            "Three century-old banyan trees were being uprooted by the sudden storm."
+          ],
+          "ans": 1,
+          "sol": "Simple Past passive uses 'was/were + V3'. With plural subject 'three century-old banyan trees', the exact conversion is 'were uprooted by the sudden storm'.",
+          "shortcut": "Simple Past active (`uprooted`) -> plural Simple Past passive (`were uprooted`). Instant pick B."
+        },
+        {
+          "id": "M1_E07",
+          "subject": "English",
+          "topic": "Active-Passive Voice",
+          "subTopic": "Present Perfect Passive to Active",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Convert into active voice: 'The scholarship applications have been verified by the nodal officer.'",
+          "opts": [
+            "The nodal officer verified the scholarship applications.",
+            "The nodal officer has verified the scholarship applications.",
+            "The nodal officer had verified the scholarship applications.",
+            "The nodal officer is verifying the scholarship applications."
+          ],
+          "ans": 1,
+          "sol": "Converting Present Perfect Passive to Active retains the Present Perfect tense and agrees with the singular new subject 'The nodal officer': 'has verified'.",
+          "shortcut": "`have been verified` (Present Perfect Passive) -> singular agent `The nodal officer` + `has verified` (Present Perfect Active)."
+        },
+        {
+          "id": "M1_E08",
+          "subject": "English",
+          "topic": "Narration",
+          "subTopic": "Universal Truth Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Convert into indirect speech: The astronomy teacher said, 'The Earth revolves around the Sun.'",
+          "opts": [
+            "The astronomy teacher said that the Earth revolved around the Sun.",
+            "The astronomy teacher said that the Earth revolves around the Sun.",
+            "The astronomy teacher said that the Earth had revolved around the Sun.",
+            "The astronomy teacher told that the Earth revolves around the Sun."
+          ],
+          "ans": 1,
+          "sol": "When direct speech states a universal truth or scientific fact, the Simple Present verb ('revolves') remains unchanged in indirect speech even when the reporting verb ('said') is in the past tense.",
+          "shortcut": "Universal scientific facts NEVER backshift tense; also 'told' requires an object (kills D). Pick B."
+        },
+        {
+          "id": "M1_E09",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Comparative Preposition (Prefer)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Identify the segment with a grammatical error: 'Most commuters in this corridor (1) / prefer metro travel (2) / than driving through (3) / congested arterial roads. (4)'",
+          "opts": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "ans": 2,
+          "sol": "The verb 'prefer' takes the preposition 'to' when comparing two nouns or gerunds ('prefer metro travel to driving'). Replacing 'than' with 'to' corrects segment (3).",
+          "shortcut": "Classic SSC rule: 'prefer X TO Y', never 'prefer X than Y'. Spot 'than' in (3)."
+        },
+        {
+          "id": "M1_E10",
+          "subject": "English",
+          "topic": "Error Spotting",
+          "subTopic": "Distributive Pronoun Agreement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Identify the segment with a grammatical error: 'Each of the laboratory instruments (1) / were calibrated carefully (2) / before the annual inspection (3) / began on Monday. (4)'",
+          "opts": [
+            "(1)",
+            "(2)",
+            "(3)",
+            "(4)"
+          ],
+          "ans": 1,
+          "sol": "The distributive pronoun 'Each' is grammatically singular regardless of the plural noun inside the prepositional phrase 'of the laboratory instruments', so 'were calibrated' in segment (2) must be 'was calibrated'.",
+          "shortcut": "`Each of + plural noun` ALWAYS takes a SINGULAR verb (`was calibrated`, not `were`)."
+        },
+        {
+          "id": "M1_E11",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Adjective Preposition (Good At)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Improve the italicized segment: 'Rohan is remarkably *good in solving* spatial geometry puzzles.'",
+          "opts": [
+            "good at solving",
+            "good on solving",
+            "good to solve",
+            "No improvement required"
+          ],
+          "ans": 0,
+          "sol": "To express competence or skill in an activity, English requires the preposition 'at' after 'good' ('good at solving'), not 'in'.",
+          "shortcut": "Skill/proficiency idiom: 'good AT + gerund/noun' -> 'good at solving'."
+        },
+        {
+          "id": "M1_E12",
+          "subject": "English",
+          "topic": "Sentence Improvement",
+          "subTopic": "Present Perfect Continuous with Since",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Improve the italicized segment: 'My grandmother *is living in Shimla since* 1998.'",
+          "opts": [
+            "lived in Shimla since",
+            "has been living in Shimla since",
+            "was living in Shimla from",
+            "No improvement required"
+          ],
+          "ans": 1,
+          "sol": "An action that began at a specified past point ('since 1998') and continues into the present requires the Present Perfect Continuous tense: 'has been living in Shimla since 1998'.",
+          "shortcut": "Ongoing action + starting time marker `since 1998` = Present Perfect Continuous (`has been living`)."
+        },
+        {
+          "id": "M1_E13",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Sentence Clause Ordering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Rearrange P, Q, R, S into a coherent sentence: (P) during the monsoon season | (Q) timely drainage desilting | (R) prevents severe waterlogging | (S) across low-lying urban wards.",
+          "opts": [
+            "QRPS",
+            "QRSP",
+            "QPRS",
+            "PQRS"
+          ],
+          "ans": 1,
+          "sol": "Following standard English Subject-Verb-Object-Place-Time syntax yields: 'Timely drainage desilting (Q) prevents severe waterlogging (R) across low-lying urban wards (S) during the monsoon season (P).'",
+          "shortcut": "SVO spine: Subject Q ('timely drainage desilting') + Verb/Obj R ('prevents severe waterlogging') + Place S + Time P -> QRSP."
+        },
+        {
+          "id": "M1_E14",
+          "subject": "English",
+          "topic": "Para-Jumble (PQRS)",
+          "subTopic": "Paragraph Logical Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Arrange P, Q, R, S into a logical paragraph: (P) As a result, fresh produce reaches urban markets with far less spoilage. (Q) Cold-chain logistics plays a crucial role in modern agriculture. (R) Refrigerated trucks keep perishable fruits and vegetables at stable temperatures during transit. (S) This reduction in waste ultimately improves earnings for small farmers.",
+          "opts": [
+            "QRPS",
+            "QPRS",
+            "RQPS",
+            "QSPR"
+          ],
+          "ans": 0,
+          "sol": "Q introduces cold-chain logistics; R explains how refrigerated trucks operate; P links to R via 'As a result' describing reduced spoilage; S refers back to 'this reduction in waste' to conclude.",
+          "shortcut": "Topic intro Q -> mechanism R -> effect P ('As a result') -> final outcome S ('This reduction in waste') -> QRPS."
+        },
+        {
+          "id": "M1_E15",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "subTopic": "Articles",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Fill in the blanks: '________ apple fell from ________ old tree standing in ________ middle of the courtyard.'",
+          "opts": [
+            "A, the, the",
+            "An, the, the",
+            "An, a, an",
+            "The, an, a"
+          ],
+          "ans": 1,
+          "sol": "'An' precedes singular countable noun 'apple' starting with a vowel sound; definite article 'the' specifies both 'the old tree' and the fixed locative expression 'the middle of'.",
+          "shortcut": "Vowel sound 'apple' takes 'An' (kills A, D); fixed phrase 'in THE middle of' kills C -> Option B."
+        },
+        {
+          "id": "M1_E16",
+          "subject": "English",
+          "topic": "Fill in the Blanks",
+          "subTopic": "Prepositional Adjective",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Fill in the blank: 'Several undergraduate students are keenly interested ________ learning classical Sanskrit.'",
+          "opts": [
+            "for",
+            "in",
+            "on",
+            "about"
+          ],
+          "ans": 1,
+          "sol": "The adjective 'interested' strictly takes the preposition 'in' before a noun or gerund phrase.",
+          "shortcut": "Fixed grammar pair: 'interested IN + gerund' -> 'interested in learning'."
+        },
+        {
+          "id": "M1_E17",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Synonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate SYNONYM of the word ABSTRUSE.",
+          "opts": [
+            "Obvious",
+            "Obscure",
+            "Brief",
+            "Cheerful"
+          ],
+          "ans": 1,
+          "sol": "'Abstruse' means difficult to comprehend or obscure. 'Obscure' is its direct synonym, whereas 'Obvious' is an antonym.",
+          "shortcut": "Abstruse = hard to understand (abstract + obscure) -> synonym Obscure (Obvious is its antonym)."
+        },
+        {
+          "id": "M1_E18",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Synonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Select the most appropriate SYNONYM of the word SERENE.",
+          "opts": [
+            "Calm",
+            "Furious",
+            "Noisy",
+            "Anxious"
+          ],
+          "ans": 0,
+          "sol": "'Serene' means calm, peaceful, and untroubled, matching 'Calm' directly.",
+          "shortcut": "Polarity shortcut: Furious, Noisy, Anxious are all agitated/negative; only Calm matches positive SERENE."
+        },
+        {
+          "id": "M1_E19",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Antonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate ANTONYM of the word OBSOLETE.",
+          "opts": [
+            "Outdated",
+            "Archaic",
+            "Current",
+            "Antiquated"
+          ],
+          "ans": 2,
+          "sol": "'Obsolete' means no longer produced or used (out of date). Its direct antonym is 'Current'.",
+          "shortcut": "Odd-one-out trick: Outdated, Archaic, and Antiquated are all synonyms of Obsolete -> the sole opposite is Current."
+        },
+        {
+          "id": "M1_E20",
+          "subject": "English",
+          "topic": "Vocabulary",
+          "subTopic": "Antonym",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate ANTONYM of the word METICULOUS.",
+          "opts": [
+            "Careful",
+            "Thorough",
+            "Precise",
+            "Careless"
+          ],
+          "ans": 3,
+          "sol": "'Meticulous' denotes showing extreme attention to detail. Its direct antonym is 'Careless'.",
+          "shortcut": "Three synonyms (Careful, Thorough, Precise) leave only one opposite: Careless."
+        },
+        {
+          "id": "M1_E21",
+          "subject": "English",
+          "topic": "Idioms and Phrases",
+          "subTopic": "Idiom Meaning",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate meaning of the idiom: 'To face the music'.",
+          "opts": [
+            "To attend a classical concert",
+            "To accept the unpleasant consequences of one's actions",
+            "To compose a melody quickly",
+            "To escape punishment cleverly"
+          ],
+          "ans": 1,
+          "sol": "The idiom 'to face the music' means to confront and accept the unpleasant results, criticism, or punishment arising from one's actions.",
+          "shortcut": "Eliminate literal music distractors (A, C); 'face the music' = confront consequences (B)."
+        },
+        {
+          "id": "M1_E22",
+          "subject": "English",
+          "topic": "Idioms and Phrases",
+          "subTopic": "Idiom Meaning",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the most appropriate meaning of the idiom: 'A feather in one's cap'.",
+          "opts": [
+            "An achievement to be proud of",
+            "A trivial burden",
+            "A sudden financial loss",
+            "An unfair shortcut"
+          ],
+          "ans": 0,
+          "sol": "'A feather in one's cap' refers to a notable accomplishment or distinction that brings honour and pride.",
+          "shortcut": "Classic positive idiom (winning a prize/contract adds a feather to your cap) = A."
+        },
+        {
+          "id": "M1_E23",
+          "subject": "English",
+          "topic": "One-Word Substitution",
+          "subTopic": "Phobia Terminology",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the one-word substitute for: 'An extreme or pathological fear of open or crowded public spaces'.",
+          "opts": [
+            "Claustrophobia",
+            "Acrophobia",
+            "Agoraphobia",
+            "Hydrophobia"
+          ],
+          "ans": 2,
+          "sol": "'Agoraphobia' denotes the clinical fear of open or crowded public spaces from which escape feels difficult; 'Claustrophobia' is fear of enclosed spaces.",
+          "shortcut": "Greek root `agora` = open marketplace/public square -> Agoraphobia (Claustro = closed spaces, Acro = heights, Hydro = water)."
+        },
+        {
+          "id": "M1_E24",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "Identify Misspelt Word",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Identify the INCORRECTLY spelt word from the given options.",
+          "opts": [
+            "Benevolent",
+            "Beligerent",
+            "Bureaucracy",
+            "Bourgeois"
+          ],
+          "ans": 1,
+          "sol": "Option B omits the second 'l'; the correct English spelling is 'Belligerent' (hostile and aggressive). All other options are correctly spelt.",
+          "shortcut": "Root `belli-` (war, double 'l'): correct spelling is `Belligerent`, not `Beligerent`."
+        },
+        {
+          "id": "M1_E25",
+          "subject": "English",
+          "topic": "Spelling",
+          "subTopic": "Identify Correctly Spelt Word",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Select the CORRECTLY spelt word.",
+          "opts": [
+            "Acommodate",
+            "Accomodate",
+            "Accommodate",
+            "Acomodate"
+          ],
+          "ans": 2,
+          "sol": "'Accommodate' is spelt with double 'c' and double 'm' (A-c-c-o-m-m-o-d-a-t-e).",
+          "shortcut": "Mnemonic: 'Accommodate' is generous enough to hold TWO c's and TWO m's (`cc` + `mm`)."
+        }
+      ]
+    }
+  ]
+}

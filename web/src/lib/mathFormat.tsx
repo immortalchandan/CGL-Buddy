@@ -23,14 +23,97 @@ const UNIT_PROSE_SLASH_RE =
 
 // Single-token inline math primitives (radicals, superscripts, subscripts, var+digit, var_label)
 const ATOM_TOKEN_RE =
-  /(\\frac\{[^{}]+\}\{[^{}]+\}|√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+  /(√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+
+/** Finds matching closing brace `}` for `{` at `openIdx`. */
+function findMatchingBrace(text: string, openIdx: number): number {
+  if (text[openIdx] !== '{') return -1;
+  let depth = 0;
+  for (let i = openIdx; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+/** Converts LaTeX commands inside a math segment to clean Unicode + structural markers. */
+function normalizeLatexSymbols(raw: string): string {
+  return raw
+    .replace(/\\%/g, '%')
+    // Replace multi-letter arrows/relations BEFORE \left / \right so \leftrightarrow is never mangled!
+    .replace(/\\leftrightarrow\b/g, '↔')
+    .replace(/\\implies\b/g, '⇒')
+    .replace(/\\iff\b/g, '⇔')
+    .replace(/\\to\b/g, '→')
+    .replace(/\\rightarrow\b/g, '→')
+    .replace(/\\leftarrow\b/g, '←')
+    // Replace operators/symbols BEFORE stripping \text{...} so \text{J}\cdot\text{K}^{-1} yields J·K⁻¹ cleanly
+    .replace(/\\cdot\b/g, '·')
+    .replace(/\\times\b/g, '×')
+    .replace(/\\div\b/g, '÷')
+    .replace(/\\pm\b/g, '±')
+    .replace(/\\mp\b/g, '∓')
+    .replace(/\\text\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathbf\{([^{}]*)\}/g, '$1')
+    .replace(/\\textbf\{([^{}]*)\}/g, '$1')
+    .replace(/\\left(?![A-Za-z])\s*/g, '')
+    .replace(/\\right(?![A-Za-z])\s*/g, '')
+    .replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)')
+    .replace(/\\bmod\b/g, ' mod ')
+    .replace(/\\ge\b|\\geq\b/g, '≥')
+    .replace(/\\le\b|\\leq\b/g, '≤')
+    .replace(/\\neq\b|\\ne\b/g, '≠')
+    .replace(/\\approx\b/g, '≈')
+    .replace(/\\equiv\b/g, '≡')
+    .replace(/\\propto\b/g, '∝')
+    .replace(/\\parallel\b/g, '∥')
+    .replace(/\\perp\b/g, '⊥')
+    .replace(/\\sim\b/g, '∼')
+    .replace(/\\cong\b/g, '≅')
+    .replace(/\\triangle\b/g, '△')
+    .replace(/\\Delta\b/g, 'Δ')
+    .replace(/\\delta\b/g, 'δ')
+    .replace(/\\angle\b/g, '∠')
+    .replace(/\\degree\b|\^\s*\\circ|\^\{\\circ\}|\\circ\b/g, '°')
+    .replace(/\\cap\b/g, '∩')
+    .replace(/\\cup\b/g, '∪')
+    .replace(/\\in\b/g, '∈')
+    .replace(/\\subset\b/g, '⊂')
+    .replace(/\\pi\b/g, 'π')
+    .replace(/\\theta\b/g, 'θ')
+    .replace(/\\alpha\b/g, 'α')
+    .replace(/\\beta\b/g, 'β')
+    .replace(/\\gamma\b/g, 'γ')
+    .replace(/\\phi\b/g, 'φ')
+    .replace(/\\sum\b/g, 'Σ')
+    .replace(/\\infty\b/g, '∞')
+    .replace(/\\sin\b/g, 'sin')
+    .replace(/\\cos\b/g, 'cos')
+    .replace(/\\tan\b/g, 'tan')
+    .replace(/\\cot\b/g, 'cot')
+    .replace(/\\sec\b/g, 'sec')
+    .replace(/\\csc\b/g, 'cosec')
+    .replace(/\\log\b/g, 'log')
+    .replace(/\\,|\\;|\\!/g, ' ')
+    .replace(/\\quad\b/g, '  ')
+    .replace(/\\\{/g, '{')
+    .replace(/\\\}/g, '}')
+    // Preserve minus as true Unicode minus inside LaTeX expressions
+    .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1 − ')
+    .replace(/(^|[=,(:\[{])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1−');
+}
 
 /**
  * Normalizes plain-text ASCII math notations into crisp Unicode exam symbols
  * without mutating prose words, hyphenated terms, or URLs.
  */
 function normalizeMathSymbols(raw: string): string {
-  return raw
+  return normalizeLatexSymbols(raw)
     .replace(/\bpi\b/g, 'π')
     .replace(/\btheta\b/g, 'θ')
     .replace(/\balpha\b/g, 'α')
@@ -88,14 +171,11 @@ function isSimpleMathAtom(tok: string): boolean {
   if (!tok) return false;
   if (/^\d+(?:\.\d+)?%?$/.test(tok)) return true;
   if (/^\d+(?:\.\d+)?°$/.test(tok)) return true;
-  // Single math variable (optional sign/Σ prefix, optional digit/unicode power/subscript, optional ^exp)
   if (/^[+\-−]?Σ?[a-zA-Zπθ](?:[1-9]|_[a-zA-Z0-9]+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\^[0-9a-zA-Zφ]+)?%?$/.test(tok)) return true;
-  // Product of up to 3 single letters or number+var (e.g. 2xy, bc, ab, 100t, 2πr, CP, SP, MP, Time?)
   if (/^[+\-−]?\d*[a-zA-Zπθ]{1,3}[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:[1-9])?$/.test(tok)) {
     const bare = tok.replace(/^[+\-−]?\d+/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹1-9]/g, '');
     if (bare.length <= 1) return true;
     if (MATH_RATIO_WORDS.has(bare)) return true;
-    // Allow lowercase algebraic products like ab, bc, xy, rh, lbh
     if (bare.length <= 3 && /^[a-z]+$/.test(bare) && !/^(?:or|of|to|in|is|at|by|on|as|no|an|am|pm|vs|eg|ie|sin|cos|tan|cot|sec|log|min|max|hrs|day|yrs|per|for|the|and|not|odd)$/.test(bare)) {
       return true;
     }
@@ -105,11 +185,9 @@ function isSimpleMathAtom(tok: string): boolean {
 }
 
 function isSlashInsideUrlOrDate(text: string, slashIdx: number): boolean {
-  // Skip URLs (http://, https://, www.)
   const before = text.slice(Math.max(0, slashIdx - 40), slashIdx);
   if (/https?:\/\/\S*$|www\.\S*$/.test(before)) return true;
   if (text[slashIdx + 1] === '/' || text[slashIdx - 1] === '/') return true;
-  // Skip dates like 26/12/2026 or 12/05
   const surround = text.slice(Math.max(0, slashIdx - 4), Math.min(text.length, slashIdx + 7));
   if (/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(surround.replace(/^[^\d]+/, '')) && (text[slashIdx + 3] === '/' || text[slashIdx - 3] === '/' || text[slashIdx + 2] === '/' || text[slashIdx - 2] === '/')) {
     return true;
@@ -122,27 +200,68 @@ interface FractionSpan {
   end: number;
   num: string;
   den: string;
-  keepOuterParens?: boolean;
+}
+
+/** Finds next balanced LaTeX \frac{...}{...} OR \sqrt{...} command starting at or after fromIdx. */
+function findNextLatexStruct(
+  text: string,
+  fromIdx = 0
+):
+  | { kind: 'frac'; start: number; end: number; num: string; den: string }
+  | { kind: 'sqrt'; start: number; end: number; inner: string }
+  | null {
+  for (let i = fromIdx; i < text.length; i++) {
+    if (text[i] !== '\\') continue;
+    if (text.startsWith('\\frac', i)) {
+      let j = i + 5;
+      while (j < text.length && text[j] === ' ') j++;
+      if (text[j] !== '{') continue;
+      const numClose = findMatchingBrace(text, j);
+      if (numClose === -1) continue;
+      let k = numClose + 1;
+      while (k < text.length && text[k] === ' ') k++;
+      if (text[k] !== '{') continue;
+      const denClose = findMatchingBrace(text, k);
+      if (denClose === -1) continue;
+      return {
+        kind: 'frac',
+        start: i,
+        end: denClose + 1,
+        num: text.slice(j + 1, numClose).trim(),
+        den: text.slice(k + 1, denClose).trim(),
+      };
+    }
+    if (text.startsWith('\\sqrt', i)) {
+      let j = i + 5;
+      while (j < text.length && text[j] === ' ') j++;
+      if (text[j] !== '{') continue;
+      const close = findMatchingBrace(text, j);
+      if (close === -1) continue;
+      return {
+        kind: 'sqrt',
+        start: i,
+        end: close + 1,
+        inner: text.slice(j + 1, close).trim(),
+      };
+    }
+  }
+  return null;
 }
 
 function extractLeftOperand(text: string, endExclusive: number): { start: number; raw: string; stripped: string; wasGrouped: boolean } | null {
   let e = endExclusive;
-  // Trim trailing spaces before '/'
   while (e > 0 && text[e - 1] === ' ') e--;
   if (e === 0) return null;
 
-  // Case 1: grouped (...) or [...]
   const last = text[e - 1];
   if (last === ')' || last === ']') {
     const open = findMatchingOpen(text, e - 1);
     if (open === -1) return null;
-    // Allow optional preceding unary sign (+ / - / −) directly attached
     let start = open;
     if (start > 0 && (text[start - 1] === '−' || text[start - 1] === '+' || text[start - 1] === '-') && (start - 1 === 0 || /[\s=,(:\[]/.test(text[start - 2]))) {
       start--;
       return { start, raw: text.slice(start, e), stripped: text.slice(start, e), wasGrouped: false };
     }
-    // Check if it's a function call like n(n−3) or R·t(t−1) or √(...)
     if (open > 0 && /[a-zA-Z0-9·√]/.test(text[open - 1])) {
       let fs = open - 1;
       while (fs > 0 && /[a-zA-Z0-9·√^⁰¹²³⁴⁵⁶⁷⁸⁹_−]/.test(text[fs - 1])) fs--;
@@ -151,12 +270,10 @@ function extractLeftOperand(text: string, endExclusive: number): { start: number
     return { start: open, raw: text.slice(open, e), stripped: text.slice(open + 1, e - 1).trim(), wasGrouped: true };
   }
 
-  // Case 2: simple atom (digits, var, CP, x², L, 360°, Σx, etc.)
   let s = e;
   while (s > 0 && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹\^Σ_.]/.test(text[s - 1])) s--;
   if (s === e) return null;
   let tok = text.slice(s, e);
-  // Keep unary minus/plus attached if preceded by delimiter
   if (s > 0 && (text[s - 1] === '−' || text[s - 1] === '+') && (s - 1 === 0 || /[\s=,(:\[]/.test(text[s - 2]))) {
     tok = text[s - 1] + tok;
     s--;
@@ -166,16 +283,13 @@ function extractLeftOperand(text: string, endExclusive: number): { start: number
 
 function extractRightOperand(text: string, startInclusive: number): { end: number; raw: string; stripped: string; wasGrouped: boolean } | null {
   let s = startInclusive;
-  // Trim leading spaces after '/'
   while (s < text.length && text[s] === ' ') s++;
   if (s >= text.length) return null;
 
-  // Case 1: grouped (...) or [...]
   const first = text[s];
   if (first === '(' || first === '[') {
     const close = findMatchingClose(text, s);
     if (close === -1) return null;
-    // Allow trailing power directly attached to denominator e.g. (x+1)²
     let end = close + 1;
     let extraPower = '';
     while (end < text.length && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text[end])) {
@@ -188,18 +302,15 @@ function extractRightOperand(text: string, startInclusive: number): { end: numbe
     return { end: close + 1, raw: text.slice(s, close + 1), stripped: text.slice(s + 1, close).trim(), wasGrouped: true };
   }
 
-  // Case 2: simple atom
   let e = s;
   while (e < text.length && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹\^Σ_.]/.test(text[e])) e++;
-  // Trim trailing sentence dot like "18/5."
   while (e > s && text[e - 1] === '.') e--;
   if (e === s) return null;
   const tok = text.slice(s, e);
   return { end: e, raw: tok, stripped: tok, wasGrouped: false };
 }
 
-function isInsideRadicalOrLatexFrac(text: string, idx: number): boolean {
-  // Check if idx is inside √(...)
+function isInsideRadicalOrLatexBrace(text: string, idx: number): boolean {
   let depth = 0;
   for (let i = idx - 1; i >= 0; i--) {
     const ch = text[i];
@@ -212,10 +323,15 @@ function isInsideRadicalOrLatexFrac(text: string, idx: number): boolean {
       }
     }
   }
-  // Check if idx is inside \frac{...}{...}
-  const before = text.slice(Math.max(0, idx - 60), idx);
-  if (/\\frac\{[^{}]*(?:\{[^{}]*\}[^{}]*)?$/.test(before)) return true;
-  if (/\\frac\{[^{}]+\}\{[^{}]*$/.test(before)) return true;
+  let braceDepth = 0;
+  for (let i = idx - 1; i >= 0; i--) {
+    const ch = text[i];
+    if (ch === '}') braceDepth++;
+    else if (ch === '{') {
+      if (braceDepth === 0) return true;
+      braceDepth--;
+    }
+  }
   return false;
 }
 
@@ -223,9 +339,8 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
   for (let i = fromIdx; i < text.length; i++) {
     if (text[i] !== '/') continue;
     if (isSlashInsideUrlOrDate(text, i)) continue;
-    if (isInsideRadicalOrLatexFrac(text, i)) continue;
+    if (isInsideRadicalOrLatexBrace(text, i)) continue;
 
-    // Require consistent spacing around '/': avoid matching accidental prose like "foo / bar"
     const spacedLeft = i > 0 && text[i - 1] === ' ';
     const spacedRight = i + 1 < text.length && text[i + 1] === ' ';
     if (spacedLeft !== spacedRight) continue;
@@ -234,21 +349,17 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
     const right = extractRightOperand(text, i + 1);
     if (!left || !right) continue;
 
-    // Reject prose/unit slashes like "km/h", "54km/h", "Profit/Loss", "and/or"
     const combinedRaw = `${left.raw}/${right.raw}`.replace(/\s+/g, '');
     if (UNIT_PROSE_SLASH_RE.test(combinedRaw)) continue;
     if (!left.wasGrouped && /\d(?:km|cm|mm|m|ft|rs|hr|hrs|min|sec)$/i.test(left.stripped) && /^(?:h|hr|hrs|s|sec|min|kg|g|l|q|day|yr)$/i.test(right.stripped)) {
       continue;
     }
-    // Reject a/b/c chains (like dates)
     if (text[right.end] === '/' || (left.start > 0 && text[left.start - 1] === '/')) continue;
 
-    // Decide whether this slash is genuinely mathematical
     const leftOk = left.wasGrouped || /[=+\-−×·√]/.test(left.stripped) || isSimpleMathAtom(left.stripped);
     const rightOk = right.wasGrouped || /[=+\-−×·√]/.test(right.stripped) || isSimpleMathAtom(right.stripped);
     if (!leftOk || !rightOk) continue;
 
-    // Reject ungrouped word/word pairs like "Profit/Loss", "Pole/Man", "Cube/Sphere", "sin/cos"
     if (!left.wasGrouped && !right.wasGrouped) {
       const lWord = left.stripped.replace(/[+\-−]/g, '');
       const rWord = right.stripped.replace(/[+\-−]/g, '');
@@ -256,18 +367,18 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
       if (bothPlainAlpha && (lWord.length > 2 || rWord.length > 2)) {
         if (!MATH_RATIO_WORDS.has(lWord) && !MATH_RATIO_WORDS.has(rWord)) continue;
       }
-      // If spaced (" / "), only accept when at least one side is grouped or contains digits/math operators
       if (spacedLeft && !/\d|[+\-−×·√²³]/.test(left.stripped + right.stripped)) {
         if (!(MATH_RATIO_WORDS.has(lWord) && MATH_RATIO_WORDS.has(rWord))) continue;
       }
     }
 
-    // Never turn tiny currency units like "₹/L" into fractions
     if (!left.wasGrouped && /^[₹$]/.test(left.stripped)) continue;
-
-    // Guard against matching across a bare unbalanced paren/comma/semicolon/newline
+    // Skip cricket scorelines like 150/4 or 153/3 in overs/wicket prose
+    if (/^\d{2,3}$/.test(left.stripped) && /^(?:10|[0-9])$/.test(right.stripped)) {
+      const ctx = text.slice(Math.max(0, left.start - 36), Math.min(text.length, right.end + 36));
+      if (/\b(?:overs?|wickets?|chased|innings|all out|runs)\b/i.test(ctx)) continue;
+    }
     if (/\n/.test(left.stripped) || /\n/.test(right.stripped)) continue;
-    // Avoid ultra-long English sentences accidentally wrapped in parens
     if (left.stripped.length > 48 || right.stripped.length > 48) continue;
 
     return {
@@ -281,27 +392,13 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
 }
 
 function renderAtomTokens(text: string, depth: number): ReactNode {
-  if (!text || depth > 5) return text;
+  if (!text || depth > 6) return text;
   const parts = text.split(ATOM_TOKEN_RE);
   if (parts.length === 1) return text;
 
   return parts.map((part, idx) => {
     if (!part) return null;
 
-    // \frac{num}{den}
-    if (part.startsWith('\\frac{')) {
-      const m = part.match(/^\\frac\{([^{}]+)\}\{([^{}]+)\}$/);
-      if (m) {
-        return (
-          <span key={idx} className="math-frac">
-            <span className="math-frac-num">{renderInlineNodes(m[1], depth + 1)}</span>
-            <span className="math-frac-den">{renderInlineNodes(m[2], depth + 1)}</span>
-          </span>
-        );
-      }
-    }
-
-    // √(...) or √term with crisp textbook overline vinculum
     if (part.startsWith('√')) {
       const body = part.slice(1);
       const inner = body.startsWith('(') && body.endsWith(')') ? body.slice(1, -1) : body;
@@ -313,7 +410,6 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    // Superscript ^...
     if (part.startsWith('^')) {
       let exp = part.slice(1);
       if (exp.startsWith('{') && exp.endsWith('}')) exp = exp.slice(1, -1);
@@ -326,7 +422,6 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    // Explicit subscript _{...}
     if (part.startsWith('_{') && part.endsWith('}')) {
       return (
         <sub key={idx} className="math-sub">
@@ -335,7 +430,6 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    // Label subscript like R_avg, Speed_B, T_1
     const underMatch = part.match(/^([A-Za-z]{1,6})_([A-Za-z0-9]{1,4})$/);
     if (underMatch && SUB_WORD_VARS.has(underMatch[1])) {
       return (
@@ -346,7 +440,6 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    // Unicode subscripts ₀–₉ rendered with consistent baseline math styling
     if (/^[₀₁₂₃₄₅₆₇₈₉]+$/.test(part)) {
       const digits = part.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(ch)));
       return (
@@ -356,7 +449,6 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       );
     }
 
-    // Math variable + single digit subscript (e.g. x1 -> x₁, CP1 -> CP₁)
     const subMatch = part.match(/^([A-Za-z]+)([1-9])$/);
     if (subMatch && SUB_VARS.has(subMatch[1])) {
       const prevChunk = idx > 0 ? parts[idx - 1] ?? '' : '';
@@ -386,18 +478,53 @@ function findNextNestedRadical(text: string, fromIdx = 0): { start: number; end:
 }
 
 function renderInlineNodes(text: string, depth = 0): ReactNode {
-  if (!text || depth > 7) return text;
+  if (!text || depth > 8) return text;
 
   const nodes: ReactNode[] = [];
   let cursor = 0;
   let keyCounter = 0;
 
   while (cursor < text.length) {
-    const span = findNextFraction(text, cursor);
+    const ltx = findNextLatexStruct(text, cursor);
     const rad = findNextNestedRadical(text, cursor);
+    const span = findNextFraction(text, cursor);
 
-    // Handle whichever comes first: balanced nested √(...) OR stacked fraction
-    if (rad && (!span || rad.start < span.start)) {
+    // Pick whichever structural construct appears earliest
+    const candidates: Array<{ kind: 'ltx' | 'rad' | 'frac'; start: number }> = [];
+    if (ltx) candidates.push({ kind: 'ltx', start: ltx.start });
+    if (rad) candidates.push({ kind: 'rad', start: rad.start });
+    if (span) candidates.push({ kind: 'frac', start: span.start });
+    if (candidates.length === 0) {
+      nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor), depth + 1)}</span>);
+      break;
+    }
+    candidates.sort((a, b) => a.start - b.start);
+    const pick = candidates[0].kind;
+
+    if (pick === 'ltx' && ltx) {
+      if (ltx.start > cursor) {
+        nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor, ltx.start), depth + 1)}</span>);
+      }
+      if (ltx.kind === 'frac') {
+        nodes.push(
+          <span key={`lf-${keyCounter++}`} className="math-frac">
+            <span className="math-frac-num">{renderInlineNodes(ltx.num, depth + 1)}</span>
+            <span className="math-frac-den">{renderInlineNodes(ltx.den, depth + 1)}</span>
+          </span>
+        );
+      } else {
+        nodes.push(
+          <span key={`ls-${keyCounter++}`} className="math-radical">
+            <span className="math-radical-sign" aria-hidden="true">√</span>
+            <span className="math-radical-body">{renderInlineNodes(ltx.inner, depth + 1)}</span>
+          </span>
+        );
+      }
+      cursor = ltx.end;
+      continue;
+    }
+
+    if (pick === 'rad' && rad) {
       if (rad.start > cursor) {
         nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor, rad.start), depth + 1)}</span>);
       }
@@ -411,35 +538,113 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
       continue;
     }
 
-    if (!span) {
-      nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor), depth + 1)}</span>);
-      break;
+    if (span) {
+      if (span.start > cursor) {
+        nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor, span.start), depth + 1)}</span>);
+      }
+      nodes.push(
+        <span key={`f-${keyCounter++}`} className="math-frac">
+          <span className="math-frac-num">{renderInlineNodes(span.num, depth + 1)}</span>
+          <span className="math-frac-den">{renderInlineNodes(span.den, depth + 1)}</span>
+        </span>
+      );
+      cursor = span.end;
     }
-
-    if (span.start > cursor) {
-      nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor, span.start), depth + 1)}</span>);
-    }
-
-    nodes.push(
-      <span key={`f-${keyCounter++}`} className="math-frac">
-        <span className="math-frac-num">{renderInlineNodes(span.num, depth + 1)}</span>
-        <span className="math-frac-den">{renderInlineNodes(span.den, depth + 1)}</span>
-      </span>
-    );
-
-    cursor = span.end;
   }
 
   return nodes.length === 1 ? nodes[0] : nodes;
 }
 
+/** Splits inline backticks (`code`) and renders subtle monospace chips cleanly. */
+function renderInlineCodeAndMath(segment: string, baseKey: string): ReactNode {
+  const parts = segment.split(/(`[^`\n]{1,40}`)/g);
+  if (parts.length === 1) return renderInlineNodes(normalizeMathSymbols(segment), 0);
+  return parts.map((p, i) => {
+    if (p.length >= 2 && p.startsWith('`') && p.endsWith('`')) {
+      return (
+        <code
+          key={`${baseKey}-c-${i}`}
+          className="rounded border px-1 py-0.5 font-mono text-[0.9em]"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+        >
+          {p.slice(1, -1)}
+        </code>
+      );
+    }
+    if (!p) return null;
+    return <span key={`${baseKey}-t-${i}`}>{renderInlineNodes(normalizeMathSymbols(p), 0)}</span>;
+  });
+}
+
 /**
- * Safe React renderer for SSC CGL math equations, stacked textbook fractions,
- * radicals with vinculum bar, powers, and subscripts.
+ * Splits paired $...$ LaTeX math spans while leaving literal quoted '$' tokens
+ * (such as "'$' means ×") untouched as plain text.
+ */
+function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }> {
+  const out: Array<{ isMath: boolean; text: string }> = [];
+  let buf = '';
+  let i = 0;
+
+  while (i < input.length) {
+    const ch = input[i];
+    if (ch === '$') {
+      // Treat literal quoted symbol '$' or spaced binary operator ' $ ' as plain character
+      const prev = input[i - 1];
+      const next = input[i + 1];
+      if ((prev === "'" && next === "'") || (prev === '"' && next === '"') || (prev === ' ' && next === ' ')) {
+        buf += ch;
+        i++;
+        continue;
+      }
+      // Find matching closing '$' on same paragraph (not quoted, not spaced operator)
+      let close = -1;
+      for (let j = i + 1; j < input.length; j++) {
+        if (input[j] === '\n') break;
+        if (input[j] === '$') {
+          const cp = input[j - 1];
+          const cn = input[j + 1];
+          if ((cp === "'" && cn === "'") || (cp === '"' && cn === '"') || (cp === ' ' && cn === ' ')) continue;
+          close = j;
+          break;
+        }
+      }
+      if (close > i + 1) {
+        if (buf) {
+          out.push({ isMath: false, text: buf });
+          buf = '';
+        }
+        out.push({ isMath: true, text: input.slice(i + 1, close) });
+        i = close + 1;
+        continue;
+      }
+    }
+    buf += ch;
+    i++;
+  }
+  if (buf) out.push({ isMath: false, text: buf });
+  return out;
+}
+
+/**
+ * Safe React renderer for SSC CGL math equations, $...$ LaTeX, stacked textbook fractions,
+ * radicals with vinculum bar, powers, subscripts, and inline backtick tokens.
  * Zero dangerouslySetInnerHTML — readable across Dark, Paper, and Sepia themes.
  */
 export function renderMathText(input?: string | null): ReactNode {
   if (!input) return null;
-  const text = normalizeMathSymbols(String(input));
-  return renderInlineNodes(text, 0);
+  const raw = String(input);
+  const segs = splitDollarMath(raw);
+  if (segs.length === 1 && !segs[0].isMath) {
+    return renderInlineCodeAndMath(raw, 'm0');
+  }
+  return segs.map((seg, idx) => {
+    if (seg.isMath) {
+      return (
+        <span key={`lm-${idx}`} className="math-inline-latex">
+          {renderInlineNodes(normalizeLatexSymbols(seg.text), 0)}
+        </span>
+      );
+    }
+    return <span key={`tx-${idx}`}>{renderInlineCodeAndMath(seg.text, `tx-${idx}`)}</span>;
+  });
 }

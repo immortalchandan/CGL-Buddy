@@ -417,8 +417,8 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
           <div className="truncate text-[11px] opacity-90">{paper.title}</div>
         </div>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <div className="hidden items-center gap-0.5 rounded border border-white/25 p-0.5 sm:inline-flex" aria-label="Question text size">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <div className="inline-flex items-center gap-0.5 rounded border border-white/25 p-0.5" aria-label="Question text size">
             {([['sm', 'A−'], ['md', 'A'], ['lg', 'A+']] as const).map(([k, lbl]) => (
               <button
                 key={k}
@@ -543,12 +543,31 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+            {curQ?.passage && (
+              <div className="mb-4 max-h-56 overflow-y-auto rounded-lg border border-blue-200 bg-slate-50 p-3.5 text-slate-800 sm:max-h-64 sm:p-4">
+                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-blue-900">
+                  <span>{curQ.passage.type === 'CLOZE_TEST' ? 'Cloze Test Passage' : 'Reading Comprehension'}</span>
+                  {curQ.passage.theme && (
+                    <span className="font-medium normal-case tracking-normal text-slate-600">
+                      · {curQ.passage.theme}
+                    </span>
+                  )}
+                </div>
+                <p
+                  className={`whitespace-pre-line leading-relaxed ${
+                    fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-[13.5px] sm:text-[14px]'
+                  }`}
+                >
+                  {curQ.passage.text}
+                </p>
+              </div>
+            )}
             <p
               className={`mb-5 font-medium leading-relaxed text-slate-900 ${
                 fontScale === 'sm' ? 'text-[13.5px]' : fontScale === 'lg' ? 'text-[17.5px]' : 'text-[15px] sm:text-base'
               }`}
             >
-              {renderMathText(curQ?.q)}
+              {renderMathText(curQ?.passage ? curQ.q.replace(/\bpassage\s+[A-Z0-9]+_[A-Z0-9_]+\b/g, 'the passage above') : curQ?.q)}
             </p>
             <div className="space-y-2.5">
               {curQ?.opts.map((opt, oi) => {

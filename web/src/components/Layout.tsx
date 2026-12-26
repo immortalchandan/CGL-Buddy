@@ -21,6 +21,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { FocusTimer } from '@/components/FocusTimer';
 import { ShortcutModal } from '@/components/ShortcutModal';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
+import { loadMockIndex } from '@/lib/mockBuilder';
 import { getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -100,7 +101,22 @@ export function Layout() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mockCount, setMockCount] = useState<number | null>(null);
   const isOnline = useOnlineStatus();
+
+  useEffect(() => {
+    let alive = true;
+    loadMockIndex()
+      .then((list) => {
+        if (alive) setMockCount(list.length);
+      })
+      .catch(() => {
+        // leave null when offline before cache warm
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -352,7 +368,9 @@ export function Layout() {
             className="mt-2 flex items-center justify-between px-1.5 text-xs tabular-nums"
             style={{ color: 'var(--text-muted)' }}
           >
-            <span>v2 · 89 mocks</span>
+            <span>
+              {mockCount !== null ? `v2 · ${mockCount} ${mockCount === 1 ? 'mock' : 'mocks'}` : 'v2 · CGL 2027'}
+            </span>
             <span className="inline-flex items-center gap-1">
               <span
                 className="h-1.5 w-1.5 rounded-full"

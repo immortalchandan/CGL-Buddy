@@ -125,11 +125,11 @@ export function Dashboard() {
     const zeroStreakMistakes = shadows.filter((s) => (s.fixStreak ?? 0) === 0).length;
     const weakestQuant = weakTopics.find((w) => w.subject === 'Quant') ?? weakTopics[0] ?? null;
     const attemptedIds = new Set(mockHistory.map((m) => m.id).filter(Boolean));
-    let nextSprintLabel = 'Daily Quant Sprint 1';
-    for (let i = 1; i <= 25; i++) {
-      const id = `dq_2027_${String(i).padStart(2, '0')}`;
+    let nextSprintLabel = 'SSC CGL 2027 Tier\u2011I · Full Mock 01';
+    for (let i = 1; i <= 2; i++) {
+      const id = `cgl2027_t1_${String(i).padStart(2, '0')}`;
       if (!attemptedIds.has(id)) {
-        nextSprintLabel = `Daily Quant Sprint ${i}`;
+        nextSprintLabel = `SSC CGL 2027 Tier\u2011I · Full Mock ${String(i).padStart(2, '0')}`;
         break;
       }
     }
@@ -165,7 +165,7 @@ export function Dashboard() {
     }
     items.push({
       label: nextSprintLabel,
-      meta: '25 Qs · 15 min · Eduquity pattern',
+      meta: '100 Qs · 60 min · 4 locked sections',
       cta: 'Open Mocks',
       to: '/mocks',
       tone: 'accent',
