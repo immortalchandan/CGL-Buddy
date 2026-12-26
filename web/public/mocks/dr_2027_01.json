@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_01",
+  "title": "Daily Reasoning Set 01",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_01",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D1_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "One Common Face (Same Position)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two orientations of a six-faced cube numbered 21 to 26 are observed: Orientation 1 shows Top = 21, Front = 23, Right = 25; Orientation 2 shows Top = 21, Front = 26, Right = 24. Which number lies on the face opposite to 23?",
+          "opts": [
+            "22",
+            "24",
+            "25",
+            "26"
+          ],
+          "ans": 3,
+          "sol": "Keeping Top fixed at 21, Orientation 1 shows Front = 23 and Right = 25, while Orientation 2 shows Front = 26 and Right = 24 with no other face shared. Rotating the cube 180 degrees around the vertical axis keeps Top = 21 fixed and moves Back to Front and Left to Right, proving Back = 26 is opposite Front = 23.",
+          "shortcut": "Same-Position Common-Face Rule: the single common face (21) occupies the exact same position (Top) in both views, so matching positions are opposite each other! Front (23) is opposite Front (26), and Right (25) is opposite Right (24)."
+        },
+        {
+          "id": "D1_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Consecutive Squares Difference",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 13, 17, 26, 42, 67, ?",
+          "opts": [
+            "98",
+            "101",
+            "103",
+            "108"
+          ],
+          "ans": 2,
+          "sol": "Computing differences between adjacent terms: $17-13=4=2^2$, $26-17=9=3^2$, $42-26=16=4^2$, and $67-42=25=5^2$. The next difference is $6^2=36$, giving $67 + 36 = 103$.",
+          "shortcut": "Differences jump by consecutive squares: $+4 (2^2), +9 (3^2), +16 (4^2), +25 (5^2)$. Next jump $= +36 (6^2) \\implies 67 + 36 = 103$."
+        },
+        {
+          "id": "D1_R03",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Four-Letter Cyclic Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Select the letter-cluster that replaces the question mark (?): CWMZ, FUQY, ISUX, LQYW, ?",
+          "opts": [
+            "OOCV",
+            "ONCV",
+            "OOBV",
+            "POCV"
+          ],
+          "ans": 0,
+          "sol": "Positional shifts across consecutive clusters are $+3, -2, +4, -1$ cyclically: $L(12)+3=O(15)$, $Q(17)-2=O(15)$, $Y(25)+4=29 \\equiv C(3)$, and $W(23)-1=V(22)$, yielding OOCV.",
+          "shortcut": "Pattern $(+3, -2, +4, -1)$: 1st $L(12)+3=O(15)$ (kills D), 2nd $Q(17)-2=O(15)$ (kills B), 3rd $Y(25)+4=C(3)$ wrapping past Z (kills C) -> OOCV."
+        },
+        {
+          "id": "D1_R04",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Boundary Rank Mixed-Case Code",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'NATIONAL' is coded as '14atiONA12' and 'COMPUTER' is coded as '3ompUTE18'. How will 'SECURITY' be coded in that language?",
+          "opts": [
+            "19ecuRIT24",
+            "19ecuRIT25",
+            "19ECUriT25",
+            "18ecuRIT25"
+          ],
+          "ans": 1,
+          "sol": "The coding rule converts the first and last letters to their alphabetical positions (S=19, Y=25), writes positions 2 to 4 in lowercase (ecu), and writes positions 5 to 7 in uppercase (RIT), yielding 19ecuRIT25.",
+          "shortcut": "Slot mapping: 1st & 8th letters become alphabet numbers (`S=19`, `Y=25`, kills A & D); slots 2-4 lowercase (`ecu`) and slots 5-7 UPPERCASE (`RIT`, kills C) -> `19ecuRIT25`."
+        },
+        {
+          "id": "D1_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Progressive Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'SIGNAL' is coded as 'TKJRFR' and 'PLANET' is coded as 'QNDRJZ'. Following the exact same pattern, how is 'TARGET' coded?",
+          "opts": [
+            "UCUKJY",
+            "UCVKJZ",
+            "UCUKJZ",
+            "UBUKJZ"
+          ],
+          "ans": 2,
+          "sol": "Each letter shifts forward by its 1-based position index ($+1, +2, +3, +4, +5, +6$): T+1=U, A+2=C, R+3=U, G+4=K, E+5=J, T+6=Z, producing UCUKJZ.",
+          "shortcut": "Progressive shift $+1, +2, +3, +4, +5, +6$: check only positions 2, 3, and 6 to separate all four options! $A+2=C$ (kills D), $R+3=U$ (kills B), $T(20)+6=Z(26)$ (kills A) -> UCUKJZ."
+        },
+        {
+          "id": "D1_R06",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Number Set Relationship",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Select the number set that shares the exact same relationship as the two reference sets: (6, 9, 39) and (8, 12, 76).",
+          "opts": [
+            "(5, 8, 29)",
+            "(7, 11, 59)",
+            "(9, 10, 73)",
+            "(4, 13, 37)"
+          ],
+          "ans": 1,
+          "sol": "In both reference sets, the third number equals the product of the first two minus their sum: $6(9) - (6+9) = 54 - 15 = 39$ and $8(12) - (8+12) = 96 - 20 = 76$. Only Option B satisfies $7(11) - (7+11) = 77 - 18 = 59$.",
+          "shortcut": "Compare $a \\times b$ against $c$: $54 - 39 = 15 (=6+9)$, $96 - 76 = 20 (=8+12)$! Rule is $c = ab - (a+b)$. Test B: $77 - 18 = 59$!"
+        },
+        {
+          "id": "D1_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n-2)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three of the four number pairs follow the same mathematical rule and one is different. Identify the odd pair.",
+          "opts": [
+            "15, 195",
+            "18, 288",
+            "22, 440",
+            "24, 532"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : n(n-2)$: $15(13)=195$, $18(16)=288$, and $22(20)=440$. For Option D, $24(22)=528 \\neq 532$, making (24, 532) the odd pair.",
+          "shortcut": "Spot $n(n-2)$ quickly from `22, 440` ($22 \\times 20$). Check unit digit on D: $24 \\times 22$ must end in 8 (528), NOT 2 (532) -> Mark D."
+        },
+        {
+          "id": "D1_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Product-Plus-Sum Pattern",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "The numbers in the 3x3 matrix follow a consistent row-wise pattern. Find the missing number (?): Row 1 = [5, 4, 29]; Row 2 = [7, 3, 31]; Row 3 = [6, 8, ?].",
+          "opts": [
+            "58",
+            "60",
+            "62",
+            "64"
+          ],
+          "ans": 2,
+          "sol": "Each row obeys $c_3 = (c_1 \\times c_2) + (c_1 + c_2)$. Verify Row 1: $5(4) + 9 = 29$; Row 2: $7(3) + 10 = 31$. Applying to Row 3 yields $6(8) + (6+8) = 48 + 14 = 62$.",
+          "shortcut": "Add 1 to both left entries and multiply, then subtract 1: Row 1 $= 6 \\times 5 - 1 = 29$; Row 2 $= 8 \\times 4 - 1 = 31$; Row 3 $= 7 \\times 9 - 1 = 62$!"
+        },
+        {
+          "id": "D1_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In the 5-column table below, which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 8, 15, 6, 11]; Row 2: [6, 15, 30, 12, 19]; Row 3: [4, 13, 20, 8, 15]; Row 4: [7, 17, 35, 14, 25]; Row 5: [5, 14, 25, 10, 16].",
+          "opts": [
+            "Columns I, III and IV",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col III} = 5 \\times \\text{Col I}$ (15, 30, 20, 35, 25) and $\\text{Col IV} = 2 \\times \\text{Col I}$ (6, 12, 8, 14, 10), while Columns II and V show non-constant ratios. Thus Columns I, III, and IV are connected.",
+          "shortcut": "From Row 1 (Col I = 3), exact multiples are Col III = 15 ($\\times 5$) and Col IV = 6 ($\\times 2$). Verify on Row 2 (6 -> 30, 12) and Row 4 (7 -> 35, 14) -> Columns I, III and IV."
+        },
+        {
+          "id": "D1_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Identify the option that is IDENTICAL to: 'Plot No. 84-D, Sector IV, Indirapuram Enclave, Ghaziabad (UP) - 201014'",
+          "opts": [
+            "Plot No. 84-D, Sector VI, Indirapuram Enclave, Ghaziabad (UP) - 201014",
+            "Plot No. 84-D, Sector IV, Indirapuram Enclave, Ghaziabad (UP) - 201041",
+            "Plot No. 84-D, Sector IV, Indrapuram Enclave, Ghaziabad (UP) - 201014",
+            "Plot No. 84-D, Sector IV, Indirapuram Enclave, Ghaziabad (UP) - 201014"
+          ],
+          "ans": 3,
+          "sol": "Option A changes IV to VI, Option B transposes PIN 201014 to 201041, and Option C misspells Indirapuram as Indrapuram. Option D is identical character-for-character.",
+          "shortcut": "High-yield scan (Roman numeral + PIN + locality spelling): A swaps `VI`, B swaps PIN `201041`, C drops `i` in `Indrapuram` -> only D matches."
+        },
+        {
+          "id": "D1_R11",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Cross-Product Code Consistency",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid examination hall codes follow the format A-B-C-D where $A \\times D = B \\times C$. Identify the INCONSISTENT code.",
+          "opts": [
+            "3-6-2-4",
+            "4-8-3-6",
+            "6-9-4-6",
+            "5-8-4-7"
+          ],
+          "ans": 3,
+          "sol": "Checking $A \\times D = B \\times C$: (A) $3(4)=6(2)=12$; (B) $4(6)=8(3)=24$; (C) $6(6)=9(4)=36$; (D) $5(7)=35$ while $8(4)=32$. Thus 5-8-4-7 violates the rule.",
+          "shortcut": "Compare outer product vs inner product: A ($12=12$), B ($24=24$), C ($36=36$), D ($5 \\times 7 = 35 \\neq 8 \\times 4 = 32$) -> Mark D."
+        },
+        {
+          "id": "D1_R12",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If '@' means $+$, '#' means $-$, '$' means $\\times$, and '%' means $\\div$, find the value of: [(132 % 11) $ (9 @ 6)] # [(17 $ 4) @ (84 % 12)].",
+          "opts": [
+            "95",
+            "100",
+            "105",
+            "115"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators produces $[(132 \\div 11) \\times (9 + 6)] - [(17 \\times 4) + (84 \\div 12)]$. By BODMAS: $[12 \\times 15] - [68 + 7] = 180 - 75 = 105$.",
+          "shortcut": "Evaluate the two main brackets independently: Left $= 12 \\times 15 = 180$; Right $= 68 + 7 = 75$. Subtract: $180 - 75 = 105$."
+        },
+        {
+          "id": "D1_R13",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Number Interchange Equation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which two numbers must be interchanged to make the following equation mathematically correct? $24 \\div 6 \\times 5 + 8 - 4 = 32$",
+          "opts": [
+            "6 and 4",
+            "5 and 8",
+            "6 and 8",
+            "4 and 8"
+          ],
+          "ans": 0,
+          "sol": "Interchanging 6 and 4 converts the left side to $24 \\div 4 \\times 5 + 8 - 6 = 6 \\times 5 + 8 - 6 = 30 + 2 = 32$ (True). Swaps B, C, and D yield 33, 17, and 16 respectively.",
+          "shortcut": "Current LHS $= 20 + 4 = 24$ (need $+8$ more). Swapping 6 down to 4 boosts $24 \\div 4 \\times 5 = 30$, plus $8 - 6 = 2$ -> $32$ on the very first check!"
+        },
+        {
+          "id": "D1_R14",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Three-Statement Positive-Negative Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Some trains are metros. 2. All metros are electric. 3. No electric is coal-powered. Conclusions: I. Some trains are electric. II. No metro is coal-powered. III. Some trains are not coal-powered.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusions I and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 3,
+          "sol": "Because some trains are metros and all metros are electric, those trains are electric (I follows). Since all metros are electric and no electric is coal-powered, no metro is coal-powered (II follows). Finally, the trains that are electric cannot be coal-powered, proving III.",
+          "shortcut": "Metros sit completely inside Electric, and Electric is disjoint from Coal -> so NO metro touches Coal (II TRUE). The slice of Trains overlapping Metros sits inside Electric (I TRUE) and therefore can never touch Coal (III TRUE) -> D."
+        },
+        {
+          "id": "D1_R15",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Merged Two-Statement Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statements: $J > K \\ge L = M$ and $N < O \\le M$. Conclusions: I. $J > O$; II. $K \\ge O$; III. $L < N$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Reversing $N < O \\le M$ to $M \\ge O > N$ and joining at $M$ gives $J > K \\ge L = M \\ge O > N$. Therefore $J > O$ (I) and $K \\ge O$ (II) are definitely true, whereas $L > N$ disproves $L < N$ (III).",
+          "shortcut": "Flip the second chain at M: $J > K \\ge L = M \\ge O > N$. Strict `>` between J and O -> I TRUE; only `>=` and `=` between K and O -> II TRUE; $L > N$ directly contradicts III -> A."
+        },
+        {
+          "id": "D1_R16",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Photograph Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Pointing to a man in a photograph, Priya (a woman) says, 'He is the father of the only son of my husband's mother.' How is the man in the photograph related to Priya?",
+          "opts": [
+            "Father",
+            "Husband",
+            "Father-in-law",
+            "Uncle"
+          ],
+          "ans": 2,
+          "sol": "The mother of Priya's husband has only one son, who must be Priya's husband himself. The father of Priya's husband is Priya's father-in-law.",
+          "shortcut": "Work from 'my' outward: `my husband's mother` = mother-in-law -> her `only son` = Priya's husband -> his `father` = Priya's Father-in-law (C)."
+        },
+        {
+          "id": "D1_R17",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Overlapping Minimum Total",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a straight row of students, Arjun is 18th from the left end and Bhavna is 22nd from the right end. If exactly 6 students sit between them, what is the MINIMUM possible number of students in the row?",
+          "opts": [
+            "30",
+            "32",
+            "34",
+            "46"
+          ],
+          "ans": 1,
+          "sol": "For minimum total count, Arjun and Bhavna overlap past each other (valid since $\\text{Between } 6 < \\min(18, 22) - 2$). $\\text{Minimum Total} = 18 + 22 - 6 - 2 = 32$. Checking: Arjun sits at 18 and Bhavna at $32 - 22 + 1 = 11$, leaving seats 12–17 (6 students) between them.",
+          "shortcut": "Minimum (overlapping) formula: $L + R - \\text{Between} - 2 = 18 + 22 - 6 - 2 = 32$! (Watch trap D = 46, which is the MAXIMUM non-overlapping count!)"
+        },
+        {
+          "id": "D1_R18",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Five Persons Facing South",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Five colleagues P, Q, R, S, and T sit in a straight row facing SOUTH: (1) P sits exactly in the middle. (2) Q sits immediately to the right of P. (3) R sits at an extreme end and is not adjacent to Q. (4) T sits immediately to the right of R. Who sits second to the right of T?",
+          "opts": [
+            "P",
+            "Q",
+            "S",
+            "R"
+          ],
+          "ans": 1,
+          "sol": "Label seats 1 (West) to 5 (East). Because everyone faces South, a person's right is toward slot 1 (lower index). Clue 1 fixes P=3; Clue 2 fixes Q=2; Clue 3 excludes R from slot 1 (adjacent to Q), locking R=5; Clue 4 sets T=4; S takes slot 1. Arrangement: S(1)-Q(2)-P(3)-T(4)-R(5). Second to the right of T(4) is slot $4 - 2 = 2$, occupied by Q.",
+          "shortcut": "Facing SOUTH flips left/right (their RIGHT goes LEFT on paper!). Place P=3 -> Q=2 (left of P on paper) -> R at extreme end away from Q forces R=5 -> T immediately right of R (left on paper) forces T=4 -> S=1. Row: `S-Q-P-T-R`. 2nd right of T(4) moves 2 slots left -> Q(2)!"
+        },
+        {
+          "id": "D1_R19",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Shortest Distance and Direction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Ananya walks 12 m North from her home, turns right and walks 9 m, turns right again and walks 4 m, and finally turns left and walks 6 m. What is the shortest distance and direction of her final point from her home?",
+          "opts": [
+            "15 m, North-East",
+            "17 m, North-East",
+            "17 m, North-West",
+            "19 m, East"
+          ],
+          "ans": 1,
+          "sol": "Tracking displacements along North-South and East-West axes: $+12$ m North, $+9$ m East, $-4$ m South, and $+6$ m East. Net displacement is $8$ m North and $15$ m East. Shortest distance $= \\sqrt{8^2 + 15^2} = \\sqrt{289} = 17$ m in the North-East direction.",
+          "shortcut": "Skip drawing—use N-E-S-W ledger! North $= 12 - 4 = 8$ m; East $= 9 + 6 = 15$ m. Triplet $(8, 15, 17)$ gives 17 m North-East in 10 seconds!"
+        },
+        {
+          "id": "D1_R20",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Neither Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Among 140 office employees, 85 drink coffee, 70 drink tea, and 35 drink both. How many employees drink NEITHER coffee nor tea?",
+          "opts": [
+            "15",
+            "20",
+            "25",
+            "30"
+          ],
+          "ans": 1,
+          "sol": "By inclusion-exclusion, $n(C \\cup T) = n(C) + n(T) - n(C \\cap T) = 85 + 70 - 35 = 120$. Employees drinking neither $= 140 - 120 = 20$.",
+          "shortcut": "At-least-one $= 85 + 70 - 35 = 120$. Neither $= 140 - 120 = 20$."
+        },
+        {
+          "id": "D1_R21",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Non-Multiple-of-5 Minute Angle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "What is the smaller angle formed between the hour hand and the minute hand of a clock at 5:38 PM?",
+          "opts": [
+            "54 degrees",
+            "57 degrees",
+            "59 degrees",
+            "61 degrees"
+          ],
+          "ans": 2,
+          "sol": "At $H = 5$ and $M = 38$, the hour hand sits at $30(5) + 0.5(38) = 169^\\circ$ and the minute hand sits at $6(38) = 228^\\circ$. The smaller angle between them is $228^\\circ - 169^\\circ = 59^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M|$: $30(5) = 150$; $5.5(38) = 190 + 19 = 209$. Difference $= 209 - 150 = 59^\\circ$."
+        },
+        {
+          "id": "D1_R22",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Unit Price Profit Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A stationer buys 4 gel pens for Rs. 10 and sells 5 gel pens for Rs. 14. What is his exact gain or loss percentage?",
+          "opts": [
+            "10% gain",
+            "12% gain",
+            "12% loss",
+            "15% gain"
+          ],
+          "ans": 1,
+          "sol": "Cost price per pen $= \\frac{10}{4} = \\text{Rs. } 2.50$; selling price per pen $= \\frac{14}{5} = \\text{Rs. } 2.80$. Gain $\\% = \\frac{2.80 - 2.50}{2.50} \\times 100 = \\frac{0.30}{2.50} \\times 100 = 12\\%$ gain.",
+          "shortcut": "Cross-multiply `Qty-Price`: Buy 20 pens for $5 \\times 10 = \\text{Rs. } 50$; Sell 20 pens for $4 \\times 14 = \\text{Rs. } 56$. Gain of 6 on 50 $= 12\\%$ gain!"
+        },
+        {
+          "id": "D1_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: Following a citywide switch to LED street lighting, municipal electricity expenditure on public roads fell by 34% while night-time visibility improved markedly. Conclusions: I. LED street lights permanently eliminate all night-time traffic accidents. II. Adopting LED street lighting can help municipalities reduce road-electricity costs.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Improved visibility does not guarantee zero traffic accidents permanently (I fails). Because the switch cut municipal road power bills by 34%, Conclusion II logically follows.",
+          "shortcut": "Extreme claim 'permanently eliminate all' kills I immediately; hedged Conclusion II directly reflects the 34% cost drop -> B."
+        },
+        {
+          "id": "D1_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: To shorten queues at regional passport offices, the ministry has launched an online document pre-verification portal prior to in-person appointments. Assumptions: I. Pre-verifying documents online can reduce counter-processing time during in-person visits. II. Citizens across the country have no access to the internet.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "For the initiative to achieve its stated aim of cutting queues, online pre-verification must reduce counter time (I is implicit). Assumption II directly contradicts launching an online portal.",
+          "shortcut": "Launching an online pre-verification portal to shorten queues strictly assumes it speeds up counter processing (I) and assumes citizens CAN access the internet (killing II) -> A."
+        },
+        {
+          "id": "D1_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Team Fairness and Leave Conflict",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Two junior analysts on your team request leave on the exact same Friday immediately before a critical client audit, and approving both would leave the desk understaffed. As team lead, what is the most appropriate course of action?",
+          "opts": [
+            "Approve the request of whichever analyst is personally closer to you.",
+            "Reject both leave requests abruptly without asking why either analyst needs time off.",
+            "Speak privately with both analysts to assess urgency, review task coverage, and negotiate a fair solution such as staggered hours, emergency priority, or planned handoff.",
+            "Approve both leaves and postpone the client audit unilaterally without notifying senior management."
+          ],
+          "ans": 2,
+          "sol": "Fair operational leadership balances employee welfare against business continuity by privately assessing urgency and coordinating structured handoffs or staggered coverage transparently.",
+          "shortcut": "Eliminate favouritism (A), abrupt rigidity (B), and reckless abandonment (D); choose private urgency assessment plus collaborative coverage planning (C)."
+        }
+      ]
+    }
+  ]
+}

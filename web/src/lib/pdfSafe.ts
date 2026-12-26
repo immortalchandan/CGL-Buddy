@@ -16,7 +16,10 @@ function expandLatexFracs(input: string): string {
 function expandLatexSqrts(input: string): string {
   let out = input;
   for (let pass = 0; pass < 3; pass++) {
-    const next = out.replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)');
+    const next = out
+      .replace(/\\sqrt\[3\]\{([^{}]+)\}/g, 'cbrt($1)')
+      .replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, 'root_$1($2)')
+      .replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)');
     if (next === out) break;
     out = next;
   }
@@ -52,6 +55,7 @@ export function pdfSafe(raw: string): string {
     .replace(/\\left(?![A-Za-z])\s*/g, '')
     .replace(/\\right(?![A-Za-z])\s*/g, '')
     .replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)')
+    .replace(/\\pmod\s+([0-9a-zA-Z]+)/g, ' (mod $1)')
     .replace(/\\bmod\b/g, ' mod ')
     .replace(/\\ge\b|\\geq\b/g, '>=')
     .replace(/\\le\b|\\leq\b/g, '<=')
@@ -82,6 +86,9 @@ export function pdfSafe(raw: string): string {
     .replace(/\\tan\b/g, 'tan')
     .replace(/\\cot\b/g, 'cot')
     .replace(/\\sec\b/g, 'sec')
+    .replace(/\\csc\b/g, 'cosec')
+    .replace(/\\gcd\b/g, 'gcd')
+    .replace(/\\min\b/g, 'min')
     .replace(/\\log\b/g, 'log')
     .replace(/\\,/g, ' ')
     .replace(/`([^`\n]+)`/g, '$1')

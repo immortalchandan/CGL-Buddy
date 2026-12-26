@@ -73,13 +73,14 @@ export interface MockIndexEntry {
   tier?: TierMode;
   yearTag?: string;
   patternGroup?: string;
+  pairId?: string;
   file: string;
   curatedCount?: number;
 }
 
 let cachedIndex: MockIndexEntry[] | null = null;
 
-const MOCK_DATA_VERSION = 'v159';
+const MOCK_DATA_VERSION = 'v160';
 
 export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   if (cachedIndex) return cachedIndex;
@@ -179,6 +180,31 @@ export async function loadSectionalFromPaper(entry: MockIndexEntry, subject: str
     maxScore: sec.questions.length * full.pos,
     shiftTier: assignHiddenShift(`${full.id}_sec_${norm.toLowerCase()}`),
     sections: [sec],
+  };
+}
+
+/** Loads matching Reasoning + Quant standalone files together as a combined 50-Q · 30m locked-section paper. */
+export async function loadCombinedPair(pairId: string, label?: string): Promise<BuiltMockPaper> {
+  const index = await loadMockIndex();
+  const members = index.filter((p) => p.pairId === pairId);
+  if (members.length < 2) throw new Error(`Pair ${pairId} is incomplete`);
+  // Reasoning first, Quant second (authentic CGL section order)
+  const ordered = [...members].sort((a, b) =>
+    a.patternGroup === 'REA-SPRINT' ? -1 : b.patternGroup === 'REA-SPRINT' ? 1 : 0
+  );
+  const loaded = await Promise.all(ordered.map((m) => loadCuratedPaper(m)));
+  const sections = loaded.flatMap((p) => p.sections);
+  const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  const suffix = label ?? pairId.replace(/^qr_2027_/, 'Set ');
+  return {
+    id: pairId,
+    title: `Daily Quant & Reasoning · ${suffix}`,
+    tier: 'T1',
+    pos: 2,
+    neg: 0.5,
+    maxScore: totalQs * 2,
+    shiftTier: loaded[0]?.shiftTier ?? assignHiddenShift(pairId),
+    sections,
   };
 }
 

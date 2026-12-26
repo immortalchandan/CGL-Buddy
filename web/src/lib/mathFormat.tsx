@@ -83,6 +83,7 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\left(?![A-Za-z])\s*/g, '')
     .replace(/\\right(?![A-Za-z])\s*/g, '')
     .replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)')
+    .replace(/\\pmod\s+([0-9a-zA-Z]+)/g, ' (mod $1)')
     .replace(/\\bmod\b/g, ' mod ')
     .replace(/\\ge\b|\\geq\b/g, '≥')
     .replace(/\\le\b|\\leq\b/g, '≤')
@@ -103,12 +104,15 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\subset\b/g, '⊂')
     .replace(/\\sum\b/g, 'Σ')
     .replace(/\\infty\b/g, '∞')
+    .replace(/([0-9a-zA-Z])\\(sin|cos|tan|cot|sec|csc)\b/g, '$1 \\$2')
     .replace(/\\sin\b/g, 'sin')
     .replace(/\\cos\b/g, 'cos')
     .replace(/\\tan\b/g, 'tan')
     .replace(/\\cot\b/g, 'cot')
     .replace(/\\sec\b/g, 'sec')
     .replace(/\\csc\b/g, 'cosec')
+    .replace(/\\gcd\b/g, 'gcd')
+    .replace(/\\min\b/g, 'min')
     .replace(/\\log\b/g, 'log')
     .replace(/\\,|\\;|\\!/g, ' ')
     .replace(/\\quad\b/g, '  ')
@@ -219,7 +223,7 @@ function findNextLatexStruct(
   fromIdx = 0
 ):
   | { kind: 'frac'; start: number; end: number; num: string; den: string }
-  | { kind: 'sqrt'; start: number; end: number; inner: string }
+  | { kind: 'sqrt'; start: number; end: number; inner: string; index?: string }
   | null {
   for (let i = fromIdx; i < text.length; i++) {
     if (text[i] !== '\\') continue;
@@ -245,6 +249,15 @@ function findNextLatexStruct(
     if (text.startsWith('\\sqrt', i)) {
       let j = i + 5;
       while (j < text.length && text[j] === ' ') j++;
+      let rootIndex: string | undefined;
+      if (text[j] === '[') {
+        const idxClose = text.indexOf(']', j + 1);
+        if (idxClose !== -1 && idxClose - j <= 10) {
+          rootIndex = text.slice(j + 1, idxClose).trim();
+          j = idxClose + 1;
+          while (j < text.length && text[j] === ' ') j++;
+        }
+      }
       if (text[j] !== '{') continue;
       const close = findMatchingBrace(text, j);
       if (close === -1) continue;
@@ -253,6 +266,7 @@ function findNextLatexStruct(
         start: i,
         end: close + 1,
         inner: text.slice(j + 1, close).trim(),
+        index: rootIndex,
       };
     }
   }
@@ -526,6 +540,7 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
       } else {
         nodes.push(
           <span key={`ls-${keyCounter++}`} className="math-radical">
+            {ltx.index && <sup className="math-radical-index">{ltx.index}</sup>}
             <span className="math-radical-sign" aria-hidden="true">√</span>
             <span className="math-radical-body">{renderInlineNodes(ltx.inner, depth + 1)}</span>
           </span>

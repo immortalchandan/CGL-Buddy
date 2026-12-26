@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_01",
+  "title": "Daily Quant Set 01",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_01",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D1_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Reverse CP After Markup and Double Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "An article marked 50% above its cost price is sold for Rs. 1,632 after two successive discounts of 15% and 20%. Find the cost price of the article.",
+          "opts": [
+            "Rs. 1,500",
+            "Rs. 1,560",
+            "Rs. 1,600",
+            "Rs. 1,650"
+          ],
+          "ans": 2,
+          "sol": "Let cost price be $\\text{CP}$. Then $\\text{MP} = 1.50\\,\\text{CP}$, and $\\text{SP} = 1.50\\,\\text{CP} \\times 0.85 \\times 0.80 = 1.02\\,\\text{CP}$. Equating $1.02\\,\\text{CP} = 1,632$ gives $\\text{CP} = \\frac{1632}{1.02} = \\text{Rs. } 1,600$.",
+          "shortcut": "Chain factor from CP to SP: $\\frac{3}{2} \\times \\frac{17}{20} \\times \\frac{4}{5} = \\frac{51}{50} = 1.02$! Divide $1,632 / 1.02$: since $51 \\times 32 = 1632$, $\\text{CP} = 50 \\times 32 = \\text{Rs. } 1,600$!"
+        },
+        {
+          "id": "D1_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Dishonest Dealer Claiming Loss",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A dishonest grocer claims to sell rice at a 10% loss on cost price, but actually uses a 750 g weight instead of 1 kg. What is his exact net profit percentage?",
+          "opts": [
+            "15%",
+            "18%",
+            "20%",
+            "25%"
+          ],
+          "ans": 2,
+          "sol": "Let cost price of 1,000 g be Rs. 1,000 (Re. 1/g). At 10% stated loss, the grocer charges Rs. 900 while delivering 750 g (actual cost Rs. 750). Net profit $\\% = \\frac{900 - 750}{750} \\times 100 = \\frac{150}{750} \\times 100 = 20\\%$.",
+          "shortcut": "Chain ratios: $\\frac{9}{10} \\times \\frac{1000}{750} = \\frac{9}{10} \\times \\frac{4}{3} = \\frac{6}{5} = 1.20 \\implies 20\\%$ profit!"
+        },
+        {
+          "id": "D1_Q03",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Election Valid Votes Margin",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In an election between two candidates, 10% of registered voters did not cast their votes, and 10% of the votes cast were declared invalid. The winning candidate received 54% of the valid votes and won by a margin of 1,620 votes. Find the total number of registered voters.",
+          "opts": [
+            "20,000",
+            "24,000",
+            "25,000",
+            "28,000"
+          ],
+          "ans": 2,
+          "sol": "Let total registered voters be $N$. Votes cast $= 0.90N$, valid votes $= 0.90(0.90N) = 0.81N$. Winner gets 54% and loser gets 46% of valid votes (margin $= 8\\%$). Hence $0.08(0.81N) = 1,620 \\implies 0.0648N = 1,620 \\implies N = 25,000$.",
+          "shortcut": "One-line chain: $N \\times \\frac{9}{10} \\times \\frac{9}{10} \\times (54\\% - 46\\%) = 1620 \\implies N \\times \\frac{81}{100} \\times \\frac{8}{100} = 1620$. Spot $81 \\times 20 = 1620$ immediately! Thus $N = \\frac{20 \\times 10000}{8} = 25,000$!"
+        },
+        {
+          "id": "D1_Q04",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Price-Consumption Expenditure Cap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "The price of cooking oil increases by 25%. If a household allows its monthly oil expenditure to rise by only 10%, by what percentage must it reduce its consumption?",
+          "opts": [
+            "10%",
+            "12%",
+            "14%",
+            "15%"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Expenditure} = \\text{Price} \\times \\text{Consumption}$: $1.10 = 1.25 \\times (1 - c) \\implies 1 - c = \\frac{1.10}{1.25} = 0.88 \\implies c = 0.12 = 12\\%$ reduction.",
+          "shortcut": "Base-100 Shortcut: Price pushes cost `100 -> 125`, target budget is `110`. Cut `125 -> 110`: $\\frac{15}{125} \\times 100 = \\frac{3}{25} \\times 100 = 12\\%$!"
+        },
+        {
+          "id": "D1_Q05",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "subTopic": "Three-Partner Staggered Entry",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A starts a business with Rs. 40,000. Three months later, B joins with Rs. 50,000, and six months after the start, C joins with Rs. 60,000. Out of a total annual profit of Rs. 64,500, find B's share.",
+          "opts": [
+            "Rs. 21,000",
+            "Rs. 22,500",
+            "Rs. 24,000",
+            "Rs. 18,000"
+          ],
+          "ans": 1,
+          "sol": "Investment-time products are $A:B:C = (40000 \\times 12) : (50000 \\times 9) : (60000 \\times 6) = 480:450:360 = 16:15:12$ (total 43 parts). B's share $= \\frac{15}{43} \\times 64,500 = 15 \\times 1,500 = \\text{Rs. } 22,500$.",
+          "shortcut": "Drop four zeros on capitals and divide times by 3: A $= 4(4)=16$, B $= 5(3)=15$, C $= 6(2)=12$. Sum $= 43$ parts $= 64,500$ ($1\\text{ part} = 1,500$) -> B $= 15 \\times 1,500 = \\text{Rs. } 22,500$!"
+        },
+        {
+          "id": "D1_Q06",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Partial Removal and Water Replacement",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "A 70-litre vessel contains milk and water in the ratio 5:2. If 14 litres of the mixture is drawn off and replaced with 14 litres of pure water, what is the new ratio of milk to water?",
+          "opts": [
+            "3:2",
+            "4:3",
+            "5:3",
+            "7:5"
+          ],
+          "ans": 1,
+          "sol": "Initial quantities are $\\text{Milk} = 70 \\times \\frac{5}{7} = 50$ L and $\\text{Water} = 20$ L. Removing 14 L removes 10 L milk and 4 L water, leaving 40 L milk and 16 L water. Adding 14 L water gives 40 L milk and 30 L water, i.e., $4:3$.",
+          "shortcut": "Initial milk $= 50$ L. Removing 14 L out of 70 L removes $\\frac{1}{5}$ of the milk -> $50 \\times \\frac{4}{5} = 40$ L milk left (out of 70 L total) -> Water $= 30$ L -> Ratio `4:3`!"
+        },
+        {
+          "id": "D1_Q07",
+          "subject": "Quant",
+          "topic": "Simple Interest",
+          "subTopic": "Rate from Two Maturity Amounts",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A sum of money invested at simple interest amounts to Rs. 14,260 in 3 years and Rs. 16,100 in 5 years. Find the annual rate of simple interest.",
+          "opts": [
+            "7.5%",
+            "8.0%",
+            "8.5%",
+            "9.0%"
+          ],
+          "ans": 1,
+          "sol": "Difference between 5-year and 3-year amounts gives 2 years' SI $= 16,100 - 14,260 = \\text{Rs. } 1,840$, so annual SI $= \\text{Rs. } 920$. Principal $P = 14,260 - 3(920) = \\text{Rs. } 11,500$. Annual rate $R = \\frac{920}{11,500} \\times 100 = 8.0\\%$.",
+          "shortcut": "2-year SI $= 16,100 - 14,260 = 1,840 \\implies 1\\text{-year SI} = 920$. Principal $= 14,260 - 3(920) = 11,500$. Rate $= \\frac{920}{115} = 8\\%$ (check $115 \\times 8 = 920$)!"
+        },
+        {
+          "id": "D1_Q08",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Two-Year CI Minus SI Difference",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "The difference between compound interest (compounded annually) and simple interest on a certain sum at 12.5% per annum for 2 years is Rs. 250. Find the principal sum.",
+          "opts": [
+            "Rs. 12,800",
+            "Rs. 14,400",
+            "Rs. 16,000",
+            "Rs. 18,000"
+          ],
+          "ans": 2,
+          "sol": "For 2 years, $\\text{CI} - \\text{SI} = P\\left(\\frac{R}{100}\\right)^2$. Since $\\frac{12.5}{100} = \\frac{1}{8}$, $P \\times \\frac{1}{64} = 250 \\implies P = 250 \\times 64 = \\text{Rs. } 16,000$.",
+          "shortcut": "Fraction $12.5\\% = \\frac{1}{8}$. Two-year diff formula $P(\\frac{1}{8})^2 = 250 \\implies P = 250 \\times 64 = 1000 \\times 16 = \\text{Rs. } 16,000$!"
+        },
+        {
+          "id": "D1_Q09",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Efficiency Ratio",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Worker A is 40% more efficient than Worker B. Working together, they finish a project in 14 days. In how many days can Worker A alone finish the same project?",
+          "opts": [
+            "20 days",
+            "22 days",
+            "24 days",
+            "28 days"
+          ],
+          "ans": 2,
+          "sol": "Let B's efficiency be 5 units/day, so A's efficiency is $5 \\times 1.40 = 7$ units/day. Combined daily rate $= 12$ units/day, giving total work $= 12 \\times 14 = 168$ units. Time for A alone $= \\frac{168}{7} = 24$ days.",
+          "shortcut": "Efficiency ratio $A:B = 7:5$ (combined $= 12$). Total work $= 12 \\times 14$. Time for A alone $= \\frac{12 \\times 14}{7} = 12 \\times 2 = 24$ days!"
+        },
+        {
+          "id": "D1_Q10",
+          "subject": "Quant",
+          "topic": "Pipes and Cisterns",
+          "subTopic": "Two Inlets and Temporary Outlet",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Inlet Pipe A can fill a tank in 12 hours, Inlet Pipe B can fill it in 15 hours, and Outlet Pipe C can empty the full tank in 20 hours. All three pipes are opened together for 4 hours, after which Pipe C is closed. In how many TOTAL hours is the tank filled completely?",
+          "opts": [
+            "6 hours",
+            "7 hours",
+            "8 hours",
+            "9 hours"
+          ],
+          "ans": 2,
+          "sol": "With capacity 60 units, hourly rates are $A = +5, B = +4, C = -3$. Combined rate of all three $= 5+4-3 = +6$ units/h, filling $4 \\times 6 = 24$ units in 4 hours. Remaining $60 - 24 = 36$ units are filled by A and B together ($+9$ units/h) in $36 \\div 9 = 4$ hours. Total duration $= 4 + 4 = 8$ hours.",
+          "shortcut": "Tank $= \\text{LCM}(12,15,20) = 60$ units (rates $A=+5, B=+4, C=-3$). First 4 hrs at $+6$/hr fills 24 units; remaining 36 units at A+B ($+9$/hr) takes 4 more hrs -> Total $= 4 + 4 = 8$ hours!"
+        },
+        {
+          "id": "D1_Q11",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Circular Track Same vs Opposite Meeting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Two runners A and B start simultaneously from the same point on a 1,200 m circular track at speeds of 8 m/s and 4 m/s respectively. Find the difference between the times of their first meeting when running in the SAME direction versus OPPOSITE directions.",
+          "opts": [
+            "150 seconds",
+            "180 seconds",
+            "200 seconds",
+            "240 seconds"
+          ],
+          "ans": 2,
+          "sol": "When moving in the same direction, relative speed is $8 - 4 = 4$ m/s, so first meeting takes $\\frac{1200}{4} = 300$ s. When moving in opposite directions, relative speed is $8 + 4 = 12$ m/s, so first meeting takes $\\frac{1200}{12} = 100$ s. Difference $= 300 - 100 = 200$ seconds.",
+          "shortcut": "Same direction $= 1200 / (8-4) = 300$ s; Opposite direction $= 1200 / (8+4) = 100$ s. Difference $= 300 - 100 = 200$ s."
+        },
+        {
+          "id": "D1_Q12",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Weighted Sub-Group Alligation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A class of 60 students has an overall average test score of 72. If the boys average 68 and the girls average 78, how many girls are in the class?",
+          "opts": [
+            "20",
+            "24",
+            "28",
+            "36"
+          ],
+          "ans": 1,
+          "sol": "Let the number of girls be $g$ and boys be $60 - g$. Total score: $68(60 - g) + 78g = 72(60) \\implies 4080 + 10g = 4320 \\implies 10g = 240 \\implies g = 24$.",
+          "shortcut": "Alligation cross: Boys (68) & Girls (78) around 72 -> Ratio Boys : Girls $= (78-72) : (72-68) = 6 : 4 = 3 : 2$. Girls $= \\frac{2}{5}(60) = 24$."
+        },
+        {
+          "id": "D1_Q13",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "HCF-LCM Bounded Pair Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "The HCF and LCM of two positive integers are 16 and 240 respectively. If both numbers lie strictly between 40 and 90, find the sum of the two numbers.",
+          "opts": [
+            "112",
+            "128",
+            "144",
+            "160"
+          ],
+          "ans": 1,
+          "sol": "Write the numbers as $16a$ and $16b$ where $\\gcd(a, b) = 1$. Since $16ab = \\text{LCM} = 240$, $ab = 15$. Coprime pairs are $(1, 15)$ giving $(16, 240)$ and $(3, 5)$ giving $(48, 80)$. Both 48 and 80 lie between 40 and 90, so their sum is $48 + 80 = 128$.",
+          "shortcut": "Divide $\\text{LCM}/\\text{HCF} = 240/16 = 15$. Only non-trivial coprime split is $3 \\times 5$ -> Sum $= 16(3 + 5) = 16 \\times 8 = 128$!"
+        },
+        {
+          "id": "D1_Q14",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Quartic Reciprocal Evaluation",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If $x^2 - 5x + 1 = 0$, find the exact value of $x^4 + \\frac{1}{x^4}$.",
+          "opts": [
+            "525",
+            "527",
+            "529",
+            "531"
+          ],
+          "ans": 1,
+          "sol": "Dividing $x^2 - 5x + 1 = 0$ by $x$ gives $x + \\frac{1}{x} = 5$. Squaring once: $x^2 + \\frac{1}{x^2} = 5^2 - 2 = 23$. Squaring again: $x^4 + \\frac{1}{x^4} = 23^2 - 2 = 529 - 2 = 527$.",
+          "shortcut": "Divide by $x$: $x + \\frac{1}{x} = 5$. Double-step $k^2 - 2$: $5^2 - 2 = 23 \\to 23^2 - 2 = 529 - 2 = 527$!"
+        },
+        {
+          "id": "D1_Q15",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Sum of Perfect Squares Zero",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "If real numbers $a, b, c$ satisfy $a^2 + b^2 + c^2 = 2(a - 2b + 3c) - 14$, find the value of $(3a - b + 2c)$.",
+          "opts": [
+            "7",
+            "9",
+            "11",
+            "13"
+          ],
+          "ans": 2,
+          "sol": "Rearranging gives $(a^2 - 2a + 1) + (b^2 + 4b + 4) + (c^2 - 6c + 9) = 0 \\implies (a - 1)^2 + (b + 2)^2 + (c - 3)^2 = 0$. Since squares of real numbers are non-negative, $a = 1, b = -2, c = 3$. Thus $3a - b + 2c = 3 - (-2) + 6 = 11$.",
+          "shortcut": "Coefficient-Read Trick! Inside `2(a - 2b + 3c)`, the variable values ARE directly the coefficients: $a = 1, b = -2, c = 3$ (quick check $1^2+(-2)^2+3^2 = 14$!). Plug in: $3(1) - (-2) + 2(3) = 11$!"
+        },
+        {
+          "id": "D1_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Triangle Similarity and Trapezium Area",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In $\\triangle ABC$, segment DE is parallel to BC (with D on AB and E on AC) such that $AD:DB = 3:2$. If the area of trapezium DBCE is 64 sq cm, find the area of $\\triangle ADE$.",
+          "opts": [
+            "27 sq cm",
+            "32 sq cm",
+            "36 sq cm",
+            "45 sq cm"
+          ],
+          "ans": 2,
+          "sol": "Because $DE \\parallel BC$, $\\triangle ADE \\sim \\triangle ABC$ with scale ratio $\\frac{AD}{AB} = \\frac{3}{3+2} = \\frac{3}{5}$. Area ratio $= (\\frac{3}{5})^2 = \\frac{9}{25}$. Thus $\\frac{\\text{Area}(\\triangle ADE)}{\\text{Area}(DBCE)} = \\frac{9}{25-9} = \\frac{9}{16}$, giving $\\text{Area}(\\triangle ADE) = 64 \\times \\frac{9}{16} = 36$ sq cm.",
+          "shortcut": "Side ratio $AD:AB = 3:5 \\implies$ Area ratio $\\triangle ADE : \\triangle ABC = 9:25 \\implies$ Trapezium gets $25 - 9 = 16$ parts $= 64$ ($1\\text{ part} = 4$) -> $\\triangle ADE = 9 \\times 4 = 36$ sq cm!"
+        },
+        {
+          "id": "D1_Q17",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Alternate Segment and Cyclic Quadrilateral",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Line PQ is tangent to a circle at point A and AB is a chord of the circle. Point C lies on the major arc AB and point D lies on the minor arc AB. If the acute angle between chord AB and tangent ray AQ on the minor-arc side is $\\angle BAQ = 58^\\circ$, find the measure of $\\angle ADB$.",
+          "opts": [
+            "58 degrees",
+            "116 degrees",
+            "122 degrees",
+            "132 degrees"
+          ],
+          "ans": 2,
+          "sol": "By the Alternate Segment Theorem, the acute angle between tangent AQ and chord AB equals the inscribed angle in the alternate (major) segment: $\\angle ACB = 58^\\circ$. Since A, C, B, D lie on the circle in order forming cyclic quadrilateral ACBD, $\\angle ADB = 180^\\circ - \\angle ACB = 180^\\circ - 58^\\circ = 122^\\circ$.",
+          "shortcut": "Alternate Segment Theorem sets major-arc angle $\\angle ACB = 58^\\circ$. Opposite angle in cyclic quad ACBD $= 180^\\circ - 58^\\circ = 122^\\circ$!"
+        },
+        {
+          "id": "D1_Q18",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Regular Polygon Diagonals",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Each interior angle of a regular polygon exceeds its exterior angle by 108 degrees. How many diagonals does the polygon have?",
+          "opts": [
+            "27",
+            "30",
+            "35",
+            "44"
+          ],
+          "ans": 2,
+          "sol": "Since interior and exterior angles are supplementary, $I + E = 180^\\circ$ and $I - E = 108^\\circ$, yielding $E = 36^\\circ$. Number of sides $n = \\frac{360^\\circ}{36^\\circ} = 10$. Number of diagonals $= \\frac{n(n-3)}{2} = \\frac{10 \\times 7}{2} = 35$.",
+          "shortcut": "$I + E = 180^\\circ, I - E = 108^\\circ \\implies E = \\frac{72^\\circ}{2} = 36^\\circ \\implies n = \\frac{360}{36} = 10$. Diagonals $= \\frac{10 \\times 7}{2} = 35$."
+        },
+        {
+          "id": "D1_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Annular Circular Path Costing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A circular park of radius 21 m is surrounded externally by a uniform 7 m wide walking path. Find the cost of paving the path at Rs. 25 per sq m. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "Rs. 24,750",
+            "Rs. 26,400",
+            "Rs. 26,950",
+            "Rs. 28,250"
+          ],
+          "ans": 2,
+          "sol": "Inner radius $r = 21$ m and outer radius $R = 21 + 7 = 28$ m. Area of path $= \\pi(R^2 - r^2) = \\frac{22}{7}(28+21)(28-21) = \\frac{22}{7}(49)(7) = 1,078$ sq m. Paving cost $= 1,078 \\times 25 = \\text{Rs. } 26,950$.",
+          "shortcut": "Use $(R+r)(R-r)$ immediately: $\\frac{22}{7}(49)(7) = 22 \\times 49 = 1,078$ sq m. Multiply by $25 = \\frac{100}{4}$: $107800 / 4 = \\text{Rs. } 26,950$!"
+        },
+        {
+          "id": "D1_Q20",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Combined Cone and Hemisphere TSA",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A solid toy consists of a right circular cone mounted directly on a hemisphere of common radius 7 cm. If the total height of the toy is 31 cm, find its total surface area. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "792 sq cm",
+            "836 sq cm",
+            "858 sq cm",
+            "924 sq cm"
+          ],
+          "ans": 2,
+          "sol": "Height of cone $h = 31 - 7 = 24$ cm, so slant height $l = \\sqrt{7^2 + 24^2} = 25$ cm. Exposed surface area $= \\text{CSA}(\\text{cone}) + \\text{CSA}(\\text{hemisphere}) = \\pi r l + 2\\pi r^2 = \\frac{22}{7}(7)(25 + 14) = 22 \\times 39 = 858$ sq cm.",
+          "shortcut": "Cone height $= 31 - 7 = 24$ cm -> triplet $(7, 24, 25)$ gives slant height $l = 25$ cm! $\\text{TSA} = \\pi r(l + 2r) = 22(25 + 14) = 22 \\times 39 = 858$ sq cm (check div by 11!)."
+        },
+        {
+          "id": "D1_Q21",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Pythagorean Coefficient Linear Form",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If $3\\sin\\theta + 4\\cos\\theta = 5$ for an acute angle $\\theta$, find the exact value of $(\\tan\\theta + \\sec\\theta)$.",
+          "opts": [
+            "1.5",
+            "2.0",
+            "2.5",
+            "3.0"
+          ],
+          "ans": 1,
+          "sol": "Dividing by 5 gives $\\frac{3}{5}\\sin\\theta + \\frac{4}{5}\\cos\\theta = 1$. Comparing with $\\sin^2\\theta + \\cos^2\\theta = 1$ yields $\\sin\\theta = \\frac{3}{5}$ and $\\cos\\theta = \\frac{4}{5}$, so $\\tan\\theta = \\frac{3}{4}$ and $\\sec\\theta = \\frac{5}{4}$. Sum $= \\frac{8}{4} = 2.0$.",
+          "shortcut": "Pythagorean Triplet Shortcut: when $a\\sin\\theta + b\\cos\\theta = c$ with $a^2+b^2=c^2$, instantly read $\\sin\\theta = \\frac{3}{5}, \\cos\\theta = \\frac{4}{5}$! Hence $\\tan\\theta + \\sec\\theta = \\frac{3}{4} + \\frac{5}{4} = 2.0$!"
+        },
+        {
+          "id": "D1_Q22",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Shadow Extension)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "The shadow of a vertical tower standing on level ground increases by 40 m when the Sun's angle of elevation decreases from 60 degrees to 30 degrees. Find the height of the tower. (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "30.00 m",
+            "34.64 m",
+            "40.00 m",
+            "69.28 m"
+          ],
+          "ans": 1,
+          "sol": "Let height be $h$. Shadow difference $= h(\\cot 30^\\circ - \\cot 60^\\circ) = h(\\sqrt{3} - \\frac{1}{\\sqrt{3}}) = \\frac{2h}{\\sqrt{3}} = 40 \\implies h = 20\\sqrt{3} = 20(1.732) = 34.64$ m.",
+          "shortcut": "30-60 Triangle Ratio: horizontal gap $= 2$ units $= 40$ m ($1\\text{ unit} = 20$ m); vertical height $= \\sqrt{3}$ units $= 20\\sqrt{3} = 20(1.732) = 34.64$ m!"
+        },
+        {
+          "id": "D1_Q23",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "X-Intercept of Two-Point Line",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the x-intercept of the straight line passing through the points $(3, -2)$ and $(7, 6)$.",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 2,
+          "sol": "Slope $m = \\frac{6 - (-2)}{7 - 3} = \\frac{8}{4} = 2$. Line equation: $y - (-2) = 2(x - 3) \\implies y = 2x - 8$. Setting $y = 0$ yields $2x = 8 \\implies x = 4$.",
+          "shortcut": "Slope $m = \\frac{6 - (-2)}{7 - 3} = 2$. To climb from $y = -2$ to $y = 0$ ($\\Delta y = +2$) at slope 2 takes $\\Delta x = +1$: $x = 3 + 1 = 4$!"
+        },
+        {
+          "id": "D1_Q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Pie Chart Central Angle Difference",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A municipal budget of Rs. 7,20,000 is distributed in a pie chart across five heads: Infrastructure (108 degrees), Education (90 degrees), Health (72 degrees), Agriculture (54 degrees), and Administration (36 degrees). Find the difference between Infrastructure and Agriculture budgets.",
+          "opts": [
+            "Rs. 96,000",
+            "Rs. 1,08,000",
+            "Rs. 1,20,000",
+            "Rs. 1,44,000"
+          ],
+          "ans": 1,
+          "sol": "Difference in central angles $= 108^\\circ - 54^\\circ = 54^\\circ$. Budget difference $= \\frac{54}{360} \\times 7,20,000 = 54 \\times 2,000 = \\text{Rs. } 1,08,000$.",
+          "shortcut": "$360^\\circ = \\text{Rs. } 7,20,000 \\implies 1^\\circ = \\text{Rs. } 2,000$. Angle gap $= 108^\\circ - 54^\\circ = 54^\\circ \\implies 54 \\times 2,000 = \\text{Rs. } 1,08,000$!"
+        },
+        {
+          "id": "D1_Q25",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "subTopic": "Mean, Median and Mode Combined",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "For the 11 observations {14, 18, 22, 16, 25, 18, 30, 19, 24, 18, 27}, calculate the exact value of (Mean + Median - Mode).",
+          "opts": [
+            "20",
+            "21",
+            "22",
+            "24"
+          ],
+          "ans": 2,
+          "sol": "Sorted list: 14, 16, 18, 18, 18, 19, 22, 24, 25, 27, 30. Sum $= 231$, so $\\text{Mean} = \\frac{231}{11} = 21$. Middle (6th) value gives $\\text{Median} = 19$. Most frequent value gives $\\text{Mode} = 18$. Thus $\\text{Mean} + \\text{Median} - \\text{Mode} = 21 + 19 - 18 = 22$.",
+          "shortcut": "Mode pops out immediately (`18` appears 3 times). Mean deviation around 20: `-6,-2,+2,-4,+5,-2,+10,-1,+4,-2,+7` sums to $+11 / 11 = +1 \\implies \\text{Mean} = 21$. 6th smallest value (Median) $= 19$. Compute $21 + 19 - 18 = 22$!"
+        }
+      ]
+    }
+  ]
+}

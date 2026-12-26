@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_02",
+  "title": "Daily Reasoning Set 02",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_02",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D2_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Vowel-Cycle and Consonant-Shift Code",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a certain code language, 'PLANET' is coded as 'RNEPIV' and 'ORBITAL' is coded as 'UTDOVEN'. Following the exact same rule, how will 'MODULE' be coded?",
+          "opts": [
+            "OUFANI",
+            "OTFANI",
+            "OUFANJ",
+            "OUEANI"
+          ],
+          "ans": 0,
+          "sol": "In the code, each vowel moves to the next vowel in sequence (A->E->I->O->U->A) while each consonant advances by $+2$. For MODULE: M+2=O, O->U, D+2=F, U->A, L+2=N, E->I, producing OUFANI.",
+          "shortcut": "Vowels cycle to the NEXT vowel (`A->E->I->O->U->A`); consonants shift $+2$ (`M->O`, `D->F`, `L->N`). Check 2nd, 3rd, and 6th letters: `O->U` (kills B), `D+2=F` (kills D), `E->I` (kills C) -> `OUFANI`."
+        },
+        {
+          "id": "D2_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Split-Half Reversal with Opposite Shifts",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "In a certain code language, 'PROTOCOL' is coded as 'UPSQKNBN'. Using the exact same rule, how will 'STANDARD' be coded?",
+          "opts": [
+            "OBUUCQZC",
+            "OBUTCQZC",
+            "OBUTDRZD",
+            "NBUSCQZC"
+          ],
+          "ans": 1,
+          "sol": "Divide the 8-letter word into two 4-letter halves: reverse the first half and shift each letter $+1$ (PROT -> TORP -> UPSQ); reverse the second half and shift each letter $-1$ (OCOL -> LOCO -> KNBN). For STANDARD: STAN -> NATS (+1) -> OBUT; DARD -> DRAD (-1) -> CQZC, giving OBUTCQZC.",
+          "shortcut": "Split 8 letters into 4 + 4! First half `STAN` reversed (`NATS`) $+1 = \\text{OBUT}$ (kills A & D); second half `DARD` reversed (`DRAD`) $-1 = \\text{CQZC}$ (kills C) -> `OBUTCQZC`."
+        },
+        {
+          "id": "D2_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Doubling Plus Incremental Step",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Find the next number in the series: 7, 15, 32, 67, 138, ?",
+          "opts": [
+            "279",
+            "280",
+            "281",
+            "283"
+          ],
+          "ans": 2,
+          "sol": "Each term follows $a_{k+1} = 2a_k + k$: $7(2)+1=15$, $15(2)+2=32$, $32(2)+3=67$, $67(2)+4=138$, and $138(2)+5 = 276 + 5 = 281$.",
+          "shortcut": "Rule is $2n+1, 2n+2, 2n+3, 2n+4, 2n+5$: unit digit check $8 \\times 2 + 5 = 21$ (ends in 1) -> uniquely 281!"
+        },
+        {
+          "id": "D2_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 2, 81, 10, 64, 70, 49, 630, 36, ?",
+          "opts": [
+            "25",
+            "6300",
+            "6930",
+            "7560"
+          ],
+          "ans": 2,
+          "sol": "Even positions descend as squares ($9^2, 8^2, 7^2, 6^2$). Odd positions follow $2 \\times 5 = 10$, $10 \\times 7 = 70$, $70 \\times 9 = 630$, so the next odd-position term is $630 \\times 11 = 6930$.",
+          "shortcut": "Odd slots multiply by $5, 7, 9, 11$: $630 \\times 11 = 6300 + 630 = 6930$! (Don't fall for even-slot trap A = 25!)"
+        },
+        {
+          "id": "D2_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Repeating Cycle Blank Completion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Select the sequence of letters that, when placed sequentially in the blanks, completes a repeating pattern: m n _ q _ n p q m _ p q _ n p _",
+          "opts": [
+            "pmnmp",
+            "pmnmq",
+            "pnnmq",
+            "qmnmp"
+          ],
+          "ans": 1,
+          "sol": "Dividing the 16-character string into four 4-letter groups reveals the repeating unit `mnpq`: `mn[p]q | [m]npq | m[n]pq | [m]np[q]`. The missing sequence is `pmnmq`.",
+          "shortcut": "Count 16 total characters -> split into 4 blocks of 4: `mn_q | _npq | m_pq | _np_`. Every block is `mnpq`, reading blanks straight off as `p, m, n, m, q` -> `pmnmq`!"
+        },
+        {
+          "id": "D2_R06",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Linear Plus Square",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "The numbers in the 3x3 grid follow a consistent row-wise pattern. Find the missing number (?): Row 1 = [9, 4, 34]; Row 2 = [11, 5, 47]; Row 3 = [8, 7, ?].",
+          "opts": [
+            "61",
+            "63",
+            "65",
+            "67"
+          ],
+          "ans": 2,
+          "sol": "Across every row, $c_3 = 2c_1 + c_2^2$. Row 1: $2(9) + 4^2 = 34$; Row 2: $2(11) + 5^2 = 47$; Row 3: $2(8) + 7^2 = 16 + 49 = 65$.",
+          "shortcut": "Subtract $c_2^2$ from $c_3$: $34 - 16 = 18 (=2\\times 9)$, $47 - 25 = 22 (=2\\times 11)$! Thus Row 3 $= 2(8) + 7^2 = 16 + 49 = 65$."
+        },
+        {
+          "id": "D2_R07",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns in the 5-column table below share exact constant multiplicative relationships across all five rows? Row 1: [3, 12, 11, 14, 18]; Row 2: [5, 20, 19, 23, 30]; Row 3: [4, 16, 13, 19, 24]; Row 4: [7, 28, 24, 31, 42]; Row 5: [6, 24, 21, 29, 36].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and V",
+            "Columns I, IV and V",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col II} = 4 \\times \\text{Col I}$ (12, 20, 16, 28, 24) and $\\text{Col V} = 6 \\times \\text{Col I}$ (18, 30, 24, 42, 36), while Columns III and IV show irregular ratios. Hence Columns I, II, and V are connected.",
+          "shortcut": "Row 1 (Col I = 3) yields exact multiples in Col II = 12 ($\\times 4$) and Col V = 18 ($\\times 6$). Confirm on Row 2 (5 -> 20, 30) and Row 4 (7 -> 28, 42) -> Columns I, II and V."
+        },
+        {
+          "id": "D2_R08",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n-1)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three of the four number pairs follow the same mathematical pattern and one is different. Select the odd pair.",
+          "opts": [
+            "16, 240",
+            "21, 420",
+            "25, 600",
+            "19, 346"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n(n-1)$: $16(15)=240$, $21(20)=420$, and $25(24)=600$. For Option D, $19(18)=342 \\neq 346$, making (19, 346) the odd pair.",
+          "shortcut": "Spot $n(n-1)$ immediately from `21, 420` ($21 \\times 20$) and `25, 600` ($25 \\times 24$). Unit digit check on D: $19 \\times 18$ ends in 2 (342), NOT 6 (346) -> Mark D!"
+        },
+        {
+          "id": "D2_R09",
+          "subject": "Reasoning",
+          "topic": "Word Formation",
+          "subTopic": "Numbered Anagram Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Six letters are numbered as: H-1, R-2, C-3, E-4, P-5, I-6. Choose the number sequence that arranges these letters into a meaningful English word.",
+          "opts": [
+            "3, 6, 5, 1, 4, 2",
+            "3, 5, 6, 1, 4, 2",
+            "5, 6, 3, 1, 4, 2",
+            "3, 6, 1, 5, 4, 2"
+          ],
+          "ans": 0,
+          "sol": "Mapping sequence 3, 6, 5, 1, 4, 2 to letters produces C-I-P-H-E-R (CIPHER), a meaningful English word. All other sequences yield nonsense strings (CPIHER, PICHER, CIHPER).",
+          "shortcut": "Unscramble `H R C E P I` -> `CIPHER`! Read off indices `C(3)-I(6)-P(5)-H(1)-E(4)-R(2)` -> Option A."
+        },
+        {
+          "id": "D2_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact International Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the option that matches the given target address identically: 'Unit 308-B, Meridian Tower Phase XIV, West Bay Boulevard, Austin, Texas - 78701'",
+          "opts": [
+            "Unit 308-B, Meridian Tower Phase XVI, West Bay Boulevard, Austin, Texas - 78701",
+            "Unit 308-B, Meridian Tower Phase XIV, West Bay Boulvard, Austin, Texas - 78701",
+            "Unit 308-B, Meridian Tower Phase XIV, West Bay Boulevard, Austin, Texas - 78701",
+            "Unit 308-B, Meridian Tower Phase XIV, West Bay Boulevard, Austin, Texas - 78710"
+          ],
+          "ans": 2,
+          "sol": "Option A alters XIV to XVI, Option B misspells Boulevard as Boulvard, and Option D alters ZIP 78701 to 78710. Only Option C is identical.",
+          "shortcut": "Target Roman numeral `XIV`, spelling `Boulevard`, and ZIP `78701`: A swaps `XVI`, B drops `e` in `Boulvard`, D swaps `78710` -> Option C."
+        },
+        {
+          "id": "D2_R11",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Dual Only-a-Few Plus Possibility",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Statements: 1. Only a few clouds are servers. 2. Only a few servers are nodes. 3. No node is a proxy. Conclusions: I. Some servers are not proxies. II. All clouds being servers is a possibility. III. Some clouds being proxies is a possibility.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 2 and 3, the servers that are nodes cannot be proxies, proving Conclusion I. Because Statement 1 entails that some clouds are NOT servers, Conclusion II is impossible. Because no premise forbids clouds outside nodes from overlapping proxies, Conclusion III is a valid possibility.",
+          "shortcut": "'Only a few clouds are servers' immediately kills II (some clouds can never be servers). Servers-inside-nodes can't touch proxies -> I TRUE. No direct ban blocks clouds from touching proxies -> III TRUE -> B."
+        },
+        {
+          "id": "D2_R12",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Opposite-Gate Blockage Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Assuming the statement $P > Q \\ge R = S \\le T < U$ to be true, decide which of the conclusions is/are definitely true. Conclusions: I. $Q > T$; II. $R < U$; III. $P > S$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "In $P > Q \\ge R = S \\le T < U$, reversing inequality signs between $Q$ and $T$ makes Conclusion I indeterminate. Meanwhile $R = S \\le T < U \\implies R < U$ (II definitely true) and $P > Q \\ge R = S \\implies P > S$ (III definitely true).",
+          "shortcut": "Opposite-gate check: between Q and T sit `>=` and `<=` pointing opposite ways -> instantly kills I! Between R and U (`=`, `<=`, `<`) all point right with strict `<` -> II TRUE; between P and S (`>`, `>=`, `=`) all point right with strict `>` -> III TRUE -> C."
+        },
+        {
+          "id": "D2_R13",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Multi-Generation Coded Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "If 'A & B' means A is the husband of B, 'A % B' means A is the mother of B, and 'A # B' means A is the brother of B, then in the expression 'K & L % M # N & Q % R', how is K related to R?",
+          "opts": [
+            "Maternal grandfather",
+            "Paternal grandfather",
+            "Father",
+            "Uncle"
+          ],
+          "ans": 1,
+          "sol": "Decoding pairwise: K is husband of L (K male, L female); L is mother of M and M is brother of N, so N is K and L's child; N is husband of Q (N male, Q female) and Q is mother of R, making N the father of R. Thus K is R's paternal grandfather.",
+          "shortcut": "Count generation hops downward from K (male, husband of L): `L % M # N` puts N in Gen 2 as child of K & L; `N & Q % R` puts N as male father of R (Gen 3). Father's father = Paternal grandfather (B)!"
+        },
+        {
+          "id": "D2_R14",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Circular Table Facing Centre",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Six executives A, B, C, D, E, and F sit around a circular table facing the centre: (1) D sits directly opposite A. (2) B sits second to the right of A. (3) E is adjacent to neither D nor B. (4) F sits immediately to the right of D. Who sits directly opposite F?",
+          "opts": [
+            "B",
+            "C",
+            "E",
+            "A"
+          ],
+          "ans": 1,
+          "sol": "Number seats 0 to 5 clockwise around the table, so facing the centre makes left = $+1$ (clockwise) and right = $-1$ (counter-clockwise). Fix A=0 -> D=3 (opposite) -> B = $(0-2)\\bmod 6 = 4$. Clue 3 excludes E from seats adjacent to D(3) and B(4) (i.e., 2, 5), uniquely forcing E=1. Clue 4 puts F at $(3-1)=2$. Remaining C occupies seat 5. Directly opposite F(2) sits C(5).",
+          "shortcut": "Place A at 6 o'clock (facing North) -> D at 12 o'clock; right = counter-clockwise -> 2nd right of A puts B at 2 o'clock; F immediately right of D puts F at 10 o'clock (wait: facing centre from 12 o'clock, D faces South, so D's RIGHT is 10 o'clock... check clockwise: 12->2->4->6->8->10: A=6, C=4, B=2, D=12, F=10, E=8!). Opposite F(10) is C(4)!"
+        },
+        {
+          "id": "D2_R15",
+          "subject": "Reasoning",
+          "topic": "Puzzles",
+          "subTopic": "Five-Floor Department Arrangement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Five departments—Audit, Finance, HR, IT, and Legal—occupy five floors of a building numbered 1 (bottom) to 5 (top): (1) IT is on an even-numbered floor. (2) Legal is above IT with exactly two floors between them. (3) Finance is immediately above Audit. Which department is located on Floor 1?",
+          "opts": [
+            "Audit",
+            "Finance",
+            "HR",
+            "Legal"
+          ],
+          "ans": 2,
+          "sol": "From Clues 1 and 2, IT can only be on Floor 2 or 4; placing Legal above IT with two intervening floors ($\\text{Legal} = \\text{IT} + 3$) uniquely forces IT = 2 and Legal = 5. Among remaining floors {1, 3, 4}, the adjacent pair (Audit below Finance) must occupy Floors 3 and 4, leaving HR on Floor 1.",
+          "shortcut": "Even floor for IT + Legal 3 floors ABOVE IT (2 floors between) immediately locks IT = 2 and Legal = 5 (if IT = 4, Legal would be Floor 7, impossible!). Open floors are 1, 3, 4 -> consecutive block [Audit, Finance] MUST take 3 and 4 -> Floor 1 = HR!"
+        },
+        {
+          "id": "D2_R16",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Dual Sign and Number Interchange",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "If the signs $+$ and $\\times$ are interchanged, AND the numbers 5 and 9 are interchanged, which of the following equations becomes mathematically correct?",
+          "opts": [
+            "45 / 9 + 5 x 4 - 6 = 40",
+            "36 / 4 + 5 x 9 - 7 = 79",
+            "27 / 3 x 5 + 9 - 4 = 48",
+            "18 / 2 + 9 x 5 - 3 = 49"
+          ],
+          "ans": 1,
+          "sol": "Applying $+ \\leftrightarrow \\times$ and $5 \\leftrightarrow 9$: (A) $45 \\div 5 \\times 9 + 4 - 6 = 79 \\neq 40$; (B) $36 \\div 4 \\times 9 + 5 - 7 = 81 - 2 = 79$ (True); (C) $27 \\div 3 + 9 \\times 5 - 4 = 50 \\neq 48$; (D) $18 \\div 2 \\times 5 + 9 - 3 = 51 \\neq 49$.",
+          "shortcut": "Scan RHS magnitude first: in B, $36/4$ becomes $\\times 9$ ($=81$), then $+5 - 7 = 79$ -> exact match! (In A, $45/5 \\times 9 = 81$ way above 40; C gives 50; D gives 51.)"
+        },
+        {
+          "id": "D2_R17",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exactly Two Subjects",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a science institute of 140 students, 65 study Physics, 60 study Chemistry, and 55 study Biology. Exactly 22 study both Physics and Chemistry, 18 study Chemistry and Biology, 20 study Physics and Biology, and 7 study all three subjects. How many students study EXACTLY TWO of these subjects?",
+          "opts": [
+            "35",
+            "39",
+            "46",
+            "60"
+          ],
+          "ans": 1,
+          "sol": "Students studying only P & C $= 22 - 7 = 15$; only C & B $= 18 - 7 = 11$; only P & B $= 20 - 7 = 13$. Total studying exactly two subjects $= 15 + 11 + 13 = 39$.",
+          "shortcut": "Ignore single totals (65, 60, 55)! Sum pairwise overlaps and subtract $3 \\times \\text{All Three}$: $(22 + 18 + 20) - 3(7) = 60 - 21 = 39$!"
+        },
+        {
+          "id": "D2_R18",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Odd-Day Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "If 15 August 2026 is a Saturday, what day of the week will 26 January 2028 be?",
+          "opts": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "ans": 1,
+          "sol": "From 15 Aug 2026 to 15 Aug 2027 spans 365 days (1 odd day -> Sunday). Days from 15 Aug 2027 to 26 Jan 2028: 16 (Aug) + 30 (Sep) + 31 (Oct) + 30 (Nov) + 31 (Dec) + 26 (Jan) = 164 days. Since $164 = 23 \\times 7 + 3$, adding 3 odd days to Sunday yields Wednesday.",
+          "shortcut": "Skip leap day! 26 Jan 2028 is BEFORE Feb 29, 2028! Jump 15 Aug 2026 -> 15 Aug 2027 ($+1$ odd day = Sunday). Remaining odd days to 26 Jan 2028: Aug(16->2) + Sep(2) + Oct(3) + Nov(2) + Dec(3) + Jan(26->5) $= 17 \\equiv 3 \\pmod 7$. Sunday + 3 = Wednesday!"
+        },
+        {
+          "id": "D2_R19",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Cube Net Impossible Folding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "A cross-shaped cube net has a vertical strip of four squares numbered top-to-bottom as 1, 2, 3, and 4, with square 5 attached to the left of 2 and square 6 attached to the right of 2. When folded into a cube, which combination of three visible faces CANNOT appear together on a single view?",
+          "opts": [
+            "1, 2, 5",
+            "3, 4, 6",
+            "1, 4, 6",
+            "2, 5, 6"
+          ],
+          "ans": 3,
+          "sol": "In the 1-4-1 cross net, alternate faces along the vertical strip are opposite (1 opposite 3; 2 opposite 4) and the two lateral wings are opposite (5 opposite 6). Because 5 and 6 lie on opposite faces, they cannot appear adjacent on any 3-face view, ruling out Option D.",
+          "shortcut": "Opposite pairs on this net are `(1, 3)`, `(2, 4)`, and `(5, 6)`. Two opposite faces can NEVER be visible simultaneously -> `{2, 5, 6}` shows both 5 and 6 -> IMPOSSIBLE (D)!"
+        },
+        {
+          "id": "D2_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Strengthen the Causal Conclusion",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "A port city banned single-use plastic bags in supermarkets and recorded a 31% drop in plastic-bag litter collected from storm drains over the following year. Municipal leaders claimed the ban directly caused the litter reduction. Which of the following, if true, most STRENGTHENS their claim?",
+          "opts": [
+            "Neighbouring coastal cities with similar rainfall and retail profiles that did NOT ban plastic bags saw no decline in storm-drain plastic-bag litter during the exact same year.",
+            "Supermarkets had begun offering optional paper bags two years before the ban.",
+            "Storm-drain maintenance crews received new reflective jackets that year.",
+            "Local hotel occupancy declined slightly during winter months."
+          ],
+          "ans": 0,
+          "sol": "Showing that comparable neighbouring cities without a plastic-bag ban experienced no drop in storm-drain plastic-bag litter over the same period rules out external regional factors and directly strengthens the causal link to the ban.",
+          "shortcut": "Best way to strengthen causality = show a CONTROL GROUP without the policy did NOT see the same improvement (Option A rules out regional weather/macro trends)."
+        },
+        {
+          "id": "D2_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Over 70% of small manufacturing units surveyed reported that automated invoice matching halved their monthly accounting errors, although high upfront integration fees deterred micro-enterprises with fewer than 10 workers. Inferences: I. Automated invoice matching eliminated every accounting error for all small manufacturers. II. Upfront cost barriers currently hinder adoption among micro-enterprises.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "Cutting errors by half for over 70% of respondents does not mean total error elimination across all firms (I fails). Inference II directly paraphrases the stated barrier of upfront fees deterring micro-enterprises.",
+          "shortcut": "'Halved' is NOT 'eliminated every error for all' (kills I); 'high upfront integration fees deterred micro-enterprises' directly validates II -> B."
+        },
+        {
+          "id": "D2_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Course of Action",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: Structural sensors on a 40-year-old highway river bridge have triggered repeated alerts showing accelerating metal fatigue under heavy night-time freight traffic. Courses of Action: I. Immediately restrict heavy freight loads on the bridge and deploy engineers for emergency structural inspection and reinforcement. II. Disable the sensor alert network so daily commuters do not feel anxious.",
+          "opts": [
+            "Only Course of Action I follows",
+            "Only Course of Action II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Restricting heavy loads and dispatching structural engineers directly protects public safety and addresses the identified fatigue, whereas silencing sensors would be dangerously negligent.",
+          "shortcut": "I removes immediate collapse risk and fixes the root cause; II hides life-threatening hazard -> Mark A."
+        },
+        {
+          "id": "D2_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Data Integrity Under Deadline",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 35,
+          "q": "While finalizing a district immunization report for a state review starting tomorrow morning, you discover that a subordinate inflated rural clinic vaccination counts by 15% to meet a quarterly bonus target. What is the most appropriate course of action?",
+          "opts": [
+            "Submit the inflated figures tomorrow and tell the subordinate privately to make up the gap next quarter.",
+            "Immediately audit raw clinic logs, correct the report to verified numbers prior to submission, brief your supervisor transparently, and initiate accountability action.",
+            "Present the unverified inflated report while publicly mocking the subordinate in front of state reviewers.",
+            "Delete the rural clinic chapter entirely without telling anyone."
+          ],
+          "ans": 1,
+          "sol": "Allowing falsified immunization data into public-health planning can endanger unvaccinated children. Verifying primary registers, submitting accurate figures, informing leadership transparently, and addressing the misconduct uphold ethical governance.",
+          "shortcut": "Public-health data falsification is zero-tolerance: verify raw logs + correct before submission + transparent reporting + accountability (B)."
+        },
+        {
+          "id": "D2_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Stakeholder Conflict Management",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 35,
+          "q": "As municipal project coordinator for an arterial road-widening upgrade, you face strong opposition from shopkeepers worried about losing storefront parking during excavation, alongside commuter groups demanding rapid completion to end traffic gridlock. What is the best administrative approach?",
+          "opts": [
+            "Cancel the road-widening project permanently to appease local shopkeepers.",
+            "Start overnight excavation without notifying shopkeepers so they cannot organize protests.",
+            "Convene a joint consultation with shopkeepers and commuter representatives to schedule phased construction blocks, designate temporary nearby parking bays, and publish a clear timeline.",
+            "Encourage commuters publicly to boycott the protesting shopkeepers."
+          ],
+          "ans": 2,
+          "sol": "Effective public project delivery reconciles competing civic interests through transparent consultation, phased work scheduling that preserves commercial access, temporary parking alternatives, and clear milestones.",
+          "shortcut": "Eliminate capitulation (A), stealth unilateralism (B), and divisive hostility (D); pick structured stakeholder consultation with phased mitigation (C)."
+        },
+        {
+          "id": "D2_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Grant Eligibility with Dual Exceptions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "MSME Green Grant Criteria: (i) Registered MSME operating for at least 3 years; (ii) Annual turnover below Rs. 25 crore; (iii) Certified energy audit projecting at least 20% power savings. Exception A: Meets (i) and (ii), with 15%-19% savings AND located in an Aspirational District -> Refer to State Review Panel. Exception B: Meets (ii) and (iii), with 2 years of operation AND women-owned enterprise -> Refer to Ministry Nodal Officer. Case: 'Kaveri Looms' is a women-owned registered MSME operating for 2 years with Rs. 14 crore turnover and a certified audit projecting 24% power savings. What decision applies?",
+          "opts": [
+            "Approve grant directly",
+            "Reject application",
+            "Refer to State Review Panel",
+            "Refer to Ministry Nodal Officer"
+          ],
+          "ans": 3,
+          "sol": "Kaveri Looms satisfies criteria (ii) and (iii) but falls one year short of criterion (i). Because it has operated for 2 years and is women-owned, it directly satisfies Exception B and must be referred to the Ministry Nodal Officer.",
+          "shortcut": "Tick criteria fast: (ii) 14cr < 25cr YES, (iii) 24% >= 20% YES, (i) 2 yrs < 3 yrs NO -> check Exception B (2 yrs + women-owned) -> Ministry Nodal Officer (D)!"
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import {
   buildCustomMockPaper,
   buildDailyRankedPaper,
   computeNormalizedScore,
+  loadCombinedPair,
   loadCuratedPaper,
   loadMockIndex,
   loadSectionalFromPaper,
@@ -1393,6 +1394,15 @@ export function Mocks() {
               return true;
             });
             const nextUnattempted = visibleEntries.find((e) => !bestByPaper.get(e.id) && !bestByPaper.get(e.title));
+            const pairGroups = Array.from(
+              mockIndex.reduce((map, e) => {
+                if (e.pairId) map.set(e.pairId, (map.get(e.pairId) ?? 0) + 1);
+                return map;
+              }, new Map<string, number>())
+            )
+              .filter(([, cnt]) => cnt >= 2)
+              .map(([pid]) => pid)
+              .sort();
             if (visibleEntries.length === 0) {
               return (
                 <div className="px-4 py-12 text-center">
@@ -1451,13 +1461,52 @@ export function Mocks() {
                 </button>
               </div>
             )}
+            {pairGroups.length > 0 && tierFilter !== 'T1' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>Combined Q+R</span>
+                  <span style={{ color: 'var(--text-muted)' }}>· 50 Qs · 30m (Reasoning + Quant):</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {pairGroups.map((pid) => {
+                    const setLabel = pid.replace(/^qr_\d+_/, 'Set ');
+                    const bestPair = bestByPaper.get(pid);
+                    return (
+                      <button
+                        key={pid}
+                        type="button"
+                        disabled={launching}
+                        onClick={async () => {
+                          setLaunching(true);
+                          setLaunchError(null);
+                          try {
+                            setActivePaper(await loadCombinedPair(pid, setLabel));
+                          } catch {
+                            setLaunchError('Failed to load combined Q+R paper.');
+                          } finally {
+                            setLaunching(false);
+                          }
+                        }}
+                        className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                      >
+                        <Play className="h-3 w-3" aria-hidden="true" />
+                        {setLabel}
+                        {bestPair ? ` (${bestPair.score}/${bestPair.maxScore})` : ''}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <div
               className={`grid-stagger -mb-px -mr-px grid grid-cols-1 ${
                 visibleEntries.length === 1
                   ? ''
                   : visibleEntries.length === 2 || visibleEntries.length === 4
                     ? 'sm:grid-cols-2'
-                    : 'sm:grid-cols-2 xl:grid-cols-3'
+                    : visibleEntries.length === 8
+                      ? 'sm:grid-cols-2 xl:grid-cols-4'
+                      : 'sm:grid-cols-2 xl:grid-cols-3'
               }`}
             >
               {visibleEntries.map((entry) => {

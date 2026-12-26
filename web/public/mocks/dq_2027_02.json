@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_02",
+  "title": "Daily Quant Set 02",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_02",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D2_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Free Articles Plus Extra Cash Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A retailer offers 'Buy 5, Get 2 Free' along with an additional 12.5% cash discount on the billed amount, and still earns a 25% net profit. By what percentage is the marked price set above the cost price?",
+          "opts": [
+            "75%",
+            "80%",
+            "100%",
+            "120%"
+          ],
+          "ans": 2,
+          "sol": "Under 'Buy 5, Get 2 Free', the buyer receives 7 items while being billed for 5 (discount factor $\\frac{5}{7}$). An extra 12.5% ($\\frac{1}{8}$) discount multiplies by $\\frac{7}{8}$, yielding $\\text{SP} = \\text{MP} \\times \\frac{5}{7} \\times \\frac{7}{8} = \\frac{5}{8}\\text{MP}$. Given 25% profit, $\\frac{5}{8}\\text{MP} = \\frac{5}{4}\\text{CP} \\implies \\text{MP} = 2\\text{CP}$, so MP is 100% above CP.",
+          "shortcut": "Fractions cancel like magic! Customer pays for 5 out of 7 items ($\\frac{5}{7}$) $\\times$ cash discount ($1 - \\frac{1}{8} = \\frac{7}{8}$) $=$ net factor $\\frac{5}{8}$! Equate $\\text{MP} \\times \\frac{5}{8} = \\text{CP} \\times \\frac{5}{4} \\implies \\frac{\\text{MP}}{\\text{CP}} = 2 \\implies 100\\%$ markup!"
+        },
+        {
+          "id": "D2_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Transit Spoilage and Split-Lot Pricing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "A fruit merchant buys 500 kg of apples at Rs. 40/kg. Exactly 10% of the apples spoil in transit. He sells 60% of the remaining usable apples at Rs. 60/kg. At what rate per kg must he sell the rest of the usable stock to earn an overall profit of 26%?",
+          "opts": [
+            "Rs. 45/kg",
+            "Rs. 48/kg",
+            "Rs. 50/kg",
+            "Rs. 54/kg"
+          ],
+          "ans": 2,
+          "sol": "Total $\\text{CP} = 500 \\times 40 = \\text{Rs. } 20,000$. Required total $\\text{SP} = 20,000 \\times 1.26 = \\text{Rs. } 25,200$. Usable stock $= 90\\%$ of $500 = 450$ kg. First lot $= 60\\%$ of $450 = 270$ kg sold for $270 \\times 60 = \\text{Rs. } 16,200$. Remaining $180$ kg must generate $25,200 - 16,200 = \\text{Rs. } 9,000$, i.e., $\\frac{9000}{180} = \\text{Rs. } 50/\\text{kg}$.",
+          "shortcut": "Drop zeros (work on 10 kg base!): CP $= 10 \\times 40 = 400$, target SP $= 400 \\times 1.26 = 504$. Usable $= 9$ kg: 60% ($5.4$ kg) sold at 60 $= 324$. Remaining $3.6$ kg must fetch $504 - 324 = 180 \\implies 180 / 3.6 = \\text{Rs. } 50/\\text{kg}$!"
+        },
+        {
+          "id": "D2_Q03",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Income Rise and Tax-Rate Cut",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "An executive's annual gross income increases by 20%, while her income-tax rate falls from 15% to 12.5%. If her net post-tax income rises by Rs. 12,000, find her initial gross income.",
+          "opts": [
+            "Rs. 50,000",
+            "Rs. 55,000",
+            "Rs. 60,000",
+            "Rs. 64,000"
+          ],
+          "ans": 2,
+          "sol": "Let initial gross income be $I$. Initial net income $= 0.85I$. New gross income $= 1.20I$, and at 12.5% tax, new net income $= 1.20I(1 - 0.125) = 1.20I(0.875) = 1.05I$. Increase $= 1.05I - 0.85I = 0.20I = 12,000 \\implies I = \\text{Rs. } 60,000$.",
+          "shortcut": "Base 100: Old net $= 85$. New net $= 120 \\times (1 - \\frac{1}{8}) = 120 \\times \\frac{7}{8} = 105$! Net jump $= 105 - 85 = 20$ units $= 12,000 \\implies 100$ units $= 5 \\times 12,000 = \\text{Rs. } 60,000$!"
+        },
+        {
+          "id": "D2_Q04",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Three-Vessel Constrained Mixing Ratio",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Three vessels X, Y, and Z hold milk and water in the ratios 1:3, 4:1, and 1:1 respectively. Liquids are drawn from X, Y, and Z in the volume ratio $a:b:c$ to form a 3:2 milk-to-water mixture. If $b = 2a$, determine $a:b:c$.",
+          "opts": [
+            "1:2:1",
+            "2:4:1",
+            "2:4:3",
+            "3:6:2"
+          ],
+          "ans": 1,
+          "sol": "Milk fractions are $X = 0.25, Y = 0.80, Z = 0.50$, target $= 0.60$. Substituting $b = 2a$ into $0.25a + 0.80b + 0.50c = 0.60(a + b + c)$ gives $0.25a + 1.60a + 0.50c = 0.60(3a + c) \\implies 1.85a + 0.50c = 1.80a + 0.60c \\implies 0.05a = 0.10c \\implies a = 2c$. Thus $a:b:c = 2:4:1$.",
+          "shortcut": "Milk %: X=25%, Y=80%, Z=50%, Target=60%. Balance deviations from 60% (`X: -35, Y: +20, Z: -10`) with $a=1, b=2$: $1(-35) + 2(+20) = +5$. To offset $+5$ with Z (`-10` per unit) needs $c = 0.5$! Double `(1, 2, 0.5)` -> `2:4:1`!"
+        },
+        {
+          "id": "D2_Q05",
+          "subject": "Quant",
+          "topic": "Mixtures and Replacement",
+          "subTopic": "Finding Unknown Replacement Volume",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "From a drum containing 120 litres of pure milk, $x$ litres is drawn out and replaced with water; this exact replacement is repeated once more. If 67.5 litres of pure milk remains in the drum, find $x$.",
+          "opts": [
+            "20 litres",
+            "24 litres",
+            "30 litres",
+            "36 litres"
+          ],
+          "ans": 2,
+          "sol": "Applying $M_{\\text{final}} = M_0\\left(1 - \\frac{x}{M_0}\\right)^2$: $\\left(1 - \\frac{x}{120}\\right)^2 = \\frac{67.5}{120} = \\frac{9}{16} \\implies 1 - \\frac{x}{120} = \\frac{3}{4} \\implies \\frac{x}{120} = \\frac{1}{4} \\implies x = 30$ litres.",
+          "shortcut": "Ratio $\\frac{\\text{Final Milk}}{\\text{Initial Milk}} = \\frac{67.5}{120} = \\frac{135}{240} = \\frac{9}{16}$. Take square root for 2 steps: $\\frac{3}{4}$ retained $\\implies \\frac{1}{4}$ removed each time $= \\frac{120}{4} = 30$ L!"
+        },
+        {
+          "id": "D2_Q06",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "subTopic": "Unequal Savings Cross-Multiplication",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "The monthly incomes of A and B are in the ratio 7:9 and their monthly expenditures are in the ratio 4:5. If A saves Rs. 12,000 and B saves Rs. 18,000 per month, find their combined monthly income.",
+          "opts": [
+            "Rs. 1,60,000",
+            "Rs. 1,76,000",
+            "Rs. 1,92,000",
+            "Rs. 2,08,000"
+          ],
+          "ans": 2,
+          "sol": "Let incomes be $7x, 9x$ and expenditures be $4y, 5y$. Solving $7x - 4y = 12,000$ and $9x - 5y = 18,000$: multiplying eq 1 by 5 and eq 2 by 4 gives $35x - 20y = 60,000$ and $36x - 20y = 72,000$. Subtracting yields $x = 12,000$, so combined income $= 16x = \\text{Rs. } 1,92,000$.",
+          "shortcut": "Cross-Multiplication Method: $|7(5) - 9(4)| = 1$ unit! Cross savings: $|5(12k) - 4(18k)| = |60k - 72k| = 12k$. So $1\\text{ unit} = 12,000 \\implies$ Combined income $= (7+9) \\times 12,000 = \\text{Rs. } 1,92,000$!"
+        },
+        {
+          "id": "D2_Q07",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Equal Annual CI Installments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A loan of Rs. 21,000 is to be repaid in two equal annual installments at 10% per annum compound interest. Find the value of each annual installment.",
+          "opts": [
+            "Rs. 11,500",
+            "Rs. 12,000",
+            "Rs. 12,100",
+            "Rs. 12,500"
+          ],
+          "ans": 2,
+          "sol": "Equating present values of two equal installments $I$ at $10\\%$: $\\frac{I}{1.1} + \\frac{I}{(1.1)^2} = 21,000 \\implies I\\left(\\frac{10}{11} + \\frac{100}{121}\\right) = 21,000 \\implies I\\left(\\frac{210}{121}\\right) = 21,000 \\implies I = \\text{Rs. } 12,100$.",
+          "shortcut": "CGL 10% Ratio Table: Yr 1 `10 -> 11` scaled to `110 -> 121`; Yr 2 `100 -> 121`. Total Principal $= 110 + 100 = 210$ units $= 21,000$ ($1\\text{ unit} = 100$) -> Installment $= 121 \\times 100 = \\text{Rs. } 12,100$!"
+        },
+        {
+          "id": "D2_Q08",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Variable 3-Year Multi-Frequency CI",
+          "passTag": "PASS_2_SKIP_TRAP",
+          "timeSec": 55,
+          "q": "Rs. 80,000 is invested for 3 years under variable compounding: 8% p.a. compounded annually in Year 1, 10% p.a. compounded annually in Year 2, and 10% p.a. compounded half-yearly in Year 3. Find the exact compound interest earned.",
+          "opts": [
+            "Rs. 23,840.00",
+            "Rs. 24,520.40",
+            "Rs. 24,781.60",
+            "Rs. 25,112.80"
+          ],
+          "ans": 2,
+          "sol": "Year 1 amount $= 80,000 \\times 1.08 = \\text{Rs. } 86,400$. Year 2 amount $= 86,400 \\times 1.10 = \\text{Rs. } 95,040$. Year 3 at 5% per half-year for 2 periods multiplies by $(1.05)^2 = 1.1025$: $95,040 \\times 1.1025 = \\text{Rs. } 1,04,781.60$. Compound Interest $= 1,04,781.60 - 80,000 = \\text{Rs. } 24,781.60$.",
+          "shortcut": "Step sequentially with clean splits! Yr 1 ($+8\\%$): $80,000 + 6,400 = 86,400$. Yr 2 ($+10\\%$): $86,400 + 8,640 = 95,040$. Yr 3 ($5\\%$ twice $= +10.25\\%$): $+10\\% = 9,504$, $+0.25\\% (\\frac{1}{400}) = 237.60$. Total CI $= 6,400 + 8,640 + 9,504 + 237.60 = \\text{Rs. } 24,781.60$!"
+        },
+        {
+          "id": "D2_Q09",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Men and Women Simultaneous System",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "4 men and 6 women can complete a job in 8 days, whereas 3 men and 7 women can complete the same job in 10 days. In how many days can 10 women working alone finish the job?",
+          "opts": [
+            "32 days",
+            "36 days",
+            "40 days",
+            "45 days"
+          ],
+          "ans": 2,
+          "sol": "Let daily work rates of a man and a woman be $M$ and $W$. From $8(4M + 6W) = 10(3M + 7W)$, we obtain $2M = 22W \\implies M = 11W$. Total work $= 8(4(11W) + 6W) = 400W$. Time required by 10 women $= \\frac{400W}{10W} = 40$ days.",
+          "shortcut": "Equate total work directly: $8(4M + 6W) = 10(3M + 7W) \\implies 32M + 48W = 30M + 70W \\implies 2M = 22W \\implies M = 11W$! Total work $= (44 + 6) \\times 8 = 400$ woman-days -> $400 / 10 = 40$ days!"
+        },
+        {
+          "id": "D2_Q10",
+          "subject": "Quant",
+          "topic": "Time, Speed and Distance",
+          "subTopic": "Post-Crossing Time Formula",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Two express trains A and B start simultaneously from stations X and Y toward each other. After crossing each other, Train A takes 4 hours 48 minutes to reach Y and Train B takes 3 hours 20 minutes to reach X. If Train A travels at 45 km/h, find the distance between X and Y.",
+          "opts": [
+            "360 km",
+            "384 km",
+            "396 km",
+            "420 km"
+          ],
+          "ans": 2,
+          "sol": "Converting post-crossing times to hours gives $t_A = 4\\frac{4}{5} = \\frac{24}{5}$ h and $t_B = 3\\frac{1}{3} = \\frac{10}{3}$ h. Using $\\frac{v_A}{v_B} = \\sqrt{\\frac{t_B}{t_A}} = \\sqrt{\\frac{10/3}{24/5}} = \\sqrt{\\frac{25}{36}} = \\frac{5}{6}$ with $v_A = 45$ gives $v_B = 54$ km/h. Time until crossing is $t = \\sqrt{t_A t_B} = \\sqrt{16} = 4$ h, so total distance $= (45 + 54) \\times 4 = 396$ km.",
+          "shortcut": "Twin Golden Formulas! $t_A = \\frac{24}{5}$ h, $t_B = \\frac{10}{3}$ h. Meeting time $t = \\sqrt{t_A t_B} = \\sqrt{\\frac{24}{5} \\times \\frac{10}{3}} = \\sqrt{16} = 4$ hrs! Speed ratio $\\frac{v_A}{v_B} = \\sqrt{\\frac{t_B}{t_A}} = \\sqrt{\\frac{25}{36}} = \\frac{5}{6} \\implies v_B = 54$ km/h. Distance $= (45 + 54) \\times 4 = 396$ km!"
+        },
+        {
+          "id": "D2_Q11",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Overlapping Subset Exclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "The average of 21 numbers is 50. The first 11 numbers average 46, and the last 11 numbers average 56. If the 11th number is excluded, what is the average of the remaining 20 numbers?",
+          "opts": [
+            "48.5",
+            "48.9",
+            "49.1",
+            "49.4"
+          ],
+          "ans": 1,
+          "sol": "Total sum of 21 numbers $= 21 \\times 50 = 1,050$. Sum of first 11 $= 506$ and last 11 $= 616$. Overlapping 11th number $= 506 + 616 - 1,050 = 72$. Remaining sum of 20 numbers $= 1,050 - 72 = 978$, giving new average $= \\frac{978}{20} = 48.9$.",
+          "shortcut": "Deviation Method (zero big multiplication!): First 11 deviate $-4$ each, last 11 deviate $+6$ each -> net excess carried by overlapped 11th number $= 11(-4 + 6) = +22$ above 50! Removing that $+22$ excess lowers the remaining 20 numbers by $\\frac{22}{20} = 1.1 \\implies 50 - 1.1 = 48.9$!"
+        },
+        {
+          "id": "D2_Q12",
+          "subject": "Quant",
+          "topic": "Number System",
+          "subTopic": "Divisibility by 88",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If the 8-digit number $65x3482y$ is completely divisible by 88, find the exact value of $(4x - y)$.",
+          "opts": [
+            "24",
+            "26",
+            "28",
+            "30"
+          ],
+          "ans": 2,
+          "sol": "Divisibility by 8 requires $82y$ to be divisible by 8, uniquely giving $y = 4$. Divisibility by 11 requires the difference of alternating digit sums $(6+x+4+2) - (5+3+8+4) = x - 8$ to be a multiple of 11, uniquely giving $x = 8$. Therefore $4x - y = 32 - 4 = 28$.",
+          "shortcut": "$88 = 8 \\times 11$. Last 3 digits `82y` div by 8 -> `824 = 8 * 103`, uniquely $y = 4$! Alternating sum $(6+x+4+2) - (5+3+8+4) = (12+x) - 20 = x - 8 = 0 \\implies x = 8$. Compute $4(8) - 4 = 28$!"
+        },
+        {
+          "id": "D2_Q13",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Quintic Reciprocal Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If $x + \\frac{1}{x} = 3$, find the exact value of $x^5 + \\frac{1}{x^5}$.",
+          "opts": [
+            "117",
+            "120",
+            "123",
+            "126"
+          ],
+          "ans": 2,
+          "sol": "From $x + \\frac{1}{x} = 3$, we compute $x^2 + \\frac{1}{x^2} = 3^2 - 2 = 7$ and $x^3 + \\frac{1}{x^3} = 3^3 - 3(3) = 18$. Multiplying yields $(x^2 + \\frac{1}{x^2})(x^3 + \\frac{1}{x^3}) = x^5 + \\frac{1}{x^5} + (x + \\frac{1}{x}) \\implies x^5 + \\frac{1}{x^5} = 7(18) - 3 = 123$.",
+          "shortcut": "Master Power-5 Formula: $(x^2+\\frac{1}{x^2})(x^3+\\frac{1}{x^3}) - (x+\\frac{1}{x})$. Here $3^2-2 = 7$ and $3^3-9 = 18 \\implies 7(18) - 3 = 126 - 3 = 123$!"
+        },
+        {
+          "id": "D2_Q14",
+          "subject": "Quant",
+          "topic": "Surds and Indices (Conceptual)",
+          "subTopic": "Comparing Equal-Difference Surds",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which of the following four radical differences has the GREATEST numerical value?",
+          "opts": [
+            "$\\sqrt{9} - \\sqrt{7}$",
+            "$\\sqrt{11} - \\sqrt{9}$",
+            "$\\sqrt{13} - \\sqrt{11}$",
+            "$\\sqrt{15} - \\sqrt{13}$"
+          ],
+          "ans": 0,
+          "sol": "Rationalizing each expression gives $\\sqrt{k+2} - \\sqrt{k} = \\frac{2}{\\sqrt{k+2} + \\sqrt{k}}$. Since the numerator is fixed at 2, the fraction is maximized when the denominator $\\sqrt{k+2} + \\sqrt{k}$ is smallest, which occurs at $k = 7$ ($\\sqrt{9} - \\sqrt{7} \\approx 0.354$).",
+          "shortcut": "Constant-Gap Surd Rule: when the gap inside the roots is identical (here $+2$), the SMALLEST numbers ALWAYS give the LARGEST difference -> $\\sqrt{9} - \\sqrt{7}$ in 4 seconds!"
+        },
+        {
+          "id": "D2_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Common Chord of Intersecting Circles",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Two circles of radii 15 cm and 20 cm intersect each other, and the distance between their centres is 25 cm. Find the exact length of their common chord.",
+          "opts": [
+            "18 cm",
+            "20 cm",
+            "24 cm",
+            "28 cm"
+          ],
+          "ans": 2,
+          "sol": "Since $15^2 + 20^2 = 225 + 400 = 625 = 25^2$, the triangle formed by the two centres and one intersection point is right-angled. Half of the common chord equals the altitude to hypotenuse 25: $h = \\frac{15 \\times 20}{25} = 12$ cm. Full common chord $= 2(12) = 24$ cm.",
+          "shortcut": "Spot right triplet $(15, 20, 25)$ formed by $r_1, r_2, d$! Half-chord = altitude to hypotenuse $= \\frac{15 \\times 20}{25} = 12$ cm -> double for full common chord $= 24$ cm!"
+        },
+        {
+          "id": "D2_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Apollonius Median Theorem",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In $\\triangle ABC$, the side lengths are $AB = 11$ cm, $AC = 17$ cm, and $BC = 12$ cm. Find the exact length of the median AD drawn from vertex A to side BC.",
+          "opts": [
+            "12 cm",
+            "13 cm",
+            "14 cm",
+            "15 cm"
+          ],
+          "ans": 1,
+          "sol": "By Apollonius's Theorem for median $AD$ to side $BC = 12$ ($BD = 6$): $AB^2 + AC^2 = 2(AD^2 + BD^2) \\implies 11^2 + 17^2 = 2(AD^2 + 6^2) \\implies 410 = 2(AD^2 + 36) \\implies AD^2 = 205 - 36 = 169 \\implies AD = 13$ cm.",
+          "shortcut": "Direct Apollonius Formula: $4AD^2 = 2(11^2 + 17^2) - 12^2 = 2(121 + 289) - 144 = 820 - 144 = 676 \\implies AD^2 = 169 \\implies AD = 13$ cm!"
+        },
+        {
+          "id": "D2_Q17",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Internally Intersecting Chords",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Chords AB and CD of a circle intersect internally at point P. If $AB = 17$ cm, $AP = 5$ cm, and $CD = 16$ cm, find the positive difference $|CP - PD|$ between the two segments of chord CD.",
+          "opts": [
+            "2 cm",
+            "4 cm",
+            "6 cm",
+            "8 cm"
+          ],
+          "ans": 1,
+          "sol": "By the Intersecting Chords Theorem, $AP \\times PB = CP \\times PD$. Here $PB = 17 - 5 = 12$ cm, so $CP \\times PD = 5 \\times 12 = 60$. With $CP + PD = 16$, $(CP - PD)^2 = (CP + PD)^2 - 4(CP \\cdot PD) = 256 - 240 = 16 \\implies |CP - PD| = 4$ cm.",
+          "shortcut": "$PB = 17 - 5 = 12$, so $CP \\cdot PD = 5 \\times 12 = 60$ while $CP + PD = 16$. Mental factor split of 60 summing to 16 = `(10, 6)` -> difference $= 10 - 6 = 4$ cm!"
+        },
+        {
+          "id": "D2_Q18",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Volume of Frustum of Cone",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "An open metal bucket shaped like the frustum of a right circular cone has top radius 14 cm, bottom radius 7 cm, and vertical height 15 cm. Find its volume. (Take $\\pi = \\frac{22}{7}$)",
+          "opts": [
+            "4,850 cu cm",
+            "5,120 cu cm",
+            "5,390 cu cm",
+            "5,640 cu cm"
+          ],
+          "ans": 2,
+          "sol": "Volume of frustum $= \\frac{1}{3}\\pi h(R^2 + r^2 + Rr) = \\frac{1}{3} \\times \\frac{22}{7} \\times 15 \\times (14^2 + 7^2 + 14 \\times 7) = \\frac{110}{7} \\times (196 + 49 + 98) = \\frac{110}{7} \\times 343 = 110 \\times 49 = 5,390$ cu cm.",
+          "shortcut": "Factor $r = 7$ out of $(R^2 + r^2 + Rr)$ immediately! Since $R = 2r$, $R^2 + r^2 + Rr = 7r^2 = 7(49)$ -> the 7 cancels $\\pi = \\frac{22}{7}$ cleanly! $\\text{Vol} = \\frac{1}{3}(22)(15)(49) = 110 \\times 49 = 5,390$ cu cm!"
+        },
+        {
+          "id": "D2_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Recasting Three Cubes TSA Reduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three solid metallic cubes of edges 6 cm, 8 cm, and 10 cm are melted and recast into a single solid cube. What is the percentage reduction in total surface area?",
+          "opts": [
+            "24%",
+            "26%",
+            "28%",
+            "30%"
+          ],
+          "ans": 2,
+          "sol": "Combined volume $= 6^3 + 8^3 + 10^3 = 216 + 512 + 1000 = 1,728$ cu cm, giving new cube edge $a = \\sqrt[3]{1728} = 12$ cm. Old TSA $= 6(36+64+100) = 1,200$ sq cm; New TSA $= 6(144) = 864$ sq cm. Reduction $= \\frac{1200 - 864}{1200} \\times 100 = 28\\%$.",
+          "shortcut": "Classic cubic identity: $6^3 + 8^3 + 10^3 = 12^3 \\implies$ new edge $= 12$ cm! Drop factor 6 from TSA: Old $\\propto 36+64+100 = 200$, New $\\propto 144$. Reduction $= \\frac{200 - 144}{200} \\times 100 = \\frac{56}{2} = 28\\%$!"
+        },
+        {
+          "id": "D2_Q20",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "AM-GM Minimum Value of Sec-Csc Form",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Find the minimum possible value of $16\\sec^2\\theta + 25\\csc^2\\theta$ for $0^\\circ < \\theta < 90^\\circ$.",
+          "opts": [
+            "41",
+            "64",
+            "81",
+            "100"
+          ],
+          "ans": 2,
+          "sol": "Rewrite using $\\sec^2\\theta = 1 + \\tan^2\\theta$ and $\\csc^2\\theta = 1 + \\cot^2\\theta$: $16(1 + \\tan^2\\theta) + 25(1 + \\cot^2\\theta) = 41 + 16\\tan^2\\theta + 25\\cot^2\\theta$. By AM-GM, $16\\tan^2\\theta + 25\\cot^2\\theta \\ge 2\\sqrt{16 \\times 25} = 40$, so minimum $= 41 + 40 = 81$.",
+          "shortcut": "Golden CGL Minima Formula: $\\min(a\\sec^2\\theta + b\\csc^2\\theta) = (\\sqrt{a} + \\sqrt{b})^2 = (4 + 5)^2 = 81$ in 4 seconds!"
+        },
+        {
+          "id": "D2_Q21",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances (Aeroplane Speed)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "An aeroplane flying horizontally at a constant altitude of $1,500\\sqrt{3}$ m is observed from a fixed ground point. Its angle of elevation changes from 60 degrees to 30 degrees in 15 seconds. Find the speed of the aeroplane in km/h.",
+          "opts": [
+            "600 km/h",
+            "648 km/h",
+            "720 km/h",
+            "750 km/h"
+          ],
+          "ans": 2,
+          "sol": "Horizontal distance at $60^\\circ$: $d_1 = 1500\\sqrt{3}\\cot 60^\\circ = 1,500$ m; at $30^\\circ$: $d_2 = 1500\\sqrt{3}\\cot 30^\\circ = 4,500$ m. Distance covered in 15 s $= 4,500 - 1,500 = 3,000$ m. Speed $= \\frac{3000}{15} = 200$ m/s $= 200 \\times \\frac{18}{5} = 720$ km/h.",
+          "shortcut": "30-60 Horizontal Gap $= \\frac{2}{\\sqrt{3}} h = \\frac{2}{\\sqrt{3}}(1500\\sqrt{3}) = 3,000$ m! Speed $= \\frac{3000}{15} = 200$ m/s $\\times \\frac{18}{5} = 40 \\times 18 = 720$ km/h!"
+        },
+        {
+          "id": "D2_Q22",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Perpendicular Distance from Point to Line",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the perpendicular distance from the point $(3, -2)$ to the straight line $5x - 12y + 13 = 0$.",
+          "opts": [
+            "3 units",
+            "4 units",
+            "5 units",
+            "6 units"
+          ],
+          "ans": 1,
+          "sol": "Perpendicular distance $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}} = \\frac{|5(3) - 12(-2) + 13|}{\\sqrt{5^2 + (-12)^2}} = \\frac{|15 + 24 + 13|}{13} = \\frac{52}{13} = 4$ units.",
+          "shortcut": "Triplet $(5, 12, 13)$ instantly gives denominator $= 13$! Plug $(3, -2)$ into LHS: $|15 + 24 + 13| = 52$. Divide $52 / 13 = 4$ units!"
+        },
+        {
+          "id": "D2_Q23",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "X-Axis Division Ratio and Intersection",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Find the ratio in which the x-axis divides the line segment joining $A(1, -6)$ and $B(6, 9)$, and determine the coordinates of the point of division P.",
+          "opts": [
+            "2:3, P(3, 0)",
+            "3:2, P(4, 0)",
+            "2:3, P(4, 0)",
+            "1:2, P(3, 0)"
+          ],
+          "ans": 0,
+          "sol": "On the x-axis, $y = 0$. Let the ratio be $m:n$. Then $\\frac{m(9) + n(-6)}{m + n} = 0 \\implies 9m = 6n \\implies m:n = 2:3$. The x-coordinate is $x = \\frac{2(6) + 3(1)}{2 + 3} = \\frac{15}{5} = 3$, giving $P(3, 0)$.",
+          "shortcut": "Instant X-Axis Ratio Trick: ratio is simply $|y_1| : |y_2| = 6 : 9 = 2 : 3$ (kills B & D)! Now compute $x = \\frac{2(6) + 3(1)}{5} = 3 \\implies P(3, 0)$ (Option A)!"
+        },
+        {
+          "id": "D2_Q24",
+          "subject": "Quant",
+          "topic": "Data Interpretation",
+          "subTopic": "Histogram Speed Threshold & Ratio",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A highway speed histogram records 200 vehicles across five speed bins (km/h): 40-60 (24), 60-80 (56), 80-100 (60), 100-120 (42), and 120-140 (18). Find (i) the percentage of vehicles exceeding 100 km/h, and (ii) the ratio of vehicles travelling at or below 80 km/h to those exceeding 100 km/h.",
+          "opts": [
+            "28%, 4:3",
+            "30%, 4:3",
+            "30%, 3:4",
+            "32%, 5:4"
+          ],
+          "ans": 1,
+          "sol": "Vehicles exceeding 100 km/h $= 42 + 18 = 60$, which is $\\frac{60}{200} \\times 100 = 30\\%$. Vehicles travelling $\\le 80$ km/h $= 24 + 56 = 80$. Required ratio $= 80 : 60 = 4 : 3$.",
+          "shortcut": "Above 100 km/h $= 42 + 18 = 60$ out of 200 $= 30\\%$ (kills A & D). At or below 80 km/h $= 24 + 56 = 80$. Ratio $80 : 60 = 4 : 3$ -> Option B!"
+        },
+        {
+          "id": "D2_Q25",
+          "subject": "Quant",
+          "topic": "Statistics",
+          "subTopic": "Missing Frequency from Grouped Mean",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "A grouped frequency distribution has class intervals 0-10 (6), 10-20 (10), 20-30 ($f$), 30-40 (12), and 40-50 (8). If the exact arithmetic mean of the distribution is 26.2, find the missing frequency $f$.",
+          "opts": [
+            "10",
+            "12",
+            "14",
+            "16"
+          ],
+          "ans": 2,
+          "sol": "Midpoints are $5, 15, 25, 35, 45$. Total frequency $= 36 + f$, and $\\Sigma fx = 6(5) + 10(15) + 25f + 12(35) + 8(45) = 960 + 25f$. Setting $\\frac{960 + 25f}{36 + f} = 26.2$ gives $960 + 25f = 943.2 + 26.2f \\implies 1.2f = 16.8 \\implies f = 14$.",
+          "shortcut": "Deviation around midpoint $25$ (which zeros out $f$ on the LHS!): $\\Sigma f(x - 25) = 6(-20) + 10(-10) + 0 + 12(+10) + 8(+20) = -120 - 100 + 120 + 160 = +60$! Mean sits $+1.2$ above 25, so total count $N = \\frac{60}{1.2} = 50$! Subtract known frequencies ($36$): $f = 50 - 36 = 14$ in 15 seconds!"
+        }
+      ]
+    }
+  ]
+}
