@@ -377,7 +377,8 @@ export function SpeedPage() {
 
       {tab === 'calc' && (
         <section
-          className={`tab-panel-enter studio-card hero-surface mx-auto max-w-[680px] space-y-5 p-6 text-center transition-shadow ${
+          data-spotlight
+          className={`tab-panel-enter studio-card hero-surface studio-spotlight mx-auto max-w-[680px] space-y-5 overflow-hidden p-6 text-center transition-shadow ${
             pulseState === 'ok' ? 'flash-ok' : pulseState === 'err' ? 'flash-err' : ''
           }`}
         >

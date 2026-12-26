@@ -1791,8 +1791,10 @@ export function Mocks() {
                           </g>
                         ))}
                         <line x1={leftPad} y1={cutoffY} x2={rightX} y2={cutoffY} stroke="var(--success)" strokeOpacity="0.55" strokeDasharray="5 5" strokeWidth="1.2" />
-                        <polygon points={areaPts} fill="url(#mockTrendGrad)" />
+                        <polygon points={areaPts} fill="url(#mockTrendGrad)" className="area-fade" />
                         <polyline
+                          pathLength="1"
+                          className="draw-stroke"
                           fill="none"
                           stroke="var(--accent)"
                           strokeWidth="2.4"
@@ -1806,7 +1808,8 @@ export function Mocks() {
                             cx={c.x}
                             cy={c.y}
                             r="4.5"
-                            className="cursor-pointer"
+                            className="dot-pop cursor-pointer"
+                            style={{ animationDelay: `${180 + idx * 65}ms` }}
                             fill="var(--surface)"
                             stroke="var(--accent)"
                             strokeWidth="2.2"
@@ -1844,7 +1847,7 @@ export function Mocks() {
                             </span>
                           </div>
                           <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                            <div className="h-full rounded-full transition-[width]" style={{ width: `${b.attempted > 0 ? b.acc : 0}%`, backgroundColor: barColor }} />
+                            <div className="bar-grow-x h-full rounded-full transition-[width]" style={{ width: `${b.attempted > 0 ? b.acc : 0}%`, backgroundColor: barColor }} />
                           </div>
                         </div>
                       );

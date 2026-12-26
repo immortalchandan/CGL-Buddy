@@ -12,6 +12,7 @@ html[data-theme="dark"] {
   --border-strong: rgba(129, 140, 248, 0.44);
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.055);
   --glass-bg: rgba(18, 24, 36, 0.80);
+  --card-glass: rgba(18, 24, 36, 0.84);
   --hero-glow: radial-gradient(640px circle at 12% -10%, rgba(129, 140, 248, 0.14), transparent 58%);
   --text: #eef2f7;
   --text-secondary: #a1acbd;
@@ -57,6 +58,7 @@ html[data-theme="light"] {
   --border-strong: rgba(79, 70, 229, 0.36);
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --glass-bg: rgba(255, 255, 255, 0.82);
+  --card-glass: rgba(255, 255, 255, 0.88);
   --hero-glow: radial-gradient(640px circle at 10% -15%, rgba(79, 70, 229, 0.075), transparent 56%);
   --text: #0f172a;
   --text-secondary: #475569;
@@ -102,6 +104,7 @@ html[data-theme="sepia"] {
   --border-strong: rgba(67, 56, 202, 0.38);
   --hairline-top: inset 0 1px 0 rgba(255, 252, 245, 0.9);
   --glass-bg: rgba(252, 248, 239, 0.84);
+  --card-glass: rgba(252, 248, 239, 0.89);
   --hero-glow: radial-gradient(640px circle at 10% -15%, rgba(67, 56, 202, 0.07), transparent 56%);
   --text: #271f16;
   --text-secondary: #594b3b;
@@ -279,10 +282,17 @@ html[data-theme="sepia"][data-accent="slate"] {
 }
 
 .studio-card {
-  background-color: var(--surface);
+  background-color: var(--card-glass, var(--surface));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-shell);
   box-shadow: var(--shadow);
+}
+.modal-panel.studio-card {
+  background-color: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .hero-surface {
@@ -446,6 +456,33 @@ html[data-theme="sepia"][data-accent="slate"] {
   .bar-grow-y {
     transform-origin: center bottom;
     animation: barGrowY 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .draw-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: drawStroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .area-fade {
+    animation: modalFadeIn 0.85s ease-out 0.18s both;
+  }
+  .dot-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dotPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .milestone-glow {
+    animation: milestoneGlow 2.8s ease-in-out infinite;
+  }
+  .nav-item-active svg,
+  .nav-item-idle:hover svg {
+    transform: scale(1.08);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .brand-logo {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .brand-logo:hover {
+    transform: scale(1.05);
   }
   .option-row:not(:disabled) {
     transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
@@ -708,6 +745,21 @@ html[data-accent="slate"] .brand-logo {
 @keyframes barGrowY {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
+}
+
+@keyframes drawStroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dotPop {
+  from { opacity: 0; transform: scale(0.35); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes milestoneGlow {
+  0%, 100% { box-shadow: var(--shadow), 0 0 0 0 rgba(16, 185, 129, 0.18); }
+  50% { box-shadow: var(--shadow), 0 0 0 4px rgba(16, 185, 129, 0.0); }
 }
 
 @keyframes revealPop {

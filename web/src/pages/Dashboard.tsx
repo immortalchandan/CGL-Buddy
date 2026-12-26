@@ -686,7 +686,7 @@ export function Dashboard() {
         <div className="motion-stagger space-y-4">
           {/* Daily Target Ring + 14-Day Heatmap */}
           <section
-            className="studio-card space-y-3 p-4"
+            className={`studio-card space-y-3 p-4 ${targetPct >= 100 ? 'milestone-glow' : ''}`}
             style={targetPct >= 100 ? { borderColor: 'var(--success-border)' } : undefined}
           >
             <div className="flex items-center justify-between gap-3">

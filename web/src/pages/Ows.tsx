@@ -219,7 +219,10 @@ export function OwsPage() {
 
       {/* DAILY STUDY FLASHCARD / 10-Q QUIZ */}
       {tab === 'study' && (
-        <section className="tab-panel-enter studio-card mx-auto max-w-[660px] space-y-5 p-6 text-center sm:p-8">
+        <section
+          data-spotlight
+          className="tab-panel-enter studio-card studio-spotlight mx-auto max-w-[660px] space-y-5 overflow-hidden p-6 text-center sm:p-8"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
@@ -362,7 +365,7 @@ export function OwsPage() {
                 </div>
               </div>
 
-              <div className="space-y-2 py-2">
+              <div key={currentCard[0]} className="tab-panel-enter space-y-2 py-2">
                 <p className="text-lg font-medium leading-relaxed sm:text-xl" style={{ textWrap: 'pretty' }}>
                   {currentCard[3]}
                 </p>
