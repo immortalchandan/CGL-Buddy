@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_11",
+  "title": "Daily Reasoning Set 11",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_11",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D11_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Two orientations of a six-faced die numbered 61 to 66 are shown: View 1 has Top=61, Front=64, Right=62; View 2 has Top=61, Front=62, Right=65. Which number lies on the face opposite to 64?",
+          "opts": [
+            "62",
+            "63",
+            "65",
+            "66"
+          ],
+          "ans": 2,
+          "sol": "Keeping Top fixed at 61 and rotating View 1 by 90 degrees clockwise from above moves Right(62) to Front and Back to Right(65). Therefore Back=65 is directly opposite Front=64.",
+          "shortcut": "Two-Common-Face Rule: faces 61 and 62 appear in both views, so the remaining visible pair (64 and 65) are automatically opposite each other."
+        },
+        {
+          "id": "D11_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Quadrupling Minus Constant",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 2, 5, 17, 65, 257, ?",
+          "opts": [
+            "1023",
+            "1025",
+            "1027",
+            "1029"
+          ],
+          "ans": 1,
+          "sol": "Each term obeys $a_{k+1} = 4a_k - 3$: $4(2)-3=5$, $4(5)-3=17$, $4(17)-3=65$, $4(65)-3=257$, and $4(257)-3 = 1028 - 3 = 1025$.",
+          "shortcut": "Pattern is $4n - 3$. Unit digit check: $7 \\times 4 - 3 = 25$ (ends in 5) -> uniquely picks 1025!"
+        },
+        {
+          "id": "D11_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Squares Minus Two",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the missing number in the series: 7, 14, 23, 34, ?, 62",
+          "opts": [
+            "45",
+            "47",
+            "49",
+            "51"
+          ],
+          "ans": 1,
+          "sol": "The sequence follows $n^2 - 2$ for $n = 3, 4, 5, 6, 7, 8$: $3^2-2=7$, $4^2-2=14$, $5^2-2=23$, $6^2-2=34$, $7^2-2=47$, and $8^2-2=62$.",
+          "shortcut": "Add 2 mentally to see squares: 9, 16, 25, 36, ?, 64. Missing term $= 7^2 - 2 = 47$."
+        },
+        {
+          "id": "D11_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the letter-cluster that replaces the question mark (?): DFZ, FIX, HLV, JOT, ?",
+          "opts": [
+            "LRR",
+            "LQR",
+            "MRR",
+            "LRS"
+          ],
+          "ans": 0,
+          "sol": "Across clusters, columns shift by $+2, +3, -2$: J(10)+2=L(12), O(15)+3=R(18), and T(20)-2=R(18), yielding LRR.",
+          "shortcut": "Column shifts $(+2, +3, -2)$: $J+2=L$ (kills C), $O+3=R$ (kills B), $T-2=R$ (kills D) -> LRR."
+        },
+        {
+          "id": "D11_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Forward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a certain code language, 'BRIDGE' is written as 'FVMHKI'. How will 'CASTLE' be written in that code?",
+          "opts": [
+            "GEWXPI",
+            "GFWXPI",
+            "GEWYPI",
+            "GEWXPJ"
+          ],
+          "ans": 0,
+          "sol": "Shifting every letter of CASTLE forward by $+4$ gives C->G, A->E, S->W, T->X, L->P, E->I = GEWXPI.",
+          "shortcut": "Uniform $+4$ shift (B->F, E->I). Check slots 2, 4, 6 of CASTLE: $A+4=E$ (kills B), $T+4=X$ (kills C), $E+4=I$ (kills D) -> GEWXPI."
+        },
+        {
+          "id": "D11_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Reverse Alphabet Rank Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a numeric code language, 'SUN' is coded as '27' and 'SKY' is coded as '26'. Following the exact same rule, how will 'MOON' be coded?",
+          "opts": [
+            "49",
+            "51",
+            "53",
+            "57"
+          ],
+          "ans": 1,
+          "sol": "Replacing each letter with its reverse alphabetical value (A=26 to Z=1): M=14, O=12, O=12, N=13. Summing gives $14 + 12 + 12 + 13 = 51$.",
+          "shortcut": "Reverse rank ($27 - \\text{rank}$): `SUN` $= 8+6+13=27$. For `MOON`, compute $4(27) - (13+15+15+14) = 108 - 57 = 51$ in 8 seconds!"
+        },
+        {
+          "id": "D11_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (Squares Plus One)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Three of the four number pairs follow the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "12, 145",
+            "15, 226",
+            "18, 325",
+            "21, 440"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 + 1$. In Option D, $21^2 + 1 = 442$, not 440, making (21, 440) the odd pair.",
+          "shortcut": "Rule is $n : n^2 + 1$: $12^2+1=145$, $15^2+1=226$, $18^2+1=325$. For 21, $21^2 + 1 = 442 \\neq 440$ -> Mark D."
+        },
+        {
+          "id": "D11_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Sum Multiple",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the missing number (?) in the row-patterned 3x3 matrix: Row 1 = [3, 5, 32]; Row 2 = [6, 4, 40]; Row 3 = [7, 8, ?].",
+          "opts": [
+            "56",
+            "60",
+            "64",
+            "68"
+          ],
+          "ans": 1,
+          "sol": "Each row obeys $c_3 = 4(c_1 + c_2)$. Applying to Row 3 yields $4(7 + 8) = 4 \\times 15 = 60$.",
+          "shortcut": "Add first two entries and multiply by 4: $(3+5)\\times 4=32$, $(6+4)\\times 4=40$, $(7+8)\\times 4 = 60$."
+        },
+        {
+          "id": "D11_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which three columns in the 5-column table share exact constant multiplicative relationships across all five rows? Row 1: [3, 12, 10, 9, 14]; Row 2: [5, 20, 17, 15, 22]; Row 3: [4, 16, 13, 12, 19]; Row 4: [7, 28, 23, 21, 31]; Row 5: [6, 24, 19, 18, 27].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and IV",
+            "Columns I, IV and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col II} = 4 \\times \\text{Col I}$ (12, 20, 16, 28, 24) and $\\text{Col IV} = 3 \\times \\text{Col I}$ (9, 15, 12, 21, 18), while Columns III and V vary irregularly. Thus Columns I, II, and IV are linked.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col II = 12 ($\\times 4$) and Col IV = 9 ($\\times 3$). Confirm on Row 2 (5 -> 20, 15) -> Columns I, II and IV."
+        },
+        {
+          "id": "D11_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 'P' denotes $+$, 'Q' denotes $-$, 'R' denotes $\\times$, and 'S' denotes $\\div$, evaluate: [(144 S 9) R (7 P 8)] Q [(16 R 5) P (72 S 8)].",
+          "opts": [
+            "147",
+            "151",
+            "155",
+            "161"
+          ],
+          "ans": 1,
+          "sol": "Substituting operators gives $[(144 \\div 9) \\times (7 + 8)] - [(16 \\times 5) + (72 \\div 8)] = [16 \\times 15] - [80 + 9] = 240 - 89 = 151$.",
+          "shortcut": "Left bracket $= 16 \\times 15 = 240$; Right bracket $= 80 + 9 = 89$. Subtract: $240 - 89 = 151$."
+        },
+        {
+          "id": "D11_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If signs $+$ and $\\times$ are interchanged, AND numbers 5 and 8 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "5 + 8 x 4 = 44",
+            "5 x 8 + 4 = 44",
+            "8 + 5 x 6 = 44",
+            "5 + 6 x 8 = 44"
+          ],
+          "ans": 0,
+          "sol": "Applying $+ \\leftrightarrow \\times$ and $5 \\leftrightarrow 8$: (A) $8 \\times 5 + 4 = 44$ (True); (B) $8 + 5 \\times 4 = 28 \\neq 44$; (C) $5 \\times 8 + 6 = 46 \\neq 44$; (D) $8 \\times 6 + 5 = 53 \\neq 44$.",
+          "shortcut": "Test Option A directly: swap 5/8 and $+$/$\\times$ -> $8 \\times 5 + 4 = 40 + 4 = 44$. Exact match on the first check!"
+        },
+        {
+          "id": "D11_R12",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Outer-Inner Sum Code Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid examination centre codes follow the format AB-CD where $A + D = B + C$. Identify the INCONSISTENT centre code.",
+          "opts": [
+            "37-26",
+            "48-37",
+            "29-18",
+            "56-48"
+          ],
+          "ans": 3,
+          "sol": "Testing $A + D = B + C$: 37-26 gives $9=9$; 48-37 gives $11=11$; 29-18 gives $10=10$; 56-48 gives $13 \\neq 10$.",
+          "shortcut": "Compare outer sum vs inner sum: A ($9=9$), B ($11=11$), C ($10=10$), D ($5+8=13 \\neq 6+4=10$) -> Mark D."
+        },
+        {
+          "id": "D11_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a group of 100 employees, 62 speak Hindi, 54 speak English, and 26 speak both languages. How many employees speak ONLY Hindi?",
+          "opts": [
+            "28",
+            "32",
+            "36",
+            "40"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only Hindi}) = n(\\text{Hindi}) - n(\\text{Hindi} \\cap \\text{English}) = 62 - 26 = 36$.",
+          "shortcut": "Ignore total 100 and English 54: $\\text{Only Hindi} = 62 - 26 = 36$."
+        },
+        {
+          "id": "D11_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Angle Between Hands",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "What is the smaller angle formed between the hour hand and the minute hand of a clock at 8:40 PM?",
+          "opts": [
+            "15 degrees",
+            "20 degrees",
+            "25 degrees",
+            "30 degrees"
+          ],
+          "ans": 1,
+          "sol": "At 8:40 PM, hour hand sits at $30(8) + 0.5(40) = 260^\\circ$ and minute hand sits at $6(40) = 240^\\circ$. Smaller angle $= 260^\\circ - 240^\\circ = 20^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M| = |240 - 220| = 20^\\circ$ (instant 1:5 time shortcut: whenever $M = 5H$, angle $= M/2 = 40/2 = 20^\\circ$!)."
+        },
+        {
+          "id": "D11_R15",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Interval Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a row of 250 numbered lockers (1 to 250), every 6th locker carries a blue label and every 9th locker carries a silver seal. How many lockers carry BOTH markings?",
+          "opts": [
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "ans": 1,
+          "sol": "Lockers receiving both markings occur at multiples of $\\text{LCM}(6, 9) = 18$. Up to 250, the count is $\\lfloor 250 / 18 \\rfloor = 13$.",
+          "shortcut": "$\\text{LCM}(6, 9) = 18$. Compute $\\lfloor 250 / 18 \\rfloor = 13$ ($18 \\times 13 = 234$, $18 \\times 14 = 252$)."
+        },
+        {
+          "id": "D11_R16",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Opposite End",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "In a rank list of 84 candidates, Sneha stands 29th from the top. What is her rank from the bottom?",
+          "opts": [
+            "55th",
+            "56th",
+            "57th",
+            "54th"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Top} + \\text{Bottom} - 1$: $\\text{Bottom} = 84 + 1 - 29 = 56\\text{th}$.",
+          "shortcut": "$\\text{Total} + 1 - \\text{Rank} = 85 - 29 = 56\\text{th}$."
+        },
+        {
+          "id": "D11_R17",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Cost Price from Profit Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A merchant sells a briefcase for Rs. 1,380 and earns a 15% profit. What was the cost price of the briefcase?",
+          "opts": [
+            "Rs. 1,150",
+            "Rs. 1,180",
+            "Rs. 1,200",
+            "Rs. 1,240"
+          ],
+          "ans": 2,
+          "sol": "Given $\\text{SP} = 1.15\\,\\text{CP} = 1,380$, $\\text{CP} = \\frac{1380}{1.15} = \\text{Rs. } 1,200$.",
+          "shortcut": "15% profit means $\\text{SP} = \\frac{23}{20}\\text{CP}$. Since $138 / 23 = 6$, $\\text{CP} = 60 \\times 20 = \\text{Rs. } 1,200$!"
+        },
+        {
+          "id": "D11_R18",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Right-Angle Shortest Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Kiran walks 5 m West from an office entrance, turns left, and walks 12 m. Find his shortest distance and direction from the office entrance.",
+          "opts": [
+            "13 m, South-East",
+            "13 m, South-West",
+            "17 m, South-West",
+            "13 m, North-West"
+          ],
+          "ans": 1,
+          "sol": "Walking 5 m West followed by 12 m South forms a right triangle with hypotenuse $\\sqrt{5^2 + 12^2} = 13$ m in the South-West direction.",
+          "shortcut": "Facing West, turning left moves South! Triplet $(5, 12, 13)$ gives 13 m South-West instantly."
+        },
+        {
+          "id": "D11_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the option identical to: 'Flat 305-B, Green Park Phase IV, Indiranagar, Bengaluru - 560038'",
+          "opts": [
+            "Flat 305-B, Green Park Phase VI, Indiranagar, Bengaluru - 560038",
+            "Flat 305-B, Green Park Phase IV, Indranagar, Bengaluru - 560038",
+            "Flat 305-B, Green Park Phase IV, Indiranagar, Bengaluru - 560083",
+            "Flat 305-B, Green Park Phase IV, Indiranagar, Bengaluru - 560038"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase IV, Indiranagar, and PIN 560038 respectively. Option D is identical character-for-character.",
+          "shortcut": "Check Roman numeral, locality spelling, PIN: A swaps `VI`, B drops `i` in `Indranagar`, C swaps PIN `560083` -> only D matches."
+        },
+        {
+          "id": "D11_R20",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Statements: 1. All violins are string instruments. 2. All string instruments are acoustic devices. Conclusions: I. All violins are acoustic devices. II. Some acoustic devices are violins.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "By transitivity all violins are acoustic devices (I follows), and by immediate conversion some acoustic devices are violins (II follows).",
+          "shortcut": "Concentric sets (Violins inside Strings inside Acoustics): inside->out gives All (I), outside->in gives Some (II) -> C."
+        },
+        {
+          "id": "D11_R21",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Pointing to a woman in a portrait, Deepak says, 'She is the wife of the only son of my paternal grandfather.' How is the woman related to Deepak?",
+          "opts": [
+            "Mother",
+            "Aunt",
+            "Sister",
+            "Grandmother"
+          ],
+          "ans": 0,
+          "sol": "The only son of Deepak's paternal grandfather is Deepak's father, and the wife of Deepak's father is Deepak's mother.",
+          "shortcut": "`only son of my paternal grandfather` = Deepak's father -> his `wife` = Deepak's Mother (A)."
+        },
+        {
+          "id": "D11_R22",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Measuring Instruments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Odometer : Distance :: Lactometer : ?",
+          "opts": [
+            "Milk Purity",
+            "Blood Pressure",
+            "Altitude",
+            "Sound Intensity"
+          ],
+          "ans": 0,
+          "sol": "An odometer measures distance travelled by a vehicle, whereas a lactometer measures the specific gravity (purity) of milk.",
+          "shortcut": "Latin root `lact-` = milk -> Lactometer checks Milk Purity/density (A)."
+        },
+        {
+          "id": "D11_R23",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Two Disjoint Subsets",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which Venn diagram layout best represents the relationship among 'Metals', 'Copper', and 'Silver'?",
+          "opts": [
+            "Three concentric circles",
+            "Two completely separate non-overlapping circles both inside one larger circle",
+            "Three completely separate circles",
+            "Two partially overlapping circles outside a third circle"
+          ],
+          "ans": 1,
+          "sol": "All copper and all silver belong to the broader class of metals, while copper and silver are mutually distinct chemical elements.",
+          "shortcut": "Both Copper and Silver are distinct Metals -> two disjoint inner circles inside one outer Metals circle (B)."
+        },
+        {
+          "id": "D11_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement: A municipal water board installed automated pressure-regulating valves across aging pipelines, reducing main-line bursts by 41% over six months. Conclusions: I. Pipeline bursts will never occur anywhere in the city again. II. Automated pressure regulation can help reduce pipeline bursts.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "A 41% reduction directly supports Conclusion II, while providing zero evidence that bursts are permanently eliminated everywhere (I fails).",
+          "shortcut": "Extreme claim 'never occur anywhere again' kills I; hedged Conclusion II matches the 41% burst drop -> B."
+        },
+        {
+          "id": "D11_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Civic Empathy in Transit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "At a busy metro turnstile during rush hour, a visually impaired commuter drops their transit card and grocery bag while hurrying commuters step around them. What is the most appropriate response?",
+          "opts": [
+            "Step past quickly so you do not miss the next train.",
+            "Pause briefly, safely gather their card and groceries, return them respectfully, and ask whether they would like assistance to the platform.",
+            "Pull their arm abruptly toward the platform without speaking.",
+            "Call station security to complain about congestion."
+          ],
+          "ans": 1,
+          "sol": "Helping promptly while asking before guiding respects both the commuter's safety and personal autonomy.",
+          "shortcut": "Respectful civic empathy: pause to recover items + ask politely before offering physical guidance (B)."
+        }
+      ]
+    }
+  ]
+}

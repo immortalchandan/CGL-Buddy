@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_12",
+  "title": "Daily Reasoning Set 12",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_12",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D12_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'PROTOCOL' is written as '16roTOC15L'. Following the exact same pattern, how will 'STANDARD' be written?",
+          "opts": [
+            "19taNDA18D",
+            "19TAnda18D",
+            "19taNDA17D",
+            "18taNDA18D"
+          ],
+          "ans": 0,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (S=19, R=18), positions 2-3 become lowercase (ta), and positions 4-6 and 8 remain uppercase (NDA, D), producing 19taNDA18D.",
+          "shortcut": "Pos 1 & 7 convert to alphabet ranks (`S=19`, `R=18`, kills C & D); pos 2-3 lowercase (`ta`), pos 4-6 & 8 UPPER (`NDA`, `D`, kills B) -> `19taNDA18D`."
+        },
+        {
+          "id": "D12_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Double-Apply Alternating Shift Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a code language, 'PLANET' is coded as 'QJBLFR'. Using the exact same coding rule, how will 'QJBLFR' be coded?",
+          "opts": [
+            "PLANET",
+            "RHCJGP",
+            "RHDJGP",
+            "RHCJGQ"
+          ],
+          "ans": 1,
+          "sol": "Odd positions shift $+1$ and even positions shift $-2$. Applying this forward to QJBLFR yields Q->R, J->H, B->C, L->J, F->G, R->P = RHCJGP.",
+          "shortcut": "Rule is alternating $+1, -2$ (`P+1=Q, L-2=J, A+1=B, N-2=L, E+1=F, T-2=R`). Apply $+1, -2$ forward to `QJBLFR` (don't decode!): $Q+1=R, J-2=H, B+1=C, L-2=J, F+1=G, R-2=P$ -> `RHCJGP`."
+        },
+        {
+          "id": "D12_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 3, 9, 15, 15, 105, 23, 945, 33, ?",
+          "opts": [
+            "45",
+            "9450",
+            "10395",
+            "11340"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+6, +8, +10$. Odd positions follow $3 \\times 5 = 15$, $15 \\times 7 = 105$, $105 \\times 9 = 945$, so next odd term is $945 \\times 11 = 10395$.",
+          "shortcut": "Odd slots multiply by $5, 7, 9, 11$: $945 \\times 11 = 9450 + 945 = 10395$!"
+        },
+        {
+          "id": "D12_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Quadratic Difference Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the next number in the series: 6, 10, 17, 29, 48, ?",
+          "opts": [
+            "74",
+            "76",
+            "78",
+            "80"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences obey $n^2 + 3$ for $n = 1, 2, 3, 4, 5$: $+4, +7, +12, +19, +28$. Hence $48 + 28 = 76$.",
+          "shortcut": "Differences: $+4, +7, +12, +19$ (second diffs $+3, +5, +7$, next $+9 \\implies +28$!). Add $48 + 28 = 76$."
+        },
+        {
+          "id": "D12_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Complete the letter-cluster series: BXM, ETO, HPQ, KLS, ?",
+          "opts": [
+            "NHU",
+            "NGU",
+            "NHV",
+            "MHU"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift by $+3, -4, +2$: K->N, L->H, S->U, yielding NHU.",
+          "shortcut": "Shifts $(+3, -4, +2)$: $K(11)+3=N(14)$ (kills D), $L(12)-4=H(8)$ (kills B), $S(19)+2=U(21)$ (kills C) -> NHU."
+        },
+        {
+          "id": "D12_R06",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Shifted-Product Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [4, 6, 8]; Row 2 = [5, 7, 4]; Row 3 = [30, 56, ?].",
+          "opts": [
+            "36",
+            "38",
+            "40",
+            "44"
+          ],
+          "ans": 2,
+          "sol": "Every column satisfies $\\text{Row 3} = (\\text{Row 1} + 2) \\times \\text{Row 2}$. For Column 3, $(8 + 2) \\times 4 = 40$.",
+          "shortcut": "Divide Row 3 by Row 2: $30/5 = 6 (=4+2)$, $56/7 = 8 (=6+2)$. Thus Col 3 $= (8+2) \\times 4 = 40$."
+        },
+        {
+          "id": "D12_R07",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 11, 15, 8, 6]; Row 2: [7, 23, 35, 19, 14]; Row 3: [4, 13, 20, 11, 8]; Row 4: [6, 17, 30, 15, 12]; Row 5: [5, 14, 25, 13, 10].",
+          "opts": [
+            "Columns I, III and V",
+            "Columns I, II and V",
+            "Columns I, III and IV",
+            "Columns II, III and V"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col III} = 5 \\times \\text{Col I}$ (15, 35, 20, 30, 25) and $\\text{Col V} = 2 \\times \\text{Col I}$ (6, 14, 8, 12, 10), while Columns II and IV vary irregularly. Thus Columns I, III, and V are linked.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col III = 15 ($\\times 5$) and Col V = 6 ($\\times 2$). Confirm Row 2 (7 -> 35, 14) -> Columns I, III and V."
+        },
+        {
+          "id": "D12_R08",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n-3)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three of the four number pairs follow the same mathematical pattern and one is different. Select the odd pair.",
+          "opts": [
+            "14, 154",
+            "17, 238",
+            "21, 378",
+            "24, 508"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : n(n-3)$. In Option D, $24(21) = 504$, not 508, making (24, 508) the odd pair.",
+          "shortcut": "Divide second by first: $154/14=11, 238/17=14, 378/21=18$ (all $n - 3$). For 24: $24 \\times 21 = 504 \\neq 508$ -> Mark D."
+        },
+        {
+          "id": "D12_R09",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If '#' means $+$, '@' means $-$, '$' means $\\times$, and '%' means $\\div$, evaluate: [(192 % 12) $ (8 # 7)] @ [(21 $ 4) # (108 % 9)].",
+          "opts": [
+            "136",
+            "140",
+            "144",
+            "148"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(192 \\div 12) \\times (8 + 7)] - [(21 \\times 4) + (108 \\div 9)] = [16 \\times 15] - [84 + 12] = 240 - 96 = 144$.",
+          "shortcut": "Left bracket $= 16 \\times 15 = 240$; Right bracket $= 84 + 12 = 96$. Subtract: $240 - 96 = 144$."
+        },
+        {
+          "id": "D12_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Digit Sum Double Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid three-digit passcodes (ABC) obey the rule: First Digit + Middle Digit = $2 \\times$ Last Digit ($A + B = 2C$). Identify the INCONSISTENT passcode.",
+          "opts": [
+            "576",
+            "465",
+            "867",
+            "754"
+          ],
+          "ans": 3,
+          "sol": "In 576, 465, and 867, the first two digits sum to twice the last digit; in 754, $7 + 5 = 12$ whereas $2(4) = 8$.",
+          "shortcut": "Check $A+B$ vs $2C$: `576` ($12=12$), `465` ($10=10$), `867` ($14=14$), `754` ($12 \\neq 8$) -> Mark D."
+        },
+        {
+          "id": "D12_R11",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exclusive Subject",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a batch of 150 aspirants, 70 study Quant, 65 study Reasoning, and 58 study English. Exactly 22 study Quant & Reasoning, 18 study Reasoning & English, 20 study Quant & English, and 8 study all three. How many study ONLY English?",
+          "opts": [
+            "24",
+            "26",
+            "28",
+            "30"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only English}) = n(E) - [n(R \\cap E) + n(Q \\cap E) - n(Q \\cap R \\cap E)] = 58 - (18 + 20 - 8) = 28$.",
+          "shortcut": "Extract English numbers only: $58 - (18 + 20 - 8) = 58 - 30 = 28$."
+        },
+        {
+          "id": "D12_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "OR-AND Work Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 16 men or 24 women can finish a project in 30 days, in how many days will 10 men and 15 women together finish the same project?",
+          "opts": [
+            "20 days",
+            "22 days",
+            "24 days",
+            "25 days"
+          ],
+          "ans": 2,
+          "sol": "$16M = 24W \\implies 2M = 3W \\implies 15W = 10M$. Combined group $= 10M + 10M = 20M$. Time $= \\frac{16 \\times 30}{20} = 24$ days.",
+          "shortcut": "OR-AND Formula: $\\frac{30}{\\frac{10}{16} + \\frac{15}{24}} = \\frac{30}{\\frac{5}{8} + \\frac{5}{8}} = \\frac{30}{5/4} = 24$ days!"
+        },
+        {
+          "id": "D12_R13",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Clockwise Angle from Hour Hand",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the exact angle measured CLOCKWISE from the hour hand to the minute hand at 1:42 PM.",
+          "opts": [
+            "159 degrees",
+            "198 degrees",
+            "201 degrees",
+            "204 degrees"
+          ],
+          "ans": 2,
+          "sol": "Measured clockwise from 12 o'clock at 1:42 PM, the hour hand is at $1(30) + 42(0.5) = 51^\\circ$ and the minute hand is at $42(6) = 252^\\circ$, sweeping $252^\\circ - 51^\\circ = 201^\\circ$.",
+          "shortcut": "Minute $= 6(42) = 252^\\circ$; Hour $= 30 + 21 = 51^\\circ$. Clockwise sweep $= 252 - 51 = 201^\\circ$ (don't pick smaller reflex complement 159!)."
+        },
+        {
+          "id": "D12_R14",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A six-faced cube numbered 71 to 76 shows View 1: Top=71, Front=73, Right=75; View 2: Top=71, Front=75, Right=72. Which face lies opposite to 73?",
+          "opts": [
+            "72",
+            "74",
+            "75",
+            "76"
+          ],
+          "ans": 0,
+          "sol": "Keeping Top fixed at 71 and rotating View 1 by 90 degrees clockwise moves Right(75) to Front and Back to Right(72). Thus Back=72 lies directly opposite Front=73.",
+          "shortcut": "Two shared faces (71 and 75) immediately pair the remaining visible faces 73 and 72 as opposites."
+        },
+        {
+          "id": "D12_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Block 12-E, Lakeview Residency Phase XIII, Powai, Mumbai - 400076'",
+          "opts": [
+            "Block 12-E, Lakeview Residency Phase XII, Powai, Mumbai - 400076",
+            "Block 12-E, Lakeveiw Residency Phase XIII, Powai, Mumbai - 400076",
+            "Block 12-E, Lakeview Residency Phase XIII, Powai, Mumbai - 400067",
+            "Block 12-E, Lakeview Residency Phase XIII, Powai, Mumbai - 400076"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase XIII, Lakeview, and PIN 400076 respectively. Option D is identical.",
+          "shortcut": "A drops an `I` (`XII`), B swaps `ei` (`Lakeveiw`), C swaps PIN (`400067`) -> only D matches identically."
+        },
+        {
+          "id": "D12_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Outer Superset",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few tablets are sensors. 2. All sensors are modules. Conclusions: I. All tablets being modules is a possibility. II. All tablets being sensors is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Statement 1 implies some tablets are not sensors, making Conclusion II impossible. Because modules can enclose both sensors and all tablets without breaking any premise, Conclusion I follows.",
+          "shortcut": "'Only a few tablets are sensors' kills 'All tablets inside sensors' (II FALSE), but NEVER stops all tablets sitting inside the LARGER superset 'modules' (I TRUE) -> A!"
+        },
+        {
+          "id": "D12_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Merged Two-Chain Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statements: $R > S \\ge T = U \\ge V$ and $W < X \\le U$. Conclusions: I. $S > W$; II. $X \\le T$; III. $R = X$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Combining both statements at $U$ yields $R > S \\ge T = U \\ge X > W$, establishing I and II while disproving III ($R > X$).",
+          "shortcut": "Merge at U: $R > S \\ge T = U \\ge X > W$. Strict `>` validates $S > W$ (I) and kills $R = X$ (III); non-strict chain validates $T \\ge X$ (II) -> A."
+        },
+        {
+          "id": "D12_R18",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Six officers A, B, C, D, E, F sit in a straight row facing North: (1) D sits 3rd from the right end. (2) Exactly two sit between D and A. (3) C sits immediately to the right of A. (4) E sits at an extreme end. (5) B sits immediately to the left of E. Who sits 2nd to the left of B?",
+          "opts": [
+            "C",
+            "D",
+            "F",
+            "A"
+          ],
+          "ans": 2,
+          "sol": "Assigning clues sequentially to slots 1-6 yields A(1)-C(2)-F(3)-D(4)-B(5)-E(6). Two positions left of B(5) is F(3).",
+          "shortcut": "6 slots: D=4 -> A=1 -> C=2 -> E=6 -> B=5 -> leftover F=3. Row `A-C-F-D-B-E`. 2nd left of B(5) is slot 3 = F!"
+        },
+        {
+          "id": "D12_R19",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Coded Family Expression",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 'A + B' = father, 'A - B' = mother, 'A * B' = sister, and 'A / B' = brother, how is D related to G in 'D / E - F * G'?",
+          "opts": [
+            "Father",
+            "Paternal uncle",
+            "Maternal uncle",
+            "Brother"
+          ],
+          "ans": 2,
+          "sol": "Since F is sister of G and E is mother of F, E is mother of G. Because D is brother of E, D is G's maternal uncle.",
+          "shortcut": "D is brother of E, E is mother of F (sister of G -> E is mother of G) -> mother's brother = Maternal uncle (C)."
+        },
+        {
+          "id": "D12_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "After a coastal resort replaced its lobby lamps with warm amber bulbs, guest satisfaction ratings rose 21% in Q2. Management attributed the jump directly to the warm lighting. Which fact most weakens this conclusion?",
+          "opts": [
+            "The amber bulbs used 10% less electricity than older tubes.",
+            "During Q2, the resort completed a full renovation of all guest rooms and installed high-speed fibre Wi-Fi property-wide.",
+            "Front-desk staff liked the softer lobby glow at night.",
+            "Check-in counter staffing remained unchanged in Q2."
+          ],
+          "ans": 1,
+          "sol": "Renovating all guest rooms and installing high-speed Wi-Fi in Q2 provides a far more substantial explanation for the 21% satisfaction jump than amber lobby bulbs.",
+          "shortcut": "Spot the massive concurrent upgrade driving guest satisfaction: full room renovation + high-speed Wi-Fi during the exact same quarter (B)."
+        },
+        {
+          "id": "D12_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: The district agricultural department has launched a free SMS soil-moisture alert service to help smallholders avoid unnecessary groundwater pumping. Assumptions: I. Timely moisture alerts can help farmers avoid over-pumping irrigation water. II. Smallholders in the district have no access to mobile phones.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "The SMS service is effective only if farmers use moisture alerts to curb excess pumping (I is implicit). Assumption II contradicts deploying an SMS channel.",
+          "shortcut": "Launching an SMS alert service presupposes alerts reduce over-pumping (I) and farmers CAN receive SMS (killing II) -> A."
+        },
+        {
+          "id": "D12_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement A: Unseasonal hailstorms damaged flowering apple orchards across hill districts in late April. Statement B: Wholesale apple prices across northern agricultural markets surged 28% in May. Identify the relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of independent causes"
+          ],
+          "ans": 0,
+          "sol": "Hailstorm crop damage constrained harvest expectations and supply, directly pushing wholesale apple prices upward in May; hence A is the cause and B is its effect.",
+          "shortcut": "Late-April orchard damage (A) restricts supply and directly drives the May mandi price surge (B) -> A causes B."
+        },
+        {
+          "id": "D12_R23",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Candidate Screening",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A forest division requires a drone telemetry operator skilled in night-time thermal tracking of wild elephant herds near railway lines. Who is the strongest candidate?",
+          "opts": [
+            "Manoj, 10 years filming daytime wedding videos with camera drones",
+            "Divya, 3 years flying nocturnal thermal-imaging UAV patrols for wildlife corridors",
+            "Prashant, university medallist in corporate taxation",
+            "Ritu, wildlife oil painter"
+          ],
+          "ans": 1,
+          "sol": "Three years of hands-on night thermal UAV wildlife tracking directly fulfills the forest division's operational safety requirements.",
+          "shortcut": "Match specialized technical hazard (nocturnal thermal wildlife UAV tracking) directly to Divya (B)."
+        },
+        {
+          "id": "D12_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Data Breach Incident Response",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "A junior analyst on your team accidentally emails an internal draft salary-benchmark sheet to three external vendors and panics, suggesting deleting the sent-mail log. As team lead, what should you do?",
+          "opts": [
+            "Agree to erase the sent-mail log quietly so management never finds out.",
+            "Calm the analyst, report the accidental disclosure immediately to the data-protection/IT officer per SOP, send a formal confidentiality recall notice to the vendors, and add external-recipient prompts.",
+            "Publicly scold the analyst in front of the entire department without notifying IT.",
+            "Ignore the email and hope the vendors delete the attachment."
+          ],
+          "ans": 1,
+          "sol": "Concealing a data leak compounds compliance liability; transparent escalation, formal vendor recall, and preventive email safeguards resolve the breach responsibly while coaching the employee.",
+          "shortcut": "Data-breach SOP: never conceal logs (A); calm support + immediate compliance notification + vendor recall + preventive safeguard (B)."
+        },
+        {
+          "id": "D12_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Policy Rule Application",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Ticket Refund Policy: Cancellations made 7 or more days before a concert get a 90% refund; cancellations 3 to 6 days before get a 50% refund; cancellations under 3 days get no refund, UNLESS organizers reschedule the concert, in which case all requests get a 100% refund. Scenario: A buyer cancels 4 days before a concert that is running on schedule. What applies?",
+          "opts": [
+            "100% refund",
+            "90% refund",
+            "50% refund",
+            "No refund"
+          ],
+          "ans": 2,
+          "sol": "Because the concert is not rescheduled and cancellation occurs 4 days prior (within 3–6 days), the standard 50% refund rule applies.",
+          "shortcut": "Not rescheduled + 4 days falls strictly inside the `3 to 6 days` band -> 50% refund (C)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_13",
+  "title": "Daily Reasoning Set 13",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_13",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D13_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (+3, -1)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'COMPUTER' is coded as 'FNPOXSHQ'. Following the exact same pattern, how will 'LANGUAGE' be coded?",
+          "opts": [
+            "OZQFXZJD",
+            "OZQFXZKD",
+            "OZPFXZJD",
+            "NZQFXZJD"
+          ],
+          "ans": 0,
+          "sol": "Applying alternating shifts $(+3, -1)$ to LANGUAGE: L+3=O, A-1=Z, N+3=Q, G-1=F, U+3=X, A-1=Z, G+3=J, E-1=D, yielding OZQFXZJD.",
+          "shortcut": "Odd slots $+3$, even slots $-1$ (cyclic): check slot 1 (`L+3=O`, kills D), slot 3 (`N+3=Q`, kills C), slot 7 (`G+3=J`, kills B) -> `OZQFXZJD`."
+        },
+        {
+          "id": "D13_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from H",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through G are written in UPPERCASE, while from H(8) onwards letters alternate lowercase and UPPERCASE (A..G, h, I, j, K, ...; e.g., 'JANUARY' -> 'jAnUArY'). How will 'THURSDAY' be written?",
+          "opts": [
+            "thUrSDAY",
+            "tHUrSDAY",
+            "thUrSDaY",
+            "thUrsDAY"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of THURSDAY: T(20,even)->t, H(8,even)->h, U(21,odd)->U, R(18,even)->r, S(19,odd)->S, D(4)->D, A(1)->A, Y(25,odd)->Y = thUrSDAY.",
+          "shortcut": "Rule: A-G UPPER; from H(8) onward, EVEN rank = lowercase, ODD rank = UPPER! Check T(20,even->`t`), H(8,even->`h`), U(21,odd->`U`), R(18,even->`r`), S(19,odd->`S`), A/D UPPER -> `thUrSDAY`."
+        },
+        {
+          "id": "D13_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Minus-Linear Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the next number in the series: 12, 18, 42, 102, 222, ?",
+          "opts": [
+            "422",
+            "432",
+            "442",
+            "452"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences obey $n^3 - n$ for $n = 2, 3, 4, 5, 6$: $12+6=18$, $18+24=42$, $42+60=102$, $102+120=222$, and $222 + 210 = 432$.",
+          "shortcut": "Spot $n^3 - n$ in differences: $+6 (2^3-2)$, $+24 (3^3-3)$, $+60 (4^3-4)$, $+120 (5^3-5)$. Next diff $= 6^3 - 6 = 210 \\implies 222 + 210 = 432$!"
+        },
+        {
+          "id": "D13_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 4, 13, 12, 21, 60, 31, 420, 43, ?",
+          "opts": [
+            "57",
+            "3360",
+            "3780",
+            "4200"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+8, +10, +12$. Odd positions follow $4\\times 3=12$, $12\\times 5=60$, $60\\times 7=420$, so the next odd-position term is $420 \\times 9 = 3780$.",
+          "shortcut": "Odd slots multiply by $3, 5, 7, 9$: $420 \\times 9 = 3600 + 180 = 3780$!"
+        },
+        {
+          "id": "D13_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Cube Plus Square Number Set",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the number set sharing the exact same relationship as (3, 5, 52) and (4, 7, 113):",
+          "opts": [
+            "(5, 6, 151)",
+            "(5, 6, 161)",
+            "(5, 7, 164)",
+            "(4, 8, 124)"
+          ],
+          "ans": 1,
+          "sol": "Both reference sets satisfy $c = a^3 + b^2$. Testing options, only (5, 6, 161) satisfies $5^3 + 6^2 = 125 + 36 = 161$.",
+          "shortcut": "Rule $a^3 + b^2 = c$: $27 + 25 = 52$, $64 + 49 = 113$. Check B: $5^3 + 6^2 = 125 + 36 = 161$!"
+        },
+        {
+          "id": "D13_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the sequence 'DKLDKMDKNDKLDKPDKQK', how many 'K's are immediately preceded by 'D' and NOT immediately followed by 'L'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning all six `DK` pairs excludes the two `DKL` triples, leaving DKM, DKN, DKP, and DKQ — exactly 4 matches.",
+          "shortcut": "Chunk on `DK`: `DKL`(no), `DKM`(1), `DKN`(2), `DKL`(no), `DKP`(3), `DKQ`(4), trailing `K` preceded by `Q` (no) -> Total = 4."
+        },
+        {
+          "id": "D13_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'NETWORK' are rearranged in reverse alphabetical order from left to right, how many letters remain in their original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 0,
+          "sol": "Sorting NETWORK in descending alphabetical order produces W-T-R-O-N-K-E. Comparing slot-by-slot against N-E-T-W-O-R-K yields 0 unchanged positions.",
+          "shortcut": "Stack `N E T W O R K` over `W T R O N K E`: zero columns match -> Count = 0."
+        },
+        {
+          "id": "D13_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Plus Triple Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [6, 7, 9]; Row 2 = [5, 8, 4]; Row 3 = [51, 73, ?].",
+          "opts": [
+            "89",
+            "91",
+            "93",
+            "97"
+          ],
+          "ans": 2,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1})^2 + 3(\\text{Row 2})$. For Column 3, $9^2 + 3(4) = 81 + 12 = 93$.",
+          "shortcut": "Subtract $(\\text{Row 1})^2$ from Row 3: $51-36=15 (=3\\times 5)$, $73-49=24 (=3\\times 8)$. Thus Col 3 $= 9^2 + 3(4) = 81 + 12 = 93$."
+        },
+        {
+          "id": "D13_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [2, 12, 9, 11, 6]; Row 2: [5, 30, 19, 22, 15]; Row 3: [3, 18, 14, 16, 9]; Row 4: [6, 36, 23, 27, 18]; Row 5: [4, 24, 17, 19, 12].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, IV and V"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 6 \\times \\text{Col I}$ and $\\text{Col V} = 3 \\times \\text{Col I}$, whereas Columns III and IV vary irregularly. Thus Columns I, II, and V are connected.",
+          "shortcut": "Row 1 (Col I = 2): exact multiples are Col II = 12 ($\\times 6$) and Col V = 6 ($\\times 3$). Verify Row 2 (5 -> 30, 15) -> Columns I, II and V."
+        },
+        {
+          "id": "D13_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+2)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Three of the four number pairs obey the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "11, 143",
+            "14, 224",
+            "17, 323",
+            "20, 444"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 + 2n$. For Option D, $20^2 + 2(20) = 440 \\neq 444$, making (20, 444) the odd pair.",
+          "shortcut": "Spot $n^2 + 2n = n(n+2)$: $11(13)=143$, $14(16)=224$, $17(19)=323$. For 20: $20(22) = 440 \\neq 444$ -> Mark D!"
+        },
+        {
+          "id": "D13_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 64 \\div 8 \\times 5 + 14 - 9$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "2,480",
+            "2,520",
+            "2,560",
+            "2,565"
+          ],
+          "ans": 1,
+          "sol": "Original $X = 8(5) + 5 = 45$. New $X = 64(8)(5) + 5 = 2,565$. Increase $= 2,565 - 45 = 2,520$.",
+          "shortcut": "Ignore `+ 14 - 9` (cancels out!). Delta $= (64 \\times 8 - 64 \\div 8) \\times 5 = (512 - 8) \\times 5 = 504 \\times 5 = 2,520$!"
+        },
+        {
+          "id": "D13_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(513)^{38} \\times (627)^{45} \\times (812)^{29}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 2,
+          "sol": "Individual unit digits are $3^{38} \\equiv 9$, $7^{45} \\equiv 7$, and $2^{29} \\equiv 2$. Product $9 \\times 7 \\times 2 = 126$ ends in 6.",
+          "shortcut": "Cyclicity-4: $3^{38\\bmod 4} = 3^2 \\to 9$; $7^{45\\bmod 4} = 7^1 \\to 7$; $2^{29\\bmod 4} = 2^1 \\to 2$. Multiply: $9 \\times 7 \\times 2 = 126 \\to 6$!"
+        },
+        {
+          "id": "D13_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Section",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 200 newspaper subscribers, 90 read Politics, 80 read Sports, and 72 read Tech. Exactly 30 read P & S, 24 read S & T, 28 read P & T, and 12 read all three. How many subscribers read ONLY ONE of these three sections?",
+          "opts": [
+            "108",
+            "110",
+            "114",
+            "118"
+          ],
+          "ans": 2,
+          "sol": "Only Politics $= 90 - (30+28-12) = 44$; Only Sports $= 80 - (30+24-12) = 38$; Only Tech $= 72 - (24+28-12) = 32$. Sum $= 44 + 38 + 32 = 114$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (90+80+72) - 2(30+24+28) + 36 = 242 - 164 + 36 = 114$!"
+        },
+        {
+          "id": "D13_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Leap-Crossing Day",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 12 July 2027 is a Monday, what day of the week will 23 February 2029 be?",
+          "opts": [
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "ans": 2,
+          "sol": "From 12 Jul 2027 to 12 Jul 2028 spans 366 days (+2 odd days -> Wednesday). Remaining days to 23 Feb 2029 = $19+31+30+31+30+31+31+23 = 226$ days $= 32(7) + 2$ odd days. Wednesday $+ 2$ days = Friday.",
+          "shortcut": "12 Jul 2027 (Mon) -> 12 Jul 2028 crosses 29 Feb 2028 (+2 odd days = Wed). Odd days 12 Jul 2028 to 23 Feb 2029: Jul(19->5)+Aug(3)+Sep(2)+Oct(3)+Nov(2)+Dec(3)+Jan(3)+Feb(23->2) $= 23 \\equiv 2$. Wed + 2 = Friday!"
+        },
+        {
+          "id": "D13_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts A, B, C, D, E, F, G sit in a straight row facing North: (1) E sits exactly in the middle. (2) Two sit between E and B, with B to the left of E. (3) F sits 2nd to the right of B. (4) C sits immediately to the right of E. (5) A sits at an extreme end. (6) G is not adjacent to C. Who sits 3rd to the left of D?",
+          "opts": [
+            "G",
+            "F",
+            "E",
+            "B"
+          ],
+          "ans": 1,
+          "sol": "Locking slots 1-7 sequentially yields B(1)-G(2)-F(3)-E(4)-C(5)-D(6)-A(7). Three seats left of D(6) is F(3).",
+          "shortcut": "7 slots: E=4 -> B=1 -> F=3 -> C=5 -> A=7. Remaining slots 2 and 6: G not adjacent to C(5) forces G=2 and D=6 -> Row `B-G-F-E-C-D-A`. 3rd left of D(6) is slot 3 = F!"
+        },
+        {
+          "id": "D13_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few codecs are ciphers. 2. No cipher is a hash. 3. All hashes are tokens. Conclusions: I. Some codecs are not hashes. II. All codecs being ciphers is a possibility. III. Some tokens are not ciphers.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, codecs that are ciphers cannot be hashes (I follows); 'only a few' precludes all codecs being ciphers (II fails); hashes inside tokens are excluded from ciphers, proving III.",
+          "shortcut": "'Only a few codecs are ciphers' kills II immediately. Disjointness of Ciphers & Hashes proves codecs-in-ciphers aren't hashes (I TRUE) and tokens-containing-hashes aren't ciphers (III TRUE) -> B."
+        },
+        {
+          "id": "D13_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $D > E \\ge F = G \\ge H$ and $I < J \\le H = K$. Conclusions: I. $E > I$; II. $G > K$; III. $G = K$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both chains yields $D > E \\ge F = G \\ge H = K \\ge J > I$, establishing $E > I$ (I) definitely while guaranteeing exactly one of $G > K$ (II) or $G = K$ (III).",
+          "shortcut": "Merge at H: $D > E \\ge F = G \\ge H = K \\ge J > I$. Strict `>` confirms $E > I$ (I TRUE). Non-strict $G \\ge K$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D13_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Female Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (A, B, C, D, E, F) containing two married couples: A is the father of C and D; B is the mother-in-law of E; C is the only son of A; D is the unmarried sister of C; E is the wife of C; and F is the daughter of E. How many FEMALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 2,
+          "sol": "Genders: A=Male (father), B=Female (mother-in-law, wife of A), C=Male (only son), D=Female (sister), E=Female (wife), F=Female (daughter). Total females = 4.",
+          "shortcut": "Couple 1 = A(M)-B(F); Couple 2 = C(M)-E(F); unmarried D(F) and daughter F(F). Females = B, D, E, F -> 4!"
+        },
+        {
+          "id": "D13_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a municipal bus corporation installed bright yellow seat covers across its fleet, monthly ridership rose 16% in Q4. Officials credited the cheerful interiors. Which fact most weakens this conclusion?",
+          "opts": [
+            "Drivers appreciated the stain-resistant yellow fabric.",
+            "During Q4, the city slashed monthly bus pass fares by 40% and launched 12 new express commuter routes.",
+            "Passengers noticed the new seat covers during morning commutes.",
+            "Fleet cleaning schedules stayed unchanged in Q4."
+          ],
+          "ans": 1,
+          "sol": "Slashing pass fares by 40% and adding 12 express commuter routes during Q4 offers a far stronger economic and operational driver for the 16% ridership jump than seat colour.",
+          "shortcut": "Identify the massive concurrent price + route confounder: 40% fare cut + 12 express routes launched in the exact same quarter (B)."
+        },
+        {
+          "id": "D13_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Switching district court summons to verified SMS and email delivery cut average notice-delivery time from 19 days to 2 days, though cases involving litigants without registered mobile numbers still rely on physical process servers. Inferences: I. Digital delivery substantially accelerated routine summons service. II. Physical process servers have been completely eliminated.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Cutting average notice time from 19 days to 2 days validates Inference I, while continued reliance on physical servers for unregistered litigants directly contradicts Inference II.",
+          "shortcut": "19 days -> 2 days directly confirms I; 'still rely on physical process servers' explicitly disproves II -> A."
+        },
+        {
+          "id": "D13_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Per-capita gym memberships in a metropolitan area doubled over five years, yet obesity-related outpatient clinic visits rose 11% over the same period. Conclusions: I. Higher gym sign-ups alone do not automatically lower citywide obesity rates when dietary habits and sedentary work hours worsen simultaneously. II. Every gym member gained weight during those five years.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Doubling memberships alongside rising obesity visits shows memberships alone are insufficient if broader dietary and sedentary factors worsen (I follows); II is an unsupported generalization.",
+          "shortcut": "Extreme claim 'Every gym member gained weight' kills II; I cleanly reconciles rising memberships with rising citywide clinic visits -> A."
+        },
+        {
+          "id": "D13_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward with Evidence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "A deputy secretary sends a sharply worded memo blaming your statistical unit for a missing rural-road column in a published dashboard, which you confirm was actually stripped out by an external GIS vendor's automated exporter. What is the best response?",
+          "opts": [
+            "Send an angry memo blaming the deputy secretary for approving the GIS vendor.",
+            "Reply calmly with timestamped pre-export validation logs identifying the vendor's exporter strip, provide the intact dataset immediately, and coordinate a permanent schema fix with the GIS vendor.",
+            "Manually invent approximate rural-road figures to fill the dashboard.",
+            "Ignore the memo and wait for the next quarterly update."
+          ],
+          "ans": 1,
+          "sol": "Professional upward management defuses tension with objective validation logs, delivers accurate data immediately, and fixes the root automated-export defect.",
+          "shortcut": "Calm factual proof + immediate intact data delivery + permanent vendor schema fix (B)."
+        },
+        {
+          "id": "D13_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Food Safety Integrity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "As a district food-safety officer inspecting a school midday-meal warehouse, you discover 300 kg of pulse bags infested with weevils. The depot manager begs you to clear them so tomorrow's school deliveries are not delayed. What is the most ethical action?",
+          "opts": [
+            "Reject and seal the infested stock immediately, log a formal non-compliance report, trigger certified replacement pulses from the reserve depot, and audit storage fumigation.",
+            "Allow distribution after asking cooks to wash the pulses twice.",
+            "Clear half the bags quietly to avoid media scrutiny.",
+            "Postpone inspection until next week."
+          ],
+          "ans": 0,
+          "sol": "Clearing infested food violates statutory food-safety standards and endangers schoolchildren; quarantining the batch while mobilizing certified reserve stock protects both health and meal continuity.",
+          "shortcut": "Children's health permits zero compromise: reject & seal contaminated food + log formally + trigger certified reserve supply (A)."
+        },
+        {
+          "id": "D13_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Peer Attribution Conflict",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Before a quarterly review, you discover a teammate copied your forecasting workbook into their presentation deck without crediting your contribution. What is the most constructive first step?",
+          "opts": [
+            "Interrupt their presentation loudly in front of senior leadership to accuse them of plagiarism.",
+            "Speak with the teammate privately and calmly before the meeting to request accurate joint attribution while ensuring your versioned work is logged in the shared project repository.",
+            "Secretly corrupt formulas in their slide deck overnight.",
+            "Refuse to speak to anyone on the team for the rest of the quarter."
+          ],
+          "ans": 1,
+          "sol": "Addressing attribution privately prior to the briefing resolves misunderstandings professionally while preserving team cohesion and maintaining verifiable documentation.",
+          "shortcut": "Private, assertive, professional resolution + clean documentation in shared repository (B) beats public confrontation (A) or sabotage (C)."
+        },
+        {
+          "id": "D13_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Agri-Storage Subsidy",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Agri-Storage Subsidy Rules: (i) Registered FPO with >= 250 farmer members; (ii) Clean 2-year audit record; (iii) Land ownership or lease >= 10 years. Exception A: Meets (ii) and (iii), with 150-249 members AND located in a notified hilly/tribal block -> Refer to District Collector Committee. Exception B: Meets (i) and (ii), with 7-9 year lease AND a signed cold-chain MoU -> Refer to State Agri Board. Case: 'Sahyadri Growers FPO' has 190 farmer members, a clean 2-year audit, 12-year land ownership, and operates in a notified tribal block. Decision?",
+          "opts": [
+            "Approve subsidy directly",
+            "Reject application",
+            "Refer to District Collector Committee",
+            "Refer to State Agri Board"
+          ],
+          "ans": 2,
+          "sol": "Sahyadri Growers FPO meets criteria (ii) and (iii) and satisfies both conditions of Exception A (190 members within 150–249 plus notified tribal block location), requiring referral to the District Collector Committee.",
+          "shortcut": "Tick rules: (ii) Clean audit YES, (iii) 12 yrs >= 10 yrs YES, (i) 190 < 250 NO -> 150-249 members + notified tribal block hits Exception A -> District Collector Committee (C)!"
+        }
+      ]
+    }
+  ]
+}
