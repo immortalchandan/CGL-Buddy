@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/useAppStore';
 export function FocusTimer() {
   const { addFocusedMinutes } = useAppStore();
   const [open, setOpen] = useState(false);
-  const [preset, setPreset] = useState<25 | 50>(25);
+  const [preset, setPreset] = useState<15 | 25 | 50>(25);
   const [secsLeft, setSecsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -46,6 +46,20 @@ export function FocusTimer() {
   const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
   const ss = String(secsLeft % 60).padStart(2, '0');
 
+  useEffect(() => {
+    if (!running) return;
+    const prev = document.title;
+    document.title = `${mm}:${ss} · Focus — CGL-Buddy`;
+    return () => {
+      document.title = prev;
+    };
+  }, [running, mm, ss]);
+
+  const ringR = 46;
+  const ringCirc = 2 * Math.PI * ringR;
+  const progress = Math.max(0, Math.min(1, secsLeft / Math.max(1, preset * 60)));
+  const ringOffset = ringCirc * (1 - progress);
+
   return (
     <div ref={wrapRef} className="relative">
       <button
@@ -80,7 +94,7 @@ export function FocusTimer() {
           <div className="flex items-center justify-between">
             <span className="font-semibold">Focus timer</span>
             <div className="inline-flex rounded-md border p-0.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
-              {([25, 50] as const).map((m) => (
+              {([15, 25, 50] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -101,8 +115,26 @@ export function FocusTimer() {
             </div>
           </div>
 
-          <div className="font-display tabular-nums text-center text-2xl font-bold tracking-tight">
-            {mm}:{ss}
+          <div className="relative mx-auto flex h-[112px] w-[112px] items-center justify-center">
+            <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" className="absolute inset-0">
+              <circle cx="56" cy="56" r={ringR} fill="none" stroke="var(--surface-2)" strokeWidth="4.5" />
+              <circle
+                cx="56"
+                cy="56"
+                r={ringR}
+                fill="none"
+                stroke={running ? 'var(--accent)' : 'var(--border-strong)'}
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeDasharray={ringCirc}
+                strokeDashoffset={ringOffset}
+                transform="rotate(-90 56 56)"
+                className="transition-[stroke-dashoffset] duration-700 ease-linear"
+              />
+            </svg>
+            <div className="font-display tabular-nums text-[22px] font-bold tracking-tight">
+              {mm}:{ss}
+            </div>
           </div>
 
           <div className="flex items-center justify-center gap-2">

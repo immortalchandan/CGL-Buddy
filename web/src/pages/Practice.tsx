@@ -9,6 +9,8 @@ import {
   Flag,
   Flame,
   Lightbulb,
+  Maximize2,
+  Minimize2,
   Play,
   RotateCcw,
   Search,
@@ -840,7 +842,7 @@ export function PracticePage() {
                   aria-label="Filter by book type"
                   value={typeFilter}
                   onChange={(e) => handleTypeFilterChange(e.target.value)}
-                  className="input-studio min-w-0 max-w-[130px] rounded-lg px-2 py-1 text-[11px]"
+                  className="input-studio h-7 min-w-0 max-w-[190px] truncate rounded-lg px-2 py-0 text-[11px]"
                 >
                   <option value="">All Types ({chapterPool.length})</option>
                   {availableTypes.map((t) => (
@@ -850,86 +852,98 @@ export function PracticePage() {
                   ))}
                 </select>
               )}
-              {currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
+              <div
+                className="inline-flex items-center divide-x divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)]"
+                style={{ backgroundColor: 'var(--surface-2)' }}
+              >
+                {currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowFormula((v) => !v)}
+                    className="btn-ghost inline-flex h-7 items-center gap-1 rounded-none px-2.5 text-[11px] font-medium"
+                    aria-label="Toggle chapter formula cheat-sheet"
+                    aria-pressed={showFormula}
+                    style={showFormula ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
+                  >
+                    <BookOpen className="h-3 w-3" aria-hidden="true" />
+                    <span className="hidden sm:inline">Formula</span>
+                  </button>
+                )}
+                {currentQ.shortcut && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHint((v) => !v)}
+                    className="btn-ghost inline-flex h-7 items-center gap-1 rounded-none px-2.5 text-[11px] font-medium"
+                    aria-label="Toggle shortcut hint"
+                    aria-pressed={showHint}
+                    style={showHint ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
+                  >
+                    <Lightbulb className="h-3 w-3" aria-hidden="true" />
+                    <span className="hidden sm:inline">Hint</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setShowFormula((v) => !v)}
-                  className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
-                  aria-label="Toggle chapter formula cheat-sheet"
+                  onClick={toggleWideReading}
+                  className="btn-ghost hidden h-7 w-7 items-center justify-center rounded-none lg:inline-flex"
+                  aria-label={wideReading ? 'Switch to narrow reading width' : 'Switch to wide reading width'}
+                  aria-pressed={wideReading}
+                  title={wideReading ? 'Narrow focus width' : 'Wide reading width'}
                 >
-                  <BookOpen className="h-3 w-3" aria-hidden="true" />
-                  Formula
+                  {wideReading ? <Minimize2 className="h-3 w-3" aria-hidden="true" /> : <Maximize2 className="h-3 w-3" aria-hidden="true" />}
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={toggleWideReading}
-                className="btn-subtle hidden items-center rounded-lg px-2 py-1 text-[11px] font-medium lg:inline-flex"
-                aria-label={wideReading ? 'Switch to narrow reading width' : 'Switch to wide reading width'}
-                aria-pressed={wideReading}
-                title={wideReading ? 'Narrow focus width' : 'Wide reading width'}
-              >
-                {wideReading ? 'Narrow' : 'Wide'}
-              </button>
-              {currentQ.shortcut && (
                 <button
                   type="button"
-                  onClick={() => setShowHint((v) => !v)}
-                  className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
-                  aria-label="Toggle shortcut hint"
+                  onClick={() =>
+                    toggleStarId(currentQ.id, {
+                      id: currentQ.id,
+                      subject: currentQ.subject,
+                      topic: currentQ.topic,
+                      year: currentQ.year,
+                      q: currentQ.q,
+                      opts: currentQ.opts,
+                      ans: currentQ.ans,
+                      sol: currentQ.sol,
+                      shortcut: currentQ.shortcut,
+                    })
+                  }
+                  className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-none"
+                  aria-label={isStarred ? 'Remove star' : 'Star question'}
+                  aria-pressed={isStarred}
+                  title={isStarred ? 'Starred (remove)' : 'Star question'}
                 >
-                  <Lightbulb className="h-3 w-3" aria-hidden="true" />
-                  Hint
+                  <Star
+                    className="h-3 w-3"
+                    fill={isStarred ? 'currentColor' : 'none'}
+                    style={{ color: isStarred ? 'var(--warning)' : 'inherit' }}
+                    aria-hidden="true"
+                  />
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() =>
-                  toggleStarId(currentQ.id, {
-                    id: currentQ.id,
-                    subject: currentQ.subject,
-                    topic: currentQ.topic,
-                    year: currentQ.year,
-                    q: currentQ.q,
-                    opts: currentQ.opts,
-                    ans: currentQ.ans,
-                    sol: currentQ.sol,
-                    shortcut: currentQ.shortcut,
-                  })
-                }
-                className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
-                aria-label={isStarred ? 'Remove star' : 'Star question'}
-              >
-                <Star
-                  className="h-3 w-3"
-                  fill={isStarred ? 'currentColor' : 'none'}
-                  style={{ color: isStarred ? 'var(--warning)' : 'inherit' }}
-                  aria-hidden="true"
-                />
-                {isStarred ? 'Starred' : 'Star'}
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleFlagId(currentQ.id)}
-                className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-medium"
-                aria-label={flaggedIds.includes(currentQ.id) ? 'Unflag typo' : 'Flag possible typo'}
-                title="Flag possible typo"
-              >
-                <Flag
-                  className="h-3 w-3"
-                  style={{ color: flaggedIds.includes(currentQ.id) ? 'var(--danger)' : 'inherit' }}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowKeys((v) => !v)}
-                className="btn-subtle hidden h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold sm:inline-flex"
-                aria-label="Toggle practice key hints"
-                title="Practice key hints"
-              >
-                ?
-              </button>
+                <button
+                  type="button"
+                  onClick={() => toggleFlagId(currentQ.id)}
+                  className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-none"
+                  aria-label={flaggedIds.includes(currentQ.id) ? 'Unflag typo' : 'Flag possible typo'}
+                  aria-pressed={flaggedIds.includes(currentQ.id)}
+                  title="Flag possible typo"
+                >
+                  <Flag
+                    className="h-3 w-3"
+                    style={{ color: flaggedIds.includes(currentQ.id) ? 'var(--danger)' : 'inherit' }}
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowKeys((v) => !v)}
+                  className="btn-ghost hidden h-7 w-7 items-center justify-center rounded-none text-[11px] font-bold sm:inline-flex"
+                  aria-label="Toggle practice key hints"
+                  aria-pressed={showKeys}
+                  title="Practice key hints"
+                >
+                  ?
+                </button>
+              </div>
             </div>
           </div>
 

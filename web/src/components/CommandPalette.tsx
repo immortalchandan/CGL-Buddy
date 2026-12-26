@@ -65,6 +65,33 @@ export function CommandPalette({
       { id: 'p-ows', group: 'Navigate', label: 'Blackbook OWS', hint: 'Flashcards & quiz', run: () => navigate('/ows') },
       { id: 'a-theme', group: 'Action', label: 'Switch Theme', hint: 'Dark / Paper / Sepia', run: () => cycleTheme() },
       {
+        id: 'a-accent',
+        group: 'Action',
+        label: 'Cycle Accent Color',
+        hint: 'Indigo / Emerald / Slate',
+        run: () => {
+          const order = ['indigo', 'emerald', 'slate'] as const;
+          let cur = 'indigo';
+          try {
+            cur = localStorage.getItem('cgl_accent') || 'indigo';
+          } catch {
+            // ignore
+          }
+          const next = order[(order.indexOf(cur as (typeof order)[number]) + 1) % order.length];
+          try {
+            if (next === 'indigo') {
+              document.documentElement.removeAttribute('data-accent');
+              localStorage.removeItem('cgl_accent');
+            } else {
+              document.documentElement.setAttribute('data-accent', next);
+              localStorage.setItem('cgl_accent', next);
+            }
+          } catch {
+            // ignore
+          }
+        },
+      },
+      {
         id: 'a-tier',
         group: 'Action',
         label: `Switch to ${tierMode === 'T1' ? 'Tier-2' : 'Tier-1'} Mode`,
