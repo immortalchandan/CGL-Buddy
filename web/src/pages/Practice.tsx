@@ -733,11 +733,12 @@ export function PracticePage() {
                     <div
                       key={ri}
                       title={`Q${ri + 1}: ${r.sec.toFixed(1)}s (${r.correct ? 'Right' : 'Wrong'})`}
-                      className="min-w-0 flex-1 rounded-t-sm"
+                      className="bar-grow-y min-w-0 flex-1 rounded-t-sm"
                       style={{
                         height: `${Math.max(18, Math.round((r.sec / maxSec) * 100))}%`,
                         backgroundColor: !r.correct ? 'var(--danger)' : r.sec > 36 ? 'var(--warning)' : 'var(--success)',
                         opacity: 0.88,
+                        animationDelay: `${ri * 28}ms`,
                       }}
                     />
                   ));
@@ -983,7 +984,7 @@ export function PracticePage() {
 
           {showHint && currentQ.shortcut && picked === null && (
             <div
-              className="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
+              className="reveal-pop rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
             >
               <strong style={{ color: 'var(--accent)' }}>Shortcut: </strong>
@@ -1032,7 +1033,9 @@ export function PracticePage() {
                     type="button"
                     disabled={picked !== null}
                     onClick={() => handleAnswer(oi)}
-                    className="flex min-h-[46px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[14.5px] transition-colors"
+                    className={`option-row flex min-h-[46px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[14.5px] ${
+                      picked !== null && (isRight || isSelected) ? 'answer-pop' : ''
+                    }`}
                     style={{
                       borderColor: border,
                       backgroundColor: bg,

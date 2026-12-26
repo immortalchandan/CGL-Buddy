@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
+import { CountUp } from '@/components/CountUp';
 
 type OwsTuple = [number, string, string, string, number, number, number];
 interface VocabItem {
@@ -194,19 +195,25 @@ export function OwsPage() {
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Due today
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{dueCount || Math.min(15, ows.length)}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+            <CountUp value={dueCount || Math.min(15, ows.length)} />
+          </div>
         </div>
         <div className="p-3.5 text-center sm:px-5 sm:text-left">
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Memorized
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{memorizedCount}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+            <CountUp value={memorizedCount} />
+          </div>
         </div>
         <div className="p-3.5 text-center sm:px-5 sm:text-left">
           <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Word bank
           </div>
-          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">{ows.length.toLocaleString()}</div>
+          <div className="font-display tabular-nums mt-1 text-[22px] font-bold leading-none">
+            <CountUp value={ows.length} locale />
+          </div>
         </div>
       </div>
 
@@ -370,7 +377,7 @@ export function OwsPage() {
                   Reveal One Word
                 </button>
               ) : (
-                <div className="reveal-pop space-y-4">
+                <div className="card-flip-in space-y-4">
                   <div
                     className="flex flex-col items-center gap-2 rounded-[14px] border p-4"
                     style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)' }}

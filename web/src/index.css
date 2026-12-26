@@ -182,19 +182,26 @@ html[data-theme="sepia"][data-accent="slate"] {
 }
 
 @layer base {
-  html, body {
+  html {
     background-color: var(--bg);
     background-image:
       radial-gradient(980px 420px at 18% -12%, var(--accent-wash), transparent 62%),
       radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 100% 100%, 24px 24px;
     background-repeat: no-repeat, repeat;
+  }
+
+  html, body {
     color: var(--text);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
     overflow-x: hidden;
+  }
+
+  body {
+    background: transparent;
   }
 
   h1, h2, h3, .font-display {
@@ -407,6 +414,65 @@ html[data-theme="sepia"][data-accent="slate"] {
     background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
     background-size: 260% 100%;
   }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -15% -10% auto -10%;
+    height: 62vh;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 58% at 22% 18%, var(--accent-wash), transparent 72%),
+      radial-gradient(38% 50% at 78% 12%, var(--accent-bg), transparent 76%);
+    opacity: 0.85;
+    will-change: transform;
+    animation: auroraDrift 18s ease-in-out infinite alternate;
+  }
+  html[data-theme="light"] body::before,
+  html[data-theme="sepia"] body::before {
+    opacity: 0.65;
+  }
+  .card-flip-in {
+    transform-origin: top center;
+    animation: cardFlipIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .answer-pop {
+    animation: answerPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bar-grow-x {
+    transform-origin: left center;
+    animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bar-grow-y {
+    transform-origin: center bottom;
+    animation: barGrowY 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .option-row:not(:disabled) {
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .option-row:not(:disabled):hover {
+    border-color: var(--border-strong) !important;
+    background-color: var(--surface-hover) !important;
+    transform: translateX(3px);
+  }
+  @media (hover: hover) {
+    .studio-spotlight {
+      position: relative;
+    }
+    .studio-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--accent-bg), transparent 62%);
+      transition: opacity 0.28s ease;
+    }
+    .studio-spotlight:hover::after {
+      opacity: 0.72;
+    }
+  }
   .reveal-pop {
     animation: revealPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -549,6 +615,9 @@ html[data-accent="slate"] .brand-logo {
   [role="status"] {
     display: none !important;
   }
+  body::before {
+    display: none !important;
+  }
   main {
     margin: 0 !important;
     padding: 0 !important;
@@ -612,6 +681,33 @@ html[data-accent="slate"] .brand-logo {
 @keyframes heroSheen {
   0%, 72% { background-position: 180% 0; }
   100% { background-position: -80% 0; }
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(-2%, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, 2.5%, 0) scale(1.06); }
+  100% { transform: translate3d(-1.5%, 4%, 0) scale(1.03); }
+}
+
+@keyframes cardFlipIn {
+  from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
+}
+
+@keyframes answerPop {
+  0% { transform: scale(0.985); }
+  55% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+@keyframes barGrowX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes barGrowY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 @keyframes revealPop {

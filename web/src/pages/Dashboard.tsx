@@ -4,6 +4,7 @@ import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
+import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 
 function greetingForNow(): string {
@@ -306,7 +307,7 @@ export function Dashboard() {
                 style={{ color: 'var(--text)' }}
                 title={`Target date: ${targetExamDate} (click to edit)`}
               >
-                {daysLeft} days
+                <CountUp value={daysLeft} /> days
               </button>
             )}
             <span className="ml-1">to SSC CGL</span>
@@ -411,7 +412,10 @@ export function Dashboard() {
           )}
 
           {/* Recommended Next Step / Continue Focus Card */}
-          <section className="studio-card hero-surface hero-sheen relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7">
+          <section
+            data-spotlight
+            className="studio-card hero-surface hero-sheen studio-spotlight relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
+          >
             <span
               className="pointer-events-none absolute bottom-4 left-0 top-4 w-[3.5px] rounded-r-full"
               style={{ backgroundColor: 'var(--accent)' }}
@@ -447,7 +451,7 @@ export function Dashboard() {
                   )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  {daysLeft} days to exam · {dueShadows} Mistakes · {solvedToday} / {qTarget} Qs today
+                  <CountUp value={daysLeft} /> days to exam · {dueShadows} Mistakes · {solvedToday} / {qTarget} Qs today
                 </p>
               </div>
               <button
@@ -530,7 +534,7 @@ export function Dashboard() {
 
               <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                 <div
-                  className="h-full rounded-full transition-[width] duration-300"
+                  className="bar-grow-x h-full rounded-full transition-[width] duration-500"
                   style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
                 />
               </div>
@@ -648,7 +652,7 @@ export function Dashboard() {
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                           <div
-                            className="h-full rounded-full"
+                            className="bar-grow-x h-full rounded-full"
                             style={{
                               width: `${wt.acc}%`,
                               backgroundColor: wt.acc >= 75 ? 'var(--success)' : wt.acc >= 50 ? 'var(--warning)' : 'var(--danger)',
@@ -721,7 +725,7 @@ export function Dashboard() {
                   className="transition-[stroke-dashoffset] duration-700 ease-out"
                 />
                 <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)">
-                  {targetPct}%
+                  <CountUp value={targetPct} suffix="%" />
                 </text>
               </svg>
             </div>
@@ -779,7 +783,9 @@ export function Dashboard() {
               <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 Questions solved
               </div>
-              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">{totalSolved}</div>
+              <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
+                <CountUp value={totalSolved} />
+              </div>
               <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {accuracy}% accuracy
               </div>
@@ -842,7 +848,7 @@ export function Dashboard() {
                 )}
               </div>
               <div className="font-display tabular-nums mt-1.5 flex flex-wrap items-center gap-1.5 text-[22px] font-bold leading-none">
-                <span>{hasMock ? `${projectedTier2}` : '—'}</span>
+                <span>{hasMock ? <CountUp value={projectedTier2} /> : '—'}</span>
                 <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ 390</span>
                 {mockTrendBadge && (
                   <span
@@ -880,7 +886,7 @@ export function Dashboard() {
                 Topics mastered
               </div>
               <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
-                {mastered} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {totalPats}</span>
+                <CountUp value={mastered} /> <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {totalPats}</span>
               </div>
               <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {dueShadows} due mistakes

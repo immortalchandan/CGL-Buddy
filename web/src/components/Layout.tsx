@@ -108,6 +108,31 @@ export function Layout() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia?.('(hover: hover)').matches) return;
+    let raf = 0;
+    let lastEvent: PointerEvent | null = null;
+    const onMove = (e: PointerEvent) => {
+      lastEvent = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const ev = lastEvent;
+        if (!ev) return;
+        const card = (ev.target as HTMLElement | null)?.closest<HTMLElement>('[data-spotlight]');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${Math.round(ev.clientX - rect.left)}px`);
+        card.style.setProperty('--my', `${Math.round(ev.clientY - rect.top)}px`);
+      });
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      document.removeEventListener('pointermove', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('cgl_sidebar_collapsed') === '1';
@@ -155,7 +180,7 @@ export function Layout() {
   const themeLabel = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Paper' : 'Sepia';
 
   return (
-    <div className="min-h-[100dvh]" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="min-h-[100dvh]" style={{ color: 'var(--text)' }}>
       <a
         href="#main-content"
         className="fixed -top-16 left-3 z-50 rounded-lg px-3 py-2 text-xs font-semibold focus:top-3"
