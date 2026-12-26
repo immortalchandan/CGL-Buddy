@@ -264,12 +264,12 @@ export async function buildDailyRankedPaper(
     if (bySubj[key]) bySubj[key].push(...sec.questions);
   });
 
-  // Top up Quant/Reasoning for Tier-2 (30 Qs) strictly from OTHER original mock papers (zero Pinnacle book reuse)
-  if (mode === 'QUANT' || tier === 'T2') {
+  // Top up ONLY if selected paper has fewer questions than spec requires (e.g., Tier-2 needing 30 Qs)
+  if ((mode === 'QUANT' || tier === 'T2') && bySubj.Quant.length < spec.totalQs) {
     const seen = new Set(bySubj.Quant.map((q) => q.q));
     const extras = fullPapers.filter((p) => p.id !== chosenEntry.id);
     for (const extraEntry of extras) {
-      if (bySubj.Quant.length >= Math.max(spec.totalQs, 35)) break;
+      if (bySubj.Quant.length >= spec.totalQs) break;
       try {
         const ep = await loadCuratedPaper(extraEntry);
         const qSec = ep.sections.find((s) => s.subject === 'Quant');
@@ -346,7 +346,7 @@ export async function buildDailyRankedPaper(
     pos: spec.pos,
     neg: spec.neg,
     maxScore: totalQs * spec.pos,
-    shiftTier: assignHiddenShift(weekId),
+    shiftTier: basePaper.shiftTier ?? assignHiddenShift(weekId),
     dailyMeta: { date: dateStr, mode, tier, weekId },
     sections,
   };
@@ -386,7 +386,7 @@ export async function buildCustomMockPaper(opts: {
       // Pull strictly from original AI/PYQ-pattern mock papers (zero Pinnacle book questions)
       const key = subj === 'GS' ? 'GA' : subj;
       const seenQ = new Set<string>();
-      for (const entry of index.slice(0, 6)) {
+      for (const entry of index) {
         try {
           const ep = entry.id === base.id ? base : await loadCuratedPaper(entry);
           const sec = ep.sections.find((s) => s.subject === key || s.subject === subj);
