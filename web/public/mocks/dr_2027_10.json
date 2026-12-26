@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_10",
+  "title": "Daily Reasoning Set 10",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_10",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D10_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Reversal with Vowel/Consonant Dual Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a certain code language, 'ORACLE' is written as 'GKBCQQ'. Following the exact same rule, how will 'SERVER' be written?",
+          "opts": [
+            "QGUQGR",
+            "QGTQGR",
+            "QGUQHR",
+            "RGUQGR"
+          ],
+          "ans": 0,
+          "sol": "Reversing ORACLE gives ELCARO; shifting vowels $+2$ (E->G, A->C, O->Q) and consonants $-1$ (L->K, C->B, R->Q) produces GKBCQQ. Applying the identical operation to reversed SERVER (`REVRES`) yields QGUQGR.",
+          "shortcut": "Reverse first (`ELCARO`), then Vowels $+2$, Consonants $-1$ (`GKBCQQ`)! Reverse `SERVER` -> `REVRES`: R-1=Q, E+2=G, V-1=U, R-1=Q, E+2=G, S-1=R -> `QGUQGR`!"
+        },
+        {
+          "id": "D10_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Prime Squares Plus Prime",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 30,
+          "q": "Find the next number in the series: 6, 12, 30, 56, 132, ?",
+          "opts": [
+            "156",
+            "172",
+            "182",
+            "210"
+          ],
+          "ans": 2,
+          "sol": "Terms follow $p^2 + p = p(p+1)$ for consecutive prime numbers $p = 2, 3, 5, 7, 11, 13$. For $p = 13$, $13^2 + 13 = 169 + 13 = 182$.",
+          "shortcut": "Factor into $p(p+1)$: $2(3), 3(4), 5(6), 7(8), 11(12)$ — prime base `2, 3, 5, 7, 11, 13`! Next $= 13 \\times 14 = 182$!"
+        },
+        {
+          "id": "D10_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Incremental Multiply-Plus-Step",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Find the next number in the series: 2, 3, 8, 27, 112, ?",
+          "opts": [
+            "452",
+            "555",
+            "565",
+            "570"
+          ],
+          "ans": 2,
+          "sol": "Each term obeys $a_{k+1} = a_k \\cdot k + k$: $2(1)+1=3$, $3(2)+2=8$, $8(3)+3=27$, $27(4)+4=112$, and $112(5)+5 = 565$.",
+          "shortcut": "Rule is $\\times 1+1, \\times 2+2, \\times 3+3, \\times 4+4, \\times 5+5$: $112 \\times 5 + 5 = 560 + 5 = 565$!"
+        },
+        {
+          "id": "D10_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Repeating 6-Letter Cycle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Select the letter sequence completing the repeating pattern: p _ r s q _ p q _ s q p p q r s _ p",
+          "opts": [
+            "qprq",
+            "qpqr",
+            "qrpq",
+            "pqrq"
+          ],
+          "ans": 0,
+          "sol": "Dividing the 18-character string into three 6-letter blocks isolates the repeating unit `pqrsqp`: `p[q]rsq[p] | pq[r]sqp | pqrs[q]p`, yielding `qprq`.",
+          "shortcut": "18 chars split into 3 blocks of 6: `p_rsq_ | pq_sqp | pqrs_p` -> cycle `pqrsqp` -> blanks read `q, p, r, q` -> `qprq`!"
+        },
+        {
+          "id": "D10_R05",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Squared-Difference Plus First",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Find the missing number (?) in the row-patterned 3x3 matrix: Row 1 = [9, 4, 34]; Row 2 = [12, 5, 61]; Row 3 = [15, 8, ?].",
+          "opts": [
+            "60",
+            "62",
+            "64",
+            "68"
+          ],
+          "ans": 2,
+          "sol": "Each row satisfies $c_3 = (c_1 - c_2)^2 + c_1$. Applying to Row 3 yields $(15 - 8)^2 + 15 = 49 + 15 = 64$.",
+          "shortcut": "Subtract $c_1$ from $c_3$: $34-9=25=(9-4)^2$; $61-12=49=(12-5)^2$! Row 3 $= (15-8)^2 + 15 = 49 + 15 = 64$!"
+        },
+        {
+          "id": "D10_R06",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share constant multiplicative relationships across all five rows? Row 1: [3, 6, 11, 13, 15]; Row 2: [7, 14, 19, 25, 35]; Row 3: [4, 8, 13, 15, 20]; Row 4: [6, 12, 17, 22, 30]; Row 5: [5, 10, 16, 19, 25].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, IV and V"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 2 \\times \\text{Col I}$ and $\\text{Col V} = 5 \\times \\text{Col I}$, whereas Columns III and IV lack fixed ratios. Thus Columns I, II, and V are connected.",
+          "shortcut": "Row 1 (Col I = 3): Col II = 6 ($\\times 2$) and Col V = 15 ($\\times 5$). Verify Row 2 (7 -> 14, 35) -> Columns I, II and V."
+        },
+        {
+          "id": "D10_R07",
+          "subject": "Reasoning",
+          "topic": "Word Formation",
+          "subTopic": "Seven-Letter Numbered Anagram",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Seven letters are numbered S-1, R-2, O-3, T-4, V-5, E-6, C-7. Choose the sequence forming a meaningful English word.",
+          "opts": [
+            "5, 6, 7, 4, 3, 2, 1",
+            "5, 6, 4, 7, 3, 2, 1",
+            "7, 6, 5, 4, 3, 2, 1",
+            "5, 7, 6, 4, 3, 2, 1"
+          ],
+          "ans": 0,
+          "sol": "Mapping indices 5-6-7-4-3-2-1 produces V-E-C-T-O-R-S (VECTORS), a valid English word.",
+          "shortcut": "Unscramble `S R O T V E C` -> `VECTORS` = `5, 6, 7, 4, 3, 2, 1` -> Option A."
+        },
+        {
+          "id": "D10_R08",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Eight-Person Circular Table",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 48,
+          "q": "Eight officers P, Q, R, S, T, U, V, W sit around a circular table facing the centre: (1) P sits directly opposite T. (2) R sits 2nd left of P. (3) V sits opposite R. (4) Q sits immediate right of P. (5) S sits 3rd right of T. (6) W sits directly between T and V. Who sits directly opposite U?",
+          "opts": [
+            "P",
+            "Q",
+            "S",
+            "W"
+          ],
+          "ans": 1,
+          "sol": "Assigning clockwise indices 0-7 facing the centre yields the unique arrangement `P(0)-S(1)-R(2)-U(3)-T(4)-W(5)-V(6)-Q(7)`. Directly opposite U(3) sits Q(7).",
+          "shortcut": "Number seats 0-7 clockwise (left=$+1$, right=$-1$): P=0, T=4, R=2, V=6, Q=7, S=$(4-3)=1$, W=5 -> leftover U=3! Directly opposite U(3) is seat 7 = Q!"
+        },
+        {
+          "id": "D10_R09",
+          "subject": "Reasoning",
+          "topic": "Puzzles",
+          "subTopic": "Six-Floor Building Arrangement",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 40,
+          "q": "Six officers A, B, C, D, E, F live on floors 1 (bottom) to 6 (top): (1) C lives on Floor 3. (2) Two floors separate C and F. (3) A lives immediately above B, and both live below C. (4) E does not live on Floor 5. Who lives on Floor 5?",
+          "opts": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "ans": 1,
+          "sol": "Placing clues gives C=3, F=6, B=1, A=2. Between remaining Floors 4 and 5, excluding E from Floor 5 puts E=4 and D=5.",
+          "shortcut": "C=3 -> two floors between forces F=6 (3-3=0 invalid!). Adjacent [B, A] below C=3 MUST be B=1, A=2. Open floors 4 & 5: E != 5 forces E=4 and Floor 5 = D!"
+        },
+        {
+          "id": "D10_R10",
+          "subject": "Reasoning",
+          "topic": "Data Sufficiency",
+          "subTopic": "Age Ratio Determination",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "What is Ravi's present age? Statement I: Ravi is 6 years older than Meena. Statement II: Five years ago, the ratio of Ravi's age to Meena's age was 4:3.",
+          "opts": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both Statements I and II together are necessary",
+            "Even both statements together are insufficient"
+          ],
+          "ans": 2,
+          "sol": "Statement I gives $R - M = 6$ (infinitely many solutions). Statement II gives $(R-5)/(M-5) = 4/3$ (infinitely many solutions). Solving both together yields $M = 23$ and $R = 29$ uniquely.",
+          "shortcut": "Age difference stays constant at 6 years! Statement II gives ratio `4:3` (1-unit gap $= 6$ yrs -> 5 yrs ago Ravi $= 24$, now $= 29$). Neither alone suffices; BOTH together suffice -> C!"
+        },
+        {
+          "id": "D10_R11",
+          "subject": "Reasoning",
+          "topic": "Data Sufficiency",
+          "subTopic": "Word-Number Code Identification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a code language, what is the numeric code for 'FAST'? Statement I: 'FAST CAR RACE' is coded as '529' and 'SLOW CAR TRACK' is coded as '284'. Statement II: 'FAST TRACK WIN' is coded as '581'.",
+          "opts": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both Statements I and II together are necessary",
+            "Even both statements together are insufficient"
+          ],
+          "ans": 2,
+          "sol": "Statement I determines CAR = 2 and narrows FAST to {5, 9}. Statement II alone gives three candidates {5, 8, 1}. Intersecting both uniquely identifies FAST = 5.",
+          "shortcut": "From I alone: CAR=2, leaving FAST in `{5, 9}` (insufficient). From II alone: `{5, 8, 1}` (insufficient). Overlap of `{5, 9}` and `{5, 8, 1}` isolates `5` uniquely -> C!"
+        },
+        {
+          "id": "D10_R12",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Outer Superset Possibility",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Statements: 1. Only a few prisms are pyramids. 2. All pyramids are polyhedra. 3. No polyhedron is a sphere. Conclusions: I. No pyramid is a sphere. II. Some prisms are not spheres. III. All prisms being polyhedra is a possibility.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusions I and III follow",
+            "All Conclusions I, II and III follow"
+          ],
+          "ans": 3,
+          "sol": "All pyramids lie inside polyhedra (which never overlap spheres), proving I and II. Moreover, all prisms can sit inside polyhedra while intersecting only part of pyramids, making III a valid possibility.",
+          "shortcut": "Pyramids inside Polyhedra disjoint from Spheres -> I & II TRUE. Watch III: 'Only a few prisms are pyramids' restricts Prisms inside Pyramids, NOT Prisms inside the OUTER circle Polyhedra -> All 3 follow (D)!"
+        },
+        {
+          "id": "D10_R13",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Three-Statement Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statements: $M = N \\ge O > P$, $Q \\le R < P$, and $S > M$. Conclusions: I. $S > Q$; II. $N > R$; III. $O \\le Q$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Merging all three chains produces $S > M = N \\ge O > P > R \\ge Q$, establishing Conclusions I and II definitely while falsifying Conclusion III.",
+          "shortcut": "Full chain: $S > M = N \\ge O > P > R \\ge Q$. Immediately validates $S > Q$ (I) and $N > R$ (II), while $O > Q$ disproves III -> A."
+        },
+        {
+          "id": "D10_R14",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Four-Operator Coded Chain",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "If 'A @ B' = mother, 'A # B' = father, 'A $ B' = brother, and 'A % B' = sister, how is W related to K in 'W @ X $ Y % Z # K'?",
+          "opts": [
+            "Mother",
+            "Maternal grandmother",
+            "Paternal grandmother",
+            "Aunt"
+          ],
+          "ans": 2,
+          "sol": "W is mother of X, and X, Y, Z are siblings, so W is mother of Z. Since Z is father of K, W is K's paternal grandmother.",
+          "shortcut": "`X $ Y % Z` are siblings, so W (`W @ X`) is mother of Z; `Z # K` makes Z the father of K -> father's mother = Paternal grandmother (C)!"
+        },
+        {
+          "id": "D10_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Suite 402-A, Horizon Tech Park Phase XVII, Hinjewadi, Pune - 411057'",
+          "opts": [
+            "Suite 402-A, Horizon Tech Park Phase XVIII, Hinjewadi, Pune - 411057",
+            "Suite 402-A, Horizon Tech Park Phase XVII, Hinjewadi, Pune - 411075",
+            "Suite 402-A, Horizon Tech Park Phase XVII, Hinjewadi, Pune - 411057",
+            "Suite 420-A, Horizon Tech Park Phase XVII, Hinjewadi, Pune - 411057"
+          ],
+          "ans": 2,
+          "sol": "Options A, B, and D alter Phase XVII, PIN 411057, and Suite 402-A respectively. Option C is identical.",
+          "shortcut": "A changes `XVIII`, B swaps PIN `411075`, D swaps suite `420-A` -> only C matches identically."
+        },
+        {
+          "id": "D10_R16",
+          "subject": "Reasoning",
+          "topic": "Cubes and Cuboids",
+          "subTopic": "Painted Cube Cutting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A solid 5 cm x 5 cm x 5 cm cube painted blue on all six faces is cut into 125 identical 1 cm unit cubes. How many unit cubes have EXACTLY ONE face painted blue?",
+          "opts": [
+            "36",
+            "48",
+            "54",
+            "64"
+          ],
+          "ans": 2,
+          "sol": "With $n = 5$, each of the 6 faces yields $(n - 2)^2 = 3^2 = 9$ central cubes painted on exactly one face, totaling $6 \\times 9 = 54$.",
+          "shortcut": "1-face painted cubes sit inside the 6 face centres: $6(n - 2)^2 = 6(3^2) = 54$!"
+        },
+        {
+          "id": "D10_R17",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Mirror Image Time",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "A wall clock displays the actual time as 8:42. What time appears in its reflection in a vertical plane mirror?",
+          "opts": [
+            "3:18",
+            "3:28",
+            "4:18",
+            "2:18"
+          ],
+          "ans": 0,
+          "sol": "Subtracting 8:42 from 11:60 gives $(11 - 8):(60 - 42) = 3:18$.",
+          "shortcut": "Subtract from 11:60 directly: $11:60 - 8:42 = 3:18$."
+        },
+        {
+          "id": "D10_R18",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Neither Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a cohort of 250 test-takers, 110 revised Quant, 100 revised English, and 90 revised GA; 35 revised Q & E, 30 revised E & G, 25 revised Q & G, and 15 revised all three. How many revised NONE of the three?",
+          "opts": [
+            "20",
+            "25",
+            "30",
+            "35"
+          ],
+          "ans": 1,
+          "sol": "By inclusion-exclusion, $n(Q \\cup E \\cup G) = 300 - 90 + 15 = 225$, leaving $250 - 225 = 25$ test-takers who revised none.",
+          "shortcut": "Union $= (110+100+90) - (35+30+25) + 15 = 300 - 90 + 15 = 225$. Neither $= 250 - 225 = 25$."
+        },
+        {
+          "id": "D10_R19",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Leap-Year Repeat Cycle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Which future year will have the EXACT same calendar (every date from 1 January to 31 December falling on the identical day of the week) as the leap year 2028?",
+          "opts": [
+            "2034",
+            "2039",
+            "2052",
+            "2056"
+          ],
+          "ans": 3,
+          "sol": "Across 28 years from 2028 to 2056 (containing 7 leap years), total odd days $= 28 + 7 = 35 \\equiv 0 \\pmod 7$. Both 2028 and 2056 are leap years starting on Saturday, so their calendars match identically.",
+          "shortcut": "Leap-Year Repeat Rule: a leap year can ONLY match another leap year, repeating after $+28$ years (within the same century) -> $2028 + 28 = 2056$!"
+        },
+        {
+          "id": "D10_R20",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "One Common Face Clockwise Rotation",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Two views of a single six-faced die numbered 1 to 6 show: View 1 (Top=1, Front=2, Right=3) and View 2 (Top=4, Front=1, Right=5). Which number lies directly opposite to face 2?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 2,
+          "sol": "Face 1 shares edges with 2, 3, 4, and 5 (so 6 is opposite 1). Looking directly at face 1, View 1 orders `3 -> 2` clockwise and View 2 orders `4 -> 5` clockwise. The sole circular arrangement around face 1 is `3-2-4-5`, putting 5 opposite 2 (and 4 opposite 3).",
+          "shortcut": "Clockwise ring around common face 1: looking down onto Top=1 in View 1 gives `Right(3) -> Front(2)`; looking straight at Front=1 in View 2 gives `Top(4) -> Right(5)`. Unique 4-face ring around 1 is `3 -> 2 -> 4 -> 5`, making `2` directly opposite `5`!"
+        },
+        {
+          "id": "D10_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Necessary Assumption",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: To reduce urban freight congestion during daytime rush hours, the municipal council has lowered night-time toll tariffs on ring-road expressways by 50%. Which assumption is necessary for this measure to achieve its aim?",
+          "opts": [
+            "A meaningful share of freight operators have sufficient scheduling flexibility to shift deliveries into night-time windows in response to lower tolls.",
+            "Passenger cars will stop using expressways completely during the day.",
+            "Night-time highway lighting consumes zero electricity.",
+            "Daytime toll booths will be physically demolished."
+          ],
+          "ans": 0,
+          "sol": "For a price incentive to move traffic out of daytime hours, freight carriers must possess the scheduling flexibility and cost sensitivity to shift routes to night-time slots (Option A).",
+          "shortcut": "Cutting night tolls only eases daytime traffic if freight operators are both willing and operationally able to shift daytime trips to night (A)."
+        },
+        {
+          "id": "D10_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Strengthen Causal Conclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "After a state railway division installed automated trackside acoustic bearing monitors on 40 freight corridors, wheel-failure derailments dropped 60% in one year. Engineers credited the monitors directly. Which fact most strengthens their claim?",
+          "opts": [
+            "The acoustic sensors required quarterly calibration checks.",
+            "Adjacent railway divisions operating identical freight traffic over the same year WITHOUT acoustic monitors saw zero decline in wheel-failure derailments.",
+            "Locomotive drivers welcomed brighter cabin dashboards.",
+            "Track maintenance budgets increased slightly in December."
+          ],
+          "ans": 1,
+          "sol": "Demonstrating that comparable freight divisions lacking acoustic monitors saw no drop over the exact same period eliminates weather or rolling-stock confounders and strongly supports causation.",
+          "shortcut": "Control-group confirmation: identical neighbouring corridors without acoustic monitors saw zero drop (B), isolating the monitors as the causal factor."
+        },
+        {
+          "id": "D10_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Course of Action",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: Audit logs reveal 18% of district grievance tickets remain unresolved beyond 30 days because inter-departmental transfers lack automated escalation alerts. Courses of Action: I. Configure automated SLA escalation alerts whenever a transferred ticket sits idle for 7 days. II. Stop accepting online citizen grievances permanently.",
+          "opts": [
+            "Only Course of Action I follows",
+            "Only Course of Action II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Implementing automated idle-ticket escalation alerts fixes the identified tracking failure cleanly without harming citizen service.",
+          "shortcut": "I directly resolves the diagnosed transfer-alert gap; II destroys citizen access -> A."
+        },
+        {
+          "id": "D10_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Cybersecurity Incident Response",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "You notice an anomalous automated download encrypting citizen records on a district treasury workstation—strongly suggesting an active ransomware intrusion. What is your immediate best action?",
+          "opts": [
+            "Unplug or isolate the affected workstation from the network immediately without powering down recklessly, notify CERT/IT security per incident SOP, and preserve logs for forensic containment.",
+            "Forward the suspicious file by email to all district staff to warn them.",
+            "Pay the ransom quietly from petty cash to avoid embarrassment.",
+            "Ignore the screen until lunch break."
+          ],
+          "ans": 0,
+          "sol": "Isolating the compromised node stops ransomware propagation across shared servers, while rapid security escalation and log preservation enable safe recovery without paying extortion demands.",
+          "shortcut": "Standard incident SOP: isolate network immediately to halt lateral spread + alert IT/CERT + preserve evidence (A)."
+        },
+        {
+          "id": "D10_R25",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Dual Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "If signs $-$ and $\\div$ are interchanged, AND numbers 6 and 3 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "42 - 3 + 6 x 4 = 19",
+            "36 - 3 + 6 x 5 = 19",
+            "48 - 3 + 6 x 2 = 19",
+            "54 - 3 + 6 x 4 = 19"
+          ],
+          "ans": 0,
+          "sol": "Applying $- \\leftrightarrow \\div$ and $6 \\leftrightarrow 3$: (A) $42 \\div 6 + 3 \\times 4 = 7 + 12 = 19$ (True); (B) $36 \\div 6 + 3 \\times 5 = 21 \\neq 19$; (C) $48 \\div 6 + 3 \\times 2 = 14 \\neq 19$; (D) $54 \\div 6 + 3 \\times 4 = 21 \\neq 19$.",
+          "shortcut": "Test A directly: `42 / 6 + 3 x 4 = 7 + 12 = 19` -> exact match on the first check! (B=21, C=14, D=21.)"
+        }
+      ]
+    }
+  ]
+}

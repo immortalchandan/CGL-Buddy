@@ -1,0 +1,470 @@
+{
+  "id": "dq_2027_08",
+  "title": "Daily Quant Set 08",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_08",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "Quantitative Aptitude",
+      "subject": "Quant",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D8_Q01",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Dishonest Retailer with Discount",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A wholesaler grants a 20% discount on marked price to a retailer. The retailer sells the goods at a 4% discount on marked price while using a faulty balance weighing 800 g per billed kg. Find the retailer's exact profit percentage.",
+          "opts": [
+            "40%",
+            "45%",
+            "50%",
+            "55%"
+          ],
+          "ans": 2,
+          "sol": "Buying 1,000 g at Rs. 80 gives CP = Rs. 0.08/g; selling 800 g at Rs. 96 gives SP = Rs. 0.12/g. Overall profit $\\% = \\frac{0.12 - 0.08}{0.08} \\times 100 = 50\\%$.",
+          "shortcut": "Let MP = Rs. 100/kg: Retailer CP $= 80/1000 = 0.08$/g; SP $= 96/800 = 0.12$/g. Gain $= \\frac{0.04}{0.08} = 50\\%$!"
+        },
+        {
+          "id": "D8_Q02",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Three-Stage Chain Pricing",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A manufacturer sells a generator to a wholesaler at 20% profit, the wholesaler sells to a retailer at 25% profit, and the retailer sells to a customer for Rs. 54,000 at a 10% loss. Find the manufacturer's cost price.",
+          "opts": [
+            "Rs. 38,000",
+            "Rs. 40,000",
+            "Rs. 42,000",
+            "Rs. 45,000"
+          ],
+          "ans": 1,
+          "sol": "$\\text{CP} \\times 1.20 \\times 1.25 \\times 0.90 = 54,000 \\implies 1.35\\,\\text{CP} = 54,000 \\implies \\text{CP} = \\text{Rs. } 40,000$.",
+          "shortcut": "Chain factor: $\\frac{6}{5} \\times \\frac{5}{4} \\times \\frac{9}{10} = \\frac{27}{20}$. Since $54,000 / 27 = 2,000$, $\\text{CP} = 20 \\times 2,000 = \\text{Rs. } 40,000$!"
+        },
+        {
+          "id": "D8_Q03",
+          "subject": "Quant",
+          "topic": "Profit, Loss and Discount",
+          "subTopic": "Hypothetical CP and SP Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "A merchant sells an item at 25% profit. Had he bought it 10% cheaper and sold it for Rs. 32 less, he would have gained 30%. Find the original cost price.",
+          "opts": [
+            "Rs. 360",
+            "Rs. 400",
+            "Rs. 440",
+            "Rs. 480"
+          ],
+          "ans": 1,
+          "sol": "With $\\text{CP}=100x$, $\\text{SP}_1=125x$, $\\text{CP}_2=90x$, and $\\text{SP}_2=117x$. Solving $125x - 117x = 32$ gives $x = 4 \\implies \\text{CP} = \\text{Rs. } 400$.",
+          "shortcut": "Base CP=100 -> SP1=125. New CP=90 -> SP2 $= 90(1.3)=117$. Drop $= 8\\text{u} = 32 \\implies 1\\text{u} = 4 \\implies \\text{CP} = \\text{Rs. } 400$!"
+        },
+        {
+          "id": "D8_Q04",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Progressive Income Tax Model",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Annual earnings up to Rs. 10,00,000 are taxed at 8%, and earnings exceeding Rs. 10,00,000 are taxed at 24%. If an advisor pays total annual tax of Rs. 3,20,000, what percentage of gross annual income is paid as tax?",
+          "opts": [
+            "14.0%",
+            "15.0%",
+            "16.0%",
+            "17.5%"
+          ],
+          "ans": 2,
+          "sol": "Tax on first Rs. 10,00,000 $= \\text{Rs. } 80,000$. Remaining tax $= 3,20,000 - 80,000 = \\text{Rs. } 2,40,000 = 24\\%$ of excess income -> excess $= \\text{Rs. } 10,00,000$. Gross $= 20,00,000$; rate $= 16.0\\%$.",
+          "shortcut": "In lakhs: Base tax $= 0.8$. Excess tax $= 3.2 - 0.8 = 2.4$ at 24% -> excess income $= 10$L -> Gross $= 20$L. Rate $= \\frac{3.2}{20} = 16.0\\%$!"
+        },
+        {
+          "id": "D8_Q05",
+          "subject": "Quant",
+          "topic": "Percentages",
+          "subTopic": "Three-Stage Startup Funnel",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A venture incubator eliminates 20% of startups in Round 1, 15% of the remaining in Round 2, and 25% of the then-remaining in Round 3. If 153 startups clear all rounds, how many startups were in the initial cohort?",
+          "opts": [
+            "250",
+            "280",
+            "300",
+            "320"
+          ],
+          "ans": 2,
+          "sol": "Surviving fraction $= 0.80 \\times 0.85 \\times 0.75 = 0.51$. Solving $0.51N = 153$ yields $N = 300$.",
+          "shortcut": "Retention $= \\frac{4}{5} \\times \\frac{17}{20} \\times \\frac{3}{4} = \\frac{51}{100}$. Since $51 \\times 3 = 153$, initial cohort $= 100 \\times 3 = 300$!"
+        },
+        {
+          "id": "D8_Q06",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Evaporation Constant Solute",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A dye tank holds 120 litres of a dye-to-water mixture in the ratio 3:17. How many litres of water must be evaporated so that the ratio becomes 3:11?",
+          "opts": [
+            "30 litres",
+            "32 litres",
+            "36 litres",
+            "40 litres"
+          ],
+          "ans": 2,
+          "sol": "Initial dye $= 18$ L and water $= 102$ L. At ratio $3:11$ with 18 L dye, final water $= 66$ L, so $102 - 66 = 36$ litres were evaporated.",
+          "shortcut": "Dye is fixed at 3 parts! Total $3+17=20$ parts $= 120$ L ($1\\text{ part}=6$ L). Water drops $17 \\to 11$ ($6$ parts) $= 6 \\times 6 = 36$ L!"
+        },
+        {
+          "id": "D8_Q07",
+          "subject": "Quant",
+          "topic": "Mixtures and Alligations",
+          "subTopic": "Three-Metal Alloy Balance",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Alloy A contains 50% copper, 40% zinc, and 10% tin. Alloy B (copper and tin only, 0% zinc) is melted with A to yield a mixture containing 44% copper and 24% zinc. Find the percentage of copper in Alloy B.",
+          "opts": [
+            "32%",
+            "35%",
+            "38%",
+            "40%"
+          ],
+          "ans": 1,
+          "sol": "Zinc conservation: $40w_A = 24(w_A + w_B) \\implies w_A : w_B = 3 : 2$. Copper conservation: $\\frac{50(3) + 2x}{5} = 44 \\implies 150 + 2x = 220 \\implies x = 35\\%$.",
+          "shortcut": "Zinc alligation (`40%` & `0%` -> `24%`) gives $A:B = 24:16 = 3:2$. Balance copper deviations from 44%: $3(+6) + 2(x - 44) = 0 \\implies x = 44 - 9 = 35\\%$!"
+        },
+        {
+          "id": "D8_Q08",
+          "subject": "Quant",
+          "topic": "Partnership",
+          "subTopic": "Management Fee Plus Profit Split",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a joint venture, A takes 12% of total annual profit as a management fee, and the remaining profit is divided between A and B in the ratio 5:6. If A's total share exceeds B's share by Rs. 3,200, find the total annual profit.",
+          "opts": [
+            "Rs. 72,000",
+            "Rs. 76,000",
+            "Rs. 80,000",
+            "Rs. 88,000"
+          ],
+          "ans": 2,
+          "sol": "A's total share $= 12\\% + \\frac{5}{11}(88\\%) = 52\\%$; B's share $= \\frac{6}{11}(88\\%) = 48\\%$. Difference $4\\% = \\text{Rs. } 3,200 \\implies \\text{Total} = \\text{Rs. } 80,000$.",
+          "shortcut": "Split remaining 88% in `5:6` -> A gets 40%, B gets 48%. Total A $= 12+40 = 52\\%$, B $= 48\\%$. Diff $4\\% = 3,200 \\implies 100\\% = \\text{Rs. } 80,000$!"
+        },
+        {
+          "id": "D8_Q09",
+          "subject": "Quant",
+          "topic": "Ratio and Proportion",
+          "subTopic": "Income, Expenditure and Savings",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "The monthly incomes of A, B, and C are in the ratio 5:6:8 and their expenditures are in the ratio 4:5:7. If A earns Rs. 40,000 and saves Rs. 12,000, find the combined monthly savings of B and C.",
+          "opts": [
+            "Rs. 24,000",
+            "Rs. 26,000",
+            "Rs. 28,000",
+            "Rs. 32,000"
+          ],
+          "ans": 2,
+          "sol": "Income scale $= 40000/5 = 8000 \\implies$ B+C income $= 14(8000) = 1,12,000$. Expenditure scale $= 28000/4 = 7000 \\implies$ B+C exp $= 12(7000) = 84,000$. Combined savings $= \\text{Rs. } 28,000$.",
+          "shortcut": "In thousands: A inc $5u=40 \\implies u=8$ (B+C inc $= 14\\times 8=112$). A exp $= 40-12=28=4v \\implies v=7$ (B+C exp $= 12\\times 7=84$). Savings $= 112 - 84 = \\text{Rs. } 28,000$!"
+        },
+        {
+          "id": "D8_Q10",
+          "subject": "Quant",
+          "topic": "Compound Interest",
+          "subTopic": "Half-Yearly 1.5 Years",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the exact compound interest on Rs. 24,000 at 10% per annum for 1.5 years, compounded half-yearly.",
+          "opts": [
+            "Rs. 3,600",
+            "Rs. 3,720",
+            "Rs. 3,783",
+            "Rs. 3,840"
+          ],
+          "ans": 2,
+          "sol": "$A = 24000(1.05)^3 = 24000 \\times \\frac{9261}{8000} = 3(9261) = \\text{Rs. } 27,783$. CI $= 27,783 - 24,000 = \\text{Rs. } 3,783$.",
+          "shortcut": "3 half-years at 5%: $20^3=8000 \\to 21^3=9261$ (CI $= 1261$). Since $24,000 = 3 \\times 8,000$, CI $= 3 \\times 1261 = \\text{Rs. } 3,783$!"
+        },
+        {
+          "id": "D8_Q11",
+          "subject": "Quant",
+          "topic": "Simple and Compound Interest",
+          "subTopic": "Dual-Scheme Amount Ratio",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Neha invests Rs. $P$ in Scheme A at 15% p.a. simple interest for 4 years, and Rs. $(P + 4,000)$ in Scheme B at 20% p.a. compound interest for 2 years compounded annually. If the final amounts are in the ratio 5:6, find $P$.",
+          "opts": [
+            "Rs. 10,000",
+            "Rs. 12,000",
+            "Rs. 14,000",
+            "Rs. 16,000"
+          ],
+          "ans": 1,
+          "sol": "Scheme A yields $1.60P$ and Scheme B yields $(1.20)^2(P+4000) = 1.44(P+4000)$. Solving $\\frac{1.60P}{1.44(P+4000)} = \\frac{5}{6}$ gives $9.6P = 7.2P + 28,800 \\implies 2.4P = 28,800 \\implies P = \\text{Rs. } 12,000$.",
+          "shortcut": "$\\frac{1.60P}{1.44(P+4000)} = \\frac{10P}{9(P+4000)} = \\frac{5}{6} \\implies \\frac{2P}{3(P+4000)} = \\frac{1}{2} \\implies 4P = 3P + 12,000 \\implies P = 12,000$!"
+        },
+        {
+          "id": "D8_Q12",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Altered Machine Speeds",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Machine A and Machine B working together finish a batch in 15 hours. If A runs at half its normal speed and B runs at double its normal speed, both together finish in 12 hours. How long would A alone take at normal speed?",
+          "opts": [
+            "24 hours",
+            "28 hours",
+            "30 hours",
+            "36 hours"
+          ],
+          "ans": 2,
+          "sol": "From $\\frac{1}{A} + \\frac{1}{B} = \\frac{1}{15}$ and $\\frac{1}{2A} + \\frac{2}{B} = \\frac{1}{12}$, computing $2(\\text{eq 1}) - \\text{eq 2}$ yields $\\frac{3}{2A} = \\frac{2}{15} - \\frac{1}{12} = \\frac{1}{20} \\implies A = 30$ hours.",
+          "shortcut": "Work $= \\text{LCM}(15,12) = 60$ units: $A + B = 4$, $0.5A + 2B = 5$. Double eq 1 ($2A + 2B = 8$) minus eq 2: $1.5A = 3 \\implies A = 2$/h -> $60/2 = 30$ hrs!"
+        },
+        {
+          "id": "D8_Q13",
+          "subject": "Quant",
+          "topic": "Time and Work",
+          "subTopic": "Alternate Days Partial Target",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "M finishes a job in 16 days and N in 24 days. Working on alternate days starting with M on Day 1, in how many days will 87.5% of the job be completed?",
+          "opts": [
+            "$16\\frac{1}{3}$ days",
+            "$16\\frac{2}{3}$ days",
+            "$17\\frac{1}{3}$ days",
+            "17 days"
+          ],
+          "ans": 1,
+          "sol": "Total work $= 48$ units, target $= 42$ units, rates $M=3, N=2$. After 16 days (8 cycles), 40 units are complete. On Day 17, M completes the final 2 units in $\\frac{2}{3}$ day, totaling $16\\frac{2}{3}$ days.",
+          "shortcut": "LCM = 48 -> $87.5\\% = \\frac{7}{8} \\times 48 = 42$ units! Rates M=3, N=2 (5/2d). 8 cycles (16 d) = 40 units; Day 17 M finishes remaining 2 units in $\\frac{2}{3}$ day -> $16\\frac{2}{3}$ days!"
+        },
+        {
+          "id": "D8_Q14",
+          "subject": "Quant",
+          "topic": "Averages",
+          "subTopic": "Double Misread Correction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "The average of 30 numbers was calculated as 52. Later it was found that 86 was misread as 56 and 34 was misread as 49. Find the exact correct average.",
+          "opts": [
+            "52.0",
+            "52.5",
+            "53.0",
+            "53.5"
+          ],
+          "ans": 1,
+          "sol": "Total sum correction $= (86 + 34) - (56 + 49) = 120 - 105 = +15$. Correct average $= 52 + \\frac{15}{30} = 52.5$.",
+          "shortcut": "Net error $= (86 - 56) + (34 - 49) = +30 - 15 = +15$. Spread over 30 items: $+0.5 \\implies 52.5$."
+        },
+        {
+          "id": "D8_Q15",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Transverse Common Tangent",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Two non-intersecting circles with centres P and Q have radii 12 cm and 4 cm respectively. A transverse common tangent touches them at A and C and cuts PQ at B. If AB = 9 cm, find the length of PQ.",
+          "opts": [
+            "18 cm",
+            "20 cm",
+            "22 cm",
+            "24 cm"
+          ],
+          "ans": 1,
+          "sol": "In right $\\triangle PAB$, $PB = \\sqrt{12^2 + 9^2} = 15$ cm. By similarity $\\triangle PAB \\sim \\triangle QCB$, $QB = 15 \\times \\frac{4}{12} = 5$ cm, so $PQ = 15 + 5 = 20$ cm.",
+          "shortcut": "Triplet $(9, 12, 15)$ gives $PB = 15$ cm. Radii $12:4 = 3:1 \\implies QB = 5$ cm. Total $PQ = 15 + 5 = 20$ cm."
+        },
+        {
+          "id": "D8_Q16",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Parallel Chords Same Side",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In a circle of radius 26 cm, two parallel chords of lengths 48 cm and 20 cm lie on the SAME side of the centre. Find the perpendicular distance between the two chords.",
+          "opts": [
+            "12 cm",
+            "14 cm",
+            "24 cm",
+            "34 cm"
+          ],
+          "ans": 1,
+          "sol": "Distances from centre are $\\sqrt{26^2 - 24^2} = 10$ cm and $\\sqrt{26^2 - 10^2} = 24$ cm. On the same side of the centre, distance $= 24 - 10 = 14$ cm.",
+          "shortcut": "Both chords use $(10, 24, 26)$! Half-chords 24 and 10 give centre distances 10 and 24. SAME side = subtract: $24 - 10 = 14$ cm!"
+        },
+        {
+          "id": "D8_Q17",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Parallel Line Through Incentre",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In $\\triangle ABC$, $AB = 15$ cm, $AC = 24$ cm, and $BC = 26$ cm. A line through incentre I parallel to BC meets AB at P and AC at Q. Find the perimeter of $\\triangle APQ$.",
+          "opts": [
+            "39 cm",
+            "41 cm",
+            "50 cm",
+            "65 cm"
+          ],
+          "ans": 0,
+          "sol": "Since $PQ \\parallel BC$, $\\triangle PBI$ and $\\triangle QCI$ are isosceles ($PI=PB, QI=QC$). Thus $\\text{Perimeter}(\\triangle APQ) = AB + AC = 39$ cm.",
+          "shortcut": "Standard incentre-parallel result: $\\text{Perimeter}(\\triangle APQ) = AB + AC = 15 + 24 = 39$ cm (ignore BC!)."
+        },
+        {
+          "id": "D8_Q18",
+          "subject": "Quant",
+          "topic": "Geometry",
+          "subTopic": "Altitude to Hypotenuse",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A triangle has side lengths 18 cm, 24 cm, and 30 cm. Find the exact altitude drawn to its longest side.",
+          "opts": [
+            "13.6 cm",
+            "14.4 cm",
+            "15.0 cm",
+            "16.2 cm"
+          ],
+          "ans": 1,
+          "sol": "Since $18^2 + 24^2 = 30^2$, equating area gives $\\frac{1}{2}(18)(24) = \\frac{1}{2}(30)(h) \\implies h = 14.4$ cm.",
+          "shortcut": "Scaled $(3, 4, 5) \\times 6$ right triangle! $h = \\frac{18 \\times 24}{30} = \\frac{3 \\times 24}{5} = 14.4$ cm."
+        },
+        {
+          "id": "D8_Q19",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Right Triangular Prism Volume",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "A right prism of height 16 cm has a triangular base with sides in the ratio 8:15:17. If its lateral surface area is 1,280 sq cm, find its volume.",
+          "opts": [
+            "3,240 cu cm",
+            "3,600 cu cm",
+            "3,840 cu cm",
+            "4,080 cu cm"
+          ],
+          "ans": 2,
+          "sol": "$(8x+15x+17x)(16) = 1280 \\implies 40x = 80 \\implies x = 2$. Right-triangle legs are 16 and 30 cm, giving Base Area $= 240$ sq cm and Volume $= 240 \\times 16 = 3,840$ cu cm.",
+          "shortcut": "Base perimeter $= 1280 / 16 = 80$ cm. Ratio `8:15:17` sums to 40 -> scale $x=2$ -> legs 16 & 30 -> Base Area $= 240$ -> Vol $= 240 \\times 16 = 3,840$ cu cm!"
+        },
+        {
+          "id": "D8_Q20",
+          "subject": "Quant",
+          "topic": "Mensuration 3D",
+          "subTopic": "Regular Square Pyramid TSA",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A regular right square pyramid has base side 18 cm and vertical height 12 cm. Find its total surface area.",
+          "opts": [
+            "756 sq cm",
+            "810 sq cm",
+            "864 sq cm",
+            "918 sq cm"
+          ],
+          "ans": 2,
+          "sol": "Slant height $l = \\sqrt{12^2 + 9^2} = 15$ cm. $\\text{TSA} = a^2 + 2al = 324 + 2(18)(15) = 324 + 540 = 864$ sq cm.",
+          "shortcut": "Half-base $= 9$, height $= 12$ -> triplet $(9, 12, 15)$ gives slant $l = 15$ cm. $\\text{TSA} = a(a + 2l) = 18(18 + 30) = 18 \\times 48 = 864$ sq cm!"
+        },
+        {
+          "id": "D8_Q21",
+          "subject": "Quant",
+          "topic": "Mensuration 2D",
+          "subTopic": "Rhombus Diagonals to Rectangle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "A rhombus has perimeter 100 cm and one diagonal measuring 48 cm. A rectangle has sides equal to the two diagonals of this rhombus. Find the area of the rectangle.",
+          "opts": [
+            "624 sq cm",
+            "672 sq cm",
+            "700 sq cm",
+            "720 sq cm"
+          ],
+          "ans": 1,
+          "sol": "Side $a = 100/4 = 25$ cm. Other half-diagonal $= \\sqrt{25^2 - 24^2} = 7$ cm $\\implies d_2 = 14$ cm. Rectangle area $= 48 \\times 14 = 672$ sq cm.",
+          "shortcut": "Side $= 25$, half-diagonal $= 24$ -> triplet $(7, 24, 25)$ gives $d_2 = 14$. Area $= 48 \\times 14 = 672$ sq cm!"
+        },
+        {
+          "id": "D8_Q22",
+          "subject": "Quant",
+          "topic": "Trigonometry",
+          "subTopic": "Heights and Distances with Eye Height",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "An observer 1.5 m tall stands 40 m away from a lighthouse on level ground and observes its top at an angle of elevation of 60 degrees. Find the total height of the lighthouse. (Use $\\sqrt{3} = 1.732$)",
+          "opts": [
+            "69.28 m",
+            "70.78 m",
+            "71.28 m",
+            "72.48 m"
+          ],
+          "ans": 1,
+          "sol": "Height above eyes $= 40\\tan 60^\\circ = 40(1.732) = 69.28$ m. Total height $= 69.28 + 1.5 = 70.78$ m.",
+          "shortcut": "$40 \\times 1.732 = 69.28$ m. Don't stop at trap A—add eye height $1.5$ m -> $70.78$ m!"
+        },
+        {
+          "id": "D8_Q23",
+          "subject": "Quant",
+          "topic": "Algebra",
+          "subTopic": "Sum of Cubes Identity",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Evaluate: $\\frac{(4.7)^3 + (2.3)^3}{(4.7)^2 - 10.81 + (2.3)^2}$",
+          "opts": [
+            "2.4",
+            "6.0",
+            "7.0",
+            "7.4"
+          ],
+          "ans": 2,
+          "sol": "Factoring $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ with $a=4.7, b=2.3$ cancels the denominator cleanly, leaving $4.7 + 2.3 = 7.0$.",
+          "shortcut": "Spot $4.7 \\times 2.3 = 10.81$, matching $\\frac{a^3 + b^3}{a^2 - ab + b^2} = a + b = 4.7 + 2.3 = 7.0$!"
+        },
+        {
+          "id": "D8_Q24",
+          "subject": "Quant",
+          "topic": "Coordinate Geometry",
+          "subTopic": "Centroid Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the distance between the centroid of $\\triangle ABC$ with vertices $A(2, -1)$, $B(10, 5)$, $C(3, 8)$ and the point $P(-7, -1)$.",
+          "opts": [
+            "11 units",
+            "12 units",
+            "13 units",
+            "15 units"
+          ],
+          "ans": 2,
+          "sol": "Centroid $G = (\\frac{2+10+3}{3}, \\frac{-1+5+8}{3}) = (5, 4)$. Distance $GP = \\sqrt{(5-(-7))^2 + (4-(-1))^2} = \\sqrt{144 + 25} = 13$ units.",
+          "shortcut": "Centroid $G = (15/3, 12/3) = (5, 4)$. Differences to $(-7, -1)$ are $(12, 5)$ -> triplet $(5, 12, 13)$ gives 13 units!"
+        },
+        {
+          "id": "D8_Q25",
+          "subject": "Quant",
+          "topic": "Data Interpretation and Statistics",
+          "subTopic": "Grouped Median",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Waiting times (in minutes) for 100 clinic patients are grouped as: 0-10 (15), 10-20 (20), 20-30 (25), 30-40 (26), 40-50 (14). Calculate the exact median waiting time.",
+          "opts": [
+            "25.0 minutes",
+            "26.0 minutes",
+            "26.5 minutes",
+            "27.5 minutes"
+          ],
+          "ans": 1,
+          "sol": "Cumulative frequencies are 15, 35, 60, 86, 100; median class is 20-30 ($L=20, cf=35, f=25, h=10$). $\\text{Median} = 20 + \\frac{50 - 35}{25} \\times 10 = 26.0$ minutes.",
+          "shortcut": "$N/2 = 50$. Running CF: `15, 35, 60` -> hits 50 inside 20-30! Needed $= 50 - 35 = 15$ out of 25 $= \\frac{3}{5}$ of 10 $= 6 \\implies 20 + 6 = 26.0$ min!"
+        }
+      ]
+    }
+  ]
+}

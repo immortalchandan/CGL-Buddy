@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_07",
+  "title": "Daily Reasoning Set 07",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_07",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D7_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "One Common Face (Same Position)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Two orientations of a six-faced die numbered 41 to 46 are observed: View 1 shows Top=42, Front=44, Right=46; View 2 shows Top=42, Front=41, Right=43. Which number lies on the face opposite to 46?",
+          "opts": [
+            "41",
+            "43",
+            "44",
+            "45"
+          ],
+          "ans": 1,
+          "sol": "Keeping Top fixed at 42 and rotating the cube 180 degrees around the vertical axis swaps Front(44) with Back(41) and Right(46) with Left(43). Thus face 43 lies directly opposite face 46.",
+          "shortcut": "Same-Position Common-Face Rule: the single common face (42) sits on Top in both views, so matching positions are opposite each other! Right(46) is opposite Right(43)."
+        },
+        {
+          "id": "D7_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Tripling Minus One",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 3, 8, 23, 68, 203, ?",
+          "opts": [
+            "606",
+            "607",
+            "608",
+            "610"
+          ],
+          "ans": 2,
+          "sol": "Each term obeys $a_{k+1} = 3a_k - 1$: $3(3)-1=8$, $3(8)-1=23$, $3(23)-1=68$, $3(68)-1=203$, so the next term is $3(203) - 1 = 609 - 1 = 608$.",
+          "shortcut": "Pattern is $3n - 1$. Check unit digit only: $3 \\times 3 - 1 = 8$ -> uniquely picks 608!"
+        },
+        {
+          "id": "D7_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Squares Plus Two",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the missing number in the series: 6, 11, 18, 27, ?, 51",
+          "opts": [
+            "36",
+            "38",
+            "40",
+            "42"
+          ],
+          "ans": 1,
+          "sol": "The sequence follows $n^2 + 2$ for $n = 2, 3, 4, 5, 6, 7$: $2^2+2=6$, $3^2+2=11$, $4^2+2=18$, $5^2+2=27$, $6^2+2=38$, and $7^2+2=51$.",
+          "shortcut": "Subtract 2 mentally to see squares: 4, 9, 16, 25, ?, 49. Missing term $= 6^2 + 2 = 38$."
+        },
+        {
+          "id": "D7_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the letter-cluster that replaces the question mark (?): CEG, FHI, IKK, LNM, ?",
+          "opts": [
+            "OQO",
+            "OPO",
+            "OQP",
+            "NQO"
+          ],
+          "ans": 0,
+          "sol": "Column-wise shifts across consecutive clusters are $+3, +3, +2$: L->O, N->Q, M->O, giving OQO.",
+          "shortcut": "Shifts are $(+3, +3, +2)$: $L(12)+3=O(15)$ (kills D), $N(14)+3=Q(17)$ (kills B), $M(13)+2=O(15)$ (kills C) -> OQO."
+        },
+        {
+          "id": "D7_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Forward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a certain code language, 'PLANET' is written as 'SODQHW'. How will 'ROCKET' be written in that code?",
+          "opts": [
+            "URFNHW",
+            "URFMHW",
+            "USFNHW",
+            "URFNGW"
+          ],
+          "ans": 0,
+          "sol": "Shifting every letter of ROCKET forward by $+3$ gives R->U, O->R, C->F, K->N, E->H, T->W = URFNHW.",
+          "shortcut": "Uniform $+3$ shift (P->S, T->W). Check slots 2, 4, 5 of ROCKET: $O+3=R$ (kills C), $K+3=N$ (kills B), $E+3=H$ (kills D) -> URFNHW."
+        },
+        {
+          "id": "D7_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alphabetical Rank Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a numeric code language, 'CAT' is coded as '24' and 'DOG' is coded as '26'. Following the same rule, how will 'LION' be coded?",
+          "opts": [
+            "46",
+            "48",
+            "50",
+            "52"
+          ],
+          "ans": 2,
+          "sol": "CAT $= 3+1+20 = 24$ and DOG $= 4+15+7 = 26$. Applying the same rank sum to LION yields $12 + 9 + 15 + 14 = 50$.",
+          "shortcut": "Sum of A=1..Z=26 ranks: $L(12)+I(9)+O(15)+N(14) = 21 + 29 = 50$."
+        },
+        {
+          "id": "D7_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+1)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Three of the four number pairs follow the same mathematical relationship and one is different. Select the odd pair.",
+          "opts": [
+            "11, 132",
+            "13, 182",
+            "16, 272",
+            "19, 370"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : n(n+1)$. In Option D, $19 \\times 20 = 380$, not 370, making (19, 370) the odd pair.",
+          "shortcut": "Rule is $n : n(n+1)$: $11(12)=132, 13(14)=182, 16(17)=272$. For 19, $19 \\times 20 = 380 \\neq 370$ -> Mark D."
+        },
+        {
+          "id": "D7_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Product Plus Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "The numbers in the 3x3 grid follow a row-wise pattern. Find the missing number (?): Row 1 = [5, 6, 36]; Row 2 = [7, 4, 32]; Row 3 = [8, 5, ?].",
+          "opts": [
+            "40",
+            "42",
+            "45",
+            "48"
+          ],
+          "ans": 2,
+          "sol": "Each row obeys $c_3 = (c_1 + 1) \\times c_2$. Applying to Row 3 yields $(8 + 1) \\times 5 = 9 \\times 5 = 45$.",
+          "shortcut": "Divide 3rd entry by 2nd: $36/6 = 6 (=5+1)$, $32/4 = 8 (=7+1)$. Thus Row 3 $= (8+1) \\times 5 = 45$."
+        },
+        {
+          "id": "D7_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which three columns in the 5-column table share exact constant multiplicative relationships across all five rows? Row 1: [3, 8, 9, 12, 14]; Row 2: [5, 13, 15, 20, 21]; Row 3: [2, 7, 6, 8, 11]; Row 4: [6, 17, 18, 24, 25]; Row 5: [4, 11, 12, 16, 19].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, III and IV",
+            "Columns I, III and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col III} = 3 \\times \\text{Col I}$ (9, 15, 6, 18, 12) and $\\text{Col IV} = 4 \\times \\text{Col I}$ (12, 20, 8, 24, 16), while Columns II and V vary irregularly. Thus Columns I, III, and IV are linked.",
+          "shortcut": "From Row 1 (Col I = 3), exact multiples are Col III = 9 ($\\times 3$) and Col IV = 12 ($\\times 4$). Confirm on Row 2 (5 -> 15, 20) -> Columns I, III and IV."
+        },
+        {
+          "id": "D7_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 'A' means $+$, 'B' means $-$, 'C' means $\\times$, and 'D' means $\\div$, evaluate: [(108 D 9) C (8 A 4)] B [(13 C 5) A (63 D 9)].",
+          "opts": [
+            "68",
+            "70",
+            "72",
+            "76"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(108 \\div 9) \\times (8 + 4)] - [(13 \\times 5) + (63 \\div 9)] = [12 \\times 12] - [65 + 7] = 144 - 72 = 72$.",
+          "shortcut": "Left bracket $= 12 \\times 12 = 144$; Right bracket $= 65 + 7 = 72$. Subtract: $144 - 72 = 72$."
+        },
+        {
+          "id": "D7_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If signs $+$ and $\\times$ are interchanged, AND numbers 3 and 7 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "3 + 7 x 5 = 26",
+            "3 x 7 + 5 = 26",
+            "7 + 3 x 4 = 26",
+            "3 + 4 x 7 = 26"
+          ],
+          "ans": 0,
+          "sol": "Applying $+ \\leftrightarrow \\times$ and $3 \\leftrightarrow 7$: (A) $7 \\times 3 + 5 = 26$ (True); (B) $7 + 3 \\times 5 = 22 \\neq 26$; (C) $3 \\times 7 + 4 = 25 \\neq 26$; (D) $7 \\times 4 + 3 = 31 \\neq 26$.",
+          "shortcut": "Test Option A directly: swap 3/7 and $+$/$\\times$ -> $7 \\times 3 + 5 = 21 + 5 = 26$. Instant match!"
+        },
+        {
+          "id": "D7_R12",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Pair-Product Code Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid admit centre codes follow the format AB-CD where $A \\times B = C \\times D$. Identify the INCONSISTENT code.",
+          "opts": [
+            "26-34",
+            "38-46",
+            "49-66",
+            "56-48"
+          ],
+          "ans": 3,
+          "sol": "Checking $A \\times B = C \\times D$: 26-34 gives $12=12$; 38-46 gives $24=24$; 49-66 gives $36=36$; 56-48 gives $30 \\neq 32$.",
+          "shortcut": "Compare pair products: A ($12=12$), B ($24=24$), C ($36=36$), D ($5 \\times 6 = 30 \\neq 4 \\times 8 = 32$) -> Mark D."
+        },
+        {
+          "id": "D7_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusion",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a group of 90 commuters, 54 prefer coffee, 46 prefer tea, and 22 prefer both beverages. How many commuters prefer ONLY tea?",
+          "opts": [
+            "20",
+            "22",
+            "24",
+            "32"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only Tea}) = n(\\text{Tea}) - n(\\text{Coffee} \\cap \\text{Tea}) = 46 - 22 = 24$.",
+          "shortcut": "Ignore total 90 and coffee 54: $\\text{Only Tea} = 46 - 22 = 24$."
+        },
+        {
+          "id": "D7_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Angle Between Hands",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 7:20 PM?",
+          "opts": [
+            "90 degrees",
+            "95 degrees",
+            "100 degrees",
+            "110 degrees"
+          ],
+          "ans": 2,
+          "sol": "At 7:20 PM, hour hand sits at $30(7) + 0.5(20) = 220^\\circ$ and minute hand at $6(20) = 120^\\circ$. Smaller angle $= 220^\\circ - 120^\\circ = 100^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M| = |210 - 110| = 100^\\circ$ in 5 seconds."
+        },
+        {
+          "id": "D7_R15",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Interval Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a hall with 200 numbered seats (1 to 200), every 6th seat has a red ribbon and every 8th seat has a green tag. How many seats have BOTH a red ribbon and a green tag?",
+          "opts": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "ans": 2,
+          "sol": "Seats receiving both markings occur at multiples of $\\text{LCM}(6, 8) = 24$: 24, 48, 72, 96, 120, 144, 168, and 192 — totaling 8 seats.",
+          "shortcut": "$\\text{LCM}(6, 8) = 24$. Divide $\\lfloor 200 / 24 \\rfloor = 8$ ($24 \\times 8 = 192$)."
+        },
+        {
+          "id": "D7_R16",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Opposite End",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "In a straight queue of 72 applicants, Aarav stands 23rd from the left end. What is his position from the right end?",
+          "opts": [
+            "49th",
+            "50th",
+            "51st",
+            "48th"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Left} + \\text{Right} - 1$: $\\text{Right} = 72 + 1 - 23 = 50\\text{th}$.",
+          "shortcut": "$\\text{Total} + 1 - \\text{Rank} = 73 - 23 = 50\\text{th}$."
+        },
+        {
+          "id": "D7_R17",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Cost Price from Loss Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A trader sells a table lamp for Rs. 1,140 at a 5% loss. What was the cost price of the lamp?",
+          "opts": [
+            "Rs. 1,180",
+            "Rs. 1,200",
+            "Rs. 1,220",
+            "Rs. 1,250"
+          ],
+          "ans": 1,
+          "sol": "Given $\\text{SP} = 0.95\\,\\text{CP} = 1,140$, $\\text{CP} = \\frac{1140}{0.95} = \\text{Rs. } 1,200$.",
+          "shortcut": "5% loss means $\\text{SP} = \\frac{19}{20}\\text{CP}$. Since $114 / 19 = 6$, $\\text{CP} = 60 \\times 20 = \\text{Rs. } 1,200$!"
+        },
+        {
+          "id": "D7_R18",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Right-Angle Shortest Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Priya walks 9 m East from a park gate, turns left, and walks 12 m. Find her shortest distance and direction from the park gate.",
+          "opts": [
+            "15 m, South-East",
+            "15 m, North-East",
+            "21 m, North-East",
+            "15 m, North-West"
+          ],
+          "ans": 1,
+          "sol": "Walking 9 m East and turning left to walk 12 m North creates a right triangle with shortest distance $\\sqrt{9^2 + 12^2} = \\sqrt{225} = 15$ m in the North-East direction.",
+          "shortcut": "East then left = North! Triplet $(9, 12, 15)$ gives 15 m North-East immediately."
+        },
+        {
+          "id": "D7_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option that matches the target address identically: 'House No. 18/C, Civil Lines Phase VII, Prayagraj (UP) - 211001'",
+          "opts": [
+            "House No. 18/C, Civil Lines Phase VIII, Prayagraj (UP) - 211001",
+            "House No. 18/C, Civil Lines Phase VII, Prayagraj (UP) - 211001",
+            "House No. 18/C, Civl Lines Phase VII, Prayagraj (UP) - 211001",
+            "House No. 18/C, Civil Lines Phase VII, Prayagraj (UP) - 211010"
+          ],
+          "ans": 1,
+          "sol": "Options A, C, and D alter Phase VII, Civil, and PIN 211001 respectively. Option B is an exact character-for-character match.",
+          "shortcut": "Check Roman numeral, spelling, PIN: A changes `VIII`, C drops `i` in `Civl`, D swaps PIN `211010` -> only B matches."
+        },
+        {
+          "id": "D7_R20",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Statements: 1. All pens are stationery. 2. All stationery are supplies. Conclusions: I. All pens are supplies. II. Some supplies are pens.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "By transitivity all pens are supplies (I follows), and by immediate conversion some supplies are pens (II follows).",
+          "shortcut": "Nested circles (Pens inside Stationery inside Supplies): inside->out validates All (I), outside->in validates Some (II) -> C."
+        },
+        {
+          "id": "D7_R21",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Pointing to a man at a family gathering, Neha says, 'He is the only son of my mother's father.' How is the man related to Neha?",
+          "opts": [
+            "Father",
+            "Paternal uncle",
+            "Maternal uncle",
+            "Brother"
+          ],
+          "ans": 2,
+          "sol": "The father of Neha's mother is her maternal grandfather; his only son is the brother of Neha's mother, i.e., Neha's maternal uncle.",
+          "shortcut": "`my mother's father` = maternal grandfather -> his `only son` = mother's brother = Maternal uncle (C)."
+        },
+        {
+          "id": "D7_R22",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Scientific Instruments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Seismograph : Earthquake :: Anemometer : ?",
+          "opts": [
+            "Wind Speed",
+            "Rainfall",
+            "Ocean Depth",
+            "Atmospheric Pressure"
+          ],
+          "ans": 0,
+          "sol": "A seismograph detects and records earthquakes; an anemometer measures wind speed.",
+          "shortcut": "Greek root `anemos` = wind -> Anemometer measures Wind Speed (A)."
+        },
+        {
+          "id": "D7_R23",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Two Disjoint Subsets",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which Venn diagram layout best illustrates the logical relationship among 'Vehicles', 'Bus', and 'Bicycle'?",
+          "opts": [
+            "Three concentric circles",
+            "Two completely separate circles both inside one larger circle",
+            "Three completely separate circles",
+            "Two overlapping circles outside a third circle"
+          ],
+          "ans": 1,
+          "sol": "All buses and all bicycles belong to the superset Vehicles, while no bus is a bicycle, giving two disjoint inner circles inside one outer circle.",
+          "shortcut": "Both Bus and Bicycle are distinct types of Vehicles -> two disjoint circles nested inside one Vehicles circle (B)."
+        },
+        {
+          "id": "D7_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement: After a state health portal introduced free video consultations for rural clinics, non-emergency travel to district hospitals fell by 32%. Conclusions: I. Rural patients never require in-person hospital treatment anymore. II. Telemedicine consultations can help reduce unnecessary travel for non-emergency medical care.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "A 32% fall in non-emergency hospital travel directly supports Conclusion II, but never implies eliminating all in-person care (I fails).",
+          "shortcut": "Extreme claim 'never require in-person treatment' kills I; hedged Conclusion II matches the 32% travel drop -> B."
+        },
+        {
+          "id": "D7_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Patient Care Communication",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "At a busy public hospital pharmacy window, an elderly patient with weak eyesight seems confused about which tablet to take before meals versus after meals. What is the most appropriate response?",
+          "opts": [
+            "Tell him impatiently to read the printed leaflet at home.",
+            "Calmly explain the dosage schedule in simple terms and mark clear large-print symbols (morning/night, before/after meal) on the medicine packets.",
+            "Ask the next patient in line to tell him how to take his medicines.",
+            "Hand over only half the prescription to simplify it."
+          ],
+          "ans": 1,
+          "sol": "Ensuring safe medication adherence for a visually impaired elderly patient requires patient verbal guidance paired with legible markings directly on the packets.",
+          "shortcut": "Clear, empathetic communication + large-print visual packet markings prevents life-threatening dosage mistakes -> B."
+        }
+      ]
+    }
+  ]
+}

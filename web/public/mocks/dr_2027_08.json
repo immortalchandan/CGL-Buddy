@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_08",
+  "title": "Daily Reasoning Set 08",
+  "tier": "T1",
+  "shiftTier": "Moderate",
+  "pairId": "qr_2027_08",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D8_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'SOFTWARE' is written as '19ofTWA18E'. Following the exact same pattern, how will 'HARDWARE' be written?",
+          "opts": [
+            "8arDWA18E",
+            "8ARdwa18E",
+            "8arDWA17E",
+            "9arDWA18E"
+          ],
+          "ans": 0,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (H=8, R=18), positions 2-3 become lowercase (ar), and positions 4-6 and 8 remain uppercase (DWA, E), yielding 8arDWA18E.",
+          "shortcut": "Pos 1 & 7 become numbers (`H=8`, `R=18`, kills C & D); pos 2-3 lowercase (`ar`), pos 4-6 & 8 UPPER (`DWA`, `E`, kills B) -> `8arDWA18E`."
+        },
+        {
+          "id": "D8_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Double-Apply Alternating Shift Trap",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a code language, 'BRIDGE' is coded as 'DSKEIF'. Using the exact same coding rule, how will 'DSKEIF' be coded?",
+          "opts": [
+            "BRIDGE",
+            "FTMFKG",
+            "FTLFKG",
+            "FTMFJG"
+          ],
+          "ans": 1,
+          "sol": "Each letter shifts alternately by $+2$ (odd positions) and $+1$ (even positions). Applying this rule to DSKEIF gives D->F, S->T, K->M, E->F, I->K, F->G = FTMFKG.",
+          "shortcut": "Rule is alternating $+2, +1$ (`B+2=D, R+1=S, I+2=K, D+1=E, G+2=I, E+1=F`). Apply $+2, +1$ forward to `DSKEIF` (don't decode!): $D+2=F, S+1=T, K+2=M, E+1=F, I+2=K, F+1=G$ -> `FTMFKG`."
+        },
+        {
+          "id": "D8_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Fast-Growing Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 3, 14, 18, 21, 126, 30, 1008, 41, ?",
+          "opts": [
+            "54",
+            "8064",
+            "9072",
+            "10080"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+7, +9, +11$. Odd positions follow $3 \\times 6 = 18$, $18 \\times 7 = 126$, $126 \\times 8 = 1008$, so next term is $1008 \\times 9 = 9072$.",
+          "shortcut": "Odd slots multiply by $6, 7, 8, 9$: $1008 \\times 9 = 9000 + 72 = 9072$!"
+        },
+        {
+          "id": "D8_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Quadratic Difference Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the next number in the series: 8, 11, 17, 28, 46, ?",
+          "opts": [
+            "71",
+            "73",
+            "75",
+            "77"
+          ],
+          "ans": 1,
+          "sol": "Consecutive differences follow $n^2 + 2$ for $n = 1, 2, 3, 4, 5$: $+3, +6, +11, +18, +27$. Hence $46 + 27 = 73$.",
+          "shortcut": "Differences: $+3, +6, +11, +18$ (second diffs $+3, +5, +7$, next $+9 \\implies +27$!). Add $46 + 27 = 73$."
+        },
+        {
+          "id": "D8_R05",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Cyclic Wrap-Around Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Complete the letter-cluster series: WMK, UQH, SUE, QYB, ?",
+          "opts": [
+            "OCY",
+            "OBY",
+            "OCZ",
+            "NCY"
+          ],
+          "ans": 0,
+          "sol": "Columns shift cyclically by $(-2, +4, -3)$: Q->O, Y->C (wrapping past Z), B->Y (wrapping past A), yielding OCY.",
+          "shortcut": "Pattern $(-2, +4, -3)$ cyclically: $Q(17)-2=O(15)$ (kills D), $Y(25)+4=C(3)$ (kills B), $B(2)-3=Y(25)$ (kills C) -> OCY."
+        },
+        {
+          "id": "D8_R06",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Product Minus Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [7, 9, 8]; Row 2 = [5, 4, 6]; Row 3 = [30, 32, ?].",
+          "opts": [
+            "40",
+            "42",
+            "44",
+            "48"
+          ],
+          "ans": 1,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1} - 1) \\times \\text{Row 2}$. For Column 3, $(8 - 1) \\times 6 = 42$.",
+          "shortcut": "Divide Row 3 by Row 2: $30/5 = 6 (=7-1)$, $32/4 = 8 (=9-1)$. Thus Col 3 $= (8-1) \\times 6 = 42$."
+        },
+        {
+          "id": "D8_R07",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Multiplicative Link",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share constant multiplicative relationships across all five rows? Row 1: [4, 12, 13, 20, 17]; Row 2: [6, 18, 19, 30, 25]; Row 3: [3, 9, 11, 15, 14]; Row 4: [7, 21, 23, 35, 29]; Row 5: [5, 15, 14, 25, 22].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, II and III",
+            "Columns I, IV and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 3 \\times \\text{Col I}$ and $\\text{Col IV} = 5 \\times \\text{Col I}$, whereas Columns III and V do not maintain fixed ratios. Thus Columns I, II, and IV are linked.",
+          "shortcut": "Row 1 (Col I = 4): Col II = 12 ($\\times 3$) and Col IV = 20 ($\\times 5$). Verify Row 4 (7 -> 21, 35) -> Columns I, II and IV."
+        },
+        {
+          "id": "D8_R08",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair n(n+5)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Three of the four number pairs obey the same mathematical pattern and one does not. Identify the odd pair.",
+          "opts": [
+            "11, 176",
+            "14, 266",
+            "17, 374",
+            "20, 490"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n(n+5)$. In Option D, $20(25) = 500 \\neq 490$, making (20, 490) the odd pair.",
+          "shortcut": "Divide second by first: $176/11=16$, $266/14=19$, $374/17=22$ (all $n+5$). For 20: $20 \\times 25 = 500 \\neq 490$ -> Mark D."
+        },
+        {
+          "id": "D8_R09",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If '@' means $+$, '#' means $-$, '$' means $\\times$, and '%' means $\\div$, evaluate: [(156 % 13) $ (11 @ 4)] # [(18 $ 4) @ (91 % 7)].",
+          "opts": [
+            "85",
+            "90",
+            "95",
+            "105"
+          ],
+          "ans": 2,
+          "sol": "Substituting operators gives $[(156 \\div 13) \\times (11 + 4)] - [(18 \\times 4) + (91 \\div 7)] = [12 \\times 15] - [72 + 13] = 180 - 85 = 95$.",
+          "shortcut": "Left $= 12 \\times 15 = 180$; Right $= 72 + 13 = 85$. Subtract: $180 - 85 = 95$."
+        },
+        {
+          "id": "D8_R10",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Absolute Difference Digit Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid three-digit token numbers (ABC) obey the rule: Middle Digit $B = 2 \\times |A - C|$. Identify the INCONSISTENT token.",
+          "opts": [
+            "745",
+            "865",
+            "985",
+            "643"
+          ],
+          "ans": 3,
+          "sol": "In 745, 865, and 985, the middle digit equals twice the difference of outer digits; in 643, $2|6-3| = 6 \\neq 4$.",
+          "shortcut": "Test $2|A-C|$: `745` ($4=4$), `865` ($6=6$), `985` ($8=8$), `643` ($2|6-3| = 6 \\neq 4$) -> Mark D."
+        },
+        {
+          "id": "D8_R11",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Exclusive Subject",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In a batch of 130 students, 60 study History, 55 study Geography, and 50 study Polity. Exactly 20 study History & Geography, 18 study Geography & Polity, 16 study History & Polity, and 6 study all three. How many study ONLY History?",
+          "opts": [
+            "24",
+            "28",
+            "30",
+            "34"
+          ],
+          "ans": 2,
+          "sol": "$n(\\text{Only History}) = n(H) - [n(H \\cap G) + n(H \\cap P) - n(H \\cap G \\cap P)] = 60 - (20 + 16 - 6) = 30$.",
+          "shortcut": "Pull History numbers only: $60 - (20 + 16 - 6) = 60 - 30 = 30$."
+        },
+        {
+          "id": "D8_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "OR-AND Work Equivalence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 10 men or 15 women can finish a work in 28 days, in how many days will 6 men and 12 women together finish the same work?",
+          "opts": [
+            "16 days",
+            "18 days",
+            "20 days",
+            "22 days"
+          ],
+          "ans": 2,
+          "sol": "$10M = 15W \\implies 2M = 3W \\implies 12W = 8M$. Combined group $= 6M + 8M = 14M$. Time $= \\frac{10 \\times 28}{14} = 20$ days.",
+          "shortcut": "OR-AND Formula: $\\frac{28}{\\frac{6}{10} + \\frac{12}{15}} = \\frac{28}{0.6 + 0.8} = \\frac{28}{1.4} = 20$ days!"
+        },
+        {
+          "id": "D8_R13",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Clockwise Angle from Hour Hand",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Find the exact angle measured CLOCKWISE from the hour hand to the minute hand at 4:48 PM.",
+          "opts": [
+            "138 degrees",
+            "144 degrees",
+            "150 degrees",
+            "216 degrees"
+          ],
+          "ans": 1,
+          "sol": "At 4:48 PM, the hour hand is at $4(30) + 48(0.5) = 144^\\circ$ and the minute hand is at $48(6) = 288^\\circ$, sweeping $288^\\circ - 144^\\circ = 144^\\circ$ clockwise.",
+          "shortcut": "Minute $= 6(48) = 288^\\circ$; Hour $= 120 + 24 = 144^\\circ$. Clockwise sweep $= 288 - 144 = 144^\\circ$."
+        },
+        {
+          "id": "D8_R14",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "A six-faced cube numbered 51 to 56 shows View 1: Top=52, Front=54, Right=56; View 2: Top=52, Front=56, Right=53. Which face is opposite 54?",
+          "opts": [
+            "51",
+            "53",
+            "55",
+            "56"
+          ],
+          "ans": 1,
+          "sol": "Keeping Top fixed at 52 and rotating View 1 by 90 degrees clockwise shifts Right(56) to Front and Back to Right(53). Thus Back=53 is opposite Front=54.",
+          "shortcut": "Two shared faces (52 and 56) immediately pair the remaining visible faces 54 and 53 as opposites."
+        },
+        {
+          "id": "D8_R15",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Tower 9-B, Emerald Gardens Phase XII, Whitefield, Bengaluru - 560066'",
+          "opts": [
+            "Tower 9-B, Emerald Gardens Phase XI, Whitefield, Bengaluru - 560066",
+            "Tower 9-B, Emerald Garden Phase XII, Whitefield, Bengaluru - 560066",
+            "Tower 9-B, Emerald Gardens Phase XII, Whitefield, Bengaluru - 560066",
+            "Tower 9-B, Emerald Gardens Phase XII, Whitefield, Bengaluru - 560606"
+          ],
+          "ans": 2,
+          "sol": "Options A, B, and D alter Phase XII, Gardens, and PIN 560066 respectively. Option C matches identically.",
+          "shortcut": "A drops an `I` (`XI`), B drops `s` (`Garden`), D swaps PIN (`560606`) -> only C matches identically."
+        },
+        {
+          "id": "D8_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Outer Superset",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few routers are bridges. 2. All bridges are gateways. Conclusions: I. All routers being gateways is a possibility. II. All routers being bridges is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Statement 1 means some routers are not bridges, making Conclusion II impossible. Because gateways can completely enclose both bridges and all routers without violating either premise, Conclusion I follows.",
+          "shortcut": "'Only a few routers are bridges' blocks 'All routers inside bridges' (II FALSE), but NEVER blocks all routers sitting inside the LARGER superset 'gateways' (I TRUE) -> A!"
+        },
+        {
+          "id": "D8_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Merged Two-Chain Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statements: $P > Q \\ge R = S \\ge T$ and $U < V \\le S$. Conclusions: I. $Q > U$; II. $V \\le R$; III. $P = V$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "Combining both statements at $S$ gives $P > Q \\ge R = S \\ge V > U$, establishing I and II while disproving III ($P > V$).",
+          "shortcut": "Merged chain at S: $P > Q \\ge R = S \\ge V > U$. Strict `>` confirms $Q > U$ (I) and kills $P = V$ (III); non-strict chain confirms $R \\ge V$ (II) -> A."
+        },
+        {
+          "id": "D8_R18",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Six-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Six officers P, Q, R, S, T, U sit in a straight row facing North: (1) Q sits 2nd from the right end. (2) Exactly two sit between Q and P. (3) S sits immediately to the left of P. (4) U sits at an extreme end. (5) R sits immediately to the right of P. Who sits 2nd to the left of Q?",
+          "opts": [
+            "P",
+            "R",
+            "T",
+            "S"
+          ],
+          "ans": 1,
+          "sol": "Locking slots 1-6 sequentially gives S(1)-P(2)-R(3)-T(4)-Q(5)-U(6). Two seats left of Q(5) is R(3).",
+          "shortcut": "6 slots: Q=5 -> P=2 -> S=1 -> U=6 -> R=3 -> leftover T=4. Row `S-P-R-T-Q-U`. 2nd left of Q(5) is slot 3 = R!"
+        },
+        {
+          "id": "D8_R19",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Coded Family Expression",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "If 'A + B' = father, 'A - B' = mother, 'A * B' = brother, and 'A / B' = sister, how is M related to Q in 'M * N - P / Q'?",
+          "opts": [
+            "Father",
+            "Paternal uncle",
+            "Maternal uncle",
+            "Brother"
+          ],
+          "ans": 2,
+          "sol": "Since P is sister of Q and N is mother of P, N is also mother of Q. Because M is brother of N, M is Q's maternal uncle.",
+          "shortcut": "M is brother of N, N is mother of P (sister of Q) -> brother of Q's mother = Maternal uncle (C)."
+        },
+        {
+          "id": "D8_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "After a university cafeteria switched to smaller serving plates, daily food waste fell 24% over two months. Administrators concluded smaller plates directly cut student waste. Which fact most weakens their conclusion?",
+          "opts": [
+            "Dishwashing staff found the smaller plates lighter to stack.",
+            "During the same two months, the cafeteria replaced its unlimited buffet counter with strictly pre-portioned meal trays.",
+            "Students praised the colourful glaze on the new plates.",
+            "Cafeteria operating hours stayed unchanged throughout the term."
+          ],
+          "ans": 1,
+          "sol": "Switching simultaneously from an unlimited buffet to pre-portioned trays directly limits over-serving and offers a compelling alternative cause for the 24% drop in food waste.",
+          "shortcut": "Spot the far stronger concurrent confounder: eliminating unlimited buffet refills for pre-portioned trays (B) directly cuts plate waste."
+        },
+        {
+          "id": "D8_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: The port trust has automated container-gate RFID scanning to cut average truck turnaround time below 35 minutes. Assumptions: I. Manual gate verification currently contributes to truck turnaround delays. II. All cargo trucks entering the port carry zero freight.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "Investing in automated RFID gate checks to reduce turnaround times implicitly assumes manual gate processing is a source of delay (I). Assumption II is nonsensical.",
+          "shortcut": "Automating gate scanning to cut turnaround time presupposes manual gate checks currently slow trucks down (I); II is absurd -> A."
+        },
+        {
+          "id": "D8_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Cause and Effect",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement A: Prolonged dry winds lowered reservoir levels across three hydroelectric basins by 38% in May. Statement B: Regional power utilities increased coal-based thermal dispatch by 22% in June to meet summer demand. Identify the relationship.",
+          "opts": [
+            "Statement A is the cause and Statement B is its effect",
+            "Statement B is the cause and Statement A is its effect",
+            "Both A and B are independent causes",
+            "Both A and B are effects of independent causes"
+          ],
+          "ans": 0,
+          "sol": "Reduced reservoir storage constrained hydroelectric output, compelling grid utilities to boost thermal dispatch to cover summer load; thus A is the cause and B is its effect.",
+          "shortcut": "May hydro reservoir drop (A) cuts hydro generation and directly forces June thermal power ramp-up (B) -> A causes B."
+        },
+        {
+          "id": "D8_R23",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Candidate Screening",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "A coastal marine sanctuary requires a field biologist skilled in tagging endangered sea turtles during night nesting patrols. Who is the best candidate?",
+          "opts": [
+            "Suresh, 10 years managing indoor freshwater aquarium exhibits",
+            "Anjali, 4 years conducting nocturnal sea-turtle tagging along Odisha nesting beaches",
+            "Vikram, MBA gold medallist in marine logistics",
+            "Meena, freelance wildlife documentary editor"
+          ],
+          "ans": 1,
+          "sol": "Four years of hands-on night nesting patrols and sea-turtle tagging directly fulfills the sanctuary's operational field criteria.",
+          "shortcut": "Exact domain match (nocturnal sea-turtle field tagging) uniquely identifies Anjali (B)."
+        },
+        {
+          "id": "D8_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Procurement Conflict of Interest",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "You are appointed to a 5-member tender evaluation panel for IT hardware, and discover one of the six bidding companies is owned by your brother-in-law. What is the most ethical action?",
+          "opts": [
+            "Stay on the panel quietly and score all bids normally.",
+            "Disclose the family relationship formally in writing immediately and recuse yourself from evaluating the tender.",
+            "Score your brother-in-law's bid lowest artificially to appear strict.",
+            "Tip off your brother-in-law about rival bid prices."
+          ],
+          "ans": 1,
+          "sol": "Public procurement integrity mandates proactive written disclosure of any familial conflict of interest and complete recusal from the evaluation committee.",
+          "shortcut": "Conflict-of-interest golden rule: immediate written disclosure + formal recusal (B)."
+        },
+        {
+          "id": "D8_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Policy Rule Application",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Library Policy: Overdue books returned within 7 days incur Rs. 10/day fine; overdue books beyond 7 days incur Rs. 20/day for every overdue day, UNLESS the borrower submits a certified medical certificate, which waives all fines up to 14 days overdue. Scenario: A student returns a book 11 days overdue with a certified medical certificate. What fine applies?",
+          "opts": [
+            "Rs. 0 (fully waived)",
+            "Rs. 110",
+            "Rs. 150",
+            "Rs. 220"
+          ],
+          "ans": 0,
+          "sol": "Because the 11-day overdue period is within the 14-day waiver ceiling and supported by a certified medical certificate, the entire fine is waived (Rs. 0).",
+          "shortcut": "11 days <= 14 days AND certified medical certificate provided -> triggers full waiver (Rs. 0)!"
+        }
+      ]
+    }
+  ]
+}

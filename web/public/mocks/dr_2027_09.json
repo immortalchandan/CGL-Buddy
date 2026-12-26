@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_09",
+  "title": "Daily Reasoning Set 09",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_09",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D9_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (-2, +3)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'HOSPITAL' is coded as 'FRQSGWYO'. Following the exact same pattern, how will 'TERMINAL' be coded?",
+          "opts": [
+            "RHPPGQYO",
+            "RHPQGQYO",
+            "RHPPGQZO",
+            "SHPPGQYO"
+          ],
+          "ans": 0,
+          "sol": "Applying alternating shifts $(-2, +3)$ to TERMINAL: T-2=R, E+3=H, R-2=P, M+3=P, I-2=G, N+3=Q, A-2=Y, L+3=O, yielding RHPPGQYO.",
+          "shortcut": "Odd slots $-2$ (cyclic), even slots $+3$: check slot 1 (`T-2=R`, kills D), slot 4 (`M+3=P`, kills B), slot 7 (`A-2=Y`, kills C) -> `RHPPGQYO`."
+        },
+        {
+          "id": "D9_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from G",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through F are written in UPPERCASE, while from G(7) onwards letters alternate lowercase and UPPERCASE (A, B, C, D, E, F, g, H, i, J, ...; e.g., 'AUGUST' -> 'AugusT'). How will 'OCTOBER' be written?",
+          "opts": [
+            "oCToBER",
+            "OCToBER",
+            "oCtOBER",
+            "oCToBEr"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of OCTOBER: O(15,odd)->o, C(3)->C, T(20,even)->T, O(15,odd)->o, B(2)->B, E(5)->E, R(18,even)->R, giving oCToBER.",
+          "shortcut": "Rule: A-F UPPER; from G(7) onward, ODD rank = lowercase, EVEN rank = UPPER! Check O(15, odd -> `o`), T(20, even -> `T`), R(18, even -> `R`) -> `oCToBER`."
+        },
+        {
+          "id": "D9_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Plus-Linear Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the next number in the series: 5, 7, 17, 47, 115, ?",
+          "opts": [
+            "235",
+            "240",
+            "245",
+            "255"
+          ],
+          "ans": 2,
+          "sol": "Consecutive differences obey $n^3 + n$ for $n = 1, 2, 3, 4, 5$: $5+2=7$, $7+10=17$, $17+30=47$, $47+68=115$, and $115 + 130 = 245$.",
+          "shortcut": "Spot $n^3 + n$ in differences: $+2 (1^3+1)$, $+10 (2^3+2)$, $+30 (3^3+3)$, $+68 (4^3+4)$. Next diff $= 5^3 + 5 = 130 \\implies 115 + 130 = 245$!"
+        },
+        {
+          "id": "D9_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Even-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 7, 19, 28, 29, 168, 41, 1344, 55, ?",
+          "opts": [
+            "71",
+            "10752",
+            "13440",
+            "16128"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+10, +12, +14$. Odd positions follow $7\\times 4=28$, $28\\times 6=168$, $168\\times 8=1344$, so the next odd-position term is $1344 \\times 10 = 13440$.",
+          "shortcut": "Odd positions multiply by $4, 6, 8, 10$: $1344 \\times 10 = 13440$!"
+        },
+        {
+          "id": "D9_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Cube Minus Square Number Set",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the number set sharing the exact same relationship as (5, 7, 76) and (6, 9, 135):",
+          "opts": [
+            "(4, 5, 35)",
+            "(5, 6, 85)",
+            "(7, 11, 222)",
+            "(6, 8, 150)"
+          ],
+          "ans": 2,
+          "sol": "Both reference sets satisfy $c = a^3 - b^2$. Testing options, only (7, 11, 222) satisfies $7^3 - 11^2 = 343 - 121 = 222$.",
+          "shortcut": "Rule $a^3 - b^2 = c$: $125 - 49 = 76$, $216 - 81 = 135$. Check C: $7^3 - 11^2 = 343 - 121 = 222$!"
+        },
+        {
+          "id": "D9_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the sequence 'BMNBMPBMQBMNBMRBMS', how many 'M's are immediately preceded by 'B' and NOT immediately followed by 'N'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning all six `BM` pairs excludes the two `BMN` triples, leaving BMP, BMQ, BMR, and BMS — exactly 4 matches.",
+          "shortcut": "Chunk on `BM`: `BMN`(no), `BMP`(1), `BMQ`(2), `BMN`(no), `BMR`(3), `BMS`(4) -> Total = 4."
+        },
+        {
+          "id": "D9_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'JOURNAL' are arranged in reverse alphabetical order from left to right, how many letters remain in their original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 0,
+          "sol": "Sorting JOURNAL in descending alphabetical order produces U-R-O-N-L-J-A. Comparing slot-by-slot against J-O-U-R-N-A-L yields 0 unchanged positions.",
+          "shortcut": "Stack `J O U R N A L` over `U R O N L J A`: zero columns match -> Count = 0."
+        },
+        {
+          "id": "D9_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Plus Double Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [5, 8, 9]; Row 2 = [7, 6, 11]; Row 3 = [39, 76, ?].",
+          "opts": [
+            "99",
+            "101",
+            "103",
+            "105"
+          ],
+          "ans": 2,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1})^2 + 2(\\text{Row 2})$. For Column 3, $9^2 + 2(11) = 81 + 22 = 103$.",
+          "shortcut": "Subtract $(\\text{Row 1})^2$ from Row 3: $39-25=14 (=2\\times 7)$, $76-64=12 (=2\\times 6)$. Thus Col 3 $= 9^2 + 2(11) = 81 + 22 = 103$."
+        },
+        {
+          "id": "D9_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [2, 9, 8, 11, 14]; Row 2: [5, 19, 20, 23, 35]; Row 3: [3, 14, 12, 17, 21]; Row 4: [6, 25, 24, 29, 42]; Row 5: [4, 17, 16, 21, 28].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, III and V",
+            "Columns I, III and IV",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across all rows, $\\text{Col III} = 4 \\times \\text{Col I}$ and $\\text{Col V} = 7 \\times \\text{Col I}$, whereas Columns II and IV vary irregularly. Thus Columns I, III, and V are connected.",
+          "shortcut": "Row 1 (Col I = 2): Col III = 8 ($\\times 4$) and Col V = 14 ($\\times 7$). Verify Row 2 (5->20, 35) -> Columns I, III and V."
+        },
+        {
+          "id": "D9_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (n^2 - n + 1)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three of the four number pairs obey the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "12, 133",
+            "15, 211",
+            "18, 307",
+            "21, 425"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 - n + 1$. For Option D, $21^2 - 21 + 1 = 421 \\neq 425$, making (21, 425) the odd pair.",
+          "shortcut": "Compare against $n(n-1)$: $12(11)+1=133$, $15(14)+1=211$, $18(17)+1=307$. For 21: $21(20)+1 = 421 \\neq 425$ -> Mark D!"
+        },
+        {
+          "id": "D9_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 72 \\div 9 \\times 6 + 18 - 11$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "3,680",
+            "3,800",
+            "3,840",
+            "3,888"
+          ],
+          "ans": 2,
+          "sol": "Original $X = 8(6) + 7 = 55$. New $X = 72(9)(6) + 7 = 3,895$. Increase $= 3,895 - 55 = 3,840$.",
+          "shortcut": "Ignore `+ 18 - 11` (cancels out!). Delta $= (72 \\times 9 - 72 \\div 9) \\times 6 = (648 - 8) \\times 6 = 640 \\times 6 = 3,840$!"
+        },
+        {
+          "id": "D9_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(427)^{53} \\times (314)^{28} \\times (539)^{35}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 3,
+          "sol": "Individual unit digits are $7^{53} \\equiv 7$, $4^{28} \\equiv 6$, and $9^{35} \\equiv 9$. Product $7 \\times 6 \\times 9 = 378$ ends in 8.",
+          "shortcut": "Cyclicity check: $7^{53\\bmod 4} = 7^1 \\to 7$; $4^{\\text{even}} \\to 6$; $9^{\\text{odd}} \\to 9$. Multiply: $7 \\times 6 \\times 9 = 378 \\to 8$!"
+        },
+        {
+          "id": "D9_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Subject",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 180 science aspirants, 82 study Maths, 74 study Physics, and 68 study Chemistry. Exactly 28 study M & P, 24 study P & C, 26 study M & C, and 12 study all three. How many study ONLY ONE of these three subjects?",
+          "opts": [
+            "96",
+            "100",
+            "104",
+            "108"
+          ],
+          "ans": 2,
+          "sol": "Only M $= 82 - (28+26-12) = 40$; Only P $= 74 - (28+24-12) = 34$; Only C $= 68 - (24+26-12) = 30$. Sum $= 40 + 34 + 30 = 104$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (82+74+68) - 2(28+24+26) + 36 = 224 - 156 + 36 = 104$!"
+        },
+        {
+          "id": "D9_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Non-Leap Day Shift",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 5 April 2026 is a Sunday, what day of the week will 18 December 2027 be?",
+          "opts": [
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "ans": 2,
+          "sol": "From 5 Apr 2026 to 5 Apr 2027 spans 365 days (+1 odd day -> Monday). From 5 Apr 2027 to 18 Dec 2027 spans $25+31+30+31+31+30+31+30+18 = 257$ days $= 36(7) + 5$ odd days. Monday $+ 5$ days = Saturday.",
+          "shortcut": "5 Apr 2026 (Sun) -> 5 Apr 2027 (+1 odd day = Mon). Odd days 5 Apr to 18 Dec 2027: Apr(25->4)+May(3)+Jun(2)+Jul(3)+Aug(3)+Sep(2)+Oct(3)+Nov(2)+Dec(18->4) $= 26 \\equiv 5$. Mon $+ 5 =$ Saturday!"
+        },
+        {
+          "id": "D9_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts P, Q, R, S, T, U, V sit in a row facing North: (1) T sits exactly in the middle. (2) Two sit between T and Q, with Q to the right of T. (3) U sits immediately to the left of Q. (4) P sits 2nd to the left of T. (5) R sits at an extreme end. (6) S is not adjacent to U. Who sits 3rd to the right of P?",
+          "opts": [
+            "S",
+            "T",
+            "V",
+            "U"
+          ],
+          "ans": 2,
+          "sol": "Locking slots 1-7 sequentially yields R(1)-P(2)-S(3)-T(4)-V(5)-U(6)-Q(7). Three seats right of P(2) is V(5).",
+          "shortcut": "7 slots: T=4 -> Q=7 -> U=6 -> P=2 -> R=1. Remaining slots 3 and 5: S not adjacent to U(6) forces S=3 and V=5 -> Row `R-P-S-T-V-U-Q`. 3rd right of P(2) is slot 5 = V!"
+        },
+        {
+          "id": "D9_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few drones are gliders. 2. No glider is a rocket. 3. All rockets are boosters. Conclusions: I. Some drones are not rockets. II. All drones being gliders is a possibility. III. Some boosters are not gliders.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, drones that are gliders cannot be rockets (I follows); 'only a few' precludes all drones being gliders (II fails); rockets inside boosters are excluded from gliders, proving III.",
+          "shortcut": "'Only a few drones are gliders' kills II immediately. Disjointness of Gliders & Rockets proves drones-in-gliders aren't rockets (I TRUE) and boosters-containing-rockets aren't gliders (III TRUE) -> B."
+        },
+        {
+          "id": "D9_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $K > L \\ge M = N \\ge O$ and $P < Q \\le O = R$. Conclusions: I. $L > P$; II. $N > R$; III. $N = R$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both statements gives $K > L \\ge M = N \\ge O = R \\ge Q > P$, establishing $L > P$ (I) definitely while guaranteeing exactly one of $N > R$ (II) or $N = R$ (III).",
+          "shortcut": "Merge at O: $K > L \\ge M = N \\ge O = R \\ge Q > P$. Strict `>` confirms $L > P$ (I TRUE). Non-strict $N \\ge R$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D9_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Male Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (M, N, O, P, Q, R) containing two married couples: M is the mother of O and P; N is the father-in-law of Q; O is the only daughter of M; P is the brother of O; Q is the husband of O; and R is the son of Q. How many MALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 2,
+          "sol": "Genders: M=Female (mother), N=Male (father-in-law, husband of M), O=Female (only daughter), P=Male (brother), Q=Male (husband), R=Male (son). Total males = 4.",
+          "shortcut": "Couple 1 = N(M)-M(F); Couple 2 = Q(M)-O(F); brother P(M) and son R(M). Males = N, P, Q, R -> 4!"
+        },
+        {
+          "id": "D9_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a logistics firm installed AI route-planning tablets in its delivery vans, on-time deliveries rose 17% in Q3. Management credited the tablets directly. Which fact most weakens this conclusion?",
+          "opts": [
+            "Drivers completed tablet onboarding in under two hours.",
+            "During Q3, a newly opened outer ring-road bypass eliminated two major highway bottlenecks along 70% of the firm's delivery routes.",
+            "The tablets displayed turn-by-turn maps in three regional languages.",
+            "Battery life of the tablets lasted an entire 10-hour shift."
+          ],
+          "ans": 1,
+          "sol": "Opening a highway bypass removing major congestion along 70% of the firm's routes during Q3 offers a powerful alternative explanation for improved delivery times.",
+          "shortcut": "Spot the massive concurrent infrastructure confounder: an outer ring-road bypass removing bottlenecks on 70% of routes in the exact same quarter (B)."
+        },
+        {
+          "id": "D9_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Digitizing land-mutation registries across 14 districts reduced average title-transfer waiting time from 45 days to 11 days, though legacy paper boundary disputes still require manual revenue-court hearings. Inferences: I. Digitization substantially accelerated routine land-title transfers. II. Manual revenue-court hearings have been abolished across all 14 districts.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Cutting average transfer wait times by three-quarters validates Inference I, whereas legacy disputes continuing to need manual hearings directly disproves Inference II.",
+          "shortcut": "45 days -> 11 days validates I; 'still require manual revenue-court hearings' explicitly contradicts II -> A."
+        },
+        {
+          "id": "D9_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Municipal recycling bin installations doubled across city wards over two years, yet total landfill tonnage fell by less than 3%. Conclusions: I. Simply expanding bin placement does not automatically reduce landfill waste if source segregation and downstream sorting remain weak. II. Residents stopped producing household waste altogether.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Doubling bins with negligible landfill reduction indicates hardware placement alone is insufficient without effective segregation and processing (I follows); II is false.",
+          "shortcut": "II contradicts the premise outright; I cleanly explains why doubling bins yielded minimal landfill reduction -> A."
+        },
+        {
+          "id": "D9_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward in Crisis",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Minutes before a parliamentary briefing, your Joint Secretary notices a mismatch between two annexure tables and asks sharply who prepared the file. You discover a colleague's formula link broke during final PDF export. What is the best response?",
+          "opts": [
+            "Name and criticize the colleague loudly in front of the whole room to clear yourself.",
+            "Stay calm, immediately supply the verified figure from the master sheet so the briefing proceeds accurately, and fix the export link together with your teammate afterward.",
+            "Tell the Joint Secretary the mismatch is minor and can be ignored.",
+            "Leave the room and switch off your phone."
+          ],
+          "ans": 1,
+          "sol": "Crisis upward management puts factual accuracy and mission continuity first while avoiding public scapegoating and ensuring root-cause remediation afterward.",
+          "shortcut": "Priority #1 = accurate briefing data right now; Priority #2 = calm, blame-free post-briefing fix -> B."
+        },
+        {
+          "id": "D9_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Health Cold-Chain Ethics",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "At a district vaccine depot, a power-backup fault leaves 400 vials outside their safe temperature range for 9 hours overnight. A warehouse clerk suggests using them anyway to avoid explaining wastage to state auditors. What should you do?",
+          "opts": [
+            "Quarantine the 400 vials immediately, log the cold-chain breach transparently, trigger replacement stock from the regional hub, and repair the backup alarm.",
+            "Distribute the vials quietly to remote sub-centres.",
+            "Reset the temperature logger manually so the audit sheet stays clean.",
+            "Mix the compromised vials with fresh batches."
+          ],
+          "ans": 0,
+          "sol": "Administering heat-compromised vaccines endangers public health and constitutes gross negligence; quarantining the batch, reporting honestly, and fixing the fault uphold medical and administrative ethics.",
+          "shortcut": "Compromised vaccine potency risks lives; immediate quarantine + honest incident logging + stock replacement + preventive repair (A)."
+        },
+        {
+          "id": "D9_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Cross-Department Friction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "The finance and engineering divisions repeatedly blame each other via aggressive emails over delayed vendor milestone sign-offs, stalling a public bridge project. As project director, what is your best action?",
+          "opts": [
+            "Forward their angry emails to the local press.",
+            "Convene both division leads together to map a single joint sign-off checklist with fixed turnaround SLAs and a shared status tracker.",
+            "Suspend all vendor payments for six months.",
+            "Allow both divisions to work without communicating."
+          ],
+          "ans": 1,
+          "sol": "Cross-functional bottlenecks stem from unclear handoffs; establishing unified sign-off criteria, concrete SLAs, and a shared tracker eliminates finger-pointing and restores delivery momentum.",
+          "shortcut": "Replace adversarial email blame with a joint checklist, clear SLAs, and shared visibility -> B."
+        },
+        {
+          "id": "D9_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Research Grant Rules",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Clean-Tech Grant Rules: (i) DPIIT-recognized startup; (ii) Working lab prototype validated at TRL-5+; (iii) Registered in India for >= 2 years. Exception A: Meets (i) and (iii), at TRL-4 with an IIT/NIT faculty co-founder -> Refer to Technical Advisory Panel. Exception B: Meets (i) and (ii), registered 1-2 years with a commercial pilot letter -> Refer to Venture Screening Desk. Case: 'SuryaGrid' is DPIIT-recognized, registered 18 months ago, has a TRL-6 prototype, and holds a signed commercial pilot letter from a state discom. Decision?",
+          "opts": [
+            "Approve grant directly",
+            "Reject application",
+            "Refer to Technical Advisory Panel",
+            "Refer to Venture Screening Desk"
+          ],
+          "ans": 3,
+          "sol": "SuryaGrid satisfies criteria (i) and (ii) and meets both sub-conditions of Exception B (18 months registration plus signed commercial pilot letter), requiring referral to the Venture Screening Desk.",
+          "shortcut": "Checklist: (i) DPIIT YES, (ii) TRL-6 >= TRL-5 YES, (iii) 18 mo < 2 yrs NO -> 1-2 yrs + commercial pilot letter hits Exception B -> Venture Screening Desk (D)!"
+        }
+      ]
+    }
+  ]
+}

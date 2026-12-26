@@ -1504,7 +1504,7 @@ export function Mocks() {
                   ? ''
                   : visibleEntries.length === 2 || visibleEntries.length === 4
                     ? 'sm:grid-cols-2'
-                    : visibleEntries.length === 8 || visibleEntries.length === 16
+                    : visibleEntries.length >= 8 && visibleEntries.length % 4 === 0
                       ? 'sm:grid-cols-2 xl:grid-cols-4'
                       : 'sm:grid-cols-2 xl:grid-cols-3'
               }`}
