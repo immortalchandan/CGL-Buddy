@@ -10,6 +10,7 @@ import {
 import { SolutionCard } from '@/components/SolutionCard';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
+import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
@@ -497,7 +498,7 @@ export function Mocks() {
           </div>
         )}
 
-        <section className="studio-card hero-surface space-y-5 p-5 sm:p-6">
+        <section data-spotlight className="studio-card hero-surface studio-spotlight space-y-5 overflow-hidden p-5 sm:p-6">
           {(() => {
             const norm = computeNormalizedScore(report.rawScore, report.maxScore, report.paper.shiftTier);
             const deltaSign = norm.delta >= 0 ? '+' : '';
@@ -536,10 +537,11 @@ export function Mocks() {
                         strokeLinecap="round"
                         strokeDasharray={ringC}
                         strokeDashoffset={ringOff}
+                        style={{ transition: 'stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1)' }}
                       />
                     </svg>
                     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="tabular-nums text-[15px] font-bold leading-none">{pct}%</span>
+                      <span className="tabular-nums text-[15px] font-bold leading-none"><CountUp value={pct} suffix="%" /></span>
                       <span className="mt-0.5 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                         score
                       </span>
@@ -559,7 +561,7 @@ export function Mocks() {
                       </span>
                     </div>
                     <h1 className="tabular-nums mt-1 text-2xl font-bold tracking-tight sm:text-[26px]">
-                      {report.rawScore.toFixed(2)}{' '}
+                      <CountUp value={report.rawScore} decimals={2} />{' '}
                       <span className="text-base font-medium" style={{ color: 'var(--text-muted)' }}>
                         / {report.maxScore}
                       </span>
@@ -590,7 +592,7 @@ export function Mocks() {
                     Est. normalized score
                   </div>
                   <div className="tabular-nums mt-0.5 text-lg font-bold">
-                    {norm.normalized.toFixed(2)}{' '}
+                    <CountUp value={norm.normalized} decimals={2} />{' '}
                     <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {report.maxScore}</span>
                   </div>
                   <div className="tabular-nums text-[11px] font-semibold" style={{ color: norm.delta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
@@ -602,7 +604,7 @@ export function Mocks() {
           })()}
 
           <div
-            className={`grid grid-cols-2 gap-2.5 ${
+            className={`grid-stagger grid grid-cols-2 gap-2.5 ${
               report.sectionSummaries.length === 5
                 ? 'md:grid-cols-3 lg:grid-cols-5'
                 : report.sectionSummaries.length <= 2
@@ -785,7 +787,7 @@ export function Mocks() {
                   <div className="relative pb-2 pt-2">
                     <div className="relative h-2 w-full rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                       <div
-                        className="h-full rounded-full transition-all"
+                        className="bar-grow-x h-full rounded-full transition-all"
                         style={{
                           width: `${userPinPct}%`,
                           background: 'linear-gradient(90deg, var(--accent), var(--success))',
@@ -1062,7 +1064,7 @@ export function Mocks() {
       )}
 
       {tab === 'daily' && (
-        <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
+        <section data-spotlight className="tab-panel-enter studio-card studio-spotlight space-y-4 overflow-hidden p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1416,7 +1418,7 @@ export function Mocks() {
                 </button>
               </div>
             )}
-            <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid-stagger -mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
               {visibleEntries.map((entry) => {
                   const best = bestByPaper.get(entry.id) ?? bestByPaper.get(entry.title);
                   const isT2 = (entry.tier ?? 'T1') === 'T2';

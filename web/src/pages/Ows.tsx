@@ -563,7 +563,7 @@ export function OwsPage() {
               Showing {Math.min(bankLimit, filteredBank.length)} of {filteredBank.length} words
             </div>
           </div>
-          <div className="divide-y divide-[var(--border)]">
+          <div className="grid-stagger divide-y divide-[var(--border)]">
             {filteredBank.length === 0 ? (
               <div className="px-4 py-12 text-center">
                 <div

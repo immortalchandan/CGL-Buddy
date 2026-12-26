@@ -378,6 +378,12 @@ export function Layout() {
               : undefined
           }
         >
+          <span
+            key={pathname}
+            aria-hidden="true"
+            className="route-progress pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+            style={{ background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
+          />
           <div className="flex min-w-0 items-center gap-2">
             <div className="flex items-center gap-2 lg:hidden">
               <BrandLogo />

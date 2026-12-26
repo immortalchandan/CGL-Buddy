@@ -1620,7 +1620,7 @@ export function PracticePage() {
         ) : (
           <>
             <div className={`-mx-4 overflow-hidden border-t border-[var(--border)] sm:-mx-5 ${chapters.length > 8 && !chapterQuery.trim() ? '' : '-mb-4 sm:-mb-5'}`}>
-              <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid-stagger -mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                 {visibleChapters.map((ch) => {
                   const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
                   const busy = loadingTopic === ch.topic;

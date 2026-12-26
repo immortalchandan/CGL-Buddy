@@ -325,7 +325,7 @@ export function VaultPage() {
               )}
             </div>
           ) : (
-            <div className="divide-y divide-[var(--border)]">
+            <div className="grid-stagger divide-y divide-[var(--border)]">
               {filteredPyqs.slice(0, limit).map((p) => {
                 const isOpen = !!openSol[p.id];
                 const starred = starredIds.includes(p.id);
@@ -632,7 +632,7 @@ export function VaultPage() {
               </button>
             </div>
           ) : (
-            <div className="-mb-px grid grid-cols-1 md:grid-cols-2">
+            <div className="grid-stagger -mb-px grid grid-cols-1 md:grid-cols-2">
               {formulaEntries.map((f, i) => {
                 const pinned = pinnedFormulas.includes(f.key);
                 return (
@@ -725,7 +725,7 @@ export function VaultPage() {
               {Array.from({ length: 3 }, (_, i) => <div key={i} className="skeleton h-24" />)}
             </div>
           ) : (
-            <div className="divide-y divide-[var(--border)]">
+            <div className="grid-stagger divide-y divide-[var(--border)]">
               {newsItems.map((it, i) => (
                 <article
                   key={`${it.title}-${i}`}

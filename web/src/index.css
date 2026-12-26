@@ -398,6 +398,25 @@ html[data-theme="sepia"][data-accent="slate"] {
   .motion-stagger > *:nth-child(3) { animation-delay: 110ms; }
   .motion-stagger > *:nth-child(4) { animation-delay: 155ms; }
   .motion-stagger > *:nth-child(n+5) { animation-delay: 195ms; }
+  .grid-stagger > * {
+    animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .grid-stagger > *:nth-child(1) { animation-delay: 15ms; }
+  .grid-stagger > *:nth-child(2) { animation-delay: 37ms; }
+  .grid-stagger > *:nth-child(3) { animation-delay: 59ms; }
+  .grid-stagger > *:nth-child(4) { animation-delay: 81ms; }
+  .grid-stagger > *:nth-child(5) { animation-delay: 103ms; }
+  .grid-stagger > *:nth-child(6) { animation-delay: 125ms; }
+  .grid-stagger > *:nth-child(7) { animation-delay: 147ms; }
+  .grid-stagger > *:nth-child(8) { animation-delay: 169ms; }
+  .grid-stagger > *:nth-child(9) { animation-delay: 191ms; }
+  .grid-stagger > *:nth-child(10) { animation-delay: 213ms; }
+  .grid-stagger > *:nth-child(11) { animation-delay: 235ms; }
+  .grid-stagger > *:nth-child(n+12) { animation-delay: 255ms; }
+  .route-progress {
+    transform-origin: left center;
+    animation: routeProgress 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
   .timer-beacon {
     animation: timerBeacon 2.2s ease-in-out infinite;
   }
@@ -524,7 +543,7 @@ html[data-theme="sepia"][data-accent="slate"] {
   }
   .modal-panel {
     background-color: var(--surface);
-    animation: modalPanelIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: modalPanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -783,6 +802,12 @@ html[data-accent="slate"] .brand-logo {
 }
 
 @keyframes modalPanelIn {
-  from { opacity: 0.92; transform: translateY(6px) scale(0.988); }
+  from { opacity: 0.9; transform: translateY(10px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes routeProgress {
+  0% { transform: scaleX(0); opacity: 0.95; }
+  65% { transform: scaleX(0.88); opacity: 0.95; }
+  100% { transform: scaleX(1); opacity: 0; }
 }

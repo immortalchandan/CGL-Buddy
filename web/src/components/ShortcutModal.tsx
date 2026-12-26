@@ -96,7 +96,7 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
           {GROUPS.map((g) => (
             <div
               key={g.title}

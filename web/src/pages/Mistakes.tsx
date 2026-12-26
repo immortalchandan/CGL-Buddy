@@ -238,7 +238,7 @@ export function MistakesPage() {
                 </div>
               </div>
 
-              <div className="divide-y divide-[var(--border)]">
+              <div className="grid-stagger divide-y divide-[var(--border)]">
                 {filtered.length === 0 ? (
                   <div className="px-4 py-10 text-center">
                     <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
@@ -459,7 +459,7 @@ export function MistakesPage() {
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-[var(--border)]">
+            <div className="grid-stagger divide-y divide-[var(--border)]">
               {starredItems.map((q) => (
                 <div
                   key={q.id}
