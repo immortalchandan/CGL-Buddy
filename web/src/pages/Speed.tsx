@@ -452,8 +452,8 @@ export function SpeedPage() {
               <div>
                 <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Mode / Best</div>
                 <div className="font-display tabular-nums text-lg font-bold">
-                  {modeBests[drillMode] ?? 0}{' '}
-                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {gymBestQpm}</span>
+                  <span>{modeBests[drillMode] ?? 0}</span>
+                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{' / '}{gymBestQpm}</span>
                 </div>
               </div>
             </div>

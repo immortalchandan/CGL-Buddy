@@ -1018,12 +1018,10 @@ export function Mocks() {
       )}
 
       {resumeSnap && (
-        <div className="studio-card relative flex flex-wrap items-center justify-between gap-3 overflow-hidden px-4 py-3 pl-5">
-          <span
-            className="pointer-events-none absolute bottom-2.5 left-0 top-2.5 w-[3.5px] rounded-r-full"
-            style={{ backgroundColor: 'var(--warning)' }}
-            aria-hidden="true"
-          />
+        <div
+          className="studio-card flex flex-wrap items-center justify-between gap-3 overflow-hidden border-l-[3.5px] px-4 py-3 sm:px-5"
+          style={{ borderLeftColor: 'var(--warning)' }}
+        >
           <div className="min-w-0 text-xs">
             <div className="text-[11px] font-semibold" style={{ color: 'var(--warning)' }}>
               Unfinished mock saved
@@ -1435,7 +1433,7 @@ export function Mocks() {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[13px] font-semibold leading-snug" style={{ textWrap: 'balance' }}>
-                              {entry.title}
+                              {entry.title.replace(/Tier-(\d)/g, 'Tier\u2011$1')}
                             </span>
                             {best && (
                               <span
@@ -1557,7 +1555,8 @@ export function Mocks() {
                     setLaunching(false);
                   }
                 }}
-                className="btn-cta rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                className="btn-subtle rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--accent)' }}
               >
                 Balanced Quant ({tierMode === 'T2' ? '30 Qs · 30m' : '25 Qs · 15m'})
               </button>

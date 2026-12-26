@@ -168,7 +168,7 @@ export function OwsPage() {
   }
 
   return (
-    <div className="page-enter space-y-4">
+    <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight">Blackbook OWS</h1>

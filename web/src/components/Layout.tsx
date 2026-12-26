@@ -289,6 +289,7 @@ export function Layout() {
                   <span
                     className="tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                    title={item.to === '/mistakes' ? `${count} due · ${shadows.length} total saved` : `${count} due today`}
                   >
                     {count > 99 ? '99+' : count}
                   </span>
@@ -488,8 +489,7 @@ export function Layout() {
 
       {/* Tablet Portrait & Mobile Bottom Dock */}
       <nav
-        className="topbar-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-b-0 border-t px-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
-        style={{ borderColor: 'var(--border)' }}
+        className="bottom-dock-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around px-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
         aria-label="Mobile Navigation"
       >
         {ALL_NAV.map((item) => {

@@ -843,7 +843,7 @@ export function PracticePage() {
                   aria-label="Filter by book type"
                   value={typeFilter}
                   onChange={(e) => handleTypeFilterChange(e.target.value)}
-                  className="input-studio h-7 min-w-0 max-w-[190px] truncate rounded-lg px-2 py-0 text-[11px]"
+                  className="input-studio h-7 min-w-0 max-w-[190px] truncate rounded-lg px-2 py-0 text-[11px] leading-normal"
                 >
                   <option value="">All Types ({chapterPool.length})</option>
                   {availableTypes.map((t) => (
@@ -1453,7 +1453,7 @@ export function PracticePage() {
             </div>
             <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
               {quantBook === 'aditya'
-                ? '26 chapters · Type-wise PYQs from Supabase'
+                ? '26 chapters · Type-wise SSC CGL PYQs'
                 : '24 chapters · Variety Qs · Offline-ready'}
             </span>
           </div>

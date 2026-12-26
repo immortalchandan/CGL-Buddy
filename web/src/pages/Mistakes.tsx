@@ -69,6 +69,11 @@ export function MistakesPage() {
     staleTime: Infinity,
   });
 
+  const dueCount = useMemo(
+    () => shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length,
+    [shadows]
+  );
+
   const filtered = useMemo(() => {
     return shadows.filter((s) => {
       if (subjFilter && (s.subject ?? '').toLowerCase() !== subjFilter.toLowerCase()) return false;
@@ -135,7 +140,7 @@ export function MistakesPage() {
           value={tab}
           onChange={setTab}
           items={[
-            { value: 'mistakes', label: `Mistakes (${shadows.length})` },
+            { value: 'mistakes', label: `Mistakes (${dueCount} due · ${shadows.length})` },
             { value: 'starred', label: `Starred (${starredIds.length})` },
           ]}
         />
@@ -261,8 +266,8 @@ export function MistakesPage() {
                       className={`space-y-2.5 px-5 py-4 text-xs transition-colors sm:px-6 ${open ? '' : 'hover:bg-[var(--surface-hover)]'}`}
                       style={open ? { backgroundColor: 'var(--bg)' } : undefined}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
-                        <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                           <span
                             className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                             style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
@@ -303,7 +308,7 @@ export function MistakesPage() {
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => {

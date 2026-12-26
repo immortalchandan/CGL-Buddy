@@ -13,6 +13,7 @@ html[data-theme="dark"] {
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.055);
   --glass-bg: rgba(18, 24, 36, 0.80);
   --card-glass: rgba(18, 24, 36, 0.84);
+  --dock-bg: rgba(13, 18, 28, 0.96);
   --hero-glow: radial-gradient(640px circle at 12% -10%, rgba(129, 140, 248, 0.14), transparent 58%);
   --text: #eef2f7;
   --text-secondary: #a1acbd;
@@ -59,6 +60,7 @@ html[data-theme="light"] {
   --hairline-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --glass-bg: rgba(255, 255, 255, 0.82);
   --card-glass: rgba(255, 255, 255, 0.88);
+  --dock-bg: rgba(255, 255, 255, 0.96);
   --hero-glow: radial-gradient(640px circle at 10% -15%, rgba(79, 70, 229, 0.075), transparent 56%);
   --text: #0f172a;
   --text-secondary: #475569;
@@ -105,6 +107,7 @@ html[data-theme="sepia"] {
   --hairline-top: inset 0 1px 0 rgba(255, 252, 245, 0.9);
   --glass-bg: rgba(252, 248, 239, 0.84);
   --card-glass: rgba(252, 248, 239, 0.89);
+  --dock-bg: rgba(252, 248, 239, 0.97);
   --hero-glow: radial-gradient(640px circle at 10% -15%, rgba(67, 56, 202, 0.07), transparent 56%);
   --text: #271f16;
   --text-secondary: #594b3b;
@@ -279,6 +282,14 @@ html[data-theme="sepia"][data-accent="slate"] {
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--border);
+}
+
+.bottom-dock-glass {
+  background-color: var(--dock-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.35);
 }
 
 .studio-card {

@@ -137,7 +137,10 @@ export function Dashboard() {
     if (zeroStreakMistakes > 0) {
       items.push({
         label: `Clear ${zeroStreakMistakes} unstarted mistake${zeroStreakMistakes > 1 ? 's' : ''}`,
-        meta: '0/2 streak — highest retention priority',
+        meta:
+          dueShadows < shadows.length
+            ? `${dueShadows} due now · ${shadows.length} saved total (0/2 streak)`
+            : '0/2 streak — highest retention priority',
         cta: 'Fix now',
         to: '/mistakes',
         tone: 'warn',
@@ -231,7 +234,7 @@ export function Dashboard() {
       meta:
         dueShadows === 0 && dueOws === 0
           ? 'No overdue revisions — quick vocab warmup ready'
-          : `${dueShadows} Mistakes · ${dueOws} Blackbook OWS due`,
+          : `${dueShadows} due${shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · ${dueOws} OWS due`,
       done: totalSolved > 0 && dueShadows === 0 && dueOws === 0,
       cta: 'Revise',
       to: dueShadows > 0 ? '/mistakes' : '/ows',
@@ -279,41 +282,43 @@ export function Dashboard() {
           <h1 className="text-[23px] font-bold sm:text-[26px]">
             {greetingForNow()}, {hunterName}
           </h1>
-          <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-0 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            {editingDate ? (
-              <input
-                type="date"
-                autoFocus
-                defaultValue={targetExamDate}
-                aria-label="Target SSC CGL exam date"
-                onBlur={(e) => {
-                  if (e.target.value && e.target.value !== targetExamDate) {
-                    setTargetExamDate(e.target.value);
-                    emitToast(`Exam date updated to ${e.target.value}`, 'success');
-                  }
-                  setEditingDate(false);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setEditingDate(false);
-                  else if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-                }}
-                className="input-studio mr-1.5 px-2 py-0.5 text-xs tabular-nums"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setEditingDate(true)}
-                className="rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)]"
-                style={{ color: 'var(--text)' }}
-                title={`Target date: ${targetExamDate} (click to edit)`}
-              >
-                <CountUp value={daysLeft} /> days
-              </button>
-            )}
-            <span className="ml-1">to SSC CGL</span>
-            <span className="mx-2 opacity-40">·</span>
+          <p className="tabular-nums mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            <span>
+              {editingDate ? (
+                <input
+                  type="date"
+                  autoFocus
+                  defaultValue={targetExamDate}
+                  aria-label="Target SSC CGL exam date"
+                  onBlur={(e) => {
+                    if (e.target.value && e.target.value !== targetExamDate) {
+                      setTargetExamDate(e.target.value);
+                      emitToast(`Exam date updated to ${e.target.value}`, 'success');
+                    }
+                    setEditingDate(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setEditingDate(false);
+                    else if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+                  }}
+                  className="input-studio mr-1.5 px-2 py-0.5 text-xs tabular-nums"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEditingDate(true)}
+                  className="rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                  style={{ color: 'var(--text)' }}
+                  title={`Target date: ${targetExamDate} (click to edit)`}
+                >
+                  <CountUp value={daysLeft} /> days
+                </button>
+              )}
+              <span className="ml-1">to SSC CGL</span>
+            </span>
+            <span className="hidden opacity-40 sm:inline">·</span>
             <span>{tierMode === 'T2' ? 'Tier-2 mode' : 'Tier-1 mode'}</span>
-            <span className="mx-2 opacity-40">·</span>
+            <span className="hidden opacity-40 sm:inline">·</span>
             <span
               title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
             >
@@ -451,7 +456,7 @@ export function Dashboard() {
                   )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  <CountUp value={daysLeft} /> days to exam · {dueShadows} Mistakes · {solvedToday} / {qTarget} Qs today
+                  <CountUp value={daysLeft} /> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {solvedToday} / {qTarget} Qs today
                 </p>
               </div>
               <button

@@ -44,7 +44,12 @@ function normalizeMathSymbols(raw: string): string {
     .replace(/\+-/g, '±')
     .replace(/\bsqrt\(([^)]+)\)/gi, '√($1)')
     // Convert spaced math subtraction hyphens (e.g. "100 - 10", "5 - x") to true minus sign (−)
-    .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s-\s(?=[0-9a-zA-Zπθ√\(\[])/g, '$1 − ');
+    .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s-\s(?=[0-9a-zA-Zπθ√\(\[])/g, '$1 − ')
+    // Normalize tight subtraction immediately after '=' (e.g. "CP = 4-1")
+    .replace(/(=\s*\d+)-(\d+)/g, '$1 − $2')
+    // Normalize space before closing paren inside fractions like "(− 3/4 )"
+    .replace(/\(\s*([−+\-])\s+/g, '($1')
+    .replace(/\s+\)/g, ')');
 }
 
 function findMatchingOpen(text: string, closeIdx: number): number {

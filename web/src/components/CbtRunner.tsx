@@ -517,6 +517,13 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           })()}
           <button
             type="button"
+            onClick={() => setConfirmOpen(true)}
+            className="inline-flex min-h-[36px] items-center rounded border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-800 md:hidden"
+          >
+            Submit
+          </button>
+          <button
+            type="button"
             onClick={() => setMobPaletteOpen(true)}
             className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 md:hidden"
           >
