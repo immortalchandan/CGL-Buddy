@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_17",
+  "title": "Daily Reasoning Set 17",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_17",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D17_R01",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alternating Shift (+2, -3)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a certain code language, 'SECURITY' is coded as 'UBERTFVV'. Following the exact same pattern, how will 'PROTOCOL' be coded?",
+          "opts": [
+            "ROQQQZQI",
+            "ROQQQZQJ",
+            "ROQPQZQI",
+            "RPQQQZQI"
+          ],
+          "ans": 0,
+          "sol": "Applying alternating shifts $(+2, -3)$ cyclically to PROTOCOL: P+2=R, R-3=O, O+2=Q, T-3=Q, O+2=Q, C-3=Z, O+2=Q, L-3=I, yielding ROQQQZQI.",
+          "shortcut": "Odd slots $+2$, even slots $-3$ (cyclic): check slot 2 (`R-3=O`, kills D), slot 4 (`T-3=Q`, kills C), slot 8 (`L-3=I`, kills B) -> `ROQQQZQI`."
+        },
+        {
+          "id": "D17_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alternating from I",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "In a letter-casing rule, A through H are written in UPPERCASE, while from I(9) onwards letters alternate lowercase and UPPERCASE (A..H, i, J, k, L, ...; e.g., 'FEBRUARY' -> 'FEBRuARy'). How will 'NOVEMBER' be written?",
+          "opts": [
+            "NoVEmBER",
+            "NoVEMBER",
+            "nOVEmBER",
+            "NoVEmBEr"
+          ],
+          "ans": 0,
+          "sol": "Checking each letter of NOVEMBER: N(14,even)->N, O(15,odd)->o, V(22,even)->V, E(5)->E, M(13,odd)->m, B(2)->B, E(5)->E, R(18,even)->R = NoVEmBER.",
+          "shortcut": "Rule: A-H UPPER; from I(9) onward, ODD rank = lowercase, EVEN rank = UPPER! Check N(14,even->`N`), O(15,odd->`o`), M(13,odd->`m`), R(18,even->`R`) -> `NoVEmBER`."
+        },
+        {
+          "id": "D17_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubic-Plus-Double-Linear Difference",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "Find the next number in the series: 10, 13, 25, 58, 130, ?",
+          "opts": [
+            "255",
+            "260",
+            "265",
+            "275"
+          ],
+          "ans": 2,
+          "sol": "Consecutive differences follow $n^3 + 2n$ for $n = 1, 2, 3, 4, 5$: $10+3=13$, $13+12=25$, $25+33=58$, $58+72=130$, and $130 + 135 = 265$.",
+          "shortcut": "Spot $n^3 + 2n$ in differences: $+3 (1+2)$, $+12 (8+4)$, $+33 (27+6)$, $+72 (64+8)$. Next diff $= 5^3 + 10 = 135 \\implies 130 + 135 = 265$!"
+        },
+        {
+          "id": "D17_R04",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Odd-Multiplier Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing term in the series: 6, 17, 30, 26, 210, 37, 1890, 50, ?",
+          "opts": [
+            "65",
+            "18900",
+            "20790",
+            "22680"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+9, +11, +13$. Odd positions follow $6\\times 5=30$, $30\\times 7=210$, $210\\times 9=1890$, so next odd term is $1890 \\times 11 = 20790$.",
+          "shortcut": "Odd slots multiply by $5, 7, 9, 11$: $1890 \\times 11 = 18900 + 1890 = 20790$!"
+        },
+        {
+          "id": "D17_R05",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Square Plus Cube Number Set",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Select the number set sharing the exact same relationship as (7, 3, 76) and (8, 4, 128):",
+          "opts": [
+            "(9, 5, 196)",
+            "(9, 5, 206)",
+            "(9, 4, 155)",
+            "(6, 5, 151)"
+          ],
+          "ans": 1,
+          "sol": "Both reference sets satisfy $c = a^2 + b^3$. Testing options, only (9, 5, 206) satisfies $9^2 + 5^3 = 81 + 125 = 206$.",
+          "shortcut": "Rule $a^2 + b^3 = c$: $49 + 27 = 76$, $64 + 64 = 128$. Check B: $9^2 + 5^3 = 81 + 125 = 206$!"
+        },
+        {
+          "id": "D17_R06",
+          "subject": "Reasoning",
+          "topic": "Letter Sequence Analysis",
+          "subTopic": "Conditional Pattern Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "In the sequence 'FGHFGIFGJFGHFGKFGLG', how many 'G's are immediately preceded by 'F' and NOT immediately followed by 'H'?",
+          "opts": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "ans": 1,
+          "sol": "Scanning all six `FG` pairs excludes the two `FGH` triples, leaving FGI, FGJ, FGK, and FGL — exactly 4 matches.",
+          "shortcut": "Chunk on `FG`: `FGH`(no), `FGI`(1), `FGJ`(2), `FGH`(no), `FGK`(3), `FGL`(4), trailing `G` preceded by `L` (no) -> Total = 4."
+        },
+        {
+          "id": "D17_R07",
+          "subject": "Reasoning",
+          "topic": "Alphabetical Logic",
+          "subTopic": "Reverse Alphabetical Fixed Slots",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If all letters of the word 'CABINET' are arranged in reverse alphabetical order from left to right, how many letters remain in their original positions?",
+          "opts": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "ans": 0,
+          "sol": "Sorting CABINET in descending alphabetical order yields T-N-I-E-C-B-A. Comparing slot-by-slot against C-A-B-I-N-E-T gives 0 unchanged positions.",
+          "shortcut": "Stack `C A B I N E T` over `T N I E C B A`: zero columns match -> Count = 0."
+        },
+        {
+          "id": "D17_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Square Minus Double Second",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [8, 10, 12]; Row 2 = [7, 9, 13]; Row 3 = [50, 82, ?].",
+          "opts": [
+            "114",
+            "116",
+            "118",
+            "122"
+          ],
+          "ans": 2,
+          "sol": "Down every column, $\\text{Row 3} = (\\text{Row 1})^2 - 2(\\text{Row 2})$. For Column 3, $12^2 - 2(13) = 144 - 26 = 118$.",
+          "shortcut": "Compare $(\\text{Row 1})^2$ against Row 3: $64-50=14 (=2\\times 7)$, $100-82=18 (=2\\times 9)$. Thus Col 3 $= 12^2 - 2(13) = 144 - 26 = 118$!"
+        },
+        {
+          "id": "D17_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 9, 10, 18, 13]; Row 2: [5, 15, 17, 30, 22]; Row 3: [4, 12, 15, 24, 19]; Row 4: [7, 21, 25, 42, 29]; Row 5: [6, 18, 22, 36, 27].",
+          "opts": [
+            "Columns I, II and IV",
+            "Columns I, II and III",
+            "Columns I, IV and V",
+            "Columns II, III and IV"
+          ],
+          "ans": 0,
+          "sol": "Across all five rows, $\\text{Col II} = 3 \\times \\text{Col I}$ and $\\text{Col IV} = 6 \\times \\text{Col I}$, whereas Columns III and V vary irregularly. Thus Columns I, II, and IV are linked.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col II = 9 ($\\times 3$) and Col IV = 18 ($\\times 6$). Verify Row 2 (5 -> 15, 30) -> Columns I, II and IV."
+        },
+        {
+          "id": "D17_R10",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (n^2 - 2n + 2)",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Three of the four number pairs obey the exact same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "10, 82",
+            "13, 145",
+            "16, 226",
+            "19, 329"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C satisfy $n : (n - 1)^2 + 1 = n^2 - 2n + 2$. For Option D, $18^2 + 1 = 325 \\neq 329$, making (19, 329) the odd pair.",
+          "shortcut": "Recognize $(n - 1)^2 + 1$: $9^2+1=82$, $12^2+1=145$, $15^2+1=226$. For 19: $18^2 + 1 = 325 \\neq 329$ -> Mark D!"
+        },
+        {
+          "id": "D17_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Operator Replacement Delta",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Let $X = 96 \\div 8 \\times 7 + 21 - 13$. If $\\div$ is replaced by $\\times$, by how much does $X$ increase?",
+          "opts": [
+            "5,208",
+            "5,264",
+            "5,292",
+            "5,376"
+          ],
+          "ans": 2,
+          "sol": "Original $X = 12(7) + 8 = 92$. New $X = 96(8)(7) + 8 = 5,384$. Increase $= 5,384 - 92 = 5,292$.",
+          "shortcut": "Ignore `+ 21 - 13` (cancels out!). Delta $= (96 \\times 8 - 96 \\div 8) \\times 7 = (768 - 12) \\times 7 = 756 \\times 7 = 5,292$!"
+        },
+        {
+          "id": "D17_R12",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Product Unit Digit",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "What is the unit digit of $(619)^{41} \\times (423)^{55} \\times (718)^{34}$?",
+          "opts": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "ans": 0,
+          "sol": "Individual unit digits are $9^{41} \\equiv 9$, $3^{55} \\equiv 7$, and $8^{34} \\equiv 4$. Product $9 \\times 7 \\times 4 = 252$ ends in 2.",
+          "shortcut": "Cyclicity check: $9^{\\text{odd}} \\to 9$; $3^{55\\bmod 4} = 3^3 \\to 7$; $8^{34\\bmod 4} = 8^2 \\to 4$. Multiply: $9 \\times 7 \\times 4 = 252 \\to 2$!"
+        },
+        {
+          "id": "D17_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Three-Set Only One Language",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Among 190 data analysts, 86 use Python, 78 use R, and 70 use Julia. Exactly 28 use Python & R, 22 use R & Julia, 24 use Python & Julia, and 10 use all three. How many analysts use ONLY ONE of these three languages?",
+          "opts": [
+            "108",
+            "112",
+            "116",
+            "120"
+          ],
+          "ans": 2,
+          "sol": "Only Python $= 86 - (28+24-10) = 44$; Only R $= 78 - (28+22-10) = 38$; Only Julia $= 70 - (22+24-10) = 34$. Sum $= 44 + 38 + 34 = 116$.",
+          "shortcut": "Only-One Formula: $\\Sigma(\\text{Singles}) - 2\\Sigma(\\text{Pairs}) + 3(\\text{All 3}) = (86+78+70) - 2(28+22+24) + 30 = 234 - 148 + 30 = 116$!"
+        },
+        {
+          "id": "D17_R14",
+          "subject": "Reasoning",
+          "topic": "Calendar",
+          "subTopic": "Multi-Year Leap-Crossing Day",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 38,
+          "q": "If 20 May 2027 is a Thursday, what day of the week will 15 January 2029 be?",
+          "opts": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "ans": 1,
+          "sol": "From 20 May 2027 to 20 May 2028 spans 366 days (+2 odd days -> Saturday). Remaining days to 15 Jan 2029 = $11+30+31+31+30+31+30+31+15 = 240$ days $= 34(7) + 2$ odd days. Saturday $+ 2$ days = Monday.",
+          "shortcut": "20 May 2027 (Thu) -> 20 May 2028 crosses 29 Feb 2028 (+2 odd days = Sat). Odd days 20 May 2028 to 15 Jan 2029: May(11->4)+Jun(2)+Jul(3)+Aug(3)+Sep(2)+Oct(3)+Nov(2)+Dec(3)+Jan(15->1) $= 23 \\equiv 2$. Sat + 2 = Monday!"
+        },
+        {
+          "id": "D17_R15",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Seven-Person Linear Row",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 42,
+          "q": "Seven analysts A, B, C, D, E, F, G sit in a straight row facing North: (1) F sits exactly in the middle. (2) Two sit between F and C, with C to the right of F. (3) A sits immediately to the left of C. (4) D sits 2nd to the left of F. (5) G sits at an extreme end. (6) B is not adjacent to A. Who sits 3rd to the right of D?",
+          "opts": [
+            "B",
+            "F",
+            "E",
+            "A"
+          ],
+          "ans": 2,
+          "sol": "Locking slots 1-7 sequentially yields G(1)-D(2)-B(3)-F(4)-E(5)-A(6)-C(7). Three seats right of D(2) is E(5).",
+          "shortcut": "7 slots: F=4 -> C=7 -> A=6 -> D=2 -> G=1. Remaining slots 3 and 5: B not adjacent to A(6) forces B=3 and E=5 -> Row `G-D-B-F-E-A-C`. 3rd right of D(2) is slot 5 = E!"
+        },
+        {
+          "id": "D17_R16",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Negative Three Conclusions",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Statements: 1. Only a few radars are sonars. 2. No sonar is a lidar. 3. All lidars are sensors. Conclusions: I. Some radars are not lidars. II. All radars being sonars is a possibility. III. Some sensors are not sonars.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions I and III follow",
+            "Only Conclusions II and III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 1,
+          "sol": "From Statements 1 and 2, radars that are sonars cannot be lidars (I follows); 'only a few' precludes all radars being sonars (II fails); lidars inside sensors are excluded from sonars, proving III.",
+          "shortcut": "'Only a few radars are sonars' kills II immediately. Disjointness of Sonars & Lidars proves radars-in-sonars aren't lidars (I TRUE) and sensors-containing-lidars aren't sonars (III TRUE) -> B."
+        },
+        {
+          "id": "D17_R17",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Definite Plus Either-Or",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Statements: $F > G \\ge H = I \\ge J$ and $K < L \\le J = M$. Conclusions: I. $G > K$; II. $I > M$; III. $I = M$.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusions I and II follow",
+            "Only Conclusion I and either Conclusion II or Conclusion III follow",
+            "All I, II and III follow"
+          ],
+          "ans": 2,
+          "sol": "Combining both chains yields $F > G \\ge H = I \\ge J = M \\ge L > K$, establishing $G > K$ (I) definitely while guaranteeing exactly one of $I > M$ (II) or $I = M$ (III).",
+          "shortcut": "Merge at J: $F > G \\ge H = I \\ge J = M \\ge L > K$. Strict `>` confirms $G > K$ (I TRUE). Non-strict $I \\ge M$ splits cleanly into complementary Either II or III -> C."
+        },
+        {
+          "id": "D17_R18",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Three-Generation Female Count",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "In a 3-generation family of six (G, H, I, J, K, L) containing two married couples: G is the mother of I and J; H is the father-in-law of K; I is the only daughter of G; J is the brother of I; K is the husband of I; and L is the daughter of K. How many FEMALE members are in the family?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": 1,
+          "sol": "Genders: G=Female (mother), H=Male (father-in-law, husband of G), I=Female (only daughter), J=Male (brother), K=Male (husband), L=Female (daughter). Total females = 3.",
+          "shortcut": "Couple 1 = H(M)-G(F); Couple 2 = K(M)-I(F); brother J(M) and daughter L(F). Females = G, I, L -> 3!"
+        },
+        {
+          "id": "D17_R19",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "After a town repainted its streetlamp poles metallic silver, night-time vehicle thefts fell 28% over six months. Councillors credited the reflective silver poles. Which fact most weakens their claim?",
+          "opts": [
+            "The silver coating resisted monsoon rust effectively.",
+            "During the exact same six months, city police tripled night-patrol vans and activated 400 new automated CCTV cameras across those wards.",
+            "Pedestrians complimented the cleaner streetscape.",
+            "Streetlamp bulb wattage stayed unchanged."
+          ],
+          "ans": 1,
+          "sol": "Tripling police patrols and deploying 400 CCTV cameras during the identical six-month period provides a direct deterrence explanation for the 28% theft drop.",
+          "shortcut": "Spot the massive concurrent policing confounder: tripled night patrols + 400 new CCTV cameras in the exact same 6 months (B)."
+        },
+        {
+          "id": "D17_R20",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Inferences",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Statement: Automated RFID highway tolling cut average plaza wait times from 14 minutes to 2 minutes, although heavy trucks with damaged windshield tags still queue at manual cash lanes. Inferences: I. Automated tolling substantially reduced routine plaza wait times. II. Manual cash lanes have been permanently abolished across the highway.",
+          "opts": [
+            "Only Inference I follows",
+            "Only Inference II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Cutting average wait times to 2 minutes validates Inference I, while continued use of manual lanes for damaged tags explicitly contradicts Inference II.",
+          "shortcut": "14 min -> 2 min validates I; 'still queue at manual cash lanes' directly disproves II -> A."
+        },
+        {
+          "id": "D17_R21",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Paradox Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statement: Municipal e-book downloads tripled over two years, yet physical hardcover checkouts across public libraries remained virtually unchanged. Conclusions: I. Rising digital reading does not necessarily displace print borrowing when overall library readership expands. II. Public libraries banned readers from borrowing physical books.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 0,
+          "sol": "Tripling digital checkouts without reducing physical checkouts shows digital adoption can coexist with print demand (I follows); II is contradicted.",
+          "shortcut": "II contradicts flat print checkouts outright; I cleanly reconciles tripling e-books alongside steady print checkouts -> A."
+        },
+        {
+          "id": "D17_R22",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Managing Upward on Fiscal Variance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "During a treasury review, your director sharply questions why projected quarterly interest outflows jumped Rs. 40 lakh from last month's brief. You verify the shift stemmed automatically from an overnight benchmark interest-rate reset on floating-rate municipal bonds. What is the best response?",
+          "opts": [
+            "Argue that the director should have tracked central-bank rates personally.",
+            "Calmly present the verified floating-rate bond reset schedule explaining the exact Rs. 40 lakh variance and share updated sensitivity options for upcoming cash flows.",
+            "Revert the projection back to last month's outdated number to keep the slide neat.",
+            "Stay silent until the meeting adjourns."
+          ],
+          "ans": 1,
+          "sol": "Effective financial upward management clarifies technical rate-reset mechanics objectively without defensiveness or data distortion.",
+          "shortcut": "Calm evidence + exact variance bridge + proactive cash-flow sensitivity options (B)."
+        },
+        {
+          "id": "D17_R23",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Structural Safety Certification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 32,
+          "q": "Inspecting a new pedestrian suspension bridge 24 hours before its public inauguration, you discover hairline corrosion on two load-bearing anchor bolts. The contractor pleads for provisional clearance so the ceremony is not postponed. What is the most ethical action?",
+          "opts": [
+            "Withhold safety certification immediately, log a formal engineering defect notice, mandate certified bolt replacement and re-testing, and brief senior authorities to reschedule opening until safe.",
+            "Sign provisional clearance if the contractor promises to swap bolts next week.",
+            "Paint over the corroded bolts before guests arrive.",
+            "Delegate the signature to a junior intern."
+          ],
+          "ans": 0,
+          "sol": "Approving corroded load-bearing hardware ahead of heavy inauguration crowds risks fatal collapse; withholding certification and demanding certified remediation is non-negotiable.",
+          "shortcut": "Public life safety allows zero compromise: withhold clearance + formal defect log + certified replacement + honest escalation (A)."
+        },
+        {
+          "id": "D17_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Inter-Departmental Tender Deadlock",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "Disputes over contract wording between the legal and procurement units have stalled an urgent district medical-oxygen tender for ten days. As mission director, what is your best action?",
+          "opts": [
+            "Bypass legal vetting completely to award the contract tonight.",
+            "Convene both unit heads in a working session to resolve disputed clauses directly against model tender rules and lock a 24-hour joint sign-off SLA.",
+            "Cancel the medical-oxygen tender indefinitely.",
+            "Exchange formal blame memos between both units."
+          ],
+          "ans": 1,
+          "sol": "Bringing legal and procurement together against standard model clauses breaks bureaucratic deadlock rapidly without sacrificing statutory compliance.",
+          "shortcut": "Joint working session + model compliance baseline + strict 24-hr SLA (B) protects both urgency and legal integrity."
+        },
+        {
+          "id": "D17_R25",
+          "subject": "Reasoning",
+          "topic": "Decision Making",
+          "subTopic": "Dual-Exception Solar Microgrid Grant",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 35,
+          "q": "Rural Solar Microgrid Grant Rules: (i) Registered cooperative operating >= 3 years; (ii) At least 100 member households; (iii) Audited zero-default financial record. Exception A: Meets (ii) and (iii), operating 2 years AND located in an unelectrified border block -> Refer to State Energy Board. Exception B: Meets (i) and (iii), having 75-99 member households AND women-led cooperative -> Refer to District Nodal Officer. Case: 'Vindhya Solar Co-op' has operated for 4 years, has 85 member households, holds an audited zero-default record, and is women-led. Decision?",
+          "opts": [
+            "Approve grant directly",
+            "Reject application",
+            "Refer to State Energy Board",
+            "Refer to District Nodal Officer"
+          ],
+          "ans": 3,
+          "sol": "Vindhya Solar Co-op fulfills criteria (i) and (iii) and satisfies both conditions of Exception B (85 households within 75–99 plus women-led governance), requiring referral to the District Nodal Officer.",
+          "shortcut": "Tick rules: (i) 4 yrs >= 3 YES, (iii) Zero-default YES, (ii) 85 < 100 NO -> 75-99 households + women-led triggers Exception B -> District Nodal Officer (D)!"
+        }
+      ]
+    }
+  ]
+}

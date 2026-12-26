@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_15",
+  "title": "Daily Reasoning Set 15",
+  "tier": "T1",
+  "shiftTier": "Easy",
+  "pairId": "qr_2027_15",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D15_R01",
+          "subject": "Reasoning",
+          "topic": "Dice and Cubes",
+          "subTopic": "Two Common Faces",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Two orientations of a six-faced die numbered 81 to 86 are observed: View 1 shows Top=82, Front=85, Right=83; View 2 shows Top=82, Front=83, Right=86. Which number lies opposite to 85?",
+          "opts": [
+            "81",
+            "83",
+            "84",
+            "86"
+          ],
+          "ans": 3,
+          "sol": "Keeping Top fixed at 82 and rotating View 1 by 90 degrees clockwise from above moves Right(83) to Front and Back to Right(86). Therefore Back=86 lies directly opposite Front=85.",
+          "shortcut": "Two-Common-Face Rule: faces 82 and 83 appear in both views, so the remaining visible pair (85 and 86) are automatically opposite."
+        },
+        {
+          "id": "D15_R02",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Tripling Plus Two",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the next number in the series: 2, 8, 26, 80, 242, ?",
+          "opts": [
+            "724",
+            "726",
+            "728",
+            "730"
+          ],
+          "ans": 2,
+          "sol": "Each term obeys $a_{k+1} = 3a_k + 2$: $3(2)+2=8$, $3(8)+2=26$, $3(26)+2=80$, $3(80)+2=242$, so next term is $3(242) + 2 = 726 + 2 = 728$.",
+          "shortcut": "Pattern is $3n + 2$. Unit digit check: $2 \\times 3 + 2 = 8$ -> uniquely picks 728!"
+        },
+        {
+          "id": "D15_R03",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Cubes Minus Two",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Find the missing number in the series: 6, 25, 62, 123, ?, 341",
+          "opts": [
+            "212",
+            "214",
+            "216",
+            "218"
+          ],
+          "ans": 1,
+          "sol": "The series follows $n^3 - 2$ for $n = 2, 3, 4, 5, 6, 7$: $2^3-2=6$, $3^3-2=25$, $4^3-2=62$, $5^3-2=123$, $6^3-2=214$, and $7^3-2=341$.",
+          "shortcut": "Add 2 mentally to spot cubes: 8, 27, 64, 125, ?, 343. Missing term $= 6^3 - 2 = 214$."
+        },
+        {
+          "id": "D15_R04",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Triple-Letter Positional Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the letter-cluster that replaces the question mark (?): BZA, EXD, HVG, KTJ, ?",
+          "opts": [
+            "NRM",
+            "NQM",
+            "MRM",
+            "NRN"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift by $+3, -2, +3$: K->N, T->R, J->M, yielding NRM.",
+          "shortcut": "Shifts $(+3, -2, +3)$: $K(11)+3=N(14)$ (kills C), $T(20)-2=R(18)$ (kills B), $J(10)+3=M(13)$ (kills D) -> NRM."
+        },
+        {
+          "id": "D15_R05",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Uniform Backward Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a certain code language, 'PLANET' is written as 'MIXKBQ'. How will 'GALAXY' be written in that code?",
+          "opts": [
+            "DXIXUV",
+            "DXIYUV",
+            "EXIXUV",
+            "DXIXUW"
+          ],
+          "ans": 0,
+          "sol": "Shifting every letter of GALAXY backward by $-3$ cyclically gives G->D, A->X, L->I, A->X, X->U, Y->V = DXIXUV.",
+          "shortcut": "Uniform $-3$ shift cyclically (P->M, A->X). Check slots 1, 4, 6 of GALAXY: $G-3=D$ (kills C), $A-3=X$ (kills B), $Y-3=V$ (kills D) -> DXIXUV."
+        },
+        {
+          "id": "D15_R06",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Alphabetical Rank Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a numeric code language, 'STAR' is coded as '58' and 'MARS' is coded as '51'. Following the exact same rule, how will 'EARTH' be coded?",
+          "opts": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "ans": 2,
+          "sol": "STAR $= 19+20+1+18 = 58$ and MARS $= 13+1+18+19 = 51$. Applying the rank sum to EARTH yields $5 + 1 + 18 + 20 + 8 = 52$.",
+          "shortcut": "Sum of A=1..Z=26 ranks: $E(5)+A(1)+R(18)+T(20)+H(8) = 6 + 38 + 8 = 52$."
+        },
+        {
+          "id": "D15_R07",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd Number Pair (Squares Minus One)",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Three of the four number pairs follow the same mathematical rule and one is different. Select the odd pair.",
+          "opts": [
+            "11, 120",
+            "14, 195",
+            "17, 288",
+            "22, 485"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C obey $n : n^2 - 1$. In Option D, $22^2 - 1 = 483$, not 485, making (22, 485) the odd pair.",
+          "shortcut": "Rule is $n : n^2 - 1$: $11^2-1=120$, $14^2-1=195$, $17^2-1=288$. For 22: $22^2 - 1 = 483 \\neq 485$ -> Mark D."
+        },
+        {
+          "id": "D15_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Row Sum Multiple",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Find the missing number (?) in the row-patterned 3x3 matrix: Row 1 = [2, 5, 35]; Row 2 = [4, 7, 55]; Row 3 = [6, 8, ?].",
+          "opts": [
+            "65",
+            "70",
+            "75",
+            "80"
+          ],
+          "ans": 1,
+          "sol": "Each row obeys $c_3 = 5(c_1 + c_2)$. Applying to Row 3 yields $5(6 + 8) = 5 \\times 14 = 70$.",
+          "shortcut": "Add first two entries and multiply by 5: $(2+5)\\times 5=35$, $(4+7)\\times 5=55$, $(6+8)\\times 5 = 70$."
+        },
+        {
+          "id": "D15_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which three columns in the 5-column table share exact constant multiplicative relationships across all five rows? Row 1: [3, 10, 12, 11, 15]; Row 2: [5, 17, 20, 18, 25]; Row 3: [4, 13, 16, 15, 20]; Row 4: [7, 22, 28, 24, 35]; Row 5: [6, 19, 24, 21, 30].",
+          "opts": [
+            "Columns I, II and V",
+            "Columns I, III and V",
+            "Columns I, III and IV",
+            "Columns II, III and V"
+          ],
+          "ans": 1,
+          "sol": "Across all five rows, $\\text{Col III} = 4 \\times \\text{Col I}$ (12, 20, 16, 28, 24) and $\\text{Col V} = 5 \\times \\text{Col I}$ (15, 25, 20, 35, 30), while Columns II and IV vary irregularly. Thus Columns I, III, and V are connected.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col III = 12 ($\\times 4$) and Col V = 15 ($\\times 5$). Verify Row 2 (5 -> 20, 25) -> Columns I, III and V."
+        },
+        {
+          "id": "D15_R10",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Symbol Substitution BODMAS",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If 'P' denotes $+$, 'Q' denotes $-$, 'R' denotes $\\times$, and 'S' denotes $\\div$, evaluate: [(156 S 12) R (9 P 5)] Q [(14 R 6) P (72 S 9)].",
+          "opts": [
+            "86",
+            "90",
+            "94",
+            "98"
+          ],
+          "ans": 1,
+          "sol": "Substituting operators gives $[(156 \\div 12) \\times (9 + 5)] - [(14 \\times 6) + (72 \\div 9)] = [13 \\times 14] - [84 + 8] = 182 - 92 = 90$.",
+          "shortcut": "Left bracket $= 13 \\times 14 = 182$; Right bracket $= 84 + 8 = 92$. Subtract: $182 - 92 = 90$."
+        },
+        {
+          "id": "D15_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign and Number Interchange",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "If signs $+$ and $\\times$ are interchanged, AND numbers 2 and 7 are interchanged, which equation becomes mathematically correct?",
+          "opts": [
+            "2 + 7 x 9 = 23",
+            "2 x 7 + 9 = 23",
+            "7 + 2 x 8 = 23",
+            "2 + 9 x 7 = 23"
+          ],
+          "ans": 0,
+          "sol": "Applying $+ \\leftrightarrow \\times$ and $2 \\leftrightarrow 7$: (A) $7 \\times 2 + 9 = 23$ (True); (B) $7 + 2 \\times 9 = 25 \\neq 23$; (C) $2 \\times 7 + 8 = 22 \\neq 23$; (D) $7 \\times 9 + 2 = 65 \\neq 23$.",
+          "shortcut": "Test Option A directly: swap 2/7 and $+$/$\\times$ -> $7 \\times 2 + 9 = 14 + 9 = 23$. Exact match on the first check!"
+        },
+        {
+          "id": "D15_R12",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Outer-Inner Product Code Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Valid examination hall codes follow the format AB-CD where $A \\times D = B \\times C$. Identify the INCONSISTENT code.",
+          "opts": [
+            "39-26",
+            "48-36",
+            "26-39",
+            "47-36"
+          ],
+          "ans": 3,
+          "sol": "Testing $A \\times D = B \\times C$: 39-26 gives $18=18$; 48-36 gives $24=24$; 26-39 gives $18=18$; 47-36 gives $24 \\neq 21$.",
+          "shortcut": "Compare outer product vs inner product: A ($18=18$), B ($24=24$), C ($18=18$), D ($4 \\times 6 = 24 \\neq 7 \\times 3 = 21$) -> Mark D."
+        },
+        {
+          "id": "D15_R13",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Two-Set Exclusive Region",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a science wing of 110 students, 68 study Biology, 52 study Chemistry, and 24 study both subjects. How many students study ONLY Chemistry?",
+          "opts": [
+            "24",
+            "28",
+            "32",
+            "44"
+          ],
+          "ans": 1,
+          "sol": "$n(\\text{Only Chemistry}) = n(\\text{Chemistry}) - n(\\text{Biology} \\cap \\text{Chemistry}) = 52 - 24 = 28$.",
+          "shortcut": "Ignore total 110 and Biology 68: $\\text{Only Chemistry} = 52 - 24 = 28$."
+        },
+        {
+          "id": "D15_R14",
+          "subject": "Reasoning",
+          "topic": "Clocks",
+          "subTopic": "Smaller Angle with Reflex Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "What is the SMALLER angle formed between the hour hand and the minute hand of a clock at 10:20 PM?",
+          "opts": [
+            "160 degrees",
+            "170 degrees",
+            "180 degrees",
+            "190 degrees"
+          ],
+          "ans": 1,
+          "sol": "At 10:20 PM, hour hand sits at $30(10) + 0.5(20) = 310^\\circ$ and minute hand at $6(20) = 120^\\circ$. Direct gap $= 190^\\circ$, so the smaller angle is $360^\\circ - 190^\\circ = 170^\\circ$.",
+          "shortcut": "Formula $|30H - 5.5M| = |300 - 110| = 190^\\circ$ (reflex!). Watch trap D: subtract from $360^\\circ$ for smaller angle $= 360^\\circ - 190^\\circ = 170^\\circ$!"
+        },
+        {
+          "id": "D15_R15",
+          "subject": "Reasoning",
+          "topic": "Mathematical Reasoning",
+          "subTopic": "LCM Interval Counting",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "In a row of 260 numbered auditorium chairs (1 to 260), every 8th chair has a reserved tag and every 12th chair has an audio headset. How many chairs have BOTH?",
+          "opts": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "ans": 1,
+          "sol": "Chairs carrying both items occur at multiples of $\\text{LCM}(8, 12) = 24$. Up to 260, the exact count is $\\lfloor 260 / 24 \\rfloor = 10$.",
+          "shortcut": "$\\text{LCM}(8, 12) = 24$. Divide $\\lfloor 260 / 24 \\rfloor = 10$ ($24 \\times 10 = 240$)."
+        },
+        {
+          "id": "D15_R16",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Rank From Opposite End",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "In a merit list of 96 students, Varun is ranked 31st from the top. What is his rank from the bottom?",
+          "opts": [
+            "65th",
+            "66th",
+            "67th",
+            "64th"
+          ],
+          "ans": 1,
+          "sol": "Using $\\text{Total} = \\text{Top} + \\text{Bottom} - 1$: $\\text{Bottom} = 96 + 1 - 31 = 66\\text{th}$.",
+          "shortcut": "$\\text{Total} + 1 - \\text{Rank} = 97 - 31 = 66\\text{th}$."
+        },
+        {
+          "id": "D15_R17",
+          "subject": "Reasoning",
+          "topic": "Math-in-Reasoning",
+          "subTopic": "Cost Price from Loss Percentage",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "A merchant sells a desk fan for Rs. 1,440 at a 10% loss. What was its cost price?",
+          "opts": [
+            "Rs. 1,560",
+            "Rs. 1,584",
+            "Rs. 1,600",
+            "Rs. 1,620"
+          ],
+          "ans": 2,
+          "sol": "Given $0.90\\,\\text{CP} = 1,440$, $\\text{CP} = \\frac{1440}{0.90} = \\text{Rs. } 1,600$.",
+          "shortcut": "10% loss means $\\text{SP} = \\frac{9}{10}\\text{CP}$. Since $144 / 9 = 16$, $\\text{CP} = 160 \\times 10 = \\text{Rs. } 1,600$!"
+        },
+        {
+          "id": "D15_R18",
+          "subject": "Reasoning",
+          "topic": "Direction Sense",
+          "subTopic": "Right-Angle Shortest Distance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Suman walks 8 m North from a library gate, turns left, and walks 15 m. Find her shortest distance and direction from the library gate.",
+          "opts": [
+            "17 m, North-East",
+            "17 m, North-West",
+            "23 m, North-West",
+            "17 m, South-West"
+          ],
+          "ans": 1,
+          "sol": "Walking 8 m North followed by 15 m West forms a right triangle with hypotenuse $\\sqrt{8^2 + 15^2} = 17$ m in the North-West direction.",
+          "shortcut": "North then left = West! Triplet $(8, 15, 17)$ gives 17 m North-West immediately."
+        },
+        {
+          "id": "D15_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Plot 72-C, Gomti Nagar Phase IV, Vibhuti Khand, Lucknow (UP) - 226010'",
+          "opts": [
+            "Plot 72-C, Gomti Nagar Phase VI, Vibhuti Khand, Lucknow (UP) - 226010",
+            "Plot 72-C, Gomti Nagar Phase IV, Vibhuti Khnd, Lucknow (UP) - 226010",
+            "Plot 72-C, Gomti Nagar Phase IV, Vibhuti Khand, Lucknow (UP) - 226001",
+            "Plot 72-C, Gomti Nagar Phase IV, Vibhuti Khand, Lucknow (UP) - 226010"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase IV, Khand, and PIN 226010 respectively. Option D is identical character-for-character.",
+          "shortcut": "Check Roman numeral, spelling, PIN: A swaps `VI`, B drops `a` (`Khnd`), C swaps PIN `226001` -> only D matches."
+        },
+        {
+          "id": "D15_R20",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Universal Chain Deduction",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Statements: 1. All orchids are flowering plants. 2. All flowering plants are botanical species. Conclusions: I. All orchids are botanical species. II. Some botanical species are orchids.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "By transitivity all orchids are botanical species (I follows), and by immediate conversion some botanical species are orchids (II follows).",
+          "shortcut": "Concentric sets (Orchids inside Flowering Plants inside Botanical Species): inside->out gives All (I), outside->in gives Some (II) -> C."
+        },
+        {
+          "id": "D15_R21",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Pointing Puzzle",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Pointing to a boy in a family photo, Ritu says, 'He is the only son of my father's only sister.' How is the boy related to Ritu?",
+          "opts": [
+            "Brother",
+            "Nephew",
+            "Cousin",
+            "Uncle"
+          ],
+          "ans": 2,
+          "sol": "The sister of Ritu's father is her paternal aunt, and the son of one's paternal aunt is one's cousin.",
+          "shortcut": "`my father's only sister` = Ritu's paternal aunt -> her `only son` = Ritu's Cousin (C)."
+        },
+        {
+          "id": "D15_R22",
+          "subject": "Reasoning",
+          "topic": "Verbal Analogy",
+          "subTopic": "Measuring Instruments",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 10,
+          "q": "Sphygmomanometer : Blood Pressure :: Fathometer : ?",
+          "opts": [
+            "Ocean Depth",
+            "Wind Velocity",
+            "Solar Radiation",
+            "Air Humidity"
+          ],
+          "ans": 0,
+          "sol": "A sphygmomanometer measures blood pressure, whereas a fathometer uses sonar to measure ocean depth.",
+          "shortcut": "Maritime unit `fathom` measures depth -> Fathometer measures Ocean Depth (A)."
+        },
+        {
+          "id": "D15_R23",
+          "subject": "Reasoning",
+          "topic": "Logical Venn Diagrams",
+          "subTopic": "Two Disjoint Subsets",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Which Venn diagram layout best represents the relationship among 'Planets', 'Mars', and 'Venus'?",
+          "opts": [
+            "Three concentric circles",
+            "Two completely separate non-overlapping circles both inside one larger circle",
+            "Three completely separate circles",
+            "Two partially overlapping circles outside a third circle"
+          ],
+          "ans": 1,
+          "sol": "Mars and Venus are both elements of the superset Planets while being mutually distinct celestial bodies.",
+          "shortcut": "Both Mars and Venus are distinct Planets -> two disjoint inner circles inside one outer Planets circle (B)."
+        },
+        {
+          "id": "D15_R24",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Conclusions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Statement: A metro rail network switched to regenerative braking across its fleet, lowering traction electricity consumption by 22%. Conclusions: I. The metro network now consumes zero electricity to operate trains. II. Regenerative braking can help reduce traction electricity use in metro rail systems.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both I and II follow",
+            "Neither I nor II follows"
+          ],
+          "ans": 1,
+          "sol": "A 22% reduction directly supports Conclusion II, while providing zero evidence that electricity use dropped to zero (I fails).",
+          "shortcut": "Extreme claim 'zero electricity' kills I; hedged Conclusion II matches the 22% drop -> B."
+        },
+        {
+          "id": "D15_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Counter Assistance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "At a railway station concourse, a first-time rural traveller appears confused trying to operate a touch-screen unreserved-ticket vending kiosk while the queue behind grows restless. As station facilitation staff, what is your best action?",
+          "opts": [
+            "Tell him loudly to step out of line until he learns to use touchscreens.",
+            "Politely step over, guide him briskly through issuing his ticket on the kiosk, and keep the queue moving smoothly.",
+            "Tell him to board the train without a ticket.",
+            "Switch off the kiosk permanently."
+          ],
+          "ans": 1,
+          "sol": "Public transit facilitation calls for courteous, efficient help that preserves both ticketing compliance and smooth passenger flow.",
+          "shortcut": "Brisk, respectful hands-on assistance resolves both the passenger's need and queue congestion -> B."
+        }
+      ]
+    }
+  ]
+}

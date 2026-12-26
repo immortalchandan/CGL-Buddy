@@ -1,0 +1,470 @@
+{
+  "id": "dr_2027_19",
+  "title": "Daily Reasoning Set 19",
+  "tier": "T1",
+  "shiftTier": "Hard",
+  "pairId": "qr_2027_19",
+  "pos": 2,
+  "neg": 0.5,
+  "maxScore": 50,
+  "totalMins": 15,
+  "sections": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "subject": "Reasoning",
+      "mins": 15,
+      "questions": [
+        {
+          "id": "D19_R01",
+          "subject": "Reasoning",
+          "topic": "Analogy",
+          "subTopic": "Greek Letter Plus Cube Analogy",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Identify the pattern and select the missing term: $\\alpha 1 : \\beta 8 :: \\gamma 27 : ?$",
+          "opts": [
+            "$\\delta 36$",
+            "$\\delta 64$",
+            "$\\varepsilon 64$",
+            "$\\delta 81$"
+          ],
+          "ans": 1,
+          "sol": "The first four letters of the Greek alphabet ($\\alpha, \\beta, \\gamma, \\delta$) occupy positions 1, 2, 3, and 4, paired with the cubes of their ordinal positions ($1^3=1, 2^3=8, 3^3=27, 4^3=64$). Thus the fourth term is $\\delta 64$.",
+          "shortcut": "Greek alphabet rank paired with its CUBE: $\\alpha(1) \\to 1^3=1$, $\\beta(2) \\to 2^3=8$, $\\gamma(3) \\to 3^3=27$, so 4th Greek letter $\\delta(4) \\to 4^3 = 64$ -> $\\delta 64$!"
+        },
+        {
+          "id": "D19_R02",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Mixed-Case Alphanumeric Coding",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a certain code language, 'AIRCRAFT' is written as '1irCRA6T'. Following the exact same pattern, how will 'MINISTRY' be written?",
+          "opts": [
+            "13inIST18Y",
+            "13INist18Y",
+            "13inIST17Y",
+            "12inIST18Y"
+          ],
+          "ans": 0,
+          "sol": "Positions 1 and 7 convert to alphabetical ranks (M=13, R=18), positions 2-3 become lowercase (in), and positions 4-6 and 8 stay uppercase (IST, Y), yielding 13inIST18Y.",
+          "shortcut": "Pos 1 & 7 convert to alphabet ranks (`M=13`, `R=18`, kills C & D); pos 2-3 lowercase (`in`), pos 4-6 & 8 UPPER (`IST`, `Y`, kills B) -> `13inIST18Y`."
+        },
+        {
+          "id": "D19_R03",
+          "subject": "Reasoning",
+          "topic": "Coding-Decoding",
+          "subTopic": "Word-Number Deciphering",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "In a code language, '518' means 'BLUE SKY HIGH', '842' means 'HIGH COLD PEAK', and '296' means 'PEAK AND SNOW'. Which digit stands for 'COLD'?",
+          "opts": [
+            "8",
+            "4",
+            "2",
+            "9"
+          ],
+          "ans": 1,
+          "sol": "Comparing lines 1 and 2 isolates HIGH = 8; comparing lines 2 and 3 isolates PEAK = 2. The sole remaining digit in '842' is 4, which stands for COLD.",
+          "shortcut": "Look at `'842' = HIGH COLD PEAK`: `8` repeats in line 1 (= HIGH), `2` repeats in line 3 (= PEAK), so leftover `4` = COLD!"
+        },
+        {
+          "id": "D19_R04",
+          "subject": "Reasoning",
+          "topic": "Classification",
+          "subTopic": "Odd One Out by Digital Sum",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 12,
+          "q": "Choose the odd number out from the four alternatives strictly based on the sum of digits (digital sum):",
+          "opts": [
+            "36",
+            "54",
+            "72",
+            "83"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C each have a digit sum of 9 (multiples of 9), whereas Option D (83) has a digit sum of $8 + 3 = 11$.",
+          "shortcut": "Digital sums: $3+6=9$, $5+4=9$, $7+2=9$, but $8+3=11$ -> Mark D immediately!"
+        },
+        {
+          "id": "D19_R05",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Squares-Minus-One Difference",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number in the series: 12, 12, 15, ?, 38, 62",
+          "opts": [
+            "21",
+            "23",
+            "24",
+            "25"
+          ],
+          "ans": 1,
+          "sol": "Adding $n^2 - 1$ sequentially: $12 + (1^2-1) = 12$; $12 + (2^2-1) = 15$; $15 + (3^2-1) = 23$; $23 + (4^2-1) = 38$; $38 + (5^2-1) = 62$. Missing term is 23.",
+          "shortcut": "Differences follow $n^2 - 1$ for $n = 1, 2, 3, 4, 5$: $+0, +3, +8, +15, +24$! Compute $15 + 8 = 23$ (verify $23 + 15 = 38$, $38 + 24 = 62$)!"
+        },
+        {
+          "id": "D19_R06",
+          "subject": "Reasoning",
+          "topic": "Number Series",
+          "subTopic": "Interleaved Fast-Growing Series",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Find the missing number in the series: 9, 5, 63, 12, 567, 21, 6237, 32, ?",
+          "opts": [
+            "45",
+            "74844",
+            "81081",
+            "87318"
+          ],
+          "ans": 2,
+          "sol": "Even positions add $+7, +9, +11$. Odd positions follow $9\\times 7=63$, $63\\times 9=567$, $567\\times 11=6237$, so next odd term is $6237 \\times 13 = 81081$.",
+          "shortcut": "Odd slots multiply by $7, 9, 11, 13$. Unit digit check: $6237 \\times 13$ ends in $7 \\times 3 = 21$ (ends in `1`) -> uniquely picks 81081!"
+        },
+        {
+          "id": "D19_R07",
+          "subject": "Reasoning",
+          "topic": "Letter Series",
+          "subTopic": "Cyclic Wrap-Around Shift",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Complete the letter-cluster series: VRK, RSG, NTC, JUY, ?",
+          "opts": [
+            "FVU",
+            "EVU",
+            "FWU",
+            "FVV"
+          ],
+          "ans": 0,
+          "sol": "Across consecutive clusters, columns shift cyclically by $-4, +1, -4$: J->F, U->V, Y->U, yielding FVU.",
+          "shortcut": "Shifts $(-4, +1, -4)$ cyclically: $J(10)-4=F(6)$ (kills B), $U(21)+1=V(22)$ (kills C), $Y(25)-4=U(21)$ (kills D) -> FVU."
+        },
+        {
+          "id": "D19_R08",
+          "subject": "Reasoning",
+          "topic": "Number Matrix",
+          "subTopic": "Column Difference of Squares",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Find the missing number (?) in the column-patterned 3x3 matrix: Row 1 = [6, 7, 9]; Row 2 = [10, 25, 15]; Row 3 = [64, 576, ?].",
+          "opts": [
+            "121",
+            "144",
+            "169",
+            "196"
+          ],
+          "ans": 1,
+          "sol": "Each column obeys $(\\text{Row 2})^2 - (\\text{Row 1})^2 = \\text{Row 3}$: $10^2-6^2=64$, $25^2-7^2=576$, and $15^2 - 9^2 = 225 - 81 = 144$.",
+          "shortcut": "Spot Pythagorean triplets down every column! $(6, 8, 10) \\implies 8^2=64$; $(7, 24, 25) \\implies 24^2=576$; $(9, 12, 15) \\implies 12^2=144$!"
+        },
+        {
+          "id": "D19_R09",
+          "subject": "Reasoning",
+          "topic": "Table Relation",
+          "subTopic": "Five-Column Proportional Columns",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Which three columns share exact constant multiplicative relationships across all five rows? Row 1: [3, 6, 18, 11, 14]; Row 2: [5, 10, 30, 17, 22]; Row 3: [4, 8, 24, 15, 19]; Row 4: [7, 14, 42, 23, 31]; Row 5: [6, 12, 36, 20, 25].",
+          "opts": [
+            "Columns I, II and III",
+            "Columns I, II and IV",
+            "Columns I, III and V",
+            "Columns II, III and V"
+          ],
+          "ans": 0,
+          "sol": "Across all rows, $\\text{Col II} = 2 \\times \\text{Col I}$ and $\\text{Col III} = 6 \\times \\text{Col I}$, whereas Columns IV and V vary irregularly. Thus Columns I, II, and III are connected.",
+          "shortcut": "Row 1 (Col I = 3): exact multiples are Col II = 6 ($\\times 2$) and Col III = 18 ($\\times 6$). Confirm Row 4 (7 -> 14, 42) -> Columns I, II and III."
+        },
+        {
+          "id": "D19_R10",
+          "subject": "Reasoning",
+          "topic": "Alphanumeric Series",
+          "subTopic": "Identify Wrong Term in Sequence",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "Identify the ODD (incorrect) term in the dual alphanumeric progression: 3B, 6D, 9F, 12H, 15K.",
+          "opts": [
+            "6D",
+            "9F",
+            "12H",
+            "15K"
+          ],
+          "ans": 3,
+          "sol": "Positionally, B(2), D(4), F(6), H(8) advance by $+2$, requiring the fifth letter to be J(10), not K(11). Thus 15K is the odd term.",
+          "shortcut": "Numbers add $+3$ (`3, 6, 9, 12, 15`); letters add $+2$ (`B, D, F, H, J`). Final term shows `15K` instead of `15J` -> Mark D!"
+        },
+        {
+          "id": "D19_R11",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Custom Defined Operator",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "If the binary operator $\\star$ is defined as $A \\star B = (A + B)(A - B) + B$, find the exact value of $9 \\star 5$.",
+          "opts": [
+            "56",
+            "61",
+            "65",
+            "71"
+          ],
+          "ans": 1,
+          "sol": "Substituting $A = 9$ and $B = 5$ gives $(9 + 5)(9 - 5) + 5 = 14(4) + 5 = 61$.",
+          "shortcut": "Direct plug: $(9 + 5)(9 - 5) + 5 = 14 \\times 4 + 5 = 56 + 5 = 61$."
+        },
+        {
+          "id": "D19_R12",
+          "subject": "Reasoning",
+          "topic": "Mathematical Operations",
+          "subTopic": "Sign Interchange Equation Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "Which two mathematical signs must be interchanged to make the following equation correct? $28 - 7 \\times 4 + 12 \\div 3 = 25$",
+          "opts": [
+            "- and /",
+            "+ and -",
+            "* and /",
+            "+ and *"
+          ],
+          "ans": 0,
+          "sol": "Interchanging $-$ and $\\div$ converts LHS to $28 \\div 7 \\times 4 + 12 - 3 = 4 \\times 4 + 9 = 25$ (True). Swaps B, C, and D yield 52, 62.25, and 37 respectively.",
+          "shortcut": "Divisibility instinct (`28 / 7 = 4`!): test `- and /` first -> $28 \\div 7 \\times 4 + 12 - 3 = 16 + 9 = 25$. Instant match!"
+        },
+        {
+          "id": "D19_R13",
+          "subject": "Reasoning",
+          "topic": "Order and Ranking",
+          "subTopic": "Overlapping Minimum Total",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "In a straight row of cadets, Aman is 20th from the left end and Bipin is 24th from the right end. If exactly 8 cadets sit between them, what is the MINIMUM possible number of cadets in the row?",
+          "opts": [
+            "32",
+            "34",
+            "36",
+            "52"
+          ],
+          "ans": 1,
+          "sol": "Since $\\text{Between } 8 < \\min(20, 24) - 2$, overlapping is valid and yields $\\text{Min Total} = 20 + 24 - 8 - 2 = 34$.",
+          "shortcut": "Overlapping minimum formula: $L + R - \\text{Between} - 2 = 20 + 24 - 8 - 2 = 34$ (skip non-overlapping max trap D = 52!)."
+        },
+        {
+          "id": "D19_R14",
+          "subject": "Reasoning",
+          "topic": "Seating Arrangement",
+          "subTopic": "Five Persons Facing South",
+          "passTag": "PASS_2_MODERATE",
+          "timeSec": 32,
+          "q": "Five colleagues M, N, P, Q, and R sit in a straight row facing SOUTH: (1) M sits exactly in the middle. (2) N sits immediately to the left of M. (3) P sits at an extreme end and is not adjacent to N. (4) Q sits immediately to the left of P. Who sits 2nd to the left of Q?",
+          "opts": [
+            "M",
+            "N",
+            "R",
+            "P"
+          ],
+          "ans": 1,
+          "sol": "Label slots 1 (West) to 5 (East). Facing South puts each person's left toward higher indices: M=3, N=4, P=1 (not next to N), Q=2, R=5 (`P-Q-M-N-R`). Two slots left of Q(2) is slot 4, occupied by N.",
+          "shortcut": "Facing SOUTH means their LEFT goes RIGHT on paper! M=3 -> N=4 (right of M on paper) -> P at extreme end away from N forces P=1 -> Q immediately left of P (right on paper) forces Q=2 -> R=5. Row `P-Q-M-N-R`. 2nd left of Q(2) moves 2 slots right -> N(4)!"
+        },
+        {
+          "id": "D19_R15",
+          "subject": "Reasoning",
+          "topic": "Venn Diagram Calculation",
+          "subTopic": "Both A and B But Not C",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 15,
+          "q": "In a sports survey of 120 students, 56 play Hockey, 48 play Cricket, and 42 play Football. Exactly 19 play both Hockey & Cricket, 15 play Cricket & Football, 13 play Hockey & Football, and 7 play all three. How many students play BOTH Hockey and Cricket, but NOT Football?",
+          "opts": [
+            "8",
+            "10",
+            "12",
+            "19"
+          ],
+          "ans": 2,
+          "sol": "Subtracting the triple intersection from the Hockey-Cricket overlap gives $n(H \\cap C \\text{ only}) = 19 - 7 = 12$.",
+          "shortcut": "Ignore single-sport counts! $\\text{H \\& C only} = n(H \\cap C) - n(\\text{All 3}) = 19 - 7 = 12$ in 5 seconds!"
+        },
+        {
+          "id": "D19_R16",
+          "subject": "Reasoning",
+          "topic": "Blood Relations",
+          "subTopic": "Indirect Gender Clue Family Tree",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "In a family of six (A, B, C, D, E, F): B is the son of C, but C is not the mother of B; A is married to C; F is the sister of C; D is the daughter of A; and E is the brother of B. How is F related to D?",
+          "opts": [
+            "Mother",
+            "Paternal aunt",
+            "Maternal aunt",
+            "Sister"
+          ],
+          "ans": 1,
+          "sol": "Since C is B's parent and not the mother, C is the father and spouse A is the mother. D is their daughter, and F is the sister of D's father C, making F D's paternal aunt.",
+          "shortcut": "'B is son of C, C is not mother' -> instantly locks C as FATHER! A is mother, D is daughter of A & C, and F is sister of father C = Paternal aunt (B)!"
+        },
+        {
+          "id": "D19_R17",
+          "subject": "Reasoning",
+          "topic": "Syllogism",
+          "subTopic": "Only a Few Plus Possibility",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "Statements: 1. Only a few sensors are beacons. 2. No beacon is a jammer. 3. All jammers are transmitters. Conclusions: I. Some sensors are not jammers. II. All beacons being sensors is a possibility.",
+          "opts": [
+            "Only Conclusion I follows",
+            "Only Conclusion II follows",
+            "Both Conclusions I and II follow",
+            "Neither Conclusion I nor II follows"
+          ],
+          "ans": 2,
+          "sol": "From Statements 1 and 2, sensors overlapping beacons cannot be jammers (I follows). Because Statement 1 places no restriction preventing all beacons from lying inside sensors, Conclusion II also follows.",
+          "shortcut": "Sensors-inside-beacons cannot touch jammers (I TRUE). Watch II: 'Only a few A are B' blocks 'All A can be B', NEVER 'All B can be A' -> All beacons inside sensors IS possible (II TRUE) -> C!"
+        },
+        {
+          "id": "D19_R18",
+          "subject": "Reasoning",
+          "topic": "Coded Inequalities",
+          "subTopic": "Opposite-Gate Check",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Assuming $P \\ge Q > R = S \\le T < U$ is true, decide which conclusions definitely follow. Conclusions: I. $P > S$; II. $R < U$; III. $Q > T$.",
+          "opts": [
+            "Only Conclusions I and II follow",
+            "Only Conclusions II and III follow",
+            "Only Conclusion I follows",
+            "All I, II and III follow"
+          ],
+          "ans": 0,
+          "sol": "From the chain, $P \\ge Q > R = S \\implies P > S$ (I) and $R = S \\le T < U \\implies R < U$ (II), while opposing inequalities between Q and T make III indeterminate.",
+          "shortcut": "Between P and S (`>=, >, =`) -> strict `>` gives I TRUE; between R and U (`=, <=, <`) -> strict `<` gives II TRUE; opposing signs `>` and `<=` between Q and T kill III -> A."
+        },
+        {
+          "id": "D19_R19",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Modulo Remainder Code Rule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 20,
+          "q": "Three-digit centre codes follow the rule: Middle Digit = Remainder when the First Digit is divided by the Last Digit. Identify the INCONSISTENT code.",
+          "opts": [
+            "914",
+            "823",
+            "725",
+            "934"
+          ],
+          "ans": 3,
+          "sol": "Testing $\\text{Middle} = \\text{First} \\pmod{\\text{Last}}$: 914 ($1=1$), 823 ($2=2$), 725 ($2=2$), whereas 934 gives $9 \\bmod 4 = 1 \\neq 3$.",
+          "shortcut": "Check remainders mentally: $9\\bmod 4 = 1$ (OK), $8\\bmod 3 = 2$ (OK), $7\\bmod 5 = 2$ (OK), $9\\bmod 4 = 1 \\neq 3$ (FAIL) -> Mark D."
+        },
+        {
+          "id": "D19_R20",
+          "subject": "Reasoning",
+          "topic": "Scheduling Puzzle",
+          "subTopic": "Four-Day City Workshop Schedule",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Four technical workshops are scheduled on Monday, Tuesday, Wednesday, and Thursday across Delhi, Agra, Jaipur, and Kota (one city per day): (1) Agra's workshop is immediately before Jaipur's. (2) Delhi's workshop is not on Monday. (3) Kota's workshop is on Thursday. Which city hosts on Wednesday?",
+          "opts": [
+            "Agra",
+            "Jaipur",
+            "Delhi",
+            "Kota"
+          ],
+          "ans": 2,
+          "sol": "With Thursday fixed as Kota, the remaining consecutive block (Agra, Jaipur) can take Mon-Tue or Tue-Wed. Excluding Delhi from Monday forces Delhi=Wednesday, Agra=Monday, and Jaipur=Tuesday.",
+          "shortcut": "Kota=Thu leaves Mon-Tue-Wed for [Agra, Jaipur] + Delhi. Since Delhi != Mon, Delhi MUST take Wed (forcing Agra=Mon, Jaipur=Tue)!"
+        },
+        {
+          "id": "D19_R21",
+          "subject": "Reasoning",
+          "topic": "Clerical Aptitude",
+          "subTopic": "Exact Address Verification",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 18,
+          "q": "Select the option identical to: 'Flat 109-H, Riverfront Residency Phase VIII, Gomti Nagar, Lucknow - 226010'",
+          "opts": [
+            "Flat 109-H, Riverfront Residency Phase VII, Gomti Nagar, Lucknow - 226010",
+            "Flat 109-H, Riverfrnt Residency Phase VIII, Gomti Nagar, Lucknow - 226010",
+            "Flat 109-H, Riverfront Residency Phase VIII, Gomti Nagar, Lucknow - 226001",
+            "Flat 109-H, Riverfront Residency Phase VIII, Gomti Nagar, Lucknow - 226010"
+          ],
+          "ans": 3,
+          "sol": "Options A, B, and C alter Phase VIII, Riverfront, and PIN 226010 respectively. Option D is identical.",
+          "shortcut": "A drops an `I` (`VII`), B drops `o` (`Riverfrnt`), C swaps PIN (`226001`) -> only D matches identically."
+        },
+        {
+          "id": "D19_R22",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Weaken Causal Claim",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 28,
+          "q": "After a municipal park replaced its sodium lamps with blue LED lights, evening jogging visits increased 35% in one quarter. Park managers credited the blue lighting directly. Which fact most weakens their claim?",
+          "opts": [
+            "The blue LED fixtures cut park electricity bills by 18%.",
+            "During the exact same quarter, the municipality paved a new 4-km cushioned rubber jogging track and opened free outdoor fitness zones inside the park.",
+            "Security guards noticed brighter illumination along entry gates.",
+            "Park closing hours remained 9 PM throughout the quarter."
+          ],
+          "ans": 1,
+          "sol": "Building a 4-km cushioned jogging track and outdoor fitness zones during the identical quarter offers a far more plausible cause for the 35% surge in evening joggers.",
+          "shortcut": "Spot the massive concurrent infrastructure confounder attracting joggers: a brand-new 4-km cushioned rubber track + free fitness zones in the exact same quarter (B)."
+        },
+        {
+          "id": "D19_R23",
+          "subject": "Reasoning",
+          "topic": "Critical Reasoning",
+          "subTopic": "Statement and Assumptions",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 22,
+          "q": "Statement: The examination board replaced manual paper hall-ticket checks with QR-coded digital entry passes to shorten candidate queues at test centres. Assumptions: I. Scanning QR-coded passes can verify candidate identity faster than manual paper checking. II. No candidate can access or print a QR-coded pass.",
+          "opts": [
+            "Only Assumption I is implicit",
+            "Only Assumption II is implicit",
+            "Both I and II are implicit",
+            "Neither I nor II is implicit"
+          ],
+          "ans": 0,
+          "sol": "The reform presupposes faster gate verification via QR scanning (I is implicit), whereas Assumption II directly contradicts deploying QR passes.",
+          "shortcut": "Deploying QR scanning to shorten queues strictly assumes QR scanning is faster than manual checks (I) and assumes candidates CAN bring QR passes (killing II) -> A."
+        },
+        {
+          "id": "D19_R24",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Audit Impartiality and Governance",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 30,
+          "q": "During a routine internal expense audit, you discover a senior branch manager repeatedly approved travel reimbursements without mandatory boarding passes for one favoured subordinate while rejecting identical claims from other staff. What is the most ethical course of action?",
+          "opts": [
+            "Overlook the discrepancy because a senior manager signed the vouchers.",
+            "Record the missing documentation objectively in the formal audit exception report and recommend enforcing uniform verification rules across all staff.",
+            "Leak the manager's vouchers anonymously on a public messaging group.",
+            "Approve all pending staff claims without boarding passes to even things out."
+          ],
+          "ans": 1,
+          "sol": "Favouritism and missing travel proofs violate financial rules; recording the lapse objectively in official audit channels upholds institutional accountability and workplace fairness.",
+          "shortcut": "Audit independence requires objective exception logging + uniform policy enforcement without fear or favour (B)."
+        },
+        {
+          "id": "D19_R25",
+          "subject": "Reasoning",
+          "topic": "Situational Judgment Test",
+          "subTopic": "Public Queue Conflict Management",
+          "passTag": "PASS_1_FAST",
+          "timeSec": 25,
+          "q": "At a crowded district vaccination camp, two residents cut ahead of waiting families, sparking a loud shouting match that halts registration. As camp coordinator, what is your best immediate response?",
+          "opts": [
+            "Shut down the vaccination desk until everyone goes home.",
+            "Step in calmly, de-escalate the argument, restore fair single-file queue discipline with a clearly marked priority line for elderly and pregnant citizens, and resume registration smoothly.",
+            "Vaccinate the two queue-jumpers first just to quiet them down.",
+            "Ignore the shouting match and remain inside the back room."
+          ],
+          "ans": 1,
+          "sol": "Rewarding queue-jumping invites further disorder, while halting service penalizes waiting citizens; calm intervention and transparent priority queuing resolve conflict fairly.",
+          "shortcut": "Calm de-escalation + fair queue order + dedicated priority lane for vulnerable citizens keeps public service running smoothly -> B."
+        }
+      ]
+    }
+  ]
+}

@@ -85,6 +85,8 @@ export function pdfSafe(raw: string): string {
     .replace(/\\alpha\b/g, 'alpha')
     .replace(/\\beta\b/g, 'beta')
     .replace(/\\phi\b/g, 'phi')
+    .replace(/\\varepsilon(?![A-Za-z])|\\epsilon(?![A-Za-z])/g, 'eps')
+    .replace(/\\star(?![A-Za-z])/g, '*')
     .replace(/\\sin\b/g, 'sin')
     .replace(/\\cos\b/g, 'cos')
     .replace(/\\tan\b/g, 'tan')

@@ -20,7 +20,7 @@ export default defineConfig({
             urlPattern: /\/mocks\/.*\.json(?:\?.*)?$/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'cgl-buddy-mocks-v10',
+              cacheName: 'cgl-buddy-mocks-v11',
               networkTimeoutSeconds: 4,
               expiration: {
                 maxEntries: 120,

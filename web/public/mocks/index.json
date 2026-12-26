@@ -1,7 +1,7 @@
 {
-  "version": "v164-32papers-1100qs",
-  "totalPapers": 32,
-  "totalQuestions": 1100,
+  "version": "v165-42papers-1350qs",
+  "totalPapers": 42,
+  "totalQuestions": 1350,
   "papers": [
     {
       "id": "cgl2027_t1_01",
@@ -198,6 +198,61 @@
       "curatedCount": 25
     },
     {
+      "id": "dq_2027_15",
+      "title": "Daily Quant Set 15",
+      "subtitle": "25 Qs · 15m · Quant drill (pairs with Set 15)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Quant 15",
+      "patternGroup": "QUANT-SPRINT",
+      "pairId": "qr_2027_15",
+      "file": "mocks/dq_2027_15.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dq_2027_16",
+      "title": "Daily Quant Set 16",
+      "subtitle": "25 Qs · 15m · Quant drill (pairs with Set 16)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Quant 16",
+      "patternGroup": "QUANT-SPRINT",
+      "pairId": "qr_2027_16",
+      "file": "mocks/dq_2027_16.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dq_2027_17",
+      "title": "Daily Quant Set 17",
+      "subtitle": "25 Qs · 15m · Quant drill (pairs with Set 17)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Quant 17",
+      "patternGroup": "QUANT-SPRINT",
+      "pairId": "qr_2027_17",
+      "file": "mocks/dq_2027_17.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dq_2027_18",
+      "title": "Daily Quant Set 18",
+      "subtitle": "25 Qs · 15m · Quant drill (pairs with Set 18)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Quant 18",
+      "patternGroup": "QUANT-SPRINT",
+      "pairId": "qr_2027_18",
+      "file": "mocks/dq_2027_18.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dq_2027_19",
+      "title": "Daily Quant Set 19",
+      "subtitle": "25 Qs · 15m · Quant drill (pairs with Set 19)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Quant 19",
+      "patternGroup": "QUANT-SPRINT",
+      "pairId": "qr_2027_19",
+      "file": "mocks/dq_2027_19.json",
+      "curatedCount": 25
+    },
+    {
       "id": "dr_2027_01",
       "title": "Daily Reasoning Set 01",
       "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 01)",
@@ -350,6 +405,61 @@
       "pairId": "qr_2027_14",
       "file": "mocks/dr_2027_14.json",
       "curatedCount": 25
+    },
+    {
+      "id": "dr_2027_15",
+      "title": "Daily Reasoning Set 15",
+      "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 15)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Reasoning 15",
+      "patternGroup": "REA-SPRINT",
+      "pairId": "qr_2027_15",
+      "file": "mocks/dr_2027_15.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dr_2027_16",
+      "title": "Daily Reasoning Set 16",
+      "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 16)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Reasoning 16",
+      "patternGroup": "REA-SPRINT",
+      "pairId": "qr_2027_16",
+      "file": "mocks/dr_2027_16.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dr_2027_17",
+      "title": "Daily Reasoning Set 17",
+      "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 17)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Reasoning 17",
+      "patternGroup": "REA-SPRINT",
+      "pairId": "qr_2027_17",
+      "file": "mocks/dr_2027_17.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dr_2027_18",
+      "title": "Daily Reasoning Set 18",
+      "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 18)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Reasoning 18",
+      "patternGroup": "REA-SPRINT",
+      "pairId": "qr_2027_18",
+      "file": "mocks/dr_2027_18.json",
+      "curatedCount": 25
+    },
+    {
+      "id": "dr_2027_19",
+      "title": "Daily Reasoning Set 19",
+      "subtitle": "25 Qs · 15m · Reasoning drill (pairs with Set 19)",
+      "tier": "T1",
+      "yearTag": "2027 Pattern · Daily Reasoning 19",
+      "patternGroup": "REA-SPRINT",
+      "pairId": "qr_2027_19",
+      "file": "mocks/dr_2027_19.json",
+      "curatedCount": 25
     }
   ],
   "scheduleAnchorDate": "2026-12-26",
@@ -413,6 +523,26 @@
     "2027-01-08": {
       "QUANT": "dq_2027_14",
       "REASONING": "dr_2027_14"
+    },
+    "2027-01-09": {
+      "QUANT": "dq_2027_15",
+      "REASONING": "dr_2027_15"
+    },
+    "2027-01-10": {
+      "QUANT": "dq_2027_16",
+      "REASONING": "dr_2027_16"
+    },
+    "2027-01-11": {
+      "QUANT": "dq_2027_17",
+      "REASONING": "dr_2027_17"
+    },
+    "2027-01-12": {
+      "QUANT": "dq_2027_18",
+      "REASONING": "dr_2027_18"
+    },
+    "2027-01-13": {
+      "QUANT": "dq_2027_19",
+      "REASONING": "dr_2027_19"
     }
   }
 }
