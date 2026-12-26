@@ -1,4 +1,4 @@
-import { type MockQuestion, loadCuratedPaper, loadMockIndex } from '@/lib/mockBuilder';
+import { type BuiltMockPaper, type MockQuestion, loadCuratedPaper, loadMockIndex } from '@/lib/mockBuilder';
 import type { PracticeSubject } from '@/lib/banks';
 
 /** Maps mock subject names to Topic Practice subjects. */
@@ -143,4 +143,78 @@ export async function findSimilarQuestions(
 
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((x) => x.q);
+}
+
+/**
+ * Builds an instant 15-Q targeted recovery drill matching the weakest sub-topics
+ * and topics from a finished Mock / Daily paper (excludes the exact source Qs).
+ */
+export async function buildWeakTopicsRecoveryPaper(
+  targets: MockQuestion[],
+  limit = 15
+): Promise<BuiltMockPaper> {
+  const index = await loadMockIndex();
+  const excludeIds = new Set(targets.map((t) => t.id));
+  const excludeStems = new Set(targets.map((t) => t.q.trim().toLowerCase()));
+  const uniqueTargets = targets.slice(0, 6);
+
+  const buckets: MockQuestion[][] = [];
+  for (const t of uniqueTargets) {
+    const matches = await findSimilarQuestions(t, Math.max(4, Math.ceil(limit / Math.max(1, uniqueTargets.length)) + 2));
+    buckets.push(
+      matches.filter((q) => !excludeIds.has(q.id) && !excludeStems.has(q.q.trim().toLowerCase()))
+    );
+  }
+
+  // Round-robin pick across weak topics so every weak micro-topic is represented
+  const chosen: MockQuestion[] = [];
+  const usedIds = new Set<string>();
+  let round = 0;
+  while (chosen.length < limit && round < 8) {
+    let added = false;
+    for (const b of buckets) {
+      const q = b[round];
+      if (q && !usedIds.has(q.id)) {
+        usedIds.add(q.id);
+        chosen.push(q);
+        added = true;
+        if (chosen.length >= limit) break;
+      }
+    }
+    if (!added) break;
+    round++;
+  }
+
+  // Fallback top-up from mock index if fewer than `limit`
+  if (chosen.length < Math.min(limit, 5) && index.length > 0) {
+    const first = await loadCuratedPaper(index[0]);
+    for (const sec of first.sections) {
+      for (const q of sec.questions) {
+        if (chosen.length >= limit) break;
+        if (!excludeIds.has(q.id) && !usedIds.has(q.id)) {
+          usedIds.add(q.id);
+          chosen.push(q);
+        }
+      }
+    }
+  }
+
+  const labelTopics = Array.from(new Set(uniqueTargets.map((t) => t.topic))).slice(0, 3).join(', ');
+  const mins = Math.max(5, Math.ceil(chosen.length * 0.75));
+  return {
+    id: `RECOVERY-${Date.now()}`,
+    title: `Weak-Topic Recovery (${labelTopics || 'Mixed'})`,
+    tier: 'T1',
+    pos: 2,
+    neg: 0.5,
+    maxScore: chosen.length * 2,
+    sections: [
+      {
+        name: `Recovery Drill · ${chosen.length} Qs`,
+        subject: uniqueTargets[0]?.subject || 'Quant',
+        mins,
+        questions: chosen,
+      },
+    ],
+  };
 }

@@ -19,8 +19,10 @@ function slugName(raw: string): string {
  */
 export async function exportMockAnalysisPdf(
   report: CbtFinishedPayload,
-  candidateName: string
+  candidateName: string,
+  opts?: { onlyWeak?: boolean }
 ): Promise<string> {
+  const onlyWeak = Boolean(opts?.onlyWeak);
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth(); // 595.28pt
@@ -34,7 +36,8 @@ export async function exportMockAnalysisPdf(
   const safeScore = report.rawScore.toFixed(1).replace(/\.0$/, '');
   const baseSlug = slugName(report.paper.title) || 'CGL_Mock';
   const datePart = baseSlug.includes(dateStr) ? '' : `_${dateStr}`;
-  const filename = `${baseSlug}_${safeScore}of${report.maxScore}${datePart}_Analysis.pdf`;
+  const modeTag = onlyWeak ? '_WeakQs' : '';
+  const filename = `${baseSlug}_${safeScore}of${report.maxScore}${datePart}${modeTag}_Analysis.pdf`;
 
   const ensureSpace = (needed: number) => {
     if (y + needed > bottomLimit) {
@@ -215,7 +218,10 @@ export async function exportMockAnalysisPdf(
   let hurryMiss = 0;
   let timeSink = 0;
   let skipSaveSec = 0;
+  let pass1Miss = 0;
+  let timeTraps = 0;
   for (const it of report.items) {
+    const targetSec = it.question.timeSec ?? 36;
     if (it.userAns === null) continue;
     const ok = it.userAns === it.question.ans;
     if (ok && it.timeSpent <= 30) fastRight++;
@@ -223,6 +229,8 @@ export async function exportMockAnalysisPdf(
     else if (!ok && it.timeSpent <= 20) hurryMiss++;
     else if (!ok && it.timeSpent > 45) timeSink++;
     if (!ok && it.timeSpent > 50) skipSaveSec += it.timeSpent - 20;
+    if (!ok && it.question.passTag === 'PASS_1_FAST') pass1Miss++;
+    if (it.timeSpent > targetSec * 1.5) timeTraps++;
   }
   const scorePct = Math.max(0, Math.min(100, (report.rawScore / Math.max(1, report.maxScore)) * 100));
   const estPctile = Math.min(99.9, Math.max(1, Math.round(scorePct * 1.12 * 10) / 10));
@@ -246,8 +254,8 @@ export async function exportMockAnalysisPdf(
   const diagRows = [
     pdfSafe(`Shift Profile: ${norm.shift} Shift (revealed post-submit)  |  Est. Normalized Score: ${norm.normalized.toFixed(2)} / ${report.maxScore} (${deltaStr})`),
     pdfSafe(`Fast & Right (<=30s): ${fastRight}  |  Slow & Right (>45s): ${slowRight}  |  Hurry Miss (<=20s wrong): ${hurryMiss}  |  Time Sink (>45s wrong): ${timeSink}`),
-    pdfSafe(`Est. Percentile: ~${estPctile}%ile  |  2-Round Skip-Save Est: ~${Math.round(skipSaveSec)}s recoverable on >50s misses`),
-    pdfSafe(`Projected ${isT2Pdf ? 'Paper-I Merit (390)' : 'Category'} Cutoffs: ${cutoffLine}`),
+    pdfSafe(`2-Pass Audit: Pass-1 Misses: ${pass1Miss}  |  Time Traps (>1.5x target): ${timeTraps}  |  Skip-Save Est: ~${Math.round(skipSaveSec)}s recoverable`),
+    pdfSafe(`Est. Percentile: ~${estPctile}%ile  |  Projected ${isT2Pdf ? 'Paper-I Merit (390)' : 'Category'} Cutoffs: ${cutoffLine}`),
   ];
   const diagWrapped = diagRows.map((r) => doc.splitTextToSize(r, innerDiagW) as string[]);
   const diagTotalLines = diagWrapped.reduce((s, arr) => s + arr.length, 0);
@@ -275,17 +283,29 @@ export async function exportMockAnalysisPdf(
   y += diagBoxH + 18;
 
   // --- Detailed Solutions (exact font set BEFORE wrapping, per-line pagination) ---
+  const printableItems = onlyWeak
+    ? report.items
+        .map((it, idx) => ({ it, idx }))
+        .filter(({ it }) => it.userAns !== it.question.ans)
+    : report.items.map((it, idx) => ({ it, idx }));
+
   ensureSpace(24);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(17, 24, 39);
-  doc.text(`Detailed Solutions (${report.items.length} Questions)`, margin, y);
+  doc.text(
+    onlyWeak
+      ? `Weak Questions Revision Sheet (${printableItems.length} Wrong / Skipped)`
+      : `Detailed Solutions (${printableItems.length} Questions)`,
+    margin,
+    y
+  );
   y += 12;
 
   const contentX = margin + 6;
   const contentW = maxW - 12;
 
-  report.items.forEach((it, idx) => {
+  printableItems.forEach(({ it, idx }) => {
     const ok = it.userAns === it.question.ans;
     const skipped = it.userAns === null;
     const statusLbl = skipped ? 'SKIPPED' : ok ? 'CORRECT' : 'WRONG';

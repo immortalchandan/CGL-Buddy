@@ -24,6 +24,9 @@ export interface ShadowEntry {
   shortcut?: string;
   subject?: string;
   pattern?: string;
+  subTopic?: string;
+  targetSec?: number;
+  passTag?: string;
   createdTs?: number;
   mistakeTag?: MistakeTag;
   fixStreak?: number;
@@ -100,6 +103,15 @@ export interface LegacyCompatibleState {
       wrong: number;
       skipped: number;
       total: number;
+    }>;
+    topicStats?: Array<{
+      subject: string;
+      topic: string;
+      subTopic?: string;
+      right: number;
+      wrong: number;
+      skipped: number;
+      sec: number;
     }>;
   }>;
   patternStats: Record<string, { mastered?: boolean }>;

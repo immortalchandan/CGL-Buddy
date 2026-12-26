@@ -331,10 +331,22 @@ interface AppStore extends LegacyCompatibleState {
       skipped: number;
       total: number;
     }>;
+    topicStats?: Array<{
+      subject: string;
+      topic: string;
+      subTopic?: string;
+      right: number;
+      wrong: number;
+      skipped: number;
+      sec: number;
+    }>;
     wrongQuestions: Array<{
       id: string;
       subject: string;
       topic: string;
+      subTopic?: string;
+      targetSec?: number;
+      passTag?: string;
       q: string;
       opts: string[];
       ans: number;
@@ -685,6 +697,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       wrong: a.wrong,
       skipped: a.skipped,
       sections: a.sections,
+      topicStats: a.topicStats,
     };
     const nextHistory = [entry, ...st.mockHistory].slice(0, 60);
     const estTier2 = Math.round((Math.max(0, a.rawScore) / Math.max(1, a.maxScore)) * 390);
@@ -702,6 +715,9 @@ export const useAppStore = create<AppStore>((set, get) => ({
         shortcut: w.shortcut,
         subject: w.subject,
         pattern: w.topic,
+        subTopic: w.subTopic,
+        targetSec: w.targetSec,
+        passTag: w.passTag,
         level: 0,
         fixStreak: 0,
         createdTs: now,

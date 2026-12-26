@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, XCircle } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, X, XCircle } from 'lucide-react';
 import {
   ACTIVE_CBT_SAVE_KEY,
   CbtRunner,
@@ -15,6 +15,7 @@ import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
 import { renderMathText } from '@/lib/mathFormat';
+import { buildWeakTopicsRecoveryPaper } from '@/lib/similarQuestions';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -24,6 +25,7 @@ import {
   computeNormalizedScore,
   loadCombinedPair,
   loadCuratedPaper,
+  loadDailySchedulePayload,
   loadMockIndex,
   loadSectionalFromPaper,
 } from '@/lib/mockBuilder';
@@ -151,6 +153,10 @@ export function Mocks() {
   const [tierFilter, setTierFilter] = useState<'ALL' | 'T1' | 'T2' | 'QUANT' | 'REA'>('ALL');
   const [attemptFilter, setAttemptFilter] = useState<'ALL' | 'UNATTEMPTED' | 'ATTEMPTED'>('ALL');
   const [similarSource, setSimilarSource] = useState<MockQuestion | null>(null);
+  const [showAllPairs, setShowAllPairs] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [exportingWeakPdf, setExportingWeakPdf] = useState(false);
+  const [drillingWeak, setDrillingWeak] = useState(false);
 
   const bestByPaper = useMemo(() => {
     const map = new Map<string, { score: number; maxScore: number; accuracy: number; count: number }>();
@@ -223,6 +229,13 @@ export function Mocks() {
     staleTime: Infinity,
   });
 
+  const { data: schedulePayload } = useQuery({
+    queryKey: ['mock-schedule'],
+    queryFn: loadDailySchedulePayload,
+    enabled: tab === 'daily',
+    staleTime: Infinity,
+  });
+
   const myRow = rows.find(
     (r) =>
       (session?.userId && r.user_id === session.userId) ||
@@ -256,6 +269,28 @@ export function Mocks() {
       // ignore quota
     }
 
+    const topicAgg = new Map<
+      string,
+      { subject: string; topic: string; subTopic?: string; right: number; wrong: number; skipped: number; sec: number }
+    >();
+    for (const it of res.items) {
+      const k = `${it.subject}|${it.question.topic}|${it.question.subTopic ?? ''}`;
+      const cur = topicAgg.get(k) ?? {
+        subject: it.subject,
+        topic: it.question.topic,
+        subTopic: it.question.subTopic,
+        right: 0,
+        wrong: 0,
+        skipped: 0,
+        sec: 0,
+      };
+      cur.sec += it.timeSpent;
+      if (it.userAns === null) cur.skipped++;
+      else if (it.userAns === it.question.ans) cur.right++;
+      else cur.wrong++;
+      topicAgg.set(k, cur);
+    }
+
     saveMockAttempt({
       id: res.paper.id,
       title: res.paper.title,
@@ -268,12 +303,19 @@ export function Mocks() {
       wrong: res.wrong,
       skipped: res.skipped,
       sections: res.sectionSummaries,
+      topicStats: Array.from(topicAgg.values()).map((t) => ({
+        ...t,
+        sec: Math.round(t.sec * 10) / 10,
+      })),
       wrongQuestions: res.items
         .filter((it) => it.userAns !== null && it.userAns !== it.question.ans)
         .map((it) => ({
           id: it.question.id,
           subject: it.subject,
           topic: it.question.topic,
+          subTopic: it.question.subTopic,
+          targetSec: it.question.timeSec,
+          passTag: it.question.passTag,
           q: it.question.q,
           opts: it.question.opts,
           ans: it.question.ans,
@@ -421,6 +463,59 @@ export function Mocks() {
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
               {exportingPdf ? 'Building PDF…' : 'Export Analysis PDF'}
             </button>
+            {report.wrong + report.skipped > 0 && (
+              <button
+                type="button"
+                disabled={exportingWeakPdf}
+                onClick={async () => {
+                  setExportingWeakPdf(true);
+                  try {
+                    await exportMockAnalysisPdf(report, hunterName, { onlyWeak: true });
+                    emitToast('Exported Weak Qs revision PDF', 'success');
+                  } finally {
+                    setExportingWeakPdf(false);
+                  }
+                }}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+              >
+                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                {exportingWeakPdf ? 'Exporting…' : 'Weak Qs PDF'}
+              </button>
+            )}
+            {report.wrong + report.skipped > 0 && (
+              <button
+                type="button"
+                disabled={drillingWeak}
+                onClick={async () => {
+                  setDrillingWeak(true);
+                  try {
+                    const targets = report.items
+                      .filter((it) => it.userAns !== it.question.ans)
+                      .sort((a, b) => {
+                        const aw = a.userAns !== null ? 0 : 1;
+                        const bw = b.userAns !== null ? 0 : 1;
+                        if (aw !== bw) return aw - bw;
+                        return b.timeSpent - a.timeSpent;
+                      })
+                      .map((it) => it.question);
+                    const drill = await buildWeakTopicsRecoveryPaper(targets, 15);
+                    if (drill.sections[0]?.questions.length) {
+                      setReport(null);
+                      setActivePaper(drill);
+                    } else {
+                      emitToast('No extra similar questions available yet', 'info');
+                    }
+                  } finally {
+                    setDrillingWeak(false);
+                  }
+                }}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                style={{ color: 'var(--accent)', borderColor: 'var(--border-strong)' }}
+              >
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                {drillingWeak ? 'Building Drill…' : 'Drill Weak Topics (15 Qs)'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => window.print()}
@@ -525,7 +620,7 @@ export function Mocks() {
             const compSec = isT2Report ? report.sectionSummaries.find((s) => s.subject === 'Computer') : null;
             const compMarks = compSec ? compSec.correct * report.paper.pos - compSec.wrong * report.paper.neg : 0;
             return (
-              <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   {/* Inline SVG Radial Score Ring */}
                   <div className="relative h-[82px] w-[82px] shrink-0" aria-label={`Score ${pct}%`}>
@@ -772,6 +867,25 @@ export function Mocks() {
                       </div>
                     ))}
                   </div>
+                  {(() => {
+                    let p1Miss = 0;
+                    let traps = 0;
+                    let trapSec = 0;
+                    for (const it of report.items) {
+                      const target = it.question.timeSec ?? 36;
+                      if (it.userAns !== null && it.userAns !== it.question.ans && it.question.passTag === 'PASS_1_FAST') p1Miss++;
+                      if (it.timeSpent > target * 1.5) {
+                        traps++;
+                        trapSec += it.timeSpent - target;
+                      }
+                    }
+                    return (
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                        <span>Pass-1 misses: <strong style={{ color: p1Miss > 0 ? 'var(--danger)' : 'var(--text)' }}>{p1Miss}</strong></span>
+                        <span>Time traps (&gt;1.5× target): <strong style={{ color: traps > 0 ? 'var(--warning)' : 'var(--text)' }}>{traps}</strong>{trapSec > 0 ? ` (−${Math.round(trapSec)}s)` : ''}</span>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Horizontal Cutoff Ruler */}
@@ -923,6 +1037,22 @@ export function Mocks() {
                           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
+                              {it.question.passTag && (
+                                <span
+                                  className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                                  style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
+                                >
+                                  {it.question.passTag === 'PASS_1_FAST' ? 'Pass-1' : 'Pass-2'}
+                                </span>
+                              )}
+                              {it.question.timeSec !== undefined && it.timeSpent > it.question.timeSec * 1.5 && (
+                                <span
+                                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                  style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                                >
+                                  Time trap (&gt;1.5× {it.question.timeSec}s)
+                                </span>
+                              )}
                               {skipAdvice && (
                                 <span
                                   className="rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -934,7 +1064,7 @@ export function Mocks() {
                             </div>
                             <div className="flex items-center gap-2 tabular-nums">
                               <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                                {it.timeSpent.toFixed(1)}s
+                                {it.timeSpent.toFixed(1)}s{it.question.timeSec ? ` / ${it.question.timeSec}s` : ''}
                               </span>
                               <button
                                 type="button"
@@ -1120,19 +1250,105 @@ export function Mocks() {
                   : ''}
               </p>
             </div>
-            <select
-              value={dateStr}
-              onChange={(e) => setDateStr(e.target.value)}
-              aria-label="Select daily paper date"
-              className="input-studio px-3 py-1.5 text-xs font-medium"
-            >
-              {dates.map((d, i) => (
-                <option key={d} value={d}>
-                  {i === 0 ? `Today (${d})` : i === 1 ? `Yesterday (${d})` : d}
-                </option>
-              ))}
-            </select>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setScheduleOpen((v) => !v)}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              >
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                Schedule
+              </button>
+              <select
+                value={dateStr}
+                onChange={(e) => setDateStr(e.target.value)}
+                aria-label="Select daily paper date"
+                className="input-studio px-3 py-1.5 text-xs font-medium"
+              >
+                {dates.map((d, i) => (
+                  <option key={d} value={d}>
+                    {i === 0 ? `Today (${d})` : i === 1 ? `Yesterday (${d})` : d}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
+
+          {scheduleOpen && schedulePayload && (() => {
+            const todayIso = getIstDateStr(0);
+            const entries = Object.entries(schedulePayload.dailySchedule).sort(([a], [b]) => a.localeCompare(b));
+            const titleById = new Map(schedulePayload.papers.map((p) => [p.id, p.title]));
+            const recentPast = entries.filter(([d]) => d < todayIso).slice(-4);
+            const upcoming = entries.filter(([d]) => d >= todayIso).slice(0, 7);
+            const shown = [...recentPast, ...upcoming];
+            return (
+              <div className="rounded-xl border p-3.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="font-bold">Pinned Daily Schedule</span>
+                    <span className="ml-2 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      Fixed per IST date · spoiler-free
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setScheduleOpen(false)}
+                    aria-label="Close schedule"
+                    className="btn-ghost rounded-md p-1"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="divide-y divide-[var(--border)]">
+                  {shown.map(([d, slots]) => {
+                    const isToday = d === todayIso;
+                    const isPast = d < todayIso;
+                    const fullDone = Boolean(mockHistory.some((h) => h.id === `DAILY-${d}-T1-FULL`));
+                    const qDone = Boolean(mockHistory.some((h) => h.id === `DAILY-${d}-T1-QUANT`));
+                    const rDone = Boolean(mockHistory.some((h) => h.id === `DAILY-${d}-T1-REASONING`));
+                    return (
+                      <div
+                        key={d}
+                        className="flex flex-wrap items-center justify-between gap-2 py-2"
+                        style={isToday ? { backgroundColor: 'var(--accent-bg)', borderRadius: 8, paddingInline: 8 } : undefined}
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[11px] font-semibold tabular-nums">
+                            {d}
+                          </span>
+                          {isToday && (
+                            <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
+                              Today
+                            </span>
+                          )}
+                          <span style={{ color: 'var(--text-secondary)' }}>
+                            {slots.FULL ? `${titleById.get(slots.FULL)?.replace(/SSC CGL 2027 Tier-I · /, '') ?? slots.FULL}${fullDone ? ' ✓' : ''}` : '—'}
+                            {' · '}
+                            {slots.QUANT ? `${titleById.get(slots.QUANT)?.replace('Daily ', '') ?? slots.QUANT}${qDone ? ' ✓' : ''}` : '—'}
+                            {' · '}
+                            {slots.REASONING ? `${titleById.get(slots.REASONING)?.replace('Daily ', '') ?? slots.REASONING}${rDone ? ' ✓' : ''}` : '—'}
+                          </span>
+                        </div>
+                        {isPast && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDateStr(d);
+                              setScheduleOpen(false);
+                            }}
+                            className="font-semibold hover:opacity-80"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            Load →
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
@@ -1485,43 +1701,57 @@ export function Mocks() {
                 </button>
               </div>
             )}
-            {pairGroups.length > 0 && tierFilter !== 'T1' && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>Combined Q+R</span>
-                  <span style={{ color: 'var(--text-muted)' }}>· 50 Qs · 30m (Reasoning + Quant):</span>
+            {pairGroups.length > 0 && tierFilter !== 'T1' && (() => {
+              const unattemptedPairs = pairGroups.filter((pid) => !bestByPaper.get(pid));
+              const collapsedList = showAllPairs
+                ? pairGroups
+                : (unattemptedPairs.length ? unattemptedPairs : pairGroups).slice(0, 3);
+              return (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs sm:px-6">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>Combined Q+R</span>
+                    <span style={{ color: 'var(--text-muted)' }}>· 50 Qs · 30m:</span>
+                    {collapsedList.map((pid) => {
+                      const setLabel = pid.replace(/^qr_\d+_/, 'Set ');
+                      const bestPair = bestByPaper.get(pid);
+                      return (
+                        <button
+                          key={pid}
+                          type="button"
+                          disabled={launching}
+                          onClick={async () => {
+                            setLaunching(true);
+                            setLaunchError(null);
+                            try {
+                              setActivePaper(await loadCombinedPair(pid, setLabel));
+                            } catch {
+                              setLaunchError('Failed to load combined Q+R paper.');
+                            } finally {
+                              setLaunching(false);
+                            }
+                          }}
+                          className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                        >
+                          <Play className="h-3 w-3" aria-hidden="true" />
+                          {setLabel}
+                          {bestPair ? ` (${bestPair.score}/${bestPair.maxScore})` : ''}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {pairGroups.length > 3 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllPairs((v) => !v)}
+                      className="shrink-0 text-[11px] font-semibold hover:opacity-80"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {showAllPairs ? 'Show fewer' : `Show all ${pairGroups.length} sets`}
+                    </button>
+                  )}
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {pairGroups.map((pid) => {
-                    const setLabel = pid.replace(/^qr_\d+_/, 'Set ');
-                    const bestPair = bestByPaper.get(pid);
-                    return (
-                      <button
-                        key={pid}
-                        type="button"
-                        disabled={launching}
-                        onClick={async () => {
-                          setLaunching(true);
-                          setLaunchError(null);
-                          try {
-                            setActivePaper(await loadCombinedPair(pid, setLabel));
-                          } catch {
-                            setLaunchError('Failed to load combined Q+R paper.');
-                          } finally {
-                            setLaunching(false);
-                          }
-                        }}
-                        className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                      >
-                        <Play className="h-3 w-3" aria-hidden="true" />
-                        {setLabel}
-                        {bestPair ? ` (${bestPair.score}/${bestPair.maxScore})` : ''}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+              );
+            })()}
             <div
               className={`grid-stagger -mb-px -mr-px grid grid-cols-1 ${
                 visibleEntries.length === 1
@@ -1973,6 +2203,98 @@ export function Mocks() {
                   </div>
                 )}
 
+                {(() => {
+                  const tAgg = new Map<
+                    string,
+                    { subject: string; topic: string; subTopic?: string; right: number; wrong: number; skipped: number; sec: number }
+                  >();
+                  for (const h of mockHistory) {
+                    for (const ts of h.topicStats ?? []) {
+                      const k = `${ts.subject}|${ts.topic}|${ts.subTopic ?? ''}`;
+                      const cur = tAgg.get(k) ?? { ...ts, right: 0, wrong: 0, skipped: 0, sec: 0 };
+                      cur.right += ts.right;
+                      cur.wrong += ts.wrong;
+                      cur.skipped += ts.skipped;
+                      cur.sec += ts.sec;
+                      tAgg.set(k, cur);
+                    }
+                  }
+                  const heatRows = Array.from(tAgg.values())
+                    .map((r) => {
+                      const att = r.right + r.wrong;
+                      const tot = att + r.skipped;
+                      return {
+                        ...r,
+                        att,
+                        tot,
+                        acc: att > 0 ? Math.round((r.right / att) * 100) : 0,
+                        avgSec: tot > 0 ? Math.round(r.sec / tot) : 0,
+                      };
+                    })
+                    .filter((r) => r.att > 0 || r.wrong > 0)
+                    .sort((a, b) => a.acc - b.acc || b.wrong - a.wrong)
+                    .slice(0, 12);
+                  if (!heatRows.length) return null;
+                  return (
+                    <div className="studio-subcard space-y-2.5 p-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
+                          Topic &amp; micro-pattern accuracy (weakest first)
+                        </span>
+                        <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          {heatRows.length} tracked
+                        </span>
+                      </div>
+                      <div className="divide-y divide-[var(--border)]">
+                        {heatRows.map((r) => {
+                          const col = r.acc >= 75 ? 'var(--success)' : r.acc >= 50 ? 'var(--warning)' : 'var(--danger)';
+                          return (
+                            <div
+                              key={`${r.subject}|${r.topic}|${r.subTopic ?? ''}`}
+                              className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <div className="truncate font-semibold">
+                                  {r.subTopic ? `${r.topic} · ${r.subTopic}` : r.topic}
+                                </div>
+                                <div className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                  {r.subject} · {r.right}✓ {r.wrong}✕ {r.skipped} skip · {r.avgSec}s/Q
+                                </div>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-2.5">
+                                <div className="hidden h-1.5 w-16 overflow-hidden rounded-full sm:block" style={{ backgroundColor: 'var(--surface-2)' }}>
+                                  <div className="h-full rounded-full" style={{ width: `${r.acc}%`, backgroundColor: col }} />
+                                </div>
+                                <span className="w-9 text-right font-bold tabular-nums" style={{ color: col }}>
+                                  {r.acc}%
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSimilarSource({
+                                      id: `heat_${r.subject}_${r.topic}`,
+                                      subject: r.subject,
+                                      topic: r.topic,
+                                      subTopic: r.subTopic,
+                                      q: '',
+                                      opts: [],
+                                      ans: 0,
+                                      sol: '',
+                                    })
+                                  }
+                                  className="btn-subtle rounded-md px-2 py-0.5 text-[10.5px] font-semibold"
+                                >
+                                  Drill
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5">
                     <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
@@ -2039,6 +2361,9 @@ export function Mocks() {
         </section>
       )}
       <ScrollTopButton />
+      {similarSource && (
+        <SimilarPracticeModal source={similarSource} onClose={() => setSimilarSource(null)} />
+      )}
     </div>
   );
 }

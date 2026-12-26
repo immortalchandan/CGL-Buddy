@@ -1,11 +1,13 @@
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Check, FileDown, Printer, Star, Trash2 } from 'lucide-react';
+import { Check, FileDown, Layers, Printer, Star, Trash2 } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
+import type { MockQuestion } from '@/lib/mockBuilder';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
+import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
 import { SolutionCard } from '@/components/SolutionCard';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
@@ -60,6 +62,7 @@ export function MistakesPage() {
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);
   const [openStarSol, setOpenStarSol] = useState<Record<string, boolean>>({});
+  const [similarSource, setSimilarSource] = useState<MockQuestion | null>(null);
   const retryStartRef = useRef<number>(0);
 
   const { data: pinnacle } = useQuery({
@@ -311,6 +314,33 @@ export function MistakesPage() {
                         <div className="flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
+                            onClick={() =>
+                              setSimilarSource({
+                                id: s.id,
+                                subject: s.subject || 'Quant',
+                                topic: s.pattern || 'Practice',
+                                subTopic: s.subTopic,
+                                timeSec: s.targetSec,
+                                passTag: s.passTag,
+                                q: s.q || '',
+                                opts: Array.isArray(s.opts) ? s.opts : [],
+                                ans: s.ans ?? 0,
+                                sol: s.sol || '',
+                                shortcut: s.shortcut,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-opacity hover:opacity-85"
+                            style={{
+                              borderColor: 'var(--border-strong)',
+                              backgroundColor: 'var(--accent-bg)',
+                              color: 'var(--accent)',
+                            }}
+                          >
+                            <Layers className="h-3 w-3" aria-hidden="true" />
+                            Similar
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => {
                               setRetryingId(open ? null : s.id);
                               setRetryPick(null);
@@ -484,7 +514,7 @@ export function MistakesPage() {
                     </button>
                   </div>
                   <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                     <div style={{ color: 'var(--success)' }}>
                       <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}
                     </div>
@@ -506,6 +536,9 @@ export function MistakesPage() {
             </div>
           )}
         </section>
+      )}
+      {similarSource && (
+        <SimilarPracticeModal source={similarSource} onClose={() => setSimilarSource(null)} />
       )}
     </div>
   );

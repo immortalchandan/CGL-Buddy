@@ -10,7 +10,8 @@ export async function exportMistakesRevisionPdf(
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
-  const margin = 40;
+  const margin = 36;
+  const bottomLimit = pageH - 46;
   const maxW = pageW - margin * 2;
   let y = margin;
 
@@ -18,9 +19,25 @@ export async function exportMistakesRevisionPdf(
   const filename = `CGL_Buddy_Mistake_Revision_Sheet_${dateStr}.pdf`;
 
   const ensureSpace = (need: number) => {
-    if (y + need > pageH - margin) {
+    if (y + need > bottomLimit) {
       doc.addPage();
       y = margin;
+    }
+  };
+
+  const drawLines = (
+    lines: string[],
+    x: number,
+    lineH: number,
+    opts: { font: 'normal' | 'bold'; size: number; color: [number, number, number] }
+  ) => {
+    doc.setFont('helvetica', opts.font);
+    doc.setFontSize(opts.size);
+    doc.setTextColor(opts.color[0], opts.color[1], opts.color[2]);
+    for (const ln of lines) {
+      ensureSpace(lineH);
+      doc.text(ln, x, y);
+      y += lineH;
     }
   };
 
@@ -29,12 +46,16 @@ export async function exportMistakesRevisionPdf(
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text('CGL-Buddy · Mistake Revision Sheet', margin + 16, y + 24);
+  doc.text('CGL-Buddy  |  Mistake Revision Sheet', margin + 16, y + 24);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.8);
   doc.setTextColor(203, 213, 225);
-  doc.text(pdfSafe(`Candidate: ${candidateName || 'Aspirant'}  |  Date: ${dateStr}  |  Total Saved: ${shadows.length}`), margin + 16, y + 42);
-  y += 74;
+  doc.text(
+    pdfSafe(`Candidate: ${candidateName || 'Aspirant'}  |  Date: ${dateStr}  |  Total Saved: ${shadows.length}`),
+    margin + 16,
+    y + 42
+  );
+  y += 72;
 
   const groups: ReadonlyArray<[string, ShadowEntry[]]> = [
     ['Formula', shadows.filter((s) => s.mistakeTag === 'Formula')],
@@ -44,59 +65,82 @@ export async function exportMistakesRevisionPdf(
     ['General / Untagged', shadows.filter((s) => !s.mistakeTag)],
   ];
 
+  const contentX = margin + 6;
+  const contentW = maxW - 12;
+
   for (const [label, list] of groups) {
     if (!list.length) continue;
-    ensureSpace(32);
+    ensureSpace(34);
     doc.setFillColor(238, 242, 255);
     doc.rect(margin, y, maxW, 20, 'F');
     doc.setTextColor(67, 56, 202);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(9.5);
     doc.text(`${label} (${list.length})`, margin + 8, y + 13);
     y += 28;
 
     list.forEach((s, i) => {
-      const qLines = doc.splitTextToSize(pdfSafe(`${i + 1}. [${s.subject || 'Quant'} - ${s.pattern || 'Practice'}] ${s.q || ''}`), maxW - 8);
-      const ansTxt = Array.isArray(s.opts) && s.ans !== undefined ? s.opts[s.ans] ?? '' : '';
-      const ansLines = doc.splitTextToSize(pdfSafe(`Answer: ${ansTxt}  (${s.fixStreak ?? 0}/2 cleared)`), maxW - 8);
-      const note = notes[s.id];
-      const noteLines = note ? doc.splitTextToSize(pdfSafe(`My Note: ${note}`), maxW - 8) : [];
-      const solLines = s.sol ? doc.splitTextToSize(pdfSafe(s.sol), maxW - 8) : [];
-
-      ensureSpace(Math.min(140, 20 + qLines.length * 10.5 + ansLines.length * 10 + noteLines.length * 10));
-      doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.8);
-      doc.text(qLines, margin + 4, y);
-      y += qLines.length * 10.5 + 2;
+      doc.setFontSize(8.6);
+      const sub = s.subTopic ? ` - ${s.subTopic}` : '';
+      const qLines = doc.splitTextToSize(
+        pdfSafe(`${i + 1}. [${s.subject || 'Quant'} - ${s.pattern || 'Practice'}${sub}] ${s.q || ''}`),
+        contentW
+      ) as string[];
 
-      doc.setTextColor(5, 150, 105);
+      doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.2);
-      doc.text(ansLines, margin + 4, y);
-      y += ansLines.length * 10 + 2;
+      const ansTxt = Array.isArray(s.opts) && s.ans !== undefined ? s.opts[s.ans] ?? '' : '';
+      const ansLines = doc.splitTextToSize(
+        pdfSafe(`Answer: ${ansTxt}  (${s.fixStreak ?? 0}/2 cleared)`),
+        contentW
+      ) as string[];
 
+      const note = notes[s.id];
+      const noteLines = note
+        ? (doc.splitTextToSize(pdfSafe(`My Note: ${note}`), contentW) as string[])
+        : [];
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.9);
+      const solLines = s.sol ? (doc.splitTextToSize(pdfSafe(s.sol), contentW) as string[]) : [];
+      const shortcutLines = s.shortcut
+        ? (doc.splitTextToSize(pdfSafe(`Shortcut: ${s.shortcut}`), contentW) as string[])
+        : [];
+
+      ensureSpace(16 + Math.min(qLines.length, 2) * 10.5 + 10);
+      drawLines(qLines, contentX, 10.5, { font: 'bold', size: 8.6, color: [17, 24, 39] });
+      y += 1.5;
+      drawLines(ansLines, contentX, 10, { font: 'bold', size: 8.2, color: [5, 150, 105] });
       if (noteLines.length) {
-        doc.setTextColor(79, 70, 229);
-        doc.setFont('helvetica', 'bold');
-        doc.text(noteLines, margin + 4, y);
-        y += noteLines.length * 10 + 2;
+        y += 1.5;
+        drawLines(noteLines, contentX, 10, { font: 'bold', size: 8, color: [79, 70, 229] });
       }
-
       if (solLines.length) {
-        doc.setTextColor(71, 85, 105);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(7.8);
-        for (const sl of solLines) {
-          ensureSpace(11);
-          doc.text(sl, margin + 4, y);
-          y += 9.5;
-        }
+        y += 1.5;
+        drawLines(solLines, contentX, 9.6, { font: 'normal', size: 7.9, color: [71, 85, 105] });
       }
-      y += 6;
+      if (shortcutLines.length) {
+        y += 1;
+        drawLines(shortcutLines, contentX, 9.6, { font: 'bold', size: 7.8, color: [4, 120, 87] });
+      }
+      y += 5;
       doc.setDrawColor(226, 232, 240);
       doc.line(margin, y, margin + maxW, y);
-      y += 10;
+      y += 9;
     });
+  }
+
+  const totalPages = doc.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(226, 232, 240);
+    doc.line(margin, pageH - 30, margin + maxW, pageH - 30);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(148, 163, 184);
+    doc.text('CGL-Buddy  |  Mistake Revision Sheet', margin, pageH - 18);
+    doc.text(`Page ${p} of ${totalPages}`, margin + maxW, pageH - 18, { align: 'right' });
   }
 
   doc.save(filename);

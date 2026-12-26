@@ -113,6 +113,14 @@ export async function loadMockIndex(): Promise<MockIndexEntry[]> {
   return papers;
 }
 
+export async function loadDailySchedulePayload(): Promise<{
+  papers: MockIndexEntry[];
+  dailySchedule: DailyScheduleMap;
+  anchorDate: string;
+}> {
+  return loadMockIndexPayload();
+}
+
 function dayOffsetFromAnchor(dateStr: string, anchorStr: string): number {
   const d = Date.parse(`${dateStr}T00:00:00Z`);
   const a = Date.parse(`${anchorStr}T00:00:00Z`);
