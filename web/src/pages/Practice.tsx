@@ -42,69 +42,11 @@ const SUBJECTS: Array<{ id: PracticeSubject; color: string }> = [
 ];
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
-const QUANT_ADV_RE = /algebra|trig|height|geometry|coord|mensur|number system|lcm|hcf|simplif|stat|probab/i;
-
-const ROMAN_MAP: Record<string, string> = {
-  i: 'I', ii: 'II', iii: 'III', iv: 'IV', v: 'V', vi: 'VI', vii: 'VII',
-  viii: 'VIII', ix: 'IX', x: 'X', xi: 'XI', xii: 'XII', xiii: 'XIII',
-  xiv: 'XIV', xv: 'XV', xvi: 'XVI', xvii: 'XVII', xviii: 'XVIII',
-};
-
-const TRUNC_WORDS: Record<string, string> = {
-  functi: 'Functions',
-  questio: 'Questions',
-  equatio: 'Equations',
-  proport: 'Proportion',
-  percent: 'Percentage',
-  simplif: 'Simplification',
-  interes: 'Interest',
-  probabi: 'Probability',
-  trigono: 'Trigonometry',
-  geometr: 'Geometry',
-  mensura: 'Mensuration',
-  calcula: 'Calculation',
-  avg: 'Average',
-  pct: 'Percentage',
-  alg: 'Algebra',
-  part: 'Partnership',
-};
-
 function slugifyType(raw: string): string {
   return String(raw ?? '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
-}
-
-/** Converts legacy raw pid slugs (e.g. 'part_type_i_basic') into clean readable labels. */
-function humanizeTypeLabel(topic: string, pid: string): string {
-  const raw = String(pid ?? '').trim();
-  if (!raw) return topic;
-  // Already human-readable (has spaces or colon, no underscores)
-  if (raw.includes(' ') && !raw.includes('_')) {
-    return `${topic} · ${raw}`;
-  }
-  const typeMatch = raw.match(/(type_[a-z0-9_]+)/i);
-  const core = typeMatch ? typeMatch[1] : raw;
-  const parts = core.split('_').filter(Boolean);
-  if (parts.length >= 2 && parts[0].toLowerCase() === 'type') {
-    const roman = ROMAN_MAP[parts[1].toLowerCase()] ?? parts[1].toUpperCase();
-    const rest = parts.slice(2).map((w) => {
-      const lw = w.toLowerCase();
-      if (TRUNC_WORDS[lw]) return TRUNC_WORDS[lw];
-      return lw.charAt(0).toUpperCase() + lw.slice(1);
-    });
-    return rest.length > 0 ? `${topic} · Type ${roman}: ${rest.join(' ')}` : `${topic} · Type ${roman}`;
-  }
-  const cleaned = parts
-    .map((w) => {
-      const lw = w.toLowerCase();
-      if (ROMAN_MAP[lw]) return ROMAN_MAP[lw];
-      if (TRUNC_WORDS[lw]) return TRUNC_WORDS[lw];
-      return lw.charAt(0).toUpperCase() + lw.slice(1);
-    })
-    .join(' ');
-  return topic ? `${topic} · ${cleaned}` : cleaned;
 }
 
 interface SessionResult {
@@ -266,89 +208,6 @@ export function PracticePage() {
     }, 0);
   }, [adityaCounts]);
 
-  // Quant Chapter Speed & Accuracy Matrix (Arithmetic vs Advance Maths) + Weakest 3 Types
-  const quantAnalytics = useMemo(() => {
-    const chMap = new Map<string, { topic: string; count: number; right: number; secSum: number; secCount: number }>();
-    const typeMap = new Map<string, { topic: string; pid: string; count: number; right: number; secSum: number; secCount: number }>();
-    let arith = { count: 0, right: 0, secSum: 0, secCount: 0 };
-    let adv = { count: 0, right: 0, secSum: 0, secCount: 0 };
-
-    for (const rec of Object.values(solvedById)) {
-      if (!rec || String(rec.subject || '').toLowerCase() !== 'quant' || !rec.topic) continue;
-      const ok = rec.ok === true || rec.ok === 1;
-      const sec = Number(rec.sec) > 0 && Number(rec.sec) <= 300 ? Number(rec.sec) : 0;
-      const bucket = QUANT_ADV_RE.test(rec.topic) ? adv : arith;
-      bucket.count++;
-      if (ok) bucket.right++;
-      if (sec) {
-        bucket.secSum += sec;
-        bucket.secCount++;
-      }
-
-      const tk = rec.topic.toLowerCase();
-      const ch = chMap.get(tk) ?? { topic: rec.topic, count: 0, right: 0, secSum: 0, secCount: 0 };
-      ch.count++;
-      if (ok) ch.right++;
-      if (sec) {
-        ch.secSum += sec;
-        ch.secCount++;
-      }
-      chMap.set(tk, ch);
-
-      if (rec.pid) {
-        const pk = `${tk}::${rec.pid.toLowerCase()}`;
-        const tp = typeMap.get(pk) ?? { topic: rec.topic, pid: rec.pid, count: 0, right: 0, secSum: 0, secCount: 0 };
-        tp.count++;
-        if (ok) tp.right++;
-        if (sec) {
-          tp.secSum += sec;
-          tp.secCount++;
-        }
-        typeMap.set(pk, tp);
-      }
-    }
-
-    const slowChapters = Array.from(chMap.values())
-      .filter((c) => c.count >= 2)
-      .map((c) => ({
-        topic: c.topic,
-        count: c.count,
-        acc: Math.round((c.right / c.count) * 100),
-        avgSec: c.secCount > 0 ? Math.round(c.secSum / c.secCount) : 0,
-      }))
-      .sort((a, b) => b.avgSec - a.avgSec || a.acc - b.acc)
-      .slice(0, 3);
-
-    const weakTypes = Array.from(typeMap.values())
-      .filter((t) => t.count >= 2)
-      .map((t) => ({
-        topic: t.topic,
-        pid: t.pid,
-        count: t.count,
-        acc: Math.round((t.right / t.count) * 100),
-        avgSec: t.secCount > 0 ? Math.round(t.secSum / t.secCount) : 0,
-      }))
-      .filter((t) => t.acc < 85)
-      .sort((a, b) => a.acc - b.acc || b.avgSec - a.avgSec)
-      .slice(0, 3);
-
-    return {
-      total: arith.count + adv.count,
-      arith: {
-        count: arith.count,
-        acc: arith.count > 0 ? Math.round((arith.right / arith.count) * 100) : 0,
-        avgSec: arith.secCount > 0 ? Math.round(arith.secSum / arith.secCount) : 0,
-      },
-      adv: {
-        count: adv.count,
-        acc: adv.count > 0 ? Math.round((adv.right / adv.count) * 100) : 0,
-        avgSec: adv.secCount > 0 ? Math.round(adv.secSum / adv.secCount) : 0,
-      },
-      slowChapters,
-      weakTypes,
-    };
-  }, [solvedById]);
-
   // Available chapters for setup grid
   const chapters = useMemo(() => {
     const q = chapterQuery.trim().toLowerCase();
@@ -424,7 +283,10 @@ export function PracticePage() {
     });
   }, [chapters, masteryFilter]);
 
-  const visibleChapters = showAllChapters || chapterQuery.trim() || masteryFilter !== 'all' ? filteredChapters : filteredChapters.slice(0, 8);
+  const visibleChapters =
+    showAllChapters || chapterQuery.trim() || masteryFilter !== 'all' || filteredChapters.length <= 16
+      ? filteredChapters
+      : filteredChapters.slice(0, 12);
   const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingCounts;
 
   function beginQueue(
@@ -1743,17 +1605,20 @@ export function PracticePage() {
 
       {/* 1-Tap Continue Where You Left Off */}
       {chapterResume && (
-        <div className="studio-card relative flex flex-wrap items-center justify-between gap-3 overflow-hidden px-4 py-3 pl-5">
+        <div
+          data-spotlight
+          className="studio-card hero-surface studio-spotlight relative flex flex-wrap items-center justify-between gap-3 overflow-hidden px-5 py-4 pl-6"
+        >
           <span
-            className="pointer-events-none absolute bottom-2.5 left-0 top-2.5 w-[3.5px] rounded-r-full"
+            className="pointer-events-none absolute bottom-3 left-0 top-3 w-[3.5px] rounded-r-full"
             style={{ backgroundColor: 'var(--accent)' }}
             aria-hidden="true"
           />
-          <div className="min-w-0">
-            <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--accent)' }}>
               Continue where you left off
             </div>
-            <div className="truncate text-[13.5px] font-semibold">
+            <div className="mt-0.5 truncate text-[15px] font-bold tracking-tight">
               {chapterResume.subject === 'Quant' ? (
                 chapterResume.quantBook === 'pinnacle' ? (
                   `Pinnacle · ${chapterResume.topic}`
@@ -1765,8 +1630,12 @@ export function PracticePage() {
               ) : (
                 `${chapterResume.subject} · ${chapterResume.topic}`
               )}
-              {chapterResume.pattern ? ` · ${chapterResume.pattern}` : ''}
             </div>
+            {chapterResume.pattern && (
+              <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--text-secondary)' }}>
+                {chapterResume.pattern}
+              </div>
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {chapterResume.quantBook !== 'pinnacle' && (
@@ -1779,7 +1648,7 @@ export function PracticePage() {
                   if (r.subject === 'Quant' && r.quantBook) setQuantBook(r.quantBook);
                   void startRemoteChapter(r.subject, r.topic, r.quantBook, '', true);
                 }}
-                className="btn-subtle rounded-xl px-3 py-2 text-xs font-semibold"
+                className="btn-subtle rounded-xl px-3.5 py-2 text-xs font-semibold"
               >
                 Pick Type
               </button>
@@ -1815,7 +1684,7 @@ export function PracticePage() {
                   void startRemoteChapter(r.subject, r.topic, r.quantBook, r.pattern || '');
                 }
               }}
-              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
               Resume
@@ -1824,8 +1693,12 @@ export function PracticePage() {
         </div>
       )}
 
-      {/* Compact Multi-Subject Syllabus Progress Strip */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {/* Unified 5-Subject Syllabus Selector (replaces duplicate strip + pill row) */}
+      <div
+        className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+        role="tablist"
+        aria-label="Subject"
+      >
         {SUBJECTS.map((s) => {
           const solved = Object.entries(solvedById).filter(
             ([id, r]) => !id.startsWith('pin_') && String(r?.subject ?? '').toLowerCase() === (s.id === 'GS' ? 'gs' : s.id.toLowerCase())
@@ -1834,36 +1707,47 @@ export function PracticePage() {
             ? adityaTotalQs
             : Object.values(allCounts?.[s.id] ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0);
           const pct = totalRaw > 0 ? Math.min(100, Math.round((solved / totalRaw) * 100)) : 0;
-          const active = subject === s.id;
+          const activeSubj = subject === s.id;
           return (
             <button
               key={`strip-${s.id}`}
               type="button"
+              role="tab"
+              aria-selected={activeSubj}
               onClick={() => {
                 setSubject(s.id);
                 setChapterQuery('');
+                setMasteryFilter('all');
                 setShowAllChapters(false);
               }}
-              className="studio-subcard px-3 py-2 text-left transition-colors hover:bg-[var(--surface-hover)]"
-              style={active ? { borderColor: 'var(--accent)' } : undefined}
+              className="group relative rounded-2xl border p-3.5 text-left transition-all hover:border-[var(--border-strong)]"
+              style={{
+                backgroundColor: activeSubj ? 'var(--surface)' : 'var(--bg)',
+                borderColor: activeSubj ? s.color : 'var(--border)',
+                boxShadow: activeSubj ? `0 0 0 1px ${s.color}33, var(--shadow-sm)` : undefined,
+              }}
             >
-              <div className="flex items-center justify-between gap-1 text-[11px]">
-                <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--text)' }}>
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold" style={{ color: activeSubj ? 'var(--text)' : 'var(--text-secondary)' }}>
+                  <span
+                    className="h-2.5 w-2.5 rounded-full transition-transform group-hover:scale-110"
+                    style={{ backgroundColor: s.color }}
+                    aria-hidden="true"
+                  />
                   {s.id}
                 </span>
-                <span className="tabular-nums font-mono text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                  {totalRaw > 0 ? `${pct}%` : `${solved}`}
+                <span className="tabular-nums font-mono text-[10.5px] font-bold" style={{ color: activeSubj ? s.color : 'var(--text-muted)' }}>
+                  {totalRaw > 0 ? `${pct}%` : solved}
                 </span>
               </div>
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
                 <div
                   className="h-full rounded-full transition-[width] duration-500"
                   style={{ width: `${Math.max(solved > 0 ? 4 : 0, pct)}%`, backgroundColor: s.color }}
                 />
               </div>
-              <div className="tabular-nums mt-1 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                {solved}{totalRaw > 0 ? ` / ${totalRaw}` : ''} solved
+              <div className="tabular-nums mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                {solved}{totalRaw > 0 ? ` / ${totalRaw.toLocaleString()}` : ''} solved
               </div>
             </button>
           );
@@ -1871,43 +1755,63 @@ export function PracticePage() {
       </div>
 
       <section className="studio-card space-y-4 p-4 sm:p-5">
-        {/* Subject Row */}
+        {/* Clean Single Toolbar: Book Selector (Quant) + Queue Order + Search + Mastery Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Subject">
-            {SUBJECTS.map((s) => {
-              const on = subject === s.id;
-              return (
+          <div className="flex flex-wrap items-center gap-2.5">
+            {subject === 'Quant' ? (
+              <div
+                className="inline-flex rounded-xl border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                role="tablist"
+                aria-label="Quant book"
+              >
                 <button
-                  key={s.id}
                   type="button"
                   role="tab"
-                  aria-selected={on}
+                  aria-selected={quantBook === 'aditya'}
                   onClick={() => {
-                    setSubject(s.id);
+                    setQuantBook('aditya');
                     setChapterQuery('');
+                    setMasteryFilter('all');
                     setShowAllChapters(false);
+                    setLoadErr(null);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
                   style={{
-                    backgroundColor: on ? 'var(--cta-bg)' : 'var(--bg)',
-                    color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                    borderColor: on ? 'transparent' : 'var(--border)',
+                    backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
+                    color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: s.color }}
-                    aria-hidden="true"
-                  />
-                  {s.id}
+                  <span className="cgl-pyq">CGL PYQ</span> ({adityaTotalQs.toLocaleString()})
                 </button>
-              );
-            })}
-          </div>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={quantBook === 'pinnacle'}
+                  onClick={() => {
+                    setQuantBook('pinnacle');
+                    setChapterQuery('');
+                    setMasteryFilter('all');
+                    setShowAllChapters(false);
+                    setLoadErr(null);
+                  }}
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+                  style={{
+                    backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
+                    color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  Pinnacle (1,190)
+                </button>
+              </div>
+            ) : (
+              <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                {subject} · {chapters.length} chapters
+              </div>
+            )}
 
-          <div className="flex flex-wrap items-center gap-2">
             <div
-              className="inline-flex rounded-lg border p-0.5"
+              className="inline-flex rounded-xl border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
               role="group"
               aria-label="Queue order mode"
@@ -1923,7 +1827,7 @@ export function PracticePage() {
                     key={m}
                     type="button"
                     onClick={() => setQueueMode(m)}
-                    className="touch-seg rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
+                    className="touch-seg rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
                     style={{
                       backgroundColor: on ? 'var(--surface)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -1935,126 +1839,15 @@ export function PracticePage() {
               })}
             </div>
           </div>
+
+          <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+            {subject === 'Quant'
+              ? quantBook === 'aditya'
+                ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
+                : 'Variety Qs · Offline-ready'
+              : 'Pick any chapter to choose a type or resume'}
+          </span>
         </div>
-
-        {/* Quant Book Selector */}
-        {subject === 'Quant' && (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div
-              className="inline-flex rounded-xl border p-1"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-              role="tablist"
-              aria-label="Quant book"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={quantBook === 'aditya'}
-                onClick={() => {
-                  setQuantBook('aditya');
-                  setChapterQuery('');
-                  setShowAllChapters(false);
-                  setLoadErr(null);
-                }}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums"
-                style={{
-                  backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
-                  color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
-                }}
-              >
-                <span className="cgl-pyq">CGL PYQ</span> ({adityaTotalQs.toLocaleString()})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={quantBook === 'pinnacle'}
-                onClick={() => {
-                  setQuantBook('pinnacle');
-                  setChapterQuery('');
-                  setShowAllChapters(false);
-                  setLoadErr(null);
-                }}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums"
-                style={{
-                  backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
-                  color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
-                }}
-              >
-                Pinnacle (1,190)
-              </button>
-            </div>
-            <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-              {quantBook === 'aditya'
-                ? '26 chapters · Type-wise SSC CGL PYQs'
-                : '24 chapters · Variety Qs · Offline-ready'}
-            </span>
-          </div>
-        )}
-
-        {subject === 'Quant' && quantAnalytics.total >= 2 && (
-          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
-              <span className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                Quant speed &amp; accuracy matrix
-              </span>
-              <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                Tier-1 target ref: 36s/Q
-              </span>
-            </div>
-            <div className="grid grid-cols-2 divide-x divide-[var(--border)]">
-              <div className="px-3.5 py-2.5">
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Arithmetic ({quantAnalytics.arith.count} Qs)</div>
-                <div className="tabular-nums mt-0.5 text-sm font-bold">
-                  {quantAnalytics.arith.acc}% acc · <span style={{ color: quantAnalytics.arith.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.arith.avgSec}s/Q</span>
-                </div>
-              </div>
-              <div className="px-3.5 py-2.5">
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Advance Maths ({quantAnalytics.adv.count} Qs)</div>
-                <div className="tabular-nums mt-0.5 text-sm font-bold">
-                  {quantAnalytics.adv.acc}% acc · <span style={{ color: quantAnalytics.adv.avgSec > 42 ? 'var(--warning)' : 'var(--success)' }}>{quantAnalytics.adv.avgSec}s/Q</span>
-                </div>
-              </div>
-            </div>
-            {(quantAnalytics.slowChapters.length > 0 || quantAnalytics.weakTypes.length > 0) && (
-              <div className="space-y-1.5 border-t border-[var(--border)] px-3.5 py-2.5">
-                {quantAnalytics.slowChapters.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Slowest:</span>
-                    {quantAnalytics.slowChapters.map((c) => (
-                      <button
-                        key={c.topic}
-                        type="button"
-                        disabled={loadingTopic !== null}
-                        onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya', '', true)}
-                        className="btn-subtle tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                      >
-                        {c.topic} · {c.avgSec}s ({c.acc}%)
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {quantAnalytics.weakTypes.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Weakest types:</span>
-                    {quantAnalytics.weakTypes.map((t) => (
-                      <button
-                        key={`${t.topic}-${t.pid}`}
-                        type="button"
-                        disabled={loadingTopic !== null}
-                        onClick={() => void startRemoteChapter('Quant', t.topic, 'aditya', t.pid)}
-                        className="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors hover:brightness-110"
-                        style={{ borderColor: 'var(--danger-border)', color: 'var(--danger)', backgroundColor: 'var(--danger-bg)' }}
-                        title={`Drill weak type: ${humanizeTypeLabel(t.topic, t.pid)}`}
-                      >
-                        {humanizeTypeLabel(t.topic, t.pid)} ({t.acc}%)
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
 
         {loadErr && (
           <div
@@ -2084,7 +1877,7 @@ export function PracticePage() {
             />
           </div>
           <div
-            className="inline-flex rounded-lg border p-0.5"
+            className="inline-flex rounded-xl border p-0.5"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             role="group"
             aria-label="Chapter mastery filter"
@@ -2095,14 +1888,14 @@ export function PracticePage() {
                 const p = c.total > 0 ? (c.solved / c.total) * 100 : 0;
                 return c.solved > 0 && p < 80;
               }).length],
-              ['mastered', 'Mastered', chapters.filter((c) => (c.total > 0 ? (c.solved / c.total) * 100 : 0) >= 80).length],
+              ['mastered', 'Done', chapters.filter((c) => (c.total > 0 ? (c.solved / c.total) * 100 : 0) >= 80).length],
               ['untouched', 'New', chapters.filter((c) => c.solved === 0).length],
             ] as const).map(([m, lbl, cnt]) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMasteryFilter(m)}
-                className="tabular-nums rounded-md px-2 py-1 text-[11px] font-semibold"
+                className="tabular-nums rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
                 style={{
                   backgroundColor: masteryFilter === m ? 'var(--surface)' : 'transparent',
                   color: masteryFilter === m ? 'var(--text)' : 'var(--text-secondary)',
@@ -2114,11 +1907,11 @@ export function PracticePage() {
           </div>
         </div>
 
-        {/* Chapter Grid */}
+        {/* Spaced Bento Chapter Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="skeleton h-20" />
+              <div key={i} className="skeleton h-24 rounded-xl" />
             ))}
           </div>
         ) : remoteError ? (
@@ -2151,71 +1944,102 @@ export function PracticePage() {
           </div>
         ) : (
           <>
-            <div className={`-mx-4 overflow-hidden border-t border-[var(--border)] sm:-mx-5 ${chapters.length > 8 && !chapterQuery.trim() ? '' : '-mb-4 sm:-mb-5'}`}>
-              <div className="grid-stagger -mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                {visibleChapters.map((ch) => {
-                  const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
-                  const busy = loadingTopic === ch.topic;
-                  return (
-                    <button
-                      key={ch.key}
-                      type="button"
-                      disabled={loadingTopic !== null}
-                      onClick={() => {
-                        if (ch.remoteSubject) {
-                          void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined, '', true);
-                        } else {
-                          startSession(ch.topic, ch.items, ch.topic);
-                        }
-                      }}
-                      className="group flex flex-col justify-between border-b border-r border-[var(--border)] p-4 text-left transition-colors hover:bg-[var(--surface-hover)] disabled:opacity-60"
-                      style={busy ? { backgroundColor: 'var(--accent-bg)' } : undefined}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
-                          {ch.topic}
+            <div className="grid-stagger grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {visibleChapters.map((ch, chIdx) => {
+                const pct = Math.round((ch.solved / Math.max(1, ch.total)) * 100);
+                const busy = loadingTopic === ch.topic;
+                const isDone = ch.total > 0 && pct >= 80;
+                const inProgress = ch.solved > 0 && !isDone;
+                return (
+                  <button
+                    key={ch.key}
+                    type="button"
+                    disabled={loadingTopic !== null}
+                    onClick={() => {
+                      if (ch.remoteSubject) {
+                        void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined, '', true);
+                      } else {
+                        startSession(ch.topic, ch.items, ch.topic);
+                      }
+                    }}
+                    className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all hover:-translate-y-[1px] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] disabled:opacity-60"
+                    style={{
+                      backgroundColor: busy
+                        ? 'var(--accent-bg)'
+                        : isDone
+                          ? 'var(--success-bg)'
+                          : 'var(--bg)',
+                      borderColor: busy
+                        ? 'var(--accent)'
+                        : isDone
+                          ? 'var(--success-border)'
+                          : inProgress
+                            ? 'var(--border-strong)'
+                            : 'var(--border)',
+                    }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-[10.5px]">
+                        <span className="font-mono font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          {String(chIdx + 1).padStart(2, '0')}
                         </span>
-                        <span
-                          className="tabular-nums inline-flex shrink-0 items-center gap-1 text-[11px] font-medium"
-                          style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
-                        >
-                          {busy ? 'Loading…' : ch.total}
-                          {!busy && (
-                            <span
-                              className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                              aria-hidden="true"
-                            >
-                              →
-                            </span>
-                          )}
-                        </span>
+                        {isDone ? (
+                          <span
+                            className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                            style={{ color: 'var(--success)' }}
+                          >
+                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                            Done
+                          </span>
+                        ) : (
+                          <span
+                            className="tabular-nums inline-flex items-center gap-0.5 font-medium"
+                            style={{ color: busy ? 'var(--accent)' : 'var(--text-muted)' }}
+                          >
+                            {busy ? 'Loading…' : `${ch.total} Qs`}
+                            {!busy && (
+                              <span
+                                className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                                aria-hidden="true"
+                              >
+                                →
+                              </span>
+                            )}
+                          </span>
+                        )}
                       </div>
-                      <div className="mt-3">
-                        <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                          <span>{ch.solved > 0 ? `${ch.solved} solved` : 'Not started'}</span>
-                          <span>{ch.solved > 0 ? `${pct}%` : ''}</span>
-                        </div>
-                        <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                          <div
-                            className="h-full rounded-full"
-                            style={{ width: `${pct}%`, backgroundColor: 'var(--accent)' }}
-                          />
-                        </div>
+                      <div className="mt-1.5 line-clamp-2 text-[13.5px] font-semibold leading-snug" style={{ color: 'var(--text)' }}>
+                        {ch.topic}
                       </div>
-                    </button>
-                  );
-                })}
-              </div>
+                    </div>
+                    <div className="mt-3.5">
+                      <div className="mb-1 flex justify-between text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                        <span>{ch.solved > 0 ? `${ch.solved}/${ch.total}` : 'Start fresh'}</span>
+                        <span>{ch.solved > 0 ? `${pct}%` : ''}</span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                        <div
+                          className="h-full rounded-full transition-[width] duration-300"
+                          style={{
+                            width: `${pct}%`,
+                            backgroundColor: isDone ? 'var(--success)' : 'var(--accent)',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {chapters.length > 8 && !chapterQuery.trim() && (
-              <div className="border-t border-[var(--border)] pt-3">
+            {filteredChapters.length > 16 && !chapterQuery.trim() && masteryFilter === 'all' && (
+              <div className="flex justify-center pt-1">
                 <button
                   type="button"
                   onClick={() => setShowAllChapters((v) => !v)}
-                  className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  className="btn-subtle rounded-xl px-4 py-2 text-xs font-semibold"
                 >
-                  {showAllChapters ? 'Show fewer chapters' : `Show all ${chapters.length} chapters`}
+                  {showAllChapters ? 'Show fewer chapters' : `Show all ${filteredChapters.length} chapters`}
                 </button>
               </div>
             )}
