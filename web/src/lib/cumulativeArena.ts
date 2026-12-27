@@ -61,6 +61,38 @@ export function canonicalizeChapters(chapters: string[]): string[] {
 }
 
 /**
+ * Computes eligible chapters for an aspirant's personal Daily Challenge:
+ * - Includes ALL completed Quant chapters (auto >=80% solved or manually marked mastered),
+ *   regardless of whether the aspirant follows the roadmap order or studies Algebra/Geometry directly.
+ * - Explicitly EXCLUDES the current ongoing chapter (`ongoingTopic`) if it is still incomplete (`solved < total`).
+ */
+export function getEligibleArenaChapters(
+  masteredChapters: Array<{ topic: string; solved: number; total: number }>,
+  ongoingTopic?: string | null
+): { eligible: string[]; excludedOngoing: string | null } {
+  const ongoingLow = String(ongoingTopic || '').trim().toLowerCase();
+  let excludedOngoing: string | null = null;
+  const rawEligible: string[] = [];
+
+  for (const ch of masteredChapters) {
+    const isOngoingIncomplete =
+      Boolean(ongoingLow) &&
+      ch.topic.trim().toLowerCase() === ongoingLow &&
+      ch.solved < ch.total;
+    if (isOngoingIncomplete) {
+      excludedOngoing = ch.topic;
+      continue;
+    }
+    rawEligible.push(ch.topic);
+  }
+
+  return {
+    eligible: canonicalizeChapters(rawEligible),
+    excludedOngoing,
+  };
+}
+
+/**
  * Shared Daily Cumulative Arena `week_id` (used as both paper ID prefix and Supabase leaderboard key).
  * Any two students with the exact same mastered chapters on the same IST date share the EXACT same ID,
  * questions, and live leaderboard.

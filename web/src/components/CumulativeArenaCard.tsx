@@ -1,16 +1,20 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Award, Play, RefreshCw, Share2, Trophy, Users } from 'lucide-react';
+import { Award, FileDown, Play, RefreshCw, Trophy, Users } from 'lucide-react';
 import {
+  buildDailyCumulativeArenaPaper,
   canonicalizeChapters,
   fetchCumulativeLeaderboard,
   getCumulativeCohortLabel,
   getCumulativeCohortWeekId,
 } from '@/lib/cumulativeArena';
+import { exportArenaChallengePdf } from '@/lib/exportArenaPdf';
 import { emitToast } from '@/components/ToastHost';
 
 interface CumulativeArenaCardProps {
   dateStr: string;
   masteredChapters: string[];
+  excludedOngoing?: string | null;
   hunterName: string;
   userId?: string | null;
   launching: boolean;
@@ -20,11 +24,13 @@ interface CumulativeArenaCardProps {
 export function CumulativeArenaCard({
   dateStr,
   masteredChapters,
+  excludedOngoing,
   hunterName,
   userId,
   launching,
   onStart,
 }: CumulativeArenaCardProps) {
+  const [exportingPdf, setExportingPdf] = useState(false);
   const canon = canonicalizeChapters(masteredChapters);
   const weekId = canon.length > 0 ? getCumulativeCohortWeekId(dateStr, canon) : '';
   const cohortLabel = getCumulativeCohortLabel(canon);
@@ -44,11 +50,13 @@ export function CumulativeArenaCard({
           <div>
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--accent)' }}>
               <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-              Daily Cumulative Arena
+              Daily Cumulative Challenge
             </div>
             <h2 className="mt-1 text-base font-bold">Unlock Today&apos;s Shared Quant Test</h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Master at least 1 Quant chapter below (≥80% solved or Mark mastered) to unlock a daily cumulative 25-Q test with live leaderboard — identical questions for everyone on your chapters.
+              {excludedOngoing
+                ? `Your only marked chapter (${excludedOngoing}) is still ongoing — finish it or mark another completed chapter to unlock today's challenge.`
+                : 'Complete any Quant chapter below (≥80% solved or Mark mastered — even outside roadmap order, e.g. Algebra or Geometry) to unlock your daily 25-Q challenge + leaderboard.'}
             </p>
           </div>
         </div>
@@ -73,18 +81,21 @@ export function CumulativeArenaCard({
   const aboveRow = myIdx > 0 ? rows[myIdx - 1] : null;
   const gapPts = aboveRow && myRow ? Math.max(0.1, Number((Number(aboveRow.score) - Number(myRow.score)).toFixed(1))) : null;
 
-  const shareChallenge = async () => {
-    const origin = window.location.origin + window.location.pathname;
-    const chParam = encodeURIComponent(canon.join('||'));
-    const link = `${origin}#/mocks?tab=chapter&arena=1&chapters=${chParam}&autostart=1`;
-    const msg = myRow
-      ? `CGL-Buddy Daily Cumulative Arena (${cohortLabel} · ${dateStr}): I scored ${Number(myRow.score).toFixed(1)}/${myRow.max_score} (${myRow.accuracy}%, ${Number(myRow.avg_sec).toFixed(1)}s/Q). Same 25 Qs for everyone — beat my score: ${link}`
-      : `Join today's CGL-Buddy Daily Cumulative Arena (${cohortLabel} · ${dateStr}) — exact same 25 Qs & live leaderboard for everyone: ${link}`;
+  const handleExportPdf = async () => {
+    setExportingPdf(true);
     try {
-      await navigator.clipboard.writeText(msg);
-      emitToast('Challenge link copied — share with your study group!', 'success');
+      const paper = await buildDailyCumulativeArenaPaper({
+        dateStr,
+        chapters: canon,
+        count: 25,
+        mins: 18,
+      });
+      await exportArenaChallengePdf(paper, dateStr);
+      emitToast(`Exported Daily Challenge PDF (${paper.sections[0]?.questions.length ?? 25} Qs + Answer Key)`, 'success');
     } catch {
-      emitToast('Copy failed — share the page URL manually', 'warning');
+      emitToast('Could not export Daily Challenge PDF', 'warning');
+    } finally {
+      setExportingPdf(false);
     }
   };
 
@@ -134,19 +145,20 @@ export function CumulativeArenaCard({
             {canon.length}-Chapter Mix · {cohortLabel}
           </h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-            {dateStr} · Covers all {canon.length} mastered chapter{canon.length === 1 ? '' : 's'} equally, rotating fresh types daily.
+            {dateStr} · Completed chapters only{excludedOngoing ? ` (excludes ongoing: ${excludedOngoing})` : ''}, rotating fresh types daily.
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={shareChallenge}
-            className="btn-subtle inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
-            title="Copy challenge link for study buddies"
+            disabled={exportingPdf}
+            onClick={() => void handleExportPdf()}
+            className="btn-subtle inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold disabled:opacity-50"
+            title="Download printable PDF with 25 questions, Answer Key, and Solutions"
           >
-            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Challenge
+            <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+            {exportingPdf ? 'Exporting…' : 'Export PDF'}
           </button>
           <button
             type="button"
@@ -192,7 +204,7 @@ export function CumulativeArenaCard({
                 </span>
               ) : (
                 <span style={{ color: 'var(--success)' }}>
-                  Leading today&apos;s arena (#1 of {rows.length}) — share challenge link to race friends!
+                  Leading today&apos;s arena (#1 of {rows.length}) — export PDF to share with friends!
                 </span>
               )
             ) : (

@@ -28,7 +28,7 @@ import {
   getSeenTypeStats,
 } from '@/lib/chapterTests';
 import { buildMultiChapterQuantTest } from '@/lib/quantPlan';
-import { buildDailyCumulativeArenaPaper } from '@/lib/cumulativeArena';
+import { buildDailyCumulativeArenaPaper, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { CumulativeArenaCard } from '@/components/CumulativeArenaCard';
 import {
   buildWeakTopicsRecoveryPaper,
@@ -177,6 +177,7 @@ export function Mocks() {
     solvedById = {},
     patternStats = {},
     toggleChapterMastered,
+    chapterResume,
   } = useAppStore();
 
   const [mode, setMode] = useState<DailyMode>('FULL');
@@ -2050,13 +2051,18 @@ export function Mocks() {
           solvedMap.set(chName, (solvedMap.get(chName) ?? 0) + 1);
         }
 
-        const quantMasteredTopics = retentionPlan.bySubject.Quant.masteredChapters.map((m) => m.topic);
+        const ongoingQuant = chapterResume?.subject === 'Quant' ? chapterResume.topic : null;
+        const { eligible: quantMasteredTopics, excludedOngoing } = getEligibleArenaChapters(
+          retentionPlan.bySubject.Quant.masteredChapters,
+          ongoingQuant
+        );
 
         return (
           <div className="tab-panel-enter space-y-4">
             <CumulativeArenaCard
               dateStr={getIstDateStr()}
               masteredChapters={quantMasteredTopics}
+              excludedOngoing={excludedOngoing}
               hunterName={hunterName}
               userId={session?.userId}
               launching={launching}

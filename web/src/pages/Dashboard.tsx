@@ -5,7 +5,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
-import { getCumulativeCohortLabel, getCumulativeCohortWeekId } from '@/lib/cumulativeArena';
+import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
@@ -164,7 +164,11 @@ export function Dashboard() {
   );
 
   const dueRetention = retention.primaryDue;
-  const quantMasteredList = retention.bySubject.Quant.masteredChapters.map((m) => m.topic);
+  const ongoingQuant = chapterResume?.subject === 'Quant' ? chapterResume.topic : null;
+  const { eligible: quantMasteredList } = getEligibleArenaChapters(
+    retention.bySubject.Quant.masteredChapters,
+    ongoingQuant
+  );
   const arenaWeekId = quantMasteredList.length > 0 ? getCumulativeCohortWeekId(todayStr, quantMasteredList) : '';
   const arenaDoneToday = arenaWeekId ? mockHistory.some((m) => String(m.id ?? '') === arenaWeekId) : false;
   const qTarget = qPlan.spec.qsPerDay;
