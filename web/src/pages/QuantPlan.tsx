@@ -277,11 +277,20 @@ export function QuantPlanPage() {
                       {plan.activeChapter.solvedQs}/{plan.activeChapter.totalQs} solved ({plan.activeChapter.pct}%)
                     </span>
                   </p>
-                  <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                    Fixed <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.activeChapter.daysAllocated}d</strong> for {plan.activeChapter.totalQs} Qs (~{plan.activeChapter.qsPerDayForChapter}/day)
-                    {' · '}
-                    Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
-                    {plan.activeChapter.subSprints ? ` · ${plan.activeChapter.subSprints.length} sub-sprints` : ''}
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <span className="whitespace-nowrap">
+                      Fixed <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.activeChapter.daysAllocated}d</strong> for {plan.activeChapter.totalQs} Qs (~{plan.activeChapter.qsPerDayForChapter}/day)
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
+                    </span>
+                    {plan.activeChapter.subSprints && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="whitespace-nowrap">{plan.activeChapter.subSprints.length} sub-sprints</span>
+                      </>
+                    )}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -382,26 +391,50 @@ export function QuantPlanPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 rounded-xl border p-3 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
-            <div>
-              <div className="tabular-nums text-sm font-bold">{formatShortDate(plan.projectedFinishDate)}</div>
-              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Finish date</div>
-            </div>
-            <div className="border-x" style={{ borderColor: 'var(--border)' }}>
-              <div
-                className="tabular-nums text-sm font-bold"
-                style={{ color: plan.examMarginDays >= 14 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : '#fb7185' }}
-              >
-                {plan.examMarginDays >= 0 ? `${plan.examMarginDays}d` : `${plan.examMarginDays}d`}
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border p-3 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+              <div>
+                <div className="tabular-nums text-sm font-bold">{formatShortDate(plan.projectedFinishDate)}</div>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                  Syllabus ({plan.totalDays}d)
+                </div>
               </div>
-              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Before exam</div>
-            </div>
-            <div>
-              <div className="tabular-nums text-sm font-bold">
-                {plan.completedWeeklyCount}/{plan.totalWeeks}
+              <div className="border-x" style={{ borderColor: 'var(--border)' }}>
+                <div
+                  className="tabular-nums text-sm font-bold"
+                  style={{ color: plan.examMarginDays >= 60 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : '#fb7185' }}
+                >
+                  {plan.examMarginDays}d
+                </div>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                  For mocks
+                </div>
               </div>
-              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Weekly tests</div>
+              <div>
+                <div className="tabular-nums text-sm font-bold">
+                  {plan.completedWeeklyCount}/{plan.totalWeeks}
+                </div>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Weekly tests</div>
+              </div>
             </div>
+
+            {plan.examMarginDays > 0 && (() => {
+              const totalWindow = Math.max(1, plan.totalDays + plan.examMarginDays);
+              const sylPct = Math.min(100, Math.max(12, Math.round((plan.totalDays / totalWindow) * 100)));
+              const mockMonths = (plan.examMarginDays / 30.4).toFixed(1);
+              return (
+                <div className="space-y-1">
+                  <div className="flex h-2 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                    <div style={{ width: `${sylPct}%`, backgroundColor: 'var(--accent)' }} title={`Syllabus: ${plan.totalDays}d`} />
+                    <div style={{ width: `${100 - sylPct}%`, backgroundColor: 'var(--success)', opacity: 0.78 }} title={`Mocks & Revision: ${plan.examMarginDays}d`} />
+                  </div>
+                  <div className="flex justify-between gap-2 text-[10px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                    <span>Syllabus: {plan.totalDays}d from {formatShortDate(plan.config.startDate)}</span>
+                    <span style={{ color: 'var(--success)' }}>Mocks: {mockMonths} mo (→ {formatShortDate(targetExamDate)})</span>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {plan.currentWeeklyDue ? (

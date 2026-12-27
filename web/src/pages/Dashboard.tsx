@@ -709,7 +709,7 @@ export function Dashboard() {
                 />
               </div>
               <span className="shrink-0 tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                {qPlan.masteredCount}/26 ch · Finish {formatShortDate(qPlan.projectedFinishDate)}
+                {qPlan.masteredCount}/26 ch · Done {formatShortDate(qPlan.projectedFinishDate)} ({qPlan.totalDays}d) · {qPlan.examMarginDays}d for mocks
               </span>
             </div>
           </section>
