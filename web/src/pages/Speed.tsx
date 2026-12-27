@@ -565,7 +565,8 @@ export function SpeedPage() {
               aria-label="Select DEST passage"
               value={passageIdx}
               onChange={(e) => resetDest(Number(e.target.value))}
-              className="input-studio px-3 py-1.5 text-xs"
+              className="input-studio px-3 py-1.5 text-xs font-medium"
+              style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
             >
               {DEST_PASSAGES.map((p, i) => (
                 <option key={p.title} value={i}>

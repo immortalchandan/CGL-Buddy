@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Search, Volume2 } from 'lucide-react';
+import { ArrowUpDown, Search, Volume2 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
@@ -252,13 +252,16 @@ export function OwsPage() {
                 setRevealed(false);
                 setCardIdx(0);
               }}
-              className="rounded-full border px-2.5 py-1 text-[11px] font-semibold"
+              aria-pressed={mostRepeatedFirst}
+              title="Toggle flashcard deck order"
+              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:brightness-110"
               style={{
                 borderColor: mostRepeatedFirst ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: mostRepeatedFirst ? 'var(--accent-bg)' : 'var(--bg)',
                 color: mostRepeatedFirst ? 'var(--accent)' : 'var(--text-secondary)',
               }}
             >
+              <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
               {mostRepeatedFirst ? 'Most Repeated First' : 'Book Order'}
             </button>
             <button

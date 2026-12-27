@@ -317,9 +317,10 @@ export function MistakesPage() {
                       }
                     }}
                     className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                    title="Export 1-page summary of weakest book Types & saved notes"
                   >
                     <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    {exportingCheat ? 'Building…' : 'Cheat Sheet PDF'}
+                    {exportingCheat ? 'Building…' : 'Weak Types PDF'}
                   </button>
                   <button
                     type="button"
@@ -333,9 +334,10 @@ export function MistakesPage() {
                       }
                     }}
                     className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                    title="Export full booklet with all filtered questions, answers, and solutions"
                   >
                     <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    {exportingPdf ? 'Building…' : 'Export Revision PDF'}
+                    {exportingPdf ? 'Building…' : 'All Mistakes PDF'}
                   </button>
                   <button
                     type="button"

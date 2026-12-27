@@ -237,6 +237,7 @@ export function Mocks() {
   });
   const [activeInitialSnap, setActiveInitialSnap] = useState<SavedCbtSnapshot | null>(null);
   const [hoverDot, setHoverDot] = useState<string | null>(null);
+  const [histMetric, setHistMetric] = useState<'score' | 'acc'>('score');
   const [histSort, setHistSort] = useState<'date' | 'score' | 'acc'>('date');
   const [paperQuery, setPaperQuery] = useState('');
   const [report, setReport] = useState<CbtFinishedPayload | null>(() => {
@@ -1796,6 +1797,7 @@ export function Mocks() {
                     <div
                       key={entry.id}
                       className="flex h-full min-h-[108px] flex-col justify-between gap-2.5 border-b border-r border-[var(--border)] p-4 transition-colors hover:bg-[var(--surface-hover)] sm:p-5"
+                      style={best ? { boxShadow: 'inset 3px 0 0 var(--success)' } : undefined}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
@@ -2489,11 +2491,11 @@ export function Mocks() {
             return (
               <>
                 <div className="grid grid-cols-3 divide-x divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
-                  <div className="p-3.5">
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best score %</div>
+                  <div className="p-3.5" title="Highest raw score as % of total paper marks (partial tests count skipped Qs as 0)">
+                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Best raw score %</div>
                     <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{bestPct}%</div>
                   </div>
-                  <div className="p-3.5">
+                  <div className="p-3.5" title="Accuracy across attempted questions only">
                     <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Avg accuracy</div>
                     <div className="font-display tabular-nums mt-0.5 text-lg font-bold">{avgAcc}%</div>
                   </div>
@@ -2514,9 +2516,19 @@ export function Mocks() {
                     const x = (i / (recent.length - 1)) * spanX + leftPad;
                     const raw = Number(h.rawScore) || 0;
                     const max = Math.max(1, Number(h.maxScore) || 200);
-                    const pct = Math.max(0, Math.min(100, (raw / max) * 100));
+                    const scorePct = Math.max(0, Math.min(100, (raw / max) * 100));
+                    const accPct = Math.max(0, Math.min(100, Number(h.accuracy) || 0));
+                    const pct = histMetric === 'acc' ? accPct : scorePct;
                     const y = botY - (pct / 100) * spanY;
-                    return { x, y, pct: Math.round(pct), label: `${h.title || 'Mock'} · ${h.date || ''} · ${raw.toFixed(1)}/${max} (${Math.round(pct)}%)` };
+                    return {
+                      x,
+                      y,
+                      pct: Math.round(pct),
+                      label:
+                        histMetric === 'acc'
+                          ? `${h.title || 'Mock'} · ${h.date || ''} · ${Math.round(accPct)}% accuracy`
+                          : `${h.title || 'Mock'} · ${h.date || ''} · ${raw.toFixed(1)}/${max} (${Math.round(scorePct)}%)`,
+                    };
                   });
                   const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
                   const areaPts = `${leftPad},${botY} ${linePts} ${coords[coords.length - 1].x.toFixed(1)},${botY}`;
@@ -2526,11 +2538,38 @@ export function Mocks() {
                     <div className="studio-subcard p-3.5">
                       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
                         <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
-                          {hoverDot || `Score trend (last ${recent.length} mocks)`}
+                          {hoverDot || `${histMetric === 'acc' ? 'Accuracy' : 'Raw score'} trend (last ${recent.length} mocks)`}
                         </span>
-                        <span className="text-[10.5px]" style={{ color: 'var(--success)' }}>
-                          — — 74% target
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <div
+                            className="inline-flex rounded-md border p-0.5"
+                            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                            role="group"
+                            aria-label="Trend chart metric"
+                          >
+                            {([
+                              ['score', 'Raw %'],
+                              ['acc', 'Acc %'],
+                            ] as const).map(([m, lbl]) => (
+                              <button
+                                key={m}
+                                type="button"
+                                aria-pressed={histMetric === m}
+                                onClick={() => setHistMetric(m)}
+                                className="rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                                style={{
+                                  backgroundColor: histMetric === m ? 'var(--surface-2)' : 'transparent',
+                                  color: histMetric === m ? 'var(--text)' : 'var(--text-muted)',
+                                }}
+                              >
+                                {lbl}
+                              </button>
+                            ))}
+                          </div>
+                          <span className="text-[10.5px]" style={{ color: 'var(--success)' }}>
+                            — — 74% target
+                          </span>
+                        </div>
                       </div>
                       <svg
                         viewBox="0 0 640 100"

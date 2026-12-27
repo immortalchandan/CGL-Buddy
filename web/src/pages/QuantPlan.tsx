@@ -172,7 +172,7 @@ export function QuantPlanPage() {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
+            className="mb-3 inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
             style={{ color: 'var(--text-muted)' }}
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

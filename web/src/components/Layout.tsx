@@ -385,8 +385,8 @@ export function Layout() {
         )}
       </aside>
 
-      {/* Main Content Area */}
-      <div className={`lg:transition-[padding] lg:duration-200 ${collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}`}>
+      {/* Main Content Area (no padding transition so fixed sidebar never overlaps on breakpoint switch) */}
+      <div className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}>
         {/* Frosted Sticky Topbar */}
         <header
           className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6 transition-[border-color,box-shadow] duration-150"
@@ -475,8 +475,8 @@ export function Layout() {
               onClick={cycleTheme}
               className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-medium sm:w-auto sm:gap-1.5 sm:px-2.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-              aria-label={`Switch theme (current: ${themeLabel})`}
-              title={`Theme: ${themeLabel} (click to switch)`}
+              aria-label={`Switch theme (current: ${themeLabel}, cycles Dark → Paper → Sepia)`}
+              title={`Theme: ${themeLabel} · next: ${theme === 'dark' ? 'Paper' : theme === 'light' ? 'Sepia' : 'Dark'}`}
             >
               <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden xl:inline">{themeLabel}</span>

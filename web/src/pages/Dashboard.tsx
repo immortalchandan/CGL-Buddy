@@ -334,7 +334,7 @@ export function Dashboard() {
                   style={{ color: 'var(--text)' }}
                   title={`Target date: ${targetExamDate} (click to edit)`}
                 >
-                  <CountUp value={daysLeft} /> days
+                  <span className="tabular-nums">{daysLeft}</span> days
                 </button>
               )}
               <span className="ml-1">to SSC CGL</span>
@@ -403,7 +403,7 @@ export function Dashboard() {
                 <div className="font-semibold" style={{ color: 'var(--warning)' }}>
                   Unfinished Mock Saved
                 </div>
-                <div className="mt-0.5 truncate text-[13px] font-bold">
+                <div className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-snug">
                   {savedMock.paper.title}
                 </div>
                 <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -479,7 +479,7 @@ export function Dashboard() {
                   )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  <CountUp value={daysLeft} /> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {solvedToday} / {qTarget} Qs today
+                  <span className="tabular-nums">{daysLeft}</span> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {solvedToday} / {qTarget} Qs today
                 </p>
               </div>
               <button
@@ -527,14 +527,14 @@ export function Dashboard() {
           {/* Unified Today's Study Plan (synced directly to Quant Mastery Roadmap) */}
           <section className="studio-card overflow-hidden">
             <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
+              <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
                   <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
                   <p className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
                     {doneCount} of {steps.length} done · {qPlan.spec.shortLabel} track ({qPlan.spec.qsPerDay} Qs/day)
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     aria-pressed={balancedPlan}
@@ -755,9 +755,9 @@ export function Dashboard() {
               </div>
             </div>
             <div className="border-r p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex items-center justify-between gap-1">
-                <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                  Projected Tier-2
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                <div className="whitespace-nowrap text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                  Tier-2 est.
                 </div>
                 {editingGoal ? (
                   <form
@@ -795,7 +795,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="text-xs font-semibold hover:underline"
+                    className="whitespace-nowrap text-xs font-semibold hover:underline"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}

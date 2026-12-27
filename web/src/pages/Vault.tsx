@@ -392,22 +392,23 @@ export function VaultPage() {
                     className={`space-y-2 px-4 py-4 text-xs transition-colors sm:px-5 ${isOpen ? '' : 'hover:bg-[var(--surface-hover)]'}`}
                     style={isOpen ? { backgroundColor: 'var(--bg)' } : undefined}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                         <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
                           {pyqSource === 'aditya' ? pyqSubj : 'Quant'} · {p.topic}
                           {p.year ? ` · ${p.year}` : ''}
                         </span>
                         {'pattern' in p && p.pattern && (
                           <span
-                            className="rounded-full px-2 py-0.5 text-[10px] font-medium"
+                            className="max-w-[230px] truncate rounded-full px-2 py-0.5 text-[10px] font-medium"
                             style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                            title={String(p.pattern)}
                           >
                             {String(p.pattern)}
                           </span>
                         )}
                       </div>
-                      <div className="inline-flex items-center overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                      <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                         <button
                           type="button"
                           onClick={() => {
@@ -805,7 +806,10 @@ export function VaultPage() {
             )}
           </div>
           {loadingNews ? (
-            <div className="space-y-2.5 p-4 sm:p-5">
+            <div className="space-y-2.5 p-4 sm:p-5" role="status" aria-live="polite">
+              <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                Loading today&apos;s current affairs digest…
+              </div>
               {Array.from({ length: 3 }, (_, i) => <div key={i} className="skeleton h-24" />)}
             </div>
           ) : (
