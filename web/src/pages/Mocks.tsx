@@ -220,6 +220,8 @@ export function Mocks() {
   // Custom Mock Builder state
   const [customSubjs, setCustomSubjs] = useState<string[]>(['Quant', 'Reasoning']);
   const [customQuantCh, setCustomQuantCh] = useState<string[]>([]);
+  const [customQFilter, setCustomQFilter] = useState<'all' | 'unsolved' | 'wrong'>('all');
+  const [customYearRange, setCustomYearRange] = useState<'all' | 'recent'>('all');
   const [perSubj, setPerSubj] = useState<number>(15);
   const [minsPerSubj, setMinsPerSubj] = useState<number>(15);
 
@@ -878,6 +880,10 @@ export function Mocks() {
                           : s.name;
               const okW = (s.correct / Math.max(1, s.total)) * 100;
               const badW = (s.wrong / Math.max(1, s.total)) * 100;
+              const ringR = 16;
+              const ringC = 2 * Math.PI * ringR;
+              const okLen = (okW / 100) * ringC;
+              const badLen = (badW / 100) * ringC;
               const secAttemptItems = report.items.filter((it) => it.sectionName === s.name && it.userAns !== null);
               const secAvgSec =
                 secAttemptItems.length > 0
@@ -923,25 +929,43 @@ export function Mocks() {
                       )
                     )}
                   </div>
-                  <div className="tabular-nums mt-1.5 text-sm font-bold">
-                    {sMarks} <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>/ {sMax}</span>
-                  </div>
-                  {/* Stacked Correct / Wrong / Skipped micro-bar with 75% target notch */}
-                  <div className="relative mt-2 flex h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                    <div style={{ width: `${okW}%`, backgroundColor: 'var(--success)' }} />
-                    <div style={{ width: `${badW}%`, backgroundColor: 'var(--danger)' }} />
-                    <span
-                      className="pointer-events-none absolute inset-y-0 w-[1.5px]"
-                      style={{ left: '75%', backgroundColor: 'var(--text-muted)', opacity: 0.55 }}
-                      title="75% accuracy target"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="tabular-nums mt-1.5 flex items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                    <span>{s.correct}✓ · {s.wrong}✕ · {s.skipped} skip</span>
-                    <span className="font-semibold" style={{ color: sAcc >= 75 ? 'var(--success)' : sAcc >= 55 ? 'var(--text)' : 'var(--warning)' }}>
-                      {sAcc}%
-                    </span>
+                  <div className="mt-2 flex items-center gap-3">
+                    <svg width="42" height="42" viewBox="0 0 42 42" className="shrink-0 -rotate-90" aria-hidden="true">
+                      <circle cx="21" cy="21" r={ringR} fill="none" stroke="var(--surface-2)" strokeWidth="4.5" />
+                      <circle
+                        cx="21"
+                        cy="21"
+                        r={ringR}
+                        fill="none"
+                        stroke="var(--success)"
+                        strokeWidth="4.5"
+                        strokeDasharray={`${okLen} ${ringC}`}
+                        strokeLinecap="round"
+                        style={{ transition: 'stroke-dasharray 0.55s ease' }}
+                      />
+                      <circle
+                        cx="21"
+                        cy="21"
+                        r={ringR}
+                        fill="none"
+                        stroke="var(--danger)"
+                        strokeWidth="4.5"
+                        strokeDasharray={`${badLen} ${ringC}`}
+                        strokeDashoffset={-okLen}
+                        style={{ transition: 'stroke-dasharray 0.55s ease' }}
+                      />
+                    </svg>
+                    <div className="min-w-0 flex-1">
+                      <div className="tabular-nums text-sm font-bold">
+                        {sMarks} <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>/ {sMax}</span>
+                      </div>
+                      <div className="tabular-nums mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                        <span>{s.correct}✓ · {s.wrong}✕ · {s.skipped} skip</span>
+                        <span className="font-semibold" style={{ color: sAcc >= 75 ? 'var(--success)' : sAcc >= 55 ? 'var(--text)' : 'var(--warning)' }}>
+                          {sAcc}%
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
@@ -1117,6 +1141,7 @@ export function Mocks() {
           report={report}
           starredIds={starredIds}
           questionNotes={questionNotes}
+          solvedById={solvedById}
           existingTags={(() => {
             const map: Record<string, import('@/lib/types').MistakeTag> = {};
             for (const [id, rec] of Object.entries(solvedById)) {
@@ -2324,6 +2349,76 @@ export function Mocks() {
             </div>
           )}
 
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <div className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                4. Question Pool
+              </div>
+              <div
+                className="inline-flex rounded-lg border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                role="group"
+                aria-label="Custom mock question filter"
+              >
+                {([
+                  ['all', 'All PYQs'],
+                  ['unsolved', 'Unsolved only'],
+                  ['wrong', 'Wrong before'],
+                ] as const).map(([val, lbl]) => {
+                  const on = customQFilter === val;
+                  return (
+                    <button
+                      key={val}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setCustomQFilter(val)}
+                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      style={{
+                        backgroundColor: on ? 'var(--surface)' : 'transparent',
+                        color: on ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                5. Exam Year
+              </div>
+              <div
+                className="inline-flex rounded-lg border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                role="group"
+                aria-label="Custom mock exam year filter"
+              >
+                {([
+                  ['all', 'All years'],
+                  ['recent', '2022–2025 recent'],
+                ] as const).map(([val, lbl]) => {
+                  const on = customYearRange === val;
+                  return (
+                    <button
+                      key={val}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setCustomYearRange(val)}
+                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      style={{
+                        backgroundColor: on ? 'var(--surface)' : 'transparent',
+                        color: on ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -2338,6 +2433,9 @@ export function Mocks() {
                     tier: tierMode,
                     minsPerSubject: minsPerSubj,
                     quantChapters: customQuantCh.length > 0 ? customQuantCh : undefined,
+                    questionFilter: customQFilter,
+                    yearRange: customYearRange,
+                    solvedById,
                   });
                   setActivePaper(p);
                   if (p.sourceNote) emitToast(p.sourceNote, 'info');

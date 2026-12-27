@@ -895,6 +895,24 @@ export function PracticePage() {
           : elapsed > 25
             ? 'var(--text-secondary)'
             : 'var(--success)';
+    // Rolling per-Type pace baseline for Smart Speed-Trap Alert
+    const typePaceStats = (() => {
+      if (!currentQ.pattern) return null;
+      let sum = 0;
+      let n = 0;
+      for (const rec of Object.values(solvedById)) {
+        if (!rec || rec.pid !== currentQ.pattern) continue;
+        const s = Number(rec.sec);
+        if (s > 0 && s <= 300) {
+          sum += s;
+          n += 1;
+        }
+      }
+      return n >= 2 ? { avg: Math.round(sum / n), n } : null;
+    })();
+    const isSpeedTrap =
+      picked !== null &&
+      elapsed > Math.max(36, typePaceStats ? typePaceStats.avg * 1.25 : 42);
 
     return (
       <div
@@ -1210,6 +1228,41 @@ export function PracticePage() {
                       >
                         <Zap className="h-3 w-3" aria-hidden="true" />
                         Fast · {elapsed.toFixed(1)}s
+                      </span>
+                    )}
+                    {isSpeedTrap && (
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+                        style={{
+                          backgroundColor: 'var(--warning-bg)',
+                          borderColor: 'var(--warning-border)',
+                          color: 'var(--warning)',
+                        }}
+                      >
+                        {typePaceStats
+                          ? `Slow · ${elapsed.toFixed(0)}s (avg ${typePaceStats.avg}s)`
+                          : `Time trap · ${elapsed.toFixed(0)}s`}
+                        {!isStarred && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              toggleStarId(currentQ.id, {
+                                id: currentQ.id,
+                                subject: currentQ.subject,
+                                topic: currentQ.topic,
+                                year: currentQ.year,
+                                q: currentQ.q,
+                                opts: currentQ.opts,
+                                ans: currentQ.ans,
+                                sol: currentQ.sol,
+                                shortcut: currentQ.shortcut,
+                              })
+                            }
+                            className="underline decoration-dotted underline-offset-2 hover:opacity-80"
+                          >
+                            Bookmark
+                          </button>
+                        )}
                       </span>
                     )}
                     {isCorrect && streak >= 3 && (
@@ -1727,6 +1780,52 @@ export function PracticePage() {
           </button>
         </div>
       )}
+
+      {/* Compact Multi-Subject Syllabus Progress Strip */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {SUBJECTS.map((s) => {
+          const solved = Object.entries(solvedById).filter(
+            ([id, r]) => !id.startsWith('pin_') && String(r?.subject ?? '').toLowerCase() === (s.id === 'GS' ? 'gs' : s.id.toLowerCase())
+          ).length;
+          const totalRaw = s.id === 'Quant'
+            ? adityaTotalQs
+            : Object.values(allCounts?.[s.id] ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0);
+          const pct = totalRaw > 0 ? Math.min(100, Math.round((solved / totalRaw) * 100)) : 0;
+          const active = subject === s.id;
+          return (
+            <button
+              key={`strip-${s.id}`}
+              type="button"
+              onClick={() => {
+                setSubject(s.id);
+                setChapterQuery('');
+                setShowAllChapters(false);
+              }}
+              className="studio-subcard px-3 py-2 text-left transition-colors hover:bg-[var(--surface-hover)]"
+              style={active ? { borderColor: 'var(--accent)' } : undefined}
+            >
+              <div className="flex items-center justify-between gap-1 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--text)' }}>
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
+                  {s.id}
+                </span>
+                <span className="tabular-nums font-mono text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  {totalRaw > 0 ? `${pct}%` : `${solved}`}
+                </span>
+              </div>
+              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-500"
+                  style={{ width: `${Math.max(solved > 0 ? 4 : 0, pct)}%`, backgroundColor: s.color }}
+                />
+              </div>
+              <div className="tabular-nums mt-1 text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                {solved}{totalRaw > 0 ? ` / ${totalRaw}` : ''} solved
+              </div>
+            </button>
+          );
+        })}
+      </div>
 
       <section className="studio-card space-y-4 p-4 sm:p-5">
         {/* Subject Row */}

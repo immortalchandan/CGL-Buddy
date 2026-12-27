@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Check, FileDown, Layers, Printer, Star, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
 import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
+import { exportWeakTypesCheatSheetPdf } from '@/lib/exportCheatSheetPdf';
 import type { MockQuestion } from '@/lib/mockBuilder';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
@@ -45,6 +46,7 @@ export function MistakesPage() {
   const navigate = useNavigate();
   const {
     shadows,
+    solvedById = {},
     starredIds = [],
     starredMap = {},
     questionNotes = {},
@@ -56,6 +58,7 @@ export function MistakesPage() {
     toggleStarId,
   } = useAppStore();
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [exportingCheat, setExportingCheat] = useState(false);
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('');
@@ -64,6 +67,83 @@ export function MistakesPage() {
   const [openStarSol, setOpenStarSol] = useState<Record<string, boolean>>({});
   const [similarSource, setSimilarSource] = useState<MockQuestion | null>(null);
   const retryStartRef = useRef<number>(0);
+
+  // Focused "Re-attempt Due" Zen Queue state
+  const [zenQueue, setZenQueue] = useState<typeof shadows>([]);
+  const [zenIdx, setZenIdx] = useState(0);
+  const [zenPick, setZenPick] = useState<number | null>(null);
+  const [zenRight, setZenRight] = useState(0);
+  const [zenCleared, setZenCleared] = useState(0);
+  const [zenSummary, setZenSummary] = useState(false);
+  const [zenElapsed, setZenElapsed] = useState(0);
+  const zenStartRef = useRef<number>(0);
+  const zenActive = zenQueue.length > 0 && !zenSummary;
+  const zenCurrent = zenActive ? zenQueue[zenIdx] : undefined;
+
+  useEffect(() => {
+    if (!zenActive || zenPick !== null) return;
+    zenStartRef.current = Date.now();
+    setZenElapsed(0);
+    const id = window.setInterval(() => setZenElapsed((Date.now() - zenStartRef.current) / 1000), 200);
+    return () => window.clearInterval(id);
+  }, [zenActive, zenIdx, zenPick]);
+
+  const startZenQueue = () => {
+    const dueList = filtered.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0) && Array.isArray(s.opts) && s.opts.length >= 2);
+    const pool = dueList.length > 0 ? dueList : filtered.filter((s) => Array.isArray(s.opts) && s.opts.length >= 2);
+    if (pool.length === 0) {
+      emitToast('No MCQ mistakes available to re-attempt', 'info');
+      return;
+    }
+    setZenQueue(pool);
+    setZenIdx(0);
+    setZenPick(null);
+    setZenRight(0);
+    setZenCleared(0);
+    setZenSummary(false);
+    zenStartRef.current = Date.now();
+  };
+
+  const handleZenPick = (oi: number) => {
+    if (!zenCurrent || zenPick !== null) return;
+    const sec = Math.max(0.5, (Date.now() - zenStartRef.current) / 1000);
+    const ok = oi === (zenCurrent.ans ?? 0);
+    setZenPick(oi);
+    const res = reviewShadow(zenCurrent.id, ok, sec);
+    if (ok) setZenRight((r) => r + 1);
+    if (res.cleared) setZenCleared((c) => c + 1);
+  };
+
+  const handleZenNext = () => {
+    if (zenIdx + 1 >= zenQueue.length) {
+      setZenSummary(true);
+    } else {
+      setZenIdx((i) => i + 1);
+      setZenPick(null);
+    }
+  };
+
+  useEffect(() => {
+    if (!zenActive || !zenCurrent) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+      const k = e.key.toLowerCase();
+      if (zenPick === null) {
+        const map: Record<string, number> = { '1': 0, a: 0, '2': 1, b: 1, '3': 2, c: 2, '4': 3, d: 3 };
+        if (k in map && map[k] < (zenCurrent.opts?.length ?? 0)) {
+          e.preventDefault();
+          handleZenPick(map[k]);
+        }
+      } else if (k === 'enter' || k === 'arrowright' || k === ' ') {
+        e.preventDefault();
+        handleZenNext();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   const { data: pinnacle } = useQuery({
     queryKey: ['bank-pinnacle'],
@@ -213,10 +293,32 @@ export function MistakesPage() {
                     })}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
-                    {filtered.length} saved
-                  </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={startZenQueue}
+                    className="btn-cta inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                  >
+                    <Play className="h-3 w-3" aria-hidden="true" />
+                    Re-attempt {dueCount > 0 ? `Due (${dueCount})` : `All (${filtered.length})`}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportingCheat}
+                    onClick={async () => {
+                      setExportingCheat(true);
+                      try {
+                        await exportWeakTypesCheatSheetPdf({ hunterName, shadows, solvedById, questionNotes });
+                        emitToast('Exported Weak Types Cheat Sheet PDF', 'success');
+                      } finally {
+                        setExportingCheat(false);
+                      }
+                    }}
+                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                  >
+                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    {exportingCheat ? 'Building…' : 'Cheat Sheet PDF'}
+                  </button>
                   <button
                     type="button"
                     disabled={exportingPdf || shadows.length === 0}
@@ -539,6 +641,147 @@ export function MistakesPage() {
       )}
       {similarSource && (
         <SimilarPracticeModal source={similarSource} onClose={() => setSimilarSource(null)} />
+      )}
+
+      {/* Full-Screen Mistake Vault Zen Re-attempt Queue */}
+      {zenQueue.length > 0 && (
+        <div className="zen-backdrop fixed inset-0 z-50 flex flex-col overflow-y-auto" style={{ color: 'var(--text)' }}>
+          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border)] px-4 py-3 sm:px-6" style={{ backgroundColor: 'var(--bg)' }}>
+            <button
+              type="button"
+              onClick={() => {
+                if (zenSummary) {
+                  setZenQueue([]);
+                  setZenSummary(false);
+                } else {
+                  setZenSummary(true);
+                }
+              }}
+              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              {zenSummary ? 'Back to Vault' : 'Stop Queue'}
+            </button>
+            {!zenSummary && (
+              <div className="font-mono text-xs font-bold tabular-nums">
+                {zenIdx + 1} / {zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
+              </div>
+            )}
+          </div>
+
+          <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-4 py-8">
+            {zenSummary ? (
+              <div className="studio-card space-y-4 p-6 text-center sm:p-8">
+                <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                  Mistake Vault Queue Complete
+                </div>
+                <h2 className="text-2xl font-bold tabular-nums">
+                  {zenRight} / {Math.max(1, zenIdx + (zenPick !== null ? 1 : 0))} Right
+                </h2>
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {zenCleared > 0
+                    ? `${zenCleared} mistake${zenCleared === 1 ? '' : 's'} fully cleared from your vault.`
+                    : 'Every attempted card updated its spaced-repetition interval.'}
+                </p>
+                <div className="flex justify-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setZenQueue([]);
+                      setZenSummary(false);
+                    }}
+                    className="btn-cta rounded-xl px-5 py-2.5 text-xs font-semibold"
+                  >
+                    Back to Vault
+                  </button>
+                </div>
+              </div>
+            ) : zenCurrent ? (
+              <div key={zenCurrent.id} className="studio-card tab-panel-enter space-y-4 p-5 sm:p-6">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                  <span className="rounded-full px-2.5 py-0.5" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                    {zenCurrent.subject || 'Quant'} · {zenCurrent.pattern || 'Practice'}
+                  </span>
+                  {zenCurrent.mistakeTag && (
+                    <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+                      {zenCurrent.mistakeTag}
+                    </span>
+                  )}
+                  <span className="rounded-full border px-2 py-0.5 tabular-nums" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
+                    {zenCurrent.fixStreak ?? 0}/2 cleared
+                  </span>
+                </div>
+                <p className="text-[16px] font-semibold leading-relaxed sm:text-[17px]">
+                  {renderMathText(zenCurrent.q)}
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {(zenCurrent.opts ?? []).map((opt, oi) => {
+                    const locked = zenPick !== null;
+                    const isRight = oi === (zenCurrent.ans ?? 0);
+                    const isPick = oi === zenPick;
+                    return (
+                      <button
+                        key={oi}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => handleZenPick(oi)}
+                        className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[13.5px] transition-colors"
+                        style={{
+                          borderColor: locked
+                            ? isRight
+                              ? 'var(--success)'
+                              : isPick
+                                ? 'var(--danger)'
+                                : 'var(--border)'
+                            : 'var(--border)',
+                          backgroundColor: locked
+                            ? isRight
+                              ? 'var(--success-bg)'
+                              : isPick
+                                ? 'var(--danger-bg)'
+                                : 'var(--bg)'
+                            : 'var(--bg)',
+                        }}
+                      >
+                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold" style={{ borderColor: 'var(--border)' }}>
+                          {['A', 'B', 'C', 'D', 'E'][oi] ?? oi + 1}
+                        </span>
+                        <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
+                        {locked && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                        {locked && isPick && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {zenPick !== null && (
+                  <div className="space-y-3 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className="rounded-full px-3 py-1 text-xs font-bold"
+                        style={{
+                          backgroundColor: zenPick === (zenCurrent.ans ?? 0) ? 'var(--success-bg)' : 'var(--danger-bg)',
+                          color: zenPick === (zenCurrent.ans ?? 0) ? 'var(--success)' : 'var(--danger)',
+                        }}
+                      >
+                        {zenPick === (zenCurrent.ans ?? 0) ? 'Nailed it! SRS advanced' : 'Still tricky — stays in due queue'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleZenNext}
+                        className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                      >
+                        {zenIdx + 1 >= zenQueue.length ? 'Finish Queue' : 'Next Mistake'}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <SolutionCard sol={zenCurrent.sol} shortcut={zenCurrent.shortcut} />
+                  </div>
+                )}
+              </div>
+            ) : null}
+          </div>
+        </div>
       )}
     </div>
   );

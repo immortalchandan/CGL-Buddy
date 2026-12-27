@@ -15,7 +15,7 @@ import { SolutionCard } from '@/components/SolutionCard';
 import { renderMathText } from '@/lib/mathFormat';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
 import type { MockQuestion } from '@/lib/mockBuilder';
-import type { MistakeTag, ShadowEntry, StarredSnapshot } from '@/lib/types';
+import type { MistakeTag, ShadowEntry, SolvedRecord, StarredSnapshot } from '@/lib/types';
 
 const OPT_KEYS = ['A', 'B', 'C', 'D', 'E'];
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
@@ -27,6 +27,7 @@ interface MockQuestionReviewerProps {
   starredIds: string[];
   questionNotes: Record<string, string>;
   existingTags: Record<string, MistakeTag>;
+  solvedById?: Record<string, SolvedRecord>;
   onToggleStar: (id: string, snap: StarredSnapshot) => void;
   onTagMistake: (id: string, tag: MistakeTag, fallbackShadow?: Omit<ShadowEntry, 'id' | 'level' | 'mistakeTag'>) => void;
   onSetNote: (id: string, note: string) => void;
@@ -65,7 +66,7 @@ function prescriptionFor(
   if (!ok) {
     return {
       label: 'Concept / accuracy gap',
-      tip: 'Tag why you missed it, note the key step below, then revise this exact Type from the book.',
+      tip: 'Tag why you missed it (keys 1–4), note the key step below, then revise this exact Type from the book.',
       tone: 'danger',
     };
   }
@@ -88,6 +89,7 @@ export function MockQuestionReviewer({
   starredIds,
   questionNotes,
   existingTags,
+  solvedById = {},
   onToggleStar,
   onTagMistake,
   onSetNote,
@@ -114,6 +116,56 @@ export function MockQuestionReviewer({
     [report.items]
   );
 
+  // Per-type mastery lookup from historical solvedById (for mastery dot in Book Type strip)
+  const typeMastery = useMemo(() => {
+    const map = new Map<string, { total: number; right: number }>();
+    for (const rec of Object.values(solvedById)) {
+      if (!rec?.topic) continue;
+      const k = `${(rec.subject || 'Quant').toLowerCase()}::${rec.topic.toLowerCase()}::${(rec.pid || '').toLowerCase()}`;
+      const cur = map.get(k) ?? { total: 0, right: 0 };
+      cur.total += 1;
+      if (rec.ok === true || rec.ok === 1) cur.right += 1;
+      map.set(k, cur);
+    }
+    return map;
+  }, [solvedById]);
+
+  const getMasteryDot = (pSubj: string, pTopic: string, pat?: string) => {
+    const key = `${pSubj.toLowerCase()}::${pTopic.toLowerCase()}::${(pat || '').toLowerCase()}`;
+    const stat = typeMastery.get(key);
+    if (!stat || stat.total === 0) return { color: 'var(--text-muted)', label: 'New Type' };
+    const acc = Math.round((stat.right / stat.total) * 100);
+    if (acc >= 80) return { color: 'var(--success)', label: `Mastered (${acc}% · ${stat.total} Qs)` };
+    if (acc >= 60) return { color: 'var(--warning)', label: `In progress (${acc}% · ${stat.total} Qs)` };
+    return { color: 'var(--danger)', label: `Weak Type (${acc}% · ${stat.total} Qs)` };
+  };
+
+  // Error-cause breakdown across wrong + skipped items in THIS mock
+  const causeBreakdown = useMemo(() => {
+    const counts: Record<MistakeTag | 'Untagged', { count: number; lost: number; firstIdx: number; firstItem?: CbtFinishedPayload['items'][number] }> = {
+      Silly: { count: 0, lost: 0, firstIdx: -1 },
+      Formula: { count: 0, lost: 0, firstIdx: -1 },
+      Concept: { count: 0, lost: 0, firstIdx: -1 },
+      Time: { count: 0, lost: 0, firstIdx: -1 },
+      Untagged: { count: 0, lost: 0, firstIdx: -1 },
+    };
+    const missPenalty = report.paper.pos + report.paper.neg;
+    const skipLoss = report.paper.pos;
+    report.items.forEach((it, idx) => {
+      const ok = it.userAns === it.question.ans;
+      if (ok) return;
+      const skipped = it.userAns === null;
+      const tag = pickedTags[it.question.id] ?? existingTags[it.question.id] ?? 'Untagged';
+      counts[tag].count += 1;
+      counts[tag].lost += skipped ? skipLoss : missPenalty;
+      if (counts[tag].firstIdx === -1) {
+        counts[tag].firstIdx = idx;
+        counts[tag].firstItem = it;
+      }
+    });
+    return counts;
+  }, [report.items, report.paper.pos, report.paper.neg, pickedTags, existingTags]);
+
   const filtered = useMemo(() => {
     return report.items
       .map((it, idx) => ({ it, idx }))
@@ -137,7 +189,21 @@ export function MockQuestionReviewer({
     setCursor(0);
   }, [filter, subjFilter]);
 
-  // Keyboard navigation in Focus Review mode: ArrowLeft / ArrowRight / S
+  const buildShadowFallback = (it: CbtFinishedPayload['items'][number]) => ({
+    q: it.question.q,
+    opts: it.question.opts,
+    ans: it.question.ans,
+    sol: it.question.sol,
+    shortcut: it.question.shortcut,
+    subject: it.subject,
+    pattern: it.question.topic,
+    subTopic: it.question.bookPattern || it.question.subTopic,
+    targetSec: it.question.timeSec,
+    passTag: it.question.passTag,
+    lastSec: it.timeSpent > 0 ? Math.round(it.timeSpent * 10) / 10 : undefined,
+  });
+
+  // Keyboard navigation in Focus Review mode: ArrowLeft / ArrowRight / S / 1-4 tags
   useEffect(() => {
     if (viewMode !== 'focus' || !current) return;
     const onKey = (e: KeyboardEvent) => {
@@ -157,17 +223,25 @@ export function MockQuestionReviewer({
           id: it.question.id,
           subject: it.subject,
           topic: it.question.topic,
+          year: it.question.year,
           q: it.question.q,
           opts: it.question.opts,
           ans: it.question.ans,
           sol: it.question.sol,
           shortcut: it.question.shortcut,
         });
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        const { it } = current;
+        if (it.userAns === it.question.ans) return;
+        e.preventDefault();
+        const chosenTag = MISTAKE_TAGS[Number(e.key) - 1];
+        setPickedTags((prev) => ({ ...prev, [it.question.id]: chosenTag }));
+        onTagMistake(it.question.id, chosenTag, buildShadowFallback(it));
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [viewMode, current, filtered.length, onToggleStar]);
+  }, [viewMode, current, filtered.length, onToggleStar, onTagMistake]);
 
   const renderReviseTarget = (it: CbtFinishedPayload['items'][number]) => {
     const pSubj = mapMockSubjectToPractice(it.subject);
@@ -175,6 +249,26 @@ export function MockQuestionReviewer({
     const pat = it.question.bookPattern || it.question.subTopic;
     return { pSubj, pTopic, pat };
   };
+
+  const jumpToGlobalIdx = (globalIdx: number) => {
+    const inFiltered = filtered.findIndex((f) => f.idx === globalIdx);
+    if (inFiltered >= 0) {
+      setViewMode('focus');
+      setCursor(inFiltered);
+      return;
+    }
+    setFilter('all');
+    setSubjFilter('');
+    setViewMode('focus');
+    window.setTimeout(() => setCursor(globalIdx), 0);
+  };
+
+  const maxPlotSec = useMemo(
+    () => Math.max(60, ...report.items.map((it) => Math.ceil(it.timeSpent / 10) * 10)),
+    [report.items]
+  );
+
+  const missedCount = report.wrong + report.skipped;
 
   return (
     <section className="studio-card overflow-hidden">
@@ -187,7 +281,7 @@ export function MockQuestionReviewer({
             </h2>
             <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
               {viewMode === 'focus'
-                ? 'One question at a time · use ← / → arrows · click any book Type to revise it directly.'
+                ? 'Split focus view · click any dot or number to jump · click any book Type to revise directly.'
                 : 'Showing full list view.'}
             </p>
           </div>
@@ -217,6 +311,129 @@ export function MockQuestionReviewer({
             ))}
           </div>
         </div>
+
+        {/* Error-Cause Breakdown Bar (only when there are missed or skipped Qs) */}
+        {missedCount > 0 && (
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+          >
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="mr-1 font-semibold" style={{ color: 'var(--text-muted)' }}>
+                Marks lost by cause:
+              </span>
+              {(['Silly', 'Formula', 'Concept', 'Time', 'Untagged'] as const).map((k) => {
+                const entry = causeBreakdown[k];
+                const isTag = k !== 'Untagged';
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    disabled={entry.count === 0}
+                    onClick={() => {
+                      if (entry.firstIdx >= 0) jumpToGlobalIdx(entry.firstIdx);
+                    }}
+                    className="tabular-nums rounded-full border px-2 py-0.5 font-semibold transition-opacity disabled:opacity-45 hover:opacity-85"
+                    style={{
+                      borderColor: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--border)',
+                      backgroundColor: entry.count > 0 && isTag ? 'var(--accent-bg)' : 'var(--surface)',
+                      color: entry.count > 0 && isTag ? 'var(--accent)' : 'var(--text-secondary)',
+                    }}
+                    title={entry.count > 0 ? `Jump to first ${k} question` : `No ${k} questions`}
+                  >
+                    {k} {entry.count}
+                    {entry.lost > 0 ? ` (−${entry.lost.toFixed(1)})` : ''}
+                  </button>
+                );
+              })}
+            </div>
+            {(() => {
+              const priorityItem =
+                causeBreakdown.Concept.firstItem ??
+                causeBreakdown.Formula.firstItem ??
+                causeBreakdown.Time.firstItem ??
+                causeBreakdown.Untagged.firstItem;
+              if (!priorityItem) return null;
+              const target = renderReviseTarget(priorityItem);
+              return (
+                <button
+                  type="button"
+                  onClick={() => onReviseType(target.pSubj, target.pTopic, priorityItem.question.bookPattern)}
+                  className="text-[11px] font-semibold transition-opacity hover:opacity-80"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Fix top weak Type →
+                </button>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* Interactive Time-vs-Accuracy Scatter Strip */}
+        {report.items.length >= 2 && (
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+              <span>Time vs outcome map (click any dot to jump)</span>
+              <span className="tabular-nums">0s → {maxPlotSec}s · dashed = 36s target</span>
+            </div>
+            <div
+              className="rounded-xl border px-2 py-1.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+            >
+              <svg
+                viewBox="0 0 600 54"
+                className="h-[54px] w-full overflow-visible"
+                role="img"
+                aria-label="Scatter strip of question response time versus accuracy"
+              >
+                {/* Lane baselines */}
+                <line x1="22" y1="12" x2="588" y2="12" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="22" y1="27" x2="588" y2="27" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="22" y1="42" x2="588" y2="42" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 3" />
+                {/* 36s target line */}
+                {(() => {
+                  const tx = 22 + (Math.min(36, maxPlotSec) / maxPlotSec) * 566;
+                  return (
+                    <g>
+                      <line x1={tx} y1="2" x2={tx} y2="52" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 3" opacity="0.65" />
+                      <text x={tx + 4} y="9" fontSize="8" fill="var(--accent)" fontFamily="monospace">36s</text>
+                    </g>
+                  );
+                })()}
+                <text x="4" y="15" fontSize="8" fill="var(--success)" fontWeight="600">✓</text>
+                <text x="4" y="30" fontSize="8" fill="var(--danger)" fontWeight="600">✕</text>
+                <text x="4" y="45" fontSize="8" fill="var(--text-muted)" fontWeight="600">–</text>
+                {report.items.map((it, idx) => {
+                  const skipped = it.userAns === null;
+                  const ok = it.userAns === it.question.ans;
+                  const baseX = 22 + (Math.min(maxPlotSec, Math.max(0.5, it.timeSpent)) / maxPlotSec) * 566;
+                  const spreadX = it.timeSpent < 2 ? (idx % 5) * 3.2 : 0;
+                  const jitterY = ((idx % 3) - 1) * 1.6;
+                  const cx = Math.min(586, baseX + spreadX);
+                  const cy = (ok ? 12 : skipped ? 42 : 27) + jitterY;
+                  const isActive = viewMode === 'focus' && current?.idx === idx;
+                  const fill = ok ? 'var(--success)' : skipped ? 'var(--text-muted)' : 'var(--danger)';
+                  return (
+                    <circle
+                      key={`dot-${it.question.id}-${idx}`}
+                      cx={cx}
+                      cy={cy}
+                      r={isActive ? 6.2 : 4.3}
+                      fill={fill}
+                      stroke={isActive ? 'var(--text)' : 'var(--surface)'}
+                      strokeWidth={isActive ? 2 : 1.1}
+                      opacity={isActive ? 1 : 0.85}
+                      className="cursor-pointer transition-all hover:opacity-100"
+                      onClick={() => jumpToGlobalIdx(idx)}
+                    >
+                      <title>{`Q${idx + 1}: ${it.timeSpent.toFixed(1)}s · ${skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}`}</title>
+                    </circle>
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
@@ -314,254 +531,260 @@ export function MockQuestionReviewer({
           const isSlow = it.timeSpent > targetSec * 1.5;
           const rx = prescriptionFor(skipped, ok, it.timeSpent, targetSec);
           const { pSubj, pTopic, pat } = renderReviseTarget(it);
+          const mDot = getMasteryDot(pSubj, pTopic, it.question.bookPattern);
           const activeTag = pickedTags[it.question.id] ?? existingTags[it.question.id];
           const passageText = it.question.passage?.text;
 
           return (
             <div key={`${it.question.id}-${idx}`} className="tab-panel-enter space-y-4 p-5 sm:p-6">
-              {/* Top Meta Row */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-xs font-bold tabular-nums">
-                    Q{idx + 1} / {report.items.length}
-                  </span>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
-                    style={{
-                      backgroundColor: skipped ? 'var(--surface-2)' : ok ? 'var(--success-bg)' : 'var(--danger-bg)',
-                      color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)',
-                    }}
-                  >
-                    {skipped ? 'Skipped' : ok ? 'Correct' : 'Wrong'}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
-                    style={{
-                      backgroundColor: isSlow ? 'var(--warning-bg)' : 'var(--surface-2)',
-                      color: isSlow ? 'var(--warning)' : 'var(--text-muted)',
-                    }}
-                  >
-                    <Clock className="h-3 w-3" aria-hidden="true" />
-                    {it.timeSpent.toFixed(1)}s / {targetSec}s
-                  </span>
-                  {it.question.year && (
-                    <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                    >
-                      PYQ {it.question.year}
-                      {it.question.shift ? ` · ${it.question.shift}` : ''}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onPracticeSimilar(it.question)}
-                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                  >
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    Similar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onToggleStar(it.question.id, {
-                        id: it.question.id,
-                        subject: it.subject,
-                        topic: it.question.topic,
-                        year: it.question.year,
-                        q: it.question.q,
-                        opts: it.question.opts,
-                        ans: it.question.ans,
-                        sol: it.question.sol,
-                        shortcut: it.question.shortcut,
-                      })
-                    }
-                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold"
-                    style={isStarred ? { color: 'var(--warning)', borderColor: 'var(--warning)' } : undefined}
-                  >
-                    <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
-                    {isStarred ? 'Starred' : 'Star'}
-                  </button>
-                </div>
-              </div>
-
-              {/* Book Chapter & Exact Type Strip + 1-Tap Revise This Type CTA */}
-              <div
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-              >
-                <div className="flex min-w-0 flex-1 items-start gap-2 text-xs">
-                  <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
-                      Book Chapter &amp; Type
-                    </div>
-                    <div className="font-semibold leading-snug" style={{ color: 'var(--text)' }}>
-                      {pSubj} · {pTopic}
-                      {pat ? ` · ${pat}` : ''}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
-                  className="btn-cta inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
-                >
-                  Revise this {it.question.bookPattern ? 'Type' : 'Chapter'}
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* Passage (if Cloze / RC) */}
-              {passageText && (
-                <div
-                  className="rounded-xl border p-3.5 text-xs leading-relaxed"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
-                >
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
-                    Passage
-                  </div>
-                  {renderMathText(passageText)}
-                </div>
-              )}
-
-              {/* Question Stem */}
-              <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]" style={{ color: 'var(--text)' }}>
-                {renderMathText(it.question.q)}
-              </p>
-
-              {/* Options */}
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {it.question.opts.map((opt, oi) => {
-                  const isRight = oi === it.question.ans;
-                  const isUserPick = oi === it.userAns;
-                  const border = isRight
-                    ? 'var(--success)'
-                    : isUserPick && !isRight
-                      ? 'var(--danger)'
-                      : 'var(--border)';
-                  const bg = isRight
-                    ? 'var(--success-bg)'
-                    : isUserPick && !isRight
-                      ? 'var(--danger-bg)'
-                      : 'var(--bg)';
-                  return (
-                    <div
-                      key={oi}
-                      className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px]"
-                      style={{ borderColor: border, backgroundColor: bg }}
-                    >
+              {/* Two-column split layout on tablet-landscape & laptop (lg+) */}
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
+                {/* LEFT PANE: Meta + Book Type + Passage + Stem + Options */}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono text-xs font-bold tabular-nums">
+                        Q{idx + 1} / {report.items.length}
+                      </span>
                       <span
-                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
+                        className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
                         style={{
-                          borderColor: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--border)',
-                          color: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--text-secondary)',
+                          backgroundColor: skipped ? 'var(--surface-2)' : ok ? 'var(--success-bg)' : 'var(--danger-bg)',
+                          color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)',
                         }}
                       >
-                        {OPT_KEYS[oi] ?? oi + 1}
+                        {skipped ? 'Skipped' : ok ? 'Correct' : 'Wrong'}
                       </span>
-                      <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
-                      {isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
-                      {isUserPick && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Learning Prescription Callout */}
-              <div
-                className="flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs"
-                style={{
-                  borderColor:
-                    rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
-                  backgroundColor:
-                    rx.tone === 'danger'
-                      ? 'var(--danger-bg)'
-                      : rx.tone === 'warning'
-                        ? 'var(--warning-bg)'
-                        : 'var(--success-bg)',
-                }}
-              >
-                <Lightbulb
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                  style={{
-                    color:
-                      rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
-                  }}
-                  aria-hidden="true"
-                />
-                <div>
-                  <strong
-                    style={{
-                      color:
-                        rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
-                    }}
-                  >
-                    {rx.label}:{' '}
-                  </strong>
-                  <span style={{ color: 'var(--text)' }}>{rx.tip}</span>
-                </div>
-              </div>
-
-              {/* Solution & Shortcut */}
-              <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
-
-              {/* Root-Cause Tag + Personal Note */}
-              <div className="space-y-2.5 pt-1">
-                {!ok && (
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-                    <span style={{ color: 'var(--text-muted)' }}>Tag mistake cause:</span>
-                    {MISTAKE_TAGS.map((tag) => {
-                      const on = activeTag === tag;
-                      return (
-                        <button
-                          key={tag}
-                          type="button"
-                          onClick={() => {
-                            setPickedTags((prev) => ({ ...prev, [it.question.id]: tag }));
-                            onTagMistake(it.question.id, tag, {
-                              q: it.question.q,
-                              opts: it.question.opts,
-                              ans: it.question.ans,
-                              sol: it.question.sol,
-                              shortcut: it.question.shortcut,
-                              subject: it.subject,
-                              pattern: it.question.topic,
-                              subTopic: it.question.bookPattern || it.question.subTopic,
-                              targetSec: it.question.timeSec,
-                              passTag: it.question.passTag,
-                              lastSec: it.timeSpent > 0 ? Math.round(it.timeSpent * 10) / 10 : undefined,
-                            });
-                          }}
-                          className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
-                          style={{
-                            borderColor: on ? 'var(--accent)' : 'var(--border)',
-                            backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface-2)',
-                            color: on ? 'var(--accent)' : 'var(--text-secondary)',
-                          }}
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
+                        style={{
+                          backgroundColor: isSlow ? 'var(--warning-bg)' : 'var(--surface-2)',
+                          color: isSlow ? 'var(--warning)' : 'var(--text-muted)',
+                        }}
+                      >
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {it.timeSpent.toFixed(1)}s / {targetSec}s
+                      </span>
+                      {it.question.year && (
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                          style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                         >
-                          {tag}
-                        </button>
+                          PYQ {it.question.year}
+                          {it.question.shift ? ` · ${it.question.shift}` : ''}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onPracticeSimilar(it.question)}
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                      >
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        Similar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onToggleStar(it.question.id, {
+                            id: it.question.id,
+                            subject: it.subject,
+                            topic: it.question.topic,
+                            year: it.question.year,
+                            q: it.question.q,
+                            opts: it.question.opts,
+                            ans: it.question.ans,
+                            sol: it.question.sol,
+                            shortcut: it.question.shortcut,
+                          })
+                        }
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold"
+                        style={isStarred ? { color: 'var(--warning)', borderColor: 'var(--warning)' } : undefined}
+                      >
+                        <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
+                        {isStarred ? 'Starred' : 'Star'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Book Chapter & Exact Type Strip with Mastery Dot + 1-Tap Revise CTA */}
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                  >
+                    <div className="flex min-w-0 flex-1 items-start gap-2 text-xs">
+                      <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
+                          <span>Book Chapter &amp; Type</span>
+                          <span
+                            className="inline-flex items-center gap-1 normal-case tracking-normal font-medium"
+                            title={mDot.label}
+                          >
+                            <span
+                              className="inline-block h-2 w-2 rounded-full"
+                              style={{ backgroundColor: mDot.color }}
+                              aria-hidden="true"
+                            />
+                            {mDot.label}
+                          </span>
+                        </div>
+                        <div className="font-semibold leading-snug" style={{ color: 'var(--text)' }}>
+                          {pSubj} · {pTopic}
+                          {pat ? ` · ${pat}` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onReviseType(pSubj, pTopic, it.question.bookPattern)}
+                      className="btn-cta inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
+                    >
+                      Revise this {it.question.bookPattern ? 'Type' : 'Chapter'}
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Passage (if Cloze / RC) */}
+                  {passageText && (
+                    <div
+                      className="rounded-xl border p-3.5 text-xs leading-relaxed"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
+                    >
+                      <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.05em]" style={{ color: 'var(--accent)' }}>
+                        Passage
+                      </div>
+                      {renderMathText(passageText)}
+                    </div>
+                  )}
+
+                  {/* Question Stem */}
+                  <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]" style={{ color: 'var(--text)' }}>
+                    {renderMathText(it.question.q)}
+                  </p>
+
+                  {/* Options */}
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {it.question.opts.map((opt, oi) => {
+                      const isRight = oi === it.question.ans;
+                      const isUserPick = oi === it.userAns;
+                      const border = isRight
+                        ? 'var(--success)'
+                        : isUserPick && !isRight
+                          ? 'var(--danger)'
+                          : 'var(--border)';
+                      const bg = isRight
+                        ? 'var(--success-bg)'
+                        : isUserPick && !isRight
+                          ? 'var(--danger-bg)'
+                          : 'var(--bg)';
+                      return (
+                        <div
+                          key={oi}
+                          className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px]"
+                          style={{ borderColor: border, backgroundColor: bg }}
+                        >
+                          <span
+                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
+                            style={{
+                              borderColor: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--border)',
+                              color: isRight ? 'var(--success)' : isUserPick ? 'var(--danger)' : 'var(--text-secondary)',
+                            }}
+                          >
+                            {OPT_KEYS[oi] ?? oi + 1}
+                          </span>
+                          <span className="min-w-0 flex-1 leading-snug">{renderMathText(opt)}</span>
+                          {isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                          {isUserPick && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                        </div>
                       );
                     })}
                   </div>
-                )}
-                <input
-                  type="text"
-                  maxLength={240}
-                  aria-label="Personal note for this question"
-                  placeholder="Write what tripped you up or the shortcut trick (autosaves)…"
-                  value={questionNotes[it.question.id] ?? ''}
-                  onChange={(e) => onSetNote(it.question.id, e.target.value)}
-                  className="input-studio w-full px-3 py-2 text-xs"
-                />
+                </div>
+
+                {/* RIGHT PANE (sticky on lg+): Prescription + Solution + Tag + Note */}
+                <div className="space-y-3 lg:sticky lg:top-16">
+                  <div
+                    className="flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs"
+                    style={{
+                      borderColor:
+                        rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
+                      backgroundColor:
+                        rx.tone === 'danger'
+                          ? 'var(--danger-bg)'
+                          : rx.tone === 'warning'
+                            ? 'var(--warning-bg)'
+                            : 'var(--success-bg)',
+                    }}
+                  >
+                    <Lightbulb
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                      style={{
+                        color:
+                          rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <strong
+                        style={{
+                          color:
+                            rx.tone === 'danger' ? 'var(--danger)' : rx.tone === 'warning' ? 'var(--warning)' : 'var(--success)',
+                        }}
+                      >
+                        {rx.label}:{' '}
+                      </strong>
+                      <span style={{ color: 'var(--text)' }}>{rx.tip}</span>
+                    </div>
+                  </div>
+
+                  <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
+
+                  <div className="space-y-2.5 pt-0.5">
+                    {!ok && (
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                        <span style={{ color: 'var(--text-muted)' }}>Tag mistake cause:</span>
+                        {MISTAKE_TAGS.map((tag, ti) => {
+                          const on = activeTag === tag;
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => {
+                                setPickedTags((prev) => ({ ...prev, [it.question.id]: tag }));
+                                onTagMistake(it.question.id, tag, buildShadowFallback(it));
+                              }}
+                              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
+                              style={{
+                                borderColor: on ? 'var(--accent)' : 'var(--border)',
+                                backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface-2)',
+                                color: on ? 'var(--accent)' : 'var(--text-secondary)',
+                              }}
+                            >
+                              <span className="font-mono text-[9.5px] opacity-65">{ti + 1}</span>
+                              {tag}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <input
+                      type="text"
+                      maxLength={240}
+                      aria-label="Personal note for this question"
+                      placeholder="Write what tripped you up or the shortcut trick (autosaves)…"
+                      value={questionNotes[it.question.id] ?? ''}
+                      onChange={(e) => onSetNote(it.question.id, e.target.value)}
+                      className="input-studio w-full px-3 py-2 text-xs"
+                    />
+                  </div>
+                </div>
               </div>
 
-              {/* Bottom Prev / Next Bar */}
-              <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
+              {/* Bottom Prev / Next Bar + Subtle Keycap Hint Rail */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
                 <button
                   type="button"
                   disabled={safeIdx <= 0}
@@ -571,18 +794,28 @@ export function MockQuestionReviewer({
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   Previous
                 </button>
-                <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                  {safeIdx + 1} / {filtered.length}
-                </span>
-                <button
-                  type="button"
-                  disabled={safeIdx >= filtered.length - 1}
-                  onClick={() => setCursor((c) => Math.min(filtered.length - 1, c + 1))}
-                  className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-40"
-                >
-                  Next
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+                <div className="hidden items-center gap-3 text-[10.5px] sm:flex" style={{ color: 'var(--text-muted)' }}>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>←</kbd> Prev</span>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>→</kbd> Next</span>
+                  <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>S</kbd> Star</span>
+                  {!ok && (
+                    <span><kbd className="rounded border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)' }}>1–4</kbd> Tag cause</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs tabular-nums sm:hidden" style={{ color: 'var(--text-muted)' }}>
+                    {safeIdx + 1} / {filtered.length}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safeIdx >= filtered.length - 1}
+                    onClick={() => setCursor((c) => Math.min(filtered.length - 1, c + 1))}
+                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-40"
+                  >
+                    Next
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           );

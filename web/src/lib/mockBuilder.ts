@@ -407,12 +407,35 @@ export async function buildCustomMockPaper(opts: {
   tier: TierMode;
   minsPerSubject: number;
   quantChapters?: string[];
+  questionFilter?: 'all' | 'unsolved' | 'wrong';
+  yearRange?: 'all' | 'recent';
+  solvedById?: Record<string, { ok?: boolean | number; needFix?: boolean }>;
 }): Promise<BuiltMockPaper & { sourceNote?: string }> {
   const pos = opts.tier === 'T2' ? 3 : 2;
   const neg = opts.tier === 'T2' ? 1 : 0.5;
   const seed = `CUSTOM-${Date.now()}`;
   const sections: MockSection[] = [];
   let usedFallback = false;
+  let relaxedFilter = false;
+  const qFilter = opts.questionFilter ?? 'all';
+  const yRange = opts.yearRange ?? 'all';
+  const solvedMap = opts.solvedById ?? {};
+
+  const passesFilter = (q: MockQuestion, strict: boolean): boolean => {
+    if (!strict) return true;
+    if (yRange === 'recent') {
+      const yNum = Number(String(q.year ?? '').slice(0, 4));
+      if (!Number.isFinite(yNum) || yNum < 2022) return false;
+    }
+    if (qFilter === 'unsolved') {
+      return !solvedMap[String(q.id)];
+    }
+    if (qFilter === 'wrong') {
+      const rec = solvedMap[String(q.id)];
+      return Boolean(rec && (rec.ok === false || rec.ok === 0 || rec.needFix));
+    }
+    return true;
+  };
 
   // Fetch topic counts once so PYQs are sampled fairly across diverse chapters
   let allCounts: Awaited<ReturnType<typeof fetchAllBankCounts>> | null = null;
@@ -549,7 +572,14 @@ export async function buildCustomMockPaper(opts: {
       }
     }
 
-    const chosen = seededShuffle(pool, `${seed}|${subj}`).slice(0, opts.perSubject);
+    const strictPool = pool.filter((q) => passesFilter(q, true));
+    let finalPool = strictPool;
+    if (strictPool.length < opts.perSubject && (qFilter !== 'all' || yRange !== 'all')) {
+      relaxedFilter = true;
+      const strictIds = new Set(strictPool.map((q) => q.id));
+      finalPool = [...strictPool, ...pool.filter((q) => !strictIds.has(q.id))];
+    }
+    const chosen = seededShuffle(finalPool, `${seed}|${subj}`).slice(0, opts.perSubject);
     if (chosen.length > 0) {
       sections.push({
         name: subj === 'GS' ? 'General Awareness' : subj,
@@ -561,15 +591,26 @@ export async function buildCustomMockPaper(opts: {
   }
 
   const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  const filterTag =
+    qFilter === 'unsolved'
+      ? ' · Unsolved'
+      : qFilter === 'wrong'
+        ? ' · Wrong Before'
+        : '';
+  const yearTag = yRange === 'recent' ? ' · 2022–2025' : '';
   return {
     id: seed,
-    title: `Custom PYQ Mock (${opts.subjects.join(', ')})`,
+    title: `Custom PYQ Mock (${opts.subjects.join(', ')}${filterTag}${yearTag})`,
     tier: opts.tier,
     pos,
     neg,
     maxScore: totalQs * pos,
     shiftTier: assignHiddenShift(seed),
-    sourceNote: usedFallback ? 'Offline fallback used (Supabase unreachable)' : 'Official PYQ Bank',
+    sourceNote: usedFallback
+      ? 'Offline fallback used (Supabase unreachable)'
+      : relaxedFilter
+        ? `Official PYQ Bank (filled extra Qs where filter had fewer than ${opts.perSubject})`
+        : `Official PYQ Bank${filterTag}${yearTag}`,
     sections,
   };
 }
