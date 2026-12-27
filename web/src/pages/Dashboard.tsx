@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
-import { type DailyHours, getIstDateStr } from '@/lib/types';
+import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
@@ -42,8 +42,6 @@ export function Dashboard() {
     focusedMinutesByDate = {},
     chapterResume,
     quantPlan,
-    dailyHours,
-    setDailyHours,
     tipDismissed,
     dismissTip,
   } = useAppStore();
@@ -71,41 +69,9 @@ export function Dashboard() {
   const solvedToday = todaySolvedDate === todayStr ? todaySolvedCount : 0;
   const accuracy = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
   const avgSec = totalSolved > 0 ? (totalTimeSec / totalSolved).toFixed(1) : '0.0';
-  const mastered = Object.values(patternStats).filter((p) => p?.mastered).length;
-  const totalPats = Math.max(28, Object.keys(patternStats).length);
   const dueShadows = shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length;
   const dueOws = Object.values(owsProgress ?? {}).filter((r) => r?.due && r.due <= todayStr).length;
   const hasMock = mockHistory.length > 0 || projectedTier2 > 0;
-
-  const qTarget = dailyHours === 2 ? 25 : dailyHours === 4 ? 50 : 80;
-  const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
-  const srsMin = dailyHours === 2 ? 25 : dailyHours === 4 ? 45 : 60;
-  const mockMin = dailyHours === 2 ? 30 : dailyHours === 4 ? 60 : 90;
-  const qualMin = dailyHours === 2 ? 15 : dailyHours === 4 ? 25 : 35;
-  const drillMin = Math.max(30, dailyHours * 60 - srsMin - mockMin - qualMin);
-
-  // Live Weak-Topic Radar from real solved history
-  const weakTopics = useMemo(() => {
-    const map = new Map<string, { subject: string; topic: string; total: number; wrong: number; secSum: number }>();
-    for (const rec of Object.values(solvedById)) {
-      if (!rec?.topic || !rec?.subject) continue;
-      const key = `${rec.subject}::${rec.topic}`;
-      const cur = map.get(key) ?? { subject: rec.subject, topic: rec.topic, total: 0, wrong: 0, secSum: 0 };
-      cur.total += 1;
-      if (rec.ok === false || rec.ok === 0) cur.wrong += 1;
-      cur.secSum += Number(rec.sec) || 0;
-      map.set(key, cur);
-    }
-    return Array.from(map.values())
-      .filter((x) => x.total >= 2)
-      .map((x) => ({
-        ...x,
-        acc: Math.round(((x.total - x.wrong) / x.total) * 100),
-        avgSec: Math.round(x.secSum / x.total),
-      }))
-      .sort((a, b) => a.acc - b.acc || b.avgSec - a.avgSec)
-      .slice(0, 3);
-  }, [solvedById]);
 
   // 14-day calm activity heatmap
   const heatmapDays = useMemo(() => {
@@ -122,77 +88,6 @@ export function Dashboard() {
   }, [dailyActivity, todayStr, solvedToday]);
 
   const maxDayCount = Math.max(10, ...heatmapDays.map((d) => d.count));
-
-  // Smart Daily Revision Plan: auto-prioritizes due 0/2 Mistakes, weakest Quant topic, next unattempted Sprint
-  const revisionItems = useMemo(() => {
-    const zeroStreakMistakes = shadows.filter((s) => (s.fixStreak ?? 0) === 0).length;
-    const weakestQuant = weakTopics.find((w) => w.subject === 'Quant') ?? weakTopics[0] ?? null;
-    const attemptedIds = new Set(mockHistory.map((m) => m.id).filter(Boolean));
-    let nextSprintLabel = 'SSC CGL 2027 Tier\u2011I · Full Mock 01';
-    for (let i = 1; i <= 4; i++) {
-      const id = `cgl2027_t1_${String(i).padStart(2, '0')}`;
-      if (!attemptedIds.has(id)) {
-        nextSprintLabel = `SSC CGL 2027 Tier\u2011I · Full Mock ${String(i).padStart(2, '0')}`;
-        break;
-      }
-    }
-    const items: Array<{ label: string; meta: string; cta: string; to: string; tone: 'warn' | 'accent' | 'ok' }> = [];
-    if (zeroStreakMistakes > 0) {
-      items.push({
-        label: `Clear ${zeroStreakMistakes} unstarted mistake${zeroStreakMistakes > 1 ? 's' : ''}`,
-        meta:
-          dueShadows < shadows.length
-            ? `${dueShadows} due now · ${shadows.length} saved total (0/2 streak)`
-            : '0/2 streak — highest retention priority',
-        cta: 'Fix now',
-        to: '/mistakes',
-        tone: 'warn',
-      });
-    } else if (dueShadows > 0) {
-      items.push({
-        label: `Finish ${dueShadows} due revision${dueShadows > 1 ? 's' : ''}`,
-        meta: 'One right answer clears them',
-        cta: 'Revise',
-        to: '/mistakes',
-        tone: 'ok',
-      });
-    }
-    if (weakestQuant) {
-      items.push({
-        label: `Drill ${weakestQuant.topic}`,
-        meta: `${weakestQuant.subject} · ${weakestQuant.acc}% acc · ${weakestQuant.avgSec}s/Q`,
-        cta: '10 Qs',
-        to: `/practice?subject=${encodeURIComponent(weakestQuant.subject)}&topic=${encodeURIComponent(weakestQuant.topic)}`,
-        tone: 'accent',
-      });
-    }
-    items.push({
-      label: nextSprintLabel,
-      meta: '100 Qs · 60 min · 4 locked sections',
-      cta: 'Open Mocks',
-      to: '/mocks',
-      tone: 'accent',
-    });
-    if (items.length < 3) {
-      items.push({
-        label: '10-Q Quant Warmup',
-        meta: 'Calm untimed accuracy set',
-        cta: 'Practice',
-        to: '/practice?subject=Quant',
-        tone: 'accent',
-      });
-    }
-    if (items.length < 3) {
-      items.push({
-        label: dueOws > 0 ? `Review ${dueOws} Blackbook OWS` : 'Blackbook OWS Warmup',
-        meta: dueOws > 0 ? 'Due spaced-recall cards' : 'Quick 5-min vocab recall',
-        cta: 'Open OWS',
-        to: '/ows',
-        tone: 'ok',
-      });
-    }
-    return items.slice(0, 3);
-  }, [shadows, dueShadows, dueOws, weakTopics, mockHistory]);
 
   const activeHeatDay = hoverHeatDay ?? heatmapDays.find((x) => x.date === selectedHeatDate) ?? null;
 
@@ -250,19 +145,21 @@ export function Dashboard() {
   );
 
   const dueRetention = retention.primaryDue;
+  const qTarget = qPlan.spec.qsPerDay;
+  const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
 
   const steps = [
-    {
-      title: 'Revise Due Mistakes & Blackbook OWS',
-      mins: srsMin,
-      meta:
-        dueShadows === 0 && dueOws === 0
-          ? 'No overdue revisions — quick vocab warmup ready'
-          : `${dueShadows} due${shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · ${dueOws} OWS due`,
-      done: totalSolved > 0 && dueShadows === 0 && dueOws === 0,
-      cta: 'Revise',
-      to: dueShadows > 0 ? '/mistakes' : '/ows',
-    },
+    ...(qPlan.activeChapter
+      ? [
+          {
+            title: `Quant · ${qPlan.activeChapter.topic}`,
+            meta: `Due ${formatShortDate(qPlan.activeChapter.deadlineDate)} · ${qPlan.activeChapter.solvedQs}/${qPlan.activeChapter.totalQs} Qs · target ${qPlan.dailyMissionQs} Qs today`,
+            done: qPlan.activeChapter.isMastered || solvedToday >= qPlan.dailyMissionQs,
+            cta: solvedToday >= qPlan.dailyMissionQs ? 'More Qs' : 'Practice',
+            to: `/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}`,
+          },
+        ]
+      : []),
     ...(dueRetention
       ? (() => {
           const shownChapter = dueRetention.doneToday && dueRetention.doneChapter
@@ -270,15 +167,10 @@ export function Dashboard() {
             : dueRetention.chapter;
           const metaText = dueRetention.doneToday
             ? `Tested today (${dueRetention.subject} ${dueRetention.masteredCount}/${dueRetention.totalChapters}) · Next: ${dueRetention.chapter.topic}`
-            : `Mastered ${dueRetention.subject} (${dueRetention.masteredCount}/${dueRetention.totalChapters}) · ${
-                dueRetention.chapter.lastTestedDate
-                  ? `Last ${dueRetention.chapter.lastTestedDate}`
-                  : 'Never tested'
-              } · rotating oldest first`;
+            : `Mastered ${dueRetention.subject} (${dueRetention.masteredCount}/${dueRetention.totalChapters}) · rotating oldest first`;
           return [
             {
               title: `Chapterwise Test · ${shownChapter.topic}`,
-              mins: 10,
               meta: metaText,
               done: dueRetention.doneToday,
               cta: dueRetention.doneToday ? 'Retake' : 'Start Test',
@@ -287,17 +179,19 @@ export function Dashboard() {
           ];
         })()
       : []),
-    {
-      title: 'Topic Practice Drill',
-      mins: drillMin,
-      meta: `${solvedToday} / ${qTarget} Qs solved today`,
-      done: solvedToday >= qTarget,
-      cta: solvedToday >= qTarget ? 'More Qs' : 'Practice',
-      to: '/practice',
-    },
+    ...(qPlan.currentWeeklyDue?.isDue
+      ? [
+          {
+            title: `Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`,
+            meta: `${qPlan.currentWeeklyDue.chapters.join(', ')} · 25 type-balanced Qs`,
+            done: Boolean(qPlan.currentWeeklyDue.doneDate),
+            cta: 'Start Test',
+            to: `/mocks?tab=chapter&weekly=1&prefix=${encodeURIComponent(qPlan.currentWeeklyDue.testIdPrefix)}&title=${encodeURIComponent(`Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`)}&chapters=${encodeURIComponent(qPlan.currentWeeklyDue.chapters.join('||'))}&autostart=1`,
+          },
+        ]
+      : []),
     {
       title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
-      mins: mockMin,
       meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
       done: mockHistory.some(
         (m) =>
@@ -310,26 +204,17 @@ export function Dashboard() {
       cta: 'Start Mock',
       to: '/mocks',
     },
-    ...(qPlan.currentWeeklyDue?.isDue
+    ...(dueShadows > 0 || dueOws > 0
       ? [
           {
-            title: `Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`,
-            mins: 18,
-            meta: `${qPlan.currentWeeklyDue.chapters.join(', ')} · 25 type-balanced Qs`,
-            done: Boolean(qPlan.currentWeeklyDue.doneDate),
-            cta: 'Start Test',
-            to: `/mocks?tab=chapter&weekly=1&prefix=${encodeURIComponent(qPlan.currentWeeklyDue.testIdPrefix)}&title=${encodeURIComponent(`Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`)}&chapters=${encodeURIComponent(qPlan.currentWeeklyDue.chapters.join('||'))}&autostart=1`,
+            title: 'Revise Due Mistakes & OWS',
+            meta: `${dueShadows} mistake${dueShadows === 1 ? '' : 's'} due · ${dueOws} OWS due`,
+            done: false,
+            cta: 'Revise',
+            to: dueShadows > 0 ? '/mistakes' : '/ows',
           },
         ]
       : []),
-    {
-      title: 'Speed Math & Qualifying Touch',
-      mins: qualMin,
-      meta: 'Calc blitz, DEST typing, or Computer drill',
-      done: false,
-      cta: 'Open Speed',
-      to: '/speed',
-    },
   ];
 
   const doneCount = steps.filter((s) => s.done).length;
@@ -568,40 +453,24 @@ export function Dashboard() {
             </div>
           </section>
 
-          {/* Unified Today's Study Plan */}
+          {/* Unified Today's Study Plan (synced directly to Quant Mastery Roadmap) */}
           <section className="studio-card overflow-hidden">
             <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
                   <p className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
-                    {doneCount} of {steps.length} done · {dailyHours}h daily plan
+                    {doneCount} of {steps.length} done · {qPlan.spec.shortLabel} track ({qPlan.spec.qsPerDay} Qs/day)
                   </p>
                 </div>
-                <div
-                  className="inline-flex rounded-lg border p-0.5"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-                  role="group"
-                  aria-label="Daily study hours"
+                <button
+                  type="button"
+                  onClick={() => navigate('/quant-plan')}
+                  className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
                 >
-                  {([2, 4, 6] as DailyHours[]).map((h) => {
-                    const active = dailyHours === h;
-                    return (
-                      <button
-                        key={h}
-                        type="button"
-                        onClick={() => setDailyHours(h)}
-                        className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
-                        style={{
-                          backgroundColor: active ? 'var(--accent)' : 'transparent',
-                          color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {h}h
-                      </button>
-                    );
-                  })}
-                </div>
+                  Roadmap
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </button>
               </div>
 
               <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
@@ -639,9 +508,6 @@ export function Dashboard() {
                       <div className="min-w-0">
                         <div className="text-[13.5px] font-semibold leading-snug">
                           {s.title}
-                          <span className="tabular-nums ml-1.5 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                            · {s.mins}m
-                          </span>
                         </div>
                         <div className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                           {s.meta}
@@ -662,146 +528,24 @@ export function Dashboard() {
                 );
               })}
             </div>
-          </section>
 
-          {/* Quant Mastery Roadmap Snapshot Card */}
-          <section className="studio-card overflow-hidden p-5 sm:px-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[14.5px] font-bold tracking-tight">Quant Mastery Roadmap</h2>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                  >
-                    Rank {qPlan.rank.level} · {qPlan.rank.title}
-                  </span>
-                </div>
-                <p className="mt-1 tabular-nums text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  {qPlan.activeChapter ? (
-                    <>
-                      Active: <strong style={{ color: 'var(--text)' }}>{qPlan.activeChapter.topic}</strong>
-                      {' · '}Due <strong style={{ color: 'var(--text)' }}>{formatShortDate(qPlan.activeChapter.deadlineDate)}</strong>
-                      {' · '}Today&apos;s target {qPlan.dailyMissionQs} Qs
-                    </>
-                  ) : (
-                    'All 26 Quant chapters mastered — maintain via full mocks!'
-                  )}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('/quant-plan')}
-                className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
-              >
-                Open Plan
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mt-3 flex items-center gap-3">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                <div
-                  className="h-full rounded-full transition-[width] duration-500"
-                  style={{
-                    width: `${Math.round((qPlan.masteredCount / Math.max(1, qPlan.totalChapters)) * 100)}%`,
-                    background: 'linear-gradient(90deg, var(--accent), var(--success))',
-                  }}
-                />
-              </div>
-              <span className="shrink-0 tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-                {qPlan.masteredCount}/26 ch · Done {formatShortDate(qPlan.projectedFinishDate)} ({qPlan.totalDays}d) · {qPlan.examMarginDays}d for mocks
+            {/* Quiet Quant Roadmap Footer Bar */}
+            <button
+              type="button"
+              onClick={() => navigate('/quant-plan')}
+              className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 text-left text-[11.5px] transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+              style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+            >
+              <span className="tabular-nums">
+                <strong style={{ color: 'var(--text)' }}>Rank {qPlan.rank.level} · {qPlan.rank.title}</strong>
+                {' · '}
+                {qPlan.masteredCount}/26 Quant ch
               </span>
-            </div>
+              <span className="tabular-nums font-semibold" style={{ color: 'var(--success)' }}>
+                Done {formatShortDate(qPlan.projectedFinishDate)} ({qPlan.totalDays}d) · {qPlan.examMarginDays}d for mocks →
+              </span>
+            </button>
           </section>
-
-          {/* Compact Smart Revision Plan */}
-          {revisionItems.length > 0 && (
-            <section className="studio-card overflow-hidden">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
-                <h2 className="text-[13.5px] font-bold tracking-tight">Smart Revision Plan</h2>
-                <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                  Auto-prioritized
-                </span>
-              </div>
-              <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                {revisionItems.map((it) => (
-                  <button
-                    key={it.label}
-                    type="button"
-                    onClick={() => navigate(it.to)}
-                    className="group flex flex-col justify-between gap-2.5 p-4 text-left transition-colors hover:bg-[var(--surface-hover)]"
-                  >
-                    <div className="space-y-1">
-                      <div className="text-[13px] font-semibold leading-snug">{it.label}</div>
-                      <div className="text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
-                        {it.meta}
-                      </div>
-                    </div>
-                    <span
-                      className="inline-flex items-center gap-1 text-xs font-semibold"
-                      style={{
-                        color:
-                          it.tone === 'warn'
-                            ? 'var(--warning)'
-                            : it.tone === 'ok'
-                              ? 'var(--success)'
-                              : 'var(--accent)',
-                      }}
-                    >
-                      {it.cta}
-                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Live Weak-Topic Radar */}
-          {weakTopics.length > 0 && (
-            <section className="studio-card overflow-hidden">
-              <h2 className="border-b border-[var(--border)] px-5 py-3 text-[13.5px] font-bold tracking-tight">
-                Weak-Topic Radar
-              </h2>
-              <div className="divide-y divide-[var(--border)]">
-                {weakTopics.map((wt) => (
-                  <div
-                    key={`${wt.subject}-${wt.topic}`}
-                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-xs transition-colors hover:bg-[var(--surface-hover)]"
-                  >
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="truncate text-[13px] font-semibold">{wt.topic}</div>
-                      <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-                          <div
-                            className="bar-grow-x h-full rounded-full"
-                            style={{
-                              width: `${wt.acc}%`,
-                              backgroundColor: wt.acc >= 75 ? 'var(--success)' : wt.acc >= 50 ? 'var(--warning)' : 'var(--danger)',
-                            }}
-                          />
-                        </div>
-                        <span className="tabular-nums truncate" style={{ color: 'var(--text-muted)' }}>
-                          {wt.subject} · {wt.acc}% · {wt.avgSec}s/Q
-                        </span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigate(
-                          `/practice?subject=${encodeURIComponent(wt.subject)}&topic=${encodeURIComponent(wt.topic)}`
-                        )
-                      }
-                      className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      Drill 10 Qs →
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
         </div>
 
         {/* Right Glanceable Column */}
@@ -1005,48 +749,14 @@ export function Dashboard() {
             </div>
             <div className="p-4">
               <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                Topics mastered
+                Quant chapters
               </div>
               <div className="font-display tabular-nums mt-1.5 text-[22px] font-bold leading-none">
-                <CountUp value={mastered} /> <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {totalPats}</span>
+                <CountUp value={qPlan.masteredCount} /> <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ 26</span>
               </div>
               <div className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {dueShadows} due mistakes
               </div>
-            </div>
-          </section>
-
-          {/* Clean Hairline-Divided Quick Jump List */}
-          <section className="studio-card overflow-hidden">
-            <h3
-              className="border-b px-4 py-2.5 text-xs font-semibold"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-            >
-              Quick jump
-            </h3>
-            <div className="divide-y divide-[var(--border)]">
-              {[
-                { label: 'Topic Practice', meta: <>
-                    <span className="cgl-pyq">CGL PYQ</span> + Pinnacle + All Subjects
-                  </>, to: '/practice' },
-                { label: 'Daily Ranked Mock', meta: `${tierMode === 'T2' ? 'Tier-2' : 'Tier-1 · 15m/section'} timed test`, to: '/mocks' },
-                { label: 'Blackbook OWS', meta: 'Daily vocab active recall', to: '/ows' },
-              ].map((q) => (
-                <button
-                  key={q.to}
-                  type="button"
-                  onClick={() => navigate(q.to)}
-                  className="group flex w-full items-center justify-between gap-2 px-4 py-3 text-left transition-colors hover:bg-[var(--surface-hover)]"
-                >
-                  <div>
-                    <div className="text-[13px] font-semibold">{q.label}</div>
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {q.meta}
-                    </div>
-                  </div>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-                </button>
-              ))}
             </div>
           </section>
         </div>
