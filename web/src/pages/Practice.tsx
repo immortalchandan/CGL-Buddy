@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Flame,
   Lightbulb,
   Play,
   RotateCcw,
@@ -743,51 +744,107 @@ export function PracticePage() {
     );
   }
 
-  // ---------------- ACTIVE QUESTION VIEW (TRUE ZEN FOCUS MODE) ----------------
+  // ---------------- ACTIVE QUESTION VIEW (STUDIO ZEN FOCUS MODE) ----------------
   if (active && currentQ) {
     const progressPct = Math.round(((idx + (picked !== null ? 1 : 0)) / Math.max(1, queue.length)) * 100);
     const isStarred = starredIds.includes(currentQ.id);
     const isCorrect = picked === currentQ.ans;
     const isFast = isCorrect && elapsed <= 25;
+    const sessionRight = results.filter((r) => r.correct).length;
+    const sessionWrong = results.length - sessionRight;
+    const sessionScore = sessionRight * 2 - sessionWrong * 0.5;
+    const sessionAcc = results.length > 0 ? Math.round((sessionRight / results.length) * 100) : null;
+    const recentDots = results.slice(-14);
+    const paceColor =
+      picked !== null
+        ? isCorrect && elapsed <= 25
+          ? 'var(--success)'
+          : elapsed > 36
+            ? 'var(--warning)'
+            : 'var(--text-secondary)'
+        : elapsed > 36
+          ? 'var(--warning)'
+          : elapsed > 25
+            ? 'var(--text-secondary)'
+            : 'var(--success)';
 
     return (
       <div
         className="fixed inset-0 z-50 flex flex-col overflow-y-auto"
-        style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
+        style={{
+          backgroundColor: 'var(--bg)',
+          backgroundImage:
+            'radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-bg), transparent 72%)',
+          color: 'var(--text)',
+        }}
       >
-        {/* Hairline progress rail pinned at very top edge */}
-        <div className="sticky top-0 z-20 h-[2.5px] w-full shrink-0" style={{ backgroundColor: 'var(--surface-2)' }}>
+        {/* Hairline animated progress rail pinned at very top edge */}
+        <div className="sticky top-0 z-20 h-[3px] w-full shrink-0" style={{ backgroundColor: 'var(--surface-2)' }}>
           <div
             className="h-full transition-[width] duration-300"
-            style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
+            style={{
+              width: `${progressPct}%`,
+              background: 'linear-gradient(90deg, var(--accent), var(--success))',
+            }}
           />
         </div>
 
-        {/* Ultra-minimal Zen header */}
+        {/* Clean Minimal Studio Header */}
         <header
-          className="sticky top-[2.5px] z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-6"
-          style={{ backgroundColor: 'var(--bg)' }}
+          className="sticky top-[3px] z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-6"
+          style={{ backdropFilter: 'blur(8px)' }}
         >
           <button
             type="button"
             onClick={finishEarly}
-            className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+            className="btn-subtle inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Stop Practice
           </button>
 
-          <span
-            className="font-mono text-xs font-semibold tabular-nums"
-            style={{ color: 'var(--text-muted)' }}
+          <div
+            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface)',
+              color: 'var(--text-secondary)',
+            }}
           >
-            {idx + 1} / {queue.length}
-          </span>
+            <span className="font-mono" style={{ color: 'var(--text)' }}>
+              {String(idx + 1).padStart(2, '0')} / {queue.length}
+            </span>
+            {sessionAcc !== null && (
+              <>
+                <span className="opacity-35" aria-hidden="true">·</span>
+                <span style={{ color: sessionAcc >= 80 ? 'var(--success)' : sessionAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}>
+                  {sessionAcc}%
+                </span>
+              </>
+            )}
+            {streak >= 2 && (
+              <>
+                <span className="opacity-35" aria-hidden="true">·</span>
+                <span
+                  className="inline-flex items-center gap-0.5 font-bold"
+                  style={{ color: 'var(--warning)' }}
+                >
+                  <Flame className="h-3 w-3" aria-hidden="true" />
+                  {streak}
+                </span>
+              </>
+            )}
+          </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <span
-              className="mr-1 font-mono text-[11px] tabular-nums"
-              style={{ color: elapsed > 36 && picked === null ? 'var(--warning)' : 'var(--text-muted)' }}
+              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-bold tabular-nums transition-colors"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--surface)',
+                color: paceColor,
+              }}
+              title="Time on this question (target <= 36s)"
             >
               {elapsed.toFixed(0)}s
             </span>
@@ -795,11 +852,15 @@ export function PracticePage() {
               <button
                 type="button"
                 onClick={() => setShowHint((v) => !v)}
-                className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-xl border"
                 aria-label="Toggle shortcut hint"
                 aria-pressed={showHint}
                 title="Hint (H)"
-                style={showHint ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : { color: 'var(--text-muted)' }}
+                style={{
+                  borderColor: showHint ? 'var(--accent)' : 'var(--border)',
+                  backgroundColor: showHint ? 'var(--accent-bg)' : 'var(--surface)',
+                  color: showHint ? 'var(--accent)' : 'var(--text-muted)',
+                }}
               >
                 <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -819,11 +880,15 @@ export function PracticePage() {
                   shortcut: currentQ.shortcut,
                 })
               }
-              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-xl border"
               aria-label={isStarred ? 'Remove star' : 'Star question'}
               aria-pressed={isStarred}
               title={isStarred ? 'Starred (S)' : 'Star (S)'}
-              style={{ color: isStarred ? 'var(--warning)' : 'var(--text-muted)' }}
+              style={{
+                borderColor: isStarred ? 'var(--warning)' : 'var(--border)',
+                backgroundColor: isStarred ? 'var(--warning-bg)' : 'var(--surface)',
+                color: isStarred ? 'var(--warning)' : 'var(--text-muted)',
+              }}
             >
               <Star
                 className="h-3.5 w-3.5"
@@ -834,34 +899,73 @@ export function PracticePage() {
           </div>
         </header>
 
-        {/* Centered Calm Question Canvas */}
-        <main className="mx-auto flex w-full max-w-[700px] flex-1 flex-col justify-center px-5 pb-12 pt-4 sm:px-6">
-          <div key={currentQ.id} className="tab-panel-enter space-y-6">
+        {/* Centered Elevated Studio Question Card */}
+        <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-center px-4 pb-10 pt-3 sm:px-6">
+          <section
+            key={currentQ.id}
+            className="tab-panel-enter studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-8 sm:pl-9"
+          >
+            <span
+              className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3.5px] rounded-r-full"
+              style={{
+                background:
+                  picked === null
+                    ? 'linear-gradient(180deg, var(--accent), var(--accent-soft, var(--accent)))'
+                    : isCorrect
+                      ? 'var(--success)'
+                      : 'var(--danger)',
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Quiet Eyebrow Metadata + Live Score (zero extra buttons) */}
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <span
+                className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.06em]"
+                style={{ color: 'var(--accent)' }}
+              >
+                {currentQ.topic}
+                {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
+                {currentQ.year ? ` · ${currentQ.year}` : ''}
+              </span>
+              {results.length > 0 && (
+                <span
+                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
+                  style={{
+                    backgroundColor: sessionScore >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
+                    color: sessionScore >= 0 ? 'var(--success)' : 'var(--danger)',
+                  }}
+                >
+                  {sessionScore >= 0 ? `+${sessionScore.toFixed(1)}` : sessionScore.toFixed(1)} pts
+                </span>
+              )}
+            </div>
+
             {showHint && currentQ.shortcut && picked === null && (
               <div
-                className="reveal-pop rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
+                className="reveal-pop mb-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
                 style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
               >
-                <strong style={{ color: 'var(--accent)' }}>Hint: </strong>
+                <strong style={{ color: 'var(--accent)' }}>Shortcut: </strong>
                 {renderMathText(currentQ.shortcut)}
               </div>
             )}
 
             <p
-              className="text-[17px] font-medium leading-[1.7] tracking-[-0.005em] sm:text-[19px]"
+              className="text-[16.5px] font-semibold leading-[1.68] tracking-[-0.006em] sm:text-[18.5px]"
               style={{ textWrap: 'pretty', color: 'var(--text)' }}
             >
               {renderMathText(currentQ.q)}
             </p>
 
-            {/* Clean Full-Width Options (right-click to cross out) */}
-            <div className="space-y-3">
+            {/* Tactile Full-Width Option Cards */}
+            <div className="mt-6 space-y-2.5">
               {currentQ.opts.map((opt, oi) => {
                 const isSelected = picked === oi;
                 const isRight = oi === currentQ.ans;
                 const isElim = picked === null && eliminatedOpts.includes(oi);
                 let border = 'var(--border)';
-                let bg = 'var(--surface)';
+                let bg = 'var(--bg)';
                 if (picked !== null) {
                   if (isRight) {
                     border = 'var(--success)';
@@ -884,7 +988,7 @@ export function PracticePage() {
                         prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
                       );
                     }}
-                    className={`option-row flex min-h-[52px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-colors ${
+                    className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-all ${
                       picked !== null && (isRight || isSelected) ? 'answer-pop' : ''
                     }`}
                     style={{
@@ -895,38 +999,53 @@ export function PracticePage() {
                     }}
                   >
                     <span
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-[11.5px] font-bold transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
                       style={{
-                        borderColor: picked !== null && isRight ? 'var(--success)' : 'var(--border)',
-                        backgroundColor: 'var(--surface-2)',
-                        color: picked !== null && isRight ? 'var(--success)' : 'var(--text-secondary)',
+                        borderColor:
+                          picked !== null && isRight
+                            ? 'var(--success)'
+                            : picked !== null && isSelected
+                              ? 'var(--danger)'
+                              : 'var(--border)',
+                        backgroundColor:
+                          picked !== null && isRight
+                            ? 'var(--success-bg)'
+                            : picked !== null && isSelected
+                              ? 'var(--danger-bg)'
+                              : 'var(--surface-2)',
+                        color:
+                          picked !== null && isRight
+                            ? 'var(--success)'
+                            : picked !== null && isSelected
+                              ? 'var(--danger)'
+                              : 'var(--text-secondary)',
                       }}
                     >
                       {OPTION_KEYS[oi] ?? oi + 1}
                     </span>
-                    <span className={`min-w-0 flex-1 leading-snug ${isElim ? 'line-through' : ''}`}>
+                    <span className={`min-w-0 flex-1 font-medium leading-snug ${isElim ? 'line-through' : ''}`}>
                       {renderMathText(opt)}
                     </span>
-                    {picked !== null && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
-                    {picked !== null && isSelected && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                    {picked !== null && isRight && <CheckCircle2 className="h-4.5 w-4.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                    {picked !== null && isSelected && !isRight && <XCircle className="h-4.5 w-4.5 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
 
-            {/* Post-Answer Feedback + Solution */}
+            {/* Post-Answer Dopamine Feedback + Solution */}
             {picked !== null && (
-              <div className="space-y-3 pt-2">
+              <div className="reveal-pop mt-5 space-y-3 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <span
-                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
+                      className="inline-flex items-center gap-1 rounded-full px-3 py-1"
                       style={{
                         backgroundColor: isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)',
                         color: isCorrect ? 'var(--success)' : 'var(--danger)',
                       }}
                     >
-                      {isCorrect ? 'Correct · +2.0' : 'Missed · Added to Mistake Vault'}
+                      {isCorrect ? 'Correct · +2.0' : 'Missed · −0.5 · Saved to Mistakes'}
                     </span>
                     {isFast && (
                       <span
@@ -934,17 +1053,26 @@ export function PracticePage() {
                         style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                       >
                         <Zap className="h-3 w-3" aria-hidden="true" />
-                        {elapsed.toFixed(1)}s
+                        Fast · {elapsed.toFixed(1)}s
+                      </span>
+                    )}
+                    {isCorrect && streak >= 3 && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
+                        style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                      >
+                        <Flame className="h-3 w-3" aria-hidden="true" />
+                        {streak} in a row
                       </span>
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                    className="btn-cta group inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
                   >
-                    {idx + 1 >= queue.length ? 'View Summary' : 'Next'}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -982,7 +1110,7 @@ export function PracticePage() {
                       type="text"
                       maxLength={240}
                       aria-label="Personal note for this question"
-                      placeholder="My note / trick…"
+                      placeholder="Quick trick or note…"
                       value={questionNotes[currentQ.id] ?? ''}
                       onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
                       className="input-studio w-full px-3 py-2 text-xs"
@@ -991,7 +1119,30 @@ export function PracticePage() {
                 )}
               </div>
             )}
-          </div>
+          </section>
+
+          {/* Subtle Session Rhythm Dots (motivates keeping the green streak alive) */}
+          {recentDots.length > 0 && (
+            <div className="mt-4 flex items-center justify-center gap-1.5" aria-label={`Last ${recentDots.length} answers in this session`}>
+              {recentDots.map((r, di) => (
+                <span
+                  key={di}
+                  className="h-2 w-2 rounded-full transition-transform"
+                  title={`${r.correct ? 'Right' : 'Wrong'} · ${r.sec.toFixed(1)}s`}
+                  style={{
+                    backgroundColor: !r.correct ? 'var(--danger)' : r.sec <= 25 ? 'var(--success)' : 'var(--accent)',
+                    opacity: di === recentDots.length - 1 ? 1 : 0.72,
+                    transform: di === recentDots.length - 1 ? 'scale(1.25)' : 'scale(1)',
+                  }}
+                />
+              ))}
+              {bestStreak >= 2 && (
+                <span className="ml-2 text-[10.5px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  Best {bestStreak}
+                </span>
+              )}
+            </div>
+          )}
         </main>
       </div>
     );
