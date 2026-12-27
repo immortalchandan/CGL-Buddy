@@ -706,7 +706,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (plan.chapterDays && typeof plan.chapterDays === 'object') {
       for (const [k, v] of Object.entries(plan.chapterDays)) {
         const n = Math.round(Number(v));
-        if (k && Number.isFinite(n) && n >= 1 && n <= 45) cleanDays[k] = n;
+        if (k && Number.isFinite(n) && n >= 1 && n <= 30) cleanDays[k] = n;
       }
     }
     const clean: QuantPlanConfig = {

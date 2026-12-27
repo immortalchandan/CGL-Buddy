@@ -99,7 +99,7 @@ export function QuantPlanPage() {
   };
 
   const adjustChapterDays = (topic: string, nextDays: number, recommendedDays: number) => {
-    const clamped = Math.max(1, Math.min(45, Math.round(nextDays)));
+    const clamped = Math.max(1, Math.min(30, Math.round(nextDays)));
     const nextMap: Record<string, number> = { ...(plan.config.chapterDays ?? {}) };
     if (clamped === recommendedDays) delete nextMap[topic];
     else nextMap[topic] = clamped;
@@ -565,7 +565,9 @@ export function QuantPlanPage() {
                       {' · '}
                       <span className="whitespace-nowrap tabular-nums">{ph.totalQs.toLocaleString()} Qs ({phPct}%)</span>
                       {' · '}
-                      <span className="whitespace-nowrap">+{ph.bufferDays}d buffer</span>
+                      <span className="whitespace-nowrap">
+                        {ph.bufferDays > 0 ? `+${ph.bufferDays}d buffer` : 'No buffer'}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -709,7 +711,7 @@ export function QuantPlanPage() {
                               <button
                                 type="button"
                                 aria-label={`Increase fixed days for ${ch.topic}`}
-                                disabled={ch.daysAllocated >= 45}
+                                disabled={ch.daysAllocated >= 30}
                                 onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated + 1, ch.recommendedDays)}
                                 className="px-2 py-1 text-xs font-bold disabled:opacity-35 hover:bg-[var(--surface-hover)]"
                               >

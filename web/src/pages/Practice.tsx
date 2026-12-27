@@ -131,7 +131,6 @@ export function PracticePage() {
   const [chapterQuery, setChapterQuery] = useState('');
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [masteryFilter, setMasteryFilter] = useState<'all' | 'active' | 'mastered' | 'untouched'>('all');
-  const [setSize, setSetSize] = useState<10 | 20 | 0>(10);
   const [queueMode, setQueueMode] = useState<'unseen' | 'serial' | 'wrong'>('unseen');
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
@@ -468,7 +467,7 @@ export function PracticePage() {
         orderedPool = wrong;
       }
     }
-    const chosen = setSize > 0 ? orderedPool.slice(0, setSize) : orderedPool;
+    const chosen = orderedPool;
     setSessionLabel(label);
     setTypeFilter(effectiveType);
     setQueue(chosen);
@@ -772,11 +771,10 @@ export function PracticePage() {
           <button
             type="button"
             onClick={finishEarly}
-            className="btn-ghost inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold"
-            style={{ color: 'var(--text-secondary)' }}
+            className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            End
+            Stop Practice
           </button>
 
           <span
@@ -1189,31 +1187,6 @@ export function PracticePage() {
                     }}
                   >
                     {label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              className="inline-flex rounded-lg border p-0.5"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-              role="group"
-              aria-label="Session length"
-            >
-              {([10, 20, 0] as const).map((n) => {
-                const on = setSize === n;
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setSetSize(n)}
-                    className="touch-seg rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
-                    style={{
-                      backgroundColor: on ? 'var(--surface)' : 'transparent',
-                      color: on ? 'var(--text)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {n === 0 ? 'All' : `${n} Qs`}
                   </button>
                 );
               })}

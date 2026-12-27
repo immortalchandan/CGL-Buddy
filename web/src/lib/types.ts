@@ -63,7 +63,7 @@ export type QuantPlanPace = 'sprint' | 'standard' | 'steady';
 export interface QuantPlanConfig {
   startDate: string; // YYYY-MM-DD (IST)
   pace: QuantPlanPace;
-  /** Optional user-fixed day count overrides per chapter topic (1..45). */
+  /** Optional user-fixed day count overrides per chapter topic (1..30). */
   chapterDays?: Record<string, number>;
 }
 

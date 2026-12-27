@@ -28,27 +28,27 @@ export interface PaceSpec {
 export const PACE_SPECS: Record<QuantPlanPace, PaceSpec> = {
   sprint: {
     id: 'sprint',
-    label: '13-Week Sprint',
-    shortLabel: 'Sprint',
-    qsPerDay: 100,
-    bufferDaysPerPhase: 1,
-    tagline: 'Full-time prep · 100 Qs/day · 1 buffer day/phase',
+    label: 'All-In Track',
+    shortLabel: 'All-In',
+    qsPerDay: 140,
+    bufferDaysPerPhase: 0,
+    tagline: 'Zero slack · 140 Qs/day · intense exam sprint',
   },
   standard: {
     id: 'standard',
-    label: '19-Week Standard',
-    shortLabel: 'Standard',
-    qsPerDay: 65,
-    bufferDaysPerPhase: 2,
-    tagline: 'Balanced default · 65 Qs/day · built-in revision buffer',
+    label: 'Serious Track',
+    shortLabel: 'Serious',
+    qsPerDay: 100,
+    bufferDaysPerPhase: 0,
+    tagline: 'Recommended · 100 Qs/day · zero buffer days',
   },
   steady: {
     id: 'steady',
-    label: '25-Week Steady',
-    shortLabel: 'Steady',
-    qsPerDay: 45,
-    bufferDaysPerPhase: 2,
-    tagline: 'College / job friendly · 45 Qs/day · relaxed margins',
+    label: 'Firm Track',
+    shortLabel: 'Firm',
+    qsPerDay: 80,
+    bufferDaysPerPhase: 1,
+    tagline: 'Tight daily minimum · 80 Qs/day · 1 buffer day/phase',
   },
 };
 
@@ -61,15 +61,15 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** Pedagogical 26-chapter order grouped into 6 progressive SSC CGL phases. */
+/** Pedagogical 26-chapter order grouped into 6 progressive SSC CGL phases (Train first). */
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
   {
     phase: 1,
-    title: 'Phase 1 · Percentage Core',
-    shortTitle: 'Percentage Core',
+    title: 'Phase 1 · Train & Percentage Core',
+    shortTitle: 'Train & % Core',
     badgeName: 'Foundation Unlocked',
-    rationale: 'Percentage drives Profit & Loss, Discount, CI, Ratio, and DI — lock it first.',
-    chapters: ['Percentage', 'Profit & Loss', 'Discount'],
+    rationale: 'Kick off with Train (active now), then lock Percentage, Profit & Loss, and Discount.',
+    chapters: ['Train', 'Percentage', 'Profit & Loss', 'Discount'],
   },
   {
     phase: 2,
@@ -92,13 +92,12 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     title: 'Phase 3 · Rates, Work & Motion',
     shortTitle: 'Work & Motion',
     badgeName: 'Motion Master',
-    rationale: 'Train and Boat build relative speed intuition before high-yield Race problems.',
+    rationale: 'Stack Average, Time & Work, Pipes, Distance, Boat, and Race back-to-back.',
     chapters: [
       'Average',
       'Time & Work',
       'Pipe & Cistern',
       'Time & Distance',
-      'Train',
       'Boat & Stream',
       'Race & Circular Motion',
     ],
@@ -224,9 +223,9 @@ export interface RankTier {
 
 const RANK_TIERS: ReadonlyArray<RankTier> = [
   { level: 1, title: 'Recruit', minMastered: 0, nextMin: 1 },
-  { level: 2, title: 'Foundation Builder', minMastered: 1, nextMin: 3 },
-  { level: 3, title: 'Commercial Ace', minMastered: 3, nextMin: 10 },
-  { level: 4, title: 'Motion Master', minMastered: 10, nextMin: 17 },
+  { level: 2, title: 'Foundation Builder', minMastered: 1, nextMin: 4 },
+  { level: 3, title: 'Commercial Ace', minMastered: 4, nextMin: 11 },
+  { level: 4, title: 'Motion Master', minMastered: 11, nextMin: 17 },
   { level: 5, title: 'Number Tactician', minMastered: 17, nextMin: 20 },
   { level: 6, title: 'Advance Specialist', minMastered: 20, nextMin: 26 },
   { level: 7, title: 'Quant Master', minMastered: 26, nextMin: null },
@@ -339,7 +338,7 @@ export function computeQuantPlan(opts: {
       const isMastered = autoMastered || manualMastered;
       const recommendedDays = Math.max(1, Math.ceil(count / spec.qsPerDay));
       const rawCustom = Number(config.chapterDays?.[topic]);
-      const isCustomDays = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 45;
+      const isCustomDays = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 30;
       const daysAllocated = isCustomDays ? Math.round(rawCustom) : recommendedDays;
       const qsPerDayForChapter = Math.max(1, Math.ceil(count / Math.max(1, daysAllocated)));
       const startDate = cursor;
@@ -390,8 +389,8 @@ export function computeQuantPlan(opts: {
       if (isMastered) phaseMastered += 1;
     }
 
-    // Add built-in revision/buffer days at end of phase (absorbs real-life missed days)
-    const phaseEnd = addDaysIso(cursor, spec.bufferDaysPerPhase - 1);
+    // Add optional revision/buffer days at end of phase (0 on All-In & Serious tracks)
+    const phaseEnd = spec.bufferDaysPerPhase > 0 ? addDaysIso(cursor, spec.bufferDaysPerPhase - 1) : addDaysIso(cursor, -1);
     cursor = addDaysIso(phaseEnd, 1);
 
     const bossTestIdPrefix = `PHTST-QUANT-P${bp.phase}`;
