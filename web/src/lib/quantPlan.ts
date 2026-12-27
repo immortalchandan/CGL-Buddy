@@ -165,6 +165,7 @@ export interface PlannedChapter {
   topic: string;
   totalQs: number;
   solvedQs: number;
+  remainingQs: number;
   pct: number;
   autoMastered: boolean;
   manualMastered: boolean;
@@ -245,6 +246,9 @@ export interface ComputedQuantPlan {
   totalChapters: number;
   masteredCount: number;
   projectedFinishDate: string;
+  baselineFinishDate: string;
+  daysSavedByProgress: number;
+  autoShiftedDays: number;
   totalDays: number;
   totalWeeks: number;
   examMarginDays: number;
@@ -315,10 +319,26 @@ export function computeQuantPlan(opts: {
     solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
   }
 
-  let cursor = config.startDate;
+  // Live anchor: never lets unmastered deadlines rot in the past (waits on 28 Dec before start, shifts to today after)
+  const anchor = opts.todayStr > config.startDate ? opts.todayStr : config.startDate;
+  let baselineDays = 0;
+  for (const bp of QUANT_PHASES) {
+    for (const topic of bp.chapters) {
+      const count = CHAPTER_COUNT_MAP.get(topic) ?? 80;
+      const rawCustom = Number(config.chapterDays?.[topic]);
+      const isCustom = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 30;
+      baselineDays += isCustom ? Math.round(rawCustom) : Math.max(1, Math.ceil(count / spec.qsPerDay));
+    }
+    baselineDays += spec.bufferDaysPerPhase;
+  }
+  const baselineFinishDate = addDaysIso(config.startDate, Math.max(0, baselineDays - 1));
+
+  let cursor = anchor;
   let order = 0;
   let totalQs = 0;
   let totalSolvedQs = 0;
+  let liveUnmasteredDays = 0;
+  let lastActiveFinishDate: string | null = null;
   const phases: PlannedPhase[] = [];
   const allChapters: PlannedChapter[] = [];
 
@@ -328,6 +348,7 @@ export function computeQuantPlan(opts: {
     let phaseQs = 0;
     let phaseSolved = 0;
     let phaseMastered = 0;
+    let phaseHasRemaining = false;
 
     for (const topic of bp.chapters) {
       order += 1;
@@ -337,16 +358,27 @@ export function computeQuantPlan(opts: {
       const autoMastered = count > 0 && solved / count >= 0.8;
       const manualMastered = Boolean(opts.patternStats?.[chapterMasteryKey('Quant', topic)]?.mastered);
       const isMastered = autoMastered || manualMastered;
-      const recommendedDays = Math.max(1, Math.ceil(count / spec.qsPerDay));
+      const remainingQs = isMastered ? 0 : Math.max(0, count - solved);
       const rawCustom = Number(config.chapterDays?.[topic]);
       const isCustomDays = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 30;
-      const daysAllocated = isCustomDays ? Math.round(rawCustom) : recommendedDays;
-      const qsPerDayForChapter = Math.max(1, Math.ceil(count / Math.max(1, daysAllocated)));
-      const startDate = cursor;
-      const deadlineDate = addDaysIso(cursor, daysAllocated - 1);
-      cursor = addDaysIso(deadlineDate, 1);
 
-      const daysRemaining = diffDaysIso(opts.todayStr, deadlineDate);
+      // Auto-adjust: mastered chapters consume 0 forward days; partial chapters shrink remaining days dynamically
+      const recommendedDays = isMastered ? 0 : Math.max(1, Math.ceil(remainingQs / spec.qsPerDay));
+      const daysAllocated = isMastered ? 0 : isCustomDays ? Math.round(rawCustom) : recommendedDays;
+      const qsPerDayForChapter = isMastered ? 0 : Math.max(1, Math.ceil(remainingQs / Math.max(1, daysAllocated)));
+
+      let startDate = cursor;
+      let deadlineDate = cursor;
+      if (!isMastered) {
+        phaseHasRemaining = true;
+        startDate = cursor;
+        deadlineDate = addDaysIso(cursor, daysAllocated - 1);
+        cursor = addDaysIso(deadlineDate, 1);
+        liveUnmasteredDays += daysAllocated;
+        lastActiveFinishDate = deadlineDate;
+      }
+
+      const daysRemaining = isMastered ? 0 : diffDaysIso(opts.todayStr, deadlineDate);
       const status: ChapterStatus = isMastered
         ? 'mastered'
         : daysRemaining < 0
@@ -366,6 +398,7 @@ export function computeQuantPlan(opts: {
         topic,
         totalQs: count,
         solvedQs: solved,
+        remainingQs,
         pct,
         autoMastered,
         manualMastered,
@@ -390,9 +423,18 @@ export function computeQuantPlan(opts: {
       if (isMastered) phaseMastered += 1;
     }
 
-    // Add optional revision/buffer days at end of phase (0 on All-In & Serious tracks)
-    const phaseEnd = spec.bufferDaysPerPhase > 0 ? addDaysIso(cursor, spec.bufferDaysPerPhase - 1) : addDaysIso(cursor, -1);
-    cursor = addDaysIso(phaseEnd, 1);
+    // Completed phases consume 0 buffer days so remaining tiers pull forward immediately
+    const phaseBuffer = phaseHasRemaining ? spec.bufferDaysPerPhase : 0;
+    const phaseEnd = !phaseHasRemaining
+      ? phaseStart
+      : phaseBuffer > 0
+        ? addDaysIso(cursor, phaseBuffer - 1)
+        : addDaysIso(cursor, -1);
+    if (phaseHasRemaining) {
+      liveUnmasteredDays += phaseBuffer;
+      lastActiveFinishDate = phaseEnd;
+      cursor = addDaysIso(phaseEnd, 1);
+    }
 
     const bossTestIdPrefix = `PHTST-QUANT-P${bp.phase}`;
     const boss = getBestAttemptForPrefix(opts.mockHistory, bossTestIdPrefix);
@@ -408,7 +450,7 @@ export function computeQuantPlan(opts: {
       masteredCount: phaseMastered,
       startDate: phaseStart,
       endDate: phaseEnd,
-      bufferDays: spec.bufferDaysPerPhase,
+      bufferDays: phaseBuffer,
       bossTestIdPrefix,
       bossTestedDate: boss.lastDate,
       bossBestPct: boss.bestPct,
@@ -419,20 +461,29 @@ export function computeQuantPlan(opts: {
     totalSolvedQs += phaseSolved;
   }
 
-  const projectedFinishDate = phases[phases.length - 1]?.endDate ?? config.startDate;
-  const totalDays = Math.max(1, diffDaysIso(config.startDate, projectedFinishDate) + 1);
-  const totalWeeks = Math.max(1, Math.ceil(totalDays / 7));
+  const allMasteredNow = allChapters.every((c) => c.isMastered);
+  const projectedFinishDate = lastActiveFinishDate ?? anchor;
+  const totalDays = allMasteredNow ? 0 : Math.max(1, diffDaysIso(anchor, projectedFinishDate) + 1);
+  const totalWeeks = Math.max(1, Math.ceil(Math.max(1, totalDays) / 7));
   const examMarginDays = diffDaysIso(projectedFinishDate, opts.targetExamDate);
+  const daysSavedByProgress = Math.max(0, baselineDays - liveUnmasteredDays);
+  const autoShiftedDays = allMasteredNow ? 0 : Math.max(0, diffDaysIso(config.startDate, anchor));
 
-  // Build weekly revision checkpoints (every 7-day block covering scheduled chapters)
+  // Build weekly revision checkpoints (every 7-day block from live anchor covering remaining chapters)
   const weeklyCheckpoints: WeeklyCheckpoint[] = [];
   for (let w = 1; w <= totalWeeks; w++) {
-    const wStart = addDaysIso(config.startDate, (w - 1) * 7);
+    const wStart = addDaysIso(anchor, (w - 1) * 7);
     const wEnd = addDaysIso(wStart, 6);
     const touched = allChapters
-      .filter((c) => c.startDate <= wEnd && c.deadlineDate >= wStart)
+      .filter((c) => !c.isMastered && c.startDate <= wEnd && c.deadlineDate >= wStart)
       .map((c) => c.topic);
-    const chapters = touched.length > 0 ? touched : [allChapters[Math.min(allChapters.length - 1, w - 1)].topic];
+    const fallbackPool = allChapters.filter((c) => !c.isMastered);
+    const chapters =
+      touched.length > 0
+        ? touched
+        : fallbackPool.length > 0
+          ? [fallbackPool[Math.min(fallbackPool.length - 1, w - 1)].topic]
+          : [allChapters[0].topic];
     const testIdPrefix = `WKTST-QUANT-W${w}`;
     const info = getBestAttemptForPrefix(opts.mockHistory, testIdPrefix);
     const isCurrent = opts.todayStr >= wStart && opts.todayStr <= wEnd;
@@ -463,19 +514,13 @@ export function computeQuantPlan(opts: {
   const completedBossCount = phases.filter((p) => Boolean(p.bossTestedDate)).length;
   const customDaysCount = allChapters.filter((c) => c.isCustomDays).length;
 
-  // Pace delta: how many days ahead/behind schedule based on chapters completed vs expected by today
-  const expectedByToday = allChapters.filter((c) => c.deadlineDate < opts.todayStr).length;
-  let paceDeltaDays = 0;
-  if (masteredCount > expectedByToday && allChapters[masteredCount]) {
-    paceDeltaDays = Math.max(0, diffDaysIso(opts.todayStr, allChapters[masteredCount].startDate));
-  } else if (activeChapter && activeChapter.daysRemaining < 0) {
-    paceDeltaDays = activeChapter.daysRemaining;
-  }
+  // Pace delta compares live projected finish vs static baseline (+ ahead / - auto-shifted forward)
+  const paceDeltaDays = allMasteredNow ? baselineDays : diffDaysIso(projectedFinishDate, baselineFinishDate);
 
-  const overdueDays = paceDeltaDays < 0 ? Math.abs(paceDeltaDays) : 0;
+  const overdueDays = autoShiftedDays;
   const catchUpBonusQs =
     overdueDays >= 2 && activeChapter
-      ? Math.max(15, Math.ceil((overdueDays * spec.qsPerDay * 0.65) / 3))
+      ? Math.max(15, Math.ceil((overdueDays * spec.qsPerDay * 0.45) / 3))
       : 0;
 
   const dailyMissionQs = activeChapter
@@ -483,10 +528,7 @@ export function computeQuantPlan(opts: {
         15,
         Math.min(
           spec.qsPerDay + 35,
-          Math.ceil(
-            Math.max(0, activeChapter.totalQs - activeChapter.solvedQs) /
-              Math.max(1, activeChapter.daysRemaining + 1)
-          )
+          Math.ceil(activeChapter.remainingQs / Math.max(1, activeChapter.daysAllocated))
         )
       )
     : 0;
@@ -518,6 +560,9 @@ export function computeQuantPlan(opts: {
     totalChapters: allChapters.length,
     masteredCount,
     projectedFinishDate,
+    baselineFinishDate,
+    daysSavedByProgress,
+    autoShiftedDays,
     totalDays,
     totalWeeks,
     examMarginDays,
