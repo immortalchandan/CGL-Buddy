@@ -37,6 +37,7 @@ import {
 import {
   type BuiltMockPaper,
   type MockQuestion,
+  allocateQuantBlueprint,
   buildBalancedQuantDrill,
   buildCustomMockPaper,
   buildDailyRankedPaper,
@@ -2380,7 +2381,7 @@ export function Mocks() {
           <div>
             <h2 className="text-base font-bold">Custom PYQ Mock Builder</h2>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Pulls strictly authentic PYQ book questions for Quant (excludes 2027 Predicted/Auto/Batch &amp; mock packs) — review 1 Q at a time after submit.
+              Uses 2026/27 exam chapter weightage with strictly authentic PYQ book questions for Quant (excludes 2027 Predicted/Auto/Batch &amp; mock packs).
             </p>
           </div>
 
@@ -2552,6 +2553,51 @@ export function Mocks() {
                   );
                 })}
               </div>
+              {customQuantCh.length === 0 && (
+                <div
+                  className="mt-2 rounded-xl border px-3 py-2"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                >
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                    <span className="font-semibold" style={{ color: 'var(--text)' }}>
+                      2026/27 Quant Weightage Blueprint ({perSubj} Qs · PYQ Book Only)
+                    </span>
+                    <span style={{ color: 'var(--text-muted)' }}>
+                      Low-weight chapters rotate each mock · DI/Stats/Prob excluded (not in PYQ book)
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {allocateQuantBlueprint(perSubj).map((item) => (
+                      <span
+                        key={item.topic}
+                        className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums"
+                        style={{
+                          borderColor: 'var(--border)',
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        {item.topic === 'Mensuration 2D & 3D'
+                          ? 'Mensuration'
+                          : item.topic === 'Co-ordinate Geometry'
+                            ? 'Co-ord Geo'
+                            : item.topic === 'Mixture & Alligation'
+                              ? 'Mixture'
+                              : item.topic === 'Compound Interest'
+                                ? 'CI'
+                                : item.topic === 'Simple Interest'
+                                  ? 'SI'
+                                  : item.topic === 'Height & Distance'
+                                    ? 'H&D'
+                                    : item.topic === 'Race & Circular Motion'
+                                      ? 'Race'
+                                      : item.topic}{' '}
+                        <strong style={{ color: 'var(--accent)' }}>{item.count}</strong>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

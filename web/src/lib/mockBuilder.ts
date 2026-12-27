@@ -414,6 +414,126 @@ function isAuthenticPyqBookRow(subj: PracticeSubject, year?: number | string, sh
   return true;
 }
 
+/**
+ * Exact chapter weightage measured from 33 SSC CGL 2027 mock papers (4 full Tier-1 + 29 daily Quant = 825 Qs;
+ * 766 Qs map to the 26 official PYQ book chapters, corroborated by real 2026 CGL PYQs).
+ * Non-book synthetic topics (DI, Statistics, Probability = 59 Qs / 1.79 per 25) are excluded so
+ * Custom Mock Builder serves 100% authentic PYQ book questions scaled to full paper size.
+ */
+export const QUANT_2027_WEIGHTAGE: Readonly<Record<string, number>> = {
+  Geometry: 125,
+  'Mensuration 2D & 3D': 100,
+  'Compound Interest': 51.5,
+  Algebra: 48,
+  'Co-ordinate Geometry': 43,
+  Discount: 41,
+  Percentage: 41,
+  'Mixture & Alligation': 39,
+  'Profit & Loss': 35,
+  'Time & Work': 34,
+  'Height & Distance': 33,
+  Trigonometry: 32,
+  'Number System': 31.5,
+  Average: 19,
+  Ratio: 17,
+  'Simple Interest': 16.5,
+  Partnership: 15,
+  'Boat & Stream': 7,
+  'Race & Circular Motion': 7,
+  Proportion: 6.5,
+  Simplification: 6.5,
+  Train: 6,
+  'Time & Distance': 6,
+  Age: 3.5,
+  'Pipe & Cistern': 1,
+  'LCM & HCF': 1,
+};
+
+/**
+ * Allocates exact per-chapter question counts matching the 2026/27 exam pattern.
+ * - Without `seed`: deterministic Largest Remainder preview for UI.
+ * - With `seed`: locks integer floor quotas, then samples fractional remainders via weighted draw
+ *   so low-weight chapters (Boat, Train, Race, Age, Pipe, LCM/HCF) rotate at exact exam frequency.
+ */
+export function allocateQuantBlueprint(
+  totalQs: number,
+  selectedTopics?: string[],
+  seed?: string
+): Array<{ topic: string; count: number; pct: number }> {
+  const validSet = new Set(ADITYA_CHAPTERS.map((c) => c.topic));
+  const poolTopics =
+    selectedTopics && selectedTopics.length > 0
+      ? selectedTopics.filter((t) => validSet.has(t))
+      : ADITYA_CHAPTERS.map((c) => c.topic);
+  if (poolTopics.length === 0 || totalQs <= 0) return [];
+
+  const totalWeight = poolTopics.reduce((s, t) => s + (QUANT_2027_WEIGHTAGE[t] ?? 1), 0);
+  const quotas = new Map<string, number>();
+  const remainders: Array<{ topic: string; rem: number; weight: number }> = [];
+
+  // When user picks specific chapters and paper fits all of them, guarantee >= 1 Q per chosen chapter
+  const guaranteeOne = Boolean(selectedTopics && selectedTopics.length > 0 && totalQs >= poolTopics.length);
+  let remaining = totalQs;
+
+  if (guaranteeOne) {
+    for (const t of poolTopics) quotas.set(t, 1);
+    remaining -= poolTopics.length;
+  }
+
+  const distributeTarget = guaranteeOne ? remaining : totalQs;
+  for (const t of poolTopics) {
+    const w = QUANT_2027_WEIGHTAGE[t] ?? 1;
+    const raw = (w / totalWeight) * distributeTarget;
+    const fl = Math.floor(raw);
+    quotas.set(t, (quotas.get(t) ?? 0) + fl);
+    remaining -= fl;
+    remainders.push({ topic: t, rem: raw - fl, weight: w });
+  }
+
+  if (remaining > 0) {
+    if (seed) {
+      let rng = hashSeed(`${seed}|quant-bp`);
+      const nextRand = () => {
+        rng = (rng + 0x6d2b79f5) | 0;
+        let t = Math.imul(rng ^ (rng >>> 15), 1 | rng);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const candidates = remainders.filter((r) => r.rem > 0);
+      while (remaining > 0 && candidates.length > 0) {
+        const sumRem = candidates.reduce((s, c) => s + c.rem, 0);
+        let pick = nextRand() * sumRem;
+        let idx = 0;
+        for (let i = 0; i < candidates.length; i++) {
+          pick -= candidates[i].rem;
+          if (pick <= 0) {
+            idx = i;
+            break;
+          }
+        }
+        const chosen = candidates.splice(idx, 1)[0];
+        quotas.set(chosen.topic, (quotas.get(chosen.topic) ?? 0) + 1);
+        remaining -= 1;
+      }
+    } else {
+      remainders.sort((a, b) => b.rem - a.rem || b.weight - a.weight);
+      for (let i = 0; i < remaining && i < remainders.length; i++) {
+        const t = remainders[i].topic;
+        quotas.set(t, (quotas.get(t) ?? 0) + 1);
+      }
+    }
+  }
+
+  return poolTopics
+    .map((topic) => ({
+      topic,
+      count: quotas.get(topic) ?? 0,
+      pct: Math.round(((QUANT_2027_WEIGHTAGE[topic] ?? 1) / totalWeight) * 1000) / 10,
+    }))
+    .filter((x) => x.count > 0)
+    .sort((a, b) => b.count - a.count || b.pct - a.pct);
+}
+
 export async function buildCustomMockPaper(opts: {
   subjects: string[];
   perSubject: number;
@@ -452,11 +572,15 @@ export async function buildCustomMockPaper(opts: {
 
   // Fetch topic counts once so non-Quant subjects sample across available chapters
   let allCounts: Awaited<ReturnType<typeof fetchAllBankCounts>> | null = null;
-  try {
-    allCounts = await fetchAllBankCounts();
-  } catch {
-    allCounts = null;
+  if (opts.subjects.some((s) => s !== 'Quant')) {
+    try {
+      allCounts = await fetchAllBankCounts();
+    } catch {
+      allCounts = null;
+    }
   }
+
+  let usedQuantBlueprint = false;
 
   for (const subj of opts.subjects) {
     const pSubj: PracticeSubject =
@@ -465,25 +589,126 @@ export async function buildCustomMockPaper(opts: {
         : subj === 'Reasoning' || subj === 'English' || subj === 'Computer'
           ? subj
           : 'Quant';
+
+    if (pSubj === 'Quant') {
+      const hasCustomSelection = Boolean(opts.quantChapters && opts.quantChapters.length > 0);
+      const validSelection = hasCustomSelection
+        ? opts.quantChapters!.filter((t) => pyqBookQuantTopics.has(t))
+        : undefined;
+      const blueprint = allocateQuantBlueprint(opts.perSubject, validSelection, seed);
+      if (blueprint.length > 0 && !hasCustomSelection) usedQuantBlueprint = true;
+
+      const seenQ = new Set<string>();
+      const chosen: MockQuestion[] = [];
+      const strictOverflow: MockQuestion[] = [];
+      const relaxedOverflow: MockQuestion[] = [];
+
+      const fetchAndFilter = async (topics: string[]) => {
+        const settled = await Promise.allSettled(
+          topics.map((topic) => fetchTopicQuestions('Quant', topic, 1000))
+        );
+        const byTopic = new Map<string, MockQuestion[]>();
+        for (let i = 0; i < topics.length; i++) {
+          const res = settled[i];
+          const topic = topics[i];
+          if (res.status !== 'fulfilled' || !res.value.length) continue;
+          const b: MockQuestion[] = [];
+          for (const c of seededShuffle(res.value, `${seed}|b|${topic}`)) {
+            if (!isAuthenticPyqBookRow('Quant', c.year, c.shift)) continue;
+            const k = c.q.trim().toLowerCase();
+            if (!k || seenQ.has(k) || c.opts.length < 2) continue;
+            seenQ.add(k);
+            b.push({
+              id: String(c.id),
+              subject: 'Quant',
+              topic: c.topic || topic,
+              subTopic: c.pattern || c.topic || undefined,
+              bookPattern: c.pattern || undefined,
+              year: c.year || undefined,
+              shift: c.shift || undefined,
+              isPyq: true,
+              q: c.q,
+              opts: c.opts,
+              ans: c.ans,
+              sol: c.sol || '',
+              shortcut: c.shortcut || undefined,
+            });
+          }
+          if (b.length > 0) byTopic.set(topic, b);
+        }
+        return byTopic;
+      };
+
+      const bpTopics = blueprint.map((b) => b.topic);
+      const byTopic = await fetchAndFilter(bpTopics);
+
+      for (const slot of blueprint) {
+        const list = byTopic.get(slot.topic) ?? [];
+        const strict = list.filter((q) => passesFilter(q, true));
+        const relaxed = list.filter((q) => !passesFilter(q, true));
+        chosen.push(...strict.slice(0, slot.count));
+        strictOverflow.push(...strict.slice(slot.count));
+        relaxedOverflow.push(...relaxed);
+      }
+
+      // Fill any shortfall from highest-weighted remaining authentic PYQ book Qs
+      if (chosen.length < opts.perSubject) {
+        const rankedStrict = [...strictOverflow].sort(
+          (a, b) => (QUANT_2027_WEIGHTAGE[b.topic] ?? 1) - (QUANT_2027_WEIGHTAGE[a.topic] ?? 1)
+        );
+        chosen.push(...rankedStrict.slice(0, opts.perSubject - chosen.length));
+      }
+
+      // If still short and user restricted year/pool filter, pull extra high-weight book chapters before relaxing
+      if (chosen.length < opts.perSubject && !hasCustomSelection) {
+        const fetchedSet = new Set(bpTopics);
+        const extraTopics = Object.keys(QUANT_2027_WEIGHTAGE)
+          .filter((t) => pyqBookQuantTopics.has(t) && !fetchedSet.has(t))
+          .sort((a, b) => (QUANT_2027_WEIGHTAGE[b] ?? 0) - (QUANT_2027_WEIGHTAGE[a] ?? 0))
+          .slice(0, 6);
+        if (extraTopics.length > 0) {
+          const extraMap = await fetchAndFilter(extraTopics);
+          for (const topic of extraTopics) {
+            if (chosen.length >= opts.perSubject) break;
+            const list = extraMap.get(topic) ?? [];
+            const strict = list.filter((q) => passesFilter(q, true));
+            const relaxed = list.filter((q) => !passesFilter(q, true));
+            chosen.push(...strict.slice(0, opts.perSubject - chosen.length));
+            relaxedOverflow.push(...relaxed);
+          }
+        }
+      }
+
+      if (chosen.length < opts.perSubject && (qFilter !== 'all' || yRange !== 'all') && relaxedOverflow.length > 0) {
+        relaxedFilter = true;
+        const rankedRelaxed = [...relaxedOverflow].sort(
+          (a, b) => (QUANT_2027_WEIGHTAGE[b.topic] ?? 1) - (QUANT_2027_WEIGHTAGE[a.topic] ?? 1)
+        );
+        chosen.push(...rankedRelaxed.slice(0, opts.perSubject - chosen.length));
+      }
+
+      if (chosen.length > 0) {
+        sections.push({
+          name: hasCustomSelection ? 'Quant' : 'Quant · 2026/27 Pattern',
+          subject: subj,
+          mins: opts.minsPerSubject,
+          questions: seededShuffle(chosen, `${seed}|Quant`),
+        });
+      }
+      continue;
+    }
+
     let pool: MockQuestion[] = [];
     const seenQ = new Set<string>();
-
-    // Strictly sample official PYQ book chapters (ADITYA_CHAPTERS) for Quant — zero synthetic topics
-    const selectedTopics =
-      pSubj === 'Quant'
-        ? opts.quantChapters && opts.quantChapters.length > 0
-          ? opts.quantChapters.filter((t) => pyqBookQuantTopics.has(t))
-          : seededShuffle(Array.from(pyqBookQuantTopics), `${seed}|quant-pyq-topics`).slice(0, 10)
-        : seededShuffle(
-            Object.keys(allCounts?.[pSubj] ?? {}).filter((t) => (allCounts?.[pSubj]?.[t] ?? 0) > 0),
-            `${seed}|topics|${pSubj}`
-          ).slice(0, 8);
+    const selectedTopics = seededShuffle(
+      Object.keys(allCounts?.[pSubj] ?? {}).filter((t) => (allCounts?.[pSubj]?.[t] ?? 0) > 0),
+      `${seed}|topics|${pSubj}`
+    ).slice(0, 8);
 
     if (selectedTopics.length > 0) {
       const settled = await Promise.allSettled(
         selectedTopics.map((topic) => fetchTopicQuestions(pSubj, topic, 600))
       );
-      // Round-robin across sampled chapters so every chapter gets fair representation
       const buckets: Array<typeof pool> = [];
       for (const res of settled) {
         if (res.status !== 'fulfilled' || !res.value.length) continue;
@@ -554,6 +779,7 @@ export async function buildCustomMockPaper(opts: {
         ? ' · Wrong Before'
         : '';
   const yearTag = yRange === 'recent' ? ' · 2022–2026' : '';
+  const patternTag = usedQuantBlueprint ? ' · 2026/27 Pattern' : '';
   return {
     id: seed,
     title: `Custom PYQ Mock (${opts.subjects.join(', ')}${filterTag}${yearTag})`,
@@ -563,8 +789,8 @@ export async function buildCustomMockPaper(opts: {
     maxScore: totalQs * pos,
     shiftTier: assignHiddenShift(seed),
     sourceNote: relaxedFilter
-      ? `PYQ Book Only (filled extra PYQs where filter had fewer than ${opts.perSubject})`
-      : `PYQ Book Only${filterTag}${yearTag}`,
+      ? `PYQ Book Only${patternTag} (filled extra PYQs where filter had fewer than ${opts.perSubject})`
+      : `PYQ Book Only${patternTag}${filterTag}${yearTag}`,
     sections,
   };
 }
