@@ -1,4 +1,4 @@
-import { fetchSubjectQuestions } from './banks';
+import { type PracticeSubject, fetchAllBankCounts, fetchSubjectQuestions, fetchTopicQuestions } from './banks';
 import { type DailyMode, type TierMode, getPaperSpec } from './types';
 
 export interface MockPassage {
@@ -13,6 +13,11 @@ export interface MockQuestion {
   subject: string;
   topic: string;
   subTopic?: string;
+  /** Exact official book Type/pattern string (e.g. "Type II: Train Passes a Bridge...") for targeted revision. */
+  bookPattern?: string;
+  year?: string | number;
+  shift?: string;
+  isPyq?: boolean;
   passTag?: string;
   timeSec?: number;
   passage?: MockPassage;
@@ -401,51 +406,149 @@ export async function buildCustomMockPaper(opts: {
   perSubject: number;
   tier: TierMode;
   minsPerSubject: number;
-}): Promise<BuiltMockPaper> {
-  const index = await loadMockIndex();
-  const base = await loadCuratedPaper(index[0]);
+  quantChapters?: string[];
+}): Promise<BuiltMockPaper & { sourceNote?: string }> {
   const pos = opts.tier === 'T2' ? 3 : 2;
   const neg = opts.tier === 'T2' ? 1 : 0.5;
   const seed = `CUSTOM-${Date.now()}`;
   const sections: MockSection[] = [];
+  let usedFallback = false;
+
+  // Fetch topic counts once so PYQs are sampled fairly across diverse chapters
+  let allCounts: Awaited<ReturnType<typeof fetchAllBankCounts>> | null = null;
+  try {
+    allCounts = await fetchAllBankCounts();
+  } catch {
+    allCounts = null;
+  }
 
   for (const subj of opts.subjects) {
+    const pSubj: PracticeSubject =
+      subj === 'GA' || subj === 'GS'
+        ? 'GS'
+        : subj === 'Reasoning' || subj === 'English' || subj === 'Computer'
+          ? subj
+          : 'Quant';
     let pool: MockQuestion[] = [];
-    if (subj === 'Computer') {
-      try {
-        const comp = await fetchSubjectQuestions('Computer', Math.max(20, opts.perSubject));
-        pool = comp.map((c) => ({
-          id: c.id,
-          subject: 'Computer',
-          topic: c.topic,
-          q: c.q,
-          opts: c.opts,
-          ans: c.ans,
-          sol: c.sol,
-        }));
-      } catch {
-        pool = [];
+    const seenQ = new Set<string>();
+
+    const pushPyq = (c: {
+      id: string;
+      subject: PracticeSubject;
+      topic: string;
+      pattern?: string;
+      year?: number | string;
+      shift?: string;
+      q: string;
+      opts: string[];
+      ans: number;
+      sol: string;
+      shortcut?: string;
+    }) => {
+      const k = c.q.trim().toLowerCase();
+      if (!k || seenQ.has(k) || c.opts.length < 2) return;
+      seenQ.add(k);
+      pool.push({
+        id: String(c.id),
+        subject: pSubj,
+        topic: c.topic || pSubj,
+        subTopic: c.pattern || c.topic || undefined,
+        bookPattern: c.pattern || undefined,
+        year: c.year || undefined,
+        shift: c.shift || undefined,
+        isPyq: true,
+        q: c.q,
+        opts: c.opts,
+        ans: c.ans,
+        sol: c.sol || '',
+        shortcut: c.shortcut || undefined,
+      });
+    };
+
+    // 1. Primary source: REAL PYQs from Supabase across diverse chapters/topics
+    try {
+      const topicMap = allCounts?.[pSubj] ?? {};
+      const allTopics = Object.keys(topicMap).filter((t) => (topicMap[t] ?? 0) > 0);
+      const selectedTopics =
+        pSubj === 'Quant' && opts.quantChapters && opts.quantChapters.length > 0
+          ? opts.quantChapters
+          : seededShuffle(allTopics, `${seed}|topics|${pSubj}`).slice(0, Math.min(8, Math.max(4, allTopics.length)));
+
+      if (selectedTopics.length > 0) {
+        const settled = await Promise.allSettled(
+          selectedTopics.map((topic) => fetchTopicQuestions(pSubj, topic, 250))
+        );
+        // Round-robin across sampled chapters so every chapter gets fair representation
+        const buckets: Array<typeof pool> = [];
+        for (const res of settled) {
+          if (res.status !== 'fulfilled' || !res.value.length) continue;
+          const b: typeof pool = [];
+          for (const c of seededShuffle(res.value, `${seed}|b|${res.value[0].topic}`)) {
+            const k = c.q.trim().toLowerCase();
+            if (!k || seenQ.has(k) || c.opts.length < 2) continue;
+            seenQ.add(k);
+            b.push({
+              id: String(c.id),
+              subject: pSubj,
+              topic: c.topic || pSubj,
+              subTopic: c.pattern || c.topic || undefined,
+              bookPattern: c.pattern || undefined,
+              year: c.year || undefined,
+              shift: c.shift || undefined,
+              isPyq: true,
+              q: c.q,
+              opts: c.opts,
+              ans: c.ans,
+              sol: c.sol || '',
+              shortcut: c.shortcut || undefined,
+            });
+          }
+          if (b.length > 0) buckets.push(b);
+        }
+        let r = 0;
+        while (pool.length < opts.perSubject * 2) {
+          let added = 0;
+          for (const b of buckets) {
+            if (r < b.length) {
+              pool.push(b[r]);
+              added += 1;
+            }
+          }
+          if (added === 0) break;
+          r += 1;
+        }
       }
-    } else {
-      // Pull strictly from original AI/PYQ-pattern mock papers (zero Pinnacle book questions)
-      const key = subj === 'GS' ? 'GA' : subj;
-      const seenQ = new Set<string>();
-      for (const entry of index) {
-        try {
-          const ep = entry.id === base.id ? base : await loadCuratedPaper(entry);
+
+      if (pool.length < opts.perSubject) {
+        const extra = await fetchSubjectQuestions(pSubj, Math.max(40, opts.perSubject * 2));
+        for (const c of extra) pushPyq(c);
+      }
+    } catch {
+      // fall through to offline bank
+    }
+
+    // 2. Offline fallback ONLY if Supabase returned too few questions
+    if (pool.length < Math.min(5, opts.perSubject)) {
+      usedFallback = true;
+      try {
+        const index = await loadMockIndex();
+        const key = subj === 'GS' ? 'GA' : subj;
+        for (const entry of seededShuffle(index, `${seed}|fb|${subj}`)) {
+          const ep = await loadCuratedPaper(entry);
           const sec = ep.sections.find((s) => s.subject === key || s.subject === subj);
           for (const q of sec?.questions ?? []) {
-            if (!seenQ.has(q.q)) {
-              seenQ.add(q.q);
+            if (!seenQ.has(q.q.trim().toLowerCase())) {
+              seenQ.add(q.q.trim().toLowerCase());
               pool.push(q);
             }
           }
-        } catch {
-          // ignore
+          if (pool.length >= opts.perSubject * 2) break;
         }
-        if (pool.length >= opts.perSubject * 2) break;
+      } catch {
+        // ignore offline error
       }
     }
+
     const chosen = seededShuffle(pool, `${seed}|${subj}`).slice(0, opts.perSubject);
     if (chosen.length > 0) {
       sections.push({
@@ -460,12 +563,13 @@ export async function buildCustomMockPaper(opts: {
   const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
   return {
     id: seed,
-    title: `Custom Mock (${opts.subjects.join(', ')})`,
+    title: `Custom PYQ Mock (${opts.subjects.join(', ')})`,
     tier: opts.tier,
     pos,
     neg,
     maxScore: totalQs * pos,
     shiftTier: assignHiddenShift(seed),
+    sourceNote: usedFallback ? 'Offline fallback used (Supabase unreachable)' : 'Official PYQ Bank',
     sections,
   };
 }

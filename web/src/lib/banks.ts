@@ -275,11 +275,12 @@ export async function searchRemoteQuestions(opts: {
 
 export async function fetchSubjectQuestions(
   subject: PracticeSubject,
-  limit = 60
+  limit = 60,
+  offset = 0
 ): Promise<PracticeQuestion[]> {
   const url = `${SUPABASE_URL}/rest/v1/questions?select=id,subject,topic,pattern,pattern_id,difficulty,tier,q,opts,ans,sol,shortcut,shift,year&subject=eq.${encodeURIComponent(
     subject
-  )}&limit=${limit}`;
+  )}&order=id.asc&limit=${limit}&offset=${Math.max(0, offset)}`;
   const res = await fetchWithTimeout(url, { headers: SB_HEADERS });
   if (!res.ok) throw new Error(`Could not fetch ${subject} questions (${res.status})`);
   const rows = (await res.json()) as RemoteQuestionRow[];

@@ -4,21 +4,20 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Calendar, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, X, XCircle } from 'lucide-react';
+import { ArrowLeft, Calendar, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, X } from 'lucide-react';
 import {
   ACTIVE_CBT_SAVE_KEY,
   CbtRunner,
   type CbtFinishedPayload,
   type SavedCbtSnapshot,
 } from '@/components/CbtRunner';
-import { SolutionCard } from '@/components/SolutionCard';
+import { MockQuestionReviewer } from '@/components/MockQuestionReviewer';
 import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 import { exportMockAnalysisPdf } from '@/lib/exportMockPdf';
-import { renderMathText } from '@/lib/mathFormat';
 import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts } from '@/lib/banks';
 import {
   buildChapterwiseTest,
@@ -178,6 +177,9 @@ export function Mocks() {
     patternStats = {},
     toggleChapterMastered,
     chapterResume,
+    questionNotes = {},
+    tagMistake,
+    setQuestionNote,
   } = useAppStore();
 
   const [mode, setMode] = useState<DailyMode>('FULL');
@@ -216,6 +218,7 @@ export function Mocks() {
 
   // Custom Mock Builder state
   const [customSubjs, setCustomSubjs] = useState<string[]>(['Quant', 'Reasoning']);
+  const [customQuantCh, setCustomQuantCh] = useState<string[]>([]);
   const [perSubj, setPerSubj] = useState<number>(15);
   const [minsPerSubj, setMinsPerSubj] = useState<number>(15);
 
@@ -230,8 +233,6 @@ export function Mocks() {
     }
   });
   const [activeInitialSnap, setActiveInitialSnap] = useState<SavedCbtSnapshot | null>(null);
-  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'skipped' | 'correct'>('all');
-  const [reviewSubj, setReviewSubj] = useState<string>('');
   const [hoverDot, setHoverDot] = useState<string | null>(null);
   const [histSort, setHistSort] = useState<'date' | 'score' | 'acc'>('date');
   const [paperQuery, setPaperQuery] = useState('');
@@ -1111,186 +1112,20 @@ export function Mocks() {
           })()}
         </section>
 
-        <section className="studio-card overflow-hidden">
-          {(() => {
-            const subjs = Array.from(new Set(report.items.map((it) => it.subject)));
-            const indexed = report.items.map((it, idx) => ({ it, idx }));
-            const filtered = indexed.filter(({ it }) => {
-              if (reviewSubj && it.subject !== reviewSubj) return false;
-              const skipped = it.userAns === null;
-              const ok = it.userAns === it.question.ans;
-              if (reviewFilter === 'wrong') return !skipped && !ok;
-              if (reviewFilter === 'skipped') return skipped;
-              if (reviewFilter === 'correct') return ok;
-              return true;
-            });
-            return (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-4 sm:px-6">
-                  <h2 className="text-sm font-bold">
-                    Detailed Solutions ({filtered.length} of {report.items.length} Qs)
-                  </h2>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div
-                      className="inline-flex rounded-lg border p-0.5"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-                    >
-                      {([
-                        ['all', 'All'],
-                        ['wrong', `Wrong (${report.wrong})`],
-                        ['skipped', `Skip (${report.skipped})`],
-                        ['correct', `Right (${report.correct})`],
-                      ] as const).map(([key, lbl]) => (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => setReviewFilter(key)}
-                          className="rounded-md px-2 py-1 text-[11px] font-semibold"
-                          style={{
-                            backgroundColor: reviewFilter === key ? 'var(--surface)' : 'transparent',
-                            color: reviewFilter === key ? 'var(--text)' : 'var(--text-secondary)',
-                          }}
-                        >
-                          {lbl}
-                        </button>
-                      ))}
-                    </div>
-                    <select
-                      aria-label="Filter review by subject"
-                      value={reviewSubj}
-                      onChange={(e) => setReviewSubj(e.target.value)}
-                      className="input-studio px-2.5 py-1 text-[11.5px]"
-                    >
-                      <option value="">All Subjects</option>
-                      {subjs.map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                <div className="divide-y divide-[var(--border)]">
-                  {filtered.length === 0 ? (
-                    <p className="py-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-                      No questions match this filter.
-                    </p>
-                  ) : (
-                    filtered.map(({ it, idx }) => {
-                      const ok = it.userAns === it.question.ans;
-                      const skipped = it.userAns === null;
-                      const skipAdvice = !skipped && !ok && it.timeSpent > 50;
-                      const isStarred = starredIds.includes(it.question.id);
-                      return (
-                        <div key={`${it.question.id}-${idx}`} className="px-5 py-4 text-xs transition-colors hover:bg-[var(--surface-hover)] sm:px-6">
-                          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-bold">Q{idx + 1} · {it.subject} · {it.question.topic}</span>
-                              {it.question.passTag && (
-                                <span
-                                  className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-                                  style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
-                                >
-                                  {it.question.passTag === 'PASS_1_FAST' ? 'Pass-1' : 'Pass-2'}
-                                </span>
-                              )}
-                              {it.question.timeSec !== undefined && it.timeSpent > it.question.timeSec * 1.5 && (
-                                <span
-                                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                  style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
-                                >
-                                  Time trap (&gt;1.5× {it.question.timeSec}s)
-                                </span>
-                              )}
-                              {skipAdvice && (
-                                <span
-                                  className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                  style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
-                                >
-                                  Skip-Advice (&gt;50s)
-                                </span>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-2 tabular-nums">
-                              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                                {it.timeSpent.toFixed(1)}s{it.question.timeSec ? ` / ${it.question.timeSec}s` : ''}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  toggleStarId(it.question.id, {
-                                    id: it.question.id,
-                                    subject: it.subject,
-                                    topic: it.question.topic,
-                                    q: it.question.q,
-                                    opts: it.question.opts,
-                                    ans: it.question.ans,
-                                    sol: it.question.sol,
-                                    shortcut: it.question.shortcut,
-                                  })
-                                }
-                                className="btn-subtle inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px]"
-                                aria-label={isStarred ? 'Remove star' : 'Star question'}
-                              >
-                                <Star
-                                  className="h-3 w-3"
-                                  fill={isStarred ? 'currentColor' : 'none'}
-                                  style={{ color: isStarred ? 'var(--warning)' : 'inherit' }}
-                                  aria-hidden="true"
-                                />
-                                {isStarred ? 'Saved' : 'Star'}
-                              </button>
-                              {!ok && (
-                                <button
-                                  type="button"
-                                  onClick={() => setSimilarSource(it.question)}
-                                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold transition-colors hover:opacity-85"
-                                  style={{
-                                    borderColor: 'var(--border-strong)',
-                                    backgroundColor: 'var(--accent-bg)',
-                                    color: 'var(--accent)',
-                                  }}
-                                >
-                                  <Layers className="h-3 w-3" aria-hidden="true" />
-                                  Practice similar
-                                </button>
-                              )}
-                              <span
-                                className="inline-flex items-center gap-1 font-semibold"
-                                style={{ color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)' }}
-                              >
-                                {skipped ? 'Skipped' : ok ? <><CheckCircle2 className="h-3.5 w-3.5" /> Correct</> : <><XCircle className="h-3.5 w-3.5" /> Wrong</>}
-                              </span>
-                            </div>
-                          </div>
-                          {it.question.passage && (
-                            <details className="mb-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[12px]">
-                              <summary className="cursor-pointer select-none font-semibold" style={{ color: 'var(--accent)' }}>
-                                {it.question.passage.type === 'CLOZE_TEST' ? 'Cloze Test Passage' : 'Reading Comprehension Passage'}
-                                {it.question.passage.theme ? ` · ${it.question.passage.theme}` : ''}
-                              </summary>
-                              <p className="mt-2 whitespace-pre-line leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                {it.question.passage.text}
-                              </p>
-                            </details>
-                          )}
-                          <p className="mb-2 whitespace-pre-line text-[13.5px] font-medium leading-relaxed">
-                            {renderMathText(it.question.passage ? it.question.q.replace(/\bpassage\s+[A-Z0-9]+_[A-Z0-9_]+\b/g, 'the passage above') : it.question.q)}
-                          </p>
-                          <div className="space-y-1 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
-                            <div>Correct: <strong style={{ color: 'var(--success)' }}>{renderMathText(it.question.opts[it.question.ans])}</strong></div>
-                            {!skipped && !ok && (
-                              <div>Your pick: <strong style={{ color: 'var(--danger)' }}>{renderMathText(it.question.opts[it.userAns!])}</strong></div>
-                            )}
-                            <SolutionCard sol={it.question.sol} shortcut={it.question.shortcut} />
-                          </div>
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              </>
-            );
-          })()}
-        </section>
+        <MockQuestionReviewer
+          report={report}
+          starredIds={starredIds}
+          questionNotes={questionNotes}
+          onToggleStar={(id, snap) => toggleStarId(id, snap)}
+          onTagMistake={(id, tag) => tagMistake(id, tag)}
+          onSetNote={(id, note) => setQuestionNote(id, note)}
+          onPracticeSimilar={(q) => setSimilarSource(q)}
+          onReviseType={(subj, topic, pat) => {
+            const params = new URLSearchParams({ subject: subj, topic });
+            if (pat) params.set('pattern', pat);
+            navigate(`/practice?${params.toString()}`);
+          }}
+        />
         {similarSource && (
           <SimilarPracticeModal
             source={similarSource}
@@ -2298,9 +2133,9 @@ export function Mocks() {
       {tab === 'custom' && (
         <section className="tab-panel-enter studio-card space-y-4 p-5 sm:p-6">
           <div>
-            <h2 className="text-base font-bold">Custom Mock Builder</h2>
+            <h2 className="text-base font-bold">Custom PYQ Mock Builder</h2>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Build a focused sectional or mixed timed mock in 10 seconds.
+              Pulls real SSC CGL PYQs with exact book Type tags — review 1 Q at a time after submit and jump straight into any weak Type.
             </p>
           </div>
 
@@ -2430,6 +2265,50 @@ export function Mocks() {
             </div>
           </div>
 
+          {customSubjs.includes('Quant') && (
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  Optional: Pick specific Quant chapters ({customQuantCh.length === 0 ? 'All chapters' : `${customQuantCh.length} selected`})
+                </span>
+                {customQuantCh.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomQuantCh([])}
+                    className="text-[11px] font-semibold"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto rounded-xl border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}>
+                {ADITYA_CHAPTERS.map((ch) => {
+                  const on = customQuantCh.includes(ch.topic);
+                  return (
+                    <button
+                      key={ch.topic}
+                      type="button"
+                      onClick={() =>
+                        setCustomQuantCh((prev) =>
+                          on ? prev.filter((x) => x !== ch.topic) : [...prev, ch.topic]
+                        )
+                      }
+                      className="rounded-lg border px-2 py-1 text-[10.5px] font-semibold transition-colors"
+                      style={{
+                        borderColor: on ? 'var(--accent)' : 'var(--border)',
+                        backgroundColor: on ? 'var(--accent-bg)' : 'var(--surface)',
+                        color: on ? 'var(--accent)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {ch.topic}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -2438,16 +2317,17 @@ export function Mocks() {
                 setLaunching(true);
                 setLaunchError(null);
                 try {
-                  setActivePaper(
-                    await buildCustomMockPaper({
-                      subjects: customSubjs,
-                      perSubject: perSubj,
-                      tier: tierMode,
-                      minsPerSubject: minsPerSubj,
-                    })
-                  );
+                  const p = await buildCustomMockPaper({
+                    subjects: customSubjs,
+                    perSubject: perSubj,
+                    tier: tierMode,
+                    minsPerSubject: minsPerSubj,
+                    quantChapters: customQuantCh.length > 0 ? customQuantCh : undefined,
+                  });
+                  setActivePaper(p);
+                  if (p.sourceNote) emitToast(p.sourceNote, 'info');
                 } catch {
-                  setLaunchError('Could not build custom mock.');
+                  setLaunchError('Could not build custom PYQ mock.');
                 } finally {
                   setLaunching(false);
                 }
@@ -2455,7 +2335,7 @@ export function Mocks() {
               className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
-              {launching ? 'Building…' : `Launch Custom Mock (${perSubj * customSubjs.length} Qs)`}
+              {launching ? 'Building…' : `Launch Custom PYQ Mock (${perSubj * customSubjs.length} Qs)`}
             </button>
           </div>
         </section>

@@ -430,7 +430,8 @@ export function PracticePage() {
     poolOverride?: PracticeQuestion[],
     nextType = '',
     resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string },
-    fullChapterForAdvance?: PracticeQuestion[]
+    fullChapterForAdvance?: PracticeQuestion[],
+    keepPatternLocked = false
   ) {
     if (!items.length) return;
     let effectivePool = items;
@@ -446,8 +447,10 @@ export function PracticePage() {
       return { after, before, lastSolvedIdx };
     };
 
-    // If resuming a specific pattern whose questions are ALL solved, advance into the rest of the chapter!
+    // If resuming a specific pattern whose questions are ALL solved, advance into the rest of the chapter
+    // (unless explicitly locked via a "Revise this Type" deep-link).
     if (
+      !keepPatternLocked &&
       queueMode !== 'wrong' &&
       fullChapterForAdvance &&
       fullChapterForAdvance.length > items.length &&
@@ -458,7 +461,9 @@ export function PracticePage() {
     }
 
     let orderedPool = effectivePool;
-    if (queueMode === 'unseen') {
+    if (keepPatternLocked) {
+      orderedPool = effectivePool;
+    } else if (queueMode === 'unseen') {
       const { after, before } = findFrontierOrder(effectivePool);
       const unsolved = [...after, ...before];
       orderedPool = unsolved.length > 0 ? unsolved : effectivePool;
@@ -523,7 +528,8 @@ export function PracticePage() {
     topic: string,
     book?: QuantBook,
     initialPattern = '',
-    showChooser = false
+    showChooser = false,
+    keepPatternLocked = false
   ) {
     setLoadErr(null);
     setLoadingTopic(topic);
@@ -576,7 +582,8 @@ export function PracticePage() {
           quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
           topic,
         },
-        items
+        items,
+        keepPatternLocked && filtered.length > 0
       );
     } catch {
       setLoadErr(`Could not reach Supabase for ${topic}. Try again or switch to Pinnacle (offline-ready).`);
@@ -585,12 +592,13 @@ export function PracticePage() {
     }
   }
 
-  // Deep-link launcher: #/practice?subject=Quant&topic=Percentage&book=aditya
+  // Deep-link launcher: #/practice?subject=Quant&topic=Percentage&book=aditya&pattern=Type%20I...
   useEffect(() => {
     const sParam = searchParams.get('subject') as PracticeSubject | null;
     const tParam = searchParams.get('topic');
     const bParam = searchParams.get('book') as QuantBook | null;
-    const key = `${sParam ?? ''}|${tParam ?? ''}|${bParam ?? ''}`;
+    const pParam = searchParams.get('pattern') || '';
+    const key = `${sParam ?? ''}|${tParam ?? ''}|${bParam ?? ''}|${pParam}`;
     if (!tParam || deepLinkHandledRef.current === key) return;
     deepLinkHandledRef.current = key;
     const targetSubj: PracticeSubject =
@@ -621,7 +629,7 @@ export function PracticePage() {
         if (qs.length) startSession(tParam, qs, tParam);
       });
     } else {
-      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya');
+      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya', pParam, false, Boolean(pParam));
     }
   });
 
