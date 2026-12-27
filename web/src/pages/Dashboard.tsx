@@ -45,28 +45,15 @@ export function Dashboard() {
     quantPlan,
     tipDismissed,
     dismissTip,
+    balancedPlan = false,
+    setBalancedPlan,
   } = useAppStore();
 
   const [editingGoal, setEditingGoal] = useState(false);
   const [editingDate, setEditingDate] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
-  const [balancedPlan, setBalancedPlan] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('cgl_plan_balanced') === '1';
-    } catch {
-      return false;
-    }
-  });
   const toggleBalancedPlan = () => {
-    setBalancedPlan((v) => {
-      const next = !v;
-      try {
-        localStorage.setItem('cgl_plan_balanced', next ? '1' : '0');
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+    setBalancedPlan(!balancedPlan);
   };
   const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
   const [selectedHeatDate, setSelectedHeatDate] = useState<string | null>(null);

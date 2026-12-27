@@ -27,27 +27,9 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [accent, setAccent] = useState<'indigo' | 'emerald' | 'slate'>(() => {
-    try {
-      const a = localStorage.getItem('cgl_accent');
-      return a === 'emerald' || a === 'slate' ? a : 'indigo';
-    } catch {
-      return 'indigo';
-    }
-  });
+  const { accent = 'indigo', setAccent } = useAppStore();
   const applyAccent = (next: 'indigo' | 'emerald' | 'slate') => {
     setAccent(next);
-    try {
-      if (next === 'indigo') {
-        document.documentElement.removeAttribute('data-accent');
-        localStorage.removeItem('cgl_accent');
-      } else {
-        document.documentElement.setAttribute('data-accent', next);
-        localStorage.setItem('cgl_accent', next);
-      }
-    } catch {
-      // ignore
-    }
   };
   const isOnline = useOnlineStatus();
 

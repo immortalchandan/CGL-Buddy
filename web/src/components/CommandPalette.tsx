@@ -22,7 +22,7 @@ export function CommandPalette({
   onOpenShortcuts?: () => void;
 }) {
   const navigate = useNavigate();
-  const { cycleTheme, setTierMode, tierMode, solvedById = {} } = useAppStore();
+  const { cycleTheme, setTierMode, tierMode, solvedById = {}, accent = 'indigo', setAccent } = useAppStore();
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -75,24 +75,8 @@ export function CommandPalette({
         hint: 'Indigo / Emerald / Slate',
         run: () => {
           const order = ['indigo', 'emerald', 'slate'] as const;
-          let cur = 'indigo';
-          try {
-            cur = localStorage.getItem('cgl_accent') || 'indigo';
-          } catch {
-            // ignore
-          }
-          const next = order[(order.indexOf(cur as (typeof order)[number]) + 1) % order.length];
-          try {
-            if (next === 'indigo') {
-              document.documentElement.removeAttribute('data-accent');
-              localStorage.removeItem('cgl_accent');
-            } else {
-              document.documentElement.setAttribute('data-accent', next);
-              localStorage.setItem('cgl_accent', next);
-            }
-          } catch {
-            // ignore
-          }
+          const next = order[(order.indexOf(accent) + 1) % order.length];
+          setAccent(next);
         },
       },
       {

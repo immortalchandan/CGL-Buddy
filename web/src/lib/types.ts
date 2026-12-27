@@ -67,9 +67,57 @@ export interface QuantPlanConfig {
   chapterDays?: Record<string, number>;
 }
 
+export type AccentMode = 'indigo' | 'emerald' | 'slate';
+
+export interface ArchivedMockReport {
+  savedAt: number;
+  paper: {
+    id: string;
+    title: string;
+    tier: TierMode;
+    pos: number;
+    neg: number;
+    maxScore: number;
+    shiftTier?: 'Easy' | 'Moderate' | 'Hard';
+    dailyMeta?: { date: string; mode: DailyMode; tier: TierMode; weekId: string };
+    sections: Array<{
+      name: string;
+      subject: string;
+      mins: number;
+      questions: Array<Record<string, unknown>>;
+    }>;
+  };
+  items: Array<{
+    sectionName: string;
+    subject: string;
+    question: Record<string, unknown>;
+    userAns: number | null;
+    timeSpent: number;
+  }>;
+  rawScore: number;
+  maxScore: number;
+  correct: number;
+  wrong: number;
+  skipped: number;
+  accuracy: number;
+  avgSec: number;
+  sectionSummaries: Array<{
+    name: string;
+    subject: string;
+    correct: number;
+    wrong: number;
+    skipped: number;
+    total: number;
+  }>;
+}
+
 export interface LegacyCompatibleState {
   theme: ThemeMode;
+  accent?: AccentMode;
   tierMode: TierMode;
+  dailyHours?: DailyHours;
+  balancedPlan?: boolean;
+  tipDismissed?: boolean;
   hunterName: string;
   streak: number;
   streakFreezeCount?: number;
@@ -89,6 +137,8 @@ export interface LegacyCompatibleState {
   questionNotes?: Record<string, string>;
   flaggedIds?: string[];
   pinnedFormulas?: string[];
+  speedBests?: Record<string, number>;
+  mockReports?: Record<string, ArchivedMockReport>;
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

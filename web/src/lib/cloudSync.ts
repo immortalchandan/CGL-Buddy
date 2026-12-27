@@ -65,8 +65,16 @@ export async function pullCloudProgress(): Promise<boolean> {
       const merged = mergeStates(local, remote);
       useAppStore.getState().applyMergedState(merged);
 
-      // Push merged result back if local device had progress missing on remote
-      if (localCount > remoteCount || (local._updatedAt ?? 0) > (remote._updatedAt ?? 0)) {
+      // Push merged result back if local device had ANY progress/reports/settings missing on remote
+      const localHasMoreData =
+        localCount > remoteCount ||
+        (local.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
+        Object.keys(local.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
+        Object.keys(local.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
+        (local.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
+        (local.shadows?.length ?? 0) > (remote.shadows?.length ?? 0) ||
+        (local._updatedAt ?? 0) > (remote._updatedAt ?? 0);
+      if (localHasMoreData) {
         await pushCloudProgress(true);
       }
     }
@@ -96,7 +104,14 @@ export async function pushCloudProgress(silent = true): Promise<boolean> {
       Object.keys(state.solvedById ?? {}).length,
       Object.keys(state.owsProgress ?? {}).length
     );
-  if (localSolved === 0 && (state.starredIds?.length ?? 0) === 0 && lastKnownRemoteSolved > 0) {
+  if (
+    localSolved === 0 &&
+    (state.starredIds?.length ?? 0) === 0 &&
+    (state.mockHistory?.length ?? 0) === 0 &&
+    Object.keys(state.mockReports ?? {}).length === 0 &&
+    Object.keys(state.speedBests ?? {}).length === 0 &&
+    lastKnownRemoteSolved > 0
+  ) {
     return pullCloudProgress();
   }
 

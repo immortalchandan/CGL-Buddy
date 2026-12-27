@@ -18,30 +18,6 @@ type DrillMode =
   | 'approx'
   | 'identities';
 
-const SPEED_BESTS_KEY = 'cgl_v2_speed_bests_v1';
-
-function readModeBests(): Record<string, number> {
-  try {
-    const raw = localStorage.getItem(SPEED_BESTS_KEY);
-    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveModeBest(mode: DrillMode, score: number): Record<string, number> {
-  const cur = readModeBests();
-  if (score > (cur[mode] ?? 0)) {
-    cur[mode] = score;
-    try {
-      localStorage.setItem(SPEED_BESTS_KEY, JSON.stringify(cur));
-    } catch {
-      // ignore quota
-    }
-  }
-  return cur;
-}
-
 const PCT_OF_BANK: ReadonlyArray<[string, number, number]> = [
   ['16.67%', 486, 81], ['16.67%', 372, 62], ['14.28%', 420, 60], ['14.28%', 343, 49],
   ['12.5%', 648, 81], ['37.5%', 240, 90], ['37.5%', 320, 120], ['62.5%', 160, 100],
@@ -207,10 +183,10 @@ function genMathQ(mode: DrillMode): CalcQuestion {
 }
 
 export function SpeedPage() {
-  const { gymBestQpm = 0, setGymBestQpm } = useAppStore();
+  const { gymBestQpm = 0, setGymBestQpm, speedBests = {}, setSpeedModeBest } = useAppStore();
   const [tab, setTab] = useState<'calc' | 'dest'>('calc');
   const [drillMode, setDrillMode] = useState<DrillMode>('mix');
-  const [modeBests, setModeBests] = useState<Record<string, number>>(() => readModeBests());
+  const modeBests = speedBests;
 
   // 60s Calc Blitz state
   const [running, setRunning] = useState(false);
@@ -254,8 +230,8 @@ export function SpeedPage() {
     if (!running || timeLeft > 0) return;
     setRunning(false);
     setGymBestQpm(score);
-    setModeBests(saveModeBest(drillMode, score));
-  }, [running, timeLeft, score, drillMode, setGymBestQpm]);
+    setSpeedModeBest(drillMode, score);
+  }, [running, timeLeft, score, drillMode, setGymBestQpm, setSpeedModeBest]);
 
   useEffect(() => {
     if (!destRunning || destFinished) return;

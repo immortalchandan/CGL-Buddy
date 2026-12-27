@@ -200,7 +200,15 @@ function saveArchivedReport(res: CbtFinishedPayload): void {
   }
 }
 
-function findSavedReportForAttempt(h: MockHistoryRow): CbtFinishedPayload | null {
+function findSavedReportForAttempt(
+  h: MockHistoryRow,
+  cloudReports: Record<string, import('@/lib/types').ArchivedMockReport>
+): CbtFinishedPayload | null {
+  const fromCloud =
+    (h.id && cloudReports[h.id]) || cloudReports[attemptArchiveKey(h)];
+  if (fromCloud && Array.isArray(fromCloud.items) && fromCloud.items.length > 0) {
+    return fromCloud as unknown as CbtFinishedPayload;
+  }
   const archive = readReportsArchive();
   if (h.id && archive[h.id]) return archive[h.id];
   const fallbackKey = attemptArchiveKey(h);
@@ -284,7 +292,9 @@ export function Mocks() {
     hunterName,
     session,
     mockHistory,
+    mockReports = {},
     saveMockAttempt,
+    saveMockReport,
     starredIds = [],
     toggleStarId,
     solvedById = {},
@@ -536,6 +546,7 @@ export function Mocks() {
     setReportFromHistory(false);
     setLegacyAttemptMeta(null);
     saveArchivedReport(res);
+    saveMockReport(res as unknown as Omit<import('@/lib/types').ArchivedMockReport, 'savedAt'>);
     try {
       localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(res));
     } catch {
@@ -2984,7 +2995,7 @@ export function Mocks() {
                       return String(b.date ?? '').localeCompare(String(a.date ?? ''));
                     })
                     .map((h, i) => {
-                      const saved = findSavedReportForAttempt(h);
+                      const saved = findSavedReportForAttempt(h, mockReports);
                       const hasFull = Boolean(saved && saved.items.length > 0);
                       return (
                         <button

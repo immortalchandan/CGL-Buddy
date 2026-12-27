@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import {
+  type AccentMode,
+  type ArchivedMockReport,
   type ChapterResumeState,
   type DailyHours,
   type LegacyCompatibleState,
@@ -15,10 +17,37 @@ import {
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
 const HRS_KEY = 'cgl_buddy_daily_hours_v135';
 const TIP_KEY = 'cgl_v139_tip_dismissed';
+const ACCENT_KEY = 'cgl_accent';
+const BALANCED_KEY = 'cgl_plan_balanced';
+const SPEED_BESTS_KEY = 'cgl_v2_speed_bests_v1';
+const REPORTS_ARCHIVE_KEY = 'cgl_v2_mock_reports_v1';
+const LAST_REPORT_KEY = 'cgl_v2_last_mock_report';
+
+function trimMockReports(
+  map: Record<string, ArchivedMockReport>,
+  maxCount = 20
+): Record<string, ArchivedMockReport> {
+  const entries = Object.entries(map).filter(([, v]) => v && v.paper && Array.isArray(v.items));
+  entries.sort((a, b) => (Number(a[1].savedAt) || 0) - (Number(b[1].savedAt) || 0));
+  const kept = entries.slice(-maxCount);
+  const out: Record<string, ArchivedMockReport> = {};
+  for (const [k, v] of kept) out[k] = v;
+  return out;
+}
+
+function applyAccentToDom(accent: AccentMode) {
+  if (typeof document === 'undefined') return;
+  if (accent === 'indigo') document.documentElement.removeAttribute('data-accent');
+  else document.documentElement.setAttribute('data-accent', accent);
+}
 
 const DEFAULT_STATE: LegacyCompatibleState = {
   theme: 'dark',
+  accent: 'indigo',
   tierMode: 'T1',
+  dailyHours: 4,
+  balancedPlan: false,
+  tipDismissed: false,
   hunterName: 'Aspirant',
   streak: 1,
   streakFreezeCount: 1,
@@ -37,6 +66,8 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   questionNotes: {},
   flaggedIds: [],
   pinnedFormulas: [],
+  speedBests: {},
+  mockReports: {},
   _updatedAt: 0,
   shadows: [],
   solvedById: {},
@@ -49,10 +80,16 @@ const DEFAULT_STATE: LegacyCompatibleState = {
 };
 
 function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
+  const rawReports =
+    parsed.mockReports && typeof parsed.mockReports === 'object' ? parsed.mockReports : {};
   const merged: LegacyCompatibleState = {
     ...DEFAULT_STATE,
     theme: parsed.theme === 'light' || parsed.theme === 'sepia' ? parsed.theme : 'dark',
+    accent: parsed.accent === 'emerald' || parsed.accent === 'slate' ? parsed.accent : 'indigo',
     tierMode: parsed.tierMode === 'T2' ? 'T2' : 'T1',
+    dailyHours: parsed.dailyHours === 2 || parsed.dailyHours === 4 || parsed.dailyHours === 6 ? parsed.dailyHours : 4,
+    balancedPlan: Boolean(parsed.balancedPlan),
+    tipDismissed: Boolean(parsed.tipDismissed),
     hunterName:
       typeof parsed.hunterName === 'string' && parsed.hunterName.trim().length >= 2
         ? parsed.hunterName.trim().slice(0, 24)
@@ -101,6 +138,9 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
     flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds.map(String) : [],
     pinnedFormulas: Array.isArray(parsed.pinnedFormulas) ? parsed.pinnedFormulas.map(String) : [],
+    speedBests:
+      parsed.speedBests && typeof parsed.speedBests === 'object' ? parsed.speedBests : {},
+    mockReports: trimMockReports(rawReports, 20),
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
     solvedById:
@@ -119,23 +159,76 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
 }
 
 function readLegacyState(): LegacyCompatibleState {
+  let state: LegacyCompatibleState = { ...DEFAULT_STATE };
   try {
     const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_STATE };
-    return sanitizeState(JSON.parse(raw) as Partial<LegacyCompatibleState>);
+    if (raw) state = sanitizeState(JSON.parse(raw) as Partial<LegacyCompatibleState>);
   } catch {
-    return { ...DEFAULT_STATE };
+    state = { ...DEFAULT_STATE };
   }
-}
 
-function readDailyHours(): DailyHours {
+  // One-time safe sweep of any legacy localStorage-only user data into the unified cloud-synced state
+  let migrated = false;
   try {
-    const h = Number(localStorage.getItem(HRS_KEY) || 4);
-    if (h === 2 || h === 4 || h === 6) return h;
+    const h = Number(localStorage.getItem(HRS_KEY));
+    if ((h === 2 || h === 4 || h === 6) && state.dailyHours !== h) {
+      state.dailyHours = h;
+      migrated = true;
+    }
+    if (localStorage.getItem(TIP_KEY) === '1' && !state.tipDismissed) {
+      state.tipDismissed = true;
+      migrated = true;
+    }
+    const acc = localStorage.getItem(ACCENT_KEY);
+    if ((acc === 'emerald' || acc === 'slate') && state.accent !== acc) {
+      state.accent = acc;
+      migrated = true;
+    }
+    if (localStorage.getItem(BALANCED_KEY) === '1' && !state.balancedPlan) {
+      state.balancedPlan = true;
+      migrated = true;
+    }
+    const rawBests = localStorage.getItem(SPEED_BESTS_KEY);
+    if (rawBests) {
+      const parsed = JSON.parse(rawBests) as Record<string, number>;
+      const nextBests = { ...(state.speedBests ?? {}) };
+      for (const [k, v] of Object.entries(parsed)) {
+        const num = Number(v) || 0;
+        if (num > (Number(nextBests[k]) || 0)) {
+          nextBests[k] = num;
+          migrated = true;
+        }
+      }
+      state.speedBests = nextBests;
+    }
+    const nextReports: Record<string, ArchivedMockReport> = { ...(state.mockReports ?? {}) };
+    const rawArch = localStorage.getItem(REPORTS_ARCHIVE_KEY);
+    if (rawArch) {
+      const parsed = JSON.parse(rawArch) as Record<string, Omit<ArchivedMockReport, 'savedAt'> & { savedAt?: number }>;
+      for (const [k, rep] of Object.entries(parsed)) {
+        if (rep?.paper?.id && Array.isArray(rep.items) && !nextReports[k]) {
+          nextReports[k] = { ...rep, savedAt: Number(rep.savedAt) || Date.now() };
+          migrated = true;
+        }
+      }
+    }
+    const rawLast = localStorage.getItem(LAST_REPORT_KEY);
+    if (rawLast) {
+      const last = JSON.parse(rawLast) as Omit<ArchivedMockReport, 'savedAt'> & { savedAt?: number };
+      if (last?.paper?.id && Array.isArray(last.items) && last.items.length > 0 && !nextReports[last.paper.id]) {
+        nextReports[last.paper.id] = { ...last, savedAt: Number(last.savedAt) || Date.now() };
+        migrated = true;
+      }
+    }
+    if (migrated) {
+      state.mockReports = trimMockReports(nextReports, 20);
+      state._updatedAt = Date.now();
+      localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(state));
+    }
   } catch {
-    // ignore
+    // ignore storage errors
   }
-  return 4;
+  return state;
 }
 
 function applyThemeToDom(theme: ThemeMode) {
@@ -224,6 +317,21 @@ export function mergeStates(
 
   const questionNotes = { ...(local.questionNotes ?? {}), ...(rem.questionNotes ?? {}) };
 
+  const speedBests: Record<string, number> = { ...(local.speedBests ?? {}) };
+  for (const [k, v] of Object.entries(rem.speedBests ?? {})) {
+    speedBests[k] = Math.max(Number(speedBests[k]) || 0, Number(v) || 0);
+  }
+
+  const rawReports: Record<string, ArchivedMockReport> = { ...(local.mockReports ?? {}) };
+  for (const [k, v] of Object.entries(rem.mockReports ?? {})) {
+    if (!v?.paper?.id || !Array.isArray(v.items)) continue;
+    const prev = rawReports[k];
+    if (!prev || (Number(v.savedAt) || 0) >= (Number(prev.savedAt) || 0)) {
+      rawReports[k] = v;
+    }
+  }
+  const mockReports = trimMockReports(rawReports, 20);
+
   const mockMap = new Map<string, LegacyCompatibleState['mockHistory'][number]>();
   for (const m of [...local.mockHistory, ...rem.mockHistory]) {
     const key = `${m.id ?? ''}-${m.date ?? ''}-${m.rawScore ?? ''}`;
@@ -270,9 +378,15 @@ export function mergeStates(
     dailyActivity,
     focusedMinutesByDate,
     questionNotes,
+    speedBests,
+    mockReports,
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
+    balancedPlan: newer.balancedPlan ?? local.balancedPlan ?? rem.balancedPlan ?? false,
+    dailyHours: newer.dailyHours ?? local.dailyHours ?? rem.dailyHours ?? 4,
+    tipDismissed: Boolean(local.tipDismissed || rem.tipDismissed),
+    accent: newer.accent ?? local.accent ?? rem.accent ?? 'indigo',
     _updatedAt: Math.max(local._updatedAt ?? 0, rem._updatedAt ?? 0, Date.now()),
   });
 }
@@ -293,9 +407,13 @@ interface AppStore extends LegacyCompatibleState {
   syncStatus: CloudSyncStatus;
   lastSyncTs: number | null;
   setTheme: (theme: ThemeMode) => void;
+  setAccent: (accent: AccentMode) => void;
   cycleTheme: () => void;
   setTierMode: (tier: TierMode) => void;
+  setBalancedPlan: (enabled: boolean) => void;
   setDailyHours: (hours: DailyHours) => void;
+  saveMockReport: (report: Omit<ArchivedMockReport, 'savedAt'>) => void;
+  setSpeedModeBest: (mode: string, score: number) => void;
   setQuantBook: (book: 'aditya' | 'pinnacle') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
   setUsername: (name: string) => void;
@@ -385,17 +503,12 @@ interface AppStore extends LegacyCompatibleState {
 
 const initial = readLegacyState();
 applyThemeToDom(initial.theme);
+applyAccentToDom(initial.accent ?? 'indigo');
 
 export const useAppStore = create<AppStore>((set, get) => ({
   ...initial,
-  dailyHours: readDailyHours(),
-  tipDismissed: (() => {
-    try {
-      return localStorage.getItem(TIP_KEY) === '1';
-    } catch {
-      return false;
-    }
-  })(),
+  dailyHours: initial.dailyHours ?? 4,
+  tipDismissed: Boolean(initial.tipDismissed),
   authOpen: false,
   usernamePromptOpen: false,
   session: null,
@@ -404,8 +517,20 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
   setTheme: (theme) => {
     applyThemeToDom(theme);
-    writeLegacyPatch({ theme });
+    writeLegacyPatch({ theme }, true);
     set({ theme });
+  },
+
+  setAccent: (accent) => {
+    applyAccentToDom(accent);
+    try {
+      if (accent === 'indigo') localStorage.removeItem(ACCENT_KEY);
+      else localStorage.setItem(ACCENT_KEY, accent);
+    } catch {
+      // ignore
+    }
+    writeLegacyPatch({ accent }, true);
+    set({ accent });
   },
 
   cycleTheme: () => {
@@ -421,8 +546,18 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   setTierMode: (tierMode) => {
-    writeLegacyPatch({ tierMode });
+    writeLegacyPatch({ tierMode }, true);
     set({ tierMode });
+  },
+
+  setBalancedPlan: (balancedPlan) => {
+    try {
+      localStorage.setItem(BALANCED_KEY, balancedPlan ? '1' : '0');
+    } catch {
+      // ignore
+    }
+    writeLegacyPatch({ balancedPlan }, true);
+    set({ balancedPlan });
   },
 
   setDailyHours: (dailyHours) => {
@@ -431,11 +566,36 @@ export const useAppStore = create<AppStore>((set, get) => ({
     } catch {
       // ignore
     }
+    writeLegacyPatch({ dailyHours }, true);
     set({ dailyHours });
   },
 
+  saveMockReport: (rep) => {
+    const key = String(rep.paper.id || `${rep.paper.title}|${rep.rawScore}|${rep.maxScore}`);
+    const cur = { ...(get().mockReports ?? {}) };
+    delete cur[key];
+    cur[key] = { ...rep, savedAt: Date.now() };
+    const nextReports = trimMockReports(cur, 20);
+    // Persist trimmed archive in unified cloud-synced store (+ keep compact local copy)
+    writeLegacyPatch({ mockReports: nextReports }, true);
+    set({ mockReports: nextReports });
+  },
+
+  setSpeedModeBest: (mode, score) => {
+    const cur = get().speedBests ?? {};
+    if (score <= (Number(cur[mode]) || 0)) return;
+    const nextBests = { ...cur, [mode]: score };
+    try {
+      localStorage.setItem(SPEED_BESTS_KEY, JSON.stringify(nextBests));
+    } catch {
+      // ignore
+    }
+    writeLegacyPatch({ speedBests: nextBests }, true);
+    set({ speedBests: nextBests });
+  },
+
   setQuantBook: (quantBook) => {
-    writeLegacyPatch({ quantBook });
+    writeLegacyPatch({ quantBook }, true);
     set({ quantBook });
   },
 
@@ -467,6 +627,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set((s) => ({ syncStatus, lastSyncTs: ts !== undefined ? ts : s.lastSyncTs })),
 
   applyMergedState: (merged) => {
+    applyThemeToDom(merged.theme);
+    applyAccentToDom(merged.accent ?? 'indigo');
     try {
       const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
       const cur = raw ? JSON.parse(raw) : {};
@@ -474,14 +636,22 @@ export const useAppStore = create<AppStore>((set, get) => ({
     } catch {
       // ignore
     }
-    set({ ...merged });
+    set({
+      ...merged,
+      dailyHours: merged.dailyHours ?? 4,
+      tipDismissed: Boolean(merged.tipDismissed),
+    });
   },
 
   getSerializableState: () => {
     const st = get();
     return sanitizeState({
       theme: st.theme,
+      accent: st.accent ?? 'indigo',
       tierMode: st.tierMode,
+      dailyHours: st.dailyHours,
+      balancedPlan: Boolean(st.balancedPlan),
+      tipDismissed: Boolean(st.tipDismissed),
       hunterName: st.hunterName,
       streak: st.streak,
       totalSolved: st.totalSolved,
@@ -498,6 +668,9 @@ export const useAppStore = create<AppStore>((set, get) => ({
       focusedMinutesByDate: st.focusedMinutesByDate,
       questionNotes: st.questionNotes,
       flaggedIds: st.flaggedIds,
+      pinnedFormulas: st.pinnedFormulas,
+      speedBests: st.speedBests,
+      mockReports: st.mockReports,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
