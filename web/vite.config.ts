@@ -10,11 +10,13 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       manifest: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg}'],
         cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: /\/mocks\/.*\.json(?:\?.*)?$/i,
