@@ -5,6 +5,7 @@ import {
   type LegacyCompatibleState,
   type MistakeTag,
   type QuantPlanConfig,
+  type ShadowEntry,
   type StarredSnapshot,
   type ThemeMode,
   type TierMode,
@@ -321,7 +322,7 @@ interface AppStore extends LegacyCompatibleState {
     sec: number;
     mistakeTag?: MistakeTag;
   }) => void;
-  tagMistake: (id: string, tag: MistakeTag) => void;
+  tagMistake: (id: string, tag: MistakeTag, fallbackShadow?: Omit<ShadowEntry, 'id' | 'level' | 'mistakeTag'>) => void;
   setQuestionNote: (id: string, note: string) => void;
   addFocusedMinutes: (mins: number) => void;
   toggleStarId: (id: string, snapshot?: StarredSnapshot) => void;
@@ -630,9 +631,25 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set(patch);
   },
 
-  tagMistake: (id, tag) => {
+  tagMistake: (id, tag, fallbackShadow) => {
     const st = get();
-    const nextShadows = st.shadows.map((s) => (s.id === id ? { ...s, mistakeTag: tag } : s));
+    const hasShadow = st.shadows.some((s) => s.id === id);
+    const nextShadows = hasShadow
+      ? st.shadows.map((s) => (s.id === id ? { ...s, mistakeTag: tag } : s))
+      : fallbackShadow
+        ? [
+            {
+              ...fallbackShadow,
+              id,
+              level: 0,
+              fixStreak: 0,
+              mistakeTag: tag,
+              createdTs: Date.now(),
+              nextReviewTs: Date.now() + 8 * 3600 * 1000,
+            },
+            ...st.shadows,
+          ]
+        : st.shadows;
     const prevRec = st.solvedById?.[id];
     const nextSolvedById = prevRec
       ? { ...(st.solvedById ?? {}), [id]: { ...prevRec, mistakeTag: tag } }
@@ -803,7 +820,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
           : Math.min(5, (prev.box ?? 1) + 1);
     const days = rating === 'forgot' ? 0 : rating === 'hard' ? 1 : [1, 2, 4, 8, 16][box - 1] ?? 16;
     const nextDue = getIstDateStr(days);
-    const nextOws = { ...cur, [wordId]: { box, due: nextDue, reps: (prev.reps ?? 0) + 1 } };
+    const nextOws = { ...cur, [wordId]: { box, due: nextDue, reps: (prev.reps ?? 0) + 1, lastDate: getIstDateStr() } };
     writeLegacyPatch({ owsProgress: nextOws }, true);
     set({ owsProgress: nextOws });
   },

@@ -15,7 +15,7 @@ import { SolutionCard } from '@/components/SolutionCard';
 import { renderMathText } from '@/lib/mathFormat';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
 import type { MockQuestion } from '@/lib/mockBuilder';
-import type { MistakeTag, StarredSnapshot } from '@/lib/types';
+import type { MistakeTag, ShadowEntry, StarredSnapshot } from '@/lib/types';
 
 const OPT_KEYS = ['A', 'B', 'C', 'D', 'E'];
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
@@ -26,8 +26,9 @@ interface MockQuestionReviewerProps {
   report: CbtFinishedPayload;
   starredIds: string[];
   questionNotes: Record<string, string>;
+  existingTags: Record<string, MistakeTag>;
   onToggleStar: (id: string, snap: StarredSnapshot) => void;
-  onTagMistake: (id: string, tag: MistakeTag) => void;
+  onTagMistake: (id: string, tag: MistakeTag, fallbackShadow?: Omit<ShadowEntry, 'id' | 'level' | 'mistakeTag'>) => void;
   onSetNote: (id: string, note: string) => void;
   onPracticeSimilar: (q: MockQuestion) => void;
   onReviseType: (subject: string, topic: string, pattern?: string) => void;
@@ -86,6 +87,7 @@ export function MockQuestionReviewer({
   report,
   starredIds,
   questionNotes,
+  existingTags,
   onToggleStar,
   onTagMistake,
   onSetNote,
@@ -312,7 +314,7 @@ export function MockQuestionReviewer({
           const isSlow = it.timeSpent > targetSec * 1.5;
           const rx = prescriptionFor(skipped, ok, it.timeSpent, targetSec);
           const { pSubj, pTopic, pat } = renderReviseTarget(it);
-          const activeTag = pickedTags[it.question.id];
+          const activeTag = pickedTags[it.question.id] ?? existingTags[it.question.id];
           const passageText = it.question.passage?.text;
 
           return (
@@ -397,7 +399,7 @@ export function MockQuestionReviewer({
                     <div className="text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
                       Book Chapter &amp; Type
                     </div>
-                    <div className="truncate font-semibold" style={{ color: 'var(--text)' }}>
+                    <div className="font-semibold leading-snug" style={{ color: 'var(--text)' }}>
                       {pSubj} · {pTopic}
                       {pat ? ` · ${pat}` : ''}
                     </div>
@@ -520,7 +522,19 @@ export function MockQuestionReviewer({
                           type="button"
                           onClick={() => {
                             setPickedTags((prev) => ({ ...prev, [it.question.id]: tag }));
-                            onTagMistake(it.question.id, tag);
+                            onTagMistake(it.question.id, tag, {
+                              q: it.question.q,
+                              opts: it.question.opts,
+                              ans: it.question.ans,
+                              sol: it.question.sol,
+                              shortcut: it.question.shortcut,
+                              subject: it.subject,
+                              pattern: it.question.topic,
+                              subTopic: it.question.bookPattern || it.question.subTopic,
+                              targetSec: it.question.timeSec,
+                              passTag: it.question.passTag,
+                              lastSec: it.timeSpent > 0 ? Math.round(it.timeSpent * 10) / 10 : undefined,
+                            });
                           }}
                           className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
                           style={{
@@ -578,6 +592,9 @@ export function MockQuestionReviewer({
           {filtered.map(({ it, idx }) => {
             const ok = it.userAns === it.question.ans;
             const skipped = it.userAns === null;
+            const isStarred = starredIds.includes(it.question.id);
+            const targetSec = it.question.timeSec ?? 36;
+            const isSlow = it.timeSpent > targetSec * 1.5;
             const { pSubj, pTopic, pat } = renderReviseTarget(it);
             return (
               <div key={`${it.question.id}-${idx}`} className="space-y-2 px-5 py-4 text-xs sm:px-6">
@@ -589,6 +606,20 @@ export function MockQuestionReviewer({
                         {pat}
                       </span>
                     )}
+                    {it.question.year && (
+                      <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                        PYQ {it.question.year}
+                      </span>
+                    )}
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                      style={{
+                        backgroundColor: isSlow ? 'var(--warning-bg)' : 'var(--surface-2)',
+                        color: isSlow ? 'var(--warning)' : 'var(--text-muted)',
+                      }}
+                    >
+                      {it.timeSpent.toFixed(0)}s/{targetSec}s
+                    </span>
                     <span
                       className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                       style={{
@@ -600,6 +631,35 @@ export function MockQuestionReviewer({
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onPracticeSimilar(it.question)}
+                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                    >
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      Similar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onToggleStar(it.question.id, {
+                          id: it.question.id,
+                          subject: it.subject,
+                          topic: it.question.topic,
+                          year: it.question.year,
+                          q: it.question.q,
+                          opts: it.question.opts,
+                          ans: it.question.ans,
+                          sol: it.question.sol,
+                          shortcut: it.question.shortcut,
+                        })
+                      }
+                      className="btn-subtle inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                      style={isStarred ? { color: 'var(--warning)', borderColor: 'var(--warning)' } : undefined}
+                      aria-label={isStarred ? 'Unstar question' : 'Star question'}
+                    >
+                      <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
+                    </button>
                     <button
                       type="button"
                       onClick={() => {

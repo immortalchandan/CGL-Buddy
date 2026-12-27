@@ -178,6 +178,7 @@ export function Mocks() {
     toggleChapterMastered,
     chapterResume,
     questionNotes = {},
+    shadows = [],
     tagMistake,
     setQuestionNote,
   } = useAppStore();
@@ -1116,8 +1117,21 @@ export function Mocks() {
           report={report}
           starredIds={starredIds}
           questionNotes={questionNotes}
+          existingTags={(() => {
+            const map: Record<string, import('@/lib/types').MistakeTag> = {};
+            for (const [id, rec] of Object.entries(solvedById)) {
+              if (rec?.mistakeTag) map[id] = rec.mistakeTag;
+            }
+            for (const s of shadows) {
+              if (s.mistakeTag) map[s.id] = s.mistakeTag;
+            }
+            return map;
+          })()}
           onToggleStar={(id, snap) => toggleStarId(id, snap)}
-          onTagMistake={(id, tag) => tagMistake(id, tag)}
+          onTagMistake={(id, tag, fallbackShadow) => {
+            tagMistake(id, tag, fallbackShadow);
+            emitToast(`Tagged as ${tag} · saved to Mistake Vault`, 'success');
+          }}
           onSetNote={(id, note) => setQuestionNote(id, note)}
           onPracticeSimilar={(q) => setSimilarSource(q)}
           onReviseType={(subj, topic, pat) => {
@@ -2175,19 +2189,20 @@ export function Mocks() {
                   disabled={launching}
                   onClick={async () => {
                     setCustomSubjs([...preset.subjects]);
+                    setCustomQuantCh([]);
                     setPerSubj(preset.per);
                     setMinsPerSubj(preset.mins);
                     setLaunching(true);
                     setLaunchError(null);
                     try {
-                      setActivePaper(
-                        await buildCustomMockPaper({
-                          subjects: [...preset.subjects],
-                          perSubject: preset.per,
-                          tier: preset.label.startsWith('Tier-2') ? 'T2' : tierMode,
-                          minsPerSubject: preset.mins,
-                        })
-                      );
+                      const p = await buildCustomMockPaper({
+                        subjects: [...preset.subjects],
+                        perSubject: preset.per,
+                        tier: preset.label.startsWith('Tier-2') ? 'T2' : tierMode,
+                        minsPerSubject: preset.mins,
+                      });
+                      setActivePaper(p);
+                      if (p.sourceNote) emitToast(p.sourceNote, 'info');
                     } catch {
                       setLaunchError(`Could not launch ${preset.label}.`);
                     } finally {

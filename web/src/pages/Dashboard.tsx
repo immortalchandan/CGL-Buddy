@@ -83,7 +83,7 @@ export function Dashboard() {
   const todayStr = getIstDateStr();
   const daysLeft = Math.max(
     0,
-    Math.ceil((new Date(`${targetExamDate}T09:00:00`).getTime() - Date.now()) / 86400000)
+    Math.round((Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`)) / 86400000)
   );
   const solvedToday = todaySolvedDate === todayStr ? todaySolvedCount : 0;
   const accuracy = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
@@ -273,7 +273,7 @@ export function Dashboard() {
           {
             title: 'English · Vocab & OWS',
             meta: '20 OWS recall cards',
-            done: Object.values(owsProgress ?? {}).filter((r) => r?.due && r.due > todayStr).length >= 20,
+            done: Object.values(owsProgress ?? {}).filter((r) => r?.lastDate === todayStr).length >= 20,
             cta: 'Open OWS',
             to: '/ows',
           },
