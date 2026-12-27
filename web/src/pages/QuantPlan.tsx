@@ -477,7 +477,7 @@ export function QuantPlanPage() {
               className="btn-cta flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold"
             >
               <span className="min-w-0 truncate">
-                {plan.currentWeeklyDue.isDue ? 'Take Due ' : 'Start '}Week {plan.currentWeeklyDue.week} Test (25 Qs · 18m)
+                {plan.currentWeeklyDue.isDue ? 'Take Due ' : 'Start '}Week {plan.currentWeeklyDue.week} Test (25 Qs · 15m)
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>

@@ -88,7 +88,7 @@ export function CumulativeArenaCard({
         dateStr,
         chapters: canon,
         count: 25,
-        mins: 18,
+        mins: 15,
       });
       await exportArenaChallengePdf(paper, dateStr);
       emitToast(`Exported Daily Challenge PDF (${paper.sections[0]?.questions.length ?? 25} Qs + Answer Key)`, 'success');
@@ -167,7 +167,7 @@ export function CumulativeArenaCard({
             className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            {myRow ? 'Retake Arena' : 'Start Arena (25 Qs · 18m)'}
+            {myRow ? 'Retake Arena' : 'Start Arena (25 Qs · 15m)'}
           </button>
         </div>
       </div>

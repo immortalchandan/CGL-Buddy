@@ -257,7 +257,7 @@ export async function buildDailyCumulativeArenaPaper(opts: {
     throw new Error('Master at least 1 Quant chapter first to unlock the Daily Cumulative Arena.');
   }
   const count = opts.count ?? 25;
-  const mins = opts.mins ?? 18;
+  const mins = opts.mins ?? 15;
   const weekId = getCumulativeCohortWeekId(opts.dateStr, canonicalChapters);
   const targetSet = new Set(canonicalChapters.map((c) => c.toLowerCase()));
   const rawPool: Array<MockQuestion & { _chapter: string }> = [];

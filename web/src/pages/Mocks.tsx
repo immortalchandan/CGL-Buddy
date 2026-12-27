@@ -447,7 +447,7 @@ export function Mocks() {
         dateStr: getIstDateStr(),
         chapters: chList,
         count: 25,
-        mins: 18,
+        mins: 15,
       })
         .then((p) => {
           setActivePaper(p);
@@ -472,7 +472,7 @@ export function Mocks() {
         title: testTitle,
         chapters: chList,
         count: 25,
-        mins: 18,
+        mins: 15,
         mockHistory,
         solvedById,
       })
@@ -498,7 +498,7 @@ export function Mocks() {
         subject: targetSubj,
         chapter: topicParam,
         count: 15,
-        mins: 10,
+        mins: 9,
         mockHistory,
         solvedById,
       })
@@ -2121,7 +2121,7 @@ export function Mocks() {
         }
         const qTok = chQuery.trim().toLowerCase();
         const visibleCh = baseChapters.filter((c) => !qTok || c.topic.toLowerCase().includes(qTok));
-        const minsForCount = chCount === 15 ? 10 : chCount === 20 ? 14 : 18;
+        const minsForCount = chCount === 15 ? 9 : chCount === 20 ? 12 : 15;
         const solvedMap = new Map<string, number>();
         for (const rec of Object.values(solvedById)) {
           if (!rec?.subject || !rec?.topic) continue;
@@ -2154,7 +2154,7 @@ export function Mocks() {
                     dateStr: getIstDateStr(),
                     chapters: chList,
                     count: 25,
-                    mins: 18,
+                    mins: 15,
                   });
                   setActivePaper(p);
                   emitToast(
@@ -2201,9 +2201,9 @@ export function Mocks() {
                     aria-label="Chapterwise test question count"
                   >
                     {([
-                      [15, '15 Qs · 10m'],
-                      [20, '20 Qs · 14m'],
-                      [25, '25 Qs · 18m'],
+                      [15, '15 Qs · 9m'],
+                      [20, '20 Qs · 12m'],
+                      [25, '25 Qs · 15m'],
                     ] as const).map(([n, lbl]) => (
                       <button
                         key={n}

@@ -579,7 +579,7 @@ export async function buildMultiChapterQuantTest(opts: {
   solvedById?: Record<string, SolvedRecord>;
 }): Promise<BuiltMockPaper & { coveredTypes: number; totalTypes: number; newTypesPicked: number }> {
   const count = opts.count ?? 25;
-  const mins = opts.mins ?? 18;
+  const mins = opts.mins ?? 15;
   const targetSet = new Set(opts.chapters.map((c) => c.trim().toLowerCase()));
   const pool: MockQuestion[] = [];
   const seenStems = new Set<string>();
