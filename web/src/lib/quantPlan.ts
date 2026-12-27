@@ -61,7 +61,9 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** User's 3-Tier priority order covering all 26 official PYQ book chapters (Tier 1 first). */
+/** User's 3-Tier priority order covering all 26 official PYQ book chapters (Tier 1 starts with Algebra). */
+export const DEFAULT_PLAN_START_DATE = '2026-12-28';
+
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
   {
     phase: 1,
@@ -69,13 +71,13 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2026/27 exam weightage: Plane Geometry, Mensuration (3D first, then 2D), Trigonometry (+ Height & Distance), and Algebra. (Statistics is non-book — drill via 2027 mocks.)',
+      'Highest 2026/27 exam weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration (3D first, then 2D). (Statistics is non-book — drill via 2027 mocks.)',
     chapters: [
-      'Geometry',
-      'Mensuration 2D & 3D',
+      'Algebra',
       'Trigonometry',
       'Height & Distance',
-      'Algebra',
+      'Geometry',
+      'Mensuration 2D & 3D',
     ],
   },
   {
@@ -279,8 +281,8 @@ function getBestAttemptForPrefix(
   return { lastDate, bestPct };
 }
 
-export function buildDefaultQuantPlan(todayStr: string): QuantPlanConfig {
-  return { startDate: todayStr, pace: 'standard' };
+export function buildDefaultQuantPlan(): QuantPlanConfig {
+  return { startDate: DEFAULT_PLAN_START_DATE, pace: 'standard' };
 }
 
 /** Computes fixed calendar deadlines, weekly checkpoints, boss tests, rank, and pace telemetry. */
@@ -296,7 +298,7 @@ export function computeQuantPlan(opts: {
   const config: QuantPlanConfig = {
     startDate: opts.config?.startDate && /^\d{4}-\d{2}-\d{2}$/.test(opts.config.startDate)
       ? opts.config.startDate
-      : opts.todayStr,
+      : DEFAULT_PLAN_START_DATE,
     pace: opts.config?.pace && PACE_SPECS[opts.config.pace] ? opts.config.pace : 'standard',
     chapterDays: opts.config?.chapterDays && typeof opts.config.chapterDays === 'object'
       ? opts.config.chapterDays
