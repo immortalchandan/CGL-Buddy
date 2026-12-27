@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Copy, ExternalLink, Printer, Search, Star } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
-import { ADITYA_CHAPTERS, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
+import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { useAppStore } from '@/store/useAppStore';
@@ -103,8 +103,10 @@ export function VaultPage() {
   const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
   const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya'>('aditya');
+  const [pyqSubj, setPyqSubj] = useState<PracticeSubject>('Quant');
   const [qText, setQText] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [limit, setLimit] = useState(20);
   const [openSol, setOpenSol] = useState<Record<string, boolean>>({});
   const [fQuery, setFQuery] = useState('');
@@ -125,18 +127,39 @@ export function VaultPage() {
     staleTime: Infinity,
   });
 
+  const { data: allCounts } = useQuery({
+    queryKey: ['bank-all-counts'],
+    queryFn: fetchAllBankCounts,
+    enabled: tab === 'pyq' && pyqSource === 'aditya',
+    staleTime: 10 * 60_000,
+  });
+
   const { data: remoteSearch = [], isFetching: loadingRemote } = useQuery({
-    queryKey: ['vault-search', topicFilter, qText.trim()],
+    queryKey: ['vault-search', pyqSubj, topicFilter, qText.trim()],
     queryFn: () =>
       searchRemoteQuestions({
         query: qText.trim(),
-        subject: 'Quant',
+        subject: pyqSubj,
         topic: topicFilter || undefined,
-        limit: 40,
+        limit: 60,
       }),
     enabled: tab === 'pyq' && pyqSource === 'aditya',
     staleTime: 60_000,
   });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (tab === 'pyq' && searchInputRef.current) {
+        e.preventDefault();
+        searchInputRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab]);
 
   const { data: tricks = {}, isLoading: loadingTricks } = useQuery({
     queryKey: ['bank-tricks'],
@@ -207,7 +230,12 @@ export function VaultPage() {
   }, [tricks, fQuery, formulaScope, pinnedFormulas]);
 
   const isLoadingPyq = pyqSource === 'aditya' ? loadingRemote : loadingPin;
-  const chapterOptions = pyqSource === 'aditya' ? ADITYA_CHAPTERS : pinnacle?.chapters ?? [];
+  const chapterOptions = useMemo(() => {
+    if (pyqSource === 'pinnacle') return pinnacle?.chapters ?? [];
+    if (pyqSubj === 'Quant') return ADITYA_CHAPTERS;
+    const topics = Object.keys(allCounts?.[pyqSubj] ?? {}).sort();
+    return topics.map((t) => ({ topic: t }));
+  }, [pyqSource, pyqSubj, pinnacle, allCounts]);
 
   return (
     <div className="page-enter space-y-4">
@@ -240,7 +268,7 @@ export function VaultPage() {
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
-                ['aditya', 'CGL PYQ', '(6,680)'],
+                ['aditya', 'CGL PYQ', pyqSubj === 'Quant' ? '(6,680)' : ''],
                 ['pinnacle', 'Pinnacle', '(1,190)'],
               ] as const).map(([src, lbl, cnt]) => (
                 <button
@@ -261,6 +289,34 @@ export function VaultPage() {
                 </button>
               ))}
             </div>
+            {pyqSource === 'aditya' && (
+              <div className="flex flex-wrap gap-1" role="tablist" aria-label="PYQ search subject">
+                {(['Quant', 'Reasoning', 'English', 'GS', 'Computer'] as PracticeSubject[]).map((s) => {
+                  const on = pyqSubj === s;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => {
+                        setPyqSubj(s);
+                        setTopicFilter('');
+                        setLimit(20);
+                      }}
+                      className="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      style={{
+                        borderColor: on ? 'var(--accent)' : 'var(--border)',
+                        backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',
+                        color: on ? 'var(--accent)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {s}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -271,9 +327,10 @@ export function VaultPage() {
                 aria-hidden="true"
               />
               <input
+                ref={searchInputRef}
                 type="search"
                 aria-label="Search PYQs"
-                placeholder="Search keyword or topic…"
+                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : 'Pinnacle'} keyword or topic… (press /)`}
                 value={qText}
                 onChange={(e) => { setQText(e.target.value); setLimit(20); }}
                 className="input-studio w-full py-2 pl-9 pr-3 text-xs"
@@ -336,17 +393,42 @@ export function VaultPage() {
                     style={isOpen ? { backgroundColor: 'var(--bg)' } : undefined}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
-                        {p.topic}
-                        {p.year ? ` · ${p.year}` : ''}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>
+                          {pyqSource === 'aditya' ? pyqSubj : 'Quant'} · {p.topic}
+                          {p.year ? ` · ${p.year}` : ''}
+                        </span>
+                        {'pattern' in p && p.pattern && (
+                          <span
+                            className="rounded-full px-2 py-0.5 text-[10px] font-medium"
+                            style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                          >
+                            {String(p.pattern)}
+                          </span>
+                        )}
+                      </div>
                       <div className="inline-flex items-center overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const targetSubj = pyqSource === 'aditya' ? pyqSubj : 'Quant';
+                            const params = new URLSearchParams({ subject: targetSubj, topic: p.topic });
+                            if ('pattern' in p && p.pattern) params.set('pattern', String(p.pattern));
+                            if (pyqSource === 'pinnacle') params.set('book', 'pinnacle');
+                            navigate(`/practice?${params.toString()}`);
+                          }}
+                          className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-semibold"
+                          style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
+                        >
+                          Revise
+                          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        </button>
                         <button
                           type="button"
                           onClick={() =>
                             toggleStarId(p.id, {
                               id: p.id,
-                              subject: 'Quant',
+                              subject: pyqSource === 'aditya' ? pyqSubj : 'Quant',
                               topic: p.topic,
                               year: p.year,
                               q: p.q,
@@ -387,7 +469,7 @@ export function VaultPage() {
                         </button>
                       </div>
                     </div>
-                    <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
+                    <p className="whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
                     {isOpen && (
                       <div className="space-y-1.5 pt-1 text-xs">
                         <div style={{ color: 'var(--success)' }}>
@@ -654,9 +736,11 @@ export function VaultPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button
                       type="button"
-                      onClick={() =>
-                        navigate(`/practice?subject=Quant&topic=${encodeURIComponent(f.topic)}&book=aditya`)
-                      }
+                      onClick={() => {
+                        const params = new URLSearchParams({ subject: 'Quant', topic: f.topic, book: 'aditya' });
+                        if (/type\s+[ivx\d]+/i.test(f.typeName)) params.set('pattern', f.typeName);
+                        navigate(`/practice?${params.toString()}`);
+                      }}
                       className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
                     >
                       Drill Pattern

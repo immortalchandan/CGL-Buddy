@@ -466,6 +466,28 @@ export function SpeedPage() {
                 }}
               />
             </div>
+            {(running || attempted > 0) && (
+              <div
+                className="flex items-center justify-between gap-2 border-t px-3 py-1.5 text-[11px] tabular-nums"
+                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+              >
+                <span>
+                  Acc:{' '}
+                  <strong style={{ color: 'var(--text)' }}>
+                    {attempted > 0 ? Math.round((score / attempted) * 100) : 0}%
+                  </strong>{' '}
+                  ({score}/{attempted})
+                </span>
+                <span>
+                  vs Best:{' '}
+                  <strong style={{ color: score > (modeBests[drillMode] ?? 0) && score > 0 ? 'var(--success)' : 'var(--text)' }}>
+                    {score > (modeBests[drillMode] ?? 0) && score > 0
+                      ? 'New PB!'
+                      : `${score}/${Math.max(1, modeBests[drillMode] ?? 1)}`}
+                  </strong>
+                </span>
+              </div>
+            )}
           </div>
 
           {running ? (
@@ -596,14 +618,25 @@ export function SpeedPage() {
 
           {(destFinished || typed.length >= passage.text.length) && typed.length > 0 && (
             <div
-              className="rounded-xl border px-4 py-2.5 text-xs font-semibold"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold"
               style={{
                 borderColor: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
                 backgroundColor: errNum <= 5 ? 'var(--success-bg)' : errNum <= 7 ? 'var(--warning-bg)' : 'var(--danger-bg)',
                 color: errNum <= 5 ? 'var(--success)' : errNum <= 7 ? 'var(--warning)' : 'var(--danger)',
               }}
             >
-              Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct}% accuracy
+              <span>
+                Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct}% accuracy
+              </span>
+              <span
+                className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                style={{
+                  backgroundColor: 'var(--surface)',
+                  color: wpm >= 35 ? 'var(--success)' : wpm >= 27 ? 'var(--warning)' : 'var(--text-muted)',
+                }}
+              >
+                {wpm >= 35 ? 'Exam-Ready Pace' : wpm >= 27 ? 'Target 35+ WPM' : 'Warm-Up Pace'}
+              </span>
             </div>
           )}
 

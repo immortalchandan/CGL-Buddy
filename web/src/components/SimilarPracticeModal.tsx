@@ -69,9 +69,9 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
 
   const openFullChapter = () => {
     onClose();
-    navigate(
-      `/practice?subject=${encodeURIComponent(practiceSubj)}&topic=${encodeURIComponent(practiceChapter)}`
-    );
+    const params = new URLSearchParams({ subject: practiceSubj, topic: practiceChapter });
+    if (source.bookPattern) params.set('pattern', source.bookPattern);
+    navigate(`/practice?${params.toString()}`);
   };
 
   return (

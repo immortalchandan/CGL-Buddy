@@ -64,6 +64,9 @@ export function CommandPalette({
       { id: 'p-mist', group: 'Navigate', label: 'Mistake Vault', hint: '2× revision & starred', run: () => navigate('/mistakes') },
       { id: 'p-ows', group: 'Navigate', label: 'Blackbook OWS', hint: 'Flashcards & quiz', run: () => navigate('/ows') },
       { id: 'p-qplan', group: 'Navigate', label: 'Quant Mastery Roadmap', hint: '26 chapters, deadlines & weekly tests', run: () => navigate('/quant-plan') },
+      { id: 'p-custmock', group: 'Quick Launch', label: 'Custom PYQ Mock Builder', hint: 'Pick subjects, chapters & years', run: () => navigate('/mocks?tab=custom') },
+      { id: 'p-arena', group: 'Quick Launch', label: 'Daily Cumulative Challenge', hint: 'Completed chapters leaderboard', run: () => navigate('/mocks?tab=daily') },
+      { id: 'p-chtests', group: 'Quick Launch', label: 'Chapterwise Retention Tests', hint: 'Type-rotating tests', run: () => navigate('/mocks?tab=chapter') },
       { id: 'a-theme', group: 'Action', label: 'Switch Theme', hint: 'Dark / Paper / Sepia', run: () => cycleTheme() },
       {
         id: 'a-accent',

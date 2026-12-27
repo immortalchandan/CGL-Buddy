@@ -48,9 +48,13 @@ export function OwsPage() {
   const [cardIdx, setCardIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [mostRepeatedFirst, setMostRepeatedFirst] = useState(true);
+  const [speechRate, setSpeechRate] = useState<0.75 | 0.92>(0.92);
   const [bankQuery, setBankQuery] = useState('');
   const [bankLimit, setBankLimit] = useState(40);
   const [quizActive, setQuizActive] = useState(false);
+  const [activeQuizDeck, setActiveQuizDeck] = useState<Array<{ item: OwsTuple; opts: string[]; ans: number }>>([]);
+  const [sessionDeck, setSessionDeck] = useState<OwsTuple[]>([]);
+  const [deckDone, setDeckDone] = useState(false);
   const [qIdx, setQIdx] = useState(0);
   const [qPick, setQPick] = useState<number | null>(null);
   const [qScore, setQScore] = useState(0);
@@ -97,10 +101,19 @@ export function OwsPage() {
     return due.length > 0 ? [...due, ...fresh] : fresh.length > 0 ? fresh : ows.slice(0, 25);
   }, [ows, owsProgress, today, mostRepeatedFirst]);
 
-  // 10-Q MCQ Quiz built from top study cards
-  const quizDeck = useMemo(() => {
+  // Snapshot flashcard deck so rating due cards never shrinks the array mid-session and skips cards
+  useEffect(() => {
+    if (ows.length === 0) return;
+    if (sessionDeck.length === 0 || deckDone) {
+      if (sessionDeck.length === 0) setSessionDeck(studyQueue);
+    }
+  }, [ows.length, studyQueue, sessionDeck.length, deckDone]);
+
+  const activeDeck = sessionDeck.length > 0 ? sessionDeck : studyQueue;
+
+  const buildQuizSnapshot = () => {
     if (ows.length < 4) return [];
-    const base = studyQueue.slice(0, 10);
+    const base = activeDeck.slice(0, 10);
     return base.map((item, i) => {
       const distractors: string[] = [];
       let step = (i * 7 + 3) % ows.length;
@@ -114,11 +127,13 @@ export function OwsPage() {
       const opts = rawOpts.map((_, oi) => rawOpts[(oi + shift) % 4]);
       return { item, opts, ans: opts.indexOf(item[1]) };
     });
-  }, [ows, studyQueue]);
+  };
+
+  const quizDeck = activeQuizDeck;
 
   // Keyboard shortcuts on Daily Study flashcards: Space flip, 1/2/3 rate
   useEffect(() => {
-    if (tab !== 'study' || quizActive || !studyQueue.length) return;
+    if (tab !== 'study' || quizActive || deckDone || !activeDeck.length) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
@@ -136,7 +151,7 @@ export function OwsPage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const currentCard = studyQueue[cardIdx % Math.max(1, studyQueue.length)];
+  const currentCard = activeDeck[cardIdx];
   const currentBox = currentCard ? owsProgress[String(currentCard[0])]?.box ?? 1 : 1;
 
   const filteredBank = useMemo(() => {
@@ -164,7 +179,11 @@ export function OwsPage() {
     if (!currentCard) return;
     recordOwsReview(String(currentCard[0]), rating);
     setRevealed(false);
-    setCardIdx((i) => i + 1);
+    if (cardIdx + 1 >= activeDeck.length) {
+      setDeckDone(true);
+    } else {
+      setCardIdx((i) => i + 1);
+    }
   }
 
   return (
@@ -228,6 +247,9 @@ export function OwsPage() {
               type="button"
               onClick={() => {
                 setMostRepeatedFirst((v) => !v);
+                setSessionDeck([]);
+                setDeckDone(false);
+                setRevealed(false);
                 setCardIdx(0);
               }}
               className="rounded-full border px-2.5 py-1 text-[11px] font-semibold"
@@ -242,7 +264,12 @@ export function OwsPage() {
             <button
               type="button"
               onClick={() => {
-                setQuizActive((v) => !v);
+                if (!quizActive) {
+                  setActiveQuizDeck(buildQuizSnapshot());
+                  setQuizActive(true);
+                } else {
+                  setQuizActive(false);
+                }
                 setQIdx(0);
                 setQPick(null);
                 setQScore(0);
@@ -265,6 +292,7 @@ export function OwsPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    setActiveQuizDeck(buildQuizSnapshot());
                     setQIdx(0);
                     setQPick(null);
                     setQScore(0);
@@ -323,6 +351,25 @@ export function OwsPage() {
                 )}
               </div>
             )
+          ) : deckDone ? (
+            <div className="space-y-3 py-6">
+              <div className="text-xl font-bold">Deck Complete!</div>
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Reviewed all {activeDeck.length} words in this session.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSessionDeck(studyQueue);
+                  setCardIdx(0);
+                  setDeckDone(false);
+                  setRevealed(false);
+                }}
+                className="btn-cta rounded-xl px-5 py-2 text-xs font-semibold"
+              >
+                Load Next Deck →
+              </button>
+            </div>
           ) : loadingOws || !currentCard ? (
             <div className="skeleton h-36" />
           ) : (
@@ -344,7 +391,7 @@ export function OwsPage() {
                 <div
                   className="h-full rounded-full transition-[width] duration-300"
                   style={{
-                    width: `${Math.min(100, Math.round((((cardIdx % Math.max(1, studyQueue.length)) + 1) / Math.max(1, studyQueue.length)) * 100))}%`,
+                    width: `${Math.min(100, Math.round(((cardIdx + 1) / Math.max(1, activeDeck.length)) * 100))}%`,
                     backgroundColor: 'var(--accent)',
                   }}
                 />
@@ -352,7 +399,7 @@ export function OwsPage() {
 
               <div className="flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span className="tabular-nums">
-                  Repeated {currentCard[4]}× · {currentCard[2]}
+                  {cardIdx + 1}/{activeDeck.length} · Repeated {currentCard[4]}× · {currentCard[2]}
                 </span>
                 <div className="flex items-center gap-1" aria-label={`Leitner Box ${currentBox} of 5`}>
                   {[1, 2, 3, 4, 5].map((b) => (
@@ -389,11 +436,19 @@ export function OwsPage() {
                       <span className="text-2xl font-bold tracking-tight">{currentCard[1]}</span>
                       <button
                         type="button"
-                        onClick={() => speakWord(currentCard[1])}
+                        onClick={() => speakWord(currentCard[1], speechRate)}
                         className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
                         aria-label={`Pronounce ${currentCard[1]}`}
                       >
                         <Volume2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSpeechRate((r) => (r === 0.92 ? 0.75 : 0.92))}
+                        className="btn-subtle rounded-lg px-2 py-1 font-mono text-[10.5px] font-semibold"
+                        title="Toggle pronunciation speed"
+                      >
+                        {speechRate === 0.75 ? '0.75×' : '1×'}
                       </button>
                     </div>
                     <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>

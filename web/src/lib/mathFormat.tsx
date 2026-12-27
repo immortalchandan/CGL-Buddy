@@ -665,7 +665,8 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
  */
 export function renderMathText(input?: string | null): ReactNode {
   if (!input) return null;
-  const raw = String(input);
+  // Convert escaped literal "\n" sequences from DB stems into real newlines without breaking LaTeX commands (\neq, \nu, \nabla, \notin)
+  const raw = String(input).replace(/\\n(?!(?:eq|e\b|u\b|abla|otin|atural|eg\b|less|gtr|mid|parallel|sim|cong|subset|supset|exists|ewline|oindent|ormalsize)\b)/g, '\n');
   const segs = splitDollarMath(raw);
   if (segs.length === 1 && !segs[0].isMath) {
     return renderInlineCodeAndMath(raw, 'm0');
