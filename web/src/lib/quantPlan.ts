@@ -61,78 +61,71 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** Pedagogical 26-chapter order grouped into 6 progressive SSC CGL phases (Train first). */
+/** User's 3-Tier priority order covering all 26 official PYQ book chapters (Tier 1 first). */
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
   {
     phase: 1,
-    title: 'Phase 1 · Train & Percentage Core',
-    shortTitle: 'Train & % Core',
-    badgeName: 'Foundation Unlocked',
-    rationale: 'Kick off with Train (active now), then lock Percentage, Profit & Loss, and Discount.',
-    chapters: ['Train', 'Percentage', 'Profit & Loss', 'Discount'],
+    title: 'Tier 1 · Do First & Revise Most',
+    shortTitle: 'Tier 1',
+    badgeName: 'Core Advance Unlocked',
+    rationale:
+      'Highest 2026/27 exam weightage: Plane Geometry, Mensuration (3D first, then 2D), Trigonometry (+ Height & Distance), and Algebra. (Statistics is non-book — drill via 2027 mocks.)',
+    chapters: [
+      'Geometry',
+      'Mensuration 2D & 3D',
+      'Trigonometry',
+      'Height & Distance',
+      'Algebra',
+    ],
   },
   {
     phase: 2,
-    title: 'Phase 2 · Interest & Ratios',
-    shortTitle: 'Interest & Ratios',
-    badgeName: 'Commercial Ace',
-    rationale: 'SI & CI extend % directly; Ratio unlocks Age, Partnership, and Alligation.',
+    title: 'Tier 2 · High-ROI Arithmetic & Numbers',
+    shortTitle: 'Tier 2',
+    badgeName: 'Arithmetic Ace',
+    rationale:
+      'Surds & Indices via Simplification, Number System (incl. AP/GP/HP), Profit/Loss/Discount, Time & Work, Ratio & Proportion, Alligation & Mixture, and CI/SI (incl. Installments).',
     chapters: [
-      'Simple Interest',
-      'Compound Interest',
+      'Simplification',
+      'Number System',
+      'Profit & Loss',
+      'Discount',
+      'Time & Work',
       'Ratio',
       'Proportion',
-      'Age',
-      'Partnership',
       'Mixture & Alligation',
+      'Compound Interest',
+      'Simple Interest',
     ],
   },
   {
     phase: 3,
-    title: 'Phase 3 · Rates, Work & Motion',
-    shortTitle: 'Work & Motion',
-    badgeName: 'Motion Master',
-    rationale: 'Stack Average, Time & Work, Pipes, Distance, Boat, and Race back-to-back.',
-    chapters: [
-      'Average',
-      'Time & Work',
-      'Pipe & Cistern',
-      'Time & Distance',
-      'Boat & Stream',
-      'Race & Circular Motion',
-    ],
-  },
-  {
-    phase: 4,
-    title: 'Phase 4 · Number Core',
-    shortTitle: 'Number Core',
-    badgeName: 'Number Ninja',
-    rationale: 'Warm up calculation speed with Simplification & LCM before deep Number System.',
-    chapters: ['Simplification', 'LCM & HCF', 'Number System'],
-  },
-  {
-    phase: 5,
-    title: 'Phase 5 · Algebra & Trigonometry',
-    shortTitle: 'Algebra & Trig',
-    badgeName: 'Advance Specialist',
-    rationale: 'High-scoring Advance Maths; Height & Distance gives a fast win right after Trig.',
-    chapters: ['Algebra', 'Trigonometry', 'Height & Distance'],
-  },
-  {
-    phase: 6,
-    title: 'Phase 6 · Geometry & Mensuration',
-    shortTitle: 'Geo & Mensuration',
+    title: 'Tier 3 · Quick Finishers',
+    shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
-    rationale: 'Co-ordinate Geometry acts as a light reset between heavy Geometry and 3D Mensuration.',
-    chapters: ['Geometry', 'Co-ordinate Geometry', 'Mensuration 2D & 3D'],
+    rationale:
+      'Fast scoring finishers: Partnership, Average, Percentage, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, Boat & Stream, and Age. (Probability is non-book — drill via 2027 mocks.)',
+    chapters: [
+      'Partnership',
+      'Average',
+      'Percentage',
+      'Time & Distance',
+      'Co-ordinate Geometry',
+      'Pipe & Cistern',
+      'LCM & HCF',
+      'Train',
+      'Race & Circular Motion',
+      'Boat & Stream',
+      'Age',
+    ],
   },
 ];
 
 const CHAPTER_SUB_SPRINTS: Record<string, string[]> = {
-  'Number System': ['Divisibility & Remainders', 'Unit Digit, Factors & Surds', 'AP / GP & Special Series'],
+  'Number System': ['Divisibility & Remainders', 'Unit Digit, Factors & Surds', 'AP / GP / HP & Special Series'],
   Trigonometry: ['Identities & Max/Min', 'Value Putting & Quadrants', 'Inverse & Angle Formulas'],
   Geometry: ['Lines, Triangles & Centers', 'Circles, Chords & Tangents', 'Quadrilaterals & Polygons'],
-  'Mensuration 2D & 3D': ['2D Areas & Perimeters', 'Prism, Pyramid & Cylinders', 'Cones, Spheres & Frustum'],
+  'Mensuration 2D & 3D': ['3D: Prism, Pyramid & Cylinders', '3D: Cones, Spheres & Frustum', '2D: Areas & Perimeters'],
 };
 
 const CHAPTER_COUNT_MAP = new Map<string, number>(ADITYA_CHAPTERS.map((c) => [c.topic, c.count]));
@@ -501,14 +494,16 @@ export function computeQuantPlan(opts: {
     if (masteredCount >= r.minMastered) rank = r;
   }
 
-  const p12Done = phases[0].masteredCount === phases[0].chapters.length && phases[1].masteredCount === phases[1].chapters.length;
+  const t1Done = Boolean(phases[0] && phases[0].masteredCount === phases[0].chapters.length);
+  const t2Done = Boolean(phases[1] && phases[1].masteredCount === phases[1].chapters.length);
+  const t3Done = Boolean(phases[2] && phases[2].masteredCount === phases[2].chapters.length);
   const badges: MilestoneBadge[] = [
     { id: 'first', title: 'First Chapter', hint: 'Master 1 chapter', unlocked: masteredCount >= 1 },
     { id: 'wk1', title: 'Week 1 Survivor', hint: 'Complete 1 weekly test', unlocked: completedWeeklyCount >= 1 },
-    { id: 'comm', title: 'Commercial Core', hint: 'Complete Phases 1 & 2', unlocked: p12Done },
-    { id: 'motion', title: 'Motion Master', hint: 'Complete Phase 3', unlocked: phases[2].masteredCount === phases[2].chapters.length },
-    { id: 'num', title: 'Number Ninja', hint: 'Complete Phase 4', unlocked: phases[3].masteredCount === phases[3].chapters.length },
-    { id: 'adv', title: 'Advance Unlocked', hint: 'Complete Phase 5', unlocked: phases[4].masteredCount === phases[4].chapters.length },
+    { id: 'tier1', title: 'Tier 1 Core', hint: 'Complete Tier 1 (Geo, Mens, Trig, Algebra)', unlocked: t1Done },
+    { id: 'tier2', title: 'Tier 2 Arithmetic', hint: 'Complete Tier 2 (High-ROI Arithmetic & NS)', unlocked: t2Done },
+    { id: 'tier3', title: 'Tier 3 Finishers', hint: 'Complete Tier 3 (Quick Finishers)', unlocked: t3Done },
+    { id: 'boss1', title: 'Tier Boss Cleared', hint: 'Pass 1 Tier Boss test', unlocked: completedBossCount >= 1 },
     { id: 'streak7', title: '7-Day Rhythm', hint: 'Hit a 7-day streak', unlocked: opts.streak >= 7 },
     { id: 'finish', title: 'Quant Finisher', hint: 'Master all 26 chapters', unlocked: masteredCount >= allChapters.length },
   ];

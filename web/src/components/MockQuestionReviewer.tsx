@@ -14,8 +14,9 @@ import type { CbtFinishedPayload } from '@/components/CbtRunner';
 import { SolutionCard } from '@/components/SolutionCard';
 import { renderMathText } from '@/lib/mathFormat';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
+import { classifySpeedGate, makeTypeSrsKey } from '@/lib/typeSrs';
 import type { MockQuestion } from '@/lib/mockBuilder';
-import type { MistakeTag, ShadowEntry, SolvedRecord, StarredSnapshot } from '@/lib/types';
+import type { MistakeTag, ShadowEntry, SolvedRecord, StarredSnapshot, TypeSrsEntry } from '@/lib/types';
 
 const OPT_KEYS = ['A', 'B', 'C', 'D', 'E'];
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
@@ -28,6 +29,7 @@ interface MockQuestionReviewerProps {
   questionNotes: Record<string, string>;
   existingTags: Record<string, MistakeTag>;
   solvedById?: Record<string, SolvedRecord>;
+  typeSrs?: Record<string, TypeSrsEntry>;
   onToggleStar: (id: string, snap: StarredSnapshot) => void;
   onTagMistake: (id: string, tag: MistakeTag, fallbackShadow?: Omit<ShadowEntry, 'id' | 'level' | 'mistakeTag'>) => void;
   onSetNote: (id: string, note: string) => void;
@@ -70,16 +72,24 @@ function prescriptionFor(
       tone: 'danger',
     };
   }
-  if (timeSpent > limit * 1.5) {
+  const gate = classifySpeedGate(skipped, ok, timeSpent);
+  if (gate === 'slow') {
     return {
-      label: 'Right but slow',
-      tip: `Correct, yet took ${timeSpent.toFixed(0)}s (target ${limit}s). Check the shortcut below to shave 15–20 seconds.`,
+      label: 'Slow correct (>45s) · Re-queued',
+      tip: `Correct, yet took ${timeSpent.toFixed(0)}s (vs 36s CGL target). Held in the same SRS box for 2–3 days until you solve under 36s.`,
+      tone: 'warning',
+    };
+  }
+  if (gate === 'ok') {
+    return {
+      label: 'Right (37–45s) · Push faster',
+      tip: `Took ${timeSpent.toFixed(0)}s — shave ~5–10s using the shortcut below to promote this Type to the next SRS box.`,
       tone: 'warning',
     };
   }
   return {
-    label: 'Strong execution',
-    tip: 'Right answer within target pace — keep this Type sharp through daily cumulative tests.',
+    label: 'Fast & accurate (≤36s) · Box ↑',
+    tip: 'Solved within SSC CGL 36s pace — promoted to a longer spaced-repetition interval.',
     tone: 'success',
   };
 }
@@ -90,6 +100,7 @@ export function MockQuestionReviewer({
   questionNotes,
   existingTags,
   solvedById = {},
+  typeSrs,
   onToggleStar,
   onTagMistake,
   onSetNote,
@@ -528,9 +539,11 @@ export function MockQuestionReviewer({
           const skipped = it.userAns === null;
           const isStarred = starredIds.includes(it.question.id);
           const targetSec = it.question.timeSec ?? 36;
-          const isSlow = it.timeSpent > targetSec * 1.5;
+          const gate = classifySpeedGate(skipped, ok, it.timeSpent);
+          const isSlow = gate === 'slow' || it.timeSpent > targetSec * 1.5;
           const rx = prescriptionFor(skipped, ok, it.timeSpent, targetSec);
           const { pSubj, pTopic, pat } = renderReviseTarget(it);
+          const srsEntry = typeSrs?.[makeTypeSrsKey(pSubj, pTopic, it.question.bookPattern || it.question.subTopic || pTopic)];
           const mDot = getMasteryDot(pSubj, pTopic, it.question.bookPattern);
           const activeTag = pickedTags[it.question.id] ?? existingTags[it.question.id];
           const passageText = it.question.passage?.text;
@@ -549,11 +562,31 @@ export function MockQuestionReviewer({
                       <span
                         className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
                         style={{
-                          backgroundColor: skipped ? 'var(--surface-2)' : ok ? 'var(--success-bg)' : 'var(--danger-bg)',
-                          color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)',
+                          backgroundColor: skipped
+                            ? 'var(--surface-2)'
+                            : ok
+                              ? gate === 'slow'
+                                ? 'var(--warning-bg)'
+                                : 'var(--success-bg)'
+                              : 'var(--danger-bg)',
+                          color: skipped
+                            ? 'var(--text-muted)'
+                            : ok
+                              ? gate === 'slow'
+                                ? 'var(--warning)'
+                                : 'var(--success)'
+                              : 'var(--danger)',
                         }}
                       >
-                        {skipped ? 'Skipped' : ok ? 'Correct' : 'Wrong'}
+                        {skipped
+                          ? 'Skipped'
+                          : ok
+                            ? gate === 'slow'
+                              ? 'Slow (>45s)'
+                              : gate === 'fast'
+                                ? 'Fast · Box ↑'
+                                : 'Correct'
+                            : 'Wrong'}
                       </span>
                       <span
                         className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums"
@@ -617,7 +650,7 @@ export function MockQuestionReviewer({
                     <div className="flex min-w-0 flex-1 items-start gap-2 text-xs">
                       <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.05em]" style={{ color: 'var(--text-muted)' }}>
                           <span>Book Chapter &amp; Type</span>
                           <span
                             className="inline-flex items-center gap-1 normal-case tracking-normal font-medium"
@@ -630,6 +663,19 @@ export function MockQuestionReviewer({
                             />
                             {mDot.label}
                           </span>
+                          {srsEntry && (
+                            <span
+                              className="rounded px-1.5 py-0.25 normal-case tracking-normal font-mono text-[9.5px] font-bold"
+                              style={{
+                                backgroundColor:
+                                  srsEntry.box >= 4 ? 'var(--success-bg)' : srsEntry.box === 1 ? 'var(--danger-bg)' : 'var(--warning-bg)',
+                                color:
+                                  srsEntry.box >= 4 ? 'var(--success)' : srsEntry.box === 1 ? 'var(--danger)' : 'var(--warning)',
+                              }}
+                            >
+                              Box {srsEntry.box} · Due {srsEntry.dueDate}
+                            </span>
+                          )}
                         </div>
                         <div className="font-semibold leading-snug" style={{ color: 'var(--text)' }}>
                           {pSubj} · {pTopic}
@@ -827,7 +873,8 @@ export function MockQuestionReviewer({
             const skipped = it.userAns === null;
             const isStarred = starredIds.includes(it.question.id);
             const targetSec = it.question.timeSec ?? 36;
-            const isSlow = it.timeSpent > targetSec * 1.5;
+            const gate = classifySpeedGate(skipped, ok, it.timeSpent);
+            const isSlow = gate === 'slow' || it.timeSpent > targetSec * 1.5;
             const { pSubj, pTopic, pat } = renderReviseTarget(it);
             return (
               <div key={`${it.question.id}-${idx}`} className="space-y-2 px-5 py-4 text-xs sm:px-6">
@@ -856,11 +903,23 @@ export function MockQuestionReviewer({
                     <span
                       className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
                       style={{
-                        backgroundColor: skipped ? 'var(--surface-2)' : ok ? 'var(--success-bg)' : 'var(--danger-bg)',
-                        color: skipped ? 'var(--text-muted)' : ok ? 'var(--success)' : 'var(--danger)',
+                        backgroundColor: skipped
+                          ? 'var(--surface-2)'
+                          : ok
+                            ? gate === 'slow'
+                              ? 'var(--warning-bg)'
+                              : 'var(--success-bg)'
+                            : 'var(--danger-bg)',
+                        color: skipped
+                          ? 'var(--text-muted)'
+                          : ok
+                            ? gate === 'slow'
+                              ? 'var(--warning)'
+                              : 'var(--success)'
+                            : 'var(--danger)',
                       }}
                     >
-                      {skipped ? 'Skipped' : ok ? 'Right' : 'Wrong'}
+                      {skipped ? 'Skipped' : ok ? (gate === 'slow' ? 'Slow >45s' : 'Right') : 'Wrong'}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">

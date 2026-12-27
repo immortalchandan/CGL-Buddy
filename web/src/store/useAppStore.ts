@@ -12,8 +12,10 @@ import {
   type StarredSnapshot,
   type ThemeMode,
   type TierMode,
+  type TypeSrsEntry,
   getIstDateStr,
 } from '@/lib/types';
+import { type TypeSrsUpdateInput, evaluateTypeSrsUpdate } from '@/lib/typeSrs';
 
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
 const HRS_KEY = 'cgl_buddy_daily_hours_v135';
@@ -53,6 +55,18 @@ function trimCustomRotation(raw?: Partial<CustomRotationState>): CustomRotationS
   };
 }
 
+function trimTypeSrs(raw?: Record<string, TypeSrsEntry>, maxCount = 600): Record<string, TypeSrsEntry> {
+  if (!raw || typeof raw !== 'object') return {};
+  const entries = Object.entries(raw).filter(
+    ([k, v]) => Boolean(k) && v && typeof v.chapter === 'string' && typeof v.pattern === 'string'
+  );
+  entries.sort((a, b) => (Number(a[1].lastUpdated) || 0) - (Number(b[1].lastUpdated) || 0));
+  const kept = entries.slice(-maxCount);
+  const out: Record<string, TypeSrsEntry> = {};
+  for (const [k, v] of kept) out[k] = v;
+  return out;
+}
+
 function applyAccentToDom(accent: AccentMode) {
   if (typeof document === 'undefined') return;
   if (accent === 'indigo') document.documentElement.removeAttribute('data-accent');
@@ -87,6 +101,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   speedBests: {},
   mockReports: {},
   customRotation: { qLastSeen: {}, typeLastSeen: {} },
+  typeSrs: {},
   _updatedAt: 0,
   shadows: [],
   solvedById: {},
@@ -161,6 +176,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       parsed.speedBests && typeof parsed.speedBests === 'object' ? parsed.speedBests : {},
     mockReports: trimMockReports(rawReports, 20),
     customRotation: trimCustomRotation(parsed.customRotation),
+    typeSrs: trimTypeSrs(parsed.typeSrs),
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
     solvedById:
@@ -362,6 +378,16 @@ export function mergeStates(
   }
   const customRotation = trimCustomRotation({ qLastSeen, typeLastSeen });
 
+  const mergedSrs: Record<string, TypeSrsEntry> = { ...(local.typeSrs ?? {}) };
+  for (const [k, v] of Object.entries(rem.typeSrs ?? {})) {
+    if (!v) continue;
+    const prev = mergedSrs[k];
+    if (!prev || (Number(v.lastUpdated) || 0) >= (Number(prev.lastUpdated) || 0)) {
+      mergedSrs[k] = v;
+    }
+  }
+  const typeSrs = trimTypeSrs(mergedSrs);
+
   const mockMap = new Map<string, LegacyCompatibleState['mockHistory'][number]>();
   for (const m of [...local.mockHistory, ...rem.mockHistory]) {
     const key = `${m.id ?? ''}-${m.date ?? ''}-${m.rawScore ?? ''}`;
@@ -411,6 +437,7 @@ export function mergeStates(
     speedBests,
     mockReports,
     customRotation,
+    typeSrs,
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
@@ -445,6 +472,7 @@ interface AppStore extends LegacyCompatibleState {
   setDailyHours: (hours: DailyHours) => void;
   saveMockReport: (report: Omit<ArchivedMockReport, 'savedAt'>) => void;
   recordCustomRotation: (items: Array<{ id: string; subject: string; topic: string; bookPattern?: string; subTopic?: string }>) => void;
+  recordTypeSrsBatch: (entries: TypeSrsUpdateInput[]) => void;
   setSpeedModeBest: (mode: string, score: number) => void;
   setQuantBook: (book: 'aditya' | 'pinnacle') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
@@ -704,6 +732,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       speedBests: st.speedBests,
       mockReports: st.mockReports,
       customRotation: st.customRotation,
+      typeSrs: st.typeSrs,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
@@ -1133,5 +1162,21 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const next = trimCustomRotation({ qLastSeen, typeLastSeen });
     writeLegacyPatch({ customRotation: next }, true);
     set({ customRotation: next });
+  },
+
+  recordTypeSrsBatch: (entries) => {
+    if (!entries.length) return;
+    const today = getIstDateStr();
+    const now = Date.now();
+    const cur: Record<string, TypeSrsEntry> = { ...(get().typeSrs ?? {}) };
+    for (const input of entries) {
+      if (!input.chapter) continue;
+      const preview = evaluateTypeSrsUpdate(undefined, input, today, now);
+      const updated = evaluateTypeSrsUpdate(cur[preview.key], input, today, now);
+      cur[updated.key] = updated;
+    }
+    const next = trimTypeSrs(cur);
+    writeLegacyPatch({ typeSrs: next }, true);
+    set({ typeSrs: next });
   },
 }));

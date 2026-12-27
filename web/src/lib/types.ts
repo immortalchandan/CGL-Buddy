@@ -76,6 +76,23 @@ export interface CustomRotationState {
   typeLastSeen: Record<string, number>;
 }
 
+export interface TypeSrsEntry {
+  key: string;
+  subject: 'Quant' | 'Reasoning' | 'English' | 'GS' | 'Computer';
+  chapter: string;
+  pattern: string;
+  box: 1 | 2 | 3 | 4 | 5;
+  dueDate: string; // YYYY-MM-DD (IST)
+  reps: number;
+  correctCount: number;
+  wrongCount: number;
+  slowCount: number;
+  avgSec: number;
+  lastSec: number;
+  lastResult: 'fast' | 'ok' | 'slow' | 'wrong' | 'skipped' | 'seed';
+  lastUpdated: number;
+}
+
 export interface ArchivedMockReport {
   savedAt: number;
   paper: {
@@ -147,6 +164,7 @@ export interface LegacyCompatibleState {
   speedBests?: Record<string, number>;
   mockReports?: Record<string, ArchivedMockReport>;
   customRotation?: CustomRotationState;
+  typeSrs?: Record<string, TypeSrsEntry>;
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

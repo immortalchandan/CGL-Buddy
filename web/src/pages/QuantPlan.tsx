@@ -26,6 +26,7 @@ import {
   type ChapterStatus,
 } from '@/lib/quantPlan';
 import { exportQuantPlanPdf } from '@/lib/exportQuantPlanPdf';
+import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
@@ -57,12 +58,14 @@ export function QuantPlanPage() {
     solvedById = {},
     patternStats = {},
     mockHistory = [],
+    typeSrs,
     toggleChapterMastered,
     togglePatternFlag,
   } = useAppStore();
   const [exportingPdf, setExportingPdf] = useState(false);
 
   const todayStr = getIstDateStr();
+  const srsSummary = useMemo(() => summarizeTypeSrs(typeSrs, todayStr), [typeSrs, todayStr]);
 
   const plan = useMemo(
     () =>
@@ -180,8 +183,22 @@ export function QuantPlanPage() {
           </button>
           <h1 className="text-[22px] font-bold sm:text-[26px]">Quant Mastery Roadmap</h1>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            All 26 chapters ({plan.totalQs.toLocaleString()} Qs) in optimal learning order · fixed deadlines · weekly &amp; phase boss tests.
+            All 26 PYQ book chapters ({plan.totalQs.toLocaleString()} Qs) in 3 priority tiers · fixed deadlines · weekly &amp; tier tests.
           </p>
+          {srsSummary.total > 0 && (
+            <button
+              type="button"
+              onClick={() => navigate('/mocks?tab=chapter')}
+              className="mt-2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--accent)]"
+              style={{
+                borderColor: srsSummary.due.length > 0 ? 'var(--warning)' : 'var(--border)',
+                backgroundColor: srsSummary.due.length > 0 ? 'var(--warning-bg)' : 'var(--surface-2)',
+                color: srsSummary.due.length > 0 ? 'var(--warning)' : 'var(--text-secondary)',
+              }}
+            >
+              Type SRS: {srsSummary.due.length} due · {srsSummary.slow.length} slow (&gt;45s) · {srsSummary.mastered.length} mastered →
+            </button>
+          )}
         </div>
 
         {/* Pace Switcher */}
@@ -607,7 +624,7 @@ export function QuantPlanPage() {
                   color: phDone ? 'var(--success)' : isActivePh ? 'var(--accent)' : 'var(--text-secondary)',
                 }}
               >
-                <span className="font-mono font-bold">P{ph.phase}</span>
+                <span className="font-mono font-bold">T{ph.phase}</span>
                 <span className="hidden truncate md:inline">{ph.shortTitle}</span>
                 <span className="tabular-nums text-[10px] opacity-80">{ph.masteredCount}/{ph.chapters.length}</span>
               </button>

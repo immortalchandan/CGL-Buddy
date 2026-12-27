@@ -68,6 +68,7 @@ export function PracticePage() {
     chapterResume,
     setChapterResume,
     recordAnswer,
+    recordTypeSrsBatch,
     tagMistake,
     setQuestionNote,
     toggleStarId,
@@ -527,6 +528,18 @@ export function PracticePage() {
       correct,
       sec,
     });
+    if (currentQ.subject === 'Quant' && currentQ.topic) {
+      recordTypeSrsBatch([
+        {
+          subject: currentQ.subject,
+          chapter: currentQ.topic,
+          pattern: currentQ.pattern || currentQ.topic,
+          outcome: correct ? 'correct' : 'wrong',
+          sec,
+          timed: false,
+        },
+      ]);
+    }
     const nextQ = queue[idx + 1];
     setChapterResume({
       subject: currentQ.subject,

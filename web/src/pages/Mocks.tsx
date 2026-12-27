@@ -29,6 +29,8 @@ import {
 import { buildMultiChapterQuantTest } from '@/lib/quantPlan';
 import { buildDailyCumulativeArenaPaper, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { CumulativeArenaCard } from '@/components/CumulativeArenaCard';
+import { TypeSrsPanel } from '@/components/TypeSrsPanel';
+import { buildDueTypesDailyPaper } from '@/lib/typeSrs';
 import {
   buildWeakTopicsRecoveryPaper,
   mapMockSubjectToPractice,
@@ -296,9 +298,11 @@ export function Mocks() {
     mockHistory,
     mockReports = {},
     customRotation,
+    typeSrs,
     saveMockAttempt,
     saveMockReport,
     recordCustomRotation,
+    recordTypeSrsBatch,
     starredIds = [],
     toggleStarId,
     solvedById = {},
@@ -586,6 +590,18 @@ export function Mocks() {
       else cur.wrong++;
       topicAgg.set(k, cur);
     }
+
+    // Update 5-box Type Memory SRS with SSC CGL 36s/45s speed gate on every timed test
+    recordTypeSrsBatch(
+      res.items.map((it) => ({
+        subject: it.subject,
+        chapter: it.question.topic,
+        pattern: it.question.bookPattern || it.question.subTopic || it.question.topic,
+        outcome: it.userAns === null ? 'skipped' : it.userAns === it.question.ans ? 'correct' : 'wrong',
+        sec: it.timeSpent,
+        timed: true,
+      }))
+    );
 
     saveMockAttempt({
       id: res.paper.id,
@@ -1402,6 +1418,7 @@ export function Mocks() {
           starredIds={starredIds}
           questionNotes={questionNotes}
           solvedById={solvedById}
+          typeSrs={typeSrs}
           existingTags={(() => {
             const map: Record<string, import('@/lib/types').MistakeTag> = {};
             for (const [id, rec] of Object.entries(solvedById)) {
@@ -2195,6 +2212,35 @@ export function Mocks() {
 
         return (
           <div className="tab-panel-enter space-y-4">
+            <TypeSrsPanel
+              typeSrs={typeSrs}
+              launching={launching}
+              onStartDue={async (count) => {
+                setLaunching(true);
+                setLaunchError(null);
+                try {
+                  const p = await buildDueTypesDailyPaper({
+                    typeSrs,
+                    count,
+                    rotation: customRotation,
+                    fallbackChapters: quantMasteredTopics,
+                  });
+                  recordCustomRotation(p.sections.flatMap((s) => s.questions));
+                  setActivePaper(p);
+                  emitToast(p.sourceNote, 'info');
+                } catch {
+                  setLaunchError('Could not load Due Types SRS sprint.');
+                } finally {
+                  setLaunching(false);
+                }
+              }}
+              onReviseType={(subj, chapter, pattern) => {
+                const params = new URLSearchParams({ subject: subj, topic: chapter });
+                if (pattern && pattern !== chapter) params.set('pattern', pattern);
+                navigate(`/practice?${params.toString()}`);
+              }}
+            />
+
             <CumulativeArenaCard
               dateStr={getIstDateStr()}
               masteredChapters={quantMasteredTopics}
