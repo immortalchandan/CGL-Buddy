@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Flame,
   Lightbulb,
+  PenTool,
   Play,
   RotateCcw,
   Search,
@@ -26,6 +27,7 @@ import {
 } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
+import { RoughSheet } from '@/components/RoughSheet';
 import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -156,6 +158,7 @@ export function PracticePage() {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [roughOpen, setRoughOpen] = useState(false);
   const [eliminatedOpts, setEliminatedOpts] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [results, setResults] = useState<SessionResult[]>([]);
@@ -1008,6 +1011,22 @@ export function PracticePage() {
             )}
             <button
               type="button"
+              onClick={() => setRoughOpen((v) => !v)}
+              className="btn-ghost inline-flex h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold"
+              aria-label="Toggle rough sheet"
+              aria-pressed={roughOpen}
+              title="Rough Sheet (draw / type)"
+              style={{
+                borderColor: roughOpen ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: roughOpen ? 'var(--accent-bg)' : 'var(--surface)',
+                color: roughOpen ? 'var(--accent)' : 'var(--text-muted)',
+              }}
+            >
+              <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Rough</span>
+            </button>
+            <button
+              type="button"
               onClick={() =>
                 toggleStarId(currentQ.id, {
                   id: currentQ.id,
@@ -1361,6 +1380,11 @@ export function PracticePage() {
             )}
           </footer>
         )}
+        <RoughSheet
+          open={roughOpen}
+          onClose={() => setRoughOpen(false)}
+          contextLabel={currentQ.topic}
+        />
       </div>
     );
   }

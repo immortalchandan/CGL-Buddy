@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Grid3X3, Maximize2, Minimize2, X } from 'lucide-react';
+import { Grid3X3, Maximize2, Minimize2, PenTool, X } from 'lucide-react';
+import { RoughSheet } from '@/components/RoughSheet';
 import type { BuiltMockPaper } from '@/lib/mockBuilder';
 import { renderMathText } from '@/lib/mathFormat';
 
@@ -72,6 +73,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   const [mobPaletteOpen, setMobPaletteOpen] = useState(false);
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [roughOpen, setRoughOpen] = useState(false);
 
   const toggleFullscreen = useCallback(() => {
     try {
@@ -436,6 +438,18 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
           <button
             type="button"
+            onClick={() => setRoughOpen((v) => !v)}
+            aria-label="Toggle rough sheet"
+            aria-pressed={roughOpen}
+            title="Toggle Rough Sheet scratchpad"
+            className="inline-flex h-7 items-center gap-1 rounded border border-white/30 px-2 text-xs font-semibold text-white hover:bg-white/10"
+            style={roughOpen ? { backgroundColor: 'rgba(255,255,255,0.22)' } : undefined}
+          >
+            <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Rough</span>
+          </button>
+          <button
+            type="button"
             onClick={toggleFullscreen}
             className="hidden h-7 w-7 items-center justify-center rounded border border-white/30 text-white hover:bg-white/10 sm:inline-flex"
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
@@ -719,6 +733,12 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
           </div>
         </div>
       )}
+      <RoughSheet
+        open={roughOpen}
+        onClose={() => setRoughOpen(false)}
+        forceLight
+        contextLabel={curSec?.name ?? 'Exam'}
+      />
     </div>
   );
 }

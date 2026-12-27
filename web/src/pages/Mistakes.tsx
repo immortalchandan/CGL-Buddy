@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, PenTool, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
+import { RoughSheet } from '@/components/RoughSheet';
 import { loadPinnacleBank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { exportWeakTypesCheatSheetPdf } from '@/lib/exportCheatSheetPdf';
@@ -76,6 +77,7 @@ export function MistakesPage() {
   const [zenCleared, setZenCleared] = useState(0);
   const [zenSummary, setZenSummary] = useState(false);
   const [zenElapsed, setZenElapsed] = useState(0);
+  const [roughOpen, setRoughOpen] = useState(false);
   const zenStartRef = useRef<number>(0);
   const zenActive = zenQueue.length > 0 && !zenSummary;
   const zenCurrent = zenActive ? zenQueue[zenIdx] : undefined;
@@ -663,8 +665,21 @@ export function MistakesPage() {
               {zenSummary ? 'Back to Vault' : 'Stop Queue'}
             </button>
             {!zenSummary && (
-              <div className="font-mono text-xs font-bold tabular-nums">
-                {zenIdx + 1} / {zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
+              <div className="flex items-center gap-2">
+                <div className="font-mono text-xs font-bold tabular-nums">
+                  {zenIdx + 1} / {zenQueue.length} · <span style={{ color: 'var(--text-muted)' }}>{zenElapsed.toFixed(0)}s</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRoughOpen((v) => !v)}
+                  aria-label="Toggle rough sheet"
+                  aria-pressed={roughOpen}
+                  className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                  style={roughOpen ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' } : undefined}
+                >
+                  <PenTool className="h-3 w-3" aria-hidden="true" />
+                  <span className="hidden sm:inline">Rough</span>
+                </button>
               </div>
             )}
           </div>
@@ -781,6 +796,11 @@ export function MistakesPage() {
               </div>
             ) : null}
           </div>
+          <RoughSheet
+            open={roughOpen}
+            onClose={() => setRoughOpen(false)}
+            contextLabel="Mistake Queue"
+          />
         </div>
       )}
     </div>
