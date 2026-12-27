@@ -21,6 +21,7 @@ import {
   type QuantBook,
   fetchAllBankCounts,
   fetchTopicQuestions,
+  getPatternStageIndex,
   loadPinnacleBank,
 } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
@@ -140,6 +141,13 @@ export function PracticePage() {
 
   // Active session state
   const [active, setActive] = useState(false);
+  const [pendingChapter, setPendingChapter] = useState<{
+    subject: PracticeSubject;
+    book?: QuantBook;
+    topic: string;
+    label: string;
+    items: PracticeQuestion[];
+  } | null>(null);
   const [sessionLabel, setSessionLabel] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('');
   const [queue, setQueue] = useState<PracticeQuestion[]>([]);
@@ -315,6 +323,7 @@ export function PracticePage() {
         acc: Math.round((t.right / t.count) * 100),
         avgSec: t.secCount > 0 ? Math.round(t.secSum / t.secCount) : 0,
       }))
+      .filter((t) => t.acc < 85)
       .sort((a, b) => a.acc - b.acc || b.avgSec - a.avgSec)
       .slice(0, 3);
 
@@ -506,7 +515,13 @@ export function PracticePage() {
     );
   }
 
-  async function startRemoteChapter(targetSubj: PracticeSubject, topic: string, book?: QuantBook, initialPattern = '') {
+  async function startRemoteChapter(
+    targetSubj: PracticeSubject,
+    topic: string,
+    book?: QuantBook,
+    initialPattern = '',
+    showChooser = false
+  ) {
     setLoadErr(null);
     setLoadingTopic(topic);
     try {
@@ -520,6 +535,23 @@ export function PracticePage() {
         return;
       }
       const lbl = targetSubj === 'Quant' ? `CGL PYQ · ${topic}` : `${targetSubj} · ${topic}`;
+
+      // Show clean "Resume Unsolved or Pick a Type" chooser when opening a multi-type chapter card
+      if (showChooser && !initialPattern) {
+        const distinctPats = new Set(items.map((x) => x.pattern).filter(Boolean));
+        if (distinctPats.size >= 2) {
+          setPendingChapter({
+            subject: targetSubj,
+            book: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
+            topic,
+            label: lbl,
+            items,
+          });
+          return;
+        }
+      }
+
+      setPendingChapter(null);
       const normInit = initialPattern ? slugifyType(initialPattern) : '';
       const filtered = initialPattern
         ? items.filter((qItem) => {
@@ -1148,6 +1180,188 @@ export function PracticePage() {
     );
   }
 
+  // ---------------- CHAPTER LAUNCH VIEW (RESUME UNSOLVED OR PICK TYPE) ----------------
+  if (!active && pendingChapter) {
+    const chItems = pendingChapter.items;
+    const chSolved = chItems.filter((qItem) => Boolean(solvedById[String(qItem.id)])).length;
+    const chRemaining = Math.max(0, chItems.length - chSolved);
+    const chPct = Math.round((chSolved / Math.max(1, chItems.length)) * 100);
+
+    let lastSolvedIdx = -1;
+    for (let i = 0; i < chItems.length; i++) {
+      if (solvedById[String(chItems[i].id)]) lastSolvedIdx = i;
+    }
+    const nextUnsolved =
+      chItems.slice(lastSolvedIdx + 1).find((x) => !solvedById[String(x.id)]) ??
+      chItems.find((x) => !solvedById[String(x.id)]) ??
+      chItems[0];
+
+    const typeMap = new Map<string, { pattern: string; items: PracticeQuestion[]; solved: number; stage: number }>();
+    for (const qItem of chItems) {
+      const pat = qItem.pattern || 'General';
+      const cur = typeMap.get(pat);
+      const done = Boolean(solvedById[String(qItem.id)]);
+      if (cur) {
+        cur.items.push(qItem);
+        if (done) cur.solved += 1;
+      } else {
+        typeMap.set(pat, {
+          pattern: pat,
+          items: [qItem],
+          solved: done ? 1 : 0,
+          stage: getPatternStageIndex(pat) ?? 999,
+        });
+      }
+    }
+    const types = Array.from(typeMap.values()).sort((a, b) => a.stage - b.stage);
+
+    return (
+      <div className="page-enter mx-auto max-w-4xl space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setPendingChapter(null)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold transition-colors hover:text-[var(--accent)]"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            All Chapters
+          </button>
+          <span className="tabular-nums text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+            {chSolved}/{chItems.length} solved ({chPct}%)
+          </span>
+        </div>
+
+        {/* Hero Resume Unsolved Card */}
+        <section
+          data-spotlight
+          className="studio-card hero-surface studio-spotlight relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
+        >
+          <span
+            className="pointer-events-none absolute bottom-4 left-0 top-4 w-[3.5px] rounded-r-full"
+            style={{ backgroundColor: 'var(--accent)' }}
+            aria-hidden="true"
+          />
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--accent)' }}>
+                {pendingChapter.subject} · {types.length} types
+              </div>
+              <h1 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+                {pendingChapter.topic}
+              </h1>
+              <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                {chSolved === 0
+                  ? `Ready to start from Q1 (${chItems.length} questions)`
+                  : chRemaining > 0
+                    ? `Resume unsolved: Q${nextUnsolved.qNum ?? ''}${nextUnsolved.pattern ? ` · ${nextUnsolved.pattern}` : ''} (${chRemaining} left)`
+                    : `All ${chItems.length} solved — practice again anytime`}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const pc = pendingChapter;
+                setPendingChapter(null);
+                beginQueue(
+                  pc.label,
+                  pc.items,
+                  pc.items,
+                  '',
+                  { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
+                  pc.items
+                );
+              }}
+              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              {chSolved > 0 && chRemaining > 0 ? 'Resume Unsolved' : 'Start Chapter'}
+            </button>
+          </div>
+          <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+            <div
+              className="h-full rounded-full transition-[width] duration-300"
+              style={{
+                width: `${chPct}%`,
+                background: 'linear-gradient(90deg, var(--accent), var(--success))',
+              }}
+            />
+          </div>
+        </section>
+
+        {/* Pick a Specific Type */}
+        <section className="studio-card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+            <div>
+              <h2 className="text-[14.5px] font-bold">Or pick a specific type</h2>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                Practice stays distraction-free inside Zen mode — stop anytime for summary.
+              </p>
+            </div>
+          </div>
+          <div className="divide-y divide-[var(--border)]">
+            {types.map((t) => {
+              const tPct = Math.round((t.solved / Math.max(1, t.items.length)) * 100);
+              const tDone = t.solved >= t.items.length;
+              return (
+                <button
+                  key={t.pattern}
+                  type="button"
+                  onClick={() => {
+                    const pc = pendingChapter;
+                    setPendingChapter(null);
+                    beginQueue(
+                      pc.label,
+                      t.items,
+                      pc.items,
+                      t.pattern,
+                      { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
+                      pc.items
+                    );
+                  }}
+                  className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+                >
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13.5px] font-semibold leading-snug">{t.pattern}</span>
+                      {tDone && (
+                        <span
+                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                          style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+                        >
+                          Done ✓
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-1 w-28 overflow-hidden rounded-full sm:w-40" style={{ backgroundColor: 'var(--surface-2)' }}>
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${tPct}%`,
+                            backgroundColor: tDone ? 'var(--success)' : 'var(--accent)',
+                          }}
+                        />
+                      </div>
+                      <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                        {t.solved}/{t.items.length} Qs
+                      </span>
+                    </div>
+                  </div>
+                  <span
+                    className={`${!tDone && t.solved > 0 ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold`}
+                  >
+                    {tDone ? 'Revise' : t.solved > 0 ? 'Resume' : 'Start'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   // ---------------- SETUP VIEW ----------------
   const allSubjectItems = chapters.flatMap((c) => c.items);
 
@@ -1571,7 +1785,7 @@ export function PracticePage() {
                       disabled={loadingTopic !== null}
                       onClick={() => {
                         if (ch.remoteSubject) {
-                          void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined);
+                          void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined, '', true);
                         } else {
                           startSession(ch.topic, ch.items, ch.topic);
                         }
