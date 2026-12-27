@@ -147,6 +147,7 @@ export function Dashboard() {
   const dueRetention = retention.primaryDue;
   const qTarget = qPlan.spec.qsPerDay;
   const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
+  const mocksUnlocked = qPlan.masteredCount >= Math.ceil(qPlan.totalChapters * 0.5);
 
   const steps = [
     ...(qPlan.activeChapter
@@ -190,20 +191,24 @@ export function Dashboard() {
           },
         ]
       : []),
-    {
-      title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
-      meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
-      done: mockHistory.some(
-        (m) =>
-          String(m.date ?? '').slice(0, 10) === todayStr &&
-          !String(m.id ?? '').startsWith('CHTEST-') &&
-          !String(m.id ?? '').startsWith('RECOVERY-') &&
-          !String(m.id ?? '').startsWith('WKTST-') &&
-          !String(m.id ?? '').startsWith('PHTST-')
-      ),
-      cta: 'Start Mock',
-      to: '/mocks',
-    },
+    ...(mocksUnlocked
+      ? [
+          {
+            title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
+            meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
+            done: mockHistory.some(
+              (m) =>
+                String(m.date ?? '').slice(0, 10) === todayStr &&
+                !String(m.id ?? '').startsWith('CHTEST-') &&
+                !String(m.id ?? '').startsWith('RECOVERY-') &&
+                !String(m.id ?? '').startsWith('WKTST-') &&
+                !String(m.id ?? '').startsWith('PHTST-')
+            ),
+            cta: 'Start Mock',
+            to: '/mocks',
+          },
+        ]
+      : []),
     ...(dueShadows > 0 || dueOws > 0
       ? [
           {
@@ -542,7 +547,9 @@ export function Dashboard() {
                 {qPlan.masteredCount}/26 Quant ch
               </span>
               <span className="tabular-nums font-semibold" style={{ color: 'var(--success)' }}>
-                Done {formatShortDate(qPlan.projectedFinishDate)} ({qPlan.totalDays}d) · {qPlan.examMarginDays}d for mocks →
+                {mocksUnlocked
+                  ? `Done ${formatShortDate(qPlan.projectedFinishDate)} (${qPlan.totalDays}d) · ${qPlan.examMarginDays}d for mocks →`
+                  : `Mocks unlock at ${Math.ceil(qPlan.totalChapters * 0.5)}/${qPlan.totalChapters} ch →`}
               </span>
             </button>
           </section>

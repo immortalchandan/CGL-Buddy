@@ -149,6 +149,7 @@ export function PracticePage() {
     items: PracticeQuestion[];
   } | null>(null);
   const [sessionLabel, setSessionLabel] = useState('');
+  const [sessionChapterItems, setSessionChapterItems] = useState<PracticeQuestion[]>([]);
   const [typeFilter, setTypeFilter] = useState<string>('');
   const [queue, setQueue] = useState<PracticeQuestion[]>([]);
   const [idx, setIdx] = useState(0);
@@ -425,7 +426,7 @@ export function PracticePage() {
   function beginQueue(
     label: string,
     items: PracticeQuestion[],
-    _poolOverride?: PracticeQuestion[],
+    poolOverride?: PracticeQuestion[],
     nextType = '',
     resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string },
     fullChapterForAdvance?: PracticeQuestion[]
@@ -479,6 +480,7 @@ export function PracticePage() {
     }
     const chosen = orderedPool;
     setSessionLabel(label);
+    setSessionChapterItems(fullChapterForAdvance ?? poolOverride ?? effectivePool);
     setTypeFilter(effectiveType);
     setQueue(chosen);
     setIdx(0);
@@ -787,6 +789,16 @@ export function PracticePage() {
     const sessionScore = sessionRight * 2 - sessionWrong * 0.5;
     const sessionAcc = results.length > 0 ? Math.round((sessionRight / results.length) * 100) : null;
     const recentDots = results.slice(-14);
+    const activeTypeItems = currentQ.pattern && sessionChapterItems.length > 0
+      ? sessionChapterItems.filter((x) => x.pattern === currentQ.pattern)
+      : queue;
+    const typeTotalCount = activeTypeItems.length;
+    const typeSolvedCount = activeTypeItems.filter((x) => Boolean(solvedById[String(x.id)])).length;
+    const typeLeftCount = Math.max(0, typeTotalCount - typeSolvedCount);
+    const typeWrongCount = activeTypeItems.filter((x) => {
+      const rec = solvedById[String(x.id)];
+      return rec && (rec.ok === false || rec.ok === 0 || rec.needFix);
+    }).length;
     const paceColor =
       picked !== null
         ? isCorrect && elapsed <= 25
@@ -950,27 +962,56 @@ export function PracticePage() {
               aria-hidden="true"
             />
 
-            {/* Quiet Eyebrow Metadata + Live Score (zero extra buttons) */}
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <span
-                className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.06em]"
-                style={{ color: 'var(--accent)' }}
-              >
-                {currentQ.topic}
-                {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
-                {currentQ.year ? ` · ${currentQ.year}` : ''}
-              </span>
-              {results.length > 0 && (
+            {/* Quiet Eyebrow Metadata + Book Q# + Type Left/Wrong + Live Score */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
-                  style={{
-                    backgroundColor: sessionScore >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
-                    color: sessionScore >= 0 ? 'var(--success)' : 'var(--danger)',
-                  }}
+                  className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--accent)' }}
                 >
-                  {sessionScore >= 0 ? `+${sessionScore.toFixed(1)}` : sessionScore.toFixed(1)} pts
+                  {currentQ.topic}
+                  {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
+                  {currentQ.year ? ` · ${currentQ.year}` : ''}
                 </span>
-              )}
+                {currentQ.qNum && (
+                  <span
+                    className="shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+                    title="Question number in chapter book order"
+                  >
+                    Book Q{currentQ.qNum}
+                  </span>
+                )}
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-1.5 font-mono text-[10.5px] font-semibold tabular-nums">
+                <span
+                  className="rounded-full px-2 py-0.5"
+                  style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                  title={`${typeSolvedCount} of ${typeTotalCount} done in this type`}
+                >
+                  {typeLeftCount} left / {typeTotalCount}
+                </span>
+                {typeWrongCount > 0 && (
+                  <span
+                    className="rounded-full px-2 py-0.5"
+                    style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                    title="Questions answered wrong in this type"
+                  >
+                    {typeWrongCount} wrong
+                  </span>
+                )}
+                {results.length > 0 && (
+                  <span
+                    className="rounded-full px-2 py-0.5 font-bold"
+                    style={{
+                      backgroundColor: sessionScore >= 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
+                      color: sessionScore >= 0 ? 'var(--success)' : 'var(--danger)',
+                    }}
+                  >
+                    {sessionScore >= 0 ? `+${sessionScore.toFixed(1)}` : sessionScore.toFixed(1)} pts
+                  </span>
+                )}
+              </div>
             </div>
 
             {showHint && currentQ.shortcut && picked === null && (
@@ -1196,19 +1237,23 @@ export function PracticePage() {
       chItems.find((x) => !solvedById[String(x.id)]) ??
       chItems[0];
 
-    const typeMap = new Map<string, { pattern: string; items: PracticeQuestion[]; solved: number; stage: number }>();
+    const typeMap = new Map<string, { pattern: string; items: PracticeQuestion[]; solved: number; wrong: number; stage: number }>();
     for (const qItem of chItems) {
       const pat = qItem.pattern || 'General';
       const cur = typeMap.get(pat);
-      const done = Boolean(solvedById[String(qItem.id)]);
+      const rec = solvedById[String(qItem.id)];
+      const done = Boolean(rec);
+      const isWrong = Boolean(rec && (rec.ok === false || rec.ok === 0 || rec.needFix));
       if (cur) {
         cur.items.push(qItem);
         if (done) cur.solved += 1;
+        if (isWrong) cur.wrong += 1;
       } else {
         typeMap.set(pat, {
           pattern: pat,
           items: [qItem],
           solved: done ? 1 : 0,
+          wrong: isWrong ? 1 : 0,
           stage: getPatternStageIndex(pat) ?? 999,
         });
       }
@@ -1333,8 +1378,8 @@ export function PracticePage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-1 w-28 overflow-hidden rounded-full sm:w-40" style={{ backgroundColor: 'var(--surface-2)' }}>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <div className="h-1 w-24 overflow-hidden rounded-full sm:w-36" style={{ backgroundColor: 'var(--surface-2)' }}>
                         <div
                           className="h-full rounded-full"
                           style={{
@@ -1344,8 +1389,19 @@ export function PracticePage() {
                         />
                       </div>
                       <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        {t.solved}/{t.items.length} Qs
+                        {t.solved}/{t.items.length} done · {Math.max(0, t.items.length - t.solved)} left
+                        {t.items[0]?.qNum && t.items[t.items.length - 1]?.qNum
+                          ? ` · Q${t.items[0].qNum}–${t.items[t.items.length - 1].qNum}`
+                          : ''}
                       </span>
+                      {t.wrong > 0 && (
+                        <span
+                          className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold tabular-nums"
+                          style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                        >
+                          {t.wrong} wrong
+                        </span>
+                      )}
                     </div>
                   </div>
                   <span
