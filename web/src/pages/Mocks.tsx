@@ -158,6 +158,120 @@ async function fetchLeaderboard(
 }
 
 const LAST_REPORT_KEY = 'cgl_v2_last_mock_report';
+const REPORTS_ARCHIVE_KEY = 'cgl_v2_mock_reports_v1';
+
+type MockHistoryRow = ReturnType<typeof useAppStore.getState>['mockHistory'][number];
+
+function attemptArchiveKey(h: { id?: string; date?: string; title?: string; rawScore?: number; maxScore?: number }): string {
+  return String(h.id || `${h.date || ''}|${h.title || ''}|${h.rawScore ?? 0}|${h.maxScore ?? 0}`);
+}
+
+function readReportsArchive(): Record<string, CbtFinishedPayload> {
+  try {
+    const raw = localStorage.getItem(REPORTS_ARCHIVE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, CbtFinishedPayload>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveArchivedReport(res: CbtFinishedPayload): void {
+  const key = attemptArchiveKey({
+    id: res.paper.id,
+    title: res.paper.title,
+    rawScore: res.rawScore,
+    maxScore: res.maxScore,
+  });
+  const cur = readReportsArchive();
+  // Move newest to end so pruning drops oldest first
+  delete cur[key];
+  cur[key] = res;
+  const keys = Object.keys(cur);
+  for (const cap of [20, 12, 6, 3]) {
+    const kept = keys.slice(-cap);
+    const trimmed: Record<string, CbtFinishedPayload> = {};
+    for (const k of kept) trimmed[k] = cur[k];
+    try {
+      localStorage.setItem(REPORTS_ARCHIVE_KEY, JSON.stringify(trimmed));
+      return;
+    } catch {
+      // retry smaller cap
+    }
+  }
+}
+
+function findSavedReportForAttempt(h: MockHistoryRow): CbtFinishedPayload | null {
+  const archive = readReportsArchive();
+  if (h.id && archive[h.id]) return archive[h.id];
+  const fallbackKey = attemptArchiveKey(h);
+  if (archive[fallbackKey]) return archive[fallbackKey];
+  // Match by paper id OR title+score against LAST_REPORT_KEY (covers attempts taken right before this update)
+  try {
+    const raw = localStorage.getItem(LAST_REPORT_KEY);
+    if (raw) {
+      const last = JSON.parse(raw) as CbtFinishedPayload;
+      const sameId = Boolean(h.id && last?.paper?.id && h.id === last.paper.id);
+      const sameStats =
+        last?.paper?.title === h.title &&
+        Math.abs((Number(last.rawScore) || 0) - (Number(h.rawScore) || 0)) < 0.05 &&
+        Number(last.maxScore) === Number(h.maxScore);
+      if (sameId || sameStats) return last;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function buildLegacyReportPayload(h: MockHistoryRow): CbtFinishedPayload {
+  const tier = h.tier === 'T2' ? 'T2' : 'T1';
+  const pos = tier === 'T2' ? 3 : 2;
+  const neg = tier === 'T2' ? 1 : 0.5;
+  const sections = (h.sections ?? []).map((s) => ({
+    name: s.name,
+    subject: s.subject,
+    correct: s.correct,
+    wrong: s.wrong,
+    skipped: s.skipped,
+    total: s.total,
+  }));
+  const totCorrect = Number(h.correct ?? sections.reduce((sum, s) => sum + s.correct, 0));
+  const totWrong = Number(h.wrong ?? sections.reduce((sum, s) => sum + s.wrong, 0));
+  const totSkip = Number(h.skipped ?? sections.reduce((sum, s) => sum + s.skipped, 0));
+  const fallbackTotal = Math.max(1, Math.round((Number(h.maxScore) || 200) / pos));
+  const finalSections = sections.length
+    ? sections
+    : [
+        {
+          name: h.title || 'Mock Section',
+          subject: 'Quant',
+          correct: totCorrect,
+          wrong: totWrong,
+          skipped: Math.max(0, totSkip || fallbackTotal - totCorrect - totWrong),
+          total: Math.max(totCorrect + totWrong + totSkip, fallbackTotal),
+        },
+      ];
+  return {
+    paper: {
+      id: h.id || `LEGACY-${h.date || ''}`,
+      title: h.title || 'Previous Mock Attempt',
+      tier,
+      pos,
+      neg,
+      maxScore: Number(h.maxScore) || fallbackTotal * pos,
+      sections: [],
+    },
+    items: [],
+    rawScore: Number(h.rawScore) || 0,
+    maxScore: Number(h.maxScore) || fallbackTotal * pos,
+    correct: totCorrect,
+    wrong: totWrong,
+    skipped: totSkip,
+    accuracy: Number(h.accuracy) || 0,
+    avgSec: Number(h.avgSec) || 0,
+    sectionSummaries: finalSections,
+  };
+}
 
 const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
 
@@ -248,6 +362,11 @@ export function Mocks() {
       return null;
     }
   });
+  const [reportFromHistory, setReportFromHistory] = useState(false);
+  const [legacyAttemptMeta, setLegacyAttemptMeta] = useState<{
+    date?: string;
+    topicStats: NonNullable<MockHistoryRow['topicStats']>;
+  } | null>(null);
   const [launching, setLaunching] = useState(false);
   const [launchError, setLaunchError] = useState<string | null>(null);
   const [lbNotice, setLbNotice] = useState<string | null>(null);
@@ -414,6 +533,9 @@ export function Mocks() {
     setActiveInitialSnap(null);
     setResumeSnap(null);
     setReport(res);
+    setReportFromHistory(false);
+    setLegacyAttemptMeta(null);
+    saveArchivedReport(res);
     try {
       localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(res));
     } catch {
@@ -574,18 +696,26 @@ export function Mocks() {
           <button
             type="button"
             onClick={() => {
+              const backToHist = reportFromHistory;
               setReport(null);
-              try {
-                localStorage.removeItem(LAST_REPORT_KEY);
-              } catch {
-                // ignore
+              setReportFromHistory(false);
+              setLegacyAttemptMeta(null);
+              if (backToHist) {
+                setTab('history');
+              } else {
+                try {
+                  localStorage.removeItem(LAST_REPORT_KEY);
+                } catch {
+                  // ignore
+                }
               }
             }}
             className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to Mock Tests
+            {reportFromHistory ? 'Back to History' : 'Back to Mock Tests'}
           </button>
+          {report.items.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -738,6 +868,7 @@ export function Mocks() {
               </button>
             )}
           </div>
+          )}
         </div>
 
         {lbNotice && (
@@ -1008,8 +1139,9 @@ export function Mocks() {
               : [['ST', 108], ['SC', 118], ['EWS', 134], ['OBC', 138], ['UR', 148]];
             const userPinPct = Math.max(1, Math.min(99, (scaledScore / scaleMax) * 100));
             return (
-              <div className="grid grid-cols-1 divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-                {/* Stacked 4-segment Speed Diagnostic Bar */}
+              <div className={`grid grid-cols-1 divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] ${report.items.length > 0 ? 'lg:grid-cols-2 lg:divide-x lg:divide-y-0' : ''}`}>
+                {/* Stacked 4-segment Speed Diagnostic Bar (hidden on legacy summary reports without per-Q timings) */}
+                {report.items.length > 0 && (
                 <div className="space-y-2.5 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold">Pacing breakdown</span>
@@ -1061,6 +1193,7 @@ export function Mocks() {
                     );
                   })()}
                 </div>
+                )}
 
                 {/* Horizontal Cutoff Ruler */}
                 <div className="space-y-2.5 p-4 text-xs">
@@ -1138,6 +1271,65 @@ export function Mocks() {
           })()}
         </section>
 
+        {legacyAttemptMeta ? (
+          <section className="studio-card space-y-4 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold">Saved Attempt Summary</h2>
+                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                  {legacyAttemptMeta.date ? `Attempted on ${legacyAttemptMeta.date} · ` : ''}
+                  Full question-by-question review is saved automatically for attempts completed after this update.
+                </p>
+              </div>
+            </div>
+            {legacyAttemptMeta.topicStats.length > 0 ? (
+              <div className="divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                {legacyAttemptMeta.topicStats.map((ts, ti) => {
+                  const att = ts.right + ts.wrong;
+                  const tAcc = att > 0 ? Math.round((ts.right / att) * 100) : 0;
+                  const tAvg = att + ts.skipped > 0 ? Math.round(ts.sec / (att + ts.skipped)) : 0;
+                  const col = tAcc >= 75 ? 'var(--success)' : tAcc >= 50 ? 'var(--warning)' : 'var(--danger)';
+                  const pSubj = mapMockSubjectToPractice(ts.subject);
+                  const pTopic = pSubj === 'Quant' ? mapMockTopicToChapter('Quant', ts.topic) : ts.topic;
+                  return (
+                    <div key={`${ts.subject}-${ts.topic}-${ti}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold">
+                          {pSubj} · {pTopic}
+                          {ts.subTopic ? ` · ${ts.subTopic}` : ''}
+                        </div>
+                        <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          {ts.right}✓ · {ts.wrong}✕ · {ts.skipped} skip · {tAvg}s/Q
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <span className="font-bold tabular-nums" style={{ color: col }}>
+                          {att > 0 ? `${tAcc}%` : '—'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const params = new URLSearchParams({ subject: pSubj, topic: pTopic });
+                            if (ts.subTopic) params.set('pattern', ts.subTopic);
+                            navigate(`/practice?${params.toString()}`);
+                          }}
+                          className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          Revise →
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                Section scores and percentile estimates above are reconstructed from your saved attempt history.
+              </p>
+            )}
+          </section>
+        ) : (
         <MockQuestionReviewer
           report={report}
           starredIds={starredIds}
@@ -1166,6 +1358,7 @@ export function Mocks() {
             navigate(`/practice?${params.toString()}`);
           }}
         />
+        )}
         {similarSource && (
           <SimilarPracticeModal
             source={similarSource}
@@ -2790,22 +2983,61 @@ export function Mocks() {
                       if (histSort === 'acc') return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
                       return String(b.date ?? '').localeCompare(String(a.date ?? ''));
                     })
-                    .map((h, i) => (
-                      <div
-                        key={`${h.id ?? h.title}-${i}`}
-                        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs transition-colors hover:bg-[var(--surface-hover)]"
-                      >
-                        <div>
-                          <div className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</div>
-                          <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                            {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                    .map((h, i) => {
+                      const saved = findSavedReportForAttempt(h);
+                      const hasFull = Boolean(saved && saved.items.length > 0);
+                      return (
+                        <button
+                          key={`${h.id ?? h.title}-${i}`}
+                          type="button"
+                          onClick={() => {
+                            if (hasFull && saved) {
+                              setLegacyAttemptMeta(null);
+                              setReportFromHistory(true);
+                              setReport(saved);
+                            } else {
+                              setLegacyAttemptMeta({
+                                date: h.date,
+                                topicStats: h.topicStats ?? [],
+                              });
+                              setReportFromHistory(true);
+                              setReport(buildLegacyReportPayload(h));
+                            }
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="group flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left text-xs transition-colors hover:bg-[var(--surface-hover)]"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[13.5px] font-semibold">{h.title || 'Mock Test'}</span>
+                              <span
+                                className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                style={{
+                                  backgroundColor: hasFull ? 'var(--accent-bg)' : 'var(--surface-2)',
+                                  color: hasFull ? 'var(--accent)' : 'var(--text-muted)',
+                                }}
+                              >
+                                {hasFull ? 'Full Review' : 'Summary'}
+                              </span>
+                            </div>
+                            <div className="tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                              {h.date || ''} · Acc {h.accuracy ?? 0}% · {h.avgSec ?? 0}s/Q
+                            </div>
                           </div>
-                        </div>
-                        <div className="tabular-nums text-sm font-bold">
-                          {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
-                        </div>
-                      </div>
-                    ))}
+                          <div className="flex shrink-0 items-center gap-3">
+                            <div className="tabular-nums text-sm font-bold">
+                              {Number(h.rawScore ?? 0).toFixed(2)} / {h.maxScore ?? 200}
+                            </div>
+                            <span
+                              className="text-[11px] font-semibold opacity-70 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              Analysis →
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </>
