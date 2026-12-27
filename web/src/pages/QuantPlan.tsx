@@ -98,6 +98,18 @@ export function QuantPlanPage() {
     );
   };
 
+  const adjustChapterDays = (topic: string, nextDays: number, recommendedDays: number) => {
+    const clamped = Math.max(1, Math.min(45, Math.round(nextDays)));
+    const nextMap: Record<string, number> = { ...(plan.config.chapterDays ?? {}) };
+    if (clamped === recommendedDays) delete nextMap[topic];
+    else nextMap[topic] = clamped;
+    setQuantPlan({
+      startDate: plan.config.startDate,
+      pace: plan.config.pace,
+      chapterDays: Object.keys(nextMap).length > 0 ? nextMap : undefined,
+    });
+  };
+
   const launchMultiChapterTest = (opts: {
     prefix: string;
     title: string;
@@ -266,8 +278,10 @@ export function QuantPlanPage() {
                     </span>
                   </p>
                   <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                    Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong> to lock deadline on time
-                    {plan.activeChapter.subSprints ? ` · Split into ${plan.activeChapter.subSprints.length} sub-sprints` : ''}
+                    Fixed <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.activeChapter.daysAllocated}d</strong> for {plan.activeChapter.totalQs} Qs (~{plan.activeChapter.qsPerDayForChapter}/day)
+                    {' · '}
+                    Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
+                    {plan.activeChapter.subSprints ? ` · ${plan.activeChapter.subSprints.length} sub-sprints` : ''}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -569,20 +583,34 @@ export function QuantPlanPage() {
               {isOpen && (
                 <div className="border-t border-[var(--border)]">
                   <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-xs sm:px-6" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
-                    <span>{ph.rationale}</span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        launchMultiChapterTest({
-                          prefix: ph.bossTestIdPrefix,
-                          title: `Phase ${ph.phase} Boss · ${ph.shortTitle}`,
-                          chapters: ph.chapters.map((c) => c.topic),
-                        })
-                      }
-                      className="btn-cta shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                    >
-                      {ph.bossTestedDate ? 'Retake Boss Test' : `Phase ${ph.phase} Boss (25 Qs)`}
-                    </button>
+                    <span className="min-w-0 flex-1">{ph.rationale}</span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {plan.customDaysCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQuantPlan({ startDate: plan.config.startDate, pace: plan.config.pace });
+                            emitToast('Reset all chapter days to Q-count auto pace', 'info');
+                          }}
+                          className="btn-subtle rounded-lg px-2 py-1 text-[10.5px] font-semibold"
+                        >
+                          Reset days
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          launchMultiChapterTest({
+                            prefix: ph.bossTestIdPrefix,
+                            title: `Phase ${ph.phase} Boss · ${ph.shortTitle}`,
+                            chapters: ph.chapters.map((c) => c.topic),
+                          })
+                        }
+                        className="btn-cta shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                      >
+                        {ph.bossTestedDate ? 'Retake Boss Test' : `Phase ${ph.phase} Boss (25 Qs)`}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="divide-y divide-[var(--border)]">
@@ -625,11 +653,11 @@ export function QuantPlanPage() {
                               </div>
                               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                 <span className="whitespace-nowrap">
-                                  Due <strong style={{ color: 'var(--text-secondary)' }}>{formatShortDate(ch.deadlineDate)}</strong> ({ch.daysAllocated}d)
+                                  Due <strong style={{ color: 'var(--text-secondary)' }}>{formatShortDate(ch.deadlineDate)}</strong>
                                 </span>
                                 <span>·</span>
                                 <span className="whitespace-nowrap">
-                                  {ch.solvedQs}/{ch.totalQs} Qs ({ch.pct}%)
+                                  {ch.solvedQs}/{ch.totalQs} Qs ({ch.pct}%) · ~{ch.qsPerDayForChapter}/day
                                 </span>
                                 {ch.lastTestedDate && (
                                   <>
@@ -657,7 +685,37 @@ export function QuantPlanPage() {
                             </div>
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0">
+                          <div className="flex shrink-0 flex-wrap items-center gap-2 pl-8 sm:pl-0">
+                            <div
+                              className="inline-flex items-center overflow-hidden rounded-lg border"
+                              style={{ borderColor: ch.isCustomDays ? 'var(--accent)' : 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                              title={ch.isCustomDays ? `Custom fixed days (auto: ${ch.recommendedDays}d from ${ch.totalQs} Qs)` : `Auto-fixed from ${ch.totalQs} Qs ÷ ${plan.spec.qsPerDay}/day`}
+                            >
+                              <button
+                                type="button"
+                                aria-label={`Decrease fixed days for ${ch.topic}`}
+                                disabled={ch.daysAllocated <= 1}
+                                onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated - 1, ch.recommendedDays)}
+                                className="px-2 py-1 text-xs font-bold disabled:opacity-35 hover:bg-[var(--surface-hover)]"
+                              >
+                                −
+                              </button>
+                              <span
+                                className="min-w-[34px] text-center font-mono text-[11px] font-semibold tabular-nums"
+                                style={{ color: ch.isCustomDays ? 'var(--accent)' : 'var(--text)' }}
+                              >
+                                {ch.daysAllocated}d
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase fixed days for ${ch.topic}`}
+                                disabled={ch.daysAllocated >= 45}
+                                onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated + 1, ch.recommendedDays)}
+                                className="px-2 py-1 text-xs font-bold disabled:opacity-35 hover:bg-[var(--surface-hover)]"
+                              >
+                                +
+                              </button>
+                            </div>
                             <button
                               type="button"
                               onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}`)}

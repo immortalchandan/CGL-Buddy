@@ -4,18 +4,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
-  Flag,
-  Flame,
   Lightbulb,
-  Maximize2,
-  Minimize2,
   Play,
   RotateCcw,
   Search,
   Star,
-  X,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -26,7 +20,6 @@ import {
   type QuantBook,
   fetchAllBankCounts,
   fetchTopicQuestions,
-  getPatternStageIndex,
   loadPinnacleBank,
 } from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
@@ -110,14 +103,6 @@ function humanizeTypeLabel(topic: string, pid: string): string {
   return topic ? `${topic} · ${cleaned}` : cleaned;
 }
 
-type QuantTricksMap = Record<string, Array<[string, string, string]>>;
-
-async function fetchQuantTricks(): Promise<QuantTricksMap> {
-  const r = await fetch('./data/quant_tricks.json');
-  if (!r.ok) return {};
-  return (await r.json()) as QuantTricksMap;
-}
-
 interface SessionResult {
   question: PracticeQuestion;
   picked: number;
@@ -131,7 +116,6 @@ export function PracticePage() {
   const {
     solvedById = {},
     starredIds = [],
-    flaggedIds = [],
     questionNotes = {},
     quantBook = 'aditya',
     setQuantBook,
@@ -141,7 +125,6 @@ export function PracticePage() {
     tagMistake,
     setQuestionNote,
     toggleStarId,
-    toggleFlagId,
   } = useAppStore();
 
   const [subject, setSubject] = useState<PracticeSubject>('Quant');
@@ -153,37 +136,16 @@ export function PracticePage() {
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
-  const [showKeys, setShowKeys] = useState(false);
-  const [wideReading, setWideReading] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('cgl_practice_wide') === '1';
-    } catch {
-      return false;
-    }
-  });
-  const toggleWideReading = () => {
-    setWideReading((v) => {
-      const next = !v;
-      try {
-        localStorage.setItem('cgl_practice_wide', next ? '1' : '0');
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  };
   const deepLinkHandledRef = useRef<string>('');
 
   // Active session state
   const [active, setActive] = useState(false);
   const [sessionLabel, setSessionLabel] = useState('');
-  const [chapterPool, setChapterPool] = useState<PracticeQuestion[]>([]);
   const [typeFilter, setTypeFilter] = useState<string>('');
   const [queue, setQueue] = useState<PracticeQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
-  const [showFormula, setShowFormula] = useState(false);
   const [eliminatedOpts, setEliminatedOpts] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [results, setResults] = useState<SessionResult[]>([]);
@@ -207,13 +169,6 @@ export function PracticePage() {
     queryKey: ['bank-all-counts'],
     queryFn: fetchAllBankCounts,
     staleTime: 10 * 60_000,
-  });
-
-  const { data: quantTricks = {} } = useQuery({
-    queryKey: ['bank-tricks'],
-    queryFn: fetchQuantTricks,
-    enabled: subject === 'Quant',
-    staleTime: Infinity,
   });
 
   const adityaCounts = useMemo(() => {
@@ -297,27 +252,6 @@ export function PracticePage() {
       return sum + (typeof live === 'number' && live > 0 ? live : c.count);
     }, 0);
   }, [adityaCounts]);
-
-  // Distinct book Types in currently loaded Aditya chapter pool (e.g. Type I → Type XVI)
-  const availableTypes = useMemo(() => {
-    if (!chapterPool.length) return [];
-    const seen = new Map<string, { pattern: string; count: number; stage: number }>();
-    for (const qItem of chapterPool) {
-      if (!qItem.pattern) continue;
-      const cur = seen.get(qItem.pattern);
-      if (cur) {
-        cur.count += 1;
-      } else {
-        seen.set(qItem.pattern, {
-          pattern: qItem.pattern,
-          count: 1,
-          stage: getPatternStageIndex(qItem.pattern) ?? 999,
-        });
-      }
-    }
-    const list = Array.from(seen.values()).sort((a, b) => a.stage - b.stage);
-    return list.length > 1 ? list : [];
-  }, [chapterPool]);
 
   // Quant Chapter Speed & Accuracy Matrix (Arithmetic vs Advance Maths) + Weakest 3 Types
   const quantAnalytics = useMemo(() => {
@@ -482,38 +416,66 @@ export function PracticePage() {
   function beginQueue(
     label: string,
     items: PracticeQuestion[],
-    poolOverride?: PracticeQuestion[],
+    _poolOverride?: PracticeQuestion[],
     nextType = '',
-    resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string }
+    resumeMeta?: { subject: PracticeSubject; quantBook?: QuantBook; topic: string },
+    fullChapterForAdvance?: PracticeQuestion[]
   ) {
     if (!items.length) return;
-    let orderedPool = items;
+    let effectivePool = items;
+    let effectiveType = nextType;
+
+    const findFrontierOrder = (list: PracticeQuestion[]) => {
+      let lastSolvedIdx = -1;
+      for (let i = 0; i < list.length; i++) {
+        if (solvedById[String(list[i].id)]) lastSolvedIdx = i;
+      }
+      const after = list.slice(lastSolvedIdx + 1).filter((x) => !solvedById[String(x.id)]);
+      const before = list.slice(0, Math.max(0, lastSolvedIdx + 1)).filter((x) => !solvedById[String(x.id)]);
+      return { after, before, lastSolvedIdx };
+    };
+
+    // If resuming a specific pattern whose questions are ALL solved, advance into the rest of the chapter!
+    if (
+      queueMode !== 'wrong' &&
+      fullChapterForAdvance &&
+      fullChapterForAdvance.length > items.length &&
+      items.every((x) => solvedById[String(x.id)])
+    ) {
+      effectivePool = fullChapterForAdvance;
+      effectiveType = '';
+    }
+
+    let orderedPool = effectivePool;
     if (queueMode === 'unseen') {
-      const unsolved = items.filter((x) => !solvedById[x.id]);
-      orderedPool = unsolved.length > 0 ? unsolved : items;
+      const { after, before } = findFrontierOrder(effectivePool);
+      const unsolved = [...after, ...before];
+      orderedPool = unsolved.length > 0 ? unsolved : effectivePool;
+    } else if (queueMode === 'serial') {
+      const { after, before } = findFrontierOrder(effectivePool);
+      orderedPool = after.length > 0 ? [...after, ...before] : before.length > 0 ? before : effectivePool;
     } else if (queueMode === 'wrong') {
-      const wrong = items.filter((x) => {
-        const rec = solvedById[x.id];
+      const wrong = effectivePool.filter((x) => {
+        const rec = solvedById[String(x.id)];
         return rec && (rec.ok === false || rec.ok === 0 || rec.needFix);
       });
       if (!wrong.length) {
         setLoadErr('No missed questions in this chapter yet — switching to Unseen.');
-        const unsolved = items.filter((x) => !solvedById[x.id]);
-        orderedPool = unsolved.length > 0 ? unsolved : items;
+        const { after, before } = findFrontierOrder(effectivePool);
+        const unsolved = [...after, ...before];
+        orderedPool = unsolved.length > 0 ? unsolved : effectivePool;
       } else {
         orderedPool = wrong;
       }
     }
     const chosen = setSize > 0 ? orderedPool.slice(0, setSize) : orderedPool;
     setSessionLabel(label);
-    if (poolOverride !== undefined) setChapterPool(poolOverride);
-    setTypeFilter(nextType);
+    setTypeFilter(effectiveType);
     setQueue(chosen);
     setIdx(0);
     setPicked(null);
     setActiveTag(null);
     setShowHint(false);
-    setShowFormula(false);
     setEliminatedOpts([]);
     setElapsed(0);
     setResults([]);
@@ -526,7 +488,7 @@ export function PracticePage() {
         subject: resumeMeta.subject,
         quantBook: resumeMeta.quantBook,
         topic: resumeMeta.topic,
-        pattern: nextType || undefined,
+        pattern: effectiveType || chosen[0]?.pattern || undefined,
         lastQNum: chosen[0]?.qNum,
         updatedAt: Date.now(),
       });
@@ -569,23 +531,23 @@ export function PracticePage() {
         : items;
       const queueSrc = filtered.length ? filtered : items;
       const matchedPattern = filtered.length ? (filtered[0].pattern || initialPattern) : '';
-      beginQueue(lbl, queueSrc, items, matchedPattern, {
-        subject: targetSubj,
-        quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
-        topic,
-      });
+      beginQueue(
+        lbl,
+        queueSrc,
+        items,
+        matchedPattern,
+        {
+          subject: targetSubj,
+          quantBook: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
+          topic,
+        },
+        items
+      );
     } catch {
       setLoadErr(`Could not reach Supabase for ${topic}. Try again or switch to Pinnacle (offline-ready).`);
     } finally {
       setLoadingTopic(null);
     }
-  }
-
-  function handleTypeFilterChange(nextPattern: string) {
-    const filtered = nextPattern ? chapterPool.filter((qItem) => qItem.pattern === nextPattern) : chapterPool;
-    if (!filtered.length) return;
-    const topic = filtered[0]?.topic || '';
-    beginQueue(sessionLabel, filtered, chapterPool, nextPattern, topic ? { subject, quantBook: subject === 'Quant' ? quantBook : undefined, topic } : undefined);
   }
 
   // Deep-link launcher: #/practice?subject=Quant&topic=Percentage&book=aditya
@@ -655,6 +617,15 @@ export function PracticePage() {
       correct,
       sec,
     });
+    const nextQ = queue[idx + 1];
+    setChapterResume({
+      subject: currentQ.subject,
+      quantBook: currentQ.subject === 'Quant' ? quantBook : undefined,
+      topic: currentQ.topic,
+      pattern: (nextQ ?? currentQ).pattern || typeFilter || undefined,
+      lastQNum: (nextQ ?? currentQ).qNum,
+      updatedAt: Date.now(),
+    });
   }
 
   function handleNext() {
@@ -666,7 +637,6 @@ export function PracticePage() {
     setPicked(null);
     setActiveTag(null);
     setShowHint(false);
-    setShowFormula(false);
     setEliminatedOpts([]);
     setElapsed(0);
   }
@@ -774,7 +744,7 @@ export function PracticePage() {
     );
   }
 
-  // ---------------- ACTIVE QUESTION VIEW ----------------
+  // ---------------- ACTIVE QUESTION VIEW (TRUE ZEN FOCUS MODE) ----------------
   if (active && currentQ) {
     const progressPct = Math.round(((idx + (picked !== null ? 1 : 0)) / Math.max(1, queue.length)) * 100);
     const isStarred = starredIds.includes(currentQ.id);
@@ -782,265 +752,148 @@ export function PracticePage() {
     const isFast = isCorrect && elapsed <= 25;
 
     return (
-      <div className={`page-enter mx-auto space-y-3 transition-[max-width] duration-200 ${wideReading ? 'max-w-[1080px]' : 'max-w-[780px]'}`}>
-        {/* Slim Active Bar */}
-        <div className="flex items-center justify-between gap-2">
+      <div
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto"
+        style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
+      >
+        {/* Hairline progress rail pinned at very top edge */}
+        <div className="sticky top-0 z-20 h-[2.5px] w-full shrink-0" style={{ backgroundColor: 'var(--surface-2)' }}>
+          <div
+            className="h-full transition-[width] duration-300"
+            style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
+          />
+        </div>
+
+        {/* Ultra-minimal Zen header */}
+        <header
+          className="sticky top-[2.5px] z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-6"
+          style={{ backgroundColor: 'var(--bg)' }}
+        >
           <button
             type="button"
             onClick={finishEarly}
-            className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+            className="btn-ghost inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold"
+            style={{ color: 'var(--text-secondary)' }}
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             End
           </button>
-          <span className="inline-flex min-w-0 items-center gap-2 truncate text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            <span className="truncate">{sessionLabel}</span>
-            <span
-              className="shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
-            >
-              Q {String(idx + 1).padStart(2, '0')} / {String(queue.length).padStart(2, '0')}
-            </span>
+
+          <span
+            className="font-mono text-xs font-semibold tabular-nums"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            {idx + 1} / {queue.length}
           </span>
-          <div className="flex items-center gap-1.5">
-            {streak >= 2 && (
-              <span
-                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums"
-                style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
-              >
-                <Flame className="h-3 w-3" aria-hidden="true" />
-                {streak}
-              </span>
-            )}
+
+          <div className="flex items-center gap-1">
             <span
-              className="studio-card tabular-nums rounded-lg px-2.5 py-1 text-xs font-semibold"
-              style={{ color: elapsed > 36 && picked === null ? 'var(--warning)' : 'var(--text)' }}
+              className="mr-1 font-mono text-[11px] tabular-nums"
+              style={{ color: elapsed > 36 && picked === null ? 'var(--warning)' : 'var(--text-muted)' }}
             >
-              {elapsed.toFixed(1)}s
+              {elapsed.toFixed(0)}s
             </span>
-          </div>
-        </div>
-
-        {/* Sleek Session Progress Bar */}
-        <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-          <div
-            className="h-full rounded-full transition-[width] duration-300"
-            style={{ width: `${progressPct}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
-          />
-        </div>
-
-        {/* Focused Reading Surface (narrow 76ch default or wide toggle for tablet/ultrawide) */}
-        <section key={currentQ.id} className={`tab-panel-enter studio-card mx-auto w-full space-y-4 p-4 sm:p-6 ${wideReading ? 'max-w-none' : 'max-w-[76ch]'}`}>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
-            <span className="min-w-0 truncate">
-              {currentQ.topic}
-              {currentQ.pattern ? ` · ${currentQ.pattern}` : ''}
-              {currentQ.year ? ` · ${currentQ.year}` : ''}
-            </span>
-            <div className="flex max-w-full flex-wrap items-center gap-1.5">
-              {availableTypes.length > 1 && (
-                <select
-                  aria-label="Filter by book type"
-                  value={typeFilter}
-                  onChange={(e) => handleTypeFilterChange(e.target.value)}
-                  className="input-studio h-7 min-w-0 max-w-[190px] truncate rounded-lg px-2 py-0 text-[11px] leading-normal"
-                >
-                  <option value="">All Types ({chapterPool.length})</option>
-                  {availableTypes.map((t) => (
-                    <option key={t.pattern} value={t.pattern}>
-                      {t.pattern} ({t.count})
-                    </option>
-                  ))}
-                </select>
-              )}
-              <div
-                className="inline-flex items-center divide-x divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)]"
-                style={{ backgroundColor: 'var(--surface-2)' }}
+            {currentQ.shortcut && picked === null && (
+              <button
+                type="button"
+                onClick={() => setShowHint((v) => !v)}
+                className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                aria-label="Toggle shortcut hint"
+                aria-pressed={showHint}
+                title="Hint (H)"
+                style={showHint ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : { color: 'var(--text-muted)' }}
               >
-                {currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowFormula((v) => !v)}
-                    className="btn-ghost inline-flex h-7 items-center gap-1 rounded-none px-2.5 text-[11px] font-medium"
-                    aria-label="Toggle chapter formula cheat-sheet"
-                    aria-pressed={showFormula}
-                    style={showFormula ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
-                  >
-                    <BookOpen className="h-3 w-3" aria-hidden="true" />
-                    <span className="hidden sm:inline">Formula</span>
-                  </button>
-                )}
-                {currentQ.shortcut && (
-                  <button
-                    type="button"
-                    onClick={() => setShowHint((v) => !v)}
-                    className="btn-ghost inline-flex h-7 items-center gap-1 rounded-none px-2.5 text-[11px] font-medium"
-                    aria-label="Toggle shortcut hint"
-                    aria-pressed={showHint}
-                    style={showHint ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
-                  >
-                    <Lightbulb className="h-3 w-3" aria-hidden="true" />
-                    <span className="hidden sm:inline">Hint</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={toggleWideReading}
-                  className="btn-ghost hidden h-7 w-7 items-center justify-center rounded-none lg:inline-flex"
-                  aria-label={wideReading ? 'Switch to narrow reading width' : 'Switch to wide reading width'}
-                  aria-pressed={wideReading}
-                  title={wideReading ? 'Narrow focus width' : 'Wide reading width'}
-                >
-                  {wideReading ? <Minimize2 className="h-3 w-3" aria-hidden="true" /> : <Maximize2 className="h-3 w-3" aria-hidden="true" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    toggleStarId(currentQ.id, {
-                      id: currentQ.id,
-                      subject: currentQ.subject,
-                      topic: currentQ.topic,
-                      year: currentQ.year,
-                      q: currentQ.q,
-                      opts: currentQ.opts,
-                      ans: currentQ.ans,
-                      sol: currentQ.sol,
-                      shortcut: currentQ.shortcut,
-                    })
-                  }
-                  className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-none"
-                  aria-label={isStarred ? 'Remove star' : 'Star question'}
-                  aria-pressed={isStarred}
-                  title={isStarred ? 'Starred (remove)' : 'Star question'}
-                >
-                  <Star
-                    className="h-3 w-3"
-                    fill={isStarred ? 'currentColor' : 'none'}
-                    style={{ color: isStarred ? 'var(--warning)' : 'inherit' }}
-                    aria-hidden="true"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleFlagId(currentQ.id)}
-                  className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-none"
-                  aria-label={flaggedIds.includes(currentQ.id) ? 'Unflag typo' : 'Flag possible typo'}
-                  aria-pressed={flaggedIds.includes(currentQ.id)}
-                  title="Flag possible typo"
-                >
-                  <Flag
-                    className="h-3 w-3"
-                    style={{ color: flaggedIds.includes(currentQ.id) ? 'var(--danger)' : 'inherit' }}
-                    aria-hidden="true"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowKeys((v) => !v)}
-                  className="btn-ghost hidden h-7 w-7 items-center justify-center rounded-none text-[11px] font-bold sm:inline-flex"
-                  aria-label="Toggle practice key hints"
-                  aria-pressed={showKeys}
-                  title="Practice key hints"
-                >
-                  ?
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {showKeys && (
-            <div
-              className="flex flex-wrap gap-2 rounded-lg border px-3 py-1.5 text-[11px]"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)', color: 'var(--text-secondary)' }}
-            >
-              <span><kbd className="font-semibold">1–4 / A–D</kbd> Answer</span>
-              <span>·</span>
-              <span><kbd className="font-semibold">Enter / N</kbd> Next</span>
-              <span>·</span>
-              <span><kbd className="font-semibold">H</kbd> Hint</span>
-              <span>·</span>
-              <span><kbd className="font-semibold">S</kbd> Star</span>
-              <span>·</span>
-              <span><kbd className="font-semibold">Ctrl+K</kbd> Jump</span>
-            </div>
-          )}
-
-          {showFormula && currentQ.subject === 'Quant' && (quantTricks[currentQ.topic]?.length ?? 0) > 0 && (
-            <div
-              className="space-y-1.5 rounded-xl border p-3 text-[11.5px]"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
-            >
-              <div className="font-bold" style={{ color: 'var(--accent)' }}>
-                {currentQ.topic} · Formula Peek
-              </div>
-              {quantTricks[currentQ.topic].slice(0, 4).map(([typeName, formula], fi) => (
-                <div key={fi} className="flex flex-wrap gap-x-2">
-                  <span className="font-semibold" style={{ color: 'var(--text-muted)' }}>{typeName}:</span>
-                  <span className="math-formula" style={{ color: 'var(--text)' }}>{renderMathText(formula)}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {showHint && currentQ.shortcut && picked === null && (
-            <div
-              className="reveal-pop rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
-              style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
-            >
-              <strong style={{ color: 'var(--accent)' }}>Shortcut: </strong>
-              {renderMathText(currentQ.shortcut)}
-            </div>
-          )}
-
-          <p className="text-[15.5px] font-semibold leading-relaxed sm:text-[17px]" style={{ textWrap: 'pretty' }}>
-            {renderMathText(currentQ.q)}
-          </p>
-
-          {/* 4 Full-Width Options (Right-click or tap × to eliminate) */}
-          <div className="space-y-2.5">
-            {currentQ.opts.map((opt, oi) => {
-              const isSelected = picked === oi;
-              const isRight = oi === currentQ.ans;
-              const isElim = picked === null && eliminatedOpts.includes(oi);
-              let border = 'var(--border)';
-              let bg = 'var(--bg)';
-              if (picked !== null) {
-                if (isRight) {
-                  border = 'var(--success)';
-                  bg = 'var(--success-bg)';
-                } else if (isSelected && !isRight) {
-                  border = 'var(--danger)';
-                  bg = 'var(--danger-bg)';
-                }
+                <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() =>
+                toggleStarId(currentQ.id, {
+                  id: currentQ.id,
+                  subject: currentQ.subject,
+                  topic: currentQ.topic,
+                  year: currentQ.year,
+                  q: currentQ.q,
+                  opts: currentQ.opts,
+                  ans: currentQ.ans,
+                  sol: currentQ.sol,
+                  shortcut: currentQ.shortcut,
+                })
               }
-              const toggleElim = () => {
-                if (picked !== null) return;
-                setEliminatedOpts((prev) =>
-                  prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
-                );
-              };
-              return (
-                <div
-                  key={oi}
-                  className="flex items-stretch gap-1.5"
-                  onContextMenu={(e) => {
-                    if (picked !== null) return;
-                    e.preventDefault();
-                    toggleElim();
-                  }}
-                >
+              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+              aria-label={isStarred ? 'Remove star' : 'Star question'}
+              aria-pressed={isStarred}
+              title={isStarred ? 'Starred (S)' : 'Star (S)'}
+              style={{ color: isStarred ? 'var(--warning)' : 'var(--text-muted)' }}
+            >
+              <Star
+                className="h-3.5 w-3.5"
+                fill={isStarred ? 'currentColor' : 'none'}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </header>
+
+        {/* Centered Calm Question Canvas */}
+        <main className="mx-auto flex w-full max-w-[700px] flex-1 flex-col justify-center px-5 pb-12 pt-4 sm:px-6">
+          <div key={currentQ.id} className="tab-panel-enter space-y-6">
+            {showHint && currentQ.shortcut && picked === null && (
+              <div
+                className="reveal-pop rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
+                style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--accent-bg)', color: 'var(--text)' }}
+              >
+                <strong style={{ color: 'var(--accent)' }}>Hint: </strong>
+                {renderMathText(currentQ.shortcut)}
+              </div>
+            )}
+
+            <p
+              className="text-[17px] font-medium leading-[1.7] tracking-[-0.005em] sm:text-[19px]"
+              style={{ textWrap: 'pretty', color: 'var(--text)' }}
+            >
+              {renderMathText(currentQ.q)}
+            </p>
+
+            {/* Clean Full-Width Options (right-click to cross out) */}
+            <div className="space-y-3">
+              {currentQ.opts.map((opt, oi) => {
+                const isSelected = picked === oi;
+                const isRight = oi === currentQ.ans;
+                const isElim = picked === null && eliminatedOpts.includes(oi);
+                let border = 'var(--border)';
+                let bg = 'var(--surface)';
+                if (picked !== null) {
+                  if (isRight) {
+                    border = 'var(--success)';
+                    bg = 'var(--success-bg)';
+                  } else if (isSelected && !isRight) {
+                    border = 'var(--danger)';
+                    bg = 'var(--danger-bg)';
+                  }
+                }
+                return (
                   <button
+                    key={oi}
                     type="button"
                     disabled={picked !== null}
                     onClick={() => handleAnswer(oi)}
-                    className={`option-row flex min-h-[46px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[14.5px] ${
+                    onContextMenu={(e) => {
+                      if (picked !== null) return;
+                      e.preventDefault();
+                      setEliminatedOpts((prev) =>
+                        prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
+                      );
+                    }}
+                    className={`option-row flex min-h-[52px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-colors ${
                       picked !== null && (isRight || isSelected) ? 'answer-pop' : ''
                     }`}
                     style={{
                       borderColor: border,
                       backgroundColor: bg,
                       color: 'var(--text)',
-                      opacity: isElim ? 0.45 : 1,
+                      opacity: isElim ? 0.42 : 1,
                     }}
                   >
                     <span
@@ -1059,126 +912,89 @@ export function PracticePage() {
                     {picked !== null && isRight && <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
                     {picked !== null && isSelected && !isRight && <XCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
                   </button>
-                  {picked === null && (
-                    <button
-                      type="button"
-                      onClick={toggleElim}
-                      aria-label={isElim ? `Restore option ${OPTION_KEYS[oi]}` : `Eliminate option ${OPTION_KEYS[oi]}`}
-                      title={isElim ? 'Restore option' : 'Eliminate option (or right-click)'}
-                      className="btn-subtle inline-flex w-9 shrink-0 items-center justify-center rounded-xl"
-                      style={{
-                        color: isElim ? 'var(--danger)' : 'var(--text-muted)',
-                        borderColor: isElim ? 'var(--danger)' : 'var(--border)',
-                      }}
-                    >
-                      <X className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-          {/* Instant Feedback + Solution + 1-Tap Mistake Tag */}
-          {picked !== null && (
-            <div className="space-y-3 pt-1">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
-                    style={{
-                      backgroundColor: isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)',
-                      color: isCorrect ? 'var(--success)' : 'var(--danger)',
-                    }}
-                  >
-                    {isCorrect ? 'Correct · +2.0' : 'Missed · −0.5 · Added to Mistake Vault'}
-                  </span>
-                  {isFast && (
+            {/* Post-Answer Feedback + Solution */}
+            {picked !== null && (
+              <div className="space-y-3 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                     <span
                       className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
-                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                      style={{
+                        backgroundColor: isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)',
+                        color: isCorrect ? 'var(--success)' : 'var(--danger)',
+                      }}
                     >
-                      <Zap className="h-3 w-3" aria-hidden="true" />
-                      Fast ({elapsed.toFixed(1)}s)
+                      {isCorrect ? 'Correct · +2.0' : 'Missed · Added to Mistake Vault'}
                     </span>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
-                >
-                  {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
-              {!isCorrect && (
-                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-                  <span style={{ color: 'var(--text-muted)' }}>Why missed?</span>
-                  {MISTAKE_TAGS.map((tag) => {
-                    const selected = activeTag === tag;
-                    return (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => {
-                          setActiveTag(tag);
-                          tagMistake(currentQ.id, tag);
-                        }}
-                        className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
-                        style={{
-                          borderColor: selected ? 'var(--accent)' : 'var(--border)',
-                          backgroundColor: selected ? 'var(--accent-bg)' : 'var(--bg)',
-                          color: selected ? 'var(--accent)' : 'var(--text-secondary)',
-                        }}
+                    {isFast && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
                       >
-                        {tag}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {(currentQ.shortcut || currentQ.sol) && (
-                <div className="space-y-2">
-                  <SolutionCard sol={currentQ.sol} shortcut={currentQ.shortcut} />
-                  <input
-                    type="text"
-                    maxLength={240}
-                    aria-label="Personal note for this question"
-                    placeholder="My note / trick (autosyncs)…"
-                    value={questionNotes[currentQ.id] ?? ''}
-                    onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
-                    className="input-studio w-full px-3 py-2 text-xs"
-                  />
-                  <div className="flex justify-end pt-1 lg:hidden">
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
-                    >
-                      {idx + 1 >= queue.length ? 'View Summary' : 'Next Question'}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
+                        <Zap className="h-3 w-3" aria-hidden="true" />
+                        {elapsed.toFixed(1)}s
+                      </span>
+                    )}
                   </div>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                  >
+                    {idx + 1 >= queue.length ? 'View Summary' : 'Next'}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
-              )}
-            </div>
-          )}
-          <div
-            className="hidden items-center justify-center gap-3 border-t pt-2.5 text-xs lg:flex"
-            style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-          >
-            <span>A–D / 1–4 Pick</span>
-            <span>·</span>
-            <span>H Hint</span>
-            <span>·</span>
-            <span>S Star</span>
-            <span>·</span>
-            <span>Enter / → Next</span>
+
+                {!isCorrect && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                    <span style={{ color: 'var(--text-muted)' }}>Why missed?</span>
+                    {MISTAKE_TAGS.map((tag) => {
+                      const selected = activeTag === tag;
+                      return (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => {
+                            setActiveTag(tag);
+                            tagMistake(currentQ.id, tag);
+                          }}
+                          className="rounded-full border px-2.5 py-0.5 font-semibold transition-colors"
+                          style={{
+                            borderColor: selected ? 'var(--accent)' : 'var(--border)',
+                            backgroundColor: selected ? 'var(--accent-bg)' : 'var(--surface)',
+                            color: selected ? 'var(--accent)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {tag}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {(currentQ.shortcut || currentQ.sol) && (
+                  <div className="space-y-2">
+                    <SolutionCard sol={currentQ.sol} shortcut={currentQ.shortcut} />
+                    <input
+                      type="text"
+                      maxLength={240}
+                      aria-label="Personal note for this question"
+                      placeholder="My note / trick…"
+                      value={questionNotes[currentQ.id] ?? ''}
+                      onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
+                      className="input-studio w-full px-3 py-2 text-xs"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
-        </section>
+        </main>
       </div>
     );
   }
@@ -1302,7 +1118,7 @@ export function PracticePage() {
                   if (qs.length) startSession(r.topic, qs, r.topic);
                 });
               } else {
-                void startRemoteChapter(r.subject, r.topic, r.quantBook);
+                void startRemoteChapter(r.subject, r.topic, r.quantBook, r.pattern || '');
               }
             }}
             className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"

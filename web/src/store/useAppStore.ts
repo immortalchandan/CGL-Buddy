@@ -77,7 +77,14 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       typeof parsed.quantPlan.startDate === 'string' &&
       /^\d{4}-\d{2}-\d{2}$/.test(parsed.quantPlan.startDate) &&
       (parsed.quantPlan.pace === 'sprint' || parsed.quantPlan.pace === 'standard' || parsed.quantPlan.pace === 'steady')
-        ? parsed.quantPlan
+        ? {
+            startDate: parsed.quantPlan.startDate,
+            pace: parsed.quantPlan.pace,
+            chapterDays:
+              parsed.quantPlan.chapterDays && typeof parsed.quantPlan.chapterDays === 'object'
+                ? parsed.quantPlan.chapterDays
+                : undefined,
+          }
         : undefined,
     chapterResume:
       parsed.chapterResume && typeof parsed.chapterResume === 'object' && parsed.chapterResume.topic
@@ -695,9 +702,17 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
   setQuantPlan: (plan) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(plan.startDate)) return;
+    const cleanDays: Record<string, number> = {};
+    if (plan.chapterDays && typeof plan.chapterDays === 'object') {
+      for (const [k, v] of Object.entries(plan.chapterDays)) {
+        const n = Math.round(Number(v));
+        if (k && Number.isFinite(n) && n >= 1 && n <= 45) cleanDays[k] = n;
+      }
+    }
     const clean: QuantPlanConfig = {
       startDate: plan.startDate,
       pace: plan.pace === 'sprint' || plan.pace === 'steady' ? plan.pace : 'standard',
+      ...(Object.keys(cleanDays).length > 0 ? { chapterDays: cleanDays } : {}),
     };
     writeLegacyPatch({ quantPlan: clean }, true);
     set({ quantPlan: clean });

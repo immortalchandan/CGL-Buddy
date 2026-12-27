@@ -171,7 +171,10 @@ export interface PlannedChapter {
   autoMastered: boolean;
   manualMastered: boolean;
   isMastered: boolean;
+  recommendedDays: number;
   daysAllocated: number;
+  isCustomDays: boolean;
+  qsPerDayForChapter: number;
   startDate: string;
   deadlineDate: string;
   daysRemaining: number;
@@ -254,6 +257,7 @@ export interface ComputedQuantPlan {
   currentWeeklyDue: WeeklyCheckpoint | null;
   completedWeeklyCount: number;
   completedBossCount: number;
+  customDaysCount: number;
   dailyMissionQs: number;
   paceDeltaDays: number; // >0 ahead, <0 behind, 0 on track
   rank: RankTier;
@@ -296,6 +300,9 @@ export function computeQuantPlan(opts: {
       ? opts.config.startDate
       : opts.todayStr,
     pace: opts.config?.pace && PACE_SPECS[opts.config.pace] ? opts.config.pace : 'standard',
+    chapterDays: opts.config?.chapterDays && typeof opts.config.chapterDays === 'object'
+      ? opts.config.chapterDays
+      : undefined,
   };
   const spec = PACE_SPECS[config.pace];
 
@@ -330,7 +337,11 @@ export function computeQuantPlan(opts: {
       const autoMastered = count > 0 && solved / count >= 0.8;
       const manualMastered = Boolean(opts.patternStats?.[chapterMasteryKey('Quant', topic)]?.mastered);
       const isMastered = autoMastered || manualMastered;
-      const daysAllocated = Math.max(1, Math.ceil(count / spec.qsPerDay));
+      const recommendedDays = Math.max(1, Math.ceil(count / spec.qsPerDay));
+      const rawCustom = Number(config.chapterDays?.[topic]);
+      const isCustomDays = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 45;
+      const daysAllocated = isCustomDays ? Math.round(rawCustom) : recommendedDays;
+      const qsPerDayForChapter = Math.max(1, Math.ceil(count / Math.max(1, daysAllocated)));
       const startDate = cursor;
       const deadlineDate = addDaysIso(cursor, daysAllocated - 1);
       cursor = addDaysIso(deadlineDate, 1);
@@ -359,7 +370,10 @@ export function computeQuantPlan(opts: {
         autoMastered,
         manualMastered,
         isMastered,
+        recommendedDays,
         daysAllocated,
+        isCustomDays,
+        qsPerDayForChapter,
         startDate,
         deadlineDate,
         daysRemaining,
@@ -447,6 +461,7 @@ export function computeQuantPlan(opts: {
 
   const completedWeeklyCount = weeklyCheckpoints.filter((w) => Boolean(w.doneDate)).length;
   const completedBossCount = phases.filter((p) => Boolean(p.bossTestedDate)).length;
+  const customDaysCount = allChapters.filter((c) => c.isCustomDays).length;
 
   // Pace delta: how many days ahead/behind schedule based on chapters completed vs expected by today
   const expectedByToday = allChapters.filter((c) => c.deadlineDate < opts.todayStr).length;
@@ -505,6 +520,7 @@ export function computeQuantPlan(opts: {
     currentWeeklyDue,
     completedWeeklyCount,
     completedBossCount,
+    customDaysCount,
     dailyMissionQs,
     paceDeltaDays,
     rank,
