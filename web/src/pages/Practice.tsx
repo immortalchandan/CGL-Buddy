@@ -1442,7 +1442,8 @@ export function PracticePage() {
                   pc.items,
                   t.pattern,
                   { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
-                  pc.items
+                  pc.items,
+                  tDone
                 );
               };
               return (
