@@ -69,6 +69,13 @@ export interface QuantPlanConfig {
 
 export type AccentMode = 'indigo' | 'emerald' | 'slate';
 
+export interface CustomRotationState {
+  /** Question ID -> last shown epoch ms (capped to 1,500 newest). */
+  qLastSeen: Record<string, number>;
+  /** Normalized `subject::topic::bookPattern` -> last shown epoch ms (capped to 500 newest). */
+  typeLastSeen: Record<string, number>;
+}
+
 export interface ArchivedMockReport {
   savedAt: number;
   paper: {
@@ -139,6 +146,7 @@ export interface LegacyCompatibleState {
   pinnedFormulas?: string[];
   speedBests?: Record<string, number>;
   mockReports?: Record<string, ArchivedMockReport>;
+  customRotation?: CustomRotationState;
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

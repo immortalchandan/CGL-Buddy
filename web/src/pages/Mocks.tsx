@@ -42,6 +42,7 @@ import {
   buildCustomMockPaper,
   buildDailyRankedPaper,
   computeNormalizedScore,
+  computeQuantWeakWeights,
   loadCombinedPair,
   loadCuratedPaper,
   loadDailySchedulePayload,
@@ -294,8 +295,10 @@ export function Mocks() {
     session,
     mockHistory,
     mockReports = {},
+    customRotation,
     saveMockAttempt,
     saveMockReport,
+    recordCustomRotation,
     starredIds = [],
     toggleStarId,
     solvedById = {},
@@ -347,8 +350,16 @@ export function Mocks() {
   const [customQuantCh, setCustomQuantCh] = useState<string[]>([]);
   const [customQFilter, setCustomQFilter] = useState<'all' | 'unsolved' | 'wrong'>('all');
   const [customYearRange, setCustomYearRange] = useState<'all' | 'recent'>('all');
+  const [customWeakWeighted, setCustomWeakWeighted] = useState(false);
+  const [autoPace, setAutoPace] = useState(true);
   const [perSubj, setPerSubj] = useState<number>(15);
-  const [minsPerSubj, setMinsPerSubj] = useState<number>(15);
+  const [minsPerSubj, setMinsPerSubj] = useState<number>(9);
+
+  const quantWeakData = useMemo(
+    () => computeQuantWeakWeights({ solvedById, shadows, mockReports }),
+    [solvedById, shadows, mockReports]
+  );
+  const trackedTypesCount = Object.keys(customRotation?.typeLastSeen ?? {}).length;
 
   // Active CBT & Report state (persisted so reload doesn't lose Post-Mock Report)
   const [activePaper, setActivePaper] = useState<BuiltMockPaper | null>(null);
@@ -741,6 +752,50 @@ export function Mocks() {
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Re-attempt Full
             </button>
+            {report.wrong + report.skipped > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const retryItems = report.items.filter(
+                    (it) => it.userAns === null || it.userAns === undefined || it.userAns !== it.question.ans
+                  );
+                  if (retryItems.length === 0) return;
+                  const bySubj = new Map<string, MockQuestion[]>();
+                  for (const it of retryItems) {
+                    const key = it.subject || it.question.subject || 'Quant';
+                    const arr = bySubj.get(key) ?? [];
+                    arr.push(it.question);
+                    bySubj.set(key, arr);
+                  }
+                  const retrySections = Array.from(bySubj.entries()).map(([subj, qs]) => ({
+                    name: `${subj} (Retry)`,
+                    subject: subj,
+                    mins: Math.max(1, Math.ceil(qs.length * 0.6)),
+                    questions: qs,
+                  }));
+                  const totalRetry = retryItems.length;
+                  const retryPaper: BuiltMockPaper = {
+                    id: `RETRY-${report.paper.id}-${Date.now()}`,
+                    title: `Retry Wrong + Skipped · ${report.paper.title}`,
+                    tier: report.paper.tier,
+                    pos: report.paper.pos,
+                    neg: report.paper.neg,
+                    maxScore: totalRetry * report.paper.pos,
+                    shiftTier: report.paper.shiftTier,
+                    sections: retrySections,
+                  };
+                  setReport(null);
+                  setActiveInitialSnap(null);
+                  setActivePaper(retryPaper);
+                  emitToast(`Loaded ${totalRetry} wrong/skipped Qs (${Math.max(1, Math.ceil(totalRetry * 0.6))}m SSC pace)`, 'info');
+                }}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--accent)' }}
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Re-attempt Wrong + Skipped ({report.wrong + report.skipped})
+              </button>
+            )}
             <button
               type="button"
               disabled={exportingPdf}
@@ -2432,7 +2487,12 @@ export function Mocks() {
                         perSubject: preset.per,
                         tier: preset.label.startsWith('Tier-2') ? 'T2' : tierMode,
                         minsPerSubject: preset.mins,
+                        weakWeighted: customWeakWeighted,
+                        weakMultipliers: quantWeakData.multipliers,
+                        rotation: customRotation,
+                        mockReports,
                       });
+                      recordCustomRotation(p.sections.flatMap((s) => s.questions));
                       setActivePaper(p);
                       if (p.sourceNote) emitToast(p.sourceNote, 'info');
                     } catch {
@@ -2487,7 +2547,11 @@ export function Mocks() {
               <select
                 id="v2-cust-qs"
                 value={perSubj}
-                onChange={(e) => setPerSubj(Number(e.target.value))}
+                onChange={(e) => {
+                  const nextPer = Number(e.target.value);
+                  setPerSubj(nextPer);
+                  if (autoPace) setMinsPerSubj(Math.max(1, Math.ceil(nextPer * 0.6)));
+                }}
                 className="input-studio w-full px-3 py-2 text-xs"
               >
                 {[10, 15, 20, 25, 30].map((n) => (
@@ -2496,17 +2560,40 @@ export function Mocks() {
               </select>
             </div>
             <div>
-              <label htmlFor="v2-cust-mins" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                3. Minutes per Subject
-              </label>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <label htmlFor="v2-cust-mins" className="block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  3. Minutes per Subject
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !autoPace;
+                    setAutoPace(next);
+                    if (next) setMinsPerSubj(Math.max(1, Math.ceil(perSubj * 0.6)));
+                  }}
+                  className="rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: autoPace ? 'var(--accent-bg)' : 'var(--surface-2)',
+                    color: autoPace ? 'var(--accent)' : 'var(--text-muted)',
+                  }}
+                  title="Auto-sync timer to exact SSC CGL Tier-1 pace (36s/Q)"
+                >
+                  {autoPace ? '✓ 36s/Q Auto' : 'Use 36s/Q'}
+                </button>
+              </div>
               <select
                 id="v2-cust-mins"
                 value={minsPerSubj}
-                onChange={(e) => setMinsPerSubj(Number(e.target.value))}
+                onChange={(e) => {
+                  setMinsPerSubj(Number(e.target.value));
+                  setAutoPace(false);
+                }}
                 className="input-studio w-full px-3 py-2 text-xs"
               >
-                {[10, 15, 20, 30].map((n) => (
-                  <option key={n} value={n}>{n} min / section ({n * customSubjs.length}m total)</option>
+                {[6, 9, 10, 12, 15, 18, 20, 30].map((n) => (
+                  <option key={n} value={n}>
+                    {n} min / section ({n * customSubjs.length}m total){n === Math.ceil(perSubj * 0.6) ? ' · SSC pace' : ''}
+                  </option>
                 ))}
               </select>
             </div>
@@ -2560,48 +2647,58 @@ export function Mocks() {
                 >
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
                     <span className="font-semibold" style={{ color: 'var(--text)' }}>
-                      2026/27 Quant Weightage Blueprint ({perSubj} Qs · PYQ Book Only)
+                      2026/27 Quant Weightage Blueprint ({perSubj} Qs · {customWeakWeighted ? 'Weak-Weighted' : 'PYQ Book Only'})
                     </span>
                     <span style={{ color: 'var(--text-muted)' }}>
-                      Low-weight chapters rotate each mock · DI/Stats/Prob excluded (not in PYQ book)
+                      Distinct book Types + 7d cooldown{trackedTypesCount > 0 ? ` (${trackedTypesCount} Types rotated)` : ''}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {allocateQuantBlueprint(perSubj).map((item) => (
-                      <span
-                        key={item.topic}
-                        className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums"
-                        style={{
-                          borderColor: 'var(--border)',
-                          backgroundColor: 'var(--surface)',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        {item.topic === 'Mensuration 2D & 3D'
-                          ? 'Mensuration'
-                          : item.topic === 'Co-ordinate Geometry'
-                            ? 'Co-ord Geo'
-                            : item.topic === 'Mixture & Alligation'
-                              ? 'Mixture'
-                              : item.topic === 'Compound Interest'
-                                ? 'CI'
-                                : item.topic === 'Simple Interest'
-                                  ? 'SI'
-                                  : item.topic === 'Height & Distance'
-                                    ? 'H&D'
-                                    : item.topic === 'Race & Circular Motion'
-                                      ? 'Race'
-                                      : item.topic}{' '}
-                        <strong style={{ color: 'var(--accent)' }}>{item.count}</strong>
-                      </span>
-                    ))}
+                    {allocateQuantBlueprint(
+                      perSubj,
+                      undefined,
+                      undefined,
+                      customWeakWeighted ? quantWeakData.multipliers : undefined
+                    ).map((item) => {
+                      const boosted = customWeakWeighted && item.factor >= 1.25;
+                      return (
+                        <span
+                          key={item.topic}
+                          className="rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums"
+                          style={{
+                            borderColor: boosted ? 'var(--accent)' : 'var(--border)',
+                            backgroundColor: boosted ? 'var(--accent-bg)' : 'var(--surface)',
+                            color: boosted ? 'var(--accent)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {item.topic === 'Mensuration 2D & 3D'
+                            ? 'Mensuration'
+                            : item.topic === 'Co-ordinate Geometry'
+                              ? 'Co-ord Geo'
+                              : item.topic === 'Mixture & Alligation'
+                                ? 'Mixture'
+                                : item.topic === 'Compound Interest'
+                                  ? 'CI'
+                                  : item.topic === 'Simple Interest'
+                                    ? 'SI'
+                                    : item.topic === 'Height & Distance'
+                                      ? 'H&D'
+                                      : item.topic === 'Race & Circular Motion'
+                                        ? 'Race'
+                                        : item.topic}{' '}
+                          <strong style={{ color: 'var(--accent)' }}>
+                            {item.count}{boosted ? '↑' : ''}
+                          </strong>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               )}
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
               <div className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                 4. Question Pool
@@ -2669,6 +2766,39 @@ export function Mocks() {
                 })}
               </div>
             </div>
+            <div>
+              <div className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                6. Chapter Weighting
+              </div>
+              <div
+                className="inline-flex rounded-lg border p-0.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                role="group"
+                aria-label="Custom mock chapter weighting mode"
+              >
+                {([
+                  [false, 'Exam Weight'],
+                  [true, quantWeakData.boostedCount > 0 ? `Weak-Weighted (${quantWeakData.boostedCount}↑)` : 'Weak-Weighted'],
+                ] as const).map(([val, lbl]) => {
+                  const on = customWeakWeighted === val;
+                  return (
+                    <button
+                      key={String(val)}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setCustomWeakWeighted(val)}
+                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      style={{
+                        backgroundColor: on ? 'var(--surface)' : 'transparent',
+                        color: on ? 'var(--text)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div className="flex justify-end">
@@ -2688,7 +2818,12 @@ export function Mocks() {
                     questionFilter: customQFilter,
                     yearRange: customYearRange,
                     solvedById,
+                    weakWeighted: customWeakWeighted,
+                    weakMultipliers: quantWeakData.multipliers,
+                    rotation: customRotation,
+                    mockReports,
                   });
+                  recordCustomRotation(p.sections.flatMap((s) => s.questions));
                   setActivePaper(p);
                   if (p.sourceNote) emitToast(p.sourceNote, 'info');
                 } catch {

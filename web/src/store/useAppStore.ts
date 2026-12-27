@@ -3,6 +3,7 @@ import {
   type AccentMode,
   type ArchivedMockReport,
   type ChapterResumeState,
+  type CustomRotationState,
   type DailyHours,
   type LegacyCompatibleState,
   type MistakeTag,
@@ -33,6 +34,23 @@ function trimMockReports(
   const out: Record<string, ArchivedMockReport> = {};
   for (const [k, v] of kept) out[k] = v;
   return out;
+}
+
+function trimTimestampMap(map: Record<string, number> | undefined, maxCount: number): Record<string, number> {
+  if (!map || typeof map !== 'object') return {};
+  const entries = Object.entries(map).filter(([k, v]) => Boolean(k) && Number.isFinite(Number(v)) && Number(v) > 0);
+  entries.sort((a, b) => Number(a[1]) - Number(b[1]));
+  const kept = entries.slice(-maxCount);
+  const out: Record<string, number> = {};
+  for (const [k, v] of kept) out[k] = Number(v);
+  return out;
+}
+
+function trimCustomRotation(raw?: Partial<CustomRotationState>): CustomRotationState {
+  return {
+    qLastSeen: trimTimestampMap(raw?.qLastSeen, 1500),
+    typeLastSeen: trimTimestampMap(raw?.typeLastSeen, 500),
+  };
 }
 
 function applyAccentToDom(accent: AccentMode) {
@@ -68,6 +86,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   pinnedFormulas: [],
   speedBests: {},
   mockReports: {},
+  customRotation: { qLastSeen: {}, typeLastSeen: {} },
   _updatedAt: 0,
   shadows: [],
   solvedById: {},
@@ -141,6 +160,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     speedBests:
       parsed.speedBests && typeof parsed.speedBests === 'object' ? parsed.speedBests : {},
     mockReports: trimMockReports(rawReports, 20),
+    customRotation: trimCustomRotation(parsed.customRotation),
     _updatedAt: Number(parsed._updatedAt) || 0,
     shadows: Array.isArray(parsed.shadows) ? parsed.shadows : [],
     solvedById:
@@ -332,6 +352,16 @@ export function mergeStates(
   }
   const mockReports = trimMockReports(rawReports, 20);
 
+  const qLastSeen: Record<string, number> = { ...(local.customRotation?.qLastSeen ?? {}) };
+  for (const [k, v] of Object.entries(rem.customRotation?.qLastSeen ?? {})) {
+    qLastSeen[k] = Math.max(Number(qLastSeen[k]) || 0, Number(v) || 0);
+  }
+  const typeLastSeen: Record<string, number> = { ...(local.customRotation?.typeLastSeen ?? {}) };
+  for (const [k, v] of Object.entries(rem.customRotation?.typeLastSeen ?? {})) {
+    typeLastSeen[k] = Math.max(Number(typeLastSeen[k]) || 0, Number(v) || 0);
+  }
+  const customRotation = trimCustomRotation({ qLastSeen, typeLastSeen });
+
   const mockMap = new Map<string, LegacyCompatibleState['mockHistory'][number]>();
   for (const m of [...local.mockHistory, ...rem.mockHistory]) {
     const key = `${m.id ?? ''}-${m.date ?? ''}-${m.rawScore ?? ''}`;
@@ -380,6 +410,7 @@ export function mergeStates(
     questionNotes,
     speedBests,
     mockReports,
+    customRotation,
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
@@ -413,6 +444,7 @@ interface AppStore extends LegacyCompatibleState {
   setBalancedPlan: (enabled: boolean) => void;
   setDailyHours: (hours: DailyHours) => void;
   saveMockReport: (report: Omit<ArchivedMockReport, 'savedAt'>) => void;
+  recordCustomRotation: (items: Array<{ id: string; subject: string; topic: string; bookPattern?: string; subTopic?: string }>) => void;
   setSpeedModeBest: (mode: string, score: number) => void;
   setQuantBook: (book: 'aditya' | 'pinnacle') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
@@ -671,6 +703,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       pinnedFormulas: st.pinnedFormulas,
       speedBests: st.speedBests,
       mockReports: st.mockReports,
+      customRotation: st.customRotation,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
@@ -1082,5 +1115,23 @@ export const useAppStore = create<AppStore>((set, get) => ({
       writeLegacyPatch({ gymBestQpm: qpm }, true);
       set({ gymBestQpm: qpm });
     }
+  },
+
+  recordCustomRotation: (items) => {
+    if (!items.length) return;
+    const now = Date.now();
+    const cur = get().customRotation ?? { qLastSeen: {}, typeLastSeen: {} };
+    const qLastSeen: Record<string, number> = { ...cur.qLastSeen };
+    const typeLastSeen: Record<string, number> = { ...cur.typeLastSeen };
+    for (const it of items) {
+      if (it.id) qLastSeen[String(it.id)] = now;
+      const rawType = (it.bookPattern || it.subTopic || 'General').trim().toLowerCase();
+      if (it.subject && it.topic) {
+        typeLastSeen[`${it.subject}::${it.topic}::${rawType}`] = now;
+      }
+    }
+    const next = trimCustomRotation({ qLastSeen, typeLastSeen });
+    writeLegacyPatch({ customRotation: next }, true);
+    set({ customRotation: next });
   },
 }));

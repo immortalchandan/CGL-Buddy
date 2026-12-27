@@ -71,6 +71,8 @@ export async function pullCloudProgress(): Promise<boolean> {
         (local.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
         Object.keys(local.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
         Object.keys(local.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
+        Object.keys(local.customRotation?.qLastSeen ?? {}).length > Object.keys(remote.customRotation?.qLastSeen ?? {}).length ||
+        Object.keys(local.customRotation?.typeLastSeen ?? {}).length > Object.keys(remote.customRotation?.typeLastSeen ?? {}).length ||
         (local.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
         (local.shadows?.length ?? 0) > (remote.shadows?.length ?? 0) ||
         (local._updatedAt ?? 0) > (remote._updatedAt ?? 0);

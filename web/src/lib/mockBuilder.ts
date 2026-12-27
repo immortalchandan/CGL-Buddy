@@ -1,5 +1,5 @@
 import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts, fetchSubjectQuestions, fetchTopicQuestions } from './banks';
-import { type DailyMode, type TierMode, getPaperSpec } from './types';
+import { type ArchivedMockReport, type CustomRotationState, type DailyMode, type ShadowEntry, type SolvedRecord, type TierMode, getPaperSpec } from './types';
 
 export interface MockPassage {
   id: string;
@@ -402,6 +402,12 @@ export async function buildDailyRankedPaper(
 }
 
 const SYNTHETIC_SHIFT_RE = /predict|auto\s+\d{4}|batch\s+\d+|target tier|new-pattern tier|mock\s+\d+/i;
+const CORRUPT_OCR_OPT_RE = /([^\d\s.])\1{6,}/;
+
+function hasCleanOptions(opts: string[]): boolean {
+  if (opts.length < 2) return false;
+  return !opts.some((o) => CORRUPT_OCR_OPT_RE.test(String(o ?? '')));
+}
 
 /** Strict guard: accepts authentic PYQ book rows only (excludes 2027 Predicted/Auto/Batch/Mock packs). */
 function isAuthenticPyqBookRow(subj: PracticeSubject, year?: number | string, shift?: string): boolean {
@@ -449,17 +455,204 @@ export const QUANT_2027_WEIGHTAGE: Readonly<Record<string, number>> = {
   'LCM & HCF': 1,
 };
 
+function normalizeQuantChapterLocal(topic: string): string | null {
+  const t = String(topic || '').trim().toLowerCase();
+  if (!t) return null;
+  if (t.includes('percent')) return 'Percentage';
+  if (t.includes('discount')) return 'Discount';
+  if (t.includes('profit') || t.includes('loss')) return 'Profit & Loss';
+  if (t.includes('compound')) return 'Compound Interest';
+  if (t.includes('simple interest') || t === 'si') return 'Simple Interest';
+  if (t.includes('proportion')) return 'Proportion';
+  if (t.includes('age')) return 'Age';
+  if (t.includes('partner')) return 'Partnership';
+  if (t.includes('mixture') || t.includes('alligation') || t.includes('replacement')) return 'Mixture & Alligation';
+  if (t.includes('average')) return 'Average';
+  if (t.includes('pipe') || t.includes('cistern')) return 'Pipe & Cistern';
+  if (t.includes('time and work') || t.includes('time & work')) return 'Time & Work';
+  if (t.includes('boat') || t.includes('stream')) return 'Boat & Stream';
+  if (t.includes('train')) return 'Train';
+  if (t.includes('race') || t.includes('circular')) return 'Race & Circular Motion';
+  if (t.includes('speed') || t.includes('distance')) return 'Time & Distance';
+  if (t.includes('lcm') || t.includes('hcf')) return 'LCM & HCF';
+  if (t.includes('simplif') || t.includes('surd') || t.includes('indic')) return 'Simplification';
+  if (t.includes('number system')) return 'Number System';
+  if (t.includes('algebra')) return 'Algebra';
+  if (t.includes('height')) return 'Height & Distance';
+  if (t.includes('trig')) return 'Trigonometry';
+  if (t.includes('coord')) return 'Co-ordinate Geometry';
+  if (t.includes('geom')) return 'Geometry';
+  if (t.includes('mensur')) return 'Mensuration 2D & 3D';
+  if (t.includes('ratio')) return 'Ratio';
+  return null;
+}
+
+/** Computes per-chapter weakness multipliers (0.85× strong .. 2.25× high-error) from solved, shadow, and mock history. */
+export function computeQuantWeakWeights(opts: {
+  solvedById?: Record<string, SolvedRecord>;
+  shadows?: ShadowEntry[];
+  mockReports?: Record<string, ArchivedMockReport>;
+}): {
+  multipliers: Record<string, number>;
+  stats: Record<string, { right: number; wrong: number; errRate: number; factor: number }>;
+  boostedCount: number;
+} {
+  const counts = new Map<string, { right: number; wrong: number }>();
+  const bump = (topic: string | undefined, isWrong: boolean, weight = 1) => {
+    const ch = topic ? normalizeQuantChapterLocal(topic) : null;
+    if (!ch) return;
+    const cur = counts.get(ch) ?? { right: 0, wrong: 0 };
+    if (isWrong) cur.wrong += weight;
+    else cur.right += weight;
+    counts.set(ch, cur);
+  };
+
+  for (const rec of Object.values(opts.solvedById ?? {})) {
+    if (!rec) continue;
+    const subj = String(rec.subject ?? '').toLowerCase();
+    if (subj && subj !== 'quant' && !subj.includes('math')) continue;
+    const wrong = rec.ok === false || rec.ok === 0 || Boolean(rec.needFix);
+    bump(rec.topic, wrong, 1);
+  }
+  for (const sh of opts.shadows ?? []) {
+    const subj = String(sh.subject ?? '').toLowerCase();
+    if (subj && subj !== 'quant' && !subj.includes('math')) continue;
+    bump(sh.pattern, true, 1.2);
+  }
+  for (const rep of Object.values(opts.mockReports ?? {})) {
+    for (const it of rep?.items ?? []) {
+      const subj = String(it.subject ?? '').toLowerCase();
+      if (subj !== 'quant' && !subj.includes('math')) continue;
+      const q = it.question as { topic?: string; ans?: number };
+      const skipped = it.userAns === null || it.userAns === undefined;
+      if (skipped) continue;
+      bump(q.topic, it.userAns !== q.ans, 1.4);
+    }
+  }
+
+  const multipliers: Record<string, number> = {};
+  const stats: Record<string, { right: number; wrong: number; errRate: number; factor: number }> = {};
+  let boostedCount = 0;
+
+  for (const ch of ADITYA_CHAPTERS) {
+    const c = counts.get(ch.topic) ?? { right: 0, wrong: 0 };
+    const total = c.right + c.wrong;
+    const errRate = total > 0 ? c.wrong / total : 0;
+    // Smoothed Bayesian prior so 1 single mistake does not over-inflate a chapter
+    const smoothedErr = (c.wrong + 0.5) / (total + 2.5);
+    let factor = 1.0;
+    if (total >= 4 && errRate <= 0.15) {
+      factor = 0.85;
+    } else if (c.wrong > 0) {
+      factor = Math.round(Math.min(2.25, 1.0 + smoothedErr * 1.4) * 100) / 100;
+      if (factor >= 1.25) boostedCount += 1;
+    }
+    multipliers[ch.topic] = factor;
+    stats[ch.topic] = {
+      right: Math.round(c.right * 10) / 10,
+      wrong: Math.round(c.wrong * 10) / 10,
+      errRate: Math.round(errRate * 100),
+      factor,
+    };
+  }
+
+  return { multipliers, stats, boostedCount };
+}
+
+function getTypeRotationKey(subj: string, topic: string, bookPattern?: string, subTopic?: string): string {
+  const t = (bookPattern || subTopic || 'General').trim().toLowerCase();
+  return `${subj}::${topic}::${t}`;
+}
+
+/**
+ * Picks up to `count` questions with maximum book-Type diversity AND cross-mock rotation:
+ * 1. Prioritizes cooled-down questions (not seen within `cooldownMs`).
+ * 2. Groups by exact `bookPattern` Type and orders Types least-recently-seen first.
+ * 3. Round-robins 1 question per distinct Type before drawing a 2nd from any Type.
+ */
+function pickDiverseRotatedQuestions(
+  candidates: MockQuestion[],
+  count: number,
+  rotation: CustomRotationState | undefined,
+  cooldownMs: number,
+  seed: string,
+  nowMs: number,
+  applyCooldown: boolean
+): { chosen: MockQuestion[]; leftovers: MockQuestion[]; distinctTypes: number } {
+  if (count <= 0 || candidates.length === 0) return { chosen: [], leftovers: [], distinctTypes: 0 };
+  const qSeen = rotation?.qLastSeen ?? {};
+  const tSeen = rotation?.typeLastSeen ?? {};
+  const cutoff = nowMs - cooldownMs;
+
+  const drawFromTier = (tier: MockQuestion[], need: number, tierSeed: string): MockQuestion[] => {
+    if (need <= 0 || tier.length === 0) return [];
+    const byType = new Map<string, MockQuestion[]>();
+    for (const q of seededShuffle(tier, tierSeed)) {
+      const tk = getTypeRotationKey(q.subject, q.topic, q.bookPattern, q.subTopic);
+      const arr = byType.get(tk);
+      if (arr) arr.push(q);
+      else byType.set(tk, [q]);
+    }
+    // Sort within each Type oldest-seen first
+    for (const [tk, arr] of byType.entries()) {
+      arr.sort((a, b) => (qSeen[String(a.id)] ?? 0) - (qSeen[String(b.id)] ?? 0));
+      byType.set(tk, arr);
+    }
+    // Order Types least-recently-seen first, tie-broken deterministically via seededShuffle
+    const shuffledKeys = seededShuffle(Array.from(byType.keys()), `${tierSeed}|tkeys`);
+    shuffledKeys.sort((a, b) => (tSeen[a] ?? 0) - (tSeen[b] ?? 0));
+
+    const out: MockQuestion[] = [];
+    let round = 0;
+    while (out.length < need) {
+      let added = 0;
+      for (const tk of shuffledKeys) {
+        const arr = byType.get(tk)!;
+        if (round < arr.length) {
+          out.push(arr[round]);
+          added += 1;
+          if (out.length >= need) break;
+        }
+      }
+      if (added === 0) break;
+      round += 1;
+    }
+    return out;
+  };
+
+  const primary = applyCooldown
+    ? candidates.filter((q) => (qSeen[String(q.id)] ?? 0) < cutoff)
+    : candidates;
+  const cooling = applyCooldown
+    ? candidates.filter((q) => (qSeen[String(q.id)] ?? 0) >= cutoff)
+    : [];
+
+  const chosen = drawFromTier(primary, count, `${seed}|fresh`);
+  if (chosen.length < count && cooling.length > 0) {
+    chosen.push(...drawFromTier(cooling, count - chosen.length, `${seed}|cool`));
+  }
+
+  const chosenIds = new Set(chosen.map((q) => String(q.id)));
+  const leftovers = candidates.filter((q) => !chosenIds.has(String(q.id)));
+  const distinctTypes = new Set(
+    chosen.map((q) => getTypeRotationKey(q.subject, q.topic, q.bookPattern, q.subTopic))
+  ).size;
+  return { chosen, leftovers, distinctTypes };
+}
+
 /**
  * Allocates exact per-chapter question counts matching the 2026/27 exam pattern.
  * - Without `seed`: deterministic Largest Remainder preview for UI.
  * - With `seed`: locks integer floor quotas, then samples fractional remainders via weighted draw
  *   so low-weight chapters (Boat, Train, Race, Age, Pipe, LCM/HCF) rotate at exact exam frequency.
+ * - Optional `weightMultipliers` boosts high-error chapters in Weak-Weighted mode.
  */
 export function allocateQuantBlueprint(
   totalQs: number,
   selectedTopics?: string[],
-  seed?: string
-): Array<{ topic: string; count: number; pct: number }> {
+  seed?: string,
+  weightMultipliers?: Record<string, number>
+): Array<{ topic: string; count: number; pct: number; factor: number }> {
   const validSet = new Set(ADITYA_CHAPTERS.map((c) => c.topic));
   const poolTopics =
     selectedTopics && selectedTopics.length > 0
@@ -467,7 +660,8 @@ export function allocateQuantBlueprint(
       : ADITYA_CHAPTERS.map((c) => c.topic);
   if (poolTopics.length === 0 || totalQs <= 0) return [];
 
-  const totalWeight = poolTopics.reduce((s, t) => s + (QUANT_2027_WEIGHTAGE[t] ?? 1), 0);
+  const effectiveWeight = (t: string) => (QUANT_2027_WEIGHTAGE[t] ?? 1) * (weightMultipliers?.[t] ?? 1);
+  const totalWeight = poolTopics.reduce((s, t) => s + effectiveWeight(t), 0);
   const quotas = new Map<string, number>();
   const remainders: Array<{ topic: string; rem: number; weight: number }> = [];
 
@@ -482,7 +676,7 @@ export function allocateQuantBlueprint(
 
   const distributeTarget = guaranteeOne ? remaining : totalQs;
   for (const t of poolTopics) {
-    const w = QUANT_2027_WEIGHTAGE[t] ?? 1;
+    const w = effectiveWeight(t);
     const raw = (w / totalWeight) * distributeTarget;
     const fl = Math.floor(raw);
     quotas.set(t, (quotas.get(t) ?? 0) + fl);
@@ -528,7 +722,8 @@ export function allocateQuantBlueprint(
     .map((topic) => ({
       topic,
       count: quotas.get(topic) ?? 0,
-      pct: Math.round(((QUANT_2027_WEIGHTAGE[topic] ?? 1) / totalWeight) * 1000) / 10,
+      pct: Math.round((effectiveWeight(topic) / totalWeight) * 1000) / 10,
+      factor: Math.round((weightMultipliers?.[topic] ?? 1) * 100) / 100,
     }))
     .filter((x) => x.count > 0)
     .sort((a, b) => b.count - a.count || b.pct - a.pct);
@@ -543,16 +738,47 @@ export async function buildCustomMockPaper(opts: {
   questionFilter?: 'all' | 'unsolved' | 'wrong';
   yearRange?: 'all' | 'recent';
   solvedById?: Record<string, { ok?: boolean | number; needFix?: boolean }>;
+  weakWeighted?: boolean;
+  weakMultipliers?: Record<string, number>;
+  rotation?: CustomRotationState;
+  mockReports?: Record<string, ArchivedMockReport>;
+  cooldownMs?: number;
 }): Promise<BuiltMockPaper & { sourceNote?: string }> {
   const pos = opts.tier === 'T2' ? 3 : 2;
   const neg = opts.tier === 'T2' ? 1 : 0.5;
-  const seed = `CUSTOM-${Date.now()}`;
+  const nowMs = Date.now();
+  const seed = `CUSTOM-${nowMs}`;
   const sections: MockSection[] = [];
   let relaxedFilter = false;
   const qFilter = opts.questionFilter ?? 'all';
   const yRange = opts.yearRange ?? 'all';
   const solvedMap = opts.solvedById ?? {};
+  const cooldownMs = opts.cooldownMs ?? 7 * 24 * 60 * 60 * 1000;
+  const applyCooldown = qFilter === 'all';
   const pyqBookQuantTopics = new Set(ADITYA_CHAPTERS.map((c) => c.topic));
+
+  // Merge mockReports timestamps into effective rotation so recent mocks also cool down automatically
+  const effectiveRotation: CustomRotationState = {
+    qLastSeen: { ...(opts.rotation?.qLastSeen ?? {}) },
+    typeLastSeen: { ...(opts.rotation?.typeLastSeen ?? {}) },
+  };
+  for (const rep of Object.values(opts.mockReports ?? {})) {
+    const ts = Number(rep?.savedAt) || 0;
+    if (!ts) continue;
+    for (const it of rep.items ?? []) {
+      const q = it.question as { id?: string | number; topic?: string; bookPattern?: string; subTopic?: string };
+      if (q.id !== undefined) {
+        const key = String(q.id);
+        effectiveRotation.qLastSeen[key] = Math.max(effectiveRotation.qLastSeen[key] ?? 0, ts);
+      }
+      if (it.subject && q.topic) {
+        const tk = getTypeRotationKey(it.subject, q.topic, q.bookPattern, q.subTopic);
+        effectiveRotation.typeLastSeen[tk] = Math.max(effectiveRotation.typeLastSeen[tk] ?? 0, ts);
+      }
+    }
+  }
+
+  let totalDistinctTypes = 0;
 
   const passesFilter = (q: MockQuestion, strict: boolean): boolean => {
     if (!strict) return true;
@@ -595,7 +821,8 @@ export async function buildCustomMockPaper(opts: {
       const validSelection = hasCustomSelection
         ? opts.quantChapters!.filter((t) => pyqBookQuantTopics.has(t))
         : undefined;
-      const blueprint = allocateQuantBlueprint(opts.perSubject, validSelection, seed);
+      const activeMults = opts.weakWeighted ? opts.weakMultipliers : undefined;
+      const blueprint = allocateQuantBlueprint(opts.perSubject, validSelection, seed, activeMults);
       if (blueprint.length > 0 && !hasCustomSelection) usedQuantBlueprint = true;
 
       const seenQ = new Set<string>();
@@ -616,7 +843,7 @@ export async function buildCustomMockPaper(opts: {
           for (const c of seededShuffle(res.value, `${seed}|b|${topic}`)) {
             if (!isAuthenticPyqBookRow('Quant', c.year, c.shift)) continue;
             const k = c.q.trim().toLowerCase();
-            if (!k || seenQ.has(k) || c.opts.length < 2) continue;
+            if (!k || seenQ.has(k) || !hasCleanOptions(c.opts)) continue;
             seenQ.add(k);
             b.push({
               id: String(c.id),
@@ -646,17 +873,33 @@ export async function buildCustomMockPaper(opts: {
         const list = byTopic.get(slot.topic) ?? [];
         const strict = list.filter((q) => passesFilter(q, true));
         const relaxed = list.filter((q) => !passesFilter(q, true));
-        chosen.push(...strict.slice(0, slot.count));
-        strictOverflow.push(...strict.slice(slot.count));
+        const picked = pickDiverseRotatedQuestions(
+          strict,
+          slot.count,
+          effectiveRotation,
+          cooldownMs,
+          `${seed}|${slot.topic}`,
+          nowMs,
+          applyCooldown
+        );
+        chosen.push(...picked.chosen);
+        strictOverflow.push(...picked.leftovers);
         relaxedOverflow.push(...relaxed);
       }
 
-      // Fill any shortfall from highest-weighted remaining authentic PYQ book Qs
+      // Fill any shortfall with diverse, rotated Qs weighted by exam + weak priority
       if (chosen.length < opts.perSubject) {
-        const rankedStrict = [...strictOverflow].sort(
-          (a, b) => (QUANT_2027_WEIGHTAGE[b.topic] ?? 1) - (QUANT_2027_WEIGHTAGE[a.topic] ?? 1)
+        const need = opts.perSubject - chosen.length;
+        const picked = pickDiverseRotatedQuestions(
+          strictOverflow,
+          need,
+          effectiveRotation,
+          cooldownMs,
+          `${seed}|q-overflow`,
+          nowMs,
+          applyCooldown
         );
-        chosen.push(...rankedStrict.slice(0, opts.perSubject - chosen.length));
+        chosen.push(...picked.chosen);
       }
 
       // If still short and user restricted year/pool filter, pull extra high-weight book chapters before relaxing
@@ -664,7 +907,11 @@ export async function buildCustomMockPaper(opts: {
         const fetchedSet = new Set(bpTopics);
         const extraTopics = Object.keys(QUANT_2027_WEIGHTAGE)
           .filter((t) => pyqBookQuantTopics.has(t) && !fetchedSet.has(t))
-          .sort((a, b) => (QUANT_2027_WEIGHTAGE[b] ?? 0) - (QUANT_2027_WEIGHTAGE[a] ?? 0))
+          .sort(
+            (a, b) =>
+              (QUANT_2027_WEIGHTAGE[b] ?? 0) * (activeMults?.[b] ?? 1) -
+              (QUANT_2027_WEIGHTAGE[a] ?? 0) * (activeMults?.[a] ?? 1)
+          )
           .slice(0, 6);
         if (extraTopics.length > 0) {
           const extraMap = await fetchAndFilter(extraTopics);
@@ -673,7 +920,16 @@ export async function buildCustomMockPaper(opts: {
             const list = extraMap.get(topic) ?? [];
             const strict = list.filter((q) => passesFilter(q, true));
             const relaxed = list.filter((q) => !passesFilter(q, true));
-            chosen.push(...strict.slice(0, opts.perSubject - chosen.length));
+            const picked = pickDiverseRotatedQuestions(
+              strict,
+              opts.perSubject - chosen.length,
+              effectiveRotation,
+              cooldownMs,
+              `${seed}|extra|${topic}`,
+              nowMs,
+              applyCooldown
+            );
+            chosen.push(...picked.chosen);
             relaxedOverflow.push(...relaxed);
           }
         }
@@ -681,15 +937,29 @@ export async function buildCustomMockPaper(opts: {
 
       if (chosen.length < opts.perSubject && (qFilter !== 'all' || yRange !== 'all') && relaxedOverflow.length > 0) {
         relaxedFilter = true;
-        const rankedRelaxed = [...relaxedOverflow].sort(
-          (a, b) => (QUANT_2027_WEIGHTAGE[b.topic] ?? 1) - (QUANT_2027_WEIGHTAGE[a.topic] ?? 1)
+        const picked = pickDiverseRotatedQuestions(
+          relaxedOverflow,
+          opts.perSubject - chosen.length,
+          effectiveRotation,
+          cooldownMs,
+          `${seed}|q-relaxed`,
+          nowMs,
+          false
         );
-        chosen.push(...rankedRelaxed.slice(0, opts.perSubject - chosen.length));
+        chosen.push(...picked.chosen);
       }
+
+      totalDistinctTypes += new Set(
+        chosen.map((q) => getTypeRotationKey('Quant', q.topic, q.bookPattern, q.subTopic))
+      ).size;
 
       if (chosen.length > 0) {
         sections.push({
-          name: hasCustomSelection ? 'Quant' : 'Quant · 2026/27 Pattern',
+          name: hasCustomSelection
+            ? 'Quant'
+            : opts.weakWeighted
+              ? 'Quant · 2026/27 Weak-Weighted'
+              : 'Quant · 2026/27 Pattern',
           subject: subj,
           mins: opts.minsPerSubject,
           questions: seededShuffle(chosen, `${seed}|Quant`),
@@ -703,22 +973,20 @@ export async function buildCustomMockPaper(opts: {
     const selectedTopics = seededShuffle(
       Object.keys(allCounts?.[pSubj] ?? {}).filter((t) => (allCounts?.[pSubj]?.[t] ?? 0) > 0),
       `${seed}|topics|${pSubj}`
-    ).slice(0, 8);
+    ).slice(0, 10);
 
     if (selectedTopics.length > 0) {
       const settled = await Promise.allSettled(
         selectedTopics.map((topic) => fetchTopicQuestions(pSubj, topic, 600))
       );
-      const buckets: Array<typeof pool> = [];
       for (const res of settled) {
         if (res.status !== 'fulfilled' || !res.value.length) continue;
-        const b: typeof pool = [];
-        for (const c of seededShuffle(res.value, `${seed}|b|${res.value[0].topic}`)) {
+        for (const c of res.value) {
           if (!isAuthenticPyqBookRow(pSubj, c.year, c.shift)) continue;
           const k = c.q.trim().toLowerCase();
-          if (!k || seenQ.has(k) || c.opts.length < 2) continue;
+          if (!k || seenQ.has(k) || !hasCleanOptions(c.opts)) continue;
           seenQ.add(k);
-          b.push({
+          pool.push({
             id: String(c.id),
             subject: pSubj,
             topic: c.topic || pSubj,
@@ -734,36 +1002,44 @@ export async function buildCustomMockPaper(opts: {
             shortcut: c.shortcut || undefined,
           });
         }
-        if (b.length > 0) buckets.push(b);
-      }
-      let r = 0;
-      while (pool.length < opts.perSubject * 3) {
-        let added = 0;
-        for (const b of buckets) {
-          if (r < b.length) {
-            pool.push(b[r]);
-            added += 1;
-          }
-        }
-        if (added === 0) break;
-        r += 1;
       }
     }
 
     const strictPool = pool.filter((q) => passesFilter(q, true));
-    let finalPool = strictPool;
-    if (strictPool.length < opts.perSubject && (qFilter !== 'all' || yRange !== 'all')) {
+    const relaxedPool = pool.filter((q) => !passesFilter(q, true));
+    const picked = pickDiverseRotatedQuestions(
+      strictPool,
+      opts.perSubject,
+      effectiveRotation,
+      cooldownMs,
+      `${seed}|${subj}`,
+      nowMs,
+      applyCooldown
+    );
+    const chosen = [...picked.chosen];
+    if (chosen.length < opts.perSubject && (qFilter !== 'all' || yRange !== 'all') && relaxedPool.length > 0) {
       relaxedFilter = true;
-      const strictIds = new Set(strictPool.map((q) => q.id));
-      finalPool = [...strictPool, ...pool.filter((q) => !strictIds.has(q.id))];
+      const extra = pickDiverseRotatedQuestions(
+        relaxedPool,
+        opts.perSubject - chosen.length,
+        effectiveRotation,
+        cooldownMs,
+        `${seed}|${subj}|rel`,
+        nowMs,
+        false
+      );
+      chosen.push(...extra.chosen);
     }
-    const chosen = seededShuffle(finalPool, `${seed}|${subj}`).slice(0, opts.perSubject);
+    totalDistinctTypes += new Set(
+      chosen.map((q) => getTypeRotationKey(pSubj, q.topic, q.bookPattern, q.subTopic))
+    ).size;
+
     if (chosen.length > 0) {
       sections.push({
         name: subj === 'GS' ? 'General Awareness' : subj,
         subject: subj,
         mins: opts.minsPerSubject,
-        questions: chosen,
+        questions: seededShuffle(chosen, `${seed}|${subj}|mix`),
       });
     }
   }
@@ -779,7 +1055,12 @@ export async function buildCustomMockPaper(opts: {
         ? ' · Wrong Before'
         : '';
   const yearTag = yRange === 'recent' ? ' · 2022–2026' : '';
-  const patternTag = usedQuantBlueprint ? ' · 2026/27 Pattern' : '';
+  const patternTag = usedQuantBlueprint
+    ? opts.weakWeighted
+      ? ' · 2026/27 Weak-Weighted'
+      : ' · 2026/27 Pattern'
+    : '';
+  const varietyTag = totalDistinctTypes > 0 ? ` · ${totalDistinctTypes} Types` : '';
   return {
     id: seed,
     title: `Custom PYQ Mock (${opts.subjects.join(', ')}${filterTag}${yearTag})`,
@@ -789,8 +1070,8 @@ export async function buildCustomMockPaper(opts: {
     maxScore: totalQs * pos,
     shiftTier: assignHiddenShift(seed),
     sourceNote: relaxedFilter
-      ? `PYQ Book Only${patternTag} (filled extra PYQs where filter had fewer than ${opts.perSubject})`
-      : `PYQ Book Only${patternTag}${filterTag}${yearTag}`,
+      ? `PYQ Book Only${patternTag}${varietyTag} (filled extra PYQs where filter had fewer than ${opts.perSubject})`
+      : `PYQ Book Only${patternTag}${varietyTag}${filterTag}${yearTag}`,
     sections,
   };
 }
