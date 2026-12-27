@@ -63,6 +63,7 @@ export function CommandPalette({
       { id: 'p-vault', group: 'Navigate', label: 'PYQs & Formulas', hint: 'Search & GS News', run: () => navigate('/vault') },
       { id: 'p-mist', group: 'Navigate', label: 'Mistake Vault', hint: '2× revision & starred', run: () => navigate('/mistakes') },
       { id: 'p-ows', group: 'Navigate', label: 'Blackbook OWS', hint: 'Flashcards & quiz', run: () => navigate('/ows') },
+      { id: 'p-qplan', group: 'Navigate', label: 'Quant Mastery Roadmap', hint: '26 chapters, deadlines & weekly tests', run: () => navigate('/quant-plan') },
       { id: 'a-theme', group: 'Action', label: 'Switch Theme', hint: 'Dark / Paper / Sepia', run: () => cycleTheme() },
       {
         id: 'a-accent',

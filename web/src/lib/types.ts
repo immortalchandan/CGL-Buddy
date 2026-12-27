@@ -58,6 +58,13 @@ export interface StarredSnapshot {
   shortcut?: string;
 }
 
+export type QuantPlanPace = 'sprint' | 'standard' | 'steady';
+
+export interface QuantPlanConfig {
+  startDate: string; // YYYY-MM-DD (IST)
+  pace: QuantPlanPace;
+}
+
 export interface LegacyCompatibleState {
   theme: ThemeMode;
   tierMode: TierMode;
@@ -73,6 +80,7 @@ export interface LegacyCompatibleState {
   targetExamDate: string;
   targetTier2Cutoff?: number;
   quantBook?: 'aditya' | 'pinnacle';
+  quantPlan?: QuantPlanConfig;
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
   focusedMinutesByDate?: Record<string, number>;

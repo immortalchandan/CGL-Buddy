@@ -56,6 +56,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/vault': 'PYQs & Formulas',
   '/mistakes': 'Mistake Vault',
   '/ows': 'Blackbook OWS',
+  '/quant-plan': 'Quant Roadmap',
 };
 
 const prefetchedRoutes = new Set<string>();
@@ -68,6 +69,7 @@ function prefetchRoute(to: string) {
   else if (to === '/vault') void import('@/pages/Vault');
   else if (to === '/mistakes') void import('@/pages/Mistakes');
   else if (to === '/ows') void import('@/pages/Ows');
+  else if (to === '/quant-plan') void import('@/pages/QuantPlan');
 }
 
 function BrandLogo() {

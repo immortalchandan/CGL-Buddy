@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import {
+  useNavigate,
+  useSearchParams,
+} from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Calendar, CheckCircle2, FileDown, Layers, Play, Printer, RefreshCw, RotateCcw, Search, Star, X, XCircle } from 'lucide-react';
 import {
@@ -24,6 +27,7 @@ import {
   getLastTestedInfo,
   getSeenTypeStats,
 } from '@/lib/chapterTests';
+import { buildMultiChapterQuantTest } from '@/lib/quantPlan';
 import {
   buildWeakTopicsRecoveryPaper,
   mapMockSubjectToPractice,
@@ -158,6 +162,7 @@ const CUSTOM_SUBJECTS = ['Quant', 'Reasoning', 'English', 'GS', 'Computer'];
 
 export function Mocks() {
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const {
     tierMode,
@@ -277,14 +282,18 @@ export function Mocks() {
     [solvedById, patternStats, mockHistory, allBankCounts]
   );
 
-  // Support /mocks?tab=chapter&subject=Quant&topic=Percentage&autostart=1 deep-link from Dashboard
+  // Support /mocks?tab=chapter&subject=Quant&topic=Percentage&autostart=1 AND weekly/phase multi-chapter tests
   useEffect(() => {
     const tParam = searchParams.get('tab');
     const sParam = searchParams.get('subject') as PracticeSubject | null;
     const topicParam = searchParams.get('topic');
     const autoParam = searchParams.get('autostart');
-    if (!tParam && !topicParam) return;
-    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}`;
+    const weeklyParam = searchParams.get('weekly');
+    const prefixParam = searchParams.get('prefix');
+    const titleParam = searchParams.get('title');
+    const chaptersParam = searchParams.get('chapters');
+    if (!tParam && !topicParam && !weeklyParam) return;
+    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${prefixParam}|${chaptersParam}`;
     if (deepLinkRef.current === key) return;
     deepLinkRef.current = key;
     if (tParam === 'chapter') setTab('chapter');
@@ -292,6 +301,33 @@ export function Mocks() {
       setChSubj(sParam);
     }
     setSearchParams({}, { replace: true });
+    if (weeklyParam === '1' && chaptersParam && prefixParam && autoParam === '1') {
+      const chList = chaptersParam.split('||').map((x) => x.trim()).filter(Boolean);
+      const testTitle = titleParam || 'Weekly Quant Checkpoint';
+      setLaunching(true);
+      setLaunchError(null);
+      buildMultiChapterQuantTest({
+        idPrefix: prefixParam,
+        title: testTitle,
+        chapters: chList,
+        count: 25,
+        mins: 18,
+        mockHistory,
+        solvedById,
+      })
+        .then((p) => {
+          setActivePaper(p);
+          emitToast(
+            `${p.coveredTypes} of ${p.totalTypes} types sampled${
+              p.newTypesPicked > 0 ? ` (${p.newTypesPicked} new)` : ' (rotating oldest)'
+            }`,
+            'info'
+          );
+        })
+        .catch(() => setLaunchError(`Could not load ${testTitle}.`))
+        .finally(() => setLaunching(false));
+      return;
+    }
     if (tParam === 'chapter' && topicParam && autoParam === '1') {
       const targetSubj: PracticeSubject =
         sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
@@ -2003,31 +2039,40 @@ export function Mocks() {
                         }`}
                   </p>
                 </div>
-                <div
-                  className="inline-flex rounded-lg border p-0.5"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-                  role="group"
-                  aria-label="Chapterwise test question count"
-                >
-                  {([
-                    [15, '15 Qs · 10m'],
-                    [20, '20 Qs · 14m'],
-                    [25, '25 Qs · 18m'],
-                  ] as const).map(([n, lbl]) => (
-                    <button
-                      key={n}
-                      type="button"
-                      aria-pressed={chCount === n}
-                      onClick={() => setChCount(n)}
-                      className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                      style={{
-                        backgroundColor: chCount === n ? 'var(--surface)' : 'transparent',
-                        color: chCount === n ? 'var(--text)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/quant-plan')}
+                    className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                  >
+                    Quant Roadmap →
+                  </button>
+                  <div
+                    className="inline-flex rounded-lg border p-0.5"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                    role="group"
+                    aria-label="Chapterwise test question count"
+                  >
+                    {([
+                      [15, '15 Qs · 10m'],
+                      [20, '20 Qs · 14m'],
+                      [25, '25 Qs · 18m'],
+                    ] as const).map(([n, lbl]) => (
+                      <button
+                        key={n}
+                        type="button"
+                        aria-pressed={chCount === n}
+                        onClick={() => setChCount(n)}
+                        className="rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                        style={{
+                          backgroundColor: chCount === n ? 'var(--surface)' : 'transparent',
+                          color: chCount === n ? 'var(--text)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 

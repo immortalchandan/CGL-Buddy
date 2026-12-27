@@ -14,6 +14,7 @@ const SpeedPage = lazy(() => import('@/pages/Speed').then((m) => ({ default: m.S
 const VaultPage = lazy(() => import('@/pages/Vault').then((m) => ({ default: m.VaultPage })));
 const MistakesPage = lazy(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
 const OwsPage = lazy(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
+const QuantPlanPage = lazy(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
 
 function RouteFallback() {
   return (
@@ -52,6 +53,7 @@ export function App() {
                 <Route path="vault" element={<Suspense fallback={<RouteFallback />}><VaultPage /></Suspense>} />
                 <Route path="mistakes" element={<Suspense fallback={<RouteFallback />}><MistakesPage /></Suspense>} />
                 <Route path="ows" element={<Suspense fallback={<RouteFallback />}><OwsPage /></Suspense>} />
+                <Route path="quant-plan" element={<Suspense fallback={<RouteFallback />}><QuantPlanPage /></Suspense>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>

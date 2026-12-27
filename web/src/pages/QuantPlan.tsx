@@ -1,0 +1,689 @@
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Calendar,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Flame,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Trophy,
+} from 'lucide-react';
+import {
+  PACE_SPECS,
+  computeQuantPlan,
+  computeReplanStartDate,
+  formatShortDate,
+  type ChapterStatus,
+} from '@/lib/quantPlan';
+import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
+import { useAppStore } from '@/store/useAppStore';
+import { emitToast } from '@/components/ToastHost';
+
+function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: string } {
+  if (status === 'mastered') {
+    return { label: 'Mastered', bg: 'var(--success-bg)', fg: 'var(--success)' };
+  }
+  if (status === 'overdue') {
+    return { label: 'Overdue', bg: 'rgba(244,63,94,0.12)', fg: '#fb7185' };
+  }
+  if (status === 'due_today') {
+    return { label: 'Due today', bg: 'var(--warning-bg)', fg: 'var(--warning)' };
+  }
+  if (status === 'active') {
+    return { label: 'In progress', bg: 'var(--accent-bg)', fg: 'var(--accent)' };
+  }
+  return { label: 'Upcoming', bg: 'var(--surface-2)', fg: 'var(--text-muted)' };
+}
+
+export function QuantPlanPage() {
+  const navigate = useNavigate();
+  const {
+    quantPlan,
+    setQuantPlan,
+    targetExamDate,
+    streak,
+    solvedById = {},
+    patternStats = {},
+    mockHistory = [],
+    toggleChapterMastered,
+  } = useAppStore();
+
+  const todayStr = getIstDateStr();
+
+  const plan = useMemo(
+    () =>
+      computeQuantPlan({
+        config: quantPlan,
+        todayStr,
+        targetExamDate,
+        streak,
+        solvedById,
+        patternStats,
+        mockHistory,
+      }),
+    [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
+  );
+
+  // Expand the phase containing the active chapter by default (all others toggleable)
+  const defaultPhase = plan.activeChapter?.phase ?? 1;
+  const [openPhases, setOpenPhases] = useState<Record<number, boolean>>({ [defaultPhase]: true });
+  const [showAllWeeks, setShowAllWeeks] = useState(false);
+
+  const togglePhase = (phase: number) =>
+    setOpenPhases((prev) => ({ ...prev, [phase]: !prev[phase] }));
+
+  const overallPct = Math.round((plan.totalSolvedQs / Math.max(1, plan.totalQs)) * 100);
+  const rankProgress = plan.rank.nextMin
+    ? Math.min(
+        100,
+        Math.round(
+          ((plan.masteredCount - plan.rank.minMastered) /
+            Math.max(1, plan.rank.nextMin - plan.rank.minMastered)) *
+            100
+        )
+      )
+    : 100;
+
+  const launchChapterTest = (chapter: string) => {
+    navigate(
+      `/mocks?tab=chapter&subject=Quant&topic=${encodeURIComponent(chapter)}&autostart=1`
+    );
+  };
+
+  const launchMultiChapterTest = (opts: {
+    prefix: string;
+    title: string;
+    chapters: string[];
+  }) => {
+    const params = new URLSearchParams({
+      tab: 'chapter',
+      weekly: '1',
+      prefix: opts.prefix,
+      title: opts.title,
+      chapters: opts.chapters.join('||'),
+      autostart: '1',
+    });
+    navigate(`/mocks?${params.toString()}`);
+  };
+
+  const visibleWeeks = showAllWeeks
+    ? plan.weeklyCheckpoints
+    : (() => {
+        const focusWeek = plan.currentWeeklyDue?.week ?? 1;
+        const startIdx = Math.max(
+          0,
+          Math.min(focusWeek - 1, Math.max(0, plan.weeklyCheckpoints.length - 4))
+        );
+        return plan.weeklyCheckpoints.slice(startIdx, startIdx + 4);
+      })();
+
+  const pacePillText =
+    plan.paceDeltaDays > 0
+      ? `${plan.paceDeltaDays}d ahead`
+      : plan.paceDeltaDays < 0
+        ? `${Math.abs(plan.paceDeltaDays)}d behind`
+        : 'On track';
+
+  const pacePillColor =
+    plan.paceDeltaDays > 0
+      ? 'var(--success)'
+      : plan.paceDeltaDays < 0
+        ? '#fb7185'
+        : 'var(--accent)';
+
+  const pacePillBg =
+    plan.paceDeltaDays > 0
+      ? 'var(--success-bg)'
+      : plan.paceDeltaDays < 0
+        ? 'rgba(244,63,94,0.12)'
+        : 'var(--accent-bg)';
+
+  return (
+    <div className="page-enter space-y-5">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Dashboard
+          </button>
+          <h1 className="text-[22px] font-bold sm:text-[26px]">Quant Mastery Roadmap</h1>
+          <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            All 26 chapters ({plan.totalQs.toLocaleString()} Qs) in optimal learning order · fixed deadlines · weekly &amp; phase boss tests.
+          </p>
+        </div>
+
+        {/* Pace Switcher */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex rounded-lg border p-0.5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            role="group"
+            aria-label="Quant roadmap pace"
+          >
+            {(['sprint', 'standard', 'steady'] as QuantPlanPace[]).map((p) => {
+              const active = plan.config.pace === p;
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setQuantPlan({ startDate: plan.config.startDate, pace: p });
+                    emitToast(`Switched to ${PACE_SPECS[p].label} (${PACE_SPECS[p].qsPerDay} Qs/day)`, 'info');
+                  }}
+                  className="rounded-md px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
+                    color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {PACE_SPECS[p].shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <label className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px]" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}>
+            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sr-only">Roadmap start date</span>
+            <input
+              type="date"
+              value={plan.config.startDate}
+              aria-label="Roadmap start date"
+              onChange={(e) => {
+                if (e.target.value) {
+                  setQuantPlan({ startDate: e.target.value, pace: plan.config.pace });
+                  emitToast(`Deadlines anchored to ${formatShortDate(e.target.value)}`, 'success');
+                }
+              }}
+              className="bg-transparent text-[11.5px] font-semibold tabular-nums outline-none"
+              style={{ color: 'var(--text)' }}
+            />
+          </label>
+        </div>
+      </div>
+
+      {/* Hero Summary Bento: Rank + Deadline Finish + Active Mission */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)]">
+        {/* Active Chapter Mission Card */}
+        <section
+          data-spotlight
+          className="studio-card hero-surface studio-spotlight relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
+        >
+          <span
+            className="pointer-events-none absolute bottom-4 left-0 top-4 w-[3.5px] rounded-r-full"
+            style={{ backgroundColor: 'var(--accent)' }}
+            aria-hidden="true"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+              <Target className="h-3.5 w-3.5" aria-hidden="true" />
+              {plan.activeChapter ? `Active Mission · Chapter #${plan.activeChapter.order} of 26` : 'Syllabus Complete'}
+            </div>
+            <span
+              className="rounded-full px-2 py-0.5 text-[10.5px] font-bold tabular-nums"
+              style={{ backgroundColor: pacePillBg, color: pacePillColor }}
+            >
+              {pacePillText}
+            </span>
+          </div>
+
+          {plan.activeChapter ? (
+            <>
+              <div className="mt-2 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+                <div className="min-w-0">
+                  <h2 className="text-xl font-bold tracking-tight sm:text-[22px]">
+                    {plan.activeChapter.topic}
+                  </h2>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="whitespace-nowrap">
+                      Deadline <strong style={{ color: 'var(--text)' }}>{formatShortDate(plan.activeChapter.deadlineDate)}</strong>
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      {plan.activeChapter.daysRemaining > 0
+                        ? `${plan.activeChapter.daysRemaining}d left`
+                        : plan.activeChapter.daysRemaining === 0
+                          ? 'Due today'
+                          : `${Math.abs(plan.activeChapter.daysRemaining)}d overdue`}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      {plan.activeChapter.solvedQs}/{plan.activeChapter.totalQs} solved ({plan.activeChapter.pct}%)
+                    </span>
+                  </p>
+                  <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong> to lock deadline on time
+                    {plan.activeChapter.subSprints ? ` · Split into ${plan.activeChapter.subSprints.length} sub-sprints` : ''}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(plan.activeChapter!.topic)}`)}
+                    className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                  >
+                    Practice Now
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => launchChapterTest(plan.activeChapter!.topic)}
+                    className="btn-subtle rounded-xl px-3 py-2 text-xs font-semibold"
+                  >
+                    Chapter Test
+                  </button>
+                </div>
+              </div>
+
+              {plan.activeChapter.subSprints && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {plan.activeChapter.subSprints.map((sp, i) => (
+                    <span
+                      key={sp}
+                      className="rounded-full border px-2 py-0.5 text-[10.5px]"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                    >
+                      Part {i + 1}: {sp}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-500"
+                  style={{
+                    width: `${plan.activeChapter.pct}%`,
+                    background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                  }}
+                />
+              </div>
+            </>
+          ) : (
+            <div className="mt-2">
+              <h2 className="text-xl font-bold">All 26 Quant Chapters Mastered</h2>
+              <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                Maintain sharpness with full mocks and weekly mixed boss tests.
+              </p>
+            </div>
+          )}
+
+          {plan.paceDeltaDays < 0 && plan.activeChapter && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[11.5px]" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>
+                Life happened? Keep completed chapters locked and re-anchor remaining deadlines to today.
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  const nextStart = computeReplanStartDate(plan.allChapters, plan.config.pace, todayStr);
+                  setQuantPlan({ startDate: nextStart, pace: plan.config.pace });
+                  emitToast('Remaining deadlines re-anchored from today', 'success');
+                }}
+                className="btn-subtle inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
+              >
+                <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                Re-plan from today
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* Rank, Projected Finish & Weekly Boss Card */}
+        <section className="studio-card flex flex-col justify-between gap-4 p-5 sm:p-6">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                Rank {plan.rank.level} · {plan.rank.title}
+              </span>
+              <span className="tabular-nums text-[11.5px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                {plan.masteredCount}/26 mastered
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div
+                className="h-full rounded-full transition-[width] duration-500"
+                style={{ width: `${rankProgress}%`, backgroundColor: 'var(--success)' }}
+              />
+            </div>
+            <p className="mt-1.5 tabular-nums text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+              {plan.rank.nextMin
+                ? `${plan.rank.nextMin - plan.masteredCount} more chapter${plan.rank.nextMin - plan.masteredCount === 1 ? '' : 's'} to next rank · ${overallPct}% of bank solved`
+                : 'Top Quant Rank achieved · keep revising via mocks'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 rounded-xl border p-3 text-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+            <div>
+              <div className="tabular-nums text-sm font-bold">{formatShortDate(plan.projectedFinishDate)}</div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Finish date</div>
+            </div>
+            <div className="border-x" style={{ borderColor: 'var(--border)' }}>
+              <div
+                className="tabular-nums text-sm font-bold"
+                style={{ color: plan.examMarginDays >= 14 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : '#fb7185' }}
+              >
+                {plan.examMarginDays >= 0 ? `${plan.examMarginDays}d` : `${plan.examMarginDays}d`}
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Before exam</div>
+            </div>
+            <div>
+              <div className="tabular-nums text-sm font-bold">
+                {plan.completedWeeklyCount}/{plan.totalWeeks}
+              </div>
+              <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Weekly tests</div>
+            </div>
+          </div>
+
+          {plan.currentWeeklyDue ? (
+            <button
+              type="button"
+              onClick={() =>
+                launchMultiChapterTest({
+                  prefix: plan.currentWeeklyDue!.testIdPrefix,
+                  title: `Weekly Quant Test · Week ${plan.currentWeeklyDue!.week}`,
+                  chapters: plan.currentWeeklyDue!.chapters,
+                })
+              }
+              className="btn-cta flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold"
+            >
+              <span className="min-w-0 truncate">
+                {plan.currentWeeklyDue.isDue ? 'Take Due ' : 'Start '}Week {plan.currentWeeklyDue.week} Test (25 Qs · 18m)
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          ) : (
+            <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              All scheduled weekly checkpoints done.
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Milestone Badges Strip */}
+      <section className="studio-card p-4 sm:px-5">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold">
+            <Award className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            Milestone Badges
+          </div>
+          <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            {plan.badges.filter((b) => b.unlocked).length}/{plan.badges.length} unlocked · {streak}d streak
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {plan.badges.map((b) => (
+            <div
+              key={b.id}
+              className="flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-2"
+              style={{
+                borderColor: b.unlocked ? 'var(--success)' : 'var(--border)',
+                backgroundColor: b.unlocked ? 'var(--success-bg)' : 'var(--surface-2)',
+                opacity: b.unlocked ? 1 : 0.65,
+              }}
+              title={b.hint}
+            >
+              {b.unlocked ? (
+                <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />
+              ) : (
+                <Flame className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+              )}
+              <div className="min-w-0">
+                <div className="truncate text-[11.5px] font-semibold leading-tight">{b.title}</div>
+                <div className="truncate text-[9.5px]" style={{ color: 'var(--text-muted)' }}>{b.hint}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Weekly Revision Checkpoints */}
+      <section className="studio-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+          <div>
+            <h2 className="text-[15px] font-bold">Weekly Checkpoint Tests</h2>
+            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              Every 7 days: 25 type-balanced Qs across that week&apos;s chapters to lock retention.
+            </p>
+          </div>
+          {plan.weeklyCheckpoints.length > visibleWeeks.length && (
+            <button
+              type="button"
+              onClick={() => setShowAllWeeks((v) => !v)}
+              className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+            >
+              {showAllWeeks ? 'Show focus window' : `Show all ${plan.weeklyCheckpoints.length} weeks`}
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleWeeks.map((w) => (
+            <div
+              key={w.week}
+              className="flex flex-col justify-between gap-2 border-b border-r border-[var(--border)] p-3.5"
+              style={{ backgroundColor: w.doneDate ? 'var(--success-bg)' : w.isCurrent ? 'var(--accent-bg)' : undefined }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold">Week {w.week}</span>
+                  <span className="tabular-nums text-[10px] font-semibold" style={{ color: w.doneDate ? 'var(--success)' : w.isDue ? '#fb7185' : 'var(--text-muted)' }}>
+                    {w.doneDate ? `${w.bestPct ?? 0}%` : w.isDue ? 'Due now' : formatShortDate(w.endDate)}
+                  </span>
+                </div>
+                <div className="mt-1 line-clamp-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  {w.chapters.join(', ')}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  launchMultiChapterTest({
+                    prefix: w.testIdPrefix,
+                    title: `Weekly Quant Test · Week ${w.week}`,
+                    chapters: w.chapters,
+                  })
+                }
+                className={`${w.isDue || w.isCurrent ? 'btn-cta' : 'btn-subtle'} w-full rounded-lg px-2.5 py-1.5 text-[11px] font-semibold`}
+              >
+                {w.doneDate ? 'Retake (25 Qs)' : 'Start Test (25 Qs)'}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6-Phase Ordered Syllabus Timeline */}
+      <div className="space-y-3">
+        {plan.phases.map((ph) => {
+          const isOpen = Boolean(openPhases[ph.phase]);
+          const phDone = ph.masteredCount === ph.chapters.length;
+          const phPct = Math.round((ph.solvedQs / Math.max(1, ph.totalQs)) * 100);
+          return (
+            <section key={ph.phase} className="studio-card overflow-hidden">
+              <button
+                type="button"
+                onClick={() => togglePhase(ph.phase)}
+                aria-expanded={isOpen}
+                className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+              >
+                <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                  {isOpen ? (
+                    <ChevronDown className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[14.5px] font-bold">{ph.title}</span>
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums"
+                        style={{
+                          backgroundColor: phDone ? 'var(--success-bg)' : 'var(--surface-2)',
+                          color: phDone ? 'var(--success)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {ph.masteredCount}/{ph.chapters.length} done
+                      </span>
+                      {ph.bossTestedDate && (
+                        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                          Boss {ph.bossBestPct ?? 0}%
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                      <span className="whitespace-nowrap tabular-nums">{formatShortDate(ph.startDate)} → {formatShortDate(ph.endDate)}</span>
+                      {' · '}
+                      <span className="whitespace-nowrap tabular-nums">{ph.totalQs.toLocaleString()} Qs ({phPct}%)</span>
+                      {' · '}
+                      <span className="whitespace-nowrap">+{ph.bufferDays}d buffer</span>
+                    </p>
+                  </div>
+                </div>
+                <span className="hidden h-1.5 w-28 overflow-hidden rounded-full sm:block" style={{ backgroundColor: 'var(--surface-2)' }} aria-hidden="true">
+                  <span
+                    className="block h-full rounded-full"
+                    style={{
+                      width: `${phDone ? 100 : phPct}%`,
+                      backgroundColor: phDone ? 'var(--success)' : 'var(--accent)',
+                    }}
+                  />
+                </span>
+              </button>
+
+              {isOpen && (
+                <div className="border-t border-[var(--border)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-xs sm:px-6" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                    <span>{ph.rationale}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        launchMultiChapterTest({
+                          prefix: ph.bossTestIdPrefix,
+                          title: `Phase ${ph.phase} Boss · ${ph.shortTitle}`,
+                          chapters: ph.chapters.map((c) => c.topic),
+                        })
+                      }
+                      className="btn-cta shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                    >
+                      {ph.bossTestedDate ? 'Retake Boss Test' : `Phase ${ph.phase} Boss (25 Qs)`}
+                    </button>
+                  </div>
+
+                  <div className="divide-y divide-[var(--border)]">
+                    {ph.chapters.map((ch) => {
+                      const st = statusStyle(ch.status);
+                      return (
+                        <div
+                          key={ch.topic}
+                          className="flex flex-col justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:flex-row sm:items-center sm:px-6"
+                        >
+                          <div className="flex min-w-0 flex-1 items-start gap-3">
+                            <button
+                              type="button"
+                              aria-label={ch.isMastered ? `${ch.topic} mastered` : `Mark ${ch.topic} mastered`}
+                              disabled={ch.autoMastered}
+                              onClick={() => toggleChapterMastered('Quant', ch.topic)}
+                              className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors"
+                              style={{
+                                borderColor: ch.isMastered ? 'var(--success)' : 'var(--border-strong)',
+                                backgroundColor: ch.isMastered ? 'var(--success)' : 'transparent',
+                                color: '#fff',
+                              }}
+                              title={ch.autoMastered ? 'Auto-mastered (>=80% solved)' : ch.manualMastered ? 'Click to unmark' : 'Click to mark mastered'}
+                            >
+                              {ch.isMastered && <Check className="h-3 w-3" />}
+                            </button>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                                  #{ch.order}
+                                </span>
+                                <span className="text-[13.5px] font-semibold">{ch.topic}</span>
+                                <span
+                                  className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                  style={{ backgroundColor: st.bg, color: st.fg }}
+                                >
+                                  {st.label}
+                                </span>
+                              </div>
+                              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                <span className="whitespace-nowrap">
+                                  Due <strong style={{ color: 'var(--text-secondary)' }}>{formatShortDate(ch.deadlineDate)}</strong> ({ch.daysAllocated}d)
+                                </span>
+                                <span>·</span>
+                                <span className="whitespace-nowrap">
+                                  {ch.solvedQs}/{ch.totalQs} Qs ({ch.pct}%)
+                                </span>
+                                {ch.lastTestedDate && (
+                                  <>
+                                    <span>·</span>
+                                    <span className="whitespace-nowrap">
+                                      Tested {formatShortDate(ch.lastTestedDate)}
+                                      {ch.seenTypeCount > 0 ? ` · ${ch.seenTypeCount} types` : ''}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                              {ch.subSprints && !ch.isMastered && (
+                                <div className="mt-1.5 flex flex-wrap gap-1">
+                                  {ch.subSprints.map((sp) => (
+                                    <span
+                                      key={sp}
+                                      className="rounded border px-1.5 py-0.5 text-[9.5px]"
+                                      style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                                    >
+                                      {sp}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0">
+                            <button
+                              type="button"
+                              onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}`)}
+                              className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                            >
+                              Practice
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => launchChapterTest(ch.topic)}
+                              className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                            >
+                              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                              Test
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { type DailyHours, getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
+import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
 
@@ -40,6 +41,7 @@ export function Dashboard() {
     dailyActivity = {},
     focusedMinutesByDate = {},
     chapterResume,
+    quantPlan,
     dailyHours,
     setDailyHours,
     tipDismissed,
@@ -233,6 +235,20 @@ export function Dashboard() {
     [solvedById, patternStats, mockHistory, todayStr]
   );
 
+  const qPlan = useMemo(
+    () =>
+      computeQuantPlan({
+        config: quantPlan,
+        todayStr,
+        targetExamDate,
+        streak,
+        solvedById,
+        patternStats,
+        mockHistory,
+      }),
+    [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
+  );
+
   const dueRetention = retention.primaryDue;
 
   const steps = [
@@ -287,11 +303,25 @@ export function Dashboard() {
         (m) =>
           String(m.date ?? '').slice(0, 10) === todayStr &&
           !String(m.id ?? '').startsWith('CHTEST-') &&
-          !String(m.id ?? '').startsWith('RECOVERY-')
+          !String(m.id ?? '').startsWith('RECOVERY-') &&
+          !String(m.id ?? '').startsWith('WKTST-') &&
+          !String(m.id ?? '').startsWith('PHTST-')
       ),
       cta: 'Start Mock',
       to: '/mocks',
     },
+    ...(qPlan.currentWeeklyDue?.isDue
+      ? [
+          {
+            title: `Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`,
+            mins: 18,
+            meta: `${qPlan.currentWeeklyDue.chapters.join(', ')} · 25 type-balanced Qs`,
+            done: Boolean(qPlan.currentWeeklyDue.doneDate),
+            cta: 'Start Test',
+            to: `/mocks?tab=chapter&weekly=1&prefix=${encodeURIComponent(qPlan.currentWeeklyDue.testIdPrefix)}&title=${encodeURIComponent(`Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`)}&chapters=${encodeURIComponent(qPlan.currentWeeklyDue.chapters.join('||'))}&autostart=1`,
+          },
+        ]
+      : []),
     {
       title: 'Speed Math & Qualifying Touch',
       mins: qualMin,
@@ -631,6 +661,56 @@ export function Dashboard() {
                   </div>
                 );
               })}
+            </div>
+          </section>
+
+          {/* Quant Mastery Roadmap Snapshot Card */}
+          <section className="studio-card overflow-hidden p-5 sm:px-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-[14.5px] font-bold tracking-tight">Quant Mastery Roadmap</h2>
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                  >
+                    Rank {qPlan.rank.level} · {qPlan.rank.title}
+                  </span>
+                </div>
+                <p className="mt-1 tabular-nums text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  {qPlan.activeChapter ? (
+                    <>
+                      Active: <strong style={{ color: 'var(--text)' }}>{qPlan.activeChapter.topic}</strong>
+                      {' · '}Due <strong style={{ color: 'var(--text)' }}>{formatShortDate(qPlan.activeChapter.deadlineDate)}</strong>
+                      {' · '}Today&apos;s target {qPlan.dailyMissionQs} Qs
+                    </>
+                  ) : (
+                    'All 26 Quant chapters mastered — maintain via full mocks!'
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/quant-plan')}
+                className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                Open Plan
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="mt-3 flex items-center gap-3">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className="h-full rounded-full transition-[width] duration-500"
+                  style={{
+                    width: `${Math.round((qPlan.masteredCount / Math.max(1, qPlan.totalChapters)) * 100)}%`,
+                    background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                  }}
+                />
+              </div>
+              <span className="shrink-0 tabular-nums text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                {qPlan.masteredCount}/26 ch · Finish {formatShortDate(qPlan.projectedFinishDate)}
+              </span>
             </div>
           </section>
 

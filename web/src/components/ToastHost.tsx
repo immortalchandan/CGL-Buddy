@@ -56,8 +56,9 @@ export function ToastHost() {
         return (
           <div
             key={t.id}
-            className="toast-enter topbar-glass pointer-events-auto relative flex items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg"
+            className="toast-enter pointer-events-auto relative flex items-center gap-2 overflow-hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg"
             style={{
+              backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
               boxShadow: `inset 3px 0 0 ${accent}, var(--shadow)`,
               color: 'var(--text)',

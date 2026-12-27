@@ -4,6 +4,7 @@ import {
   type DailyHours,
   type LegacyCompatibleState,
   type MistakeTag,
+  type QuantPlanConfig,
   type StarredSnapshot,
   type ThemeMode,
   type TierMode,
@@ -70,6 +71,14 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : '2027-09-15',
     targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
     quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
+    quantPlan:
+      parsed.quantPlan &&
+      typeof parsed.quantPlan === 'object' &&
+      typeof parsed.quantPlan.startDate === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parsed.quantPlan.startDate) &&
+      (parsed.quantPlan.pace === 'sprint' || parsed.quantPlan.pace === 'standard' || parsed.quantPlan.pace === 'steady')
+        ? parsed.quantPlan
+        : undefined,
     chapterResume:
       parsed.chapterResume && typeof parsed.chapterResume === 'object' && parsed.chapterResume.topic
         ? parsed.chapterResume
@@ -255,6 +264,7 @@ export function mergeStates(
     questionNotes,
     mockHistory,
     chapterResume,
+    quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
     _updatedAt: Math.max(local._updatedAt ?? 0, rem._updatedAt ?? 0, Date.now()),
   });
 }
@@ -312,6 +322,7 @@ interface AppStore extends LegacyCompatibleState {
   togglePinnedFormula: (key: string) => void;
   setTargetTier2Cutoff: (score: number) => void;
   setTargetExamDate: (isoDate: string) => void;
+  setQuantPlan: (plan: QuantPlanConfig) => void;
   toggleChapterMastered: (subject: string, chapter: string) => void;
   saveMockAttempt: (attempt: {
     id: string;
@@ -472,6 +483,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       projectedTier2: st.projectedTier2,
       targetExamDate: st.targetExamDate,
       quantBook: st.quantBook,
+      quantPlan: st.quantPlan,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
       focusedMinutesByDate: st.focusedMinutesByDate,
@@ -679,6 +691,16 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
     writeLegacyPatch({ targetExamDate: isoDate }, true);
     set({ targetExamDate: isoDate });
+  },
+
+  setQuantPlan: (plan) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(plan.startDate)) return;
+    const clean: QuantPlanConfig = {
+      startDate: plan.startDate,
+      pace: plan.pace === 'sprint' || plan.pace === 'steady' ? plan.pace : 'standard',
+    };
+    writeLegacyPatch({ quantPlan: clean }, true);
+    set({ quantPlan: clean });
   },
 
   toggleChapterMastered: (subject, chapter) => {
