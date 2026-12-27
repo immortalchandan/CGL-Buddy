@@ -158,7 +158,7 @@ export function MistakesPage() {
                 style={{ backgroundColor: 'var(--success-bg)', borderColor: 'var(--success-border)', color: 'var(--success)' }}
                 aria-hidden="true"
               >
-                <Check className="h-6 w-6" />
+                <Check className="icon-draw h-6 w-6" />
               </div>
               <h2 className="text-base font-bold">Zero debt today</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>

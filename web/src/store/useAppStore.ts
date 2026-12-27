@@ -331,6 +331,7 @@ interface AppStore extends LegacyCompatibleState {
   setTargetExamDate: (isoDate: string) => void;
   setQuantPlan: (plan: QuantPlanConfig) => void;
   toggleChapterMastered: (subject: string, chapter: string) => void;
+  togglePatternFlag: (key: string) => void;
   saveMockAttempt: (attempt: {
     id: string;
     title: string;
@@ -720,6 +721,14 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
   toggleChapterMastered: (subject, chapter) => {
     const key = `ch::${subject}::${chapter}`;
+    const cur = get().patternStats ?? {};
+    const nextVal = !cur[key]?.mastered;
+    const nextStats = { ...cur, [key]: { ...(cur[key] ?? {}), mastered: nextVal } };
+    writeLegacyPatch({ patternStats: nextStats }, true);
+    set({ patternStats: nextStats });
+  },
+
+  togglePatternFlag: (key) => {
     const cur = get().patternStats ?? {};
     const nextVal = !cur[key]?.mastered;
     const nextStats = { ...cur, [key]: { ...(cur[key] ?? {}), mastered: nextVal } };

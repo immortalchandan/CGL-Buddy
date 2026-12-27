@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  FileDown,
   Flame,
   RefreshCw,
   ShieldCheck,
@@ -21,8 +22,10 @@ import {
   computeQuantPlan,
   computeReplanStartDate,
   formatShortDate,
+  subSprintKey,
   type ChapterStatus,
 } from '@/lib/quantPlan';
+import { exportQuantPlanPdf } from '@/lib/exportQuantPlanPdf';
 import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
@@ -46,6 +49,7 @@ function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: st
 export function QuantPlanPage() {
   const navigate = useNavigate();
   const {
+    hunterName,
     quantPlan,
     setQuantPlan,
     targetExamDate,
@@ -54,7 +58,9 @@ export function QuantPlanPage() {
     patternStats = {},
     mockHistory = [],
     toggleChapterMastered,
+    togglePatternFlag,
   } = useAppStore();
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   const todayStr = getIstDateStr();
 
@@ -217,7 +223,7 @@ export function QuantPlanPage() {
               aria-label="Roadmap start date"
               onChange={(e) => {
                 if (e.target.value) {
-                  setQuantPlan({ startDate: e.target.value, pace: plan.config.pace });
+                  setQuantPlan({ startDate: e.target.value, pace: plan.config.pace, chapterDays: plan.config.chapterDays });
                   emitToast(`Deadlines anchored to ${formatShortDate(e.target.value)}`, 'success');
                 }
               }}
@@ -225,6 +231,25 @@ export function QuantPlanPage() {
               style={{ color: 'var(--text)' }}
             />
           </label>
+          <button
+            type="button"
+            disabled={exportingPdf}
+            onClick={async () => {
+              setExportingPdf(true);
+              try {
+                await exportQuantPlanPdf(plan, targetExamDate, hunterName || 'Aspirant');
+                emitToast('Exported Quant Roadmap wall-chart PDF', 'success');
+              } catch {
+                emitToast('Could not export roadmap PDF', 'warning');
+              } finally {
+                setExportingPdf(false);
+              }
+            }}
+            className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+          >
+            <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+            {exportingPdf ? 'Exporting…' : 'Wall-Chart PDF'}
+          </button>
         </div>
       </div>
 
@@ -346,18 +371,20 @@ export function QuantPlanPage() {
           )}
 
           {plan.paceDeltaDays < 0 && plan.activeChapter && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[11.5px]" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>
-                Life happened? Keep completed chapters locked and re-anchor remaining deadlines to today.
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[11.5px]" style={{ borderColor: 'var(--warning-border, var(--border))', backgroundColor: 'var(--warning-bg, var(--surface-2))' }}>
+              <span style={{ color: 'var(--text)' }}>
+                {plan.catchUpBonusQs > 0
+                  ? `Catch-up split: do +${plan.catchUpBonusQs} Qs/day for next 3 days to keep ${formatShortDate(plan.projectedFinishDate)} finish date — or re-anchor.`
+                  : 'Behind schedule — re-anchor remaining deadlines to today.'}
               </span>
               <button
                 type="button"
                 onClick={() => {
                   const nextStart = computeReplanStartDate(plan.allChapters, plan.config.pace, todayStr);
-                  setQuantPlan({ startDate: nextStart, pace: plan.config.pace });
+                  setQuantPlan({ startDate: nextStart, pace: plan.config.pace, chapterDays: plan.config.chapterDays });
                   emitToast('Remaining deadlines re-anchored from today', 'success');
                 }}
-                className="btn-subtle inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
               >
                 <RefreshCw className="h-3 w-3" aria-hidden="true" />
                 Re-plan from today
@@ -555,6 +582,47 @@ export function QuantPlanPage() {
         </div>
       </section>
 
+      {/* Visual Horizontal Phase Stepper (P1 -> P6) */}
+      <nav
+        className="studio-card flex items-center gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-5"
+        aria-label="Jump to phase"
+      >
+        {plan.phases.map((ph, pi) => {
+          const phDone = ph.masteredCount === ph.chapters.length;
+          const isActivePh = plan.activeChapter?.phase === ph.phase;
+          return (
+            <div key={ph.phase} className="flex min-w-0 flex-1 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenPhases((prev) => ({ ...prev, [ph.phase]: true }));
+                  window.setTimeout(() => {
+                    document.getElementById(`quant-phase-${ph.phase}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 40);
+                }}
+                className="flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:border-[var(--accent)]"
+                style={{
+                  borderColor: phDone ? 'var(--success)' : isActivePh ? 'var(--accent)' : 'var(--border)',
+                  backgroundColor: phDone ? 'var(--success-bg)' : isActivePh ? 'var(--accent-bg)' : 'var(--surface-2)',
+                  color: phDone ? 'var(--success)' : isActivePh ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                <span className="font-mono font-bold">P{ph.phase}</span>
+                <span className="hidden truncate md:inline">{ph.shortTitle}</span>
+                <span className="tabular-nums text-[10px] opacity-80">{ph.masteredCount}/{ph.chapters.length}</span>
+              </button>
+              {pi < plan.phases.length - 1 && (
+                <span
+                  className="hidden h-px flex-1 sm:block"
+                  style={{ backgroundColor: phDone ? 'var(--success)' : 'var(--border)' }}
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
       {/* 6-Phase Ordered Syllabus Timeline */}
       <div className="space-y-3">
         {plan.phases.map((ph) => {
@@ -562,7 +630,7 @@ export function QuantPlanPage() {
           const phDone = ph.masteredCount === ph.chapters.length;
           const phPct = Math.round((ph.solvedQs / Math.max(1, ph.totalQs)) * 100);
           return (
-            <section key={ph.phase} className="studio-card overflow-hidden">
+            <section id={`quant-phase-${ph.phase}`} key={ph.phase} className="studio-card scroll-mt-16 overflow-hidden">
               <button
                 type="button"
                 onClick={() => togglePhase(ph.phase)}
@@ -705,16 +773,28 @@ export function QuantPlanPage() {
                                 )}
                               </div>
                               {ch.subSprints && !ch.isMastered && (
-                                <div className="mt-1.5 flex flex-wrap gap-1">
-                                  {ch.subSprints.map((sp) => (
-                                    <span
-                                      key={sp}
-                                      className="rounded border px-1.5 py-0.5 text-[9.5px]"
-                                      style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-                                    >
-                                      {sp}
-                                    </span>
-                                  ))}
+                                <div className="mt-2 flex flex-wrap gap-1.5">
+                                  {ch.subSprints.map((sp) => {
+                                    const sk = subSprintKey(ch.topic, sp);
+                                    const done = Boolean(patternStats[sk]?.mastered);
+                                    return (
+                                      <button
+                                        key={sp}
+                                        type="button"
+                                        aria-pressed={done}
+                                        onClick={() => togglePatternFlag(sk)}
+                                        className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-medium transition-colors"
+                                        style={{
+                                          borderColor: done ? 'var(--success)' : 'var(--border)',
+                                          backgroundColor: done ? 'var(--success-bg)' : 'var(--surface-2)',
+                                          color: done ? 'var(--success)' : 'var(--text-secondary)',
+                                        }}
+                                      >
+                                        <span aria-hidden="true">{done ? '✓' : '○'}</span>
+                                        <span className={done ? 'line-through opacity-85' : ''}>{sp}</span>
+                                      </button>
+                                    );
+                                  })}
                                 </div>
                               )}
                             </div>

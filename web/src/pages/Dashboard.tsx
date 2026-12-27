@@ -49,6 +49,24 @@ export function Dashboard() {
   const [editingGoal, setEditingGoal] = useState(false);
   const [editingDate, setEditingDate] = useState(false);
   const [goalDraft, setGoalDraft] = useState(String(targetTier2Cutoff));
+  const [balancedPlan, setBalancedPlan] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cgl_plan_balanced') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleBalancedPlan = () => {
+    setBalancedPlan((v) => {
+      const next = !v;
+      try {
+        localStorage.setItem('cgl_plan_balanced', next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const [hoverHeatDay, setHoverHeatDay] = useState<{ date: string; count: number } | null>(null);
   const [selectedHeatDate, setSelectedHeatDate] = useState<string | null>(null);
   const [savedMock, setSavedMock] = useState<SavedCbtSnapshot | null>(() => {
@@ -217,6 +235,31 @@ export function Dashboard() {
             done: false,
             cta: 'Revise',
             to: dueShadows > 0 ? '/mistakes' : '/ows',
+          },
+        ]
+      : []),
+    ...(balancedPlan
+      ? [
+          {
+            title: 'Reasoning · Light Touch',
+            meta: '25 Qs to keep pattern speed sharp',
+            done: Object.values(solvedById).filter((r) => r?.subject === 'Reasoning' && Number(r?.ts) >= new Date(`${todayStr}T00:00:00+05:30`).getTime()).length >= 25,
+            cta: 'Practice',
+            to: '/practice?subject=Reasoning',
+          },
+          {
+            title: 'English · Vocab & OWS',
+            meta: '20 OWS recall cards',
+            done: Object.values(owsProgress ?? {}).filter((r) => r?.due && r.due > todayStr).length >= 20,
+            cta: 'Open OWS',
+            to: '/ows',
+          },
+          {
+            title: 'GS · Light Touch',
+            meta: '20 Qs static & current revision',
+            done: Object.values(solvedById).filter((r) => (r?.subject === 'GS' || r?.subject === 'GA') && Number(r?.ts) >= new Date(`${todayStr}T00:00:00+05:30`).getTime()).length >= 20,
+            cta: 'Practice',
+            to: '/practice?subject=GS',
           },
         ]
       : []),
@@ -468,14 +511,30 @@ export function Dashboard() {
                     {doneCount} of {steps.length} done · {qPlan.spec.shortLabel} track ({qPlan.spec.qsPerDay} Qs/day)
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/quant-plan')}
-                  className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
-                >
-                  Roadmap
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={balancedPlan}
+                    onClick={toggleBalancedPlan}
+                    className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                    style={
+                      balancedPlan
+                        ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }
+                        : undefined
+                    }
+                    title="Toggle light daily Reasoning, English, and GS targets"
+                  >
+                    {balancedPlan ? 'Balanced ✓' : '+ Balanced'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/quant-plan')}
+                    className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                  >
+                    Roadmap
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>

@@ -473,7 +473,8 @@ export function Layout() {
             <button
               type="button"
               onClick={cycleTheme}
-              className="btn-ghost inline-flex h-9 w-9 items-center justify-center sm:w-auto sm:gap-1.5 sm:px-2 text-xs font-medium"
+              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-medium sm:w-auto sm:gap-1.5 sm:px-2.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
               aria-label={`Switch theme (current: ${themeLabel})`}
               title={`Theme: ${themeLabel} (click to switch)`}
             >

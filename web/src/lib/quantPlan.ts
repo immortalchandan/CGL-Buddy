@@ -137,6 +137,10 @@ const CHAPTER_SUB_SPRINTS: Record<string, string[]> = {
 
 const CHAPTER_COUNT_MAP = new Map<string, number>(ADITYA_CHAPTERS.map((c) => [c.topic, c.count]));
 
+export function subSprintKey(topic: string, label: string): string {
+  return `sub::Quant::${topic}::${label}`;
+}
+
 export function addDaysIso(isoDate: string, days: number): string {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dt = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + days));
@@ -259,6 +263,8 @@ export interface ComputedQuantPlan {
   customDaysCount: number;
   dailyMissionQs: number;
   paceDeltaDays: number; // >0 ahead, <0 behind, 0 on track
+  /** When >= 2d behind, extra Qs/day for next 3 days to erase backlog without shifting deadlines. */
+  catchUpBonusQs: number;
   rank: RankTier;
   badges: MilestoneBadge[];
 }
@@ -471,6 +477,12 @@ export function computeQuantPlan(opts: {
     paceDeltaDays = activeChapter.daysRemaining;
   }
 
+  const overdueDays = paceDeltaDays < 0 ? Math.abs(paceDeltaDays) : 0;
+  const catchUpBonusQs =
+    overdueDays >= 2 && activeChapter
+      ? Math.max(15, Math.ceil((overdueDays * spec.qsPerDay * 0.65) / 3))
+      : 0;
+
   const dailyMissionQs = activeChapter
     ? Math.max(
         15,
@@ -522,6 +534,7 @@ export function computeQuantPlan(opts: {
     customDaysCount,
     dailyMissionQs,
     paceDeltaDays,
+    catchUpBonusQs,
     rank,
     badges,
   };

@@ -479,6 +479,32 @@ html[data-theme="sepia"][data-accent="slate"] {
   .answer-pop {
     animation: answerPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .answer-shake {
+    animation: answerShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  .zen-backdrop {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-bg), transparent 72%),
+      radial-gradient(ellipse 100% 80% at 50% 100%, rgba(15, 23, 42, 0.14), transparent 70%);
+  }
+  html[data-theme="light"] .zen-backdrop {
+    background-image:
+      radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-bg), transparent 72%),
+      radial-gradient(ellipse 95% 80% at 50% 100%, rgba(15, 23, 42, 0.035), transparent 75%);
+  }
+  html[data-theme="sepia"] .zen-backdrop {
+    background-image:
+      radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-bg), transparent 72%),
+      radial-gradient(ellipse 95% 80% at 50% 100%, rgba(120, 82, 42, 0.08), transparent 75%);
+  }
+  .icon-draw path,
+  .icon-draw line,
+  .icon-draw polyline {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: iconDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
   .bar-grow-x {
     transform-origin: left center;
     animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -784,6 +810,17 @@ html[data-accent="slate"] .brand-logo {
   0% { transform: scale(0.985); }
   55% { transform: scale(1.012); }
   100% { transform: scale(1); }
+}
+
+@keyframes answerShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-4px); }
+  48% { transform: translateX(4px); }
+  74% { transform: translateX(-2px); }
+}
+
+@keyframes iconDraw {
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes barGrowX {

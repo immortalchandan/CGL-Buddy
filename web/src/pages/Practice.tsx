@@ -137,6 +137,7 @@ export function PracticePage() {
   const [loadingTopic, setLoadingTopic] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
+  const [jumpQInput, setJumpQInput] = useState('');
   const deepLinkHandledRef = useRef<string>('');
 
   // Active session state
@@ -690,6 +691,27 @@ export function PracticePage() {
     const fastest = total > 0 ? Math.min(...results.map((r) => r.sec)).toFixed(1) : '0.0';
     const score = (right * 2 - wrongItems.length * 0.5).toFixed(1);
 
+    // Per-type accuracy breakdown for this session
+    const typeBreakdownMap = new Map<string, { pattern: string; total: number; right: number; wrongQs: PracticeQuestion[] }>();
+    for (const r of results) {
+      const pat = r.question.pattern || r.question.topic || 'General';
+      const cur = typeBreakdownMap.get(pat) ?? { pattern: pat, total: 0, right: 0, wrongQs: [] };
+      cur.total += 1;
+      if (r.correct) cur.right += 1;
+      else cur.wrongQs.push(r.question);
+      typeBreakdownMap.set(pat, cur);
+    }
+    const typeBreakdown = Array.from(typeBreakdownMap.values());
+
+    // Suggest next unsolved type in the chapter (if practicing inside a multi-type chapter)
+    const practicedPats = new Set(typeBreakdown.map((t) => t.pattern));
+    const nextUnsolvedInChapter = sessionChapterItems.find(
+      (qItem) => qItem.pattern && !practicedPats.has(qItem.pattern) && !solvedById[String(qItem.id)]
+    );
+    const nextTypeItems = nextUnsolvedInChapter?.pattern
+      ? sessionChapterItems.filter((qItem) => qItem.pattern === nextUnsolvedInChapter.pattern)
+      : [];
+
     return (
       <div className="page-enter mx-auto max-w-xl space-y-4">
         <div className="studio-card space-y-5 p-6 text-center">
@@ -751,6 +773,42 @@ export function PracticePage() {
             </div>
           )}
 
+          {typeBreakdown.length > 0 && (
+            <div className="space-y-1.5 text-left">
+              <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                By type
+              </div>
+              <div className="divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                {typeBreakdown.map((tb) => {
+                  const tAcc = Math.round((tb.right / Math.max(1, tb.total)) * 100);
+                  return (
+                    <div key={tb.pattern} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                      <span className="min-w-0 truncate font-medium">{tb.pattern}</span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span
+                          className="tabular-nums font-bold"
+                          style={{ color: tAcc >= 80 ? 'var(--success)' : tAcc >= 50 ? 'var(--warning)' : 'var(--danger)' }}
+                        >
+                          {tb.right}/{tb.total} ({tAcc}%)
+                        </span>
+                        {tb.wrongQs.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => startSession(`${sessionLabel} · Retry`, tb.wrongQs)}
+                            className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+                            style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                          >
+                            Retry {tb.wrongQs.length}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {wrongItems.length > 0 && (
               <button
@@ -762,13 +820,32 @@ export function PracticePage() {
                 Retry {wrongItems.length} Wrong
               </button>
             )}
+            {nextUnsolvedInChapter?.pattern && nextTypeItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  beginQueue(
+                    sessionLabel,
+                    nextTypeItems,
+                    sessionChapterItems,
+                    nextUnsolvedInChapter.pattern,
+                    { subject: nextUnsolvedInChapter.subject, quantBook: nextUnsolvedInChapter.subject === 'Quant' ? quantBook : undefined, topic: nextUnsolvedInChapter.topic },
+                    sessionChapterItems
+                  )
+                }
+                className={`${wrongItems.length > 0 ? 'btn-subtle' : 'btn-cta'} inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold`}
+              >
+                Next Type
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
                 setActive(false);
                 setSummaryOpen(false);
               }}
-              className={`${wrongItems.length > 0 ? 'btn-subtle' : 'btn-cta'} rounded-xl px-4 py-2.5 text-sm font-semibold`}
+              className="btn-subtle rounded-xl px-4 py-2.5 text-sm font-semibold"
             >
               Back to Chapters
             </button>
@@ -814,13 +891,8 @@ export function PracticePage() {
 
     return (
       <div
-        className="fixed inset-0 z-50 flex flex-col overflow-y-auto"
-        style={{
-          backgroundColor: 'var(--bg)',
-          backgroundImage:
-            'radial-gradient(ellipse 68% 42% at 50% 0%, var(--accent-bg), transparent 72%)',
-          color: 'var(--text)',
-        }}
+        className="zen-backdrop fixed inset-0 z-50 flex flex-col overflow-y-auto"
+        style={{ color: 'var(--text)' }}
       >
         {/* Hairline animated progress rail pinned at very top edge */}
         <div className="sticky top-0 z-20 h-[3px] w-full shrink-0" style={{ backgroundColor: 'var(--surface-2)' }}>
@@ -1062,7 +1134,11 @@ export function PracticePage() {
                       );
                     }}
                     className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-all ${
-                      picked !== null && (isRight || isSelected) ? 'answer-pop' : ''
+                      picked !== null && isRight
+                        ? 'answer-pop'
+                        : picked !== null && isSelected && !isRight
+                          ? 'answer-shake'
+                          : ''
                     }`}
                     style={{
                       borderColor: border,
@@ -1099,8 +1175,8 @@ export function PracticePage() {
                     <span className={`min-w-0 flex-1 font-medium leading-snug ${isElim ? 'line-through' : ''}`}>
                       {renderMathText(opt)}
                     </span>
-                    {picked !== null && isRight && <CheckCircle2 className="h-4.5 w-4.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
-                    {picked !== null && isSelected && !isRight && <XCircle className="h-4.5 w-4.5 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
+                    {picked !== null && isRight && <CheckCircle2 className="icon-draw h-4.5 w-4.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
+                    {picked !== null && isSelected && !isRight && <XCircle className="icon-draw h-4.5 w-4.5 shrink-0" style={{ color: 'var(--danger)' }} aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -1183,7 +1259,7 @@ export function PracticePage() {
                       type="text"
                       maxLength={240}
                       aria-label="Personal note for this question"
-                      placeholder="Quick trick or note…"
+                      placeholder={currentQ.qNum ? `Book Q${currentQ.qNum} note, page or trick…` : 'Quick trick or note…'}
                       value={questionNotes[currentQ.id] ?? ''}
                       onChange={(e) => setQuestionNote(currentQ.id, e.target.value)}
                       className="input-studio w-full px-3 py-2 text-xs"
@@ -1193,30 +1269,38 @@ export function PracticePage() {
               </div>
             )}
           </section>
-
-          {/* Subtle Session Rhythm Dots (motivates keeping the green streak alive) */}
-          {recentDots.length > 0 && (
-            <div className="mt-4 flex items-center justify-center gap-1.5" aria-label={`Last ${recentDots.length} answers in this session`}>
-              {recentDots.map((r, di) => (
-                <span
-                  key={di}
-                  className="h-2 w-2 rounded-full transition-transform"
-                  title={`${r.correct ? 'Right' : 'Wrong'} · ${r.sec.toFixed(1)}s`}
-                  style={{
-                    backgroundColor: !r.correct ? 'var(--danger)' : r.sec <= 25 ? 'var(--success)' : 'var(--accent)',
-                    opacity: di === recentDots.length - 1 ? 1 : 0.72,
-                    transform: di === recentDots.length - 1 ? 'scale(1.25)' : 'scale(1)',
-                  }}
-                />
-              ))}
-              {bestStreak >= 2 && (
-                <span className="ml-2 text-[10.5px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                  Best {bestStreak}
-                </span>
-              )}
-            </div>
-          )}
         </main>
+
+        {/* Sticky Slim Rhythm Rail (always visible even when solutions expand) */}
+        {recentDots.length > 0 && (
+          <footer
+            className="sticky bottom-0 z-10 flex items-center justify-center gap-1.5 border-t px-4 py-2"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--bg)',
+              backdropFilter: 'blur(8px)',
+            }}
+            aria-label={`Last ${recentDots.length} answers in this session`}
+          >
+            {recentDots.map((r, di) => (
+              <span
+                key={di}
+                className="h-2 w-2 rounded-full transition-transform"
+                title={`${r.correct ? 'Right' : 'Wrong'} · ${r.sec.toFixed(1)}s`}
+                style={{
+                  backgroundColor: !r.correct ? 'var(--danger)' : r.sec <= 25 ? 'var(--success)' : 'var(--accent)',
+                  opacity: di === recentDots.length - 1 ? 1 : 0.72,
+                  transform: di === recentDots.length - 1 ? 'scale(1.25)' : 'scale(1)',
+                }}
+              />
+            ))}
+            {bestStreak >= 2 && (
+              <span className="ml-2 text-[10.5px] font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                Best {bestStreak}
+              </span>
+            )}
+          </footer>
+        )}
       </div>
     );
   }
@@ -1303,25 +1387,74 @@ export function PracticePage() {
                     : `All ${chItems.length} solved — practice again anytime`}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                const pc = pendingChapter;
-                setPendingChapter(null);
-                beginQueue(
-                  pc.label,
-                  pc.items,
-                  pc.items,
-                  '',
-                  { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
-                  pc.items
-                );
-              }}
-              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
-            >
-              <Play className="h-4 w-4" aria-hidden="true" />
-              {chSolved > 0 && chRemaining > 0 ? 'Resume Unsolved' : 'Start Chapter'}
-            </button>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const n = Math.round(Number(jumpQInput));
+                  if (!Number.isFinite(n) || n < 1 || n > chItems.length) return;
+                  const targetIdx = chItems.findIndex((x) => x.qNum === n);
+                  const sliced = targetIdx >= 0 ? chItems.slice(targetIdx) : chItems.slice(n - 1);
+                  const pc = pendingChapter;
+                  setJumpQInput('');
+                  setPendingChapter(null);
+                  setSessionLabel(pc.label);
+                  setSessionChapterItems(pc.items);
+                  setTypeFilter(sliced[0]?.pattern || '');
+                  setQueue(sliced);
+                  setIdx(0);
+                  setPicked(null);
+                  setActiveTag(null);
+                  setShowHint(false);
+                  setEliminatedOpts([]);
+                  setElapsed(0);
+                  setResults([]);
+                  setStreak(0);
+                  setBestStreak(0);
+                  setSummaryOpen(false);
+                  setActive(true);
+                }}
+                className="inline-flex items-center gap-1 rounded-xl border px-2 py-1"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+              >
+                <input
+                  type="number"
+                  min={1}
+                  max={chItems.length}
+                  placeholder={`Q1–${chItems.length}`}
+                  aria-label="Jump to book question number"
+                  value={jumpQInput}
+                  onChange={(e) => setJumpQInput(e.target.value)}
+                  className="no-spinner w-16 bg-transparent px-1 py-1 font-mono text-xs tabular-nums outline-none"
+                  style={{ color: 'var(--text)' }}
+                />
+                <button
+                  type="submit"
+                  className="btn-subtle rounded-lg px-2 py-1 text-[11px] font-semibold"
+                >
+                  Go
+                </button>
+              </form>
+              <button
+                type="button"
+                onClick={() => {
+                  const pc = pendingChapter;
+                  setPendingChapter(null);
+                  beginQueue(
+                    pc.label,
+                    pc.items,
+                    pc.items,
+                    '',
+                    { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
+                    pc.items
+                  );
+                }}
+                className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+              >
+                <Play className="h-4 w-4" aria-hidden="true" />
+                {chSolved > 0 && chRemaining > 0 ? 'Resume Unsolved' : 'Start Chapter'}
+              </button>
+            </div>
           </div>
           <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
             <div
@@ -1348,23 +1481,27 @@ export function PracticePage() {
             {types.map((t) => {
               const tPct = Math.round((t.solved / Math.max(1, t.items.length)) * 100);
               const tDone = t.solved >= t.items.length;
+              const tWrongItems = t.items.filter((qItem) => {
+                const rec = solvedById[String(qItem.id)];
+                return rec && (rec.ok === false || rec.ok === 0 || rec.needFix);
+              });
+              const launchThisType = () => {
+                const pc = pendingChapter;
+                setPendingChapter(null);
+                beginQueue(
+                  pc.label,
+                  t.items,
+                  pc.items,
+                  t.pattern,
+                  { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
+                  pc.items
+                );
+              };
               return (
-                <button
+                <div
                   key={t.pattern}
-                  type="button"
-                  onClick={() => {
-                    const pc = pendingChapter;
-                    setPendingChapter(null);
-                    beginQueue(
-                      pc.label,
-                      t.items,
-                      pc.items,
-                      t.pattern,
-                      { subject: pc.subject, quantBook: pc.book, topic: pc.topic },
-                      pc.items
-                    );
-                  }}
-                  className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+                  onClick={launchThisType}
+                  className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] sm:flex-nowrap sm:px-6"
                 >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1404,12 +1541,48 @@ export function PracticePage() {
                       )}
                     </div>
                   </div>
-                  <span
-                    className={`${!tDone && t.solved > 0 ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold`}
-                  >
-                    {tDone ? 'Revise' : t.solved > 0 ? 'Resume' : 'Start'}
-                  </span>
-                </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {tWrongItems.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const pc = pendingChapter;
+                          setPendingChapter(null);
+                          setSessionLabel(`${pc.label} · Wrong`);
+                          setSessionChapterItems(pc.items);
+                          setTypeFilter(t.pattern);
+                          setQueue(tWrongItems);
+                          setIdx(0);
+                          setPicked(null);
+                          setActiveTag(null);
+                          setShowHint(false);
+                          setEliminatedOpts([]);
+                          setElapsed(0);
+                          setResults([]);
+                          setStreak(0);
+                          setBestStreak(0);
+                          setSummaryOpen(false);
+                          setActive(true);
+                        }}
+                        className="rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-85"
+                        style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                      >
+                        Retry {tWrongItems.length}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        launchThisType();
+                      }}
+                      className={`${!tDone && t.solved > 0 ? 'btn-cta' : 'btn-subtle'} shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold`}
+                    >
+                      {tDone ? 'Revise' : t.solved > 0 ? 'Resume' : 'Start'}
+                    </button>
+                  </div>
+                </div>
               );
             })}
           </div>
