@@ -1,4 +1,4 @@
-import { type PracticeSubject, fetchAllBankCounts, fetchSubjectQuestions, fetchTopicQuestions } from './banks';
+import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts, fetchSubjectQuestions, fetchTopicQuestions } from './banks';
 import { type DailyMode, type TierMode, getPaperSpec } from './types';
 
 export interface MockPassage {
@@ -401,6 +401,19 @@ export async function buildDailyRankedPaper(
   };
 }
 
+const SYNTHETIC_SHIFT_RE = /predict|auto\s+\d{4}|batch\s+\d+|target tier|new-pattern tier|mock\s+\d+/i;
+
+/** Strict guard: accepts authentic PYQ book rows only (excludes 2027 Predicted/Auto/Batch/Mock packs). */
+function isAuthenticPyqBookRow(subj: PracticeSubject, year?: number | string, shift?: string): boolean {
+  const sh = String(shift ?? '');
+  if (SYNTHETIC_SHIFT_RE.test(sh)) return false;
+  if (subj === 'Quant') {
+    const yNum = Number(String(year ?? '').slice(0, 4));
+    if (!Number.isFinite(yNum) || yNum < 2015 || yNum > 2026) return false;
+  }
+  return true;
+}
+
 export async function buildCustomMockPaper(opts: {
   subjects: string[];
   perSubject: number;
@@ -415,17 +428,17 @@ export async function buildCustomMockPaper(opts: {
   const neg = opts.tier === 'T2' ? 1 : 0.5;
   const seed = `CUSTOM-${Date.now()}`;
   const sections: MockSection[] = [];
-  let usedFallback = false;
   let relaxedFilter = false;
   const qFilter = opts.questionFilter ?? 'all';
   const yRange = opts.yearRange ?? 'all';
   const solvedMap = opts.solvedById ?? {};
+  const pyqBookQuantTopics = new Set(ADITYA_CHAPTERS.map((c) => c.topic));
 
   const passesFilter = (q: MockQuestion, strict: boolean): boolean => {
     if (!strict) return true;
     if (yRange === 'recent') {
       const yNum = Number(String(q.year ?? '').slice(0, 4));
-      if (!Number.isFinite(yNum) || yNum < 2022) return false;
+      if (!Number.isFinite(yNum) || yNum < 2022 || yNum > 2026) return false;
     }
     if (qFilter === 'unsolved') {
       return !solvedMap[String(q.id)];
@@ -437,7 +450,7 @@ export async function buildCustomMockPaper(opts: {
     return true;
   };
 
-  // Fetch topic counts once so PYQs are sampled fairly across diverse chapters
+  // Fetch topic counts once so non-Quant subjects sample across available chapters
   let allCounts: Awaited<ReturnType<typeof fetchAllBankCounts>> | null = null;
   try {
     allCounts = await fetchAllBankCounts();
@@ -455,120 +468,60 @@ export async function buildCustomMockPaper(opts: {
     let pool: MockQuestion[] = [];
     const seenQ = new Set<string>();
 
-    const pushPyq = (c: {
-      id: string;
-      subject: PracticeSubject;
-      topic: string;
-      pattern?: string;
-      year?: number | string;
-      shift?: string;
-      q: string;
-      opts: string[];
-      ans: number;
-      sol: string;
-      shortcut?: string;
-    }) => {
-      const k = c.q.trim().toLowerCase();
-      if (!k || seenQ.has(k) || c.opts.length < 2) return;
-      seenQ.add(k);
-      pool.push({
-        id: String(c.id),
-        subject: pSubj,
-        topic: c.topic || pSubj,
-        subTopic: c.pattern || c.topic || undefined,
-        bookPattern: c.pattern || undefined,
-        year: c.year || undefined,
-        shift: c.shift || undefined,
-        isPyq: true,
-        q: c.q,
-        opts: c.opts,
-        ans: c.ans,
-        sol: c.sol || '',
-        shortcut: c.shortcut || undefined,
-      });
-    };
+    // Strictly sample official PYQ book chapters (ADITYA_CHAPTERS) for Quant — zero synthetic topics
+    const selectedTopics =
+      pSubj === 'Quant'
+        ? opts.quantChapters && opts.quantChapters.length > 0
+          ? opts.quantChapters.filter((t) => pyqBookQuantTopics.has(t))
+          : seededShuffle(Array.from(pyqBookQuantTopics), `${seed}|quant-pyq-topics`).slice(0, 10)
+        : seededShuffle(
+            Object.keys(allCounts?.[pSubj] ?? {}).filter((t) => (allCounts?.[pSubj]?.[t] ?? 0) > 0),
+            `${seed}|topics|${pSubj}`
+          ).slice(0, 8);
 
-    // 1. Primary source: REAL PYQs from Supabase across diverse chapters/topics
-    try {
-      const topicMap = allCounts?.[pSubj] ?? {};
-      const allTopics = Object.keys(topicMap).filter((t) => (topicMap[t] ?? 0) > 0);
-      const selectedTopics =
-        pSubj === 'Quant' && opts.quantChapters && opts.quantChapters.length > 0
-          ? opts.quantChapters
-          : seededShuffle(allTopics, `${seed}|topics|${pSubj}`).slice(0, Math.min(8, Math.max(4, allTopics.length)));
-
-      if (selectedTopics.length > 0) {
-        const settled = await Promise.allSettled(
-          selectedTopics.map((topic) => fetchTopicQuestions(pSubj, topic, 250))
-        );
-        // Round-robin across sampled chapters so every chapter gets fair representation
-        const buckets: Array<typeof pool> = [];
-        for (const res of settled) {
-          if (res.status !== 'fulfilled' || !res.value.length) continue;
-          const b: typeof pool = [];
-          for (const c of seededShuffle(res.value, `${seed}|b|${res.value[0].topic}`)) {
-            const k = c.q.trim().toLowerCase();
-            if (!k || seenQ.has(k) || c.opts.length < 2) continue;
-            seenQ.add(k);
-            b.push({
-              id: String(c.id),
-              subject: pSubj,
-              topic: c.topic || pSubj,
-              subTopic: c.pattern || c.topic || undefined,
-              bookPattern: c.pattern || undefined,
-              year: c.year || undefined,
-              shift: c.shift || undefined,
-              isPyq: true,
-              q: c.q,
-              opts: c.opts,
-              ans: c.ans,
-              sol: c.sol || '',
-              shortcut: c.shortcut || undefined,
-            });
-          }
-          if (b.length > 0) buckets.push(b);
+    if (selectedTopics.length > 0) {
+      const settled = await Promise.allSettled(
+        selectedTopics.map((topic) => fetchTopicQuestions(pSubj, topic, 600))
+      );
+      // Round-robin across sampled chapters so every chapter gets fair representation
+      const buckets: Array<typeof pool> = [];
+      for (const res of settled) {
+        if (res.status !== 'fulfilled' || !res.value.length) continue;
+        const b: typeof pool = [];
+        for (const c of seededShuffle(res.value, `${seed}|b|${res.value[0].topic}`)) {
+          if (!isAuthenticPyqBookRow(pSubj, c.year, c.shift)) continue;
+          const k = c.q.trim().toLowerCase();
+          if (!k || seenQ.has(k) || c.opts.length < 2) continue;
+          seenQ.add(k);
+          b.push({
+            id: String(c.id),
+            subject: pSubj,
+            topic: c.topic || pSubj,
+            subTopic: c.pattern || c.topic || undefined,
+            bookPattern: c.pattern || undefined,
+            year: c.year || undefined,
+            shift: c.shift || undefined,
+            isPyq: true,
+            q: c.q,
+            opts: c.opts,
+            ans: c.ans,
+            sol: c.sol || '',
+            shortcut: c.shortcut || undefined,
+          });
         }
-        let r = 0;
-        while (pool.length < opts.perSubject * 2) {
-          let added = 0;
-          for (const b of buckets) {
-            if (r < b.length) {
-              pool.push(b[r]);
-              added += 1;
-            }
-          }
-          if (added === 0) break;
-          r += 1;
-        }
+        if (b.length > 0) buckets.push(b);
       }
-
-      if (pool.length < opts.perSubject) {
-        const extra = await fetchSubjectQuestions(pSubj, Math.max(40, opts.perSubject * 2));
-        for (const c of extra) pushPyq(c);
-      }
-    } catch {
-      // fall through to offline bank
-    }
-
-    // 2. Offline fallback ONLY if Supabase returned too few questions
-    if (pool.length < Math.min(5, opts.perSubject)) {
-      usedFallback = true;
-      try {
-        const index = await loadMockIndex();
-        const key = subj === 'GS' ? 'GA' : subj;
-        for (const entry of seededShuffle(index, `${seed}|fb|${subj}`)) {
-          const ep = await loadCuratedPaper(entry);
-          const sec = ep.sections.find((s) => s.subject === key || s.subject === subj);
-          for (const q of sec?.questions ?? []) {
-            if (!seenQ.has(q.q.trim().toLowerCase())) {
-              seenQ.add(q.q.trim().toLowerCase());
-              pool.push(q);
-            }
+      let r = 0;
+      while (pool.length < opts.perSubject * 3) {
+        let added = 0;
+        for (const b of buckets) {
+          if (r < b.length) {
+            pool.push(b[r]);
+            added += 1;
           }
-          if (pool.length >= opts.perSubject * 2) break;
         }
-      } catch {
-        // ignore offline error
+        if (added === 0) break;
+        r += 1;
       }
     }
 
@@ -591,13 +544,16 @@ export async function buildCustomMockPaper(opts: {
   }
 
   const totalQs = sections.reduce((s, x) => s + x.questions.length, 0);
+  if (totalQs === 0) {
+    throw new Error('Could not load authentic PYQ book questions from Supabase. Please check your internet connection and try again.');
+  }
   const filterTag =
     qFilter === 'unsolved'
       ? ' · Unsolved'
       : qFilter === 'wrong'
         ? ' · Wrong Before'
         : '';
-  const yearTag = yRange === 'recent' ? ' · 2022–2025' : '';
+  const yearTag = yRange === 'recent' ? ' · 2022–2026' : '';
   return {
     id: seed,
     title: `Custom PYQ Mock (${opts.subjects.join(', ')}${filterTag}${yearTag})`,
@@ -606,11 +562,9 @@ export async function buildCustomMockPaper(opts: {
     neg,
     maxScore: totalQs * pos,
     shiftTier: assignHiddenShift(seed),
-    sourceNote: usedFallback
-      ? 'Offline fallback used (Supabase unreachable)'
-      : relaxedFilter
-        ? `Official PYQ Bank (filled extra Qs where filter had fewer than ${opts.perSubject})`
-        : `Official PYQ Bank${filterTag}${yearTag}`,
+    sourceNote: relaxedFilter
+      ? `PYQ Book Only (filled extra PYQs where filter had fewer than ${opts.perSubject})`
+      : `PYQ Book Only${filterTag}${yearTag}`,
     sections,
   };
 }

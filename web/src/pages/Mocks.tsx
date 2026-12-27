@@ -2380,7 +2380,7 @@ export function Mocks() {
           <div>
             <h2 className="text-base font-bold">Custom PYQ Mock Builder</h2>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Pulls real SSC CGL PYQs with exact book Type tags — review 1 Q at a time after submit and jump straight into any weak Type.
+              Pulls strictly authentic PYQ book questions for Quant (excludes 2027 Predicted/Auto/Batch &amp; mock packs) — review 1 Q at a time after submit.
             </p>
           </div>
 
@@ -2602,7 +2602,7 @@ export function Mocks() {
               >
                 {([
                   ['all', 'All years'],
-                  ['recent', '2022–2025 recent'],
+                  ['recent', '2022–2026 recent'],
                 ] as const).map(([val, lbl]) => {
                   const on = customYearRange === val;
                   return (
