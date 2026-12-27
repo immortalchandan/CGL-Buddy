@@ -28,6 +28,8 @@ import {
   getSeenTypeStats,
 } from '@/lib/chapterTests';
 import { buildMultiChapterQuantTest } from '@/lib/quantPlan';
+import { buildDailyCumulativeArenaPaper } from '@/lib/cumulativeArena';
+import { CumulativeArenaCard } from '@/components/CumulativeArenaCard';
 import {
   buildWeakTopicsRecoveryPaper,
   mapMockSubjectToPractice,
@@ -282,18 +284,19 @@ export function Mocks() {
     [solvedById, patternStats, mockHistory, allBankCounts]
   );
 
-  // Support /mocks?tab=chapter&subject=Quant&topic=Percentage&autostart=1 AND weekly/phase multi-chapter tests
+  // Support /mocks?tab=chapter&subject=Quant&topic=Percentage&autostart=1, weekly/phase, AND shared daily cumulative arena
   useEffect(() => {
     const tParam = searchParams.get('tab');
     const sParam = searchParams.get('subject') as PracticeSubject | null;
     const topicParam = searchParams.get('topic');
     const autoParam = searchParams.get('autostart');
     const weeklyParam = searchParams.get('weekly');
+    const arenaParam = searchParams.get('arena');
     const prefixParam = searchParams.get('prefix');
     const titleParam = searchParams.get('title');
     const chaptersParam = searchParams.get('chapters');
-    if (!tParam && !topicParam && !weeklyParam) return;
-    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${prefixParam}|${chaptersParam}`;
+    if (!tParam && !topicParam && !weeklyParam && !arenaParam) return;
+    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${arenaParam}|${prefixParam}|${chaptersParam}`;
     if (deepLinkRef.current === key) return;
     deepLinkRef.current = key;
     if (tParam === 'chapter') setTab('chapter');
@@ -301,6 +304,29 @@ export function Mocks() {
       setChSubj(sParam);
     }
     setSearchParams({}, { replace: true });
+    if (arenaParam === '1' && chaptersParam && autoParam === '1') {
+      const chList = chaptersParam.split('||').map((x) => x.trim()).filter(Boolean);
+      setLaunching(true);
+      setLaunchError(null);
+      buildDailyCumulativeArenaPaper({
+        dateStr: getIstDateStr(),
+        chapters: chList,
+        count: 25,
+        mins: 18,
+      })
+        .then((p) => {
+          setActivePaper(p);
+          emitToast(
+            `${p.coveredTypes} of ${p.totalTypes} types · shared daily arena${
+              p.offlineFallback ? ' (offline pool)' : ''
+            }`,
+            'info'
+          );
+        })
+        .catch(() => setLaunchError('Could not load Daily Cumulative Arena.'))
+        .finally(() => setLaunching(false));
+      return;
+    }
     if (weeklyParam === '1' && chaptersParam && prefixParam && autoParam === '1') {
       const chList = chaptersParam.split('||').map((x) => x.trim()).filter(Boolean);
       const testTitle = titleParam || 'Weekly Quant Checkpoint';
@@ -503,6 +529,7 @@ export function Mocks() {
         setLbNotice('Saved on this device — will appear online once connected.');
       }
       qc.invalidateQueries({ queryKey: ['daily-lb', dm.weekId] });
+      qc.invalidateQueries({ queryKey: ['arena-lb', dm.weekId] });
     }
   }
 
@@ -2023,8 +2050,42 @@ export function Mocks() {
           solvedMap.set(chName, (solvedMap.get(chName) ?? 0) + 1);
         }
 
+        const quantMasteredTopics = retentionPlan.bySubject.Quant.masteredChapters.map((m) => m.topic);
+
         return (
-          <section className="tab-panel-enter studio-card overflow-hidden">
+          <div className="tab-panel-enter space-y-4">
+            <CumulativeArenaCard
+              dateStr={getIstDateStr()}
+              masteredChapters={quantMasteredTopics}
+              hunterName={hunterName}
+              userId={session?.userId}
+              launching={launching}
+              onStart={async (chList) => {
+                setLaunching(true);
+                setLaunchError(null);
+                try {
+                  const p = await buildDailyCumulativeArenaPaper({
+                    dateStr: getIstDateStr(),
+                    chapters: chList,
+                    count: 25,
+                    mins: 18,
+                  });
+                  setActivePaper(p);
+                  emitToast(
+                    `${p.coveredTypes} of ${p.totalTypes} types · shared daily arena${
+                      p.offlineFallback ? ' (offline pool)' : ''
+                    }`,
+                    'info'
+                  );
+                } catch {
+                  setLaunchError('Could not load Daily Cumulative Arena.');
+                } finally {
+                  setLaunching(false);
+                }
+              }}
+            />
+
+            <section className="studio-card overflow-hidden">
             <div className="space-y-3 border-b border-[var(--border)] p-5 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -2224,6 +2285,7 @@ export function Mocks() {
               </div>
             )}
           </section>
+          </div>
         );
       })()}
 

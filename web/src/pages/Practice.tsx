@@ -871,7 +871,6 @@ export function PracticePage() {
       : queue;
     const typeTotalCount = activeTypeItems.length;
     const typeSolvedCount = activeTypeItems.filter((x) => Boolean(solvedById[String(x.id)])).length;
-    const typeLeftCount = Math.max(0, typeTotalCount - typeSolvedCount);
     const typeWrongCount = activeTypeItems.filter((x) => {
       const rec = solvedById[String(x.id)];
       return rec && (rec.ok === false || rec.ok === 0 || rec.needFix);
@@ -1061,7 +1060,7 @@ export function PracticePage() {
                   style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                   title={`${typeSolvedCount} of ${typeTotalCount} done in this type`}
                 >
-                  {typeLeftCount} left / {typeTotalCount}
+                  {typeSolvedCount}/{typeTotalCount}
                 </span>
                 {typeWrongCount > 0 && (
                   <span
@@ -1526,7 +1525,7 @@ export function PracticePage() {
                         />
                       </div>
                       <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        {t.solved}/{t.items.length} done · {Math.max(0, t.items.length - t.solved)} left
+                        {t.solved}/{t.items.length}
                         {t.items[0]?.qNum && t.items[t.items.length - 1]?.qNum
                           ? ` · Q${t.items[0].qNum}–${t.items[t.items.length - 1].qNum}`
                           : ''}

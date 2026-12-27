@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
+import { getCumulativeCohortLabel, getCumulativeCohortWeekId } from '@/lib/cumulativeArena';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { CountUp } from '@/components/CountUp';
 import { emitToast } from '@/components/ToastHost';
@@ -163,6 +164,9 @@ export function Dashboard() {
   );
 
   const dueRetention = retention.primaryDue;
+  const quantMasteredList = retention.bySubject.Quant.masteredChapters.map((m) => m.topic);
+  const arenaWeekId = quantMasteredList.length > 0 ? getCumulativeCohortWeekId(todayStr, quantMasteredList) : '';
+  const arenaDoneToday = arenaWeekId ? mockHistory.some((m) => String(m.id ?? '') === arenaWeekId) : false;
   const qTarget = qPlan.spec.qsPerDay;
   const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
   const mocksUnlocked = qPlan.masteredCount >= Math.ceil(qPlan.totalChapters * 0.5);
@@ -179,25 +183,39 @@ export function Dashboard() {
           },
         ]
       : []),
-    ...(dueRetention
-      ? (() => {
-          const shownChapter = dueRetention.doneToday && dueRetention.doneChapter
-            ? dueRetention.doneChapter
-            : dueRetention.chapter;
-          const metaText = dueRetention.doneToday
-            ? `Tested today (${dueRetention.subject} ${dueRetention.masteredCount}/${dueRetention.totalChapters}) · Next: ${dueRetention.chapter.topic}`
-            : `Mastered ${dueRetention.subject} (${dueRetention.masteredCount}/${dueRetention.totalChapters}) · rotating oldest first`;
-          return [
-            {
-              title: `Chapterwise Test · ${shownChapter.topic}`,
-              meta: metaText,
-              done: dueRetention.doneToday,
-              cta: dueRetention.doneToday ? 'Retake' : 'Start Test',
-              to: `/mocks?tab=chapter&subject=${encodeURIComponent(dueRetention.subject)}&topic=${encodeURIComponent(shownChapter.topic)}&autostart=1`,
-            },
-          ];
-        })()
-      : []),
+    ...(quantMasteredList.length > 0
+      ? [
+          {
+            title: `Daily Cumulative Arena (${quantMasteredList.length} ch)`,
+            meta: arenaDoneToday
+              ? `Done today · ${getCumulativeCohortLabel(quantMasteredList)} · live leaderboard`
+              : `${getCumulativeCohortLabel(quantMasteredList)} · 25 shared Qs · leaderboard`,
+            done: arenaDoneToday,
+            cta: arenaDoneToday ? 'Leaderboard' : 'Compete',
+            to: arenaDoneToday
+              ? '/mocks?tab=chapter'
+              : `/mocks?tab=chapter&arena=1&chapters=${encodeURIComponent(quantMasteredList.join('||'))}&autostart=1`,
+          },
+        ]
+      : dueRetention
+        ? (() => {
+            const shownChapter = dueRetention.doneToday && dueRetention.doneChapter
+              ? dueRetention.doneChapter
+              : dueRetention.chapter;
+            const metaText = dueRetention.doneToday
+              ? `Tested today (${dueRetention.subject} ${dueRetention.masteredCount}/${dueRetention.totalChapters}) · Next: ${dueRetention.chapter.topic}`
+              : `Mastered ${dueRetention.subject} (${dueRetention.masteredCount}/${dueRetention.totalChapters}) · rotating oldest first`;
+            return [
+              {
+                title: `Chapterwise Test · ${shownChapter.topic}`,
+                meta: metaText,
+                done: dueRetention.doneToday,
+                cta: dueRetention.doneToday ? 'Retake' : 'Start Test',
+                to: `/mocks?tab=chapter&subject=${encodeURIComponent(dueRetention.subject)}&topic=${encodeURIComponent(shownChapter.topic)}&autostart=1`,
+              },
+            ];
+          })()
+        : []),
     ...(qPlan.currentWeeklyDue?.isDue
       ? [
           {
@@ -220,7 +238,8 @@ export function Dashboard() {
                 !String(m.id ?? '').startsWith('CHTEST-') &&
                 !String(m.id ?? '').startsWith('RECOVERY-') &&
                 !String(m.id ?? '').startsWith('WKTST-') &&
-                !String(m.id ?? '').startsWith('PHTST-')
+                !String(m.id ?? '').startsWith('PHTST-') &&
+                !String(m.id ?? '').startsWith('DAILY-CUM-')
             ),
             cta: 'Start Mock',
             to: '/mocks',
