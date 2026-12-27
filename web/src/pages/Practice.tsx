@@ -548,10 +548,12 @@ export function PracticePage() {
       }
       const lbl = targetSubj === 'Quant' ? `CGL PYQ · ${topic}` : `${targetSubj} · ${topic}`;
 
-      // Show clean "Resume Unsolved or Pick a Type" chooser when opening a multi-type chapter card
+      // Show clean "Resume Unsolved or Pick a Type" chooser when opening a chapter
+      // (either multi-type chapters OR chapters with prior progress so Q# jump / Resume Unsolved is always accessible)
       if (showChooser && !initialPattern) {
         const distinctPats = new Set(items.map((x) => x.pattern).filter(Boolean));
-        if (distinctPats.size >= 2) {
+        const hasProgress = items.some((x) => Boolean(solvedById[String(x.id)]));
+        if (distinctPats.size >= 2 || hasProgress) {
           setPendingChapter({
             subject: targetSubj,
             book: targetSubj === 'Quant' ? book ?? 'aditya' : undefined,
@@ -632,7 +634,7 @@ export function PracticePage() {
         if (qs.length) startSession(tParam, qs, tParam);
       });
     } else {
-      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya', pParam, false, Boolean(pParam));
+      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya', pParam, !pParam, Boolean(pParam));
     }
   });
 
@@ -1729,7 +1731,7 @@ export function PracticePage() {
             if (isPinnacle) {
               startSession(`${subject} Mix`, allSubjectItems);
             } else if (chapters[0]) {
-              void startRemoteChapter(subject, chapters[0].topic, subject === 'Quant' ? 'aditya' : undefined);
+              void startRemoteChapter(subject, chapters[0].topic, subject === 'Quant' ? 'aditya' : undefined, '', true);
             }
           }}
           className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-40"
@@ -1766,42 +1768,59 @@ export function PracticePage() {
               {chapterResume.pattern ? ` · ${chapterResume.pattern}` : ''}
             </div>
           </div>
-          <button
-            type="button"
-            disabled={loadingTopic !== null}
-            onClick={() => {
-              const r = chapterResume;
-              setSubject(r.subject);
-              if (r.subject === 'Quant' && r.quantBook) setQuantBook(r.quantBook);
-              if (r.subject === 'Quant' && r.quantBook === 'pinnacle') {
-                void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
-                  const qs = pin.questions
-                    .filter((x) => x.topic.toLowerCase() === r.topic.toLowerCase())
-                    .map<PracticeQuestion>((x) => ({
-                      id: x.id,
-                      subject: 'Quant',
-                      topic: x.topic,
-                      ch: x.ch,
-                      qNum: x.qNum,
-                      year: x.year,
-                      shift: x.shift,
-                      q: x.q,
-                      opts: x.opts,
-                      ans: x.ans,
-                      sol: x.sol,
-                      shortcut: x.shortcut,
-                    }));
-                  if (qs.length) startSession(r.topic, qs, r.topic);
-                });
-              } else {
-                void startRemoteChapter(r.subject, r.topic, r.quantBook, r.pattern || '');
-              }
-            }}
-            className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
-          >
-            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            Resume
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {chapterResume.quantBook !== 'pinnacle' && (
+              <button
+                type="button"
+                disabled={loadingTopic !== null}
+                onClick={() => {
+                  const r = chapterResume;
+                  setSubject(r.subject);
+                  if (r.subject === 'Quant' && r.quantBook) setQuantBook(r.quantBook);
+                  void startRemoteChapter(r.subject, r.topic, r.quantBook, '', true);
+                }}
+                className="btn-subtle rounded-xl px-3 py-2 text-xs font-semibold"
+              >
+                Pick Type
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={loadingTopic !== null}
+              onClick={() => {
+                const r = chapterResume;
+                setSubject(r.subject);
+                if (r.subject === 'Quant' && r.quantBook) setQuantBook(r.quantBook);
+                if (r.subject === 'Quant' && r.quantBook === 'pinnacle') {
+                  void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
+                    const qs = pin.questions
+                      .filter((x) => x.topic.toLowerCase() === r.topic.toLowerCase())
+                      .map<PracticeQuestion>((x) => ({
+                        id: x.id,
+                        subject: 'Quant',
+                        topic: x.topic,
+                        ch: x.ch,
+                        qNum: x.qNum,
+                        year: x.year,
+                        shift: x.shift,
+                        q: x.q,
+                        opts: x.opts,
+                        ans: x.ans,
+                        sol: x.sol,
+                        shortcut: x.shortcut,
+                      }));
+                    if (qs.length) startSession(r.topic, qs, r.topic);
+                  });
+                } else {
+                  void startRemoteChapter(r.subject, r.topic, r.quantBook, r.pattern || '');
+                }
+              }}
+              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              Resume
+            </button>
+          </div>
         </div>
       )}
 
@@ -2006,7 +2025,7 @@ export function PracticePage() {
                         key={c.topic}
                         type="button"
                         disabled={loadingTopic !== null}
-                        onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya')}
+                        onClick={() => void startRemoteChapter('Quant', c.topic, 'aditya', '', true)}
                         className="btn-subtle tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                       >
                         {c.topic} · {c.avgSec}s ({c.acc}%)
