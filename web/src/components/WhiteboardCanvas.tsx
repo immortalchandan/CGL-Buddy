@@ -430,7 +430,7 @@ export function WhiteboardCanvas({
     }
     trail.length = aliveCount;
 
-    // Apple-style disappearing red explainer ink strokes (smoothly retract from LAST point back to FIRST)
+    // Apple-style disappearing red laser ink strokes (smoothly dissolve from FIRST point toward LAST)
     let hasActiveVanish = false;
     const strokeSmoothPts = (target: BoardPoint[]) => {
       ctx.beginPath();
@@ -521,7 +521,7 @@ export function WhiteboardCanvas({
       if (s.pageIdx !== pIdx || s.pts.length === 0) return false;
       const isDark = theme === 'dark';
 
-      // Progress from 0 (fresh full stroke held brightly) -> 1 (fully retracted back to start)
+      // Progress from 0 (fresh full stroke held brightly) -> 1 (dissolved forward from start to end)
       const progress = Math.max(0, Math.min(1, groupProgress));
       if (progress >= 1) return false;
 
@@ -568,34 +568,72 @@ export function WhiteboardCanvas({
         return true;
       }
 
-      // Retract smoothly from LAST point (totalLen) toward FIRST point (0) with feathered tail
+      // Dissolve smoothly from FIRST point (0) toward LAST point (totalLen) with feathered trailing fade
       const featherLen = Math.min(totalLen * 0.34, Math.max(48, s.width * 18));
-      const headEnd = Math.max(0, (totalLen + featherLen) * (1 - progress));
-      const solidEnd = Math.max(0, headEnd - featherLen);
-      const rootAlpha = Math.min(1, headEnd / Math.max(12, featherLen * 0.45));
+      const headStart = (totalLen + featherLen) * progress - featherLen;
+      const solidStart = Math.max(0, headStart + featherLen);
+      const tipAlpha = Math.min(1, Math.max(0, (totalLen - headStart) / Math.max(12, featherLen * 0.45)));
 
-      if (solidEnd > 0.5) {
-        const bodyPts = sampleSubPath(s.pts, cum, 0, solidEnd);
-        drawNeonLayers(bodyPts, s.width, rootAlpha, isDark, useGlow);
-      }
-
-      // Tapered disappearing tail (14 overlapping steps for silky bead-free fade from last -> first)
-      const tailStart = Math.max(0, solidEnd);
-      const tailEnd = Math.min(totalLen, headEnd);
-      if (tailEnd - tailStart > 0.5) {
-        const segs = 14;
-        const span = tailEnd - tailStart;
-        const overlap = Math.min(4, span / segs * 0.45);
+      // Tapered disappearing tail drawn layer-by-layer (bloom -> neon -> white core) with generous overlap
+      // so curved loops and straight lines both dissolve with a silky bead-free comet tail (first -> last).
+      const tailStart = Math.max(0, headStart);
+      const tailEnd = Math.min(totalLen, solidStart);
+      const bodyPts = solidStart < totalLen - 0.5 ? sampleSubPath(s.pts, cum, solidStart, totalLen) : [];
+      const hasTail = tailEnd - tailStart > 0.5;
+      const segs = 16;
+      const span = Math.max(0, tailEnd - tailStart);
+      const tailSegs: Array<{ pts: BoardPoint[]; mid: number; fade: number }> = [];
+      if (hasTail) {
+        const overlap = Math.min(span * 0.25, Math.max(2.5, (span / segs) * 0.9));
         for (let i = 0; i < segs; i++) {
           const t0 = i / segs;
           const t1 = (i + 1) / segs;
-          const d0 = Math.max(0, tailStart + span * t0 - overlap);
+          const d0 = Math.max(0, tailStart + span * t0 - (i === 0 ? 0 : overlap));
           const d1 = Math.min(totalLen, tailStart + span * t1 + overlap);
+          const ptsSeg = sampleSubPath(s.pts, cum, d0, d1);
+          if (ptsSeg.length < 2) continue;
           const mid = (t0 + t1) / 2;
-          const fade = Math.max(0, Math.pow(1 - mid, 1.6));
-          const segPts = sampleSubPath(s.pts, cum, d0, d1);
-          drawNeonLayers(segPts, s.width * (0.42 + 0.58 * (1 - mid)), rootAlpha * fade, isDark, useGlow && i < 4);
+          tailSegs.push({ pts: ptsSeg, mid, fade: Math.max(0, Math.pow(mid, 1.45)) });
         }
+      }
+
+      const drawPass = (
+        strokeColor: string,
+        shadowColor: string,
+        shadowBlur: number,
+        widthMul: number,
+        minWidth: number,
+        alphaMul: number,
+        glowOnTail: boolean
+      ) => {
+        ctx.strokeStyle = strokeColor;
+        ctx.shadowColor = shadowColor;
+        for (let i = 0; i < tailSegs.length; i++) {
+          const seg = tailSegs[i];
+          const a = tipAlpha * seg.fade * alphaMul;
+          if (a <= 0.01) continue;
+          ctx.shadowBlur = glowOnTail && i >= tailSegs.length - 6 ? shadowBlur : 0;
+          ctx.globalAlpha = a;
+          ctx.lineWidth = Math.max(minWidth * 0.55, s.width * (0.45 + 0.55 * seg.mid) * widthMul);
+          strokeSmoothPts(seg.pts);
+          ctx.stroke();
+        }
+        if (bodyPts.length >= 2 && tipAlpha > 0.01) {
+          ctx.shadowBlur = useGlow ? shadowBlur : 0;
+          ctx.globalAlpha = tipAlpha * alphaMul;
+          ctx.lineWidth = Math.max(minWidth, s.width * widthMul);
+          strokeSmoothPts(bodyPts);
+          ctx.stroke();
+        }
+      };
+
+      if (useGlow) {
+        drawPass('#ff0a00', '#ff0000', isDark ? 24 : 14, isDark ? 2.2 : 2.3, 1.8, isDark ? 0.48 : 0.36, true);
+        drawPass('#ff1900', '#ff1700', isDark ? 12 : 6, 1.48, 1.4, 0.98, true);
+        drawPass('#ffffff', '#ff3b30', isDark ? 3 : 0, 0.62, 1.4, isDark ? 1 : 0.94, false);
+      } else {
+        drawPass('#ff1900', '#ff0000', 0, 1.65, 1.4, 0.92, false);
+        drawPass('#ffffff', '#ff3b30', 0, 0.6, 1.2, 1, false);
       }
 
       ctx.restore();
