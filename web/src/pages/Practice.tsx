@@ -32,6 +32,8 @@ import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { RoughSheet } from '@/components/RoughSheet';
 import { useOnlineFriendsStore } from '@/lib/friendInvites';
+import { QUANT_PHASES } from '@/lib/quantPlan';
+import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -89,7 +91,10 @@ export function PracticePage() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<MistakeTag | null>(null);
   const [jumpQInput, setJumpQInput] = useState('');
+  const [typeSearch, setTypeSearch] = useState('');
   const deepLinkHandledRef = useRef<string>('');
+  const optPressTimerRef = useRef<number | null>(null);
+  const optPressFiredRef = useRef(false);
 
   // Active session state
   const [active, setActive] = useState(false);
@@ -134,7 +139,11 @@ export function PracticePage() {
   const [bestStreak, setBestStreak] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
 
+  // Keep phone/tablet screen awake inside active Zen Practice
+  useWakeLock(active && !summaryOpen);
+
   const qStartRef = useRef<number>(Date.now());
+  const preSessionSolvedCountRef = useRef<number>(0);
 
   const isPinnacle = subject === 'Quant' && quantBook === 'pinnacle';
   const isAditya = subject === 'Quant' && quantBook === 'aditya';
@@ -378,8 +387,11 @@ export function PracticePage() {
       }
     }
     const chosen = orderedPool;
+    const chapterAll = fullChapterForAdvance ?? poolOverride ?? effectivePool;
+    preSessionSolvedCountRef.current = chapterAll.filter((x) => Boolean(solvedById[String(x.id)])).length;
+    setTypeSearch('');
     setSessionLabel(label);
-    setSessionChapterItems(fullChapterForAdvance ?? poolOverride ?? effectivePool);
+    setSessionChapterItems(chapterAll);
     setTypeFilter(effectiveType);
     setQueue(chosen);
     setIdx(0);
@@ -643,6 +655,19 @@ export function PracticePage() {
       ? sessionChapterItems.filter((qItem) => qItem.pattern === nextUnsolvedInChapter.pattern)
       : [];
 
+    // Check if this chapter just crossed the 80% auto-mastery threshold!
+    const chTopic = sessionChapterItems[0]?.topic ?? '';
+    const chSubj = sessionChapterItems[0]?.subject ?? '';
+    const chTotalAll = sessionChapterItems.length;
+    const chSolvedAll = sessionChapterItems.filter((x) => Boolean(solvedById[String(x.id)])).length;
+    const crossedAutoMastery =
+      chTotalAll >= 10 &&
+      chSolvedAll / chTotalAll >= 0.8 &&
+      preSessionSolvedCountRef.current / chTotalAll < 0.8;
+    const roadmapOrder = QUANT_PHASES.flatMap((p) => p.chapters);
+    const curRoadIdx = chSubj === 'Quant' ? roadmapOrder.indexOf(chTopic) : -1;
+    const nextRoadmapChapter = curRoadIdx >= 0 ? roadmapOrder[curRoadIdx + 1] ?? null : null;
+
     return (
       <div className="page-enter mx-auto max-w-xl space-y-4">
         <div className="studio-card space-y-5 p-6 text-center">
@@ -657,6 +682,34 @@ export function PracticePage() {
               You solved {right} of {total} correctly ({acc}% accuracy).
             </p>
           </div>
+          {crossedAutoMastery && (
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-xs"
+              style={{
+                borderColor: 'var(--success-border)',
+                backgroundColor: 'var(--success-bg)',
+                color: 'var(--success)',
+              }}
+            >
+              <div>
+                <div className="font-bold">{chTopic} auto-mastered! ({Math.round((chSolvedAll / chTotalAll) * 100)}%)</div>
+                <div className="opacity-85">Roadmap updated automatically from solved questions.</div>
+              </div>
+              {nextRoadmapChapter && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActive(false);
+                    setSummaryOpen(false);
+                    void startRemoteChapter('Quant', nextRoadmapChapter, 'aditya', '', true, false);
+                  }}
+                  className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold"
+                >
+                  Start {nextRoadmapChapter} →
+                </button>
+              )}
+            </div>
+          )}
 
           <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
             <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
@@ -1179,8 +1232,36 @@ export function PracticePage() {
                     type="button"
                     disabled={picked !== null}
                     onClick={() => {
+                      if (optPressFiredRef.current) {
+                        optPressFiredRef.current = false;
+                        return;
+                      }
                       hapticTap(6);
                       handleAnswer(oi);
+                    }}
+                    onTouchStart={() => {
+                      if (picked !== null) return;
+                      optPressFiredRef.current = false;
+                      if (optPressTimerRef.current) window.clearTimeout(optPressTimerRef.current);
+                      optPressTimerRef.current = window.setTimeout(() => {
+                        optPressFiredRef.current = true;
+                        hapticTap(10);
+                        setEliminatedOpts((prev) =>
+                          prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
+                        );
+                      }, 420);
+                    }}
+                    onTouchEnd={() => {
+                      if (optPressTimerRef.current) {
+                        window.clearTimeout(optPressTimerRef.current);
+                        optPressTimerRef.current = null;
+                      }
+                    }}
+                    onTouchMove={() => {
+                      if (optPressTimerRef.current) {
+                        window.clearTimeout(optPressTimerRef.current);
+                        optPressTimerRef.current = null;
+                      }
                     }}
                     onContextMenu={(e) => {
                       if (picked !== null) return;
@@ -1618,16 +1699,31 @@ export function PracticePage() {
 
         {/* Pick a Specific Type */}
         <section className="studio-card overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
             <div>
               <h2 className="text-[14.5px] font-bold">Or pick a specific type</h2>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Practice stays distraction-free inside Zen mode — stop anytime for summary.
               </p>
             </div>
+            {types.length >= 6 && (
+              <div className="relative w-full sm:w-56">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                <input
+                  type="text"
+                  value={typeSearch}
+                  onChange={(e) => setTypeSearch(e.target.value)}
+                  placeholder="Filter types…"
+                  aria-label="Filter chapter types"
+                  className="input-studio w-full py-1.5 pl-8 pr-2.5 text-base sm:text-xs"
+                />
+              </div>
+            )}
           </div>
           <div className="divide-y divide-[var(--border)]">
-            {types.map((t) => {
+            {types
+              .filter((t) => !typeSearch.trim() || t.pattern.toLowerCase().includes(typeSearch.trim().toLowerCase()))
+              .map((t) => {
               const tPct = Math.round((t.solved / Math.max(1, t.items.length)) * 100);
               const tDone = t.solved >= t.items.length;
               const tWrongItems = t.items.filter((qItem) => {

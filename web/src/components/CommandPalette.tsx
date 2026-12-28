@@ -22,7 +22,7 @@ export function CommandPalette({
   onOpenShortcuts?: () => void;
 }) {
   const navigate = useNavigate();
-  const { cycleTheme, setTierMode, tierMode, solvedById = {}, accent = 'indigo', setAccent } = useAppStore();
+  const { cycleTheme, solvedById = {}, accent = 'indigo', setAccent } = useAppStore();
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -64,6 +64,7 @@ export function CommandPalette({
       { id: 'p-mist', group: 'Navigate', label: 'Mistake Vault', hint: '2× revision & starred', run: () => navigate('/mistakes') },
       { id: 'p-ows', group: 'Navigate', label: 'Blackbook OWS', hint: 'Flashcards & quiz', run: () => navigate('/ows') },
       { id: 'p-qplan', group: 'Navigate', label: 'Quant Mastery Roadmap', hint: '26 chapters, deadlines & weekly tests', run: () => navigate('/quant-plan') },
+      { id: 'p-rivals', group: 'Navigate', label: 'Roadmap Rivals', hint: 'Live friend progress & nudges', run: () => navigate('/quant-plan?focus=rivals') },
       { id: 'p-board', group: 'Quick Launch', label: 'Live Whiteboard (Stylus & Collab)', hint: 'Phone mirror + friend share link/QR', run: () => navigate('/board') },
       { id: 'p-custmock', group: 'Quick Launch', label: 'Custom PYQ Mock Builder', hint: 'Pick subjects, chapters & years', run: () => navigate('/mocks?tab=custom') },
       { id: 'p-arena', group: 'Quick Launch', label: 'Daily Cumulative Challenge', hint: 'Completed chapters leaderboard', run: () => navigate('/mocks?tab=daily') },
@@ -79,13 +80,6 @@ export function CommandPalette({
           const next = order[(order.indexOf(accent) + 1) % order.length];
           setAccent(next);
         },
-      },
-      {
-        id: 'a-tier',
-        group: 'Action',
-        label: `Switch to ${tierMode === 'T1' ? 'Tier-2' : 'Tier-1'} Mode`,
-        hint: 'Exam preset',
-        run: () => setTierMode(tierMode === 'T1' ? 'T2' : 'T1'),
       },
       ...(onOpenShortcuts
         ? [
@@ -124,7 +118,7 @@ export function CommandPalette({
         it.group.toLowerCase().includes(q) ||
         (it.hint ?? '').toLowerCase().includes(q)
     ).slice(0, 16);
-  }, [query, navigate, cycleTheme, setTierMode, tierMode, solvedById, onOpenShortcuts]);
+  }, [query, navigate, cycleTheme, accent, setAccent, solvedById, onOpenShortcuts]);
 
   if (!open) return null;
 

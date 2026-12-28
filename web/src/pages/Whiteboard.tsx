@@ -38,6 +38,7 @@ import {
 import { BoardShareModal } from '@/components/BoardQrModal';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { emitToast } from '@/components/ToastHost';
+import { useWakeLock } from '@/hooks/useWakeLock';
 import { setThemeColorMeta } from '@/lib/appRefresh';
 import { pushCloudProgress } from '@/lib/cloudSync';
 import { sendFriendRequest, sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
@@ -354,6 +355,9 @@ function ActiveWhiteboardRoom({
   useEffect(() => {
     return setThemeColorMeta(board.theme === 'dark' ? '#000000' : '#e2e8f0');
   }, [board.theme]);
+
+  // Keep phone/tablet screen awake while collaborating on whiteboard
+  useWakeLock(true);
   const isHighlighter = tool === 'highlighter';
   const activePalette = isHighlighter ? HIGHLIGHTER_PALETTE : penPalette;
   const activeColorIdx = isHighlighter ? hlIdx : inkIdx;

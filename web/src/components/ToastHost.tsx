@@ -3,42 +3,71 @@ import { CheckCircle2, Info, AlertCircle } from 'lucide-react';
 
 export type ToastTone = 'info' | 'success' | 'warning';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 interface ToastItem {
   id: number;
   message: string;
   tone: ToastTone;
+  action?: ToastAction;
+  durationMs: number;
 }
 
 const EVENT_NAME = 'cgl_buddy_toast';
 let nextId = 1;
 
 /** Dispatches a lightweight non-blocking toast without triggering global store re-renders. */
-export function emitToast(message: string, tone: ToastTone = 'info') {
+export function emitToast(
+  message: string,
+  tone: ToastTone = 'info',
+  opts?: { action?: ToastAction; durationMs?: number }
+) {
   if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent<Omit<ToastItem, 'id'>>(EVENT_NAME, { detail: { message, tone } }));
+  const durationMs = opts?.durationMs ?? (opts?.action ? 4200 : 2800);
+  window.dispatchEvent(
+    new CustomEvent<Omit<ToastItem, 'id'>>(EVENT_NAME, {
+      detail: { message, tone, action: opts?.action, durationMs },
+    })
+  );
 }
 
 export function ToastHost() {
   const [items, setItems] = useState<ToastItem[]>([]);
-  const timersRef = useRef<number[]>([]);
+  const timersRef = useRef<Map<number, number>>(new Map());
+
+  const dismiss = (id: number) => {
+    const tid = timersRef.current.get(id);
+    if (tid) {
+      window.clearTimeout(tid);
+      timersRef.current.delete(id);
+    }
+    setItems((prev) => prev.filter((x) => x.id !== id));
+  };
 
   useEffect(() => {
     const onToast = (e: Event) => {
-      const detail = (e as CustomEvent<{ message: string; tone: ToastTone }>).detail;
+      const detail = (e as CustomEvent<Omit<ToastItem, 'id'>>).detail;
       if (!detail?.message) return;
       const id = nextId++;
-      setItems((prev) => [...prev.slice(-2), { id, message: detail.message, tone: detail.tone ?? 'info' }]);
+      const dur = Math.max(1500, detail.durationMs ?? 2800);
+      setItems((prev) => [
+        ...prev.slice(-2),
+        { id, message: detail.message, tone: detail.tone ?? 'info', action: detail.action, durationMs: dur },
+      ]);
       const tid = window.setTimeout(() => {
+        timersRef.current.delete(id);
         setItems((prev) => prev.filter((x) => x.id !== id));
-        timersRef.current = timersRef.current.filter((t) => t !== tid);
-      }, 2800);
-      timersRef.current.push(tid);
+      }, dur);
+      timersRef.current.set(id, tid);
     };
     window.addEventListener(EVENT_NAME, onToast);
     return () => {
       window.removeEventListener(EVENT_NAME, onToast);
       timersRef.current.forEach((t) => window.clearTimeout(t));
-      timersRef.current = [];
+      timersRef.current.clear();
     };
   }, []);
 
@@ -46,7 +75,7 @@ export function ToastHost() {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col items-center gap-2 lg:bottom-[4.5rem] lg:left-auto lg:right-5 lg:top-auto lg:translate-x-0 lg:items-end"
+      className="pointer-events-none fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col items-center gap-2 lg:bottom-[4.5rem] lg:left-auto lg:right-5 lg:top-auto lg:translate-x-0 lg:items-end"
       aria-live="polite"
       aria-atomic="false"
     >
@@ -66,9 +95,26 @@ export function ToastHost() {
           >
             <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} aria-hidden="true" />
             <span>{t.message}</span>
+            {t.action && (
+              <button
+                type="button"
+                onClick={() => {
+                  t.action?.onClick();
+                  dismiss(t.id);
+                }}
+                className="ml-1 shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-bold transition-opacity hover:opacity-85"
+                style={{
+                  borderColor: accent,
+                  backgroundColor: 'var(--surface-2)',
+                  color: accent,
+                }}
+              >
+                {t.action.label}
+              </button>
+            )}
             <span
               className="toast-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-65"
-              style={{ backgroundColor: accent }}
+              style={{ backgroundColor: accent, animationDuration: `${t.durationMs}ms` }}
               aria-hidden="true"
             />
           </div>

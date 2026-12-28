@@ -165,7 +165,7 @@ export function Dashboard() {
   const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
   const mocksUnlocked = qPlan.masteredCount >= Math.ceil(qPlan.totalChapters * 0.5);
 
-  // Quietly prefetch active + next Quant chapter in background when online (skips Data Saver).
+  // Quietly prefetch active + next Quant chapter + static OWS/formulas in background (skips Data Saver).
   useEffect(() => {
     const activeTopic = qPlan.activeChapter?.topic;
     if (activeTopic) prefetchQuantChapter(activeTopic);
@@ -173,6 +173,18 @@ export function Dashboard() {
     if (activeIdx >= 0) {
       const next = qPlan.allChapters.slice(activeIdx + 1).find((c) => !c.isMastered);
       if (next?.topic) prefetchQuantChapter(next.topic);
+    }
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!navigator.onLine || conn?.saveData) return;
+    const warmStatic = () => {
+      void fetch('./data/ows.json').catch(() => undefined);
+      void fetch('./data/quant_tricks.json').catch(() => undefined);
+    };
+    const win = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(warmStatic, { timeout: 6000 });
+    } else {
+      window.setTimeout(warmStatic, 3000);
     }
   }, [qPlan.activeChapter?.topic, qPlan.allChapters]);
 

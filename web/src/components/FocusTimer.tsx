@@ -3,6 +3,28 @@ import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import { useAppStore } from '@/store/useAppStore';
 
+function playFocusChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.62);
+    window.setTimeout(() => void ctx.close().catch(() => undefined), 900);
+  } catch {
+    // ignore autoplay/audio restrictions
+  }
+}
+
 export function FocusTimer() {
   const { addFocusedMinutes } = useAppStore();
   const [open, setOpen] = useState(false);
@@ -10,6 +32,7 @@ export function FocusTimer() {
   const [secsLeft, setSecsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const endAtRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -27,19 +50,40 @@ export function FocusTimer() {
     };
   }, [open]);
 
+  // Wall-clock deadline keeps timer accurate when iOS Safari suspends background tabs
   useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => {
-      setSecsLeft((s) => Math.max(0, s - 1));
-    }, 1000);
-    return () => window.clearInterval(id);
+    if (!running) {
+      endAtRef.current = null;
+      return;
+    }
+    if (endAtRef.current === null) {
+      endAtRef.current = Date.now() + secsLeft * 1000;
+    }
+    const tick = () => {
+      if (endAtRef.current === null) return;
+      const rem = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      setSecsLeft(rem);
+    };
+    tick();
+    const id = window.setInterval(tick, 500);
+    const onVis = () => {
+      if (document.visibilityState === 'visible') tick();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running]);
 
   useEffect(() => {
     if (!running || secsLeft > 0) return;
+    endAtRef.current = null;
     setRunning(false);
     setSecsLeft(preset * 60);
     addFocusedMinutes(preset);
+    playFocusChime();
     emitToast(`${preset}m focus session logged`, 'success');
   }, [running, secsLeft, preset, addFocusedMinutes]);
 
@@ -99,6 +143,7 @@ export function FocusTimer() {
                   key={m}
                   type="button"
                   onClick={() => {
+                    endAtRef.current = null;
                     setRunning(false);
                     setPreset(m);
                     setSecsLeft(m * 60);
@@ -129,7 +174,7 @@ export function FocusTimer() {
                 strokeDasharray={ringCirc}
                 strokeDashoffset={ringOffset}
                 transform="rotate(-90 56 56)"
-                className="transition-[stroke-dashoffset] duration-700 ease-linear"
+                className="transition-[stroke-dashoffset] duration-700 ease-linear motion-reduce:transition-none"
               />
             </svg>
             <div className="font-display tabular-nums text-[22px] font-bold tracking-tight">
@@ -149,6 +194,7 @@ export function FocusTimer() {
             <button
               type="button"
               onClick={() => {
+                endAtRef.current = null;
                 setRunning(false);
                 setSecsLeft(preset * 60);
               }}

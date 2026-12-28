@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Grid3X3, Maximize2, Minimize2, PenTool, X } from 'lucide-react';
 import { RoughSheet } from '@/components/RoughSheet';
+import { useWakeLock } from '@/hooks/useWakeLock';
+import { hapticTap } from '@/lib/appRefresh';
 import type { BuiltMockPaper } from '@/lib/mockBuilder';
 import { renderMathText } from '@/lib/mathFormat';
 
@@ -75,6 +77,11 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [roughOpen, setRoughOpen] = useState(false);
   const [elimMap, setElimMap] = useState<Record<string, number[]>>({});
+  const longPressTimerRef = useRef<number | null>(null);
+  const longPressFiredRef = useRef(false);
+
+  // Keep screen awake during active CBT mock
+  useWakeLock(true);
 
   const toggleFullscreen = useCallback(() => {
     try {
@@ -606,7 +613,40 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                         };
                       });
                     }}
-                    title={isElim ? 'Right-click to restore option' : 'Right-click to strike out option'}
+                    onTouchStart={() => {
+                      longPressFiredRef.current = false;
+                      if (longPressTimerRef.current) window.clearTimeout(longPressTimerRef.current);
+                      longPressTimerRef.current = window.setTimeout(() => {
+                        longPressFiredRef.current = true;
+                        hapticTap(10);
+                        setElimMap((prev) => {
+                          const list = prev[ek] ?? [];
+                          return {
+                            ...prev,
+                            [ek]: list.includes(oi) ? list.filter((x) => x !== oi) : [...list, oi],
+                          };
+                        });
+                      }, 420);
+                    }}
+                    onTouchEnd={() => {
+                      if (longPressTimerRef.current) {
+                        window.clearTimeout(longPressTimerRef.current);
+                        longPressTimerRef.current = null;
+                      }
+                    }}
+                    onTouchMove={() => {
+                      if (longPressTimerRef.current) {
+                        window.clearTimeout(longPressTimerRef.current);
+                        longPressTimerRef.current = null;
+                      }
+                    }}
+                    onClick={(e) => {
+                      if (longPressFiredRef.current) {
+                        e.preventDefault();
+                        longPressFiredRef.current = false;
+                      }
+                    }}
+                    title={isElim ? 'Right-click / long-press to restore' : 'Right-click / long-press to strike out'}
                     className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-all ${
                       fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-sm'
                     }`}
