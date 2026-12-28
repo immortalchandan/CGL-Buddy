@@ -13,6 +13,8 @@ import { getIstDateStr } from '@/lib/types';
 import { generateRoomCode } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
+const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
+
 type RivalSort = 'chapter' | 'today' | 'streak';
 
 function relTime(ts: number): string {
@@ -34,7 +36,8 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
   const streak = useAppStore((s) => s.streak);
   const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
   const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
-  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
+  const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const setAuthOpen = useAppStore((s) => s.setAuthOpen);

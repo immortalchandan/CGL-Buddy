@@ -49,6 +49,8 @@ import {
 } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
+const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
+
 type SheetMode = 'draw' | 'type' | 'live';
 type PaperStyle = 'grid' | 'dots' | 'blank';
 
@@ -82,7 +84,8 @@ export function RoughSheet({
 }: RoughSheetProps) {
   const { hunterName } = useAppStore();
   const session = useAppStore((s) => s.session);
-  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
+  const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [mode, setMode] = useState<SheetMode>('draw');

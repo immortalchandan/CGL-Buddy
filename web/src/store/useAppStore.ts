@@ -111,6 +111,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   mockHistory: [],
   patternStats: {},
   owsProgress: {},
+  favoriteFriends: [],
   gymBestQpm: 0,
 };
 

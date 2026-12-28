@@ -6,6 +6,8 @@ import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites
 import { buildBoardUrl, type BoardPeer } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
+const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
+
 export function QrCodeImage({ value, size = 188 }: { value: string; size?: number }) {
   const [dataUrl, setDataUrl] = useState<string>('');
 
@@ -81,7 +83,8 @@ export function BoardShareModal({
   const [draftName, setDraftName] = useState(peerName);
   const [sendingTo, setSendingTo] = useState<string | null>(null);
   const session = useAppStore((s) => s.session);
-  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
+  const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);

@@ -71,6 +71,8 @@ import {
 } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
+const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
+
 type UndoEntry =
   | { kind: 'add'; el: BoardElement }
   | { kind: 'update'; before: BoardElement; after: BoardElement }
@@ -321,7 +323,8 @@ function ActiveWhiteboardRoom({
   const syncStatus = useAppStore((s) => s.syncStatus);
   const setAuthOpen = useAppStore((s) => s.setAuthOpen);
   const savedRecForQ = useAppStore((s) => (curQ?.id ? s.solvedById?.[curQ.id] : undefined));
-  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
+  const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const curPeerAnsList = curQKey
