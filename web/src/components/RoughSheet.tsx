@@ -606,12 +606,8 @@ export function RoughSheet({
 
   const handleClear = () => {
     if (mode === 'type') {
-      const prevNotes = notes;
-      if (!prevNotes) return;
+      if (!notes) return;
       setNotes('');
-      emitToast('Notes cleared', 'info', {
-        action: { label: 'Undo', onClick: () => setNotes(prevNotes) },
-      });
       return;
     }
     if (mode === 'live' && liveBoard && liveClientRef.current) {
@@ -624,20 +620,9 @@ export function RoughSheet({
       return;
     }
     if (localElementsRef.current.length === 0) return;
-    const backup = [...localElementsRef.current];
-    localUndoRef.current = [...localUndoRef.current.slice(-60), { kind: 'del', els: backup }];
+    localUndoRef.current = [...localUndoRef.current.slice(-60), { kind: 'del', els: [...localElementsRef.current] }];
     setUndoCount(localUndoRef.current.length);
     setLocalElements([]);
-    emitToast('Rough sheet cleared', 'info', {
-      action: {
-        label: 'Undo',
-        onClick: () => {
-          setLocalElements((prev) => (prev.length === 0 ? backup : [...prev, ...backup]));
-          localUndoRef.current.pop();
-          setUndoCount(localUndoRef.current.length);
-        },
-      },
-    });
   };
 
   // Escape closes popovers first, then closes the Rough Sheet cleanly without exiting Practice
