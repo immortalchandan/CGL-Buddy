@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, ExternalLink, Lock, Send, Share2, Star, Unlock, Users, X } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
-import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
+import { sendFriendRequest, sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { buildBoardUrl, type BoardPeer } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -85,7 +85,6 @@ export function BoardShareModal({
   const session = useAppStore((s) => s.session);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
-  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
   const url = buildBoardUrl(roomId);
@@ -279,14 +278,22 @@ export function BoardShareModal({
                       onClick={() => {
                         if (isFav) {
                           removeFavoriteFriend(p.userId!);
-                          emitToast(`Removed ${p.name} from favourites.`, 'info');
-                        } else {
-                          addFavoriteFriend({ userId: p.userId!, name: p.name });
-                          emitToast(`Added ${p.name} to Favourite Friends!`, 'success');
+                          emitToast(`Removed ${p.name} from friends.`, 'info');
+                        } else if (session) {
+                          void sendFriendRequest({
+                            toUserId: p.userId!,
+                            fromUserId: session.userId,
+                            fromName: peerName,
+                          }).then((ok) =>
+                            emitToast(
+                              ok ? `Friend request sent to ${p.name}!` : `Could not reach ${p.name}.`,
+                              ok ? 'success' : 'warning'
+                            )
+                          );
                         }
                       }}
-                      title={isFav ? 'Remove from favourites' : 'Add to Favourite Friends for direct invite'}
-                      aria-label={isFav ? `Unfavourite ${p.name}` : `Favourite ${p.name}`}
+                      title={isFav ? 'Remove friend' : 'Send friend request for mutual invites'}
+                      aria-label={isFav ? `Remove friend ${p.name}` : `Add friend ${p.name}`}
                       className="ml-0.5 inline-flex items-center hover:scale-110 transition-transform"
                       style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
                     >
@@ -313,7 +320,7 @@ export function BoardShareModal({
             </div>
             {favoriteFriends.length === 0 ? (
               <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                Tap <strong className="font-semibold">★</strong> beside a signed-in friend in any room to save them here for 1-tap invites.
+                Tap <strong className="font-semibold">★</strong> beside a signed-in peer to send a friend request. Once accepted, invite them directly here.
               </p>
             ) : (
               <div className="space-y-1.5 max-h-36 overflow-y-auto">

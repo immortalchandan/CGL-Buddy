@@ -394,7 +394,7 @@ export function FriendInviteHost() {
     const myName =
       hunterName && hunterName !== 'Aspirant'
         ? hunterName
-        : session?.email.split('@')[0] || 'Friend';
+        : session?.email?.split('@')[0] || 'Friend';
     void sendInviteReply({
       toUserId: invite.fromUserId,
       inviteId: invite.inviteId,

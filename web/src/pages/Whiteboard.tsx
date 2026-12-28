@@ -40,7 +40,7 @@ import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { emitToast } from '@/components/ToastHost';
 import { setThemeColorMeta } from '@/lib/appRefresh';
 import { pushCloudProgress } from '@/lib/cloudSync';
-import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
+import { sendFriendRequest, sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   BOARD_PALETTE_DARK,
@@ -295,9 +295,14 @@ function ActiveWhiteboardRoom({
     }
   }, [defaultName, peerName]);
 
-  // Initial board state from local cache if available
+  // Initial board state from local cache if available (new rooms inherit app dark/light theme)
   const [board, setBoard] = useState<BoardStateSnapshot>(() => {
-    return loadLocalBoardDraft(roomId) ?? createInitialBoardState(roomId);
+    const cached = loadLocalBoardDraft(roomId);
+    if (cached) return cached;
+    const init = createInitialBoardState(roomId);
+    const appTheme = useAppStore.getState().theme;
+    init.theme = appTheme === 'light' || appTheme === 'sepia' ? 'paper' : 'dark';
+    return init;
   });
   const boardRef = useRef(board);
   boardRef.current = board;
@@ -375,7 +380,6 @@ function ActiveWhiteboardRoom({
       }))
       .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
   }, [favoriteFriends, onlineById, session?.userId]);
-  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const curPeerAnsList = curQKey
     ? Object.values(peerAnswers[curQKey] ?? {}).filter((a) => a.peerId !== peerId)
@@ -1266,14 +1270,24 @@ function ActiveWhiteboardRoom({
                         <button
                           type="button"
                           onClick={() => {
-                            if (isFav) removeFavoriteFriend(matchedPeer.userId!);
-                            else {
-                              addFavoriteFriend({ userId: matchedPeer.userId!, name: pa.name });
-                              emitToast(`Saved ${pa.name} to Favourite Friends!`, 'success');
+                            if (isFav) {
+                              removeFavoriteFriend(matchedPeer.userId!);
+                              emitToast(`Removed ${pa.name} from friends.`, 'info');
+                            } else if (session) {
+                              void sendFriendRequest({
+                                toUserId: matchedPeer.userId!,
+                                fromUserId: session.userId,
+                                fromName: peerName,
+                              }).then((ok) =>
+                                emitToast(
+                                  ok ? `Friend request sent to ${pa.name}!` : `Could not reach ${pa.name}.`,
+                                  ok ? 'success' : 'warning'
+                                )
+                              );
                             }
                           }}
-                          title={isFav ? 'Remove favourite' : 'Add to Favourite Friends'}
-                          aria-label={isFav ? `Unfavourite ${pa.name}` : `Favourite ${pa.name}`}
+                          title={isFav ? 'Remove friend' : 'Send friend request'}
+                          aria-label={isFav ? `Remove friend ${pa.name}` : `Add friend ${pa.name}`}
                           className="ml-0.5 inline-flex items-center"
                           style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
                         >

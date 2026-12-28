@@ -112,6 +112,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   patternStats: {},
   owsProgress: {},
   favoriteFriends: [],
+  removedFriends: {},
   gymBestQpm: 0,
 };
 
@@ -204,6 +205,16 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
           }))
           .slice(0, 50)
       : [],
+    removedFriends:
+      parsed.removedFriends && typeof parsed.removedFriends === 'object' && !Array.isArray(parsed.removedFriends)
+        ? Object.fromEntries(
+            Object.entries(parsed.removedFriends)
+              .filter(([k, v]) => typeof k === 'string' && k.trim() && Number.isFinite(Number(v)) && Number(v) > 0)
+              .sort((a, b) => Number(b[1]) - Number(a[1]))
+              .slice(0, 100)
+              .map(([k, v]) => [k.slice(0, 80), Number(v)])
+          )
+        : {},
     gymBestQpm: Math.max(0, Number(parsed.gymBestQpm) || 0),
   };
   return merged;
@@ -428,19 +439,27 @@ export function mergeStates(
   );
   const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect, uniqueSolvedCorrect);
 
+  const removedFriends: Record<string, number> = { ...(local.removedFriends ?? {}) };
+  for (const [uid, ts] of Object.entries(rem.removedFriends ?? {})) {
+    const n = Number(ts) || 0;
+    if (n > (removedFriends[uid] ?? 0)) removedFriends[uid] = n;
+  }
+
   const favMap = new Map<string, FavoriteFriend>();
   for (const f of [...(local.favoriteFriends ?? []), ...(rem.favoriteFriends ?? [])]) {
     if (!f?.userId) continue;
     const prev = favMap.get(f.userId);
-    if (!prev || (Number(f.addedAt) || 0) >= (Number(prev.addedAt) || 0)) {
+    const addedAt = Number(f.addedAt) || Date.now();
+    if (!prev || addedAt >= (Number(prev.addedAt) || 0)) {
       favMap.set(f.userId, {
         userId: String(f.userId).slice(0, 80),
         name: String(f.name || 'Friend').slice(0, 24),
-        addedAt: Number(f.addedAt) || Date.now(),
+        addedAt,
       });
     }
   }
   const favoriteFriends = Array.from(favMap.values())
+    .filter((f) => f.addedAt > (removedFriends[f.userId] ?? 0))
     .sort((a, b) => b.addedAt - a.addedAt)
     .slice(0, 50);
 
@@ -474,6 +493,7 @@ export function mergeStates(
     customRotation,
     typeSrs,
     favoriteFriends,
+    removedFriends,
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
@@ -772,6 +792,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       customRotation: st.customRotation,
       typeSrs: st.typeSrs,
       favoriteFriends: st.favoriteFriends,
+      removedFriends: st.removedFriends,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
@@ -1225,13 +1246,17 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const name = String(friend.name || 'Friend').trim().slice(0, 24) || 'Friend';
     const prev = (get().favoriteFriends ?? []).filter((f) => f.userId !== uid);
     const next = [{ userId: uid, name, addedAt: Date.now() }, ...prev].slice(0, 50);
-    writeLegacyPatch({ favoriteFriends: next }, true);
-    set({ favoriteFriends: next });
+    const nextRemoved = { ...(get().removedFriends ?? {}) };
+    delete nextRemoved[uid];
+    writeLegacyPatch({ favoriteFriends: next, removedFriends: nextRemoved }, true);
+    set({ favoriteFriends: next, removedFriends: nextRemoved });
   },
 
   removeFavoriteFriend: (userId) => {
-    const next = (get().favoriteFriends ?? []).filter((f) => f.userId !== userId);
-    writeLegacyPatch({ favoriteFriends: next }, true);
-    set({ favoriteFriends: next });
+    const uid = String(userId || '').trim();
+    const next = (get().favoriteFriends ?? []).filter((f) => f.userId !== uid);
+    const nextRemoved = { ...(get().removedFriends ?? {}), [uid]: Date.now() };
+    writeLegacyPatch({ favoriteFriends: next, removedFriends: nextRemoved }, true);
+    set({ favoriteFriends: next, removedFriends: nextRemoved });
   },
 }));

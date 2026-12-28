@@ -172,6 +172,7 @@ export interface LegacyCompatibleState {
   customRotation?: CustomRotationState;
   typeSrs?: Record<string, TypeSrsEntry>;
   favoriteFriends?: FavoriteFriend[];
+  removedFriends?: Record<string, number>;
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

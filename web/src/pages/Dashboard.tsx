@@ -292,7 +292,7 @@ export function Dashboard() {
 
   const doneCount = steps.filter((s) => s.done).length;
   const firstTodoIdx = steps.findIndex((s) => !s.done);
-  const progressPct = Math.round((doneCount / steps.length) * 100);
+  const progressPct = Math.round((doneCount / Math.max(1, steps.length)) * 100);
 
   // SVG daily ring math
   const r = 17;

@@ -84,6 +84,7 @@ export async function pullCloudProgress(): Promise<boolean> {
         Object.keys(merged.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
         (merged.favoriteFriends?.length ?? 0) > (remote.favoriteFriends?.length ?? 0) ||
         (local.favoriteFriends?.length ?? 0) !== (remote.favoriteFriends?.length ?? 0) ||
+        Object.keys(merged.removedFriends ?? {}).length > Object.keys(remote.removedFriends ?? {}).length ||
         (merged.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
         (merged.shadows?.length ?? 0) > (remote.shadows?.length ?? 0) ||
         Object.keys(merged.questionNotes ?? {}).length > Object.keys(remote.questionNotes ?? {}).length ||
