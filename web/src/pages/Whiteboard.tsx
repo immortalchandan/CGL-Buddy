@@ -1847,9 +1847,9 @@ function ActiveWhiteboardRoom({
         {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
         {!readOnly && (
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
-            {/* Mobile Portrait Thumb Quick-Bar (<640px): Oversized Pen · Mark · Erase + secondary Explain / Undo / More */}
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): Same compact 44px row height, wider Pen · Mark · Erase */}
             <div
-              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[24px] border p-1.5 backdrop-blur-2xl sm:hidden"
+              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[22px] border p-1.5 backdrop-blur-2xl sm:hidden"
               style={{
                 backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.88)' : 'rgba(255, 255, 255, 0.92)',
                 borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
@@ -1885,8 +1885,8 @@ function ActiveWhiteboardRoom({
                     }}
                     className={
                       t.primary
-                        ? 'relative inline-flex h-[54px] min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[16px] border px-2 text-[10.5px] font-bold leading-none transition-all duration-150 active:scale-95'
-                        : 'relative inline-flex h-[46px] min-w-[46px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-1.5 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95'
+                        ? 'relative inline-flex h-11 min-w-[54px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95'
+                        : 'relative inline-flex h-10 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-[12px] border px-1.5 text-[9px] font-bold leading-none transition-all duration-150 active:scale-95'
                     }
                     style={{
                       backgroundColor: active
@@ -1899,18 +1899,18 @@ function ActiveWhiteboardRoom({
                       color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isTint ? t.accent : 'var(--text-secondary)',
                     }}
                   >
-                    <t.icon className={t.primary ? 'h-[22px] w-[22px] shrink-0' : 'h-[18px] w-[18px] shrink-0'} aria-hidden="true" />
+                    <t.icon className={t.primary ? 'h-5 w-5 shrink-0' : 'h-[17px] w-[17px] shrink-0'} aria-hidden="true" />
                     <span>{t.label}</span>
                     {t.id === 'pen' && !active && (
                       <span
-                        className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
+                        className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
                         style={{ backgroundColor: penPalette[inkIdx % penPalette.length] }}
                         aria-hidden="true"
                       />
                     )}
                     {t.id === 'highlighter' && !active && (
                       <span
-                        className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
+                        className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
                         style={{ backgroundColor: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] }}
                         aria-hidden="true"
                       />
@@ -1918,7 +1918,7 @@ function ActiveWhiteboardRoom({
                   </button>
                 );
               })}
-              <span className="mx-0.5 h-7 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+              <span className="mx-0.5 h-6 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
               <button
                 type="button"
                 disabled={undoCount === 0}
@@ -1927,10 +1927,10 @@ function ActiveWhiteboardRoom({
                   handleUndo();
                 }}
                 aria-label="Undo"
-                className="inline-flex h-11 w-10 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
                 style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
-                <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                <Undo2 className="h-[17px] w-[17px]" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -1941,14 +1941,14 @@ function ActiveWhiteboardRoom({
                 }}
                 aria-label="More tools and colors"
                 aria-expanded={mobileMoreOpen}
-                className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                 style={{
                   backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
                   borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',
                   color: 'var(--text)',
                 }}
               >
-                <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
+                <MoreHorizontal className="h-[17px] w-[17px]" aria-hidden="true" />
                 <span
                   className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                   style={{ backgroundColor: activeColor }}

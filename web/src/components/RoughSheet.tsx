@@ -854,14 +854,14 @@ export function RoughSheet({
 
       {/* Tool Strip: BOTTOM thumb-zone on mobile (order-3), TOP on tablet/desktop (md:order-2)! */}
       <div
-        className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5 md:pt-1.5"
+        className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5"
         style={{ borderColor: borderCol, backgroundColor: chipBg }}
       >
         {mode === 'draw' ? (
           <>
-            {/* Mobile Thumb-Zone Strip (<640px): BIG Pen · Mark · Erase | Undo · More | ISOLATED big Delete */}
-            <div className="flex w-full items-center justify-between gap-1.5 sm:hidden">
-              <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            {/* Mobile Compact Strip (<640px): Same compact row height, wider Pen · Mark · Erase | Undo · More | ISOLATED Delete */}
+            <div className="flex w-full items-center justify-between gap-1 sm:hidden">
+              <div className="flex min-w-0 flex-1 items-center gap-1">
                 {(
                   [
                     { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
@@ -883,26 +883,25 @@ export function RoughSheet({
                         setLocalTool(t.id);
                         setDrawMoreOpen(false);
                       }}
-                      className="relative inline-flex h-[52px] min-w-[58px] max-w-[82px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1.5 text-[10.5px] font-bold leading-none transition-all active:scale-95"
+                      className="relative inline-flex h-10 min-w-[58px] max-w-[92px] flex-1 items-center justify-center gap-1 rounded-xl border px-1.5 text-[11px] font-bold leading-none transition-all active:scale-95"
                       style={{
                         borderColor: on ? t.accent : borderCol,
                         backgroundColor: on ? t.accent : surfaceBg,
                         color: on ? (darkText ? '#0f172a' : '#fff') : tinted ? t.accent : textCol,
-                        boxShadow: on ? `0 6px 16px -6px ${t.accent}b3` : undefined,
                       }}
                     >
-                      <t.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      <t.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                       <span>{t.label}</span>
                       {t.id === 'pen' && !on && (
                         <span
-                          className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/80"
+                          className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                           style={{ backgroundColor: inks[inkIdx % inks.length] }}
                           aria-hidden="true"
                         />
                       )}
                       {t.id === 'highlighter' && !on && (
                         <span
-                          className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/80"
+                          className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                           style={{ backgroundColor: HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] }}
                           aria-hidden="true"
                         />
@@ -918,24 +917,24 @@ export function RoughSheet({
                   disabled={undoCount === 0}
                   onClick={handleUndo}
                   aria-label="Undo stroke"
-                  className="inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95 disabled:opacity-35"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-transform active:scale-95 disabled:opacity-35"
                   style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
                 >
-                  <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <Undo2 className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setDrawMoreOpen((v) => !v)}
                   aria-label="More rough sheet tools"
                   aria-expanded={drawMoreOpen}
-                  className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-transform active:scale-95"
                   style={{
                     borderColor: drawMoreOpen || localTool === 'laser' || localTool === 'pan' ? (localTool === 'laser' ? '#ff1900' : activeBg) : borderCol,
                     backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
                     color: drawMoreOpen ? '#fff' : localTool === 'laser' ? '#ff1900' : textCol,
                   }}
                 >
-                  <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span
                     className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                     style={{
@@ -959,14 +958,14 @@ export function RoughSheet({
                     }}
                     aria-label="Clear sheet"
                     title="Clear rough sheet (undo available)"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                     style={{
                       borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
                       backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
                       color: forceLight ? '#dc2626' : 'var(--danger)',
                     }}
                   >
-                    <Trash2 className="h-5 w-5" aria-hidden="true" />
+                    <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
                   </button>
                 </span>
               </div>
@@ -1198,21 +1197,21 @@ export function RoughSheet({
                     onClick={handleClear}
                     aria-label="Clear live board page"
                     title="Clear live board page"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-transform active:scale-95"
                     style={{
                       borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
                       backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
                       color: forceLight ? '#dc2626' : 'var(--danger)',
                     }}
                   >
-                    <Trash2 className="h-4.5 w-4.5 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 sm:gap-1.5 sm:pt-1.5" style={{ borderColor: borderCol }}>
-              <div className="flex w-full items-center gap-1.5 sm:w-auto sm:gap-1">
+            <div className="flex flex-nowrap items-center justify-between gap-1 border-t pt-1.5 sm:flex-wrap sm:gap-1.5" style={{ borderColor: borderCol }}>
+              <div className="flex items-center gap-1">
                 {(
                   [
                     { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg, primary: true },
@@ -1237,8 +1236,8 @@ export function RoughSheet({
                       }}
                       className={
                         t.primary
-                          ? 'inline-flex h-[50px] min-w-[54px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1 text-[10px] font-bold leading-none transition-transform active:scale-95 sm:h-6 sm:w-6 sm:min-w-0 sm:flex-none sm:flex-row sm:rounded-md sm:px-0'
-                          : 'inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border px-1 text-[9.5px] font-bold leading-none transition-transform active:scale-95 sm:h-6 sm:w-6 sm:min-w-0 sm:flex-row sm:rounded-md sm:px-0'
+                          ? 'inline-flex h-9 w-10 items-center justify-center rounded-lg border transition-transform active:scale-95 sm:h-6 sm:w-6 sm:rounded-md'
+                          : 'inline-flex h-7 w-7 items-center justify-center rounded-lg border transition-transform active:scale-95 sm:h-6 sm:w-6 sm:rounded-md'
                       }
                       style={{
                         backgroundColor: on ? t.accent : 'transparent',
@@ -1246,67 +1245,63 @@ export function RoughSheet({
                         color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
                       }}
                     >
-                      <t.icon className={t.primary ? 'h-5 w-5 sm:h-3 sm:w-3' : 'h-4 w-4 sm:h-3 sm:w-3'} aria-hidden="true" />
-                      <span className="sm:hidden">{t.label}</span>
+                      <t.icon className={t.primary ? 'h-[18px] w-[18px] sm:h-3 sm:w-3' : 'h-3.5 w-3.5 sm:h-3 sm:w-3'} aria-hidden="true" />
                     </button>
                   );
                 })}
+                <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: borderCol }} aria-hidden="true" />
+                {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
+                  const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`Live color ${i + 1}`}
+                      onClick={() => {
+                        if (liveTool === 'highlighter') setLiveHlIdx(i);
+                        else {
+                          setInkIdx(i);
+                          if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
+                        }
+                      }}
+                      className="h-[18px] w-[18px] rounded-full border sm:h-4 sm:w-4"
+                      style={{
+                        backgroundColor: c,
+                        borderColor: on ? activeBg : borderCol,
+                        transform: on ? 'scale(1.15)' : undefined,
+                      }}
+                    />
+                  );
+                })}
               </div>
-              <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:gap-1">
-                <div className="flex items-center gap-2 sm:gap-1">
-                  {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
-                    const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
-                    return (
-                      <button
-                        key={c}
-                        type="button"
-                        aria-label={`Live color ${i + 1}`}
-                        onClick={() => {
-                          if (liveTool === 'highlighter') setLiveHlIdx(i);
-                          else {
-                            setInkIdx(i);
-                            if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
-                          }
-                        }}
-                        className="h-6 w-6 rounded-full border sm:h-4 sm:w-4"
-                        style={{
-                          backgroundColor: c,
-                          borderColor: on ? activeBg : borderCol,
-                          transform: on ? 'scale(1.15)' : undefined,
-                        }}
-                      />
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setLiveFitSignal((n) => n + 1)}
+                  title="Fit phone strokes into view"
+                  className="h-7 rounded-md border px-1.5 text-[10px] font-bold sm:h-auto sm:py-0.5"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  Fit
+                </button>
+                <button
+                  type="button"
+                  disabled={liveUndoCount === 0}
+                  onClick={() => {
+                    const last = liveUndoRef.current.pop();
+                    setLiveUndoCount(liveUndoRef.current.length);
+                    if (!last) return;
+                    setLiveBoard((prev) =>
+                      prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
                     );
-                  })}
-                </div>
-                <div className="flex items-center gap-1.5 sm:gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setLiveFitSignal((n) => n + 1)}
-                    title="Fit phone strokes into view"
-                    className="h-9 rounded-lg border px-2.5 text-[11px] font-bold sm:h-auto sm:rounded-md sm:px-1.5 sm:py-0.5 sm:text-[10px]"
-                    style={{ borderColor: borderCol, color: textCol }}
-                  >
-                    Fit
-                  </button>
-                  <button
-                    type="button"
-                    disabled={liveUndoCount === 0}
-                    onClick={() => {
-                      const last = liveUndoRef.current.pop();
-                      setLiveUndoCount(liveUndoRef.current.length);
-                      if (!last) return;
-                      setLiveBoard((prev) =>
-                        prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
-                      );
-                      liveClientRef.current?.sendDeleteElements([last.id]);
-                    }}
-                    aria-label="Undo last live stroke"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-35 sm:h-6 sm:w-6 sm:rounded-md"
-                    style={{ borderColor: borderCol, color: textCol }}
-                  >
-                    <Undo2 className="h-4 w-4 sm:h-3 sm:w-3" aria-hidden="true" />
-                  </button>
-                </div>
+                    liveClientRef.current?.sendDeleteElements([last.id]);
+                  }}
+                  aria-label="Undo last live stroke"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border disabled:opacity-35 sm:h-6 sm:w-6"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  <Undo2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
