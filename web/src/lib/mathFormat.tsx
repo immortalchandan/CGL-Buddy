@@ -21,9 +21,9 @@ const MATH_RATIO_WORDS = new Set(['CP', 'SP', 'MP', 'SI', 'CI', 'LCM', 'HCF', 'A
 const UNIT_PROSE_SLASH_RE =
   /^(?:km\/(?:h|hr|hrs)|m\/s|cm\/s|ft\/s|rs\.?\/kg|₹\/kg|s\/q|ms\/q|per\/unit|and\/or|yes\/no|true\/false|pass\/fail|odd\/even|sin\/cos|cos\/sin)$/i;
 
-// Single-token inline math primitives (radicals, superscripts, subscripts, var+digit, var_label)
+// Single-token inline math primitives (radicals √/∛/∜, superscripts, subscripts, var+digit, var_label)
 const ATOM_TOKEN_RE =
-  /(√\((?:[^()]*|\([^()]*\))+\)|√[0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|ℵ_[0-9a-zA-Z]+|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+  /([√∛∜]\((?:[^()]*|\([^()]*\))+\)|[√∛∜][0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|ℵ_[0-9a-zA-Z]+|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
 
 /** Finds matching closing brace `}` for `{` at `openIdx`. */
 function findMatchingBrace(text: string, openIdx: number): number {
@@ -148,6 +148,11 @@ function normalizeMathSymbols(raw: string): string {
     .replace(/->/g, '→')
     .replace(/\+-/g, '±')
     .replace(/\bsqrt\(([^)]+)\)/gi, '√($1)')
+    .replace(/\bcbrt\(([^)]+)\)/gi, '∛($1)')
+    // Ensure tight division operator reads clearly (e.g. "30÷5" -> "30 ÷ 5")
+    .replace(/([0-9a-zA-Zπθ\)])÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
+    .replace(/([0-9a-zA-Zπθ\)])\s+÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
+    .replace(/÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '÷ ')
     // Convert spaced math subtraction hyphens (e.g. "100 - 10", "5 - x") to true minus sign (−)
     .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s-\s(?=[0-9a-zA-Zπθ√\(\[])/g, '$1 − ')
     // Normalize tight subtraction immediately after '=' (e.g. "CP = 4-1")
@@ -349,7 +354,9 @@ function isInsideRadicalOrLatexBrace(text: string, idx: number): boolean {
     if (ch === ')') depth++;
     else if (ch === '(') {
       if (depth === 0) {
-        if (i > 0 && text[i - 1] === '√') return true;
+        if (i > 0 && (text[i - 1] === '√' || text[i - 1] === '∛' || text[i - 1] === '∜' || text[i - 1] === '^')) {
+          return true;
+        }
       } else {
         depth--;
       }
@@ -431,11 +438,14 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
   return parts.map((part, idx) => {
     if (!part) return null;
 
-    if (part.startsWith('√')) {
+    if (part.startsWith('√') || part.startsWith('∛') || part.startsWith('∜')) {
+      const sign = part[0];
       const body = part.slice(1);
       const inner = body.startsWith('(') && body.endsWith(')') ? body.slice(1, -1) : body;
+      const rootIdx = sign === '∛' ? '3' : sign === '∜' ? '4' : null;
       return (
         <span key={idx} className="math-radical">
+          {rootIdx && <sup className="math-radical-index">{rootIdx}</sup>}
           <span className="math-radical-sign" aria-hidden="true">√</span>
           <span className="math-radical-body">{renderInlineNodes(inner, depth + 1)}</span>
         </span>
@@ -497,12 +507,18 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
   });
 }
 
-function findNextNestedRadical(text: string, fromIdx = 0): { start: number; end: number; inner: string } | null {
+function findNextNestedRadical(text: string, fromIdx = 0): { start: number; end: number; inner: string; index?: string } | null {
   for (let i = fromIdx; i < text.length - 1; i++) {
-    if (text[i] === '√' && text[i + 1] === '(') {
+    const ch = text[i];
+    if ((ch === '√' || ch === '∛' || ch === '∜') && text[i + 1] === '(') {
       const close = findMatchingClose(text, i + 1);
       if (close !== -1) {
-        return { start: i, end: close + 1, inner: text.slice(i + 2, close) };
+        return {
+          start: i,
+          end: close + 1,
+          inner: text.slice(i + 2, close),
+          index: ch === '∛' ? '3' : ch === '∜' ? '4' : undefined,
+        };
       }
     }
   }
@@ -563,6 +579,7 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
       }
       nodes.push(
         <span key={`r-${keyCounter++}`} className="math-radical">
+          {rad.index && <sup className="math-radical-index">{rad.index}</sup>}
           <span className="math-radical-sign" aria-hidden="true">√</span>
           <span className="math-radical-body">{renderInlineNodes(rad.inner, depth + 1)}</span>
         </span>
@@ -642,13 +659,22 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
         }
       }
       if (close > i + 1) {
-        if (buf) {
-          out.push({ isMath: false, text: buf });
-          buf = '';
+        const candidate = input.slice(i + 1, close);
+        // Never treat currency pairs like "$5000 each... selling price is $18" as LaTeX math
+        const looksLikeCurrencyProse =
+          /^\d/.test(candidate) &&
+          /\b(?:each|the|and|for|sold|sells|price|prices|article|articles|profit|loss|was|were|is|are|between|cost|what|had|increased|by|discount|face|value)\b/i.test(
+            candidate
+          );
+        if (!looksLikeCurrencyProse) {
+          if (buf) {
+            out.push({ isMath: false, text: buf });
+            buf = '';
+          }
+          out.push({ isMath: true, text: candidate });
+          i = close + 1;
+          continue;
         }
-        out.push({ isMath: true, text: input.slice(i + 1, close) });
-        i = close + 1;
-        continue;
       }
     }
     buf += ch;

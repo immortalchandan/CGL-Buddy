@@ -497,17 +497,27 @@ export function SpeedPage() {
                 {curQ.hint && (
                   <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{renderMathText(curQ.hint)}</div>
                 )}
-                <input
-                  ref={inputRef}
-                  type="number"
-                  step="any"
-                  inputMode="decimal"
-                  aria-label="Calculation answer"
-                  value={inp}
-                  onChange={(e) => setInp(e.target.value)}
-                  placeholder="Type answer & press Enter"
-                  className="input-studio no-spinner mx-auto block w-full max-w-xs py-3 text-center text-lg font-bold tabular-nums"
-                />
+                <div className="mx-auto flex w-full max-w-sm items-stretch gap-2">
+                  <input
+                    ref={inputRef}
+                    type="number"
+                    step="any"
+                    inputMode="decimal"
+                    enterKeyHint="go"
+                    aria-label="Calculation answer"
+                    value={inp}
+                    onChange={(e) => setInp(e.target.value)}
+                    placeholder="Type answer…"
+                    className="input-studio no-spinner min-w-0 flex-1 py-3 text-center text-lg font-bold tabular-nums"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Submit answer"
+                    className="btn-cta inline-flex shrink-0 items-center justify-center rounded-xl px-5 text-sm font-bold transition-transform active:scale-95"
+                  >
+                    Enter ↵
+                  </button>
+                </div>
                 <div className="flex items-center justify-center gap-3 text-xs">
                   {combo >= 2 && <span style={{ color: 'var(--warning)', fontWeight: 700 }}>{combo} streak!</span>}
                   {lastMsg && <span style={{ color: 'var(--text-secondary)' }}>{lastMsg}</span>}

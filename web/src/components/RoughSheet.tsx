@@ -799,9 +799,9 @@ export function RoughSheet({
       >
         {mode === 'draw' ? (
           <>
-            {/* Mobile Clean Handy Strip (<640px): ONLY Pen · Erase · Explain · Undo · Clear · More */}
+            {/* Mobile Clean Handy Strip (<640px): Pen · Erase · Explain | Undo · More | ISOLATED big Delete */}
             <div className="flex w-full items-center justify-between gap-1.5 sm:hidden">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {(
                   [
                     { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
@@ -822,7 +822,7 @@ export function RoughSheet({
                         setLocalTool(t.id);
                         setDrawMoreOpen(false);
                       }}
-                      className="relative inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold transition-transform active:scale-95"
+                      className="relative inline-flex h-9 items-center justify-center gap-1 rounded-lg border px-2 text-[11px] font-bold transition-transform active:scale-95"
                       style={{
                         borderColor: on ? t.accent : borderCol,
                         backgroundColor: on ? t.accent : surfaceBg,
@@ -849,26 +849,17 @@ export function RoughSheet({
                   disabled={undoCount === 0}
                   onClick={handleUndo}
                   aria-label="Undo stroke"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border disabled:opacity-35"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-35"
                   style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
                 >
-                  <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  aria-label="Clear sheet"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border"
-                  style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: forceLight ? '#dc2626' : 'var(--danger)' }}
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Undo2 className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setDrawMoreOpen((v) => !v)}
                   aria-label="More rough sheet tools"
                   aria-expanded={drawMoreOpen}
-                  className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border"
                   style={{
                     borderColor: drawMoreOpen || localTool === 'highlighter' || localTool === 'pan' ? activeBg : borderCol,
                     backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
@@ -887,6 +878,26 @@ export function RoughSheet({
                     aria-hidden="true"
                   />
                 </button>
+                {/* Isolated big Delete/Clear button on far right edge for fast 1-tap wipe */}
+                <span className="ml-1.5 flex items-center border-l pl-2" style={{ borderColor: borderCol }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hapticTap(10);
+                      handleClear();
+                    }}
+                    aria-label="Clear sheet"
+                    title="Clear rough sheet (undo available)"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                    style={{
+                      borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
+                      backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
+                      color: forceLight ? '#dc2626' : 'var(--danger)',
+                    }}
+                  >
+                    <Trash2 className="h-4.5 w-4.5" aria-hidden="true" />
+                  </button>
+                </span>
               </div>
             </div>
 
@@ -1020,15 +1031,22 @@ export function RoughSheet({
               >
                 <Undo2 className="h-3 w-3" aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                onClick={handleClear}
-                aria-label="Clear sheet"
-                className="inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[10.5px] font-semibold"
-                style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
-              >
-                <Trash2 className="h-3 w-3" aria-hidden="true" />
-              </button>
+              <span className="ml-2 flex items-center border-l pl-2" style={{ borderColor: borderCol }}>
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Clear sheet"
+                  title="Clear rough sheet (undo available)"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-transform active:scale-95"
+                  style={{
+                    borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
+                    backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
+                    color: forceLight ? '#dc2626' : 'var(--danger)',
+                  }}
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </span>
             </div>
           </>
         ) : mode === 'live' ? (
@@ -1103,15 +1121,22 @@ export function RoughSheet({
                 >
                   <QrCode className="h-3 w-3" aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  aria-label="Clear live board page"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
-                  style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
-                >
-                  <Trash2 className="h-3 w-3" aria-hidden="true" />
-                </button>
+                <span className="ml-2 flex items-center border-l pl-2" style={{ borderColor: borderCol }}>
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    aria-label="Clear live board page"
+                    title="Clear live board page"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-transform active:scale-95"
+                    style={{
+                      borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
+                      backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
+                      color: forceLight ? '#dc2626' : 'var(--danger)',
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </span>
               </div>
             </div>
 
@@ -1209,10 +1234,14 @@ export function RoughSheet({
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-              style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
+              className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-transform active:scale-95"
+              style={{
+                borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
+                backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
+                color: forceLight ? '#dc2626' : 'var(--danger)',
+              }}
             >
-              <Trash2 className="h-3 w-3" aria-hidden="true" />
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               Clear
             </button>
           </div>
