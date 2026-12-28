@@ -1624,7 +1624,7 @@ function ActiveWhiteboardRoom({
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
             <span className="mr-0.5 text-[10.5px] font-bold" style={{ color: '#ff3b30' }}>
               <span className="sm:hidden">Fade:</span>
-              <span className="hidden sm:inline">Explainer fades:</span>
+              <span className="hidden sm:inline">Laser fades:</span>
             </span>
             {[1500, 2500, 5000].map((ms) => {
               const on = vanishTtlMs === ms;
@@ -1707,6 +1707,7 @@ function ActiveWhiteboardRoom({
               <div className="flex items-center gap-1.5">
                 {(
                   [
+                    { id: 'highlighter', label: 'Mark', icon: Highlighter },
                     { id: 'text', label: 'Text', icon: Type },
                     { id: 'pan', label: 'Pan', icon: Hand },
                   ] as const
@@ -1847,7 +1848,7 @@ function ActiveWhiteboardRoom({
         {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
         {!readOnly && (
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
-            {/* Mobile Portrait Thumb Quick-Bar (<640px): Same compact 44px row height, wider Pen · Mark · Erase */}
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): Same compact 44px row height, Pen · Laser · Erase */}
             <div
               className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[22px] border p-1.5 backdrop-blur-2xl sm:hidden"
               style={{
@@ -1863,19 +1864,18 @@ function ActiveWhiteboardRoom({
             >
               {(
                 [
-                  { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb', primary: true },
-                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length], primary: true },
-                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb', primary: true },
-                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900', primary: false },
+                  { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb' },
+                  { id: 'laser', label: 'Laser', icon: Sparkles, accent: '#ff1900' },
+                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb' },
                 ] as const
               ).map((t) => {
                 const active = tool === t.id;
-                const isTint = t.id === 'laser' || t.id === 'highlighter';
+                const isTint = t.id === 'laser';
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    aria-label={t.id === 'highlighter' ? 'Highlighter' : t.label}
+                    aria-label={t.label}
                     aria-pressed={active}
                     onClick={() => {
                       hapticTick();
@@ -1883,11 +1883,7 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className={
-                      t.primary
-                        ? 'relative inline-flex h-11 min-w-[54px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95'
-                        : 'relative inline-flex h-10 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-[12px] border px-1.5 text-[9px] font-bold leading-none transition-all duration-150 active:scale-95'
-                    }
+                    className="relative inline-flex h-11 min-w-[66px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95"
                     style={{
                       backgroundColor: active
                         ? t.accent
@@ -1896,22 +1892,15 @@ function ActiveWhiteboardRoom({
                           : 'rgba(15,23,42,0.04)',
                       borderColor: active ? t.accent : 'transparent',
                       boxShadow: active ? `0 6px 18px -4px ${t.accent}aa, inset 0 1px 0 rgba(255,255,255,0.28)` : undefined,
-                      color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isTint ? t.accent : 'var(--text-secondary)',
+                      color: active ? '#ffffff' : isTint ? t.accent : 'var(--text-secondary)',
                     }}
                   >
-                    <t.icon className={t.primary ? 'h-5 w-5 shrink-0' : 'h-[17px] w-[17px] shrink-0'} aria-hidden="true" />
+                    <t.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <span>{t.label}</span>
                     {t.id === 'pen' && !active && (
                       <span
                         className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
                         style={{ backgroundColor: penPalette[inkIdx % penPalette.length] }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    {t.id === 'highlighter' && !active && (
-                      <span
-                        className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
-                        style={{ backgroundColor: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] }}
                         aria-hidden="true"
                       />
                     )}
@@ -1978,7 +1967,7 @@ function ActiveWhiteboardRoom({
                     { id: 'pen', label: 'Pen', key: 'P', icon: PenTool, accent: '#2563eb' },
                     { id: 'highlighter', label: 'Mark', key: 'H', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
                     { id: 'eraser', label: 'Erase', key: 'E', icon: Eraser, accent: '#2563eb' },
-                    { id: 'laser', label: 'Explain', key: 'L', icon: Sparkles, accent: '#ff3b30' },
+                    { id: 'laser', label: 'Laser', key: 'L', icon: Sparkles, accent: '#ff3b30' },
                   ] as const
                 ).map((t) => {
                   const active = tool === t.id;
