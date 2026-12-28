@@ -479,8 +479,8 @@ export function sanitizeQuestion(raw: unknown): BoardQuestion | null {
   if (!prompt) return null;
   const ansVal = typeof r.ans === 'number' && Number.isInteger(r.ans) && r.ans >= 0 && r.ans <= 4 ? r.ans : undefined;
   return {
-    id: typeof r.id === 'string' ? r.id.slice(0, 80) : undefined,
-    pid: typeof r.pid === 'string' ? r.pid.slice(0, 80) : undefined,
+    id: typeof r.id === 'string' || typeof r.id === 'number' ? String(r.id).slice(0, 80) : undefined,
+    pid: typeof r.pid === 'string' || typeof r.pid === 'number' ? String(r.pid).slice(0, 80) : undefined,
     label: typeof r.label === 'string' ? r.label.slice(0, 80) : undefined,
     subject: typeof r.subject === 'string' ? r.subject.slice(0, 40) : undefined,
     topic: typeof r.topic === 'string' ? r.topic.slice(0, 80) : undefined,

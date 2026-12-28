@@ -73,16 +73,25 @@ export function AuthModal() {
     });
 
     const onVis = () => {
-      if (document.visibilityState === 'visible' && useAppStore.getState().session) {
+      if (!useAppStore.getState().session) return;
+      if (document.visibilityState === 'visible') {
         void pullCloudProgress();
+      } else {
+        // Flush any unsaved progress before iPhone Safari / Android suspends tab
+        void pushCloudProgress(true);
       }
     };
+    const onPageHide = () => {
+      if (useAppStore.getState().session) void pushCloudProgress(true);
+    };
     document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', onPageHide);
 
     return () => {
       mounted = false;
       sub.subscription.unsubscribe();
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', onPageHide);
     };
   }, [setSession, setUsername, setUsernamePromptOpen]);
 

@@ -6,6 +6,7 @@ let initialPullDone = false;
 let lastKnownRemoteSolved = 0;
 let pushInFlight = false;
 let pullInFlight = false;
+let pendingPushAfterPull = false;
 
 async function fetchSyncWithTimeout(url: string, init: RequestInit, timeoutMs = 12_000): Promise<Response> {
   const ctrl = new AbortController();
@@ -88,15 +89,24 @@ export async function pullCloudProgress(): Promise<boolean> {
     return false;
   } finally {
     pullInFlight = false;
+    if (pendingPushAfterPull) {
+      pendingPushAfterPull = false;
+      void pushCloudProgress(true);
+    }
   }
 }
 
 /** Pushes local state safely to Supabase `hunter_saves`. Blocks empty-state overwrites. */
 export async function pushCloudProgress(silent = true): Promise<boolean> {
+  if (pullInFlight) {
+    pendingPushAfterPull = true;
+    return false;
+  }
   if (pushInFlight) return false;
   const auth = await getAuthHeaders();
   if (!auth) return false;
   if (silent && !initialPullDone) {
+    pendingPushAfterPull = true;
     return pullCloudProgress();
   }
 

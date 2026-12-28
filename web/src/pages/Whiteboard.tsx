@@ -36,6 +36,7 @@ import {
 import { BoardShareModal } from '@/components/BoardQrModal';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { emitToast } from '@/components/ToastHost';
+import { pushCloudProgress } from '@/lib/cloudSync';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   BOARD_PALETTE_DARK,
@@ -315,6 +316,10 @@ function ActiveWhiteboardRoom({
   const curQ = curPage.question ?? null;
   const curQKey = curQ ? curQ.id || curQ.prompt.slice(0, 64) : '';
   const myChoice = curQKey ? (myAnswers[curQKey] ?? null) : null;
+  const session = useAppStore((s) => s.session);
+  const syncStatus = useAppStore((s) => s.syncStatus);
+  const setAuthOpen = useAppStore((s) => s.setAuthOpen);
+  const savedRecForQ = useAppStore((s) => (curQ?.id ? s.solvedById?.[curQ.id] : undefined));
   const curPeerAnsList = curQKey
     ? Object.values(peerAnswers[curQKey] ?? {}).filter((a) => a.peerId !== peerId)
     : [];
@@ -369,10 +374,19 @@ function ActiveWhiteboardRoom({
           },
         ]);
       }
-      emitToast(
-        correct ? 'Correct! Progress saved.' : 'Logged to Mistake Vault & progress saved.',
-        correct ? 'success' : 'info'
-      );
+      // Flush immediately to Supabase hunter_saves so iPhone/Android tab switches never drop collaborator progress
+      if (store.session) {
+        void pushCloudProgress(true);
+        emitToast(
+          correct ? 'Correct! Saved to your account.' : 'Added to your Mistake Vault & synced.',
+          correct ? 'success' : 'info'
+        );
+      } else {
+        emitToast(
+          correct ? 'Correct! Saved locally — sign in to sync.' : 'Saved locally — sign in to keep Mistake Vault.',
+          correct ? 'success' : 'info'
+        );
+      }
     }
   };
 
@@ -954,6 +968,45 @@ function ActiveWhiteboardRoom({
                     style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                   >
                     {curPage.question.navIdx + 1}/{curPage.question.navTotal}
+                  </span>
+                )}
+                {savedRecForQ && (
+                  <span
+                    className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                    style={{
+                      backgroundColor: savedRecForQ.ok ? 'var(--success-bg)' : 'var(--danger-bg)',
+                      color: savedRecForQ.ok ? 'var(--success)' : 'var(--danger)',
+                    }}
+                    title={session ? 'Saved to your account' : 'Saved on this device'}
+                  >
+                    {savedRecForQ.ok ? 'Saved ✓' : 'Saved ✗'}
+                  </span>
+                )}
+                {!session ? (
+                  <button
+                    type="button"
+                    onClick={() => setAuthOpen(true)}
+                    className="rounded-full border px-2 py-0.5 text-[10px] font-bold hover:opacity-85"
+                    style={{ borderColor: 'var(--warning)', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                    title="Sign in so your individual question progress saves across devices"
+                  >
+                    Guest · Sign in to save
+                  </button>
+                ) : (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                    style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                    title={`Saving to ${session.email} (${syncStatus})`}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{
+                        backgroundColor:
+                          syncStatus === 'synced' ? '#10b981' : syncStatus === 'syncing' ? '#f59e0b' : syncStatus === 'error' ? '#ef4444' : '#94a3b8',
+                      }}
+                      aria-hidden="true"
+                    />
+                    {syncStatus === 'syncing' ? 'Saving…' : syncStatus === 'error' ? 'Retry' : 'Saved'}
                   </span>
                 )}
                 {curPeerAnsList.map((pa) => {
