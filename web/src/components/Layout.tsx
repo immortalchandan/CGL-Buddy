@@ -240,7 +240,7 @@ export function Layout() {
           )}
         </div>
 
-        <nav className="flex flex-1 flex-col gap-0.5" aria-label="Main Modules">
+        <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto no-scrollbar" aria-label="Main Modules">
           {!collapsed && (
             <div
               className="px-2.5 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.06em]"

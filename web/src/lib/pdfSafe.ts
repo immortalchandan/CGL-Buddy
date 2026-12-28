@@ -28,8 +28,15 @@ function expandLatexSqrts(input: string): string {
 
 export function pdfSafe(raw: string): string {
   let s = String(raw ?? '');
-  // Strip paired $...$ math delimiters while preserving quoted '$' and spaced operator ' $ '
-  s = s.replace(/(?<!['"])\$(?!['"\s])([^$\n]+?)(?<!['"\s])\$(?!['"])/g, '$1');
+  // Strip paired $...$ math delimiters while preserving quoted '$', spaced operator ' $ ', and currency prose ($5000 ... $18)
+  s = s.replace(/(?<!['"])\$(?!['"\s])([^$\n]+?)(?<!['"\s])\$(?!['"])/g, (full, inner: string) => {
+    const isCurrency =
+      /^\d/.test(inner) &&
+      /\b(?:each|the|and|for|sold|sells|price|prices|article|articles|profit|loss|was|were|is|are|between|cost|what|had|increased|by|discount|face|value)\b/i.test(
+        inner
+      );
+    return isCurrency ? full : inner;
+  });
   // Replace operators that may abut \text{...} before stripping \text{}
   s = s
     .replace(/\\cdot(?![A-Za-z])/g, ' * ')

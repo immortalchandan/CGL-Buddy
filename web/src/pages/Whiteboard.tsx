@@ -263,7 +263,10 @@ export function WhiteboardPage() {
     <ActiveWhiteboardRoom
       roomId={roomParam}
       defaultName={accountDisplayName}
-      onExit={() => navigate(-1)}
+      onExit={() => {
+        if (window.history.length > 1) navigate(-1);
+        else navigate('/');
+      }}
       onSwitchLobby={() => setParams({})}
     />
   );
