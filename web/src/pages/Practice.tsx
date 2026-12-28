@@ -1261,6 +1261,13 @@ export function PracticePage() {
           open={roughOpen}
           onClose={() => setRoughOpen(false)}
           contextLabel={currentQ.topic}
+          questionSnapshot={{
+            subject: currentQ.subject,
+            topic: currentQ.topic,
+            questionNo: currentQ.qNum ?? (idx + 1),
+            prompt: currentQ.q,
+            opts: currentQ.opts,
+          }}
         />
       </div>
     );

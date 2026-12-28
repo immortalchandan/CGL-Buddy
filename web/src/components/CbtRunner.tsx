@@ -738,6 +738,16 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
         onClose={() => setRoughOpen(false)}
         forceLight
         contextLabel={curSec?.name ?? 'Exam'}
+        questionSnapshot={
+          curQ
+            ? {
+                subject: curSec?.name,
+                questionNo: qIdx + 1,
+                prompt: curQ.passage ? `${curQ.passage.text}\n\n${curQ.q}` : curQ.q,
+                opts: curQ.opts,
+              }
+            : null
+        }
       />
     </div>
   );

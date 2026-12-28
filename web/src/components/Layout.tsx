@@ -15,6 +15,7 @@ import {
   User,
   PanelLeftClose,
   PanelLeftOpen,
+  PenTool,
   WifiOff,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -70,6 +71,7 @@ function prefetchRoute(to: string) {
   else if (to === '/mistakes') void import('@/pages/Mistakes');
   else if (to === '/ows') void import('@/pages/Ows');
   else if (to === '/quant-plan') void import('@/pages/QuantPlan');
+  else if (to === '/board') void import('@/pages/Whiteboard');
 }
 
 function BrandLogo() {
@@ -346,6 +348,31 @@ export function Layout() {
           </button>
         )}
 
+        <NavLink
+          to="/board"
+          onMouseEnter={() => prefetchRoute('/board')}
+          onPointerDown={() => prefetchRoute('/board')}
+          aria-label={collapsed ? 'Live Whiteboard' : undefined}
+          title={collapsed ? 'Live Whiteboard (Stylus & Collab)' : 'Open collaborative phone/friend whiteboard'}
+          className={({ isActive }) =>
+            `group mb-1.5 flex items-center rounded-xl border py-2 text-xs font-semibold transition-colors ${
+              collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+            } ${isActive ? 'nav-item-active' : 'btn-subtle'}`
+          }
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <PenTool className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+          {!collapsed && <span className="min-w-0 flex-1 truncate">Live Whiteboard</span>}
+          {!collapsed && (
+            <span
+              className="rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide"
+              style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+            >
+              Live
+            </span>
+          )}
+        </NavLink>
+
         <button
           type="button"
           onClick={() => setAuthOpen(true)}
@@ -424,6 +451,16 @@ export function Layout() {
                 <span className="hidden sm:inline">Offline</span>
               </span>
             )}
+            <NavLink
+              to="/board"
+              onPointerDown={() => prefetchRoute('/board')}
+              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              aria-label="Open Live Whiteboard"
+              title="Live Whiteboard (Stylus & Collab)"
+            >
+              <PenTool className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            </NavLink>
+
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
@@ -458,13 +495,14 @@ export function Layout() {
                     key={t}
                     type="button"
                     onClick={() => setTierMode(t)}
-                    className="rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
+                    className="rounded-full px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-[11.5px]"
                     style={{
                       backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
                       color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
                     }}
                   >
-                    {t === 'T1' ? 'Tier-1' : 'Tier-2'}
+                    <span className="sm:hidden">{t}</span>
+                    <span className="hidden sm:inline">{t === 'T1' ? 'Tier-1' : 'Tier-2'}</span>
                   </button>
                 );
               })}

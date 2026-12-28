@@ -1,0 +1,1142 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Circle,
+  Download,
+  Eraser,
+  Grid3X3,
+  Hand,
+  Highlighter,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Moon,
+  PenTool,
+  Plus,
+  QrCode,
+  Redo2,
+  Share2,
+  Sparkles,
+  Square,
+  Sun,
+  Trash2,
+  Triangle,
+  Type,
+  Undo2,
+  Users,
+  X,
+} from 'lucide-react';
+import { BoardShareModal } from '@/components/BoardQrModal';
+import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
+import { emitToast } from '@/components/ToastHost';
+import { renderMathText } from '@/lib/mathFormat';
+import {
+  BOARD_PALETTE_DARK,
+  BOARD_PALETTE_LIGHT,
+  WhiteboardRoomClient,
+  createInitialBoardState,
+  detectDeviceKind,
+  exportBoardPagePng,
+  generateRoomCode,
+  getOrCreatePeerId,
+  getRecentRooms,
+  getSavedPeerName,
+  loadLocalBoardDraft,
+  pickPeerColor,
+  sanitizeRoomCode,
+  saveLocalBoardDraft,
+  savePeerName,
+  type BoardConnectionStatus,
+  type BoardElement,
+  type BoardPaper,
+  type BoardPeer,
+  type BoardPoint,
+  type BoardStateSnapshot,
+  type BoardTool,
+  type LiveStrokeDraft,
+  type PeerCursor,
+  type RecentBoardEntry,
+} from '@/lib/whiteboardSync';
+import { useAppStore } from '@/store/useAppStore';
+
+type UndoEntry =
+  | { kind: 'add'; el: BoardElement }
+  | { kind: 'update'; before: BoardElement; after: BoardElement }
+  | { kind: 'delete'; els: BoardElement[] }
+  | { kind: 'clear'; pageIdx: number; els: BoardElement[] };
+
+const PAPER_ORDER: BoardPaper[] = ['grid', 'dots', 'ruled', 'axes', 'blank'];
+const WIDTH_PRESETS = [3, 6, 11] as const;
+
+export function WhiteboardPage() {
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const roomParam = sanitizeRoomCode(params.get('room'));
+  const { hunterName } = useAppStore();
+
+  // Lobby state when no ?room= param
+  const [joinCode, setJoinCode] = useState('');
+  const [recentRooms, setRecentRooms] = useState<RecentBoardEntry[]>(() => getRecentRooms());
+
+  if (!roomParam) {
+    const startNewBoard = () => {
+      const code = generateRoomCode();
+      setParams({ room: code });
+    };
+    const joinExisting = (e: React.FormEvent) => {
+      e.preventDefault();
+      const code = sanitizeRoomCode(joinCode);
+      if (code.length < 4) {
+        emitToast('Enter a 4–12 character room code.', 'warning');
+        return;
+      }
+      setParams({ room: code });
+    };
+
+    return (
+      <div className="flex min-h-[100dvh] flex-col" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+        <header className="flex h-14 items-center justify-between border-b px-4 sm:px-6" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="btn-ghost inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to app
+          </button>
+          <span className="text-sm font-bold tracking-tight">Live Whiteboard</span>
+          <span className="w-20" aria-hidden="true" />
+        </header>
+
+        <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-4 py-8 sm:px-6">
+          <div className="space-y-2 text-center">
+            <div
+              className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md"
+              style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)' }}
+            >
+              <PenTool className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Stylus Whiteboard &amp; Live Collab
+            </h1>
+            <p className="mx-auto max-w-md text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Write calculations on your phone with stylus while viewing the question on your laptop — or share a link so a friend can draw and explain back live.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={startNewBoard}
+              className="studio-card group flex flex-col items-start gap-2.5 p-5 text-left transition-transform hover:-translate-y-0.5"
+            >
+              <span
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white"
+                style={{ backgroundColor: '#2563eb' }}
+              >
+                <Plus className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <div className="text-base font-bold">Start New Board</div>
+                <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                  Instant room code + QR for your phone &amp; friends. No login required.
+                </div>
+              </div>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                Create &amp; open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </button>
+
+            <form
+              onSubmit={joinExisting}
+              className="studio-card flex flex-col justify-between gap-3 p-5"
+            >
+              <div>
+                <span
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl"
+                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                >
+                  <Users className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="mt-2.5 text-base font-bold">Join Room Code</div>
+                <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                  Paste a friend&apos;s code to see &amp; write on their board live.
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(sanitizeRoomCode(e.target.value))}
+                  placeholder="e.g. K7M9QX"
+                  aria-label="Room code"
+                  className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-sm font-bold tracking-widest uppercase"
+                />
+                <button type="submit" className="btn-cta shrink-0 px-4 py-2 text-xs font-semibold">
+                  Join
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {recentRooms.length > 0 && (
+            <section className="studio-card space-y-2.5 p-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                  Recent Boards
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    localStorage.removeItem('cgl_wb_recent_v1');
+                    setRecentRooms([]);
+                  }}
+                  className="text-[11px] font-medium hover:underline"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Clear list
+                </button>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {recentRooms.map((r) => (
+                  <button
+                    key={r.roomId}
+                    type="button"
+                    onClick={() => setParams({ room: r.roomId })}
+                    className="btn-subtle flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-mono font-bold tracking-wider">{r.roomId}</div>
+                      <div className="truncate text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                        {r.label}
+                      </div>
+                    </div>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <ActiveWhiteboardRoom
+      roomId={roomParam}
+      defaultName={hunterName}
+      onExit={() => navigate(-1)}
+      onSwitchLobby={() => setParams({})}
+    />
+  );
+}
+
+function ActiveWhiteboardRoom({
+  roomId,
+  defaultName,
+  onExit,
+  onSwitchLobby,
+}: {
+  roomId: string;
+  defaultName: string;
+  onExit: () => void;
+  onSwitchLobby: () => void;
+}) {
+  const peerId = useMemo(() => getOrCreatePeerId(), []);
+  const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
+  const [peerName, setPeerName] = useState(() => getSavedPeerName(defaultName));
+
+  // Initial board state from local cache if available
+  const [board, setBoard] = useState<BoardStateSnapshot>(() => {
+    return loadLocalBoardDraft(roomId) ?? createInitialBoardState(roomId);
+  });
+  const boardRef = useRef(board);
+  boardRef.current = board;
+
+  const [status, setStatus] = useState<BoardConnectionStatus>('connecting');
+  const [peers, setPeers] = useState<BoardPeer[]>([]);
+  const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
+  const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
+
+  // Tool & stylus state
+  const [tool, setTool] = useState<BoardTool>('pen');
+  const [inkIdx, setInkIdx] = useState(0);
+  const [strokeWidth, setStrokeWidth] = useState<number>(3);
+  const [textSize] = useState<number>(34);
+  const [palmReject, setPalmReject] = useState<boolean>(false);
+  const [stylusSeen, setStylusSeen] = useState<boolean>(false);
+  const [shapesOpen, setShapesOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [qCollapsed, setQCollapsed] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [resetViewSignal, setResetViewSignal] = useState(0);
+  const [fitContentSignal, setFitContentSignal] = useState(0);
+  const [zoomStepSignal, setZoomStepSignal] = useState<{ n: number; factor: number }>({ n: 0, factor: 1 });
+
+  // Scoped Undo / Redo (only undoes YOUR OWN edits so friends never overwrite each other)
+  const undoStackRef = useRef<UndoEntry[]>([]);
+  const redoStackRef = useRef<UndoEntry[]>([]);
+  const [undoCount, setUndoCount] = useState(0);
+  const [redoCount, setRedoCount] = useState(0);
+
+  const clientRef = useRef<WhiteboardRoomClient | null>(null);
+  const draftSaveTimerRef = useRef<number | null>(null);
+
+  const palette = board.theme === 'dark' ? BOARD_PALETTE_DARK : BOARD_PALETTE_LIGHT;
+  const activeColor = palette[inkIdx % palette.length];
+  const curPage = board.pages[board.activePage] ?? board.pages[0];
+  const isHost = !board.hostPeerId || board.hostPeerId === peerId || (peers.length > 0 && peers[0].peerId === peerId);
+  const readOnly = board.lockedForGuests && !isHost;
+
+  // Save draft debounced to localStorage
+  useEffect(() => {
+    if (draftSaveTimerRef.current) window.clearTimeout(draftSaveTimerRef.current);
+    draftSaveTimerRef.current = window.setTimeout(() => {
+      saveLocalBoardDraft(board);
+    }, 350);
+    return () => {
+      if (draftSaveTimerRef.current) window.clearTimeout(draftSaveTimerRef.current);
+    };
+  }, [board]);
+
+  // Connect to Supabase Realtime room
+  useEffect(() => {
+    const myPeer: BoardPeer = {
+      peerId,
+      name: peerName,
+      color: peerColor,
+      device: detectDeviceKind(),
+      joinedAt: Date.now(),
+    };
+
+    const client = new WhiteboardRoomClient(roomId, myPeer, {
+      onStatus: setStatus,
+      onPeers: (list) => {
+        setPeers(list);
+      },
+      onSyncRequest: () => {
+        // Respond if we have any content or are the earliest peer
+        const snap = boardRef.current;
+        if (snap.elements.length > 0 || snap.pages.some((p) => p.question) || snap.pages.length > 1) {
+          client.sendSyncState(snap);
+        }
+      },
+      onSyncState: (snap) => {
+        setBoard((prev) => {
+          // Merge by element id so local strokes drawn while joining aren't wiped
+          const byId = new Map<string, BoardElement>();
+          for (const el of snap.elements) byId.set(el.id, el);
+          for (const el of prev.elements) {
+            const existing = byId.get(el.id);
+            if (!existing || el.createdAt > existing.createdAt) byId.set(el.id, el);
+          }
+          const mergedEls = Array.from(byId.values()).sort((a, b) => a.createdAt - b.createdAt);
+          return {
+            ...snap,
+            pages: snap.pages.length >= prev.pages.length ? snap.pages : prev.pages,
+            elements: mergedEls,
+            activePage: Math.min(snap.activePage, Math.max(snap.pages.length, prev.pages.length) - 1),
+          };
+        });
+      },
+      onStrokeStart: (draft) => {
+        setRemoteDrafts((prev) => ({ ...prev, [draft.id]: draft }));
+      },
+      onStrokeChunk: (id, pts) => {
+        setRemoteDrafts((prev) => {
+          const cur = prev[id];
+          if (!cur) return prev;
+          return { ...prev, [id]: { ...cur, pts: [...cur.pts, ...pts] } };
+        });
+      },
+      onStrokeEnd: (el) => {
+        setRemoteDrafts((prev) => {
+          if (!(el.id in prev)) return prev;
+          const next = { ...prev };
+          delete next[el.id];
+          return next;
+        });
+        setBoard((prev) => {
+          const exists = prev.elements.some((e) => e.id === el.id);
+          const nextEls = exists
+            ? prev.elements.map((e) => (e.id === el.id ? el : e))
+            : [...prev.elements, el];
+          return { ...prev, elements: nextEls, updatedAt: Date.now() };
+        });
+      },
+      onUpsertElement: (el) => {
+        setBoard((prev) => {
+          const exists = prev.elements.some((e) => e.id === el.id);
+          const nextEls = exists
+            ? prev.elements.map((e) => (e.id === el.id ? el : e))
+            : [...prev.elements, el];
+          return { ...prev, elements: nextEls, updatedAt: Date.now() };
+        });
+      },
+      onDeleteElements: (ids) => {
+        const set = new Set(ids);
+        setBoard((prev) => ({
+          ...prev,
+          elements: prev.elements.filter((e) => !set.has(e.id)),
+          updatedAt: Date.now(),
+        }));
+      },
+      onClearPage: (pIdx) => {
+        setBoard((prev) => ({
+          ...prev,
+          elements: prev.elements.filter((e) => e.pageIdx !== pIdx),
+          updatedAt: Date.now(),
+        }));
+      },
+      onMeta: (patch) => {
+        setBoard((prev) => ({
+          ...prev,
+          ...patch,
+          updatedAt: Date.now(),
+        }));
+      },
+      onCursor: (cursor) => {
+        setPeerCursors((prev) => ({ ...prev, [cursor.peerId]: cursor }));
+      },
+    });
+
+    clientRef.current = client;
+    return () => {
+      client.destroy();
+      clientRef.current = null;
+    };
+  }, [roomId, peerId, peerColor]);
+
+  // Clean up stale remote cursors
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const now = Date.now();
+      setPeerCursors((prev) => {
+        let changed = false;
+        const next: Record<string, PeerCursor> = {};
+        for (const [k, v] of Object.entries(prev)) {
+          if (now - v.updatedAt < 5000) next[k] = v;
+          else changed = true;
+        }
+        return changed ? next : prev;
+      });
+    }, 2500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Track fullscreen changes
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  const syncUndoState = () => {
+    setUndoCount(undoStackRef.current.length);
+    setRedoCount(redoStackRef.current.length);
+  };
+
+  const pushUndoEntry = (entry: UndoEntry) => {
+    undoStackRef.current = [...undoStackRef.current.slice(-60), entry];
+    redoStackRef.current = [];
+    syncUndoState();
+  };
+
+  const handleCommitElement = useCallback((el: BoardElement, prev?: BoardElement | null) => {
+    setBoard((cur) => {
+      const exists = cur.elements.some((e) => e.id === el.id);
+      const nextEls = exists
+        ? cur.elements.map((e) => (e.id === el.id ? el : e))
+        : [...cur.elements, el];
+      return { ...cur, elements: nextEls, updatedAt: Date.now() };
+    });
+    if (prev) {
+      // Collapse continuous text drag into one undo entry
+      const last = undoStackRef.current[undoStackRef.current.length - 1];
+      if (last && last.kind === 'update' && last.after.id === el.id) {
+        last.after = el;
+      } else {
+        pushUndoEntry({ kind: 'update', before: prev, after: el });
+      }
+      clientRef.current?.sendUpsertElement(el);
+    } else {
+      pushUndoEntry({ kind: 'add', el });
+      if (el.kind === 'stroke') {
+        clientRef.current?.sendStrokeEnd(el);
+      } else {
+        clientRef.current?.sendUpsertElement(el);
+      }
+    }
+  }, []);
+
+  const handleDeleteElements = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    const removed = boardRef.current.elements.filter((e) => idSet.has(e.id));
+    if (removed.length === 0) return;
+    setBoard((cur) => ({
+      ...cur,
+      elements: cur.elements.filter((e) => !idSet.has(e.id)),
+      updatedAt: Date.now(),
+    }));
+    pushUndoEntry({ kind: 'delete', els: removed });
+    clientRef.current?.sendDeleteElements(ids);
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    const entry = undoStackRef.current.pop();
+    if (!entry) return;
+    redoStackRef.current.push(entry);
+    syncUndoState();
+
+    if (entry.kind === 'add') {
+      setBoard((cur) => ({ ...cur, elements: cur.elements.filter((e) => e.id !== entry.el.id) }));
+      clientRef.current?.sendDeleteElements([entry.el.id]);
+    } else if (entry.kind === 'update') {
+      setBoard((cur) => ({
+        ...cur,
+        elements: cur.elements.map((e) => (e.id === entry.before.id ? entry.before : e)),
+      }));
+      clientRef.current?.sendUpsertElement(entry.before);
+    } else if (entry.kind === 'delete' || entry.kind === 'clear') {
+      setBoard((cur) => ({
+        ...cur,
+        elements: [...cur.elements, ...entry.els],
+      }));
+      for (const el of entry.els) clientRef.current?.sendUpsertElement(el);
+    }
+  }, []);
+
+  const handleRedo = useCallback(() => {
+    const entry = redoStackRef.current.pop();
+    if (!entry) return;
+    undoStackRef.current.push(entry);
+    syncUndoState();
+
+    if (entry.kind === 'add') {
+      setBoard((cur) => ({ ...cur, elements: [...cur.elements, entry.el] }));
+      clientRef.current?.sendUpsertElement(entry.el);
+    } else if (entry.kind === 'update') {
+      setBoard((cur) => ({
+        ...cur,
+        elements: cur.elements.map((e) => (e.id === entry.after.id ? entry.after : e)),
+      }));
+      clientRef.current?.sendUpsertElement(entry.after);
+    } else if (entry.kind === 'delete' || entry.kind === 'clear') {
+      const ids = entry.els.map((e) => e.id);
+      const set = new Set(ids);
+      setBoard((cur) => ({ ...cur, elements: cur.elements.filter((e) => !set.has(e.id)) }));
+      clientRef.current?.sendDeleteElements(ids);
+    }
+  }, []);
+
+  // Keyboard shortcuts on laptop
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) handleRedo();
+        else handleUndo();
+      } else if (e.key.toLowerCase() === 'p') setTool('pen');
+      else if (e.key.toLowerCase() === 'e') setTool('eraser');
+      else if (e.key.toLowerCase() === 'h') setTool('highlighter');
+      else if (e.key.toLowerCase() === 't') setTool('text');
+      else if (e.key.toLowerCase() === 'l') setTool('laser');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [handleUndo, handleRedo]);
+
+  const handleClearPage = () => {
+    const pIdx = board.activePage;
+    const removed = board.elements.filter((e) => e.pageIdx === pIdx);
+    if (removed.length === 0) return;
+    pushUndoEntry({ kind: 'clear', pageIdx: pIdx, els: removed });
+    setBoard((cur) => ({
+      ...cur,
+      elements: cur.elements.filter((e) => e.pageIdx !== pIdx),
+      updatedAt: Date.now(),
+    }));
+    clientRef.current?.sendClearPage(pIdx);
+    emitToast(`Cleared ${curPage.label}. Undo to restore.`, 'info');
+  };
+
+  const handleCyclePaper = () => {
+    const nextPaper = PAPER_ORDER[(PAPER_ORDER.indexOf(curPage.paper) + 1) % PAPER_ORDER.length];
+    const nextPages = board.pages.map((p, i) => (i === board.activePage ? { ...p, paper: nextPaper } : p));
+    setBoard((cur) => ({ ...cur, pages: nextPages }));
+    clientRef.current?.sendMeta({ pages: nextPages });
+  };
+
+  const handleToggleTheme = () => {
+    const nextTheme = board.theme === 'paper' ? 'dark' : 'paper';
+    setBoard((cur) => ({ ...cur, theme: nextTheme }));
+    clientRef.current?.sendMeta({ theme: nextTheme });
+  };
+
+  const handleAddPage = () => {
+    if (board.pages.length >= 20) return;
+    const nextIdx = board.pages.length;
+    const nextPages = [
+      ...board.pages,
+      { id: `pg_${Date.now().toString(36)}`, label: `Page ${nextIdx + 1}`, paper: curPage.paper, question: null },
+    ];
+    setBoard((cur) => ({ ...cur, pages: nextPages, activePage: nextIdx }));
+    clientRef.current?.sendMeta({ pages: nextPages, activePage: nextIdx });
+  };
+
+  const handleSetPage = (idx: number) => {
+    const clamped = Math.max(0, Math.min(board.pages.length - 1, idx));
+    setBoard((cur) => ({ ...cur, activePage: clamped }));
+    clientRef.current?.sendMeta({ activePage: clamped });
+  };
+
+  const handleToggleLock = () => {
+    const next = !board.lockedForGuests;
+    setBoard((cur) => ({ ...cur, lockedForGuests: next, hostPeerId: cur.hostPeerId ?? peerId }));
+    clientRef.current?.sendMeta({ lockedForGuests: next, hostPeerId: board.hostPeerId ?? peerId });
+  };
+
+  const handleExportPng = async () => {
+    const blob = await exportBoardPagePng(board, board.activePage);
+    if (!blob) {
+      emitToast('Could not export image.', 'warning');
+      return;
+    }
+    const fname = `CGL-Board-${roomId}-P${board.activePage + 1}.png`;
+    const file = new File([blob], fname, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] }) && detectDeviceKind() === 'phone') {
+      try {
+        await navigator.share({ files: [file], title: fname });
+        return;
+      } catch {
+        // fallback to download
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    emitToast(`Saved ${fname}`, 'success');
+  };
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void document.documentElement.requestFullscreen?.();
+    }
+  };
+
+  const handleChangeName = (name: string) => {
+    setPeerName(name);
+    savePeerName(name);
+    clientRef.current?.updatePeerMeta(name);
+  };
+
+  const statusColor = status === 'live' ? '#10b981' : status === 'connecting' ? '#f59e0b' : '#fb7185';
+  const isShapeActive = ['line', 'arrow', 'rect', 'circle', 'triangle', 'axes'].includes(tool);
+
+  const shapeTools: Array<{ id: BoardTool; label: string; icon: typeof Minus }> = [
+    { id: 'line', label: 'Line', icon: Minus },
+    { id: 'arrow', label: 'Arrow', icon: ArrowRight },
+    { id: 'rect', label: 'Rect', icon: Square },
+    { id: 'circle', label: 'Circle', icon: Circle },
+    { id: 'triangle', label: 'Triangle', icon: Triangle },
+    { id: 'axes', label: 'X/Y Axes', icon: Grid3X3 },
+  ];
+
+  return (
+    <div
+      className="fixed inset-0 flex flex-col overflow-hidden"
+      style={{ backgroundColor: board.theme === 'dark' ? '#090d16' : '#e2e8f0', color: 'var(--text)' }}
+    >
+      {/* Top Compact Bar */}
+      <header
+        className="z-20 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-2.5 sm:px-4"
+        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+      >
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onExit}
+            aria-label="Back"
+            className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-bold"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            title="Show room code & QR"
+          >
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: statusColor }} aria-hidden="true" />
+            <span className="font-mono tracking-wider">{roomId}</span>
+          </button>
+          <span className="hidden items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold sm:inline-flex" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+            <Users className="h-3 w-3" aria-hidden="true" />
+            {Math.max(1, peers.length)}
+          </span>
+        </div>
+
+        {/* Page Switcher */}
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            disabled={board.activePage === 0}
+            onClick={() => handleSetPage(board.activePage - 1)}
+            aria-label="Previous page"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-md disabled:opacity-35"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <span className="min-w-[44px] text-center text-[11px] font-bold tabular-nums">
+            {board.activePage + 1}/{board.pages.length}
+          </span>
+          <button
+            type="button"
+            disabled={board.activePage >= board.pages.length - 1}
+            onClick={() => handleSetPage(board.activePage + 1)}
+            aria-label="Next page"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-md disabled:opacity-35"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={handleAddPage}
+              aria-label="Add page"
+              title="Add new page"
+              className="btn-subtle inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[11px] font-semibold"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline">Page</span>
+            </button>
+          )}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={handleToggleTheme}
+            aria-label="Toggle board theme"
+            title={board.theme === 'dark' ? 'Switch to white paper' : 'Switch to dark slate'}
+            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+          >
+            {board.theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleExportPng()}
+            aria-label="Export PNG"
+            title="Save page as PNG"
+            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            className="btn-ghost hidden h-8 w-8 items-center justify-center rounded-lg sm:inline-flex"
+          >
+            {isFullscreen ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            aria-label="Share or connect phone"
+            className="btn-cta inline-flex h-8 items-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
+          >
+            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Phone / Share</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Optional Pinned Question Banner (sent from Practice / CBT / Laptop) */}
+      {curPage.question && (
+        <div
+          className="z-10 shrink-0 border-b px-3 py-2 text-xs"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 text-[10.5px] font-bold" style={{ color: 'var(--accent)' }}>
+                <span>
+                  {[curPage.question.subject, curPage.question.topic, curPage.question.questionNo ? `Q${curPage.question.questionNo}` : '']
+                    .filter(Boolean)
+                    .join(' · ') || 'Pinned Question'}
+                </span>
+              </div>
+              {!qCollapsed && (
+                <>
+                  <div className="mt-1 max-h-24 overflow-y-auto text-[12px] font-medium leading-snug sm:text-[13px]">
+                    {renderMathText(curPage.question.prompt)}
+                  </div>
+                  {curPage.question.opts && curPage.question.opts.length > 0 && (
+                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {curPage.question.opts.map((o, i) => (
+                        <span key={i}>
+                          <strong className="mr-1">({String.fromCharCode(65 + i)})</strong>
+                          {renderMathText(o)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setQCollapsed((v) => !v)}
+                className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded"
+                aria-label={qCollapsed ? 'Expand question' : 'Collapse question'}
+              >
+                {qCollapsed ? <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" /> : <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />}
+              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextPages = board.pages.map((p, i) => (i === board.activePage ? { ...p, question: null } : p));
+                    setBoard((cur) => ({ ...cur, pages: nextPages }));
+                    clientRef.current?.sendMeta({ pages: nextPages });
+                  }}
+                  className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded"
+                  aria-label="Remove pinned question"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Read-only Guest Notice */}
+      {readOnly && (
+        <div
+          className="z-10 flex shrink-0 items-center justify-center gap-2 border-b px-3 py-1 text-[11px] font-semibold"
+          style={{ backgroundColor: 'var(--warning-bg)', borderColor: 'var(--warning-border)', color: 'var(--warning)' }}
+        >
+          View-only mode — host paused guest editing. Pinch/drag to pan &amp; zoom.
+        </div>
+      )}
+
+      {/* Main Interactive Canvas */}
+      <div className="relative min-h-0 flex-1">
+        <WhiteboardCanvas
+          pageIdx={board.activePage}
+          paper={curPage.paper}
+          theme={board.theme}
+          elements={board.elements}
+          remoteDrafts={remoteDrafts}
+          peerCursors={peerCursors}
+          tool={tool}
+          color={activeColor}
+          strokeWidth={strokeWidth}
+          textSize={textSize}
+          authorId={peerId}
+          palmReject={palmReject}
+          readOnly={readOnly}
+          onStylusDetected={() => {
+            if (!stylusSeen) {
+              setStylusSeen(true);
+              setPalmReject(true);
+              emitToast('Stylus detected — Palm rejection turned ON.', 'info');
+            }
+          }}
+          onStrokeStart={(draft) => clientRef.current?.sendStrokeStart(draft)}
+          onStrokeChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendStrokeChunk(id, pts)}
+          onCommitElement={handleCommitElement}
+          onDeleteElements={handleDeleteElements}
+          onCursor={(x, y, laser) => clientRef.current?.sendCursor(x, y, board.activePage, laser)}
+          onZoomChange={setZoom}
+          resetViewSignal={resetViewSignal}
+          fitContentSignal={fitContentSignal}
+          zoomStepSignal={zoomStepSignal}
+        />
+
+        {/* Floating Infinite Canvas Zoom & Recenter HUD */}
+        <div
+          className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-0.5 rounded-full border p-0.5 shadow-sm"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+          aria-label="Canvas zoom controls"
+        >
+          <button
+            type="button"
+            onClick={() => setZoomStepSignal((s) => ({ n: s.n + 1, factor: 0.8 }))}
+            aria-label="Zoom out"
+            title="Zoom out"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full"
+          >
+            <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setResetViewSignal((n) => n + 1)}
+            title="Reset zoom & return to origin (0, 0)"
+            className="min-w-[44px] rounded-full px-1.5 py-1 text-[10.5px] font-bold tabular-nums hover:opacity-80"
+            style={{ color: 'var(--text)' }}
+          >
+            {Math.round(zoom * 100)}%
+          </button>
+          <button
+            type="button"
+            onClick={() => setZoomStepSignal((s) => ({ n: s.n + 1, factor: 1.25 }))}
+            aria-label="Zoom in"
+            title="Zoom in"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setFitContentSignal((n) => n + 1)}
+            title="Fit all strokes into view"
+            className="btn-ghost inline-flex h-7 items-center rounded-full px-2 text-[10.5px] font-semibold"
+          >
+            Fit
+          </button>
+        </div>
+
+        {/* Subtle Lobby Shortcut on Bottom-Left */}
+        <button
+          type="button"
+          onClick={onSwitchLobby}
+          className="absolute left-2.5 top-2.5 z-10 hidden items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-semibold opacity-75 transition-opacity hover:opacity-100 md:inline-flex"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+        >
+          <Share2 className="h-3 w-3" aria-hidden="true" />
+          Rooms
+        </button>
+
+        {/* Palm Rejection Pill (Phone/Tablet) */}
+        {!readOnly && (
+          <button
+            type="button"
+            onClick={() => setPalmReject((v) => !v)}
+            aria-pressed={palmReject}
+            title="When ON: stylus draws, single finger pans screen (stops palm dots)"
+            className="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-bold shadow-sm transition-colors"
+            style={{
+              backgroundColor: palmReject ? '#2563eb' : 'var(--surface)',
+              borderColor: palmReject ? '#2563eb' : 'var(--border-strong)',
+              color: palmReject ? '#ffffff' : 'var(--text-secondary)',
+            }}
+          >
+            <Hand className="h-3 w-3" aria-hidden="true" />
+            {palmReject ? 'Palm Lock ON' : 'Palm Lock'}
+          </button>
+        )}
+
+        {/* Shape Picker Popover */}
+        {shapesOpen && !readOnly && (
+          <div
+            className="absolute bottom-[4.7rem] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-xl border p-1.5 shadow-xl"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+          >
+            {shapeTools.map((sh) => {
+              const active = tool === sh.id;
+              return (
+                <button
+                  key={sh.id}
+                  type="button"
+                  onClick={() => {
+                    setTool(sh.id);
+                    setShapesOpen(false);
+                  }}
+                  className="inline-flex h-9 w-9 flex-col items-center justify-center rounded-lg text-[9px] font-semibold"
+                  style={{
+                    backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
+                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                  title={sh.label}
+                  aria-label={sh.label}
+                >
+                  <sh.icon className="h-4 w-4" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Floating Stylus Toolbar */}
+      {!readOnly && (
+        <footer
+          className="z-20 shrink-0 border-t px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto no-scrollbar sm:gap-3">
+            {/* Core Tools */}
+            <div className="flex shrink-0 items-center gap-1">
+              {(
+                [
+                  { id: 'pen', label: 'Pen', icon: PenTool },
+                  { id: 'highlighter', label: 'Mark', icon: Highlighter },
+                  { id: 'eraser', label: 'Erase', icon: Eraser },
+                  { id: 'text', label: 'Text', icon: Type },
+                  { id: 'laser', label: 'Laser', icon: Sparkles },
+                  { id: 'pan', label: 'Pan', icon: Hand },
+                ] as const
+              ).map((t) => {
+                const active = tool === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-label={t.label}
+                    aria-pressed={active}
+                    onClick={() => {
+                      setTool(t.id);
+                      setShapesOpen(false);
+                    }}
+                    className="inline-flex h-9 min-w-[38px] items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-semibold transition-colors"
+                    style={{
+                      backgroundColor: active ? '#2563eb' : 'var(--surface-2)',
+                      borderColor: active ? '#2563eb' : 'transparent',
+                      color: active ? '#ffffff' : 'var(--text-secondary)',
+                    }}
+                  >
+                    <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="hidden xl:inline">{t.label}</span>
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                aria-label="Shapes"
+                aria-pressed={isShapeActive || shapesOpen}
+                onClick={() => setShapesOpen((v) => !v)}
+                className="inline-flex h-9 min-w-[38px] items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-semibold"
+                style={{
+                  backgroundColor: isShapeActive || shapesOpen ? '#2563eb' : 'var(--surface-2)',
+                  borderColor: isShapeActive || shapesOpen ? '#2563eb' : 'transparent',
+                  color: isShapeActive || shapesOpen ? '#ffffff' : 'var(--text-secondary)',
+                }}
+              >
+                <Triangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="hidden xl:inline">Shape</span>
+              </button>
+            </div>
+
+            {/* Colors & Widths */}
+            <div className="flex shrink-0 items-center gap-1.5 border-l pl-2" style={{ borderColor: 'var(--border)' }}>
+              {palette.map((c, idx) => {
+                const active = inkIdx === idx && tool !== 'eraser' && tool !== 'pan';
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-label={`Color ${idx + 1}`}
+                    onClick={() => {
+                      setInkIdx(idx);
+                      if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
+                    }}
+                    className="h-6 w-6 rounded-full border-2 transition-transform"
+                    style={{
+                      backgroundColor: c,
+                      borderColor: active ? '#2563eb' : 'var(--border-strong)',
+                      transform: active ? 'scale(1.18)' : undefined,
+                    }}
+                  />
+                );
+              })}
+              <span className="mx-0.5 h-5 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+              {WIDTH_PRESETS.map((w) => {
+                const active = strokeWidth === w;
+                return (
+                  <button
+                    key={w}
+                    type="button"
+                    aria-label={`Stroke width ${w}`}
+                    onClick={() => setStrokeWidth(w)}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border"
+                    style={{
+                      borderColor: active ? '#2563eb' : 'transparent',
+                      backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
+                    }}
+                  >
+                    <span className="rounded-full" style={{ width: w + 4, height: w + 4, backgroundColor: 'var(--text)' }} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Paper / Undo / Redo / Clear */}
+            <div className="flex shrink-0 items-center gap-1 border-l pl-2" style={{ borderColor: 'var(--border)' }}>
+              <button
+                type="button"
+                onClick={handleCyclePaper}
+                title="Cycle paper grid"
+                className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold capitalize"
+              >
+                <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
+                {curPage.paper}
+              </button>
+              <button
+                type="button"
+                disabled={undoCount === 0}
+                onClick={handleUndo}
+                aria-label="Undo"
+                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+              >
+                <Undo2 className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                disabled={redoCount === 0}
+                onClick={handleRedo}
+                aria-label="Redo"
+                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+              >
+                <Redo2 className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleClearPage}
+                aria-label="Clear page"
+                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                style={{ color: 'var(--danger)' }}
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </footer>
+      )}
+
+      <BoardShareModal
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        roomId={roomId}
+        peers={peers}
+        lockedForGuests={board.lockedForGuests}
+        isHost={isHost}
+        onToggleLock={handleToggleLock}
+        peerName={peerName}
+        onChangeName={handleChangeName}
+      />
+    </div>
+  );
+}

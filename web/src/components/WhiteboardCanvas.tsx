@@ -1,0 +1,905 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Check, Trash2, X } from 'lucide-react';
+import {
+  MATH_QUICK_SYMBOLS,
+  WORLD_LIMIT,
+  drawBoardElement,
+  drawInfinitePaperBackground,
+  drawShape,
+  drawStroke,
+  getElementsBounds,
+  hitTestElement,
+  makeElementId,
+  type BoardElement,
+  type BoardPaper,
+  type BoardPoint,
+  type BoardShapeEl,
+  type BoardStrokeEl,
+  type BoardTextEl,
+  type BoardTheme,
+  type BoardTool,
+  type LiveStrokeDraft,
+  type PeerCursor,
+} from '@/lib/whiteboardSync';
+
+interface LaserPoint {
+  x: number;
+  y: number;
+  color: string;
+  ts: number;
+}
+
+interface TextEditorState {
+  id?: string;
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  size: number;
+}
+
+export interface WhiteboardCanvasProps {
+  pageIdx: number;
+  paper: BoardPaper;
+  theme: BoardTheme;
+  elements: BoardElement[];
+  remoteDrafts: Record<string, LiveStrokeDraft>;
+  peerCursors: Record<string, PeerCursor>;
+  tool: BoardTool;
+  color: string;
+  strokeWidth: number;
+  textSize: number;
+  authorId: string;
+  palmReject: boolean;
+  readOnly?: boolean;
+  compact?: boolean;
+  onStylusDetected?: () => void;
+  onStrokeStart?: (draft: LiveStrokeDraft) => void;
+  onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
+  onCommitElement?: (el: BoardElement, prev?: BoardElement | null) => void;
+  onDeleteElements?: (ids: string[]) => void;
+  onCursor?: (x: number, y: number, laser: boolean) => void;
+  onZoomChange?: (zoom: number) => void;
+  onCameraChange?: (cam: { x: number; y: number; zoom: number }) => void;
+  resetViewSignal?: number;
+  fitContentSignal?: number;
+  zoomStepSignal?: { n: number; factor: number };
+}
+
+const MIN_ZOOM = 0.2;
+const MAX_ZOOM = 4.0;
+
+/**
+ * Infinite collaborative 2D canvas:
+ * World coordinate `(x, y)` is shared across phone, tablet, and laptop so strokes always align.
+ * `cam = { x, y }` holds the world point currently at the viewport center.
+ */
+export function WhiteboardCanvas({
+  pageIdx,
+  paper,
+  theme,
+  elements,
+  remoteDrafts,
+  peerCursors,
+  tool,
+  color,
+  strokeWidth,
+  textSize,
+  authorId,
+  palmReject,
+  readOnly = false,
+  compact = false,
+  onStylusDetected,
+  onStrokeStart,
+  onStrokeChunk,
+  onCommitElement,
+  onDeleteElements,
+  onCursor,
+  onZoomChange,
+  onCameraChange,
+  resetViewSignal = 0,
+  fitContentSignal = 0,
+  zoomStepSignal,
+}: WhiteboardCanvasProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [boxSize, setBoxSize] = useState<{ w: number; h: number }>({ w: 800, h: 500 });
+
+  // World camera: center coordinate (x, y) + zoom scale
+  const [cam, setCam] = useState<{ x: number; y: number; zoom: number }>({
+    x: 0,
+    y: 0,
+    zoom: compact ? 0.52 : 1,
+  });
+  const camRef = useRef(cam);
+  camRef.current = cam;
+
+  // Text editor overlay
+  const [textEditor, setTextEditor] = useState<TextEditorState | null>(null);
+  const textInputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // Spacebar temporary pan on laptops
+  const spaceDownRef = useRef(false);
+
+  // Active interaction refs
+  const activeStrokeRef = useRef<LiveStrokeDraft | null>(null);
+  const pendingChunkRef = useRef<BoardPoint[]>([]);
+  const lastChunkAtRef = useRef(0);
+  const activeShapeRef = useRef<{ shape: BoardShapeEl['shape']; x1: number; y1: number; x2: number; y2: number } | null>(null);
+  const erasingRef = useRef<{ active: boolean; pointerId: number; erased: Set<string> }>({
+    active: false,
+    pointerId: -1,
+    erased: new Set(),
+  });
+  const panDragRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    sx: number;
+    sy: number;
+    camX: number;
+    camY: number;
+  }>({ active: false, pointerId: -1, sx: 0, sy: 0, camX: 0, camY: 0 });
+  const touchPtsRef = useRef(new Map<number, { x: number; y: number }>());
+  const pinchRef = useRef<{
+    dist: number;
+    wx: number;
+    wy: number;
+    zoom: number;
+  } | null>(null);
+  const draggingTextRef = useRef<{ el: BoardTextEl; ox: number; oy: number; pointerId: number; moved: boolean } | null>(null);
+  const laserTrailRef = useRef<LaserPoint[]>([]);
+  const rafLaserRef = useRef(0);
+
+  const elementsRef = useRef(elements);
+  elementsRef.current = elements;
+  const remoteDraftsRef = useRef(remoteDrafts);
+  remoteDraftsRef.current = remoteDrafts;
+  const peerCursorsRef = useRef(peerCursors);
+  peerCursorsRef.current = peerCursors;
+  const pageIdxRef = useRef(pageIdx);
+  pageIdxRef.current = pageIdx;
+
+  const updateCam = useCallback(
+    (next: { x: number; y: number; zoom: number }) => {
+      const clamped = {
+        x: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.x)),
+        y: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.y)),
+        zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next.zoom)),
+      };
+      setCam(clamped);
+      camRef.current = clamped;
+      onZoomChange?.(clamped.zoom);
+      onCameraChange?.(clamped);
+    },
+    [onZoomChange, onCameraChange]
+  );
+
+  // Measure container cleanly
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 10 && r.height > 10) setBoxSize({ w: r.width, h: r.height });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Spacebar temporary pan tool for laptop users
+  useEffect(() => {
+    const onDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.code === 'Space' && !e.repeat) spaceDownRef.current = true;
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space') spaceDownRef.current = false;
+    };
+    window.addEventListener('keydown', onDown);
+    window.addEventListener('keyup', onUp);
+    return () => {
+      window.removeEventListener('keydown', onDown);
+      window.removeEventListener('keyup', onUp);
+    };
+  }, []);
+
+  // Reset camera to origin (0,0) at 100%
+  useEffect(() => {
+    if (resetViewSignal === 0) return;
+    updateCam({ x: 0, y: 0, zoom: compact ? 0.55 : 1 });
+  }, [resetViewSignal, compact, updateCam]);
+
+  // Fit all drawn elements on current page cleanly into viewport
+  useEffect(() => {
+    if (fitContentSignal === 0) return;
+    const b = getElementsBounds(elementsRef.current, pageIdxRef.current);
+    if (!b) {
+      updateCam({ x: 0, y: 0, zoom: compact ? 0.55 : 1 });
+      return;
+    }
+    const pad = 100;
+    const bw = Math.max(200, b.maxX - b.minX + pad * 2);
+    const bh = Math.max(150, b.maxY - b.minY + pad * 2);
+    const z = Math.max(MIN_ZOOM, Math.min(2.2, Math.min(boxSize.w / bw, boxSize.h / bh)));
+    updateCam({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, zoom: z });
+  }, [fitContentSignal, boxSize.w, boxSize.h, compact, updateCam]);
+
+  // Toolbar zoom +/- button step
+  useEffect(() => {
+    if (!zoomStepSignal || zoomStepSignal.n === 0) return;
+    const c = camRef.current;
+    updateCam({ x: c.x, y: c.y, zoom: c.zoom * zoomStepSignal.factor });
+  }, [zoomStepSignal, updateCam]);
+
+  const clientToBoard = useCallback(
+    (clientX: number, clientY: number): { x: number; y: number } => {
+      const el = wrapRef.current;
+      if (!el) return { x: 0, y: 0 };
+      const r = el.getBoundingClientRect();
+      const sx = clientX - r.left;
+      const sy = clientY - r.top;
+      const c = camRef.current;
+      return {
+        x: c.x + (sx - boxSize.w / 2) / c.zoom,
+        y: c.y + (sy - boxSize.h / 2) / c.zoom,
+      };
+    },
+    [boxSize.w, boxSize.h]
+  );
+
+  const boardToScreen = useCallback(
+    (bx: number, by: number): { x: number; y: number } => ({
+      x: (bx - cam.x) * cam.zoom + boxSize.w / 2,
+      y: (by - cam.y) * cam.zoom + boxSize.h / 2,
+    }),
+    [boxSize.w, boxSize.h, cam]
+  );
+
+  useEffect(() => {
+    if (textEditor) window.setTimeout(() => textInputRef.current?.focus(), 20);
+  }, [textEditor?.id, textEditor?.x, textEditor?.y]);
+
+  useEffect(() => {
+    const now = Date.now();
+    for (const c of Object.values(peerCursors)) {
+      if (c.laser && c.pageIdx === pageIdx && now - c.updatedAt < 250) {
+        laserTrailRef.current.push({ x: c.x, y: c.y, color: c.color, ts: now });
+      }
+    }
+  }, [peerCursors, pageIdx]);
+
+  // Infinite Canvas 2D Render
+  const render = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.max(1, Math.round(boxSize.w * dpr));
+    const targetH = Math.max(1, Math.round(boxSize.h * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const c = camRef.current;
+    const left = c.x - boxSize.w / 2 / c.zoom;
+    const top = c.y - boxSize.h / 2 / c.zoom;
+    const right = c.x + boxSize.w / 2 / c.zoom;
+    const bottom = c.y + boxSize.h / 2 / c.zoom;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.save();
+    ctx.translate(boxSize.w / 2, boxSize.h / 2);
+    ctx.scale(c.zoom, c.zoom);
+    ctx.translate(-c.x, -c.y);
+
+    // Seamless infinite paper pattern
+    drawInfinitePaperBackground(ctx, paper, theme, left, top, right, bottom, c.zoom);
+
+    // Subtle origin crosshair (0,0) on non-axes papers when visible so users feel anchored
+    if (paper !== 'axes' && left <= 20 && right >= -20 && top <= 20 && bottom >= -20) {
+      ctx.save();
+      ctx.strokeStyle = theme === 'dark' ? 'rgba(148,163,184,0.35)' : 'rgba(15,23,42,0.22)';
+      ctx.lineWidth = Math.max(1, 1.5 / c.zoom);
+      const r = 10 / c.zoom;
+      ctx.beginPath();
+      ctx.moveTo(-r, 0);
+      ctx.lineTo(r, 0);
+      ctx.moveTo(0, -r);
+      ctx.lineTo(0, r);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Committed elements on this page
+    const pIdx = pageIdxRef.current;
+    const els = elementsRef.current;
+    for (let i = 0; i < els.length; i++) {
+      if (els[i].pageIdx === pIdx) drawBoardElement(ctx, els[i]);
+    }
+
+    // Remote live strokes in progress
+    for (const draft of Object.values(remoteDraftsRef.current)) {
+      if (draft.pageIdx === pIdx) {
+        drawStroke(ctx, draft.pts, draft.color, draft.width, draft.tool);
+      }
+    }
+
+    // Local active stroke
+    const localDraft = activeStrokeRef.current;
+    if (localDraft && localDraft.pageIdx === pIdx) {
+      drawStroke(ctx, localDraft.pts, localDraft.color, localDraft.width, localDraft.tool);
+    }
+
+    // Local active shape preview
+    const sh = activeShapeRef.current;
+    if (sh) {
+      drawShape(ctx, {
+        shape: sh.shape,
+        color,
+        width: strokeWidth / Math.max(0.5, Math.min(1.5, c.zoom)),
+        x1: sh.x1,
+        y1: sh.y1,
+        x2: sh.x2,
+        y2: sh.y2,
+      });
+    }
+
+    // Fading laser trails
+    const now = Date.now();
+    const trail = laserTrailRef.current;
+    let aliveCount = 0;
+    for (let i = 0; i < trail.length; i++) {
+      const pt = trail[i];
+      const age = now - pt.ts;
+      if (age < 720) {
+        trail[aliveCount++] = pt;
+        const alpha = 1 - age / 720;
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.85;
+        ctx.fillStyle = pt.color;
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = 14 / c.zoom;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, (4 + alpha * 6) / Math.max(0.5, c.zoom), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    trail.length = aliveCount;
+
+    // Peer cursors (screen-constant size)
+    for (const cur of Object.values(peerCursorsRef.current)) {
+      if (cur.pageIdx !== pIdx || now - cur.updatedAt > 4500) continue;
+      const invZ = 1 / Math.max(0.35, c.zoom);
+      ctx.save();
+      ctx.fillStyle = cur.color;
+      ctx.beginPath();
+      ctx.arc(cur.x, cur.y, (cur.laser ? 9 : 6) * invZ, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2 * invZ;
+      ctx.stroke();
+
+      if (!compact) {
+        ctx.font = `700 ${Math.round(13 * invZ)}px Inter, system-ui, sans-serif`;
+        const label = cur.name.slice(0, 14);
+        const tw = ctx.measureText(label).width;
+        const bx = cur.x + 10 * invZ;
+        const by = cur.y - 26 * invZ;
+        ctx.fillStyle = cur.color;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw + 14 * invZ, 22 * invZ, 7 * invZ);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, bx + 7 * invZ, by + 11 * invZ);
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    if (trail.length > 0) {
+      cancelAnimationFrame(rafLaserRef.current);
+      rafLaserRef.current = requestAnimationFrame(render);
+    }
+  }, [boxSize, theme, paper, color, strokeWidth, compact]);
+
+  useEffect(() => {
+    render();
+    return () => cancelAnimationFrame(rafLaserRef.current);
+  }, [render, elements, remoteDrafts, peerCursors, cam, pageIdx]);
+
+  // Smooth wheel pan + Ctrl/Pinch zoom centered on cursor (Excalidraw style!)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const c = camRef.current;
+      if (e.ctrlKey || e.metaKey) {
+        const rect = el.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const wx = c.x + (sx - boxSize.w / 2) / c.zoom;
+        const wy = c.y + (sy - boxSize.h / 2) / c.zoom;
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        const nextZ = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, c.zoom * factor));
+        updateCam({
+          x: wx - (sx - boxSize.w / 2) / nextZ,
+          y: wy - (sy - boxSize.h / 2) / nextZ,
+          zoom: nextZ,
+        });
+      } else {
+        // Pan freely in any direction with trackpad / wheel
+        updateCam({
+          x: c.x + (e.shiftKey ? e.deltaY : e.deltaX) / c.zoom,
+          y: c.y + (e.shiftKey ? 0 : e.deltaY) / c.zoom,
+          zoom: c.zoom,
+        });
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [boxSize.w, boxSize.h, updateCam]);
+
+  const flushStrokeChunk = (force = false) => {
+    const draft = activeStrokeRef.current;
+    if (!draft || pendingChunkRef.current.length === 0) return;
+    const now = Date.now();
+    if (!force && now - lastChunkAtRef.current < 36 && pendingChunkRef.current.length < 6) return;
+    lastChunkAtRef.current = now;
+    const chunk = pendingChunkRef.current;
+    pendingChunkRef.current = [];
+    onStrokeChunk?.(draft.id, chunk);
+  };
+
+  const commitTextEditor = () => {
+    if (!textEditor) return;
+    const trimmed = textEditor.text.trim();
+    if (trimmed) {
+      const existing = textEditor.id
+        ? elements.find((e) => e.id === textEditor.id && e.kind === 'text') ?? null
+        : null;
+      const el: BoardTextEl = {
+        kind: 'text',
+        id: textEditor.id ?? makeElementId(),
+        pageIdx,
+        authorId,
+        createdAt: Date.now(),
+        x: textEditor.x,
+        y: textEditor.y,
+        text: trimmed,
+        color: textEditor.color,
+        size: textEditor.size,
+      };
+      onCommitElement?.(el, existing);
+    } else if (textEditor.id) {
+      onDeleteElements?.([textEditor.id]);
+    }
+    setTextEditor(null);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'pen') onStylusDetected?.();
+
+    if (e.pointerType === 'touch') {
+      touchPtsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touchPtsRef.current.size === 2) {
+        activeStrokeRef.current = null;
+        activeShapeRef.current = null;
+        const pts = Array.from(touchPtsRef.current.values());
+        const cx = (pts[0].x + pts[1].x) / 2;
+        const cy = (pts[0].y + pts[1].y) / 2;
+        const worldMid = clientToBoard(cx, cy);
+        pinchRef.current = {
+          dist: Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)),
+          wx: worldMid.x,
+          wy: worldMid.y,
+          zoom: camRef.current.zoom,
+        };
+        return;
+      }
+      // Palm rejection: single finger pans infinitely while stylus draws
+      if (palmReject && tool !== 'pan' && tool !== 'text' && !readOnly) {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        panDragRef.current = {
+          active: true,
+          pointerId: e.pointerId,
+          sx: e.clientX,
+          sy: e.clientY,
+          camX: camRef.current.x,
+          camY: camRef.current.y,
+        };
+        return;
+      }
+    }
+
+    if (textEditor) {
+      commitTextEditor();
+      return;
+    }
+
+    // Pan tool, read-only, Space+drag, or middle-button drags canvas infinitely
+    if (readOnly || tool === 'pan' || spaceDownRef.current || e.button === 1) {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      panDragRef.current = {
+        active: true,
+        pointerId: e.pointerId,
+        sx: e.clientX,
+        sy: e.clientY,
+        camX: camRef.current.x,
+        camY: camRef.current.y,
+      };
+      return;
+    }
+
+    const pt = clientToBoard(e.clientX, e.clientY);
+
+    if (tool === 'laser') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      laserTrailRef.current.push({ x: pt.x, y: pt.y, color: '#ef4444', ts: Date.now() });
+      onCursor?.(pt.x, pt.y, true);
+      render();
+      return;
+    }
+
+    if (tool === 'text') {
+      const hitText = [...elements]
+        .reverse()
+        .find((el): el is BoardTextEl => el.kind === 'text' && el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, 16 / Math.max(0.4, camRef.current.zoom)));
+      if (hitText) {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        draggingTextRef.current = {
+          el: hitText,
+          ox: pt.x - hitText.x,
+          oy: pt.y - hitText.y,
+          pointerId: e.pointerId,
+          moved: false,
+        };
+        return;
+      }
+      setTextEditor({
+        x: pt.x,
+        y: pt.y,
+        text: '',
+        color,
+        size: textSize,
+      });
+      return;
+    }
+
+    if (tool === 'eraser') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      erasingRef.current = { active: true, pointerId: e.pointerId, erased: new Set() };
+      const tol = 26 / Math.max(0.35, camRef.current.zoom);
+      const hits = elements
+        .filter((el) => el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, tol))
+        .map((el) => el.id);
+      if (hits.length > 0) {
+        const lastId = hits[hits.length - 1];
+        erasingRef.current.erased.add(lastId);
+        onDeleteElements?.([lastId]);
+      }
+      return;
+    }
+
+    if (tool === 'pen' || tool === 'highlighter') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const pVal = e.pointerType === 'pen' && e.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, e.pressure)) * 100) : undefined;
+      const firstPt: BoardPoint = pVal !== undefined
+        ? [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10, pVal]
+        : [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
+      const worldWidth = (tool === 'highlighter' ? Math.max(22, strokeWidth * 5) : strokeWidth) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
+      const draft: LiveStrokeDraft = {
+        id: makeElementId(),
+        pageIdx,
+        authorId,
+        tool,
+        color,
+        width: Math.round(worldWidth * 10) / 10,
+        pts: [firstPt],
+      };
+      activeStrokeRef.current = draft;
+      pendingChunkRef.current = [];
+      lastChunkAtRef.current = Date.now();
+      onStrokeStart?.(draft);
+      render();
+      return;
+    }
+
+    // Geometric shape tool
+    e.currentTarget.setPointerCapture(e.pointerId);
+    activeShapeRef.current = { shape: tool, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+    render();
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'touch' && touchPtsRef.current.has(e.pointerId)) {
+      touchPtsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touchPtsRef.current.size === 2 && pinchRef.current && wrapRef.current) {
+        const pts = Array.from(touchPtsRef.current.values());
+        const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        const cx = (pts[0].x + pts[1].x) / 2;
+        const cy = (pts[0].y + pts[1].y) / 2;
+        const rect = wrapRef.current.getBoundingClientRect();
+        const sx = cx - rect.left;
+        const sy = cy - rect.top;
+        const nextZ = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchRef.current.zoom * (dist / pinchRef.current.dist)));
+        updateCam({
+          x: pinchRef.current.wx - (sx - boxSize.w / 2) / nextZ,
+          y: pinchRef.current.wy - (sy - boxSize.h / 2) / nextZ,
+          zoom: nextZ,
+        });
+        return;
+      }
+    }
+
+    if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
+      const z = camRef.current.zoom;
+      updateCam({
+        x: panDragRef.current.camX - (e.clientX - panDragRef.current.sx) / z,
+        y: panDragRef.current.camY - (e.clientY - panDragRef.current.sy) / z,
+        zoom: z,
+      });
+      return;
+    }
+
+    const pt = clientToBoard(e.clientX, e.clientY);
+
+    if (draggingTextRef.current && draggingTextRef.current.pointerId === e.pointerId) {
+      const d = draggingTextRef.current;
+      const nx = pt.x - d.ox;
+      const ny = pt.y - d.oy;
+      if (Math.hypot(nx - d.el.x, ny - d.el.y) > 4 / Math.max(0.4, camRef.current.zoom)) d.moved = true;
+      if (d.moved) {
+        onCommitElement?.({ ...d.el, x: nx, y: ny }, d.el);
+      }
+      return;
+    }
+
+    if (tool === 'laser' && e.buttons > 0 && !readOnly) {
+      laserTrailRef.current.push({ x: pt.x, y: pt.y, color: '#ef4444', ts: Date.now() });
+      onCursor?.(pt.x, pt.y, true);
+      render();
+      return;
+    }
+
+    if (!readOnly) onCursor?.(pt.x, pt.y, false);
+
+    if (erasingRef.current.active && erasingRef.current.pointerId === e.pointerId) {
+      const tol = 28 / Math.max(0.35, camRef.current.zoom);
+      const hits = elements
+        .filter((el) => el.pageIdx === pageIdx && !erasingRef.current.erased.has(el.id) && hitTestElement(el, pt.x, pt.y, tol))
+        .map((el) => el.id);
+      if (hits.length > 0) {
+        hits.forEach((id) => erasingRef.current.erased.add(id));
+        onDeleteElements?.(hits);
+      }
+      return;
+    }
+
+    if (activeStrokeRef.current) {
+      const draft = activeStrokeRef.current;
+      const last = draft.pts[draft.pts.length - 1];
+      if (last && Math.hypot(pt.x - last[0], pt.y - last[1]) < 1.6 / Math.max(0.5, camRef.current.zoom)) return;
+      if (draft.pts.length >= 880) return;
+      const pVal = e.pointerType === 'pen' && e.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, e.pressure)) * 100) : undefined;
+      const nextPt: BoardPoint = pVal !== undefined
+        ? [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10, pVal]
+        : [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
+      draft.pts.push(nextPt);
+      pendingChunkRef.current.push(nextPt);
+      flushStrokeChunk(false);
+      render();
+      return;
+    }
+
+    if (activeShapeRef.current) {
+      activeShapeRef.current.x2 = pt.x;
+      activeShapeRef.current.y2 = pt.y;
+      render();
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'touch') {
+      touchPtsRef.current.delete(e.pointerId);
+      if (touchPtsRef.current.size < 2) pinchRef.current = null;
+    }
+
+    if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
+      panDragRef.current.active = false;
+      return;
+    }
+
+    if (draggingTextRef.current && draggingTextRef.current.pointerId === e.pointerId) {
+      const d = draggingTextRef.current;
+      draggingTextRef.current = null;
+      if (!d.moved) {
+        setTextEditor({
+          id: d.el.id,
+          x: d.el.x,
+          y: d.el.y,
+          text: d.el.text,
+          color: d.el.color,
+          size: d.el.size,
+        });
+      }
+      return;
+    }
+
+    if (erasingRef.current.active && erasingRef.current.pointerId === e.pointerId) {
+      erasingRef.current.active = false;
+      return;
+    }
+
+    if (activeStrokeRef.current) {
+      flushStrokeChunk(true);
+      const draft = activeStrokeRef.current;
+      activeStrokeRef.current = null;
+      const el: BoardStrokeEl = {
+        kind: 'stroke',
+        id: draft.id,
+        pageIdx: draft.pageIdx,
+        authorId: draft.authorId,
+        createdAt: Date.now(),
+        tool: draft.tool,
+        color: draft.color,
+        width: draft.width,
+        pts: draft.pts,
+      };
+      onCommitElement?.(el, null);
+      render();
+      return;
+    }
+
+    if (activeShapeRef.current) {
+      const s = activeShapeRef.current;
+      activeShapeRef.current = null;
+      if (Math.hypot(s.x2 - s.x1, s.y2 - s.y1) > 4 / Math.max(0.4, camRef.current.zoom)) {
+        const el: BoardShapeEl = {
+          kind: 'shape',
+          id: makeElementId(),
+          pageIdx,
+          authorId,
+          createdAt: Date.now(),
+          shape: s.shape,
+          color,
+          width: Math.round((strokeWidth / Math.max(0.5, Math.min(1.6, camRef.current.zoom))) * 10) / 10,
+          x1: s.x1,
+          y1: s.y1,
+          x2: s.x2,
+          y2: s.y2,
+        };
+        onCommitElement?.(el, null);
+      }
+      render();
+    }
+  };
+
+  const editorScreenPos = textEditor ? boardToScreen(textEditor.x, textEditor.y) : null;
+  const cursorClass =
+    readOnly || tool === 'pan'
+      ? 'cursor-grab active:cursor-grabbing'
+      : tool === 'text'
+        ? 'cursor-text'
+        : tool === 'eraser'
+          ? 'cursor-cell'
+          : 'cursor-crosshair';
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative h-full w-full overflow-hidden select-none"
+      style={{ touchAction: 'none' }}
+    >
+      <canvas
+        ref={canvasRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        className={`block h-full w-full touch-none select-none ${cursorClass}`}
+        aria-label="Infinite collaborative whiteboard canvas"
+      />
+
+      {/* Inline Floating Text Editor with Math Quick-Insert */}
+      {textEditor && editorScreenPos && (
+        <div
+          className="absolute z-30 w-[min(320px,90vw)] rounded-xl border p-2.5 shadow-2xl"
+          style={{
+            left: Math.max(8, Math.min(boxSize.w - Math.min(320, boxSize.w - 16) - 8, editorScreenPos.x)),
+            top: Math.max(8, Math.min(boxSize.h - 170, editorScreenPos.y)),
+            backgroundColor: 'var(--surface)',
+            borderColor: 'var(--border-strong)',
+            color: 'var(--text)',
+          }}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <textarea
+            ref={textInputRef}
+            value={textEditor.text}
+            onChange={(e) => setTextEditor({ ...textEditor, text: e.target.value })}
+            onKeyDown={(e) => {
+              e.stopPropagation();
+              if (e.key === 'Escape') setTextEditor(null);
+              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) commitTextEditor();
+            }}
+            rows={3}
+            placeholder="Type formula, note or step…"
+            className="w-full resize-none rounded-lg border px-2.5 py-1.5 text-sm font-semibold outline-none"
+            style={{
+              backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
+              borderColor: 'var(--border)',
+              color: textEditor.color,
+            }}
+          />
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {MATH_QUICK_SYMBOLS.map((sym) => (
+              <button
+                key={sym}
+                type="button"
+                onClick={() => {
+                  setTextEditor((cur) => (cur ? { ...cur, text: cur.text + sym } : cur));
+                  textInputRef.current?.focus();
+                }}
+                className="inline-flex h-6 min-w-[24px] items-center justify-center rounded border px-1 text-xs font-bold hover:opacity-80"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+              >
+                {sym}
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1">
+              {textEditor.id && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (textEditor.id) onDeleteElements?.([textEditor.id]);
+                    setTextEditor(null);
+                  }}
+                  className="inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-semibold"
+                  style={{ borderColor: 'var(--border)', color: 'var(--danger)' }}
+                >
+                  <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  Delete
+                </button>
+              )}
+              <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                Ctrl+↵ save
+              </span>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setTextEditor(null)}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md border"
+                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                aria-label="Cancel text"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={commitTextEditor}
+                className="inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-bold text-white"
+                style={{ backgroundColor: '#2563eb' }}
+              >
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                Place
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

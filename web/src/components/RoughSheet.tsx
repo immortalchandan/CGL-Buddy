@@ -1,16 +1,45 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
+  Copy,
   Eraser,
+  ExternalLink,
   Maximize2,
   Minimize2,
   PenTool,
+  QrCode,
+  Send,
+  Smartphone,
   Trash2,
   Type,
   Undo2,
+  Users,
   X,
 } from 'lucide-react';
+import { QrCodeImage } from '@/components/BoardQrModal';
+import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
+import {
+  WhiteboardRoomClient,
+  buildBoardUrl,
+  createInitialBoardState,
+  detectDeviceKind,
+  generateRoomCode,
+  getOrCreatePeerId,
+  getSavedPeerName,
+  pickPeerColor,
+  type BoardConnectionStatus,
+  type BoardElement,
+  type BoardPaper,
+  type BoardPeer,
+  type BoardPoint,
+  type BoardQuestion,
+  type BoardStateSnapshot,
+  type LiveStrokeDraft,
+  type PeerCursor,
+} from '@/lib/whiteboardSync';
+import { useAppStore } from '@/store/useAppStore';
 
-type SheetMode = 'draw' | 'type';
+type SheetMode = 'draw' | 'type' | 'live';
 type PaperStyle = 'grid' | 'dots' | 'blank';
 
 interface RoughSheetProps {
@@ -18,8 +47,10 @@ interface RoughSheetProps {
   onClose: () => void;
   /** Pass true inside the light-themed CBT exam simulator (Eduquity / TCS iON). */
   forceLight?: boolean;
-  /** Optional storage key suffix so scratch text stays separate per screen if desired. */
+  /** Optional label so scratch context is clear. */
   contextLabel?: string;
+  /** Optional current question snapshot to push to paired phone / friend whiteboard (NEVER include answers inside CBT). */
+  questionSnapshot?: BoardQuestion | null;
 }
 
 const PEN_WIDTHS = [2, 4, 7] as const;
@@ -31,7 +62,9 @@ export function RoughSheet({
   onClose,
   forceLight = false,
   contextLabel = 'Scratchpad',
+  questionSnapshot = null,
 }: RoughSheetProps) {
+  const { hunterName } = useAppStore();
   const [mode, setMode] = useState<SheetMode>('draw');
   const [paper, setPaper] = useState<PaperStyle>('grid');
   const [expanded, setExpanded] = useState(false);
@@ -41,6 +74,22 @@ export function RoughSheet({
   const [penWidth, setPenWidth] = useState<number>(2);
   const [notes, setNotes] = useState('');
   const [undoCount, setUndoCount] = useState(0);
+
+  // Live phone-mirror whiteboard state (lazy-initialized only when user taps "Phone")
+  const [liveRoomId, setLiveRoomId] = useState<string>('');
+  const [qrOpen, setQrOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [liveStatus, setLiveStatus] = useState<BoardConnectionStatus>('connecting');
+  const [livePeers, setLivePeers] = useState<BoardPeer[]>([]);
+  const [liveBoard, setLiveBoard] = useState<BoardStateSnapshot | null>(null);
+  const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
+  const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
+
+  const liveBoardRef = useRef<BoardStateSnapshot | null>(null);
+  liveBoardRef.current = liveBoard;
+  const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
+  const peerId = useMemo(() => getOrCreatePeerId(), []);
+  const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const strokeRef = useRef<{ drawing: boolean; lastX: number; lastY: number }>({
@@ -61,7 +110,7 @@ export function RoughSheet({
   const inks = isLightTheme ? LIGHT_INKS : DARK_INKS;
   const activeInk = inks[inkIdx % inks.length];
 
-  // Resize canvas to crisp devicePixelRatio while preserving existing drawing
+  // Resize local scratch canvas to crisp devicePixelRatio while preserving existing drawing
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -106,6 +155,137 @@ export function RoughSheet({
     };
   }, [open, mode, expanded, syncCanvasSize]);
 
+  // Connect live room when activated (kept alive while sheet stays mounted so switching tabs/closing keeps pairing!)
+  useEffect(() => {
+    if (!liveRoomId) return;
+    const init = createInitialBoardState(liveRoomId);
+    init.theme = isLightTheme ? 'paper' : 'dark';
+    init.hostPeerId = peerId;
+    if (questionSnapshot) {
+      init.pages[0].question = questionSnapshot;
+    }
+    setLiveBoard(init);
+
+    const client = new WhiteboardRoomClient(
+      liveRoomId,
+      {
+        peerId,
+        name: getSavedPeerName(hunterName),
+        color: peerColor,
+        device: detectDeviceKind(),
+        joinedAt: Date.now(),
+      },
+      {
+        onStatus: setLiveStatus,
+        onPeers: setLivePeers,
+        onSyncRequest: () => {
+          const snap = liveBoardRef.current;
+          if (snap) client.sendSyncState(snap);
+        },
+        onSyncState: (snap) => {
+          setLiveBoard((prev) => {
+            if (!prev) return snap;
+            const byId = new Map<string, BoardElement>();
+            for (const el of snap.elements) byId.set(el.id, el);
+            for (const el of prev.elements) byId.set(el.id, el);
+            return { ...snap, elements: Array.from(byId.values()) };
+          });
+        },
+        onStrokeStart: (draft) => setRemoteDrafts((p) => ({ ...p, [draft.id]: draft })),
+        onStrokeChunk: (id, pts) =>
+          setRemoteDrafts((p) => {
+            const c = p[id];
+            return c ? { ...p, [id]: { ...c, pts: [...c.pts, ...pts] } } : p;
+          }),
+        onStrokeEnd: (el) => {
+          setRemoteDrafts((p) => {
+            if (!(el.id in p)) return p;
+            const n = { ...p };
+            delete n[el.id];
+            return n;
+          });
+          setLiveBoard((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  elements: prev.elements.some((e) => e.id === el.id)
+                    ? prev.elements.map((e) => (e.id === el.id ? el : e))
+                    : [...prev.elements, el],
+                }
+              : prev
+          );
+        },
+        onUpsertElement: (el) => {
+          setLiveBoard((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  elements: prev.elements.some((e) => e.id === el.id)
+                    ? prev.elements.map((e) => (e.id === el.id ? el : e))
+                    : [...prev.elements, el],
+                }
+              : prev
+          );
+        },
+        onDeleteElements: (ids) => {
+          const set = new Set(ids);
+          setLiveBoard((prev) =>
+            prev ? { ...prev, elements: prev.elements.filter((e) => !set.has(e.id)) } : prev
+          );
+        },
+        onClearPage: (pIdx) => {
+          setLiveBoard((prev) =>
+            prev ? { ...prev, elements: prev.elements.filter((e) => e.pageIdx !== pIdx) } : prev
+          );
+        },
+        onMeta: (patch) => {
+          setLiveBoard((prev) => (prev ? { ...prev, ...patch } : prev));
+        },
+        onCursor: (cursor) => setPeerCursors((p) => ({ ...p, [cursor.peerId]: cursor })),
+      }
+    );
+
+    liveClientRef.current = client;
+    return () => {
+      client.destroy();
+      liveClientRef.current = null;
+    };
+    // Intentionally connect once per roomId
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveRoomId]);
+
+  const startLivePairing = () => {
+    snapshotCanvas();
+    setMode('live');
+    if (!liveRoomId) {
+      setLiveRoomId(generateRoomCode());
+      setQrOpen(true);
+    } else if (!livePeers.some((p) => p.peerId !== peerId)) {
+      setQrOpen(true);
+    }
+  };
+
+  const pushCurrentQuestion = () => {
+    if (!questionSnapshot || !liveBoard || !liveClientRef.current) return;
+    const nextPages = liveBoard.pages.map((p, i) =>
+      i === liveBoard.activePage ? { ...p, question: questionSnapshot } : p
+    );
+    setLiveBoard({ ...liveBoard, pages: nextPages });
+    liveClientRef.current.sendMeta({ pages: nextPages });
+  };
+
+  const copyLiveLink = async () => {
+    if (!liveRoomId) return;
+    const url = buildBoardUrl(liveRoomId);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 1600);
+    } catch {
+      window.prompt('Copy board link:', url);
+    }
+  };
+
   // Persist canvas snapshot when closing or switching Draw <-> Type
   const snapshotCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -124,13 +304,17 @@ export function RoughSheet({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
+        if (qrOpen) {
+          setQrOpen(false);
+          return;
+        }
         snapshotCanvas();
         onClose();
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, onClose, snapshotCanvas]);
+  }, [open, qrOpen, onClose, snapshotCanvas]);
 
   const pushUndo = () => {
     const canvas = canvasRef.current;
@@ -160,6 +344,15 @@ export function RoughSheet({
   const handleClear = () => {
     if (mode === 'type') {
       setNotes('');
+      return;
+    }
+    if (mode === 'live' && liveBoard && liveClientRef.current) {
+      const pIdx = liveBoard.activePage;
+      setLiveBoard({
+        ...liveBoard,
+        elements: liveBoard.elements.filter((e) => e.pageIdx !== pIdx),
+      });
+      liveClientRef.current.sendClearPage(pIdx);
       return;
     }
     const canvas = canvasRef.current;
@@ -247,6 +440,9 @@ export function RoughSheet({
         : 'none';
 
   const paperBgSize = paper === 'grid' ? '22px 22px' : paper === 'dots' ? '18px 18px' : undefined;
+  const liveUrl = liveRoomId ? buildBoardUrl(liveRoomId) : '';
+  const liveDotColor = liveStatus === 'live' ? '#10b981' : liveStatus === 'connecting' ? '#f59e0b' : '#fb7185';
+  const curLivePage = liveBoard ? liveBoard.pages[liveBoard.activePage] ?? liveBoard.pages[0] : null;
 
   return (
     <aside
@@ -256,7 +452,7 @@ export function RoughSheet({
       className={`fixed z-[70] flex flex-col overflow-hidden border shadow-2xl transition-[width,height] duration-200 ${
         expanded
           ? 'inset-3 sm:inset-6 rounded-2xl'
-          : 'inset-x-0 bottom-0 h-[52vh] rounded-t-2xl md:inset-x-auto md:bottom-4 md:right-4 md:h-[470px] md:w-[440px] md:rounded-2xl'
+          : 'inset-x-0 bottom-0 h-[54vh] rounded-t-2xl md:inset-x-auto md:bottom-4 md:right-4 md:h-[490px] md:w-[468px] md:rounded-2xl'
       }`}
       style={{
         backgroundColor: surfaceBg,
@@ -276,18 +472,16 @@ export function RoughSheet({
             Rough Sheet
           </span>
           <span className="hidden text-[10.5px] sm:inline" style={{ color: mutedCol }}>
-            {contextLabel}
+            {mode === 'live' && liveRoomId ? liveRoomId : contextLabel}
           </span>
         </div>
 
         <div className="flex items-center gap-1">
-          {/* Draw / Type Switch */}
+          {/* Draw / Type / Phone Live Switch */}
           <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: borderCol, backgroundColor: chipBg }}>
             <button
               type="button"
-              onClick={() => {
-                setMode('draw');
-              }}
+              onClick={() => setMode('draw')}
               aria-pressed={mode === 'draw'}
               className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold"
               style={{
@@ -313,6 +507,23 @@ export function RoughSheet({
             >
               <Type className="h-3 w-3" aria-hidden="true" />
               Type
+            </button>
+            <button
+              type="button"
+              onClick={startLivePairing}
+              aria-pressed={mode === 'live'}
+              title="Pair phone stylus or share board link with a friend"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold"
+              style={{
+                backgroundColor: mode === 'live' ? activeBg : 'transparent',
+                color: mode === 'live' ? '#fff' : mutedCol,
+              }}
+            >
+              <Smartphone className="h-3 w-3" aria-hidden="true" />
+              Phone
+              {liveRoomId && (
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
+              )}
             </button>
           </div>
 
@@ -404,10 +615,7 @@ export function RoughSheet({
                       backgroundColor: on ? (forceLight ? '#dbeafe' : 'var(--accent-bg)') : 'transparent',
                     }}
                   >
-                    <span
-                      className="rounded-full"
-                      style={{ width: w + 3, height: w + 3, backgroundColor: activeInk }}
-                    />
+                    <span className="rounded-full" style={{ width: w + 3, height: w + 3, backgroundColor: activeInk }} />
                   </button>
                 );
               })}
@@ -460,6 +668,78 @@ export function RoughSheet({
               </button>
             </div>
           </>
+        ) : mode === 'live' ? (
+          <div className="flex w-full flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <div className="flex items-center gap-1.5">
+              <span
+                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                style={{ borderColor: borderCol, color: textCol }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
+                {liveRoomId}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold" style={{ color: mutedCol }}>
+                <Users className="h-3 w-3" aria-hidden="true" />
+                {Math.max(1, livePeers.length)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setQrOpen((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                style={{
+                  borderColor: qrOpen ? activeBg : borderCol,
+                  backgroundColor: qrOpen ? activeBg : 'transparent',
+                  color: qrOpen ? '#fff' : textCol,
+                }}
+              >
+                <QrCode className="h-3 w-3" aria-hidden="true" />
+                QR
+              </button>
+              {questionSnapshot && (
+                <button
+                  type="button"
+                  onClick={pushCurrentQuestion}
+                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                  style={{ borderColor: borderCol, color: activeBg }}
+                  title="Send this question to phone & friend board"
+                >
+                  <Send className="h-3 w-3" aria-hidden="true" />
+                  Send Q
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => void copyLiveLink()}
+                className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                style={{ borderColor: borderCol, color: textCol }}
+              >
+                {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+                {copiedLink ? 'Copied' : 'Link'}
+              </button>
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                style={{ borderColor: borderCol, color: textCol }}
+                title="Open full-screen whiteboard"
+                aria-label="Open full-screen whiteboard"
+              >
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear live board page"
+                className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold"
+                style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
+              >
+                <Trash2 className="h-3 w-3" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="flex w-full items-center justify-between text-[11px]" style={{ color: mutedCol }}>
             <span>Quick rough work — ratios, algebra, multiplication</span>
@@ -495,6 +775,83 @@ export function RoughSheet({
             className="h-full w-full cursor-crosshair touch-none select-none"
             aria-label="Drawing canvas for rough work"
           />
+        ) : mode === 'live' && liveBoard && curLivePage ? (
+          <>
+            <WhiteboardCanvas
+              pageIdx={liveBoard.activePage}
+              paper={curLivePage.paper as BoardPaper}
+              theme={liveBoard.theme}
+              elements={liveBoard.elements}
+              remoteDrafts={remoteDrafts}
+              peerCursors={peerCursors}
+              tool="pen"
+              color={activeInk}
+              strokeWidth={Math.max(3, penWidth * 1.4)}
+              textSize={32}
+              authorId={peerId}
+              palmReject={false}
+              compact
+              onStrokeStart={(draft) => liveClientRef.current?.sendStrokeStart(draft)}
+              onStrokeChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendStrokeChunk(id, pts)}
+              onCommitElement={(el) => {
+                setLiveBoard((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        elements: prev.elements.some((e) => e.id === el.id)
+                          ? prev.elements.map((e) => (e.id === el.id ? el : e))
+                          : [...prev.elements, el],
+                      }
+                    : prev
+                );
+                if (el.kind === 'stroke') liveClientRef.current?.sendStrokeEnd(el);
+                else liveClientRef.current?.sendUpsertElement(el);
+              }}
+              onDeleteElements={(ids) => {
+                const set = new Set(ids);
+                setLiveBoard((prev) =>
+                  prev ? { ...prev, elements: prev.elements.filter((e) => !set.has(e.id)) } : prev
+                );
+                liveClientRef.current?.sendDeleteElements(ids);
+              }}
+              onCursor={(x, y, laser) => liveClientRef.current?.sendCursor(x, y, liveBoard.activePage, laser)}
+            />
+
+            {qrOpen && (
+              <div
+                className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2.5 bg-slate-950/75 p-4 text-white backdrop-blur-xs"
+                onClick={() => setQrOpen(false)}
+              >
+                <div
+                  className="flex flex-col items-center gap-2 rounded-2xl border bg-white p-4 text-slate-900 shadow-2xl"
+                  style={{ borderColor: '#cbd5e1' }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <QrCodeImage value={liveUrl} size={156} />
+                  <div className="font-mono text-lg font-extrabold tracking-[0.16em]">{liveRoomId}</div>
+                  <p className="max-w-[230px] text-center text-[11px] leading-snug text-slate-600">
+                    Scan on phone to write with stylus, or share link with a friend. Strokes mirror here live.
+                  </p>
+                  <div className="flex w-full gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => void copyLiveLink()}
+                      className="flex-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
+                    >
+                      {copiedLink ? 'Copied Link!' : 'Copy Link'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setQrOpen(false)}
+                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                    >
+                      Hide QR
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
         ) : (
           <textarea
             value={notes}

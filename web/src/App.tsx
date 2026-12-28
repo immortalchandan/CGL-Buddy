@@ -15,6 +15,7 @@ const VaultPage = lazy(() => import('@/pages/Vault').then((m) => ({ default: m.V
 const MistakesPage = lazy(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
 const OwsPage = lazy(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
 const QuantPlanPage = lazy(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
+const WhiteboardPage = lazy(() => import('@/pages/Whiteboard').then((m) => ({ default: m.WhiteboardPage })));
 
 function RouteFallback() {
   return (
@@ -45,6 +46,7 @@ export function App() {
         <HashRouter>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
+              <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
               <Route element={<Layout />}>
                 <Route index element={<Dashboard />} />
                 <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />
