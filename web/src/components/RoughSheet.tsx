@@ -619,8 +619,8 @@ export function RoughSheet({
       onKeyDown={(e) => e.stopPropagation()}
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
-          ? 'inset-3 sm:inset-6 rounded-2xl'
-          : 'inset-x-0 bottom-0 h-[50vh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'
+          ? 'inset-3 rounded-2xl pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] sm:inset-6'
+          : 'inset-x-0 bottom-0 h-[50vh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
       }`}
       style={{
         backgroundColor: surfaceBg,

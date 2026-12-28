@@ -203,7 +203,7 @@ export function BoardShareModal({
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && draftName.trim()) onChangeName(draftName.trim());
               }}
-              className="input-studio flex-1 px-2.5 py-1.5 text-xs"
+              className="input-studio flex-1 px-2.5 py-1.5 text-base sm:text-xs"
               placeholder="Your name"
             />
             <button

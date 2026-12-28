@@ -105,7 +105,10 @@ export function WhiteboardPage() {
 
     return (
       <div className="flex min-h-[100dvh] flex-col" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
-        <header className="flex h-14 items-center justify-between border-b px-4 sm:px-6" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+        <header
+          className="flex min-h-14 items-center justify-between border-b pb-1 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0.25rem,env(safe-area-inset-top))] sm:px-6"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+        >
           <button
             type="button"
             onClick={() => navigate('/')}
@@ -180,7 +183,7 @@ export function WhiteboardPage() {
                   onChange={(e) => setJoinCode(sanitizeRoomCode(e.target.value))}
                   placeholder="e.g. K7M9QX"
                   aria-label="Room code"
-                  className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-sm font-bold tracking-widest uppercase"
+                  className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-base font-bold tracking-widest uppercase sm:text-sm"
                 />
                 <button type="submit" className="btn-cta shrink-0 px-4 py-2 text-xs font-semibold">
                   Join
@@ -807,14 +810,26 @@ function ActiveWhiteboardRoom({
     { id: 'axes', label: 'X/Y Axes', icon: Grid3X3 },
   ];
 
+  const hapticTick = () => {
+    try {
+      navigator.vibrate?.(8);
+    } catch {
+      // iOS Safari silently skips vibrate
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 flex flex-col overflow-hidden overscroll-none"
-      style={{ backgroundColor: board.theme === 'dark' ? '#000000' : '#e2e8f0', color: 'var(--text)' }}
+      style={{
+        backgroundColor: board.theme === 'dark' ? '#000000' : '#e2e8f0',
+        color: 'var(--text)',
+        WebkitTapHighlightColor: 'transparent',
+      }}
     >
-      {/* Top Compact Bar (tighter in short phone-landscape for max canvas height) */}
+      {/* Top Compact Bar — safe-area aware for iPhone 16 / 16 Pro Max Dynamic Island & landscape notch */}
       <header
-        className="z-20 flex h-11 shrink-0 items-center justify-between gap-2 border-b px-2.5 sm:h-12 sm:px-4"
+        className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-2 border-b pb-1.5 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.45rem,env(safe-area-inset-top))] sm:px-4"
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
       >
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -1153,9 +1168,9 @@ function ActiveWhiteboardRoom({
           zoomStepSignal={zoomStepSignal}
         />
 
-        {/* Floating Infinite Canvas Zoom & Recenter HUD (hidden while mobile More drawer open) */}
+        {/* Floating Infinite Canvas Zoom & Recenter HUD — safe-area aware for iPhone 16 Pro Max Home Indicator */}
         <div
-          className={`absolute bottom-[4.6rem] left-2.5 z-10 items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-4 ${
+          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
             mobileMoreOpen ? 'hidden sm:flex' : 'flex'
           }`}
           style={{
@@ -1265,7 +1280,7 @@ function ActiveWhiteboardRoom({
         {/* Shape Picker Popover */}
         {shapesOpen && !readOnly && (
           <div
-            className="absolute bottom-[8.8rem] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:bottom-[5rem]"
+            className="absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+8.6rem)] left-1/2 z-30 flex -translate-x-1/2 touch-manipulation items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.6rem)]"
             style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 94%, transparent)', borderColor: 'var(--border-strong)' }}
           >
             {shapeTools.map((sh) => {
@@ -1297,7 +1312,7 @@ function ActiveWhiteboardRoom({
         {/* Mobile "More" Drawer (secondary tools, colors, widths, paper, redo, clear) */}
         {mobileMoreOpen && !readOnly && (
           <div
-            className="absolute inset-x-3 bottom-[4.6rem] z-30 space-y-3 rounded-2xl border p-3 shadow-2xl backdrop-blur-md sm:hidden"
+            className="absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] z-30 touch-manipulation space-y-3 rounded-2xl border p-3 shadow-2xl backdrop-blur-md sm:hidden"
             style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)', borderColor: 'var(--border-strong)' }}
           >
             <div className="flex items-center justify-between gap-2">
@@ -1444,9 +1459,9 @@ function ActiveWhiteboardRoom({
         {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
         {!readOnly && (
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
-            {/* Mobile Portrait Thumb Quick-Bar (<640px): Pen, Highlighter, Eraser, Explain, Undo, More — zero scroll! */}
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): 44px Apple HIG tap targets, zero scroll! */}
             <div
-              className="pointer-events-auto flex items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:hidden"
+              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:hidden"
               style={{
                 backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
                 borderColor: 'var(--border-strong)',
@@ -1471,18 +1486,19 @@ function ActiveWhiteboardRoom({
                     aria-label={t.label}
                     aria-pressed={active}
                     onClick={() => {
+                      hapticTick();
                       setTool(t.id);
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="inline-flex h-10 w-11 flex-col items-center justify-center gap-0.5 rounded-xl border text-[9px] font-bold transition-transform active:scale-95"
+                    className="inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border px-1.5 text-[9.5px] font-bold transition-transform active:scale-95"
                     style={{
                       backgroundColor: active ? t.accent : 'var(--surface-2)',
                       borderColor: active ? t.accent : 'transparent',
                       color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isRed ? t.accent : 'var(--text-secondary)',
                     }}
                   >
-                    <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <t.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                     <span>{t.label}</span>
                   </button>
                 );
@@ -1491,22 +1507,26 @@ function ActiveWhiteboardRoom({
               <button
                 type="button"
                 disabled={undoCount === 0}
-                onClick={handleUndo}
+                onClick={() => {
+                  hapticTick();
+                  handleUndo();
+                }}
                 aria-label="Undo"
-                className="inline-flex h-10 w-9 items-center justify-center rounded-xl disabled:opacity-30"
+                className="inline-flex h-11 w-10 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
                 style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
-                <Undo2 className="h-4 w-4" aria-hidden="true" />
+                <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => {
+                  hapticTick();
                   setShapesOpen(false);
                   setMobileMoreOpen((v) => !v);
                 }}
                 aria-label="More tools and colors"
                 aria-expanded={mobileMoreOpen}
-                className="relative inline-flex h-10 w-9 items-center justify-center rounded-xl border"
+                className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                 style={{
                   backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
                   borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',

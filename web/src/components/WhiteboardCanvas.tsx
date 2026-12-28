@@ -290,11 +290,27 @@ export function WhiteboardCanvas({
     }
   }, [peerCursors, pageIdx]);
 
+  // Prevent iOS Safari page-level pinch-zoom (gesturestart/gesturechange) so pinch always zooms infinite canvas
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const stopGesture = (e: Event) => e.preventDefault();
+    el.addEventListener('gesturestart', stopGesture, { passive: false });
+    el.addEventListener('gesturechange', stopGesture, { passive: false });
+    return () => {
+      el.removeEventListener('gesturestart', stopGesture);
+      el.removeEventListener('gesturechange', stopGesture);
+    };
+  }, []);
+
   // Infinite Canvas 2D Render
   const render = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Use native 3x sharpness on iPhone 16 / 16 Pro Max & high-DPI phones; cap 2x on large desktop monitors
+    const rawDpr = window.devicePixelRatio || 1;
+    const maxDpr = boxSize.w < 640 ? 3 : 2;
+    const dpr = Math.min(rawDpr, maxDpr);
     const targetW = Math.max(1, Math.round(boxSize.w * dpr));
     const targetH = Math.max(1, Math.round(boxSize.h * dpr));
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1085,7 +1101,7 @@ export function WhiteboardCanvas({
             }}
             rows={3}
             placeholder="Type formula, note or step…"
-            className="w-full resize-none rounded-lg border px-2.5 py-1.5 text-sm font-semibold outline-none"
+            className="w-full resize-none rounded-lg border px-2.5 py-1.5 text-base font-semibold outline-none sm:text-sm"
             style={{
               backgroundColor: theme === 'dark' ? '#000000' : '#ffffff',
               borderColor: 'var(--border)',
