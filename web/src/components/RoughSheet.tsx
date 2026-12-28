@@ -794,47 +794,56 @@ export function RoughSheet({
 
       {/* Tool Strip: BOTTOM thumb-zone on mobile (order-3), TOP on tablet/desktop (md:order-2)! */}
       <div
-        className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5"
+        className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5 md:pt-1.5"
         style={{ borderColor: borderCol, backgroundColor: chipBg }}
       >
         {mode === 'draw' ? (
           <>
-            {/* Mobile Clean Handy Strip (<640px): Pen · Erase · Explain | Undo · More | ISOLATED big Delete */}
+            {/* Mobile Thumb-Zone Strip (<640px): BIG Pen · Mark · Erase | Undo · More | ISOLATED big Delete */}
             <div className="flex w-full items-center justify-between gap-1.5 sm:hidden">
-              <div className="flex items-center gap-1">
+              <div className="flex min-w-0 flex-1 items-center gap-1.5">
                 {(
                   [
                     { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
+                    { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] },
                     { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
-                    { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
                   ] as const
                 ).map((t) => {
                   const on = localTool === t.id;
-                  const tinted = t.id === 'laser';
+                  const tinted = t.id === 'highlighter';
+                  const darkText = on && t.accent === '#ffd60a';
                   return (
                     <button
                       key={t.id}
                       type="button"
-                      aria-label={t.label}
+                      aria-label={t.id === 'highlighter' ? 'Highlighter' : t.label}
                       aria-pressed={on}
                       onClick={() => {
                         hapticTap(6);
                         setLocalTool(t.id);
                         setDrawMoreOpen(false);
                       }}
-                      className="relative inline-flex h-9 items-center justify-center gap-1 rounded-lg border px-2 text-[11px] font-bold transition-transform active:scale-95"
+                      className="relative inline-flex h-[52px] min-w-[58px] max-w-[82px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1.5 text-[10.5px] font-bold leading-none transition-all active:scale-95"
                       style={{
                         borderColor: on ? t.accent : borderCol,
                         backgroundColor: on ? t.accent : surfaceBg,
-                        color: on ? '#fff' : tinted ? t.accent : textCol,
+                        color: on ? (darkText ? '#0f172a' : '#fff') : tinted ? t.accent : textCol,
+                        boxShadow: on ? `0 6px 16px -6px ${t.accent}b3` : undefined,
                       }}
                     >
-                      <t.icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <t.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                       <span>{t.label}</span>
                       {t.id === 'pen' && !on && (
                         <span
-                          className="h-2 w-2 rounded-full ring-1 ring-white/70"
+                          className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/80"
                           style={{ backgroundColor: inks[inkIdx % inks.length] }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {t.id === 'highlighter' && !on && (
+                        <span
+                          className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/80"
+                          style={{ backgroundColor: HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] }}
                           aria-hidden="true"
                         />
                       )}
@@ -843,43 +852,45 @@ export function RoughSheet({
                 })}
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   disabled={undoCount === 0}
                   onClick={handleUndo}
                   aria-label="Undo stroke"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-35"
+                  className="inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95 disabled:opacity-35"
                   style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
                 >
-                  <Undo2 className="h-4 w-4" aria-hidden="true" />
+                  <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setDrawMoreOpen((v) => !v)}
                   aria-label="More rough sheet tools"
                   aria-expanded={drawMoreOpen}
-                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border"
+                  className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                   style={{
-                    borderColor: drawMoreOpen || localTool === 'highlighter' || localTool === 'pan' ? activeBg : borderCol,
+                    borderColor: drawMoreOpen || localTool === 'laser' || localTool === 'pan' ? (localTool === 'laser' ? '#ff1900' : activeBg) : borderCol,
                     backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
-                    color: drawMoreOpen ? '#fff' : textCol,
+                    color: drawMoreOpen ? '#fff' : localTool === 'laser' ? '#ff1900' : textCol,
                   }}
                 >
-                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                  <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
                   <span
                     className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                     style={{
                       backgroundColor:
-                        localTool === 'highlighter'
-                          ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
-                          : inks[inkIdx % inks.length],
+                        localTool === 'laser'
+                          ? '#ff1900'
+                          : localTool === 'highlighter'
+                            ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
+                            : inks[inkIdx % inks.length],
                     }}
                     aria-hidden="true"
                   />
                 </button>
                 {/* Isolated big Delete/Clear button on far right edge for fast 1-tap wipe */}
-                <span className="ml-1.5 flex items-center border-l pl-2" style={{ borderColor: borderCol }}>
+                <span className="ml-1 flex items-center border-l pl-1.5" style={{ borderColor: borderCol }}>
                   <button
                     type="button"
                     onClick={() => {
@@ -888,14 +899,14 @@ export function RoughSheet({
                     }}
                     aria-label="Clear sheet"
                     title="Clear rough sheet (undo available)"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform active:scale-95"
                     style={{
                       borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
                       backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
                       color: forceLight ? '#dc2626' : 'var(--danger)',
                     }}
                   >
-                    <Trash2 className="h-4.5 w-4.5" aria-hidden="true" />
+                    <Trash2 className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </span>
               </div>
@@ -1127,28 +1138,28 @@ export function RoughSheet({
                     onClick={handleClear}
                     aria-label="Clear live board page"
                     title="Clear live board page"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-transform active:scale-95"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95 sm:h-8 sm:w-8 sm:rounded-lg"
                     style={{
                       borderColor: forceLight ? '#fca5a5' : 'var(--danger-border, var(--danger))',
                       backgroundColor: forceLight ? '#fef2f2' : 'var(--danger-bg)',
                       color: forceLight ? '#dc2626' : 'var(--danger)',
                     }}
                   >
-                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    <Trash2 className="h-4.5 w-4.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   </button>
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
-              <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 sm:gap-1.5 sm:pt-1.5" style={{ borderColor: borderCol }}>
+              <div className="flex w-full items-center gap-1.5 sm:w-auto sm:gap-1">
                 {(
                   [
-                    { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
-                    { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length] },
-                    { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
-                    { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
-                    { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg },
+                    { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg, primary: true },
+                    { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length], primary: true },
+                    { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg, primary: true },
+                    { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900', primary: false },
+                    { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg, primary: false },
                   ] as const
                 ).map((t) => {
                   const on = liveTool === t.id;
@@ -1158,73 +1169,84 @@ export function RoughSheet({
                       key={t.id}
                       type="button"
                       title={t.label}
-                      aria-label={t.label}
+                      aria-label={t.id === 'highlighter' ? 'Highlighter' : t.label}
                       aria-pressed={on}
-                      onClick={() => setLiveTool(t.id)}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                      onClick={() => {
+                        hapticTap(6);
+                        setLiveTool(t.id);
+                      }}
+                      className={
+                        t.primary
+                          ? 'inline-flex h-[50px] min-w-[54px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1 text-[10px] font-bold leading-none transition-transform active:scale-95 sm:h-6 sm:w-6 sm:min-w-0 sm:flex-none sm:flex-row sm:rounded-md sm:px-0'
+                          : 'inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border px-1 text-[9.5px] font-bold leading-none transition-transform active:scale-95 sm:h-6 sm:w-6 sm:min-w-0 sm:flex-row sm:rounded-md sm:px-0'
+                      }
                       style={{
                         backgroundColor: on ? t.accent : 'transparent',
                         borderColor: on ? t.accent : borderCol,
                         color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
                       }}
                     >
-                      <t.icon className="h-3 w-3" aria-hidden="true" />
+                      <t.icon className={t.primary ? 'h-5 w-5 sm:h-3 sm:w-3' : 'h-4 w-4 sm:h-3 sm:w-3'} aria-hidden="true" />
+                      <span className="sm:hidden">{t.label}</span>
                     </button>
                   );
                 })}
-                <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: borderCol }} aria-hidden="true" />
-                {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
-                  const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      aria-label={`Live color ${i + 1}`}
-                      onClick={() => {
-                        if (liveTool === 'highlighter') setLiveHlIdx(i);
-                        else {
-                          setInkIdx(i);
-                          if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
-                        }
-                      }}
-                      className="h-4 w-4 rounded-full border"
-                      style={{
-                        backgroundColor: c,
-                        borderColor: on ? activeBg : borderCol,
-                        transform: on ? 'scale(1.18)' : undefined,
-                      }}
-                    />
-                  );
-                })}
               </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setLiveFitSignal((n) => n + 1)}
-                  title="Fit phone strokes into view"
-                  className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold"
-                  style={{ borderColor: borderCol, color: textCol }}
-                >
-                  Fit
-                </button>
-                <button
-                  type="button"
-                  disabled={liveUndoCount === 0}
-                  onClick={() => {
-                    const last = liveUndoRef.current.pop();
-                    setLiveUndoCount(liveUndoRef.current.length);
-                    if (!last) return;
-                    setLiveBoard((prev) =>
-                      prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
+              <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:gap-1">
+                <div className="flex items-center gap-2 sm:gap-1">
+                  {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
+                    const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        aria-label={`Live color ${i + 1}`}
+                        onClick={() => {
+                          if (liveTool === 'highlighter') setLiveHlIdx(i);
+                          else {
+                            setInkIdx(i);
+                            if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
+                          }
+                        }}
+                        className="h-6 w-6 rounded-full border sm:h-4 sm:w-4"
+                        style={{
+                          backgroundColor: c,
+                          borderColor: on ? activeBg : borderCol,
+                          transform: on ? 'scale(1.15)' : undefined,
+                        }}
+                      />
                     );
-                    liveClientRef.current?.sendDeleteElements([last.id]);
-                  }}
-                  aria-label="Undo last live stroke"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border disabled:opacity-35"
-                  style={{ borderColor: borderCol, color: textCol }}
-                >
-                  <Undo2 className="h-3 w-3" aria-hidden="true" />
-                </button>
+                  })}
+                </div>
+                <div className="flex items-center gap-1.5 sm:gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setLiveFitSignal((n) => n + 1)}
+                    title="Fit phone strokes into view"
+                    className="h-9 rounded-lg border px-2.5 text-[11px] font-bold sm:h-auto sm:rounded-md sm:px-1.5 sm:py-0.5 sm:text-[10px]"
+                    style={{ borderColor: borderCol, color: textCol }}
+                  >
+                    Fit
+                  </button>
+                  <button
+                    type="button"
+                    disabled={liveUndoCount === 0}
+                    onClick={() => {
+                      const last = liveUndoRef.current.pop();
+                      setLiveUndoCount(liveUndoRef.current.length);
+                      if (!last) return;
+                      setLiveBoard((prev) =>
+                        prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
+                      );
+                      liveClientRef.current?.sendDeleteElements([last.id]);
+                    }}
+                    aria-label="Undo last live stroke"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-35 sm:h-6 sm:w-6 sm:rounded-md"
+                    style={{ borderColor: borderCol, color: textCol }}
+                  >
+                    <Undo2 className="h-4 w-4 sm:h-3 sm:w-3" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1269,19 +1291,19 @@ export function RoughSheet({
                   <button
                     type="button"
                     onClick={() => {
-                      setLocalTool('highlighter');
+                      setLocalTool('laser');
                       setDrawMoreOpen(false);
                     }}
-                    aria-pressed={localTool === 'highlighter'}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
+                    aria-pressed={localTool === 'laser'}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
                     style={{
-                      borderColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : borderCol,
-                      backgroundColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : chipBg,
-                      color: localTool === 'highlighter' ? '#fff' : textCol,
+                      borderColor: localTool === 'laser' ? '#ff1900' : borderCol,
+                      backgroundColor: localTool === 'laser' ? '#ff1900' : chipBg,
+                      color: localTool === 'laser' ? '#fff' : '#ff1900',
                     }}
                   >
-                    <Highlighter className="h-3.5 w-3.5" aria-hidden="true" />
-                    Mark
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    Explain
                   </button>
                   <button
                     type="button"

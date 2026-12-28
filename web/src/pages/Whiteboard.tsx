@@ -921,7 +921,7 @@ function ActiveWhiteboardRoom({
     >
       {/* Top Compact Frosted Glass Bar — pure black OLED harmony & Dynamic Island safe areas */}
       <header
-        className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-2 border-b pb-2 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl sm:px-4"
+        className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-1 border-b pb-2 pl-[max(0.4rem,env(safe-area-inset-left))] pr-[max(0.4rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl sm:gap-2 sm:px-4"
         style={{
           backgroundColor: board.theme === 'dark' ? 'rgba(10, 10, 12, 0.88)' : 'rgba(255, 255, 255, 0.92)',
           borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.10)',
@@ -929,19 +929,19 @@ function ActiveWhiteboardRoom({
           boxShadow: board.theme === 'dark' ? 'inset 0 -1px 0 rgba(255,255,255,0.03)' : '0 1px 12px rgba(15,23,42,0.06)',
         }}
       >
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={onExit}
             aria-label="Back"
-            className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform active:scale-95"
+            className="btn-ghost inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition-transform active:scale-95 sm:h-8 sm:w-8"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-bold shadow-xs transition-transform active:scale-95"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-bold shadow-xs transition-transform active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-[11.5px]"
             style={{
               borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)',
               backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.04)',
@@ -949,14 +949,14 @@ function ActiveWhiteboardRoom({
             title="Show room code & QR"
           >
             <span
-              className="h-2 w-2 rounded-full"
+              className="h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2"
               style={{
                 backgroundColor: statusColor,
                 boxShadow: status === 'live' ? '0 0 8px rgba(16,185,129,0.75)' : undefined,
               }}
               aria-hidden="true"
             />
-            <span className="font-mono tracking-[0.1em]">{roomId}</span>
+            <span className="font-mono tracking-[0.04em] sm:tracking-[0.1em]">{roomId}</span>
           </button>
           <span
             className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold sm:inline-flex"
@@ -973,7 +973,7 @@ function ActiveWhiteboardRoom({
 
         {/* Sleek Pill Page Switcher */}
         <div
-          className="flex items-center gap-0.5 rounded-full border p-0.5"
+          className="flex shrink-0 items-center gap-0 rounded-full border p-0.5 sm:gap-0.5"
           style={{
             borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)',
             backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.03)',
@@ -984,11 +984,11 @@ function ActiveWhiteboardRoom({
             disabled={board.activePage === 0}
             onClick={() => handleSetPage(board.activePage - 1)}
             aria-label="Previous page"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30"
+            className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded-full disabled:opacity-30 sm:h-7 sm:w-7"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <span className="min-w-[38px] text-center text-[11px] font-bold tabular-nums">
+          <span className="min-w-[28px] text-center text-[10.5px] font-bold tabular-nums sm:min-w-[38px] sm:text-[11px]">
             {board.activePage + 1}/{board.pages.length}
           </span>
           <button
@@ -996,9 +996,9 @@ function ActiveWhiteboardRoom({
             disabled={board.activePage >= board.pages.length - 1}
             onClick={() => handleSetPage(board.activePage + 1)}
             aria-label="Next page"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30"
+            className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded-full disabled:opacity-30 sm:h-7 sm:w-7"
           >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           </button>
           {!readOnly && (
             <button
@@ -1006,7 +1006,7 @@ function ActiveWhiteboardRoom({
               onClick={handleAddPage}
               aria-label="Add page"
               title="Add new page"
-              className="btn-subtle inline-flex h-7 items-center gap-0.5 rounded-md px-2 text-[11px] font-semibold"
+              className="btn-subtle inline-flex h-6 items-center gap-0.5 rounded-full px-1.5 text-[11px] font-semibold sm:h-7 sm:rounded-md sm:px-2"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden md:inline">Page</span>
@@ -1015,13 +1015,13 @@ function ActiveWhiteboardRoom({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button
             type="button"
             onClick={handleToggleTheme}
             aria-label="Toggle board theme"
             title={board.theme === 'dark' ? 'Switch to white paper' : 'Switch to dark slate'}
-            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg sm:h-8 sm:w-8"
           >
             {board.theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -1030,7 +1030,7 @@ function ActiveWhiteboardRoom({
             onClick={() => void handleExportPng()}
             aria-label="Export PNG"
             title="Save page as PNG"
-            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg sm:h-8 sm:w-8"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -1048,7 +1048,7 @@ function ActiveWhiteboardRoom({
               onClick={() => setInviteMenuOpen((v) => !v)}
               aria-label="Invite friends to room"
               aria-expanded={inviteMenuOpen}
-              className="btn-cta inline-flex h-8 items-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
+              className="btn-cta inline-flex h-7 items-center gap-1.5 px-2 text-xs font-semibold sm:h-8 sm:px-3"
             >
               <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Invite</span>
@@ -1183,7 +1183,7 @@ function ActiveWhiteboardRoom({
             onClick={() => setShareOpen(true)}
             aria-label="Share QR or link"
             title="Show QR code, room link & settings"
-            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg sm:h-8 sm:w-8"
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -1792,11 +1792,11 @@ function ActiveWhiteboardRoom({
         {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
         {!readOnly && (
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
-            {/* Mobile Portrait Thumb Quick-Bar (<640px): Premium OLED frosted dock with 44px Apple HIG tap targets */}
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): Oversized Pen · Mark · Erase + secondary Explain / Undo / More */}
             <div
-              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[22px] border p-1.5 backdrop-blur-2xl sm:hidden"
+              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[24px] border p-1.5 backdrop-blur-2xl sm:hidden"
               style={{
-                backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.86)' : 'rgba(255, 255, 255, 0.90)',
+                backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.88)' : 'rgba(255, 255, 255, 0.92)',
                 borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
                 boxShadow:
                   board.theme === 'dark'
@@ -1808,19 +1808,19 @@ function ActiveWhiteboardRoom({
             >
               {(
                 [
-                  { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb' },
-                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
-                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb' },
-                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
+                  { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb', primary: true },
+                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length], primary: true },
+                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb', primary: true },
+                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900', primary: false },
                 ] as const
               ).map((t) => {
                 const active = tool === t.id;
-                const isRed = t.id === 'laser' || t.id === 'highlighter';
+                const isTint = t.id === 'laser' || t.id === 'highlighter';
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    aria-label={t.label}
+                    aria-label={t.id === 'highlighter' ? 'Highlighter' : t.label}
                     aria-pressed={active}
                     onClick={() => {
                       hapticTick();
@@ -1828,7 +1828,11 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="relative inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-1.5 text-[9.5px] font-bold transition-all duration-150 active:scale-95"
+                    className={
+                      t.primary
+                        ? 'relative inline-flex h-[54px] min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[16px] border px-2 text-[10.5px] font-bold leading-none transition-all duration-150 active:scale-95'
+                        : 'relative inline-flex h-[46px] min-w-[46px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-1.5 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95'
+                    }
                     style={{
                       backgroundColor: active
                         ? t.accent
@@ -1837,22 +1841,29 @@ function ActiveWhiteboardRoom({
                           : 'rgba(15,23,42,0.04)',
                       borderColor: active ? t.accent : 'transparent',
                       boxShadow: active ? `0 6px 18px -4px ${t.accent}aa, inset 0 1px 0 rgba(255,255,255,0.28)` : undefined,
-                      color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isRed ? t.accent : 'var(--text-secondary)',
+                      color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isTint ? t.accent : 'var(--text-secondary)',
                     }}
                   >
-                    <t.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                    <t.icon className={t.primary ? 'h-[22px] w-[22px] shrink-0' : 'h-[18px] w-[18px] shrink-0'} aria-hidden="true" />
                     <span>{t.label}</span>
                     {t.id === 'pen' && !active && (
                       <span
-                        className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
+                        className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
                         style={{ backgroundColor: penPalette[inkIdx % penPalette.length] }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {t.id === 'highlighter' && !active && (
+                      <span
+                        className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
+                        style={{ backgroundColor: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] }}
                         aria-hidden="true"
                       />
                     )}
                   </button>
                 );
               })}
-              <span className="mx-0.5 h-6 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+              <span className="mx-0.5 h-7 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
               <button
                 type="button"
                 disabled={undoCount === 0}
@@ -1861,7 +1872,7 @@ function ActiveWhiteboardRoom({
                   handleUndo();
                 }}
                 aria-label="Undo"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
+                className="inline-flex h-11 w-10 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
                 style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
                 <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -1875,14 +1886,14 @@ function ActiveWhiteboardRoom({
                 }}
                 aria-label="More tools and colors"
                 aria-expanded={mobileMoreOpen}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                 style={{
                   backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
                   borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',
                   color: 'var(--text)',
                 }}
               >
-                <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span
                   className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
                   style={{ backgroundColor: activeColor }}
