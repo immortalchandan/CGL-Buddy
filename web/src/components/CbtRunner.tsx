@@ -402,8 +402,8 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   return (
     <div
       data-cbt-active="true"
-      className={`fixed left-0 top-0 z-50 flex h-[100dvh] flex-col overflow-hidden text-slate-900 transition-[right] duration-200 ${
-        roughOpen ? 'right-0 md:right-[35vw]' : 'right-0'
+      className={`fixed left-0 top-0 z-50 flex flex-col overflow-hidden text-slate-900 transition-[right,height] duration-200 ${
+        roughOpen ? 'h-[54dvh] right-0 md:h-[100dvh] md:right-[35vw]' : 'h-[100dvh] right-0'
       }`}
       style={{ backgroundColor: isTcs ? '#e5edf5' : '#f3f5f8', colorScheme: 'light' }}
     >

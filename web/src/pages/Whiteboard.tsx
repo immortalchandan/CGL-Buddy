@@ -867,48 +867,75 @@ function ActiveWhiteboardRoom({
         WebkitTapHighlightColor: 'transparent',
       }}
     >
-      {/* Top Compact Bar — safe-area aware for iPhone 16 / 16 Pro Max Dynamic Island & landscape notch */}
+      {/* Top Compact Frosted Glass Bar — pure black OLED harmony & Dynamic Island safe areas */}
       <header
-        className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-2 border-b pb-1.5 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.45rem,env(safe-area-inset-top))] sm:px-4"
-        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+        className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-2 border-b pb-2 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl sm:px-4"
+        style={{
+          backgroundColor: board.theme === 'dark' ? 'rgba(10, 10, 12, 0.88)' : 'rgba(255, 255, 255, 0.90)',
+          borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.09)',
+          boxShadow: board.theme === 'dark' ? 'inset 0 -1px 0 rgba(255,255,255,0.03)' : '0 1px 12px rgba(15,23,42,0.05)',
+        }}
       >
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onExit}
             aria-label="Back"
-            className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+            className="btn-ghost inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-bold"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-bold shadow-xs transition-transform active:scale-95"
+            style={{
+              borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)',
+              backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.04)',
+            }}
             title="Show room code & QR"
           >
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: statusColor }} aria-hidden="true" />
-            <span className="font-mono tracking-wider">{roomId}</span>
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{
+                backgroundColor: statusColor,
+                boxShadow: status === 'live' ? '0 0 8px rgba(16,185,129,0.75)' : undefined,
+              }}
+              aria-hidden="true"
+            />
+            <span className="font-mono tracking-[0.1em]">{roomId}</span>
           </button>
-          <span className="hidden items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold sm:inline-flex" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+          <span
+            className="hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold sm:inline-flex"
+            style={{
+              borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.09)',
+              backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.03)',
+              color: 'var(--text-secondary)',
+            }}
+          >
             <Users className="h-3 w-3" aria-hidden="true" />
             {Math.max(1, peers.length)}
           </span>
         </div>
 
-        {/* Page Switcher */}
-        <div className="flex items-center gap-1">
+        {/* Sleek Pill Page Switcher */}
+        <div
+          className="flex items-center gap-0.5 rounded-full border p-0.5"
+          style={{
+            borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)',
+            backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.03)',
+          }}
+        >
           <button
             type="button"
             disabled={board.activePage === 0}
             onClick={() => handleSetPage(board.activePage - 1)}
             aria-label="Previous page"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-md disabled:opacity-35"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <span className="min-w-[44px] text-center text-[11px] font-bold tabular-nums">
+          <span className="min-w-[38px] text-center text-[11px] font-bold tabular-nums">
             {board.activePage + 1}/{board.pages.length}
           </span>
           <button
@@ -916,7 +943,7 @@ function ActiveWhiteboardRoom({
             disabled={board.activePage >= board.pages.length - 1}
             onClick={() => handleSetPage(board.activePage + 1)}
             aria-label="Next page"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-md disabled:opacity-35"
+            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -1270,14 +1297,18 @@ function ActiveWhiteboardRoom({
           zoomStepSignal={zoomStepSignal}
         />
 
-        {/* Floating Infinite Canvas Zoom & Recenter HUD — safe-area aware for iPhone 16 Pro Max Home Indicator */}
+        {/* Floating Infinite Canvas Zoom & Recenter HUD — OLED frosted pill */}
         <div
-          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
+          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center gap-0.5 rounded-full border p-0.5 backdrop-blur-xl xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
             mobileMoreOpen ? 'hidden sm:flex' : 'flex'
           }`}
           style={{
-            backgroundColor: 'color-mix(in srgb, var(--surface) 88%, transparent)',
-            borderColor: 'var(--border-strong)',
+            backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.84)' : 'rgba(255, 255, 255, 0.90)',
+            borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
+            boxShadow:
+              board.theme === 'dark'
+                ? 'inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 24px rgba(0,0,0,0.65)'
+                : '0 8px 24px rgba(15,23,42,0.12)',
           }}
           aria-label="Canvas zoom controls"
         >
@@ -1562,12 +1593,16 @@ function ActiveWhiteboardRoom({
         {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
         {!readOnly && (
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
-            {/* Mobile Portrait Thumb Quick-Bar (<640px): 44px Apple HIG tap targets, zero scroll! */}
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): Premium OLED frosted dock with 44px Apple HIG tap targets */}
             <div
-              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:hidden"
+              className="pointer-events-auto flex touch-manipulation items-center gap-1 rounded-[22px] border p-1.5 backdrop-blur-2xl sm:hidden"
               style={{
-                backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
-                borderColor: 'var(--border-strong)',
+                backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.86)' : 'rgba(255, 255, 255, 0.90)',
+                borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
+                boxShadow:
+                  board.theme === 'dark'
+                    ? 'inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 36px rgba(0,0,0,0.72)'
+                    : 'inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 32px rgba(15,23,42,0.18)',
               }}
               role="toolbar"
               aria-label="Quick drawing tools"
@@ -1577,7 +1612,7 @@ function ActiveWhiteboardRoom({
                   { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb' },
                   { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
                   { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb' },
-                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff3b30' },
+                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
                 ] as const
               ).map((t) => {
                 const active = tool === t.id;
@@ -1594,15 +1629,27 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border px-1.5 text-[9.5px] font-bold transition-transform active:scale-95"
+                    className="relative inline-flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-1.5 text-[9.5px] font-bold transition-all duration-150 active:scale-95"
                     style={{
-                      backgroundColor: active ? t.accent : 'var(--surface-2)',
+                      backgroundColor: active
+                        ? t.accent
+                        : board.theme === 'dark'
+                          ? 'rgba(255,255,255,0.06)'
+                          : 'rgba(15,23,42,0.04)',
                       borderColor: active ? t.accent : 'transparent',
+                      boxShadow: active ? `0 6px 18px -4px ${t.accent}aa, inset 0 1px 0 rgba(255,255,255,0.28)` : undefined,
                       color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isRed ? t.accent : 'var(--text-secondary)',
                     }}
                   >
                     <t.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                     <span>{t.label}</span>
+                    {t.id === 'pen' && !active && (
+                      <span
+                        className="absolute right-1 top-1 h-2 w-2 rounded-full ring-1 ring-white/70"
+                        style={{ backgroundColor: penPalette[inkIdx % penPalette.length] }}
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -1647,10 +1694,14 @@ function ActiveWhiteboardRoom({
 
             {/* Tablet & Laptop Centered Glass Capsule Dock (>=640px) */}
             <div
-              className="pointer-events-auto hidden max-w-[96vw] items-center gap-1.5 overflow-x-auto rounded-2xl border px-2.5 py-1.5 shadow-2xl backdrop-blur-md no-scrollbar sm:flex"
+              className="pointer-events-auto hidden max-w-[96vw] items-center gap-1.5 overflow-x-auto rounded-[22px] border px-2.5 py-1.5 backdrop-blur-2xl no-scrollbar sm:flex"
               style={{
-                backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
-                borderColor: 'var(--border-strong)',
+                backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.86)' : 'rgba(255, 255, 255, 0.90)',
+                borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
+                boxShadow:
+                  board.theme === 'dark'
+                    ? 'inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 36px rgba(0,0,0,0.72)'
+                    : 'inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 32px rgba(15,23,42,0.18)',
               }}
               role="toolbar"
               aria-label="Whiteboard tools"

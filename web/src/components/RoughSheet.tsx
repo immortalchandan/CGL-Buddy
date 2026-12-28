@@ -631,15 +631,21 @@ export function RoughSheet({
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
           ? 'inset-3 rounded-2xl pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] sm:inset-6'
-          : 'inset-x-0 bottom-0 h-[50vh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
+          : 'inset-x-0 bottom-0 h-[46dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
       }`}
       style={{
         backgroundColor: surfaceBg,
         borderColor: borderCol,
         color: textCol,
-        backdropFilter: peek ? 'blur(4px)' : undefined,
+        backdropFilter: peek ? 'blur(12px)' : undefined,
       }}
     >
+      {/* Subtle Native Sheet Handle (mobile only) */}
+      {!expanded && (
+        <div className="flex shrink-0 justify-center pt-1.5 pb-0.5 md:hidden" aria-hidden="true">
+          <span className="h-1 w-9 rounded-full opacity-35" style={{ backgroundColor: mutedCol }} />
+        </div>
+      )}
       {/* Header Bar */}
       <div
         className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2"

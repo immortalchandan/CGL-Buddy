@@ -806,8 +806,8 @@ export function PracticePage() {
 
     return (
       <div
-        className={`zen-backdrop fixed inset-y-0 left-0 z-50 flex flex-col overflow-y-auto transition-[right] duration-200 ${
-          roughOpen ? 'right-0 md:right-[35vw]' : 'right-0'
+        className={`zen-backdrop fixed left-0 top-0 z-50 flex flex-col overflow-y-auto transition-[right,bottom] duration-200 ${
+          roughOpen ? 'bottom-[46dvh] right-0 md:bottom-0 md:right-[35vw]' : 'bottom-0 right-0'
         }`}
         style={{ color: 'var(--text)' }}
       >
