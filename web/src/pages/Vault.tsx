@@ -122,6 +122,7 @@ export function VaultPage() {
   const [qText, setQText] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const formulaSearchRef = useRef<HTMLInputElement>(null);
   const [limit, setLimit] = useState(20);
   const [openSol, setOpenSol] = useState<Record<string, boolean>>({});
   const [fQuery, setFQuery] = useState('');
@@ -164,17 +165,45 @@ export function VaultPage() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (tab === 'pyq' && searchInputRef.current) {
-        e.preventDefault();
-        searchInputRef.current.focus();
+      if (e.key === '/') {
+        if (tab === 'pyq' && searchInputRef.current) {
+          e.preventDefault();
+          searchInputRef.current.focus();
+        } else if (tab === 'formulas' && !quizActive && formulaSearchRef.current) {
+          e.preventDefault();
+          formulaSearchRef.current.focus();
+        }
+        return;
+      }
+      if (tab === 'formulas' && quizActive && !quizDone && quizDeck[quizIdx]) {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setQuizReveal((v) => !v);
+        } else if (quizReveal && e.key === '1') {
+          e.preventDefault();
+          const card = quizDeck[quizIdx];
+          setQuizMiss((m) => m + 1);
+          if (quizDeck.filter((x) => x.formula === card.formula).length < 2) {
+            setQuizDeck((d) => [...d, card]);
+          }
+          setQuizReveal(false);
+          if (quizIdx + 1 >= quizDeck.length) setQuizDone(true);
+          else setQuizIdx((i) => i + 1);
+        } else if (quizReveal && e.key === '2') {
+          e.preventDefault();
+          setQuizGot((g) => g + 1);
+          setQuizReveal(false);
+          if (quizIdx + 1 >= quizDeck.length) setQuizDone(true);
+          else setQuizIdx((i) => i + 1);
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [tab]);
+  }, [tab, quizActive, quizDone, quizDeck, quizIdx, quizReveal]);
 
   const { data: tricks = {}, isLoading: loadingTricks } = useQuery({
     queryKey: ['bank-tricks'],
@@ -524,12 +553,13 @@ export function VaultPage() {
                 aria-hidden="true"
               />
               <input
+                ref={formulaSearchRef}
                 type="search"
                 aria-label="Search formulas"
-                placeholder="Search topic or formula…"
+                placeholder="Search topic or formula… (/)"
                 value={fQuery}
                 onChange={(e) => setFQuery(e.target.value)}
-                className="input-studio w-full py-2 pl-9 pr-3 text-xs"
+                className="input-studio w-full py-2 pl-9 pr-3 text-base sm:text-xs"
               />
             </div>
             <div
@@ -661,15 +691,16 @@ export function VaultPage() {
                             type="button"
                             onClick={() => {
                               setQuizMiss((m) => m + 1);
-                              const nextDeck = [...quizDeck, card];
-                              setQuizDeck(nextDeck);
+                              const canRequeue = quizDeck.filter((x) => x.formula === card.formula).length < 2;
+                              if (canRequeue) setQuizDeck((d) => [...d, card]);
                               setQuizReveal(false);
-                              setQuizIdx((i) => i + 1);
+                              if (!canRequeue && quizIdx + 1 >= quizDeck.length) setQuizDone(true);
+                              else setQuizIdx((i) => i + 1);
                             }}
                             className="btn-subtle rounded-xl border py-2.5 text-xs font-bold"
                             style={{ color: 'var(--danger)' }}
                           >
-                            Retry Later
+                            Retry Later (1)
                           </button>
                           <button
                             type="button"
@@ -681,7 +712,7 @@ export function VaultPage() {
                             }}
                             className="btn-cta rounded-xl py-2.5 text-xs font-bold"
                           >
-                            Got It!
+                            Got It! (2)
                           </button>
                         </div>
                       </div>

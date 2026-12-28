@@ -167,14 +167,14 @@ export function QuantPlanPage() {
     plan.paceDeltaDays > 0
       ? 'var(--success)'
       : plan.paceDeltaDays < 0
-        ? '#fb7185'
+        ? 'var(--danger)'
         : 'var(--accent)';
 
   const pacePillBg =
     plan.paceDeltaDays > 0
       ? 'var(--success-bg)'
       : plan.paceDeltaDays < 0
-        ? 'rgba(244,63,94,0.12)'
+        ? 'var(--danger-bg)'
         : 'var(--accent-bg)';
 
   return (

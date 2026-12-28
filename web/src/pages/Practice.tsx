@@ -1284,7 +1284,7 @@ export function PracticePage() {
                       opacity: isElim ? 0.44 : 1,
                       borderStyle: isElim ? 'dashed' : undefined,
                     }}
-                    title={picked === null ? (isElim ? 'Right-click to restore option' : 'Right-click to eliminate option') : undefined}
+                    title={picked === null ? (isElim ? 'Right-click / long-press to restore' : 'Right-click / long-press to strike out') : undefined}
                   >
                     <span
                       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-[11.5px] font-bold transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"

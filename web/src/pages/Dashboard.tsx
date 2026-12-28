@@ -9,6 +9,7 @@ import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunn
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
+import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { CountUp } from '@/components/CountUp';
 import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
 import { emitToast } from '@/components/ToastHost';
@@ -46,6 +47,7 @@ export function Dashboard() {
     focusedMinutesByDate = {},
     chapterResume,
     quantPlan,
+    typeSrs,
     tipDismissed,
     dismissTip,
     balancedPlan = false,
@@ -80,6 +82,7 @@ export function Dashboard() {
   const avgSec = totalSolved > 0 ? (totalTimeSec / totalSolved).toFixed(1) : '0.0';
   const dueShadows = shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length;
   const dueOws = Object.values(owsProgress ?? {}).filter((r) => r?.due && r.due <= todayStr).length;
+  const srsDueCount = useMemo(() => summarizeTypeSrs(typeSrs, todayStr).due.length, [typeSrs, todayStr]);
   const hasMock = mockHistory.length > 0 || projectedTier2 > 0;
 
   // 14-day calm activity heatmap
@@ -261,6 +264,17 @@ export function Dashboard() {
             ),
             cta: 'Start Mock',
             to: '/mocks',
+          },
+        ]
+      : []),
+    ...(srsDueCount >= 3
+      ? [
+          {
+            title: `Type Memory SRS (${srsDueCount} due)`,
+            meta: 'Timed recall of studied Quant patterns to lock 36s speed',
+            done: false,
+            cta: 'Drill',
+            to: '/mocks?tab=chapter',
           },
         ]
       : []),

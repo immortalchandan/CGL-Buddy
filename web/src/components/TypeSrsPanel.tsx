@@ -23,7 +23,23 @@ const BOX_COLORS: Record<number, { bg: string; color: string }> = {
 export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: TypeSrsPanelProps) {
   const today = getIstDateStr();
   const [expanded, setExpanded] = useState(false);
-  const [filter, setFilter] = useState<SrsTab>('due');
+  const [filter, setFilter] = useState<SrsTab>(() => {
+    try {
+      const s = localStorage.getItem('cgl_srs_tab');
+      if (s === 'due' || s === 'slow' || s === 'weak' || s === 'mastered') return s;
+    } catch {
+      // ignore
+    }
+    return 'due';
+  });
+  const setFilterPersisted = (next: SrsTab) => {
+    setFilter(next);
+    try {
+      localStorage.setItem('cgl_srs_tab', next);
+    } catch {
+      // ignore
+    }
+  };
 
   const summary = useMemo(() => summarizeTypeSrs(typeSrs, today), [typeSrs, today]);
 
@@ -93,6 +109,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
 
         <button
           type="button"
+          aria-expanded={expanded}
           onClick={() => setExpanded((v) => !v)}
           className="inline-flex items-center gap-1.5 text-xs font-semibold transition-colors hover:opacity-80"
           style={{ color: 'var(--accent)' }}
@@ -116,7 +133,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setFilter(id)}
+                  onClick={() => setFilterPersisted(id)}
                   className="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
