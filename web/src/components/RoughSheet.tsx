@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Check,
   Copy,
@@ -12,13 +13,11 @@ import {
   MoreHorizontal,
   PenTool,
   QrCode,
-  Send,
-  Smartphone,
   Sparkles,
-  Star,
   Trash2,
   Type,
   Undo2,
+  UserPlus,
   Users,
   X,
 } from 'lucide-react';
@@ -87,8 +86,10 @@ export function RoughSheet({
   hostPickedChoice = null,
   externalInvite = null,
 }: RoughSheetProps) {
+  const navigate = useNavigate();
   const { hunterName } = useAppStore();
   const session = useAppStore((s) => s.session);
+  const setAuthOpen = useAppStore((s) => s.setAuthOpen);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
@@ -372,13 +373,14 @@ export function RoughSheet({
 
   const startLivePairing = () => {
     setDrawMoreOpen(false);
+    setQrOpen(false);
     setMode('live');
     if (!liveRoomId) {
       setLiveRoomId(generateRoomCode());
-      setQrOpen(true);
-    } else if (!livePeers.some((p) => p.peerId !== peerId)) {
-      setQrOpen(true);
     }
+    // Always open straight to friend picker when friends exist (no forced QR/Link clutter);
+    // when no friends exist, the clean inline prompt offers Add Friends or Show QR.
+    setInviteOpen(!livePeers.some((p) => p.peerId !== peerId));
   };
 
   const pushCurrentQuestion = useCallback(() => {
@@ -676,15 +678,15 @@ export function RoughSheet({
               type="button"
               onClick={startLivePairing}
               aria-pressed={mode === 'live'}
-              title="Pair phone stylus or share board link with a friend"
+              title="Invite friends or pair another device"
               className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold"
               style={{
                 backgroundColor: mode === 'live' ? activeBg : 'transparent',
                 color: mode === 'live' ? '#fff' : mutedCol,
               }}
             >
-              <Smartphone className="h-3 w-3" aria-hidden="true" />
-              Phone
+              <UserPlus className="h-3 w-3" aria-hidden="true" />
+              Invite
               {liveRoomId && (
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
               )}
@@ -958,16 +960,16 @@ export function RoughSheet({
           </>
         ) : mode === 'live' ? (
           <div className="flex w-full flex-col gap-1.5 text-[11px]">
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto no-scrollbar">
                 <span
-                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
                   style={{ borderColor: borderCol, color: textCol }}
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
                   {liveRoomId}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold" style={{ color: mutedCol }}>
+                <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-semibold" style={{ color: mutedCol }}>
                   <Users className="h-3 w-3" aria-hidden="true" />
                   {Math.max(1, livePeers.length)}
                 </span>
@@ -980,7 +982,7 @@ export function RoughSheet({
                       return (
                         <span
                           key={pa.peerId}
-                          className="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold"
                           style={{
                             borderColor: ok ? '#10b981' : bad ? '#ef4444' : pa.color,
                             backgroundColor: ok ? 'rgba(16,185,129,0.14)' : bad ? 'rgba(239,68,68,0.14)' : chipBg,
@@ -992,74 +994,47 @@ export function RoughSheet({
                         </span>
                       );
                     })}
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setQrOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                  onClick={() => {
+                    setQrOpen(false);
+                    setInviteOpen((v) => !v);
+                  }}
+                  aria-pressed={inviteOpen}
+                  className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-bold"
+                  style={{
+                    borderColor: inviteOpen ? activeBg : borderCol,
+                    backgroundColor: inviteOpen ? activeBg : 'transparent',
+                    color: inviteOpen ? '#fff' : textCol,
+                  }}
+                >
+                  <UserPlus className="h-3 w-3" aria-hidden="true" />
+                  Friends
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInviteOpen(false);
+                    setQrOpen((v) => !v);
+                  }}
+                  aria-label="Show QR or share link"
+                  title="Show QR code or copy link"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
                   style={{
                     borderColor: qrOpen ? activeBg : borderCol,
                     backgroundColor: qrOpen ? activeBg : 'transparent',
-                    color: qrOpen ? '#fff' : textCol,
+                    color: qrOpen ? '#fff' : mutedCol,
                   }}
                 >
                   <QrCode className="h-3 w-3" aria-hidden="true" />
-                  QR
                 </button>
-                {questionSnapshot && (
-                  <button
-                    type="button"
-                    onClick={pushCurrentQuestion}
-                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                    style={{ borderColor: borderCol, color: activeBg }}
-                    title="Send this question to phone & friend board"
-                  >
-                    <Send className="h-3 w-3" aria-hidden="true" />
-                    Send Q
-                  </button>
-                )}
-                {session && invitableFriends.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setInviteOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                    style={{
-                      borderColor: inviteOpen ? '#f59e0b' : borderCol,
-                      backgroundColor: inviteOpen ? 'rgba(245,158,11,0.16)' : 'transparent',
-                      color: inviteOpen ? '#d97706' : textCol,
-                    }}
-                    title="Directly invite a friend without sharing code"
-                  >
-                    <Star className="h-3 w-3" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />
-                    Invite
-                  </button>
-                )}
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => void copyLiveLink()}
-                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                  style={{ borderColor: borderCol, color: textCol }}
-                >
-                  {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-                  {copiedLink ? 'Copied' : 'Link'}
-                </button>
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
-                  style={{ borderColor: borderCol, color: textCol }}
-                  title="Open full-screen whiteboard"
-                  aria-label="Open full-screen whiteboard"
-                >
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
                 <button
                   type="button"
                   onClick={handleClear}
                   aria-label="Clear live board page"
-                  className="inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[10.5px] font-semibold"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
                   style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
@@ -1067,39 +1042,6 @@ export function RoughSheet({
               </div>
             </div>
 
-            {/* Handy Live Quick Tools: Pen · Mark · Erase · Explain (neon vanishing red) · Pan + Fit + Undo */}
-            {inviteOpen && session && invitableFriends.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
-                {invitableFriends.map((f) => (
-                    <button
-                      key={f.userId}
-                      type="button"
-                      onClick={async () => {
-                        const ok = await sendWhiteboardInvite({
-                          toUserId: f.userId,
-                          fromUserId: session.userId,
-                          fromName: getSavedPeerName(hunterName),
-                          roomId: liveRoomId,
-                          topic: questionSnapshot?.topic,
-                          questionNo: questionSnapshot?.questionNo,
-                        });
-                        setInviteOpen(false);
-                        emitToast(ok ? `Invited ${f.name}!` : `Could not reach ${f.name}.`, ok ? 'success' : 'warning');
-                      }}
-                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold hover:opacity-85"
-                      style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
-                        aria-hidden="true"
-                      />
-                      {f.fav && <Star className="h-2.5 w-2.5" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />}
-                      {f.name}
-                    </button>
-                ))}
-              </div>
-            )}
             <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
               <div className="flex items-center gap-1">
                 {(
@@ -1441,6 +1383,151 @@ export function RoughSheet({
               onCursor={(x, y, laser) => liveClientRef.current?.sendCursor(x, y, liveBoard.activePage, laser)}
             />
 
+            {/* Smart Invite Overlay: directly shows friends list OR Add Friends / Show QR when empty */}
+            {inviteOpen && !qrOpen && (
+              <div
+                className="absolute inset-0 z-20 flex items-center justify-center p-4 backdrop-blur-xs"
+                style={{ backgroundColor: forceLight ? 'rgba(241,245,249,0.78)' : 'rgba(0,0,0,0.68)' }}
+                onClick={() => setInviteOpen(false)}
+              >
+                <div
+                  className="w-full max-w-xs space-y-3 rounded-2xl border p-4 shadow-2xl"
+                  style={{ backgroundColor: surfaceBg, borderColor: borderCol, color: textCol }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {session && invitableFriends.length > 0 ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold">Invite a friend</span>
+                        <button
+                          type="button"
+                          onClick={() => setInviteOpen(false)}
+                          aria-label="Close friend list"
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-md"
+                          style={{ color: mutedCol }}
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="max-h-48 space-y-1.5 overflow-y-auto">
+                        {invitableFriends.map((f) => (
+                          <button
+                            key={f.userId}
+                            type="button"
+                            onClick={async () => {
+                              const ok = await sendWhiteboardInvite({
+                                toUserId: f.userId,
+                                fromUserId: session.userId,
+                                fromName: getSavedPeerName(hunterName),
+                                roomId: liveRoomId,
+                                topic: questionSnapshot?.topic,
+                                questionNo: questionSnapshot?.questionNo,
+                              });
+                              setInviteOpen(false);
+                              emitToast(
+                                ok ? `Invited ${f.name}!` : `Could not reach ${f.name}.`,
+                                ok ? 'success' : 'warning'
+                              );
+                            }}
+                            className="flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors hover:opacity-90"
+                            style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span
+                                className="h-2 w-2 shrink-0 rounded-full"
+                                style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
+                                aria-hidden="true"
+                              />
+                              <span className="truncate">{f.name}</span>
+                            </span>
+                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: activeBg }}>
+                              Invite
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between border-t pt-2" style={{ borderColor: borderCol }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInviteOpen(false);
+                            setQrOpen(true);
+                          }}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold"
+                          style={{ color: mutedCol }}
+                        >
+                          <QrCode className="h-3 w-3" aria-hidden="true" />
+                          Use QR code instead
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setInviteOpen(false)}
+                          className="text-[11px] font-semibold"
+                          style={{ color: mutedCol }}
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-bold">
+                            {session ? 'No friends added yet' : 'Invite to live board'}
+                          </div>
+                          <p className="mt-0.5 text-[11px]" style={{ color: mutedCol }}>
+                            {session
+                              ? 'Add friends from Roadmap Rivals for 1-tap invites, or show QR to pair another device.'
+                              : 'Sign in to add friends for 1-tap invites, or show QR to pair your device.'}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setInviteOpen(false)}
+                          aria-label="Close"
+                          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
+                          style={{ color: mutedCol }}
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInviteOpen(false);
+                            if (session) {
+                              onClose();
+                              navigate('/quant-plan');
+                            } else {
+                              setAuthOpen(true);
+                            }
+                          }}
+                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold"
+                        >
+                          <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                          {session ? 'Add Friends' : 'Sign in to Add Friends'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInviteOpen(false);
+                            setQrOpen(true);
+                          }}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold"
+                          style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
+                        >
+                          <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                          Show QR Code
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
             {qrOpen && (
               <div
                 className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2.5 bg-slate-950/75 p-4 text-white backdrop-blur-xs"
@@ -1451,25 +1538,33 @@ export function RoughSheet({
                   style={{ borderColor: '#cbd5e1' }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <QrCodeImage value={liveUrl} size={156} />
+                  <QrCodeImage value={liveUrl} size={148} />
                   <div className="font-mono text-lg font-extrabold tracking-[0.16em]">{liveRoomId}</div>
-                  <p className="max-w-[230px] text-center text-[11px] leading-snug text-slate-600">
-                    Scan on phone to write with stylus, or share link with a friend. Strokes mirror here live.
-                  </p>
-                  <div className="flex w-full gap-2 pt-1">
+                  <div className="flex w-full gap-1.5 pt-1">
                     <button
                       type="button"
                       onClick={() => void copyLiveLink()}
-                      className="flex-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
                     >
-                      {copiedLink ? 'Copied Link!' : 'Copy Link'}
+                      {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+                      {copiedLink ? 'Copied!' : 'Copy Link'}
                     </button>
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                      title="Open full-screen whiteboard"
+                      aria-label="Open full-screen whiteboard"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
                     <button
                       type="button"
                       onClick={() => setQrOpen(false)}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                      className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
                     >
-                      Hide QR
+                      Done
                     </button>
                   </div>
                 </div>
