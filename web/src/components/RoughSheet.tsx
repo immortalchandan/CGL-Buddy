@@ -73,7 +73,7 @@ interface RoughSheetProps {
   externalInvite?: { seq: number; userId: string; name: string } | null;
 }
 
-const PEN_WIDTHS = [2, 4, 7] as const;
+const PEN_WIDTHS = [1.8, 2.5, 4] as const;
 const LIGHT_INKS = ['#0f172a', '#1d4ed8', '#dc2626', '#059669'] as const;
 const DARK_INKS = ['#f8fafc', '#818cf8', '#fb7185', '#34d399'] as const;
 
@@ -113,7 +113,7 @@ export function RoughSheet({
   const [expanded, setExpanded] = useState(false);
   const [peek, setPeek] = useState(false);
   const [inkIdx, setInkIdx] = useState(0);
-  const [penWidth, setPenWidth] = useState<number>(3);
+  const [penWidth, setPenWidth] = useState<number>(2.5);
   const [notes, setNotes] = useState('');
 
   // Infinite vector canvas state for local Draw mode (never distorts on expand/collapse!)
@@ -1716,7 +1716,7 @@ export function RoughSheet({
                   ? DARK_INKS[inkIdx % DARK_INKS.length]
                   : LIGHT_INKS[inkIdx % LIGHT_INKS.length]
               }
-              strokeWidth={Math.max(3, penWidth * 1.4)}
+              strokeWidth={penWidth}
               textSize={32}
               vanishTtlMs={2500}
               authorId={peerId}
