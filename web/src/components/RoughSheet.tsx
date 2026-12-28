@@ -115,10 +115,20 @@ export function RoughSheet({
   const [paper, setPaper] = useState<PaperStyle>('grid');
   const [expanded, setExpanded] = useState(false);
   const [peek, setPeek] = useState(false);
-  const [eraser, setEraser] = useState(false);
   const [inkIdx, setInkIdx] = useState(0);
-  const [penWidth, setPenWidth] = useState<number>(2);
+  const [penWidth, setPenWidth] = useState<number>(3);
   const [notes, setNotes] = useState('');
+
+  // Infinite vector canvas state for local Draw mode (never distorts on expand/collapse!)
+  const [localElements, setLocalElements] = useState<BoardElement[]>([]);
+  const [localTool, setLocalTool] = useState<BoardTool>('pen');
+  const [localHlIdx, setLocalHlIdx] = useState(0);
+  const [localFitSignal, setLocalFitSignal] = useState(0);
+  const [localResetSignal, setLocalResetSignal] = useState(0);
+  const [localZoom, setLocalZoom] = useState(1);
+  const localElementsRef = useRef<BoardElement[]>([]);
+  localElementsRef.current = localElements;
+  const localUndoRef = useRef<Array<{ kind: 'add'; el: BoardElement } | { kind: 'del'; els: BoardElement[] }>>([]);
   const [undoCount, setUndoCount] = useState(0);
 
   // Live phone-mirror whiteboard state (lazy-initialized only when user taps "Phone")
@@ -150,20 +160,7 @@ export function RoughSheet({
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const surfaceRef = useRef<HTMLDivElement | null>(null);
   const prevOpenRef = useRef<boolean>(false);
-  const strokeRef = useRef<{ drawing: boolean; lastX: number; lastY: number; midX: number; midY: number; erasing: boolean }>({
-    drawing: false,
-    lastX: 0,
-    lastY: 0,
-    midX: 0,
-    midY: 0,
-    erasing: false,
-  });
-  const historyRef = useRef<ImageData[]>([]);
-  const savedDataUrlRef = useRef<string | null>(null);
-  const drawVersionRef = useRef(0);
 
   const isLightTheme =
     forceLight ||
@@ -172,47 +169,11 @@ export function RoughSheet({
         document.documentElement.getAttribute('data-theme') === 'sepia'));
 
   const inks = isLightTheme ? LIGHT_INKS : DARK_INKS;
-  const activeInk = inks[inkIdx % inks.length];
-
-  // Resize local scratch canvas to crisp devicePixelRatio while preserving existing drawing
-  const syncCanvasSize = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
-
-    const prevUrl =
-      canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL('image/png') : savedDataUrlRef.current;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const nextW = Math.round(rect.width * dpr);
-    const nextH = Math.round(rect.height * dpr);
-    if (canvas.width === nextW && canvas.height === nextH) return;
-
-    canvas.width = nextW;
-    canvas.height = nextH;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const restoreSrc = savedDataUrlRef.current || prevUrl;
-    if (restoreSrc) {
-      const ver = drawVersionRef.current;
-      const img = new Image();
-      img.onload = () => {
-        if (drawVersionRef.current !== ver) return;
-        ctx.drawImage(img, 0, 0, rect.width, rect.height);
-      };
-      img.src = restoreSrc;
-    }
-  }, []);
 
   // Default straight to Pen whenever Rough Sheet opens (never leaves user stuck on Eraser or Type!)
   useEffect(() => {
     if (open && !prevOpenRef.current) {
-      setEraser(false);
+      setLocalTool('pen');
       setLiveTool('pen');
       if (!externalInvite) {
         const hasRemotePeer = livePeers.some((p) => p.peerId !== peerId);
@@ -223,31 +184,16 @@ export function RoughSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Keep canvas resolution synced dynamically via ResizeObserver + iOS visualViewport resize
-  useEffect(() => {
-    if (!open || mode !== 'draw') return;
-    const id = window.setTimeout(syncCanvasSize, 20);
-    const id2 = window.setTimeout(syncCanvasSize, 260);
-    const wrap = surfaceRef.current;
-    const ro = wrap && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => syncCanvasSize()) : null;
-    if (wrap && ro) ro.observe(wrap);
-    window.addEventListener('resize', syncCanvasSize);
-    window.visualViewport?.addEventListener('resize', syncCanvasSize);
-    return () => {
-      window.clearTimeout(id);
-      window.clearTimeout(id2);
-      ro?.disconnect();
-      window.removeEventListener('resize', syncCanvasSize);
-      window.visualViewport?.removeEventListener('resize', syncCanvasSize);
-    };
-  }, [open, mode, expanded, syncCanvasSize]);
-
-  // Connect live room when activated (kept alive while sheet stays mounted so switching tabs/closing keeps pairing!)
+  // Connect live room when activated (carries over local rough strokes so nothing is lost!)
   useEffect(() => {
     if (!liveRoomId) return;
     const init = createInitialBoardState(liveRoomId);
     init.theme = isLightTheme ? 'paper' : 'dark';
     init.hostPeerId = peerId;
+    init.pages[0].paper = paper;
+    if (localElementsRef.current.length > 0) {
+      init.elements = [...localElementsRef.current];
+    }
     if (questionSnapshot) {
       init.pages[0].question = questionSnapshot;
     }
@@ -401,7 +347,6 @@ export function RoughSheet({
   }, [liveRoomId]);
 
   const startLivePairing = () => {
-    snapshotCanvas();
     setMode('live');
     if (!liveRoomId) {
       setLiveRoomId(generateRoomCode());
@@ -507,7 +452,6 @@ export function RoughSheet({
     if (!externalInvite || externalInvite.seq === handledExternalInviteSeqRef.current) return;
     if (!session?.userId) return;
     handledExternalInviteSeqRef.current = externalInvite.seq;
-    snapshotCanvas();
     setMode('live');
     setQrOpen(false);
     const room = liveRoomId || generateRoomCode();
@@ -542,18 +486,6 @@ export function RoughSheet({
     }
   };
 
-  // Persist canvas snapshot when closing or switching Draw <-> Type
-  const snapshotCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (canvas && canvas.width > 0 && canvas.height > 0) {
-      try {
-        savedDataUrlRef.current = canvas.toDataURL('image/png');
-      } catch {
-        // ignore taint
-      }
-    }
-  }, []);
-
   // Close cleanly on Escape without triggering parent hotkeys
   useEffect(() => {
     if (!open) return;
@@ -564,36 +496,39 @@ export function RoughSheet({
           setQrOpen(false);
           return;
         }
-        snapshotCanvas();
         onClose();
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, qrOpen, onClose, snapshotCanvas]);
+  }, [open, qrOpen, onClose]);
 
-  const pushUndo = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx || canvas.width === 0 || canvas.height === 0) return;
-    try {
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      historyRef.current = [...historyRef.current.slice(-14), imgData];
-      setUndoCount(historyRef.current.length);
-    } catch {
-      // ignore
-    }
-  };
+  const handleLocalCommit = useCallback((el: BoardElement) => {
+    setLocalElements((prev) => {
+      const exists = prev.some((e) => e.id === el.id);
+      return exists ? prev.map((e) => (e.id === el.id ? el : e)) : [...prev, el];
+    });
+    localUndoRef.current = [...localUndoRef.current.slice(-60), { kind: 'add', el }];
+    setUndoCount(localUndoRef.current.length);
+  }, []);
+
+  const handleLocalDelete = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    const removed = localElementsRef.current.filter((e) => idSet.has(e.id));
+    if (removed.length === 0) return;
+    setLocalElements((prev) => prev.filter((e) => !idSet.has(e.id)));
+    localUndoRef.current = [...localUndoRef.current.slice(-60), { kind: 'del', els: removed }];
+    setUndoCount(localUndoRef.current.length);
+  }, []);
 
   const handleUndo = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx || historyRef.current.length === 0) return;
-    const last = historyRef.current.pop();
-    setUndoCount(historyRef.current.length);
-    if (last) {
-      ctx.putImageData(last, 0, 0);
-      snapshotCanvas();
+    const last = localUndoRef.current.pop();
+    setUndoCount(localUndoRef.current.length);
+    if (!last) return;
+    if (last.kind === 'add') {
+      setLocalElements((prev) => prev.filter((e) => e.id !== last.el.id));
+    } else {
+      setLocalElements((prev) => [...prev, ...last.els]);
     }
   };
 
@@ -611,80 +546,10 @@ export function RoughSheet({
       liveClientRef.current.sendClearPage(pIdx);
       return;
     }
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    pushUndo();
-    drawVersionRef.current += 1;
-    savedDataUrlRef.current = null;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
-  };
-
-  const getLocalPos = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    syncCanvasSize();
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // ignore synthetic or cancelled pointer capture errors
-    }
-    const { x, y } = getLocalPos(e);
-    const isErase = eraser || (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0));
-    pushUndo();
-    strokeRef.current = { drawing: true, lastX: x, lastY: y, midX: x, midY: y, erasing: isErase };
-    const ctx = e.currentTarget.getContext('2d');
-    if (!ctx) return;
-    const pressureScale = e.pointerType === 'pen' && e.pressure > 0 ? 0.65 + e.pressure * 0.9 : 1;
-    ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
-    ctx.fillStyle = activeInk;
-    ctx.beginPath();
-    ctx.arc(x, y, ((isErase ? penWidth * 4 : penWidth) * pressureScale) / 2, 0, Math.PI * 2);
-    ctx.fill();
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!strokeRef.current.drawing) return;
-    e.preventDefault();
-    const ctx = e.currentTarget.getContext('2d');
-    if (!ctx) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
-    const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
-    const isErase = strokeRef.current.erasing;
-    ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
-    ctx.strokeStyle = activeInk;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    for (const ev of samples) {
-      const x = ev.clientX - rect.left;
-      const y = ev.clientY - rect.top;
-      const mx = (strokeRef.current.lastX + x) / 2;
-      const my = (strokeRef.current.lastY + y) / 2;
-      const pressureScale = e.pointerType === 'pen' && ev.pressure > 0 ? 0.65 + ev.pressure * 0.9 : 1;
-      ctx.lineWidth = (isErase ? penWidth * 4 : penWidth) * pressureScale;
-      ctx.beginPath();
-      ctx.moveTo(strokeRef.current.midX, strokeRef.current.midY);
-      ctx.quadraticCurveTo(strokeRef.current.lastX, strokeRef.current.lastY, mx, my);
-      ctx.stroke();
-      strokeRef.current.lastX = x;
-      strokeRef.current.lastY = y;
-      strokeRef.current.midX = mx;
-      strokeRef.current.midY = my;
-    }
-  };
-
-  const handlePointerUp = () => {
-    if (!strokeRef.current.drawing) return;
-    strokeRef.current.drawing = false;
-    snapshotCanvas();
+    if (localElementsRef.current.length === 0) return;
+    localUndoRef.current = [...localUndoRef.current.slice(-60), { kind: 'del', els: [...localElementsRef.current] }];
+    setUndoCount(localUndoRef.current.length);
+    setLocalElements([]);
   };
 
   if (!open) return null;
@@ -702,27 +567,17 @@ export function RoughSheet({
   const mutedCol = forceLight ? '#475569' : 'var(--text-muted)';
   const chipBg = forceLight ? '#f1f5f9' : 'var(--surface-2)';
   const activeBg = forceLight ? '#1d4ed8' : 'var(--accent)';
-  const dotCol = isLightTheme ? 'rgba(15,23,42,0.14)' : 'rgba(248,250,252,0.14)';
-  const gridCol = isLightTheme ? 'rgba(15,23,42,0.08)' : 'rgba(248,250,252,0.08)';
-
-  const paperBgImage =
-    paper === 'grid'
-      ? `linear-gradient(to right, ${gridCol} 1px, transparent 1px), linear-gradient(to bottom, ${gridCol} 1px, transparent 1px)`
-      : paper === 'dots'
-        ? `radial-gradient(${dotCol} 1.25px, transparent 1.25px)`
-        : 'none';
-
-  const paperBgSize = paper === 'grid' ? '22px 22px' : paper === 'dots' ? '18px 18px' : undefined;
   const liveUrl = liveRoomId ? buildBoardUrl(liveRoomId) : '';
   const liveDotColor = liveStatus === 'live' ? '#10b981' : liveStatus === 'connecting' ? '#f59e0b' : '#fb7185';
   const curLivePage = liveBoard ? liveBoard.pages[liveBoard.activePage] ?? liveBoard.pages[0] : null;
+  const localBoardTheme = isLightTheme ? 'paper' : 'dark';
 
   const sheetNode = (
     <aside
       role="dialog"
       aria-label="Rough Sheet scratchpad"
       onKeyDown={(e) => e.stopPropagation()}
-      onTransitionEnd={syncCanvasSize}
+      onTransitionEnd={undefined}
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
           ? 'inset-3 rounded-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] sm:inset-6'
@@ -779,7 +634,6 @@ export function RoughSheet({
             <button
               type="button"
               onClick={() => {
-                snapshotCanvas();
                 setMode('type');
               }}
               aria-pressed={mode === 'type'}
@@ -829,7 +683,6 @@ export function RoughSheet({
           <button
             type="button"
             onClick={() => {
-              snapshotCanvas();
               setExpanded((v) => !v);
             }}
             aria-label={expanded ? 'Dock rough sheet' : 'Expand rough sheet'}
@@ -840,10 +693,7 @@ export function RoughSheet({
           </button>
           <button
             type="button"
-            onClick={() => {
-              snapshotCanvas();
-              onClose();
-            }}
+            onClick={onClose}
             aria-label="Close rough sheet"
             className="inline-flex h-7 w-7 items-center justify-center rounded-md border"
             style={{ borderColor: borderCol, backgroundColor: chipBg, color: mutedCol }}
@@ -860,82 +710,105 @@ export function RoughSheet({
       >
         {mode === 'draw' ? (
           <>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="Pen"
-                aria-pressed={!eraser}
-                onClick={() => setEraser(false)}
-                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-[10.5px] font-bold"
-                style={{
-                  borderColor: !eraser ? activeBg : borderCol,
-                  backgroundColor: !eraser ? activeBg : 'transparent',
-                  color: !eraser ? '#fff' : mutedCol,
-                }}
-              >
-                <PenTool className="h-3 w-3" aria-hidden="true" />
-                Pen
-              </button>
-              {inks.map((c, idx) => {
-                const selected = !eraser && inkIdx === idx;
+            <div className="flex shrink-0 items-center gap-1">
+              {(
+                [
+                  { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
+                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] },
+                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
+                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
+                  { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg },
+                ] as const
+              ).map((t) => {
+                const on = localTool === t.id;
+                const tinted = t.id === 'laser' || t.id === 'highlighter';
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-label={t.label}
+                    aria-pressed={on}
+                    title={t.label}
+                    onClick={() => setLocalTool(t.id)}
+                    className={`inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-md border text-[10.5px] font-bold ${t.id === 'pen' ? 'px-2' : 'w-6'}`}
+                    style={{
+                      borderColor: on ? t.accent : borderCol,
+                      backgroundColor: on ? t.accent : 'transparent',
+                      color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
+                    }}
+                  >
+                    <t.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    {t.id === 'pen' && <span>Pen</span>}
+                  </button>
+                );
+              })}
+              <span className="mx-0.5 h-4 w-[1px] shrink-0" style={{ backgroundColor: borderCol }} aria-hidden="true" />
+              {(localTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, idx) => {
+                const selected = localTool === 'highlighter' ? localHlIdx === idx : localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
                 return (
                   <button
                     key={c}
                     type="button"
                     aria-label={`Ink color ${idx + 1}`}
                     onClick={() => {
-                      setEraser(false);
-                      setInkIdx(idx);
+                      if (localTool === 'highlighter') setLocalHlIdx(idx);
+                      else {
+                        setInkIdx(idx);
+                        if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
+                      }
                     }}
-                    className="h-5 w-5 rounded-full border-2 transition-transform"
+                    className="h-4 w-4 shrink-0 rounded-full border-2 transition-transform"
                     style={{
                       backgroundColor: c,
                       borderColor: selected ? activeBg : borderCol,
-                      transform: selected ? 'scale(1.15)' : undefined,
+                      transform: selected ? 'scale(1.18)' : undefined,
                     }}
                   />
                 );
               })}
-              <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: borderCol }} aria-hidden="true" />
+              <span className="mx-0.5 h-4 w-[1px] shrink-0" style={{ backgroundColor: borderCol }} aria-hidden="true" />
               {PEN_WIDTHS.map((w) => {
-                const on = !eraser && penWidth === w;
+                const on = penWidth === w;
                 return (
                   <button
                     key={w}
                     type="button"
                     aria-label={`Pen size ${w}`}
                     onClick={() => {
-                      setEraser(false);
                       setPenWidth(w);
+                      if (localTool === 'eraser' || localTool === 'pan') setLocalTool('pen');
                     }}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border"
                     style={{
                       borderColor: on ? activeBg : 'transparent',
                       backgroundColor: on ? (forceLight ? '#dbeafe' : 'var(--accent-bg)') : 'transparent',
                     }}
                   >
-                    <span className="rounded-full" style={{ width: w + 3, height: w + 3, backgroundColor: activeInk }} />
+                    <span className="rounded-full" style={{ width: w + 3, height: w + 3, backgroundColor: inks[inkIdx % inks.length] }} />
                   </button>
                 );
               })}
-              <button
-                type="button"
-                aria-label="Eraser"
-                aria-pressed={eraser}
-                onClick={() => setEraser((v) => !v)}
-                className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold"
-                style={{
-                  borderColor: eraser ? activeBg : borderCol,
-                  backgroundColor: eraser ? activeBg : 'transparent',
-                  color: eraser ? '#fff' : mutedCol,
-                }}
-              >
-                <Eraser className="h-3 w-3" aria-hidden="true" />
-                Erase
-              </button>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setLocalResetSignal((n) => n + 1)}
+                title="Reset zoom to 100%"
+                className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
+                style={{ borderColor: borderCol, color: mutedCol }}
+              >
+                {Math.round(localZoom * 100)}%
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocalFitSignal((n) => n + 1)}
+                title="Fit all strokes into view"
+                className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold"
+                style={{ borderColor: borderCol, color: textCol }}
+              >
+                Fit
+              </button>
               <button
                 type="button"
                 onClick={() => setPaper((p) => (p === 'grid' ? 'dots' : p === 'dots' ? 'blank' : 'grid'))}
@@ -959,11 +832,10 @@ export function RoughSheet({
                 type="button"
                 onClick={handleClear}
                 aria-label="Clear sheet"
-                className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold"
+                className="inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[10.5px] font-semibold"
                 style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
               >
                 <Trash2 className="h-3 w-3" aria-hidden="true" />
-                Clear
               </button>
             </div>
           </>
@@ -1215,26 +1087,34 @@ export function RoughSheet({
         )}
       </div>
 
-      {/* Surface Area */}
-      <div
-        ref={surfaceRef}
-        className="relative min-h-0 flex-1 overflow-hidden"
-        style={{
-          backgroundImage: mode === 'draw' ? paperBgImage : 'none',
-          backgroundSize: mode === 'draw' ? paperBgSize : undefined,
-        }}
-      >
+      {/* Surface Area — Infinite 1:1 Vector Canvas for BOTH local Draw and Live Phone/Collab */}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         {mode === 'draw' ? (
-          <canvas
-            ref={canvasRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onPointerLeave={handlePointerUp}
-            className="absolute inset-0 block h-full w-full cursor-crosshair touch-none select-none"
-            style={{ touchAction: 'none' }}
-            aria-label="Drawing canvas for rough work"
+          <WhiteboardCanvas
+            pageIdx={0}
+            paper={paper as BoardPaper}
+            theme={localBoardTheme}
+            elements={localElements}
+            remoteDrafts={{}}
+            peerCursors={{}}
+            tool={localTool}
+            color={
+              localTool === 'highlighter'
+                ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
+                : inks[inkIdx % inks.length]
+            }
+            strokeWidth={penWidth}
+            textSize={28}
+            vanishTtlMs={2500}
+            authorId={peerId}
+            palmReject={false}
+            compact
+            defaultZoom={1}
+            fitContentSignal={localFitSignal}
+            resetViewSignal={localResetSignal}
+            onZoomChange={setLocalZoom}
+            onCommitElement={handleLocalCommit}
+            onDeleteElements={handleLocalDelete}
           />
         ) : mode === 'live' && liveBoard && curLivePage ? (
           <>
@@ -1260,6 +1140,7 @@ export function RoughSheet({
               authorId={peerId}
               palmReject={false}
               compact
+              defaultZoom={1}
               fitContentSignal={liveFitSignal}
               onStrokeStart={(draft) => liveClientRef.current?.sendStrokeStart(draft)}
               onStrokeChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendStrokeChunk(id, pts)}

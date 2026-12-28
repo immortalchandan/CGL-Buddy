@@ -56,6 +56,7 @@ export interface WhiteboardCanvasProps {
   palmReject: boolean;
   readOnly?: boolean;
   compact?: boolean;
+  defaultZoom?: number;
   onStylusDetected?: () => void;
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
   onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
@@ -97,6 +98,7 @@ export function WhiteboardCanvas({
   palmReject,
   readOnly = false,
   compact = false,
+  defaultZoom,
   onStylusDetected,
   onStrokeStart,
   onStrokeChunk,
@@ -116,11 +118,12 @@ export function WhiteboardCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [boxSize, setBoxSize] = useState<{ w: number; h: number }>({ w: 800, h: 500 });
 
+  const initZoom = defaultZoom ?? (compact ? 0.52 : 1);
   // World camera: center coordinate (x, y) + zoom scale
   const [cam, setCam] = useState<{ x: number; y: number; zoom: number }>({
     x: 0,
     y: 0,
-    zoom: compact ? 0.52 : 1,
+    zoom: initZoom,
   });
   const camRef = useRef(cam);
   camRef.current = cam;
@@ -225,18 +228,18 @@ export function WhiteboardCanvas({
     };
   }, []);
 
-  // Reset camera to origin (0,0) at 100%
+  // Reset camera to origin (0,0) at default zoom
   useEffect(() => {
     if (resetViewSignal === 0) return;
-    updateCam({ x: 0, y: 0, zoom: compact ? 0.55 : 1 });
-  }, [resetViewSignal, compact, updateCam]);
+    updateCam({ x: 0, y: 0, zoom: initZoom });
+  }, [resetViewSignal, initZoom, updateCam]);
 
   // Fit all drawn elements on current page cleanly into viewport
   useEffect(() => {
     if (fitContentSignal === 0) return;
     const b = getElementsBounds(elementsRef.current, pageIdxRef.current);
     if (!b) {
-      updateCam({ x: 0, y: 0, zoom: compact ? 0.55 : 1 });
+      updateCam({ x: 0, y: 0, zoom: initZoom });
       return;
     }
     const pad = 100;
@@ -244,7 +247,7 @@ export function WhiteboardCanvas({
     const bh = Math.max(150, b.maxY - b.minY + pad * 2);
     const z = Math.max(MIN_ZOOM, Math.min(2.2, Math.min(boxSize.w / bw, boxSize.h / bh)));
     updateCam({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, zoom: z });
-  }, [fitContentSignal, boxSize.w, boxSize.h, compact, updateCam]);
+  }, [fitContentSignal, boxSize.w, boxSize.h, initZoom, updateCam]);
 
   // Toolbar zoom +/- button step
   useEffect(() => {
