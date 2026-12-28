@@ -151,6 +151,16 @@ export const BOARD_PALETTE_DARK = [
   '#fbbf24', // gold
 ] as const;
 
+/** Apple Freeform / Markup vibrant highlighter marker colors (Apple Red first!). */
+export const HIGHLIGHTER_PALETTE = [
+  '#ff3b30', // Apple Red
+  '#ffd60a', // Apple Yellow
+  '#30d158', // Apple Green
+  '#0a84ff', // Apple Blue
+  '#ff375f', // Apple Pink
+  '#ff9f0a', // Apple Orange
+] as const;
+
 export const PEER_COLORS = [
   '#2563eb',
   '#db2777',
@@ -692,9 +702,9 @@ export function drawPaperBackground(
   ctx.restore();
 }
 
-export function drawBoardElement(ctx: CanvasRenderingContext2D, el: BoardElement): void {
+export function drawBoardElement(ctx: CanvasRenderingContext2D, el: BoardElement, theme: BoardTheme = 'paper'): void {
   if (el.kind === 'stroke') {
-    drawStroke(ctx, el.pts, el.color, el.width, el.tool);
+    drawStroke(ctx, el.pts, el.color, el.width, el.tool, theme);
     return;
   }
   if (el.kind === 'shape') {
@@ -720,17 +730,61 @@ export function drawStroke(
   pts: BoardPoint[],
   color: string,
   width: number,
-  tool: 'pen' | 'highlighter'
+  tool: 'pen' | 'highlighter',
+  theme: BoardTheme = 'paper'
 ): void {
   if (pts.length === 0) return;
   ctx.save();
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
+
   if (tool === 'highlighter') {
-    ctx.globalAlpha = 0.28;
+    // Apple Freeform / Markup chisel-tip highlighter:
+    // vibrant uniform single-pass translucent ink, multiply blend on white paper so black handwriting stays razor-sharp
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'round';
+    if (theme === 'paper') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.42;
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.36;
+    }
+    const hw = Math.max(18, width);
+    if (pts.length === 1) {
+      const p = pts[0];
+      ctx.save();
+      ctx.translate(p[0], p[1]);
+      ctx.rotate(-Math.PI / 10);
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.42, -hw * 0.28, hw * 0.84, hw * 0.56, 3);
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+    ctx.lineWidth = hw;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last[0], last[1]);
+    ctx.stroke();
+
+    // Subtle crisp chisel-end tint pass on edges for authentic Apple marker brilliance
+    ctx.globalAlpha = theme === 'paper' ? 0.14 : 0.18;
+    ctx.lineWidth = hw * 0.72;
+    ctx.stroke();
+    ctx.restore();
+    return;
   }
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
 
   if (pts.length === 1) {
     const p = pts[0];
@@ -992,8 +1046,16 @@ export async function exportBoardPagePng(
   ctx.scale(sc, sc);
   ctx.translate(-originX, -originY);
   drawInfinitePaperBackground(ctx, page.paper, state.theme, originX, originY, originX + contentW / sc, originY + contentH / sc, sc);
+  // Render highlighters underneath pens/shapes/text so black ink stays crisp
   for (const el of state.elements) {
-    if (el.pageIdx === pageIdx) drawBoardElement(ctx, el);
+    if (el.pageIdx === pageIdx && el.kind === 'stroke' && el.tool === 'highlighter') {
+      drawBoardElement(ctx, el, state.theme);
+    }
+  }
+  for (const el of state.elements) {
+    if (el.pageIdx === pageIdx && !(el.kind === 'stroke' && el.tool === 'highlighter')) {
+      drawBoardElement(ctx, el, state.theme);
+    }
   }
   ctx.restore();
 

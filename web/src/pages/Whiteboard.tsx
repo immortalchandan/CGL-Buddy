@@ -17,6 +17,7 @@ import {
   Minimize2,
   Minus,
   Moon,
+  MoreHorizontal,
   PenTool,
   Plus,
   QrCode,
@@ -39,6 +40,7 @@ import { renderMathText } from '@/lib/mathFormat';
 import {
   BOARD_PALETTE_DARK,
   BOARD_PALETTE_LIGHT,
+  HIGHLIGHTER_PALETTE,
   WhiteboardRoomClient,
   createInitialBoardState,
   detectDeviceKind,
@@ -267,15 +269,17 @@ function ActiveWhiteboardRoom({
   const [remoteVanish, setRemoteVanish] = useState<Record<string, VanishStroke>>({});
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
 
-  // Tool & stylus state
+  // Tool & stylus state (separate highlighter color defaulting to Apple Red #ff3b30)
   const [tool, setTool] = useState<BoardTool>('pen');
   const [inkIdx, setInkIdx] = useState(0);
+  const [hlIdx, setHlIdx] = useState(0);
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [textSize] = useState<number>(34);
   const [vanishTtlMs, setVanishTtlMs] = useState<number>(2500);
   const [palmReject, setPalmReject] = useState<boolean>(false);
   const [stylusSeen, setStylusSeen] = useState<boolean>(false);
   const [shapesOpen, setShapesOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [qCollapsed, setQCollapsed] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -293,8 +297,11 @@ function ActiveWhiteboardRoom({
   const clientRef = useRef<WhiteboardRoomClient | null>(null);
   const draftSaveTimerRef = useRef<number | null>(null);
 
-  const palette = board.theme === 'dark' ? BOARD_PALETTE_DARK : BOARD_PALETTE_LIGHT;
-  const activeColor = palette[inkIdx % palette.length];
+  const penPalette = board.theme === 'dark' ? BOARD_PALETTE_DARK : BOARD_PALETTE_LIGHT;
+  const isHighlighter = tool === 'highlighter';
+  const activePalette = isHighlighter ? HIGHLIGHTER_PALETTE : penPalette;
+  const activeColorIdx = isHighlighter ? hlIdx : inkIdx;
+  const activeColor = activePalette[activeColorIdx % activePalette.length];
   const curPage = board.pages[board.activePage] ?? board.pages[0];
   const isHost = !board.hostPeerId || board.hostPeerId === peerId || (peers.length > 0 && peers[0].peerId === peerId);
   const readOnly = board.lockedForGuests && !isHost;
@@ -580,6 +587,7 @@ function ActiveWhiteboardRoom({
       else if (e.key.toLowerCase() === 'h') setTool('highlighter');
       else if (e.key.toLowerCase() === 't') setTool('text');
       else if (e.key.toLowerCase() === 'l') setTool('laser');
+      else if (e.key.toLowerCase() === 'v') setTool('pan');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -908,10 +916,13 @@ function ActiveWhiteboardRoom({
           zoomStepSignal={zoomStepSignal}
         />
 
-        {/* Floating Infinite Canvas Zoom & Recenter HUD */}
+        {/* Floating Infinite Canvas Zoom & Recenter HUD (sits cleanly above dock on mobile/tablet, beside on xl+) */}
         <div
-          className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-0.5 rounded-full border p-0.5 shadow-sm"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+          className="absolute bottom-[4.6rem] left-2.5 z-10 flex items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-4"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--surface) 88%, transparent)',
+            borderColor: 'var(--border-strong)',
+          }}
           aria-label="Canvas zoom controls"
         >
           <button
@@ -1015,8 +1026,8 @@ function ActiveWhiteboardRoom({
         {/* Shape Picker Popover */}
         {shapesOpen && !readOnly && (
           <div
-            className="absolute bottom-[4.7rem] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-xl border p-1.5 shadow-xl"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
+            className="absolute bottom-[8.8rem] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:bottom-[5rem]"
+            style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 94%, transparent)', borderColor: 'var(--border-strong)' }}
           >
             {shapeTools.map((sh) => {
               const active = tool === sh.id;
@@ -1027,8 +1038,9 @@ function ActiveWhiteboardRoom({
                   onClick={() => {
                     setTool(sh.id);
                     setShapesOpen(false);
+                    setMobileMoreOpen(false);
                   }}
-                  className="inline-flex h-9 w-9 flex-col items-center justify-center rounded-lg text-[9px] font-semibold"
+                  className="inline-flex h-10 w-10 flex-col items-center justify-center rounded-xl text-[9px] font-semibold"
                   style={{
                     backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
                     color: active ? 'var(--accent)' : 'var(--text-secondary)',
@@ -1042,28 +1054,177 @@ function ActiveWhiteboardRoom({
             })}
           </div>
         )}
-      </div>
 
-      {/* Bottom Floating Stylus Toolbar */}
-      {!readOnly && (
-        <footer
-          className="z-20 shrink-0 border-t px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
-          <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto no-scrollbar sm:gap-3">
-            {/* Core Tools */}
-            <div className="flex shrink-0 items-center gap-1">
+        {/* Mobile "More" Drawer (secondary tools, colors, widths, paper, redo, clear) */}
+        {mobileMoreOpen && !readOnly && (
+          <div
+            className="absolute inset-x-3 bottom-[4.6rem] z-30 space-y-3 rounded-2xl border p-3 shadow-2xl backdrop-blur-md sm:hidden"
+            style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)', borderColor: 'var(--border-strong)' }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                {(
+                  [
+                    { id: 'text', label: 'Text', icon: Type },
+                    { id: 'pan', label: 'Pan', icon: Hand },
+                  ] as const
+                ).map((t) => {
+                  const active = tool === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setTool(t.id);
+                        setMobileMoreOpen(false);
+                      }}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold"
+                      style={{
+                        backgroundColor: active ? '#2563eb' : 'var(--surface-2)',
+                        borderColor: active ? '#2563eb' : 'var(--border)',
+                        color: active ? '#ffffff' : 'var(--text)',
+                      }}
+                    >
+                      <t.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t.label}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShapesOpen((v) => !v);
+                    setMobileMoreOpen(false);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold"
+                  style={{
+                    backgroundColor: isShapeActive ? '#2563eb' : 'var(--surface-2)',
+                    borderColor: isShapeActive ? '#2563eb' : 'var(--border)',
+                    color: isShapeActive ? '#ffffff' : 'var(--text)',
+                  }}
+                >
+                  <Triangle className="h-3.5 w-3.5" aria-hidden="true" />
+                  Shape
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMoreOpen(false)}
+                aria-label="Close tools"
+                className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {activePalette.map((c, idx) => {
+                  const active = activeColorIdx === idx;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`${isHighlighter ? 'Highlighter' : 'Ink'} color ${idx + 1}`}
+                      onClick={() => {
+                        if (isHighlighter) setHlIdx(idx);
+                        else {
+                          setInkIdx(idx);
+                          if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
+                        }
+                      }}
+                      className="h-7 w-7 rounded-full border-2 transition-transform"
+                      style={{
+                        backgroundColor: c,
+                        borderColor: active ? (isHighlighter ? '#ff3b30' : '#2563eb') : 'var(--border-strong)',
+                        transform: active ? 'scale(1.16)' : undefined,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 border-t pt-2.5" style={{ borderColor: 'var(--border)' }}>
+              <div className="flex items-center gap-1.5">
+                {WIDTH_PRESETS.map((w) => {
+                  const active = strokeWidth === w;
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      aria-label={`Width ${w}`}
+                      onClick={() => setStrokeWidth(w)}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+                      style={{
+                        borderColor: active ? '#2563eb' : 'var(--border)',
+                        backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+                      }}
+                    >
+                      <span className="rounded-full" style={{ width: w + 4, height: w + 4, backgroundColor: 'var(--text)' }} />
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={handleCyclePaper}
+                  className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold capitalize"
+                >
+                  <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {curPage.paper}
+                </button>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={redoCount === 0}
+                  onClick={handleRedo}
+                  aria-label="Redo"
+                  className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+                >
+                  <Redo2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleClearPage();
+                    setMobileMoreOpen(false);
+                  }}
+                  aria-label="Clear page"
+                  className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
+                  style={{ color: 'var(--danger)' }}
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Floating Apple Freeform-Style Tool Dock (Mobile quick-pill + Tablet/Laptop full capsule) */}
+        {!readOnly && (
+          <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-2">
+            {/* Mobile Portrait Thumb Quick-Bar (<640px): Pen, Highlighter, Eraser, Explain, Undo, More — zero scroll! */}
+            <div
+              className="pointer-events-auto flex items-center gap-1 rounded-2xl border p-1.5 shadow-2xl backdrop-blur-md sm:hidden"
+              style={{
+                backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
+                borderColor: 'var(--border-strong)',
+              }}
+              role="toolbar"
+              aria-label="Quick drawing tools"
+            >
               {(
                 [
-                  { id: 'pen', label: 'Pen', icon: PenTool },
-                  { id: 'highlighter', label: 'Mark', icon: Highlighter },
-                  { id: 'eraser', label: 'Erase', icon: Eraser },
-                  { id: 'text', label: 'Text', icon: Type },
-                  { id: 'laser', label: 'Explain', icon: Sparkles },
-                  { id: 'pan', label: 'Pan', icon: Hand },
+                  { id: 'pen', label: 'Pen', icon: PenTool, accent: '#2563eb' },
+                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
+                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: '#2563eb' },
+                  { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff3b30' },
                 ] as const
               ).map((t) => {
                 const active = tool === t.id;
+                const isRed = t.id === 'laser' || t.id === 'highlighter';
                 return (
                   <button
                     key={t.id}
@@ -1073,122 +1234,249 @@ function ActiveWhiteboardRoom({
                     onClick={() => {
                       setTool(t.id);
                       setShapesOpen(false);
+                      setMobileMoreOpen(false);
                     }}
-                    className="inline-flex h-9 min-w-[38px] items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-semibold transition-colors"
+                    className="inline-flex h-10 w-11 flex-col items-center justify-center gap-0.5 rounded-xl border text-[9px] font-bold transition-transform active:scale-95"
                     style={{
-                      backgroundColor: active ? (t.id === 'laser' ? '#ff3b30' : '#2563eb') : 'var(--surface-2)',
-                      borderColor: active ? (t.id === 'laser' ? '#ff3b30' : '#2563eb') : 'transparent',
-                      color: active ? '#ffffff' : t.id === 'laser' ? '#ff3b30' : 'var(--text-secondary)',
+                      backgroundColor: active ? t.accent : 'var(--surface-2)',
+                      borderColor: active ? t.accent : 'transparent',
+                      color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isRed ? t.accent : 'var(--text-secondary)',
                     }}
                   >
                     <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="hidden xl:inline">{t.label}</span>
+                    <span>{t.label}</span>
                   </button>
                 );
               })}
-
-              <button
-                type="button"
-                aria-label="Shapes"
-                aria-pressed={isShapeActive || shapesOpen}
-                onClick={() => setShapesOpen((v) => !v)}
-                className="inline-flex h-9 min-w-[38px] items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-semibold"
-                style={{
-                  backgroundColor: isShapeActive || shapesOpen ? '#2563eb' : 'var(--surface-2)',
-                  borderColor: isShapeActive || shapesOpen ? '#2563eb' : 'transparent',
-                  color: isShapeActive || shapesOpen ? '#ffffff' : 'var(--text-secondary)',
-                }}
-              >
-                <Triangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="hidden xl:inline">Shape</span>
-              </button>
-            </div>
-
-            {/* Colors & Widths */}
-            <div className="flex shrink-0 items-center gap-1.5 border-l pl-2" style={{ borderColor: 'var(--border)' }}>
-              {palette.map((c, idx) => {
-                const active = inkIdx === idx && tool !== 'eraser' && tool !== 'pan';
-                return (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-label={`Color ${idx + 1}`}
-                    onClick={() => {
-                      setInkIdx(idx);
-                      if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
-                    }}
-                    className="h-6 w-6 rounded-full border-2 transition-transform"
-                    style={{
-                      backgroundColor: c,
-                      borderColor: active ? '#2563eb' : 'var(--border-strong)',
-                      transform: active ? 'scale(1.18)' : undefined,
-                    }}
-                  />
-                );
-              })}
-              <span className="mx-0.5 h-5 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
-              {WIDTH_PRESETS.map((w) => {
-                const active = strokeWidth === w;
-                return (
-                  <button
-                    key={w}
-                    type="button"
-                    aria-label={`Stroke width ${w}`}
-                    onClick={() => setStrokeWidth(w)}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border"
-                    style={{
-                      borderColor: active ? '#2563eb' : 'transparent',
-                      backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
-                    }}
-                  >
-                    <span className="rounded-full" style={{ width: w + 4, height: w + 4, backgroundColor: 'var(--text)' }} />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Paper / Undo / Redo / Clear */}
-            <div className="flex shrink-0 items-center gap-1 border-l pl-2" style={{ borderColor: 'var(--border)' }}>
-              <button
-                type="button"
-                onClick={handleCyclePaper}
-                title="Cycle paper grid"
-                className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold capitalize"
-              >
-                <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
-                {curPage.paper}
-              </button>
+              <span className="mx-0.5 h-6 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
               <button
                 type="button"
                 disabled={undoCount === 0}
                 onClick={handleUndo}
                 aria-label="Undo"
-                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+                className="inline-flex h-10 w-9 items-center justify-center rounded-xl disabled:opacity-30"
+                style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
                 <Undo2 className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
-                disabled={redoCount === 0}
-                onClick={handleRedo}
-                aria-label="Redo"
-                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+                onClick={() => {
+                  setShapesOpen(false);
+                  setMobileMoreOpen((v) => !v);
+                }}
+                aria-label="More tools and colors"
+                aria-expanded={mobileMoreOpen}
+                className="relative inline-flex h-10 w-9 items-center justify-center rounded-xl border"
+                style={{
+                  backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
+                  borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',
+                  color: 'var(--text)',
+                }}
               >
-                <Redo2 className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={handleClearPage}
-                aria-label="Clear page"
-                className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                style={{ color: 'var(--danger)' }}
-              >
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                <span
+                  className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
+                  style={{ backgroundColor: activeColor }}
+                  aria-hidden="true"
+                />
               </button>
             </div>
+
+            {/* Tablet & Laptop Centered Glass Capsule Dock (>=640px) */}
+            <div
+              className="pointer-events-auto hidden max-w-[96vw] items-center gap-1.5 overflow-x-auto rounded-2xl border px-2.5 py-1.5 shadow-2xl backdrop-blur-md no-scrollbar sm:flex"
+              style={{
+                backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
+                borderColor: 'var(--border-strong)',
+              }}
+              role="toolbar"
+              aria-label="Whiteboard tools"
+            >
+              {/* Primary Always-At-Hand Cluster: Pen · Highlighter · Eraser · Explain */}
+              <div className="flex shrink-0 items-center gap-1">
+                {(
+                  [
+                    { id: 'pen', label: 'Pen', key: 'P', icon: PenTool, accent: '#2563eb' },
+                    { id: 'highlighter', label: 'Mark', key: 'H', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
+                    { id: 'eraser', label: 'Erase', key: 'E', icon: Eraser, accent: '#2563eb' },
+                    { id: 'laser', label: 'Explain', key: 'L', icon: Sparkles, accent: '#ff3b30' },
+                  ] as const
+                ).map((t) => {
+                  const active = tool === t.id;
+                  const isTint = t.id === 'laser' || t.id === 'highlighter';
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      title={`${t.label} (${t.key})`}
+                      aria-label={t.label}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setTool(t.id);
+                        setShapesOpen(false);
+                      }}
+                      className="inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-[11.5px] font-bold transition-transform active:scale-95"
+                      style={{
+                        backgroundColor: active ? t.accent : 'var(--surface-2)',
+                        borderColor: active ? t.accent : 'transparent',
+                        color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isTint ? t.accent : 'var(--text-secondary)',
+                      }}
+                    >
+                      <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="hidden lg:inline">{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="mx-0.5 h-6 w-[1px] shrink-0" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+
+              {/* Secondary Tools: Text · Shape · Pan */}
+              <div className="flex shrink-0 items-center gap-1">
+                {(
+                  [
+                    { id: 'text', label: 'Text', key: 'T', icon: Type },
+                    { id: 'pan', label: 'Pan', key: 'V / Space', icon: Hand },
+                  ] as const
+                ).map((t) => {
+                  const active = tool === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      title={`${t.label} (${t.key})`}
+                      aria-label={t.label}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setTool(t.id);
+                        setShapesOpen(false);
+                      }}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors"
+                      style={{
+                        backgroundColor: active ? '#2563eb' : 'transparent',
+                        borderColor: active ? '#2563eb' : 'transparent',
+                        color: active ? '#ffffff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      <t.icon className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  title="Shapes (Line, Arrow, Rect, Circle, Triangle, Axes)"
+                  aria-label="Shapes"
+                  aria-pressed={isShapeActive || shapesOpen}
+                  onClick={() => setShapesOpen((v) => !v)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border"
+                  style={{
+                    backgroundColor: isShapeActive || shapesOpen ? '#2563eb' : 'transparent',
+                    borderColor: isShapeActive || shapesOpen ? '#2563eb' : 'transparent',
+                    color: isShapeActive || shapesOpen ? '#ffffff' : 'var(--text-secondary)',
+                  }}
+                >
+                  <Triangle className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <span className="mx-0.5 h-6 w-[1px] shrink-0" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+
+              {/* Context-aware Palette (Apple vibrant highlighter colors when Mark active!) & Widths */}
+              <div className="flex shrink-0 items-center gap-1.5">
+                {activePalette.map((c, idx) => {
+                  const active = activeColorIdx === idx && tool !== 'eraser' && tool !== 'pan';
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`${isHighlighter ? 'Highlighter' : 'Ink'} color ${idx + 1}`}
+                      onClick={() => {
+                        if (isHighlighter) {
+                          setHlIdx(idx);
+                        } else {
+                          setInkIdx(idx);
+                          if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
+                        }
+                      }}
+                      className="h-6 w-6 rounded-full border-2 transition-transform"
+                      style={{
+                        backgroundColor: c,
+                        borderColor: active ? (isHighlighter ? '#ff3b30' : '#2563eb') : 'var(--border-strong)',
+                        transform: active ? 'scale(1.18)' : undefined,
+                      }}
+                    />
+                  );
+                })}
+                <span className="mx-0.5 h-5 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+                {WIDTH_PRESETS.map((w) => {
+                  const active = strokeWidth === w;
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      aria-label={`Stroke width ${w}`}
+                      onClick={() => setStrokeWidth(w)}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border"
+                      style={{
+                        borderColor: active ? '#2563eb' : 'transparent',
+                        backgroundColor: active ? 'var(--accent-bg)' : 'transparent',
+                      }}
+                    >
+                      <span className="rounded-full" style={{ width: w + 4, height: w + 4, backgroundColor: 'var(--text)' }} />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="mx-0.5 h-6 w-[1px] shrink-0" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+
+              {/* Paper / Undo / Redo / Clear */}
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={handleCyclePaper}
+                  title="Cycle paper grid"
+                  className="btn-subtle inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold capitalize"
+                >
+                  <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden xl:inline">{curPage.paper}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={undoCount === 0}
+                  onClick={handleUndo}
+                  title="Undo (Ctrl+Z)"
+                  aria-label="Undo"
+                  className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+                >
+                  <Undo2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  disabled={redoCount === 0}
+                  onClick={handleRedo}
+                  title="Redo (Ctrl+Shift+Z)"
+                  aria-label="Redo"
+                  className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg disabled:opacity-35"
+                >
+                  <Redo2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleClearPage}
+                  title="Clear page"
+                  aria-label="Clear page"
+                  className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                  style={{ color: 'var(--danger)' }}
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
-        </footer>
-      )}
+        )}
+      </div>
 
       <BoardShareModal
         open={shareOpen}

@@ -333,24 +333,40 @@ export function WhiteboardCanvas({
       ctx.restore();
     }
 
-    // Committed elements on this page
+    // Committed elements: highlighters pass FIRST so pen ink & text stay crisp on top (Apple Notes / Freeform style!)
     const pIdx = pageIdxRef.current;
     const els = elementsRef.current;
     for (let i = 0; i < els.length; i++) {
-      if (els[i].pageIdx === pIdx) drawBoardElement(ctx, els[i]);
-    }
-
-    // Remote live strokes in progress
-    for (const draft of Object.values(remoteDraftsRef.current)) {
-      if (draft.pageIdx === pIdx) {
-        drawStroke(ctx, draft.pts, draft.color, draft.width, draft.tool);
+      const el = els[i];
+      if (el.pageIdx === pIdx && el.kind === 'stroke' && el.tool === 'highlighter') {
+        drawBoardElement(ctx, el, theme);
       }
     }
-
-    // Local active stroke
+    // Live remote & local highlighters in progress
+    for (const draft of Object.values(remoteDraftsRef.current)) {
+      if (draft.pageIdx === pIdx && draft.tool === 'highlighter') {
+        drawStroke(ctx, draft.pts, draft.color, draft.width, 'highlighter', theme);
+      }
+    }
     const localDraft = activeStrokeRef.current;
-    if (localDraft && localDraft.pageIdx === pIdx) {
-      drawStroke(ctx, localDraft.pts, localDraft.color, localDraft.width, localDraft.tool);
+    if (localDraft && localDraft.pageIdx === pIdx && localDraft.tool === 'highlighter') {
+      drawStroke(ctx, localDraft.pts, localDraft.color, localDraft.width, 'highlighter', theme);
+    }
+    // Pen, shapes & text pass on top
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (el.pageIdx === pIdx && !(el.kind === 'stroke' && el.tool === 'highlighter')) {
+        drawBoardElement(ctx, el, theme);
+      }
+    }
+    // Live remote & local pen strokes in progress
+    for (const draft of Object.values(remoteDraftsRef.current)) {
+      if (draft.pageIdx === pIdx && draft.tool !== 'highlighter') {
+        drawStroke(ctx, draft.pts, draft.color, draft.width, draft.tool, theme);
+      }
+    }
+    if (localDraft && localDraft.pageIdx === pIdx && localDraft.tool !== 'highlighter') {
+      drawStroke(ctx, localDraft.pts, localDraft.color, localDraft.width, localDraft.tool, theme);
     }
 
     // Local active shape preview
@@ -406,16 +422,20 @@ export function WhiteboardCanvas({
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      // Soft glowing outer red highlight halo
-      ctx.globalAlpha = alpha * 0.30;
+      // Apple-style red highlighter glow: translucent outer aura + rich #ff3b30 core + luminous inner highlight
       ctx.strokeStyle = s.color;
       ctx.fillStyle = s.color;
-      ctx.lineWidth = s.width * 2.8;
-      ctx.beginPath();
       if (s.pts.length === 1) {
-        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 1.4, 0, Math.PI * 2);
+        ctx.globalAlpha = alpha * 0.34;
+        ctx.beginPath();
+        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha * 0.96;
+        ctx.beginPath();
+        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 0.62, 0, Math.PI * 2);
         ctx.fill();
       } else {
+        ctx.beginPath();
         ctx.moveTo(s.pts[0][0], s.pts[0][1]);
         for (let i = 1; i < s.pts.length - 1; i++) {
           const mx = (s.pts[i][0] + s.pts[i + 1][0]) / 2;
@@ -424,12 +444,20 @@ export function WhiteboardCanvas({
         }
         const last = s.pts[s.pts.length - 1];
         ctx.lineTo(last[0], last[1]);
+        // Outer luminous red halo
+        ctx.globalAlpha = alpha * 0.34;
+        ctx.lineWidth = s.width * 2.9;
+        ctx.stroke();
+        // Rich Apple-red core ribbon
+        ctx.globalAlpha = alpha * 0.95;
+        ctx.lineWidth = s.width * 1.08;
+        ctx.stroke();
+        // Subtle inner bright specular thread
+        ctx.globalAlpha = alpha * 0.42;
+        ctx.strokeStyle = '#ffd5d2';
+        ctx.lineWidth = Math.max(1.2, s.width * 0.32);
         ctx.stroke();
       }
-      // Crisp bright Apple-red inner core
-      ctx.globalAlpha = alpha * 0.96;
-      ctx.lineWidth = s.width;
-      ctx.stroke();
       ctx.restore();
       return true;
     };
@@ -630,6 +658,23 @@ export function WhiteboardCanvas({
     }
 
     const pt = clientToBoard(e.clientX, e.clientY);
+
+    // Stylus eraser tail or barrel button (button 5 / buttons bit 32) erases instantly
+    const isStylusEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
+    if (isStylusEraser && !readOnly) {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      erasingRef.current = { active: true, pointerId: e.pointerId, erased: new Set() };
+      const tol = 28 / Math.max(0.35, camRef.current.zoom);
+      const hits = elements
+        .filter((el) => el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, tol))
+        .map((el) => el.id);
+      if (hits.length > 0) {
+        const lastId = hits[hits.length - 1];
+        erasingRef.current.erased.add(lastId);
+        onDeleteElements?.([lastId]);
+      }
+      return;
+    }
 
     if (tool === 'laser') {
       // Apple-style disappearing red glowing explainer pen (smooth continuous ink, fades after ttlMs)
