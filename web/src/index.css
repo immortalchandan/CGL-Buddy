@@ -694,53 +694,65 @@ html[data-accent="slate"] .brand-logo {
   padding-left: 0.04em;
 }
 .math-radical {
-  display: inline-flex;
-  align-items: stretch;
+  position: relative;
+  display: inline-block;
   white-space: nowrap;
-  vertical-align: -0.08em;
-  margin: 0 0.08em 0 0.06em;
-  line-height: 1.08;
+  vertical-align: baseline;
+  padding-left: 0.48em;
+  margin: 0 0.06em 0 0.05em;
+  line-height: 1.16;
 }
-.math-radical:has(.math-frac),
-.math-radical:has(.math-radical) {
+.math-radical-has-index {
+  padding-left: 0.6em;
+}
+.math-radical:has(.math-frac) {
   vertical-align: middle;
 }
 .math-radical-index {
-  font-size: 0.6em;
+  position: absolute;
+  left: -0.02em;
+  top: -0.1em;
+  font-size: 0.56em;
   line-height: 1;
-  position: relative;
-  top: 0.08em;
-  margin-right: -0.18em;
   font-weight: 700;
-  align-self: flex-start;
+  pointer-events: none;
 }
 .math-radical-svg {
-  width: 0.54em;
-  min-width: 7px;
-  height: auto;
-  align-self: stretch;
-  flex-shrink: 0;
-  margin-right: -0.03em;
+  position: absolute;
+  left: 0;
+  top: -0.02em;
+  bottom: 0;
+  width: 0.52em;
+  height: calc(100% + 0.02em);
   overflow: visible;
+  pointer-events: none;
   display: block;
 }
+.math-radical-has-index > .math-radical-svg {
+  left: 0.12em;
+}
 .math-radical-body {
-  border-top: 1.4px solid currentColor;
-  padding-top: 0.1em;
-  padding-left: 0.06em;
+  display: inline-block;
+  vertical-align: baseline;
+  border-top: 1.35px solid currentColor;
+  padding-top: 0.06em;
+  padding-left: 0.04em;
   padding-right: 0.09em;
-  display: inline-flex;
-  align-items: baseline;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 .math-radical-body:has(.math-frac) {
+  display: inline-flex;
   align-items: center;
-}
-.math-radical .math-radical {
   padding-top: 0.1em;
 }
+.math-radical-body:has(.math-radical) {
+  padding-top: 0.16em;
+}
+.math-radical-body:has(.math-sup) {
+  padding-top: 0.14em;
+}
 .math-radical-body > .math-frac {
-  margin-top: 0.08em;
+  margin-top: 0.06em;
   margin-bottom: 0.04em;
 }
 .math-frac {

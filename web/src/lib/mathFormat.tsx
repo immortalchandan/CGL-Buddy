@@ -469,8 +469,8 @@ function renderRadical(
   rootIdx?: string | null
 ): ReactNode {
   return (
-    <span key={key} className="math-radical">
-      {rootIdx && <sup className="math-radical-index">{rootIdx}</sup>}
+    <span key={key} className={rootIdx ? 'math-radical math-radical-has-index' : 'math-radical'}>
+      {rootIdx && <span className="math-radical-index">{rootIdx}</span>}
       <svg
         className="math-radical-svg"
         viewBox="0 0 12 24"
@@ -481,7 +481,7 @@ function renderRadical(
           d="M 0.8 14.2 L 3.4 12.6 L 6.4 22.8 L 11.4 0.7"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.4"
+          strokeWidth="1.35"
           vectorEffect="non-scaling-stroke"
           strokeLinecap="round"
           strokeLinejoin="round"
