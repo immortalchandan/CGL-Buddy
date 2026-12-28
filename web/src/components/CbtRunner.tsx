@@ -282,6 +282,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   }, [secIdx, qIdx]);
 
   const markAndNext = useCallback(() => {
+    hapticTap(8);
     setMarked((prev) =>
       prev.map((row, si) => (si === secIdx ? row.map((m, qi) => (qi === qIdx ? true : m)) : row))
     );
@@ -289,6 +290,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   }, [curSec, goToQuestion, qIdx, secIdx]);
 
   const saveAndNext = useCallback(() => {
+    hapticTap(6);
     setMarked((prev) =>
       prev.map((row, si) => (si === secIdx ? row.map((m, qi) => (qi === qIdx ? false : m)) : row))
     );
@@ -331,6 +333,15 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     if (vis) return 'not_answered';
     return 'not_visited';
   };
+
+  // Auto-scroll active question button into view when opening the mobile palette drawer
+  useEffect(() => {
+    if (!mobPaletteOpen) return;
+    const t = window.setTimeout(() => {
+      document.querySelector('[data-cbt-pal-active="true"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [mobPaletteOpen, qIdx, secIdx]);
 
   const secCounts = { answered: 0, not_answered: 0, marked: 0, answered_marked: 0, not_visited: 0 };
   curSec?.questions.forEach((_, qi) => {
@@ -385,6 +396,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
               <button
                 key={qi}
                 type="button"
+                data-cbt-pal-active={active ? 'true' : undefined}
                 onClick={() => goToQuestion(qi)}
                 className="flex h-9 w-full items-center justify-center rounded border text-xs font-bold tabular-nums"
                 style={{

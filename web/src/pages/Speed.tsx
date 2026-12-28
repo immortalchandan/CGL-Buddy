@@ -185,7 +185,26 @@ function genMathQ(mode: DrillMode): CalcQuestion {
 export function SpeedPage() {
   const { gymBestQpm = 0, setGymBestQpm, speedBests = {}, setSpeedModeBest } = useAppStore();
   const [tab, setTab] = useState<'calc' | 'dest'>('calc');
-  const [drillMode, setDrillMode] = useState<DrillMode>('mix');
+  const [drillMode, setDrillMode] = useState<DrillMode>(() => {
+    try {
+      const saved = localStorage.getItem('cgl_speed_mode');
+      const allowed: DrillMode[] = [
+        'mix', 'squares', 'cubes', 'tables', 'fractions', 'roots',
+        'pctOf', 'successive', 'triplets', 'unitDigit', 'approx', 'identities',
+      ];
+      if (saved && allowed.includes(saved as DrillMode)) return saved as DrillMode;
+    } catch {
+      // ignore storage errors
+    }
+    return 'mix';
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('cgl_speed_mode', drillMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [drillMode]);
   const modeBests = speedBests;
 
   // 60s Calc Blitz state
@@ -194,7 +213,7 @@ export function SpeedPage() {
   const [score, setScore] = useState(0);
   const [attempted, setAttempted] = useState(0);
   const [combo, setCombo] = useState(0);
-  const [curQ, setCurQ] = useState(() => genMathQ('mix'));
+  const [curQ, setCurQ] = useState(() => genMathQ(drillMode));
   const [inp, setInp] = useState('');
   const [lastMsg, setLastMsg] = useState<string | null>(null);
   const [pulseState, setPulseState] = useState<'none' | 'ok' | 'err'>('none');

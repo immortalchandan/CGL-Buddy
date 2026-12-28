@@ -640,6 +640,21 @@ export function RoughSheet({
     });
   };
 
+  // Escape closes popovers first, then closes the Rough Sheet cleanly without exiting Practice
+  useEffect(() => {
+    if (!open) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      if (drawMoreOpen) setDrawMoreOpen(false);
+      else if (inviteOpen) setInviteOpen(false);
+      else if (qrOpen) setQrOpen(false);
+      else onClose();
+    };
+    window.addEventListener('keydown', onEsc, true);
+    return () => window.removeEventListener('keydown', onEsc, true);
+  }, [open, drawMoreOpen, inviteOpen, qrOpen, onClose]);
+
   if (!open) return null;
 
   const surfaceBg = forceLight

@@ -63,7 +63,20 @@ export function MistakesPage() {
   const [exportingCheat, setExportingCheat] = useState(false);
   const isOnline = useOnlineStatus();
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
-  const [subjFilter, setSubjFilter] = useState('');
+  const [subjFilter, setSubjFilter] = useState(() => {
+    try {
+      return localStorage.getItem('cgl_mistakes_subj') || '';
+    } catch {
+      return '';
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('cgl_mistakes_subj', subjFilter);
+    } catch {
+      // ignore
+    }
+  }, [subjFilter]);
   const [tagFilter, setTagFilter] = useState<string>('');
   const [retryingId, setRetryingId] = useState<string | null>(null);
   const [retryPick, setRetryPick] = useState<number | null>(null);

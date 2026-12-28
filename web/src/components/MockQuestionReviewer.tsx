@@ -192,6 +192,25 @@ export function MockQuestionReviewer({
       .slice(0, 3);
   }, [report.items, report.paper.pos, report.paper.neg]);
 
+  // Weakest 3 book Types (lowest accuracy / most missed in this mock — post-submit analysis ONLY)
+  const weakestTypes = useMemo(() => {
+    const map = new Map<string, { subject: string; topic: string; pattern: string; total: number; wrongOrSkip: number }>();
+    for (const it of report.items) {
+      const pSubj = mapMockSubjectToPractice(it.subject);
+      const pTopic = pSubj === 'Quant' ? mapMockTopicToChapter('Quant', it.question.topic) : it.question.topic;
+      const pattern = it.question.bookPattern || it.question.subTopic || pTopic;
+      const key = `${pSubj}::${pTopic}::${pattern}`;
+      const cur = map.get(key) ?? { subject: pSubj, topic: pTopic, pattern, total: 0, wrongOrSkip: 0 };
+      cur.total += 1;
+      if (it.userAns !== it.question.ans) cur.wrongOrSkip += 1;
+      map.set(key, cur);
+    }
+    return Array.from(map.values())
+      .filter((x) => x.wrongOrSkip > 0)
+      .sort((a, b) => b.wrongOrSkip / b.total - a.wrongOrSkip / a.total || b.wrongOrSkip - a.wrongOrSkip)
+      .slice(0, 3);
+  }, [report.items]);
+
   const filtered = useMemo(() => {
     return report.items
       .map((it, idx) => ({ it, idx }))
@@ -422,6 +441,36 @@ export function MockQuestionReviewer({
                 title={`${it.question.topic} · ${skipped ? 'Skipped' : 'Wrong'} after ${it.timeSpent.toFixed(0)}s`}
               >
                 Q{idx + 1} · {it.timeSpent.toFixed(0)}s {skipped ? 'skip' : 'wrong'} (−{lost.toFixed(1)})
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Post-Test Weakest 3 Types Strip (1-tap revise into Topic Practice) */}
+        {weakestTypes.length > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+          >
+            <span className="font-bold" style={{ color: 'var(--text-secondary)' }}>
+              Weakest types:
+            </span>
+            {weakestTypes.map((wt) => (
+              <button
+                key={`${wt.subject}-${wt.topic}-${wt.pattern}`}
+                type="button"
+                onClick={() => onReviseType(wt.subject, wt.topic, wt.pattern !== wt.topic ? wt.pattern : undefined)}
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text)',
+                }}
+                title={`Revise ${wt.topic} · ${wt.pattern}`}
+              >
+                <span className="max-w-[160px] truncate">{wt.pattern}</span>
+                <span className="tabular-nums opacity-70">({wt.wrongOrSkip}/{wt.total} missed)</span>
+                <span aria-hidden="true">→</span>
               </button>
             ))}
           </div>

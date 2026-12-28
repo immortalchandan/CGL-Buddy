@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { renderMathText } from '@/lib/mathFormat';
 
 const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; tint: string }> = [
@@ -8,8 +10,9 @@ const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; t
   { prefix: 'Common Trap:', label: 'Common trap', color: 'var(--warning)', tint: 'var(--warning-bg)' },
 ];
 
-/** Renders structured beginner-friendly solutions cleanly with theme-tuned tints and left accent bars. */
+/** Renders structured beginner-friendly solutions cleanly with theme-tuned tints, left accent bars, and 1-tap copy. */
 export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: string }) {
+  const [copied, setCopied] = useState(false);
   const cleanSol = String(sol ?? '').trim();
   if (!cleanSol && !shortcut) return null;
 
@@ -35,11 +38,40 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
     }
   }
 
+  const handleCopy = async () => {
+    const parts: string[] = [];
+    if (cleanSol) parts.push(cleanSol);
+    if (shortcut && !cleanSol.includes('Shortcut:')) parts.push(`Shortcut: ${shortcut}`);
+    const payload = parts.join('\n\n').trim();
+    if (!payload) return;
+    try {
+      await navigator.clipboard.writeText(payload);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // ignore clipboard restrictions
+    }
+  };
+
   return (
     <div
-      className="mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 text-[13.5px] leading-[2.05] sm:p-4 sm:leading-[1.92]"
+      className="relative mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 pr-10 text-[13.5px] leading-[2.05] sm:p-4 sm:pr-11 sm:leading-[1.92]"
       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
     >
+      <button
+        type="button"
+        onClick={() => void handleCopy()}
+        aria-label={copied ? 'Solution copied' : 'Copy solution'}
+        title={copied ? 'Copied!' : 'Copy solution'}
+        className="btn-ghost absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-lg border"
+        style={{
+          borderColor: copied ? 'var(--success-border)' : 'var(--border)',
+          backgroundColor: copied ? 'var(--success-bg)' : 'var(--surface-2)',
+          color: copied ? 'var(--success)' : 'var(--text-muted)',
+        }}
+      >
+        {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      </button>
       {structuredBlocks.map((blk, i) => {
         const isShortcut = blk.label === 'Shortcut';
         const isTrap = blk.label === 'Common trap';
