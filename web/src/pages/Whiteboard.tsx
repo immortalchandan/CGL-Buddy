@@ -871,9 +871,10 @@ function ActiveWhiteboardRoom({
       <header
         className="z-20 flex shrink-0 touch-manipulation items-center justify-between gap-2 border-b pb-2 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl sm:px-4"
         style={{
-          backgroundColor: board.theme === 'dark' ? 'rgba(10, 10, 12, 0.88)' : 'rgba(255, 255, 255, 0.90)',
-          borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.09)',
-          boxShadow: board.theme === 'dark' ? 'inset 0 -1px 0 rgba(255,255,255,0.03)' : '0 1px 12px rgba(15,23,42,0.05)',
+          backgroundColor: board.theme === 'dark' ? 'rgba(10, 10, 12, 0.88)' : 'rgba(255, 255, 255, 0.92)',
+          borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.10)',
+          color: board.theme === 'dark' ? '#f8fafc' : '#0f172a',
+          boxShadow: board.theme === 'dark' ? 'inset 0 -1px 0 rgba(255,255,255,0.03)' : '0 1px 12px rgba(15,23,42,0.06)',
         }}
       >
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -1303,8 +1304,9 @@ function ActiveWhiteboardRoom({
             mobileMoreOpen ? 'hidden sm:flex' : 'flex'
           }`}
           style={{
-            backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.84)' : 'rgba(255, 255, 255, 0.90)',
-            borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)',
+            backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.84)' : 'rgba(255, 255, 255, 0.92)',
+            borderColor: board.theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.14)',
+            color: board.theme === 'dark' ? '#f8fafc' : '#0f172a',
             boxShadow:
               board.theme === 'dark'
                 ? 'inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 24px rgba(0,0,0,0.65)'
@@ -1326,7 +1328,6 @@ function ActiveWhiteboardRoom({
             onClick={() => setResetViewSignal((n) => n + 1)}
             title="Reset zoom & return to origin (0, 0)"
             className="min-w-[44px] rounded-full px-1.5 py-1 text-[10.5px] font-bold tabular-nums hover:opacity-80"
-            style={{ color: 'var(--text)' }}
           >
             {Math.round(zoom * 100)}%
           </button>
