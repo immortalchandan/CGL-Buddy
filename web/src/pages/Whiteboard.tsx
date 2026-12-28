@@ -31,6 +31,7 @@ import {
   Triangle,
   Type,
   Undo2,
+  UserPlus,
   Users,
   X,
 } from 'lucide-react';
@@ -38,6 +39,7 @@ import { BoardShareModal } from '@/components/BoardQrModal';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { emitToast } from '@/components/ToastHost';
 import { pushCloudProgress } from '@/lib/cloudSync';
+import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { renderMathText } from '@/lib/mathFormat';
 import {
   BOARD_PALETTE_DARK,
@@ -276,6 +278,7 @@ function ActiveWhiteboardRoom({
   onExit: () => void;
   onSwitchLobby: () => void;
 }) {
+  const navigate = useNavigate();
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
   const [peerName, setPeerName] = useState(() => getSavedPeerName(defaultName));
@@ -321,6 +324,7 @@ function ActiveWhiteboardRoom({
   const [shapesOpen, setShapesOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
   const [qCollapsed, setQCollapsed] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [zoom, setZoom] = useState(1);
@@ -353,6 +357,18 @@ function ActiveWhiteboardRoom({
   const savedRecForQ = useAppStore((s) => (curQ?.id ? s.solvedById?.[curQ.id] : undefined));
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const invitableFriends = useMemo(() => {
+    const myId = session?.userId ?? '';
+    return favoriteFriends
+      .filter((f) => f?.userId && f.userId !== myId)
+      .map((f) => ({
+        userId: f.userId,
+        name: f.name,
+        online: Boolean(onlineById[f.userId]),
+      }))
+      .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
+  }, [favoriteFriends, onlineById, session?.userId]);
   const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const curPeerAnsList = curQKey
@@ -1009,14 +1025,150 @@ function ActiveWhiteboardRoom({
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
           </button>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setInviteMenuOpen((v) => !v)}
+              aria-label="Invite friends to room"
+              aria-expanded={inviteMenuOpen}
+              className="btn-cta inline-flex h-8 items-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
+            >
+              <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Invite</span>
+            </button>
+            {inviteMenuOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setInviteMenuOpen(false)}
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute right-0 top-10 z-40 w-60 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl"
+                  style={{
+                    backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+                    borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)',
+                    color: board.theme === 'dark' ? '#f8fafc' : '#0f172a',
+                  }}
+                >
+                  {session && invitableFriends.length > 0 ? (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-bold">Invite a friend</span>
+                        <button
+                          type="button"
+                          onClick={() => setInviteMenuOpen(false)}
+                          aria-label="Close invite menu"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded opacity-70 hover:opacity-100"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="max-h-56 space-y-1 overflow-y-auto">
+                        {invitableFriends.map((f) => (
+                          <button
+                            key={f.userId}
+                            type="button"
+                            onClick={async () => {
+                              const ok = await sendWhiteboardInvite({
+                                toUserId: f.userId,
+                                fromUserId: session.userId,
+                                fromName: peerName,
+                                roomId,
+                                topic: curQ?.topic,
+                                questionNo: curQ?.questionNo,
+                              });
+                              setInviteMenuOpen(false);
+                              emitToast(
+                                ok ? `Invited ${f.name} to room ${roomId}!` : `Could not reach ${f.name}.`,
+                                ok ? 'success' : 'warning'
+                              );
+                            }}
+                            className="flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold transition-opacity hover:opacity-85"
+                            style={{
+                              borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)',
+                              backgroundColor: board.theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.04)',
+                            }}
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span
+                                className="h-2 w-2 shrink-0 rounded-full"
+                                style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
+                                aria-hidden="true"
+                              />
+                              <span className="truncate">{f.name}</span>
+                            </span>
+                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: '#3b82f6' }}>
+                              Invite
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setInviteMenuOpen(false);
+                          setShareOpen(true);
+                        }}
+                        className="flex w-full items-center justify-center gap-1.5 border-t pt-2 text-[11px] font-semibold opacity-75 hover:opacity-100"
+                        style={{ borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)' }}
+                      >
+                        <QrCode className="h-3 w-3" aria-hidden="true" />
+                        Use QR / link instead
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <div className="text-xs font-bold">{session ? 'No friends yet' : 'Invite to live room'}</div>
+                        <p className="mt-0.5 text-[11px] opacity-70">
+                          {session
+                            ? 'Add friends from Roadmap Rivals for 1-tap invites, or share QR.'
+                            : 'Sign in to add friends for 1-tap invites, or share QR.'}
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInviteMenuOpen(false);
+                            if (session) navigate('/quant-plan');
+                            else setAuthOpen(true);
+                          }}
+                          className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold"
+                        >
+                          <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                          {session ? 'Add Friends' : 'Sign in to Add Friends'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInviteMenuOpen(false);
+                            setShareOpen(true);
+                          }}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold"
+                          style={{
+                            borderColor: board.theme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)',
+                          }}
+                        >
+                          <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                          Show QR / Link
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            aria-label="Share or connect phone"
-            className="btn-cta inline-flex h-8 items-center gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
+            aria-label="Share QR or link"
+            title="Show QR code, room link & settings"
+            className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg"
           >
-            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Phone / Share</span>
+            <QrCode className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </header>
