@@ -21,9 +21,10 @@ const MATH_RATIO_WORDS = new Set(['CP', 'SP', 'MP', 'SI', 'CI', 'LCM', 'HCF', 'A
 const UNIT_PROSE_SLASH_RE =
   /^(?:km\/(?:h|hr|hrs)|m\/s|cm\/s|ft\/s|rs\.?\/kg|₹\/kg|s\/q|ms\/q|per\/unit|and\/or|yes\/no|true\/false|pass\/fail|odd\/even|sin\/cos|cos\/sin)$/i;
 
-// Single-token inline math primitives (radicals √/∛/∜, superscripts, subscripts, var+digit, var_label)
+// Single-token inline math primitives (radicals √/∛/∜ over EXACT number/decimal OR single variable, superscripts, subscripts, var+digit, var_label)
+// NOTE: parenthesized radicals √(...), ∛(...), ∜(...) are handled at arbitrary nesting depth by findNextNestedRadical() BEFORE this regex runs.
 const ATOM_TOKEN_RE =
-  /([√∛∜]\((?:[^()]*|\([^()]*\))+\)|[√∛∜][0-9a-zA-Zπθ]+|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|ℵ_[0-9a-zA-Z]+|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
+  /([√∛∜]\d+(?:\.\d+)?|[√∛∜][a-zA-Zπθ]|\^\{[^{}]+\}|\^\(\((?:[^()]*|\([^()]*\))*\)\)|\^\([^()]+\)|\^[0-9a-zA-Zφ°+-]+|_\{[^{}]+\}|\b[A-Za-z]{1,6}_[A-Za-z0-9]{1,4}\b|ℵ_[0-9a-zA-Z]+|[₀₁₂₃₄₅₆₇₈₉]+|\b(?:CP|SP|MP|[xytSDLPRMWdnabcrhmsvkABC])(?=[1-9]\b)[1-9]\b)/g;
 
 /** Finds matching closing brace `}` for `{` at `openIdx`. */
 function findMatchingBrace(text: string, openIdx: number): number {
@@ -126,7 +127,7 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\\{/g, '{')
     .replace(/\\\}/g, '}')
     // Preserve minus as true Unicode minus inside LaTeX expressions
-    .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1 − ')
+    .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]}])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1 − ')
     .replace(/(^|[=,(:\[{])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1−');
 }
 
@@ -147,8 +148,8 @@ function normalizeMathSymbols(raw: string): string {
     .replace(/=>/g, '⇒')
     .replace(/->/g, '→')
     .replace(/\+-/g, '±')
-    .replace(/\bsqrt\(([^)]+)\)/gi, '√($1)')
-    .replace(/\bcbrt\(([^)]+)\)/gi, '∛($1)')
+    .replace(/\bsqrt\(/gi, '√(')
+    .replace(/\bcbrt\(/gi, '∛(')
     // Ensure tight division operator reads clearly (e.g. "30÷5" -> "30 ÷ 5")
     .replace(/([0-9a-zA-Zπθ\)])÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
     .replace(/([0-9a-zA-Zπθ\)])\s+÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
@@ -198,6 +199,7 @@ function isSimpleMathAtom(tok: string): boolean {
   if (!tok) return false;
   if (/^\d+(?:\.\d+)?%?$/.test(tok)) return true;
   if (/^\d+(?:\.\d+)?°$/.test(tok)) return true;
+  if (/^[+\-−]?\d*[√∛∜](?:\d+(?:\.\d+)?|[a-zA-Zπθ])$/.test(tok)) return true;
   if (/^[+\-−]?Σ?[a-zA-Zπθ](?:[1-9]|_[a-zA-Z0-9]+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\^[0-9a-zA-Zφ]+)?%?$/.test(tok)) return true;
   if (/^[+\-−]?\d*[a-zA-Zπθ]{1,3}[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:[1-9])?$/.test(tok)) {
     const bare = tok.replace(/^[+\-−]?\d+/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹1-9]/g, '');
@@ -308,7 +310,7 @@ function extractLeftOperand(text: string, endExclusive: number): { start: number
   }
 
   let s = e;
-  while (s > 0 && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹\^Σ_.]/.test(text[s - 1])) s--;
+  while (s > 0 && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹√∛∜\^Σ_.]/.test(text[s - 1])) s--;
   if (s === e) return null;
   let tok = text.slice(s, e);
   if (s > 0 && (text[s - 1] === '−' || text[s - 1] === '+') && (s - 1 === 0 || /[\s=,(:\[]/.test(text[s - 2]))) {
@@ -340,7 +342,7 @@ function extractRightOperand(text: string, startInclusive: number): { end: numbe
   }
 
   let e = s;
-  while (e < text.length && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹\^Σ_.]/.test(text[e])) e++;
+  while (e < text.length && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹√∛∜\^Σ_.]/.test(text[e])) e++;
   while (e > s && text[e - 1] === '.') e--;
   if (e === s) return null;
   const tok = text.slice(s, e);
@@ -374,11 +376,40 @@ function isInsideRadicalOrLatexBrace(text: string, idx: number): boolean {
   return false;
 }
 
+/** Finds next outer parenthesized fraction `(...)/(...)` so nested inner slashes like `√3/2` stay INSIDE numerator/denominator instead of duplicating text. */
 function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
   for (let i = fromIdx; i < text.length; i++) {
     if (text[i] !== '/') continue;
     if (isSlashInsideUrlOrDate(text, i)) continue;
     if (isInsideRadicalOrLatexBrace(text, i)) continue;
+    // Prefer outer grouped fraction `(A)/(B)` over inner slash inside `A`
+    let inParens = false;
+    let d = 0;
+    for (let p = fromIdx; p < i; p++) {
+      if (text[p] === '(') d++;
+      else if (text[p] === ')' && d > 0) d--;
+    }
+    if (d > 0) inParens = true;
+    if (inParens) {
+      // Only skip if this enclosing paren group itself is followed by `/` (i.e. it IS the numerator of an outer fraction)
+      let openPos = -1;
+      let dp = 0;
+      for (let p = i - 1; p >= fromIdx; p--) {
+        if (text[p] === ')') dp++;
+        else if (text[p] === '(') {
+          if (dp === 0) {
+            openPos = p;
+            break;
+          }
+          dp--;
+        }
+      }
+      if (openPos >= fromIdx) {
+        const closePos = findMatchingClose(text, openPos);
+        if (closePos > i && text[closePos + 1] === '/') continue;
+        if (closePos > i && text.slice(closePos + 1).startsWith(' / ')) continue;
+      }
+    }
 
     const spacedLeft = i > 0 && text[i - 1] === ' ';
     const spacedRight = i + 1 < text.length && text[i + 1] === ' ';
@@ -387,6 +418,8 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
     const left = extractLeftOperand(text, i);
     const right = extractRightOperand(text, i + 1);
     if (!left || !right) continue;
+    // Prevent fraction numerator from overlapping already-emitted text before cursor (fixes "(1+√3/2-0.5)/(...)")
+    if (left.start < fromIdx) continue;
 
     const combinedRaw = `${left.raw}/${right.raw}`.replace(/\s+/g, '');
     if (UNIT_PROSE_SLASH_RE.test(combinedRaw)) continue;
@@ -430,6 +463,35 @@ function findNextFraction(text: string, fromIdx = 0): FractionSpan | null {
   return null;
 }
 
+function renderRadical(
+  key: string | number,
+  content: ReactNode,
+  rootIdx?: string | null
+): ReactNode {
+  return (
+    <span key={key} className="math-radical">
+      {rootIdx && <sup className="math-radical-index">{rootIdx}</sup>}
+      <svg
+        className="math-radical-svg"
+        viewBox="0 0 12 24"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M 0.8 14.2 L 3.4 12.6 L 6.4 22.8 L 11.4 0.7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="math-radical-body">{content}</span>
+    </span>
+  );
+}
+
 function renderAtomTokens(text: string, depth: number): ReactNode {
   if (!text || depth > 6) return text;
   const parts = text.split(ATOM_TOKEN_RE);
@@ -443,13 +505,7 @@ function renderAtomTokens(text: string, depth: number): ReactNode {
       const body = part.slice(1);
       const inner = body.startsWith('(') && body.endsWith(')') ? body.slice(1, -1) : body;
       const rootIdx = sign === '∛' ? '3' : sign === '∜' ? '4' : null;
-      return (
-        <span key={idx} className="math-radical">
-          {rootIdx && <sup className="math-radical-index">{rootIdx}</sup>}
-          <span className="math-radical-sign" aria-hidden="true">√</span>
-          <span className="math-radical-body">{renderInlineNodes(inner, depth + 1)}</span>
-        </span>
-      );
+      return renderRadical(idx, renderInlineNodes(inner, depth + 1), rootIdx);
     }
 
     if (part.startsWith('^')) {
@@ -561,13 +617,7 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
           </span>
         );
       } else {
-        nodes.push(
-          <span key={`ls-${keyCounter++}`} className="math-radical">
-            {ltx.index && <sup className="math-radical-index">{ltx.index}</sup>}
-            <span className="math-radical-sign" aria-hidden="true">√</span>
-            <span className="math-radical-body">{renderInlineNodes(ltx.inner, depth + 1)}</span>
-          </span>
-        );
+        nodes.push(renderRadical(`ls-${keyCounter++}`, renderInlineNodes(ltx.inner, depth + 1), ltx.index));
       }
       cursor = ltx.end;
       continue;
@@ -577,13 +627,7 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
       if (rad.start > cursor) {
         nodes.push(<span key={`t-${keyCounter++}`}>{renderAtomTokens(text.slice(cursor, rad.start), depth + 1)}</span>);
       }
-      nodes.push(
-        <span key={`r-${keyCounter++}`} className="math-radical">
-          {rad.index && <sup className="math-radical-index">{rad.index}</sup>}
-          <span className="math-radical-sign" aria-hidden="true">√</span>
-          <span className="math-radical-body">{renderInlineNodes(rad.inner, depth + 1)}</span>
-        </span>
-      );
+      nodes.push(renderRadical(`r-${keyCounter++}`, renderInlineNodes(rad.inner, depth + 1), rad.index));
       cursor = rad.end;
       continue;
     }

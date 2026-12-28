@@ -695,32 +695,53 @@ html[data-accent="slate"] .brand-logo {
 }
 .math-radical {
   display: inline-flex;
-  align-items: baseline;
+  align-items: stretch;
   white-space: nowrap;
-  margin: 0 0.08em;
+  vertical-align: -0.08em;
+  margin: 0 0.08em 0 0.06em;
+  line-height: 1.08;
+}
+.math-radical:has(.math-frac),
+.math-radical:has(.math-radical) {
+  vertical-align: middle;
 }
 .math-radical-index {
-  font-size: 0.62em;
-  line-height: 0;
+  font-size: 0.6em;
+  line-height: 1;
   position: relative;
-  top: -0.58em;
-  margin-right: -0.04em;
-  font-weight: 600;
+  top: 0.08em;
+  margin-right: -0.18em;
+  font-weight: 700;
+  align-self: flex-start;
 }
-.math-radical-sign {
-  font-size: 1.12em;
-  line-height: 0.92;
-  margin-right: 0;
-  position: relative;
-  top: 0.05em;
+.math-radical-svg {
+  width: 0.54em;
+  min-width: 7px;
+  height: auto;
+  align-self: stretch;
+  flex-shrink: 0;
+  margin-right: -0.03em;
+  overflow: visible;
+  display: block;
 }
 .math-radical-body {
-  border-top: 1.5px solid currentColor;
-  padding-top: 0.04em;
-  padding-left: 0.08em;
-  padding-right: 0.1em;
-  margin-left: -0.08em;
-  line-height: 1.12;
+  border-top: 1.4px solid currentColor;
+  padding-top: 0.1em;
+  padding-left: 0.06em;
+  padding-right: 0.09em;
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1.1;
+}
+.math-radical-body:has(.math-frac) {
+  align-items: center;
+}
+.math-radical .math-radical {
+  padding-top: 0.1em;
+}
+.math-radical-body > .math-frac {
+  margin-top: 0.08em;
+  margin-bottom: 0.04em;
 }
 .math-frac {
   display: inline-flex;
