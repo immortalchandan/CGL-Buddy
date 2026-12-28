@@ -1101,6 +1101,7 @@ export type BoardConnectionStatus = 'connecting' | 'live' | 'offline';
 export interface WhiteboardHandlers {
   onStatus?: (status: BoardConnectionStatus) => void;
   onPeers?: (peers: BoardPeer[]) => void;
+  onPeerLeave?: (peerId: string) => void;
   onSyncRequest?: (fromPeerId: string) => void;
   onSyncState?: (snap: BoardStateSnapshot) => void;
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
@@ -1130,6 +1131,7 @@ export class WhiteboardRoomClient {
   private receivedSync = false;
   private syncRetryTimer: ReturnType<typeof setTimeout> | null = null;
   private syncChunks = new Map<string, { total: number; parts: string[] }>();
+  private evictedPeers = new Map<string, number>();
   private cleanupListeners: (() => void) | null = null;
 
   constructor(roomId: string, peer: BoardPeer, handlers: WhiteboardHandlers, sbClient: SupabaseClient = supabase) {
@@ -1152,15 +1154,21 @@ export class WhiteboardRoomClient {
       },
     });
 
-    this.channel.on('presence', { event: 'sync' }, () => {
+    const emitPeers = () => {
+      const now = Date.now();
+      for (const [eid, ts] of this.evictedPeers.entries()) {
+        if (now - ts > 15000) this.evictedPeers.delete(eid);
+      }
       const state = this.channel.presenceState<BoardPeer>();
       const list: BoardPeer[] = [];
       for (const key of Object.keys(state)) {
         const arr = state[key];
         if (arr && arr.length > 0) {
           const p = arr[arr.length - 1];
+          const pid = p.peerId || key;
+          if (pid !== this.peer.peerId && this.evictedPeers.has(pid)) continue;
           list.push({
-            peerId: p.peerId || key,
+            peerId: pid,
             userId: typeof p.userId === 'string' && p.userId.length > 0 ? p.userId.slice(0, 80) : undefined,
             name: String(p.name || 'Peer').slice(0, 24),
             color: sanitizeColor(p.color, '#2563eb'),
@@ -1171,6 +1179,31 @@ export class WhiteboardRoomClient {
       }
       list.sort((a, b) => a.joinedAt - b.joinedAt);
       this.handlers.onPeers?.(list);
+    };
+
+    this.channel.on('presence', { event: 'sync' }, emitPeers);
+    this.channel.on('presence', { event: 'join' }, ({ key, newPresences }) => {
+      if (key) this.evictedPeers.delete(key);
+      if (Array.isArray(newPresences)) {
+        for (const p of newPresences as Array<Partial<BoardPeer>>) {
+          if (p?.peerId) this.evictedPeers.delete(p.peerId);
+        }
+      }
+      emitPeers();
+    });
+    this.channel.on('presence', { event: 'leave' }, ({ key, leftPresences }) => {
+      const leftIds = new Set<string>();
+      if (key) leftIds.add(String(key));
+      if (Array.isArray(leftPresences)) {
+        for (const p of leftPresences as Array<Partial<BoardPeer>>) {
+          if (p?.peerId) leftIds.add(String(p.peerId));
+        }
+      }
+      leftIds.delete(this.peer.peerId);
+      for (const id of leftIds) {
+        this.handlers.onPeerLeave?.(id);
+      }
+      emitPeers();
     });
 
     this.channel
@@ -1324,6 +1357,13 @@ export class WhiteboardRoomClient {
         if (delta === 0) return;
         this.handlers.onQuestionNav?.(delta, String(payload?.fromPeerId ?? 'peer'));
       })
+      .on('broadcast', { event: 'peer_leave' }, ({ payload }) => {
+        const pid = typeof payload?.peerId === 'string' ? payload.peerId.slice(0, 48) : '';
+        if (!pid || pid === this.peer.peerId) return;
+        this.evictedPeers.set(pid, Date.now());
+        this.handlers.onPeerLeave?.(pid);
+        emitPeers();
+      })
       .on('broadcast', { event: 'q_sync' }, ({ payload }) => {
         if (!payload || typeof payload !== 'object') return;
         const p = payload as Record<string, unknown>;
@@ -1358,19 +1398,30 @@ export class WhiteboardRoomClient {
       }
     });
 
-    // Auto-resync missed strokes when phone wakes from sleep or switches Wi-Fi <-> 5G
+    // Auto-resync missed strokes when phone wakes from sleep or switches Wi-Fi <-> 5G,
+    // and broadcast immediate peer_leave when closing/navigating away (especially iOS Safari).
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       const requestResync = () => {
         if (this.closed) return;
+        void this.channel.track(this.peer);
         this.send('sync_req', { from: this.peer.peerId });
       };
       const onVisibility = () => {
         if (document.visibilityState === 'visible') requestResync();
       };
+      const announceLeave = () => {
+        if (this.closed) return;
+        this.send('peer_leave', { peerId: this.peer.peerId });
+        void this.channel.untrack();
+      };
       window.addEventListener('online', requestResync);
+      window.addEventListener('pagehide', announceLeave);
+      window.addEventListener('beforeunload', announceLeave);
       document.addEventListener('visibilitychange', onVisibility);
       this.cleanupListeners = () => {
         window.removeEventListener('online', requestResync);
+        window.removeEventListener('pagehide', announceLeave);
+        window.removeEventListener('beforeunload', announceLeave);
         document.removeEventListener('visibilitychange', onVisibility);
       };
     }
@@ -1482,6 +1533,9 @@ export class WhiteboardRoomClient {
   }
 
   destroy(): void {
+    if (!this.closed) {
+      this.send('peer_leave', { peerId: this.peer.peerId });
+    }
     this.closed = true;
     this.cleanupListeners?.();
     this.cleanupListeners = null;

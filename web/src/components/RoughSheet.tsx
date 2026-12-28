@@ -292,7 +292,62 @@ export function RoughSheet({
             }, 180);
           }
         },
-        onPeers: setLivePeers,
+        onPeers: (list) => {
+          setLivePeers(list);
+          const activeIds = new Set(list.map((p) => p.peerId));
+          activeIds.add(peerId);
+          setPeerCursors((prev) => {
+            let changed = false;
+            const next: Record<string, PeerCursor> = {};
+            for (const [k, v] of Object.entries(prev)) {
+              if (activeIds.has(k)) next[k] = v;
+              else changed = true;
+            }
+            return changed ? next : prev;
+          });
+          setRemoteDrafts((prev) => {
+            let changed = false;
+            const next: Record<string, LiveStrokeDraft> = {};
+            for (const [k, v] of Object.entries(prev)) {
+              if (activeIds.has(v.authorId)) next[k] = v;
+              else changed = true;
+            }
+            return changed ? next : prev;
+          });
+        },
+        onPeerLeave: (leftId) => {
+          setLivePeers((prev) => prev.filter((p) => p.peerId !== leftId));
+          setPeerCursors((prev) => {
+            if (!(leftId in prev)) return prev;
+            const next = { ...prev };
+            delete next[leftId];
+            return next;
+          });
+          setRemoteDrafts((prev) => {
+            let changed = false;
+            const next: Record<string, LiveStrokeDraft> = {};
+            for (const [k, v] of Object.entries(prev)) {
+              if (v.authorId !== leftId) next[k] = v;
+              else changed = true;
+            }
+            return changed ? next : prev;
+          });
+          setLivePeerAnswers((prev) => {
+            let changed = false;
+            const next: Record<string, Record<string, PeerQuestionAnswer>> = {};
+            for (const [qk, byPeer] of Object.entries(prev)) {
+              if (leftId in byPeer) {
+                changed = true;
+                const copy = { ...byPeer };
+                delete copy[leftId];
+                next[qk] = copy;
+              } else {
+                next[qk] = byPeer;
+              }
+            }
+            return changed ? next : prev;
+          });
+        },
         onSyncRequest: () => {
           const snap = liveBoardRef.current;
           if (snap) client.sendSyncState(snap);
@@ -411,6 +466,11 @@ export function RoughSheet({
     return () => {
       client.destroy();
       liveClientRef.current = null;
+      setLivePeers([]);
+      setPeerCursors({});
+      setRemoteDrafts({});
+      setRemoteVanish({});
+      setLivePeerAnswers({});
     };
     // Intentionally connect once per roomId
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1077,7 +1137,7 @@ export function RoughSheet({
                 </span>
                 {questionSnapshot &&
                   Object.values(livePeerAnswers[questionSnapshot.id || questionSnapshot.prompt.slice(0, 64)] ?? {})
-                    .filter((a) => a.peerId !== peerId)
+                    .filter((a) => a.peerId !== peerId && livePeers.some((p) => p.peerId === a.peerId))
                     .map((pa) => {
                       const ok = pa.ok === true;
                       const bad = pa.ok === false;

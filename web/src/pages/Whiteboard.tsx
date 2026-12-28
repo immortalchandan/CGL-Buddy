@@ -389,7 +389,9 @@ function ActiveWhiteboardRoom({
   }, [favoriteFriends, onlineById, session?.userId]);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const curPeerAnsList = curQKey
-    ? Object.values(peerAnswers[curQKey] ?? {}).filter((a) => a.peerId !== peerId)
+    ? Object.values(peerAnswers[curQKey] ?? {}).filter(
+        (a) => a.peerId !== peerId && peers.some((p) => p.peerId === a.peerId)
+      )
     : [];
 
   useEffect(() => {
@@ -492,6 +494,59 @@ function ActiveWhiteboardRoom({
       onStatus: setStatus,
       onPeers: (list) => {
         setPeers(list);
+        const activeIds = new Set(list.map((p) => p.peerId));
+        activeIds.add(peerId);
+        setPeerCursors((prev) => {
+          let changed = false;
+          const next: Record<string, PeerCursor> = {};
+          for (const [k, v] of Object.entries(prev)) {
+            if (activeIds.has(k)) next[k] = v;
+            else changed = true;
+          }
+          return changed ? next : prev;
+        });
+        setRemoteDrafts((prev) => {
+          let changed = false;
+          const next: Record<string, LiveStrokeDraft> = {};
+          for (const [k, v] of Object.entries(prev)) {
+            if (activeIds.has(v.authorId)) next[k] = v;
+            else changed = true;
+          }
+          return changed ? next : prev;
+        });
+      },
+      onPeerLeave: (leftId) => {
+        setPeers((prev) => prev.filter((p) => p.peerId !== leftId));
+        setPeerCursors((prev) => {
+          if (!(leftId in prev)) return prev;
+          const next = { ...prev };
+          delete next[leftId];
+          return next;
+        });
+        setRemoteDrafts((prev) => {
+          let changed = false;
+          const next: Record<string, LiveStrokeDraft> = {};
+          for (const [k, v] of Object.entries(prev)) {
+            if (v.authorId !== leftId) next[k] = v;
+            else changed = true;
+          }
+          return changed ? next : prev;
+        });
+        setPeerAnswers((prev) => {
+          let changed = false;
+          const next: Record<string, Record<string, PeerQuestionAnswer>> = {};
+          for (const [qk, byPeer] of Object.entries(prev)) {
+            if (leftId in byPeer) {
+              changed = true;
+              const copy = { ...byPeer };
+              delete copy[leftId];
+              next[qk] = copy;
+            } else {
+              next[qk] = byPeer;
+            }
+          }
+          return changed ? next : prev;
+        });
       },
       onSyncRequest: () => {
         // Respond if we have any content or are the earliest peer
