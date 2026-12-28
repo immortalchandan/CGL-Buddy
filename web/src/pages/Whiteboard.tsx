@@ -62,6 +62,7 @@ import {
   type LiveStrokeDraft,
   type PeerCursor,
   type RecentBoardEntry,
+  type VanishStroke,
 } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -263,6 +264,7 @@ function ActiveWhiteboardRoom({
   const [status, setStatus] = useState<BoardConnectionStatus>('connecting');
   const [peers, setPeers] = useState<BoardPeer[]>([]);
   const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
+  const [remoteVanish, setRemoteVanish] = useState<Record<string, VanishStroke>>({});
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
 
   // Tool & stylus state
@@ -270,6 +272,7 @@ function ActiveWhiteboardRoom({
   const [inkIdx, setInkIdx] = useState(0);
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [textSize] = useState<number>(34);
+  const [vanishTtlMs, setVanishTtlMs] = useState<number>(2500);
   const [palmReject, setPalmReject] = useState<boolean>(false);
   const [stylusSeen, setStylusSeen] = useState<boolean>(false);
   const [shapesOpen, setShapesOpen] = useState(false);
@@ -370,6 +373,32 @@ function ActiveWhiteboardRoom({
             ? prev.elements.map((e) => (e.id === el.id ? el : e))
             : [...prev.elements, el];
           return { ...prev, elements: nextEls, updatedAt: Date.now() };
+        });
+      },
+      onVanishStart: (stroke) => {
+        setRemoteVanish((prev) => ({ ...prev, [stroke.id]: stroke }));
+      },
+      onVanishChunk: (id, pts) => {
+        setRemoteVanish((prev) => {
+          const cur = prev[id];
+          if (!cur) return prev;
+          return { ...prev, [id]: { ...cur, pts: [...cur.pts, ...pts] } };
+        });
+      },
+      onVanishEnd: (id) => {
+        setRemoteVanish((prev) => {
+          const cur = prev[id];
+          if (!cur) return prev;
+          const endedAt = Date.now();
+          window.setTimeout(() => {
+            setRemoteVanish((p) => {
+              if (!(id in p)) return p;
+              const n = { ...p };
+              delete n[id];
+              return n;
+            });
+          }, cur.ttlMs + 120);
+          return { ...prev, [id]: { ...cur, endedAt } };
         });
       },
       onUpsertElement: (el) => {
@@ -848,11 +877,13 @@ function ActiveWhiteboardRoom({
           theme={board.theme}
           elements={board.elements}
           remoteDrafts={remoteDrafts}
+          remoteVanish={remoteVanish}
           peerCursors={peerCursors}
           tool={tool}
           color={activeColor}
           strokeWidth={strokeWidth}
           textSize={textSize}
+          vanishTtlMs={vanishTtlMs}
           authorId={peerId}
           palmReject={palmReject}
           readOnly={readOnly}
@@ -865,6 +896,9 @@ function ActiveWhiteboardRoom({
           }}
           onStrokeStart={(draft) => clientRef.current?.sendStrokeStart(draft)}
           onStrokeChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendStrokeChunk(id, pts)}
+          onVanishStart={(v) => clientRef.current?.sendVanishStart(v)}
+          onVanishChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendVanishChunk(id, pts)}
+          onVanishEnd={(id) => clientRef.current?.sendVanishEnd(id)}
           onCommitElement={handleCommitElement}
           onDeleteElements={handleDeleteElements}
           onCursor={(x, y, laser) => clientRef.current?.sendCursor(x, y, board.activePage, laser)}
@@ -928,6 +962,36 @@ function ActiveWhiteboardRoom({
           <Share2 className="h-3 w-3" aria-hidden="true" />
           Rooms
         </button>
+
+        {/* Vanishing Explainer Pen Timer Pill (Apple-red ink fade duration) */}
+        {tool === 'laser' && !readOnly && (
+          <div
+            className="absolute left-1/2 top-2.5 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border px-2.5 py-1 shadow-md"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
+          >
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
+            <span className="mr-1 text-[10.5px] font-bold" style={{ color: '#ff3b30' }}>
+              Explainer fades:
+            </span>
+            {[1500, 2500, 5000].map((ms) => {
+              const on = vanishTtlMs === ms;
+              return (
+                <button
+                  key={ms}
+                  type="button"
+                  onClick={() => setVanishTtlMs(ms)}
+                  className="rounded-full px-2 py-0.5 text-[10.5px] font-bold tabular-nums transition-colors"
+                  style={{
+                    backgroundColor: on ? '#ff3b30' : 'var(--surface-2)',
+                    color: on ? '#ffffff' : 'var(--text-secondary)',
+                  }}
+                >
+                  {ms / 1000}s
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Palm Rejection Pill (Phone/Tablet) */}
         {!readOnly && (
@@ -995,7 +1059,7 @@ function ActiveWhiteboardRoom({
                   { id: 'highlighter', label: 'Mark', icon: Highlighter },
                   { id: 'eraser', label: 'Erase', icon: Eraser },
                   { id: 'text', label: 'Text', icon: Type },
-                  { id: 'laser', label: 'Laser', icon: Sparkles },
+                  { id: 'laser', label: 'Explain', icon: Sparkles },
                   { id: 'pan', label: 'Pan', icon: Hand },
                 ] as const
               ).map((t) => {
@@ -1012,9 +1076,9 @@ function ActiveWhiteboardRoom({
                     }}
                     className="inline-flex h-9 min-w-[38px] items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-semibold transition-colors"
                     style={{
-                      backgroundColor: active ? '#2563eb' : 'var(--surface-2)',
-                      borderColor: active ? '#2563eb' : 'transparent',
-                      color: active ? '#ffffff' : 'var(--text-secondary)',
+                      backgroundColor: active ? (t.id === 'laser' ? '#ff3b30' : '#2563eb') : 'var(--surface-2)',
+                      borderColor: active ? (t.id === 'laser' ? '#ff3b30' : '#2563eb') : 'transparent',
+                      color: active ? '#ffffff' : t.id === 'laser' ? '#ff3b30' : 'var(--text-secondary)',
                     }}
                   >
                     <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />

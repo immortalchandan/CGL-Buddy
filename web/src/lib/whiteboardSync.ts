@@ -123,6 +123,16 @@ export interface LiveStrokeDraft {
   pts: BoardPoint[];
 }
 
+export interface VanishStroke {
+  id: string;
+  pageIdx: number;
+  color: string;
+  width: number;
+  ttlMs: number;
+  pts: BoardPoint[];
+  endedAt?: number;
+}
+
 export const BOARD_PALETTE_LIGHT = [
   '#0f172a', // ink black
   '#1d4ed8', // royal blue
@@ -1012,6 +1022,9 @@ export interface WhiteboardHandlers {
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
   onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
   onStrokeEnd?: (el: BoardStrokeEl) => void;
+  onVanishStart?: (stroke: VanishStroke) => void;
+  onVanishChunk?: (id: string, pts: BoardPoint[]) => void;
+  onVanishEnd?: (id: string) => void;
   onUpsertElement?: (el: BoardElement) => void;
   onDeleteElements?: (ids: string[]) => void;
   onClearPage?: (pageIdx: number) => void;
@@ -1136,6 +1149,25 @@ export class WhiteboardRoomClient {
         const el = sanitizeElement(payload);
         if (el && el.kind === 'stroke') this.handlers.onStrokeEnd?.(el);
       })
+      .on('broadcast', { event: 'v_start' }, ({ payload }) => {
+        if (!payload?.id) return;
+        this.handlers.onVanishStart?.({
+          id: String(payload.id).slice(0, 48),
+          pageIdx: Math.floor(clampNum(payload.pageIdx, 0, 29)),
+          color: sanitizeColor(payload.color, '#ff3b30'),
+          width: clampNum(payload.width, 2, 32),
+          ttlMs: clampNum(payload.ttlMs, 800, 12000),
+          pts: sanitizePoints(payload.pts),
+        });
+      })
+      .on('broadcast', { event: 'v_chunk' }, ({ payload }) => {
+        if (!payload?.id) return;
+        this.handlers.onVanishChunk?.(String(payload.id).slice(0, 48), sanitizePoints(payload.pts));
+      })
+      .on('broadcast', { event: 'v_end' }, ({ payload }) => {
+        if (!payload?.id) return;
+        this.handlers.onVanishEnd?.(String(payload.id).slice(0, 48));
+      })
       .on('broadcast', { event: 'el_upsert' }, ({ payload }) => {
         const el = sanitizeElement(payload);
         if (el) this.handlers.onUpsertElement?.(el);
@@ -1243,6 +1275,19 @@ export class WhiteboardRoomClient {
 
   sendStrokeEnd(el: BoardStrokeEl): void {
     this.send('s_end', el);
+  }
+
+  sendVanishStart(stroke: VanishStroke): void {
+    this.send('v_start', stroke);
+  }
+
+  sendVanishChunk(id: string, pts: BoardPoint[]): void {
+    if (pts.length === 0) return;
+    this.send('v_chunk', { id, pts });
+  }
+
+  sendVanishEnd(id: string): void {
+    this.send('v_end', { id });
   }
 
   sendUpsertElement(el: BoardElement): void {

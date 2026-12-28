@@ -20,6 +20,7 @@ import {
   type BoardTool,
   type LiveStrokeDraft,
   type PeerCursor,
+  type VanishStroke,
 } from '@/lib/whiteboardSync';
 
 interface LaserPoint {
@@ -44,11 +45,13 @@ export interface WhiteboardCanvasProps {
   theme: BoardTheme;
   elements: BoardElement[];
   remoteDrafts: Record<string, LiveStrokeDraft>;
+  remoteVanish?: Record<string, VanishStroke>;
   peerCursors: Record<string, PeerCursor>;
   tool: BoardTool;
   color: string;
   strokeWidth: number;
   textSize: number;
+  vanishTtlMs?: number;
   authorId: string;
   palmReject: boolean;
   readOnly?: boolean;
@@ -56,6 +59,9 @@ export interface WhiteboardCanvasProps {
   onStylusDetected?: () => void;
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
   onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
+  onVanishStart?: (stroke: VanishStroke) => void;
+  onVanishChunk?: (id: string, pts: BoardPoint[]) => void;
+  onVanishEnd?: (id: string) => void;
   onCommitElement?: (el: BoardElement, prev?: BoardElement | null) => void;
   onDeleteElements?: (ids: string[]) => void;
   onCursor?: (x: number, y: number, laser: boolean) => void;
@@ -80,11 +86,13 @@ export function WhiteboardCanvas({
   theme,
   elements,
   remoteDrafts,
+  remoteVanish = {},
   peerCursors,
   tool,
   color,
   strokeWidth,
   textSize,
+  vanishTtlMs = 2500,
   authorId,
   palmReject,
   readOnly = false,
@@ -92,6 +100,9 @@ export function WhiteboardCanvas({
   onStylusDetected,
   onStrokeStart,
   onStrokeChunk,
+  onVanishStart,
+  onVanishChunk,
+  onVanishEnd,
   onCommitElement,
   onDeleteElements,
   onCursor,
@@ -125,6 +136,11 @@ export function WhiteboardCanvas({
   const activeStrokeRef = useRef<LiveStrokeDraft | null>(null);
   const pendingChunkRef = useRef<BoardPoint[]>([]);
   const lastChunkAtRef = useRef(0);
+  // Apple-style disappearing red explainer ink strokes (never enter permanent elements or undo)
+  const localVanishRef = useRef<VanishStroke[]>([]);
+  const activeVanishRef = useRef<VanishStroke | null>(null);
+  const pendingVanishChunkRef = useRef<BoardPoint[]>([]);
+  const lastVanishChunkAtRef = useRef(0);
   const activeShapeRef = useRef<{ shape: BoardShapeEl['shape']; x1: number; y1: number; x2: number; y2: number } | null>(null);
   const erasingRef = useRef<{ active: boolean; pointerId: number; erased: Set<string> }>({
     active: false,
@@ -154,6 +170,8 @@ export function WhiteboardCanvas({
   elementsRef.current = elements;
   const remoteDraftsRef = useRef(remoteDrafts);
   remoteDraftsRef.current = remoteDrafts;
+  const remoteVanishRef = useRef(remoteVanish);
+  remoteVanishRef.current = remoteVanish;
   const peerCursorsRef = useRef(peerCursors);
   peerCursorsRef.current = peerCursors;
   const pageIdxRef = useRef(pageIdx);
@@ -349,7 +367,7 @@ export function WhiteboardCanvas({
       });
     }
 
-    // Fading laser trails
+    // Fading laser dot trails
     const now = Date.now();
     const trail = laserTrailRef.current;
     let aliveCount = 0;
@@ -371,6 +389,67 @@ export function WhiteboardCanvas({
       }
     }
     trail.length = aliveCount;
+
+    // Apple-style disappearing red explainer ink strokes (local + remote peers)
+    let hasActiveVanish = false;
+    const renderVanish = (s: VanishStroke) => {
+      if (s.pageIdx !== pIdx || s.pts.length === 0) return false;
+      let alpha = 1;
+      if (s.endedAt !== undefined) {
+        const elapsed = now - s.endedAt;
+        if (elapsed >= s.ttlMs) return false;
+        const holdMs = s.ttlMs * 0.62;
+        if (elapsed > holdMs) {
+          alpha = Math.max(0, 1 - (elapsed - holdMs) / (s.ttlMs - holdMs));
+        }
+      }
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      // Soft glowing outer red highlight halo
+      ctx.globalAlpha = alpha * 0.30;
+      ctx.strokeStyle = s.color;
+      ctx.fillStyle = s.color;
+      ctx.lineWidth = s.width * 2.8;
+      ctx.beginPath();
+      if (s.pts.length === 1) {
+        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let i = 1; i < s.pts.length - 1; i++) {
+          const mx = (s.pts[i][0] + s.pts[i + 1][0]) / 2;
+          const my = (s.pts[i][1] + s.pts[i + 1][1]) / 2;
+          ctx.quadraticCurveTo(s.pts[i][0], s.pts[i][1], mx, my);
+        }
+        const last = s.pts[s.pts.length - 1];
+        ctx.lineTo(last[0], last[1]);
+        ctx.stroke();
+      }
+      // Crisp bright Apple-red inner core
+      ctx.globalAlpha = alpha * 0.96;
+      ctx.lineWidth = s.width;
+      ctx.stroke();
+      ctx.restore();
+      return true;
+    };
+
+    const locals = localVanishRef.current;
+    let aliveLocal = 0;
+    for (let i = 0; i < locals.length; i++) {
+      if (renderVanish(locals[i])) {
+        locals[aliveLocal++] = locals[i];
+        hasActiveVanish = true;
+      } else if (locals[i].endedAt === undefined && locals[i].pageIdx === pIdx) {
+        locals[aliveLocal++] = locals[i];
+        hasActiveVanish = true;
+      }
+    }
+    locals.length = aliveLocal;
+
+    for (const rv of Object.values(remoteVanishRef.current)) {
+      if (renderVanish(rv)) hasActiveVanish = true;
+    }
 
     // Peer cursors (screen-constant size)
     for (const cur of Object.values(peerCursorsRef.current)) {
@@ -404,7 +483,7 @@ export function WhiteboardCanvas({
 
     ctx.restore();
 
-    if (trail.length > 0) {
+    if (trail.length > 0 || hasActiveVanish) {
       cancelAnimationFrame(rafLaserRef.current);
       rafLaserRef.current = requestAnimationFrame(render);
     }
@@ -413,7 +492,7 @@ export function WhiteboardCanvas({
   useEffect(() => {
     render();
     return () => cancelAnimationFrame(rafLaserRef.current);
-  }, [render, elements, remoteDrafts, peerCursors, cam, pageIdx]);
+  }, [render, elements, remoteDrafts, remoteVanish, peerCursors, cam, pageIdx]);
 
   // Smooth wheel pan + Ctrl/Pinch zoom centered on cursor (Excalidraw style!)
   useEffect(() => {
@@ -457,6 +536,17 @@ export function WhiteboardCanvas({
     const chunk = pendingChunkRef.current;
     pendingChunkRef.current = [];
     onStrokeChunk?.(draft.id, chunk);
+  };
+
+  const flushVanishChunk = (force = false) => {
+    const v = activeVanishRef.current;
+    if (!v || pendingVanishChunkRef.current.length === 0) return;
+    const now = Date.now();
+    if (!force && now - lastVanishChunkAtRef.current < 32 && pendingVanishChunkRef.current.length < 5) return;
+    lastVanishChunkAtRef.current = now;
+    const chunk = pendingVanishChunkRef.current;
+    pendingVanishChunkRef.current = [];
+    onVanishChunk?.(v.id, chunk);
   };
 
   const commitTextEditor = () => {
@@ -542,8 +632,23 @@ export function WhiteboardCanvas({
     const pt = clientToBoard(e.clientX, e.clientY);
 
     if (tool === 'laser') {
+      // Apple-style disappearing red glowing explainer pen (smooth continuous ink, fades after ttlMs)
       e.currentTarget.setPointerCapture(e.pointerId);
-      laserTrailRef.current.push({ x: pt.x, y: pt.y, color: '#ef4444', ts: Date.now() });
+      const firstPt: BoardPoint = [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
+      const worldWidth = Math.max(4, strokeWidth * 1.45) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
+      const v: VanishStroke = {
+        id: makeElementId(),
+        pageIdx,
+        color: '#ff3b30',
+        width: Math.round(worldWidth * 10) / 10,
+        ttlMs: vanishTtlMs,
+        pts: [firstPt],
+      };
+      activeVanishRef.current = v;
+      localVanishRef.current.push(v);
+      pendingVanishChunkRef.current = [];
+      lastVanishChunkAtRef.current = Date.now();
+      onVanishStart?.({ ...v, pts: [firstPt] });
       onCursor?.(pt.x, pt.y, true);
       render();
       return;
@@ -663,8 +768,17 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (tool === 'laser' && e.buttons > 0 && !readOnly) {
-      laserTrailRef.current.push({ x: pt.x, y: pt.y, color: '#ef4444', ts: Date.now() });
+    if (activeVanishRef.current && tool === 'laser' && !readOnly) {
+      const v = activeVanishRef.current;
+      const last = v.pts[v.pts.length - 1];
+      if (!last || Math.hypot(pt.x - last[0], pt.y - last[1]) >= 1.6 / Math.max(0.5, camRef.current.zoom)) {
+        if (v.pts.length < 880) {
+          const nextPt: BoardPoint = [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
+          v.pts.push(nextPt);
+          pendingVanishChunkRef.current.push(nextPt);
+          flushVanishChunk(false);
+        }
+      }
       onCursor?.(pt.x, pt.y, true);
       render();
       return;
@@ -681,6 +795,16 @@ export function WhiteboardCanvas({
         hits.forEach((id) => erasingRef.current.erased.add(id));
         onDeleteElements?.(hits);
       }
+      return;
+    }
+
+    if (activeVanishRef.current) {
+      flushVanishChunk(true);
+      const v = activeVanishRef.current;
+      v.endedAt = Date.now();
+      activeVanishRef.current = null;
+      onVanishEnd?.(v.id);
+      render();
       return;
     }
 
@@ -736,6 +860,16 @@ export function WhiteboardCanvas({
 
     if (erasingRef.current.active && erasingRef.current.pointerId === e.pointerId) {
       erasingRef.current.active = false;
+      return;
+    }
+
+    if (activeVanishRef.current) {
+      flushVanishChunk(true);
+      const v = activeVanishRef.current;
+      v.endedAt = Date.now();
+      activeVanishRef.current = null;
+      onVanishEnd?.(v.id);
+      render();
       return;
     }
 

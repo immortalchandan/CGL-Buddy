@@ -36,6 +36,7 @@ import {
   type BoardStateSnapshot,
   type LiveStrokeDraft,
   type PeerCursor,
+  type VanishStroke,
 } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -83,6 +84,7 @@ export function RoughSheet({
   const [livePeers, setLivePeers] = useState<BoardPeer[]>([]);
   const [liveBoard, setLiveBoard] = useState<BoardStateSnapshot | null>(null);
   const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
+  const [remoteVanish, setRemoteVanish] = useState<Record<string, VanishStroke>>({});
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
 
   const liveBoardRef = useRef<BoardStateSnapshot | null>(null);
@@ -215,6 +217,26 @@ export function RoughSheet({
               : prev
           );
         },
+        onVanishStart: (v) => setRemoteVanish((p) => ({ ...p, [v.id]: v })),
+        onVanishChunk: (id, pts) =>
+          setRemoteVanish((p) => {
+            const c = p[id];
+            return c ? { ...p, [id]: { ...c, pts: [...c.pts, ...pts] } } : p;
+          }),
+        onVanishEnd: (id) =>
+          setRemoteVanish((p) => {
+            const c = p[id];
+            if (!c) return p;
+            window.setTimeout(() => {
+              setRemoteVanish((cur) => {
+                if (!(id in cur)) return cur;
+                const n = { ...cur };
+                delete n[id];
+                return n;
+              });
+            }, c.ttlMs + 120);
+            return { ...p, [id]: { ...c, endedAt: Date.now() } };
+          }),
         onUpsertElement: (el) => {
           setLiveBoard((prev) =>
             prev
@@ -783,6 +805,7 @@ export function RoughSheet({
               theme={liveBoard.theme}
               elements={liveBoard.elements}
               remoteDrafts={remoteDrafts}
+              remoteVanish={remoteVanish}
               peerCursors={peerCursors}
               tool="pen"
               color={activeInk}
