@@ -526,7 +526,7 @@ export function Dashboard() {
                       `${chapterResume.subject} · ${chapterResume.topic}`
                     )
                   ) : totalSolved === 0 ? (
-                    'Start With a Calm 10-Question Practice'
+                    'Start With a Calm 10\u2011Question Practice'
                   ) : dueShadows >= 5 ? (
                     `Clear ${dueShadows} Due Mistakes`
                   ) : (
@@ -899,7 +899,7 @@ export function Dashboard() {
                   ? projectedTier2 >= targetTier2Cutoff
                     ? `+${projectedTier2 - targetTier2Cutoff} above cutoff`
                     : `${targetTier2Cutoff - projectedTier2} below goal`
-                  : 'Take 1 mock to estimate'}
+                  : '1 mock to unlock'}
               </div>
             </div>
             <div className="p-4">

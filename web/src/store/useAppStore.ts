@@ -265,15 +265,25 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
 
 function readLegacyState(): LegacyCompatibleState {
   let state: LegacyCompatibleState = { ...DEFAULT_STATE };
+  let migrated = false;
   try {
     const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (raw) state = sanitizeState(JSON.parse(raw) as Partial<LegacyCompatibleState>);
+    if (raw) {
+      const parsedRaw = JSON.parse(raw) as Partial<LegacyCompatibleState>;
+      state = sanitizeState(parsedRaw);
+      const todayStr = getIstDateStr();
+      const rawToday = Number(parsedRaw.todaySolvedCount) || 0;
+      const rawAct = Number(parsedRaw.dailyActivity?.[todayStr]) || 0;
+      const healedAct = Number(state.dailyActivity?.[todayStr]) || 0;
+      if (state.todaySolvedCount !== rawToday || healedAct !== rawAct) {
+        migrated = true;
+      }
+    }
   } catch {
     state = { ...DEFAULT_STATE };
   }
 
   // One-time safe sweep of any legacy localStorage-only user data into the unified cloud-synced state
-  let migrated = false;
   try {
     const h = Number(localStorage.getItem(HRS_KEY));
     if ((h === 2 || h === 4 || h === 6) && state.dailyHours !== h) {

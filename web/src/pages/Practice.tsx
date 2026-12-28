@@ -1993,7 +1993,7 @@ export function PracticePage() {
 
       {/* Unified 5-Subject Syllabus Selector (replaces duplicate strip + pill row) */}
       <div
-        className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+        className="grid grid-cols-2 gap-2.5 md:grid-cols-5"
         role="tablist"
         aria-label="Subject"
       >

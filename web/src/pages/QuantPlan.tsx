@@ -349,13 +349,13 @@ export function QuantPlanPage() {
                     <span className="whitespace-nowrap">
                       Fixed <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.activeChapter.daysAllocated}d</strong> for {plan.activeChapter.totalQs} Qs (~{plan.activeChapter.qsPerDayForChapter}/day)
                     </span>
-                    <span aria-hidden="true">·</span>
+                    <span className="hidden sm:inline" aria-hidden="true">·</span>
                     <span className="whitespace-nowrap">
                       Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
                     </span>
                     {plan.activeChapter.subSprints && (
                       <>
-                        <span aria-hidden="true">·</span>
+                        <span className="hidden sm:inline" aria-hidden="true">·</span>
                         <span className="whitespace-nowrap">{plan.activeChapter.subSprints.length} sub-sprints</span>
                       </>
                     )}
@@ -526,10 +526,12 @@ export function QuantPlanPage() {
             </button>
           ) : plan.nextUpcomingWeekly ? (
             <div className="flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
-              <span className="inline-flex min-w-0 items-center gap-2 truncate">
+              <span className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2">
                 <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
                 <span className="truncate">
-                  Next Weekly Test: <strong style={{ color: 'var(--text)' }}>Week {plan.nextUpcomingWeekly.week}</strong> · {formatShortDate(plan.nextUpcomingWeekly.endDate)}
+                  <span className="sm:hidden">Next: </span>
+                  <span className="hidden sm:inline">Next Weekly Test: </span>
+                  <strong style={{ color: 'var(--text)' }}>Week {plan.nextUpcomingWeekly.week}</strong> · {formatShortDate(plan.nextUpcomingWeekly.endDate)}
                 </span>
               </span>
               <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
@@ -575,7 +577,7 @@ export function QuantPlanPage() {
               )}
               <div className="min-w-0">
                 <div className="truncate text-[11.5px] font-semibold leading-tight">{b.title}</div>
-                <div className="truncate text-[9.5px]" style={{ color: 'var(--text-muted)' }}>{b.hint}</div>
+                <div className="mt-0.5 line-clamp-2 text-[9.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>{b.hint}</div>
               </div>
             </div>
           ))}

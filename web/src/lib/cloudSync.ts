@@ -78,12 +78,15 @@ export async function pullCloudProgress(): Promise<boolean> {
       const remoteToday =
         remote.todaySolvedDate === todayStr ? Math.max(0, Number(remote.todaySolvedCount) || 0) : 0;
       const remoteActivityToday = Math.max(0, Number(remote.dailyActivity?.[todayStr]) || 0);
+      const todayCountCorrected =
+        mergedSolvedCount > 0 && (mergedToday !== remoteToday || mergedToday !== remoteActivityToday);
       const localHasMoreData =
         localCount > remoteCount ||
         mergedSolvedCount > remoteSolvedCount ||
         mergedOwsCount > remoteOwsCount ||
         mergedToday > remoteToday ||
         mergedToday > remoteActivityToday ||
+        todayCountCorrected ||
         (merged.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
         Object.keys(merged.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
         Object.keys(merged.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
