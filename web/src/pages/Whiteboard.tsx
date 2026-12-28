@@ -1520,7 +1520,8 @@ function ActiveWhiteboardRoom({
           textSize={textSize}
           vanishTtlMs={vanishTtlMs}
           authorId={peerId}
-          palmReject
+          palmReject={false}
+          autoPalmLock
           readOnly={readOnly}
           onStrokeStart={(draft) => clientRef.current?.sendStrokeStart(draft)}
           onStrokeChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendStrokeChunk(id, pts)}

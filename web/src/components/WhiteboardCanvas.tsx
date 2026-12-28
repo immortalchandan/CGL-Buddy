@@ -54,6 +54,8 @@ export interface WhiteboardCanvasProps {
   vanishTtlMs?: number;
   authorId: string;
   palmReject: boolean;
+  /** Silently enables palm rejection only after a real active stylus (`pointerType === 'pen'`) touches the canvas, so iPhone/finger writing always works without a toggle pill. */
+  autoPalmLock?: boolean;
   readOnly?: boolean;
   compact?: boolean;
   defaultZoom?: number;
@@ -108,6 +110,7 @@ export function WhiteboardCanvas({
   vanishTtlMs = 2500,
   authorId,
   palmReject,
+  autoPalmLock = false,
   readOnly = false,
   compact = false,
   defaultZoom,
@@ -151,6 +154,9 @@ export function WhiteboardCanvas({
 
   // Spacebar temporary pan on laptops
   const spaceDownRef = useRef(false);
+  // Silently tracks whether a real active stylus (Apple Pencil / S-Pen) is used on this device
+  const activePenDetectedRef = useRef(false);
+  const lastTouchDownAtRef = useRef(0);
 
   // Active interaction refs
   const activeStrokeRef = useRef<LiveStrokeDraft | null>(null);
@@ -1198,12 +1204,23 @@ export function WhiteboardCanvas({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     cancelAutoFitAnim();
-    if (e.pointerType === 'pen') onStylusDetected?.();
+    if (e.pointerType === 'pen') {
+      activePenDetectedRef.current = true;
+      // Cancel any stray palm dot or pan that started just before the active stylus tip touched down
+      if (Date.now() - lastTouchDownAtRef.current < 260) {
+        if (panDragRef.current.active) panDragRef.current.active = false;
+        if (activeStrokeRef.current) activeStrokeRef.current = null;
+        if (activeVanishRef.current) activeVanishRef.current = null;
+        if (activeShapeRef.current) activeShapeRef.current = null;
+      }
+      onStylusDetected?.();
+    }
 
     if (e.pointerType === 'touch') {
       touchPtsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (touchPtsRef.current.size === 2) {
         activeStrokeRef.current = null;
+        activeVanishRef.current = null;
         activeShapeRef.current = null;
         const pts = Array.from(touchPtsRef.current.values());
         const cx = (pts[0].x + pts[1].x) / 2;
@@ -1217,8 +1234,11 @@ export function WhiteboardCanvas({
         };
         return;
       }
-      // Palm rejection: single finger pans infinitely while stylus draws
-      if (palmReject && tool !== 'pan' && tool !== 'text' && !readOnly) {
+      lastTouchDownAtRef.current = Date.now();
+      // Palm rejection: active when explicitly forced OR silently auto-locked after detecting a real active stylus.
+      // iPhone/finger/capacitive stylus all report `pointerType === 'touch'`, so they keep writing smoothly!
+      const effectivePalmLock = palmReject || (autoPalmLock && activePenDetectedRef.current);
+      if (effectivePalmLock && tool !== 'pan' && tool !== 'text' && !readOnly) {
         e.currentTarget.setPointerCapture(e.pointerId);
         panDragRef.current = {
           active: true,
