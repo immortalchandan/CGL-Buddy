@@ -161,8 +161,9 @@ export function computeChapterRetentionPlan(
       const solved = solvedCountBySubjTopic.get(`${subj}::${ch.topic}`) ?? 0;
       const pct = ch.total > 0 ? Math.min(100, Math.round((solved / ch.total) * 100)) : 0;
       const auto = ch.total > 0 && solved / ch.total >= 0.8;
-      const manual = Boolean(patternStats?.[chapterMasteryKey(subj, ch.topic)]?.mastered);
-      if (auto || manual) {
+      // Mastery is strictly automatic from solved question counts (>=80% solved).
+      const manual = false;
+      if (auto) {
         const { lastTestedDate, bestPct } = getLastTestedInfo(mockHistory, subj, ch.topic);
         masteredChapters.push({
           subject: subj,

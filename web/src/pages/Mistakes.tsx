@@ -11,6 +11,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
 import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
 import { SolutionCard } from '@/components/SolutionCard';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
@@ -60,6 +61,7 @@ export function MistakesPage() {
   } = useAppStore();
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingCheat, setExportingCheat] = useState(false);
+  const isOnline = useOnlineStatus();
   const [tab, setTab] = useState<'mistakes' | 'starred'>('mistakes');
   const [subjFilter, setSubjFilter] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('');
@@ -214,7 +216,22 @@ export function MistakesPage() {
     <div className="page-enter space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Mistake Vault</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-bold tracking-tight">Mistake Vault</h1>
+            {!isOnline && (
+              <span
+                className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                style={{
+                  borderColor: 'var(--warning-border)',
+                  backgroundColor: 'var(--warning-bg)',
+                  color: 'var(--warning)',
+                }}
+                title="Reviews save locally and sync automatically when back online"
+              >
+                Offline · syncs later
+              </span>
+            )}
+          </div>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             Solve each missed question right twice in a row to clear it permanently.
           </p>

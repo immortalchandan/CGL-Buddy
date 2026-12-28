@@ -6,6 +6,7 @@ import { getIstDateStr } from '@/lib/types';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
 import { ScrollTopButton } from '@/components/ScrollTopButton';
 import { CountUp } from '@/components/CountUp';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 type OwsTuple = [number, string, string, string, number, number, number];
 interface VocabItem {
@@ -58,6 +59,7 @@ export function OwsPage() {
   const [qIdx, setQIdx] = useState(0);
   const [qPick, setQPick] = useState<number | null>(null);
   const [qScore, setQScore] = useState(0);
+  const isOnline = useOnlineStatus();
   const touchStartX = useRef<number | null>(null);
 
   // Vocab quiz state
@@ -190,7 +192,22 @@ export function OwsPage() {
     <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Blackbook OWS</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-bold tracking-tight">Blackbook OWS</h1>
+            {!isOnline && (
+              <span
+                className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                style={{
+                  borderColor: 'var(--warning-border)',
+                  backgroundColor: 'var(--warning-bg)',
+                  color: 'var(--warning)',
+                }}
+                title="Reviews save locally and sync automatically when back online"
+              >
+                Offline · syncs later
+              </span>
+            )}
+          </div>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             One focused active-recall deck at a time.
           </p>

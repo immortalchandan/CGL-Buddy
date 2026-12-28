@@ -1041,9 +1041,9 @@ export function RoughSheet({
                           key={pa.peerId}
                           className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold"
                           style={{
-                            borderColor: ok ? '#10b981' : bad ? '#ef4444' : pa.color,
-                            backgroundColor: ok ? 'rgba(16,185,129,0.14)' : bad ? 'rgba(239,68,68,0.14)' : chipBg,
-                            color: ok ? '#059669' : bad ? '#dc2626' : textCol,
+                            borderColor: ok ? 'var(--success)' : bad ? 'var(--danger)' : pa.color,
+                            backgroundColor: ok ? 'var(--success-bg)' : bad ? 'var(--danger-bg)' : chipBg,
+                            color: ok ? (forceLight ? '#047857' : 'var(--success)') : bad ? (forceLight ? '#be123c' : 'var(--danger)') : textCol,
                           }}
                         >
                           {pa.name}: {String.fromCharCode(65 + pa.choice)}

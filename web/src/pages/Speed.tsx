@@ -521,14 +521,35 @@ export function SpeedPage() {
                   ? `Time up! ${score} / ${attempted} right (${calcAcc}% accuracy) in 60s.`
                   : '11 SSC mental-speed drills: % of number, successive % / CI−SI, triplets, unit digit, approximation, Trig/Alg identities, squares, cubes, tables & roots.'}
               </p>
-              <button
-                type="button"
-                onClick={startBlitz}
-                className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-6 py-2.5 text-sm font-semibold"
-              >
-                <Play className="h-4 w-4" aria-hidden="true" />
-                {timeLeft === 0 ? 'Play Again' : 'Start 60s Blitz'}
-              </button>
+              {timeLeft === 0 && attempted > 0 && (() => {
+                const pb = Number(modeBests[drillMode] ?? 0);
+                if (pb <= 0) return null;
+                const diff = score - pb;
+                const pct = Math.round((diff / pb) * 100);
+                const beat = diff >= 0;
+                return (
+                  <div
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tabular-nums"
+                    style={{
+                      borderColor: beat ? 'var(--success-border)' : 'var(--border)',
+                      backgroundColor: beat ? 'var(--success-bg)' : 'var(--surface-2)',
+                      color: beat ? 'var(--success)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {diff > 0 ? `+${pct}% vs PB (${pb})` : diff === 0 ? `Matched PB (${pb})` : `${pct}% vs PB (${pb})`}
+                  </div>
+                );
+              })()}
+              <div>
+                <button
+                  type="button"
+                  onClick={startBlitz}
+                  className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-6 py-2.5 text-sm font-semibold"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  {timeLeft === 0 ? 'Play Again' : 'Start 60s Blitz'}
+                </button>
+              </div>
             </div>
           )}
         </section>

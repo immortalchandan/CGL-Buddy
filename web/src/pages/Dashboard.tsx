@@ -348,6 +348,21 @@ export function Dashboard() {
               <strong className="font-semibold" style={{ color: 'var(--text)' }}>{streak}d</strong> streak
               {streakFreezeCount > 0 ? ` · ${streakFreezeCount} freeze` : ''}
             </span>
+            {streak >= 3 && solvedToday === 0 && new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getHours() >= 20 && (
+              <>
+                <span className="hidden opacity-40 sm:inline">·</span>
+                <span
+                  className="rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                  style={{
+                    borderColor: 'var(--warning-border)',
+                    backgroundColor: 'var(--warning-bg)',
+                    color: 'var(--warning)',
+                  }}
+                >
+                  Save {streak}d streak tonight
+                </span>
+              </>
+            )}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -699,7 +714,7 @@ export function Dashboard() {
                   strokeDasharray={circ}
                   strokeDashoffset={dashOffset}
                   transform="rotate(-90 22 22)"
-                  className="transition-[stroke-dashoffset] duration-700 ease-out"
+                  className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
                 />
                 <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)">
                   <CountUp value={targetPct} suffix="%" />

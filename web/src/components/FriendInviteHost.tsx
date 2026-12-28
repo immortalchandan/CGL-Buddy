@@ -43,7 +43,8 @@ export function FriendInviteHost() {
   const upsertPulse = useOnlineFriendsStore((s) => s.upsertPulse);
 
   const [invite, setInvite] = useState<WhiteboardInvitePayload | null>(null);
-  const [friendReq, setFriendReq] = useState<FriendRequestPayload | null>(null);
+  const [friendReqs, setFriendReqs] = useState<FriendRequestPayload[]>([]);
+  const friendReq = friendReqs[0] ?? null;
   const lobbyRef = useRef<RealtimeChannel | null>(null);
   const lobbyReadyRef = useRef(false);
 
@@ -204,12 +205,15 @@ export function FriendInviteHost() {
         const fromId = String(payload.fromUserId);
         const friends = useAppStore.getState().favoriteFriends ?? [];
         if (friends.some((f) => f.userId === fromId)) return;
-        setFriendReq({
+        const nextReq: FriendRequestPayload = {
           reqId: String(payload.reqId || Date.now()),
           fromUserId: fromId,
           fromName: String(payload.fromName || 'Aspirant').slice(0, 24),
           sentAt: Number(payload.sentAt) || Date.now(),
-        });
+        };
+        setFriendReqs((prev) =>
+          prev.some((x) => x.fromUserId === fromId) ? prev : [...prev, nextReq].slice(0, 10)
+        );
       })
       .on('broadcast', { event: 'friend_reply' }, ({ payload }) => {
         if (!payload?.fromUserId || !payload?.fromName) return;
@@ -302,7 +306,7 @@ export function FriendInviteHost() {
         status: 'accepted',
       });
       emitToast(`${friendReq.fromName} added as friend!`, 'success');
-      setFriendReq(null);
+      setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
     };
     const handleDeclineFriend = () => {
       if (session?.userId) {
@@ -313,7 +317,7 @@ export function FriendInviteHost() {
           status: 'declined',
         });
       }
-      setFriendReq(null);
+      setFriendReqs((prev) => prev.filter((x) => x.fromUserId !== friendReq.fromUserId));
     };
     return (
       <div
@@ -337,7 +341,10 @@ export function FriendInviteHost() {
             <UserPlus className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-bold">{friendReq.fromName} sent a friend request</div>
+            <div className="truncate text-xs font-bold">
+              {friendReq.fromName} sent a friend request
+              {friendReqs.length > 1 ? ` (1/${friendReqs.length})` : ''}
+            </div>
             <div className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
               Accept to collaborate live on whiteboard &amp; questions together.
             </div>

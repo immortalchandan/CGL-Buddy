@@ -74,6 +74,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [roughOpen, setRoughOpen] = useState(false);
+  const [elimMap, setElimMap] = useState<Record<string, number[]>>({});
 
   const toggleFullscreen = useCallback(() => {
     try {
@@ -287,12 +288,14 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     if (curSec && qIdx + 1 < curSec.questions.length) goToQuestion(qIdx + 1);
   }, [curSec, goToQuestion, qIdx, secIdx]);
 
-  // Authentic CBT Keyboard Shortcuts
+  // Authentic CBT Keyboard Shortcuts (paused while Rough Sheet is open so notes/keys never conflict)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (roughOpen) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
       if (confirmOpen) {
         if (e.key === 'Escape') setConfirmOpen(false);
         return;
@@ -309,7 +312,7 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [clearResponse, confirmOpen, goToQuestion, markAndNext, qIdx, saveAndNext, selectOption]);
+  }, [clearResponse, confirmOpen, goToQuestion, markAndNext, qIdx, roughOpen, saveAndNext, selectOption]);
 
   const getPalState = (si: number, qi: number): PalState => {
     const ans = answers[si]?.[qi] !== null && answers[si]?.[qi] !== undefined;
@@ -588,15 +591,30 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
             <div className="space-y-2.5">
               {curQ?.opts.map((opt, oi) => {
                 const selected = answers[secIdx]?.[qIdx] === oi;
+                const ek = `${secIdx}-${qIdx}`;
+                const isElim = !selected && Boolean(elimMap[ek]?.includes(oi));
                 return (
                   <label
                     key={oi}
-                    className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-colors ${
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      setElimMap((prev) => {
+                        const list = prev[ek] ?? [];
+                        return {
+                          ...prev,
+                          [ek]: list.includes(oi) ? list.filter((x) => x !== oi) : [...list, oi],
+                        };
+                      });
+                    }}
+                    title={isElim ? 'Right-click to restore option' : 'Right-click to strike out option'}
+                    className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-all ${
                       fontScale === 'sm' ? 'text-[12.5px]' : fontScale === 'lg' ? 'text-[16px]' : 'text-sm'
                     }`}
                     style={{
                       borderColor: selected ? (isTcs ? '#1e4e8c' : '#1d4ed8') : '#cbd5e1',
+                      borderStyle: isElim ? 'dashed' : undefined,
                       backgroundColor: selected ? '#eff6ff' : '#ffffff',
+                      opacity: isElim ? 0.45 : 1,
                     }}
                   >
                     <input
@@ -606,7 +624,9 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                       onChange={() => selectOption(oi)}
                       className="h-4 w-4 accent-blue-700"
                     />
-                    <span className="font-medium text-slate-900">{renderMathText(opt)}</span>
+                    <span className={`font-medium text-slate-900 ${isElim ? 'line-through decoration-2 decoration-rose-500/70' : ''}`}>
+                      {renderMathText(opt)}
+                    </span>
                   </label>
                 );
               })}

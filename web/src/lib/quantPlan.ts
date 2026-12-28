@@ -7,7 +7,6 @@ import {
 } from '@/lib/mockBuilder';
 import { mapMockSubjectToPractice, mapMockTopicToChapter } from '@/lib/similarQuestions';
 import {
-  chapterMasteryKey,
   getLastTestedInfo,
   getSeenTypeStats,
   getTypeKey,
@@ -363,8 +362,9 @@ export function computeQuantPlan(opts: {
       const solved = solvedMap.get(topic) ?? 0;
       const pct = Math.min(100, Math.round((solved / Math.max(1, count)) * 100));
       const autoMastered = count > 0 && solved / count >= 0.8;
-      const manualMastered = Boolean(opts.patternStats?.[chapterMasteryKey('Quant', topic)]?.mastered);
-      const isMastered = autoMastered || manualMastered;
+      // Chapters are strictly auto-marked mastered from solved question count (never manually ticked).
+      const manualMastered = false;
+      const isMastered = autoMastered;
       const remainingQs = isMastered ? 0 : Math.max(0, count - solved);
       const rawCustom = Number(config.chapterDays?.[topic]);
       const isCustomDays = Number.isFinite(rawCustom) && rawCustom >= 1 && rawCustom <= 30;

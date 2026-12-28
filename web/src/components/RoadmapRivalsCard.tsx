@@ -226,7 +226,7 @@ export function RoadmapRivalsCard({
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 ? '#f59e0b' : 'var(--text-muted)' }}>
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
                       {idx === 0 ? <Crown className="h-3 w-3" aria-hidden="true" /> : idx + 1}
                     </span>
                     <span
@@ -297,7 +297,7 @@ export function RoadmapRivalsCard({
                         }}
                         title="Send a friendly keep-going nudge"
                         className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
-                        style={{ color: '#f97316' }}
+                        style={{ color: 'var(--warning)' }}
                       >
                         <Flame className="h-3 w-3" aria-hidden="true" />
                         Nudge

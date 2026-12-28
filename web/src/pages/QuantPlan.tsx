@@ -61,7 +61,6 @@ export function QuantPlanPage() {
     patternStats = {},
     mockHistory = [],
     typeSrs,
-    toggleChapterMastered,
     togglePatternFlag,
   } = useAppStore();
   const [exportingPdf, setExportingPdf] = useState(false);
@@ -818,21 +817,31 @@ export function QuantPlanPage() {
                           className="flex flex-col justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:flex-row sm:items-center sm:px-6"
                         >
                           <div className="flex min-w-0 flex-1 items-start gap-3">
-                            <button
-                              type="button"
-                              aria-label={ch.isMastered ? `${ch.topic} mastered` : `Mark ${ch.topic} mastered`}
-                              disabled={ch.autoMastered}
-                              onClick={() => toggleChapterMastered('Quant', ch.topic)}
-                              className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors"
+                            <span
+                              role="img"
+                              aria-label={
+                                ch.isMastered
+                                  ? `${ch.topic} completed automatically (${ch.pct}% solved)`
+                                  : `${ch.topic} ${ch.pct}% solved — auto-completes at 80%`
+                              }
+                              className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
                               style={{
-                                borderColor: ch.isMastered ? 'var(--success)' : 'var(--border-strong)',
-                                backgroundColor: ch.isMastered ? 'var(--success)' : 'transparent',
-                                color: '#fff',
+                                borderColor: ch.isMastered ? 'var(--success)' : ch.solvedQs > 0 ? 'var(--accent)' : 'var(--border-strong)',
+                                backgroundColor: ch.isMastered ? 'var(--success)' : ch.solvedQs > 0 ? 'var(--accent-bg)' : 'transparent',
+                                color: ch.isMastered ? '#fff' : 'var(--accent)',
                               }}
-                              title={ch.autoMastered ? 'Auto-mastered (>=80% solved)' : ch.manualMastered ? 'Click to unmark' : 'Click to mark mastered'}
+                              title={
+                                ch.isMastered
+                                  ? `Auto-completed (${ch.solvedQs}/${ch.totalQs} Qs · ${ch.pct}%)`
+                                  : `Auto-completes at 80% (${Math.max(0, Math.ceil(ch.totalQs * 0.8) - ch.solvedQs)} more Qs needed)`
+                              }
                             >
-                              {ch.isMastered && <Check className="h-3 w-3" />}
-                            </button>
+                              {ch.isMastered ? (
+                                <Check className="h-3 w-3" aria-hidden="true" />
+                              ) : ch.solvedQs > 0 ? (
+                                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--accent)' }} aria-hidden="true" />
+                              ) : null}
+                            </span>
 
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">

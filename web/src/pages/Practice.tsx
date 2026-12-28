@@ -173,13 +173,15 @@ export function PracticePage() {
 
   const currentQ = active && !summaryOpen ? queue[idx] : undefined;
 
-  // Keyboard shortcuts: 1-4 / A-D select, Enter/N next, H hint, S star
+  // Keyboard shortcuts: 1-4 / A-D select, Enter/N next, H hint, S star (disabled while Rough Sheet is open)
   useEffect(() => {
-    if (!active || summaryOpen || !currentQ) return;
+    if (!active || summaryOpen || !currentQ || roughOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
+      if (el?.closest?.('[role="dialog"]')) return;
       const k = e.key.toLowerCase();
       if (picked === null) {
         const map: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
@@ -1195,11 +1197,13 @@ export function PracticePage() {
                           : ''
                     }`}
                     style={{
-                      borderColor: border,
+                      borderColor: isElim ? 'var(--border)' : border,
                       backgroundColor: bg,
                       color: 'var(--text)',
-                      opacity: isElim ? 0.42 : 1,
+                      opacity: isElim ? 0.44 : 1,
+                      borderStyle: isElim ? 'dashed' : undefined,
                     }}
+                    title={picked === null ? (isElim ? 'Right-click to restore option' : 'Right-click to eliminate option') : undefined}
                   >
                     <span
                       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-[11.5px] font-bold transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
@@ -1226,7 +1230,11 @@ export function PracticePage() {
                     >
                       {OPTION_KEYS[oi] ?? oi + 1}
                     </span>
-                    <span className={`min-w-0 flex-1 font-medium leading-snug ${isElim ? 'line-through' : ''}`}>
+                    <span
+                      className={`min-w-0 flex-1 font-medium leading-snug ${
+                        isElim ? 'line-through decoration-2 decoration-[var(--danger)]/60' : ''
+                      }`}
+                    >
                       {renderMathText(opt)}
                     </span>
                     {picked !== null && isRight && <CheckCircle2 className="icon-draw h-4.5 w-4.5 shrink-0" style={{ color: 'var(--success)' }} aria-hidden="true" />}
