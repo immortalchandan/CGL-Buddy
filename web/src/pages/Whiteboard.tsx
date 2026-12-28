@@ -25,6 +25,7 @@ import {
   Share2,
   Sparkles,
   Square,
+  Star,
   Sun,
   Trash2,
   Triangle,
@@ -320,6 +321,9 @@ function ActiveWhiteboardRoom({
   const syncStatus = useAppStore((s) => s.syncStatus);
   const setAuthOpen = useAppStore((s) => s.setAuthOpen);
   const savedRecForQ = useAppStore((s) => (curQ?.id ? s.solvedById?.[curQ.id] : undefined));
+  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
+  const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const curPeerAnsList = curQKey
     ? Object.values(peerAnswers[curQKey] ?? {}).filter((a) => a.peerId !== peerId)
     : [];
@@ -413,6 +417,7 @@ function ActiveWhiteboardRoom({
   useEffect(() => {
     const myPeer: BoardPeer = {
       peerId,
+      userId: session?.userId,
       name: peerName,
       color: peerColor,
       device: detectDeviceKind(),
@@ -1012,6 +1017,11 @@ function ActiveWhiteboardRoom({
                 {curPeerAnsList.map((pa) => {
                   const isOk = pa.ok === true;
                   const isBad = pa.ok === false;
+                  const matchedPeer = peers.find((p) => p.peerId === pa.peerId);
+                  const canFav = Boolean(session && matchedPeer?.userId && matchedPeer.userId !== session.userId);
+                  const isFav = matchedPeer?.userId
+                    ? favoriteFriends.some((f) => f.userId === matchedPeer.userId)
+                    : false;
                   return (
                     <span
                       key={pa.peerId}
@@ -1026,6 +1036,24 @@ function ActiveWhiteboardRoom({
                       {pa.name}:{' '}
                       {myChoice !== null ? `${String.fromCharCode(65 + pa.choice)} · ` : ''}
                       {isOk ? '✓ Correct' : isBad ? '✗ Wrong' : 'answered'}
+                      {canFav && matchedPeer?.userId && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isFav) removeFavoriteFriend(matchedPeer.userId!);
+                            else {
+                              addFavoriteFriend({ userId: matchedPeer.userId!, name: pa.name });
+                              emitToast(`Saved ${pa.name} to Favourite Friends!`, 'success');
+                            }
+                          }}
+                          title={isFav ? 'Remove favourite' : 'Add to Favourite Friends'}
+                          aria-label={isFav ? `Unfavourite ${pa.name}` : `Favourite ${pa.name}`}
+                          className="ml-0.5 inline-flex items-center"
+                          style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
+                        >
+                          <Star className="h-2.5 w-2.5" fill={isFav ? '#f59e0b' : 'none'} aria-hidden="true" />
+                        </button>
+                      )}
                     </span>
                   );
                 })}
@@ -1801,6 +1829,8 @@ function ActiveWhiteboardRoom({
         onToggleLock={handleToggleLock}
         peerName={peerName}
         onChangeName={handleChangeName}
+        topic={curQ?.topic}
+        questionNo={curQ?.questionNo}
       />
     </div>
   );

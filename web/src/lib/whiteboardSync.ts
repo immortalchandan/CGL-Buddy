@@ -116,6 +116,7 @@ export interface BoardStateSnapshot {
 
 export interface BoardPeer {
   peerId: string;
+  userId?: string;
   name: string;
   color: string;
   device: 'phone' | 'tablet' | 'desktop';
@@ -1158,6 +1159,7 @@ export class WhiteboardRoomClient {
           const p = arr[arr.length - 1];
           list.push({
             peerId: p.peerId || key,
+            userId: typeof p.userId === 'string' && p.userId.length > 0 ? p.userId.slice(0, 80) : undefined,
             name: String(p.name || 'Peer').slice(0, 24),
             color: sanitizeColor(p.color, '#2563eb'),
             device: p.device === 'phone' || p.device === 'tablet' ? p.device : 'desktop',

@@ -69,6 +69,12 @@ export interface QuantPlanConfig {
 
 export type AccentMode = 'indigo' | 'emerald' | 'slate';
 
+export interface FavoriteFriend {
+  userId: string;
+  name: string;
+  addedAt: number;
+}
+
 export interface CustomRotationState {
   /** Question ID -> last shown epoch ms (capped to 1,500 newest). */
   qLastSeen: Record<string, number>;
@@ -165,6 +171,7 @@ export interface LegacyCompatibleState {
   mockReports?: Record<string, ArchivedMockReport>;
   customRotation?: CustomRotationState;
   typeSrs?: Record<string, TypeSrsEntry>;
+  favoriteFriends?: FavoriteFriend[];
   _updatedAt?: number;
   shadows: ShadowEntry[];
   solvedById?: Record<string, SolvedRecord>;

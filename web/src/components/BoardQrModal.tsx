@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { Check, Copy, ExternalLink, Lock, Share2, Unlock, Users, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, Lock, Send, Share2, Star, Unlock, Users, X } from 'lucide-react';
+import { emitToast } from '@/components/ToastHost';
+import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { buildBoardUrl, type BoardPeer } from '@/lib/whiteboardSync';
+import { useAppStore } from '@/store/useAppStore';
 
 export function QrCodeImage({ value, size = 188 }: { value: string; size?: number }) {
   const [dataUrl, setDataUrl] = useState<string>('');
@@ -57,6 +60,8 @@ interface BoardShareModalProps {
   onToggleLock?: () => void;
   peerName: string;
   onChangeName: (name: string) => void;
+  topic?: string;
+  questionNo?: string | number;
 }
 
 export function BoardShareModal({
@@ -69,10 +74,19 @@ export function BoardShareModal({
   onToggleLock,
   peerName,
   onChangeName,
+  topic,
+  questionNo,
 }: BoardShareModalProps) {
   const [copied, setCopied] = useState(false);
   const [draftName, setDraftName] = useState(peerName);
+  const [sendingTo, setSendingTo] = useState<string | null>(null);
+  const session = useAppStore((s) => s.session);
+  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
+  const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
   const url = buildBoardUrl(roomId);
+  const favSet = new Set(favoriteFriends.map((f) => f.userId));
 
   useEffect(() => {
     setDraftName(peerName);
@@ -242,21 +256,126 @@ export function BoardShareModal({
             )}
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {peers.map((p) => (
-              <span
-                key={p.peerId}
-                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-              >
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} aria-hidden="true" />
-                {p.name}
-                <span className="text-[9.5px] uppercase" style={{ color: 'var(--text-muted)' }}>
-                  {p.device}
+            {peers.map((p) => {
+              const canFav = Boolean(session && p.userId && p.userId !== session.userId);
+              const isFav = p.userId ? favSet.has(p.userId) : false;
+              return (
+                <span
+                  key={p.peerId}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} aria-hidden="true" />
+                  {p.name}
+                  <span className="text-[9.5px] uppercase" style={{ color: 'var(--text-muted)' }}>
+                    {p.device}
+                  </span>
+                  {canFav && p.userId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isFav) {
+                          removeFavoriteFriend(p.userId!);
+                          emitToast(`Removed ${p.name} from favourites.`, 'info');
+                        } else {
+                          addFavoriteFriend({ userId: p.userId!, name: p.name });
+                          emitToast(`Added ${p.name} to Favourite Friends!`, 'success');
+                        }
+                      }}
+                      title={isFav ? 'Remove from favourites' : 'Add to Favourite Friends for direct invite'}
+                      aria-label={isFav ? `Unfavourite ${p.name}` : `Favourite ${p.name}`}
+                      className="ml-0.5 inline-flex items-center hover:scale-110 transition-transform"
+                      style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
+                    >
+                      <Star className="h-3 w-3" fill={isFav ? '#f59e0b' : 'none'} aria-hidden="true" />
+                    </button>
+                  )}
                 </span>
-              </span>
-            ))}
+              );
+            })}
           </div>
         </div>
+
+        {/* Favourite Friends — 1-tap Direct Invite (no room code needed!) */}
+        {session && (
+          <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                <Star className="h-3.5 w-3.5" style={{ color: '#f59e0b' }} fill="#f59e0b" aria-hidden="true" />
+                Favourite Friends
+              </span>
+              <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                Direct invite — no code
+              </span>
+            </div>
+            {favoriteFriends.length === 0 ? (
+              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Tap <strong className="font-semibold">★</strong> beside a signed-in friend in any room to save them here for 1-tap invites.
+              </p>
+            ) : (
+              <div className="space-y-1.5 max-h-36 overflow-y-auto">
+                {favoriteFriends.map((f) => {
+                  const isOnline = Boolean(onlineById[f.userId]);
+                  const busy = sendingTo === f.userId;
+                  return (
+                    <div
+                      key={f.userId}
+                      className="flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: isOnline ? '#10b981' : '#94a3b8' }}
+                          title={isOnline ? 'Online now' : 'Offline'}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate font-semibold">{f.name}</span>
+                        <span className="text-[10px]" style={{ color: isOnline ? 'var(--success)' : 'var(--text-muted)' }}>
+                          {isOnline ? 'Online' : 'Offline'}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={async () => {
+                            setSendingTo(f.userId);
+                            const ok = await sendWhiteboardInvite({
+                              toUserId: f.userId,
+                              fromUserId: session.userId,
+                              fromName: peerName,
+                              roomId,
+                              topic,
+                              questionNo,
+                            });
+                            setSendingTo(null);
+                            emitToast(
+                              ok ? `Invite sent to ${f.name}!` : `Could not reach ${f.name} right now.`,
+                              ok ? 'success' : 'warning'
+                            );
+                          }}
+                          className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10.5px] font-bold disabled:opacity-50"
+                        >
+                          <Send className="h-3 w-3" aria-hidden="true" />
+                          {busy ? 'Sending…' : 'Invite'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeFavoriteFriend(f.userId)}
+                          aria-label={`Remove ${f.name}`}
+                          className="btn-ghost inline-flex h-6 w-6 items-center justify-center rounded"
+                        >
+                          <X className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

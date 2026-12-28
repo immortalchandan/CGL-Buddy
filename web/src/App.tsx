@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
 import { AuthModal } from '@/components/AuthModal';
+import { FriendInviteHost } from '@/components/FriendInviteHost';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { ToastHost } from '@/components/ToastHost';
 import { Dashboard } from '@/pages/Dashboard';
@@ -61,6 +62,7 @@ export function App() {
             </Routes>
           </Suspense>
           <AuthModal />
+          <FriendInviteHost />
           <UpdateBanner />
           <ToastHost />
         </HashRouter>

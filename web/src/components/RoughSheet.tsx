@@ -13,6 +13,7 @@ import {
   Send,
   Smartphone,
   Sparkles,
+  Star,
   Trash2,
   Type,
   Undo2,
@@ -20,7 +21,9 @@ import {
   X,
 } from 'lucide-react';
 import { QrCodeImage } from '@/components/BoardQrModal';
+import { emitToast } from '@/components/ToastHost';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
+import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import {
   HIGHLIGHTER_PALETTE,
   WhiteboardRoomClient,
@@ -78,6 +81,10 @@ export function RoughSheet({
   hostPickedChoice = null,
 }: RoughSheetProps) {
   const { hunterName } = useAppStore();
+  const session = useAppStore((s) => s.session);
+  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const [inviteOpen, setInviteOpen] = useState(false);
   const [mode, setMode] = useState<SheetMode>('draw');
   const [paper, setPaper] = useState<PaperStyle>('grid');
   const [expanded, setExpanded] = useState(false);
@@ -198,6 +205,7 @@ export function RoughSheet({
       liveRoomId,
       {
         peerId,
+        userId: session?.userId,
         name: getSavedPeerName(hunterName),
         color: peerColor,
         device: detectDeviceKind(),
@@ -897,6 +905,22 @@ export function RoughSheet({
                     Send Q
                   </button>
                 )}
+                {session && favoriteFriends.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setInviteOpen((v) => !v)}
+                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                    style={{
+                      borderColor: inviteOpen ? '#f59e0b' : borderCol,
+                      backgroundColor: inviteOpen ? 'rgba(245,158,11,0.16)' : 'transparent',
+                      color: inviteOpen ? '#d97706' : textCol,
+                    }}
+                    title="Directly invite a favourite friend without sharing code"
+                  >
+                    <Star className="h-3 w-3" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />
+                    Invite
+                  </button>
+                )}
               </div>
               <div className="flex items-center gap-1">
                 <button
@@ -932,6 +956,40 @@ export function RoughSheet({
             </div>
 
             {/* Handy Live Quick Tools: Pen · Mark · Erase · Explain (neon vanishing red) · Pan + Fit + Undo */}
+            {inviteOpen && session && favoriteFriends.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
+                {favoriteFriends.map((f) => {
+                  const isOn = Boolean(onlineById[f.userId]);
+                  return (
+                    <button
+                      key={f.userId}
+                      type="button"
+                      onClick={async () => {
+                        const ok = await sendWhiteboardInvite({
+                          toUserId: f.userId,
+                          fromUserId: session.userId,
+                          fromName: getSavedPeerName(hunterName),
+                          roomId: liveRoomId,
+                          topic: questionSnapshot?.topic,
+                          questionNo: questionSnapshot?.questionNo,
+                        });
+                        setInviteOpen(false);
+                        emitToast(ok ? `Invited ${f.name}!` : `Could not reach ${f.name}.`, ok ? 'success' : 'warning');
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold hover:opacity-85"
+                      style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: isOn ? '#10b981' : '#94a3b8' }}
+                        aria-hidden="true"
+                      />
+                      {f.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
               <div className="flex items-center gap-1">
                 {(

@@ -5,6 +5,7 @@ import {
   type ChapterResumeState,
   type CustomRotationState,
   type DailyHours,
+  type FavoriteFriend,
   type LegacyCompatibleState,
   type MistakeTag,
   type QuantPlanConfig,
@@ -412,6 +413,22 @@ export function mergeStates(
   );
   const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect);
 
+  const favMap = new Map<string, FavoriteFriend>();
+  for (const f of [...(local.favoriteFriends ?? []), ...(rem.favoriteFriends ?? [])]) {
+    if (!f?.userId) continue;
+    const prev = favMap.get(f.userId);
+    if (!prev || (Number(f.addedAt) || 0) >= (Number(prev.addedAt) || 0)) {
+      favMap.set(f.userId, {
+        userId: String(f.userId).slice(0, 80),
+        name: String(f.name || 'Friend').slice(0, 24),
+        addedAt: Number(f.addedAt) || Date.now(),
+      });
+    }
+  }
+  const favoriteFriends = Array.from(favMap.values())
+    .sort((a, b) => b.addedAt - a.addedAt)
+    .slice(0, 50);
+
   return sanitizeState({
     ...newer,
     hunterName:
@@ -441,6 +458,7 @@ export function mergeStates(
     mockReports,
     customRotation,
     typeSrs,
+    favoriteFriends,
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
@@ -476,6 +494,8 @@ interface AppStore extends LegacyCompatibleState {
   saveMockReport: (report: Omit<ArchivedMockReport, 'savedAt'>) => void;
   recordCustomRotation: (items: Array<{ id: string; subject: string; topic: string; bookPattern?: string; subTopic?: string }>) => void;
   recordTypeSrsBatch: (entries: TypeSrsUpdateInput[]) => void;
+  addFavoriteFriend: (friend: { userId: string; name: string }) => void;
+  removeFavoriteFriend: (userId: string) => void;
   setSpeedModeBest: (mode: string, score: number) => void;
   setQuantBook: (book: 'aditya' | 'pinnacle') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
@@ -736,6 +756,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       mockReports: st.mockReports,
       customRotation: st.customRotation,
       typeSrs: st.typeSrs,
+      favoriteFriends: st.favoriteFriends,
       streakFreezeCount: st.streakFreezeCount,
       targetTier2Cutoff: st.targetTier2Cutoff,
       _updatedAt: st._updatedAt || Date.now(),
@@ -1181,5 +1202,21 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const next = trimTypeSrs(cur);
     writeLegacyPatch({ typeSrs: next }, true);
     set({ typeSrs: next });
+  },
+
+  addFavoriteFriend: (friend) => {
+    const uid = String(friend.userId || '').trim().slice(0, 80);
+    if (!uid) return;
+    const name = String(friend.name || 'Friend').trim().slice(0, 24) || 'Friend';
+    const prev = (get().favoriteFriends ?? []).filter((f) => f.userId !== uid);
+    const next = [{ userId: uid, name, addedAt: Date.now() }, ...prev].slice(0, 50);
+    writeLegacyPatch({ favoriteFriends: next }, true);
+    set({ favoriteFriends: next });
+  },
+
+  removeFavoriteFriend: (userId) => {
+    const next = (get().favoriteFriends ?? []).filter((f) => f.userId !== userId);
+    writeLegacyPatch({ favoriteFriends: next }, true);
+    set({ favoriteFriends: next });
   },
 }));
