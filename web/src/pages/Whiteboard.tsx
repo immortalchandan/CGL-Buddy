@@ -1228,15 +1228,16 @@ function ActiveWhiteboardRoom({
           Rooms
         </button>
 
-        {/* Vanishing Explainer Pen Timer Pill (Apple-red ink fade duration) */}
+        {/* Vanishing Explainer Pen Timer Pill (left-anchored on phones so it never touches Palm Lock) */}
         {tool === 'laser' && !readOnly && (
           <div
-            className="absolute left-1/2 top-2.5 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border px-2.5 py-1 shadow-md"
+            className="absolute left-[max(0.625rem,env(safe-area-inset-left))] top-2.5 z-10 flex touch-manipulation items-center gap-1 rounded-full border px-2.5 py-1 shadow-md sm:left-1/2 sm:-translate-x-1/2"
             style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
-            <span className="mr-1 text-[10.5px] font-bold" style={{ color: '#ff3b30' }}>
-              Explainer fades:
+            <span className="mr-0.5 text-[10.5px] font-bold" style={{ color: '#ff3b30' }}>
+              <span className="sm:hidden">Fade:</span>
+              <span className="hidden sm:inline">Explainer fades:</span>
             </span>
             {[1500, 2500, 5000].map((ms) => {
               const on = vanishTtlMs === ms;
@@ -1512,7 +1513,7 @@ function ActiveWhiteboardRoom({
                   handleUndo();
                 }}
                 aria-label="Undo"
-                className="inline-flex h-11 w-10 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform active:scale-95 disabled:opacity-30"
                 style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
               >
                 <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -1526,7 +1527,7 @@ function ActiveWhiteboardRoom({
                 }}
                 aria-label="More tools and colors"
                 aria-expanded={mobileMoreOpen}
-                className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform active:scale-95"
                 style={{
                   backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
                   borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',
