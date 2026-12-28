@@ -326,8 +326,6 @@ function ActiveWhiteboardRoom({
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [textSize] = useState<number>(34);
   const [vanishTtlMs, setVanishTtlMs] = useState<number>(2500);
-  const [palmReject, setPalmReject] = useState<boolean>(false);
-  const [stylusSeen, setStylusSeen] = useState<boolean>(false);
   const [shapesOpen, setShapesOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -1522,15 +1520,8 @@ function ActiveWhiteboardRoom({
           textSize={textSize}
           vanishTtlMs={vanishTtlMs}
           authorId={peerId}
-          palmReject={palmReject}
+          palmReject
           readOnly={readOnly}
-          onStylusDetected={() => {
-            if (!stylusSeen) {
-              setStylusSeen(true);
-              setPalmReject(true);
-              emitToast('Stylus detected — Palm rejection turned ON.', 'info');
-            }
-          }}
           onStrokeStart={(draft) => clientRef.current?.sendStrokeStart(draft)}
           onStrokeChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendStrokeChunk(id, pts)}
           onVanishStart={(v) => clientRef.current?.sendVanishStart(v)}
@@ -1578,10 +1569,10 @@ function ActiveWhiteboardRoom({
           Rooms
         </button>
 
-        {/* Vanishing Explainer Pen Timer Pill (left-anchored on phones so it never touches Palm Lock) */}
+        {/* Vanishing Laser Pen Timer Pill */}
         {tool === 'laser' && !readOnly && (
           <div
-            className="absolute left-[max(0.625rem,env(safe-area-inset-left))] top-2.5 z-10 flex touch-manipulation items-center gap-1 rounded-full border px-2.5 py-1 shadow-md sm:left-1/2 sm:-translate-x-1/2"
+            className="absolute left-1/2 top-2.5 z-10 flex -translate-x-1/2 touch-manipulation items-center gap-1 rounded-full border px-2.5 py-1 shadow-md"
             style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
@@ -1607,25 +1598,6 @@ function ActiveWhiteboardRoom({
               );
             })}
           </div>
-        )}
-
-        {/* Palm Rejection Pill (Phone/Tablet) */}
-        {!readOnly && (
-          <button
-            type="button"
-            onClick={() => setPalmReject((v) => !v)}
-            aria-pressed={palmReject}
-            title="When ON: stylus draws, single finger pans screen (stops palm dots)"
-            className="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-bold shadow-sm transition-colors"
-            style={{
-              backgroundColor: palmReject ? '#2563eb' : 'var(--surface)',
-              borderColor: palmReject ? '#2563eb' : 'var(--border-strong)',
-              color: palmReject ? '#ffffff' : 'var(--text-secondary)',
-            }}
-          >
-            <Hand className="h-3 w-3" aria-hidden="true" />
-            {palmReject ? 'Palm Lock ON' : 'Palm Lock'}
-          </button>
         )}
 
         {/* Shape Picker Popover */}
