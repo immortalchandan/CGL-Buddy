@@ -588,6 +588,11 @@ function ActiveWhiteboardRoom({
       else if (e.key.toLowerCase() === 't') setTool('text');
       else if (e.key.toLowerCase() === 'l') setTool('laser');
       else if (e.key.toLowerCase() === 'v') setTool('pan');
+      else if (e.key.toLowerCase() === 'f') setFitContentSignal((n) => n + 1);
+      else if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+        e.preventDefault();
+        setResetViewSignal((n) => n + 1);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -696,12 +701,12 @@ function ActiveWhiteboardRoom({
 
   return (
     <div
-      className="fixed inset-0 flex flex-col overflow-hidden"
+      className="fixed inset-0 flex flex-col overflow-hidden overscroll-none"
       style={{ backgroundColor: board.theme === 'dark' ? '#090d16' : '#e2e8f0', color: 'var(--text)' }}
     >
-      {/* Top Compact Bar */}
+      {/* Top Compact Bar (tighter in short phone-landscape for max canvas height) */}
       <header
-        className="z-20 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-2.5 sm:px-4"
+        className="z-20 flex h-11 shrink-0 items-center justify-between gap-2 border-b px-2.5 sm:h-12 sm:px-4"
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
       >
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -916,9 +921,11 @@ function ActiveWhiteboardRoom({
           zoomStepSignal={zoomStepSignal}
         />
 
-        {/* Floating Infinite Canvas Zoom & Recenter HUD (sits cleanly above dock on mobile/tablet, beside on xl+) */}
+        {/* Floating Infinite Canvas Zoom & Recenter HUD (hidden while mobile More drawer open) */}
         <div
-          className="absolute bottom-[4.6rem] left-2.5 z-10 flex items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-4"
+          className={`absolute bottom-[4.6rem] left-2.5 z-10 items-center gap-0.5 rounded-full border p-0.5 shadow-sm backdrop-blur-md xl:bottom-4 ${
+            mobileMoreOpen ? 'hidden sm:flex' : 'flex'
+          }`}
           style={{
             backgroundColor: 'color-mix(in srgb, var(--surface) 88%, transparent)',
             borderColor: 'var(--border-strong)',

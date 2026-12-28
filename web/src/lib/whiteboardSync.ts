@@ -1095,6 +1095,7 @@ export class WhiteboardRoomClient {
   private receivedSync = false;
   private syncRetryTimer: ReturnType<typeof setTimeout> | null = null;
   private syncChunks = new Map<string, { total: number; parts: string[] }>();
+  private cleanupListeners: (() => void) | null = null;
 
   constructor(roomId: string, peer: BoardPeer, handlers: WhiteboardHandlers, sbClient: SupabaseClient = supabase) {
     this.roomId = sanitizeRoomCode(roomId);
@@ -1286,6 +1287,23 @@ export class WhiteboardRoomClient {
         this.handlers.onStatus?.('offline');
       }
     });
+
+    // Auto-resync missed strokes when phone wakes from sleep or switches Wi-Fi <-> 5G
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      const requestResync = () => {
+        if (this.closed) return;
+        this.send('sync_req', { from: this.peer.peerId });
+      };
+      const onVisibility = () => {
+        if (document.visibilityState === 'visible') requestResync();
+      };
+      window.addEventListener('online', requestResync);
+      document.addEventListener('visibilitychange', onVisibility);
+      this.cleanupListeners = () => {
+        window.removeEventListener('online', requestResync);
+        document.removeEventListener('visibilitychange', onVisibility);
+      };
+    }
   }
 
   private send(event: string, payload: unknown): void {
@@ -1376,6 +1394,8 @@ export class WhiteboardRoomClient {
 
   destroy(): void {
     this.closed = true;
+    this.cleanupListeners?.();
+    this.cleanupListeners = null;
     if (this.syncRetryTimer) {
       clearTimeout(this.syncRetryTimer);
       this.syncRetryTimer = null;

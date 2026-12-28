@@ -4,12 +4,15 @@ import {
   Copy,
   Eraser,
   ExternalLink,
+  Hand,
+  Highlighter,
   Maximize2,
   Minimize2,
   PenTool,
   QrCode,
   Send,
   Smartphone,
+  Sparkles,
   Trash2,
   Type,
   Undo2,
@@ -19,6 +22,7 @@ import {
 import { QrCodeImage } from '@/components/BoardQrModal';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import {
+  HIGHLIGHTER_PALETTE,
   WhiteboardRoomClient,
   buildBoardUrl,
   createInitialBoardState,
@@ -34,6 +38,7 @@ import {
   type BoardPoint,
   type BoardQuestion,
   type BoardStateSnapshot,
+  type BoardTool,
   type LiveStrokeDraft,
   type PeerCursor,
   type VanishStroke,
@@ -86,6 +91,11 @@ export function RoughSheet({
   const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
   const [remoteVanish, setRemoteVanish] = useState<Record<string, VanishStroke>>({});
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
+  const [liveTool, setLiveTool] = useState<BoardTool>('pen');
+  const [liveHlIdx, setLiveHlIdx] = useState(0);
+  const [liveFitSignal, setLiveFitSignal] = useState(0);
+  const liveUndoRef = useRef<BoardElement[]>([]);
+  const [liveUndoCount, setLiveUndoCount] = useState(0);
 
   const liveBoardRef = useRef<BoardStateSnapshot | null>(null);
   liveBoardRef.current = liveBoard;
@@ -94,10 +104,13 @@ export function RoughSheet({
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const strokeRef = useRef<{ drawing: boolean; lastX: number; lastY: number }>({
+  const strokeRef = useRef<{ drawing: boolean; lastX: number; lastY: number; midX: number; midY: number; erasing: boolean }>({
     drawing: false,
     lastX: 0,
     lastY: 0,
+    midX: 0,
+    midY: 0,
+    erasing: false,
   });
   const historyRef = useRef<ImageData[]>([]);
   const savedDataUrlRef = useRef<string | null>(null);
@@ -398,36 +411,47 @@ export function RoughSheet({
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     const { x, y } = getLocalPos(e);
+    const isErase = eraser || (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0));
     pushUndo();
-    strokeRef.current = { drawing: true, lastX: x, lastY: y };
+    strokeRef.current = { drawing: true, lastX: x, lastY: y, midX: x, midY: y, erasing: isErase };
     const ctx = e.currentTarget.getContext('2d');
     if (!ctx) return;
     const pressureScale = e.pointerType === 'pen' && e.pressure > 0 ? 0.65 + e.pressure * 0.9 : 1;
-    ctx.globalCompositeOperation = eraser ? 'destination-out' : 'source-over';
+    ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
     ctx.fillStyle = activeInk;
     ctx.beginPath();
-    ctx.arc(x, y, ((eraser ? penWidth * 3.8 : penWidth) * pressureScale) / 2, 0, Math.PI * 2);
+    ctx.arc(x, y, ((isErase ? penWidth * 4 : penWidth) * pressureScale) / 2, 0, Math.PI * 2);
     ctx.fill();
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!strokeRef.current.drawing) return;
     e.preventDefault();
-    const { x, y } = getLocalPos(e);
     const ctx = e.currentTarget.getContext('2d');
     if (!ctx) return;
-    const pressureScale = e.pointerType === 'pen' && e.pressure > 0 ? 0.65 + e.pressure * 0.9 : 1;
-    ctx.globalCompositeOperation = eraser ? 'destination-out' : 'source-over';
+    const rect = e.currentTarget.getBoundingClientRect();
+    const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+    const isErase = strokeRef.current.erasing;
+    ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
     ctx.strokeStyle = activeInk;
-    ctx.lineWidth = (eraser ? penWidth * 3.8 : penWidth) * pressureScale;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(strokeRef.current.lastX, strokeRef.current.lastY);
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    strokeRef.current.lastX = x;
-    strokeRef.current.lastY = y;
+    for (const ev of samples) {
+      const x = ev.clientX - rect.left;
+      const y = ev.clientY - rect.top;
+      const mx = (strokeRef.current.lastX + x) / 2;
+      const my = (strokeRef.current.lastY + y) / 2;
+      const pressureScale = e.pointerType === 'pen' && ev.pressure > 0 ? 0.65 + ev.pressure * 0.9 : 1;
+      ctx.lineWidth = (isErase ? penWidth * 4 : penWidth) * pressureScale;
+      ctx.beginPath();
+      ctx.moveTo(strokeRef.current.midX, strokeRef.current.midY);
+      ctx.quadraticCurveTo(strokeRef.current.lastX, strokeRef.current.lastY, mx, my);
+      ctx.stroke();
+      strokeRef.current.lastX = x;
+      strokeRef.current.lastY = y;
+      strokeRef.current.midX = mx;
+      strokeRef.current.midY = my;
+    }
   };
 
   const handlePointerUp = () => {
@@ -471,10 +495,10 @@ export function RoughSheet({
       role="dialog"
       aria-label="Rough Sheet scratchpad"
       onKeyDown={(e) => e.stopPropagation()}
-      className={`fixed z-[70] flex flex-col overflow-hidden border shadow-2xl transition-[width,height] duration-200 ${
+      className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
           ? 'inset-3 sm:inset-6 rounded-2xl'
-          : 'inset-x-0 bottom-0 h-[54vh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'
+          : 'inset-x-0 bottom-0 h-[50vh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'
       }`}
       style={{
         backgroundColor: surfaceBg,
@@ -691,75 +715,166 @@ export function RoughSheet({
             </div>
           </>
         ) : mode === 'live' ? (
-          <div className="flex w-full flex-wrap items-center justify-between gap-1.5 text-[11px]">
-            <div className="flex items-center gap-1.5">
-              <span
-                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
-                style={{ borderColor: borderCol, color: textCol }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
-                {liveRoomId}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold" style={{ color: mutedCol }}>
-                <Users className="h-3 w-3" aria-hidden="true" />
-                {Math.max(1, livePeers.length)}
-              </span>
-              <button
-                type="button"
-                onClick={() => setQrOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                style={{
-                  borderColor: qrOpen ? activeBg : borderCol,
-                  backgroundColor: qrOpen ? activeBg : 'transparent',
-                  color: qrOpen ? '#fff' : textCol,
-                }}
-              >
-                <QrCode className="h-3 w-3" aria-hidden="true" />
-                QR
-              </button>
-              {questionSnapshot && (
+          <div className="flex w-full flex-col gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: liveDotColor }} aria-hidden="true" />
+                  {liveRoomId}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold" style={{ color: mutedCol }}>
+                  <Users className="h-3 w-3" aria-hidden="true" />
+                  {Math.max(1, livePeers.length)}
+                </span>
                 <button
                   type="button"
-                  onClick={pushCurrentQuestion}
+                  onClick={() => setQrOpen((v) => !v)}
                   className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                  style={{ borderColor: borderCol, color: activeBg }}
-                  title="Send this question to phone & friend board"
+                  style={{
+                    borderColor: qrOpen ? activeBg : borderCol,
+                    backgroundColor: qrOpen ? activeBg : 'transparent',
+                    color: qrOpen ? '#fff' : textCol,
+                  }}
                 >
-                  <Send className="h-3 w-3" aria-hidden="true" />
-                  Send Q
+                  <QrCode className="h-3 w-3" aria-hidden="true" />
+                  QR
                 </button>
-              )}
+                {questionSnapshot && (
+                  <button
+                    type="button"
+                    onClick={pushCurrentQuestion}
+                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                    style={{ borderColor: borderCol, color: activeBg }}
+                    title="Send this question to phone & friend board"
+                  >
+                    <Send className="h-3 w-3" aria-hidden="true" />
+                    Send Q
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => void copyLiveLink()}
+                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+                  {copiedLink ? 'Copied' : 'Link'}
+                </button>
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                  style={{ borderColor: borderCol, color: textCol }}
+                  title="Open full-screen whiteboard"
+                  aria-label="Open full-screen whiteboard"
+                >
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Clear live board page"
+                  className="inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[10.5px] font-semibold"
+                  style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
+                >
+                  <Trash2 className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => void copyLiveLink()}
-                className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
-                style={{ borderColor: borderCol, color: textCol }}
-              >
-                {copiedLink ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-                {copiedLink ? 'Copied' : 'Link'}
-              </button>
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
-                style={{ borderColor: borderCol, color: textCol }}
-                title="Open full-screen whiteboard"
-                aria-label="Open full-screen whiteboard"
-              >
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={handleClear}
-                aria-label="Clear live board page"
-                className="inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold"
-                style={{ borderColor: borderCol, color: forceLight ? '#dc2626' : 'var(--danger)' }}
-              >
-                <Trash2 className="h-3 w-3" aria-hidden="true" />
-              </button>
+
+            {/* Handy Live Quick Tools: Pen · Mark · Erase · Explain (neon vanishing red) · Pan + Fit + Undo */}
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
+              <div className="flex items-center gap-1">
+                {(
+                  [
+                    { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
+                    { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length] },
+                    { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
+                    { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
+                    { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg },
+                  ] as const
+                ).map((t) => {
+                  const on = liveTool === t.id;
+                  const tinted = t.id === 'laser' || t.id === 'highlighter';
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      title={t.label}
+                      aria-label={t.label}
+                      aria-pressed={on}
+                      onClick={() => setLiveTool(t.id)}
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border"
+                      style={{
+                        backgroundColor: on ? t.accent : 'transparent',
+                        borderColor: on ? t.accent : borderCol,
+                        color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
+                      }}
+                    >
+                      <t.icon className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+                <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: borderCol }} aria-hidden="true" />
+                {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
+                  const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`Live color ${i + 1}`}
+                      onClick={() => {
+                        if (liveTool === 'highlighter') setLiveHlIdx(i);
+                        else {
+                          setInkIdx(i);
+                          if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
+                        }
+                      }}
+                      className="h-4 w-4 rounded-full border"
+                      style={{
+                        backgroundColor: c,
+                        borderColor: on ? activeBg : borderCol,
+                        transform: on ? 'scale(1.18)' : undefined,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setLiveFitSignal((n) => n + 1)}
+                  title="Fit phone strokes into view"
+                  className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  Fit
+                </button>
+                <button
+                  type="button"
+                  disabled={liveUndoCount === 0}
+                  onClick={() => {
+                    const last = liveUndoRef.current.pop();
+                    setLiveUndoCount(liveUndoRef.current.length);
+                    if (!last) return;
+                    setLiveBoard((prev) =>
+                      prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
+                    );
+                    liveClientRef.current?.sendDeleteElements([last.id]);
+                  }}
+                  aria-label="Undo last live stroke"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md border disabled:opacity-35"
+                  style={{ borderColor: borderCol, color: textCol }}
+                >
+                  <Undo2 className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         ) : (
@@ -807,16 +922,29 @@ export function RoughSheet({
               remoteDrafts={remoteDrafts}
               remoteVanish={remoteVanish}
               peerCursors={peerCursors}
-              tool="pen"
-              color={activeInk}
+              tool={liveTool}
+              color={
+                liveTool === 'highlighter'
+                  ? HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length]
+                  : liveBoard.theme === 'dark'
+                    ? DARK_INKS[inkIdx % DARK_INKS.length]
+                    : LIGHT_INKS[inkIdx % LIGHT_INKS.length]
+              }
               strokeWidth={Math.max(3, penWidth * 1.4)}
               textSize={32}
+              vanishTtlMs={2500}
               authorId={peerId}
               palmReject={false}
               compact
+              fitContentSignal={liveFitSignal}
               onStrokeStart={(draft) => liveClientRef.current?.sendStrokeStart(draft)}
               onStrokeChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendStrokeChunk(id, pts)}
+              onVanishStart={(v) => liveClientRef.current?.sendVanishStart(v)}
+              onVanishChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendVanishChunk(id, pts)}
+              onVanishEnd={(id) => liveClientRef.current?.sendVanishEnd(id)}
               onCommitElement={(el) => {
+                liveUndoRef.current = [...liveUndoRef.current.slice(-40), el];
+                setLiveUndoCount(liveUndoRef.current.length);
                 setLiveBoard((prev) =>
                   prev
                     ? {

@@ -165,6 +165,7 @@ export function WhiteboardCanvas({
   const draggingTextRef = useRef<{ el: BoardTextEl; ox: number; oy: number; pointerId: number; moved: boolean } | null>(null);
   const laserTrailRef = useRef<LaserPoint[]>([]);
   const rafLaserRef = useRef(0);
+  const rafDrawRef = useRef(0);
 
   const elementsRef = useRef(elements);
   elementsRef.current = elements;
@@ -471,9 +472,46 @@ export function WhiteboardCanvas({
     };
 
     const locals = localVanishRef.current;
+    const remotes = Object.values(remoteVanishRef.current);
+    const heavyGlow = locals.length + remotes.length <= 8;
+    const renderVanishFast = (s: VanishStroke) => {
+      if (!heavyGlow && s.pts.length > 0 && s.pageIdx === pIdx) {
+        let alpha = 1;
+        if (s.endedAt !== undefined) {
+          const elapsed = now - s.endedAt;
+          if (elapsed >= s.ttlMs) return false;
+          const holdMs = s.ttlMs * 0.62;
+          if (elapsed > holdMs) alpha = Math.max(0, 1 - (elapsed - holdMs) / (s.ttlMs - holdMs));
+        }
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        if (s.pts.length === 1) {
+          ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(1.5, s.width * 0.35), 0, Math.PI * 2);
+        } else {
+          ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+          for (let i = 1; i < s.pts.length - 1; i++) {
+            ctx.quadraticCurveTo(s.pts[i][0], s.pts[i][1], (s.pts[i][0] + s.pts[i + 1][0]) / 2, (s.pts[i][1] + s.pts[i + 1][1]) / 2);
+          }
+          ctx.lineTo(s.pts[s.pts.length - 1][0], s.pts[s.pts.length - 1][1]);
+        }
+        ctx.strokeStyle = '#ff1900';
+        ctx.globalAlpha = alpha * 0.92;
+        ctx.lineWidth = s.width * 1.65;
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = Math.max(1.4, s.width * 0.6);
+        ctx.stroke();
+        ctx.restore();
+        return true;
+      }
+      return renderVanish(s);
+    };
     let aliveLocal = 0;
     for (let i = 0; i < locals.length; i++) {
-      if (renderVanish(locals[i])) {
+      if (renderVanishFast(locals[i])) {
         locals[aliveLocal++] = locals[i];
         hasActiveVanish = true;
       } else if (locals[i].endedAt === undefined && locals[i].pageIdx === pIdx) {
@@ -483,8 +521,8 @@ export function WhiteboardCanvas({
     }
     locals.length = aliveLocal;
 
-    for (const rv of Object.values(remoteVanishRef.current)) {
-      if (renderVanish(rv)) hasActiveVanish = true;
+    for (const rv of remotes) {
+      if (renderVanishFast(rv)) hasActiveVanish = true;
     }
 
     // Peer cursors (screen-constant size)
@@ -525,9 +563,25 @@ export function WhiteboardCanvas({
     }
   }, [boxSize, theme, paper, color, strokeWidth, compact]);
 
+  const renderRef = useRef(render);
+  renderRef.current = render;
+
+  // Coalesce high-frequency 120–240Hz stylus events into one crisp animation frame
+  const scheduleRender = useCallback(() => {
+    if (rafDrawRef.current) return;
+    rafDrawRef.current = requestAnimationFrame(() => {
+      rafDrawRef.current = 0;
+      renderRef.current();
+    });
+  }, []);
+
   useEffect(() => {
     render();
-    return () => cancelAnimationFrame(rafLaserRef.current);
+    return () => {
+      cancelAnimationFrame(rafLaserRef.current);
+      cancelAnimationFrame(rafDrawRef.current);
+      rafDrawRef.current = 0;
+    };
   }, [render, elements, remoteDrafts, remoteVanish, peerCursors, cam, pageIdx]);
 
   // Smooth wheel pan + Ctrl/Pinch zoom centered on cursor (Excalidraw style!)
@@ -823,17 +877,21 @@ export function WhiteboardCanvas({
 
     if (activeVanishRef.current && tool === 'laser' && !readOnly) {
       const v = activeVanishRef.current;
-      const last = v.pts[v.pts.length - 1];
-      if (!last || Math.hypot(pt.x - last[0], pt.y - last[1]) >= 1.6 / Math.max(0.5, camRef.current.zoom)) {
-        if (v.pts.length < 880) {
-          const nextPt: BoardPoint = [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
+      const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+      const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
+      for (const ev of samples) {
+        const sp = clientToBoard(ev.clientX, ev.clientY);
+        const last = v.pts[v.pts.length - 1];
+        if (!last || Math.hypot(sp.x - last[0], sp.y - last[1]) >= minDist) {
+          if (v.pts.length >= 880) break;
+          const nextPt: BoardPoint = [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10];
           v.pts.push(nextPt);
           pendingVanishChunkRef.current.push(nextPt);
-          flushVanishChunk(false);
         }
       }
+      flushVanishChunk(false);
       onCursor?.(pt.x, pt.y, true);
-      render();
+      scheduleRender();
       return;
     }
 
@@ -863,24 +921,30 @@ export function WhiteboardCanvas({
 
     if (activeStrokeRef.current) {
       const draft = activeStrokeRef.current;
-      const last = draft.pts[draft.pts.length - 1];
-      if (last && Math.hypot(pt.x - last[0], pt.y - last[1]) < 1.6 / Math.max(0.5, camRef.current.zoom)) return;
-      if (draft.pts.length >= 880) return;
-      const pVal = e.pointerType === 'pen' && e.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, e.pressure)) * 100) : undefined;
-      const nextPt: BoardPoint = pVal !== undefined
-        ? [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10, pVal]
-        : [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
-      draft.pts.push(nextPt);
-      pendingChunkRef.current.push(nextPt);
+      // Read coalesced sub-frame stylus samples (OnePlus Pad 144Hz, iPad Pro 120Hz, S-Pen) for silky curves
+      const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+      const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
+      for (const ev of samples) {
+        const sp = clientToBoard(ev.clientX, ev.clientY);
+        const last = draft.pts[draft.pts.length - 1];
+        if (last && Math.hypot(sp.x - last[0], sp.y - last[1]) < minDist) continue;
+        if (draft.pts.length >= 880) break;
+        const pVal = e.pointerType === 'pen' && ev.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, ev.pressure)) * 100) : undefined;
+        const nextPt: BoardPoint = pVal !== undefined
+          ? [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10, pVal]
+          : [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10];
+        draft.pts.push(nextPt);
+        pendingChunkRef.current.push(nextPt);
+      }
       flushStrokeChunk(false);
-      render();
+      scheduleRender();
       return;
     }
 
     if (activeShapeRef.current) {
       activeShapeRef.current.x2 = pt.x;
       activeShapeRef.current.y2 = pt.y;
-      render();
+      scheduleRender();
     }
   };
 
@@ -983,8 +1047,8 @@ export function WhiteboardCanvas({
   return (
     <div
       ref={wrapRef}
-      className="relative h-full w-full overflow-hidden select-none"
-      style={{ touchAction: 'none' }}
+      className="relative h-full w-full overflow-hidden overscroll-none select-none"
+      style={{ touchAction: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
     >
       <canvas
         ref={canvasRef}
