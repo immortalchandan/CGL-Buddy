@@ -116,6 +116,38 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   gymBestQpm: 0,
 };
 
+/** Counts how many `solvedById` entries have an IST timestamp matching `dateStr` (YYYY-MM-DD). */
+export function countSolvedOnIstDate(
+  solvedById: Record<string, { ts?: number }> | undefined,
+  dateStr: string
+): number {
+  if (!solvedById || !dateStr) return 0;
+  let count = 0;
+  for (const rec of Object.values(solvedById)) {
+    const ts = Number(rec?.ts);
+    if (!Number.isFinite(ts) || ts <= 0) continue;
+    const istIso = new Date(ts + 5.5 * 3600_000).toISOString().slice(0, 10);
+    if (istIso === dateStr) count += 1;
+  }
+  return count;
+}
+
+/** Single source of truth for today's solved count across Dashboard, Rivals & Cloud Sync. */
+export function computeTrueTodaySolved(
+  st: {
+    todaySolvedDate?: string;
+    todaySolvedCount?: number;
+    dailyActivity?: Record<string, number>;
+    solvedById?: Record<string, { ts?: number }>;
+  },
+  todayStr = getIstDateStr()
+): number {
+  const fromField = st.todaySolvedDate === todayStr ? Math.max(0, Number(st.todaySolvedCount) || 0) : 0;
+  const fromActivity = Math.max(0, Number(st.dailyActivity?.[todayStr]) || 0);
+  const fromById = countSolvedOnIstDate(st.solvedById, todayStr);
+  return Math.max(fromField, fromActivity, fromById);
+}
+
 function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
   const rawReports =
     parsed.mockReports && typeof parsed.mockReports === 'object' ? parsed.mockReports : {};
@@ -217,6 +249,14 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : {},
     gymBestQpm: Math.max(0, Number(parsed.gymBestQpm) || 0),
   };
+  // Self-heal stale/zero todaySolvedCount from dailyActivity or solvedById timestamps
+  const todayStr = getIstDateStr();
+  const healedToday = computeTrueTodaySolved(merged, todayStr);
+  if (healedToday > 0) {
+    merged.todaySolvedDate = todayStr;
+    merged.todaySolvedCount = healedToday;
+    merged.dailyActivity = { ...(merged.dailyActivity ?? {}), [todayStr]: healedToday };
+  }
   return merged;
 }
 
@@ -439,6 +479,23 @@ export function mergeStates(
   );
   const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect, uniqueSolvedCorrect);
 
+  // Merge today's solved count safely (NEVER let a newer settings/theme edit wipe today's count to 0!)
+  const todayStr = getIstDateStr();
+  const localToday = local.todaySolvedDate === todayStr ? Math.max(0, Number(local.todaySolvedCount) || 0) : 0;
+  const remToday = rem.todaySolvedDate === todayStr ? Math.max(0, Number(rem.todaySolvedCount) || 0) : 0;
+  const activityToday = Math.max(0, Number(dailyActivity[todayStr]) || 0);
+  const byIdToday = countSolvedOnIstDate(solvedById, todayStr);
+  const mergedToday = Math.max(localToday, remToday, activityToday, byIdToday);
+  if (mergedToday > 0) {
+    dailyActivity[todayStr] = mergedToday;
+  }
+  const mergedTodayDate =
+    mergedToday > 0
+      ? todayStr
+      : (local.todaySolvedDate || '') >= (rem.todaySolvedDate || '')
+        ? local.todaySolvedDate
+        : rem.todaySolvedDate;
+
   const removedFriends: Record<string, number> = { ...(local.removedFriends ?? {}) };
   for (const [uid, ts] of Object.entries(rem.removedFriends ?? {})) {
     const n = Number(ts) || 0;
@@ -471,7 +528,9 @@ export function mergeStates(
         : local.hunterName !== 'Aspirant'
           ? local.hunterName
           : rem.hunterName,
-    streak: Math.max(local.streak, rem.streak),
+    streak: Math.max(local.streak, rem.streak, mergedToday > 0 ? 1 : 0),
+    todaySolvedDate: mergedTodayDate,
+    todaySolvedCount: mergedToday > 0 ? mergedToday : 0,
     totalSolved,
     totalCorrect,
     totalTimeSec: Math.max(local.totalTimeSec, rem.totalTimeSec),

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw } from 'lucide-react';
 import { forceRefreshApp } from '@/lib/appRefresh';
 import { prefetchQuantChapter } from '@/lib/banks';
-import { useAppStore } from '@/store/useAppStore';
+import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
@@ -77,7 +77,10 @@ export function Dashboard() {
     0,
     Math.round((Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`)) / 86400000)
   );
-  const solvedToday = todaySolvedDate === todayStr ? todaySolvedCount : 0;
+  const solvedToday = useMemo(
+    () => computeTrueTodaySolved({ todaySolvedDate, todaySolvedCount, dailyActivity, solvedById }, todayStr),
+    [todaySolvedDate, todaySolvedCount, dailyActivity, solvedById, todayStr]
+  );
   const accuracy = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
   const avgSec = totalSolved > 0 ? (totalTimeSec / totalSolved).toFixed(1) : '0.0';
   const dueShadows = shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length;

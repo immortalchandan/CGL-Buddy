@@ -17,7 +17,7 @@ import {
 import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
 import { getIstDateStr } from '@/lib/types';
-import { useAppStore } from '@/store/useAppStore';
+import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 
 const INVITE_TTL_MS = 60_000;
 
@@ -39,6 +39,7 @@ export function FriendInviteHost() {
   const mockHistory = useAppStore((s) => s.mockHistory);
   const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
   const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
+  const dailyActivity = useAppStore((s) => s.dailyActivity);
   const setOnlineMap = useOnlineFriendsStore((s) => s.setOnlineMap);
   const upsertPulse = useOnlineFriendsStore((s) => s.upsertPulse);
 
@@ -72,7 +73,10 @@ export function FriendInviteHost() {
       chSolved: active?.solvedQs ?? 0,
       chTotal: active?.totalQs ?? 0,
       chPct: active?.pct ?? 100,
-      todaySolved: todaySolvedDate === todayStr ? todaySolvedCount : 0,
+      todaySolved: computeTrueTodaySolved(
+        { todaySolvedDate, todaySolvedCount, dailyActivity, solvedById },
+        todayStr
+      ),
       totalSolved: totalQuantSolved,
       masteredCount: plan.masteredCount,
       streak: streak || 0,
@@ -91,6 +95,7 @@ export function FriendInviteHost() {
     mockHistory,
     todaySolvedDate,
     todaySolvedCount,
+    dailyActivity,
   ]);
   const myPulseRef = useRef<OnlineFriendEntry | null>(myPulse);
   myPulseRef.current = myPulse;

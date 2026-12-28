@@ -1,12 +1,13 @@
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase';
-import { type LegacyCompatibleState } from './types';
-import { mergeStates, useAppStore } from '@/store/useAppStore';
+import { getIstDateStr, type LegacyCompatibleState } from './types';
+import { computeTrueTodaySolved, mergeStates, useAppStore } from '@/store/useAppStore';
 
 let initialPullDone = false;
 let lastKnownRemoteSolved = 0;
 let pushInFlight = false;
 let pullInFlight = false;
 let pendingPushAfterPull = false;
+let pendingPushAfterPush = false;
 
 async function fetchSyncWithTimeout(url: string, init: RequestInit, timeoutMs = 12_000): Promise<Response> {
   const ctrl = new AbortController();
@@ -72,10 +73,17 @@ export async function pullCloudProgress(): Promise<boolean> {
       const remoteSolvedCount = Object.keys(remote.solvedById ?? {}).length;
       const mergedOwsCount = Object.keys(merged.owsProgress ?? {}).length;
       const remoteOwsCount = Object.keys(remote.owsProgress ?? {}).length;
+      const todayStr = getIstDateStr();
+      const mergedToday = computeTrueTodaySolved(merged, todayStr);
+      const remoteToday =
+        remote.todaySolvedDate === todayStr ? Math.max(0, Number(remote.todaySolvedCount) || 0) : 0;
+      const remoteActivityToday = Math.max(0, Number(remote.dailyActivity?.[todayStr]) || 0);
       const localHasMoreData =
         localCount > remoteCount ||
         mergedSolvedCount > remoteSolvedCount ||
         mergedOwsCount > remoteOwsCount ||
+        mergedToday > remoteToday ||
+        mergedToday > remoteActivityToday ||
         (merged.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
         Object.keys(merged.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
         Object.keys(merged.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
@@ -90,6 +98,17 @@ export async function pullCloudProgress(): Promise<boolean> {
         Object.keys(merged.questionNotes ?? {}).length > Object.keys(remote.questionNotes ?? {}).length ||
         (local._updatedAt ?? 0) > (remote._updatedAt ?? 0);
       if (localHasMoreData) {
+        await pushCloudProgress(true);
+      }
+    } else {
+      // No cloud save row yet — seed remote with current local progress if non-empty
+      const local = useAppStore.getState().getSerializableState();
+      if (
+        local.totalSolved > 0 ||
+        Object.keys(local.solvedById ?? {}).length > 0 ||
+        Object.keys(local.owsProgress ?? {}).length > 0 ||
+        (local.mockHistory?.length ?? 0) > 0
+      ) {
         await pushCloudProgress(true);
       }
     }
@@ -113,7 +132,10 @@ export async function pushCloudProgress(silent = true): Promise<boolean> {
     pendingPushAfterPull = true;
     return false;
   }
-  if (pushInFlight) return false;
+  if (pushInFlight) {
+    pendingPushAfterPush = true;
+    return false;
+  }
   const auth = await getAuthHeaders();
   if (!auth) return false;
   if (silent && !initialPullDone) {
@@ -165,6 +187,10 @@ export async function pushCloudProgress(silent = true): Promise<boolean> {
     return false;
   } finally {
     pushInFlight = false;
+    if (pendingPushAfterPush) {
+      pendingPushAfterPush = false;
+      void pushCloudProgress(true);
+    }
   }
 }
 

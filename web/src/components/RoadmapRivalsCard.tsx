@@ -12,7 +12,7 @@ import {
 import type { ComputedQuantPlan } from '@/lib/quantPlan';
 import { getIstDateStr } from '@/lib/types';
 import { generateRoomCode } from '@/lib/whiteboardSync';
-import { useAppStore } from '@/store/useAppStore';
+import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 
 const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
 
@@ -61,6 +61,8 @@ export function RoadmapRivalsCard({
   const streak = useAppStore((s) => s.streak);
   const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
   const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
+  const dailyActivity = useAppStore((s) => s.dailyActivity);
+  const solvedById = useAppStore((s) => s.solvedById);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
@@ -70,7 +72,10 @@ export function RoadmapRivalsCard({
   const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
 
   const todayStr = getIstDateStr();
-  const myToday = todaySolvedDate === todayStr ? todaySolvedCount : 0;
+  const myToday = useMemo(
+    () => computeTrueTodaySolved({ todaySolvedDate, todaySolvedCount, dailyActivity, solvedById }, todayStr),
+    [todaySolvedDate, todaySolvedCount, dailyActivity, solvedById, todayStr]
+  );
   const active = plan.activeChapter;
   const myTotalQuant = useMemo(
     () => plan.allChapters.reduce((sum, c) => sum + c.solvedQs, 0),
