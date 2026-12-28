@@ -1695,6 +1695,7 @@ export function RoughSheet({
             palmReject={false}
             compact
             defaultZoom={1}
+            autoFit
             fitContentSignal={localFitSignal}
             resetViewSignal={localResetSignal}
             onCommitElement={handleLocalCommit}
@@ -1723,6 +1724,7 @@ export function RoughSheet({
               palmReject={false}
               compact
               defaultZoom={1}
+              autoFit
               fitContentSignal={liveFitSignal}
               onStrokeStart={(draft) => liveClientRef.current?.sendStrokeStart(draft)}
               onStrokeChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendStrokeChunk(id, pts)}

@@ -1539,6 +1539,8 @@ function ActiveWhiteboardRoom({
           onCommitElement={handleCommitElement}
           onDeleteElements={handleDeleteElements}
           onCursor={(x, y, laser) => clientRef.current?.sendCursor(x, y, board.activePage, laser)}
+          autoFit
+          fitInsetBottom={readOnly ? 0 : 76}
           resetViewSignal={resetViewSignal}
           fitContentSignal={fitContentSignal}
         />

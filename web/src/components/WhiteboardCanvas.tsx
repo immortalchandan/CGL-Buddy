@@ -57,6 +57,10 @@ export interface WhiteboardCanvasProps {
   readOnly?: boolean;
   compact?: boolean;
   defaultZoom?: number;
+  /** Automatically eases camera to keep ALL collaborators' strokes, lasers & elements visible across screen sizes. */
+  autoFit?: boolean;
+  /** Extra bottom clearance (px) so auto-fit never parks strokes behind a floating bottom tool dock. */
+  fitInsetBottom?: number;
   onStylusDetected?: () => void;
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
   onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
@@ -99,6 +103,8 @@ export function WhiteboardCanvas({
   readOnly = false,
   compact = false,
   defaultZoom,
+  autoFit = false,
+  fitInsetBottom = 0,
   onStylusDetected,
   onStrokeStart,
   onStrokeChunk,
@@ -173,6 +179,13 @@ export function WhiteboardCanvas({
   const laserTrailRef = useRef<LaserPoint[]>([]);
   const rafLaserRef = useRef(0);
   const rafDrawRef = useRef(0);
+  const rafFitRef = useRef(0);
+  const camSyncTimerRef = useRef<number | null>(null);
+  const manualGraceUntilRef = useRef<number>(0);
+  const autoFitPendingRef = useRef<boolean>(false);
+  const autoFitTimerRef = useRef<number | null>(null);
+  const prevBoxRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+  const prevPageIdxRef = useRef<number>(pageIdx);
 
   const elementsRef = useRef(elements);
   elementsRef.current = elements;
@@ -185,20 +198,226 @@ export function WhiteboardCanvas({
   const pageIdxRef = useRef(pageIdx);
   pageIdxRef.current = pageIdx;
 
-  const updateCam = useCallback(
-    (next: { x: number; y: number; zoom: number }) => {
-      const clamped = {
-        x: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.x)),
-        y: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.y)),
-        zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next.zoom)),
-      };
+  const renderRef = useRef<() => void>(() => {});
+
+  const cancelAutoFitAnim = useCallback(() => {
+    if (rafFitRef.current) {
+      cancelAnimationFrame(rafFitRef.current);
+      rafFitRef.current = 0;
+    }
+  }, []);
+
+  const commitCamSync = useCallback(
+    (clamped: { x: number; y: number; zoom: number }) => {
       setCam(clamped);
-      camRef.current = clamped;
       onZoomChange?.(clamped.zoom);
       onCameraChange?.(clamped);
     },
     [onZoomChange, onCameraChange]
   );
+
+  // Low-latency camera update: writes ref + schedules single rAF paint without React re-render churn on pinch/wheel.
+  const updateCam = useCallback(
+    (next: { x: number; y: number; zoom: number }, immediateState = false) => {
+      const clamped = {
+        x: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.x)),
+        y: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, next.y)),
+        zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next.zoom)),
+      };
+      camRef.current = clamped;
+      if (immediateState) {
+        if (camSyncTimerRef.current !== null) {
+          window.clearTimeout(camSyncTimerRef.current);
+          camSyncTimerRef.current = null;
+        }
+        commitCamSync(clamped);
+      } else {
+        if (!rafDrawRef.current) {
+          rafDrawRef.current = requestAnimationFrame(() => {
+            rafDrawRef.current = 0;
+            renderRef.current();
+          });
+        }
+        if (camSyncTimerRef.current !== null) window.clearTimeout(camSyncTimerRef.current);
+        camSyncTimerRef.current = window.setTimeout(() => {
+          camSyncTimerRef.current = null;
+          commitCamSync(camRef.current);
+        }, 90);
+      }
+    },
+    [commitCamSync]
+  );
+
+  const animateCamTo = useCallback(
+    (target: { x: number; y: number; zoom: number }) => {
+      cancelAutoFitAnim();
+      const clampedTarget = {
+        x: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, target.x)),
+        y: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, target.y)),
+        zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, target.zoom)),
+      };
+      let lastTs = performance.now();
+      const step = (now: number) => {
+        const dt = Math.min(0.05, Math.max(0.008, (now - lastTs) / 1000));
+        lastTs = now;
+        const cur = camRef.current;
+        const k = 1 - Math.exp(-dt * 11.5);
+        const nx = cur.x + (clampedTarget.x - cur.x) * k;
+        const ny = cur.y + (clampedTarget.y - cur.y) * k;
+        const nz = cur.zoom + (clampedTarget.zoom - cur.zoom) * k;
+        const close =
+          Math.abs(nx - clampedTarget.x) < 0.6 &&
+          Math.abs(ny - clampedTarget.y) < 0.6 &&
+          Math.abs(nz - clampedTarget.zoom) < 0.003;
+        if (close) {
+          rafFitRef.current = 0;
+          camRef.current = clampedTarget;
+          renderRef.current();
+          commitCamSync(clampedTarget);
+          return;
+        }
+        camRef.current = { x: nx, y: ny, zoom: nz };
+        renderRef.current();
+        rafFitRef.current = requestAnimationFrame(step);
+      };
+      rafFitRef.current = requestAnimationFrame(step);
+    },
+    [cancelAutoFitAnim, commitCamSync]
+  );
+
+  const computeCombinedBounds = useCallback(
+    (includeLocalActive = false): { minX: number; minY: number; maxX: number; maxY: number } | null => {
+      const pIdx = pageIdxRef.current;
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      let found = false;
+      const expandPt = (x: number, y: number, pad: number) => {
+        found = true;
+        if (x - pad < minX) minX = x - pad;
+        if (y - pad < minY) minY = y - pad;
+        if (x + pad > maxX) maxX = x + pad;
+        if (y + pad > maxY) maxY = y + pad;
+      };
+
+      const committed = getElementsBounds(elementsRef.current, pIdx);
+      if (committed) {
+        found = true;
+        minX = Math.min(minX, committed.minX);
+        minY = Math.min(minY, committed.minY);
+        maxX = Math.max(maxX, committed.maxX);
+        maxY = Math.max(maxY, committed.maxY);
+      }
+      for (const draft of Object.values(remoteDraftsRef.current)) {
+        if (draft.pageIdx !== pIdx) continue;
+        for (const pt of draft.pts) expandPt(pt[0], pt[1], draft.width + 6);
+      }
+      for (const rv of Object.values(remoteVanishRef.current)) {
+        if (rv.pageIdx !== pIdx) continue;
+        for (const pt of rv.pts) expandPt(pt[0], pt[1], rv.width + 10);
+      }
+      if (includeLocalActive) {
+        const ld = activeStrokeRef.current;
+        if (ld && ld.pageIdx === pIdx) {
+          for (const pt of ld.pts) expandPt(pt[0], pt[1], ld.width + 6);
+        }
+        const lv = activeVanishRef.current;
+        if (lv && lv.pageIdx === pIdx) {
+          for (const pt of lv.pts) expandPt(pt[0], pt[1], lv.width + 10);
+        }
+      }
+      return found ? { minX, minY, maxX, maxY } : null;
+    },
+    []
+  );
+
+  const runAutoFit = useCallback(
+    (force = false, instant = false) => {
+      if (!force && !autoFit) return;
+      const isBusy =
+        Boolean(activeStrokeRef.current) ||
+        Boolean(activeVanishRef.current) ||
+        Boolean(activeShapeRef.current) ||
+        panDragRef.current.active ||
+        Boolean(pinchRef.current) ||
+        erasingRef.current.active ||
+        Boolean(draggingTextRef.current) ||
+        Boolean(textEditor);
+      if (!force && isBusy) {
+        autoFitPendingRef.current = true;
+        return;
+      }
+      if (!force && Date.now() < manualGraceUntilRef.current) {
+        // Re-check automatically right after user's manual zoom/pan grace window expires
+        if (autoFitTimerRef.current !== null) window.clearTimeout(autoFitTimerRef.current);
+        const waitMs = Math.max(120, manualGraceUntilRef.current - Date.now() + 40);
+        autoFitTimerRef.current = window.setTimeout(() => {
+          autoFitTimerRef.current = null;
+          runAutoFit(false, false);
+        }, waitMs);
+        return;
+      }
+      autoFitPendingRef.current = false;
+
+      const b = computeCombinedBounds(force);
+      if (!b) {
+        if (force) {
+          const target = { x: 0, y: 0, zoom: initZoom };
+          if (instant) updateCam(target, true);
+          else animateCamTo(target);
+        }
+        return;
+      }
+
+      const maxAutoZoom = compact ? 1.25 : 1.12;
+      const screenPad = compact ? 22 : 36;
+      const topPad = screenPad;
+      const bottomPad = screenPad + Math.max(0, fitInsetBottom);
+      const cur = camRef.current;
+      const visW = Math.max(100, boxSize.w - screenPad * 2);
+      const visH = Math.max(80, boxSize.h - topPad - bottomPad);
+      const visCenterOffsetY = (bottomPad - topPad) / 2;
+      const curLeft = cur.x - visW / 2 / cur.zoom;
+      const curRight = cur.x + visW / 2 / cur.zoom;
+      const curTop = cur.y - (boxSize.h / 2 - topPad) / cur.zoom;
+      const curBottom = cur.y + (boxSize.h / 2 - bottomPad) / cur.zoom;
+
+      const outside =
+        b.minX < curLeft || b.maxX > curRight || b.minY < curTop || b.maxY > curBottom;
+      const bwRaw = Math.max(1, b.maxX - b.minX);
+      const bhRaw = Math.max(1, b.maxY - b.minY);
+      const fillRatio = Math.max((bwRaw * cur.zoom) / visW, (bhRaw * cur.zoom) / visH);
+      const tooTiny = fillRatio < 0.36 && cur.zoom < maxAutoZoom * 0.9;
+
+      if (!force && !outside && !tooTiny) return;
+
+      // Minimum world box prevents zooming 300% onto a single tiny dot or digit
+      const bw = Math.max(240, bwRaw + (compact ? 40 : 72));
+      const bh = Math.max(150, bhRaw + (compact ? 32 : 56));
+      const targetZ = Math.max(
+        MIN_ZOOM,
+        Math.min(force ? 2.0 : maxAutoZoom, Math.min(visW / bw, visH / bh))
+      );
+      const target = {
+        x: (b.minX + b.maxX) / 2,
+        y: (b.minY + b.maxY) / 2 + visCenterOffsetY / targetZ,
+        zoom: targetZ,
+      };
+      if (instant) updateCam(target, true);
+      else animateCamTo(target);
+    },
+    [autoFit, boxSize.w, boxSize.h, compact, fitInsetBottom, initZoom, textEditor, computeCombinedBounds, animateCamTo, updateCam]
+  );
+
+  // Clean up timers/rAF on unmount
+  useEffect(() => {
+    return () => {
+      cancelAutoFitAnim();
+      if (camSyncTimerRef.current !== null) window.clearTimeout(camSyncTimerRef.current);
+      if (autoFitTimerRef.current !== null) window.clearTimeout(autoFitTimerRef.current);
+    };
+  }, [cancelAutoFitAnim]);
 
   // Measure container cleanly
   useEffect(() => {
@@ -235,23 +454,43 @@ export function WhiteboardCanvas({
   // Reset camera to origin (0,0) at default zoom
   useEffect(() => {
     if (resetViewSignal === 0) return;
-    updateCam({ x: 0, y: 0, zoom: initZoom });
-  }, [resetViewSignal, initZoom, updateCam]);
+    manualGraceUntilRef.current = 0;
+    animateCamTo({ x: 0, y: 0, zoom: initZoom });
+  }, [resetViewSignal, initZoom, animateCamTo]);
 
-  // Fit all drawn elements on current page cleanly into viewport
+  // Manual Fit button immediately cancels grace window and frames ALL content (local + remote + laser)
   useEffect(() => {
     if (fitContentSignal === 0) return;
-    const b = getElementsBounds(elementsRef.current, pageIdxRef.current);
-    if (!b) {
-      updateCam({ x: 0, y: 0, zoom: initZoom });
+    manualGraceUntilRef.current = 0;
+    runAutoFit(true, false);
+  }, [fitContentSignal, runAutoFit]);
+
+  // Continuous smart auto-fit whenever peers draw, laser, commit, undo, clear, or page changes
+  useEffect(() => {
+    if (!autoFit) return;
+    const switchedPage = prevPageIdxRef.current !== pageIdx;
+    prevPageIdxRef.current = pageIdx;
+    if (switchedPage) {
+      manualGraceUntilRef.current = 0;
+      const b = computeCombinedBounds(false);
+      if (!b) animateCamTo({ x: 0, y: 0, zoom: initZoom });
+      else runAutoFit(true, false);
       return;
     }
-    const pad = 100;
-    const bw = Math.max(200, b.maxX - b.minX + pad * 2);
-    const bh = Math.max(150, b.maxY - b.minY + pad * 2);
-    const z = Math.max(MIN_ZOOM, Math.min(2.2, Math.min(boxSize.w / bw, boxSize.h / bh)));
-    updateCam({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, zoom: z });
-  }, [fitContentSignal, boxSize.w, boxSize.h, initZoom, updateCam]);
+    runAutoFit(false, false);
+  }, [autoFit, elements, remoteDrafts, remoteVanish, pageIdx, initZoom, computeCombinedBounds, animateCamTo, runAutoFit]);
+
+  // Re-fit smoothly on container resize (phone rotation, iOS keyboard, RoughSheet expand <-> collapse)
+  useEffect(() => {
+    const prev = prevBoxRef.current;
+    const changed = Math.abs(boxSize.w - prev.w) > 12 || Math.abs(boxSize.h - prev.h) > 12;
+    prevBoxRef.current = boxSize;
+    if (!changed || prev.w === 0) return;
+    if (autoFit && computeCombinedBounds(false)) {
+      manualGraceUntilRef.current = 0;
+      runAutoFit(true, false);
+    }
+  }, [autoFit, boxSize, computeCombinedBounds, runAutoFit]);
 
   // Toolbar zoom +/- button step
   useEffect(() => {
@@ -326,6 +565,8 @@ export function WhiteboardCanvas({
     }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     const c = camRef.current;
     const left = c.x - boxSize.w / 2 / c.zoom;
@@ -772,7 +1013,6 @@ export function WhiteboardCanvas({
     }
   }, [boxSize, theme, paper, color, strokeWidth, compact]);
 
-  const renderRef = useRef(render);
   renderRef.current = render;
 
   // Coalesce high-frequency 120–240Hz stylus events into one crisp animation frame
@@ -799,6 +1039,8 @@ export function WhiteboardCanvas({
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      cancelAutoFitAnim();
+      manualGraceUntilRef.current = Date.now() + 2600;
       const c = camRef.current;
       if (e.ctrlKey || e.metaKey) {
         const rect = el.getBoundingClientRect();
@@ -830,7 +1072,7 @@ export function WhiteboardCanvas({
     const draft = activeStrokeRef.current;
     if (!draft || pendingChunkRef.current.length === 0) return;
     const now = Date.now();
-    if (!force && now - lastChunkAtRef.current < 36 && pendingChunkRef.current.length < 6) return;
+    if (!force && now - lastChunkAtRef.current < 16 && pendingChunkRef.current.length < 2) return;
     lastChunkAtRef.current = now;
     const chunk = pendingChunkRef.current;
     pendingChunkRef.current = [];
@@ -841,7 +1083,7 @@ export function WhiteboardCanvas({
     const v = activeVanishRef.current;
     if (!v || pendingVanishChunkRef.current.length === 0) return;
     const now = Date.now();
-    if (!force && now - lastVanishChunkAtRef.current < 32 && pendingVanishChunkRef.current.length < 5) return;
+    if (!force && now - lastVanishChunkAtRef.current < 16 && pendingVanishChunkRef.current.length < 2) return;
     lastVanishChunkAtRef.current = now;
     const chunk = pendingVanishChunkRef.current;
     pendingVanishChunkRef.current = [];
@@ -875,6 +1117,7 @@ export function WhiteboardCanvas({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    cancelAutoFitAnim();
     if (e.pointerType === 'pen') onStylusDetected?.();
 
     if (e.pointerType === 'touch') {
@@ -1055,6 +1298,7 @@ export function WhiteboardCanvas({
         const sx = cx - rect.left;
         const sy = cy - rect.top;
         const nextZ = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchRef.current.zoom * (dist / pinchRef.current.dist)));
+        manualGraceUntilRef.current = Date.now() + 2600;
         updateCam({
           x: pinchRef.current.wx - (sx - boxSize.w / 2) / nextZ,
           y: pinchRef.current.wy - (sy - boxSize.h / 2) / nextZ,
@@ -1066,6 +1310,7 @@ export function WhiteboardCanvas({
 
     if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
       const z = camRef.current.zoom;
+      manualGraceUntilRef.current = Date.now() + 2600;
       updateCam({
         x: panDragRef.current.camX - (e.clientX - panDragRef.current.sx) / z,
         y: panDragRef.current.camY - (e.clientY - panDragRef.current.sy) / z,
@@ -1091,13 +1336,16 @@ export function WhiteboardCanvas({
       const v = activeVanishRef.current;
       const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
       const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
-      const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
+      const minDist = 0.9 / Math.max(0.5, camRef.current.zoom);
       for (const ev of samples) {
         const sp = clientToBoard(ev.clientX, ev.clientY);
         const last = v.pts[v.pts.length - 1];
         if (!last || Math.hypot(sp.x - last[0], sp.y - last[1]) >= minDist) {
           if (v.pts.length >= 880) break;
-          const nextPt: BoardPoint = [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10];
+          // Light micro-EMA smoothing on finger/mouse removes jagged stair-steps while keeping stylus raw
+          const smoothX = last && e.pointerType !== 'pen' ? last[0] * 0.25 + sp.x * 0.75 : sp.x;
+          const smoothY = last && e.pointerType !== 'pen' ? last[1] * 0.25 + sp.y * 0.75 : sp.y;
+          const nextPt: BoardPoint = [Math.round(smoothX * 10) / 10, Math.round(smoothY * 10) / 10];
           v.pts.push(nextPt);
           pendingVanishChunkRef.current.push(nextPt);
         }
@@ -1141,16 +1389,19 @@ export function WhiteboardCanvas({
       // Read coalesced sub-frame stylus samples (OnePlus Pad 144Hz, iPad Pro 120Hz, S-Pen) for silky curves
       const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
       const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
-      const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
+      const minDist = 0.9 / Math.max(0.5, camRef.current.zoom);
       for (const ev of samples) {
         const sp = clientToBoard(ev.clientX, ev.clientY);
         const last = draft.pts[draft.pts.length - 1];
         if (last && Math.hypot(sp.x - last[0], sp.y - last[1]) < minDist) continue;
         if (draft.pts.length >= 880) break;
         const pVal = e.pointerType === 'pen' && ev.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, ev.pressure)) * 100) : undefined;
+        // Subtle 25/75 EMA filter smooths finger-touch jitter on mobile without lagging hardware stylus
+        const smoothX = last && e.pointerType !== 'pen' ? last[0] * 0.25 + sp.x * 0.75 : sp.x;
+        const smoothY = last && e.pointerType !== 'pen' ? last[1] * 0.25 + sp.y * 0.75 : sp.y;
         const nextPt: BoardPoint = pVal !== undefined
-          ? [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10, pVal]
-          : [Math.round(sp.x * 10) / 10, Math.round(sp.y * 10) / 10];
+          ? [Math.round(smoothX * 10) / 10, Math.round(smoothY * 10) / 10, pVal]
+          : [Math.round(smoothX * 10) / 10, Math.round(smoothY * 10) / 10];
         draft.pts.push(nextPt);
         pendingChunkRef.current.push(nextPt);
       }
@@ -1209,6 +1460,7 @@ export function WhiteboardCanvas({
       localVanishFadeStartRef.current = null;
       onVanishEnd?.(v.id);
       render();
+      if (autoFitPendingRef.current) runAutoFit(false, false);
       return;
     }
 
@@ -1229,6 +1481,7 @@ export function WhiteboardCanvas({
       };
       onCommitElement?.(el, null);
       render();
+      if (autoFitPendingRef.current) window.setTimeout(() => runAutoFit(false, false), 0);
       return;
     }
 

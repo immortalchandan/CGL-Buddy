@@ -1500,7 +1500,7 @@ export class WhiteboardRoomClient {
 
   sendCursor(x: number, y: number, pageIdx: number, laser = false): void {
     const now = Date.now();
-    if (now - this.lastCursorAt < (laser ? 28 : 55)) return;
+    if (now - this.lastCursorAt < (laser ? 18 : 28)) return;
     this.lastCursorAt = now;
     this.send('cursor', {
       peerId: this.peer.peerId,
