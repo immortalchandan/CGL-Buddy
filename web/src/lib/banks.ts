@@ -111,6 +111,47 @@ async function fetchWithTimeout(url: string, init?: RequestInit, timeoutMs = 12_
 
 let cachedPinnacle: PinnacleBank | null = null;
 
+interface Pyq202526Row {
+  id: string;
+  topic: string;
+  year: number;
+  shift: string;
+  q: string;
+  opts: string[];
+  ans: number;
+  sol?: string;
+}
+
+let cachedPyq202526: Map<string, Pyq202526Row[]> | null = null;
+let pyq202526Promise: Promise<Map<string, Pyq202526Row[]>> | null = null;
+
+/** Lazily loads SSC CGL 2025-26 Tier-1 Quant PYQs tagged under CGL PYQ Type `2025-26`. */
+async function loadPyq202526ByTopic(): Promise<Map<string, Pyq202526Row[]>> {
+  if (cachedPyq202526) return cachedPyq202526;
+  if (pyq202526Promise) return pyq202526Promise;
+  pyq202526Promise = (async () => {
+    const map = new Map<string, Pyq202526Row[]>();
+    try {
+      const res = await fetch('./data/pyq_2025_26.json');
+      if (!res.ok) return map;
+      const rows = (await res.json()) as Pyq202526Row[];
+      if (Array.isArray(rows)) {
+        for (const r of rows) {
+          if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;
+          const arr = map.get(r.topic);
+          if (arr) arr.push(r);
+          else map.set(r.topic, [r]);
+        }
+      }
+      cachedPyq202526 = map;
+    } catch {
+      pyq202526Promise = null;
+    }
+    return map;
+  })();
+  return pyq202526Promise;
+}
+
 export async function loadPinnacleBank(): Promise<PinnacleBank> {
   if (cachedPinnacle) return cachedPinnacle;
   const res = await fetch('./data/pinnacle.json');
@@ -199,6 +240,14 @@ export async function fetchAllBankCounts(): Promise<BankCountsBySubject> {
     }
     if (rows.length < pageSize) break;
   }
+  try {
+    const extra = await loadPyq202526ByTopic();
+    for (const [topic, list] of extra.entries()) {
+      out.Quant[topic] = (out.Quant[topic] ?? 0) + list.length;
+    }
+  } catch {
+    // ignore optional local pack load errors
+  }
   return out;
 }
 
@@ -243,7 +292,40 @@ export async function fetchTopicQuestions(
     return (Number(a.id) || 0) - (Number(b.id) || 0);
   });
 
-  return valid.map((r, i) => ({ ...mapRemoteRow(r, subject), qNum: i + 1 }));
+  const mapped: PracticeQuestion[] = valid.map((r, i) => ({ ...mapRemoteRow(r, subject), qNum: i + 1 }));
+
+  if (subject === 'Quant') {
+    try {
+      const extraMap = await loadPyq202526ByTopic();
+      const extraRows = extraMap.get(topic) ?? [];
+      if (extraRows.length > 0) {
+        const seenQ = new Set(mapped.map((m) => m.q.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 80)));
+        let nextNum = mapped.length + 1;
+        for (const r of extraRows) {
+          const nk = r.q.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 80);
+          if (!nk || seenQ.has(nk)) continue;
+          seenQ.add(nk);
+          mapped.push({
+            id: r.id,
+            subject: 'Quant',
+            topic: r.topic,
+            pattern: '2025-26',
+            year: r.year,
+            shift: r.shift,
+            q: r.q,
+            opts: r.opts,
+            ans: r.ans,
+            sol: r.sol || '',
+            qNum: nextNum++,
+          });
+        }
+      }
+    } catch {
+      // ignore local pack errors
+    }
+  }
+
+  return mapped;
 }
 
 export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500): Promise<PracticeQuestion[]> {
