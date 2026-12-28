@@ -121,7 +121,6 @@ export function RoughSheet({
   const [localTool, setLocalTool] = useState<BoardTool>('pen');
   const [localFitSignal, setLocalFitSignal] = useState(0);
   const [localResetSignal, setLocalResetSignal] = useState(0);
-  const [localZoom, setLocalZoom] = useState(1);
   const [drawMoreOpen, setDrawMoreOpen] = useState(false);
   const localElementsRef = useRef<BoardElement[]>([]);
   localElementsRef.current = localElements;
@@ -1032,18 +1031,9 @@ export function RoughSheet({
             <div className="hidden shrink-0 items-center gap-1 sm:flex">
               <button
                 type="button"
-                onClick={() => setLocalResetSignal((n) => n + 1)}
-                title="Reset zoom to 100%"
-                className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold tabular-nums"
-                style={{ borderColor: borderCol, color: mutedCol }}
-              >
-                {Math.round(localZoom * 100)}%
-              </button>
-              <button
-                type="button"
                 onClick={() => setLocalFitSignal((n) => n + 1)}
                 title="Fit all strokes into view"
-                className="rounded-md border px-1.5 py-0.5 text-[10px] font-bold"
+                className="rounded-md border px-2 py-0.5 text-[10px] font-bold"
                 style={{ borderColor: borderCol, color: textCol }}
               >
                 Fit
@@ -1591,17 +1581,6 @@ export function RoughSheet({
                   <button
                     type="button"
                     onClick={() => {
-                      setLocalResetSignal((n) => n + 1);
-                      setDrawMoreOpen(false);
-                    }}
-                    className="rounded-lg border px-2 py-1 text-[10.5px] font-bold tabular-nums"
-                    style={{ borderColor: borderCol, backgroundColor: chipBg, color: mutedCol }}
-                  >
-                    {Math.round(localZoom * 100)}%
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
                       setLocalFitSignal((n) => n + 1);
                       setDrawMoreOpen(false);
                     }}
@@ -1718,7 +1697,6 @@ export function RoughSheet({
             defaultZoom={1}
             fitContentSignal={localFitSignal}
             resetViewSignal={localResetSignal}
-            onZoomChange={setLocalZoom}
             onCommitElement={handleLocalCommit}
             onDeleteElements={handleLocalDelete}
           />

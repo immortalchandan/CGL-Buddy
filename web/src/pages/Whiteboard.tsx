@@ -333,11 +333,10 @@ function ActiveWhiteboardRoom({
   const [shareOpen, setShareOpen] = useState(false);
   const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
   const [qCollapsed, setQCollapsed] = useState(false);
+  // Remove unused `zoom` % indicator; Fit button covers mobile & tablet cleanly
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [zoom, setZoom] = useState(1);
   const [resetViewSignal, setResetViewSignal] = useState(0);
   const [fitContentSignal, setFitContentSignal] = useState(0);
-  const [zoomStepSignal, setZoomStepSignal] = useState<{ n: number; factor: number }>({ n: 0, factor: 1 });
 
   // Scoped Undo / Redo (only undoes YOUR OWN edits so friends never overwrite each other)
   const undoStackRef = useRef<UndoEntry[]>([]);
@@ -1540,16 +1539,18 @@ function ActiveWhiteboardRoom({
           onCommitElement={handleCommitElement}
           onDeleteElements={handleDeleteElements}
           onCursor={(x, y, laser) => clientRef.current?.sendCursor(x, y, board.activePage, laser)}
-          onZoomChange={setZoom}
           resetViewSignal={resetViewSignal}
           fitContentSignal={fitContentSignal}
-          zoomStepSignal={zoomStepSignal}
         />
 
-        {/* Floating Infinite Canvas Zoom & Recenter HUD — OLED frosted pill */}
-        <div
-          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center gap-0.5 rounded-full border p-0.5 backdrop-blur-xl xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
-            mobileMoreOpen ? 'hidden sm:flex' : 'flex'
+        {/* Minimal Fit Pill (replaces − 100% + clutter across mobile & tablet) */}
+        <button
+          type="button"
+          onClick={() => setFitContentSignal((n) => n + 1)}
+          title="Fit all strokes into view (F)"
+          aria-label="Fit canvas"
+          className={`absolute bottom-[calc(max(0.65rem,env(safe-area-inset-bottom))+4.35rem)] left-[max(0.625rem,env(safe-area-inset-left))] z-10 touch-manipulation items-center rounded-full border px-3 py-1.5 text-[11px] font-bold backdrop-blur-xl transition-transform active:scale-95 xl:bottom-[max(1rem,env(safe-area-inset-bottom))] ${
+            mobileMoreOpen ? 'hidden sm:inline-flex' : 'inline-flex'
           }`}
           style={{
             backgroundColor: board.theme === 'dark' ? 'rgba(18, 18, 22, 0.84)' : 'rgba(255, 255, 255, 0.92)',
@@ -1560,44 +1561,9 @@ function ActiveWhiteboardRoom({
                 ? 'inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 24px rgba(0,0,0,0.65)'
                 : '0 8px 24px rgba(15,23,42,0.12)',
           }}
-          aria-label="Canvas zoom controls"
         >
-          <button
-            type="button"
-            onClick={() => setZoomStepSignal((s) => ({ n: s.n + 1, factor: 0.8 }))}
-            aria-label="Zoom out"
-            title="Zoom out"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full"
-          >
-            <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setResetViewSignal((n) => n + 1)}
-            title="Reset zoom & return to origin (0, 0)"
-            className="min-w-[44px] rounded-full px-1.5 py-1 text-[10.5px] font-bold tabular-nums hover:opacity-80"
-          >
-            {Math.round(zoom * 100)}%
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoomStepSignal((s) => ({ n: s.n + 1, factor: 1.25 }))}
-            aria-label="Zoom in"
-            title="Zoom in"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-full"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
-          <button
-            type="button"
-            onClick={() => setFitContentSignal((n) => n + 1)}
-            title="Fit all strokes into view"
-            className="btn-ghost inline-flex h-7 items-center rounded-full px-2 text-[10.5px] font-semibold"
-          >
-            Fit
-          </button>
-        </div>
+          Fit
+        </button>
 
         {/* Subtle Lobby Shortcut on Bottom-Left */}
         <button
@@ -1874,7 +1840,7 @@ function ActiveWhiteboardRoom({
                       setShapesOpen(false);
                       setMobileMoreOpen(false);
                     }}
-                    className="relative inline-flex h-11 min-w-[66px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95"
+                    className="relative inline-flex h-11 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[14px] border px-2 text-[9.5px] font-bold leading-none transition-all duration-150 active:scale-95"
                     style={{
                       backgroundColor: active
                         ? t.accent
@@ -1921,7 +1887,7 @@ function ActiveWhiteboardRoom({
                 }}
                 aria-label="More tools and colors"
                 aria-expanded={mobileMoreOpen}
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                className="relative inline-flex h-11 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
                 style={{
                   backgroundColor: mobileMoreOpen ? 'var(--accent-bg)' : 'var(--surface-2)',
                   borderColor: mobileMoreOpen ? 'var(--accent)' : 'transparent',
@@ -1934,6 +1900,24 @@ function ActiveWhiteboardRoom({
                   style={{ backgroundColor: activeColor }}
                   aria-hidden="true"
                 />
+              </button>
+              <span className="mx-0.5 h-6 w-[1px]" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => {
+                  hapticTick();
+                  handleClearPage();
+                }}
+                aria-label="Clear page"
+                title="Clear page"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border transition-transform active:scale-95"
+                style={{
+                  borderColor: board.theme === 'dark' ? 'var(--danger-border, var(--danger))' : '#fca5a5',
+                  backgroundColor: board.theme === 'dark' ? 'var(--danger-bg)' : '#fef2f2',
+                  color: board.theme === 'dark' ? 'var(--danger)' : '#dc2626',
+                }}
+              >
+                <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </div>
 
@@ -2120,8 +2104,12 @@ function ActiveWhiteboardRoom({
                   onClick={handleClearPage}
                   title="Clear page"
                   aria-label="Clear page"
-                  className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                  style={{ color: 'var(--danger)' }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-transform active:scale-95"
+                  style={{
+                    borderColor: board.theme === 'dark' ? 'var(--danger-border, var(--danger))' : '#fca5a5',
+                    backgroundColor: board.theme === 'dark' ? 'var(--danger-bg)' : '#fef2f2',
+                    color: board.theme === 'dark' ? 'var(--danger)' : '#dc2626',
+                  }}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>

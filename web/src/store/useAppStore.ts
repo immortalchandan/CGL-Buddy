@@ -132,7 +132,7 @@ export function countSolvedOnIstDate(
   return count;
 }
 
-/** Single source of truth for today's solved count across Dashboard, Rivals & Cloud Sync. */
+/** Single source of truth for today's unique solved questions across Dashboard, Rivals & Cloud Sync. */
 export function computeTrueTodaySolved(
   st: {
     todaySolvedDate?: string;
@@ -142,10 +142,13 @@ export function computeTrueTodaySolved(
   },
   todayStr = getIstDateStr()
 ): number {
+  const hasSolvedMap = st.solvedById && Object.keys(st.solvedById).length > 0;
+  if (hasSolvedMap) {
+    return countSolvedOnIstDate(st.solvedById, todayStr);
+  }
   const fromField = st.todaySolvedDate === todayStr ? Math.max(0, Number(st.todaySolvedCount) || 0) : 0;
   const fromActivity = Math.max(0, Number(st.dailyActivity?.[todayStr]) || 0);
-  const fromById = countSolvedOnIstDate(st.solvedById, todayStr);
-  return Math.max(fromField, fromActivity, fromById);
+  return Math.max(fromField, fromActivity);
 }
 
 function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatibleState {
@@ -249,11 +252,11 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : {},
     gymBestQpm: Math.max(0, Number(parsed.gymBestQpm) || 0),
   };
-  // Self-heal stale/zero todaySolvedCount from dailyActivity or solvedById timestamps
+  // Reconcile todaySolvedCount & dailyActivity[today] strictly to unique solvedById count (self-heals inflated counts)
   const todayStr = getIstDateStr();
   const healedToday = computeTrueTodaySolved(merged, todayStr);
-  if (healedToday > 0) {
-    merged.todaySolvedDate = todayStr;
+  if (Object.keys(merged.solvedById ?? {}).length > 0 || healedToday > 0) {
+    merged.todaySolvedDate = healedToday > 0 ? todayStr : merged.todaySolvedDate;
     merged.todaySolvedCount = healedToday;
     merged.dailyActivity = { ...(merged.dailyActivity ?? {}), [todayStr]: healedToday };
   }
@@ -479,14 +482,16 @@ export function mergeStates(
   );
   const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect, uniqueSolvedCorrect);
 
-  // Merge today's solved count safely (NEVER let a newer settings/theme edit wipe today's count to 0!)
+  // Merge today's unique solved count strictly from solvedById union when present
+  // (never lets stale settings overwrite it to 0, AND never inflates from repeated re-attempts!).
   const todayStr = getIstDateStr();
   const localToday = local.todaySolvedDate === todayStr ? Math.max(0, Number(local.todaySolvedCount) || 0) : 0;
   const remToday = rem.todaySolvedDate === todayStr ? Math.max(0, Number(rem.todaySolvedCount) || 0) : 0;
   const activityToday = Math.max(0, Number(dailyActivity[todayStr]) || 0);
   const byIdToday = countSolvedOnIstDate(solvedById, todayStr);
-  const mergedToday = Math.max(localToday, remToday, activityToday, byIdToday);
-  if (mergedToday > 0) {
+  const mergedToday =
+    Object.keys(solvedById).length > 0 ? byIdToday : Math.max(localToday, remToday, activityToday);
+  if (Object.keys(solvedById).length > 0 || mergedToday > 0) {
     dailyActivity[todayStr] = mergedToday;
   }
   const mergedTodayDate =
@@ -902,7 +907,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextSolved = st.totalSolved + 1;
     const nextCorrect = st.totalCorrect + (p.correct ? 1 : 0);
     const nextTime = st.totalTimeSec + Math.max(0.5, Math.min(300, p.sec));
-    const nextTodayCount = st.todaySolvedDate === today ? st.todaySolvedCount + 1 : 1;
+    const prevTodayCount = st.todaySolvedDate === today ? st.todaySolvedCount : 0;
     const prevRec = st.solvedById?.[p.id];
     const prevStreak = prevRec?.fixStreak ?? 0;
     const nextFixStreak = !p.correct ? 0 : prevRec?.needFix || prevRec?.ok === false || prevRec?.ok === 0 ? prevStreak + 1 : 0;
@@ -923,13 +928,6 @@ export const useAppStore = create<AppStore>((set, get) => ({
         nextStreak = 1;
       }
     }
-    if (nextTodayCount === 50 && nextFreeze < 3) nextFreeze += 1;
-
-    const nextDailyActivity = {
-      ...(st.dailyActivity ?? {}),
-      [today]: ((st.dailyActivity ?? {})[today] ?? 0) + 1,
-    };
-
     const nextSolvedById = {
       ...(st.solvedById ?? {}),
       [p.id]: {
@@ -943,6 +941,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
         fixStreak: nextFixStreak,
         mistakeTag: p.mistakeTag ?? prevRec?.mistakeTag,
       },
+    };
+    const nextTodayCount = countSolvedOnIstDate(nextSolvedById, today);
+    if (nextTodayCount === 50 && prevTodayCount !== 50 && nextFreeze < 3) nextFreeze += 1;
+
+    const nextDailyActivity = {
+      ...(st.dailyActivity ?? {}),
+      [today]: nextTodayCount,
     };
 
     let nextShadows = st.shadows;
