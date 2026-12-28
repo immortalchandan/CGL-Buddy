@@ -92,6 +92,7 @@ interface OnlineFriendsStore {
   onlineById: Record<string, OnlineFriendEntry>;
   knownPulsesById: Record<string, OnlineFriendEntry>;
   setOnlineMap: (map: Record<string, OnlineFriendEntry>) => void;
+  upsertPulse: (entry: OnlineFriendEntry) => void;
 }
 
 export const useOnlineFriendsStore = create<OnlineFriendsStore>((set, get) => ({
@@ -109,6 +110,16 @@ export const useOnlineFriendsStore = create<OnlineFriendsStore>((set, get) => ({
     }
     if (changed) saveCachedPulses(merged);
     set({ onlineById, knownPulsesById: merged });
+  },
+  upsertPulse: (entry) => {
+    const clean = sanitizePulseEntry(entry);
+    if (!clean) return;
+    const prevOnline = get().onlineById;
+    const prevKnown = get().knownPulsesById;
+    const nextOnline = { ...prevOnline, [clean.userId]: clean };
+    const nextKnown = { ...prevKnown, [clean.userId]: clean };
+    saveCachedPulses(nextKnown);
+    set({ onlineById: nextOnline, knownPulsesById: nextKnown });
   },
 }));
 

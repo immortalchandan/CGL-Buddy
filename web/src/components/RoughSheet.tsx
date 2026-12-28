@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Check,
   Copy,
@@ -150,6 +151,8 @@ export function RoughSheet({
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const prevOpenRef = useRef<boolean>(false);
   const strokeRef = useRef<{ drawing: boolean; lastX: number; lastY: number; midX: number; midY: number; erasing: boolean }>({
     drawing: false,
     lastX: 0,
@@ -181,7 +184,7 @@ export function RoughSheet({
     const prevUrl =
       canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL('image/png') : savedDataUrlRef.current;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const nextW = Math.round(rect.width * dpr);
     const nextH = Math.round(rect.height * dpr);
     if (canvas.width === nextW && canvas.height === nextH) return;
@@ -206,13 +209,36 @@ export function RoughSheet({
     }
   }, []);
 
+  // Default straight to Pen whenever Rough Sheet opens (never leaves user stuck on Eraser or Type!)
+  useEffect(() => {
+    if (open && !prevOpenRef.current) {
+      setEraser(false);
+      setLiveTool('pen');
+      if (!externalInvite) {
+        const hasRemotePeer = livePeers.some((p) => p.peerId !== peerId);
+        setMode(hasRemotePeer ? 'live' : 'draw');
+      }
+    }
+    prevOpenRef.current = open;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Keep canvas resolution synced dynamically via ResizeObserver + iOS visualViewport resize
   useEffect(() => {
     if (!open || mode !== 'draw') return;
     const id = window.setTimeout(syncCanvasSize, 20);
+    const id2 = window.setTimeout(syncCanvasSize, 260);
+    const wrap = surfaceRef.current;
+    const ro = wrap && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => syncCanvasSize()) : null;
+    if (wrap && ro) ro.observe(wrap);
     window.addEventListener('resize', syncCanvasSize);
+    window.visualViewport?.addEventListener('resize', syncCanvasSize);
     return () => {
       window.clearTimeout(id);
+      window.clearTimeout(id2);
+      ro?.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
+      window.visualViewport?.removeEventListener('resize', syncCanvasSize);
     };
   }, [open, mode, expanded, syncCanvasSize]);
 
@@ -604,7 +630,12 @@ export function RoughSheet({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    syncCanvasSize();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore synthetic or cancelled pointer capture errors
+    }
     const { x, y } = getLocalPos(e);
     const isErase = eraser || (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0));
     pushUndo();
@@ -686,38 +717,43 @@ export function RoughSheet({
   const liveDotColor = liveStatus === 'live' ? '#10b981' : liveStatus === 'connecting' ? '#f59e0b' : '#fb7185';
   const curLivePage = liveBoard ? liveBoard.pages[liveBoard.activePage] ?? liveBoard.pages[0] : null;
 
-  return (
+  const sheetNode = (
     <aside
       role="dialog"
       aria-label="Rough Sheet scratchpad"
       onKeyDown={(e) => e.stopPropagation()}
+      onTransitionEnd={syncCanvasSize}
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
-          ? 'inset-3 rounded-2xl pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] sm:inset-6'
-          : 'inset-x-0 bottom-0 h-[46dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
+          ? 'inset-3 rounded-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] sm:inset-6'
+          : 'inset-x-0 bottom-0 h-[48dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
       }`}
       style={{
         backgroundColor: surfaceBg,
         borderColor: borderCol,
         color: textCol,
         backdropFilter: peek ? 'blur(12px)' : undefined,
+        WebkitUserSelect: 'none',
+        WebkitTouchCallout: 'none',
+        touchAction: 'none',
       }}
     >
       {/* Subtle Native Sheet Handle (mobile only) */}
       {!expanded && (
-        <div className="flex shrink-0 justify-center pt-1.5 pb-0.5 md:hidden" aria-hidden="true">
+        <div className="flex shrink-0 justify-center pt-1 pb-0.5 md:hidden" aria-hidden="true">
           <span className="h-1 w-9 rounded-full opacity-35" style={{ backgroundColor: mutedCol }} />
         </div>
       )}
-      {/* Header Bar */}
+      {/* Compact Single-Row Header Bar (prevents wrapping on iPhone 16 Pro Max portrait) */}
       <div
-        className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2"
+        className="flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:px-3 sm:py-2"
         style={{ borderColor: borderCol }}
       >
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 text-[11.5px] font-bold sm:text-xs">
             <PenTool className="h-3.5 w-3.5" style={{ color: activeBg }} aria-hidden="true" />
-            Rough Sheet
+            <span className="hidden xs:inline sm:inline">Rough</span>
+            <span className="hidden sm:inline"> Sheet</span>
           </span>
           <span className="hidden text-[10.5px] sm:inline" style={{ color: mutedCol }}>
             {mode === 'live' && liveRoomId ? liveRoomId : contextLabel}
@@ -817,14 +853,29 @@ export function RoughSheet({
         </div>
       </div>
 
-      {/* Tool Strip */}
+      {/* Tool Strip (single scrollable row on mobile so canvas keeps max writing height!) */}
       <div
-        className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-1.5"
+        className="flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:flex-wrap sm:px-3"
         style={{ borderColor: borderCol, backgroundColor: chipBg }}
       >
         {mode === 'draw' ? (
           <>
-            <div className="flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Pen"
+                aria-pressed={!eraser}
+                onClick={() => setEraser(false)}
+                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-[10.5px] font-bold"
+                style={{
+                  borderColor: !eraser ? activeBg : borderCol,
+                  backgroundColor: !eraser ? activeBg : 'transparent',
+                  color: !eraser ? '#fff' : mutedCol,
+                }}
+              >
+                <PenTool className="h-3 w-3" aria-hidden="true" />
+                Pen
+              </button>
               {inks.map((c, idx) => {
                 const selected = !eraser && inkIdx === idx;
                 return (
@@ -1166,6 +1217,7 @@ export function RoughSheet({
 
       {/* Surface Area */}
       <div
+        ref={surfaceRef}
         className="relative min-h-0 flex-1 overflow-hidden"
         style={{
           backgroundImage: mode === 'draw' ? paperBgImage : 'none',
@@ -1180,7 +1232,8 @@ export function RoughSheet({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onPointerLeave={handlePointerUp}
-            className="h-full w-full cursor-crosshair touch-none select-none"
+            className="absolute inset-0 block h-full w-full cursor-crosshair touch-none select-none"
+            style={{ touchAction: 'none' }}
             aria-label="Drawing canvas for rough work"
           />
         ) : mode === 'live' && liveBoard && curLivePage ? (
@@ -1288,4 +1341,6 @@ export function RoughSheet({
       </div>
     </aside>
   );
+
+  return typeof document !== 'undefined' ? createPortal(sheetNode, document.body) : sheetNode;
 }

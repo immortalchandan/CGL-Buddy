@@ -37,6 +37,7 @@ export function FriendInviteHost() {
   const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
   const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
   const setOnlineMap = useOnlineFriendsStore((s) => s.setOnlineMap);
+  const upsertPulse = useOnlineFriendsStore((s) => s.upsertPulse);
 
   const [invite, setInvite] = useState<WhiteboardInvitePayload | null>(null);
   const lobbyRef = useRef<RealtimeChannel | null>(null);
@@ -107,10 +108,27 @@ export function FriendInviteHost() {
       (staleLobby as unknown as { teardown?: () => void }).teardown?.();
     }
     const lobby = supabase.channel(lobbyName, {
-      config: { presence: { key: userId } },
+      config: {
+        presence: { key: userId },
+        broadcast: { self: false, ack: false },
+      },
     });
     lobbyRef.current = lobby;
     lobbyReadyRef.current = false;
+
+    const toPulse = (item: Partial<OnlineFriendEntry>, fallbackId: string): OnlineFriendEntry => ({
+      userId: item.userId || fallbackId,
+      name: String(item.name || 'Friend').slice(0, 24),
+      activeChapter: item.activeChapter ? String(item.activeChapter).slice(0, 48) : undefined,
+      chSolved: Number.isFinite(Number(item.chSolved)) ? Number(item.chSolved) : undefined,
+      chTotal: Number.isFinite(Number(item.chTotal)) ? Number(item.chTotal) : undefined,
+      chPct: Number.isFinite(Number(item.chPct)) ? Number(item.chPct) : undefined,
+      todaySolved: Number.isFinite(Number(item.todaySolved)) ? Number(item.todaySolved) : undefined,
+      totalSolved: Number.isFinite(Number(item.totalSolved)) ? Number(item.totalSolved) : undefined,
+      masteredCount: Number.isFinite(Number(item.masteredCount)) ? Number(item.masteredCount) : undefined,
+      streak: Number.isFinite(Number(item.streak)) ? Number(item.streak) : undefined,
+      ts: Number(item.ts) || Date.now(),
+    });
 
     lobby.on('presence', { event: 'sync' }, () => {
       const state = lobby.presenceState<OnlineFriendEntry>();
@@ -119,31 +137,35 @@ export function FriendInviteHost() {
         const arr = state[k];
         if (arr && arr.length > 0) {
           const item = arr[arr.length - 1];
-          map[item.userId || k] = {
-            userId: item.userId || k,
-            name: String(item.name || 'Friend').slice(0, 24),
-            activeChapter: item.activeChapter ? String(item.activeChapter).slice(0, 48) : undefined,
-            chSolved: Number.isFinite(Number(item.chSolved)) ? Number(item.chSolved) : undefined,
-            chTotal: Number.isFinite(Number(item.chTotal)) ? Number(item.chTotal) : undefined,
-            chPct: Number.isFinite(Number(item.chPct)) ? Number(item.chPct) : undefined,
-            todaySolved: Number.isFinite(Number(item.todaySolved)) ? Number(item.todaySolved) : undefined,
-            totalSolved: Number.isFinite(Number(item.totalSolved)) ? Number(item.totalSolved) : undefined,
-            masteredCount: Number.isFinite(Number(item.masteredCount)) ? Number(item.masteredCount) : undefined,
-            streak: Number.isFinite(Number(item.streak)) ? Number(item.streak) : undefined,
-            ts: Number(item.ts) || Date.now(),
-          };
+          map[item.userId || k] = toPulse(item, k);
         }
       }
       setOnlineMap(map);
+    });
+    // Low-latency live solve broadcast (<300ms updates across all open Roadmap Rivals cards)
+    lobby.on('broadcast', { event: 'pulse' }, ({ payload }) => {
+      if (!payload || typeof payload !== 'object' || !payload.userId) return;
+      upsertPulse(toPulse(payload as Partial<OnlineFriendEntry>, String(payload.userId)));
     });
     lobby.subscribe((status) => {
       if (status === 'SUBSCRIBED') {
         lobbyReadyRef.current = true;
         if (myPulseRef.current) {
-          void lobby.track({ ...myPulseRef.current, ts: Date.now() });
+          const fresh = { ...myPulseRef.current, ts: Date.now() };
+          void lobby.track(fresh);
+          void lobby.send({ type: 'broadcast', event: 'pulse', payload: fresh });
         }
       }
     });
+
+    const onVis = () => {
+      if (document.visibilityState === 'visible' && lobbyReadyRef.current && myPulseRef.current) {
+        const fresh = { ...myPulseRef.current, ts: Date.now() };
+        void lobby.track(fresh);
+        void lobby.send({ type: 'broadcast', event: 'pulse', payload: fresh });
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
 
     // 2. Personal direct-invite & friendly nudge inbox
     const myInbox = inboxTopic(userId);
@@ -186,22 +208,25 @@ export function FriendInviteHost() {
     inbox.subscribe();
 
     return () => {
+      document.removeEventListener('visibilitychange', onVis);
       lobbyReadyRef.current = false;
       lobbyRef.current = null;
       void lobby.untrack();
       void supabase.removeChannel(lobby);
       void supabase.removeChannel(inbox);
     };
-  }, [session?.userId, setOnlineMap]);
+  }, [session?.userId, setOnlineMap, upsertPulse]);
 
-  // Re-broadcast updated Study Pulse debounced whenever user solves Qs or moves chapters
+  // Immediately broadcast updated Study Pulse (250ms coalesce) whenever user solves a question or advances chapter
   useEffect(() => {
     if (!myPulse || !lobbyRef.current || !lobbyReadyRef.current) return;
     const t = window.setTimeout(() => {
       if (lobbyRef.current && lobbyReadyRef.current) {
-        void lobbyRef.current.track({ ...myPulse, ts: Date.now() });
+        const fresh = { ...myPulse, ts: Date.now() };
+        void lobbyRef.current.track(fresh);
+        void lobbyRef.current.send({ type: 'broadcast', event: 'pulse', payload: fresh });
       }
-    }, 1800);
+    }, 250);
     return () => window.clearTimeout(t);
   }, [
     myPulse?.name,
@@ -229,7 +254,7 @@ export function FriendInviteHost() {
     const myName =
       hunterName && hunterName !== 'Aspirant'
         ? hunterName
-        : session?.email.split('@')[0] || 'Friend';
+        : session?.email?.split('@')[0] || 'Friend';
     void sendInviteReply({
       toUserId: invite.fromUserId,
       inviteId: invite.inviteId,
