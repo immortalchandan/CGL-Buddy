@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { RealtimeChannel } from '@supabase/supabase-js';
 import { PenTool, X } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import {
@@ -10,7 +11,9 @@ import {
   type OnlineFriendEntry,
   type WhiteboardInvitePayload,
 } from '@/lib/friendInvites';
+import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
+import { getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 
 const INVITE_TTL_MS = 60_000;
@@ -18,28 +21,85 @@ const INVITE_TTL_MS = 60_000;
 /**
  * Global realtime host mounted once in App.tsx.
  * When signed in:
- * - Tracks online registered users for Favourite Friend green dots
- * - Listens to personal inbox (`cglbuddy:inbox:<userId>`) for direct whiteboard invites
- * - Lets receiver Join or Decline directly with zero room code copying
+ * - Tracks online registered users + live roadmap Study Pulse (chapter progress, today's Qs, streak)
+ * - Listens to personal inbox (`cglbuddy:inbox:<userId>`) for direct whiteboard invites & friendly nudges
  */
 export function FriendInviteHost() {
   const navigate = useNavigate();
   const session = useAppStore((s) => s.session);
   const hunterName = useAppStore((s) => s.hunterName);
+  const quantPlan = useAppStore((s) => s.quantPlan);
+  const targetExamDate = useAppStore((s) => s.targetExamDate);
+  const streak = useAppStore((s) => s.streak);
+  const solvedById = useAppStore((s) => s.solvedById);
+  const patternStats = useAppStore((s) => s.patternStats);
+  const mockHistory = useAppStore((s) => s.mockHistory);
+  const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
+  const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
   const setOnlineMap = useOnlineFriendsStore((s) => s.setOnlineMap);
+
   const [invite, setInvite] = useState<WhiteboardInvitePayload | null>(null);
+  const lobbyRef = useRef<RealtimeChannel | null>(null);
+  const lobbyReadyRef = useRef(false);
+
+  const todayStr = getIstDateStr();
+  const myPulse = useMemo<OnlineFriendEntry | null>(() => {
+    if (!session?.userId) return null;
+    const displayName = (
+      hunterName && hunterName !== 'Aspirant' ? hunterName : session.email.split('@')[0]
+    ).slice(0, 24);
+    const plan = computeQuantPlan({
+      config: quantPlan,
+      todayStr,
+      targetExamDate,
+      streak,
+      solvedById: solvedById ?? {},
+      patternStats: patternStats ?? {},
+      mockHistory,
+    });
+    const active = plan.activeChapter;
+    const totalQuantSolved = plan.allChapters.reduce((sum, c) => sum + c.solvedQs, 0);
+    return {
+      userId: session.userId,
+      name: displayName,
+      activeChapter: active?.topic ?? 'All Mastered',
+      chSolved: active?.solvedQs ?? 0,
+      chTotal: active?.totalQs ?? 0,
+      chPct: active?.pct ?? 100,
+      todaySolved: todaySolvedDate === todayStr ? todaySolvedCount : 0,
+      totalSolved: totalQuantSolved,
+      masteredCount: plan.masteredCount,
+      streak: streak || 0,
+      ts: Date.now(),
+    };
+  }, [
+    session?.userId,
+    session?.email,
+    hunterName,
+    quantPlan,
+    todayStr,
+    targetExamDate,
+    streak,
+    solvedById,
+    patternStats,
+    mockHistory,
+    todaySolvedDate,
+    todaySolvedCount,
+  ]);
+  const myPulseRef = useRef<OnlineFriendEntry | null>(myPulse);
+  myPulseRef.current = myPulse;
 
   useEffect(() => {
     const userId = session?.userId;
     if (!userId) {
       setOnlineMap({});
       setInvite(null);
+      lobbyRef.current = null;
+      lobbyReadyRef.current = false;
       return;
     }
 
-    const displayName = (hunterName && hunterName !== 'Aspirant' ? hunterName : session.email.split('@')[0]).slice(0, 24);
-
-    // 1. Shared online presence lobby
+    // 1. Shared online presence + Study Pulse lobby
     const lobbyName = onlineLobbyTopic();
     const staleLobby = supabase.getChannels().find((c) => c.topic === `realtime:${lobbyName}`);
     if (staleLobby) {
@@ -49,6 +109,9 @@ export function FriendInviteHost() {
     const lobby = supabase.channel(lobbyName, {
       config: { presence: { key: userId } },
     });
+    lobbyRef.current = lobby;
+    lobbyReadyRef.current = false;
+
     lobby.on('presence', { event: 'sync' }, () => {
       const state = lobby.presenceState<OnlineFriendEntry>();
       const map: Record<string, OnlineFriendEntry> = {};
@@ -59,6 +122,14 @@ export function FriendInviteHost() {
           map[item.userId || k] = {
             userId: item.userId || k,
             name: String(item.name || 'Friend').slice(0, 24),
+            activeChapter: item.activeChapter ? String(item.activeChapter).slice(0, 48) : undefined,
+            chSolved: Number.isFinite(Number(item.chSolved)) ? Number(item.chSolved) : undefined,
+            chTotal: Number.isFinite(Number(item.chTotal)) ? Number(item.chTotal) : undefined,
+            chPct: Number.isFinite(Number(item.chPct)) ? Number(item.chPct) : undefined,
+            todaySolved: Number.isFinite(Number(item.todaySolved)) ? Number(item.todaySolved) : undefined,
+            totalSolved: Number.isFinite(Number(item.totalSolved)) ? Number(item.totalSolved) : undefined,
+            masteredCount: Number.isFinite(Number(item.masteredCount)) ? Number(item.masteredCount) : undefined,
+            streak: Number.isFinite(Number(item.streak)) ? Number(item.streak) : undefined,
             ts: Number(item.ts) || Date.now(),
           };
         }
@@ -67,11 +138,14 @@ export function FriendInviteHost() {
     });
     lobby.subscribe((status) => {
       if (status === 'SUBSCRIBED') {
-        void lobby.track({ userId, name: displayName, ts: Date.now() });
+        lobbyReadyRef.current = true;
+        if (myPulseRef.current) {
+          void lobby.track({ ...myPulseRef.current, ts: Date.now() });
+        }
       }
     });
 
-    // 2. Personal direct-invite inbox
+    // 2. Personal direct-invite & friendly nudge inbox
     const myInbox = inboxTopic(userId);
     const staleInbox = supabase.getChannels().find((c) => c.topic === `realtime:${myInbox}`);
     if (staleInbox) {
@@ -102,15 +176,42 @@ export function FriendInviteHost() {
         } else if (payload.status === 'declined') {
           emitToast(`${String(payload.fromName)} declined the whiteboard invite.`, 'info');
         }
+      })
+      .on('broadcast', { event: 'wb_nudge' }, ({ payload }) => {
+        if (!payload?.fromName) return;
+        const who = String(payload.fromName).slice(0, 24);
+        const ch = payload.chapter ? ` on ${String(payload.chapter).slice(0, 32)}` : '';
+        emitToast(`${who} nudged you${ch}: keep the streak rolling!`, 'info');
       });
     inbox.subscribe();
 
     return () => {
+      lobbyReadyRef.current = false;
+      lobbyRef.current = null;
       void lobby.untrack();
       void supabase.removeChannel(lobby);
       void supabase.removeChannel(inbox);
     };
-  }, [session?.userId, session?.email, hunterName, setOnlineMap]);
+  }, [session?.userId, setOnlineMap]);
+
+  // Re-broadcast updated Study Pulse debounced whenever user solves Qs or moves chapters
+  useEffect(() => {
+    if (!myPulse || !lobbyRef.current || !lobbyReadyRef.current) return;
+    const t = window.setTimeout(() => {
+      if (lobbyRef.current && lobbyReadyRef.current) {
+        void lobbyRef.current.track({ ...myPulse, ts: Date.now() });
+      }
+    }, 1800);
+    return () => window.clearTimeout(t);
+  }, [
+    myPulse?.name,
+    myPulse?.activeChapter,
+    myPulse?.chSolved,
+    myPulse?.todaySolved,
+    myPulse?.totalSolved,
+    myPulse?.masteredCount,
+    myPulse?.streak,
+  ]);
 
   // Auto-expire incoming invite after 60s
   useEffect(() => {

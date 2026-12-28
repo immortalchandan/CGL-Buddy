@@ -1,0 +1,313 @@
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Crown, Flame, PenTool, Star, Users } from 'lucide-react';
+import { emitToast } from '@/components/ToastHost';
+import {
+  sendStudyNudge,
+  sendWhiteboardInvite,
+  useOnlineFriendsStore,
+  type OnlineFriendEntry,
+} from '@/lib/friendInvites';
+import type { ComputedQuantPlan } from '@/lib/quantPlan';
+import { getIstDateStr } from '@/lib/types';
+import { generateRoomCode } from '@/lib/whiteboardSync';
+import { useAppStore } from '@/store/useAppStore';
+
+type RivalSort = 'chapter' | 'today' | 'streak';
+
+function relTime(ts: number): string {
+  const diffMin = Math.max(0, Math.round((Date.now() - ts) / 60000));
+  if (diffMin < 1) return 'just now';
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const h = Math.round(diffMin / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}
+
+export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
+  const navigate = useNavigate();
+  const [sortBy, setSortBy] = useState<RivalSort>('chapter');
+  const [nudgedId, setNudgedId] = useState<string | null>(null);
+
+  const session = useAppStore((s) => s.session);
+  const hunterName = useAppStore((s) => s.hunterName);
+  const streak = useAppStore((s) => s.streak);
+  const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
+  const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
+  const favoriteFriends = useAppStore((s) => s.favoriteFriends ?? []);
+  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
+  const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
+  const setAuthOpen = useAppStore((s) => s.setAuthOpen);
+
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
+
+  const todayStr = getIstDateStr();
+  const myToday = todaySolvedDate === todayStr ? todaySolvedCount : 0;
+  const active = plan.activeChapter;
+  const myTotalQuant = useMemo(
+    () => plan.allChapters.reduce((sum, c) => sum + c.solvedQs, 0),
+    [plan.allChapters]
+  );
+
+  const myRow: OnlineFriendEntry = {
+    userId: session?.userId ?? 'me',
+    name: hunterName && hunterName !== 'Aspirant' ? hunterName : 'You',
+    activeChapter: active?.topic ?? 'All Mastered',
+    chSolved: active?.solvedQs ?? 0,
+    chTotal: active?.totalQs ?? 0,
+    chPct: active?.pct ?? 100,
+    todaySolved: myToday,
+    totalSolved: myTotalQuant,
+    masteredCount: plan.masteredCount,
+    streak: streak || 0,
+    ts: Date.now(),
+  };
+
+  const rows = useMemo(() => {
+    const others = Object.values(knownPulsesById).filter((p) => p.userId !== (session?.userId ?? 'me'));
+    const all = [myRow, ...others];
+    all.sort((a, b) => {
+      if (sortBy === 'today') return (b.todaySolved ?? 0) - (a.todaySolved ?? 0);
+      if (sortBy === 'streak') return (b.streak ?? 0) - (a.streak ?? 0);
+      // chapter progress race
+      return (b.chSolved ?? 0) - (a.chSolved ?? 0) || (b.totalSolved ?? 0) - (a.totalSolved ?? 0);
+    });
+    return all.slice(0, 12);
+  }, [knownPulsesById, session?.userId, myRow, sortBy]);
+
+  const others = rows.filter((r) => r.userId !== myRow.userId);
+  const maxVal = Math.max(
+    1,
+    ...rows.map((r) =>
+      sortBy === 'today' ? r.todaySolved ?? 0 : sortBy === 'streak' ? r.streak ?? 0 : r.chPct ?? 0
+    )
+  );
+
+  const motivationLine = useMemo(() => {
+    if (others.length === 0) {
+      return session
+        ? 'Live progress appears automatically as friends open CGL-Buddy.'
+        : 'Sign in to see live chapter progress alongside other aspirants.';
+    }
+    const metricOf = (r: OnlineFriendEntry) =>
+      sortBy === 'today' ? r.todaySolved ?? 0 : sortBy === 'streak' ? r.streak ?? 0 : r.chSolved ?? 0;
+    const unit = sortBy === 'streak' ? 'd' : 'Qs';
+    const myVal = metricOf(myRow);
+    const topOther = [...others].sort((a, b) => metricOf(b) - metricOf(a))[0];
+    const topVal = metricOf(topOther);
+    const diff = myVal - topVal;
+    if (diff > 0) return `Leading ${topOther.name} by +${diff} ${unit} — keep setting the pace!`;
+    if (diff < 0) return `${topOther.name} is ${Math.abs(diff)} ${unit} ahead — one focused sprint closes it!`;
+    return `Tied with ${topOther.name} (${myVal} ${unit}) — take the lead next!`;
+  }, [others, sortBy, myRow, session]);
+
+  const favSet = new Set(favoriteFriends.map((f) => f.userId));
+  const myDisplayName = hunterName && hunterName !== 'Aspirant' ? hunterName : session?.email.split('@')[0] || 'Friend';
+
+  return (
+    <section className="studio-card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+        <div>
+          <div className="flex items-center gap-2">
+            <Users className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            <h2 className="text-[15px] font-bold">Roadmap Rivals</h2>
+            {Object.keys(onlineById).length > 1 && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                {Object.keys(onlineById).length} live
+              </span>
+            )}
+          </div>
+          <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+            {motivationLine}
+          </p>
+        </div>
+
+        <div
+          className="inline-flex rounded-xl border p-0.5"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+          role="tablist"
+          aria-label="Sort rivals"
+        >
+          {(
+            [
+              { id: 'chapter', label: 'Chapter' },
+              { id: 'today', label: 'Today' },
+              { id: 'streak', label: 'Streak' },
+            ] as const
+          ).map((tab) => {
+            const on = sortBy === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setSortBy(tab.id)}
+                className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                style={{
+                  backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
+                  color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="divide-y divide-[var(--border)]">
+        {rows.map((r, idx) => {
+          const isMe = r.userId === myRow.userId;
+          const isOnline = isMe || Boolean(onlineById[r.userId]);
+          const isFav = favSet.has(r.userId);
+          const barPct =
+            sortBy === 'chapter'
+              ? Math.min(100, Math.max(0, r.chPct ?? 0))
+              : Math.min(100, Math.round((((sortBy === 'today' ? r.todaySolved : r.streak) ?? 0) / maxVal) * 100));
+
+          const primaryStat =
+            sortBy === 'today'
+              ? `${r.todaySolved ?? 0} Qs today`
+              : sortBy === 'streak'
+                ? `${r.streak ?? 0}d streak`
+                : `${r.chSolved ?? 0}/${r.chTotal || 0} (${r.chPct ?? 0}%)`;
+
+          return (
+            <div
+              key={r.userId}
+              className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+              style={isMe ? { backgroundColor: 'color-mix(in srgb, var(--accent-bg) 55%, transparent)' } : undefined}
+            >
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 ? '#f59e0b' : 'var(--text-muted)' }}>
+                      {idx === 0 ? <Crown className="h-3 w-3" aria-hidden="true" /> : idx + 1}
+                    </span>
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: isOnline ? '#10b981' : '#94a3b8' }}
+                      title={isOnline ? 'Online now' : `Last seen ${relTime(r.ts)}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate text-xs font-bold">
+                      {isMe ? `${r.name} (You)` : r.name}
+                    </span>
+                    <span className="truncate rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                      {r.activeChapter || 'Quant'}
+                    </span>
+                    {!isOnline && (
+                      <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                        {relTime(r.ts)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 text-[11px] tabular-nums">
+                    <span className="font-bold" style={{ color: isMe ? 'var(--accent)' : 'var(--text)' }}>
+                      {primaryStat}
+                    </span>
+                    <span className="hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
+                      · {r.masteredCount ?? 0}/26 ch · {r.totalSolved ?? 0} total
+                    </span>
+                  </div>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="h-2 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                  <div
+                    className="h-full rounded-full transition-[width] duration-300"
+                    style={{
+                      width: `${Math.max(barPct > 0 ? 3 : 0, barPct)}%`,
+                      background: isMe
+                        ? 'linear-gradient(90deg, var(--accent), #10b981)'
+                        : idx === 0
+                          ? 'linear-gradient(90deg, #f59e0b, #ef4444)'
+                          : 'var(--text-muted)',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Wholesome 1-tap Rival Actions */}
+              {!isMe && session && (
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isFav) removeFavoriteFriend(r.userId);
+                      else {
+                        addFavoriteFriend({ userId: r.userId, name: r.name });
+                        emitToast(`Added ${r.name} to Favourite Friends!`, 'success');
+                      }
+                    }}
+                    title={isFav ? 'Remove favourite' : 'Add to Favourite Friends'}
+                    aria-label={isFav ? `Unfavourite ${r.name}` : `Favourite ${r.name}`}
+                    className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
+                    style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
+                  >
+                    <Star className="h-3.5 w-3.5" fill={isFav ? '#f59e0b' : 'none'} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={nudgedId === r.userId}
+                    onClick={async () => {
+                      setNudgedId(r.userId);
+                      const ok = await sendStudyNudge({
+                        toUserId: r.userId,
+                        fromName: myDisplayName,
+                        kind: 'fire',
+                        chapter: r.activeChapter,
+                      });
+                      window.setTimeout(() => setNudgedId(null), 4000);
+                      emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
+                    }}
+                    title="Send a friendly keep-going nudge"
+                    className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
+                    style={{ color: '#f97316' }}
+                  >
+                    <Flame className="h-3 w-3" aria-hidden="true" />
+                    Nudge
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const room = generateRoomCode();
+                      void sendWhiteboardInvite({
+                        toUserId: r.userId,
+                        fromUserId: session.userId,
+                        fromName: myDisplayName,
+                        roomId: room,
+                        topic: active?.topic,
+                      });
+                      navigate(`/board?room=${room}`);
+                    }}
+                    title="Open whiteboard and invite directly (no code)"
+                    className="btn-cta inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
+                  >
+                    <PenTool className="h-3 w-3" aria-hidden="true" />
+                    Invite
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {!session && (
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-2.5 text-[11px] sm:px-6" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+          <span>Sign in to share your chapter progress, nudge friends &amp; start 1-tap collaborative boards.</span>
+          <button type="button" onClick={() => setAuthOpen(true)} className="btn-cta shrink-0 rounded-lg px-3 py-1 text-[11px] font-bold">
+            Sign in
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}

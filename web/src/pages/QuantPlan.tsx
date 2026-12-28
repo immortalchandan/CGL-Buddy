@@ -30,6 +30,7 @@ import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
+import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
 
 function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: string } {
   if (status === 'mastered') {
@@ -571,6 +572,9 @@ export function QuantPlanPage() {
           ))}
         </div>
       </section>
+
+      {/* Healthy Competition: Roadmap Rivals (Live Chapter Progress, Daily Qs & Streak Race) */}
+      <RoadmapRivalsCard plan={plan} />
 
       {/* Weekly Revision Checkpoints */}
       <section className="studio-card overflow-hidden">

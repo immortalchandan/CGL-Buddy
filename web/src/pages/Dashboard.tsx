@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
+import { useOnlineFriendsStore } from '@/lib/friendInvites';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
@@ -149,6 +150,14 @@ export function Dashboard() {
       }),
     [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
   );
+  const session = useAppStore((s) => s.session);
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
+  const topRival = useMemo(() => {
+    const others = Object.values(knownPulsesById).filter((p) => p.userId !== (session?.userId ?? 'me'));
+    if (others.length === 0) return null;
+    return others.sort((a, b) => (b.todaySolved ?? 0) - (a.todaySolved ?? 0))[0];
+  }, [knownPulsesById, session?.userId]);
 
   const dueRetention = retention.primaryDue;
   const ongoingQuant = chapterResume?.subject === 'Quant' ? chapterResume.topic : null;
@@ -621,6 +630,28 @@ export function Dashboard() {
                   : `Mocks unlock at ${Math.ceil(qPlan.totalChapters * 0.5)}/${qPlan.totalChapters} ch →`}
               </span>
             </button>
+            {topRival && (
+              <button
+                type="button"
+                onClick={() => navigate('/quant-plan')}
+                className="flex w-full items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-2 text-left text-[11px] transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <span className="flex min-w-0 items-center gap-1.5 truncate">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: onlineById[topRival.userId] ? '#10b981' : '#94a3b8' }}
+                    aria-hidden="true"
+                  />
+                  <strong style={{ color: 'var(--text)' }}>{topRival.name}</strong>
+                  <span>· {topRival.activeChapter || 'Quant'} {topRival.chSolved ?? 0}/{topRival.chTotal ?? 0}</span>
+                  <span>· {topRival.todaySolved ?? 0} Qs today</span>
+                </span>
+                <span className="shrink-0 font-semibold" style={{ color: 'var(--accent)' }}>
+                  Compare →
+                </span>
+              </button>
+            )}
           </section>
         </div>
 
