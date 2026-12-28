@@ -8,7 +8,6 @@ import {
   Eraser,
   ExternalLink,
   Hand,
-  Highlighter,
   Maximize2,
   Minimize2,
   MoreHorizontal,
@@ -28,7 +27,6 @@ import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { hapticTap, setThemeColorMeta } from '@/lib/appRefresh';
 import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import {
-  HIGHLIGHTER_PALETTE,
   WhiteboardRoomClient,
   buildBoardUrl,
   createInitialBoardState,
@@ -121,7 +119,6 @@ export function RoughSheet({
   // Infinite vector canvas state for local Draw mode (never distorts on expand/collapse!)
   const [localElements, setLocalElements] = useState<BoardElement[]>([]);
   const [localTool, setLocalTool] = useState<BoardTool>('pen');
-  const [localHlIdx, setLocalHlIdx] = useState(0);
   const [localFitSignal, setLocalFitSignal] = useState(0);
   const [localResetSignal, setLocalResetSignal] = useState(0);
   const [localZoom, setLocalZoom] = useState(1);
@@ -143,7 +140,6 @@ export function RoughSheet({
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
   const [livePeerAnswers, setLivePeerAnswers] = useState<Record<string, Record<string, PeerQuestionAnswer>>>({});
   const [liveTool, setLiveTool] = useState<BoardTool>('pen');
-  const [liveHlIdx, setLiveHlIdx] = useState(0);
   const [liveFitSignal, setLiveFitSignal] = useState(0);
   const liveUndoRef = useRef<BoardElement[]>([]);
   const [liveUndoCount, setLiveUndoCount] = useState(0);
@@ -921,7 +917,7 @@ export function RoughSheet({
                   aria-expanded={drawMoreOpen}
                   className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-transform active:scale-95"
                   style={{
-                    borderColor: drawMoreOpen || localTool === 'highlighter' || localTool === 'pan' ? activeBg : borderCol,
+                    borderColor: drawMoreOpen || localTool === 'pan' ? activeBg : borderCol,
                     backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
                     color: drawMoreOpen ? '#fff' : textCol,
                   }}
@@ -929,12 +925,7 @@ export function RoughSheet({
                   <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span
                     className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
-                    style={{
-                      backgroundColor:
-                        localTool === 'highlighter'
-                          ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
-                          : inks[inkIdx % inks.length],
-                    }}
+                    style={{ backgroundColor: inks[inkIdx % inks.length] }}
                     aria-hidden="true"
                   />
                 </button>
@@ -966,14 +957,13 @@ export function RoughSheet({
               {(
                 [
                   { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
-                  { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] },
-                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
                   { id: 'laser', label: 'Laser', icon: Sparkles, accent: '#ff1900' },
+                  { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
                   { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg },
                 ] as const
               ).map((t) => {
                 const on = localTool === t.id;
-                const tinted = t.id === 'laser' || t.id === 'highlighter';
+                const tinted = t.id === 'laser';
                 return (
                   <button
                     key={t.id}
@@ -986,7 +976,7 @@ export function RoughSheet({
                     style={{
                       borderColor: on ? t.accent : borderCol,
                       backgroundColor: on ? t.accent : 'transparent',
-                      color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
+                      color: on ? '#fff' : tinted ? t.accent : mutedCol,
                     }}
                   >
                     <t.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -995,19 +985,16 @@ export function RoughSheet({
                 );
               })}
               <span className="mx-0.5 h-4 w-[1px] shrink-0" style={{ backgroundColor: borderCol }} aria-hidden="true" />
-              {(localTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, idx) => {
-                const selected = localTool === 'highlighter' ? localHlIdx === idx : localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
+              {inks.map((c, idx) => {
+                const selected = localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
                 return (
                   <button
                     key={c}
                     type="button"
                     aria-label={`Ink color ${idx + 1}`}
                     onClick={() => {
-                      if (localTool === 'highlighter') setLocalHlIdx(idx);
-                      else {
-                        setInkIdx(idx);
-                        if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
-                      }
+                      setInkIdx(idx);
+                      if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
                     }}
                     className="h-4 w-4 shrink-0 rounded-full border-2 transition-transform"
                     style={{
@@ -1181,7 +1168,7 @@ export function RoughSheet({
                   aria-expanded={drawMoreOpen}
                   className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-transform active:scale-95"
                   style={{
-                    borderColor: drawMoreOpen || liveTool === 'highlighter' || liveTool === 'pan' ? activeBg : borderCol,
+                    borderColor: drawMoreOpen || liveTool === 'pan' ? activeBg : borderCol,
                     backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
                     color: drawMoreOpen ? '#fff' : textCol,
                   }}
@@ -1189,12 +1176,7 @@ export function RoughSheet({
                   <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span
                     className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
-                    style={{
-                      backgroundColor:
-                        liveTool === 'highlighter'
-                          ? HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length]
-                          : liveDotColor,
-                    }}
+                    style={{ backgroundColor: liveDotColor }}
                     aria-hidden="true"
                   />
                 </button>
@@ -1316,20 +1298,19 @@ export function RoughSheet({
                 {(
                   [
                     { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg, primary: true },
-                    { id: 'highlighter', label: 'Mark', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length], primary: true },
+                    { id: 'laser', label: 'Laser', icon: Sparkles, accent: '#ff1900', primary: true },
                     { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg, primary: true },
-                    { id: 'laser', label: 'Laser', icon: Sparkles, accent: '#ff1900', primary: false },
                     { id: 'pan', label: 'Pan', icon: Hand, accent: activeBg, primary: false },
                   ] as const
                 ).map((t) => {
                   const on = liveTool === t.id;
-                  const tinted = t.id === 'laser' || t.id === 'highlighter';
+                  const tinted = t.id === 'laser';
                   return (
                     <button
                       key={t.id}
                       type="button"
                       title={t.label}
-                      aria-label={t.id === 'highlighter' ? 'Highlighter' : t.label}
+                      aria-label={t.label}
                       aria-pressed={on}
                       onClick={() => {
                         hapticTap(6);
@@ -1343,7 +1324,7 @@ export function RoughSheet({
                       style={{
                         backgroundColor: on ? t.accent : 'transparent',
                         borderColor: on ? t.accent : borderCol,
-                        color: on ? (t.accent === '#ffd60a' ? '#0f172a' : '#fff') : tinted ? t.accent : mutedCol,
+                        color: on ? '#fff' : tinted ? t.accent : mutedCol,
                       }}
                     >
                       <t.icon className={t.primary ? 'h-[18px] w-[18px] sm:h-3 sm:w-3' : 'h-3.5 w-3.5 sm:h-3 sm:w-3'} aria-hidden="true" />
@@ -1351,19 +1332,16 @@ export function RoughSheet({
                   );
                 })}
                 <span className="mx-0.5 h-4 w-[1px]" style={{ backgroundColor: borderCol }} aria-hidden="true" />
-                {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
-                  const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
+                {inks.map((c, i) => {
+                  const on = liveTool !== 'eraser' && liveTool !== 'pan' && liveTool !== 'laser' && inkIdx === i;
                   return (
                     <button
                       key={c}
                       type="button"
                       aria-label={`Live color ${i + 1}`}
                       onClick={() => {
-                        if (liveTool === 'highlighter') setLiveHlIdx(i);
-                        else {
-                          setInkIdx(i);
-                          if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
-                        }
+                        setInkIdx(i);
+                        if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
                       }}
                       className="h-[18px] w-[18px] rounded-full border sm:h-4 sm:w-4"
                       style={{
@@ -1523,23 +1501,6 @@ export function RoughSheet({
                   <button
                     type="button"
                     onClick={() => {
-                      setLiveTool('highlighter');
-                      setDrawMoreOpen(false);
-                    }}
-                    aria-pressed={liveTool === 'highlighter'}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold"
-                    style={{
-                      borderColor: liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length] : borderCol,
-                      backgroundColor: liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length] : chipBg,
-                      color: liveTool === 'highlighter' ? (HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length] === '#ffd60a' ? '#0f172a' : '#fff') : HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length],
-                    }}
-                  >
-                    <Highlighter className="h-3.5 w-3.5" aria-hidden="true" />
-                    Mark
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
                       setLiveTool('pan');
                       setDrawMoreOpen(false);
                     }}
@@ -1567,19 +1528,16 @@ export function RoughSheet({
                   </button>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {(liveTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, i) => {
-                    const on = liveTool === 'highlighter' ? liveHlIdx === i : inkIdx === i;
+                  {inks.map((c, i) => {
+                    const on = liveTool !== 'eraser' && liveTool !== 'pan' && liveTool !== 'laser' && inkIdx === i;
                     return (
                       <button
                         key={c}
                         type="button"
                         aria-label={`Live color ${i + 1}`}
                         onClick={() => {
-                          if (liveTool === 'highlighter') setLiveHlIdx(i);
-                          else {
-                            setInkIdx(i);
-                            if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
-                          }
+                          setInkIdx(i);
+                          if (liveTool === 'eraser' || liveTool === 'pan' || liveTool === 'laser') setLiveTool('pen');
                         }}
                         className="h-6 w-6 rounded-full border-2 transition-transform"
                         style={{
@@ -1611,23 +1569,6 @@ export function RoughSheet({
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLocalTool('highlighter');
-                      setDrawMoreOpen(false);
-                    }}
-                    aria-pressed={localTool === 'highlighter'}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
-                    style={{
-                      borderColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : borderCol,
-                      backgroundColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : chipBg,
-                      color: localTool === 'highlighter' ? (HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] === '#ffd60a' ? '#0f172a' : '#fff') : HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length],
-                    }}
-                  >
-                    <Highlighter className="h-3.5 w-3.5" aria-hidden="true" />
-                    Mark
-                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -1674,22 +1615,16 @@ export function RoughSheet({
 
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  {(localTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, idx) => {
-                    const selected =
-                      localTool === 'highlighter'
-                        ? localHlIdx === idx
-                        : localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
+                  {inks.map((c, idx) => {
+                    const selected = localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
                     return (
                       <button
                         key={c}
                         type="button"
                         aria-label={`Color ${idx + 1}`}
                         onClick={() => {
-                          if (localTool === 'highlighter') setLocalHlIdx(idx);
-                          else {
-                            setInkIdx(idx);
-                            if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
-                          }
+                          setInkIdx(idx);
+                          if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
                         }}
                         className="h-7 w-7 rounded-full border-2 transition-transform"
                         style={{
@@ -1773,11 +1708,7 @@ export function RoughSheet({
             remoteDrafts={{}}
             peerCursors={{}}
             tool={localTool}
-            color={
-              localTool === 'highlighter'
-                ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
-                : inks[inkIdx % inks.length]
-            }
+            color={inks[inkIdx % inks.length]}
             strokeWidth={penWidth}
             textSize={28}
             vanishTtlMs={2500}
@@ -1803,11 +1734,9 @@ export function RoughSheet({
               peerCursors={peerCursors}
               tool={liveTool}
               color={
-                liveTool === 'highlighter'
-                  ? HIGHLIGHTER_PALETTE[liveHlIdx % HIGHLIGHTER_PALETTE.length]
-                  : liveBoard.theme === 'dark'
-                    ? DARK_INKS[inkIdx % DARK_INKS.length]
-                    : LIGHT_INKS[inkIdx % LIGHT_INKS.length]
+                liveBoard.theme === 'dark'
+                  ? DARK_INKS[inkIdx % DARK_INKS.length]
+                  : LIGHT_INKS[inkIdx % LIGHT_INKS.length]
               }
               strokeWidth={Math.max(3, penWidth * 1.4)}
               textSize={32}

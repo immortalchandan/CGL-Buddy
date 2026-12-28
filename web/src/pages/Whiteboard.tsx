@@ -12,7 +12,6 @@ import {
   Eraser,
   Grid3X3,
   Hand,
-  Highlighter,
   Maximize2,
   Minimize2,
   Minus,
@@ -46,7 +45,6 @@ import { renderMathText } from '@/lib/mathFormat';
 import {
   BOARD_PALETTE_DARK,
   BOARD_PALETTE_LIGHT,
-  HIGHLIGHTER_PALETTE,
   WhiteboardRoomClient,
   createInitialBoardState,
   detectDeviceKind,
@@ -322,10 +320,9 @@ function ActiveWhiteboardRoom({
   const [showQSol, setShowQSol] = useState(false);
   const qShownAtRef = useRef<number>(Date.now());
 
-  // Tool & stylus state (separate highlighter color defaulting to Apple Red #ff3b30)
+  // Tool & stylus state
   const [tool, setTool] = useState<BoardTool>('pen');
   const [inkIdx, setInkIdx] = useState(0);
-  const [hlIdx, setHlIdx] = useState(0);
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [textSize] = useState<number>(34);
   const [vanishTtlMs, setVanishTtlMs] = useState<number>(2500);
@@ -361,9 +358,8 @@ function ActiveWhiteboardRoom({
 
   // Keep phone/tablet screen awake while collaborating on whiteboard
   useWakeLock(true);
-  const isHighlighter = tool === 'highlighter';
-  const activePalette = isHighlighter ? HIGHLIGHTER_PALETTE : penPalette;
-  const activeColorIdx = isHighlighter ? hlIdx : inkIdx;
+  const activePalette = penPalette;
+  const activeColorIdx = inkIdx;
   const activeColor = activePalette[activeColorIdx % activePalette.length];
   const curPage = board.pages[board.activePage] ?? board.pages[0];
   const curQ = curPage.question ?? null;
@@ -841,7 +837,6 @@ function ActiveWhiteboardRoom({
         else handleUndo();
       } else if (e.key.toLowerCase() === 'p') setTool('pen');
       else if (e.key.toLowerCase() === 'e') setTool('eraser');
-      else if (e.key.toLowerCase() === 'h') setTool('highlighter');
       else if (e.key.toLowerCase() === 't') setTool('text');
       else if (e.key.toLowerCase() === 'l') setTool('laser');
       else if (e.key.toLowerCase() === 'v') setTool('pan');
@@ -1707,7 +1702,6 @@ function ActiveWhiteboardRoom({
               <div className="flex items-center gap-1.5">
                 {(
                   [
-                    { id: 'highlighter', label: 'Mark', icon: Highlighter },
                     { id: 'text', label: 'Text', icon: Type },
                     { id: 'pan', label: 'Pan', icon: Hand },
                   ] as const
@@ -1768,18 +1762,15 @@ function ActiveWhiteboardRoom({
                     <button
                       key={c}
                       type="button"
-                      aria-label={`${isHighlighter ? 'Highlighter' : 'Ink'} color ${idx + 1}`}
+                      aria-label={`Ink color ${idx + 1}`}
                       onClick={() => {
-                        if (isHighlighter) setHlIdx(idx);
-                        else {
-                          setInkIdx(idx);
-                          if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
-                        }
+                        setInkIdx(idx);
+                        if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
                       }}
                       className="h-7 w-7 rounded-full border-2 transition-transform"
                       style={{
                         backgroundColor: c,
-                        borderColor: active ? (isHighlighter ? '#ff3b30' : '#2563eb') : 'var(--border-strong)',
+                        borderColor: active ? '#2563eb' : 'var(--border-strong)',
                         transform: active ? 'scale(1.16)' : undefined,
                       }}
                     />
@@ -1960,18 +1951,17 @@ function ActiveWhiteboardRoom({
               role="toolbar"
               aria-label="Whiteboard tools"
             >
-              {/* Primary Always-At-Hand Cluster: Pen · Highlighter · Eraser · Explain */}
+              {/* Primary Always-At-Hand Cluster: Pen · Laser · Eraser */}
               <div className="flex shrink-0 items-center gap-1">
                 {(
                   [
                     { id: 'pen', label: 'Pen', key: 'P', icon: PenTool, accent: '#2563eb' },
-                    { id: 'highlighter', label: 'Mark', key: 'H', icon: Highlighter, accent: HIGHLIGHTER_PALETTE[hlIdx % HIGHLIGHTER_PALETTE.length] },
-                    { id: 'eraser', label: 'Erase', key: 'E', icon: Eraser, accent: '#2563eb' },
                     { id: 'laser', label: 'Laser', key: 'L', icon: Sparkles, accent: '#ff3b30' },
+                    { id: 'eraser', label: 'Erase', key: 'E', icon: Eraser, accent: '#2563eb' },
                   ] as const
                 ).map((t) => {
                   const active = tool === t.id;
-                  const isTint = t.id === 'laser' || t.id === 'highlighter';
+                  const isTint = t.id === 'laser';
                   return (
                     <button
                       key={t.id}
@@ -1987,7 +1977,7 @@ function ActiveWhiteboardRoom({
                       style={{
                         backgroundColor: active ? t.accent : 'var(--surface-2)',
                         borderColor: active ? t.accent : 'transparent',
-                        color: active ? (t.accent === '#ffd60a' ? '#0f172a' : '#ffffff') : isTint ? t.accent : 'var(--text-secondary)',
+                        color: active ? '#ffffff' : isTint ? t.accent : 'var(--text-secondary)',
                       }}
                     >
                       <t.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -2049,7 +2039,7 @@ function ActiveWhiteboardRoom({
 
               <span className="mx-0.5 h-6 w-[1px] shrink-0" style={{ backgroundColor: 'var(--border)' }} aria-hidden="true" />
 
-              {/* Context-aware Palette (Apple vibrant highlighter colors when Mark active!) & Widths */}
+              {/* Ink Palette & Widths */}
               <div className="flex shrink-0 items-center gap-1.5">
                 {activePalette.map((c, idx) => {
                   const active = activeColorIdx === idx && tool !== 'eraser' && tool !== 'pan';
@@ -2057,19 +2047,15 @@ function ActiveWhiteboardRoom({
                     <button
                       key={c}
                       type="button"
-                      aria-label={`${isHighlighter ? 'Highlighter' : 'Ink'} color ${idx + 1}`}
+                      aria-label={`Ink color ${idx + 1}`}
                       onClick={() => {
-                        if (isHighlighter) {
-                          setHlIdx(idx);
-                        } else {
-                          setInkIdx(idx);
-                          if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
-                        }
+                        setInkIdx(idx);
+                        if (tool === 'eraser' || tool === 'pan' || tool === 'laser') setTool('pen');
                       }}
                       className="h-6 w-6 rounded-full border-2 transition-transform"
                       style={{
                         backgroundColor: c,
-                        borderColor: active ? (isHighlighter ? '#ff3b30' : '#2563eb') : 'var(--border-strong)',
+                        borderColor: active ? '#2563eb' : 'var(--border-strong)',
                         transform: active ? 'scale(1.18)' : undefined,
                       }}
                     />
