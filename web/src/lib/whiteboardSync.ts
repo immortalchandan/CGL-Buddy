@@ -1113,6 +1113,7 @@ export interface WhiteboardHandlers {
   onCursor?: (cursor: PeerCursor) => void;
   onQuestionAnswer?: (ans: PeerQuestionAnswer) => void;
   onQuestionNav?: (delta: -1 | 1, fromPeerId: string) => void;
+  onQuestionSync?: (payload: { pageIdx: number; pageLabel: string; question: BoardQuestion; paper?: BoardPaper; switchPage: boolean }) => void;
 }
 
 export class WhiteboardRoomClient {
@@ -1318,6 +1319,21 @@ export class WhiteboardRoomClient {
         const delta = payload?.delta === -1 ? -1 : payload?.delta === 1 ? 1 : 0;
         if (delta === 0) return;
         this.handlers.onQuestionNav?.(delta, String(payload?.fromPeerId ?? 'peer'));
+      })
+      .on('broadcast', { event: 'q_sync' }, ({ payload }) => {
+        if (!payload || typeof payload !== 'object') return;
+        const p = payload as Record<string, unknown>;
+        const q = sanitizeQuestion(p.question);
+        if (!q) return;
+        const allowedPaper: BoardPaper[] = ['grid', 'dots', 'ruled', 'blank', 'axes'];
+        const paper = allowedPaper.includes(p.paper as BoardPaper) ? (p.paper as BoardPaper) : undefined;
+        this.handlers.onQuestionSync?.({
+          pageIdx: Math.floor(clampNum(p.pageIdx, 0, 29)),
+          pageLabel: typeof p.pageLabel === 'string' ? p.pageLabel.slice(0, 32) : `Page ${Math.floor(clampNum(p.pageIdx, 0, 29)) + 1}`,
+          question: q,
+          paper,
+          switchPage: p.switchPage !== false,
+        });
       });
 
     this.handlers.onStatus?.('connecting');
@@ -1448,6 +1464,17 @@ export class WhiteboardRoomClient {
 
   sendQuestionNav(delta: -1 | 1): void {
     this.send('q_nav', { delta, fromPeerId: this.peer.peerId });
+  }
+
+  /** Lightweight dedicated single-question broadcast so room peers ALWAYS receive updated questions instantly. */
+  sendQuestionSync(payload: {
+    pageIdx: number;
+    pageLabel: string;
+    question: BoardQuestion;
+    paper?: BoardPaper;
+    switchPage?: boolean;
+  }): void {
+    this.send('q_sync', { ...payload, switchPage: payload.switchPage !== false });
   }
 
   destroy(): void {

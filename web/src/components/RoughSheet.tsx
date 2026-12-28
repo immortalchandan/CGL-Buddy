@@ -41,6 +41,7 @@ import {
   type BoardTool,
   type LiveStrokeDraft,
   type PeerCursor,
+  type PeerQuestionAnswer,
   type VanishStroke,
 } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
@@ -97,6 +98,7 @@ export function RoughSheet({
   const [remoteDrafts, setRemoteDrafts] = useState<Record<string, LiveStrokeDraft>>({});
   const [remoteVanish, setRemoteVanish] = useState<Record<string, VanishStroke>>({});
   const [peerCursors, setPeerCursors] = useState<Record<string, PeerCursor>>({});
+  const [livePeerAnswers, setLivePeerAnswers] = useState<Record<string, Record<string, PeerQuestionAnswer>>>({});
   const [liveTool, setLiveTool] = useState<BoardTool>('pen');
   const [liveHlIdx, setLiveHlIdx] = useState(0);
   const [liveFitSignal, setLiveFitSignal] = useState(0);
@@ -107,6 +109,8 @@ export function RoughSheet({
   liveBoardRef.current = liveBoard;
   const onQuestionNavRef = useRef(onQuestionNav);
   onQuestionNavRef.current = onQuestionNav;
+  const questionSnapshotRef = useRef(questionSnapshot);
+  questionSnapshotRef.current = questionSnapshot;
   const lastSyncedQKeyRef = useRef<string>('');
   const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
   const peerId = useMemo(() => getOrCreatePeerId(), []);
@@ -200,7 +204,25 @@ export function RoughSheet({
         joinedAt: Date.now(),
       },
       {
-        onStatus: setLiveStatus,
+        onStatus: (st) => {
+          setLiveStatus(st);
+          // Re-push active question as soon as socket connects so room peers never miss it
+          if (st === 'live') {
+            window.setTimeout(() => {
+              const snap = liveBoardRef.current;
+              const q = questionSnapshotRef.current;
+              if (!snap || !q) return;
+              const pg = snap.pages[snap.activePage] ?? snap.pages[0];
+              client.sendQuestionSync({
+                pageIdx: snap.activePage,
+                pageLabel: pg?.label || `Page ${snap.activePage + 1}`,
+                question: q,
+                paper: pg?.paper,
+                switchPage: true,
+              });
+            }, 180);
+          }
+        },
         onPeers: setLivePeers,
         onSyncRequest: () => {
           const snap = liveBoardRef.current;
@@ -286,6 +308,12 @@ export function RoughSheet({
           setLiveBoard((prev) => (prev ? { ...prev, ...patch } : prev));
         },
         onCursor: (cursor) => setPeerCursors((p) => ({ ...p, [cursor.peerId]: cursor })),
+        onQuestionAnswer: (ans) => {
+          setLivePeerAnswers((prev) => ({
+            ...prev,
+            [ans.qKey]: { ...(prev[ans.qKey] ?? {}), [ans.peerId]: ans },
+          }));
+        },
         onQuestionNav: (delta) => {
           onQuestionNavRef.current?.(delta);
         },
@@ -326,8 +354,15 @@ export function RoughSheet({
     if (existingIdx >= 0) {
       const nextPages = cur.pages.map((p, i) => (i === existingIdx ? { ...p, question: questionSnapshot } : p));
       const next = { ...cur, pages: nextPages, activePage: existingIdx };
+      liveBoardRef.current = next;
       setLiveBoard(next);
-      liveClientRef.current.sendMeta({ pages: nextPages, activePage: existingIdx });
+      liveClientRef.current.sendQuestionSync({
+        pageIdx: existingIdx,
+        pageLabel: nextPages[existingIdx].label,
+        question: questionSnapshot,
+        paper: nextPages[existingIdx].paper,
+        switchPage: true,
+      });
       return;
     }
 
@@ -337,22 +372,39 @@ export function RoughSheet({
       const nextPages = cur.pages.map((p, i) =>
         i === cur.activePage ? { ...p, question: questionSnapshot } : p
       );
-      setLiveBoard({ ...cur, pages: nextPages });
-      liveClientRef.current.sendMeta({ pages: nextPages });
+      const next = { ...cur, pages: nextPages };
+      liveBoardRef.current = next;
+      setLiveBoard(next);
+      liveClientRef.current.sendQuestionSync({
+        pageIdx: cur.activePage,
+        pageLabel: activePg.label,
+        question: questionSnapshot,
+        paper: activePg.paper,
+        switchPage: true,
+      });
     } else {
       // Auto-create a fresh clean page for the new question so previous question's rough work stays intact
       const nextIdx = cur.pages.length;
+      const newLabel = `Q${questionSnapshot.questionNo ?? nextIdx + 1}`;
       const nextPages = [
         ...cur.pages,
         {
           id: `pg_${Date.now().toString(36)}`,
-          label: `Q${questionSnapshot.questionNo ?? nextIdx + 1}`,
+          label: newLabel,
           paper: activePg.paper,
           question: questionSnapshot,
         },
       ];
-      setLiveBoard({ ...cur, pages: nextPages, activePage: nextIdx });
-      liveClientRef.current.sendMeta({ pages: nextPages, activePage: nextIdx });
+      const next = { ...cur, pages: nextPages, activePage: nextIdx };
+      liveBoardRef.current = next;
+      setLiveBoard(next);
+      liveClientRef.current.sendQuestionSync({
+        pageIdx: nextIdx,
+        pageLabel: newLabel,
+        question: questionSnapshot,
+        paper: activePg.paper,
+        switchPage: true,
+      });
     }
   }, [questionSnapshot]);
 
@@ -799,6 +851,27 @@ export function RoughSheet({
                   <Users className="h-3 w-3" aria-hidden="true" />
                   {Math.max(1, livePeers.length)}
                 </span>
+                {questionSnapshot &&
+                  Object.values(livePeerAnswers[questionSnapshot.id || questionSnapshot.prompt.slice(0, 64)] ?? {})
+                    .filter((a) => a.peerId !== peerId)
+                    .map((pa) => {
+                      const ok = pa.ok === true;
+                      const bad = pa.ok === false;
+                      return (
+                        <span
+                          key={pa.peerId}
+                          className="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold"
+                          style={{
+                            borderColor: ok ? '#10b981' : bad ? '#ef4444' : pa.color,
+                            backgroundColor: ok ? 'rgba(16,185,129,0.14)' : bad ? 'rgba(239,68,68,0.14)' : chipBg,
+                            color: ok ? '#059669' : bad ? '#dc2626' : textCol,
+                          }}
+                        >
+                          {pa.name}: {String.fromCharCode(65 + pa.choice)}
+                          {ok ? ' ✓' : bad ? ' ✗' : ''}
+                        </span>
+                      );
+                    })}
                 <button
                   type="button"
                   onClick={() => setQrOpen((v) => !v)}

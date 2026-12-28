@@ -523,6 +523,33 @@ function ActiveWhiteboardRoom({
           [ans.qKey]: { ...(prev[ans.qKey] ?? {}), [ans.peerId]: ans },
         }));
       },
+      onQuestionSync: ({ pageIdx, pageLabel, question, paper, switchPage }) => {
+        setBoard((prev) => {
+          const nextPages = [...prev.pages];
+          while (nextPages.length <= pageIdx) {
+            const i = nextPages.length;
+            nextPages.push({
+              id: `pg_${Date.now().toString(36)}_${i}`,
+              label: i === pageIdx ? pageLabel : `Page ${i + 1}`,
+              paper: paper ?? prev.pages[prev.activePage]?.paper ?? 'grid',
+              question: null,
+            });
+          }
+          nextPages[pageIdx] = {
+            ...nextPages[pageIdx],
+            label: pageLabel || nextPages[pageIdx].label,
+            paper: paper ?? nextPages[pageIdx].paper,
+            question,
+          };
+          return {
+            ...prev,
+            pages: nextPages,
+            activePage: switchPage ? pageIdx : prev.activePage,
+            updatedAt: Date.now(),
+          };
+        });
+        if (switchPage) setQCollapsed(false);
+      },
     });
 
     clientRef.current = client;
@@ -914,23 +941,26 @@ function ActiveWhiteboardRoom({
                     {curPage.question.navIdx + 1}/{curPage.question.navTotal}
                   </span>
                 )}
-                {curPeerAnsList.map((pa) => (
-                  <span
-                    key={pa.peerId}
-                    className="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
-                    style={{
-                      borderColor: pa.color,
-                      backgroundColor: 'var(--surface-2)',
-                      color: 'var(--text)',
-                    }}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: pa.color }} aria-hidden="true" />
-                    {pa.name}:{' '}
-                    {myChoice !== null
-                      ? `${String.fromCharCode(65 + pa.choice)}${pa.ok === true ? ' ✓' : pa.ok === false ? ' ✗' : ''}`
-                      : 'answered'}
-                  </span>
-                ))}
+                {curPeerAnsList.map((pa) => {
+                  const isOk = pa.ok === true;
+                  const isBad = pa.ok === false;
+                  return (
+                    <span
+                      key={pa.peerId}
+                      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                      style={{
+                        borderColor: isOk ? 'var(--success)' : isBad ? 'var(--danger)' : pa.color,
+                        backgroundColor: isOk ? 'var(--success-bg)' : isBad ? 'var(--danger-bg)' : 'var(--surface-2)',
+                        color: isOk ? 'var(--success)' : isBad ? 'var(--danger)' : 'var(--text)',
+                      }}
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: isOk ? 'var(--success)' : isBad ? 'var(--danger)' : pa.color }} aria-hidden="true" />
+                      {pa.name}:{' '}
+                      {myChoice !== null ? `${String.fromCharCode(65 + pa.choice)} · ` : ''}
+                      {isOk ? '✓ Correct' : isBad ? '✗ Wrong' : 'answered'}
+                    </span>
+                  );
+                })}
               </div>
               {!qCollapsed && (
                 <>
@@ -966,7 +996,7 @@ function ActiveWhiteboardRoom({
                           <button
                             key={i}
                             type="button"
-                            disabled={myChoice !== null || !hasAns && curPage.question?.canNavigate === false}
+                            disabled={myChoice !== null}
                             onClick={() => handleSelectQuestionOption(i)}
                             className="flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-medium leading-tight transition-colors disabled:cursor-default"
                             style={{ backgroundColor: bg, borderColor: border, color: fg }}
@@ -978,24 +1008,39 @@ function ActiveWhiteboardRoom({
                       })}
                     </div>
                   )}
-                  {myChoice !== null && curPage.question.sol && (
-                    <div className="mt-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setShowQSol((v) => !v)}
-                        className="text-[11px] font-semibold underline"
-                        style={{ color: 'var(--accent)' }}
-                      >
-                        {showQSol ? 'Hide solution' : 'Show solution'}
-                      </button>
-                      {showQSol && (
-                        <div
-                          className="mt-1 max-h-24 overflow-y-auto rounded-lg border p-2 text-[11px] leading-snug"
-                          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                  {myChoice !== null && (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
+                      {typeof curPage.question.ans === 'number' && (
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+                          style={{
+                            backgroundColor: myChoice === curPage.question.ans ? 'var(--success-bg)' : 'var(--danger-bg)',
+                            color: myChoice === curPage.question.ans ? 'var(--success)' : 'var(--danger)',
+                          }}
                         >
-                          {renderMathText(curPage.question.sol)}
-                        </div>
+                          {myChoice === curPage.question.ans
+                            ? `✓ Correct (${String.fromCharCode(65 + myChoice)})`
+                            : `✗ Wrong — Correct is (${String.fromCharCode(65 + curPage.question.ans)})`}
+                        </span>
                       )}
+                      {curPage.question.sol && (
+                        <button
+                          type="button"
+                          onClick={() => setShowQSol((v) => !v)}
+                          className="text-[11px] font-semibold underline"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {showQSol ? 'Hide solution' : 'Show solution'}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  {myChoice !== null && curPage.question.sol && showQSol && (
+                    <div
+                      className="mt-1 max-h-24 overflow-y-auto rounded-lg border p-2 text-[11px] leading-snug"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                    >
+                      {renderMathText(curPage.question.sol)}
                     </div>
                   )}
                 </>
