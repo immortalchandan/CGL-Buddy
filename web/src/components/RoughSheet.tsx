@@ -1695,7 +1695,7 @@ export function RoughSheet({
             palmReject={false}
             compact
             defaultZoom={1}
-            autoFit
+            fitOnResize
             fitContentSignal={localFitSignal}
             resetViewSignal={localResetSignal}
             onCommitElement={handleLocalCommit}

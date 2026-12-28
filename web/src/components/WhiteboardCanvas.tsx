@@ -57,8 +57,16 @@ export interface WhiteboardCanvasProps {
   readOnly?: boolean;
   compact?: boolean;
   defaultZoom?: number;
-  /** Automatically eases camera to keep ALL collaborators' strokes, lasers & elements visible across screen sizes. */
+  /**
+   * Automatically eases camera ONLY when:
+   * - a REMOTE peer's stroke/laser lands outside the visible frame,
+   * - the container resizes (rotation / RoughSheet expand ↔ collapse) and ink would clip,
+   * - pageIdx changes, or user taps Fit.
+   * NEVER zooms in or shifts the paper underneath your own local handwriting!
+   */
   autoFit?: boolean;
+  /** Re-frames existing strokes smoothly only on container resize (expand/collapse/rotate) for solo Draw sheets. */
+  fitOnResize?: boolean;
   /** Extra bottom clearance (px) so auto-fit never parks strokes behind a floating bottom tool dock. */
   fitInsetBottom?: number;
   onStylusDetected?: () => void;
@@ -104,6 +112,7 @@ export function WhiteboardCanvas({
   compact = false,
   defaultZoom,
   autoFit = false,
+  fitOnResize = false,
   fitInsetBottom = 0,
   onStylusDetected,
   onStrokeStart,
@@ -186,6 +195,7 @@ export function WhiteboardCanvas({
   const autoFitTimerRef = useRef<number | null>(null);
   const prevBoxRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const prevPageIdxRef = useRef<number>(pageIdx);
+  const lastRemoteSigRef = useRef<string>('');
 
   const elementsRef = useRef(elements);
   elementsRef.current = elements;
@@ -385,20 +395,19 @@ export function WhiteboardCanvas({
 
       const outside =
         b.minX < curLeft || b.maxX > curRight || b.minY < curTop || b.maxY > curBottom;
+
+      // Only move camera when content is actually clipped outside safe bounds (or forced by Fit / page switch).
+      // NEVER auto-zoom IN on tiny strokes — that causes jumping/glitching underneath the user's pen!
+      if (!force && !outside) return;
+
       const bwRaw = Math.max(1, b.maxX - b.minX);
       const bhRaw = Math.max(1, b.maxY - b.minY);
-      const fillRatio = Math.max((bwRaw * cur.zoom) / visW, (bhRaw * cur.zoom) / visH);
-      const tooTiny = fillRatio < 0.36 && cur.zoom < maxAutoZoom * 0.9;
-
-      if (!force && !outside && !tooTiny) return;
-
-      // Minimum world box prevents zooming 300% onto a single tiny dot or digit
-      const bw = Math.max(240, bwRaw + (compact ? 40 : 72));
-      const bh = Math.max(150, bhRaw + (compact ? 32 : 56));
-      const targetZ = Math.max(
-        MIN_ZOOM,
-        Math.min(force ? 2.0 : maxAutoZoom, Math.min(visW / bw, visH / bh))
-      );
+      // Minimum world box prevents zooming huge onto a single dot
+      const bw = Math.max(260, bwRaw + (compact ? 40 : 72));
+      const bh = Math.max(170, bhRaw + (compact ? 32 : 56));
+      // When auto-fitting (non-forced), NEVER zoom IN past current zoom or 1.0 — only zoom out / recenter to keep all peers visible!
+      const zoomCap = force ? 2.0 : Math.min(cur.zoom, maxAutoZoom);
+      const targetZ = Math.max(MIN_ZOOM, Math.min(zoomCap, Math.min(visW / bw, visH / bh)));
       const target = {
         x: (b.minX + b.maxX) / 2,
         y: (b.minY + b.maxY) / 2 + visCenterOffsetY / targetZ,
@@ -465,7 +474,8 @@ export function WhiteboardCanvas({
     runAutoFit(true, false);
   }, [fitContentSignal, runAutoFit]);
 
-  // Continuous smart auto-fit whenever peers draw, laser, commit, undo, clear, or page changes
+  // Smart collaborative auto-fit: ONLY triggers when REMOTE peers add/draw off-screen or page switches.
+  // Local strokes NEVER move the camera underneath the user's hand!
   useEffect(() => {
     if (!autoFit) return;
     const switchedPage = prevPageIdxRef.current !== pageIdx;
@@ -477,8 +487,24 @@ export function WhiteboardCanvas({
       else runAutoFit(true, false);
       return;
     }
-    runAutoFit(false, false);
-  }, [autoFit, elements, remoteDrafts, remoteVanish, pageIdx, initZoom, computeCombinedBounds, animateCamTo, runAutoFit]);
+    const remoteEls = elements.filter((el) => el.pageIdx === pageIdx && el.authorId !== authorId);
+    const remoteDraftList = Object.values(remoteDrafts).filter((d) => d.pageIdx === pageIdx);
+    const remoteVanishList = Object.values(remoteVanish).filter((v) => v.pageIdx === pageIdx);
+    const sig =
+      remoteEls.length +
+      ':' +
+      (remoteEls[remoteEls.length - 1]?.id ?? '') +
+      ':' +
+      remoteDraftList.map((d) => `${d.id}:${d.pts.length}`).join(',') +
+      ':' +
+      remoteVanishList.map((v) => `${v.id}:${v.pts.length}`).join(',');
+    if (sig === lastRemoteSigRef.current) return;
+    const hasRemoteContent = remoteEls.length > 0 || remoteDraftList.length > 0 || remoteVanishList.length > 0;
+    lastRemoteSigRef.current = sig;
+    if (hasRemoteContent) {
+      runAutoFit(false, false);
+    }
+  }, [autoFit, elements, remoteDrafts, remoteVanish, pageIdx, authorId, initZoom, computeCombinedBounds, animateCamTo, runAutoFit]);
 
   // Re-fit smoothly on container resize (phone rotation, iOS keyboard, RoughSheet expand <-> collapse)
   useEffect(() => {
@@ -486,11 +512,11 @@ export function WhiteboardCanvas({
     const changed = Math.abs(boxSize.w - prev.w) > 12 || Math.abs(boxSize.h - prev.h) > 12;
     prevBoxRef.current = boxSize;
     if (!changed || prev.w === 0) return;
-    if (autoFit && computeCombinedBounds(false)) {
+    if ((autoFit || fitOnResize) && computeCombinedBounds(false)) {
       manualGraceUntilRef.current = 0;
-      runAutoFit(true, false);
+      runAutoFit(false, false);
     }
-  }, [autoFit, boxSize, computeCombinedBounds, runAutoFit]);
+  }, [autoFit, fitOnResize, boxSize, computeCombinedBounds, runAutoFit]);
 
   // Toolbar zoom +/- button step
   useEffect(() => {
