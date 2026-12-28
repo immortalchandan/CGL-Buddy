@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -50,6 +50,7 @@ function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: st
 
 export function QuantPlanPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const {
     hunterName,
     quantPlan,
@@ -86,6 +87,15 @@ export function QuantPlanPage() {
   const defaultPhase = plan.activeChapter?.phase ?? 1;
   const [openPhases, setOpenPhases] = useState<Record<number, boolean>>({ [defaultPhase]: true });
   const [showAllWeeks, setShowAllWeeks] = useState(false);
+
+  // Scroll straight to Roadmap Rivals when linked from Dashboard compact card
+  useEffect(() => {
+    if (searchParams.get('focus') !== 'rivals') return;
+    const t = window.setTimeout(() => {
+      document.getElementById('quant-rivals-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [searchParams]);
 
   const togglePhase = (phase: number) =>
     setOpenPhases((prev) => ({ ...prev, [phase]: !prev[phase] }));
@@ -574,7 +584,9 @@ export function QuantPlanPage() {
       </section>
 
       {/* Healthy Competition: Roadmap Rivals (Live Chapter Progress, Daily Qs & Streak Race) */}
-      <RoadmapRivalsCard plan={plan} />
+      <div id="quant-rivals-section" className="scroll-mt-20">
+        <RoadmapRivalsCard plan={plan} />
+      </div>
 
       {/* Weekly Revision Checkpoints */}
       <section className="studio-card overflow-hidden">

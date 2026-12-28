@@ -28,7 +28,13 @@ function relTime(ts: number): string {
   return `${Math.round(h / 24)}d ago`;
 }
 
-export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
+export function RoadmapRivalsCard({
+  plan,
+  compact = false,
+}: {
+  plan: ComputedQuantPlan;
+  compact?: boolean;
+}) {
   const navigate = useNavigate();
   const [sortBy, setSortBy] = useState<RivalSort>('chapter');
   const [nudgedId, setNudgedId] = useState<string | null>(null);
@@ -83,6 +89,21 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
     return all.slice(0, 12);
   }, [knownPulsesById, session?.userId, myRow, sortBy]);
 
+  const totalOthersCount = useMemo(
+    () =>
+      Object.values(knownPulsesById ?? {}).filter(
+        (p) => p && typeof p.userId === 'string' && p.userId !== (session?.userId ?? 'me')
+      ).length,
+    [knownPulsesById, session?.userId]
+  );
+
+  const visibleRows = useMemo(() => {
+    if (!compact || rows.length <= 4) return rows;
+    const top = rows.slice(0, 4);
+    if (top.some((r) => r.userId === myRow.userId)) return top;
+    return [...rows.slice(0, 3), myRow];
+  }, [compact, rows, myRow]);
+
   const others = rows.filter((r) => r.userId !== myRow.userId);
   const maxVal = Math.max(
     1,
@@ -115,11 +136,15 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
 
   return (
     <section className="studio-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
-        <div>
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] ${
+          compact ? 'px-4 py-3' : 'px-5 py-3.5 sm:px-6'
+        }`}
+      >
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            <h2 className="text-[15px] font-bold">Roadmap Rivals</h2>
+            <Users className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            <h2 className={compact ? 'text-[14px] font-bold' : 'text-[15px] font-bold'}>Roadmap Rivals</h2>
             {Object.keys(onlineById).length > 1 && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -130,7 +155,7 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+          <p className="mt-0.5 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
             {motivationLine}
           </p>
         </div>
@@ -156,7 +181,9 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setSortBy(tab.id)}
-                className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                className={`rounded-lg font-semibold transition-colors ${
+                  compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]'
+                }`}
                 style={{
                   backgroundColor: on ? 'var(--cta-bg)' : 'transparent',
                   color: on ? 'var(--cta-ink)' : 'var(--text-secondary)',
@@ -170,7 +197,8 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
       </div>
 
       <div className="divide-y divide-[var(--border)]">
-        {rows.map((r, idx) => {
+        {visibleRows.map((r) => {
+          const idx = rows.findIndex((x) => x.userId === r.userId);
           const isMe = r.userId === myRow.userId;
           const isOnline = isMe || Boolean(onlineById[r.userId]);
           const isFav = favSet.has(r.userId);
@@ -190,7 +218,9 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
           return (
             <div
               key={r.userId}
-              className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+              className={`flex flex-col gap-2 ${
+                compact ? 'px-4 py-2.5' : 'px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6'
+              }`}
               style={isMe ? { backgroundColor: 'color-mix(in srgb, var(--accent-bg) 55%, transparent)' } : undefined}
             >
               <div className="min-w-0 flex-1 space-y-1.5">
@@ -206,7 +236,7 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                       aria-hidden="true"
                     />
                     <span className="truncate text-xs font-bold">
-                      {isMe ? `${r.name} (You)` : r.name}
+                      {isMe ? (r.name === 'You' ? 'You' : `${r.name} (You)`) : r.name}
                     </span>
                     <span className="truncate rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                       {r.activeChapter || 'Quant'}
@@ -221,14 +251,16 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                     <span className="font-bold" style={{ color: isMe ? 'var(--accent)' : 'var(--text)' }}>
                       {primaryStat}
                     </span>
-                    <span className="hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
-                      · {r.masteredCount ?? 0}/26 ch · {r.totalSolved ?? 0} total
-                    </span>
+                    {!compact && (
+                      <span className="hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
+                        · {r.masteredCount ?? 0}/26 ch · {r.totalSolved ?? 0} total
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="h-2 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div className={`${compact ? 'h-1.5' : 'h-2'} w-full overflow-hidden rounded-full`} style={{ backgroundColor: 'var(--surface-2)' }}>
                   <div
                     className="h-full rounded-full transition-[width] duration-300"
                     style={{
@@ -341,12 +373,36 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
       </div>
 
       {!session && (
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-2.5 text-[11px] sm:px-6" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
-          <span>Sign in to share your chapter progress, nudge friends &amp; start 1-tap collaborative boards.</span>
+        <div
+          className={`flex items-center justify-between gap-2 border-t border-[var(--border)] text-[11px] ${
+            compact ? 'px-4 py-2.5' : 'px-5 py-2.5 sm:px-6'
+          }`}
+          style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+        >
+          <span>
+            {compact
+              ? 'Sign in to race friends live.'
+              : 'Sign in to share your chapter progress, nudge friends & start 1-tap collaborative boards.'}
+          </span>
           <button type="button" onClick={() => setAuthOpen(true)} className="btn-cta shrink-0 rounded-lg px-3 py-1 text-[11px] font-bold">
             Sign in
           </button>
         </div>
+      )}
+      {compact && (
+        <button
+          type="button"
+          onClick={() => navigate('/quant-plan?focus=rivals')}
+          className="flex w-full items-center justify-between gap-2 border-t border-[var(--border)] px-4 py-2 text-left text-[11px] font-semibold transition-colors hover:bg-[var(--surface-hover)]"
+          style={{ color: 'var(--accent)' }}
+        >
+          <span className="tabular-nums">
+            {totalOthersCount > 4
+              ? `All ${totalOthersCount + 1} aspirants · Full race`
+              : 'Full race & roadmap'}
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
       )}
     </section>
   );
