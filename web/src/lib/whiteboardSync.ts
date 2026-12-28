@@ -23,12 +23,32 @@ export type BoardTool =
   | 'pan';
 
 export interface BoardQuestion {
+  id?: string;
+  pid?: string;
   label?: string;
   subject?: string;
   topic?: string;
   prompt: string;
   opts?: string[];
+  /** Correct option index (0-based). Strictly OMITTED in live CBT exams! */
+  ans?: number;
+  sol?: string;
+  shortcut?: string;
   questionNo?: number | string;
+  /** True when host's Practice queue allows collective Prev/Next navigation. */
+  canNavigate?: boolean;
+  navIdx?: number;
+  navTotal?: number;
+}
+
+export interface PeerQuestionAnswer {
+  qKey: string;
+  peerId: string;
+  name: string;
+  color: string;
+  choice: number;
+  ok?: boolean;
+  updatedAt: number;
 }
 
 /** Tuple: [x, y, pressure0to100?] */
@@ -457,7 +477,10 @@ export function sanitizeQuestion(raw: unknown): BoardQuestion | null {
   const r = raw as Record<string, unknown>;
   const prompt = typeof r.prompt === 'string' ? r.prompt.slice(0, 2400).trim() : '';
   if (!prompt) return null;
+  const ansVal = typeof r.ans === 'number' && Number.isInteger(r.ans) && r.ans >= 0 && r.ans <= 4 ? r.ans : undefined;
   return {
+    id: typeof r.id === 'string' ? r.id.slice(0, 80) : undefined,
+    pid: typeof r.pid === 'string' ? r.pid.slice(0, 80) : undefined,
     label: typeof r.label === 'string' ? r.label.slice(0, 80) : undefined,
     subject: typeof r.subject === 'string' ? r.subject.slice(0, 40) : undefined,
     topic: typeof r.topic === 'string' ? r.topic.slice(0, 80) : undefined,
@@ -466,6 +489,12 @@ export function sanitizeQuestion(raw: unknown): BoardQuestion | null {
     opts: Array.isArray(r.opts)
       ? r.opts.slice(0, 5).map((o) => String(o ?? '').slice(0, 400))
       : undefined,
+    ans: ansVal,
+    sol: typeof r.sol === 'string' ? r.sol.slice(0, 2400) : undefined,
+    shortcut: typeof r.shortcut === 'string' ? r.shortcut.slice(0, 600) : undefined,
+    canNavigate: typeof r.canNavigate === 'boolean' ? r.canNavigate : undefined,
+    navIdx: typeof r.navIdx === 'number' && Number.isFinite(r.navIdx) ? Math.max(0, Math.floor(r.navIdx)) : undefined,
+    navTotal: typeof r.navTotal === 'number' && Number.isFinite(r.navTotal) ? Math.max(0, Math.floor(r.navTotal)) : undefined,
   };
 }
 
@@ -1082,6 +1111,8 @@ export interface WhiteboardHandlers {
   onClearPage?: (pageIdx: number) => void;
   onMeta?: (patch: Partial<Pick<BoardStateSnapshot, 'theme' | 'activePage' | 'lockedForGuests' | 'hostPeerId' | 'pages'>>) => void;
   onCursor?: (cursor: PeerCursor) => void;
+  onQuestionAnswer?: (ans: PeerQuestionAnswer) => void;
+  onQuestionNav?: (delta: -1 | 1, fromPeerId: string) => void;
 }
 
 export class WhiteboardRoomClient {
@@ -1268,6 +1299,25 @@ export class WhiteboardRoomClient {
           laser: Boolean(payload.laser),
           updatedAt: Date.now(),
         });
+      })
+      .on('broadcast', { event: 'q_ans' }, ({ payload }) => {
+        if (!payload?.qKey || !payload?.peerId) return;
+        const ch = Number(payload.choice);
+        if (!Number.isInteger(ch) || ch < 0 || ch > 4) return;
+        this.handlers.onQuestionAnswer?.({
+          qKey: String(payload.qKey).slice(0, 80),
+          peerId: String(payload.peerId).slice(0, 48),
+          name: String(payload.name ?? 'Peer').slice(0, 24),
+          color: sanitizeColor(payload.color, '#2563eb'),
+          choice: ch,
+          ok: typeof payload.ok === 'boolean' ? payload.ok : undefined,
+          updatedAt: Date.now(),
+        });
+      })
+      .on('broadcast', { event: 'q_nav' }, ({ payload }) => {
+        const delta = payload?.delta === -1 ? -1 : payload?.delta === 1 ? 1 : 0;
+        if (delta === 0) return;
+        this.handlers.onQuestionNav?.(delta, String(payload?.fromPeerId ?? 'peer'));
       });
 
     this.handlers.onStatus?.('connecting');
@@ -1390,6 +1440,14 @@ export class WhiteboardRoomClient {
       pageIdx,
       laser,
     });
+  }
+
+  sendQuestionAnswer(ans: Omit<PeerQuestionAnswer, 'updatedAt'>): void {
+    this.send('q_ans', ans);
+  }
+
+  sendQuestionNav(delta: -1 | 1): void {
+    this.send('q_nav', { delta, fromPeerId: this.peer.peerId });
   }
 
   destroy(): void {

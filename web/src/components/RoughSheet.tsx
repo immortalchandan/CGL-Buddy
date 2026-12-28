@@ -57,6 +57,10 @@ interface RoughSheetProps {
   contextLabel?: string;
   /** Optional current question snapshot to push to paired phone / friend whiteboard (NEVER include answers inside CBT). */
   questionSnapshot?: BoardQuestion | null;
+  /** Optional callback triggered when any peer in the room taps Prev/Next Q. */
+  onQuestionNav?: (delta: -1 | 1) => void;
+  /** Host's selected option index (0-based) so peers see host answered without spoiling. */
+  hostPickedChoice?: number | null;
 }
 
 const PEN_WIDTHS = [2, 4, 7] as const;
@@ -69,6 +73,8 @@ export function RoughSheet({
   forceLight = false,
   contextLabel = 'Scratchpad',
   questionSnapshot = null,
+  onQuestionNav,
+  hostPickedChoice = null,
 }: RoughSheetProps) {
   const { hunterName } = useAppStore();
   const [mode, setMode] = useState<SheetMode>('draw');
@@ -99,6 +105,9 @@ export function RoughSheet({
 
   const liveBoardRef = useRef<BoardStateSnapshot | null>(null);
   liveBoardRef.current = liveBoard;
+  const onQuestionNavRef = useRef(onQuestionNav);
+  onQuestionNavRef.current = onQuestionNav;
+  const lastSyncedQKeyRef = useRef<string>('');
   const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
@@ -277,6 +286,9 @@ export function RoughSheet({
           setLiveBoard((prev) => (prev ? { ...prev, ...patch } : prev));
         },
         onCursor: (cursor) => setPeerCursors((p) => ({ ...p, [cursor.peerId]: cursor })),
+        onQuestionNav: (delta) => {
+          onQuestionNavRef.current?.(delta);
+        },
       }
     );
 
@@ -300,14 +312,72 @@ export function RoughSheet({
     }
   };
 
-  const pushCurrentQuestion = () => {
-    if (!questionSnapshot || !liveBoard || !liveClientRef.current) return;
-    const nextPages = liveBoard.pages.map((p, i) =>
-      i === liveBoard.activePage ? { ...p, question: questionSnapshot } : p
-    );
-    setLiveBoard({ ...liveBoard, pages: nextPages });
-    liveClientRef.current.sendMeta({ pages: nextPages });
-  };
+  const pushCurrentQuestion = useCallback(() => {
+    if (!questionSnapshot || !liveBoardRef.current || !liveClientRef.current) return;
+    const cur = liveBoardRef.current;
+    const qKey = questionSnapshot.id || questionSnapshot.prompt.slice(0, 64);
+    lastSyncedQKeyRef.current = qKey;
+
+    // If another page already holds this exact question, jump straight to it (preserves everyone's ink!)
+    const existingIdx = cur.pages.findIndex((p) => {
+      const pk = p.question ? p.question.id || p.question.prompt.slice(0, 64) : '';
+      return pk === qKey;
+    });
+    if (existingIdx >= 0) {
+      const nextPages = cur.pages.map((p, i) => (i === existingIdx ? { ...p, question: questionSnapshot } : p));
+      const next = { ...cur, pages: nextPages, activePage: existingIdx };
+      setLiveBoard(next);
+      liveClientRef.current.sendMeta({ pages: nextPages, activePage: existingIdx });
+      return;
+    }
+
+    const activePg = cur.pages[cur.activePage] ?? cur.pages[0];
+    const hasStrokesOnActive = cur.elements.some((e) => e.pageIdx === cur.activePage);
+    if (!activePg.question || !hasStrokesOnActive || cur.pages.length >= 20) {
+      const nextPages = cur.pages.map((p, i) =>
+        i === cur.activePage ? { ...p, question: questionSnapshot } : p
+      );
+      setLiveBoard({ ...cur, pages: nextPages });
+      liveClientRef.current.sendMeta({ pages: nextPages });
+    } else {
+      // Auto-create a fresh clean page for the new question so previous question's rough work stays intact
+      const nextIdx = cur.pages.length;
+      const nextPages = [
+        ...cur.pages,
+        {
+          id: `pg_${Date.now().toString(36)}`,
+          label: `Q${questionSnapshot.questionNo ?? nextIdx + 1}`,
+          paper: activePg.paper,
+          question: questionSnapshot,
+        },
+      ];
+      setLiveBoard({ ...cur, pages: nextPages, activePage: nextIdx });
+      liveClientRef.current.sendMeta({ pages: nextPages, activePage: nextIdx });
+    }
+  }, [questionSnapshot]);
+
+  // Auto-sync question whenever host advances Next / Prev while paired with a live room
+  const liveBoardReady = liveBoard !== null;
+  useEffect(() => {
+    if (!liveRoomId || !liveBoardReady || !questionSnapshot || !liveClientRef.current) return;
+    const qKey = questionSnapshot.id || questionSnapshot.prompt.slice(0, 64);
+    if (lastSyncedQKeyRef.current === qKey) return;
+    pushCurrentQuestion();
+  }, [liveRoomId, liveBoardReady, questionSnapshot, pushCurrentQuestion]);
+
+  // Broadcast host's own option selection so peers in the room see live progress status
+  useEffect(() => {
+    if (!liveRoomId || !liveClientRef.current || !questionSnapshot || hostPickedChoice === null || hostPickedChoice === undefined) return;
+    const qKey = questionSnapshot.id || questionSnapshot.prompt.slice(0, 64);
+    liveClientRef.current.sendQuestionAnswer({
+      qKey,
+      peerId,
+      name: getSavedPeerName(hunterName),
+      color: peerColor,
+      choice: hostPickedChoice,
+      ok: typeof questionSnapshot.ans === 'number' ? hostPickedChoice === questionSnapshot.ans : undefined,
+    });
+  }, [liveRoomId, questionSnapshot, hostPickedChoice, peerId, hunterName, peerColor]);
 
   const copyLiveLink = async () => {
     if (!liveRoomId) return;

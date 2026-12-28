@@ -551,6 +551,16 @@ export function PracticePage() {
     });
   }
 
+  function handlePrev() {
+    if (idx <= 0) return;
+    setIdx((i) => Math.max(0, i - 1));
+    setPicked(null);
+    setActiveTag(null);
+    setShowHint(false);
+    setEliminatedOpts([]);
+    setElapsed(0);
+  }
+
   function handleNext() {
     if (idx + 1 >= queue.length) {
       setSummaryOpen(true);
@@ -1264,11 +1274,24 @@ export function PracticePage() {
           onClose={() => setRoughOpen(false)}
           contextLabel={currentQ.topic}
           questionSnapshot={{
+            id: currentQ.id,
+            pid: currentQ.pattern,
             subject: currentQ.subject,
             topic: currentQ.topic,
             questionNo: currentQ.qNum ?? (idx + 1),
             prompt: currentQ.q,
             opts: currentQ.opts,
+            ans: currentQ.ans,
+            sol: currentQ.sol,
+            shortcut: currentQ.shortcut,
+            canNavigate: true,
+            navIdx: idx,
+            navTotal: queue.length,
+          }}
+          hostPickedChoice={picked}
+          onQuestionNav={(delta) => {
+            if (delta < 0) handlePrev();
+            else handleNext();
           }}
         />
       </div>
