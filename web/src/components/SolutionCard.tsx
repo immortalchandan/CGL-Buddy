@@ -37,7 +37,7 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
 
   return (
     <div
-      className="mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 text-[13.5px] leading-[1.95]"
+      className="mt-2.5 w-full space-y-2 rounded-[12px] border p-3.5 text-[13.5px] leading-[2.05] sm:p-4 sm:leading-[1.92]"
       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
     >
       {structuredBlocks.map((blk, i) => {
@@ -59,8 +59,14 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
           >
             {blk.label ? (
               <>
-                <span className="font-semibold" style={{ color: blk.color }}>
-                  {blk.label}:{' '}
+                <span
+                  className={isShortcut ? 'mr-1 inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide' : 'font-semibold'}
+                  style={{
+                    color: blk.color,
+                    backgroundColor: isShortcut ? 'rgba(16,185,129,0.12)' : undefined,
+                  }}
+                >
+                  {isShortcut ? blk.label : `${blk.label}: `}
                 </span>
                 <span style={{ color: isShortcut ? 'var(--text)' : 'var(--text-secondary)' }}>
                   {renderMathText(blk.body)}
@@ -81,8 +87,11 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
             boxShadow: 'inset 2.5px 0 0 var(--success)',
           }}
         >
-          <span className="font-semibold" style={{ color: 'var(--success)' }}>
-            Shortcut:{' '}
+          <span
+            className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide"
+            style={{ color: 'var(--success)', backgroundColor: 'rgba(16,185,129,0.12)' }}
+          >
+            Shortcut
           </span>
           <span style={{ color: 'var(--text)' }}>{renderMathText(shortcut)}</span>
         </div>

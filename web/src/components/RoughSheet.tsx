@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Check,
   Copy,
+  Download,
   Eraser,
   ExternalLink,
   Hand,
@@ -24,6 +25,7 @@ import {
 import { QrCodeImage } from '@/components/BoardQrModal';
 import { emitToast } from '@/components/ToastHost';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
+import { hapticTap, setThemeColorMeta } from '@/lib/appRefresh';
 import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import {
   HIGHLIGHTER_PALETTE,
@@ -31,6 +33,7 @@ import {
   buildBoardUrl,
   createInitialBoardState,
   detectDeviceKind,
+  exportBoardPagePng,
   generateRoomCode,
   getOrCreatePeerId,
   getSavedPeerName,
@@ -183,6 +186,48 @@ export function RoughSheet({
     prevOpenRef.current = open;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  // Match iOS status bar to pure black OLED canvas when expanded in dark mode
+  useEffect(() => {
+    if (!open || !expanded || isLightTheme) return;
+    return setThemeColorMeta('#000000');
+  }, [open, expanded, isLightTheme]);
+
+  // Export/share local rough work as crisp PNG (iOS share sheet when available, else download)
+  const handleExportLocalPng = useCallback(async () => {
+    if (localElementsRef.current.length === 0) {
+      emitToast('Write something on the rough sheet first.', 'info');
+      return;
+    }
+    const snap = createInitialBoardState('ROUGH');
+    snap.theme = isLightTheme ? 'paper' : 'dark';
+    snap.pages[0].paper = paper as BoardPaper;
+    snap.pages[0].question = questionSnapshot;
+    snap.elements = localElementsRef.current;
+    const blob = await exportBoardPagePng(snap, 0);
+    if (!blob) {
+      emitToast('Could not export image.', 'warning');
+      return;
+    }
+    const fileName = `cgl-rough-${questionSnapshot?.questionNo ? `q${questionSnapshot.questionNo}` : Date.now()}.png`;
+    try {
+      const file = new File([blob], fileName, { type: 'image/png' });
+      const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean; share?: (d: { files: File[]; title?: string }) => Promise<void> };
+      if (nav.canShare?.({ files: [file] }) && nav.share) {
+        await nav.share({ files: [file], title: 'CGL-Buddy Rough Work' });
+        return;
+      }
+    } catch {
+      // user cancelled share sheet or unsupported — fall back to direct download
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    emitToast('Saved rough work PNG.', 'success');
+  }, [isLightTheme, paper, questionSnapshot]);
 
   // Auto-clear local Rough Sheet when moving to the next question while solving solo
   const activeQKey = questionSnapshot ? questionSnapshot.id || questionSnapshot.prompt.slice(0, 64) : '';
@@ -757,6 +802,7 @@ export function RoughSheet({
                       aria-label={t.label}
                       aria-pressed={on}
                       onClick={() => {
+                        hapticTap(6);
                         setLocalTool(t.id);
                         setDrawMoreOpen(false);
                       }}
@@ -936,6 +982,17 @@ export function RoughSheet({
                 title="Cycle paper background"
               >
                 {paper}
+              </button>
+              <button
+                type="button"
+                disabled={localElements.length === 0}
+                onClick={() => void handleExportLocalPng()}
+                aria-label="Save rough work PNG"
+                title="Save rough work as PNG"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md border disabled:opacity-35"
+                style={{ borderColor: borderCol, color: textCol }}
+              >
+                <Download className="h-3 w-3" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -1283,7 +1340,10 @@ export function RoughSheet({
                     <button
                       key={ps}
                       type="button"
-                      onClick={() => setPaper(ps)}
+                      onClick={() => {
+                        hapticTap(6);
+                        setPaper(ps);
+                      }}
                       className="flex-1 rounded-lg border py-1 text-[11px] font-semibold capitalize"
                       style={{
                         borderColor: on ? activeBg : borderCol,
@@ -1295,6 +1355,21 @@ export function RoughSheet({
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  disabled={localElements.length === 0}
+                  onClick={() => {
+                    hapticTap(8);
+                    setDrawMoreOpen(false);
+                    void handleExportLocalPng();
+                  }}
+                  aria-label="Save rough work PNG"
+                  className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold disabled:opacity-40"
+                  style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
+                >
+                  <Download className="h-3 w-3" aria-hidden="true" />
+                  Save
+                </button>
               </div>
             </div>
           </>

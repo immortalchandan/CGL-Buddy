@@ -1,14 +1,49 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
 import path from 'path';
+
+function getBuildMeta(): { sha: string; builtAt: string } {
+  let sha = '';
+  try {
+    sha = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+      .toString()
+      .trim();
+  } catch {
+    sha = '';
+  }
+  const builtAt = new Date().toISOString();
+  return { sha: sha || String(Date.now()).slice(-7), builtAt };
+}
+
+const BUILD_META = getBuildMeta();
+
+function cglVersionJsonPlugin(): Plugin {
+  return {
+    name: 'cgl-version-json',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify(BUILD_META),
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
+  define: {
+    __APP_BUILD_SHA__: JSON.stringify(BUILD_META.sha),
+    __APP_BUILD_TIME__: JSON.stringify(BUILD_META.builtAt),
+  },
   plugins: [
     react(),
     tailwindcss(),
+    cglVersionJsonPlugin(),
     VitePWA({
       registerType: 'prompt',
       manifest: false,

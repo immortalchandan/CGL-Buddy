@@ -24,8 +24,10 @@ import {
   fetchAllBankCounts,
   fetchTopicQuestions,
   getPatternStageIndex,
+  getPrefetchedQuantChapter,
   loadPinnacleBank,
 } from '@/lib/banks';
+import { hapticTap } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { RoughSheet } from '@/components/RoughSheet';
@@ -425,7 +427,13 @@ export function PracticePage() {
     try {
       const items = await queryClient.fetchQuery({
         queryKey: ['bank-topic', targetSubj, topic],
-        queryFn: () => fetchTopicQuestions(targetSubj, topic),
+        queryFn: () => {
+          if (targetSubj === 'Quant') {
+            const warm = getPrefetchedQuantChapter(topic);
+            if (warm && warm.length > 0) return Promise.resolve(warm);
+          }
+          return fetchTopicQuestions(targetSubj, topic);
+        },
         staleTime: 10 * 60_000,
       });
       if (!items.length) {
@@ -800,14 +808,28 @@ export function PracticePage() {
       picked !== null
         ? isCorrect && elapsed <= 25
           ? 'var(--success)'
-          : elapsed > 36
+          : elapsed > 45
+            ? 'var(--danger)'
+            : elapsed > 36
+              ? 'var(--warning)'
+              : 'var(--text-secondary)'
+        : elapsed > 45
+          ? 'var(--danger)'
+          : elapsed > 30
             ? 'var(--warning)'
-            : 'var(--text-secondary)'
-        : elapsed > 36
-          ? 'var(--warning)'
-          : elapsed > 25
-            ? 'var(--text-secondary)'
             : 'var(--success)';
+    const paceBg =
+      elapsed > 45
+        ? 'var(--danger-bg)'
+        : elapsed > 30
+          ? 'var(--warning-bg)'
+          : 'var(--success-bg)';
+    const paceBorder =
+      elapsed > 45
+        ? 'var(--danger-border, var(--border))'
+        : elapsed > 30
+          ? 'var(--warning-border, var(--border))'
+          : 'var(--success-border, var(--border))';
     // Rolling per-Type pace baseline for Smart Speed-Trap Alert
     const typePaceStats = (() => {
       if (!currentQ.pattern) return null;
@@ -895,13 +917,13 @@ export function PracticePage() {
 
           <div className="flex items-center gap-1.5">
             <span
-              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-bold tabular-nums transition-colors"
+              className="rounded-xl border px-2.5 py-1 font-mono text-[11.5px] font-bold tabular-nums transition-colors duration-300"
               style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--surface)',
+                borderColor: paceBorder,
+                backgroundColor: paceBg,
                 color: paceColor,
               }}
-              title="Time on this question (target <= 36s)"
+              title="Time on this question (emerald <=30s · amber 31-45s · red >45s)"
             >
               {elapsed.toFixed(0)}s
             </span>
@@ -1039,7 +1061,9 @@ export function PracticePage() {
           className={`mx-auto flex w-full max-w-[760px] flex-1 flex-col pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] sm:px-6 ${
             roughOpen
               ? 'justify-start pb-4 pt-2 md:justify-center md:pb-10 md:pt-3'
-              : 'justify-center pb-[max(5rem,calc(4.25rem+env(safe-area-inset-bottom)))] pt-2.5 md:pb-10 md:pt-3'
+              : recentDots.length > 0
+                ? 'justify-center pb-[max(6.5rem,calc(5.75rem+env(safe-area-inset-bottom)))] pt-2.5 md:pb-10 md:pt-3'
+                : 'justify-center pb-[max(5rem,calc(4.25rem+env(safe-area-inset-bottom)))] pt-2.5 md:pb-10 md:pt-3'
           }`}
         >
           <section
@@ -1152,7 +1176,10 @@ export function PracticePage() {
                     key={oi}
                     type="button"
                     disabled={picked !== null}
-                    onClick={() => handleAnswer(oi)}
+                    onClick={() => {
+                      hapticTap(6);
+                      handleAnswer(oi);
+                    }}
                     onContextMenu={(e) => {
                       if (picked !== null) return;
                       e.preventDefault();
@@ -1160,7 +1187,7 @@ export function PracticePage() {
                         prev.includes(oi) ? prev.filter((x) => x !== oi) : [...prev, oi]
                       );
                     }}
-                    className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-all ${
+                    className={`option-row group flex min-h-[54px] w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left text-[15px] transition-all active:scale-[0.985] ${
                       picked !== null && isRight
                         ? 'answer-pop'
                         : picked !== null && isSelected && !isRight
@@ -1336,7 +1363,7 @@ export function PracticePage() {
         {/* Sticky Slim Rhythm Rail (always visible even when solutions expand) */}
         {recentDots.length > 0 && (
           <footer
-            className="sticky bottom-0 z-10 flex items-center justify-center gap-1.5 border-t px-4 py-2"
+            className="sticky bottom-0 z-10 flex items-center justify-center gap-1.5 border-t px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg)',
@@ -1367,10 +1394,17 @@ export function PracticePage() {
         {!roughOpen && (
           <button
             type="button"
-            onClick={() => setRoughOpen(true)}
+            onClick={() => {
+              hapticTap(8);
+              setRoughOpen(true);
+            }}
             aria-label="Toggle rough sheet"
             aria-pressed={roughOpen}
-            className="fixed bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+0.25rem)] right-[max(1rem,env(safe-area-inset-right))] z-[60] inline-flex h-11 touch-manipulation items-center gap-2 rounded-full border px-4 text-xs font-bold shadow-xl backdrop-blur-xl transition-transform active:scale-95 md:hidden"
+            className={`fixed right-[max(1rem,env(safe-area-inset-right))] z-[60] inline-flex h-11 touch-manipulation items-center gap-2 rounded-full border px-4 text-xs font-bold shadow-xl backdrop-blur-xl transition-transform active:scale-95 md:hidden ${
+              recentDots.length > 0
+                ? 'bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+2.25rem)]'
+                : 'bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+0.25rem)]'
+            }`}
             style={{
               backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
               borderColor: 'var(--border-strong)',

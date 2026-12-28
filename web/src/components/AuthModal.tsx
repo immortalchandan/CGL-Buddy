@@ -3,7 +3,7 @@ import { Cloud, RefreshCw, X } from 'lucide-react';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
-import { forceRefreshApp } from '@/lib/appRefresh';
+import { forceRefreshApp, formatBuildLabel } from '@/lib/appRefresh';
 import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
 
 export function AuthModal() {
@@ -359,6 +359,9 @@ export function AuthModal() {
               <button type="button" disabled={busy} onClick={handleSignOut} className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold" style={{ color: 'var(--danger)' }}>
                 Sign Out
               </button>
+            </div>
+            <div className="text-center font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+              {formatBuildLabel()}
             </div>
           </div>
         ) : (

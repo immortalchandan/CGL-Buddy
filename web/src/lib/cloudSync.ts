@@ -66,18 +66,27 @@ export async function pullCloudProgress(): Promise<boolean> {
       const merged = mergeStates(local, remote);
       useAppStore.getState().applyMergedState(merged);
 
-      // Push merged result back if local device had ANY progress/reports/settings missing on remote
+      // Push merged union back if ANY merged collection contains items missing on remote
+      // (catches laptop + phone editing disjoint questions/friends simultaneously).
+      const mergedSolvedCount = Object.keys(merged.solvedById ?? {}).length;
+      const remoteSolvedCount = Object.keys(remote.solvedById ?? {}).length;
+      const mergedOwsCount = Object.keys(merged.owsProgress ?? {}).length;
+      const remoteOwsCount = Object.keys(remote.owsProgress ?? {}).length;
       const localHasMoreData =
         localCount > remoteCount ||
-        (local.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
-        Object.keys(local.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
-        Object.keys(local.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
-        Object.keys(local.customRotation?.qLastSeen ?? {}).length > Object.keys(remote.customRotation?.qLastSeen ?? {}).length ||
-        Object.keys(local.customRotation?.typeLastSeen ?? {}).length > Object.keys(remote.customRotation?.typeLastSeen ?? {}).length ||
-        Object.keys(local.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
+        mergedSolvedCount > remoteSolvedCount ||
+        mergedOwsCount > remoteOwsCount ||
+        (merged.mockHistory?.length ?? 0) > (remote.mockHistory?.length ?? 0) ||
+        Object.keys(merged.mockReports ?? {}).length > Object.keys(remote.mockReports ?? {}).length ||
+        Object.keys(merged.speedBests ?? {}).length > Object.keys(remote.speedBests ?? {}).length ||
+        Object.keys(merged.customRotation?.qLastSeen ?? {}).length > Object.keys(remote.customRotation?.qLastSeen ?? {}).length ||
+        Object.keys(merged.customRotation?.typeLastSeen ?? {}).length > Object.keys(remote.customRotation?.typeLastSeen ?? {}).length ||
+        Object.keys(merged.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
+        (merged.favoriteFriends?.length ?? 0) > (remote.favoriteFriends?.length ?? 0) ||
         (local.favoriteFriends?.length ?? 0) !== (remote.favoriteFriends?.length ?? 0) ||
-        (local.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
-        (local.shadows?.length ?? 0) > (remote.shadows?.length ?? 0) ||
+        (merged.pinnedFormulas?.length ?? 0) > (remote.pinnedFormulas?.length ?? 0) ||
+        (merged.shadows?.length ?? 0) > (remote.shadows?.length ?? 0) ||
+        Object.keys(merged.questionNotes ?? {}).length > Object.keys(remote.questionNotes ?? {}).length ||
         (local._updatedAt ?? 0) > (remote._updatedAt ?? 0);
       if (localHasMoreData) {
         await pushCloudProgress(true);

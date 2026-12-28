@@ -177,6 +177,21 @@ export function MockQuestionReviewer({
     return counts;
   }, [report.items, report.paper.pos, report.paper.neg, pickedTags, existingTags]);
 
+  // Top "Time Bleed" questions (wrong/skipped Qs burning >=60s — post-submit analysis ONLY, never during CBT)
+  const timeBleedItems = useMemo(() => {
+    const missPenalty = report.paper.pos + report.paper.neg;
+    const skipLoss = report.paper.pos;
+    return report.items
+      .map((it, idx) => {
+        const ok = it.userAns === it.question.ans;
+        const skipped = it.userAns === null;
+        return { it, idx, ok, skipped, lost: skipped ? skipLoss : missPenalty };
+      })
+      .filter((x) => !x.ok && x.it.timeSpent >= 60)
+      .sort((a, b) => b.it.timeSpent - a.it.timeSpent)
+      .slice(0, 3);
+  }, [report.items, report.paper.pos, report.paper.neg]);
+
   const filtered = useMemo(() => {
     return report.items
       .map((it, idx) => ({ it, idx }))
@@ -377,6 +392,38 @@ export function MockQuestionReviewer({
                 </button>
               );
             })()}
+          </div>
+        )}
+
+        {/* Post-Test Time Bleed Spotlight (top 3 wrong/skipped Qs >= 60s; never shown during CBT) */}
+        {timeBleedItems.length > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px]"
+            style={{
+              borderColor: 'var(--danger-border, var(--border))',
+              backgroundColor: 'var(--danger-bg)',
+            }}
+          >
+            <span className="inline-flex items-center gap-1 font-bold" style={{ color: 'var(--danger)' }}>
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              Time bleed:
+            </span>
+            {timeBleedItems.map(({ it, idx, skipped, lost }) => (
+              <button
+                key={it.question.id}
+                type="button"
+                onClick={() => jumpToGlobalIdx(idx)}
+                className="tabular-nums rounded-full border px-2.5 py-0.5 font-semibold transition-opacity hover:opacity-85"
+                style={{
+                  borderColor: it.timeSpent >= 90 ? 'var(--danger)' : 'var(--warning)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text)',
+                }}
+                title={`${it.question.topic} · ${skipped ? 'Skipped' : 'Wrong'} after ${it.timeSpent.toFixed(0)}s`}
+              >
+                Q{idx + 1} · {it.timeSpent.toFixed(0)}s {skipped ? 'skip' : 'wrong'} (−{lost.toFixed(1)})
+              </button>
+            ))}
           </div>
         )}
 

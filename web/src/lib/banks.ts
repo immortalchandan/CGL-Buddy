@@ -332,6 +332,41 @@ export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500)
   return fetchTopicQuestions('Quant', topic, maxRows);
 }
 
+const prefetchedTopics = new Set<string>();
+const prefetchedQuestionCache = new Map<string, PracticeQuestion[]>();
+
+/**
+ * Quietly warms active + next Quant chapter data when online & not in Data Saver mode.
+ * Zero UI impact — simply eliminates mid-session spinner latency on weak mobile networks.
+ */
+export function prefetchQuantChapter(topic: string): void {
+  const key = topic.trim();
+  if (!key || prefetchedTopics.has(key)) return;
+  if (typeof navigator === 'undefined' || !navigator.onLine) return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return;
+  prefetchedTopics.add(key);
+  const run = () => {
+    void fetchTopicQuestions('Quant', key)
+      .then((rows) => {
+        if (rows.length > 0) prefetchedQuestionCache.set(key, rows);
+      })
+      .catch(() => {
+        prefetchedTopics.delete(key);
+      });
+  };
+  const win = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+  if (typeof win.requestIdleCallback === 'function') {
+    win.requestIdleCallback(run, { timeout: 4000 });
+  } else {
+    window.setTimeout(run, 1500);
+  }
+}
+
+export function getPrefetchedQuantChapter(topic: string): PracticeQuestion[] | undefined {
+  return prefetchedQuestionCache.get(topic.trim());
+}
+
 /** Keyword search across live Supabase question bank (used by Vault Aditya Ranjan / Global Search). */
 export async function searchRemoteQuestions(opts: {
   query: string;

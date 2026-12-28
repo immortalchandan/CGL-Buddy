@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw } from 'lucide-react';
 import { forceRefreshApp } from '@/lib/appRefresh';
+import { prefetchQuantChapter } from '@/lib/banks';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { useOnlineFriendsStore } from '@/lib/friendInvites';
@@ -174,12 +175,24 @@ export function Dashboard() {
   const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
   const mocksUnlocked = qPlan.masteredCount >= Math.ceil(qPlan.totalChapters * 0.5);
 
+  // Quietly prefetch active + next Quant chapter in background when online (skips Data Saver).
+  useEffect(() => {
+    const activeTopic = qPlan.activeChapter?.topic;
+    if (activeTopic) prefetchQuantChapter(activeTopic);
+    const activeIdx = qPlan.allChapters.findIndex((c) => c.topic === activeTopic);
+    if (activeIdx >= 0) {
+      const next = qPlan.allChapters.slice(activeIdx + 1).find((c) => !c.isMastered);
+      if (next?.topic) prefetchQuantChapter(next.topic);
+    }
+  }, [qPlan.activeChapter?.topic, qPlan.allChapters]);
+
   const steps = [
     ...(qPlan.activeChapter
       ? [
           {
             title: `Quant · ${qPlan.activeChapter.topic}`,
             meta: `Due ${formatShortDate(qPlan.activeChapter.deadlineDate)} · ${qPlan.activeChapter.solvedQs}/${qPlan.activeChapter.totalQs} Qs · target ${qPlan.dailyMissionQs} Qs today`,
+            progressPct: Math.min(100, Math.round((qPlan.activeChapter.solvedQs / Math.max(1, qPlan.activeChapter.totalQs)) * 100)),
             done: qPlan.activeChapter.isMastered || solvedToday >= qPlan.dailyMissionQs,
             cta: solvedToday >= qPlan.dailyMissionQs ? 'More Qs' : 'Practice',
             to: `/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}`,
@@ -339,8 +352,6 @@ export function Dashboard() {
               <span className="ml-1">to SSC CGL</span>
             </span>
             <span className="hidden opacity-40 sm:inline">·</span>
-            <span>{tierMode === 'T2' ? 'Tier-2 mode' : 'Tier-1 mode'}</span>
-            <span className="hidden opacity-40 sm:inline">·</span>
             <span
               title={streakFreezeCount > 0 ? `${streakFreezeCount} streak freeze(s) ready` : 'Reach 50 Qs/day to earn a freeze'}
             >
@@ -355,10 +366,9 @@ export function Dashboard() {
             onClick={() => void forceRefreshApp()}
             title="Refresh app & pull latest updates"
             aria-label="Refresh app"
-            className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold"
+            className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-full"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sm:hidden">Refresh</span>
           </button>
           <div
             className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 sm:inline-flex"
@@ -603,13 +613,21 @@ export function Dashboard() {
                       >
                         {s.done && <Check className="h-3 w-3" />}
                       </span>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <div className="text-[13.5px] font-semibold leading-snug">
                           {s.title}
                         </div>
-                        <div className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="mt-0.5 text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                           {s.meta}
                         </div>
+                        {'progressPct' in s && typeof s.progressPct === 'number' && (
+                          <div className="mt-1.5 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                            <div
+                              className="h-full rounded-full transition-[width] duration-500"
+                              style={{ width: `${s.progressPct}%`, backgroundColor: s.done ? 'var(--success)' : 'var(--accent)' }}
+                            />
+                          </div>
+                        )}
                       </div>
                     </div>
                     <button

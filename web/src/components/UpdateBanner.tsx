@@ -1,25 +1,31 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { forceRefreshApp } from '@/lib/appRefresh';
+import { forceRefreshApp, isUpdateAvailableOnServer } from '@/lib/appRefresh';
 
 export function UpdateBanner() {
   const regRef = useRef<ServiceWorkerRegistration | null>(null);
+  const [serverUpdate, setServerUpdate] = useState(false);
+  const [updating, setUpdating] = useState(false);
+
   const {
     needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_swUrl, reg) {
       regRef.current = reg ?? null;
     },
   });
 
-  // Check for newly deployed updates whenever iPhone/Android Home Screen app comes back to foreground
+  // Check both SW update AND no-store version.json whenever Home Screen shortcut wakes up.
   useEffect(() => {
+    let alive = true;
     const checkUpdate = () => {
-      if (navigator.onLine) {
-        void regRef.current?.update().catch(() => undefined);
-      }
+      if (!navigator.onLine) return;
+      void regRef.current?.update().catch(() => undefined);
+      void isUpdateAvailableOnServer().then((hasNew) => {
+        if (alive && hasNew) setServerUpdate(true);
+      });
     };
+    checkUpdate();
     const onVis = () => {
       if (document.visibilityState === 'visible') checkUpdate();
     };
@@ -28,6 +34,7 @@ export function UpdateBanner() {
     window.addEventListener('online', checkUpdate);
     const id = window.setInterval(checkUpdate, 5 * 60 * 1000);
     return () => {
+      alive = false;
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('focus', checkUpdate);
       window.removeEventListener('online', checkUpdate);
@@ -35,7 +42,7 @@ export function UpdateBanner() {
     };
   }, []);
 
-  if (!needRefresh) return null;
+  if (!needRefresh && !serverUpdate) return null;
 
   return (
     <div
@@ -48,21 +55,28 @@ export function UpdateBanner() {
       role="status"
       aria-live="polite"
     >
-      <span className="font-semibold">New update ready</span>
+      <span className="font-semibold">
+        {updating ? 'Updating to latest…' : 'New update ready'}
+      </span>
       <div className="flex items-center gap-1.5">
         <button
           type="button"
+          disabled={updating}
           onClick={() => {
-            void updateServiceWorker(true).catch(() => void forceRefreshApp());
-            window.setTimeout(() => void forceRefreshApp(), 1500);
+            setUpdating(true);
+            void forceRefreshApp();
           }}
-          className="btn-cta px-2.5 py-1 text-[11.5px] font-semibold"
+          className="btn-cta px-2.5 py-1 text-[11.5px] font-semibold disabled:opacity-70"
         >
-          Refresh
+          {updating ? 'Refreshing…' : 'Refresh'}
         </button>
         <button
           type="button"
-          onClick={() => setNeedRefresh(false)}
+          disabled={updating}
+          onClick={() => {
+            setNeedRefresh(false);
+            setServerUpdate(false);
+          }}
           className="btn-ghost px-2 py-1 text-[11.5px]"
         >
           Later

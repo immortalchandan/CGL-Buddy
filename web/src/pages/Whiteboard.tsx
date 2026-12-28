@@ -38,6 +38,7 @@ import {
 import { BoardShareModal } from '@/components/BoardQrModal';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
 import { emitToast } from '@/components/ToastHost';
+import { setThemeColorMeta } from '@/lib/appRefresh';
 import { pushCloudProgress } from '@/lib/cloudSync';
 import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { renderMathText } from '@/lib/mathFormat';
@@ -343,6 +344,11 @@ function ActiveWhiteboardRoom({
   const remoteVanishClearTimerRef = useRef<number | null>(null);
 
   const penPalette = board.theme === 'dark' ? BOARD_PALETTE_DARK : BOARD_PALETTE_LIGHT;
+
+  // Edge-to-edge OLED status bar match on iPhone 16 Pro Max / Android PWAs
+  useEffect(() => {
+    return setThemeColorMeta(board.theme === 'dark' ? '#000000' : '#e2e8f0');
+  }, [board.theme]);
   const isHighlighter = tool === 'highlighter';
   const activePalette = isHighlighter ? HIGHLIGHTER_PALETTE : penPalette;
   const activeColorIdx = isHighlighter ? hlIdx : inkIdx;

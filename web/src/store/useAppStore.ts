@@ -422,7 +422,11 @@ export function mergeStates(
     rem.totalSolved,
     Object.keys(solvedById).length
   );
-  const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect);
+  const uniqueSolvedCorrect = Object.values(solvedById).reduce(
+    (sum, rec) => sum + (rec && (rec.ok === true || rec.ok === 1) ? 1 : 0),
+    0
+  );
+  const totalCorrect = Math.max(local.totalCorrect, rem.totalCorrect, uniqueSolvedCorrect);
 
   const favMap = new Map<string, FavoriteFriend>();
   for (const f of [...(local.favoriteFriends ?? []), ...(rem.favoriteFriends ?? [])]) {
