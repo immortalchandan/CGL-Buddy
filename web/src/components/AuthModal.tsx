@@ -144,7 +144,7 @@ export function AuthModal() {
     e.preventDefault();
     const cleanName = nameInput.trim().slice(0, 24);
     if (mode === 'signup' && cleanName.length < 2) {
-      setStatus('Choose a username (2–24 characters) for leaderboards.');
+      setStatus('Enter your name (2–24 characters).');
       return;
     }
     if (!email.trim() || password.length < 6) {
@@ -229,7 +229,7 @@ export function AuthModal() {
       className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label={usernamePromptOpen && !authOpen ? 'Set Your Username' : session ? 'Account' : 'Sign In'}
+      aria-label={usernamePromptOpen && !authOpen ? 'Set Your Name' : session ? 'Account' : 'Sign In'}
       onClick={closeAll}
     >
       <div
@@ -249,7 +249,7 @@ export function AuthModal() {
             </span>
             <h2 className="text-base font-bold tracking-tight">
               {usernamePromptOpen && !authOpen
-                ? 'Set Your Username'
+                ? 'Set Your Name'
                 : session
                   ? 'Account'
                   : mode === 'signin'
@@ -270,18 +270,18 @@ export function AuthModal() {
         {usernamePromptOpen && !authOpen ? (
           <div className="space-y-4">
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Your account doesn&apos;t have a username yet. Pick one to appear cleanly on Daily Ranked Papers and leaderboards.
+              Your account doesn&apos;t have a name yet. Enter yours to appear on leaderboards and live whiteboards.
             </p>
             <div>
               <label htmlFor="v2-prompt-uname" className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Username (2–24 characters)
+                Name (2–24 characters)
               </label>
               <input
                 id="v2-prompt-uname"
                 type="text"
                 maxLength={24}
-                className="input-studio w-full px-3 py-2 text-sm"
-                placeholder="e.g. Rahul_CGL27"
+                className="input-studio w-full px-3 py-2 text-base sm:text-sm"
+                placeholder="Enter your name"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 autoFocus
@@ -293,7 +293,7 @@ export function AuthModal() {
                 Later
               </button>
               <button type="button" disabled={busy} onClick={saveUsernameOnly} className="btn-cta rounded-lg px-4 py-2 text-xs font-semibold">
-                Save Username
+                Save Name
               </button>
             </div>
           </div>
@@ -332,15 +332,15 @@ export function AuthModal() {
             </div>
             <div>
               <label htmlFor="v2-signed-uname" className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Leaderboard Username
+                Name
               </label>
               <div className="flex gap-2">
                 <input
                   id="v2-signed-uname"
                   type="text"
                   maxLength={24}
-                  className="input-studio min-w-0 flex-1 px-3 py-2 text-sm"
-                  placeholder="Choose your username"
+                  className="input-studio min-w-0 flex-1 px-3 py-2 text-base sm:text-sm"
+                  placeholder="Enter your name"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                 />
@@ -388,14 +388,14 @@ export function AuthModal() {
 
             <div>
               <label htmlFor="v2-auth-uname" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Username {mode === 'signin' ? '(optional)' : '(for leaderboards)'}
+                Name {mode === 'signin' ? '(optional)' : ''}
               </label>
               <input
                 id="v2-auth-uname"
                 type="text"
                 maxLength={24}
-                className="input-studio w-full px-3 py-2 text-sm"
-                placeholder="e.g. Rahul_CGL27"
+                className="input-studio w-full px-3 py-2 text-base sm:text-sm"
+                placeholder="Enter your name"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />

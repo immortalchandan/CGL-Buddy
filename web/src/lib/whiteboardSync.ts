@@ -258,15 +258,17 @@ export function getOrCreatePeerId(): string {
   }
 }
 
-export function getSavedPeerName(fallback?: string): string {
+export function getSavedPeerName(accountName?: string): string {
+  // Always prefer the signed-in account name by default for cursor labels
+  const acct = (accountName ?? '').trim();
+  if (acct && acct.toLowerCase() !== 'aspirant') {
+    return acct.slice(0, 24);
+  }
   try {
     const saved = localStorage.getItem(PEER_NAME_KEY);
-    if (saved && saved.trim()) return saved.trim().slice(0, 24);
+    if (saved && saved.trim() && !/^Guest-\d+$/i.test(saved.trim())) return saved.trim().slice(0, 24);
   } catch {
     // ignore
-  }
-  if (fallback && fallback.trim() && fallback.trim().toLowerCase() !== 'aspirant') {
-    return fallback.trim().slice(0, 24);
   }
   return `Guest-${Math.floor(100 + Math.random() * 900)}`;
 }

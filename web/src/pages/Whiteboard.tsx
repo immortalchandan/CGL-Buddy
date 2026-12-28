@@ -86,7 +86,13 @@ export function WhiteboardPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const roomParam = sanitizeRoomCode(params.get('room'));
-  const { hunterName } = useAppStore();
+  const { hunterName, session } = useAppStore();
+  const accountDisplayName =
+    hunterName && hunterName !== 'Aspirant'
+      ? hunterName
+      : session?.email
+        ? session.email.split('@')[0]
+        : '';
 
   // Lobby state when no ?room= param
   const [joinCode, setJoinCode] = useState('');
@@ -242,7 +248,7 @@ export function WhiteboardPage() {
   return (
     <ActiveWhiteboardRoom
       roomId={roomParam}
-      defaultName={hunterName}
+      defaultName={accountDisplayName}
       onExit={() => navigate(-1)}
       onSwitchLobby={() => setParams({})}
     />
@@ -263,6 +269,17 @@ function ActiveWhiteboardRoom({
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
   const [peerName, setPeerName] = useState(() => getSavedPeerName(defaultName));
+  const customCursorEditedRef = useRef(false);
+
+  // Keep whiteboard cursor name synced to signed-in account name unless user manually edited it here
+  useEffect(() => {
+    if (customCursorEditedRef.current) return;
+    const acct = (defaultName || '').trim();
+    if (acct && acct.toLowerCase() !== 'aspirant' && acct !== peerName) {
+      setPeerName(acct.slice(0, 24));
+      clientRef.current?.updatePeerMeta(acct.slice(0, 24));
+    }
+  }, [defaultName, peerName]);
 
   // Initial board state from local cache if available
   const [board, setBoard] = useState<BoardStateSnapshot>(() => {
@@ -815,6 +832,7 @@ function ActiveWhiteboardRoom({
   };
 
   const handleChangeName = (name: string) => {
+    customCursorEditedRef.current = true;
     setPeerName(name);
     savePeerName(name);
     clientRef.current?.updatePeerMeta(name);
