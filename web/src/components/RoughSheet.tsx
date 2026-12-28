@@ -9,6 +9,7 @@ import {
   Highlighter,
   Maximize2,
   Minimize2,
+  MoreHorizontal,
   PenTool,
   QrCode,
   Send,
@@ -120,6 +121,7 @@ export function RoughSheet({
   const [localFitSignal, setLocalFitSignal] = useState(0);
   const [localResetSignal, setLocalResetSignal] = useState(0);
   const [localZoom, setLocalZoom] = useState(1);
+  const [drawMoreOpen, setDrawMoreOpen] = useState(false);
   const localElementsRef = useRef<BoardElement[]>([]);
   localElementsRef.current = localElements;
   const localUndoRef = useRef<Array<{ kind: 'add'; el: BoardElement } | { kind: 'del'; els: BoardElement[] }>>([]);
@@ -170,6 +172,7 @@ export function RoughSheet({
     if (open && !prevOpenRef.current) {
       setLocalTool('pen');
       setLiveTool('pen');
+      setDrawMoreOpen(false);
       if (!externalInvite) {
         const hasRemotePeer = livePeers.some((p) => p.peerId !== peerId);
         setMode(hasRemotePeer ? 'live' : 'draw');
@@ -360,6 +363,7 @@ export function RoughSheet({
   }, [liveRoomId]);
 
   const startLivePairing = () => {
+    setDrawMoreOpen(false);
     setMode('live');
     if (!liveRoomId) {
       setLiveRoomId(generateRoomCode());
@@ -647,6 +651,7 @@ export function RoughSheet({
             <button
               type="button"
               onClick={() => {
+                setDrawMoreOpen(false);
                 setMode('type');
               }}
               aria-pressed={mode === 'type'}
@@ -683,7 +688,7 @@ export function RoughSheet({
             onClick={() => setPeek((v) => !v)}
             aria-pressed={peek}
             title="Toggle translucent Peek mode"
-            className="rounded-md border px-2 py-1 text-[10.5px] font-semibold"
+            className="hidden rounded-md border px-2 py-1 text-[10.5px] font-semibold sm:inline-flex"
             style={{
               borderColor: peek ? activeBg : borderCol,
               backgroundColor: peek ? (forceLight ? '#dbeafe' : 'var(--accent-bg)') : chipBg,
@@ -723,7 +728,98 @@ export function RoughSheet({
       >
         {mode === 'draw' ? (
           <>
-            <div className="flex shrink-0 items-center gap-1">
+            {/* Mobile Clean Handy Strip (<640px): ONLY Pen · Erase · Explain · Undo · Clear · More */}
+            <div className="flex w-full items-center justify-between gap-1.5 sm:hidden">
+              <div className="flex items-center gap-1.5">
+                {(
+                  [
+                    { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
+                    { id: 'eraser', label: 'Erase', icon: Eraser, accent: activeBg },
+                    { id: 'laser', label: 'Explain', icon: Sparkles, accent: '#ff1900' },
+                  ] as const
+                ).map((t) => {
+                  const on = localTool === t.id;
+                  const tinted = t.id === 'laser';
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      aria-label={t.label}
+                      aria-pressed={on}
+                      onClick={() => {
+                        setLocalTool(t.id);
+                        setDrawMoreOpen(false);
+                      }}
+                      className="relative inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold transition-transform active:scale-95"
+                      style={{
+                        borderColor: on ? t.accent : borderCol,
+                        backgroundColor: on ? t.accent : surfaceBg,
+                        color: on ? '#fff' : tinted ? t.accent : textCol,
+                      }}
+                    >
+                      <t.icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{t.label}</span>
+                      {t.id === 'pen' && !on && (
+                        <span
+                          className="h-2 w-2 rounded-full ring-1 ring-white/70"
+                          style={{ backgroundColor: inks[inkIdx % inks.length] }}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={undoCount === 0}
+                  onClick={handleUndo}
+                  aria-label="Undo stroke"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border disabled:opacity-35"
+                  style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: textCol }}
+                >
+                  <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Clear sheet"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+                  style={{ borderColor: borderCol, backgroundColor: surfaceBg, color: forceLight ? '#dc2626' : 'var(--danger)' }}
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrawMoreOpen((v) => !v)}
+                  aria-label="More rough sheet tools"
+                  aria-expanded={drawMoreOpen}
+                  className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+                  style={{
+                    borderColor: drawMoreOpen || localTool === 'highlighter' || localTool === 'pan' ? activeBg : borderCol,
+                    backgroundColor: drawMoreOpen ? activeBg : surfaceBg,
+                    color: drawMoreOpen ? '#fff' : textCol,
+                  }}
+                >
+                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                  <span
+                    className="absolute bottom-1 right-1 h-2 w-2 rounded-full ring-1 ring-white/80"
+                    style={{
+                      backgroundColor:
+                        localTool === 'highlighter'
+                          ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length]
+                          : inks[inkIdx % inks.length],
+                    }}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* Tablet & Desktop Full Toolbar (>=640px) */}
+            <div className="hidden shrink-0 items-center gap-1 sm:flex">
               {(
                 [
                   { id: 'pen', label: 'Pen', icon: PenTool, accent: activeBg },
@@ -803,7 +899,7 @@ export function RoughSheet({
               })}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="hidden shrink-0 items-center gap-1 sm:flex">
               <button
                 type="button"
                 onClick={() => setLocalResetSignal((n) => n + 1)}
@@ -1102,6 +1198,157 @@ export function RoughSheet({
 
       {/* Surface Area — Infinite 1:1 Vector Canvas for BOTH local Draw and Live Phone/Collab */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
+        {mode === 'draw' && drawMoreOpen && (
+          <>
+            <div
+              className="absolute inset-0 z-20 sm:hidden"
+              onClick={() => setDrawMoreOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute left-2.5 right-2.5 top-2 z-30 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl sm:hidden"
+              style={{
+                backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface) 95%, transparent)',
+                borderColor: borderCol,
+              }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalTool('highlighter');
+                      setDrawMoreOpen(false);
+                    }}
+                    aria-pressed={localTool === 'highlighter'}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
+                    style={{
+                      borderColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : borderCol,
+                      backgroundColor: localTool === 'highlighter' ? HIGHLIGHTER_PALETTE[localHlIdx % HIGHLIGHTER_PALETTE.length] : chipBg,
+                      color: localTool === 'highlighter' ? '#fff' : textCol,
+                    }}
+                  >
+                    <Highlighter className="h-3.5 w-3.5" aria-hidden="true" />
+                    Mark
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalTool('pan');
+                      setDrawMoreOpen(false);
+                    }}
+                    aria-pressed={localTool === 'pan'}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold"
+                    style={{
+                      borderColor: localTool === 'pan' ? activeBg : borderCol,
+                      backgroundColor: localTool === 'pan' ? activeBg : chipBg,
+                      color: localTool === 'pan' ? '#fff' : textCol,
+                    }}
+                  >
+                    <Hand className="h-3.5 w-3.5" aria-hidden="true" />
+                    Pan
+                  </button>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalResetSignal((n) => n + 1);
+                      setDrawMoreOpen(false);
+                    }}
+                    className="rounded-lg border px-2 py-1 text-[10.5px] font-bold tabular-nums"
+                    style={{ borderColor: borderCol, backgroundColor: chipBg, color: mutedCol }}
+                  >
+                    {Math.round(localZoom * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalFitSignal((n) => n + 1);
+                      setDrawMoreOpen(false);
+                    }}
+                    className="rounded-lg border px-2.5 py-1 text-[10.5px] font-bold"
+                    style={{ borderColor: borderCol, backgroundColor: chipBg, color: textCol }}
+                  >
+                    Fit
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {(localTool === 'highlighter' ? HIGHLIGHTER_PALETTE.slice(0, 4) : inks).map((c, idx) => {
+                    const selected =
+                      localTool === 'highlighter'
+                        ? localHlIdx === idx
+                        : localTool !== 'eraser' && localTool !== 'pan' && localTool !== 'laser' && inkIdx === idx;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        aria-label={`Color ${idx + 1}`}
+                        onClick={() => {
+                          if (localTool === 'highlighter') setLocalHlIdx(idx);
+                          else {
+                            setInkIdx(idx);
+                            if (localTool === 'eraser' || localTool === 'pan' || localTool === 'laser') setLocalTool('pen');
+                          }
+                        }}
+                        className="h-7 w-7 rounded-full border-2 transition-transform"
+                        style={{
+                          backgroundColor: c,
+                          borderColor: selected ? activeBg : borderCol,
+                          transform: selected ? 'scale(1.14)' : undefined,
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-1">
+                  {PEN_WIDTHS.map((w) => {
+                    const on = penWidth === w;
+                    return (
+                      <button
+                        key={w}
+                        type="button"
+                        aria-label={`Width ${w}`}
+                        onClick={() => setPenWidth(w)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+                        style={{
+                          borderColor: on ? activeBg : borderCol,
+                          backgroundColor: on ? (forceLight ? '#dbeafe' : 'var(--accent-bg)') : chipBg,
+                        }}
+                      >
+                        <span className="rounded-full" style={{ width: w + 4, height: w + 4, backgroundColor: textCol }} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 border-t pt-2" style={{ borderColor: borderCol }}>
+                {(['grid', 'dots', 'blank'] as const).map((ps) => {
+                  const on = paper === ps;
+                  return (
+                    <button
+                      key={ps}
+                      type="button"
+                      onClick={() => setPaper(ps)}
+                      className="flex-1 rounded-lg border py-1 text-[11px] font-semibold capitalize"
+                      style={{
+                        borderColor: on ? activeBg : borderCol,
+                        backgroundColor: on ? activeBg : chipBg,
+                        color: on ? '#fff' : textCol,
+                      }}
+                    >
+                      {ps}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        )}
         {mode === 'draw' ? (
           <WhiteboardCanvas
             pageIdx={0}
