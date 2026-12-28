@@ -18,6 +18,7 @@ const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: numb
 type RivalSort = 'chapter' | 'today' | 'streak';
 
 function relTime(ts: number): string {
+  if (!Number.isFinite(ts) || ts <= 0) return '';
   const diffMin = Math.max(0, Math.round((Date.now() - ts) / 60000));
   if (diffMin < 1) return 'just now';
   if (diffMin < 60) return `${diffMin}m ago`;
@@ -68,7 +69,9 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
   };
 
   const rows = useMemo(() => {
-    const others = Object.values(knownPulsesById).filter((p) => p.userId !== (session?.userId ?? 'me'));
+    const others = Object.values(knownPulsesById ?? {}).filter(
+      (p) => p && typeof p.userId === 'string' && p.userId !== (session?.userId ?? 'me')
+    );
     const all = [myRow, ...others];
     all.sort((a, b) => {
       if (sortBy === 'today') return (b.todaySolved ?? 0) - (a.todaySolved ?? 0);
@@ -105,8 +108,9 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
     return `Tied with ${topOther.name} (${myVal} ${unit}) — take the lead next!`;
   }, [others, sortBy, myRow, session]);
 
-  const favSet = new Set(favoriteFriends.map((f) => f.userId));
-  const myDisplayName = hunterName && hunterName !== 'Aspirant' ? hunterName : session?.email.split('@')[0] || 'Friend';
+  const favSet = new Set((Array.isArray(favoriteFriends) ? favoriteFriends : EMPTY_FRIENDS).map((f) => f.userId));
+  const myDisplayName =
+    hunterName && hunterName !== 'Aspirant' ? hunterName : session?.email?.split('@')[0] || 'Friend';
 
   return (
     <section className="studio-card overflow-hidden">
@@ -169,10 +173,11 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
           const isMe = r.userId === myRow.userId;
           const isOnline = isMe || Boolean(onlineById[r.userId]);
           const isFav = favSet.has(r.userId);
-          const barPct =
+          const rawBarPct =
             sortBy === 'chapter'
-              ? Math.min(100, Math.max(0, r.chPct ?? 0))
-              : Math.min(100, Math.round((((sortBy === 'today' ? r.todaySolved : r.streak) ?? 0) / maxVal) * 100));
+              ? Number(r.chPct) || 0
+              : Math.round(((Number(sortBy === 'today' ? r.todaySolved : r.streak) || 0) / maxVal) * 100);
+          const barPct = Number.isFinite(rawBarPct) ? Math.min(100, Math.max(0, rawBarPct)) : 0;
 
           const primaryStat =
             sortBy === 'today'

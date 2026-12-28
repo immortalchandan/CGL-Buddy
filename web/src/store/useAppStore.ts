@@ -194,6 +194,16 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       parsed.patternStats && typeof parsed.patternStats === 'object' ? parsed.patternStats : {},
     owsProgress:
       parsed.owsProgress && typeof parsed.owsProgress === 'object' ? parsed.owsProgress : {},
+    favoriteFriends: Array.isArray(parsed.favoriteFriends)
+      ? parsed.favoriteFriends
+          .filter((f): f is FavoriteFriend => Boolean(f && typeof f.userId === 'string' && f.userId.trim()))
+          .map((f) => ({
+            userId: String(f.userId).trim().slice(0, 80),
+            name: String(f.name || 'Friend').trim().slice(0, 24) || 'Friend',
+            addedAt: Number.isFinite(Number(f.addedAt)) ? Number(f.addedAt) : Date.now(),
+          }))
+          .slice(0, 50)
+      : [],
     gymBestQpm: Math.max(0, Number(parsed.gymBestQpm) || 0),
   };
   return merged;

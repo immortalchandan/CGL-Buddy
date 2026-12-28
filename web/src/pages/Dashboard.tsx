@@ -155,9 +155,11 @@ export function Dashboard() {
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
   const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
   const topRival = useMemo(() => {
-    const others = Object.values(knownPulsesById).filter((p) => p.userId !== (session?.userId ?? 'me'));
+    const others = Object.values(knownPulsesById ?? {}).filter(
+      (p) => p && typeof p.userId === 'string' && p.userId !== (session?.userId ?? 'me')
+    );
     if (others.length === 0) return null;
-    return others.sort((a, b) => (b.todaySolved ?? 0) - (a.todaySolved ?? 0))[0];
+    return others.sort((a, b) => (Number(b.todaySolved) || 0) - (Number(a.todaySolved) || 0))[0];
   }, [knownPulsesById, session?.userId]);
 
   const dueRetention = retention.primaryDue;

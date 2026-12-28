@@ -184,10 +184,7 @@ export function AuthModal() {
       return;
     }
     const metaName = String(data.user?.user_metadata?.display_name ?? '').trim();
-    if (cleanName.length >= 2) {
-      setUsername(cleanName);
-      await supabase.auth.updateUser({ data: { display_name: cleanName } });
-    } else if (metaName.length >= 2) {
+    if (metaName.length >= 2) {
       setUsername(metaName);
     } else {
       setAuthOpen(false);
@@ -386,20 +383,23 @@ export function AuthModal() {
               ))}
             </div>
 
-            <div>
-              <label htmlFor="v2-auth-uname" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-                Name {mode === 'signin' ? '(optional)' : ''}
-              </label>
-              <input
-                id="v2-auth-uname"
-                type="text"
-                maxLength={24}
-                className="input-studio w-full px-3 py-2 text-base sm:text-sm"
-                placeholder="Enter your name"
-                value={nameInput}
-                onChange={(e) => setNameInput(e.target.value)}
-              />
-            </div>
+            {mode === 'signup' && (
+              <div>
+                <label htmlFor="v2-auth-uname" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  Name
+                </label>
+                <input
+                  id="v2-auth-uname"
+                  type="text"
+                  required
+                  maxLength={24}
+                  className="input-studio w-full px-3 py-2 text-base sm:text-sm"
+                  placeholder="Enter your name"
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                />
+              </div>
+            )}
 
             <div>
               <label htmlFor="v2-auth-email" className="mb-1 block text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
@@ -409,7 +409,7 @@ export function AuthModal() {
                 id="v2-auth-email"
                 type="email"
                 required
-                className="input-studio w-full px-3 py-2 text-sm"
+                className="input-studio w-full px-3 py-2 text-base sm:text-sm"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -425,7 +425,7 @@ export function AuthModal() {
                 type="password"
                 required
                 minLength={6}
-                className="input-studio w-full px-3 py-2 text-sm"
+                className="input-studio w-full px-3 py-2 text-base sm:text-sm"
                 placeholder="Minimum 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

@@ -31,15 +31,41 @@ export type StudyNudgeKind = 'fire' | 'catchup' | 'gg';
 const PULSE_CACHE_KEY = 'cgl_peer_pulses_v1';
 const PULSE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
+function sanitizePulseEntry(raw: unknown): OnlineFriendEntry | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const v = raw as Record<string, unknown>;
+  const userId = typeof v.userId === 'string' ? v.userId.trim() : '';
+  if (!userId) return null;
+  const num = (x: unknown): number | undefined => {
+    const n = Number(x);
+    return Number.isFinite(n) && n >= 0 ? n : undefined;
+  };
+  return {
+    userId: userId.slice(0, 80),
+    name: typeof v.name === 'string' && v.name.trim() ? v.name.trim().slice(0, 24) : 'Friend',
+    activeChapter: typeof v.activeChapter === 'string' && v.activeChapter.trim() ? v.activeChapter.trim().slice(0, 48) : undefined,
+    chSolved: num(v.chSolved),
+    chTotal: num(v.chTotal),
+    chPct: num(v.chPct),
+    todaySolved: num(v.todaySolved),
+    totalSolved: num(v.totalSolved),
+    masteredCount: num(v.masteredCount),
+    streak: num(v.streak),
+    ts: Number.isFinite(Number(v.ts)) ? Number(v.ts) : 0,
+  };
+}
+
 function readCachedPulses(): Record<string, OnlineFriendEntry> {
   try {
     const raw = localStorage.getItem(PULSE_CACHE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, OnlineFriendEntry>;
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     const now = Date.now();
     const out: Record<string, OnlineFriendEntry> = {};
-    for (const [k, v] of Object.entries(parsed)) {
-      if (v && v.userId && now - (Number(v.ts) || 0) < PULSE_TTL_MS) {
+    for (const [k, rawEntry] of Object.entries(parsed as Record<string, unknown>)) {
+      const v = sanitizePulseEntry(rawEntry);
+      if (v && now - v.ts < PULSE_TTL_MS) {
         out[k] = v;
       }
     }

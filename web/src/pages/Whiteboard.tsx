@@ -105,7 +105,9 @@ export function WhiteboardPage() {
     };
     const joinExisting = (e: React.FormEvent) => {
       e.preventDefault();
-      const code = sanitizeRoomCode(joinCode);
+      const raw = joinCode.trim();
+      const urlMatch = raw.match(/[?&]room=([A-Za-z0-9]{4,12})/);
+      const code = sanitizeRoomCode(urlMatch ? urlMatch[1] : raw);
       if (code.length < 4) {
         emitToast('Enter a 4–12 character room code.', 'warning');
         return;
@@ -190,9 +192,17 @@ export function WhiteboardPage() {
                 <input
                   type="text"
                   value={joinCode}
-                  onChange={(e) => setJoinCode(sanitizeRoomCode(e.target.value))}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    const urlMatch = val.match(/[?&]room=([A-Za-z0-9]{4,12})/);
+                    setJoinCode(urlMatch ? sanitizeRoomCode(urlMatch[1]) : sanitizeRoomCode(val));
+                  }}
                   placeholder="e.g. K7M9QX"
                   aria-label="Room code"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="go"
                   className="input-studio min-w-0 flex-1 px-3 py-2 font-mono text-base font-bold tracking-widest uppercase sm:text-sm"
                 />
                 <button type="submit" className="btn-cta shrink-0 px-4 py-2 text-xs font-semibold">
