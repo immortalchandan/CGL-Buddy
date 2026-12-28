@@ -154,6 +154,7 @@ export function RoughSheet({
   const prevSoloQKeyRef = useRef<string>('');
   const handledExternalInviteSeqRef = useRef<number>(0);
   const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
+  const remoteVanishClearTimerRef = useRef<number | null>(null);
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
 
@@ -294,7 +295,13 @@ export function RoughSheet({
               : prev
           );
         },
-        onVanishStart: (v) => setRemoteVanish((p) => ({ ...p, [v.id]: v })),
+        onVanishStart: (v) => {
+          if (remoteVanishClearTimerRef.current) {
+            window.clearTimeout(remoteVanishClearTimerRef.current);
+            remoteVanishClearTimerRef.current = null;
+          }
+          setRemoteVanish((p) => ({ ...p, [v.id]: v }));
+        },
         onVanishChunk: (id, pts) =>
           setRemoteVanish((p) => {
             const c = p[id];
@@ -304,15 +311,16 @@ export function RoughSheet({
           setRemoteVanish((p) => {
             const c = p[id];
             if (!c) return p;
-            window.setTimeout(() => {
+            const next = { ...p, [id]: { ...c, endedAt: Date.now() } };
+            if (remoteVanishClearTimerRef.current) window.clearTimeout(remoteVanishClearTimerRef.current);
+            const groupTtl = Math.max(...Object.values(next).map((s) => s.ttlMs || 2500));
+            remoteVanishClearTimerRef.current = window.setTimeout(() => {
               setRemoteVanish((cur) => {
-                if (!(id in cur)) return cur;
-                const n = { ...cur };
-                delete n[id];
-                return n;
+                if (Object.values(cur).some((s) => s.endedAt === undefined)) return cur;
+                return {};
               });
-            }, c.ttlMs + 120);
-            return { ...p, [id]: { ...c, endedAt: Date.now() } };
+            }, groupTtl + 1100);
+            return next;
           }),
         onUpsertElement: (el) => {
           setLiveBoard((prev) =>

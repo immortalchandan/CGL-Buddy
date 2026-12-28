@@ -336,6 +336,7 @@ function ActiveWhiteboardRoom({
 
   const clientRef = useRef<WhiteboardRoomClient | null>(null);
   const draftSaveTimerRef = useRef<number | null>(null);
+  const remoteVanishClearTimerRef = useRef<number | null>(null);
 
   const penPalette = board.theme === 'dark' ? BOARD_PALETTE_DARK : BOARD_PALETTE_LIGHT;
   const isHighlighter = tool === 'highlighter';
@@ -510,6 +511,11 @@ function ActiveWhiteboardRoom({
         });
       },
       onVanishStart: (stroke) => {
+        // Cancel pending group clear while peer is still actively explaining
+        if (remoteVanishClearTimerRef.current) {
+          window.clearTimeout(remoteVanishClearTimerRef.current);
+          remoteVanishClearTimerRef.current = null;
+        }
         setRemoteVanish((prev) => ({ ...prev, [stroke.id]: stroke }));
       },
       onVanishChunk: (id, pts) => {
@@ -524,15 +530,18 @@ function ActiveWhiteboardRoom({
           const cur = prev[id];
           if (!cur) return prev;
           const endedAt = Date.now();
-          window.setTimeout(() => {
+          const next = { ...prev, [id]: { ...cur, endedAt } };
+          // Reset single group clear timer on every lift so entire explanation fades together!
+          if (remoteVanishClearTimerRef.current) window.clearTimeout(remoteVanishClearTimerRef.current);
+          const groupTtl = Math.max(...Object.values(next).map((s) => s.ttlMs || 2500));
+          remoteVanishClearTimerRef.current = window.setTimeout(() => {
             setRemoteVanish((p) => {
-              if (!(id in p)) return p;
-              const n = { ...p };
-              delete n[id];
-              return n;
+              const vals = Object.values(p);
+              if (vals.some((s) => s.endedAt === undefined)) return p;
+              return {};
             });
-          }, cur.ttlMs + 120);
-          return { ...prev, [id]: { ...cur, endedAt } };
+          }, groupTtl + 1100);
+          return next;
         });
       },
       onUpsertElement: (el) => {

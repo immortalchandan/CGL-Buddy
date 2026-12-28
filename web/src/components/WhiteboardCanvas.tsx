@@ -139,8 +139,12 @@ export function WhiteboardCanvas({
   const activeStrokeRef = useRef<LiveStrokeDraft | null>(null);
   const pendingChunkRef = useRef<BoardPoint[]>([]);
   const lastChunkAtRef = useRef(0);
-  // Apple-style disappearing red explainer ink strokes (never enter permanent elements or undo)
+  // Apple-style disappearing red explainer ink strokes (grouped hold timer: resets on every lift!)
   const localVanishRef = useRef<VanishStroke[]>([]);
+  const localVanishHoldStartRef = useRef<number | null>(null);
+  const localVanishFadeStartRef = useRef<number | null>(null);
+  const localVanishGroupTtlRef = useRef<number>(vanishTtlMs);
+  localVanishGroupTtlRef.current = vanishTtlMs;
   const activeVanishRef = useRef<VanishStroke | null>(null);
   const pendingVanishChunkRef = useRef<BoardPoint[]>([]);
   const lastVanishChunkAtRef = useRef(0);
@@ -513,22 +517,13 @@ export function WhiteboardCanvas({
       ctx.stroke();
     };
 
-    const renderVanish = (s: VanishStroke, useGlow: boolean) => {
+    const renderVanish = (s: VanishStroke, useGlow: boolean, groupProgress: number) => {
       if (s.pageIdx !== pIdx || s.pts.length === 0) return false;
       const isDark = theme === 'dark';
 
-      // Progress from 0 (fresh full stroke) -> 1 (fully retracted back to start)
-      let progress = 0;
-      if (s.endedAt !== undefined) {
-        const elapsed = now - s.endedAt;
-        if (elapsed >= s.ttlMs) return false;
-        const holdMs = s.ttlMs * 0.24;
-        if (elapsed > holdMs) {
-          const lin = Math.min(1, (elapsed - holdMs) / Math.max(1, s.ttlMs - holdMs));
-          // Smooth cubic ease-in-out retraction
-          progress = lin < 0.5 ? 4 * lin * lin * lin : 1 - Math.pow(-2 * lin + 2, 3) / 2;
-        }
-      }
+      // Progress from 0 (fresh full stroke held brightly) -> 1 (fully retracted back to start)
+      const progress = Math.max(0, Math.min(1, groupProgress));
+      if (progress >= 1) return false;
 
       ctx.save();
       ctx.lineCap = 'round';
@@ -608,23 +603,83 @@ export function WhiteboardCanvas({
     };
 
     const locals = localVanishRef.current;
-    const remotes = Object.values(remoteVanishRef.current);
+    const remotes = Object.values(remoteVanishRef.current).filter((rv) => rv.pageIdx === pIdx && rv.pts.length > 0);
     const heavyGlow = locals.length + remotes.length <= 8;
-    const renderVanishFast = (s: VanishStroke) => renderVanish(s, heavyGlow);
+    const FADE_MS = 900;
+
+    // --- LOCAL EXPLAINER GROUP: hold ALL strokes bright until ttlMs passes AFTER the LAST pen lift! ---
+    let localProgress = 0;
+    let countdownRatio: number | null = null; // 1 -> 0 visual hairline bar while holding
+    const localOnPage = locals.some((s) => s.pageIdx === pIdx && s.pts.length > 0);
+    if (localOnPage) {
+      if (activeVanishRef.current !== null) {
+        // Actively drawing a stroke -> freeze & keep full group glowing
+        localVanishHoldStartRef.current = null;
+        localVanishFadeStartRef.current = null;
+        localProgress = 0;
+        countdownRatio = 1;
+      } else if (localVanishFadeStartRef.current !== null) {
+        // Hold expired -> fade entire group smoothly together from last -> first
+        const lin = Math.min(1, (now - localVanishFadeStartRef.current) / FADE_MS);
+        localProgress = lin < 0.5 ? 4 * lin * lin * lin : 1 - Math.pow(-2 * lin + 2, 3) / 2;
+        countdownRatio = 0;
+      } else if (localVanishHoldStartRef.current !== null) {
+        const heldMs = now - localVanishHoldStartRef.current;
+        const holdTotal = Math.max(500, localVanishGroupTtlRef.current);
+        if (heldMs >= holdTotal) {
+          localVanishFadeStartRef.current = now;
+          localProgress = 0.001;
+          countdownRatio = 0;
+        } else {
+          countdownRatio = Math.max(0, 1 - heldMs / holdTotal);
+          localProgress = 0;
+        }
+      }
+    } else {
+      localVanishHoldStartRef.current = null;
+      localVanishFadeStartRef.current = null;
+    }
+
     let aliveLocal = 0;
     for (let i = 0; i < locals.length; i++) {
-      if (renderVanishFast(locals[i])) {
-        locals[aliveLocal++] = locals[i];
-        hasActiveVanish = true;
-      } else if (locals[i].endedAt === undefined && locals[i].pageIdx === pIdx) {
-        locals[aliveLocal++] = locals[i];
+      const s = locals[i];
+      if (s.pageIdx !== pIdx) {
+        // Preserve off-page strokes until user returns to that page
+        locals[aliveLocal++] = s;
+        continue;
+      }
+      if (renderVanish(s, heavyGlow, localProgress)) {
+        locals[aliveLocal++] = s;
         hasActiveVanish = true;
       }
     }
     locals.length = aliveLocal;
+    if (aliveLocal === 0) {
+      localVanishHoldStartRef.current = null;
+      localVanishFadeStartRef.current = null;
+    }
 
-    for (const rv of remotes) {
-      if (renderVanishFast(rv)) hasActiveVanish = true;
+    // --- REMOTE EXPLAINER GROUP: sync peer hold timer so their whole explanation vanishes together ---
+    let remoteProgress = 0;
+    if (remotes.length > 0) {
+      const peerDrawing = remotes.some((rv) => rv.endedAt === undefined);
+      if (peerDrawing) {
+        remoteProgress = 0;
+      } else {
+        const latestLift = Math.max(...remotes.map((rv) => rv.endedAt ?? 0));
+        const groupTtl = Math.max(...remotes.map((rv) => rv.ttlMs || 2500));
+        const elapsed = now - latestLift;
+        if (elapsed > groupTtl) {
+          const lin = Math.min(1, (elapsed - groupTtl) / FADE_MS);
+          remoteProgress = lin < 0.5 ? 4 * lin * lin * lin : 1 - Math.pow(-2 * lin + 2, 3) / 2;
+        }
+        if (countdownRatio === null && elapsed <= groupTtl) {
+          countdownRatio = Math.max(0, 1 - elapsed / Math.max(500, groupTtl));
+        }
+      }
+      for (const rv of remotes) {
+        if (renderVanish(rv, heavyGlow, remoteProgress)) hasActiveVanish = true;
+      }
     }
 
     // Peer cursors (screen-constant size)
@@ -658,6 +713,20 @@ export function WhiteboardCanvas({
     }
 
     ctx.restore();
+
+    // Subtle glowing red hairline countdown bar across the top edge while explainer ink holds
+    if (countdownRatio !== null && countdownRatio > 0) {
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const barH = 2.5;
+      ctx.fillStyle = 'rgba(255, 59, 48, 0.22)';
+      ctx.fillRect(0, 0, boxSize.w, barH);
+      ctx.fillStyle = '#ff3b30';
+      ctx.shadowColor = '#ff1900';
+      ctx.shadowBlur = 8;
+      ctx.fillRect(0, 0, boxSize.w * countdownRatio, barH);
+      ctx.restore();
+    }
 
     if (trail.length > 0 || hasActiveVanish) {
       cancelAnimationFrame(rafLaserRef.current);
@@ -853,6 +922,9 @@ export function WhiteboardCanvas({
         ttlMs: vanishTtlMs,
         pts: [firstPt],
       };
+      // Pen down resets the grouped hold timer so ALL explainer strokes stay bright while writing!
+      localVanishHoldStartRef.current = null;
+      localVanishFadeStartRef.current = null;
       activeVanishRef.current = v;
       localVanishRef.current.push(v);
       pendingVanishChunkRef.current = [];
@@ -1015,8 +1087,12 @@ export function WhiteboardCanvas({
     if (activeVanishRef.current) {
       flushVanishChunk(true);
       const v = activeVanishRef.current;
-      v.endedAt = Date.now();
+      const liftedAt = Date.now();
+      v.endedAt = liftedAt;
       activeVanishRef.current = null;
+      // Start fresh countdown from THIS pen lift so the whole explanation stays until pause finishes
+      localVanishHoldStartRef.current = liftedAt;
+      localVanishFadeStartRef.current = null;
       onVanishEnd?.(v.id);
       render();
       return;
@@ -1087,8 +1163,12 @@ export function WhiteboardCanvas({
     if (activeVanishRef.current) {
       flushVanishChunk(true);
       const v = activeVanishRef.current;
-      v.endedAt = Date.now();
+      const liftedAt = Date.now();
+      v.endedAt = liftedAt;
       activeVanishRef.current = null;
+      // Start fresh countdown from THIS pen lift so the whole explanation stays until pause finishes
+      localVanishHoldStartRef.current = liftedAt;
+      localVanishFadeStartRef.current = null;
       onVanishEnd?.(v.id);
       render();
       return;
