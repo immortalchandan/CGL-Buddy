@@ -67,6 +67,8 @@ interface RoughSheetProps {
   onQuestionNav?: (delta: -1 | 1) => void;
   /** Host's selected option index (0-based) so peers see host answered without spoiling. */
   hostPickedChoice?: number | null;
+  /** Direct 1-tap friend invite trigger from question header bar (creates/reuses live room & sends Q immediately). */
+  externalInvite?: { seq: number; userId: string; name: string } | null;
 }
 
 const PEN_WIDTHS = [2, 4, 7] as const;
@@ -81,12 +83,32 @@ export function RoughSheet({
   questionSnapshot = null,
   onQuestionNav,
   hostPickedChoice = null,
+  externalInvite = null,
 }: RoughSheetProps) {
   const { hunterName } = useAppStore();
   const session = useAppStore((s) => s.session);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
+  const invitableFriends = useMemo(() => {
+    const map = new Map<string, { userId: string; name: string; online: boolean; fav: boolean }>();
+    const myId = session?.userId ?? '';
+    for (const f of favoriteFriends) {
+      if (!f?.userId || f.userId === myId) continue;
+      map.set(f.userId, { userId: f.userId, name: f.name, online: Boolean(onlineById[f.userId]), fav: true });
+    }
+    for (const p of Object.values(onlineById ?? {})) {
+      if (!p?.userId || p.userId === myId) continue;
+      const prev = map.get(p.userId);
+      map.set(p.userId, { userId: p.userId, name: p.name || prev?.name || 'Friend', online: true, fav: Boolean(prev?.fav) });
+    }
+    for (const p of Object.values(knownPulsesById ?? {})) {
+      if (!p?.userId || p.userId === myId || map.has(p.userId)) continue;
+      map.set(p.userId, { userId: p.userId, name: p.name || 'Friend', online: false, fav: false });
+    }
+    return Array.from(map.values()).sort((a, b) => Number(b.online) - Number(a.online) || Number(b.fav) - Number(a.fav) || a.name.localeCompare(b.name));
+  }, [favoriteFriends, onlineById, knownPulsesById, session?.userId]);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [mode, setMode] = useState<SheetMode>('draw');
   const [paper, setPaper] = useState<PaperStyle>('grid');
@@ -122,6 +144,7 @@ export function RoughSheet({
   const questionSnapshotRef = useRef(questionSnapshot);
   questionSnapshotRef.current = questionSnapshot;
   const lastSyncedQKeyRef = useRef<string>('');
+  const handledExternalInviteSeqRef = useRef<number>(0);
   const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
   const peerId = useMemo(() => getOrCreatePeerId(), []);
   const peerColor = useMemo(() => pickPeerColor(peerId), [peerId]);
@@ -238,6 +261,17 @@ export function RoughSheet({
         onSyncRequest: () => {
           const snap = liveBoardRef.current;
           if (snap) client.sendSyncState(snap);
+          const q = questionSnapshotRef.current;
+          if (snap && q) {
+            const pg = snap.pages[snap.activePage] ?? snap.pages[0];
+            client.sendQuestionSync({
+              pageIdx: snap.activePage,
+              pageLabel: pg?.label || `Page ${snap.activePage + 1}`,
+              question: q,
+              paper: pg?.paper,
+              switchPage: true,
+            });
+          }
         },
         onSyncState: (snap) => {
           setLiveBoard((prev) => {
@@ -442,6 +476,34 @@ export function RoughSheet({
     });
   }, [liveRoomId, questionSnapshot, hostPickedChoice, peerId, hunterName, peerColor]);
 
+  // Handle direct 1-tap friend invite fired from the Question header bar
+  useEffect(() => {
+    if (!externalInvite || externalInvite.seq === handledExternalInviteSeqRef.current) return;
+    if (!session?.userId) return;
+    handledExternalInviteSeqRef.current = externalInvite.seq;
+    snapshotCanvas();
+    setMode('live');
+    setQrOpen(false);
+    const room = liveRoomId || generateRoomCode();
+    if (!liveRoomId) setLiveRoomId(room);
+    void sendWhiteboardInvite({
+      toUserId: externalInvite.userId,
+      fromUserId: session.userId,
+      fromName: getSavedPeerName(hunterName),
+      roomId: room,
+      topic: questionSnapshotRef.current?.topic,
+      questionNo: questionSnapshotRef.current?.questionNo,
+    }).then((ok) => {
+      emitToast(
+        ok
+          ? `Invited ${externalInvite.name} to Q${questionSnapshotRef.current?.questionNo ?? ''}!`
+          : `Could not reach ${externalInvite.name}.`,
+        ok ? 'success' : 'warning'
+      );
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalInvite?.seq]);
+
   const copyLiveLink = async () => {
     if (!liveRoomId) return;
     const url = buildBoardUrl(liveRoomId);
@@ -563,7 +625,8 @@ export function RoughSheet({
     const ctx = e.currentTarget.getContext('2d');
     if (!ctx) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+    const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
+    const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
     const isErase = strokeRef.current.erasing;
     ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
     ctx.strokeStyle = activeInk;
@@ -914,7 +977,7 @@ export function RoughSheet({
                     Send Q
                   </button>
                 )}
-                {session && favoriteFriends.length > 0 && (
+                {session && invitableFriends.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setInviteOpen((v) => !v)}
@@ -924,7 +987,7 @@ export function RoughSheet({
                       backgroundColor: inviteOpen ? 'rgba(245,158,11,0.16)' : 'transparent',
                       color: inviteOpen ? '#d97706' : textCol,
                     }}
-                    title="Directly invite a favourite friend without sharing code"
+                    title="Directly invite a friend without sharing code"
                   >
                     <Star className="h-3 w-3" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />
                     Invite
@@ -965,11 +1028,9 @@ export function RoughSheet({
             </div>
 
             {/* Handy Live Quick Tools: Pen · Mark · Erase · Explain (neon vanishing red) · Pan + Fit + Undo */}
-            {inviteOpen && session && favoriteFriends.length > 0 && (
+            {inviteOpen && session && invitableFriends.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>
-                {favoriteFriends.map((f) => {
-                  const isOn = Boolean(onlineById[f.userId]);
-                  return (
+                {invitableFriends.map((f) => (
                     <button
                       key={f.userId}
                       type="button"
@@ -990,13 +1051,13 @@ export function RoughSheet({
                     >
                       <span
                         className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: isOn ? '#10b981' : '#94a3b8' }}
+                        style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
                         aria-hidden="true"
                       />
+                      {f.fav && <Star className="h-2.5 w-2.5" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />}
                       {f.name}
                     </button>
-                  );
-                })}
+                ))}
               </div>
             )}
             <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-1.5" style={{ borderColor: borderCol }}>

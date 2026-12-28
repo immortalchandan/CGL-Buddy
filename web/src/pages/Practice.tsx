@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Search,
   Star,
+  UserPlus,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -28,8 +29,11 @@ import {
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { RoughSheet } from '@/components/RoughSheet';
+import { useOnlineFriendsStore } from '@/lib/friendInvites';
 import { type MistakeTag } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
+
+const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
 
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
@@ -102,6 +106,31 @@ export function PracticePage() {
   const [picked, setPicked] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [roughOpen, setRoughOpen] = useState(false);
+  const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
+  const [externalInvite, setExternalInvite] = useState<{ seq: number; userId: string; name: string } | null>(null);
+  const session = useAppStore((s) => s.session);
+  const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
+  const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
+  const onlineById = useOnlineFriendsStore((s) => s.onlineById);
+  const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
+  const invitableFriends = useMemo(() => {
+    const myId = session?.userId ?? '';
+    const map = new Map<string, { userId: string; name: string; online: boolean; fav: boolean }>();
+    for (const f of favoriteFriends) {
+      if (!f?.userId || f.userId === myId) continue;
+      map.set(f.userId, { userId: f.userId, name: f.name, online: Boolean(onlineById[f.userId]), fav: true });
+    }
+    for (const p of Object.values(onlineById ?? {})) {
+      if (!p?.userId || p.userId === myId) continue;
+      const prev = map.get(p.userId);
+      map.set(p.userId, { userId: p.userId, name: p.name || prev?.name || 'Friend', online: true, fav: Boolean(prev?.fav) });
+    }
+    for (const p of Object.values(knownPulsesById ?? {})) {
+      if (!p?.userId || p.userId === myId || map.has(p.userId)) continue;
+      map.set(p.userId, { userId: p.userId, name: p.name || 'Friend', online: false, fav: false });
+    }
+    return Array.from(map.values()).sort((a, b) => Number(b.online) - Number(a.online) || Number(b.fav) - Number(a.fav) || a.name.localeCompare(b.name));
+  }, [favoriteFriends, onlineById, knownPulsesById, session?.userId]);
   const [eliminatedOpts, setEliminatedOpts] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [results, setResults] = useState<SessionResult[]>([]);
@@ -898,6 +927,68 @@ export function PracticePage() {
                 <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             )}
+            {session && invitableFriends.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setInviteMenuOpen((v) => !v)}
+                  className="btn-ghost inline-flex h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold"
+                  aria-label="Invite friend to this question"
+                  aria-expanded={inviteMenuOpen}
+                  title="Invite a friend directly to solve this question together"
+                  style={{
+                    borderColor: inviteMenuOpen ? 'var(--accent)' : 'var(--border)',
+                    backgroundColor: inviteMenuOpen ? 'var(--accent-bg)' : 'var(--surface)',
+                    color: inviteMenuOpen ? 'var(--accent)' : 'var(--text-muted)',
+                  }}
+                >
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Invite</span>
+                </button>
+                {inviteMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setInviteMenuOpen(false)}
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="absolute right-0 top-10 z-40 min-w-[190px] rounded-xl border p-1.5 shadow-xl backdrop-blur-md"
+                      style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 97%, transparent)', borderColor: 'var(--border-strong)' }}
+                    >
+                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                        Invite to Q{currentQ.qNum ?? idx + 1}
+                      </div>
+                      <div className="max-h-56 space-y-0.5 overflow-y-auto">
+                        {invitableFriends.map((f) => (
+                          <button
+                            key={f.userId}
+                            type="button"
+                            onClick={() => {
+                              setInviteMenuOpen(false);
+                              setRoughOpen(true);
+                              setExternalInvite({ seq: Date.now(), userId: f.userId, name: f.name });
+                            }}
+                            className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition-colors hover:bg-[var(--surface-hover)]"
+                            style={{ color: 'var(--text)' }}
+                          >
+                            <span className="flex min-w-0 items-center gap-1.5">
+                              <span
+                                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: f.online ? '#10b981' : '#94a3b8' }}
+                                aria-hidden="true"
+                              />
+                              <span className="truncate">{f.name}</span>
+                            </span>
+                            {f.fav && <Star className="h-3 w-3 shrink-0" fill="#f59e0b" style={{ color: '#f59e0b' }} aria-hidden="true" />}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setRoughOpen((v) => !v)}
@@ -1289,6 +1380,7 @@ export function PracticePage() {
             navTotal: queue.length,
           }}
           hostPickedChoice={picked}
+          externalInvite={externalInvite}
           onQuestionNav={(delta) => {
             if (delta < 0) handlePrev();
             else handleNext();

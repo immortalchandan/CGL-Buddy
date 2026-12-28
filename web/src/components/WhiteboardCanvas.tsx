@@ -423,48 +423,74 @@ export function WhiteboardCanvas({
     }
     trail.length = aliveCount;
 
-    // Apple-style disappearing red explainer ink strokes (local + remote peers)
+    // Apple-style disappearing red explainer ink strokes (smoothly retract from LAST point back to FIRST)
     let hasActiveVanish = false;
-    const renderVanish = (s: VanishStroke) => {
-      if (s.pageIdx !== pIdx || s.pts.length === 0) return false;
-      let alpha = 1;
-      if (s.endedAt !== undefined) {
-        const elapsed = now - s.endedAt;
-        if (elapsed >= s.ttlMs) return false;
-        const holdMs = s.ttlMs * 0.62;
-        if (elapsed > holdMs) {
-          alpha = Math.max(0, 1 - (elapsed - holdMs) / (s.ttlMs - holdMs));
-        }
+    const strokeSmoothPts = (target: BoardPoint[]) => {
+      ctx.beginPath();
+      if (target.length === 1) {
+        ctx.arc(target[0][0], target[0][1], 1.2, 0, Math.PI * 2);
+        return;
       }
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      const isDark = theme === 'dark';
-      // Neon-red laser explainer stroke (matches Keynote / GoodNotes laser: electric red glow + pure white core)
-      const buildPath = () => {
-        ctx.beginPath();
-        if (s.pts.length === 1) {
-          ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(1.5, s.width * 0.32), 0, Math.PI * 2);
-          ctx.closePath();
-          return;
-        }
-        ctx.moveTo(s.pts[0][0], s.pts[0][1]);
-        for (let i = 1; i < s.pts.length - 1; i++) {
-          const mx = (s.pts[i][0] + s.pts[i + 1][0]) / 2;
-          const my = (s.pts[i][1] + s.pts[i + 1][1]) / 2;
-          ctx.quadraticCurveTo(s.pts[i][0], s.pts[i][1], mx, my);
-        }
-        const last = s.pts[s.pts.length - 1];
-        ctx.lineTo(last[0], last[1]);
-      };
+      ctx.moveTo(target[0][0], target[0][1]);
+      for (let i = 1; i < target.length - 1; i++) {
+        const mx = (target[i][0] + target[i + 1][0]) / 2;
+        const my = (target[i][1] + target[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(target[i][0], target[i][1], mx, my);
+      }
+      const last = target[target.length - 1];
+      ctx.lineTo(last[0], last[1]);
+    };
 
-      buildPath();
+    const sampleSubPath = (pts: BoardPoint[], cum: number[], dStart: number, dEnd: number): BoardPoint[] => {
+      if (dEnd <= dStart || pts.length < 2) return [];
+      const interp = (d: number): BoardPoint => {
+        for (let i = 1; i < cum.length; i++) {
+          if (cum[i] >= d) {
+            const span = cum[i] - cum[i - 1];
+            const t = span > 0.0001 ? (d - cum[i - 1]) / span : 0;
+            return [
+              pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t,
+              pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t,
+            ];
+          }
+        }
+        return pts[pts.length - 1];
+      };
+      const out: BoardPoint[] = [interp(dStart)];
+      for (let i = 1; i < cum.length - 1; i++) {
+        if (cum[i] > dStart && cum[i] < dEnd) out.push(pts[i]);
+      }
+      out.push(interp(dEnd));
+      return out;
+    };
+
+    const drawNeonLayers = (
+      pts: BoardPoint[],
+      width: number,
+      alpha: number,
+      isDark: boolean,
+      useGlow: boolean
+    ) => {
+      if (pts.length === 0 || alpha <= 0.01) return;
+      if (!useGlow) {
+        strokeSmoothPts(pts);
+        ctx.strokeStyle = '#ff1900';
+        ctx.globalAlpha = alpha * 0.92;
+        ctx.lineWidth = width * 1.65;
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = Math.max(1.2, width * 0.6);
+        ctx.stroke();
+        return;
+      }
+      strokeSmoothPts(pts);
       // Pass 1: Soft outer neon-red bloom
       ctx.strokeStyle = '#ff0a00';
       ctx.shadowColor = '#ff0000';
       ctx.shadowBlur = isDark ? 24 : 14;
       ctx.globalAlpha = alpha * (isDark ? 0.48 : 0.36);
-      ctx.lineWidth = s.width * (isDark ? 2.2 : 2.3);
+      ctx.lineWidth = width * (isDark ? 2.2 : 2.3);
       ctx.stroke();
 
       // Pass 2: Intense electric red neon tube
@@ -472,7 +498,7 @@ export function WhiteboardCanvas({
       ctx.shadowColor = '#ff1700';
       ctx.shadowBlur = isDark ? 12 : 6;
       ctx.globalAlpha = alpha * 0.98;
-      ctx.lineWidth = s.width * 1.48;
+      ctx.lineWidth = width * 1.48;
       ctx.stroke();
 
       // Pass 3: Pure white-hot solid core
@@ -480,8 +506,99 @@ export function WhiteboardCanvas({
       ctx.shadowColor = '#ff3b30';
       ctx.shadowBlur = isDark ? 3 : 0;
       ctx.globalAlpha = alpha * (isDark ? 1 : 0.94);
-      ctx.lineWidth = Math.max(1.6, s.width * 0.62);
+      ctx.lineWidth = Math.max(1.4, width * 0.62);
       ctx.stroke();
+    };
+
+    const renderVanish = (s: VanishStroke, useGlow: boolean) => {
+      if (s.pageIdx !== pIdx || s.pts.length === 0) return false;
+      const isDark = theme === 'dark';
+
+      // Progress from 0 (fresh full stroke) -> 1 (fully retracted back to start)
+      let progress = 0;
+      if (s.endedAt !== undefined) {
+        const elapsed = now - s.endedAt;
+        if (elapsed >= s.ttlMs) return false;
+        const holdMs = s.ttlMs * 0.24;
+        if (elapsed > holdMs) {
+          const lin = Math.min(1, (elapsed - holdMs) / Math.max(1, s.ttlMs - holdMs));
+          // Smooth cubic ease-in-out retraction
+          progress = lin < 0.5 ? 4 * lin * lin * lin : 1 - Math.pow(-2 * lin + 2, 3) / 2;
+        }
+      }
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (s.pts.length === 1) {
+        const a = Math.max(0, 1 - progress);
+        ctx.beginPath();
+        ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(1.5, s.width * 0.45 * (0.55 + 0.45 * a)), 0, Math.PI * 2);
+        ctx.fillStyle = '#ff1900';
+        ctx.globalAlpha = a * 0.9;
+        if (useGlow) {
+          ctx.shadowColor = '#ff0000';
+          ctx.shadowBlur = isDark ? 18 : 10;
+        }
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(0.9, s.width * 0.2 * a), 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = a;
+        ctx.fill();
+        ctx.restore();
+        return true;
+      }
+
+      if (progress <= 0.001) {
+        drawNeonLayers(s.pts, s.width, 1, isDark, useGlow);
+        ctx.restore();
+        return true;
+      }
+
+      // Compute cumulative arc lengths so retraction speed is uniform along curves
+      const cum = new Array<number>(s.pts.length);
+      cum[0] = 0;
+      for (let i = 1; i < s.pts.length; i++) {
+        cum[i] = cum[i - 1] + Math.hypot(s.pts[i][0] - s.pts[i - 1][0], s.pts[i][1] - s.pts[i - 1][1]);
+      }
+      const totalLen = cum[cum.length - 1];
+      if (totalLen < 1) {
+        drawNeonLayers(s.pts, s.width, Math.max(0, 1 - progress), isDark, useGlow);
+        ctx.restore();
+        return true;
+      }
+
+      // Retract smoothly from LAST point (totalLen) toward FIRST point (0) with feathered tail
+      const featherLen = Math.min(totalLen * 0.34, Math.max(48, s.width * 18));
+      const headEnd = Math.max(0, (totalLen + featherLen) * (1 - progress));
+      const solidEnd = Math.max(0, headEnd - featherLen);
+      const rootAlpha = Math.min(1, headEnd / Math.max(12, featherLen * 0.45));
+
+      if (solidEnd > 0.5) {
+        const bodyPts = sampleSubPath(s.pts, cum, 0, solidEnd);
+        drawNeonLayers(bodyPts, s.width, rootAlpha, isDark, useGlow);
+      }
+
+      // Tapered disappearing tail (14 overlapping steps for silky bead-free fade from last -> first)
+      const tailStart = Math.max(0, solidEnd);
+      const tailEnd = Math.min(totalLen, headEnd);
+      if (tailEnd - tailStart > 0.5) {
+        const segs = 14;
+        const span = tailEnd - tailStart;
+        const overlap = Math.min(4, span / segs * 0.45);
+        for (let i = 0; i < segs; i++) {
+          const t0 = i / segs;
+          const t1 = (i + 1) / segs;
+          const d0 = Math.max(0, tailStart + span * t0 - overlap);
+          const d1 = Math.min(totalLen, tailStart + span * t1 + overlap);
+          const mid = (t0 + t1) / 2;
+          const fade = Math.max(0, Math.pow(1 - mid, 1.6));
+          const segPts = sampleSubPath(s.pts, cum, d0, d1);
+          drawNeonLayers(segPts, s.width * (0.42 + 0.58 * (1 - mid)), rootAlpha * fade, isDark, useGlow && i < 4);
+        }
+      }
 
       ctx.restore();
       return true;
@@ -490,41 +607,7 @@ export function WhiteboardCanvas({
     const locals = localVanishRef.current;
     const remotes = Object.values(remoteVanishRef.current);
     const heavyGlow = locals.length + remotes.length <= 8;
-    const renderVanishFast = (s: VanishStroke) => {
-      if (!heavyGlow && s.pts.length > 0 && s.pageIdx === pIdx) {
-        let alpha = 1;
-        if (s.endedAt !== undefined) {
-          const elapsed = now - s.endedAt;
-          if (elapsed >= s.ttlMs) return false;
-          const holdMs = s.ttlMs * 0.62;
-          if (elapsed > holdMs) alpha = Math.max(0, 1 - (elapsed - holdMs) / (s.ttlMs - holdMs));
-        }
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        if (s.pts.length === 1) {
-          ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(1.5, s.width * 0.35), 0, Math.PI * 2);
-        } else {
-          ctx.moveTo(s.pts[0][0], s.pts[0][1]);
-          for (let i = 1; i < s.pts.length - 1; i++) {
-            ctx.quadraticCurveTo(s.pts[i][0], s.pts[i][1], (s.pts[i][0] + s.pts[i + 1][0]) / 2, (s.pts[i][1] + s.pts[i + 1][1]) / 2);
-          }
-          ctx.lineTo(s.pts[s.pts.length - 1][0], s.pts[s.pts.length - 1][1]);
-        }
-        ctx.strokeStyle = '#ff1900';
-        ctx.globalAlpha = alpha * 0.92;
-        ctx.lineWidth = s.width * 1.65;
-        ctx.stroke();
-        ctx.strokeStyle = '#ffffff';
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = Math.max(1.4, s.width * 0.6);
-        ctx.stroke();
-        ctx.restore();
-        return true;
-      }
-      return renderVanish(s);
-    };
+    const renderVanishFast = (s: VanishStroke) => renderVanish(s, heavyGlow);
     let aliveLocal = 0;
     for (let i = 0; i < locals.length; i++) {
       if (renderVanishFast(locals[i])) {
@@ -893,7 +976,8 @@ export function WhiteboardCanvas({
 
     if (activeVanishRef.current && tool === 'laser' && !readOnly) {
       const v = activeVanishRef.current;
-      const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+      const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
+      const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
       const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
       for (const ev of samples) {
         const sp = clientToBoard(ev.clientX, ev.clientY);
@@ -938,7 +1022,8 @@ export function WhiteboardCanvas({
     if (activeStrokeRef.current) {
       const draft = activeStrokeRef.current;
       // Read coalesced sub-frame stylus samples (OnePlus Pad 144Hz, iPad Pro 120Hz, S-Pen) for silky curves
-      const samples = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
+      const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
+      const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
       const minDist = 1.4 / Math.max(0.5, camRef.current.zoom);
       for (const ev of samples) {
         const sp = clientToBoard(ev.clientX, ev.clientY);

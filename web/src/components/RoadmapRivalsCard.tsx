@@ -284,7 +284,7 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                   </button>
                   <button
                     type="button"
-                    onClick={async () => {
+                    onClick={() => {
                       const room = generateRoomCode();
                       void sendWhiteboardInvite({
                         toUserId: r.userId,
@@ -293,6 +293,7 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                         roomId: room,
                         topic: active?.topic,
                       });
+                      emitToast(`Invited ${r.name} to live board!`, 'success');
                       navigate(`/board?room=${room}`);
                     }}
                     title="Open whiteboard and invite directly (no code)"
