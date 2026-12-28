@@ -230,7 +230,7 @@ export function AuthModal() {
       onClick={closeAll}
     >
       <div
-        className="modal-panel studio-card hero-surface w-full max-w-md p-6"
+        className="modal-panel studio-card hero-surface max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-md overflow-y-auto overscroll-contain p-5 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-2">

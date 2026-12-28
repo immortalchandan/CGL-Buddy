@@ -851,18 +851,19 @@ export function PracticePage() {
           />
         </div>
 
-        {/* Clean Minimal Studio Header */}
+        {/* Clean Minimal Studio Header (safe-area aware for iPhone Dynamic Island & 360px-440px fit) */}
         <header
-          className="sticky top-[3px] z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-6"
-          style={{ backdropFilter: 'blur(8px)' }}
+          className="sticky top-[3px] z-10 flex items-center justify-between gap-1.5 pb-2.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] sm:gap-2 sm:px-6 sm:py-3"
+          style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
         >
           <button
             type="button"
             onClick={finishEarly}
-            className="btn-subtle inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
+            className="btn-subtle inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold sm:gap-1.5 sm:px-3"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Stop Practice
+            <span className="sm:hidden">Stop</span>
+            <span className="hidden sm:inline">Stop Practice</span>
           </button>
 
           <div
@@ -1040,7 +1041,7 @@ export function PracticePage() {
         </header>
 
         {/* Centered Elevated Studio Question Card */}
-        <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-center px-4 pb-10 pt-3 sm:px-6">
+        <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-center pb-[max(2rem,env(safe-area-inset-bottom))] pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] pt-2.5 sm:px-6 sm:pb-10 sm:pt-3">
           <section
             key={currentQ.id}
             className="tab-panel-enter studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-8 sm:pl-9"

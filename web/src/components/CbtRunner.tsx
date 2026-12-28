@@ -407,9 +407,9 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
       }`}
       style={{ backgroundColor: isTcs ? '#e5edf5' : '#f3f5f8', colorScheme: 'light' }}
     >
-      {/* Authentic Vendor Header Bar */}
+      {/* Authentic Vendor Header Bar (safe-area aware for iPhone PWA & landscape) */}
       <div
-        className="flex items-center justify-between gap-2 px-4 py-2.5 text-white"
+        className="flex items-center justify-between gap-2 pb-2 pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] pt-[max(0.625rem,env(safe-area-inset-top))] text-white sm:px-4 sm:py-2.5"
         style={{
           background: isTcs ? 'linear-gradient(90deg,#2b579a,#1e4e8c)' : '#0f294a',
           borderBottom: isTcs ? '3px solid #153a6b' : '3px solid #1d4ed8',

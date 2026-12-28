@@ -414,9 +414,9 @@ export function Layout() {
 
       {/* Main Content Area (no padding transition so fixed sidebar never overlaps on breakpoint switch) */}
       <div className={collapsed ? 'lg:pl-[68px]' : 'lg:pl-[216px] xl:pl-[236px]'}>
-        {/* Frosted Sticky Topbar */}
+        {/* Frosted Sticky Topbar (safe-area aware for iPhone Dynamic Island & landscape) */}
         <header
-          className="topbar-glass sticky top-0 z-20 flex h-14 items-center justify-between gap-2 px-3 sm:px-6 transition-[border-color,box-shadow] duration-150"
+          className="topbar-glass sticky top-0 z-20 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between gap-2 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] transition-[border-color,box-shadow] duration-150 sm:px-6"
           style={
             scrolled
               ? {
@@ -540,7 +540,7 @@ export function Layout() {
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1160px] px-4 pb-24 pt-5 sm:px-6 md:px-7 lg:pb-10 lg:pt-6"
+          className="mx-auto w-full max-w-[1160px] pb-[calc(5.5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:px-6 md:px-7 lg:pb-10 lg:pt-6"
         >
           <Outlet />
         </main>
@@ -548,7 +548,7 @@ export function Layout() {
 
       {/* Tablet Portrait & Mobile Bottom Dock */}
       <nav
-        className="bottom-dock-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around px-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
+        className="bottom-dock-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around pb-[max(0.45rem,env(safe-area-inset-bottom))] pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
         aria-label="Mobile Navigation"
       >
         {ALL_NAV.map((item) => {

@@ -133,7 +133,7 @@ export function BoardShareModal({
       onClick={onClose}
     >
       <div
-        className="modal-panel studio-card w-full max-w-md space-y-4 p-5"
+        className="modal-panel studio-card max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-2">
