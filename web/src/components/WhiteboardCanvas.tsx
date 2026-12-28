@@ -444,18 +444,18 @@ export function WhiteboardCanvas({
         }
         const last = s.pts[s.pts.length - 1];
         ctx.lineTo(last[0], last[1]);
-        // Outer luminous red halo
-        ctx.globalAlpha = alpha * 0.34;
-        ctx.lineWidth = s.width * 2.9;
+        // Tight luminous Apple-red aura (pen-like, not thick brush)
+        ctx.globalAlpha = alpha * 0.24;
+        ctx.lineWidth = s.width * 1.85;
         ctx.stroke();
-        // Rich Apple-red core ribbon
-        ctx.globalAlpha = alpha * 0.95;
-        ctx.lineWidth = s.width * 1.08;
+        // Crisp Apple-red pen core
+        ctx.globalAlpha = alpha * 0.98;
+        ctx.lineWidth = s.width;
         ctx.stroke();
         // Subtle inner bright specular thread
-        ctx.globalAlpha = alpha * 0.42;
+        ctx.globalAlpha = alpha * 0.34;
         ctx.strokeStyle = '#ffd5d2';
-        ctx.lineWidth = Math.max(1.2, s.width * 0.32);
+        ctx.lineWidth = Math.max(1, s.width * 0.28);
         ctx.stroke();
       }
       ctx.restore();
@@ -677,10 +677,10 @@ export function WhiteboardCanvas({
     }
 
     if (tool === 'laser') {
-      // Apple-style disappearing red glowing explainer pen (smooth continuous ink, fades after ttlMs)
+      // Apple-style disappearing red explainer pen (crisp pen feel, fades smoothly after ttlMs)
       e.currentTarget.setPointerCapture(e.pointerId);
       const firstPt: BoardPoint = [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
-      const worldWidth = Math.max(4, strokeWidth * 1.45) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
+      const worldWidth = Math.max(3, strokeWidth * 1.05) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
       const v: VanishStroke = {
         id: makeElementId(),
         pageIdx,
@@ -745,7 +745,7 @@ export function WhiteboardCanvas({
       const firstPt: BoardPoint = pVal !== undefined
         ? [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10, pVal]
         : [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
-      const worldWidth = (tool === 'highlighter' ? Math.max(22, strokeWidth * 5) : strokeWidth) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
+      const worldWidth = (tool === 'highlighter' ? Math.max(7, strokeWidth * 2.2) : strokeWidth) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
       const draft: LiveStrokeDraft = {
         id: makeElementId(),
         pageIdx,

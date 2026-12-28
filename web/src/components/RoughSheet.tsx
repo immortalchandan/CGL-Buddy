@@ -474,7 +474,7 @@ export function RoughSheet({
       className={`fixed z-[70] flex flex-col overflow-hidden border shadow-2xl transition-[width,height] duration-200 ${
         expanded
           ? 'inset-3 sm:inset-6 rounded-2xl'
-          : 'inset-x-0 bottom-0 h-[54vh] rounded-t-2xl md:inset-x-auto md:bottom-4 md:right-4 md:h-[490px] md:w-[468px] md:rounded-2xl'
+          : 'inset-x-0 bottom-0 h-[54vh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'
       }`}
       style={{
         backgroundColor: surfaceBg,

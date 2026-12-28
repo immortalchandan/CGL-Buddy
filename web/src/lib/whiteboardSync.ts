@@ -739,27 +739,22 @@ export function drawStroke(
   ctx.fillStyle = color;
 
   if (tool === 'highlighter') {
-    // Apple Freeform / Markup chisel-tip highlighter:
-    // vibrant uniform single-pass translucent ink, multiply blend on white paper so black handwriting stays razor-sharp
-    ctx.lineCap = 'butt';
+    // Sleek Apple-style translucent highlighter pen (multiply blend keeps black handwriting crisp underneath)
+    ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     if (theme === 'paper') {
       ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.42;
+      ctx.globalAlpha = 0.48;
     } else {
       ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 0.36;
+      ctx.globalAlpha = 0.45;
     }
-    const hw = Math.max(18, width);
+    const hw = Math.max(5, width);
     if (pts.length === 1) {
       const p = pts[0];
-      ctx.save();
-      ctx.translate(p[0], p[1]);
-      ctx.rotate(-Math.PI / 10);
       ctx.beginPath();
-      ctx.roundRect(-hw * 0.42, -hw * 0.28, hw * 0.84, hw * 0.56, 3);
+      ctx.arc(p[0], p[1], hw / 2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
       ctx.restore();
       return;
     }
@@ -773,11 +768,6 @@ export function drawStroke(
     }
     const last = pts[pts.length - 1];
     ctx.lineTo(last[0], last[1]);
-    ctx.stroke();
-
-    // Subtle crisp chisel-end tint pass on edges for authentic Apple marker brilliance
-    ctx.globalAlpha = theme === 'paper' ? 0.14 : 0.18;
-    ctx.lineWidth = hw * 0.72;
     ctx.stroke();
     ctx.restore();
     return;

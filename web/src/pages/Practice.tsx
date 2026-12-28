@@ -796,7 +796,9 @@ export function PracticePage() {
 
     return (
       <div
-        className="zen-backdrop fixed inset-0 z-50 flex flex-col overflow-y-auto"
+        className={`zen-backdrop fixed inset-y-0 left-0 z-50 flex flex-col overflow-y-auto transition-[right] duration-200 ${
+          roughOpen ? 'right-0 md:right-[35vw]' : 'right-0'
+        }`}
         style={{ color: 'var(--text)' }}
       >
         {/* Hairline animated progress rail pinned at very top edge */}
