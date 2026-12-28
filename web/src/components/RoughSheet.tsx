@@ -607,8 +607,8 @@ export function RoughSheet({
       onTransitionEnd={undefined}
       className={`fixed z-[70] flex flex-col overflow-hidden overscroll-none border shadow-2xl transition-[width,height] duration-200 ${
         expanded
-          ? 'inset-3 rounded-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] sm:inset-6'
-          : 'inset-x-0 bottom-0 h-[48dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l md:pb-0'
+          ? 'inset-3 rounded-2xl pt-[env(safe-area-inset-top)] sm:inset-6'
+          : 'inset-x-0 bottom-0 h-[48dvh] rounded-t-2xl md:inset-y-0 md:left-auto md:right-0 md:h-[100dvh] md:w-[35vw] md:rounded-none md:border-y-0 md:border-r-0 md:border-l'
       }`}
       style={{
         backgroundColor: surfaceBg,
@@ -622,13 +622,13 @@ export function RoughSheet({
     >
       {/* Subtle Native Sheet Handle (mobile only) */}
       {!expanded && (
-        <div className="flex shrink-0 justify-center pt-1 pb-0.5 md:hidden" aria-hidden="true">
+        <div className="order-1 flex shrink-0 justify-center pt-1 pb-0.5 md:hidden" aria-hidden="true">
           <span className="h-1 w-9 rounded-full opacity-35" style={{ backgroundColor: mutedCol }} />
         </div>
       )}
       {/* Compact Single-Row Header Bar (prevents wrapping on iPhone 16 Pro Max portrait) */}
       <div
-        className="flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:px-3 sm:py-2"
+        className="order-1 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:px-3 sm:py-2"
         style={{ borderColor: borderCol }}
       >
         <div className="flex shrink-0 items-center gap-1.5">
@@ -731,9 +731,9 @@ export function RoughSheet({
         </div>
       </div>
 
-      {/* Tool Strip (single scrollable row on mobile so canvas keeps max writing height!) */}
+      {/* Tool Strip: BOTTOM thumb-zone on mobile (order-3), TOP on tablet/desktop (md:order-2)! */}
       <div
-        className="flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b px-2.5 py-1.5 no-scrollbar sm:flex-wrap sm:px-3"
+        className="order-3 flex shrink-0 flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-t px-2.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 no-scrollbar md:order-2 md:flex-wrap md:border-b md:border-t-0 md:px-3 md:pb-1.5"
         style={{ borderColor: borderCol, backgroundColor: chipBg }}
       >
         {mode === 'draw' ? (
@@ -1146,8 +1146,8 @@ export function RoughSheet({
         )}
       </div>
 
-      {/* Surface Area — Infinite 1:1 Vector Canvas for BOTH local Draw and Live Phone/Collab */}
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+      {/* Surface Area — Infinite 1:1 Vector Canvas (middle order-2 on mobile so tools sit at thumb edge!) */}
+      <div className="relative order-2 min-h-0 flex-1 overflow-hidden md:order-3">
         {mode === 'draw' && drawMoreOpen && (
           <>
             <div
@@ -1156,7 +1156,7 @@ export function RoughSheet({
               aria-hidden="true"
             />
             <div
-              className="absolute left-2.5 right-2.5 top-2 z-30 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl sm:hidden"
+              className="absolute bottom-2 left-2.5 right-2.5 z-30 space-y-2.5 rounded-2xl border p-3 shadow-2xl backdrop-blur-xl sm:hidden"
               style={{
                 backgroundColor: forceLight ? 'rgba(255,255,255,0.95)' : 'color-mix(in srgb, var(--surface) 95%, transparent)',
                 borderColor: borderCol,

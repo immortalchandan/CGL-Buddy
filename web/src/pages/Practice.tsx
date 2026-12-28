@@ -987,7 +987,7 @@ export function PracticePage() {
             <button
               type="button"
               onClick={() => setRoughOpen((v) => !v)}
-              className="btn-ghost inline-flex h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold"
+              className="btn-ghost hidden h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold md:inline-flex"
               aria-label="Toggle rough sheet"
               aria-pressed={roughOpen}
               title="Rough Sheet (draw / type)"
@@ -998,7 +998,7 @@ export function PracticePage() {
               }}
             >
               <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Rough</span>
+              <span>Rough</span>
             </button>
             <button
               type="button"
@@ -1034,11 +1034,19 @@ export function PracticePage() {
           </div>
         </header>
 
-        {/* Centered Elevated Studio Question Card */}
-        <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col justify-center pb-[max(2rem,env(safe-area-inset-bottom))] pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] pt-2.5 sm:px-6 sm:pb-10 sm:pt-3">
+        {/* Centered Elevated Studio Question Card (anchors to top on mobile split so question never clips!) */}
+        <main
+          className={`mx-auto flex w-full max-w-[760px] flex-1 flex-col pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] sm:px-6 ${
+            roughOpen
+              ? 'justify-start pb-4 pt-2 md:justify-center md:pb-10 md:pt-3'
+              : 'justify-center pb-[max(5rem,calc(4.25rem+env(safe-area-inset-bottom)))] pt-2.5 md:pb-10 md:pt-3'
+          }`}
+        >
           <section
             key={currentQ.id}
-            className="tab-panel-enter studio-card hero-surface relative overflow-hidden p-5 pl-6 sm:p-8 sm:pl-9"
+            className={`tab-panel-enter studio-card hero-surface relative overflow-hidden ${
+              roughOpen ? 'p-4 pl-5 md:p-8 md:pl-9' : 'p-5 pl-6 sm:p-8 sm:pl-9'
+            }`}
           >
             <span
               className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3.5px] rounded-r-full"
@@ -1354,6 +1362,25 @@ export function PracticePage() {
               </span>
             )}
           </footer>
+        )}
+        {/* One-handed bottom thumb-zone Rough Sheet launcher for iPhone / Android */}
+        {!roughOpen && (
+          <button
+            type="button"
+            onClick={() => setRoughOpen(true)}
+            aria-label="Toggle rough sheet"
+            aria-pressed={roughOpen}
+            className="fixed bottom-[calc(max(0.9rem,env(safe-area-inset-bottom))+0.25rem)] right-[max(1rem,env(safe-area-inset-right))] z-[60] inline-flex h-11 touch-manipulation items-center gap-2 rounded-full border px-4 text-xs font-bold shadow-xl backdrop-blur-xl transition-transform active:scale-95 md:hidden"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text)',
+              boxShadow: '0 10px 28px rgba(0,0,0,0.42)',
+            }}
+          >
+            <PenTool className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            Rough Sheet
+          </button>
         )}
         <RoughSheet
           open={roughOpen}
