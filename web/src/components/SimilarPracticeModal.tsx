@@ -49,11 +49,28 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey || loading || !pool.length || idx >= pool.length) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      const k = e.key.toLowerCase();
+      const curQ = pool[idx];
+      if (picked === null) {
+        const map: Record<string, number> = { '1': 0, a: 0, '2': 1, b: 1, '3': 2, c: 2, '4': 3, d: 3 };
+        if (k in map && map[k] < (curQ?.opts?.length ?? 0)) {
+          e.preventDefault();
+          choose(map[k]);
+        }
+      } else if (k === 'enter' || k === 'arrowright' || k === 'n') {
+        e.preventDefault();
+        setPicked(null);
+        setIdx((i) => i + 1);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, loading, pool, idx, picked]);
 
   const cur = pool[idx];
   const isDone = !loading && pool.length > 0 && idx >= pool.length;
@@ -83,7 +100,7 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
       onClick={onClose}
     >
       <div
-        className="modal-panel studio-card flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden"
+        className="modal-panel studio-card flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-2xl flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

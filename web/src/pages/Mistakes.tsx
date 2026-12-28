@@ -12,6 +12,7 @@ import { renderMathText } from '@/lib/mathFormat';
 import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
 import { SolutionCard } from '@/components/SolutionCard';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
+import { useWakeLock } from '@/hooks/useWakeLock';
 import { type MistakeTag, type StarredSnapshot } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { SegmentedTabs } from '@/components/SegmentedTabs';
@@ -96,6 +97,7 @@ export function MistakesPage() {
   const zenStartRef = useRef<number>(0);
   const zenActive = zenQueue.length > 0 && !zenSummary;
   const zenCurrent = zenActive ? zenQueue[zenIdx] : undefined;
+  useWakeLock(zenActive);
 
   useEffect(() => {
     if (!zenActive || zenPick !== null) return;
@@ -141,11 +143,13 @@ export function MistakesPage() {
   };
 
   useEffect(() => {
-    if (!zenActive || !zenCurrent) return;
+    if (!zenActive || !zenCurrent || roughOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
+      if (el?.closest?.('[role="dialog"]')) return;
       const k = e.key.toLowerCase();
       if (zenPick === null) {
         const map: Record<string, number> = { '1': 0, a: 0, '2': 1, b: 1, '3': 2, c: 2, '4': 3, d: 3 };

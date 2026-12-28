@@ -6,8 +6,9 @@ const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string
     title: 'Global',
     rows: [
       ['Ctrl + K', 'Quick search & jump'],
+      ['/', 'Focus search (Vault & OWS)'],
+      ['Esc', 'Close Rough Sheet / modal'],
       ['?', 'Open this shortcuts sheet'],
-      ['Esc', 'Close active modal or timer'],
     ],
   },
   {
@@ -15,7 +16,7 @@ const GROUPS: ReadonlyArray<{ title: string; rows: ReadonlyArray<[string, string
     rows: [
       ['A / B / C / D', 'Pick option (or 1–4)'],
       ['H / S', 'Toggle hint / star Q'],
-      ['Right-click', 'Eliminate / restore option'],
+      ['Right-click / Hold', 'Strike out option'],
       ['Enter / →', 'Next question'],
     ],
   },
@@ -105,7 +106,7 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
               <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                 {g.title}
               </div>
-              <div className={g.title === 'Global' ? 'grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-3' : 'space-y-1.5'}>
+              <div className={g.title === 'Global' ? 'grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-1.5' : 'space-y-1.5'}>
                 {g.rows.map(([keys, desc]) => (
                   <div key={keys} className="flex items-center justify-between gap-2 text-xs">
                     <span style={{ color: 'var(--text-secondary)' }}>{desc}</span>
