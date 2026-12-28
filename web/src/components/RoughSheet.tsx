@@ -149,6 +149,7 @@ export function RoughSheet({
   const questionSnapshotRef = useRef(questionSnapshot);
   questionSnapshotRef.current = questionSnapshot;
   const lastSyncedQKeyRef = useRef<string>('');
+  const prevSoloQKeyRef = useRef<string>('');
   const handledExternalInviteSeqRef = useRef<number>(0);
   const liveClientRef = useRef<WhiteboardRoomClient | null>(null);
   const peerId = useMemo(() => getOrCreatePeerId(), []);
@@ -177,6 +178,24 @@ export function RoughSheet({
     prevOpenRef.current = open;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  // Auto-clear local Rough Sheet when moving to the next question while solving solo
+  const activeQKey = questionSnapshot ? questionSnapshot.id || questionSnapshot.prompt.slice(0, 64) : '';
+  useEffect(() => {
+    if (!activeQKey) return;
+    if (prevSoloQKeyRef.current && prevSoloQKeyRef.current !== activeQKey) {
+      const hasRemotePeer = Boolean(liveRoomId && livePeers.some((p) => p.peerId !== peerId));
+      if (!hasRemotePeer) {
+        setLocalElements([]);
+        localUndoRef.current = [];
+        setUndoCount(0);
+        setNotes('');
+        setLocalResetSignal((n) => n + 1);
+      }
+    }
+    prevSoloQKeyRef.current = activeQKey;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeQKey]);
 
   // Connect live room when activated (carries over local rough strokes so nothing is lost!)
   useEffect(() => {
