@@ -1087,7 +1087,7 @@ export function WhiteboardCanvas({
             placeholder="Type formula, note or step…"
             className="w-full resize-none rounded-lg border px-2.5 py-1.5 text-sm font-semibold outline-none"
             style={{
-              backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
+              backgroundColor: theme === 'dark' ? '#000000' : '#ffffff',
               borderColor: 'var(--border)',
               color: textEditor.color,
             }}

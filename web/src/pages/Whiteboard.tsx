@@ -810,7 +810,7 @@ function ActiveWhiteboardRoom({
   return (
     <div
       className="fixed inset-0 flex flex-col overflow-hidden overscroll-none"
-      style={{ backgroundColor: board.theme === 'dark' ? '#090d16' : '#e2e8f0', color: 'var(--text)' }}
+      style={{ backgroundColor: board.theme === 'dark' ? '#000000' : '#e2e8f0', color: 'var(--text)' }}
     >
       {/* Top Compact Bar (tighter in short phone-landscape for max canvas height) */}
       <header

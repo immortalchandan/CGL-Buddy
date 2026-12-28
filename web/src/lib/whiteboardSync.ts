@@ -515,11 +515,11 @@ export function drawInfinitePaperBackground(
 ): void {
   const isDark = theme === 'dark';
   ctx.save();
-  ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+  ctx.fillStyle = isDark ? '#000000' : '#ffffff';
   ctx.fillRect(left, top, right - left, bottom - top);
 
-  const lineCol = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
-  const dotCol = isDark ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.20)';
+  const lineCol = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(15,23,42,0.08)';
+  const dotCol = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.20)';
   const invZ = 1 / Math.max(0.2, zoom);
 
   if (paper === 'grid' || paper === 'axes') {
@@ -647,12 +647,12 @@ export function drawPaperBackground(
 ): void {
   const isDark = theme === 'dark';
   ctx.save();
-  ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+  ctx.fillStyle = isDark ? '#000000' : '#ffffff';
   ctx.fillRect(0, 0, w, h);
 
-  const lineCol = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
-  const strongCol = isDark ? 'rgba(148,163,184,0.26)' : 'rgba(15,23,42,0.16)';
-  const dotCol = isDark ? 'rgba(148,163,184,0.25)' : 'rgba(15,23,42,0.18)';
+  const lineCol = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(15,23,42,0.08)';
+  const strongCol = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.16)';
+  const dotCol = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.18)';
 
   if (paper === 'grid' || paper === 'axes') {
     const step = 40;
@@ -1024,7 +1024,7 @@ export async function exportBoardPagePng(
 
   const isDark = state.theme === 'dark';
   if (headerH > 0 && q) {
-    ctx.fillStyle = isDark ? '#1e293b' : '#f1f5f9';
+    ctx.fillStyle = isDark ? '#0a0a0a' : '#f1f5f9';
     ctx.fillRect(0, 0, contentW, headerH);
     ctx.fillStyle = isDark ? '#93c5fd' : '#1d4ed8';
     ctx.font = '700 20px Inter, sans-serif';
