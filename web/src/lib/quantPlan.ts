@@ -211,6 +211,10 @@ export interface WeeklyCheckpoint {
   doneDate: string | null;
   bestPct: number | null;
   isCurrent: boolean;
+  /** True strictly on the specified test date (`todayStr === endDate`). */
+  isTestDay: boolean;
+  /** True once the scheduled test date has passed (`todayStr > endDate`). */
+  isPastDate: boolean;
   isDue: boolean;
 }
 
@@ -256,7 +260,10 @@ export interface ComputedQuantPlan {
   allChapters: PlannedChapter[];
   weeklyCheckpoints: WeeklyCheckpoint[];
   activeChapter: PlannedChapter | null;
+  /** Populated ONLY on the exact scheduled test date when not yet completed. */
   currentWeeklyDue: WeeklyCheckpoint | null;
+  /** Next scheduled weekly test date (for display only — not startable early). */
+  nextUpcomingWeekly: WeeklyCheckpoint | null;
   completedWeeklyCount: number;
   completedBossCount: number;
   customDaysCount: number;
@@ -469,10 +476,11 @@ export function computeQuantPlan(opts: {
   const daysSavedByProgress = Math.max(0, baselineDays - liveUnmasteredDays);
   const autoShiftedDays = allMasteredNow ? 0 : Math.max(0, diffDaysIso(config.startDate, anchor));
 
-  // Build weekly revision checkpoints (every 7-day block from live anchor covering remaining chapters)
+  // Weekly checkpoint test dates stay FIXED to `config.startDate` so tests unlock strictly on their specified date
+  const weeklyCount = Math.max(1, Math.ceil(Math.max(1, diffDaysIso(config.startDate, projectedFinishDate) + 1) / 7));
   const weeklyCheckpoints: WeeklyCheckpoint[] = [];
-  for (let w = 1; w <= totalWeeks; w++) {
-    const wStart = addDaysIso(anchor, (w - 1) * 7);
+  for (let w = 1; w <= weeklyCount; w++) {
+    const wStart = addDaysIso(config.startDate, (w - 1) * 7);
     const wEnd = addDaysIso(wStart, 6);
     const touched = allChapters
       .filter((c) => !c.isMastered && c.startDate <= wEnd && c.deadlineDate >= wStart)
@@ -487,7 +495,9 @@ export function computeQuantPlan(opts: {
     const testIdPrefix = `WKTST-QUANT-W${w}`;
     const info = getBestAttemptForPrefix(opts.mockHistory, testIdPrefix);
     const isCurrent = opts.todayStr >= wStart && opts.todayStr <= wEnd;
-    const isDue = !info.lastDate && opts.todayStr >= wEnd;
+    const isTestDay = opts.todayStr === wEnd;
+    const isPastDate = opts.todayStr > wEnd;
+    const isDue = !info.lastDate && isTestDay;
     weeklyCheckpoints.push({
       week: w,
       startDate: wStart,
@@ -497,18 +507,20 @@ export function computeQuantPlan(opts: {
       doneDate: info.lastDate,
       bestPct: info.bestPct,
       isCurrent,
-      isDue: isDue || (isCurrent && !info.lastDate && diffDaysIso(opts.todayStr, wEnd) <= 1),
+      isTestDay,
+      isPastDate,
+      isDue,
     });
   }
 
   const masteredCount = allChapters.filter((c) => c.isMastered).length;
   const activeChapter = allChapters.find((c) => !c.isMastered) ?? null;
 
-  // Pick the most urgent weekly test (overdue first, else current week's if not done)
+  // Weekly test unlocks STRICTLY on its specified date (`todayStr === w.endDate`)
   const currentWeeklyDue =
-    weeklyCheckpoints.find((w) => !w.doneDate && opts.todayStr >= w.endDate) ??
-    weeklyCheckpoints.find((w) => w.isCurrent && !w.doneDate) ??
-    null;
+    weeklyCheckpoints.find((w) => !w.doneDate && w.isTestDay) ?? null;
+  const nextUpcomingWeekly =
+    weeklyCheckpoints.find((w) => !w.doneDate && w.endDate >= opts.todayStr) ?? null;
 
   const completedWeeklyCount = weeklyCheckpoints.filter((w) => Boolean(w.doneDate)).length;
   const completedBossCount = phases.filter((p) => Boolean(p.bossTestedDate)).length;
@@ -571,6 +583,7 @@ export function computeQuantPlan(opts: {
     weeklyCheckpoints,
     activeChapter,
     currentWeeklyDue,
+    nextUpcomingWeekly,
     completedWeeklyCount,
     completedBossCount,
     customDaysCount,

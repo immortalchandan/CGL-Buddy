@@ -26,7 +26,7 @@ import {
   getLastTestedInfo,
   getSeenTypeStats,
 } from '@/lib/chapterTests';
-import { buildMultiChapterQuantTest } from '@/lib/quantPlan';
+import { buildMultiChapterQuantTest, computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
 import { buildDailyCumulativeArenaPaper, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { CumulativeArenaCard } from '@/components/CumulativeArenaCard';
 import { TypeSrsPanel } from '@/components/TypeSrsPanel';
@@ -299,6 +299,9 @@ export function Mocks() {
     mockReports = {},
     customRotation,
     typeSrs,
+    quantPlan,
+    targetExamDate,
+    streak,
     saveMockAttempt,
     saveMockReport,
     recordCustomRotation,
@@ -479,6 +482,28 @@ export function Mocks() {
       return;
     }
     if (weeklyParam === '1' && chaptersParam && prefixParam && autoParam === '1') {
+      // Strictly lock Weekly Checkpoint tests (`WKTST-*`) to their scheduled test date only
+      if (prefixParam.startsWith('WKTST-')) {
+        const plan = computeQuantPlan({
+          config: quantPlan,
+          todayStr: getIstDateStr(),
+          targetExamDate,
+          streak,
+          solvedById,
+          patternStats,
+          mockHistory,
+        });
+        const target = plan.weeklyCheckpoints.find((w) => w.testIdPrefix === prefixParam);
+        if (target && !target.isTestDay) {
+          emitToast(
+            target.isPastDate
+              ? `Week ${target.week} test window closed (${formatShortDate(target.endDate)}).`
+              : `Week ${target.week} test unlocks only on ${formatShortDate(target.endDate)}.`,
+            'warning'
+          );
+          return;
+        }
+      }
       const chList = chaptersParam.split('||').map((x) => x.trim()).filter(Boolean);
       const testTitle = titleParam || 'Weekly Quant Checkpoint';
       setLaunching(true);

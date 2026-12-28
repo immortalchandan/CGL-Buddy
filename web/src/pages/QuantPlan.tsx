@@ -138,7 +138,7 @@ export function QuantPlanPage() {
   const visibleWeeks = showAllWeeks
     ? plan.weeklyCheckpoints
     : (() => {
-        const focusWeek = plan.currentWeeklyDue?.week ?? 1;
+        const focusWeek = plan.currentWeeklyDue?.week ?? plan.nextUpcomingWeekly?.week ?? 1;
         const startIdx = Math.max(
           0,
           Math.min(focusWeek - 1, Math.max(0, plan.weeklyCheckpoints.length - 4))
@@ -510,10 +510,22 @@ export function QuantPlanPage() {
               className="btn-cta flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold"
             >
               <span className="min-w-0 truncate">
-                {plan.currentWeeklyDue.isDue ? 'Take Due ' : 'Start '}Week {plan.currentWeeklyDue.week} Test (25 Qs · 15m)
+                Take Week {plan.currentWeeklyDue.week} Test Today (25 Qs · 15m)
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
+          ) : plan.nextUpcomingWeekly ? (
+            <div className="flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+              <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                <span className="truncate">
+                  Next Weekly Test: <strong style={{ color: 'var(--text)' }}>Week {plan.nextUpcomingWeekly.week}</strong> · {formatShortDate(plan.nextUpcomingWeekly.endDate)}
+                </span>
+              </span>
+              <span className="shrink-0 text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                Locked till date
+              </span>
+            </div>
           ) : (
             <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -564,9 +576,9 @@ export function QuantPlanPage() {
       <section className="studio-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
           <div>
-            <h2 className="text-[15px] font-bold">Weekly Checkpoint Tests</h2>
+            <h2 className="text-[15px] font-bold">Weekly Checkpoint Schedule</h2>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              Every 7 days: 25 type-balanced Qs across that week&apos;s chapters to lock retention.
+              Scheduled every 7 days (25 Qs · 15m) — test unlocks strictly on its specified date.
             </p>
           </div>
           {plan.weeklyCheckpoints.length > visibleWeeks.length && (
@@ -589,27 +601,59 @@ export function QuantPlanPage() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold">Week {w.week}</span>
-                  <span className="tabular-nums text-[10px] font-semibold" style={{ color: w.doneDate ? 'var(--success)' : w.isDue ? '#fb7185' : 'var(--text-muted)' }}>
-                    {w.doneDate ? `${w.bestPct ?? 0}%` : w.isDue ? 'Due now' : formatShortDate(w.endDate)}
+                  <span
+                    className="tabular-nums text-[10px] font-semibold"
+                    style={{
+                      color: w.doneDate
+                        ? 'var(--success)'
+                        : w.isTestDay
+                          ? 'var(--accent)'
+                          : 'var(--text-muted)',
+                    }}
+                  >
+                    {w.doneDate
+                      ? `Done · ${w.bestPct ?? 0}%`
+                      : w.isTestDay
+                        ? 'Live today'
+                        : formatShortDate(w.endDate)}
                   </span>
                 </div>
                 <div className="mt-1 line-clamp-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                   {w.chapters.join(', ')}
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  launchMultiChapterTest({
-                    prefix: w.testIdPrefix,
-                    title: `Weekly Quant Test · Week ${w.week}`,
-                    chapters: w.chapters,
-                  })
-                }
-                className={`${w.isDue || w.isCurrent ? 'btn-cta' : 'btn-subtle'} w-full rounded-lg px-2.5 py-1.5 text-[11px] font-semibold`}
-              >
-                {w.doneDate ? 'Retake (25 Qs)' : 'Start Test (25 Qs)'}
-              </button>
+              {w.doneDate ? (
+                <div
+                  className="rounded-lg border px-2.5 py-1.5 text-center text-[11px] font-semibold"
+                  style={{ borderColor: 'var(--success)', backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
+                >
+                  Completed on {formatShortDate(w.doneDate)}
+                </div>
+              ) : w.isTestDay ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    launchMultiChapterTest({
+                      prefix: w.testIdPrefix,
+                      title: `Weekly Quant Test · Week ${w.week}`,
+                      chapters: w.chapters,
+                    })
+                  }
+                  className="btn-cta w-full rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                >
+                  Start Today&apos;s Test (25 Qs · 15m)
+                </button>
+              ) : (
+                <div
+                  className="flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold tabular-nums"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}
+                >
+                  <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  {w.isPastDate
+                    ? `Closed (${formatShortDate(w.endDate)})`
+                    : `Date: ${formatShortDate(w.endDate)}`}
+                </div>
+              )}
             </div>
           ))}
         </div>
