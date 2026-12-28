@@ -1621,9 +1621,11 @@ function ActiveWhiteboardRoom({
           readOnly={readOnly}
           onStrokeStart={(draft) => clientRef.current?.sendStrokeStart(draft)}
           onStrokeChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendStrokeChunk(id, pts)}
+          onStrokeAbort={(id) => clientRef.current?.sendDeleteElements([id], Date.now())}
           onVanishStart={(v) => clientRef.current?.sendVanishStart(v)}
           onVanishChunk={(id, pts: BoardPoint[]) => clientRef.current?.sendVanishChunk(id, pts)}
           onVanishEnd={(id) => clientRef.current?.sendVanishEnd(id)}
+          onVanishAbort={(id) => clientRef.current?.sendDeleteElements([id], Date.now())}
           onCommitElement={handleCommitElement}
           onDeleteElements={handleDeleteElements}
           onCursor={(x, y, laser) => clientRef.current?.sendCursor(x, y, board.activePage, laser)}

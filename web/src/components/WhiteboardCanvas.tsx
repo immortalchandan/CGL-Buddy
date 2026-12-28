@@ -74,9 +74,11 @@ export interface WhiteboardCanvasProps {
   onStylusDetected?: () => void;
   onStrokeStart?: (draft: LiveStrokeDraft) => void;
   onStrokeChunk?: (id: string, pts: BoardPoint[]) => void;
+  onStrokeAbort?: (id: string) => void;
   onVanishStart?: (stroke: VanishStroke) => void;
   onVanishChunk?: (id: string, pts: BoardPoint[]) => void;
   onVanishEnd?: (id: string) => void;
+  onVanishAbort?: (id: string) => void;
   onCommitElement?: (el: BoardElement, prev?: BoardElement | null) => void;
   onDeleteElements?: (ids: string[]) => void;
   onCursor?: (x: number, y: number, laser: boolean) => void;
@@ -120,9 +122,11 @@ export function WhiteboardCanvas({
   onStylusDetected,
   onStrokeStart,
   onStrokeChunk,
+  onStrokeAbort,
   onVanishStart,
   onVanishChunk,
   onVanishEnd,
+  onVanishAbort,
   onCommitElement,
   onDeleteElements,
   onCursor,
@@ -157,9 +161,12 @@ export function WhiteboardCanvas({
   // Silently tracks whether a real active stylus (Apple Pencil / S-Pen) is used on this device
   const activePenDetectedRef = useRef(false);
   const lastTouchDownAtRef = useRef(0);
+  // Locks out ALL drawing from the moment >=2 fingers touch until EVERY finger lifts (size === 0)
+  const multiTouchLockRef = useRef(false);
 
-  // Active interaction refs
+  // Active interaction refs (each strictly owns a single pointerId so extra fingers NEVER corrupt a stroke!)
   const activeStrokeRef = useRef<LiveStrokeDraft | null>(null);
+  const activeStrokePointerIdRef = useRef<number>(-1);
   const pendingChunkRef = useRef<BoardPoint[]>([]);
   const lastChunkAtRef = useRef(0);
   // Apple-style disappearing red explainer ink strokes (grouped hold timer: resets on every lift!)
@@ -169,9 +176,11 @@ export function WhiteboardCanvas({
   const localVanishGroupTtlRef = useRef<number>(vanishTtlMs);
   localVanishGroupTtlRef.current = vanishTtlMs;
   const activeVanishRef = useRef<VanishStroke | null>(null);
+  const activeVanishPointerIdRef = useRef<number>(-1);
   const pendingVanishChunkRef = useRef<BoardPoint[]>([]);
   const lastVanishChunkAtRef = useRef(0);
   const activeShapeRef = useRef<{ shape: BoardShapeEl['shape']; x1: number; y1: number; x2: number; y2: number } | null>(null);
+  const activeShapePointerIdRef = useRef<number>(-1);
   const erasingRef = useRef<{ active: boolean; pointerId: number; erased: Set<string> }>({
     active: false,
     pointerId: -1,
@@ -1202,6 +1211,85 @@ export function WhiteboardCanvas({
     setTextEditor(null);
   };
 
+  const safeSetCapture = (el: HTMLCanvasElement, pointerId: number) => {
+    try {
+      el.setPointerCapture(pointerId);
+    } catch {
+      // Ignore NotFoundError on interrupted iOS gestures / synthetic pointers
+    }
+  };
+
+  const abortActiveDrawing = useCallback(() => {
+    let changed = false;
+    if (activeStrokeRef.current) {
+      const abortedId = activeStrokeRef.current.id;
+      activeStrokeRef.current = null;
+      activeStrokePointerIdRef.current = -1;
+      pendingChunkRef.current = [];
+      onStrokeAbort?.(abortedId);
+      changed = true;
+    }
+    if (activeVanishRef.current) {
+      const abortedId = activeVanishRef.current.id;
+      activeVanishRef.current = null;
+      activeVanishPointerIdRef.current = -1;
+      pendingVanishChunkRef.current = [];
+      localVanishRef.current = localVanishRef.current.filter((v) => v.id !== abortedId);
+      onVanishAbort?.(abortedId);
+      changed = true;
+    }
+    if (activeShapeRef.current) {
+      activeShapeRef.current = null;
+      activeShapePointerIdRef.current = -1;
+      changed = true;
+    }
+    if (erasingRef.current.active) {
+      erasingRef.current.active = false;
+      erasingRef.current.pointerId = -1;
+    }
+    if (draggingTextRef.current) {
+      draggingTextRef.current = null;
+    }
+    if (changed) renderRef.current();
+  }, [onStrokeAbort, onVanishAbort]);
+
+  const seedPinchFromTouches = useCallback(() => {
+    const pts = Array.from(touchPtsRef.current.values());
+    if (pts.length < 2) {
+      pinchRef.current = null;
+      return;
+    }
+    const cx = (pts[0].x + pts[1].x) / 2;
+    const cy = (pts[0].y + pts[1].y) / 2;
+    const worldMid = clientToBoard(cx, cy);
+    pinchRef.current = {
+      dist: Math.max(24, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)),
+      wx: worldMid.x,
+      wy: worldMid.y,
+      zoom: camRef.current.zoom,
+    };
+  }, [clientToBoard]);
+
+  // Clear ghost touches/pans if iOS app-switcher, call, or tab switch interrupts pointers
+  useEffect(() => {
+    const resetStuckTouches = () => {
+      touchPtsRef.current.clear();
+      pinchRef.current = null;
+      multiTouchLockRef.current = false;
+      panDragRef.current.active = false;
+      abortActiveDrawing();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') resetStuckTouches();
+    };
+    window.addEventListener('blur', resetStuckTouches);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', resetStuckTouches);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [abortActiveDrawing]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     cancelAutoFitAnim();
     if (e.pointerType === 'pen') {
@@ -1209,37 +1297,30 @@ export function WhiteboardCanvas({
       // Cancel any stray palm dot or pan that started just before the active stylus tip touched down
       if (Date.now() - lastTouchDownAtRef.current < 260) {
         if (panDragRef.current.active) panDragRef.current.active = false;
-        if (activeStrokeRef.current) activeStrokeRef.current = null;
-        if (activeVanishRef.current) activeVanishRef.current = null;
-        if (activeShapeRef.current) activeShapeRef.current = null;
+        abortActiveDrawing();
       }
       onStylusDetected?.();
     }
 
     if (e.pointerType === 'touch') {
       touchPtsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (touchPtsRef.current.size === 2) {
-        activeStrokeRef.current = null;
-        activeVanishRef.current = null;
-        activeShapeRef.current = null;
-        const pts = Array.from(touchPtsRef.current.values());
-        const cx = (pts[0].x + pts[1].x) / 2;
-        const cy = (pts[0].y + pts[1].y) / 2;
-        const worldMid = clientToBoard(cx, cy);
-        pinchRef.current = {
-          dist: Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)),
-          wx: worldMid.x,
-          wy: worldMid.y,
-          zoom: camRef.current.zoom,
-        };
+      // ANY >=2 finger gesture (2-finger drag, pinch, 3-finger palm rest) strictly pans/zooms and NEVER draws!
+      if (touchPtsRef.current.size >= 2) {
+        multiTouchLockRef.current = true;
+        panDragRef.current.active = false;
+        abortActiveDrawing();
+        seedPinchFromTouches();
         return;
       }
+      // Stay locked out from drawing until ALL fingers lift cleanly (prevents weird trailing strokes after pinch!)
+      if (multiTouchLockRef.current) return;
+
       lastTouchDownAtRef.current = Date.now();
       // Palm rejection: active when explicitly forced OR silently auto-locked after detecting a real active stylus.
       // iPhone/finger/capacitive stylus all report `pointerType === 'touch'`, so they keep writing smoothly!
       const effectivePalmLock = palmReject || (autoPalmLock && activePenDetectedRef.current);
       if (effectivePalmLock && tool !== 'pan' && tool !== 'text' && !readOnly) {
-        e.currentTarget.setPointerCapture(e.pointerId);
+        safeSetCapture(e.currentTarget, e.pointerId);
         panDragRef.current = {
           active: true,
           pointerId: e.pointerId,
@@ -1259,7 +1340,7 @@ export function WhiteboardCanvas({
 
     // Pan tool, read-only, Space+drag, or middle-button drags canvas infinitely
     if (readOnly || tool === 'pan' || spaceDownRef.current || e.button === 1) {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      safeSetCapture(e.currentTarget, e.pointerId);
       panDragRef.current = {
         active: true,
         pointerId: e.pointerId,
@@ -1276,10 +1357,10 @@ export function WhiteboardCanvas({
     // Stylus eraser tail or barrel button (button 5 / buttons bit 32) erases instantly
     const isStylusEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
     if (isStylusEraser && !readOnly) {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      safeSetCapture(e.currentTarget, e.pointerId);
       erasingRef.current = { active: true, pointerId: e.pointerId, erased: new Set() };
       const tol = 28 / Math.max(0.35, camRef.current.zoom);
-      const hits = elements
+      const hits = elementsRef.current
         .filter((el) => el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, tol))
         .map((el) => el.id);
       if (hits.length > 0) {
@@ -1292,7 +1373,7 @@ export function WhiteboardCanvas({
 
     if (tool === 'laser') {
       // Apple-style disappearing red explainer pen (crisp pen feel, fades smoothly after ttlMs)
-      e.currentTarget.setPointerCapture(e.pointerId);
+      safeSetCapture(e.currentTarget, e.pointerId);
       const firstPt: BoardPoint = [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10];
       const worldWidth = Math.max(3, strokeWidth * 1.05) / Math.max(0.5, Math.min(1.6, camRef.current.zoom));
       const v: VanishStroke = {
@@ -1307,6 +1388,7 @@ export function WhiteboardCanvas({
       localVanishHoldStartRef.current = null;
       localVanishFadeStartRef.current = null;
       activeVanishRef.current = v;
+      activeVanishPointerIdRef.current = e.pointerId;
       localVanishRef.current.push(v);
       pendingVanishChunkRef.current = [];
       lastVanishChunkAtRef.current = Date.now();
@@ -1317,11 +1399,11 @@ export function WhiteboardCanvas({
     }
 
     if (tool === 'text') {
-      const hitText = [...elements]
+      const hitText = [...elementsRef.current]
         .reverse()
         .find((el): el is BoardTextEl => el.kind === 'text' && el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, 16 / Math.max(0.4, camRef.current.zoom)));
       if (hitText) {
-        e.currentTarget.setPointerCapture(e.pointerId);
+        safeSetCapture(e.currentTarget, e.pointerId);
         draggingTextRef.current = {
           el: hitText,
           ox: pt.x - hitText.x,
@@ -1342,10 +1424,10 @@ export function WhiteboardCanvas({
     }
 
     if (tool === 'eraser') {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      safeSetCapture(e.currentTarget, e.pointerId);
       erasingRef.current = { active: true, pointerId: e.pointerId, erased: new Set() };
       const tol = 26 / Math.max(0.35, camRef.current.zoom);
-      const hits = elements
+      const hits = elementsRef.current
         .filter((el) => el.pageIdx === pageIdx && hitTestElement(el, pt.x, pt.y, tol))
         .map((el) => el.id);
       if (hits.length > 0) {
@@ -1357,7 +1439,7 @@ export function WhiteboardCanvas({
     }
 
     if (tool === 'pen' || tool === 'highlighter') {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      safeSetCapture(e.currentTarget, e.pointerId);
       const pVal = e.pointerType === 'pen' && e.pressure > 0 ? Math.round(Math.max(0.08, Math.min(1, e.pressure)) * 100) : undefined;
       const firstPt: BoardPoint = pVal !== undefined
         ? [Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10, pVal]
@@ -1373,6 +1455,7 @@ export function WhiteboardCanvas({
         pts: [firstPt],
       };
       activeStrokeRef.current = draft;
+      activeStrokePointerIdRef.current = e.pointerId;
       pendingChunkRef.current = [];
       lastChunkAtRef.current = Date.now();
       onStrokeStart?.(draft);
@@ -1381,17 +1464,20 @@ export function WhiteboardCanvas({
     }
 
     // Geometric shape tool
-    e.currentTarget.setPointerCapture(e.pointerId);
+    safeSetCapture(e.currentTarget, e.pointerId);
     activeShapeRef.current = { shape: tool, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+    activeShapePointerIdRef.current = e.pointerId;
     render();
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerType === 'touch' && touchPtsRef.current.has(e.pointerId)) {
       touchPtsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (touchPtsRef.current.size === 2 && pinchRef.current && wrapRef.current) {
+      if (touchPtsRef.current.size >= 2 && wrapRef.current) {
+        if (!pinchRef.current) seedPinchFromTouches();
+        if (!pinchRef.current) return;
         const pts = Array.from(touchPtsRef.current.values());
-        const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        const dist = Math.max(24, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
         const cx = (pts[0].x + pts[1].x) / 2;
         const cy = (pts[0].y + pts[1].y) / 2;
         const rect = wrapRef.current.getBoundingClientRect();
@@ -1406,6 +1492,8 @@ export function WhiteboardCanvas({
         });
         return;
       }
+      // Last remaining finger lifting off after a multi-touch drag/pinch must NEVER draw
+      if (multiTouchLockRef.current) return;
     }
 
     if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
@@ -1432,7 +1520,7 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeVanishRef.current && tool === 'laser' && !readOnly) {
+    if (activeVanishRef.current && activeVanishPointerIdRef.current === e.pointerId && tool === 'laser' && !readOnly) {
       const v = activeVanishRef.current;
       const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
       const samples = rawCoalesced.length > 0 ? rawCoalesced : [e.nativeEvent];
@@ -1456,11 +1544,11 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (!readOnly) onCursor?.(pt.x, pt.y, false);
+    if (!readOnly && !multiTouchLockRef.current) onCursor?.(pt.x, pt.y, false);
 
     if (erasingRef.current.active && erasingRef.current.pointerId === e.pointerId) {
       const tol = 28 / Math.max(0.35, camRef.current.zoom);
-      const hits = elements
+      const hits = elementsRef.current
         .filter((el) => el.pageIdx === pageIdx && !erasingRef.current.erased.has(el.id) && hitTestElement(el, pt.x, pt.y, tol))
         .map((el) => el.id);
       if (hits.length > 0) {
@@ -1470,12 +1558,13 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeVanishRef.current) {
+    if (activeVanishRef.current && activeVanishPointerIdRef.current === e.pointerId) {
       flushVanishChunk(true);
       const v = activeVanishRef.current;
       const liftedAt = Date.now();
       v.endedAt = liftedAt;
       activeVanishRef.current = null;
+      activeVanishPointerIdRef.current = -1;
       // Start fresh countdown from THIS pen lift so the whole explanation stays until pause finishes
       localVanishHoldStartRef.current = liftedAt;
       localVanishFadeStartRef.current = null;
@@ -1484,7 +1573,7 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeStrokeRef.current) {
+    if (activeStrokeRef.current && activeStrokePointerIdRef.current === e.pointerId) {
       const draft = activeStrokeRef.current;
       // Read coalesced sub-frame stylus samples (OnePlus Pad 144Hz, iPad Pro 120Hz, S-Pen) for silky curves
       const rawCoalesced = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
@@ -1510,7 +1599,7 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeShapeRef.current) {
+    if (activeShapeRef.current && activeShapePointerIdRef.current === e.pointerId) {
       activeShapeRef.current.x2 = pt.x;
       activeShapeRef.current.y2 = pt.y;
       scheduleRender();
@@ -1520,7 +1609,15 @@ export function WhiteboardCanvas({
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerType === 'touch') {
       touchPtsRef.current.delete(e.pointerId);
-      if (touchPtsRef.current.size < 2) pinchRef.current = null;
+      if (touchPtsRef.current.size >= 2) {
+        seedPinchFromTouches();
+      } else if (touchPtsRef.current.size === 1) {
+        // Still holding 1 finger after a multi-touch gesture: clear pinch without unlocking drawing yet
+        pinchRef.current = null;
+      } else {
+        pinchRef.current = null;
+        multiTouchLockRef.current = false;
+      }
     }
 
     if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
@@ -1549,12 +1646,13 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeVanishRef.current) {
+    if (activeVanishRef.current && activeVanishPointerIdRef.current === e.pointerId) {
       flushVanishChunk(true);
       const v = activeVanishRef.current;
       const liftedAt = Date.now();
       v.endedAt = liftedAt;
       activeVanishRef.current = null;
+      activeVanishPointerIdRef.current = -1;
       // Start fresh countdown from THIS pen lift so the whole explanation stays until pause finishes
       localVanishHoldStartRef.current = liftedAt;
       localVanishFadeStartRef.current = null;
@@ -1564,10 +1662,11 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeStrokeRef.current) {
+    if (activeStrokeRef.current && activeStrokePointerIdRef.current === e.pointerId) {
       flushStrokeChunk(true);
       const draft = activeStrokeRef.current;
       activeStrokeRef.current = null;
+      activeStrokePointerIdRef.current = -1;
       const el: BoardStrokeEl = {
         kind: 'stroke',
         id: draft.id,
@@ -1585,9 +1684,10 @@ export function WhiteboardCanvas({
       return;
     }
 
-    if (activeShapeRef.current) {
+    if (activeShapeRef.current && activeShapePointerIdRef.current === e.pointerId) {
       const s = activeShapeRef.current;
       activeShapeRef.current = null;
+      activeShapePointerIdRef.current = -1;
       if (Math.hypot(s.x2 - s.x1, s.y2 - s.y1) > 4 / Math.max(0.4, camRef.current.zoom)) {
         const el: BoardShapeEl = {
           kind: 'shape',
@@ -1606,6 +1706,34 @@ export function WhiteboardCanvas({
         onCommitElement?.(el, null);
       }
       render();
+    }
+  };
+
+  const handlePointerCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'touch') {
+      touchPtsRef.current.delete(e.pointerId);
+      if (touchPtsRef.current.size < 2) pinchRef.current = null;
+      if (touchPtsRef.current.size === 0) multiTouchLockRef.current = false;
+    }
+    if (panDragRef.current.active && panDragRef.current.pointerId === e.pointerId) {
+      panDragRef.current.active = false;
+    }
+    if (erasingRef.current.active && erasingRef.current.pointerId === e.pointerId) {
+      erasingRef.current.active = false;
+    }
+    if (
+      (activeStrokeRef.current && activeStrokePointerIdRef.current === e.pointerId) ||
+      (activeVanishRef.current && activeVanishPointerIdRef.current === e.pointerId) ||
+      (activeShapeRef.current && activeShapePointerIdRef.current === e.pointerId)
+    ) {
+      abortActiveDrawing();
+    }
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    // Only finish uncaptured mouse drags on leave; captured touch/pen strokes complete cleanly via pointerup/cancel!
+    if (e.pointerType === 'mouse' && !e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      handlePointerUp(e);
     }
   };
 
@@ -1630,8 +1758,8 @@ export function WhiteboardCanvas({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onPointerLeave={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onPointerLeave={handlePointerLeave}
         className={`block h-full w-full touch-none select-none ${cursorClass}`}
         aria-label="Infinite collaborative whiteboard canvas"
       />

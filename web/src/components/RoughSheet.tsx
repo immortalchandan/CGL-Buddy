@@ -1831,9 +1831,11 @@ export function RoughSheet({
               fitContentSignal={liveFitSignal}
               onStrokeStart={(draft) => liveClientRef.current?.sendStrokeStart(draft)}
               onStrokeChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendStrokeChunk(id, pts)}
+              onStrokeAbort={(id) => liveClientRef.current?.sendDeleteElements([id], Date.now())}
               onVanishStart={(v) => liveClientRef.current?.sendVanishStart(v)}
               onVanishChunk={(id, pts: BoardPoint[]) => liveClientRef.current?.sendVanishChunk(id, pts)}
               onVanishEnd={(id) => liveClientRef.current?.sendVanishEnd(id)}
+              onVanishAbort={(id) => liveClientRef.current?.sendDeleteElements([id], Date.now())}
               onCommitElement={(el) => {
                 liveUndoRef.current = [...liveUndoRef.current.slice(-40), el];
                 setLiveUndoCount(liveUndoRef.current.length);
