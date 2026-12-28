@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Play } from 'lucide-react';
+import { ArrowRight, Check, Play, RefreshCw } from 'lucide-react';
+import { forceRefreshApp } from '@/lib/appRefresh';
 import { useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { useOnlineFriendsStore } from '@/lib/friendInvites';
@@ -346,23 +347,35 @@ export function Dashboard() {
             </span>
           </p>
         </div>
-        <div
-          className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 sm:inline-flex"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-          title="Last 7 days practice rhythm"
-          aria-label={`Last 7 days activity: ${heatmapDays.slice(-7).filter((d) => d.count > 0).length} active days`}
-        >
-          <span className="mr-1 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>7d</span>
-          {heatmapDays.slice(-7).map((d) => (
-            <span
-              key={d.date}
-              className="h-2 w-2 rounded-full transition-opacity"
-              style={{
-                backgroundColor: d.count > 0 ? 'var(--accent)' : 'var(--border-strong)',
-                opacity: d.count > 0 ? 1 : 0.35,
-              }}
-            />
-          ))}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void forceRefreshApp()}
+            title="Refresh app & pull latest updates"
+            aria-label="Refresh app"
+            className="btn-subtle inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold"
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sm:hidden">Refresh</span>
+          </button>
+          <div
+            className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 sm:inline-flex"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            title="Last 7 days practice rhythm"
+            aria-label={`Last 7 days activity: ${heatmapDays.slice(-7).filter((d) => d.count > 0).length} active days`}
+          >
+            <span className="mr-1 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>7d</span>
+            {heatmapDays.slice(-7).map((d) => (
+              <span
+                key={d.date}
+                className="h-2 w-2 rounded-full transition-opacity"
+                style={{
+                  backgroundColor: d.count > 0 ? 'var(--accent)' : 'var(--border-strong)',
+                  opacity: d.count > 0 ? 1 : 0.35,
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import { Cloud, RefreshCw, X } from 'lucide-react';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
+import { forceRefreshApp } from '@/lib/appRefresh';
 import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
 
 export function AuthModal() {
@@ -349,7 +350,15 @@ export function AuthModal() {
               </div>
             </div>
             {status && <p className="text-xs" style={{ color: 'var(--accent)' }}>{status}</p>}
-            <div className="flex justify-end">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => void forceRefreshApp()}
+                className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Check Update / Refresh
+              </button>
               <button type="button" disabled={busy} onClick={handleSignOut} className="btn-subtle rounded-lg px-3.5 py-2 text-xs font-semibold" style={{ color: 'var(--danger)' }}>
                 Sign Out
               </button>

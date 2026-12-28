@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -7,16 +7,17 @@ import { AuthModal } from '@/components/AuthModal';
 import { FriendInviteHost } from '@/components/FriendInviteHost';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { ToastHost } from '@/components/ToastHost';
+import { lazyWithRetry } from '@/lib/appRefresh';
 import { Dashboard } from '@/pages/Dashboard';
 
-const Mocks = lazy(() => import('@/pages/Mocks').then((m) => ({ default: m.Mocks })));
-const PracticePage = lazy(() => import('@/pages/Practice').then((m) => ({ default: m.PracticePage })));
-const SpeedPage = lazy(() => import('@/pages/Speed').then((m) => ({ default: m.SpeedPage })));
-const VaultPage = lazy(() => import('@/pages/Vault').then((m) => ({ default: m.VaultPage })));
-const MistakesPage = lazy(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
-const OwsPage = lazy(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
-const QuantPlanPage = lazy(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
-const WhiteboardPage = lazy(() => import('@/pages/Whiteboard').then((m) => ({ default: m.WhiteboardPage })));
+const Mocks = lazyWithRetry(() => import('@/pages/Mocks').then((m) => ({ default: m.Mocks })));
+const PracticePage = lazyWithRetry(() => import('@/pages/Practice').then((m) => ({ default: m.PracticePage })));
+const SpeedPage = lazyWithRetry(() => import('@/pages/Speed').then((m) => ({ default: m.SpeedPage })));
+const VaultPage = lazyWithRetry(() => import('@/pages/Vault').then((m) => ({ default: m.VaultPage })));
+const MistakesPage = lazyWithRetry(() => import('@/pages/Mistakes').then((m) => ({ default: m.MistakesPage })));
+const OwsPage = lazyWithRetry(() => import('@/pages/Ows').then((m) => ({ default: m.OwsPage })));
+const QuantPlanPage = lazyWithRetry(() => import('@/pages/QuantPlan').then((m) => ({ default: m.QuantPlanPage })));
+const WhiteboardPage = lazyWithRetry(() => import('@/pages/Whiteboard').then((m) => ({ default: m.WhiteboardPage })));
 
 function RouteFallback() {
   return (
