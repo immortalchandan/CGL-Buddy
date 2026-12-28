@@ -112,25 +112,19 @@ export function PracticePage() {
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
-  const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
+  // Strictly friends-only direct invite list (no strangers from public lobby!)
   const invitableFriends = useMemo(() => {
     const myId = session?.userId ?? '';
-    const map = new Map<string, { userId: string; name: string; online: boolean; fav: boolean }>();
-    for (const f of favoriteFriends) {
-      if (!f?.userId || f.userId === myId) continue;
-      map.set(f.userId, { userId: f.userId, name: f.name, online: Boolean(onlineById[f.userId]), fav: true });
-    }
-    for (const p of Object.values(onlineById ?? {})) {
-      if (!p?.userId || p.userId === myId) continue;
-      const prev = map.get(p.userId);
-      map.set(p.userId, { userId: p.userId, name: p.name || prev?.name || 'Friend', online: true, fav: Boolean(prev?.fav) });
-    }
-    for (const p of Object.values(knownPulsesById ?? {})) {
-      if (!p?.userId || p.userId === myId || map.has(p.userId)) continue;
-      map.set(p.userId, { userId: p.userId, name: p.name || 'Friend', online: false, fav: false });
-    }
-    return Array.from(map.values()).sort((a, b) => Number(b.online) - Number(a.online) || Number(b.fav) - Number(a.fav) || a.name.localeCompare(b.name));
-  }, [favoriteFriends, onlineById, knownPulsesById, session?.userId]);
+    return favoriteFriends
+      .filter((f) => f?.userId && f.userId !== myId)
+      .map((f) => ({
+        userId: f.userId,
+        name: f.name,
+        online: Boolean(onlineById[f.userId]),
+        fav: true,
+      }))
+      .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
+  }, [favoriteFriends, onlineById, session?.userId]);
   const [eliminatedOpts, setEliminatedOpts] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [results, setResults] = useState<SessionResult[]>([]);

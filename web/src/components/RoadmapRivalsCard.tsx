@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Crown, Flame, PenTool, Star, Users } from 'lucide-react';
+import { Crown, Flame, PenTool, Star, UserPlus, Users } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import {
+  sendFriendRequest,
   sendStudyNudge,
   sendWhiteboardInvite,
   useOnlineFriendsStore,
@@ -31,6 +32,7 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
   const navigate = useNavigate();
   const [sortBy, setSortBy] = useState<RivalSort>('chapter');
   const [nudgedId, setNudgedId] = useState<string | null>(null);
+  const [pendingFriendIds, setPendingFriendIds] = useState<Record<string, boolean>>({});
 
   const session = useAppStore((s) => s.session);
   const hunterName = useAppStore((s) => s.hunterName);
@@ -39,7 +41,6 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
   const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
-  const addFavoriteFriend = useAppStore((s) => s.addFavoriteFriend);
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
   const setAuthOpen = useAppStore((s) => s.setAuthOpen);
 
@@ -242,25 +243,9 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                 </div>
               </div>
 
-              {/* Wholesome 1-tap Rival Actions */}
+              {/* Mutual-friend gated actions: Add Friend first, then only friends can be invited! */}
               {!isMe && session && (
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isFav) removeFavoriteFriend(r.userId);
-                      else {
-                        addFavoriteFriend({ userId: r.userId, name: r.name });
-                        emitToast(`Added ${r.name} to Favourite Friends!`, 'success');
-                      }
-                    }}
-                    title={isFav ? 'Remove favourite' : 'Add to Favourite Friends'}
-                    aria-label={isFav ? `Unfavourite ${r.name}` : `Favourite ${r.name}`}
-                    className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
-                    style={{ color: isFav ? '#f59e0b' : 'var(--text-muted)' }}
-                  >
-                    <Star className="h-3.5 w-3.5" fill={isFav ? '#f59e0b' : 'none'} aria-hidden="true" />
-                  </button>
                   <button
                     type="button"
                     disabled={nudgedId === r.userId}
@@ -282,26 +267,72 @@ export function RoadmapRivalsCard({ plan }: { plan: ComputedQuantPlan }) {
                     <Flame className="h-3 w-3" aria-hidden="true" />
                     Nudge
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const room = generateRoomCode();
-                      void sendWhiteboardInvite({
-                        toUserId: r.userId,
-                        fromUserId: session.userId,
-                        fromName: myDisplayName,
-                        roomId: room,
-                        topic: active?.topic,
-                      });
-                      emitToast(`Invited ${r.name} to live board!`, 'success');
-                      navigate(`/board?room=${room}`);
-                    }}
-                    title="Open whiteboard and invite directly (no code)"
-                    className="btn-cta inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
-                  >
-                    <PenTool className="h-3 w-3" aria-hidden="true" />
-                    Invite
-                  </button>
+                  {isFav ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          removeFavoriteFriend(r.userId);
+                          emitToast(`Removed ${r.name} from friends.`, 'info');
+                        }}
+                        title="Remove friend"
+                        aria-label={`Remove friend ${r.name}`}
+                        className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
+                        style={{ color: '#f59e0b' }}
+                      >
+                        <Star className="h-3.5 w-3.5" fill="#f59e0b" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const room = generateRoomCode();
+                          void sendWhiteboardInvite({
+                            toUserId: r.userId,
+                            fromUserId: session.userId,
+                            fromName: myDisplayName,
+                            roomId: room,
+                            topic: active?.topic,
+                          });
+                          emitToast(`Invited ${r.name} to live board!`, 'success');
+                          navigate(`/board?room=${room}`);
+                        }}
+                        title="Invite friend to live whiteboard"
+                        className="btn-cta inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
+                      >
+                        <PenTool className="h-3 w-3" aria-hidden="true" />
+                        Invite
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={Boolean(pendingFriendIds[r.userId])}
+                      onClick={async () => {
+                        setPendingFriendIds((prev) => ({ ...prev, [r.userId]: true }));
+                        const ok = await sendFriendRequest({
+                          toUserId: r.userId,
+                          fromUserId: session.userId,
+                          fromName: myDisplayName,
+                        });
+                        if (!ok) {
+                          setPendingFriendIds((prev) => {
+                            const next = { ...prev };
+                            delete next[r.userId];
+                            return next;
+                          });
+                          emitToast(`Could not reach ${r.name}.`, 'warning');
+                        } else {
+                          emitToast(`Friend request sent to ${r.name}!`, 'success');
+                        }
+                      }}
+                      title="Send friend request before live collaboration"
+                      className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold disabled:opacity-60"
+                      style={{ color: 'var(--accent)', borderColor: 'var(--accent)' }}
+                    >
+                      <UserPlus className="h-3 w-3" aria-hidden="true" />
+                      {pendingFriendIds[r.userId] ? 'Pending' : 'Add Friend'}
+                    </button>
+                  )}
                 </div>
               )}
             </div>

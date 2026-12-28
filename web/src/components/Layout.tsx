@@ -93,8 +93,6 @@ export function Layout() {
   const {
     theme,
     cycleTheme,
-    tierMode,
-    setTierMode,
     hunterName,
     session,
     syncStatus,
@@ -481,32 +479,6 @@ export function Layout() {
             </button>
 
             <FocusTimer />
-
-            <div
-              className="mx-0.5 inline-flex overflow-hidden rounded-full border p-0.5"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
-              role="group"
-              aria-label="Exam Tier Mode"
-            >
-              {(['T1', 'T2'] as const).map((t) => {
-                const active = tierMode === t;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTierMode(t)}
-                    className="rounded-full px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-[11.5px]"
-                    style={{
-                      backgroundColor: active ? 'var(--cta-bg)' : 'transparent',
-                      color: active ? 'var(--cta-ink)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    <span className="sm:hidden">{t}</span>
-                    <span className="hidden sm:inline">{t === 'T1' ? 'Tier-1' : 'Tier-2'}</span>
-                  </button>
-                );
-              })}
-            </div>
 
             <button
               type="button"

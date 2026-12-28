@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { RealtimeChannel } from '@supabase/supabase-js';
-import { PenTool, X } from 'lucide-react';
+import { PenTool, UserPlus, X } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
+import { pushCloudProgress } from '@/lib/cloudSync';
 import {
   inboxTopic,
   onlineLobbyTopic,
+  sendFriendReply,
   sendInviteReply,
   useOnlineFriendsStore,
+  type FriendRequestPayload,
   type OnlineFriendEntry,
   type WhiteboardInvitePayload,
 } from '@/lib/friendInvites';
@@ -40,6 +43,7 @@ export function FriendInviteHost() {
   const upsertPulse = useOnlineFriendsStore((s) => s.upsertPulse);
 
   const [invite, setInvite] = useState<WhiteboardInvitePayload | null>(null);
+  const [friendReq, setFriendReq] = useState<FriendRequestPayload | null>(null);
   const lobbyRef = useRef<RealtimeChannel | null>(null);
   const lobbyReadyRef = useRef(false);
 
@@ -180,16 +184,43 @@ export function FriendInviteHost() {
     inbox
       .on('broadcast', { event: 'wb_invite' }, ({ payload }) => {
         if (!payload?.roomId || !payload?.fromUserId) return;
+        const fromId = String(payload.fromUserId);
+        // Strictly allow direct collaboration invites ONLY from accepted friends!
+        const friends = useAppStore.getState().favoriteFriends ?? [];
+        if (!friends.some((f) => f.userId === fromId)) return;
         const p: WhiteboardInvitePayload = {
           inviteId: String(payload.inviteId || Date.now()),
           roomId: String(payload.roomId),
-          fromUserId: String(payload.fromUserId),
+          fromUserId: fromId,
           fromName: String(payload.fromName || 'Friend').slice(0, 24),
           topic: payload.topic ? String(payload.topic).slice(0, 64) : undefined,
           questionNo: payload.questionNo,
           sentAt: Number(payload.sentAt) || Date.now(),
         };
         setInvite(p);
+      })
+      .on('broadcast', { event: 'friend_req' }, ({ payload }) => {
+        if (!payload?.fromUserId) return;
+        const fromId = String(payload.fromUserId);
+        const friends = useAppStore.getState().favoriteFriends ?? [];
+        if (friends.some((f) => f.userId === fromId)) return;
+        setFriendReq({
+          reqId: String(payload.reqId || Date.now()),
+          fromUserId: fromId,
+          fromName: String(payload.fromName || 'Aspirant').slice(0, 24),
+          sentAt: Number(payload.sentAt) || Date.now(),
+        });
+      })
+      .on('broadcast', { event: 'friend_reply' }, ({ payload }) => {
+        if (!payload?.fromUserId || !payload?.fromName) return;
+        const who = String(payload.fromName).slice(0, 24);
+        if (payload.status === 'accepted') {
+          useAppStore.getState().addFavoriteFriend({ userId: String(payload.fromUserId), name: who });
+          void pushCloudProgress(true);
+          emitToast(`${who} accepted your friend request! You can now invite them.`, 'success');
+        } else if (payload.status === 'declined') {
+          emitToast(`${who} declined your friend request.`, 'info');
+        }
       })
       .on('broadcast', { event: 'wb_reply' }, ({ payload }) => {
         if (!payload?.fromName) return;
@@ -245,10 +276,98 @@ export function FriendInviteHost() {
     return () => window.clearTimeout(t);
   }, [invite]);
 
-  if (!invite) return null;
+  if (!invite && !friendReq) return null;
 
   const isCbtActive =
     typeof document !== 'undefined' && Boolean(document.querySelector('[data-cbt-active]'));
+
+  const myDisplayName =
+    hunterName && hunterName !== 'Aspirant'
+      ? hunterName
+      : session?.email?.split('@')[0] || 'Friend';
+
+  if (friendReq && !invite) {
+    const handleAcceptFriend = () => {
+      if (!session?.userId) return;
+      useAppStore.getState().addFavoriteFriend({ userId: friendReq.fromUserId, name: friendReq.fromName });
+      void pushCloudProgress(true);
+      void sendFriendReply({
+        toUserId: friendReq.fromUserId,
+        fromUserId: session.userId,
+        fromName: myDisplayName,
+        status: 'accepted',
+      });
+      emitToast(`${friendReq.fromName} added as friend!`, 'success');
+      setFriendReq(null);
+    };
+    const handleDeclineFriend = () => {
+      if (session?.userId) {
+        void sendFriendReply({
+          toUserId: friendReq.fromUserId,
+          fromUserId: session.userId,
+          fromName: myDisplayName,
+          status: 'declined',
+        });
+      }
+      setFriendReq(null);
+    };
+    return (
+      <div
+        role="alertdialog"
+        aria-live="assertive"
+        aria-label="Friend request"
+        className={`fixed left-3 right-3 z-[95] mx-auto max-w-sm rounded-2xl border p-3.5 shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 ${
+          isCbtActive ? 'bottom-4' : 'top-[max(0.75rem,env(safe-area-inset-top))]'
+        }`}
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--surface) 96%, transparent)',
+          borderColor: 'var(--success)',
+          color: 'var(--text)',
+        }}
+      >
+        <div className="flex items-start gap-3">
+          <span
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
+            style={{ backgroundColor: 'var(--success)' }}
+          >
+            <UserPlus className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-xs font-bold">{friendReq.fromName} sent a friend request</div>
+            <div className="mt-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+              Accept to collaborate live on whiteboard &amp; questions together.
+            </div>
+            <div className="mt-2.5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleAcceptFriend}
+                className="btn-cta flex-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+              >
+                Accept
+              </button>
+              <button
+                type="button"
+                onClick={handleDeclineFriend}
+                className="btn-subtle rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                Decline
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleDeclineFriend}
+            aria-label="Dismiss friend request"
+            className="btn-ghost inline-flex h-6 w-6 shrink-0 items-center justify-center rounded"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!invite) return null;
 
   const handleJoin = () => {
     const myName =

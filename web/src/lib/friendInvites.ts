@@ -26,6 +26,13 @@ export interface WhiteboardInvitePayload {
   sentAt: number;
 }
 
+export interface FriendRequestPayload {
+  reqId: string;
+  fromUserId: string;
+  fromName: string;
+  sentAt: number;
+}
+
 export type StudyNudgeKind = 'fire' | 'catchup' | 'gg';
 
 const PULSE_CACHE_KEY = 'cgl_peer_pulses_v1';
@@ -218,6 +225,36 @@ export async function sendStudyNudge(opts: {
     fromName: (opts.fromName || 'Friend').slice(0, 24),
     kind: opts.kind,
     chapter: opts.chapter ? String(opts.chapter).slice(0, 48) : undefined,
+    ts: Date.now(),
+  });
+}
+
+export async function sendFriendRequest(opts: {
+  toUserId: string;
+  fromUserId: string;
+  fromName: string;
+}): Promise<boolean> {
+  if (!opts.toUserId || !opts.fromUserId || opts.toUserId === opts.fromUserId) return false;
+  const payload: FriendRequestPayload = {
+    reqId: makeInviteId(),
+    fromUserId: opts.fromUserId,
+    fromName: (opts.fromName || 'Aspirant').slice(0, 24),
+    sentAt: Date.now(),
+  };
+  return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'friend_req', payload);
+}
+
+export async function sendFriendReply(opts: {
+  toUserId: string;
+  fromUserId: string;
+  fromName: string;
+  status: 'accepted' | 'declined';
+}): Promise<boolean> {
+  if (!opts.toUserId || !opts.fromUserId) return false;
+  return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'friend_reply', {
+    fromUserId: opts.fromUserId,
+    fromName: (opts.fromName || 'Aspirant').slice(0, 24),
+    status: opts.status,
     ts: Date.now(),
   });
 }
