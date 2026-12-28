@@ -35,7 +35,11 @@ import {
   generateRoomCode,
   getOrCreatePeerId,
   getSavedPeerName,
+  isElementAlive,
+  mergeBoardSyncState,
   pickPeerColor,
+  recordElementsDeleted,
+  recordPageCleared,
   type BoardConnectionStatus,
   type BoardElement,
   type BoardPaper,
@@ -360,14 +364,28 @@ export function RoughSheet({
         },
         onSyncState: (snap) => {
           setLiveBoard((prev) => {
-            if (!prev) return snap;
-            const byId = new Map<string, BoardElement>();
-            for (const el of snap.elements) byId.set(el.id, el);
-            for (const el of prev.elements) byId.set(el.id, el);
-            return { ...snap, elements: Array.from(byId.values()) };
+            const next = mergeBoardSyncState(prev, snap);
+            liveBoardRef.current = next;
+            setRemoteDrafts((d) => {
+              let changed = false;
+              const copy: Record<string, LiveStrokeDraft> = {};
+              for (const [id, dr] of Object.entries(d)) {
+                const delTs = next.deletedAt?.[id] ?? 0;
+                if (delTs > 0) {
+                  changed = true;
+                  continue;
+                }
+                copy[id] = dr;
+              }
+              return changed ? copy : d;
+            });
+            return next;
           });
         },
-        onStrokeStart: (draft) => setRemoteDrafts((p) => ({ ...p, [draft.id]: draft })),
+        onStrokeStart: (draft) => {
+          if (liveBoardRef.current?.deletedAt?.[draft.id]) return;
+          setRemoteDrafts((p) => ({ ...p, [draft.id]: draft }));
+        },
         onStrokeChunk: (id, pts) =>
           setRemoteDrafts((p) => {
             const c = p[id];
@@ -380,16 +398,17 @@ export function RoughSheet({
             delete n[el.id];
             return n;
           });
-          setLiveBoard((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  elements: prev.elements.some((e) => e.id === el.id)
-                    ? prev.elements.map((e) => (e.id === el.id ? el : e))
-                    : [...prev.elements, el],
-                }
-              : prev
-          );
+          setLiveBoard((prev) => {
+            if (!prev || !isElementAlive(el, prev)) return prev;
+            const next = {
+              ...prev,
+              elements: prev.elements.some((e) => e.id === el.id)
+                ? prev.elements.map((e) => (e.id === el.id ? (el.createdAt >= e.createdAt ? el : e) : e))
+                : [...prev.elements, el],
+            };
+            liveBoardRef.current = next;
+            return next;
+          });
         },
         onVanishStart: (v) => {
           if (remoteVanishClearTimerRef.current) {
@@ -419,27 +438,80 @@ export function RoughSheet({
             return next;
           }),
         onUpsertElement: (el) => {
-          setLiveBoard((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  elements: prev.elements.some((e) => e.id === el.id)
-                    ? prev.elements.map((e) => (e.id === el.id ? el : e))
-                    : [...prev.elements, el],
-                }
-              : prev
-          );
+          setLiveBoard((prev) => {
+            if (!prev || !isElementAlive(el, prev)) return prev;
+            const next = {
+              ...prev,
+              elements: prev.elements.some((e) => e.id === el.id)
+                ? prev.elements.map((e) => (e.id === el.id ? (el.createdAt >= e.createdAt ? el : e) : e))
+                : [...prev.elements, el],
+            };
+            liveBoardRef.current = next;
+            return next;
+          });
         },
-        onDeleteElements: (ids) => {
+        onDeleteElements: (ids, at) => {
           const set = new Set(ids);
-          setLiveBoard((prev) =>
-            prev ? { ...prev, elements: prev.elements.filter((e) => !set.has(e.id)) } : prev
-          );
+          setRemoteDrafts((p) => {
+            let changed = false;
+            const copy = { ...p };
+            for (const id of set) {
+              if (id in copy) {
+                delete copy[id];
+                changed = true;
+              }
+            }
+            return changed ? copy : p;
+          });
+          setRemoteVanish((p) => {
+            let changed = false;
+            const copy = { ...p };
+            for (const id of set) {
+              if (id in copy) {
+                delete copy[id];
+                changed = true;
+              }
+            }
+            return changed ? copy : p;
+          });
+          setLiveBoard((prev) => {
+            if (!prev) return prev;
+            const next = recordElementsDeleted(prev, ids, at);
+            liveBoardRef.current = next;
+            return next;
+          });
         },
-        onClearPage: (pIdx) => {
-          setLiveBoard((prev) =>
-            prev ? { ...prev, elements: prev.elements.filter((e) => e.pageIdx !== pIdx) } : prev
-          );
+        onClearPage: (pIdx, at, ids) => {
+          setRemoteDrafts((p) => {
+            let changed = false;
+            const copy: Record<string, LiveStrokeDraft> = {};
+            for (const [id, dr] of Object.entries(p)) {
+              if (dr.pageIdx === pIdx) {
+                changed = true;
+                continue;
+              }
+              copy[id] = dr;
+            }
+            return changed ? copy : p;
+          });
+          setRemoteVanish((p) => {
+            let changed = false;
+            const copy: Record<string, VanishStroke> = {};
+            for (const [id, v] of Object.entries(p)) {
+              if (v.pageIdx === pIdx) {
+                changed = true;
+                continue;
+              }
+              copy[id] = v;
+            }
+            return changed ? copy : p;
+          });
+          setLiveBoard((prev) => {
+            if (!prev) return prev;
+            const next = recordPageCleared(prev, pIdx, at, ids);
+            liveBoardRef.current = next;
+            return next;
+          });
         },
         onMeta: (patch) => {
           setLiveBoard((prev) => (prev ? { ...prev, ...patch } : prev));
@@ -665,13 +737,36 @@ export function RoughSheet({
       setNotes('');
       return;
     }
-    if (mode === 'live' && liveBoard && liveClientRef.current) {
-      const pIdx = liveBoard.activePage;
-      setLiveBoard({
-        ...liveBoard,
-        elements: liveBoard.elements.filter((e) => e.pageIdx !== pIdx),
+    if (mode === 'live' && liveBoardRef.current && liveClientRef.current) {
+      const cur = liveBoardRef.current;
+      const pIdx = cur.activePage;
+      const clearedIds = cur.elements.filter((e) => e.pageIdx === pIdx).map((e) => e.id);
+      const at = Date.now();
+      setRemoteDrafts((p) => {
+        const next: Record<string, LiveStrokeDraft> = {};
+        let changed = false;
+        for (const [id, dr] of Object.entries(p)) {
+          if (dr.pageIdx === pIdx) changed = true;
+          else next[id] = dr;
+        }
+        return changed ? next : p;
       });
-      liveClientRef.current.sendClearPage(pIdx);
+      setRemoteVanish((p) => {
+        const next: Record<string, VanishStroke> = {};
+        let changed = false;
+        for (const [id, v] of Object.entries(p)) {
+          if (v.pageIdx === pIdx) changed = true;
+          else next[id] = v;
+        }
+        return changed ? next : p;
+      });
+      setLiveBoard((prev) => {
+        if (!prev) return prev;
+        const next = recordPageCleared(prev, pIdx, at, clearedIds);
+        liveBoardRef.current = next;
+        return next;
+      });
+      liveClientRef.current.sendClearPage(pIdx, at, clearedIds);
       return;
     }
     if (localElementsRef.current.length === 0) return;
@@ -1140,10 +1235,14 @@ export function RoughSheet({
                     const last = liveUndoRef.current.pop();
                     setLiveUndoCount(liveUndoRef.current.length);
                     if (!last) return;
-                    setLiveBoard((prev) =>
-                      prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
-                    );
-                    liveClientRef.current?.sendDeleteElements([last.id]);
+                    const at = Date.now();
+                    setLiveBoard((prev) => {
+                      if (!prev) return prev;
+                      const next = recordElementsDeleted(prev, [last.id], at);
+                      liveBoardRef.current = next;
+                      return next;
+                    });
+                    liveClientRef.current?.sendDeleteElements([last.id], at);
                   }}
                   aria-label="Undo last live stroke"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-transform active:scale-95 disabled:opacity-35"
@@ -1360,10 +1459,14 @@ export function RoughSheet({
                     const last = liveUndoRef.current.pop();
                     setLiveUndoCount(liveUndoRef.current.length);
                     if (!last) return;
-                    setLiveBoard((prev) =>
-                      prev ? { ...prev, elements: prev.elements.filter((e) => e.id !== last.id) } : prev
-                    );
-                    liveClientRef.current?.sendDeleteElements([last.id]);
+                    const at = Date.now();
+                    setLiveBoard((prev) => {
+                      if (!prev) return prev;
+                      const next = recordElementsDeleted(prev, [last.id], at);
+                      liveBoardRef.current = next;
+                      return next;
+                    });
+                    liveClientRef.current?.sendDeleteElements([last.id], at);
                   }}
                   aria-label="Undo last live stroke"
                   className="inline-flex h-7 w-7 items-center justify-center rounded-md border disabled:opacity-35 sm:h-6 sm:w-6"
@@ -1748,11 +1851,14 @@ export function RoughSheet({
                 else liveClientRef.current?.sendUpsertElement(el);
               }}
               onDeleteElements={(ids) => {
-                const set = new Set(ids);
-                setLiveBoard((prev) =>
-                  prev ? { ...prev, elements: prev.elements.filter((e) => !set.has(e.id)) } : prev
-                );
-                liveClientRef.current?.sendDeleteElements(ids);
+                const at = Date.now();
+                setLiveBoard((prev) => {
+                  if (!prev) return prev;
+                  const next = recordElementsDeleted(prev, ids, at);
+                  liveBoardRef.current = next;
+                  return next;
+                });
+                liveClientRef.current?.sendDeleteElements(ids, at);
               }}
               onCursor={(x, y, laser) => liveClientRef.current?.sendCursor(x, y, liveBoard.activePage, laser)}
             />

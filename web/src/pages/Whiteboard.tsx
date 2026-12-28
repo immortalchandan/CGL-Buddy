@@ -53,8 +53,13 @@ import {
   getOrCreatePeerId,
   getRecentRooms,
   getSavedPeerName,
+  isElementAlive,
   loadLocalBoardDraft,
+  mergeBoardSyncState,
   pickPeerColor,
+  recordElementsDeleted,
+  recordPageCleared,
+  restoreElementForUndo,
   sanitizeRoomCode,
   saveLocalBoardDraft,
   savePeerName,
@@ -542,31 +547,39 @@ function ActiveWhiteboardRoom({
         });
       },
       onSyncRequest: () => {
-        // Respond if we have any content or are the earliest peer
+        // Respond if we have any content, questions, extra pages, OR deletion/clear tombstones
         const snap = boardRef.current;
-        if (snap.elements.length > 0 || snap.pages.some((p) => p.question) || snap.pages.length > 1) {
+        if (
+          snap.elements.length > 0 ||
+          snap.pages.some((p) => p.question) ||
+          snap.pages.length > 1 ||
+          Object.keys(snap.deletedAt ?? {}).length > 0 ||
+          Object.keys(snap.pageClearedAt ?? {}).length > 0
+        ) {
           client.sendSyncState(snap);
         }
       },
       onSyncState: (snap) => {
         setBoard((prev) => {
-          // Merge by element id so local strokes drawn while joining aren't wiped
-          const byId = new Map<string, BoardElement>();
-          for (const el of snap.elements) byId.set(el.id, el);
-          for (const el of prev.elements) {
-            const existing = byId.get(el.id);
-            if (!existing || el.createdAt > existing.createdAt) byId.set(el.id, el);
-          }
-          const mergedEls = Array.from(byId.values()).sort((a, b) => a.createdAt - b.createdAt);
-          return {
-            ...snap,
-            pages: snap.pages.length >= prev.pages.length ? snap.pages : prev.pages,
-            elements: mergedEls,
-            activePage: Math.min(snap.activePage, Math.max(snap.pages.length, prev.pages.length) - 1),
-          };
+          const next = mergeBoardSyncState(prev, snap);
+          boardRef.current = next;
+          setRemoteDrafts((d) => {
+            let changed = false;
+            const copy: Record<string, LiveStrokeDraft> = {};
+            for (const [id, dr] of Object.entries(d)) {
+              if (next.deletedAt?.[id]) {
+                changed = true;
+                continue;
+              }
+              copy[id] = dr;
+            }
+            return changed ? copy : d;
+          });
+          return next;
         });
       },
       onStrokeStart: (draft) => {
+        if (boardRef.current.deletedAt?.[draft.id]) return;
         setRemoteDrafts((prev) => ({ ...prev, [draft.id]: draft }));
       },
       onStrokeChunk: (id, pts) => {
@@ -584,11 +597,14 @@ function ActiveWhiteboardRoom({
           return next;
         });
         setBoard((prev) => {
+          if (!isElementAlive(el, prev)) return prev;
           const exists = prev.elements.some((e) => e.id === el.id);
           const nextEls = exists
-            ? prev.elements.map((e) => (e.id === el.id ? el : e))
+            ? prev.elements.map((e) => (e.id === el.id ? (el.createdAt >= e.createdAt ? el : e) : e))
             : [...prev.elements, el];
-          return { ...prev, elements: nextEls, updatedAt: Date.now() };
+          const next = { ...prev, elements: nextEls, updatedAt: Date.now() };
+          boardRef.current = next;
+          return next;
         });
       },
       onVanishStart: (stroke) => {
@@ -627,27 +643,70 @@ function ActiveWhiteboardRoom({
       },
       onUpsertElement: (el) => {
         setBoard((prev) => {
+          if (!isElementAlive(el, prev)) return prev;
           const exists = prev.elements.some((e) => e.id === el.id);
           const nextEls = exists
-            ? prev.elements.map((e) => (e.id === el.id ? el : e))
+            ? prev.elements.map((e) => (e.id === el.id ? (el.createdAt >= e.createdAt ? el : e) : e))
             : [...prev.elements, el];
-          return { ...prev, elements: nextEls, updatedAt: Date.now() };
+          const next = { ...prev, elements: nextEls, updatedAt: Date.now() };
+          boardRef.current = next;
+          return next;
         });
       },
-      onDeleteElements: (ids) => {
+      onDeleteElements: (ids, at) => {
         const set = new Set(ids);
-        setBoard((prev) => ({
-          ...prev,
-          elements: prev.elements.filter((e) => !set.has(e.id)),
-          updatedAt: Date.now(),
-        }));
+        setRemoteDrafts((p) => {
+          let changed = false;
+          const copy = { ...p };
+          for (const id of set) {
+            if (id in copy) {
+              delete copy[id];
+              changed = true;
+            }
+          }
+          return changed ? copy : p;
+        });
+        setRemoteVanish((p) => {
+          let changed = false;
+          const copy = { ...p };
+          for (const id of set) {
+            if (id in copy) {
+              delete copy[id];
+              changed = true;
+            }
+          }
+          return changed ? copy : p;
+        });
+        setBoard((prev) => {
+          const next = recordElementsDeleted(prev, ids, at);
+          boardRef.current = next;
+          return next;
+        });
       },
-      onClearPage: (pIdx) => {
-        setBoard((prev) => ({
-          ...prev,
-          elements: prev.elements.filter((e) => e.pageIdx !== pIdx),
-          updatedAt: Date.now(),
-        }));
+      onClearPage: (pIdx, at, ids) => {
+        setRemoteDrafts((p) => {
+          let changed = false;
+          const copy: Record<string, LiveStrokeDraft> = {};
+          for (const [id, dr] of Object.entries(p)) {
+            if (dr.pageIdx === pIdx) changed = true;
+            else copy[id] = dr;
+          }
+          return changed ? copy : p;
+        });
+        setRemoteVanish((p) => {
+          let changed = false;
+          const copy: Record<string, VanishStroke> = {};
+          for (const [id, v] of Object.entries(p)) {
+            if (v.pageIdx === pIdx) changed = true;
+            else copy[id] = v;
+          }
+          return changed ? copy : p;
+        });
+        setBoard((prev) => {
+          const next = recordPageCleared(prev, pIdx, at, ids);
+          boardRef.current = next;
+          return next;
+        });
       },
       onMeta: (patch) => {
         setBoard((prev) => ({
@@ -767,13 +826,14 @@ function ActiveWhiteboardRoom({
     const idSet = new Set(ids);
     const removed = boardRef.current.elements.filter((e) => idSet.has(e.id));
     if (removed.length === 0) return;
-    setBoard((cur) => ({
-      ...cur,
-      elements: cur.elements.filter((e) => !idSet.has(e.id)),
-      updatedAt: Date.now(),
-    }));
+    const at = Date.now();
+    setBoard((cur) => {
+      const next = recordElementsDeleted(cur, ids, at);
+      boardRef.current = next;
+      return next;
+    });
     pushUndoEntry({ kind: 'delete', els: removed });
-    clientRef.current?.sendDeleteElements(ids);
+    clientRef.current?.sendDeleteElements(ids, at);
   }, []);
 
   const handleUndo = useCallback(() => {
@@ -783,20 +843,27 @@ function ActiveWhiteboardRoom({
     syncUndoState();
 
     if (entry.kind === 'add') {
-      setBoard((cur) => ({ ...cur, elements: cur.elements.filter((e) => e.id !== entry.el.id) }));
-      clientRef.current?.sendDeleteElements([entry.el.id]);
+      const at = Date.now();
+      setBoard((cur) => {
+        const next = recordElementsDeleted(cur, [entry.el.id], at);
+        boardRef.current = next;
+        return next;
+      });
+      clientRef.current?.sendDeleteElements([entry.el.id], at);
     } else if (entry.kind === 'update') {
+      const restored = restoreElementForUndo(entry.before, boardRef.current);
       setBoard((cur) => ({
         ...cur,
-        elements: cur.elements.map((e) => (e.id === entry.before.id ? entry.before : e)),
+        elements: cur.elements.map((e) => (e.id === restored.id ? restored : e)),
       }));
-      clientRef.current?.sendUpsertElement(entry.before);
+      clientRef.current?.sendUpsertElement(restored);
     } else if (entry.kind === 'delete' || entry.kind === 'clear') {
+      const restored = entry.els.map((el) => restoreElementForUndo(el, boardRef.current));
       setBoard((cur) => ({
         ...cur,
-        elements: [...cur.elements, ...entry.els],
+        elements: [...cur.elements.filter((e) => !restored.some((r) => r.id === e.id)), ...restored],
       }));
-      for (const el of entry.els) clientRef.current?.sendUpsertElement(el);
+      for (const el of restored) clientRef.current?.sendUpsertElement(el);
     }
   }, []);
 
@@ -807,19 +874,28 @@ function ActiveWhiteboardRoom({
     syncUndoState();
 
     if (entry.kind === 'add') {
-      setBoard((cur) => ({ ...cur, elements: [...cur.elements, entry.el] }));
-      clientRef.current?.sendUpsertElement(entry.el);
-    } else if (entry.kind === 'update') {
+      const restored = restoreElementForUndo(entry.el, boardRef.current);
       setBoard((cur) => ({
         ...cur,
-        elements: cur.elements.map((e) => (e.id === entry.after.id ? entry.after : e)),
+        elements: [...cur.elements.filter((e) => e.id !== restored.id), restored],
       }));
-      clientRef.current?.sendUpsertElement(entry.after);
+      clientRef.current?.sendUpsertElement(restored);
+    } else if (entry.kind === 'update') {
+      const restored = restoreElementForUndo(entry.after, boardRef.current);
+      setBoard((cur) => ({
+        ...cur,
+        elements: cur.elements.map((e) => (e.id === restored.id ? restored : e)),
+      }));
+      clientRef.current?.sendUpsertElement(restored);
     } else if (entry.kind === 'delete' || entry.kind === 'clear') {
       const ids = entry.els.map((e) => e.id);
-      const set = new Set(ids);
-      setBoard((cur) => ({ ...cur, elements: cur.elements.filter((e) => !set.has(e.id)) }));
-      clientRef.current?.sendDeleteElements(ids);
+      const at = Date.now();
+      setBoard((cur) => {
+        const next = recordElementsDeleted(cur, ids, at);
+        boardRef.current = next;
+        return next;
+      });
+      clientRef.current?.sendDeleteElements(ids, at);
     }
   }, []);
 
@@ -848,16 +924,36 @@ function ActiveWhiteboardRoom({
   }, [handleUndo, handleRedo]);
 
   const handleClearPage = () => {
-    const pIdx = board.activePage;
-    const removed = board.elements.filter((e) => e.pageIdx === pIdx);
+    const pIdx = boardRef.current.activePage;
+    const removed = boardRef.current.elements.filter((e) => e.pageIdx === pIdx);
     if (removed.length === 0) return;
+    const ids = removed.map((e) => e.id);
+    const at = Date.now();
     pushUndoEntry({ kind: 'clear', pageIdx: pIdx, els: removed });
-    setBoard((cur) => ({
-      ...cur,
-      elements: cur.elements.filter((e) => e.pageIdx !== pIdx),
-      updatedAt: Date.now(),
-    }));
-    clientRef.current?.sendClearPage(pIdx);
+    setRemoteDrafts((p) => {
+      const next: Record<string, LiveStrokeDraft> = {};
+      let changed = false;
+      for (const [id, dr] of Object.entries(p)) {
+        if (dr.pageIdx === pIdx) changed = true;
+        else next[id] = dr;
+      }
+      return changed ? next : p;
+    });
+    setRemoteVanish((p) => {
+      const next: Record<string, VanishStroke> = {};
+      let changed = false;
+      for (const [id, v] of Object.entries(p)) {
+        if (v.pageIdx === pIdx) changed = true;
+        else next[id] = v;
+      }
+      return changed ? next : p;
+    });
+    setBoard((cur) => {
+      const next = recordPageCleared(cur, pIdx, at, ids);
+      boardRef.current = next;
+      return next;
+    });
+    clientRef.current?.sendClearPage(pIdx, at, ids);
     emitToast(`Cleared ${curPage.label}. Undo to restore.`, 'info');
   };
 

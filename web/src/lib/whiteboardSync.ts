@@ -112,6 +112,167 @@ export interface BoardStateSnapshot {
   pages: BoardPage[];
   elements: BoardElement[];
   updatedAt: number;
+  /** Last-write-wins tombstones (elementId -> epoch ms) so deleted strokes NEVER resurrect on sync/reconnect. */
+  deletedAt?: Record<string, number>;
+  /** Per-page clear watermark (String(pageIdx) -> epoch ms) so stale strokes on cleared pages stay gone. */
+  pageClearedAt?: Record<string, number>;
+}
+
+const MAX_DELETED_TOMBSTONES = 400;
+
+function trimDeletedAt(map: Record<string, number>): Record<string, number> {
+  const entries = Object.entries(map).filter(([, ts]) => Number.isFinite(ts) && ts > 0);
+  if (entries.length <= MAX_DELETED_TOMBSTONES) return Object.fromEntries(entries);
+  entries.sort((a, b) => b[1] - a[1]);
+  return Object.fromEntries(entries.slice(0, MAX_DELETED_TOMBSTONES));
+}
+
+function sanitizeDeletedAt(raw: unknown): Record<string, number> | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const ts = Number(v);
+    if (k && k.length <= 64 && Number.isFinite(ts) && ts > 0) out[k] = ts;
+  }
+  return Object.keys(out).length > 0 ? trimDeletedAt(out) : undefined;
+}
+
+function sanitizePageClearedAt(raw: unknown): Record<string, number> | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const idx = Number(k);
+    const ts = Number(v);
+    if (Number.isInteger(idx) && idx >= 0 && idx < 30 && Number.isFinite(ts) && ts > 0) {
+      out[String(idx)] = ts;
+    }
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/** True iff element has not been deleted or cleared at a timestamp >= its createdAt. */
+export function isElementAlive(el: BoardElement, snap: Pick<BoardStateSnapshot, 'deletedAt' | 'pageClearedAt'>): boolean {
+  const delTs = snap.deletedAt?.[el.id] ?? 0;
+  const clrTs = snap.pageClearedAt?.[String(el.pageIdx)] ?? 0;
+  return el.createdAt > delTs && el.createdAt > clrTs;
+}
+
+/** Record element deletions with clock-skew-safe LWW timestamps and drop them from `elements`. */
+export function recordElementsDeleted(
+  snap: BoardStateSnapshot,
+  ids: string[],
+  at = Date.now()
+): BoardStateSnapshot {
+  if (ids.length === 0) return snap;
+  const idSet = new Set(ids);
+  const nextDeleted: Record<string, number> = { ...(snap.deletedAt ?? {}) };
+  for (const id of idSet) {
+    nextDeleted[id] = Math.max(nextDeleted[id] ?? 0, at);
+  }
+  for (const el of snap.elements) {
+    if (idSet.has(el.id)) {
+      nextDeleted[el.id] = Math.max(nextDeleted[el.id] ?? 0, at, el.createdAt);
+    }
+  }
+  return {
+    ...snap,
+    elements: snap.elements.filter((e) => !idSet.has(e.id)),
+    deletedAt: trimDeletedAt(nextDeleted),
+    updatedAt: Math.max(snap.updatedAt, at),
+  };
+}
+
+/** Record a full page clear (watermark + explicit IDs for zero clock-skew resurrection). */
+export function recordPageCleared(
+  snap: BoardStateSnapshot,
+  pageIdx: number,
+  at = Date.now(),
+  extraIds: string[] = []
+): BoardStateSnapshot {
+  const key = String(pageIdx);
+  const nextCleared: Record<string, number> = {
+    ...(snap.pageClearedAt ?? {}),
+    [key]: Math.max(snap.pageClearedAt?.[key] ?? 0, at),
+  };
+  const nextDeleted: Record<string, number> = { ...(snap.deletedAt ?? {}) };
+  for (const id of extraIds) {
+    nextDeleted[id] = Math.max(nextDeleted[id] ?? 0, at);
+  }
+  const extraSet = new Set(extraIds);
+  const remaining: BoardElement[] = [];
+  for (const el of snap.elements) {
+    if (el.pageIdx === pageIdx || extraSet.has(el.id)) {
+      nextDeleted[el.id] = Math.max(nextDeleted[el.id] ?? 0, at, el.createdAt);
+    } else {
+      remaining.push(el);
+    }
+  }
+  return {
+    ...snap,
+    elements: remaining,
+    deletedAt: trimDeletedAt(nextDeleted),
+    pageClearedAt: nextCleared,
+    updatedAt: Math.max(snap.updatedAt, at),
+  };
+}
+
+/** Timestamp guaranteed to win over any prior tombstone when undoing a delete/clear. */
+export function restoreElementForUndo(el: BoardElement, snap: Pick<BoardStateSnapshot, 'deletedAt' | 'pageClearedAt'>): BoardElement {
+  const floor = Math.max(Date.now(), (snap.deletedAt?.[el.id] ?? 0) + 1, (snap.pageClearedAt?.[String(el.pageIdx)] ?? 0) + 1);
+  return { ...el, createdAt: floor };
+}
+
+/** Merge an incoming full-state snapshot using LWW element & tombstone semantics so deleted items NEVER resurrect. */
+export function mergeBoardSyncState(
+  prev: BoardStateSnapshot | null,
+  incoming: BoardStateSnapshot
+): BoardStateSnapshot {
+  const deletedAt: Record<string, number> = { ...(prev?.deletedAt ?? {}) };
+  if (incoming.deletedAt) {
+    for (const [id, ts] of Object.entries(incoming.deletedAt)) {
+      deletedAt[id] = Math.max(deletedAt[id] ?? 0, ts);
+    }
+  }
+  const pageClearedAt: Record<string, number> = { ...(prev?.pageClearedAt ?? {}) };
+  if (incoming.pageClearedAt) {
+    for (const [k, ts] of Object.entries(incoming.pageClearedAt)) {
+      pageClearedAt[k] = Math.max(pageClearedAt[k] ?? 0, ts);
+    }
+  }
+  const tombstones = {
+    deletedAt: Object.keys(deletedAt).length > 0 ? trimDeletedAt(deletedAt) : undefined,
+    pageClearedAt: Object.keys(pageClearedAt).length > 0 ? pageClearedAt : undefined,
+  };
+  const byId = new Map<string, BoardElement>();
+  for (const el of incoming.elements) {
+    const existing = byId.get(el.id);
+    if (!existing || el.createdAt > existing.createdAt) byId.set(el.id, el);
+  }
+  if (prev) {
+    for (const el of prev.elements) {
+      const existing = byId.get(el.id);
+      if (!existing || el.createdAt > existing.createdAt) byId.set(el.id, el);
+    }
+  }
+  const mergedEls = Array.from(byId.values())
+    .filter((el) => isElementAlive(el, tombstones))
+    .sort((a, b) => a.createdAt - b.createdAt);
+
+  if (!prev) {
+    return {
+      ...incoming,
+      elements: mergedEls,
+      ...tombstones,
+    };
+  }
+  return {
+    ...incoming,
+    pages: incoming.pages.length >= prev.pages.length ? incoming.pages : prev.pages,
+    elements: mergedEls,
+    activePage: Math.min(incoming.activePage, Math.max(incoming.pages.length, prev.pages.length) - 1),
+    updatedAt: Math.max(prev.updatedAt, incoming.updatedAt),
+    ...tombstones,
+  };
 }
 
 export interface BoardPeer {
@@ -1111,8 +1272,8 @@ export interface WhiteboardHandlers {
   onVanishChunk?: (id: string, pts: BoardPoint[]) => void;
   onVanishEnd?: (id: string) => void;
   onUpsertElement?: (el: BoardElement) => void;
-  onDeleteElements?: (ids: string[]) => void;
-  onClearPage?: (pageIdx: number) => void;
+  onDeleteElements?: (ids: string[], at: number) => void;
+  onClearPage?: (pageIdx: number, at: number, ids: string[]) => void;
   onMeta?: (patch: Partial<Pick<BoardStateSnapshot, 'theme' | 'activePage' | 'lockedForGuests' | 'hostPeerId' | 'pages'>>) => void;
   onCursor?: (cursor: PeerCursor) => void;
   onQuestionAnswer?: (ans: PeerQuestionAnswer) => void;
@@ -1244,6 +1405,8 @@ export class WhiteboardRoomClient {
                 elements: parsed.elements
                   .map((e) => sanitizeElement(e))
                   .filter((e): e is BoardElement => e !== null),
+                deletedAt: sanitizeDeletedAt(parsed.deletedAt),
+                pageClearedAt: sanitizePageClearedAt(parsed.pageClearedAt),
               });
             }
           } catch {
@@ -1296,11 +1459,14 @@ export class WhiteboardRoomClient {
       })
       .on('broadcast', { event: 'el_del' }, ({ payload }) => {
         if (Array.isArray(payload?.ids)) {
-          this.handlers.onDeleteElements?.(payload.ids.map(String).slice(0, 200));
+          const at = Number.isFinite(Number(payload?.at)) && Number(payload.at) > 0 ? Number(payload.at) : Date.now();
+          this.handlers.onDeleteElements?.(payload.ids.map(String).slice(0, 200), at);
         }
       })
       .on('broadcast', { event: 'pg_clear' }, ({ payload }) => {
-        this.handlers.onClearPage?.(Math.floor(clampNum(payload?.pageIdx, 0, 29)));
+        const at = Number.isFinite(Number(payload?.at)) && Number(payload.at) > 0 ? Number(payload.at) : Date.now();
+        const ids = Array.isArray(payload?.ids) ? payload.ids.map(String).slice(0, 400) : [];
+        this.handlers.onClearPage?.(Math.floor(clampNum(payload?.pageIdx, 0, 29)), at, ids);
       })
       .on('broadcast', { event: 'meta' }, ({ payload }) => {
         if (!payload || typeof payload !== 'object') return;
@@ -1485,13 +1651,13 @@ export class WhiteboardRoomClient {
     this.send('el_upsert', el);
   }
 
-  sendDeleteElements(ids: string[]): void {
+  sendDeleteElements(ids: string[], at = Date.now()): void {
     if (ids.length === 0) return;
-    this.send('el_del', { ids });
+    this.send('el_del', { ids, at });
   }
 
-  sendClearPage(pageIdx: number): void {
-    this.send('pg_clear', { pageIdx });
+  sendClearPage(pageIdx: number, at = Date.now(), ids: string[] = []): void {
+    this.send('pg_clear', { pageIdx, at, ids: ids.slice(0, 400) });
   }
 
   sendMeta(patch: Partial<Pick<BoardStateSnapshot, 'theme' | 'activePage' | 'lockedForGuests' | 'hostPeerId' | 'pages'>>): void {
