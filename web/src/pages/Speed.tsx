@@ -227,6 +227,7 @@ export function SpeedPage() {
   const [destRunning, setDestRunning] = useState(false);
   const [typed, setTyped] = useState('');
   const [destStart, setDestStart] = useState<number | null>(null);
+  const [destEnd, setDestEnd] = useState<number | null>(null);
   const [destFinished, setDestFinished] = useState(false);
 
   const passage = DEST_PASSAGES[passageIdx];
@@ -263,6 +264,7 @@ export function SpeedPage() {
   useEffect(() => {
     if (!destRunning || destFinished || destTimeLeft > 0) return;
     setDestRunning(false);
+    setDestEnd((prev) => prev ?? Date.now());
     setDestFinished(true);
   }, [destRunning, destFinished, destTimeLeft]);
 
@@ -328,6 +330,7 @@ export function SpeedPage() {
     setPassageIdx(nextIdx);
     setTyped('');
     setDestStart(null);
+    setDestEnd(null);
     setDestTimeLeft(15 * 60);
     setDestRunning(false);
     setDestFinished(false);
@@ -335,7 +338,7 @@ export function SpeedPage() {
 
   // DEST metrics
   const destWords = typed.trim() ? typed.trim().split(/\s+/).length : 0;
-  const rawElapsedMin = destStart ? Math.max(0.05, (Date.now() - destStart) / 60000) : 0;
+  const rawElapsedMin = destStart ? Math.max(0.05, ((destEnd ?? Date.now()) - destStart) / 60000) : 0;
   const elapsedMin = examMode ? Math.min(15, rawElapsedMin) : rawElapsedMin;
   const wpm = elapsedMin > 0 ? Math.round(destWords / elapsedMin) : 0;
   let errors = 0;
@@ -722,11 +725,18 @@ export function SpeedPage() {
             placeholder="Start typing the passage above to measure WPM, key depressions, and SSC error percentage…"
             value={typed}
             onChange={(e) => {
-              if (!destStart) {
+              const val = e.target.value;
+              if (!destStart && val.length > 0) {
                 setDestStart(Date.now());
+                setDestEnd(null);
                 if (examMode) setDestRunning(true);
               }
-              setTyped(e.target.value);
+              setTyped(val);
+              if (!destFinished && val.length >= passage.text.length) {
+                setDestEnd(Date.now());
+                setDestRunning(false);
+                setDestFinished(true);
+              }
             }}
             className="input-studio w-full p-3 font-mono text-[13px] leading-relaxed disabled:opacity-60"
           />

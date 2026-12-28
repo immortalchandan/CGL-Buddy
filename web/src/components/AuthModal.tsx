@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Cloud, RefreshCw, X } from 'lucide-react';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
@@ -96,14 +96,18 @@ export function AuthModal() {
     };
   }, [setSession, setUsername, setUsernamePromptOpen]);
 
+  const wasModalOpenRef = useRef(false);
   useEffect(() => {
-    if (authOpen || usernamePromptOpen) {
+    const isOpen = authOpen || usernamePromptOpen;
+    if (isOpen && !wasModalOpenRef.current) {
       setNameInput(hunterName === 'Aspirant' ? '' : hunterName);
       setStatus(null);
     }
+    wasModalOpenRef.current = isOpen;
   }, [authOpen, usernamePromptOpen, hunterName]);
 
   useEffect(() => {
+    if (!authOpen && !usernamePromptOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setAuthOpen(false);
@@ -112,7 +116,7 @@ export function AuthModal() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [setAuthOpen, setUsernamePromptOpen]);
+  }, [authOpen, usernamePromptOpen, setAuthOpen, setUsernamePromptOpen]);
 
   if (!authOpen && !usernamePromptOpen) return null;
 

@@ -265,8 +265,9 @@ export function FriendInviteHost() {
   useEffect(() => {
     if (!myPulse || !lobbyRef.current || !lobbyReadyRef.current) return;
     const t = window.setTimeout(() => {
-      if (lobbyRef.current && lobbyReadyRef.current) {
-        const fresh = { ...myPulse, ts: Date.now() };
+      const latest = myPulseRef.current;
+      if (latest && lobbyRef.current && lobbyReadyRef.current) {
+        const fresh = { ...latest, ts: Date.now() };
         void lobbyRef.current.track(fresh);
         void lobbyRef.current.send({ type: 'broadcast', event: 'pulse', payload: fresh });
       }
@@ -276,6 +277,8 @@ export function FriendInviteHost() {
     myPulse?.name,
     myPulse?.activeChapter,
     myPulse?.chSolved,
+    myPulse?.chTotal,
+    myPulse?.chPct,
     myPulse?.todaySolved,
     myPulse?.totalSolved,
     myPulse?.masteredCount,

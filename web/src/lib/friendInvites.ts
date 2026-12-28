@@ -161,12 +161,17 @@ async function sendOneShotBroadcast(topic: string, event: string, payload: unkno
       }, 300);
       resolve(ok);
     };
-    const timer = window.setTimeout(() => finish(false), 4000);
-    ch.subscribe((status) => {
+    const timer = window.setTimeout(() => finish(false), 4500);
+    ch.subscribe(async (status) => {
       if (status === 'SUBSCRIBED') {
         window.clearTimeout(timer);
-        void ch.send({ type: 'broadcast', event, payload });
-        finish(true);
+        try {
+          await ch.send({ type: 'broadcast', event, payload });
+        } catch {
+          finish(false);
+          return;
+        }
+        window.setTimeout(() => finish(true), 500);
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         window.clearTimeout(timer);
         finish(false);

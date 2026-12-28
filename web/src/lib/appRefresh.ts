@@ -64,6 +64,36 @@ export function isChunkLoadError(err: unknown): boolean {
   );
 }
 
+/** Copies text reliably across modern browsers, iOS Safari PWAs, and restricted HTTP/WebView contexts. */
+export async function copyTextSafe(text: string): Promise<boolean> {
+  if (!text) return false;
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to legacy textarea copy
+  }
+  try {
+    if (typeof document === 'undefined') return false;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 /** Lightweight haptic pulse for Android taps (no-op safely on iOS/desktop or before user gesture). */
 export function hapticTap(ms = 8): void {
   try {

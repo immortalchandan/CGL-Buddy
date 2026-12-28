@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, ExternalLink, Lock, Send, Share2, Star, Unlock, Users, X } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
+import { copyTextSafe } from '@/lib/appRefresh';
 import { sendFriendRequest, sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import { buildBoardUrl, type BoardPeer } from '@/lib/whiteboardSync';
 import { useAppStore } from '@/store/useAppStore';
@@ -90,19 +91,19 @@ export function BoardShareModal({
   const url = buildBoardUrl(roomId);
   const favSet = new Set(favoriteFriends.map((f) => f.userId));
 
+  const prevOpenRef = useRef(false);
   useEffect(() => {
-    setDraftName(peerName);
+    if (open && !prevOpenRef.current) setDraftName(peerName);
+    prevOpenRef.current = open;
   }, [peerName, open]);
 
   if (!open) return null;
 
   const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
+    if (await copyTextSafe(url)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Fallback prompt
+    } else {
       window.prompt('Copy board link:', url);
     }
   };

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { copyTextSafe } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
 
 const LABEL_MAP: ReadonlyArray<{ prefix: string; label: string; color: string; tint: string }> = [
@@ -44,12 +45,9 @@ export function SolutionCard({ sol, shortcut }: { sol?: string; shortcut?: strin
     if (shortcut && !cleanSol.includes('Shortcut:')) parts.push(`Shortcut: ${shortcut}`);
     const payload = parts.join('\n\n').trim();
     if (!payload) return;
-    try {
-      await navigator.clipboard.writeText(payload);
+    if (await copyTextSafe(payload)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // ignore clipboard restrictions
     }
   };
 

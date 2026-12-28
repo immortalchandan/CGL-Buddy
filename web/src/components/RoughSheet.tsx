@@ -24,7 +24,7 @@ import {
 import { QrCodeImage } from '@/components/BoardQrModal';
 import { emitToast } from '@/components/ToastHost';
 import { WhiteboardCanvas } from '@/components/WhiteboardCanvas';
-import { hapticTap, setThemeColorMeta } from '@/lib/appRefresh';
+import { copyTextSafe, hapticTap, setThemeColorMeta } from '@/lib/appRefresh';
 import { sendWhiteboardInvite, useOnlineFriendsStore } from '@/lib/friendInvites';
 import {
   WhiteboardRoomClient,
@@ -676,11 +676,10 @@ export function RoughSheet({
   const copyLiveLink = async () => {
     if (!liveRoomId) return;
     const url = buildBoardUrl(liveRoomId);
-    try {
-      await navigator.clipboard.writeText(url);
+    if (await copyTextSafe(url)) {
       setCopiedLink(true);
       window.setTimeout(() => setCopiedLink(false), 1600);
-    } catch {
+    } else {
       window.prompt('Copy board link:', url);
     }
   };
