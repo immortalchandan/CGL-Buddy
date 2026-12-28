@@ -140,8 +140,10 @@ export function WhiteboardCanvas({
     y: 0,
     zoom: initZoom,
   });
+  // Single source of truth for camera during 60fps animations, pinches, pans, and streaming remote chunks.
+  // NEVER mirror React `cam` state back into `camRef` during render — that snaps the watcher's camera back
+  // to the stale pre-animation position on every incoming stroke/cursor chunk!
   const camRef = useRef(cam);
-  camRef.current = cam;
 
   // Text editor overlay
   const [textEditor, setTextEditor] = useState<TextEditorState | null>(null);
@@ -196,6 +198,9 @@ export function WhiteboardCanvas({
   const prevBoxRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const prevPageIdxRef = useRef<number>(pageIdx);
   const lastRemoteSigRef = useRef<string>('');
+  const lastRemoteElSigRef = useRef<string>('');
+  const fitTargetRef = useRef<{ x: number; y: number; zoom: number } | null>(null);
+  const remoteFitTimerRef = useRef<number | null>(null);
 
   const elementsRef = useRef(elements);
   elementsRef.current = elements;
@@ -215,6 +220,7 @@ export function WhiteboardCanvas({
       cancelAnimationFrame(rafFitRef.current);
       rafFitRef.current = 0;
     }
+    fitTargetRef.current = null;
   }, []);
 
   const commitCamSync = useCallback(
@@ -260,30 +266,39 @@ export function WhiteboardCanvas({
 
   const animateCamTo = useCallback(
     (target: { x: number; y: number; zoom: number }) => {
-      cancelAutoFitAnim();
       const clampedTarget = {
         x: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, target.x)),
         y: Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, target.y)),
         zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, target.zoom)),
       };
+      // Update target in place if an animation is already running — NEVER cancel & restart rAF mid-flight!
+      fitTargetRef.current = clampedTarget;
+      if (rafFitRef.current) return;
+
       let lastTs = performance.now();
       const step = (now: number) => {
+        const goal = fitTargetRef.current;
+        if (!goal) {
+          rafFitRef.current = 0;
+          return;
+        }
         const dt = Math.min(0.05, Math.max(0.008, (now - lastTs) / 1000));
         lastTs = now;
         const cur = camRef.current;
-        const k = 1 - Math.exp(-dt * 11.5);
-        const nx = cur.x + (clampedTarget.x - cur.x) * k;
-        const ny = cur.y + (clampedTarget.y - cur.y) * k;
-        const nz = cur.zoom + (clampedTarget.zoom - cur.zoom) * k;
+        const k = 1 - Math.exp(-dt * 9.5);
+        const nx = cur.x + (goal.x - cur.x) * k;
+        const ny = cur.y + (goal.y - cur.y) * k;
+        const nz = cur.zoom + (goal.zoom - cur.zoom) * k;
         const close =
-          Math.abs(nx - clampedTarget.x) < 0.6 &&
-          Math.abs(ny - clampedTarget.y) < 0.6 &&
-          Math.abs(nz - clampedTarget.zoom) < 0.003;
+          Math.abs(nx - goal.x) < 0.8 &&
+          Math.abs(ny - goal.y) < 0.8 &&
+          Math.abs(nz - goal.zoom) < 0.004;
         if (close) {
           rafFitRef.current = 0;
-          camRef.current = clampedTarget;
+          fitTargetRef.current = null;
+          camRef.current = goal;
           renderRef.current();
-          commitCamSync(clampedTarget);
+          commitCamSync(goal);
           return;
         }
         camRef.current = { x: nx, y: ny, zoom: nz };
@@ -292,7 +307,7 @@ export function WhiteboardCanvas({
       };
       rafFitRef.current = requestAnimationFrame(step);
     },
-    [cancelAutoFitAnim, commitCamSync]
+    [commitCamSync]
   );
 
   const computeCombinedBounds = useCallback(
@@ -385,34 +400,50 @@ export function WhiteboardCanvas({
       const topPad = screenPad;
       const bottomPad = screenPad + Math.max(0, fitInsetBottom);
       const cur = camRef.current;
+      // Check clipping against the in-flight animation goal (if any) so incoming chunks don't re-trigger mid-flight
+      const refCam = !force && fitTargetRef.current ? fitTargetRef.current : cur;
       const visW = Math.max(100, boxSize.w - screenPad * 2);
       const visH = Math.max(80, boxSize.h - topPad - bottomPad);
       const visCenterOffsetY = (bottomPad - topPad) / 2;
-      const curLeft = cur.x - visW / 2 / cur.zoom;
-      const curRight = cur.x + visW / 2 / cur.zoom;
-      const curTop = cur.y - (boxSize.h / 2 - topPad) / cur.zoom;
-      const curBottom = cur.y + (boxSize.h / 2 - bottomPad) / cur.zoom;
+      const curLeft = refCam.x - visW / 2 / refCam.zoom;
+      const curRight = refCam.x + visW / 2 / refCam.zoom;
+      const curTop = refCam.y - (boxSize.h / 2 - topPad) / refCam.zoom;
+      const curBottom = refCam.y + (boxSize.h / 2 - bottomPad) / refCam.zoom;
 
+      const edgeHyst = force ? 0 : 10 / Math.max(0.2, refCam.zoom);
       const outside =
-        b.minX < curLeft || b.maxX > curRight || b.minY < curTop || b.maxY > curBottom;
+        b.minX < curLeft - edgeHyst ||
+        b.maxX > curRight + edgeHyst ||
+        b.minY < curTop - edgeHyst ||
+        b.maxY > curBottom + edgeHyst;
 
-      // Only move camera when content is actually clipped outside safe bounds (or forced by Fit / page switch).
-      // NEVER auto-zoom IN on tiny strokes — that causes jumping/glitching underneath the user's pen!
+      // Only move camera when content is actually clipped outside safe bounds (+10px hysteresis against jitter).
+      // NEVER auto-zoom IN on tiny strokes!
       if (!force && !outside) return;
 
       const bwRaw = Math.max(1, b.maxX - b.minX);
       const bhRaw = Math.max(1, b.maxY - b.minY);
-      // Minimum world box prevents zooming huge onto a single dot
-      const bw = Math.max(260, bwRaw + (compact ? 40 : 72));
-      const bh = Math.max(170, bhRaw + (compact ? 32 : 56));
-      // When auto-fitting (non-forced), NEVER zoom IN past current zoom or 1.0 — only zoom out / recenter to keep all peers visible!
-      const zoomCap = force ? 2.0 : Math.min(cur.zoom, maxAutoZoom);
+      // Pre-pad zoom-out by 18% breathing room on non-forced fits so watcher smoothly zooms out ONCE
+      // instead of micro-stepping 40 times while the writer finishes writing!
+      const marginMul = force ? 1 : 1.18;
+      const bw = Math.max(260, (bwRaw + (compact ? 40 : 72)) * marginMul);
+      const bh = Math.max(170, (bhRaw + (compact ? 32 : 56)) * marginMul);
+      const zoomCap = force ? 2.0 : Math.min(refCam.zoom, maxAutoZoom);
       const targetZ = Math.max(MIN_ZOOM, Math.min(zoomCap, Math.min(visW / bw, visH / bh)));
       const target = {
         x: (b.minX + b.maxX) / 2,
         y: (b.minY + b.maxY) / 2 + visCenterOffsetY / targetZ,
         zoom: targetZ,
       };
+      // Skip tiny camera nudges that read as visual wobble
+      if (
+        !force &&
+        Math.abs(target.x - refCam.x) < 12 &&
+        Math.abs(target.y - refCam.y) < 12 &&
+        Math.abs(target.zoom - refCam.zoom) < 0.03
+      ) {
+        return;
+      }
       if (instant) updateCam(target, true);
       else animateCamTo(target);
     },
@@ -425,6 +456,7 @@ export function WhiteboardCanvas({
       cancelAutoFitAnim();
       if (camSyncTimerRef.current !== null) window.clearTimeout(camSyncTimerRef.current);
       if (autoFitTimerRef.current !== null) window.clearTimeout(autoFitTimerRef.current);
+      if (remoteFitTimerRef.current !== null) window.clearTimeout(remoteFitTimerRef.current);
     };
   }, [cancelAutoFitAnim]);
 
@@ -475,34 +507,52 @@ export function WhiteboardCanvas({
   }, [fitContentSignal, runAutoFit]);
 
   // Smart collaborative auto-fit: ONLY triggers when REMOTE peers add/draw off-screen or page switches.
-  // Local strokes NEVER move the camera underneath the user's hand!
+  // Committed remote strokes fit smoothly right away; streaming 60fps remote drafts are debounced 180ms
+  // so the watcher's camera NEVER jitters or restarts rAF on every stroke chunk!
   useEffect(() => {
     if (!autoFit) return;
     const switchedPage = prevPageIdxRef.current !== pageIdx;
     prevPageIdxRef.current = pageIdx;
     if (switchedPage) {
       manualGraceUntilRef.current = 0;
+      if (remoteFitTimerRef.current !== null) {
+        window.clearTimeout(remoteFitTimerRef.current);
+        remoteFitTimerRef.current = null;
+      }
       const b = computeCombinedBounds(false);
       if (!b) animateCamTo({ x: 0, y: 0, zoom: initZoom });
       else runAutoFit(true, false);
       return;
     }
     const remoteEls = elements.filter((el) => el.pageIdx === pageIdx && el.authorId !== authorId);
+    const remoteElSig = `${remoteEls.length}:${remoteEls[remoteEls.length - 1]?.id ?? ''}`;
     const remoteDraftList = Object.values(remoteDrafts).filter((d) => d.pageIdx === pageIdx);
     const remoteVanishList = Object.values(remoteVanish).filter((v) => v.pageIdx === pageIdx);
     const sig =
-      remoteEls.length +
-      ':' +
-      (remoteEls[remoteEls.length - 1]?.id ?? '') +
-      ':' +
+      remoteElSig +
+      '|' +
       remoteDraftList.map((d) => `${d.id}:${d.pts.length}`).join(',') +
-      ':' +
+      '|' +
       remoteVanishList.map((v) => `${v.id}:${v.pts.length}`).join(',');
     if (sig === lastRemoteSigRef.current) return;
-    const hasRemoteContent = remoteEls.length > 0 || remoteDraftList.length > 0 || remoteVanishList.length > 0;
     lastRemoteSigRef.current = sig;
-    if (hasRemoteContent) {
+
+    const committedChanged = remoteElSig !== lastRemoteElSigRef.current;
+    lastRemoteElSigRef.current = remoteElSig;
+
+    if (remoteEls.length === 0 && remoteDraftList.length === 0 && remoteVanishList.length === 0) return;
+
+    if (committedChanged) {
+      if (remoteFitTimerRef.current !== null) {
+        window.clearTimeout(remoteFitTimerRef.current);
+        remoteFitTimerRef.current = null;
+      }
       runAutoFit(false, false);
+    } else if (remoteFitTimerRef.current === null) {
+      remoteFitTimerRef.current = window.setTimeout(() => {
+        remoteFitTimerRef.current = null;
+        runAutoFit(false, false);
+      }, 180);
     }
   }, [autoFit, elements, remoteDrafts, remoteVanish, pageIdx, authorId, initZoom, computeCombinedBounds, animateCamTo, runAutoFit]);
 
@@ -1004,11 +1054,15 @@ export function WhiteboardCanvas({
         ctx.font = `700 ${Math.round(13 * invZ)}px Inter, system-ui, sans-serif`;
         const label = cur.name.slice(0, 14);
         const tw = ctx.measureText(label).width;
-        const bx = cur.x + 10 * invZ;
-        const by = cur.y - 26 * invZ;
+        const pillW = tw + 14 * invZ;
+        const pillH = 22 * invZ;
+        let bx = cur.x + 10 * invZ;
+        if (bx + pillW > right - 8 * invZ) bx = cur.x - 10 * invZ - pillW;
+        bx = Math.max(left + 8 * invZ, Math.min(right - pillW - 8 * invZ, bx));
+        const by = Math.max(top + 8 * invZ, Math.min(bottom - pillH - 8 * invZ, cur.y - 26 * invZ));
         ctx.fillStyle = cur.color;
         ctx.beginPath();
-        ctx.roundRect(bx, by, tw + 14 * invZ, 22 * invZ, 7 * invZ);
+        ctx.roundRect(bx, by, pillW, pillH, 7 * invZ);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.textBaseline = 'middle';
