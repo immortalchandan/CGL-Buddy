@@ -275,32 +275,33 @@ export function RoadmapRivalsCard({
                 </div>
               </div>
 
-              {/* Mutual-friend gated actions: Add Friend first, then only friends can be invited! */}
+              {/* Mutual-friend gated actions: Add Friend first, then only friends can nudge or invite! */}
               {!isMe && session && (
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    disabled={nudgedId === r.userId}
-                    onClick={async () => {
-                      setNudgedId(r.userId);
-                      const ok = await sendStudyNudge({
-                        toUserId: r.userId,
-                        fromName: myDisplayName,
-                        kind: 'fire',
-                        chapter: r.activeChapter,
-                      });
-                      window.setTimeout(() => setNudgedId(null), 4000);
-                      emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
-                    }}
-                    title="Send a friendly keep-going nudge"
-                    className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
-                    style={{ color: '#f97316' }}
-                  >
-                    <Flame className="h-3 w-3" aria-hidden="true" />
-                    Nudge
-                  </button>
                   {isFav ? (
                     <>
+                      <button
+                        type="button"
+                        disabled={nudgedId === r.userId}
+                        onClick={async () => {
+                          setNudgedId(r.userId);
+                          const ok = await sendStudyNudge({
+                            toUserId: r.userId,
+                            fromUserId: session.userId,
+                            fromName: myDisplayName,
+                            kind: 'fire',
+                            chapter: r.activeChapter,
+                          });
+                          window.setTimeout(() => setNudgedId(null), 4000);
+                          emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
+                        }}
+                        title="Send a friendly keep-going nudge"
+                        className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
+                        style={{ color: '#f97316' }}
+                      >
+                        <Flame className="h-3 w-3" aria-hidden="true" />
+                        Nudge
+                      </button>
                       <button
                         type="button"
                         onClick={() => {

@@ -231,7 +231,11 @@ export function FriendInviteHost() {
         }
       })
       .on('broadcast', { event: 'wb_nudge' }, ({ payload }) => {
-        if (!payload?.fromName) return;
+        if (!payload?.fromName || !payload?.fromUserId) return;
+        const fromId = String(payload.fromUserId);
+        // Strictly allow study nudges ONLY from accepted friends!
+        const friends = useAppStore.getState().favoriteFriends ?? [];
+        if (!friends.some((f) => f.userId === fromId)) return;
         const who = String(payload.fromName).slice(0, 24);
         const ch = payload.chapter ? ` on ${String(payload.chapter).slice(0, 32)}` : '';
         emitToast(`${who} nudged you${ch}: keep the streak rolling!`, 'info');

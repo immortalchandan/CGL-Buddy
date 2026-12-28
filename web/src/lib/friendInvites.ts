@@ -216,12 +216,14 @@ export async function sendInviteReply(opts: {
 
 export async function sendStudyNudge(opts: {
   toUserId: string;
+  fromUserId: string;
   fromName: string;
   kind: StudyNudgeKind;
   chapter?: string;
 }): Promise<boolean> {
-  if (!opts.toUserId) return false;
+  if (!opts.toUserId || !opts.fromUserId) return false;
   return sendOneShotBroadcast(inboxTopic(opts.toUserId), 'wb_nudge', {
+    fromUserId: opts.fromUserId,
     fromName: (opts.fromName || 'Friend').slice(0, 24),
     kind: opts.kind,
     chapter: opts.chapter ? String(opts.chapter).slice(0, 48) : undefined,
