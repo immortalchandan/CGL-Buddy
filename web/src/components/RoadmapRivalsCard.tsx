@@ -36,7 +36,23 @@ export function RoadmapRivalsCard({
   compact?: boolean;
 }) {
   const navigate = useNavigate();
-  const [sortBy, setSortBy] = useState<RivalSort>('chapter');
+  const [sortBy, setSortBy] = useState<RivalSort>(() => {
+    try {
+      const s = localStorage.getItem('cgl_rivals_sort');
+      if (s === 'chapter' || s === 'today' || s === 'streak') return s;
+    } catch {
+      // ignore
+    }
+    return 'chapter';
+  });
+  const setSortPersisted = (v: RivalSort) => {
+    setSortBy(v);
+    try {
+      localStorage.setItem('cgl_rivals_sort', v);
+    } catch {
+      // ignore
+    }
+  };
   const [nudgedId, setNudgedId] = useState<string | null>(null);
   const [pendingFriendIds, setPendingFriendIds] = useState<Record<string, boolean>>({});
 
@@ -180,7 +196,7 @@ export function RoadmapRivalsCard({
                 type="button"
                 role="tab"
                 aria-selected={on}
-                onClick={() => setSortBy(tab.id)}
+                onClick={() => setSortPersisted(tab.id)}
                 className={`rounded-lg font-semibold transition-colors ${
                   compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]'
                 }`}

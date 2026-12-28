@@ -48,7 +48,48 @@ export function OwsPage() {
   const [tab, setTab] = useState<'study' | 'vocab' | 'bank'>('study');
   const [cardIdx, setCardIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [mostRepeatedFirst, setMostRepeatedFirst] = useState(true);
+  const [mostRepeatedFirst, setMostRepeatedFirst] = useState(() => {
+    try {
+      const saved = localStorage.getItem('cgl_ows_mrf');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('cgl_ows_mrf', mostRepeatedFirst ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  }, [mostRepeatedFirst]);
+  const bankSearchRef = useRef<HTMLInputElement>(null);
+
+  // Stop any queued pronunciation immediately when leaving OWS
+  useEffect(() => {
+    return () => {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    };
+  }, []);
+
+  // '/' jumps straight into Word Bank search
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || tab !== 'bank') return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (bankSearchRef.current) {
+        e.preventDefault();
+        bankSearchRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab]);
   const [speechRate, setSpeechRate] = useState<0.75 | 0.92>(0.92);
   const [bankQuery, setBankQuery] = useState('');
   const [bankLimit, setBankLimit] = useState(40);
@@ -626,12 +667,13 @@ export function OwsPage() {
                 aria-hidden="true"
               />
               <input
+                ref={bankSearchRef}
                 type="search"
                 aria-label="Search Blackbook OWS words"
-                placeholder="Search word or meaning…"
+                placeholder="Search word or meaning… (/)"
                 value={bankQuery}
                 onChange={(e) => { setBankQuery(e.target.value); setBankLimit(40); }}
-                className="input-studio w-full py-2 pl-9 pr-3 text-xs sm:max-w-sm"
+                className="input-studio w-full py-2 pl-9 pr-3 text-base sm:max-w-sm sm:text-xs"
               />
             </div>
             <div className="text-xs" style={{ color: 'var(--text-muted)' }}>

@@ -360,7 +360,7 @@ export function Dashboard() {
               <strong className="font-semibold" style={{ color: 'var(--text)' }}>{streak}d</strong> streak
               {streakFreezeCount > 0 ? ` · ${streakFreezeCount} freeze` : ''}
             </span>
-            {streak >= 3 && solvedToday === 0 && new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getHours() >= 20 && (
+            {streak >= 3 && solvedToday === 0 && new Date(Date.now() + 5.5 * 3600_000).getUTCHours() >= 20 && (
               <>
                 <span className="hidden opacity-40 sm:inline">·</span>
                 <span

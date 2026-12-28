@@ -103,7 +103,22 @@ export function VaultPage() {
   const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
   const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya'>('aditya');
-  const [pyqSubj, setPyqSubj] = useState<PracticeSubject>('Quant');
+  const [pyqSubj, setPyqSubj] = useState<PracticeSubject>(() => {
+    try {
+      const s = localStorage.getItem('cgl_vault_subj');
+      if (s === 'Quant' || s === 'Reasoning' || s === 'English' || s === 'GS' || s === 'Computer') return s;
+    } catch {
+      // ignore
+    }
+    return 'Quant';
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('cgl_vault_subj', pyqSubj);
+    } catch {
+      // ignore
+    }
+  }, [pyqSubj]);
   const [qText, setQText] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);

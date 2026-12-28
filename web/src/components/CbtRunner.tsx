@@ -673,7 +673,10 @@ export function CbtRunner({ paper, candidateName, initialState, onFinish, onExit
                       type="radio"
                       name={`cbt_q_${secIdx}_${qIdx}`}
                       checked={selected}
-                      onChange={() => selectOption(oi)}
+                      onChange={() => {
+                        hapticTap(5);
+                        selectOption(oi);
+                      }}
                       className="h-4 w-4 accent-blue-700"
                     />
                     <span className={`font-medium text-slate-900 ${isElim ? 'line-through decoration-2 decoration-rose-500/70' : ''}`}>
