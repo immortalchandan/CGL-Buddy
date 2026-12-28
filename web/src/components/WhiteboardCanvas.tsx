@@ -422,20 +422,15 @@ export function WhiteboardCanvas({
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      // Apple-style red highlighter glow: translucent outer aura + rich #ff3b30 core + luminous inner highlight
-      ctx.strokeStyle = s.color;
-      ctx.fillStyle = s.color;
-      if (s.pts.length === 1) {
-        ctx.globalAlpha = alpha * 0.34;
+      const isDark = theme === 'dark';
+      // Neon-red laser explainer stroke (matches Keynote / GoodNotes laser: electric red glow + pure white core)
+      const buildPath = () => {
         ctx.beginPath();
-        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 1.45, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = alpha * 0.96;
-        ctx.beginPath();
-        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 0.62, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
+        if (s.pts.length === 1) {
+          ctx.arc(s.pts[0][0], s.pts[0][1], Math.max(1.5, s.width * 0.32), 0, Math.PI * 2);
+          ctx.closePath();
+          return;
+        }
         ctx.moveTo(s.pts[0][0], s.pts[0][1]);
         for (let i = 1; i < s.pts.length - 1; i++) {
           const mx = (s.pts[i][0] + s.pts[i + 1][0]) / 2;
@@ -444,20 +439,33 @@ export function WhiteboardCanvas({
         }
         const last = s.pts[s.pts.length - 1];
         ctx.lineTo(last[0], last[1]);
-        // Tight luminous Apple-red aura (pen-like, not thick brush)
-        ctx.globalAlpha = alpha * 0.24;
-        ctx.lineWidth = s.width * 1.85;
-        ctx.stroke();
-        // Crisp Apple-red pen core
-        ctx.globalAlpha = alpha * 0.98;
-        ctx.lineWidth = s.width;
-        ctx.stroke();
-        // Subtle inner bright specular thread
-        ctx.globalAlpha = alpha * 0.34;
-        ctx.strokeStyle = '#ffd5d2';
-        ctx.lineWidth = Math.max(1, s.width * 0.28);
-        ctx.stroke();
-      }
+      };
+
+      buildPath();
+      // Pass 1: Soft outer neon-red bloom
+      ctx.strokeStyle = '#ff0a00';
+      ctx.shadowColor = '#ff0000';
+      ctx.shadowBlur = isDark ? 24 : 14;
+      ctx.globalAlpha = alpha * (isDark ? 0.48 : 0.36);
+      ctx.lineWidth = s.width * (isDark ? 2.2 : 2.3);
+      ctx.stroke();
+
+      // Pass 2: Intense electric red neon tube
+      ctx.strokeStyle = '#ff1900';
+      ctx.shadowColor = '#ff1700';
+      ctx.shadowBlur = isDark ? 12 : 6;
+      ctx.globalAlpha = alpha * 0.98;
+      ctx.lineWidth = s.width * 1.48;
+      ctx.stroke();
+
+      // Pass 3: Pure white-hot solid core
+      ctx.strokeStyle = '#ffffff';
+      ctx.shadowColor = '#ff3b30';
+      ctx.shadowBlur = isDark ? 3 : 0;
+      ctx.globalAlpha = alpha * (isDark ? 1 : 0.94);
+      ctx.lineWidth = Math.max(1.6, s.width * 0.62);
+      ctx.stroke();
+
       ctx.restore();
       return true;
     };
