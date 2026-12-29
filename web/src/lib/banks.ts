@@ -16,6 +16,7 @@ export interface PracticeQuestion {
   patternId?: string;
   difficulty?: string;
   q: string;
+  img?: string;
   opts: string[];
   ans: number;
   sol: string;
@@ -77,32 +78,34 @@ export const ADITYA_CHAPTERS: ReadonlyArray<ChapterMeta> = [
   { ch: 26, topic: 'Mensuration 2D & 3D', count: 662 },
 ];
 
-/** Exact 24 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 1,621 Qs). */
+/** Exact 26 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 2,453 Qs: 1,229 from 2025 + 1,224 from 2026). */
 export const PYQ_2025_26_CHAPTERS: ReadonlyArray<ChapterMeta> = [
-  { ch: 1, topic: 'Percentage', count: 67 },
-  { ch: 2, topic: 'Profit & Loss', count: 62 },
-  { ch: 3, topic: 'Discount', count: 78 },
-  { ch: 4, topic: 'Simple Interest', count: 43 },
-  { ch: 5, topic: 'Compound Interest', count: 44 },
-  { ch: 6, topic: 'Ratio', count: 61 },
-  { ch: 7, topic: 'Proportion', count: 4 },
-  { ch: 9, topic: 'Partnership', count: 79 },
-  { ch: 10, topic: 'Mixture & Alligation', count: 67 },
-  { ch: 11, topic: 'Average', count: 87 },
-  { ch: 12, topic: 'Time & Work', count: 60 },
-  { ch: 13, topic: 'Pipe & Cistern', count: 12 },
-  { ch: 14, topic: 'Time & Distance', count: 47 },
+  { ch: 1, topic: 'Percentage', count: 76 },
+  { ch: 2, topic: 'Profit & Loss', count: 69 },
+  { ch: 3, topic: 'Discount', count: 87 },
+  { ch: 4, topic: 'Simple Interest', count: 52 },
+  { ch: 5, topic: 'Compound Interest', count: 50 },
+  { ch: 6, topic: 'Ratio', count: 76 },
+  { ch: 7, topic: 'Proportion', count: 6 },
+  { ch: 8, topic: 'Age', count: 1 },
+  { ch: 9, topic: 'Partnership', count: 96 },
+  { ch: 10, topic: 'Mixture & Alligation', count: 72 },
+  { ch: 11, topic: 'Average', count: 89 },
+  { ch: 12, topic: 'Time & Work', count: 74 },
+  { ch: 13, topic: 'Pipe & Cistern', count: 16 },
+  { ch: 14, topic: 'Time & Distance', count: 55 },
   { ch: 15, topic: 'Race & Circular Motion', count: 2 },
-  { ch: 16, topic: 'Train', count: 11 },
-  { ch: 18, topic: 'Number System', count: 124 },
+  { ch: 16, topic: 'Train', count: 13 },
+  { ch: 18, topic: 'Number System', count: 316 },
   { ch: 19, topic: 'LCM & HCF', count: 3 },
-  { ch: 20, topic: 'Simplification', count: 50 },
-  { ch: 21, topic: 'Algebra', count: 28 },
-  { ch: 22, topic: 'Trigonometry', count: 48 },
-  { ch: 23, topic: 'Height & Distance', count: 32 },
-  { ch: 24, topic: 'Geometry', count: 235 },
-  { ch: 25, topic: 'Co-ordinate Geometry', count: 47 },
-  { ch: 26, topic: 'Mensuration 2D & 3D', count: 330 },
+  { ch: 20, topic: 'Simplification', count: 134 },
+  { ch: 21, topic: 'Algebra', count: 56 },
+  { ch: 22, topic: 'Trigonometry', count: 202 },
+  { ch: 23, topic: 'Height & Distance', count: 57 },
+  { ch: 24, topic: 'Geometry', count: 305 },
+  { ch: 25, topic: 'Co-ordinate Geometry', count: 57 },
+  { ch: 26, topic: 'Mensuration 2D & 3D', count: 400 },
+  { ch: 27, topic: 'Data Interpretation', count: 89 },
 ];
 
 export const PYQ_2025_26_TOTAL = PYQ_2025_26_CHAPTERS.reduce((s, c) => s + c.count, 0);
@@ -150,6 +153,7 @@ interface Pyq202526Row {
   year: number;
   shift: string;
   q: string;
+  img?: string;
   opts: string[];
   ans: number;
   sol?: string;
@@ -165,6 +169,7 @@ export interface Pyq202526Bank {
     year: number;
     shift: string;
     q: string;
+    img?: string;
     opts: string[];
     ans: number;
     sol: string;
@@ -193,6 +198,7 @@ export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
       year: Number(r.year) || 2025,
       shift: String(r.shift || ''),
       q: String(r.q),
+      img: r.img ? String(r.img) : undefined,
       opts: r.opts.map(String),
       ans: Number(r.ans) || 0,
       sol: String(r.sol || ''),

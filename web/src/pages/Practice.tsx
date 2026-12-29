@@ -223,6 +223,7 @@ export function PracticePage() {
           subject: currentQ.subject,
           topic: currentQ.topic,
           year: currentQ.year,
+          img: currentQ.img,
           q: currentQ.q,
           opts: currentQ.opts,
           ans: currentQ.ans,
@@ -323,8 +324,9 @@ export function PracticePage() {
             qNum: x.qNum,
             year: x.year,
             shift: x.shift,
-            pattern: `${x.year}`,
+            pattern: x.shift || undefined,
             q: x.q,
+            img: x.img,
             opts: x.opts,
             ans: x.ans,
             sol: x.sol,
@@ -592,8 +594,9 @@ export function PracticePage() {
             qNum: x.qNum,
             year: x.year,
             shift: x.shift,
-            pattern: `${x.year}`,
+            pattern: x.shift || undefined,
             q: x.q,
+            img: x.img,
             opts: x.opts,
             ans: x.ans,
             sol: x.sol,
@@ -1295,12 +1298,28 @@ export function PracticePage() {
               </div>
             )}
 
-            <p
-              className="text-[16.5px] font-semibold leading-[1.68] tracking-[-0.006em] sm:text-[18.5px]"
-              style={{ textWrap: 'pretty', color: 'var(--text)' }}
-            >
-              {renderMathText(currentQ.q)}
-            </p>
+            {currentQ.img ? (
+              <div className="space-y-2">
+                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2 sm:p-3">
+                  <img
+                    src={currentQ.img}
+                    alt={`${currentQ.topic} question`}
+                    loading="eager"
+                    className="mx-auto max-h-[420px] w-auto max-w-full object-contain"
+                  />
+                </div>
+                <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  Select the matching option below (original PDF scan for exact math &amp; diagrams).
+                </p>
+              </div>
+            ) : (
+              <p
+                className="text-[16.5px] font-semibold leading-[1.68] tracking-[-0.006em] sm:text-[18.5px]"
+                style={{ textWrap: 'pretty', color: 'var(--text)' }}
+              >
+                {renderMathText(currentQ.q)}
+              </p>
+            )}
 
             {/* Tactile Full-Width Option Cards */}
             <div className="mt-6 space-y-2.5">
@@ -2090,8 +2109,9 @@ export function PracticePage() {
                         qNum: x.qNum,
                         year: x.year,
                         shift: x.shift,
-                        pattern: `${x.year}`,
+                        pattern: x.shift || undefined,
                         q: x.q,
+                        img: x.img,
                         opts: x.opts,
                         ans: x.ans,
                         sol: x.sol,

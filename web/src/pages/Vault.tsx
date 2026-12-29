@@ -496,6 +496,7 @@ export function VaultPage() {
                               topic: p.topic,
                               year: p.year,
                               q: p.q,
+                              img: 'img' in p ? p.img : undefined,
                               opts: p.opts,
                               ans: p.ans,
                               sol: p.sol,
@@ -533,7 +534,18 @@ export function VaultPage() {
                         </button>
                       </div>
                     </div>
-                    <p className="whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
+                    {'img' in p && p.img ? (
+                      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+                        <img
+                          src={String(p.img)}
+                          alt={`${p.topic} question`}
+                          loading="lazy"
+                          className="max-h-[340px] w-auto max-w-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <p className="whitespace-pre-line text-[13.5px] font-medium leading-relaxed">{renderMathText(p.q)}</p>
+                    )}
                     {isOpen && (
                       <div className="space-y-1.5 pt-1 text-xs">
                         <div style={{ color: 'var(--success)' }}>

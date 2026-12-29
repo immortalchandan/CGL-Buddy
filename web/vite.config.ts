@@ -76,6 +76,17 @@ export default defineConfig({
             },
           },
           {
+            urlPattern: /\/data\/pyq_2025_26_imgs\/.*\.webp(?:\?.*)?$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'cgl-buddy-pyq-imgs-v1',
+              expiration: {
+                maxEntries: 200,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
             urlPattern: /\/data\/.*\.json(?:\?.*)?$/i,
             handler: 'NetworkFirst',
             options: {

@@ -238,6 +238,7 @@ export function MistakesPage() {
             topic: q.topic,
             year: q.year,
             q: q.q,
+            img: q.img,
             opts: q.opts,
             ans: q.ans,
             sol: q.sol,
@@ -676,7 +677,18 @@ export function MistakesPage() {
                       Unstar
                     </button>
                   </div>
-                  <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
+                  {q.img ? (
+                    <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+                      <img
+                        src={q.img}
+                        alt={`${q.topic} question`}
+                        loading="lazy"
+                        className="max-h-[340px] w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <p className="text-[13.5px] font-medium leading-relaxed">{renderMathText(q.q)}</p>
+                  )}
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                     <div style={{ color: 'var(--success)' }}>
                       <strong>Ans:</strong> {renderMathText(q.opts[q.ans])}

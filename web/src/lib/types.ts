@@ -52,6 +52,7 @@ export interface StarredSnapshot {
   topic: string;
   year?: number | string;
   q: string;
+  img?: string;
   opts: string[];
   ans: number;
   sol?: string;
