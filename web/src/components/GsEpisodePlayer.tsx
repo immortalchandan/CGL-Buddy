@@ -961,6 +961,7 @@ export function GsEpisodePlayer({
               <div
                 className="inline-flex rounded-lg border p-0.5 text-[10px] font-bold"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                title="Switch English / Hinglish explanations"
               >
                 <button
                   type="button"

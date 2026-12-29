@@ -138,6 +138,7 @@ interface RawV2Batch {
 /** Add new batch JSON filenames here as more chapters arrive! */
 const GS_V2_BATCH_FILES: ReadonlyArray<string> = [
   './data/gs_v2_polity_batch1_ch1_to_5.json',
+  './data/gs_v2_polity_batch2_ch6_to_12.json',
 ];
 
 /** Recall stages: Day 0 -> Day 1 -> Day 3 -> Day 7 -> Day 21 */
@@ -161,6 +162,7 @@ export interface GsV2Index {
   totalEpisodes: number;
   totalCards: number;
   totalSheetFacts: number;
+  liveSummary: string;
 }
 
 let cachedIndex: GsV2Index | null = null;
@@ -197,6 +199,21 @@ export async function loadGsV2Index(): Promise<GsV2Index> {
       }
     }
 
+    // Build human-readable summary of live chapters (e.g., "Polity Ch 1–12")
+    const bySubj = new Map<string, number[]>();
+    for (const ch of chaptersById.values()) {
+      const arr = bySubj.get(ch.subject_slug) ?? [];
+      arr.push(ch.chapter_no);
+      bySubj.set(ch.subject_slug, arr);
+    }
+    const parts: string[] = [];
+    for (const [slug, nums] of bySubj.entries()) {
+      nums.sort((a, b) => a - b);
+      const name = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+      const range = nums.length === 1 ? `Ch ${nums[0]}` : `Ch ${nums[0]}–${nums[nums.length - 1]}`;
+      parts.push(`${name} ${range}`);
+    }
+
     const idx: GsV2Index = {
       chaptersById,
       episodesById,
@@ -205,6 +222,7 @@ export async function loadGsV2Index(): Promise<GsV2Index> {
       totalEpisodes: episodesById.size,
       totalCards: cardsByKey.size,
       totalSheetFacts,
+      liveSummary: parts.join(' · ') || 'No modules yet',
     };
     cachedIndex = idx;
     inflight = null;

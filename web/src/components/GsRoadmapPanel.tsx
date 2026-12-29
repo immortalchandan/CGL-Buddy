@@ -214,7 +214,7 @@ export function GsRoadmapPanel() {
             key={ep.id}
             type="button"
             onClick={() => openEpisode(planCh, v2Ch, ei, false)}
-            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--accent)]"
+            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all hover:-translate-y-[1px] hover:border-[var(--accent)]"
             style={{
               borderColor: isDue ? 'var(--warning)' : done ? 'var(--success-border)' : 'var(--border)',
               backgroundColor: isDue ? 'var(--warning-bg)' : done ? 'var(--success-bg)' : 'var(--surface-2)',
@@ -360,52 +360,83 @@ export function GsRoadmapPanel() {
         </div>
       </div>
 
-      {/* Live Batch & Revenge Drill Strip */}
-      {v2Index && (
-        <div
-          className="studio-card flex flex-wrap items-center justify-between gap-2.5 px-4 py-3"
-          style={{
-            borderColor: revengeCards.length > 0 ? 'var(--danger)' : 'color-mix(in srgb, var(--accent) 42%, var(--border))',
-            backgroundColor: revengeCards.length > 0 ? 'var(--danger-bg)' : 'var(--accent-bg)',
-          }}
-        >
-          <div className="min-w-0">
-            <div className="truncate text-xs font-bold">
-              {v2Index.totalChapters} Chapters Live · {v2Index.totalEpisodes} Episodes · {v2Index.totalCards} Interactive Cards
-            </div>
-            <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-              Polity Ch 1–5 live with bilingual EN/Hinglish flip tiles, Trap Killers, Chronology, Match, Cloze &amp; 18s Blitz.
+      {/* Live Batch Hero & Progress Bar */}
+      {v2Index && (() => {
+        const epPct = Math.round((completedEpCount / Math.max(1, v2Index.totalEpisodes)) * 100);
+        return (
+          <div
+            className="studio-card hero-surface relative overflow-hidden p-4 sm:px-5 sm:py-4"
+            style={{
+              borderColor:
+                revengeCards.length > 0
+                  ? 'var(--danger)'
+                  : 'color-mix(in srgb, var(--accent) 42%, var(--border))',
+            }}
+          >
+            <span
+              className="pointer-events-none absolute inset-y-3 left-0 w-[3px] rounded-r-full"
+              style={{ backgroundColor: revengeCards.length > 0 ? 'var(--danger)' : 'var(--accent)' }}
+              aria-hidden="true"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 pl-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[13.5px] font-bold tracking-tight">
+                    {v2Index.liveSummary} Live
+                  </span>
+                  <span
+                    className="tabular-nums rounded-full px-2 py-0.5 text-[10px] font-bold"
+                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                  >
+                    {v2Index.totalEpisodes} Episodes · {v2Index.totalCards} Cards · {v2Index.totalSheetFacts} Facts
+                  </span>
+                </div>
+                <div className="mt-2 flex items-center gap-2.5">
+                  <div className="h-1.5 flex-1 max-w-sm overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                    <div
+                      className="h-full rounded-full transition-[width] duration-300"
+                      style={{
+                        width: `${epPct}%`,
+                        background: 'linear-gradient(90deg, var(--accent), var(--success))',
+                      }}
+                    />
+                  </div>
+                  <span className="tabular-nums text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                    {epPct}% mastered
+                  </span>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                {revengeCards.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setRevengeOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:-translate-y-[1px]"
+                    style={{ backgroundColor: '#e11d48' }}
+                  >
+                    <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                    Revenge ({revengeCards.length})
+                  </button>
+                )}
+                {firstLiveCh && (() => {
+                  const v2 = getGsV2Chapter(v2Index, firstLiveCh);
+                  if (!v2) return null;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => openEpisode(firstLiveCh, v2, 0, false)}
+                      className="btn-cta inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-sm"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      Launch Ch 1
+                    </button>
+                  );
+                })()}
+              </div>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {revengeCards.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setRevengeOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white"
-                style={{ backgroundColor: '#e11d48' }}
-              >
-                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-                Revenge Drill ({revengeCards.length})
-              </button>
-            )}
-            {firstLiveCh && (() => {
-              const v2 = getGsV2Chapter(v2Index, firstLiveCh);
-              if (!v2) return null;
-              return (
-                <button
-                  type="button"
-                  onClick={() => openEpisode(firstLiveCh, v2, 0, false)}
-                  className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  Launch Ch 1
-                </button>
-              );
-            })()}
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Today's Bite Card (with live multi-episode pills!) */}
       {(plan.todayCoreBites.length > 0 || plan.todayStaticBite) && (
@@ -630,6 +661,18 @@ export function GsRoadmapPanel() {
                               <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                                 pp. {subj.pageStart}–{subj.pageEnd} · {allSubjChs.length} ch
                               </span>
+                              {(() => {
+                                const liveCnt = allSubjChs.filter((c) => Boolean(getGsV2Chapter(v2Index, c))).length;
+                                if (!liveCnt) return null;
+                                return (
+                                  <span
+                                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                                  >
+                                    {liveCnt}/{allSubjChs.length} Live
+                                  </span>
+                                );
+                              })()}
                             </div>
                             <div className="mt-1 h-1 w-28 overflow-hidden rounded-full sm:w-40" style={{ backgroundColor: 'var(--surface-2)' }}>
                               <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${subjPct}%`, backgroundColor: subj.accent }} />

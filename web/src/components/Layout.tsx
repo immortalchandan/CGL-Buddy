@@ -16,6 +16,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PenTool,
+  Compass,
   WifiOff,
 } from 'lucide-react';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -36,6 +37,7 @@ type NavItem = {
 
 const STUDY_NAV: NavItem[] = [
   { to: '/', label: 'Dashboard', mob: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/quant-plan', label: 'Roadmap', mob: 'Roadmap', icon: Compass },
   { to: '/practice', label: 'Topic Practice', mob: 'Practice', icon: Layers },
   { to: '/mocks', label: 'Mock Tests', mob: 'Mocks', icon: FileCheck2 },
 ];
@@ -47,7 +49,8 @@ const BUILD_NAV: NavItem[] = [
   { to: '/ows', label: 'Blackbook OWS', mob: 'OWS', icon: BookMarked },
 ];
 
-const ALL_NAV: NavItem[] = [...STUDY_NAV, ...BUILD_NAV];
+// Keep mobile bottom dock strictly at 7 icons (Roadmap lives in topbar on mobile, sidebar on desktop)
+const MOBILE_NAV: NavItem[] = [...STUDY_NAV.filter((i) => i.to !== '/quant-plan'), ...BUILD_NAV];
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'Dashboard',
@@ -453,6 +456,15 @@ export function Layout() {
               </span>
             )}
             <NavLink
+              to="/quant-plan"
+              onPointerDown={() => prefetchRoute('/quant-plan')}
+              className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
+              aria-label="Open Roadmap (Quant & GS)"
+              title="Roadmap (Quant & GS)"
+            >
+              <Compass className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            </NavLink>
+            <NavLink
               to="/board"
               onPointerDown={() => prefetchRoute('/board')}
               className="btn-subtle inline-flex h-8 w-8 items-center justify-center rounded-lg lg:hidden"
@@ -526,7 +538,7 @@ export function Layout() {
         className="bottom-dock-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around pb-[max(0.45rem,env(safe-area-inset-bottom))] pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] pt-1.5 md:px-4 md:pt-2 lg:hidden"
         aria-label="Mobile Navigation"
       >
-        {ALL_NAV.map((item) => {
+        {MOBILE_NAV.map((item) => {
           const count = badgeFor(item.to);
           return (
             <NavLink
