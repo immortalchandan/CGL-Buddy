@@ -47,11 +47,14 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\%/g, '%')
     // Replace multi-letter arrows/relations BEFORE \left / \right so \leftrightarrow is never mangled!
     .replace(/\\leftrightarrow\b/g, '↔')
+    .replace(/\\Rightarrow\b/g, '⇒')
     .replace(/\\implies\b/g, '⇒')
     .replace(/\\iff\b/g, '⇔')
     .replace(/\\to\b/g, '→')
     .replace(/\\rightarrow\b/g, '→')
     .replace(/\\leftarrow\b/g, '←')
+    .replace(/\\cdots\b/g, '⋯')
+    .replace(/\\ldots\b|\\dots\b/g, '…')
     // Replace operators/symbols BEFORE stripping \text{...} so \text{J}\cdot\text{K}^{-1} yields J·K⁻¹ cleanly
     .replace(/\\cdot\b/g, '·')
     .replace(/\\times\b/g, '×')
@@ -88,6 +91,7 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
     .replace(/\\mathbf\{([^{}]*)\}/g, '$1')
     .replace(/\\textbf\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathcal\{([^{}]*)\}/g, '$1')
     .replace(/\\left(?![A-Za-z])\s*/g, '')
     .replace(/\\right(?![A-Za-z])\s*/g, '')
     .replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)')
@@ -108,10 +112,14 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\degree\b|\^\s*\\circ|\^\{\\circ\}|\\circ\b/g, '°')
     .replace(/\\cap\b/g, '∩')
     .replace(/\\cup\b/g, '∪')
+    .replace(/\\notin\b/g, '∉')
     .replace(/\\in\b/g, '∈')
+    .replace(/\\subseteq\b/g, '⊆')
     .replace(/\\subset\b/g, '⊂')
+    .replace(/\\exists\b/g, '∃')
     .replace(/\\sum\b/g, 'Σ')
     .replace(/\\infty\b/g, '∞')
+    .replace(/\\\$/g, '$')
     .replace(/([0-9a-zA-Z])\\(sin|cos|tan|cot|sec|csc)\b/g, '$1 \\$2')
     .replace(/\\sin\b/g, 'sin')
     .replace(/\\cos\b/g, 'cos')
@@ -233,16 +241,30 @@ interface FractionSpan {
   den: string;
 }
 
-/** Finds next balanced LaTeX \frac{...}{...} OR \sqrt{...} command starting at or after fromIdx. */
+/** Finds next balanced LaTeX \frac{...}{...}, \sqrt{...}, OR \overline{...} command starting at or after fromIdx. */
 function findNextLatexStruct(
   text: string,
   fromIdx = 0
 ):
   | { kind: 'frac'; start: number; end: number; num: string; den: string }
   | { kind: 'sqrt'; start: number; end: number; inner: string; index?: string }
+  | { kind: 'overline'; start: number; end: number; inner: string }
   | null {
   for (let i = fromIdx; i < text.length; i++) {
     if (text[i] !== '\\') continue;
+    if (text.startsWith('\\overline', i)) {
+      let j = i + 9;
+      while (j < text.length && text[j] === ' ') j++;
+      if (text[j] !== '{') continue;
+      const close = findMatchingBrace(text, j);
+      if (close === -1) continue;
+      return {
+        kind: 'overline',
+        start: i,
+        end: close + 1,
+        inner: text.slice(j + 1, close).trim(),
+      };
+    }
     if (text.startsWith('\\frac', i)) {
       let j = i + 5;
       while (j < text.length && text[j] === ' ') j++;
@@ -618,6 +640,15 @@ function renderInlineNodes(text: string, depth = 0): ReactNode {
             <span className="math-frac-den">{renderInlineNodes(ltx.den, depth + 1)}</span>
           </span>
         );
+      } else if (ltx.kind === 'overline') {
+        nodes.push(
+          <span
+            key={`lo-${keyCounter++}`}
+            style={{ textDecoration: 'overline', textDecorationThickness: '1.2px' }}
+          >
+            {renderInlineNodes(ltx.inner, depth + 1)}
+          </span>
+        );
       } else {
         nodes.push(renderRadical(`ls-${keyCounter++}`, renderInlineNodes(ltx.inner, depth + 1), ltx.index));
       }
@@ -683,7 +714,7 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
 
   while (i < input.length) {
     const ch = input[i];
-    if (ch === '$') {
+    if (ch === '$' && input[i - 1] !== '\\') {
       // Treat literal quoted symbol '$' or spaced binary operator ' $ ' as plain character
       const prev = input[i - 1];
       const next = input[i + 1];
@@ -692,11 +723,11 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
         i++;
         continue;
       }
-      // Find matching closing '$' on same paragraph (not quoted, not spaced operator)
+      // Find matching unescaped closing '$' on same paragraph (not quoted, not spaced operator)
       let close = -1;
       for (let j = i + 1; j < input.length; j++) {
         if (input[j] === '\n') break;
-        if (input[j] === '$') {
+        if (input[j] === '$' && input[j - 1] !== '\\') {
           const cp = input[j - 1];
           const cn = input[j + 1];
           if ((cp === "'" && cn === "'") || (cp === '"' && cn === '"') || (cp === ' ' && cn === ' ')) continue;
