@@ -24,6 +24,7 @@ export interface StealthDeckItem {
   subjectSlug: string;
   epShortTitle: string;
   card: GsV2Card;
+  mnemonic?: string;
   isReangle?: boolean;
   isTrap?: boolean;
 }
@@ -159,6 +160,7 @@ export function findCrossAngleCard(
     subjectSlug: chapter.subject_slug,
     epShortTitle: episode.short_title,
     card: picked,
+    mnemonic: chapter.mnemonic,
     isReangle: true,
   };
 }
@@ -171,6 +173,7 @@ function toDeckItem(chapter: GsV2Chapter, episode: GsV2Episode, card: GsV2Card, 
     subjectSlug: chapter.subject_slug,
     epShortTitle: episode.short_title,
     card,
+    mnemonic: chapter.mnemonic,
     isTrap,
   };
 }

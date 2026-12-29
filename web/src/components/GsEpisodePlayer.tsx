@@ -1485,6 +1485,19 @@ export function GsEpisodePlayer({
               )}
 
               {/* Active Card Engine (key forces fresh state per card!) */}
+              {curCard.type === 'learn' && chapter.mnemonic && !revengeMode && (
+                <div
+                  className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"
+                  style={{
+                    borderColor: 'rgba(245,158,11,0.38)',
+                    backgroundColor: 'rgba(245,158,11,0.08)',
+                    color: 'var(--text)',
+                  }}
+                >
+                  <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                  {chapter.mnemonic}
+                </div>
+              )}
               {curCard.type === 'learn' && <LearnCardView key={curCard.id} card={curCard} lang={lang} onDone={(m) => markOutcome(curCard.id, m)} />}
               {curCard.type === 'twin' && <TwinCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
               {curCard.type === 'order' && <OrderCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
@@ -1492,6 +1505,19 @@ export function GsEpisodePlayer({
               {curCard.type === 'match' && <MatchCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
               {curCard.type === 'cloze' && <ClozeCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
               {curCard.type === 'blitz' && <BlitzCardView key={curCard.id} card={curCard} onDone={(m) => markOutcome(curCard.id, m)} />}
+              {curOutcome?.done && curOutcome.missed && chapter.mnemonic && curCard.type !== 'learn' && !revengeMode && (
+                <div
+                  className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"
+                  style={{
+                    borderColor: 'rgba(245,158,11,0.38)',
+                    backgroundColor: 'rgba(245,158,11,0.08)',
+                    color: 'var(--text)',
+                  }}
+                >
+                  <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                  {chapter.mnemonic}
+                </div>
+              )}
             </div>
           ) : null}
         </div>

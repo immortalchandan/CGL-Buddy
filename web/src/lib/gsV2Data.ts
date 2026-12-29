@@ -144,6 +144,7 @@ export interface GsV2Chapter {
   page_start: number;
   page_end: number;
   cheat_sheet: GsCheatSheetItem[];
+  mnemonic?: string; // 1-line Hinglish memory peg for high-yield memorization chapters
   episodes: GsV2Episode[];
 }
 

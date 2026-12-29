@@ -654,6 +654,15 @@ export function ReelsFeedModal({
                     <span className="font-mono opacity-80">{speedLabel}</span>
                   </div>
                   <p style={{ color: 'var(--text)' }}>{answered.explain}</p>
+                  {!answered.correct && item.mnemonic && (
+                    <div
+                      className="mt-2 border-t pt-2 text-[11.5px] leading-relaxed"
+                      style={{ borderColor: 'rgba(245,158,11,0.32)', color: 'var(--text)' }}
+                    >
+                      <span className="font-bold" style={{ color: '#fbbf24' }}>Memory Peg · </span>
+                      {item.mnemonic}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
