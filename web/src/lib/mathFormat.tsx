@@ -150,10 +150,12 @@ function normalizeMathSymbols(raw: string): string {
     .replace(/\+-/g, '±')
     .replace(/\bsqrt\(/gi, '√(')
     .replace(/\bcbrt\(/gi, '∛(')
-    // Ensure tight division operator reads clearly (e.g. "30÷5" -> "30 ÷ 5")
+    // Ensure tight division and multiplication operators read clearly (e.g. "30÷5" -> "30 ÷ 5", "2×3" -> "2 × 3")
     .replace(/([0-9a-zA-Zπθ\)])÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
     .replace(/([0-9a-zA-Zπθ\)])\s+÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '$1 ÷ ')
     .replace(/÷(?=[0-9a-zA-Zπθ√∛∜\(])/g, '÷ ')
+    .replace(/([0-9πθ°²³⁴⁵⁶⁷⁸⁹\)])×(?=[0-9πθ√∛∜\(])/g, '$1 × ')
+    .replace(/([0-9πθ°²³⁴⁵⁶⁷⁸⁹\)])\s+×(?=[0-9πθ√∛∜\(])/g, '$1 × ')
     // Convert spaced math subtraction hyphens (e.g. "100 - 10", "5 - x") to true minus sign (−)
     .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]])\s-\s(?=[0-9a-zA-Zπθ√\(\[])/g, '$1 − ')
     // Normalize tight subtraction immediately after '=' (e.g. "CP = 4-1")
@@ -199,9 +201,9 @@ function isSimpleMathAtom(tok: string): boolean {
   if (!tok) return false;
   if (/^\d+(?:\.\d+)?%?$/.test(tok)) return true;
   if (/^\d+(?:\.\d+)?°$/.test(tok)) return true;
-  if (/^[+\-−]?\d*[√∛∜](?:\d+(?:\.\d+)?|[a-zA-Zπθ])$/.test(tok)) return true;
-  if (/^[+\-−]?Σ?[a-zA-Zπθ](?:[1-9]|_[a-zA-Z0-9]+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\^[0-9a-zA-Zφ]+)?%?$/.test(tok)) return true;
-  if (/^[+\-−]?\d*[a-zA-Zπθ]{1,3}[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:[1-9])?$/.test(tok)) {
+  if (/^[+\-−]?\d*[√∛∜](?:\d+(?:\.\d+)?|[a-zA-Zπθαβγδφεμ])$/.test(tok)) return true;
+  if (/^[+\-−]?Σ?[a-zA-Zπθαβγδφεμ](?:[1-9]|_[a-zA-Z0-9]+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\^[0-9a-zA-Zφ]+)?%?$/.test(tok)) return true;
+  if (/^[+\-−]?\d*[a-zA-Zπθαβγδφεμ]{1,3}[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:[1-9])?$/.test(tok)) {
     const bare = tok.replace(/^[+\-−]?\d+/, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹1-9]/g, '');
     if (bare.length <= 1) return true;
     if (MATH_RATIO_WORDS.has(bare)) return true;
@@ -310,7 +312,7 @@ function extractLeftOperand(text: string, endExclusive: number): { start: number
   }
 
   let s = e;
-  while (s > 0 && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹√∛∜\^Σ_.]/.test(text[s - 1])) s--;
+  while (s > 0 && /[0-9a-zA-Zπθαβγδφεμ°%⁰¹²³⁴⁵⁶⁷⁸⁹√∛∜^Σ_.]/.test(text[s - 1])) s--;
   if (s === e) return null;
   let tok = text.slice(s, e);
   if (s > 0 && (text[s - 1] === '−' || text[s - 1] === '+') && (s - 1 === 0 || /[\s=,(:\[]/.test(text[s - 2]))) {
@@ -342,7 +344,7 @@ function extractRightOperand(text: string, startInclusive: number): { end: numbe
   }
 
   let e = s;
-  while (e < text.length && /[0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹⁰¹⁴⁵⁶⁷⁸⁹√∛∜\^Σ_.]/.test(text[e])) e++;
+  while (e < text.length && /[0-9a-zA-Zπθαβγδφεμ°%⁰¹²³⁴⁵⁶⁷⁸⁹√∛∜^Σ_.]/.test(text[e])) e++;
   while (e > s && text[e - 1] === '.') e--;
   if (e === s) return null;
   const tok = text.slice(s, e);
@@ -735,8 +737,11 @@ function splitDollarMath(input: string): Array<{ isMath: boolean; text: string }
  */
 export function renderMathText(input?: string | null): ReactNode {
   if (!input) return null;
-  // Convert escaped literal "\n" sequences from DB stems into real newlines without breaking LaTeX commands (\neq, \nu, \nabla, \notin)
-  const raw = String(input).replace(/\\n(?!(?:eq|e\b|u\b|abla|otin|atural|eg\b|less|gtr|mid|parallel|sim|cong|subset|supset|exists|ewline|oindent|ormalsize)\b)/g, '\n');
+  // Strip PDF zero-width spaces / BOM that break fraction/radical token boundaries,
+  // and convert escaped literal "\n" sequences without breaking LaTeX commands (\neq, \nu, \nabla, \notin)
+  const raw = String(input)
+    .replace(/[\u200b-\u200d\ufeff]/g, '')
+    .replace(/\\n(?!(?:eq|e\b|u\b|abla|otin|atural|eg\b|less|gtr|mid|parallel|sim|cong|subset|supset|exists|ewline|oindent|ormalsize)\b)/g, '\n');
   const segs = splitDollarMath(raw);
   if (segs.length === 1 && !segs[0].isMath) {
     return renderInlineCodeAndMath(raw, 'm0');
