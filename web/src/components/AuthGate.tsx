@@ -67,7 +67,7 @@ export function AuthGate({ children }: AuthGateProps) {
       const metaName = String(u.user_metadata?.display_name ?? '').trim();
       const curName = useAppStore.getState().hunterName;
       if (metaName.length >= 2) {
-        setUsername(metaName);
+        if (metaName !== curName) setUsername(metaName);
       } else if (!curName || curName === 'Aspirant') {
         if (sessionStorage.getItem('cgl_v2_uname_prompted') !== '1') {
           sessionStorage.setItem('cgl_v2_uname_prompted', '1');
@@ -132,7 +132,9 @@ export function AuthGate({ children }: AuthGateProps) {
       if (u?.email) {
         setSession({ userId: u.id, email: u.email });
         const metaName = String(u.user_metadata?.display_name ?? '').trim();
-        if (metaName.length >= 2) setUsername(metaName);
+        if (metaName.length >= 2 && metaName !== useAppStore.getState().hunterName) {
+          setUsername(metaName);
+        }
         if (ev === 'SIGNED_IN') void pullCloudProgress();
       } else {
         resetCloudSyncGuard();

@@ -200,6 +200,15 @@ export function Layout() {
     pathname === '/quant-plan' && new URLSearchParams(search).get('tab') === 'gs'
       ? 'GS Roadmap'
       : (ROUTE_TITLES[pathname] ?? 'Dashboard');
+
+  // Always start cleanly at the top when switching routes & reflect active view in tab title
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+
+  useEffect(() => {
+    document.title = `${pageTitle} — CGL-Buddy`;
+  }, [pageTitle]);
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : BookText;
   const themeLabel = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Paper' : 'Sepia';
 

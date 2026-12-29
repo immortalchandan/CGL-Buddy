@@ -109,11 +109,11 @@ export function FocusTimer() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="btn-ghost inline-flex h-9 items-center gap-1.5 px-2 text-xs font-semibold tabular-nums"
+        className="btn-subtle inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold tabular-nums xl:w-auto xl:px-2.5"
         aria-label="Focus timer"
         aria-expanded={open}
         title="Pomodoro focus timer"
-        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)' } : undefined}
+        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)', width: 'auto', paddingInline: '0.625rem' } : undefined}
       >
         {running && (
           <span

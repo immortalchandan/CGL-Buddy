@@ -411,8 +411,8 @@ export function VaultPage() {
             </select>
           </div>
 
-          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Showing {Math.min(limit, filteredPyqs.length)} of {filteredPyqs.length} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
+          <div className="tabular-nums text-xs" style={{ color: 'var(--text-muted)' }}>
+            Showing {Math.min(limit, filteredPyqs.length).toLocaleString('en-IN')} of {filteredPyqs.length.toLocaleString('en-IN')} {pyqSource === 'aditya' ? 'matching Supabase PYQs' : 'PYQs'}
           </div>
           </div>
 

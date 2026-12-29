@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
 import { forceRefreshApp } from '@/lib/appRefresh';
 import { loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
-import { loadGsV2Index } from '@/lib/gsV2Data';
+import { loadGsV2Index, type GsV2Index } from '@/lib/gsV2Data';
 import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
 import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
@@ -79,32 +79,50 @@ export function Dashboard() {
   });
   const todayStr = getIstDateStr();
   const gsSummary = useMemo(() => computeGsPlan(gsPlan, todayStr), [gsPlan, todayStr]);
+  const [gsV2Idx, setGsV2Idx] = useState<GsV2Index | null>(null);
   const gsDailyCards = gsV2?.dailyCardsDate === todayStr ? Math.max(0, gsV2.dailyCardsCount ?? 0) : 0;
   const gsSeenChCount = useMemo(() => {
-    const s = new Set<string>();
-    for (const k of Object.keys(gsV2?.episodes ?? {})) {
-      if (gsV2?.episodes[k]?.completed) s.add(k.split('-ep')[0]);
+    const doneEps = gsV2?.episodes ?? {};
+    if (gsV2Idx) {
+      const seen = new Set<string>();
+      for (const [epId, meta] of Object.entries(doneEps)) {
+        if (!meta?.completed) continue;
+        const hit = gsV2Idx.episodesById.get(epId);
+        if (hit?.chapter?.id) seen.add(hit.chapter.id);
+      }
+      return Math.max(seen.size, gsSummary.doneCount);
     }
-    return s.size;
-  }, [gsV2?.episodes]);
+    return gsSummary.doneCount;
+  }, [gsV2?.episodes, gsV2Idx, gsSummary.doneCount]);
   const gsEstScore = Math.min(50, Math.round((gsSeenChCount / 121) * 50));
 
   // Idle-prefetch 25-26 PYQ & GS v2 JSONs so opening either opens instantaneously on mobile 4G
   useEffect(() => {
+    let alive = true;
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     const run = () => {
       void loadPyq202526Bank().catch(() => {});
-      void loadGsV2Index().catch(() => {});
+      void loadGsV2Index()
+        .then((idx) => {
+          if (alive) setGsV2Idx(idx);
+        })
+        .catch(() => {});
     };
     if (typeof w.requestIdleCallback === 'function') {
       const id = w.requestIdleCallback(run, { timeout: 2500 });
-      return () => w.cancelIdleCallback?.(id);
+      return () => {
+        alive = false;
+        w.cancelIdleCallback?.(id);
+      };
     }
     const t = window.setTimeout(run, 1400);
-    return () => window.clearTimeout(t);
+    return () => {
+      alive = false;
+      window.clearTimeout(t);
+    };
   }, []);
   const daysLeft = Math.max(
     0,
@@ -565,6 +583,8 @@ export function Dashboard() {
                     'Start With a Calm 10\u2011Question Practice'
                   ) : dueShadows >= 5 ? (
                     `Clear ${dueShadows} Due Mistakes`
+                  ) : !mocksUnlocked && qPlan.activeChapter ? (
+                    `25-26 PYQ · ${qPlan.activeChapter.topic}`
                   ) : (
                     `Take Today's ${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'} Daily Mock`
                   )}
@@ -583,8 +603,14 @@ export function Dashboard() {
                     });
                     if (chapterResume.quantBook) params.set('book', chapterResume.quantBook);
                     navigate(`/practice?${params.toString()}`);
+                  } else if (totalSolved === 0) {
+                    navigate('/practice');
+                  } else if (dueShadows >= 5) {
+                    navigate('/mistakes');
+                  } else if (!mocksUnlocked && qPlan.activeChapter) {
+                    navigate(`/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}&book=pyq2526`);
                   } else {
-                    navigate(totalSolved === 0 ? '/practice' : dueShadows >= 5 ? '/mistakes' : '/mocks');
+                    navigate('/mocks');
                   }
                 }}
                 className="btn-cta group inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center"
@@ -596,7 +622,9 @@ export function Dashboard() {
                     ? 'Start Practice'
                     : dueShadows >= 5
                       ? 'Review Mistakes'
-                      : 'Open Mocks'}
+                      : !mocksUnlocked && qPlan.activeChapter
+                        ? 'Continue Chapter'
+                        : 'Open Mocks'}
                 {!chapterResume && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
               </button>
             </div>
@@ -857,7 +885,7 @@ export function Dashboard() {
                       onFocus={() => setHoverHeatDay(d)}
                       onBlur={() => setHoverHeatDay(null)}
                       onClick={() => setSelectedHeatDate((prev) => (prev === d.date ? null : d.date))}
-                      className="h-4 rounded-[5px] transition-transform hover:scale-110"
+                      className="h-7 rounded-[5px] transition-transform hover:scale-110 sm:h-4"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,

@@ -615,7 +615,7 @@ function readLegacyState(): LegacyCompatibleState {
 function applyThemeToDom(theme: ThemeMode) {
   const bg = theme === 'light' ? '#f3f5f8' : theme === 'sepia' ? '#f3ede0' : '#0b0f17';
   document.documentElement.setAttribute('data-theme', theme);
-  document.documentElement.style.backgroundColor = bg;
+  document.documentElement.style.removeProperty('background-color');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', bg);
 }
