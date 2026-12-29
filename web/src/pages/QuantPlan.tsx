@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  Brain,
   Calendar,
   Check,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   Flame,
   RefreshCw,
   ShieldCheck,
+  Shuffle,
   Sparkles,
   Target,
   Trophy,
@@ -26,6 +28,7 @@ import {
   type ChapterStatus,
 } from '@/lib/quantPlan';
 import { exportQuantPlanPdf } from '@/lib/exportQuantPlanPdf';
+import { computeQuantMemoryLoop } from '@/lib/quantRetention';
 import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
@@ -89,6 +92,18 @@ export function QuantPlanPage() {
         mockHistory,
       }),
     [quantPlan, todayStr, targetExamDate, streak, solvedById, patternStats, mockHistory]
+  );
+
+  const memoryLoop = useMemo(
+    () =>
+      computeQuantMemoryLoop({
+        chapters: plan.allChapters,
+        solvedById,
+        typeSrs,
+        activeTopic: plan.activeChapter?.topic ?? null,
+        todayStr,
+      }),
+    [plan.allChapters, plan.activeChapter?.topic, solvedById, typeSrs, todayStr]
   );
 
   // Expand the phase containing the active chapter by default (all others toggleable)
@@ -573,6 +588,191 @@ export function QuantPlanPage() {
         </section>
       </div>
 
+      {/* Cognitive Memory Retention Loop (Spacing · Interleaving · Retrieval Practice) */}
+      <section className="studio-card overflow-hidden">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3 sm:px-6"
+          style={{ backgroundColor: 'var(--surface-2)' }}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <Brain className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            <h2 className="text-[14px] font-bold tracking-tight">Memory Retention Loop</h2>
+            {memoryLoop.avgRetentionPct !== null && (
+              <span
+                className="tabular-nums rounded-full px-2 py-0.5 text-[10px] font-bold"
+                style={{
+                  backgroundColor:
+                    memoryLoop.avgRetentionPct >= 75
+                      ? 'var(--success-bg)'
+                      : memoryLoop.avgRetentionPct >= 45
+                        ? 'var(--warning-bg)'
+                        : 'var(--danger-bg)',
+                  color:
+                    memoryLoop.avgRetentionPct >= 75
+                      ? 'var(--success)'
+                      : memoryLoop.avgRetentionPct >= 45
+                        ? 'var(--warning)'
+                        : 'var(--danger)',
+                }}
+              >
+                Avg retention {memoryLoop.avgRetentionPct}%
+              </span>
+            )}
+          </div>
+          <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            Ebbinghaus spacing · Bjork interleaving · 36s speed gate
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 divide-y divide-[var(--border)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          {/* 1) Interleaved 3-Chapter Mix */}
+          <div className="flex flex-col justify-between gap-3 p-4 sm:p-5">
+            <div>
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                Interleaved Recall Mix
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Mix active + fading chapters to train <strong>pattern selection</strong> under exam pressure (not blocked drills).
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {memoryLoop.interleaveChapters.map((topic) => {
+                  const r = memoryLoop.byTopic.get(topic);
+                  return (
+                    <span
+                      key={topic}
+                      className="rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+                    >
+                      {topic}
+                      {r && r.state !== 'unseen' ? (
+                        <span className="ml-1 tabular-nums opacity-70">{r.retentionPct}%</span>
+                      ) : null}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                launchMultiChapterTest({
+                  prefix: `mix-${todayStr}`,
+                  title: `Interleaved Mix · ${memoryLoop.interleaveChapters.join(' + ')}`,
+                  chapters: memoryLoop.interleaveChapters,
+                })
+              }
+              className="btn-cta inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+            >
+              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+              Start Mixed Recall Sprint
+            </button>
+          </div>
+
+          {/* 2) Due Types SRS Queue (Pre-testing anticipation) */}
+          <div className="flex flex-col justify-between gap-3 p-4 sm:p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--warning)' }}>
+                  <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                  Due Types SRS
+                </span>
+                <span className="tabular-nums text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  {memoryLoop.dueTypesCount} due · {memoryLoop.slowTypesCount} slow
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Recall your exact formula before solving. Right in <strong>≤36s</strong> promotes Box 1→5 (1→3→7→14→30d).
+              </p>
+              {memoryLoop.topDueTypes.length > 0 ? (
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {memoryLoop.topDueTypes.slice(0, 3).map((e) => (
+                    <span
+                      key={e.key}
+                      title={`${e.chapter} · ${e.pattern} (Box ${e.box})`}
+                      className="max-w-full truncate rounded-md border px-2 py-0.5 text-[10.5px] font-medium"
+                      style={{ borderColor: 'var(--warning-border, var(--border))', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                    >
+                      {e.chapter}: {e.pattern.slice(0, 18)}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-2.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  {memoryLoop.masteredTypesCount > 0
+                    ? `Queue clear · ${memoryLoop.masteredTypesCount} Types mastered ≤36s.`
+                    : 'Solve a timed chapter test to seed your Type SRS queue.'}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/mocks?tab=chapter')}
+              className="btn-subtle inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+            >
+              Open Due Types SRS
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* 3) Fading Chapters Rescue (Desirable Difficulty Window) */}
+          <div className="flex flex-col justify-between gap-3 p-4 sm:p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--success)' }}>
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  Decay Rescue
+                </span>
+                <span className="tabular-nums text-[10.5px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  {memoryLoop.fadingChapters.length} fading
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Review right around <strong>~64% retention</strong> — hard enough to strengthen memory without full forgetting.
+              </p>
+              {memoryLoop.fadingChapters.length > 0 ? (
+                <div className="mt-2.5 space-y-1.5">
+                  {memoryLoop.fadingChapters.slice(0, 3).map((fc) => (
+                    <button
+                      key={fc.topic}
+                      type="button"
+                      onClick={() => launchChapterTest(fc.topic)}
+                      className="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[11.5px] font-semibold transition-colors hover:border-[var(--accent)]"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+                    >
+                      <span className="truncate">{fc.topic}</span>
+                      <span
+                        className="tabular-nums shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold"
+                        style={{
+                          backgroundColor: fc.state === 'at_risk' ? 'var(--danger-bg)' : 'var(--warning-bg)',
+                          color: fc.state === 'at_risk' ? 'var(--danger)' : 'var(--warning)',
+                        }}
+                      >
+                        {fc.retentionPct}%
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-2.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  {memoryLoop.studiedCount > 0
+                    ? 'All studied chapters are fresh (≥75% retention).'
+                    : 'Retention curve activates automatically once you start solving Quant.'}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/vault?subject=Quant')}
+              className="btn-subtle inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"
+            >
+              Formula &amp; Shortcut Recall
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Milestone Badges Strip */}
       <section className="studio-card p-4 sm:px-5">
         <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -839,6 +1039,19 @@ export function QuantPlanPage() {
                   <div className="divide-y divide-[var(--border)]">
                     {ph.chapters.map((ch) => {
                       const st = statusStyle(ch.status);
+                      const ret = memoryLoop.byTopic.get(ch.topic);
+                      const retBg =
+                        ret?.state === 'fresh'
+                          ? 'var(--success-bg)'
+                          : ret?.state === 'at_risk'
+                            ? 'var(--danger-bg)'
+                            : 'var(--warning-bg)';
+                      const retFg =
+                        ret?.state === 'fresh'
+                          ? 'var(--success)'
+                          : ret?.state === 'at_risk'
+                            ? 'var(--danger)'
+                            : 'var(--warning)';
                       return (
                         <div
                           key={ch.topic}
@@ -883,11 +1096,32 @@ export function QuantPlanPage() {
                                 >
                                   {st.label}
                                 </span>
+                                {ret && ret.state !== 'unseen' && (
+                                  <span
+                                    title={`Estimated Ebbinghaus retention: ${ret.retentionPct}% (stability ${ret.stabilityDays}d · ${ret.dueTypes} due Types)`}
+                                    className="tabular-nums rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                    style={{ backgroundColor: retBg, color: retFg }}
+                                  >
+                                    {ret.state === 'at_risk' ? `Risk ${ret.retentionPct}%` : ret.state === 'fading' ? `Fading ${ret.retentionPct}%` : `Retain ${ret.retentionPct}%`}
+                                  </span>
+                                )}
                               </div>
                               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                 {ch.isMastered ? (
-                                  <span className="whitespace-nowrap font-semibold" style={{ color: 'var(--success)' }}>
-                                    Completed · 0d remaining
+                                  <span
+                                    className="whitespace-nowrap font-semibold"
+                                    style={{
+                                      color:
+                                        ret && (ret.daysUntilRecall ?? 99) <= 0
+                                          ? 'var(--warning)'
+                                          : 'var(--success)',
+                                    }}
+                                  >
+                                    {ret && ret.daysUntilRecall !== null
+                                      ? ret.daysUntilRecall <= 0
+                                        ? 'Mastered · Recall due now'
+                                        : `Mastered · Recall in ${ret.daysUntilRecall}d`
+                                      : 'Completed · 0d remaining'}
                                   </span>
                                 ) : (
                                   <>

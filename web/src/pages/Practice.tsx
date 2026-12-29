@@ -711,6 +711,40 @@ export function PracticePage() {
             </div>
           )}
 
+          {chSubj === 'Quant' && total > 0 && (() => {
+            const interleavePick = QUANT_PHASES.flatMap((p) => p.chapters).find(
+              (c) => c !== chTopic && (solvedById ? Object.values(solvedById).some((r) => r.subject === 'Quant' && r.topic === c) : false)
+            ) ?? roadmapOrder.find((c) => c !== chTopic) ?? null;
+            return (
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-left text-xs"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+              >
+                <div className="min-w-0">
+                  <div className="font-semibold" style={{ color: 'var(--text)' }}>
+                    Memory lock: {results.filter((r) => r.sec <= 36 && r.correct).length}/{total} fast (≤36s)
+                  </div>
+                  <div className="text-[11px]">
+                    Mix with another chapter next (interleaving) &amp; re-test {chTopic || 'this chapter'} in 24h.
+                  </div>
+                </div>
+                {interleavePick && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActive(false);
+                      setSummaryOpen(false);
+                      void startRemoteChapter('Quant', interleavePick, 'aditya', '', true, false);
+                    }}
+                    className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                  >
+                    Mix: {interleavePick} →
+                  </button>
+                )}
+              </div>
+            );
+          })()}
+
           <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:grid-cols-4">
             <div className="border-b border-r border-[var(--border)] p-3.5 sm:border-b-0">
               <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Score</div>
@@ -1360,6 +1394,9 @@ export function PracticePage() {
                         {typePaceStats
                           ? `Slow · ${elapsed.toFixed(0)}s (avg ${typePaceStats.avg}s)`
                           : `Time trap · ${elapsed.toFixed(0)}s`}
+                        {currentQ.subject === 'Quant' && isCorrect && (
+                          <span className="hidden opacity-85 sm:inline">· lock faster shortcut</span>
+                        )}
                         {!isStarred && (
                           <button
                             type="button"
@@ -1405,7 +1442,7 @@ export function PracticePage() {
 
                 {!isCorrect && (
                   <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-                    <span style={{ color: 'var(--text-muted)' }}>Why missed?</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Why missed? (naming the slip locks memory)</span>
                     {MISTAKE_TAGS.map((tag) => {
                       const selected = activeTag === tag;
                       return (
