@@ -520,6 +520,8 @@ export function Dashboard() {
                     chapterResume.subject === 'Quant' ? (
                       chapterResume.quantBook === 'pinnacle' ? (
                         `Pinnacle · ${chapterResume.topic}`
+                      ) : chapterResume.quantBook === 'pyq2526' ? (
+                        `25-26 PYQ · ${chapterResume.topic}`
                       ) : (
                         <>
                           <span className="cgl-pyq">CGL PYQ</span> · {chapterResume.topic}

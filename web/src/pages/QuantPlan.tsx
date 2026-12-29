@@ -234,7 +234,7 @@ export function QuantPlanPage() {
         <div>
           <h1 className="text-[22px] font-bold sm:text-[26px]">Quant Mastery Roadmap</h1>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            All 26 PYQ book chapters ({plan.totalQs.toLocaleString()} Qs) in 3 priority tiers · fixed deadlines · weekly &amp; tier tests.
+            All 26 CGL PYQ chapters ({plan.totalQs.toLocaleString()} Qs) in 3 priority tiers · separate 25-26 PYQ pack ({plan.totalPyq2526Qs.toLocaleString()} Qs).
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {(plan.daysSavedByProgress > 0 || plan.autoShiftedDays > 0) && (
@@ -1132,6 +1132,23 @@ export function QuantPlanPage() {
                                     <span className="whitespace-nowrap">
                                       {ch.solvedQs}/{ch.totalQs} Qs ({ch.pct}%) · {ch.remainingQs} left · ~{ch.qsPerDayForChapter}/day
                                     </span>
+                                  </>
+                                )}
+                                {ch.pyq2526Total > 0 && (
+                                  <>
+                                    <span>·</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=pyq2526`)}
+                                      className="whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors hover:opacity-85"
+                                      style={{
+                                        backgroundColor: ch.pyq2526Solved >= ch.pyq2526Total ? 'var(--success-bg)' : 'var(--accent-bg)',
+                                        color: ch.pyq2526Solved >= ch.pyq2526Total ? 'var(--success)' : 'var(--accent)',
+                                      }}
+                                      title={`Open ${ch.pyq2526Total} standalone SSC CGL 2025-26 PYQs for ${ch.topic}`}
+                                    >
+                                      25-26: {ch.pyq2526Solved}/{ch.pyq2526Total}
+                                    </button>
                                   </>
                                 )}
                                 {ch.lastTestedDate && (

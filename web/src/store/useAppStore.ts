@@ -340,7 +340,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         ? parsed.targetExamDate
         : '2027-09-15',
     targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
-    quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
+    quantBook: parsed.quantBook === 'pinnacle' || parsed.quantBook === 'pyq2526' ? parsed.quantBook : 'aditya',
     gsPlan: sanitizeGsPlan(parsed.gsPlan),
     gsV2: sanitizeGsV2(parsed.gsV2),
     quantPlan:
@@ -771,7 +771,7 @@ interface AppStore extends LegacyCompatibleState {
   addFavoriteFriend: (friend: { userId: string; name: string }) => void;
   removeFavoriteFriend: (userId: string) => void;
   setSpeedModeBest: (mode: string, score: number) => void;
-  setQuantBook: (book: 'aditya' | 'pinnacle') => void;
+  setQuantBook: (book: 'aditya' | 'pinnacle' | 'pyq2526') => void;
   setChapterResume: (resume: ChapterResumeState | null) => void;
   setUsername: (name: string) => void;
   dismissTip: () => void;

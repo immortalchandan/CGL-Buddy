@@ -3,7 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Copy, ExternalLink, Printer, Search, Star } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
-import { ADITYA_CHAPTERS, type PracticeSubject, fetchAllBankCounts, loadPinnacleBank, searchRemoteQuestions } from '@/lib/banks';
+import {
+  ADITYA_CHAPTERS,
+  PYQ_2025_26_TOTAL,
+  type PracticeSubject,
+  fetchAllBankCounts,
+  loadPinnacleBank,
+  loadPyq202526Bank,
+  searchRemoteQuestions,
+} from '@/lib/banks';
 import { renderMathText } from '@/lib/mathFormat';
 import { SolutionCard } from '@/components/SolutionCard';
 import { useAppStore } from '@/store/useAppStore';
@@ -102,7 +110,7 @@ export function VaultPage() {
   const navigate = useNavigate();
   const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
-  const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya'>('aditya');
+  const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya' | 'pyq2526'>('aditya');
   const [pyqSubj, setPyqSubj] = useState<PracticeSubject>(() => {
     try {
       const s = localStorage.getItem('cgl_vault_subj');
@@ -140,6 +148,13 @@ export function VaultPage() {
     queryKey: ['bank-pinnacle'],
     queryFn: loadPinnacleBank,
     enabled: tab === 'pyq' && pyqSource === 'pinnacle',
+    staleTime: Infinity,
+  });
+
+  const { data: pyq2526, isLoading: loadingPyq2526 } = useQuery({
+    queryKey: ['bank-pyq2526'],
+    queryFn: loadPyq202526Bank,
+    enabled: tab === 'pyq' && pyqSource === 'pyq2526',
     staleTime: Infinity,
   });
 
@@ -221,14 +236,14 @@ export function VaultPage() {
 
   const filteredPyqs = useMemo(() => {
     if (pyqSource === 'aditya') return remoteSearch;
-    const list = pinnacle?.questions ?? [];
+    const list = pyqSource === 'pyq2526' ? pyq2526?.questions ?? [] : pinnacle?.questions ?? [];
     const needle = qText.trim().toLowerCase();
     return list.filter((p) => {
       if (topicFilter && p.topic !== topicFilter) return false;
       if (needle && !p.q.toLowerCase().includes(needle) && !p.topic.toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [pyqSource, remoteSearch, pinnacle, qText, topicFilter]);
+  }, [pyqSource, remoteSearch, pinnacle, pyq2526, qText, topicFilter]);
 
   const copyFormulaText = async (text: string, label = 'Formula copied') => {
     try {
@@ -273,13 +288,14 @@ export function VaultPage() {
     return out;
   }, [tricks, fQuery, formulaScope, pinnedFormulas]);
 
-  const isLoadingPyq = pyqSource === 'aditya' ? loadingRemote : loadingPin;
+  const isLoadingPyq = pyqSource === 'aditya' ? loadingRemote : pyqSource === 'pyq2526' ? loadingPyq2526 : loadingPin;
   const chapterOptions = useMemo(() => {
     if (pyqSource === 'pinnacle') return pinnacle?.chapters ?? [];
+    if (pyqSource === 'pyq2526') return pyq2526?.chapters ?? [];
     if (pyqSubj === 'Quant') return ADITYA_CHAPTERS;
     const topics = Object.keys(allCounts?.[pyqSubj] ?? {}).sort();
     return topics.map((t) => ({ topic: t }));
-  }, [pyqSource, pyqSubj, pinnacle, allCounts]);
+  }, [pyqSource, pyqSubj, pinnacle, pyq2526, allCounts]);
 
   return (
     <div className="page-enter space-y-4">
@@ -287,7 +303,7 @@ export function VaultPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Search <span className="cgl-pyq">CGL PYQ</span> &amp; Pinnacle PYQs, shortcuts, and GS News.
+            Search <span className="cgl-pyq">CGL PYQ</span>, Pinnacle &amp; 25-26 PYQs, shortcuts, and GS News.
           </p>
         </div>
 
@@ -308,12 +324,13 @@ export function VaultPage() {
           <div className="space-y-3 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
             <div
-              className="inline-flex rounded-xl border p-0.5"
+              className="grid w-full grid-cols-3 rounded-xl border p-0.5 sm:inline-flex sm:w-auto"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
                 ['aditya', 'CGL PYQ', pyqSubj === 'Quant' ? '(6,680)' : ''],
                 ['pinnacle', 'Pinnacle', '(1,190)'],
+                ['pyq2526', '25-26 PYQ', `(${PYQ_2025_26_TOTAL.toLocaleString()})`],
               ] as const).map(([src, lbl, cnt]) => (
                 <button
                   key={src}
@@ -323,13 +340,14 @@ export function VaultPage() {
                     setTopicFilter('');
                     setLimit(20);
                   }}
-                  className="touch-seg rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+                  className="touch-seg flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
                   style={{
                     backgroundColor: pyqSource === src ? 'var(--surface)' : 'transparent',
                     color: pyqSource === src ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span className={src === 'aditya' ? 'cgl-pyq' : ''}>{lbl}</span> {cnt}
+                  <span className={`whitespace-nowrap ${src === 'aditya' ? 'cgl-pyq' : ''}`}>{lbl}</span>
+                  {cnt && <span className="text-[10px] opacity-80 sm:text-xs">{cnt}</span>}
                 </button>
               ))}
             </div>
@@ -374,7 +392,7 @@ export function VaultPage() {
                 ref={searchInputRef}
                 type="search"
                 aria-label="Search PYQs"
-                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : 'Pinnacle'} keyword or topic… (press /)`}
+                placeholder={`Search ${pyqSource === 'aditya' ? pyqSubj : pyqSource === 'pyq2526' ? '25-26 PYQ' : 'Pinnacle'} keyword or topic… (press /)`}
                 value={qText}
                 onChange={(e) => { setQText(e.target.value); setLimit(20); }}
                 className="input-studio w-full py-2 pl-9 pr-3 text-xs"
@@ -460,6 +478,7 @@ export function VaultPage() {
                             const params = new URLSearchParams({ subject: targetSubj, topic: p.topic });
                             if ('pattern' in p && p.pattern) params.set('pattern', String(p.pattern));
                             if (pyqSource === 'pinnacle') params.set('book', 'pinnacle');
+                            else if (pyqSource === 'pyq2526') params.set('book', 'pyq2526');
                             navigate(`/practice?${params.toString()}`);
                           }}
                           className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-semibold"
@@ -480,7 +499,7 @@ export function VaultPage() {
                               opts: p.opts,
                               ans: p.ans,
                               sol: p.sol,
-                              shortcut: p.shortcut,
+                              shortcut: 'shortcut' in p ? p.shortcut : undefined,
                             })
                           }
                           className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-medium"
@@ -520,7 +539,7 @@ export function VaultPage() {
                         <div style={{ color: 'var(--success)' }}>
                           <strong>Answer:</strong> {renderMathText(p.opts[p.ans])}
                         </div>
-                        <SolutionCard sol={p.sol} shortcut={p.shortcut} />
+                        <SolutionCard sol={p.sol} shortcut={'shortcut' in p ? p.shortcut : undefined} />
                       </div>
                     )}
                   </div>

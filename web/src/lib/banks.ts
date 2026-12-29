@@ -1,7 +1,7 @@
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase';
 
 export type PracticeSubject = 'Quant' | 'Reasoning' | 'English' | 'GS' | 'Computer';
-export type QuantBook = 'aditya' | 'pinnacle';
+export type QuantBook = 'aditya' | 'pinnacle' | 'pyq2526';
 
 export interface PracticeQuestion {
   id: string;
@@ -47,35 +47,68 @@ export interface PinnacleBank {
 
 export type BankCountsBySubject = Record<PracticeSubject, Record<string, number>>;
 
-/** Official 26 chapters of Aditya Ranjan Quant (in book order, exact Supabase + 2025-26 PYQ totals = 8,301 Qs). */
+/** Official 26 chapters of Aditya Ranjan Quant (in book order, exact live Supabase CGL PYQ totals = 6,680 Qs). */
 export const ADITYA_CHAPTERS: ReadonlyArray<ChapterMeta> = [
-  { ch: 1, topic: 'Percentage', count: 482 },
-  { ch: 2, topic: 'Profit & Loss', count: 315 },
-  { ch: 3, topic: 'Discount', count: 312 },
-  { ch: 4, topic: 'Simple Interest', count: 309 },
-  { ch: 5, topic: 'Compound Interest', count: 204 },
-  { ch: 6, topic: 'Ratio', count: 223 },
-  { ch: 7, topic: 'Proportion', count: 94 },
+  { ch: 1, topic: 'Percentage', count: 415 },
+  { ch: 2, topic: 'Profit & Loss', count: 253 },
+  { ch: 3, topic: 'Discount', count: 234 },
+  { ch: 4, topic: 'Simple Interest', count: 266 },
+  { ch: 5, topic: 'Compound Interest', count: 160 },
+  { ch: 6, topic: 'Ratio', count: 162 },
+  { ch: 7, topic: 'Proportion', count: 90 },
   { ch: 8, topic: 'Age', count: 50 },
-  { ch: 9, topic: 'Partnership', count: 126 },
-  { ch: 10, topic: 'Mixture & Alligation', count: 203 },
-  { ch: 11, topic: 'Average', count: 313 },
-  { ch: 12, topic: 'Time & Work', count: 338 },
-  { ch: 13, topic: 'Pipe & Cistern', count: 101 },
-  { ch: 14, topic: 'Time & Distance', count: 300 },
-  { ch: 15, topic: 'Race & Circular Motion', count: 80 },
-  { ch: 16, topic: 'Train', count: 68 },
+  { ch: 9, topic: 'Partnership', count: 47 },
+  { ch: 10, topic: 'Mixture & Alligation', count: 136 },
+  { ch: 11, topic: 'Average', count: 226 },
+  { ch: 12, topic: 'Time & Work', count: 278 },
+  { ch: 13, topic: 'Pipe & Cistern', count: 89 },
+  { ch: 14, topic: 'Time & Distance', count: 253 },
+  { ch: 15, topic: 'Race & Circular Motion', count: 78 },
+  { ch: 16, topic: 'Train', count: 57 },
   { ch: 17, topic: 'Boat & Stream', count: 78 },
-  { ch: 18, topic: 'Number System', count: 1177 },
-  { ch: 19, topic: 'LCM & HCF', count: 87 },
-  { ch: 20, topic: 'Simplification', count: 332 },
-  { ch: 21, topic: 'Algebra', count: 430 },
-  { ch: 22, topic: 'Trigonometry', count: 580 },
-  { ch: 23, topic: 'Height & Distance', count: 82 },
-  { ch: 24, topic: 'Geometry', count: 863 },
-  { ch: 25, topic: 'Co-ordinate Geometry', count: 162 },
-  { ch: 26, topic: 'Mensuration 2D & 3D', count: 992 },
+  { ch: 18, topic: 'Number System', count: 1053 },
+  { ch: 19, topic: 'LCM & HCF', count: 84 },
+  { ch: 20, topic: 'Simplification', count: 282 },
+  { ch: 21, topic: 'Algebra', count: 402 },
+  { ch: 22, topic: 'Trigonometry', count: 532 },
+  { ch: 23, topic: 'Height & Distance', count: 50 },
+  { ch: 24, topic: 'Geometry', count: 628 },
+  { ch: 25, topic: 'Co-ordinate Geometry', count: 115 },
+  { ch: 26, topic: 'Mensuration 2D & 3D', count: 662 },
 ];
+
+/** Exact 24 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 1,621 Qs). */
+export const PYQ_2025_26_CHAPTERS: ReadonlyArray<ChapterMeta> = [
+  { ch: 1, topic: 'Percentage', count: 67 },
+  { ch: 2, topic: 'Profit & Loss', count: 62 },
+  { ch: 3, topic: 'Discount', count: 78 },
+  { ch: 4, topic: 'Simple Interest', count: 43 },
+  { ch: 5, topic: 'Compound Interest', count: 44 },
+  { ch: 6, topic: 'Ratio', count: 61 },
+  { ch: 7, topic: 'Proportion', count: 4 },
+  { ch: 9, topic: 'Partnership', count: 79 },
+  { ch: 10, topic: 'Mixture & Alligation', count: 67 },
+  { ch: 11, topic: 'Average', count: 87 },
+  { ch: 12, topic: 'Time & Work', count: 60 },
+  { ch: 13, topic: 'Pipe & Cistern', count: 12 },
+  { ch: 14, topic: 'Time & Distance', count: 47 },
+  { ch: 15, topic: 'Race & Circular Motion', count: 2 },
+  { ch: 16, topic: 'Train', count: 11 },
+  { ch: 18, topic: 'Number System', count: 124 },
+  { ch: 19, topic: 'LCM & HCF', count: 3 },
+  { ch: 20, topic: 'Simplification', count: 50 },
+  { ch: 21, topic: 'Algebra', count: 28 },
+  { ch: 22, topic: 'Trigonometry', count: 48 },
+  { ch: 23, topic: 'Height & Distance', count: 32 },
+  { ch: 24, topic: 'Geometry', count: 235 },
+  { ch: 25, topic: 'Co-ordinate Geometry', count: 47 },
+  { ch: 26, topic: 'Mensuration 2D & 3D', count: 330 },
+];
+
+export const PYQ_2025_26_TOTAL = PYQ_2025_26_CHAPTERS.reduce((s, c) => s + c.count, 0);
+export const PYQ_2025_26_COUNT_MAP = new Map<string, number>(
+  PYQ_2025_26_CHAPTERS.map((c) => [c.topic, c.count])
+);
 
 const ROMAN_STAGE_MAP: Record<string, number> = {
   I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10,
@@ -122,34 +155,56 @@ interface Pyq202526Row {
   sol?: string;
 }
 
-let cachedPyq202526: Map<string, Pyq202526Row[]> | null = null;
-let pyq202526Promise: Promise<Map<string, Pyq202526Row[]>> | null = null;
+export interface Pyq202526Bank {
+  chapters: ChapterMeta[];
+  questions: Array<{
+    id: string;
+    ch: number;
+    topic: string;
+    qNum: number;
+    year: number;
+    shift: string;
+    q: string;
+    opts: string[];
+    ans: number;
+    sol: string;
+  }>;
+}
 
-/** Lazily loads SSC CGL 2025-26 Tier-1 Quant PYQs tagged under CGL PYQ Type `2025-26`. */
-async function loadPyq202526ByTopic(): Promise<Map<string, Pyq202526Row[]>> {
-  if (cachedPyq202526) return cachedPyq202526;
-  if (pyq202526Promise) return pyq202526Promise;
-  pyq202526Promise = (async () => {
-    const map = new Map<string, Pyq202526Row[]>();
-    try {
-      const res = await fetch('./data/pyq_2025_26.json');
-      if (!res.ok) return map;
-      const rows = (await res.json()) as Pyq202526Row[];
-      if (Array.isArray(rows)) {
-        for (const r of rows) {
-          if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;
-          const arr = map.get(r.topic);
-          if (arr) arr.push(r);
-          else map.set(r.topic, [r]);
-        }
-      }
-      cachedPyq202526 = map;
-    } catch {
-      pyq202526Promise = null;
-    }
-    return map;
-  })();
-  return pyq202526Promise;
+let cachedPyq202526Bank: Pyq202526Bank | null = null;
+
+/** Lazily loads the standalone offline-ready SSC CGL 2025-26 Tier-1 Quant PYQ bank. */
+export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
+  if (cachedPyq202526Bank) return cachedPyq202526Bank;
+  const res = await fetch('./data/pyq_2025_26.json');
+  if (!res.ok) throw new Error(`Failed to load 25-26 PYQ bank (${res.status})`);
+  const rows = (await res.json()) as Pyq202526Row[];
+  const chOrder = new Map<string, number>(ADITYA_CHAPTERS.map((c, idx) => [c.topic, c.ch ?? idx + 1]));
+  const grouped = new Map<string, Pyq202526Bank['questions']>();
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (!r?.topic || !r.q || !Array.isArray(r.opts) || r.opts.length < 2) continue;
+    const ch = chOrder.get(r.topic) ?? 99;
+    const list = grouped.get(r.topic) ?? [];
+    list.push({
+      id: r.id,
+      ch,
+      topic: r.topic,
+      qNum: list.length + 1,
+      year: Number(r.year) || 2025,
+      shift: String(r.shift || ''),
+      q: String(r.q),
+      opts: r.opts.map(String),
+      ans: Number(r.ans) || 0,
+      sol: String(r.sol || ''),
+    });
+    grouped.set(r.topic, list);
+  }
+  const chapters: ChapterMeta[] = Array.from(grouped.entries())
+    .map(([topic, qs]) => ({ ch: chOrder.get(topic) ?? 99, topic, count: qs.length }))
+    .sort((a, b) => (a.ch ?? 99) - (b.ch ?? 99));
+  const questions = chapters.flatMap((c) => grouped.get(c.topic) ?? []);
+  cachedPyq202526Bank = { chapters, questions };
+  return cachedPyq202526Bank;
 }
 
 export async function loadPinnacleBank(): Promise<PinnacleBank> {
@@ -240,14 +295,6 @@ export async function fetchAllBankCounts(): Promise<BankCountsBySubject> {
     }
     if (rows.length < pageSize) break;
   }
-  try {
-    const extra = await loadPyq202526ByTopic();
-    for (const [topic, list] of extra.entries()) {
-      out.Quant[topic] = (out.Quant[topic] ?? 0) + list.length;
-    }
-  } catch {
-    // ignore optional local pack load errors
-  }
   return out;
 }
 
@@ -292,40 +339,7 @@ export async function fetchTopicQuestions(
     return (Number(a.id) || 0) - (Number(b.id) || 0);
   });
 
-  const mapped: PracticeQuestion[] = valid.map((r, i) => ({ ...mapRemoteRow(r, subject), qNum: i + 1 }));
-
-  if (subject === 'Quant') {
-    try {
-      const extraMap = await loadPyq202526ByTopic();
-      const extraRows = extraMap.get(topic) ?? [];
-      if (extraRows.length > 0) {
-        const seenQ = new Set(mapped.map((m) => m.q.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 80)));
-        let nextNum = mapped.length + 1;
-        for (const r of extraRows) {
-          const nk = r.q.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 80);
-          if (!nk || seenQ.has(nk)) continue;
-          seenQ.add(nk);
-          mapped.push({
-            id: r.id,
-            subject: 'Quant',
-            topic: r.topic,
-            pattern: '2025-26',
-            year: r.year,
-            shift: r.shift,
-            q: r.q,
-            opts: r.opts,
-            ans: r.ans,
-            sol: r.sol || '',
-            qNum: nextNum++,
-          });
-        }
-      }
-    } catch {
-      // ignore local pack errors
-    }
-  }
-
-  return mapped;
+  return valid.map((r, i) => ({ ...mapRemoteRow(r, subject), qNum: i + 1 }));
 }
 
 export async function fetchAdityaChapterQuestions(topic: string, maxRows = 2500): Promise<PracticeQuestion[]> {

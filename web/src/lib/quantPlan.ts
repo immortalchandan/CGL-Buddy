@@ -1,4 +1,4 @@
-import { ADITYA_CHAPTERS, fetchTopicQuestions } from '@/lib/banks';
+import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, PYQ_2025_26_TOTAL, fetchTopicQuestions } from '@/lib/banks';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -166,6 +166,8 @@ export interface PlannedChapter {
   solvedQs: number;
   remainingQs: number;
   pct: number;
+  pyq2526Total: number;
+  pyq2526Solved: number;
   autoMastered: boolean;
   manualMastered: boolean;
   isMastered: boolean;
@@ -246,6 +248,8 @@ export interface ComputedQuantPlan {
   spec: PaceSpec;
   totalQs: number;
   totalSolvedQs: number;
+  totalPyq2526Qs: number;
+  totalPyq2526SolvedQs: number;
   totalChapters: number;
   masteredCount: number;
   projectedFinishDate: string;
@@ -316,12 +320,19 @@ export function computeQuantPlan(opts: {
   };
   const spec = PACE_SPECS[config.pace];
 
-  // Count solved Quant Qs mapped to official 26 chapters
+  // Count solved Quant Qs mapped to official 26 CGL PYQ chapters (skip Pinnacle & 25-26 PYQ packs)
+  // Track standalone 25-26 PYQ pack solved count separately per chapter.
   const solvedMap = new Map<string, number>();
-  for (const rec of Object.values(opts.solvedById ?? {})) {
+  const pyq2526SolvedMap = new Map<string, number>();
+  for (const [id, rec] of Object.entries(opts.solvedById ?? {})) {
     if (!rec?.subject || !rec?.topic) continue;
     if (mapMockSubjectToPractice(rec.subject) !== 'Quant') continue;
     const ch = mapMockTopicToChapter('Quant', rec.topic);
+    if (id.startsWith('pin_')) continue;
+    if (id.startsWith('PYQ2526-')) {
+      pyq2526SolvedMap.set(ch, (pyq2526SolvedMap.get(ch) ?? 0) + 1);
+      continue;
+    }
     solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
   }
 
@@ -360,6 +371,8 @@ export function computeQuantPlan(opts: {
       order += 1;
       const count = CHAPTER_COUNT_MAP.get(topic) ?? 80;
       const solved = solvedMap.get(topic) ?? 0;
+      const pyq2526Total = PYQ_2025_26_COUNT_MAP.get(topic) ?? 0;
+      const pyq2526Solved = Math.min(pyq2526SolvedMap.get(topic) ?? 0, pyq2526Total);
       const pct = Math.min(100, Math.round((solved / Math.max(1, count)) * 100));
       const autoMastered = count > 0 && solved / count >= 0.8;
       // Chapters are strictly auto-marked mastered from solved question count (never manually ticked).
@@ -407,6 +420,8 @@ export function computeQuantPlan(opts: {
         solvedQs: solved,
         remainingQs,
         pct,
+        pyq2526Total,
+        pyq2526Solved,
         autoMastered,
         manualMastered,
         isMastered,
@@ -564,11 +579,16 @@ export function computeQuantPlan(opts: {
     { id: 'finish', title: 'Quant Finisher', hint: 'Master all 26 chapters', unlocked: masteredCount >= allChapters.length },
   ];
 
+  const totalPyq2526Qs = PYQ_2025_26_TOTAL;
+  const totalPyq2526SolvedQs = allChapters.reduce((sum, c) => sum + c.pyq2526Solved, 0);
+
   return {
     config,
     spec,
     totalQs,
     totalSolvedQs,
+    totalPyq2526Qs,
+    totalPyq2526SolvedQs,
     totalChapters: allChapters.length,
     masteredCount,
     projectedFinishDate,

@@ -95,7 +95,7 @@ export function CommandPalette({
     ];
     const solvedByTopic = new Map<string, number>();
     for (const [id, rec] of Object.entries(solvedById)) {
-      if (id.startsWith('pin_') || !rec || rec.subject !== 'Quant' || !rec.topic) continue;
+      if (id.startsWith('pin_') || id.startsWith('PYQ2526-') || !rec || rec.subject !== 'Quant' || !rec.topic) continue;
       solvedByTopic.set(rec.topic, (solvedByTopic.get(rec.topic) ?? 0) + 1);
     }
     const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => {

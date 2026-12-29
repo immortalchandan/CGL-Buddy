@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, PenTool, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
 import { RoughSheet } from '@/components/RoughSheet';
-import { loadPinnacleBank } from '@/lib/banks';
+import { loadPinnacleBank, loadPyq202526Bank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { exportWeakTypesCheatSheetPdf } from '@/lib/exportCheatSheetPdf';
 import type { MockQuestion } from '@/lib/mockBuilder';
@@ -173,6 +173,13 @@ export function MistakesPage() {
     staleTime: Infinity,
   });
 
+  const { data: pyq2526 } = useQuery({
+    queryKey: ['bank-pyq2526'],
+    queryFn: loadPyq202526Bank,
+    enabled: tab === 'starred' && starredIds.length > 0,
+    staleTime: Infinity,
+  });
+
   const dueCount = useMemo(
     () => shadows.filter((s) => s.level < 4 && Date.now() >= (s.nextReviewTs ?? 0)).length,
     [shadows]
@@ -187,7 +194,7 @@ export function MistakesPage() {
   }, [shadows, subjFilter, tagFilter]);
 
   const missingRemoteIds = useMemo(
-    () => starredIds.filter((id) => !id.startsWith('pin_') && !starredMap[id]),
+    () => starredIds.filter((id) => !id.startsWith('pin_') && !id.startsWith('PYQ2526-') && !starredMap[id]),
     [starredIds, starredMap]
   );
 
@@ -204,7 +211,7 @@ export function MistakesPage() {
     for (const [id, snap] of Object.entries(starredMap)) {
       if (snap?.q) byId.set(id, snap);
     }
-    // 2. Pinnacle local JSON fallback
+    // 2. Pinnacle & 25-26 PYQ local JSON fallback
     if (pinnacle) {
       for (const q of pinnacle.questions) {
         if (!byId.has(q.id)) {
@@ -222,12 +229,28 @@ export function MistakesPage() {
         }
       }
     }
+    if (pyq2526) {
+      for (const q of pyq2526.questions) {
+        if (!byId.has(q.id)) {
+          byId.set(q.id, {
+            id: q.id,
+            subject: 'Quant',
+            topic: q.topic,
+            year: q.year,
+            q: q.q,
+            opts: q.opts,
+            ans: q.ans,
+            sol: q.sol,
+          });
+        }
+      }
+    }
     // 3. Supabase fetch fallback for legacy numeric starred IDs
     for (const r of fetchedStars) {
       if (!byId.has(r.id)) byId.set(r.id, r);
     }
     return starredIds.map((id) => byId.get(id)).filter((x): x is StarredSnapshot => Boolean(x));
-  }, [starredIds, starredMap, pinnacle, fetchedStars]);
+  }, [starredIds, starredMap, pinnacle, pyq2526, fetchedStars]);
 
   return (
     <div className="page-enter space-y-4">

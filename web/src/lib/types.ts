@@ -6,7 +6,7 @@ export type MistakeTag = 'Silly' | 'Formula' | 'Concept' | 'Time';
 
 export interface ChapterResumeState {
   subject: 'Quant' | 'Reasoning' | 'English' | 'GS' | 'Computer';
-  quantBook?: 'aditya' | 'pinnacle';
+  quantBook?: 'aditya' | 'pinnacle' | 'pyq2526';
   topic: string;
   pattern?: string;
   lastQNum?: number;
@@ -211,7 +211,7 @@ export interface LegacyCompatibleState {
   projectedTier2: number;
   targetExamDate: string;
   targetTier2Cutoff?: number;
-  quantBook?: 'aditya' | 'pinnacle';
+  quantBook?: 'aditya' | 'pinnacle' | 'pyq2526';
   quantPlan?: QuantPlanConfig;
   gsPlan?: GsPlanConfig;
   gsV2?: GsV2State;

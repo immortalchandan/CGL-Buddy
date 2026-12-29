@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import {
   ADITYA_CHAPTERS,
+  PYQ_2025_26_TOTAL,
   type PracticeQuestion,
   type PracticeSubject,
   type QuantBook,
@@ -26,6 +27,7 @@ import {
   getPatternStageIndex,
   getPrefetchedQuantChapter,
   loadPinnacleBank,
+  loadPyq202526Bank,
 } from '@/lib/banks';
 import { hapticTap } from '@/lib/appRefresh';
 import { renderMathText } from '@/lib/mathFormat';
@@ -146,12 +148,20 @@ export function PracticePage() {
   const preSessionSolvedCountRef = useRef<number>(0);
 
   const isPinnacle = subject === 'Quant' && quantBook === 'pinnacle';
+  const isPyq2526 = subject === 'Quant' && quantBook === 'pyq2526';
   const isAditya = subject === 'Quant' && quantBook === 'aditya';
 
   const { data: pinnacle, isLoading: loadingPin } = useQuery({
     queryKey: ['bank-pinnacle'],
     queryFn: loadPinnacleBank,
     enabled: isPinnacle,
+    staleTime: Infinity,
+  });
+
+  const { data: pyq2526, isLoading: loadingPyq2526 } = useQuery({
+    queryKey: ['bank-pyq2526'],
+    queryFn: loadPyq202526Bank,
+    enabled: isPyq2526,
     staleTime: Infinity,
   });
 
@@ -225,11 +235,11 @@ export function PracticePage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // Pre-count solved entries by subject+topic (compatible with legacy solvedById schema)
+  // Pre-count solved entries by subject+topic (exclude Pinnacle & standalone 25-26 PYQ packs)
   const solvedBySubjectTopic = useMemo(() => {
     const map = new Map<string, number>();
     for (const [id, rec] of Object.entries(solvedById)) {
-      if (id.startsWith('pin_')) continue;
+      if (id.startsWith('pin_') || id.startsWith('PYQ2526-')) continue;
       if (rec && rec.subject && rec.topic) {
         const k = `${String(rec.subject).trim().toLowerCase()}::${String(rec.topic).trim().toLowerCase()}`;
         map.set(k, (map.get(k) ?? 0) + 1);
@@ -295,6 +305,35 @@ export function PracticePage() {
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
+    if (isPyq2526 && pyq2526) {
+      const list = pyq2526.chapters.map((c) => {
+        const qs = pyq2526.questions.filter((x) => x.topic === c.topic);
+        const solved = qs.filter((x) => Boolean(solvedById[x.id])).length;
+        return {
+          key: `p2526-${c.ch}`,
+          topic: c.topic,
+          total: c.count,
+          solved,
+          remoteSubject: null as PracticeSubject | null,
+          items: qs.map<PracticeQuestion>((x) => ({
+            id: x.id,
+            subject: 'Quant',
+            topic: x.topic,
+            ch: x.ch,
+            qNum: x.qNum,
+            year: x.year,
+            shift: x.shift,
+            pattern: `${x.year}`,
+            q: x.q,
+            opts: x.opts,
+            ans: x.ans,
+            sol: x.sol,
+          })),
+        };
+      });
+      return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
+    }
+
     const subjMap = allCounts?.[subject] ?? {};
     const list = Object.entries(subjMap)
       .map(([topic, total]) => ({
@@ -307,7 +346,7 @@ export function PracticePage() {
       }))
       .sort((a, b) => b.total - a.total);
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
-  }, [subject, isAditya, isPinnacle, pinnacle, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
+  }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
 
   // Filter chapters by mastery status
   const filteredChapters = useMemo(() => {
@@ -324,7 +363,7 @@ export function PracticePage() {
     showAllChapters || chapterQuery.trim() || masteryFilter !== 'all' || filteredChapters.length <= 16
       ? filteredChapters
       : filteredChapters.slice(0, 12);
-  const isLoading = isPinnacle ? loadingPin : isAditya ? false : loadingCounts;
+  const isLoading = isPinnacle ? loadingPin : isPyq2526 ? loadingPyq2526 : isAditya ? false : loadingCounts;
 
   function beginQueue(
     label: string,
@@ -417,14 +456,14 @@ export function PracticePage() {
     }
   }
 
-  function startSession(label: string, items: PracticeQuestion[], resumeTopic?: string) {
+  function startSession(label: string, items: PracticeQuestion[], resumeTopic?: string, resumeBook?: QuantBook) {
     setLoadErr(null);
     beginQueue(
       label,
       items,
       [],
       '',
-      resumeTopic ? { subject, quantBook: subject === 'Quant' ? 'pinnacle' : undefined, topic: resumeTopic } : undefined
+      resumeTopic ? { subject, quantBook: subject === 'Quant' ? resumeBook ?? 'pinnacle' : undefined, topic: resumeTopic } : undefined
     );
   }
 
@@ -517,7 +556,7 @@ export function PracticePage() {
     const targetSubj: PracticeSubject =
       sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
     setSubject(targetSubj);
-    if (targetSubj === 'Quant' && (bParam === 'pinnacle' || bParam === 'aditya')) {
+    if (targetSubj === 'Quant' && (bParam === 'pinnacle' || bParam === 'aditya' || bParam === 'pyq2526')) {
       setQuantBook(bParam);
     }
     setSearchParams({}, { replace: true });
@@ -539,7 +578,27 @@ export function PracticePage() {
             sol: x.sol,
             shortcut: x.shortcut,
           }));
-        if (qs.length) startSession(tParam, qs, tParam);
+        if (qs.length) startSession(tParam, qs, tParam, 'pinnacle');
+      });
+    } else if (targetSubj === 'Quant' && bParam === 'pyq2526') {
+      void queryClient.fetchQuery({ queryKey: ['bank-pyq2526'], queryFn: loadPyq202526Bank, staleTime: Infinity }).then((pack) => {
+        const qs = pack.questions
+          .filter((x) => x.topic.toLowerCase() === tParam.toLowerCase())
+          .map<PracticeQuestion>((x) => ({
+            id: x.id,
+            subject: 'Quant',
+            topic: x.topic,
+            ch: x.ch,
+            qNum: x.qNum,
+            year: x.year,
+            shift: x.shift,
+            pattern: `${x.year}`,
+            q: x.q,
+            opts: x.opts,
+            ans: x.ans,
+            sol: x.sol,
+          }));
+        if (qs.length) startSession(`25-26 PYQ · ${tParam}`, qs, tParam, 'pyq2526');
       });
     } else {
       void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya', pParam, !pParam, Boolean(pParam));
@@ -1923,10 +1982,12 @@ export function PracticePage() {
         </div>
         <button
           type="button"
-          disabled={loadingTopic !== null || (isPinnacle && allSubjectItems.length === 0) || (!isPinnacle && chapters.length === 0)}
+          disabled={loadingTopic !== null || ((isPinnacle || isPyq2526) && allSubjectItems.length === 0) || (!isPinnacle && !isPyq2526 && chapters.length === 0)}
           onClick={() => {
             if (isPinnacle) {
-              startSession(`${subject} Mix`, allSubjectItems);
+              startSession(`${subject} Mix`, allSubjectItems, undefined, 'pinnacle');
+            } else if (isPyq2526) {
+              startSession('25-26 PYQ Mix', allSubjectItems, undefined, 'pyq2526');
             } else if (chapters[0]) {
               void startRemoteChapter(subject, chapters[0].topic, subject === 'Quant' ? 'aditya' : undefined, '', true);
             }
@@ -1957,6 +2018,8 @@ export function PracticePage() {
               {chapterResume.subject === 'Quant' ? (
                 chapterResume.quantBook === 'pinnacle' ? (
                   `Pinnacle · ${chapterResume.topic}`
+                ) : chapterResume.quantBook === 'pyq2526' ? (
+                  `25-26 PYQ · ${chapterResume.topic}`
                 ) : (
                   <>
                     <span className="cgl-pyq">CGL PYQ</span> · {chapterResume.topic}
@@ -1973,7 +2036,7 @@ export function PracticePage() {
             )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {chapterResume.quantBook !== 'pinnacle' && (
+            {chapterResume.quantBook !== 'pinnacle' && chapterResume.quantBook !== 'pyq2526' && (
               <button
                 type="button"
                 disabled={loadingTopic !== null}
@@ -2013,7 +2076,27 @@ export function PracticePage() {
                         sol: x.sol,
                         shortcut: x.shortcut,
                       }));
-                    if (qs.length) startSession(r.topic, qs, r.topic);
+                    if (qs.length) startSession(r.topic, qs, r.topic, 'pinnacle');
+                  });
+                } else if (r.subject === 'Quant' && r.quantBook === 'pyq2526') {
+                  void queryClient.fetchQuery({ queryKey: ['bank-pyq2526'], queryFn: loadPyq202526Bank, staleTime: Infinity }).then((pack) => {
+                    const qs = pack.questions
+                      .filter((x) => x.topic.toLowerCase() === r.topic.toLowerCase())
+                      .map<PracticeQuestion>((x) => ({
+                        id: x.id,
+                        subject: 'Quant',
+                        topic: x.topic,
+                        ch: x.ch,
+                        qNum: x.qNum,
+                        year: x.year,
+                        shift: x.shift,
+                        pattern: `${x.year}`,
+                        q: x.q,
+                        opts: x.opts,
+                        ans: x.ans,
+                        sol: x.sol,
+                      }));
+                    if (qs.length) startSession(`25-26 PYQ · ${r.topic}`, qs, r.topic, 'pyq2526');
                   });
                 } else {
                   void startRemoteChapter(r.subject, r.topic, r.quantBook, r.pattern || '');
@@ -2036,7 +2119,10 @@ export function PracticePage() {
       >
         {SUBJECTS.map((s) => {
           const solved = Object.entries(solvedById).filter(
-            ([id, r]) => !id.startsWith('pin_') && String(r?.subject ?? '').toLowerCase() === (s.id === 'GS' ? 'gs' : s.id.toLowerCase())
+            ([id, r]) =>
+              !id.startsWith('pin_') &&
+              !id.startsWith('PYQ2526-') &&
+              String(r?.subject ?? '').toLowerCase() === (s.id === 'GS' ? 'gs' : s.id.toLowerCase())
           ).length;
           const totalRaw = s.id === 'Quant'
             ? adityaTotalQs
@@ -2095,7 +2181,7 @@ export function PracticePage() {
           <div className="flex flex-wrap items-center gap-2.5">
             {subject === 'Quant' ? (
               <div
-                className="inline-flex rounded-xl border p-0.5"
+                className="grid w-full grid-cols-3 rounded-xl border p-0.5 sm:inline-flex sm:w-auto"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 role="tablist"
                 aria-label="Quant book"
@@ -2111,13 +2197,14 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
                   style={{
                     backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span className="cgl-pyq">CGL PYQ</span> ({adityaTotalQs.toLocaleString()})
+                  <span className="cgl-pyq whitespace-nowrap">CGL PYQ</span>
+                  <span className="text-[10px] opacity-80 sm:text-xs">({adityaTotalQs.toLocaleString()})</span>
                 </button>
                 <button
                   type="button"
@@ -2130,13 +2217,34 @@ export function PracticePage() {
                     setShowAllChapters(false);
                     setLoadErr(null);
                   }}
-                  className="rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors"
+                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
                   style={{
                     backgroundColor: quantBook === 'pinnacle' ? 'var(--surface)' : 'transparent',
                     color: quantBook === 'pinnacle' ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  Pinnacle (1,190)
+                  <span className="whitespace-nowrap">Pinnacle</span>
+                  <span className="text-[10px] opacity-80 sm:text-xs">(1,190)</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={quantBook === 'pyq2526'}
+                  onClick={() => {
+                    setQuantBook('pyq2526');
+                    setChapterQuery('');
+                    setMasteryFilter('all');
+                    setShowAllChapters(false);
+                    setLoadErr(null);
+                  }}
+                  className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
+                  style={{
+                    backgroundColor: quantBook === 'pyq2526' ? 'var(--surface)' : 'transparent',
+                    color: quantBook === 'pyq2526' ? 'var(--text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  <span className="whitespace-nowrap">25-26 PYQ</span>
+                  <span className="text-[10px] opacity-80 sm:text-xs">({PYQ_2025_26_TOTAL.toLocaleString()})</span>
                 </button>
               </div>
             ) : (
@@ -2179,7 +2287,9 @@ export function PracticePage() {
             {subject === 'Quant'
               ? quantBook === 'aditya'
                 ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
-                : 'Variety Qs · Offline-ready'
+                : quantBook === 'pyq2526'
+                  ? '2025–26 Tier-1 PYQs · Offline-ready'
+                  : 'Variety Qs · Offline-ready'
               : 'Pick any chapter to choose a type or resume'}
           </span>
         </div>
@@ -2249,7 +2359,7 @@ export function PracticePage() {
               <div key={i} className="skeleton h-24 rounded-xl" />
             ))}
           </div>
-        ) : remoteError ? (
+        ) : remoteError && !isPinnacle && !isPyq2526 ? (
           <p className="py-6 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
             Could not reach online question bank right now. Try Pinnacle (offline-ready) or reload.
           </p>
@@ -2293,8 +2403,10 @@ export function PracticePage() {
                     onClick={() => {
                       if (ch.remoteSubject) {
                         void startRemoteChapter(ch.remoteSubject, ch.topic, ch.remoteSubject === 'Quant' ? 'aditya' : undefined, '', true);
+                      } else if (isPyq2526) {
+                        startSession(`25-26 PYQ · ${ch.topic}`, ch.items, ch.topic, 'pyq2526');
                       } else {
-                        startSession(ch.topic, ch.items, ch.topic);
+                        startSession(ch.topic, ch.items, ch.topic, 'pinnacle');
                       }
                     }}
                     className="group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all hover:-translate-y-[1px] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] disabled:opacity-60"
