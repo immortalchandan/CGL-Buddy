@@ -386,6 +386,24 @@ export function MistakesPage() {
                     onClick={async () => {
                       setExportingPdf(true);
                       try {
+                        await exportMistakesRevisionPdf(filtered.slice(0, 20), questionNotes, hunterName);
+                        emitToast(`Exported top ${Math.min(20, filtered.length)} mistakes PDF`, 'success');
+                      } finally {
+                        setExportingPdf(false);
+                      }
+                    }}
+                    className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold disabled:opacity-50"
+                    title="Export compact A4 revision pack of top 20 due mistakes"
+                  >
+                    <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    Top 20 PDF
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportingPdf || shadows.length === 0}
+                    onClick={async () => {
+                      setExportingPdf(true);
+                      try {
                         await exportMistakesRevisionPdf(filtered, questionNotes, hunterName);
                       } finally {
                         setExportingPdf(false);

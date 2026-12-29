@@ -205,9 +205,11 @@ export async function loadGsV2Index(): Promise<GsV2Index> {
           chaptersById.set(ch.id, ch);
           totalSheetFacts += ch.cheat_sheet?.length ?? 0;
           ch.episodes.forEach((ep, epIndex) => {
+            if (episodesById.has(ep.id)) return; // runtime duplicate guard
             episodesById.set(ep.id, { chapter: ch, episode: ep, epIndex });
             for (const card of ep.cards ?? []) {
-              cardsByKey.set(`${ep.id}::${card.id}`, { chapter: ch, episode: ep, card });
+              const ck = `${ep.id}::${card.id}`;
+              if (!cardsByKey.has(ck)) cardsByKey.set(ck, { chapter: ch, episode: ep, card });
             }
           });
         }

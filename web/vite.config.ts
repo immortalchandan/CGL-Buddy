@@ -114,11 +114,13 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          data: ['@tanstack/react-query', '@supabase/supabase-js', 'zustand'],
+          supabase: ['@supabase/supabase-js'],
+          data: ['@tanstack/react-query', 'zustand'],
         },
       },
     },

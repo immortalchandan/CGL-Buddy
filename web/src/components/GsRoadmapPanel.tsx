@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Brain,
@@ -69,6 +69,7 @@ function boxBadgeStyle(box?: number, due?: boolean): { label: string; bg: string
 
 export function GsRoadmapPanel() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     gsPlan,
     gsV2,
@@ -117,6 +118,24 @@ export function GsRoadmapPanel() {
       alive = false;
     };
   }, []);
+
+  // Support direct deep-links (?mode=rescue|reels|twins|audio|heatmap) from Dashboard & Command Palette
+  useEffect(() => {
+    const mode = searchParams.get('mode');
+    if (!mode || !v2Index) return;
+    if (mode === 'rescue' || mode === 'reels' || mode === 'twins' || mode === 'red') {
+      setStealthSubject('all');
+      setStealthMode(mode);
+    } else if (mode === 'audio') {
+      setCommuteOpen(true);
+    } else if (mode === 'heatmap') {
+      setView('retention');
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('mode');
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, v2Index]);
 
   const defaultOpenId = plan.todayCoreBites[0]?.subjectId ?? 'polity';
   const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({

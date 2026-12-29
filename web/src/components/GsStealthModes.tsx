@@ -151,6 +151,13 @@ export function ReelsFeedModal({
       ms,
       confident: sure,
     });
+    try {
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        navigator.vibrate(trapTriggered ? [18, 40, 22] : correct ? 10 : 25);
+      }
+    } catch {
+      // ignore unsupported devices
+    }
     setSessionSeen((s) => s + 1);
     if (correct) setSessionRight((s) => s + 1);
     if (trapTriggered) setSessionTraps((s) => s + 1);
@@ -251,7 +258,7 @@ export function ReelsFeedModal({
       onClick={onClose}
     >
       <div
-        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-[82vh] sm:max-h-[760px] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
+        className="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:min-h-[540px] sm:max-h-[82vh] sm:max-w-lg sm:rounded-2xl sm:border sm:shadow-2xl"
         style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text)' }}
         onClick={(e) => e.stopPropagation()}
         onTouchStart={onTouchStart}
@@ -338,7 +345,7 @@ export function ReelsFeedModal({
           </div>
 
           {showSubjectChips && onChangeSubjectFilter && (
-            <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="chip-scroll-fade mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {[{ slug: 'all', name: 'All' }, ...GS_SUBJECTS.map((s) => ({ slug: s.id.replace(/_/g, '-'), name: s.name }))].map((s) => {
                 const on = subjectFilter === s.slug;
                 return (

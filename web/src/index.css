@@ -778,6 +778,12 @@ html[data-accent="slate"] .brand-logo {
   white-space: nowrap;
 }
 
+/* Subtle right-edge fade mask hinting more horizontal pills/tabs off-screen on mobile */
+.chip-scroll-fade {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+}
+
 /* Native theme blending for grayscale 25-26 PYQ PDF scans so they read like real text across Dark, Light, and Sepia themes */
 .q-scan-frame {
   overflow: hidden;

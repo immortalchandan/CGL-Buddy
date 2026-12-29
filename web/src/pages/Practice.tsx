@@ -150,6 +150,8 @@ export function PracticePage() {
   const isPinnacle = subject === 'Quant' && quantBook === 'pinnacle';
   const isPyq2526 = subject === 'Quant' && quantBook === 'pyq2526';
   const isAditya = subject === 'Quant' && quantBook === 'aditya';
+  const [pyqYearFilter, setPyqYearFilter] = useState<'all' | '2026' | '2025'>('all');
+  const [shiftPickerOpen, setShiftPickerOpen] = useState(false);
 
   const { data: pinnacle, isLoading: loadingPin } = useQuery({
     queryKey: ['bank-pinnacle'],
@@ -307,13 +309,16 @@ export function PracticePage() {
     }
 
     if (isPyq2526 && pyq2526) {
+      const yr = pyqYearFilter;
       const list = pyq2526.chapters.map((c) => {
-        const qs = pyq2526.questions.filter((x) => x.topic === c.topic);
+        const qs = pyq2526.questions.filter(
+          (x) => x.topic === c.topic && (yr === 'all' || String(x.year) === yr)
+        );
         const solved = qs.filter((x) => Boolean(solvedById[x.id])).length;
         return {
-          key: `p2526-${c.ch}`,
+          key: `p2526-${c.ch}-${yr}`,
           topic: c.topic,
-          total: c.count,
+          total: qs.length,
           solved,
           remoteSubject: null as PracticeSubject | null,
           items: qs.map<PracticeQuestion>((x) => ({
@@ -333,7 +338,7 @@ export function PracticePage() {
             shortcut: x.shortcut,
           })),
         };
-      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
+      }).filter((c) => c.total > 0).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -349,7 +354,7 @@ export function PracticePage() {
       }))
       .sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
-  }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
+  }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, pyqYearFilter, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
 
   // Filter chapters by mastery status
   const filteredChapters = useMemo(() => {
@@ -1094,7 +1099,7 @@ export function PracticePage() {
                 backgroundColor: paceBg,
                 color: paceColor,
               }}
-              title="Time on this question (emerald <=30s · amber 31-45s · red >45s)"
+              title="Time on this question"
             >
               {elapsed.toFixed(0)}s
             </span>
@@ -2135,6 +2140,7 @@ export function PracticePage() {
                         opts: x.opts,
                         ans: x.ans,
                         sol: x.sol,
+                        shortcut: x.shortcut,
                       }));
                     if (qs.length) startSession(`25-26 PYQ · ${r.topic}`, qs, r.topic, 'pyq2526');
                   });
@@ -2323,15 +2329,106 @@ export function PracticePage() {
             </div>
           </div>
 
-          <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-            {subject === 'Quant'
-              ? quantBook === 'aditya'
-                ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
-                : quantBook === 'pyq2526'
-                  ? '2025–26 Tier-1 PYQs · Offline-ready'
-                  : 'Variety Qs · Offline-ready'
-              : 'Pick any chapter to choose a type or resume'}
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+              {subject === 'Quant'
+                ? quantBook === 'aditya'
+                  ? 'Type-wise SSC CGL PYQs · Solve freely & stop anytime'
+                  : quantBook === 'pyq2526'
+                    ? '2025–26 Tier-1 PYQs · Offline-ready'
+                    : 'Variety Qs · Offline-ready'
+                : 'Pick any chapter to choose a type or resume'}
+            </span>
+            {isPyq2526 && pyq2526 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div
+                  className="inline-flex rounded-lg border p-0.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                  role="group"
+                  aria-label="Filter 25-26 PYQ by exam year"
+                >
+                  {(['all', '2026', '2025'] as const).map((yr) => {
+                    const on = pyqYearFilter === yr;
+                    return (
+                      <button
+                        key={yr}
+                        type="button"
+                        onClick={() => setPyqYearFilter(yr)}
+                        className="rounded-md px-2 py-0.5 font-mono text-[10.5px] font-semibold transition-colors"
+                        style={{
+                          backgroundColor: on ? 'var(--surface)' : 'transparent',
+                          color: on ? 'var(--text)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {yr === 'all' ? 'All' : yr}
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShiftPickerOpen((v) => !v)}
+                  className="btn-subtle h-7 rounded-lg px-2.5 text-[11px] font-semibold"
+                >
+                  {shiftPickerOpen ? 'Hide Shifts' : 'Full Shifts (101)'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {isPyq2526 && pyq2526 && shiftPickerOpen && (
+            <div className="max-h-56 overflow-y-auto rounded-xl border p-2.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from(
+                  pyq2526.questions.reduce((m, q) => {
+                    if (pyqYearFilter !== 'all' && String(q.year) !== pyqYearFilter) return m;
+                    const arr = m.get(q.shift) ?? [];
+                    arr.push(q);
+                    m.set(q.shift, arr);
+                    return m;
+                  }, new Map<string, typeof pyq2526.questions>()).entries()
+                )
+                  .sort((a, b) => (b[1][0]?.year ?? 0) - (a[1][0]?.year ?? 0) || a[0].localeCompare(b[0]))
+                  .map(([shiftName, sqs]) => (
+                    <button
+                      key={shiftName}
+                      type="button"
+                      onClick={() => {
+                        setShiftPickerOpen(false);
+                        startSession(
+                          shiftName,
+                          sqs.map<PracticeQuestion>((x) => ({
+                            id: x.id,
+                            subject: 'Quant',
+                            topic: x.topic,
+                            ch: x.ch,
+                            qNum: x.qNum,
+                            year: x.year,
+                            shift: x.shift,
+                            pattern: x.shift || undefined,
+                            q: x.q,
+                            img: x.img,
+                            opts: x.opts,
+                            ans: x.ans,
+                            sol: x.sol,
+                            shortcut: x.shortcut,
+                          })),
+                          shiftName,
+                          'pyq2526'
+                        );
+                      }}
+                      className="flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-medium transition-colors hover:border-[var(--accent)]"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+                    >
+                      <span className="truncate">{shiftName}</span>
+                      <span className="shrink-0 font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                        {sqs.length}Q
+                      </span>
+                    </button>
+                  ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {loadErr && (

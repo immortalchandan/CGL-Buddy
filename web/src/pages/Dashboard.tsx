@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Play, RefreshCw } from 'lucide-react';
+import { ArrowRight, Check, Play, RefreshCw, Zap } from 'lucide-react';
 import { forceRefreshApp } from '@/lib/appRefresh';
-import { prefetchQuantChapter } from '@/lib/banks';
+import { loadPyq202526Bank, prefetchQuantChapter } from '@/lib/banks';
+import { loadGsV2Index } from '@/lib/gsV2Data';
+import { GS_DAILY_MICRO_GOAL } from '@/lib/gsStealthSrs';
 import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
 import { getIstDateStr } from '@/lib/types';
 import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunner';
@@ -49,6 +51,7 @@ export function Dashboard() {
     chapterResume,
     quantPlan,
     gsPlan,
+    gsV2,
     typeSrs,
     tipDismissed,
     dismissTip,
@@ -76,6 +79,33 @@ export function Dashboard() {
   });
   const todayStr = getIstDateStr();
   const gsSummary = useMemo(() => computeGsPlan(gsPlan, todayStr), [gsPlan, todayStr]);
+  const gsDailyCards = gsV2?.dailyCardsDate === todayStr ? Math.max(0, gsV2.dailyCardsCount ?? 0) : 0;
+  const gsSeenChCount = useMemo(() => {
+    const s = new Set<string>();
+    for (const k of Object.keys(gsV2?.episodes ?? {})) {
+      if (gsV2?.episodes[k]?.completed) s.add(k.split('-ep')[0]);
+    }
+    return s.size;
+  }, [gsV2?.episodes]);
+  const gsEstScore = Math.min(50, Math.round((gsSeenChCount / 121) * 50));
+
+  // Idle-prefetch 25-26 PYQ & GS v2 JSONs so opening either opens instantaneously on mobile 4G
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const run = () => {
+      void loadPyq202526Bank().catch(() => {});
+      void loadGsV2Index().catch(() => {});
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(run, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(run, 1400);
+    return () => window.clearTimeout(t);
+  }, []);
   const daysLeft = Math.max(
     0,
     Math.round((Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`)) / 86400000)
@@ -429,8 +459,8 @@ export function Dashboard() {
         </div>
       </div>
 
-      {/* Dismissible First-Run Orientation Banner (only when truly zero activity) */}
-      {totalSolved === 0 && !hasMock && !tipDismissed && (
+      {/* Dismissible First-Run Orientation Banner (auto-hides once user solves 5 Quant Qs or 5 GS cards) */}
+      {totalSolved < 5 && gsDailyCards < 5 && !hasMock && !tipDismissed && (
         <div
           className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-[13px]"
           style={{ backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)' }}
@@ -711,49 +741,53 @@ export function Dashboard() {
           {/* Prominent Live Roadmap Rivals Card (always visible right on Dashboard!) */}
           <RoadmapRivalsCard plan={qPlan} compact />
 
-          {/* Compact Today's GS Fatman 2026 Bite */}
-          <button
-            type="button"
-            onClick={() => navigate('/quant-plan?tab=gs')}
-            className="studio-card group flex w-full flex-col gap-2 p-4 text-left transition-colors hover:border-[var(--accent)]"
-          >
-            <div className="flex w-full items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                GS · Fatman 2026
-              </span>
-              <span className="tabular-nums text-[11px] font-bold" style={{ color: gsSummary.dueReviews.length > 0 ? 'var(--warning)' : 'var(--accent)' }}>
-                {gsSummary.dueReviews.length > 0
-                  ? `${gsSummary.dueReviews.length} recall due`
-                  : `${gsSummary.donePages}/${gsSummary.totalPages} pp`}
-              </span>
-            </div>
-            <div className="w-full">
-              <div className="truncate text-[13.5px] font-bold tracking-tight">
+          {/* Compact Today's GS Fatman 2026 + 2-Min Rescue Card */}
+          <div className="studio-card flex w-full flex-col gap-2.5 p-4">
+            <button
+              type="button"
+              onClick={() => navigate('/quant-plan?tab=gs')}
+              className="group flex w-full flex-col gap-1.5 text-left"
+            >
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                  GS · Fatman 2026
+                </span>
+                <span className="tabular-nums text-[11px] font-bold" style={{ color: gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'var(--success)' : 'var(--accent)' }}>
+                  {gsDailyCards}/{GS_DAILY_MICRO_GOAL} {gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'goal ✓' : 'today'} · ~{gsEstScore}/50
+                </span>
+              </div>
+              <div className="truncate text-[13.5px] font-bold tracking-tight group-hover:text-[var(--accent)]">
                 {gsSummary.todayCoreBites[0]
                   ? `${GS_SUBJECT_BY_ID[gsSummary.todayCoreBites[0].subjectId].name}: ${gsSummary.todayCoreBites[0].title}`
                   : gsSummary.todayStaticBite
                     ? `Static GK: ${gsSummary.todayStaticBite.chapter.title}`
                     : 'All 509 pages completed!'}
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                <span className="tabular-nums">
-                  {gsSummary.todayCoreBites[0]
-                    ? `${gsSummary.todayCoreBites[0].pageStart === gsSummary.todayCoreBites[0].pageEnd ? `p. ${gsSummary.todayCoreBites[0].pageStart}` : `pp. ${gsSummary.todayCoreBites[0].pageStart}–${gsSummary.todayCoreBites[0].pageEnd}`}${gsSummary.todayStaticBite ? ` + Static (${gsSummary.todayStaticBite.pages}p)` : ''}`
-                    : `${gsSummary.doneCount}/${gsSummary.totalChapters} chapters done`}
-                </span>
-                <span className="inline-flex items-center gap-0.5 font-semibold" style={{ color: 'var(--accent)' }}>
-                  Open
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
+            </button>
             <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
               <div
                 className="h-full rounded-full transition-[width] duration-300"
-                style={{ width: `${gsSummary.pct}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
+                style={{ width: `${Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100))}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
               />
             </div>
-          </button>
+            <div className="flex items-center gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => navigate('/quant-plan?tab=gs&mode=rescue')}
+                className="btn-cta inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-[11.5px] font-semibold"
+              >
+                <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                2-Min Rescue
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/quant-plan?tab=gs&mode=reels')}
+                className="btn-subtle h-8 rounded-lg px-3 text-[11.5px] font-semibold"
+              >
+                Reels
+              </button>
+            </div>
+          </div>
 
           {/* Daily Target Ring + 14-Day Heatmap */}
           <section
