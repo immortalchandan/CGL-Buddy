@@ -85,17 +85,47 @@ export function FatmanPdfReader({ pdfBlob, target, onClose }: FatmanPdfReaderPro
     };
   }, []);
 
-  // Open Blob lazily via object URL (streams pages without loading all 335 MB into RAM!)
+  // Open Blob lazily via direct in-memory PDFDataRangeTransport (Blob.slice).
+  // Zero blob: URLs or fetch() calls — prevents IDM/Edge download prompts & keeps RAM low on 335 MB PDFs!
   useEffect(() => {
     let alive = true;
-    const url = URL.createObjectURL(pdfBlob);
     setLoadingDoc(true);
     setLoadErr(null);
 
+    class BlobRangeTransport extends pdfjsLib.PDFDataRangeTransport {
+      private readonly blob: Blob;
+      private aborted = false;
+
+      constructor(blob: Blob) {
+        super(blob.size, null, true);
+        this.blob = blob;
+      }
+
+      override requestDataRange(begin: number, end: number): void {
+        if (this.aborted) return;
+        const safeBegin = Math.max(0, Math.min(this.blob.size, begin));
+        const safeEnd = Math.max(safeBegin, Math.min(this.blob.size, end));
+        void this.blob
+          .slice(safeBegin, safeEnd)
+          .arrayBuffer()
+          .then((buf) => {
+            if (!this.aborted) this.onDataRange(safeBegin, new Uint8Array(buf));
+          })
+          .catch(() => {
+            // ignore slice errors after unmount/abort
+          });
+      }
+
+      override abort(): void {
+        this.aborted = true;
+      }
+    }
+
+    const transport = new BlobRangeTransport(pdfBlob);
     const loadingTask = pdfjsLib.getDocument({
-      url,
+      range: transport,
       disableAutoFetch: true,
-      disableStream: false,
+      disableStream: true,
       rangeChunkSize: 65536 * 4,
     });
 
@@ -118,8 +148,8 @@ export function FatmanPdfReader({ pdfBlob, target, onClose }: FatmanPdfReaderPro
 
     return () => {
       alive = false;
+      transport.abort();
       void loadingTask.destroy();
-      URL.revokeObjectURL(url);
     };
   }, [pdfBlob]);
 

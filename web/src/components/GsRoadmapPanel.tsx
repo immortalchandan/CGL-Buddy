@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -76,6 +77,7 @@ export function GsRoadmapPanel() {
   const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
   const [savingPdf, setSavingPdf] = useState(false);
   const [readerTarget, setReaderTarget] = useState<FatmanReaderTarget | null>(null);
+  const [attachPromptOpen, setAttachPromptOpen] = useState(false);
   const pendingOpenRef = useRef<FatmanReaderTarget | null>(null);
 
   useEffect(() => {
@@ -107,14 +109,16 @@ export function GsRoadmapPanel() {
       setReaderTarget(target);
       return;
     }
+    // Show explicit in-app prompt so the file picker opens on a direct user click (works on iOS Safari & explains why).
     pendingOpenRef.current = target;
-    fileInputRef.current?.click();
+    setAttachPromptOpen(true);
   };
 
   const handlePdfPicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    setAttachPromptOpen(false);
     setSavingPdf(true);
     try {
       const meta = await saveFatmanPdf(file);
@@ -949,6 +953,54 @@ export function GsRoadmapPanel() {
           </div>
         )}
       </div>
+
+      {/* Explicit in-app attach prompt via portal (avoids unexpected OS dialog & keeps iOS Safari user gesture valid) */}
+      {attachPromptOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Attach Fatman 2026 PDF"
+          onClick={() => {
+            setAttachPromptOpen(false);
+            pendingOpenRef.current = null;
+          }}
+        >
+          <div
+            className="studio-card w-full max-w-sm space-y-3 p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-5 w-5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+              <h3 className="text-base font-bold tracking-tight">Open Fatman 2026 inside app</h3>
+            </div>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Pick your <strong>Parmar SSC Fatman 2nd Ed 2026 PDF</strong> once. It stays privately on this device (never uploaded or downloaded) and opens every chapter right inside CGL-Buddy, even offline.
+            </p>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setAttachPromptOpen(false);
+                  pendingOpenRef.current = null;
+                }}
+                className="btn-subtle rounded-lg px-3 py-2 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold"
+              >
+                <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+                Choose PDF
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
 
       {/* Lazy In-App Fatman PDF Reader Modal */}
       {readerTarget && pdfBlob && (
