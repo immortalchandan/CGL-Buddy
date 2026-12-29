@@ -25,6 +25,8 @@ export interface GsSubjectMeta {
   accent: string;
   pageStart: number;
   pageEnd: number;
+  /** Exact verified (PDF page - printed book page) offset for Parmar Fatman 2nd Ed 2026 PDF. */
+  pdfOffset: number;
 }
 
 export interface GsChapterDef {
@@ -102,18 +104,35 @@ export const GS_TIER_META: Record<GsTier, { title: string; badge: string; desc: 
 
 /** High-ROI SSC CGL order over all 11 Fatman 2nd Ed 2026 subjects (509 numbered pages). */
 export const GS_SUBJECTS: ReadonlyArray<GsSubjectMeta> = [
-  { id: 'polity', name: 'Polity', bookOrder: 5, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'Polity & Economy', accent: '#6366f1', pageStart: 187, pageEnd: 247 },
-  { id: 'biology', name: 'Biology', bookOrder: 9, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'General Science', accent: '#10b981', pageStart: 359, pageEnd: 415 },
-  { id: 'modern_history', name: 'Modern History', bookOrder: 4, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'History & Geography', accent: '#f59e0b', pageStart: 155, pageEnd: 186 },
-  { id: 'geography', name: 'Geography', bookOrder: 1, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'History & Geography', accent: '#0ea5e9', pageStart: 1, pageEnd: 89 },
-  { id: 'economics', name: 'Economics', bookOrder: 6, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'Polity & Economy', accent: '#eab308', pageStart: 248, pageEnd: 294 },
-  { id: 'physics', name: 'Physics', bookOrder: 7, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'General Science', accent: '#3b82f6', pageStart: 295, pageEnd: 324 },
-  { id: 'chemistry', name: 'Chemistry', bookOrder: 8, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'General Science', accent: '#ec4899', pageStart: 325, pageEnd: 358 },
-  { id: 'ancient_history', name: 'Ancient History', bookOrder: 2, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'History & Geography', accent: '#f97316', pageStart: 90, pageEnd: 130 },
-  { id: 'medieval_history', name: 'Medieval History', bookOrder: 3, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'History & Geography', accent: '#a855f7', pageStart: 131, pageEnd: 154 },
-  { id: 'environment', name: 'Environment', bookOrder: 10, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'Geography & Environment', accent: '#14b8a6', pageStart: 416, pageEnd: 428 },
-  { id: 'static_gk', name: 'Static GK', bookOrder: 11, tier: 4, tierLabel: 'Drip', practiceTopic: 'Economics & Static GK', accent: '#8b5cf6', pageStart: 429, pageEnd: 509 },
+  { id: 'polity', name: 'Polity', bookOrder: 5, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'Polity & Economy', accent: '#6366f1', pageStart: 187, pageEnd: 247, pdfOffset: 15 },
+  { id: 'biology', name: 'Biology', bookOrder: 9, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'General Science', accent: '#10b981', pageStart: 359, pageEnd: 415, pdfOffset: 24 },
+  { id: 'modern_history', name: 'Modern History', bookOrder: 4, tier: 1, tierLabel: 'Tier 1', practiceTopic: 'History & Geography', accent: '#f59e0b', pageStart: 155, pageEnd: 186, pdfOffset: 12 },
+  { id: 'geography', name: 'Geography', bookOrder: 1, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'History & Geography', accent: '#0ea5e9', pageStart: 1, pageEnd: 89, pdfOffset: 6 },
+  { id: 'economics', name: 'Economics', bookOrder: 6, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'Polity & Economy', accent: '#eab308', pageStart: 248, pageEnd: 294, pdfOffset: 17 },
+  { id: 'physics', name: 'Physics', bookOrder: 7, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'General Science', accent: '#3b82f6', pageStart: 295, pageEnd: 324, pdfOffset: 19 },
+  { id: 'chemistry', name: 'Chemistry', bookOrder: 8, tier: 2, tierLabel: 'Tier 2', practiceTopic: 'General Science', accent: '#ec4899', pageStart: 325, pageEnd: 358, pdfOffset: 21 },
+  { id: 'ancient_history', name: 'Ancient History', bookOrder: 2, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'History & Geography', accent: '#f97316', pageStart: 90, pageEnd: 130, pdfOffset: 8 },
+  { id: 'medieval_history', name: 'Medieval History', bookOrder: 3, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'History & Geography', accent: '#a855f7', pageStart: 131, pageEnd: 154, pdfOffset: 10 },
+  { id: 'environment', name: 'Environment', bookOrder: 10, tier: 3, tierLabel: 'Tier 3', practiceTopic: 'Geography & Environment', accent: '#14b8a6', pageStart: 416, pageEnd: 428, pdfOffset: 26 },
+  { id: 'static_gk', name: 'Static GK', bookOrder: 11, tier: 4, tierLabel: 'Drip', practiceTopic: 'Economics & Static GK', accent: '#8b5cf6', pageStart: 429, pageEnd: 509, pdfOffset: 29 },
 ];
+
+/** Converts a printed Fatman 2nd Ed 2026 book page (1..509) to the exact 1-indexed PDF page (7..538). */
+export function bookPageToPdfPage(bookPage: number): number {
+  const bp = Math.max(1, Math.min(509, Math.round(bookPage)));
+  const subj = GS_SUBJECTS.find((s) => bp >= s.pageStart && bp <= s.pageEnd);
+  return bp + (subj?.pdfOffset ?? 6);
+}
+
+/** Converts a 1-indexed PDF page back to approximate printed book page label. */
+export function pdfPageToBookPage(pdfPage: number): number | null {
+  for (const s of GS_SUBJECTS) {
+    const startPdf = s.pageStart + s.pdfOffset;
+    const endPdf = s.pageEnd + s.pdfOffset;
+    if (pdfPage >= startPdf && pdfPage <= endPdf) return pdfPage - s.pdfOffset;
+  }
+  return null;
+}
 
 export const GS_SUBJECT_BY_ID: Record<GsSubjectId, GsSubjectMeta> = Object.fromEntries(
   GS_SUBJECTS.map((s) => [s.id, s])

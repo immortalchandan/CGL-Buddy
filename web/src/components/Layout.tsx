@@ -89,7 +89,7 @@ function BrandLogo() {
 }
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const {
     theme,
     cycleTheme,
@@ -193,7 +193,10 @@ export function Layout() {
   const syncDotColor =
     syncStatus === 'synced' ? '#10b981' : syncStatus === 'syncing' ? '#f59e0b' : syncStatus === 'error' ? '#fb7185' : '#94a3b8';
 
-  const pageTitle = ROUTE_TITLES[pathname] ?? 'Dashboard';
+  const pageTitle =
+    pathname === '/quant-plan' && new URLSearchParams(search).get('tab') === 'gs'
+      ? 'GS Roadmap'
+      : (ROUTE_TITLES[pathname] ?? 'Dashboard');
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : BookText;
   const themeLabel = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Paper' : 'Sepia';
 

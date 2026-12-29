@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -8,12 +8,14 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  FileUp,
   Flame,
   NotebookPen,
   RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import {
   GS_CHAPTERS,
@@ -26,9 +28,21 @@ import {
   type GsChapterDef,
   type GsTier,
 } from '@/lib/gsPlan';
+import {
+  clearFatmanPdf,
+  loadFatmanPdf,
+  peekFatmanPdfMeta,
+  saveFatmanPdf,
+  type StoredLocalPdfMeta,
+} from '@/lib/localPdfStore';
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
+import type { FatmanReaderTarget } from '@/components/FatmanPdfReader';
+
+const LazyFatmanPdfReader = lazy(() =>
+  import('@/components/FatmanPdfReader').then((m) => ({ default: m.FatmanPdfReader }))
+);
 
 type FilterMode = 'all' | 'pending' | 'done' | 'due' | 'notes';
 
@@ -55,6 +69,83 @@ export function GsRoadmapPanel() {
   const [filter, setFilter] = useState<FilterMode>('all');
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState('');
+
+  // Private local-only Fatman PDF state (stored in IndexedDB — never uploaded!)
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [pdfMeta, setPdfMeta] = useState<StoredLocalPdfMeta | null>(() => peekFatmanPdfMeta());
+  const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
+  const [savingPdf, setSavingPdf] = useState(false);
+  const [readerTarget, setReaderTarget] = useState<FatmanReaderTarget | null>(null);
+  const pendingOpenRef = useRef<FatmanReaderTarget | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void loadFatmanPdf().then((rec) => {
+      if (!alive) return;
+      if (rec) {
+        setPdfMeta({ name: rec.name, size: rec.size, savedAt: rec.savedAt });
+        setPdfBlob(rec.blob);
+      } else {
+        setPdfMeta(null);
+        setPdfBlob(null);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const openReader = async (target: FatmanReaderTarget) => {
+    if (pdfBlob) {
+      setReaderTarget(target);
+      return;
+    }
+    const rec = await loadFatmanPdf();
+    if (rec?.blob) {
+      setPdfBlob(rec.blob);
+      setPdfMeta({ name: rec.name, size: rec.size, savedAt: rec.savedAt });
+      setReaderTarget(target);
+      return;
+    }
+    pendingOpenRef.current = target;
+    fileInputRef.current?.click();
+  };
+
+  const handlePdfPicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setSavingPdf(true);
+    try {
+      const meta = await saveFatmanPdf(file);
+      setPdfMeta(meta);
+      setPdfBlob(file);
+      emitToast(`Fatman PDF saved offline (${(file.size / 1024 / 1024).toFixed(0)} MB).`, 'success');
+      if (pendingOpenRef.current) {
+        setReaderTarget(pendingOpenRef.current);
+        pendingOpenRef.current = null;
+      }
+    } catch {
+      // Fallback: still open in-memory for this session even if IndexedDB blocks large blob!
+      setPdfMeta({ name: file.name, size: file.size, savedAt: Date.now() });
+      setPdfBlob(file);
+      emitToast('Opened for this session (browser limited offline storage).', 'warning');
+      if (pendingOpenRef.current) {
+        setReaderTarget(pendingOpenRef.current);
+        pendingOpenRef.current = null;
+      }
+    } finally {
+      setSavingPdf(false);
+    }
+  };
+
+  const removeStoredPdf = async () => {
+    await clearFatmanPdf();
+    setPdfMeta(null);
+    setPdfBlob(null);
+    setReaderTarget(null);
+    emitToast('Local PDF removed from this device.', 'info');
+  };
 
   // Open the subject of today's core bite by default
   const defaultOpenId = plan.todayCoreBites[0]?.subjectId ?? 'polity';
@@ -227,6 +318,68 @@ export function GsRoadmapPanel() {
         </div>
       </div>
 
+      {/* Hidden local PDF picker (zero upload — stays inside this device) */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/pdf,.pdf"
+        onChange={(e) => void handlePdfPicked(e)}
+        className="hidden"
+        aria-label="Choose Fatman 2026 PDF file"
+      />
+
+      {/* In-App Fatman Book Strip */}
+      <div
+        className="studio-card flex flex-wrap items-center justify-between gap-2.5 px-4 py-3"
+        style={{
+          borderColor: pdfMeta ? 'var(--success-border)' : 'var(--border)',
+          backgroundColor: pdfMeta ? 'var(--success-bg)' : 'var(--surface)',
+        }}
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BookOpen
+            className="h-4 w-4 shrink-0"
+            style={{ color: pdfMeta ? 'var(--success)' : 'var(--accent)' }}
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <div className="truncate text-xs font-bold">
+              {pdfMeta
+                ? `In-App Reader Ready · ${Math.round(pdfMeta.size / 1024 / 1024)} MB`
+                : 'Read Fatman 2026 right inside CGL-Buddy'}
+            </div>
+            <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+              {pdfMeta
+                ? 'Private on this device · tap Read on any chapter to jump to its exact page.'
+                : 'Select your PDF once — stored privately on this device (never uploaded), works offline.'}
+            </div>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {pdfMeta && (
+            <button
+              type="button"
+              onClick={() => void removeStoredPdf()}
+              title="Remove stored PDF from this device"
+              aria-label="Remove local PDF"
+              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg border"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={savingPdf}
+            onClick={() => fileInputRef.current?.click()}
+            className={pdfMeta ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
+          >
+            <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+            {savingPdf ? 'Saving…' : pdfMeta ? 'Change PDF' : 'Attach PDF'}
+          </button>
+        </div>
+      </div>
+
       {/* Today's Reading Bite Card (Core + Static GK Drip) */}
       {(plan.todayCoreBites.length > 0 || plan.todayStaticBite) && (
         <section
@@ -284,7 +437,30 @@ export function GsRoadmapPanel() {
                     <div className="mt-1 text-[14.5px] font-bold tracking-tight">{ch.title}</div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void openReader({
+                          chapter: ch,
+                          pageStart: ch.pageStart,
+                          pageEnd: ch.pageEnd,
+                          markLabel: 'Mark Read',
+                          isDone: Boolean(plan.config.chapters[ch.id]?.done),
+                          onMarkDone: () => markBiteRead(ch),
+                          onLaunchPyqs: () => launchGsPyqs(ch.subjectId),
+                          note: plan.config.chapters[ch.id]?.note ?? '',
+                          onSaveNote: (text) => {
+                            setGsChapterNote(ch.id, text);
+                            emitToast('Memory hook saved & synced.', 'success');
+                          },
+                        })
+                      }
+                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      Read
+                    </button>
                     <button
                       type="button"
                       onClick={() => launchGsPyqs(ch.subjectId)}
@@ -333,7 +509,39 @@ export function GsRoadmapPanel() {
                     <div className="mt-1 text-[14.5px] font-bold tracking-tight">{s.chapter.title}</div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void openReader({
+                          chapter: s.chapter,
+                          pageStart: s.pageStart,
+                          pageEnd: s.pageEnd,
+                          slicePartLabel: s.totalParts > 1 ? `Part ${s.partNo}/${s.totalParts}` : undefined,
+                          markLabel: s.isFinalPart ? 'Mark Read' : `Done (${s.pages}p)`,
+                          isDone: false,
+                          onMarkDone: () => {
+                            advanceGsChapterPages(s.chapter.id, s.nextPagesRead, s.chapter.pages);
+                            emitToast(
+                              s.isFinalPart
+                                ? `Finished "${s.chapter.title}" · Box 1 recall tomorrow!`
+                                : `Read ${s.pages}p of "${s.chapter.title}" (${s.nextPagesRead}/${s.chapter.pages}p).`,
+                              'success'
+                            );
+                          },
+                          onLaunchPyqs: () => launchGsPyqs(s.chapter.subjectId),
+                          note: plan.config.chapters[s.chapter.id]?.note ?? '',
+                          onSaveNote: (text) => {
+                            setGsChapterNote(s.chapter.id, text);
+                            emitToast('Memory hook saved & synced.', 'success');
+                          },
+                        })
+                      }
+                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      Read
+                    </button>
                     <button
                       type="button"
                       onClick={() => launchGsPyqs(s.chapter.subjectId)}
@@ -404,6 +612,33 @@ export function GsRoadmapPanel() {
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void openReader({
+                          chapter,
+                          pageStart: chapter.pageStart,
+                          pageEnd: chapter.pageEnd,
+                          markLabel: 'Got it ✓',
+                          isDone: false,
+                          onMarkDone: () => {
+                            reviewGsChapter(chapter.id, true);
+                            const nextB = Math.min(5, (progress.box ?? 1) + 1);
+                            emitToast(`Promoted "${chapter.title}" to Box ${nextB}!`, 'success');
+                          },
+                          onLaunchPyqs: () => launchGsPyqs(chapter.subjectId),
+                          note: progress.note ?? '',
+                          onSaveNote: (text) => {
+                            setGsChapterNote(chapter.id, text);
+                            emitToast('Memory hook saved & synced.', 'success');
+                          },
+                        })
+                      }
+                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                    >
+                      <BookOpen className="h-3 w-3" aria-hidden="true" />
+                      Read
+                    </button>
                     <button
                       type="button"
                       onClick={() => {
@@ -618,6 +853,33 @@ export function GsRoadmapPanel() {
                                   <div className="flex shrink-0 items-center gap-1">
                                     <button
                                       type="button"
+                                      onClick={() =>
+                                        void openReader({
+                                          chapter: ch,
+                                          pageStart: ch.pageStart,
+                                          pageEnd: ch.pageEnd,
+                                          markLabel: 'Mark Read',
+                                          isDone: done,
+                                          onMarkDone: () => {
+                                            if (!done) markBiteRead(ch);
+                                          },
+                                          onLaunchPyqs: () => launchGsPyqs(ch.subjectId),
+                                          note: prog?.note ?? '',
+                                          onSaveNote: (text) => {
+                                            setGsChapterNote(ch.id, text);
+                                            emitToast('Memory hook saved & synced.', 'success');
+                                          },
+                                        })
+                                      }
+                                      title={`Read pp. ${ch.pageStart}–${ch.pageEnd} inside app`}
+                                      aria-label={`Read ${ch.title}`}
+                                      className="btn-subtle inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10.5px] font-semibold"
+                                    >
+                                      <BookOpen className="h-3 w-3" aria-hidden="true" />
+                                      Read
+                                    </button>
+                                    <button
+                                      type="button"
                                       onClick={() => openNoteEditor(ch)}
                                       title="Add 3-line memory hook / mnemonic"
                                       aria-label={`Edit memory hook for ${ch.title}`}
@@ -687,6 +949,17 @@ export function GsRoadmapPanel() {
           </div>
         )}
       </div>
+
+      {/* Lazy In-App Fatman PDF Reader Modal */}
+      {readerTarget && pdfBlob && (
+        <Suspense fallback={null}>
+          <LazyFatmanPdfReader
+            pdfBlob={pdfBlob}
+            target={readerTarget}
+            onClose={() => setReaderTarget(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
