@@ -148,19 +148,41 @@ export function AuthGate({ children }: AuthGateProps) {
       if (document.visibilityState === 'visible') {
         void pullCloudProgress();
       } else {
-        void pushCloudProgress(true);
+        void pushCloudProgress(true, { keepalive: true });
       }
     };
-    const onPageHide = () => {
-      if (useAppStore.getState().session) void pushCloudProgress(true);
+    const onFocus = () => {
+      if (!useAppStore.getState().session || !navigator.onLine) return;
+      void pullCloudProgress({ minGapMs: 15_000 });
     };
+    const onOnline = () => {
+      if (!useAppStore.getState().session) return;
+      void pullCloudProgress();
+    };
+    const onPageHide = () => {
+      if (useAppStore.getState().session) void pushCloudProgress(true, { keepalive: true });
+    };
+    const syncTimer = window.setInterval(() => {
+      if (
+        document.visibilityState === 'visible' &&
+        navigator.onLine &&
+        useAppStore.getState().session
+      ) {
+        void pullCloudProgress({ minGapMs: 45_000 });
+      }
+    }, 60_000);
     document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onOnline);
     window.addEventListener('pagehide', onPageHide);
 
     return () => {
       mounted = false;
+      window.clearInterval(syncTimer);
       sub.subscription.unsubscribe();
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onOnline);
       window.removeEventListener('pagehide', onPageHide);
     };
   }, [setSession, setAuthChecked, setUsername, setUsernamePromptOpen, setAuthOpen]);

@@ -120,11 +120,14 @@ export interface GsV2State {
   xp: number;
   episodes: Record<string, GsV2EpisodeProgress>;
   revengeQueue: Record<string, GsV2RevengeItem>; // key = `${episodeId}::${cardId}`
+  /** Tombstones (`episodeId::cardId` -> cleared epoch ms) preventing cleared cards from resurrecting across devices. */
+  revengeClearedAt?: Record<string, number>;
   reports?: GsV2CardReport[];
   cardSrs?: Record<string, GsV2CardSrs>; // key = `${episodeId}::${cardId}`
   dailyCardsDate?: string; // IST YYYY-MM-DD
   dailyCardsCount?: number;
   trapsClearedToday?: number;
+  updatedAt?: number;
 }
 
 export interface GsPlanConfig {

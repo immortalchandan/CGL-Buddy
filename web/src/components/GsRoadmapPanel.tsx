@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Cloud,
   FileText,
   Flame,
   Headphones,
@@ -39,6 +40,7 @@ import {
   loadGsV2Index,
 } from '@/lib/gsV2Data';
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
+import { pullCloudProgress, pushCloudProgress } from '@/lib/cloudSync';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import {
@@ -73,6 +75,9 @@ export function GsRoadmapPanel() {
   const {
     gsPlan,
     gsV2,
+    syncStatus,
+    lastSyncTs,
+    session,
     setGsPlanMeta,
     toggleGsChapterDone,
     advanceGsChapterPages,
@@ -494,9 +499,42 @@ export function GsRoadmapPanel() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">GS Roadmap</h1>
-          <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Fatman 2026 · {GS_SUBJECTS.length} subjects · {plan.totalChapters} chapters · {plan.totalPages} pages
-          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            <span>
+              Fatman 2026 · {GS_SUBJECTS.length} subjects · {plan.totalChapters} chapters · {plan.totalPages} pages
+            </span>
+            {session && (
+              <button
+                type="button"
+                disabled={syncStatus === 'syncing'}
+                onClick={async () => {
+                  const ok = await pullCloudProgress();
+                  if (ok) {
+                    await pushCloudProgress(false);
+                    emitToast('GS progress synced to cloud.', 'success');
+                  } else {
+                    emitToast('Sync failed — saved locally.', 'info');
+                  }
+                }}
+                title="Click to sync GS progress across devices now"
+                className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-opacity hover:opacity-85 disabled:opacity-60"
+                style={{
+                  borderColor: syncStatus === 'error' ? 'var(--danger)' : 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: syncStatus === 'error' ? 'var(--danger)' : syncStatus === 'synced' ? 'var(--success)' : 'var(--text-muted)',
+                }}
+              >
+                <Cloud className={`h-3 w-3 ${syncStatus === 'syncing' ? 'animate-pulse' : ''}`} aria-hidden="true" />
+                {syncStatus === 'syncing'
+                  ? 'Syncing…'
+                  : syncStatus === 'error'
+                    ? 'Retry sync'
+                    : lastSyncTs
+                      ? `Synced ${new Date(lastSyncTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                      : 'Cloud sync'}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">

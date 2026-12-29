@@ -195,18 +195,22 @@ function sanitizeGsV2(raw: unknown): GsV2State | undefined {
   const dailyCardsDate = typeof r.dailyCardsDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.dailyCardsDate) ? r.dailyCardsDate : undefined;
   const dailyCardsCount = Math.max(0, Math.round(Number(r.dailyCardsCount) || 0));
   const trapsClearedToday = Math.max(0, Math.round(Number(r.trapsClearedToday) || 0));
+  const revengeClearedAt = trimTimestampMap(r.revengeClearedAt, 400);
+  const updatedAt = Math.max(0, Number(r.updatedAt) || 0);
   return {
     lang: r.lang === 'hi' ? 'hi' : 'en',
     xp,
     episodes,
     revengeQueue,
+    ...(Object.keys(revengeClearedAt).length > 0 ? { revengeClearedAt } : {}),
     ...(reports.length > 0 ? { reports } : {}),
     ...(Object.keys(cardSrs).length > 0 ? { cardSrs } : {}),
     ...(dailyCardsDate ? { dailyCardsDate, dailyCardsCount, trapsClearedToday } : {}),
+    ...(updatedAt > 0 ? { updatedAt } : {}),
   };
 }
 
-function mergeGsV2(local?: GsV2State, rem?: GsV2State): GsV2State | undefined {
+function mergeGsV2(local?: GsV2State, rem?: GsV2State, preferRemMeta = false): GsV2State | undefined {
   const l = sanitizeGsV2(local);
   const r = sanitizeGsV2(rem);
   if (!l && !r) return undefined;
@@ -229,28 +233,70 @@ function mergeGsV2(local?: GsV2State, rem?: GsV2State): GsV2State | undefined {
       updatedAt: Math.max(win.updatedAt, oth.updatedAt),
     };
   }
-  const revengeQueue: Record<string, GsV2RevengeItem> = { ...r.revengeQueue, ...l.revengeQueue };
+  const mergedClearedAt: Record<string, number> = { ...(r.revengeClearedAt ?? {}) };
+  for (const [k, ts] of Object.entries(l.revengeClearedAt ?? {})) {
+    mergedClearedAt[k] = Math.max(mergedClearedAt[k] ?? 0, ts);
+  }
+  const revengeClearedAt = trimTimestampMap(mergedClearedAt, 400);
+
+  const revengeQueue: Record<string, GsV2RevengeItem> = {};
+  const revKeys = new Set([...Object.keys(r.revengeQueue), ...Object.keys(l.revengeQueue)]);
+  for (const k of revKeys) {
+    const a = l.revengeQueue[k];
+    const b = r.revengeQueue[k];
+    const cand =
+      a && b
+        ? b.addedAt > a.addedAt
+          ? b
+          : a.addedAt > b.addedAt
+            ? a
+            : b.streakToClear >= a.streakToClear
+              ? b
+              : a
+        : (a ?? b);
+    if (!cand) continue;
+    if ((revengeClearedAt[k] ?? 0) >= (cand.addedAt || 0)) continue;
+    revengeQueue[k] = cand;
+  }
+
   const cardSrs: Record<string, GsV2CardSrs> = { ...(r.cardSrs ?? {}) };
   for (const [k, v] of Object.entries(l.cardSrs ?? {})) {
     const prev = cardSrs[k];
     if (!prev || v.lastAt >= prev.lastAt) cardSrs[k] = v;
   }
+
+  const reportMap = new Map<string, GsV2CardReport>();
+  for (const rep of [...(r.reports ?? []), ...(l.reports ?? [])]) {
+    const key = rep.id || `${rep.episodeId}::${rep.cardId}::${rep.reason}::${rep.createdAt}`;
+    reportMap.set(key, rep);
+  }
+  const reports = Array.from(reportMap.values())
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+    .slice(-50);
+
   const todayStr = getIstDateStr();
   const lToday = l.dailyCardsDate === todayStr ? l.dailyCardsCount ?? 0 : 0;
   const rToday = r.dailyCardsDate === todayStr ? r.dailyCardsCount ?? 0 : 0;
   const lTraps = l.dailyCardsDate === todayStr ? l.trapsClearedToday ?? 0 : 0;
   const rTraps = r.dailyCardsDate === todayStr ? r.trapsClearedToday ?? 0 : 0;
   const xp = Object.values(episodes).reduce((s, e) => s + (e.xpEarned || 0), 0);
+  const pickRemLang =
+    (r.updatedAt ?? 0) !== (l.updatedAt ?? 0)
+      ? (r.updatedAt ?? 0) > (l.updatedAt ?? 0)
+      : preferRemMeta;
+  const updatedAt = Math.max(l.updatedAt ?? 0, r.updatedAt ?? 0);
   return {
-    lang: l.lang,
+    lang: pickRemLang ? r.lang : l.lang,
     xp: Math.max(xp, l.xp, r.xp),
     episodes,
     revengeQueue,
-    reports: [...(r.reports ?? []), ...(l.reports ?? [])].slice(-50),
+    ...(Object.keys(revengeClearedAt).length > 0 ? { revengeClearedAt } : {}),
+    ...(reports.length > 0 ? { reports } : {}),
     ...(Object.keys(cardSrs).length > 0 ? { cardSrs } : {}),
     dailyCardsDate: todayStr,
     dailyCardsCount: Math.max(lToday, rToday),
     trapsClearedToday: Math.max(lTraps, rTraps),
+    ...(updatedAt > 0 ? { updatedAt } : {}),
   };
 }
 
@@ -606,6 +652,7 @@ export function mergeStates(
   local: LegacyCompatibleState,
   remote: Partial<LegacyCompatibleState>
 ): LegacyCompatibleState {
+  const rawRemEpoch = remote.gsResetEpoch;
   const rem = sanitizeState(remote);
   const newer = (rem._updatedAt ?? 0) >= (local._updatedAt ?? 0) ? rem : local;
 
@@ -792,10 +839,13 @@ export function mergeStates(
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
     gsPlan:
-      rem.gsResetEpoch === GS_RESET_EPOCH
+      rawRemEpoch === GS_RESET_EPOCH
         ? mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0))
         : local.gsPlan,
-    gsV2: rem.gsResetEpoch === GS_RESET_EPOCH ? mergeGsV2(local.gsV2, rem.gsV2) : local.gsV2,
+    gsV2:
+      rawRemEpoch === GS_RESET_EPOCH
+        ? mergeGsV2(local.gsV2, rem.gsV2, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0))
+        : local.gsV2,
     gsResetEpoch: GS_RESET_EPOCH,
     balancedPlan: newer.balancedPlan ?? local.balancedPlan ?? rem.balancedPlan ?? false,
     dailyHours: newer.dailyHours ?? local.dailyHours ?? rem.dailyHours ?? 4,
@@ -1481,7 +1531,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
   setGsV2Lang: (lang) => {
     const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
-    const next: GsV2State = { ...cur, lang };
+    const next: GsV2State = { ...cur, lang, updatedAt: Date.now() };
     writeLegacyPatch({ gsV2: next }, true);
     set({ gsV2: next });
   },
@@ -1503,6 +1553,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       updatedAt: now,
     };
     const nextRevenge: Record<string, GsV2RevengeItem> = { ...cur.revengeQueue };
+    const nextCleared: Record<string, number> = { ...(cur.revengeClearedAt ?? {}) };
     for (const cid of missedCardIds) {
       const k = `${episodeId}::${cid}`;
       nextRevenge[k] = { episodeId, cardId: cid, streakToClear: 0, addedAt: now };
@@ -1511,12 +1562,24 @@ export const useAppStore = create<AppStore>((set, get) => ({
       const k = `${episodeId}::${cid}`;
       const existing = nextRevenge[k];
       if (!existing) continue;
-      if (existing.streakToClear + 1 >= 2) delete nextRevenge[k];
-      else nextRevenge[k] = { ...existing, streakToClear: existing.streakToClear + 1 };
+      if (existing.streakToClear + 1 >= 2) {
+        delete nextRevenge[k];
+        nextCleared[k] = now;
+      } else {
+        nextRevenge[k] = { ...existing, streakToClear: existing.streakToClear + 1 };
+      }
     }
+    const trimmedCleared = trimTimestampMap(nextCleared, 400);
     const nextEpisodes = { ...cur.episodes, [episodeId]: nextEp };
     const nextXp = Object.values(nextEpisodes).reduce((s, e) => s + (e.xpEarned || 0), 0);
-    const nextGsV2: GsV2State = { ...cur, xp: nextXp, episodes: nextEpisodes, revengeQueue: nextRevenge };
+    const nextGsV2: GsV2State = {
+      ...cur,
+      xp: Math.max(nextXp, cur.xp + Math.max(0, Math.round(xpGain))),
+      episodes: nextEpisodes,
+      revengeQueue: nextRevenge,
+      ...(Object.keys(trimmedCleared).length > 0 ? { revengeClearedAt: trimmedCleared } : {}),
+      updatedAt: now,
+    };
 
     // Auto-mark chapter done in gsPlan once all episodes of that chapter are finished
     let nextGsPlan = get().gsPlan;
@@ -1553,28 +1616,42 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const k = `${episodeId}::${cardId}`;
     const existing = cur.revengeQueue[k];
     const nextRevenge = { ...cur.revengeQueue };
+    const nextCleared: Record<string, number> = { ...(cur.revengeClearedAt ?? {}) };
     if (correct) {
       if (existing && existing.streakToClear + 1 >= 2) {
         delete nextRevenge[k];
+        nextCleared[k] = now;
       } else if (existing) {
         nextRevenge[k] = { ...existing, streakToClear: existing.streakToClear + 1 };
       }
     } else {
       nextRevenge[k] = { episodeId, cardId, streakToClear: 0, addedAt: now };
     }
-    const nextGsV2: GsV2State = { ...cur, xp: cur.xp + (correct ? 10 : 0), revengeQueue: nextRevenge };
+    const trimmedCleared = trimTimestampMap(nextCleared, 400);
+    const nextGsV2: GsV2State = {
+      ...cur,
+      xp: cur.xp + (correct ? 10 : 0),
+      revengeQueue: nextRevenge,
+      ...(Object.keys(trimmedCleared).length > 0 ? { revengeClearedAt: trimmedCleared } : {}),
+      updatedAt: now,
+    };
     writeLegacyPatch({ gsV2: nextGsV2 }, true);
     set({ gsV2: nextGsV2 });
   },
 
   submitGsV2CardReport: (report) => {
+    const now = Date.now();
     const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
     const item: GsV2CardReport = {
       ...report,
-      id: `rpt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      createdAt: Date.now(),
+      id: `rpt_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      createdAt: now,
     };
-    const nextGsV2: GsV2State = { ...cur, reports: [...(cur.reports ?? []), item].slice(-50) };
+    const nextGsV2: GsV2State = {
+      ...cur,
+      reports: [...(cur.reports ?? []), item].slice(-50),
+      updatedAt: now,
+    };
     writeLegacyPatch({ gsV2: nextGsV2 }, true);
     set({ gsV2: nextGsV2 });
   },
@@ -1589,6 +1666,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextCardSrs = { ...(cur.cardSrs ?? {}), [k]: nextSrs };
 
     const nextRevenge = { ...cur.revengeQueue };
+    const nextCleared: Record<string, number> = { ...(cur.revengeClearedAt ?? {}) };
     const wasInRevenge = Boolean(nextRevenge[k]);
     const wasTrap = Boolean(prevSrs?.trap);
     if (!correct) {
@@ -1596,10 +1674,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
     } else if (wasInRevenge) {
       if (nextRevenge[k].streakToClear + 1 >= 2 || (ms < 4000 && !confident)) {
         delete nextRevenge[k];
+        nextCleared[k] = now;
       } else {
         nextRevenge[k] = { ...nextRevenge[k], streakToClear: nextRevenge[k].streakToClear + 1 };
       }
     }
+    const trimmedCleared = trimTimestampMap(nextCleared, 400);
 
     const clearedTrap = Boolean(correct && (wasTrap || (wasInRevenge && !nextRevenge[k])));
     const trapTriggered = Boolean(!correct && confident);
@@ -1611,10 +1691,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
       ...cur,
       xp: cur.xp + xpDelta,
       revengeQueue: nextRevenge,
+      ...(Object.keys(trimmedCleared).length > 0 ? { revengeClearedAt: trimmedCleared } : {}),
       cardSrs: nextCardSrs,
       dailyCardsDate: todayStr,
       dailyCardsCount: prevDayCnt + 1,
       trapsClearedToday: prevTrapsCnt + (clearedTrap ? 1 : 0),
+      updatedAt: now,
     };
     writeLegacyPatch({ gsV2: nextGsV2 }, true);
     set({ gsV2: nextGsV2 });
