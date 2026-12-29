@@ -39,7 +39,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import { GsEpisodePlayer } from '@/components/GsEpisodePlayer';
 
-type GsViewTab = 'today' | 'syllabus' | 'live' | 'retention';
+type GsViewTab = 'today' | 'subjects' | 'syllabus' | 'retention';
 type FilterMode = 'all' | 'pending' | 'done' | 'due' | 'notes';
 
 function retentionTone(state: GsRetentionState): { fg: string; bg: string; bar: string } {
@@ -195,7 +195,6 @@ export function GsRoadmapPanel() {
     const p = plan.config.chapters[ch.id];
     const done = Boolean(p?.done);
     const due = done && (p?.dueDate ?? '') <= todayStr;
-    if (view === 'live' && !getGsV2Chapter(v2Index, ch)) return false;
     if (filter === 'pending' && done) return false;
     if (filter === 'done' && !done) return false;
     if (filter === 'due' && !due) return false;
@@ -438,8 +437,7 @@ export function GsRoadmapPanel() {
         <div>
           <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">GS Roadmap</h1>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Fatman 2026 · {plan.totalChapters} chapters · {plan.totalPages} pages
-            {v2Index ? ` · ${v2Index.liveSummary} live` : ''}
+            Fatman 2026 · {GS_SUBJECTS.length} subjects · {plan.totalChapters} chapters · {plan.totalPages} pages
           </p>
         </div>
 
@@ -645,8 +643,8 @@ export function GsRoadmapPanel() {
           aria-label="GS roadmap view"
         >
           {([
-            ['today', "Today's Bite"],
-            ['live', `Polity Live (${liveChapters.length})`],
+            ['today', 'Today'],
+            ['subjects', `Subjects (${GS_SUBJECTS.length})`],
             ['syllabus', 'Syllabus'],
             ['retention', dueTotal + memoryLoop.revengeCount > 0 ? `Retention (${dueTotal + memoryLoop.revengeCount})` : 'Retention'],
           ] as Array<[GsViewTab, string]>).map(([id, label]) => {
@@ -673,7 +671,7 @@ export function GsRoadmapPanel() {
           })}
         </div>
 
-        {(view === 'live' || view === 'syllabus') && (
+        {(view === 'subjects' || view === 'syllabus') && (
           <div className="relative w-full sm:w-64">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
@@ -820,31 +818,120 @@ export function GsRoadmapPanel() {
 
             {plan.todayCoreBites.length === 0 && !plan.todayStaticBite && (
               <div className="px-6 py-10 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-                All reading bites done for today. Browse Polity Live or Full Syllabus to revise ahead.
+                All reading bites done for today. Open Subjects or Full Syllabus to revise ahead.
               </div>
             )}
           </div>
         </section>
       )}
 
-      {/* VIEW 2: POLITY LIVE v2 (Focused Interactive Launchpad) */}
-      {view === 'live' && (
-        <section className="studio-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
-            <div>
-              <h3 className="text-[15px] font-bold tracking-tight">
-                {v2Index?.liveSummary ?? 'Polity Live'}
-              </h3>
-              <p className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                {liveChapters.length} chapters · {v2Index?.totalEpisodes ?? 0} episodes · {v2Index?.totalSheetFacts ?? 0} cheat facts
-              </p>
-            </div>
-          </div>
-          <div className="divide-y divide-[var(--border)]">
-            {liveChapters
-              .filter((ch) => !normQ || ch.title.toLowerCase().includes(normQ) || String(ch.pageStart).includes(normQ))
-              .map(renderChapterRow)}
-          </div>
+      {/* VIEW 2: SUBJECT LIBRARY (Clean 11-Subject Card Grid — All 121 Chapters Live) */}
+      {view === 'subjects' && (
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GS_SUBJECTS.filter(
+            (s) =>
+              !normQ ||
+              s.name.toLowerCase().includes(normQ) ||
+              GS_CHAPTERS.some((c) => c.subjectId === s.id && c.title.toLowerCase().includes(normQ))
+          ).map((subj) => {
+            const chs = GS_CHAPTERS.filter((c) => c.subjectId === subj.id);
+            const liveChs = chs.map((c) => getGsV2Chapter(v2Index, c)).filter((x): x is GsV2Chapter => Boolean(x));
+            const totalEps = liveChs.reduce((acc, v2) => acc + v2.episodes.length, 0);
+            const doneEps = liveChs.reduce(
+              (acc, v2) => acc + v2.episodes.filter((ep) => epProgress[ep.id]?.completed).length,
+              0
+            );
+            const totalCards = liveChs.reduce(
+              (acc, v2) => acc + v2.episodes.reduce((a, ep) => a + ep.cards.length, 0),
+              0
+            );
+            const pct = Math.round((doneEps / Math.max(1, totalEps)) * 100);
+            const studiedSubj = chs
+              .map((c) => memoryLoop.byChapterId.get(c.id))
+              .filter((r): r is NonNullable<typeof r> => Boolean(r && r.state !== 'unseen'));
+            const avgRet =
+              studiedSubj.length > 0
+                ? Math.round(studiedSubj.reduce((s, r) => s + r.retentionPct, 0) / studiedSubj.length)
+                : null;
+            const nextCh = chs.find((c) => {
+              const v2 = getGsV2Chapter(v2Index, c);
+              return v2 && v2.episodes.some((ep) => !epProgress[ep.id]?.completed);
+            }) ?? chs[0];
+            const nextV2 = nextCh ? getGsV2Chapter(v2Index, nextCh) : null;
+            const nextEpI = nextV2 ? Math.max(0, nextV2.episodes.findIndex((ep) => !epProgress[ep.id]?.completed)) : 0;
+
+            return (
+              <div
+                key={subj.id}
+                className="studio-card relative flex flex-col justify-between gap-4 overflow-hidden p-4 pl-5 transition-colors hover:border-[var(--border-strong)]"
+              >
+                <span
+                  className="pointer-events-none absolute inset-y-4 left-0 w-[3px] rounded-r-full"
+                  style={{ backgroundColor: subj.accent }}
+                  aria-hidden="true"
+                />
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: subj.accent }}>
+                      {GS_TIER_META[subj.tier].badge}
+                    </span>
+                    <span className="font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      pp. {subj.pageStart}–{subj.pageEnd}
+                    </span>
+                  </div>
+                  <h3 className="text-[15.5px] font-bold tracking-tight">{subj.name}</h3>
+                  <p className="text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                    {chs.length} chapters · {totalEps} episodes · {totalCards} cards
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] tabular-nums">
+                      <span style={{ color: 'var(--text-muted)' }}>
+                        {doneEps}/{totalEps} episodes
+                        {avgRet !== null ? ` · ${avgRet}% mem` : ''}
+                      </span>
+                      <span className="font-semibold" style={{ color: pct === 100 ? 'var(--success)' : 'var(--text)' }}>
+                        {pct}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                      <div
+                        className="h-full rounded-full transition-[width] duration-300"
+                        style={{ width: `${pct}%`, backgroundColor: pct === 100 ? 'var(--success)' : subj.accent }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {nextCh && nextV2 && (
+                      <button
+                        type="button"
+                        onClick={() => openEpisode(nextCh, nextV2, nextEpI, false)}
+                        className="btn-cta inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-[11.5px] font-semibold"
+                      >
+                        {doneEps > 0 && doneEps < totalEps ? 'Continue' : doneEps === totalEps ? 'Revise' : 'Start'}
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenSubjects({ [subj.id]: true });
+                        setFilter('all');
+                        setQuery('');
+                        setView('syllabus');
+                      }}
+                      className="btn-subtle h-8 rounded-lg px-3 text-[11.5px] font-semibold"
+                    >
+                      Chapters
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </section>
       )}
 

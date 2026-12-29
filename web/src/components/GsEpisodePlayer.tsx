@@ -3,20 +3,28 @@ import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
+  Droplets,
   Feather,
   FileText,
   Flag,
   Flame,
   Globe,
+  Layers,
+  Leaf,
+  Mountain,
   RotateCcw,
   Scale,
   Shield,
   Sparkles,
+  Square,
+  Sun,
   Timer,
   Trophy,
+  Volume2,
   X,
   XCircle,
   Zap,
@@ -34,6 +42,8 @@ import {
   type GsV2Episode,
   deterministicShuffle,
 } from '@/lib/gsV2Data';
+import { getTtsState, isTtsSupported, speakText, stopSpeech, subscribeTts } from '@/lib/naturalTts';
+import { VoicePickerButton } from '@/components/VoicePickerButton';
 import { emitToast } from '@/components/ToastHost';
 
 interface CardOutcome {
@@ -75,19 +85,94 @@ const TILE_COLORS: Record<string, { border: string; bg: string; fg: string }> = 
   amber: { border: 'rgba(245,158,11,0.45)', bg: 'rgba(245,158,11,0.12)', fg: '#fbbf24' },
   emerald: { border: 'rgba(16,185,129,0.45)', bg: 'rgba(16,185,129,0.12)', fg: '#34d399' },
   indigo: { border: 'rgba(99,102,241,0.45)', bg: 'rgba(99,102,241,0.12)', fg: '#818cf8' },
+  violet: { border: 'rgba(139,92,246,0.45)', bg: 'rgba(139,92,246,0.12)', fg: '#a78bfa' },
   rose: { border: 'rgba(244,63,94,0.45)', bg: 'rgba(244,63,94,0.12)', fg: '#fb7185' },
 };
 
 function TileIcon({ name, color }: { name: string; color: string }) {
   const cls = 'h-4 w-4 shrink-0';
   const style = { color };
-  if (name === 'flag') return <Flag className={cls} style={style} aria-hidden="true" />;
-  if (name === 'book') return <BookOpen className={cls} style={style} aria-hidden="true" />;
-  if (name === 'feather') return <Feather className={cls} style={style} aria-hidden="true" />;
-  if (name === 'gavel' || name === 'scale') return <Scale className={cls} style={style} aria-hidden="true" />;
-  if (name === 'shield') return <Shield className={cls} style={style} aria-hidden="true" />;
-  if (name === 'globe' || name === 'passport') return <Globe className={cls} style={style} aria-hidden="true" />;
-  return <Sparkles className={cls} style={style} aria-hidden="true" />;
+  switch (name) {
+    case 'flag': return <Flag className={cls} style={style} aria-hidden="true" />;
+    case 'book': return <BookOpen className={cls} style={style} aria-hidden="true" />;
+    case 'feather': return <Feather className={cls} style={style} aria-hidden="true" />;
+    case 'gavel':
+    case 'scale': return <Scale className={cls} style={style} aria-hidden="true" />;
+    case 'shield': return <Shield className={cls} style={style} aria-hidden="true" />;
+    case 'globe':
+    case 'passport': return <Globe className={cls} style={style} aria-hidden="true" />;
+    case 'bolt': return <Zap className={cls} style={style} aria-hidden="true" />;
+    case 'calendar': return <Calendar className={cls} style={style} aria-hidden="true" />;
+    case 'flame': return <Flame className={cls} style={style} aria-hidden="true" />;
+    case 'layers': return <Layers className={cls} style={style} aria-hidden="true" />;
+    case 'leaf': return <Leaf className={cls} style={style} aria-hidden="true" />;
+    case 'mountain': return <Mountain className={cls} style={style} aria-hidden="true" />;
+    case 'sun': return <Sun className={cls} style={style} aria-hidden="true" />;
+    case 'water': return <Droplets className={cls} style={style} aria-hidden="true" />;
+    default: return <Sparkles className={cls} style={style} aria-hidden="true" />;
+  }
+}
+
+/** Converts raw scientific notation like 10^-15 or 10^15 into clean Unicode superscripts for GS notes. */
+function formatGsNote(raw: string): string {
+  const SUP: Record<string, string> = {
+    '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+    '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+    '-': '⁻', '+': '⁺',
+  };
+  return raw.replace(/\^(-?\d+)/g, (_, exp: string) =>
+    exp.split('').map((ch) => SUP[ch] ?? ch).join('')
+  );
+}
+
+/** Splits dense GS cheat-sheet values cleanly into scannable bullet points when separated by ` | ` or `(1) ... (2) ...`. */
+function splitReadablePoints(raw: string): string[] | null {
+  if (raw.includes(' | ')) {
+    const parts = raw.split(' | ').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 1) return parts;
+  }
+  const numMatches = raw.match(/\(\d+\)\s+/g);
+  if (numMatches && numMatches.length >= 2) {
+    const parts = raw.split(/(?=\(\d+\)\s+)/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2) return parts;
+  }
+  return null;
+}
+
+function SpeakPill({
+  speakKey,
+  text,
+  lang,
+  label = 'Listen',
+}: {
+  speakKey: string;
+  text: string;
+  lang: 'en' | 'hi';
+  label?: string;
+}) {
+  const [tts, setTts] = useState(getTtsState);
+  useEffect(() => subscribeTts(() => setTts(getTtsState())), []);
+  if (!isTtsSupported()) return null;
+  const active = tts.speaking && tts.activeKey === speakKey;
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        speakText(text, { key: speakKey, lang, mode: 'prose' });
+      }}
+      aria-label={active ? 'Stop narration' : label}
+      className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-[10.5px] font-semibold transition-colors"
+      style={{
+        borderColor: active ? 'var(--accent)' : 'var(--border)',
+        backgroundColor: active ? 'var(--accent-bg)' : 'var(--surface-2)',
+        color: active ? 'var(--accent)' : 'var(--text-secondary)',
+      }}
+    >
+      {active ? <Square className="h-2.5 w-2.5 fill-current" aria-hidden="true" /> : <Volume2 className="h-3 w-3" aria-hidden="true" />}
+      <span>{active ? 'Stop' : label}</span>
+    </button>
+  );
 }
 
 /* ===========================
@@ -111,6 +196,10 @@ function LearnCardView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allFlipped]);
 
+  const fullStoryText = `${lang === 'hi' ? card.headline_hi : card.headline_en}. ${card.tiles
+    .map((t) => `${t.front}. ${lang === 'hi' ? t.back_hi : t.back_en}`)
+    .join(' ')}`;
+
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
@@ -118,9 +207,12 @@ function LearnCardView({
           <h3 className="text-[16px] font-bold leading-snug tracking-tight sm:text-[18px]">
             {lang === 'hi' ? card.headline_hi : card.headline_en}
           </h3>
-          <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-            Tap each point to read the story
-          </p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              Tap each point to read the story
+            </p>
+            <SpeakPill speakKey={`learn-${card.id}-all`} text={fullStoryText} lang={lang} label="Listen all" />
+          </div>
         </div>
         <span
           className="shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
@@ -138,13 +230,11 @@ function LearnCardView({
         {card.tiles.map((t, i) => {
           const isOpen = Boolean(flipped[i]);
           const palette = TILE_COLORS[t.color] ?? TILE_COLORS.sky;
+          const bodyText = lang === 'hi' ? t.back_hi : t.back_en;
           return (
-            <button
+            <div
               key={i}
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => setFlipped((p) => ({ ...p, [i]: !p[i] }))}
-              className="relative w-full overflow-hidden rounded-xl border p-4 text-left transition-colors"
+              className="relative w-full overflow-hidden rounded-xl border transition-colors"
               style={{
                 borderColor: isOpen ? 'var(--border-strong)' : 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -157,58 +247,70 @@ function LearnCardView({
                   aria-hidden="true"
                 />
               )}
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-1 items-start gap-3">
-                  <span
-                    className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-                    style={{ backgroundColor: palette.bg, border: `1px solid ${palette.border}` }}
-                  >
-                    <TileIcon name={t.icon} color={palette.fg} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-semibold leading-snug tracking-tight" style={{ color: 'var(--text)' }}>
-                      {t.front}
-                    </div>
-                    <div className="mt-0.5 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
-                      {t.cue}
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setFlipped((p) => ({ ...p, [i]: !p[i] }))}
+                className="w-full p-4 text-left"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <span
+                      className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                      style={{ backgroundColor: palette.bg, border: `1px solid ${palette.border}` }}
+                    >
+                      <TileIcon name={t.icon} color={palette.fg} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[14px] font-semibold leading-snug tracking-tight" style={{ color: 'var(--text)' }}>
+                        {t.front}
+                      </div>
+                      <div className="mt-0.5 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+                        {formatGsNote(t.cue)}
+                      </div>
                     </div>
                   </div>
+                  <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                    {t.pyq && (
+                      <span
+                        className="hidden rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums sm:inline"
+                        style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                      >
+                        {t.pyq}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      style={{ color: isOpen ? palette.fg : 'var(--text-muted)' }}
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 pt-0.5">
-                  {t.pyq && (
+                {t.pyq && (
+                  <div className="mt-2 pl-10 sm:hidden">
                     <span
-                      className="hidden rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums sm:inline"
+                      className="inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
                       style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                     >
                       {t.pyq}
                     </span>
-                  )}
-                  <ChevronDown
-                    className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                    style={{ color: isOpen ? palette.fg : 'var(--text-muted)' }}
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-              {t.pyq && (
-                <div className="mt-2 pl-10 sm:hidden">
-                  <span
-                    className="inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
-                    style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-                  >
-                    {t.pyq}
-                  </span>
-                </div>
-              )}
+                  </div>
+                )}
+              </button>
               {isOpen && (
                 <div
-                  className="ml-10 mt-3 border-t pt-3 text-[13.5px] leading-[1.68]"
-                  style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  className="mx-4 mb-4 ml-14 border-t pt-3"
+                  style={{ borderColor: 'var(--border)' }}
                 >
-                  {lang === 'hi' ? t.back_hi : t.back_en}
+                  <p className="max-w-[64ch] text-[13.5px] leading-[1.7]" style={{ color: 'var(--text-secondary)' }}>
+                    {formatGsNote(bodyText)}
+                  </p>
+                  <div className="mt-2.5 flex items-center justify-end">
+                    <SpeakPill speakKey={`tile-${card.id}-${i}`} text={`${t.front}. ${bodyText}`} lang={lang} label="Listen" />
+                  </div>
                 </div>
               )}
-            </button>
+            </div>
           );
         })}
       </div>
@@ -912,22 +1014,16 @@ export function GsEpisodePlayer({
   const [reportReason, setReportReason] = useState('Wrong Fact');
   const [reportNote, setReportNote] = useState('');
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (reportOpen) setReportOpen(false);
-        else if (sheetOpen) setSheetOpen(false);
-        else onClose();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [reportOpen, sheetOpen, onClose]);
-
   const curItem = deck[idx];
   const curCard = curItem?.card;
   const curOutcome = curCard ? outcomes[curCard.id] : undefined;
   const canAdvance = Boolean(curOutcome?.done);
+
+  // Stop any active narration when changing cards, toggling sheet, or closing player
+  useEffect(() => {
+    stopSpeech();
+    return () => stopSpeech();
+  }, [idx, sheetOpen, finished]);
 
   const markOutcome = (cardId: string, missed: boolean) => {
     setOutcomes((prev) => {
@@ -959,6 +1055,26 @@ export function GsEpisodePlayer({
       onComplete({ xpGain, missedCardIds: missedIds, passedCardIds: passedIds });
     }
   };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (e.key === 'Escape') {
+        if (reportOpen) setReportOpen(false);
+        else if (sheetOpen) setSheetOpen(false);
+        else onClose();
+        return;
+      }
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if ((e.key === 'Enter' || e.key === 'ArrowRight') && !finished && !sheetOpen && !reportOpen && canAdvance) {
+        e.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reportOpen, sheetOpen, onClose, finished, canAdvance, idx]);
 
   const sheetRows = useMemo(
     () =>
@@ -1031,6 +1147,7 @@ export function GsEpisodePlayer({
                   HI
                 </button>
               </div>
+              <VoicePickerButton lang={lang} compact />
               {!revengeMode && (
                 <button
                   type="button"
@@ -1100,35 +1217,55 @@ export function GsEpisodePlayer({
                   </button>
                 </div>
               </div>
+              {episode.takeaway && !revengeMode && (
+                <div
+                  className="rounded-xl border px-3.5 py-2.5 text-[12px] leading-relaxed"
+                  style={{
+                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--surface-2)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <span className="font-semibold" style={{ color: 'var(--text)' }}>Key takeaway: </span>
+                  {episode.takeaway}
+                </div>
+              )}
               <div className="divide-y divide-[var(--border)] rounded-xl border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                 {sheetRows.map((row, i) => {
-                  const parts = row.val.includes(' | ') ? row.val.split(' | ').map((s) => s.trim()).filter(Boolean) : null;
+                  const parts = splitReadablePoints(row.val);
                   return (
                     <div
                       key={i}
-                      className="grid grid-cols-1 gap-1.5 px-4 py-3.5 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-4"
+                      className="grid grid-cols-1 gap-2 px-4 py-3.5 sm:grid-cols-[190px_1fr] sm:items-start sm:gap-4"
                     >
-                      <div className="text-[12px] font-semibold leading-snug" style={{ color: 'var(--accent)' }}>
-                        {row.key}
-                      </div>
-                      {parts ? (
-                        <ul className="space-y-1 text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
-                          {parts.map((pt, pi) => (
-                            <li key={pi} className="flex items-start gap-2">
-                              <span
-                                className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full"
-                                style={{ backgroundColor: 'var(--text-muted)' }}
-                                aria-hidden="true"
-                              />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
-                          {row.val}
+                      <div className="flex items-start justify-between gap-2 sm:block">
+                        <div className="text-[12px] font-semibold leading-snug" style={{ color: 'var(--accent)' }}>
+                          {row.key}
                         </div>
-                      )}
+                      </div>
+                      <div className="min-w-0 space-y-2">
+                        {parts ? (
+                          <ul className="space-y-1.5 text-[13px] leading-[1.65]" style={{ color: 'var(--text)' }}>
+                            {parts.map((pt, pi) => (
+                              <li key={pi} className="flex items-start gap-2">
+                                <span
+                                  className="mt-[0.58em] h-1 w-1 shrink-0 rounded-full"
+                                  style={{ backgroundColor: 'var(--accent)' }}
+                                  aria-hidden="true"
+                                />
+                                <span className="max-w-[66ch]">{formatGsNote(pt)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="max-w-[66ch] text-[13px] leading-[1.68]" style={{ color: 'var(--text)' }}>
+                            {formatGsNote(row.val)}
+                          </div>
+                        )}
+                        <div className="flex justify-end">
+                          <SpeakPill speakKey={`sheet-${chapter.id}-${i}`} text={`${row.key}. ${row.val}`} lang={lang} label="Listen" />
+                        </div>
+                      </div>
                     </div>
                   );
                 })}
@@ -1175,6 +1312,7 @@ export function GsEpisodePlayer({
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>To Revenge</div>
                 </div>
               </div>
+              <VoicePickerButton lang={lang} compact />
               {!revengeMode && (
                 <div className="rounded-xl border px-4 py-2.5 text-xs" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                   Auto Spaced Recall scheduled: <strong style={{ color: 'var(--text)' }}>Day 0 → 1 → 3 → 7 → 21</strong>

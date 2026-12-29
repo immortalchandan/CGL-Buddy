@@ -90,10 +90,10 @@ export default defineConfig({
             urlPattern: /\/data\/.*\.json(?:\?.*)?$/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'cgl-buddy-static-v4',
+              cacheName: 'cgl-buddy-static-v5',
               networkTimeoutSeconds: 3,
               expiration: {
-                maxEntries: 20,
+                maxEntries: 40,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

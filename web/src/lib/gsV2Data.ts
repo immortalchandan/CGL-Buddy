@@ -5,16 +5,25 @@ import type { GsChapterDef } from '@/lib/gsPlan';
 // ============================================================================
 
 export type GsV2Icon =
-  | 'spark'
-  | 'flag'
+  | 'amber'
+  | 'bolt'
   | 'book'
+  | 'calendar'
+  | 'feather'
+  | 'flag'
+  | 'flame'
   | 'gavel'
+  | 'globe'
+  | 'layers'
+  | 'leaf'
+  | 'mountain'
+  | 'passport'
   | 'scale'
   | 'shield'
-  | 'globe'
-  | 'passport'
-  | 'feather';
-export type GsV2Color = 'sky' | 'amber' | 'emerald' | 'indigo' | 'rose';
+  | 'spark'
+  | 'sun'
+  | 'water';
+export type GsV2Color = 'sky' | 'amber' | 'emerald' | 'indigo' | 'violet' | 'rose';
 
 export interface GsLearnTile {
   icon: GsV2Icon | string;
@@ -145,12 +154,8 @@ interface RawV2Batch {
   chapters: GsV2Chapter[];
 }
 
-/** Add new batch JSON filenames here as more chapters arrive! */
-const GS_V2_BATCH_FILES: ReadonlyArray<string> = [
-  './data/gs_v2_polity_batch1_ch1_to_5.json',
-  './data/gs_v2_polity_batch2_ch6_to_12.json',
-  './data/gs_v2_polity_batch3_ch13_to_19.json',
-];
+/** Complete 11-subject, 121-chapter beginner-first GS v2 library (single fast bundle). */
+const GS_V2_BATCH_FILES: ReadonlyArray<string> = ['./data/gs_v2_complete.json'];
 
 /** Recall stages: Day 0 -> Day 1 -> Day 3 -> Day 7 -> Day 21 */
 export const GS_V2_RECALL_DAYS: ReadonlyArray<number> = [1, 3, 7, 21, 30];
@@ -210,19 +215,25 @@ export async function loadGsV2Index(): Promise<GsV2Index> {
       }
     }
 
-    // Build human-readable summary of live chapters (e.g., "Polity Ch 1–12")
+    // Clean human-readable summary of live library
     const bySubj = new Map<string, number[]>();
     for (const ch of chaptersById.values()) {
       const arr = bySubj.get(ch.subject_slug) ?? [];
       arr.push(ch.chapter_no);
       bySubj.set(ch.subject_slug, arr);
     }
-    const parts: string[] = [];
-    for (const [slug, nums] of bySubj.entries()) {
-      nums.sort((a, b) => a - b);
-      const name = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-      const range = nums.length === 1 ? `Ch ${nums[0]}` : `Ch ${nums[0]}–${nums[nums.length - 1]}`;
-      parts.push(`${name} ${range}`);
+    let liveSummary = 'No modules yet';
+    if (bySubj.size >= 4) {
+      liveSummary = `${bySubj.size} subjects · ${chaptersById.size} chapters`;
+    } else if (bySubj.size > 0) {
+      const parts: string[] = [];
+      for (const [slug, nums] of bySubj.entries()) {
+        nums.sort((a, b) => a - b);
+        const name = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+        const range = nums.length === 1 ? `Ch ${nums[0]}` : `Ch ${nums[0]}–${nums[nums.length - 1]}`;
+        parts.push(`${name} ${range}`);
+      }
+      liveSummary = parts.join(' · ');
     }
 
     const idx: GsV2Index = {
@@ -233,7 +244,7 @@ export async function loadGsV2Index(): Promise<GsV2Index> {
       totalEpisodes: episodesById.size,
       totalCards: cardsByKey.size,
       totalSheetFacts,
-      liveSummary: parts.join(' · ') || 'No modules yet',
+      liveSummary,
     };
     cachedIndex = idx;
     inflight = null;

@@ -30,17 +30,11 @@ async function loadVocab(): Promise<VocabItem[]> {
   return (await r.json()) as VocabItem[];
 }
 
+import { speakText, stopSpeech } from '@/lib/naturalTts';
+import { VoicePickerButton } from '@/components/VoicePickerButton';
+
 function speakWord(word: string, rate = 0.92) {
-  if (!('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(word);
-    u.lang = 'en-IN';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
-  } catch {
-    // ignore
-  }
+  speakText(word, { key: `ows-${word}`, lang: 'en', mode: 'word', rate });
 }
 
 export function OwsPage() {
@@ -68,11 +62,7 @@ export function OwsPage() {
   // Stop any queued pronunciation immediately when leaving OWS
   useEffect(() => {
     return () => {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
+      stopSpeech();
     };
   }, []);
 
@@ -511,6 +501,7 @@ export function OwsPage() {
                       >
                         {speechRate === 0.75 ? '0.75×' : '1×'}
                       </button>
+                      <VoicePickerButton lang="en" compact />
                     </div>
                     <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       ({currentCard[2]})
@@ -609,6 +600,7 @@ export function OwsPage() {
                   >
                     <Volume2 className="h-4 w-4" aria-hidden="true" />
                   </button>
+                  <VoicePickerButton lang="en" compact />
                 </div>
               </div>
 
