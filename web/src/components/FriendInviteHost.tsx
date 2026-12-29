@@ -5,6 +5,7 @@ import { PenTool, UserPlus, X } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import { pushCloudProgress } from '@/lib/cloudSync';
 import {
+  ROADMAP_RIVALS_BOOK,
   inboxTopic,
   onlineLobbyTopic,
   sendFriendReply,
@@ -17,7 +18,7 @@ import {
 import { computeQuantPlan } from '@/lib/quantPlan';
 import { supabase } from '@/lib/supabase';
 import { getIstDateStr } from '@/lib/types';
-import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
+import { useAppStore } from '@/store/useAppStore';
 
 const INVITE_TTL_MS = 60_000;
 
@@ -37,9 +38,6 @@ export function FriendInviteHost() {
   const solvedById = useAppStore((s) => s.solvedById);
   const patternStats = useAppStore((s) => s.patternStats);
   const mockHistory = useAppStore((s) => s.mockHistory);
-  const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
-  const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
-  const dailyActivity = useAppStore((s) => s.dailyActivity);
   const setOnlineMap = useOnlineFriendsStore((s) => s.setOnlineMap);
   const upsertPulse = useOnlineFriendsStore((s) => s.upsertPulse);
 
@@ -69,14 +67,12 @@ export function FriendInviteHost() {
     return {
       userId: session.userId,
       name: displayName,
+      book: ROADMAP_RIVALS_BOOK,
       activeChapter: active?.topic ?? 'All Mastered',
       chSolved: active?.solvedQs ?? 0,
       chTotal: active?.totalQs ?? 0,
       chPct: active?.pct ?? 100,
-      todaySolved: computeTrueTodaySolved(
-        { todaySolvedDate, todaySolvedCount, dailyActivity, solvedById },
-        todayStr
-      ),
+      todaySolved: plan.todaySolvedQs,
       totalSolved: totalQuantSolved,
       masteredCount: plan.masteredCount,
       streak: streak || 0,
@@ -93,9 +89,6 @@ export function FriendInviteHost() {
     solvedById,
     patternStats,
     mockHistory,
-    todaySolvedDate,
-    todaySolvedCount,
-    dailyActivity,
   ]);
   const myPulseRef = useRef<OnlineFriendEntry | null>(myPulse);
   myPulseRef.current = myPulse;
@@ -129,6 +122,7 @@ export function FriendInviteHost() {
     const toPulse = (item: Partial<OnlineFriendEntry>, fallbackId: string): OnlineFriendEntry => ({
       userId: item.userId || fallbackId,
       name: String(item.name || 'Friend').slice(0, 24),
+      book: typeof item.book === 'string' && item.book.trim() ? item.book.trim().slice(0, 24) : undefined,
       activeChapter: item.activeChapter ? String(item.activeChapter).slice(0, 48) : undefined,
       chSolved: Number.isFinite(Number(item.chSolved)) ? Number(item.chSolved) : undefined,
       chTotal: Number.isFinite(Number(item.chTotal)) ? Number(item.chTotal) : undefined,
@@ -275,6 +269,7 @@ export function FriendInviteHost() {
     return () => window.clearTimeout(t);
   }, [
     myPulse?.name,
+    myPulse?.book,
     myPulse?.activeChapter,
     myPulse?.chSolved,
     myPulse?.chTotal,

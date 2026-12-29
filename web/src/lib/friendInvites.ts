@@ -5,6 +5,8 @@ import { sanitizeRoomCode } from '@/lib/whiteboardSync';
 export interface OnlineFriendEntry {
   userId: string;
   name: string;
+  /** Identifies which roadmap bank produced these metrics ('pyq2526'). */
+  book?: string;
   activeChapter?: string;
   chSolved?: number;
   chTotal?: number;
@@ -35,7 +37,8 @@ export interface FriendRequestPayload {
 
 export type StudyNudgeKind = 'fire' | 'catchup' | 'gg';
 
-const PULSE_CACHE_KEY = 'cgl_peer_pulses_v1';
+export const ROADMAP_RIVALS_BOOK = 'pyq2526';
+const PULSE_CACHE_KEY = 'cgl_peer_pulses_v2_pyq2526';
 const PULSE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function sanitizePulseEntry(raw: unknown): OnlineFriendEntry | null {
@@ -50,6 +53,7 @@ function sanitizePulseEntry(raw: unknown): OnlineFriendEntry | null {
   return {
     userId: userId.slice(0, 80),
     name: typeof v.name === 'string' && v.name.trim() ? v.name.trim().slice(0, 24) : 'Friend',
+    book: typeof v.book === 'string' && v.book.trim() ? v.book.trim().slice(0, 24) : undefined,
     activeChapter: typeof v.activeChapter === 'string' && v.activeChapter.trim() ? v.activeChapter.trim().slice(0, 48) : undefined,
     chSolved: num(v.chSolved),
     chTotal: num(v.chTotal),
@@ -110,7 +114,13 @@ export const useOnlineFriendsStore = create<OnlineFriendsStore>((set, get) => ({
     let changed = false;
     for (const [k, v] of Object.entries(onlineById)) {
       const prev = merged[k];
-      if (!prev || (Number(v.ts) || 0) >= (Number(prev.ts) || 0) || (v.chSolved ?? 0) !== (prev.chSolved ?? 0) || (v.todaySolved ?? 0) !== (prev.todaySolved ?? 0)) {
+      if (
+        !prev ||
+        (Number(v.ts) || 0) >= (Number(prev.ts) || 0) ||
+        (v.book ?? '') !== (prev.book ?? '') ||
+        (v.chSolved ?? 0) !== (prev.chSolved ?? 0) ||
+        (v.todaySolved ?? 0) !== (prev.todaySolved ?? 0)
+      ) {
         merged[k] = v;
         changed = true;
       }

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Crown, Flame, PenTool, Star, UserPlus, Users } from 'lucide-react';
 import { emitToast } from '@/components/ToastHost';
 import {
+  ROADMAP_RIVALS_BOOK,
   sendFriendRequest,
   sendStudyNudge,
   sendWhiteboardInvite,
@@ -10,9 +11,8 @@ import {
   type OnlineFriendEntry,
 } from '@/lib/friendInvites';
 import type { ComputedQuantPlan } from '@/lib/quantPlan';
-import { getIstDateStr } from '@/lib/types';
 import { generateRoomCode } from '@/lib/whiteboardSync';
-import { computeTrueTodaySolved, useAppStore } from '@/store/useAppStore';
+import { useAppStore } from '@/store/useAppStore';
 
 const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: number }> = [];
 
@@ -59,10 +59,6 @@ export function RoadmapRivalsCard({
   const session = useAppStore((s) => s.session);
   const hunterName = useAppStore((s) => s.hunterName);
   const streak = useAppStore((s) => s.streak);
-  const todaySolvedDate = useAppStore((s) => s.todaySolvedDate);
-  const todaySolvedCount = useAppStore((s) => s.todaySolvedCount);
-  const dailyActivity = useAppStore((s) => s.dailyActivity);
-  const solvedById = useAppStore((s) => s.solvedById);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
   const favoriteFriends = favoriteFriendsRaw ?? EMPTY_FRIENDS;
   const removeFavoriteFriend = useAppStore((s) => s.removeFavoriteFriend);
@@ -71,11 +67,6 @@ export function RoadmapRivalsCard({
   const onlineById = useOnlineFriendsStore((s) => s.onlineById);
   const knownPulsesById = useOnlineFriendsStore((s) => s.knownPulsesById);
 
-  const todayStr = getIstDateStr();
-  const myToday = useMemo(
-    () => computeTrueTodaySolved({ todaySolvedDate, todaySolvedCount, dailyActivity, solvedById }, todayStr),
-    [todaySolvedDate, todaySolvedCount, dailyActivity, solvedById, todayStr]
-  );
   const active = plan.activeChapter;
   const myTotalQuant = useMemo(
     () => plan.allChapters.reduce((sum, c) => sum + c.solvedQs, 0),
@@ -85,11 +76,12 @@ export function RoadmapRivalsCard({
   const myRow: OnlineFriendEntry = {
     userId: session?.userId ?? 'me',
     name: hunterName && hunterName !== 'Aspirant' ? hunterName : 'You',
+    book: ROADMAP_RIVALS_BOOK,
     activeChapter: active?.topic ?? 'All Mastered',
     chSolved: active?.solvedQs ?? 0,
     chTotal: active?.totalQs ?? 0,
     chPct: active?.pct ?? 100,
-    todaySolved: myToday,
+    todaySolved: plan.todaySolvedQs,
     totalSolved: myTotalQuant,
     masteredCount: plan.masteredCount,
     streak: streak || 0,
@@ -102,6 +94,10 @@ export function RoadmapRivalsCard({
     );
     const all = [myRow, ...others];
     all.sort((a, b) => {
+      // Keep 25-26 PYQ entries ahead of legacy un-migrated peers so apples-to-oranges totals never misrank
+      const aMatch = a.book === ROADMAP_RIVALS_BOOK ? 1 : 0;
+      const bMatch = b.book === ROADMAP_RIVALS_BOOK ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
       if (sortBy === 'today') return (b.todaySolved ?? 0) - (a.todaySolved ?? 0);
       if (sortBy === 'streak') return (b.streak ?? 0) - (a.streak ?? 0);
       // chapter progress race
@@ -126,30 +122,36 @@ export function RoadmapRivalsCard({
   }, [compact, rows, myRow]);
 
   const others = rows.filter((r) => r.userId !== myRow.userId);
+  const comparableOthers = others.filter((r) => r.book === ROADMAP_RIVALS_BOOK);
   const maxVal = Math.max(
     1,
-    ...rows.map((r) =>
-      sortBy === 'today' ? r.todaySolved ?? 0 : sortBy === 'streak' ? r.streak ?? 0 : r.chPct ?? 0
-    )
+    ...rows
+      .filter((r) => r.book === ROADMAP_RIVALS_BOOK)
+      .map((r) =>
+        sortBy === 'today' ? r.todaySolved ?? 0 : sortBy === 'streak' ? r.streak ?? 0 : r.chPct ?? 0
+      )
   );
 
   const motivationLine = useMemo(() => {
     if (others.length === 0) {
       return session
-        ? 'Live progress appears automatically as friends open CGL-Buddy.'
-        : 'Sign in to see live chapter progress alongside other aspirants.';
+        ? 'Live 25-26 PYQ progress appears automatically as friends open CGL-Buddy.'
+        : 'Sign in to see live 25-26 PYQ progress alongside other aspirants.';
+    }
+    if (comparableOthers.length === 0) {
+      return 'Friends are still on the older book — they sync automatically after refreshing.';
     }
     const metricOf = (r: OnlineFriendEntry) =>
       sortBy === 'today' ? r.todaySolved ?? 0 : sortBy === 'streak' ? r.streak ?? 0 : r.chSolved ?? 0;
     const unit = sortBy === 'streak' ? 'd' : 'Qs';
     const myVal = metricOf(myRow);
-    const topOther = [...others].sort((a, b) => metricOf(b) - metricOf(a))[0];
+    const topOther = [...comparableOthers].sort((a, b) => metricOf(b) - metricOf(a))[0];
     const topVal = metricOf(topOther);
     const diff = myVal - topVal;
     if (diff > 0) return `Leading ${topOther.name} by +${diff} ${unit} — keep setting the pace!`;
     if (diff < 0) return `${topOther.name} is ${Math.abs(diff)} ${unit} ahead — one focused sprint closes it!`;
     return `Tied with ${topOther.name} (${myVal} ${unit}) — take the lead next!`;
-  }, [others, sortBy, myRow, session]);
+  }, [others.length, comparableOthers, sortBy, myRow, session]);
 
   const favSet = new Set((Array.isArray(favoriteFriends) ? favoriteFriends : EMPTY_FRIENDS).map((f) => f.userId));
   const myDisplayName =
@@ -163,9 +165,15 @@ export function RoadmapRivalsCard({
         }`}
       >
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Users className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
             <h2 className={compact ? 'text-[14px] font-bold' : 'text-[15px] font-bold'}>Roadmap Rivals</h2>
+            <span
+              className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+              style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+            >
+              25-26 PYQ
+            </span>
             {Object.keys(onlineById).length > 1 && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -223,14 +231,17 @@ export function RoadmapRivalsCard({
           const isMe = r.userId === myRow.userId;
           const isOnline = isMe || Boolean(onlineById[r.userId]);
           const isFav = favSet.has(r.userId);
-          const rawBarPct =
-            sortBy === 'chapter'
+          const isLegacyPeer = !isMe && r.book !== ROADMAP_RIVALS_BOOK;
+          const rawBarPct = isLegacyPeer
+            ? 0
+            : sortBy === 'chapter'
               ? Number(r.chPct) || 0
               : Math.round(((Number(sortBy === 'today' ? r.todaySolved : r.streak) || 0) / maxVal) * 100);
           const barPct = Number.isFinite(rawBarPct) ? Math.min(100, Math.max(0, rawBarPct)) : 0;
 
-          const primaryStat =
-            sortBy === 'today'
+          const primaryStat = isLegacyPeer
+            ? 'Old book'
+            : sortBy === 'today'
               ? `${r.todaySolved ?? 0} Qs today`
               : sortBy === 'streak'
                 ? `${r.streak ?? 0}d streak`
@@ -269,12 +280,12 @@ export function RoadmapRivalsCard({
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-[11px] tabular-nums">
-                    <span className="font-bold" style={{ color: isMe ? 'var(--accent)' : 'var(--text)' }}>
+                    <span className="font-bold" style={{ color: isLegacyPeer ? 'var(--text-muted)' : isMe ? 'var(--accent)' : 'var(--text)' }}>
                       {primaryStat}
                     </span>
-                    {!compact && (
+                    {!compact && !isLegacyPeer && (
                       <span className="hidden text-[10px] sm:inline" style={{ color: 'var(--text-muted)' }}>
-                        · {r.masteredCount ?? 0}/26 ch · {r.totalSolved ?? 0} total
+                        · {r.masteredCount ?? 0}/{plan.totalChapters} ch · {r.totalSolved ?? 0}/{plan.totalQs.toLocaleString('en-IN')} Qs
                       </span>
                     )}
                   </div>
