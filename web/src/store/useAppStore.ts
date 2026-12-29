@@ -672,6 +672,7 @@ interface AppStore extends LegacyCompatibleState {
   authOpen: boolean;
   usernamePromptOpen: boolean;
   session: AuthSessionInfo | null;
+  authChecked: boolean;
   syncStatus: CloudSyncStatus;
   lastSyncTs: number | null;
   setTheme: (theme: ThemeMode) => void;
@@ -693,6 +694,7 @@ interface AppStore extends LegacyCompatibleState {
   setAuthOpen: (open: boolean) => void;
   setUsernamePromptOpen: (open: boolean) => void;
   setSession: (session: AuthSessionInfo | null) => void;
+  setAuthChecked: (checked: boolean) => void;
   setSyncMeta: (status: CloudSyncStatus, ts?: number | null) => void;
   applyMergedState: (merged: LegacyCompatibleState) => void;
   getSerializableState: () => LegacyCompatibleState;
@@ -790,6 +792,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   authOpen: false,
   usernamePromptOpen: false,
   session: null,
+  authChecked: false,
   syncStatus: 'idle',
   lastSyncTs: null,
 
@@ -901,6 +904,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setAuthOpen: (authOpen) => set({ authOpen }),
   setUsernamePromptOpen: (usernamePromptOpen) => set({ usernamePromptOpen }),
   setSession: (session) => set({ session }),
+  setAuthChecked: (authChecked) => set({ authChecked }),
   setSyncMeta: (syncStatus, ts) =>
     set((s) => ({ syncStatus, lastSyncTs: ts !== undefined ? ts : s.lastSyncTs })),
 

@@ -4,7 +4,7 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { supabase } from '@/lib/supabase';
 import { pullCloudProgress, pushCloudProgress, resetCloudSyncGuard } from '@/lib/cloudSync';
 import { forceRefreshApp, formatBuildLabel } from '@/lib/appRefresh';
-import { registerCloudPushHandler, useAppStore } from '@/store/useAppStore';
+import { useAppStore } from '@/store/useAppStore';
 
 export function AuthModal() {
   const {
@@ -34,67 +34,7 @@ export function AuthModal() {
   };
   const isOnline = useOnlineStatus();
 
-  // Sync Supabase auth session once + prompt existing users missing username + pull cloud save
-  useEffect(() => {
-    let mounted = true;
-    registerCloudPushHandler(() => {
-      void pushCloudProgress(true);
-    });
-
-    async function hydrateSession() {
-      const { data } = await supabase.auth.getSession();
-      if (!mounted) return;
-      const u = data.session?.user;
-      if (u?.email) {
-        setSession({ userId: u.id, email: u.email });
-        void pullCloudProgress();
-        const metaName = String(u.user_metadata?.display_name ?? '').trim();
-        const curName = useAppStore.getState().hunterName;
-        if (metaName.length >= 2) {
-          setUsername(metaName);
-        } else if (!curName || curName === 'Aspirant') {
-          if (sessionStorage.getItem('cgl_v2_uname_prompted') !== '1') {
-            sessionStorage.setItem('cgl_v2_uname_prompted', '1');
-            setUsernamePromptOpen(true);
-          }
-        }
-      }
-    }
-    hydrateSession();
-
-    const { data: sub } = supabase.auth.onAuthStateChange((ev, next) => {
-      const u = next?.user;
-      if (u?.email) {
-        setSession({ userId: u.id, email: u.email });
-        if (ev === 'SIGNED_IN') void pullCloudProgress();
-      } else {
-        resetCloudSyncGuard();
-        setSession(null);
-      }
-    });
-
-    const onVis = () => {
-      if (!useAppStore.getState().session) return;
-      if (document.visibilityState === 'visible') {
-        void pullCloudProgress();
-      } else {
-        // Flush any unsaved progress before iPhone Safari / Android suspends tab
-        void pushCloudProgress(true);
-      }
-    };
-    const onPageHide = () => {
-      if (useAppStore.getState().session) void pushCloudProgress(true);
-    };
-    document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('pagehide', onPageHide);
-
-    return () => {
-      mounted = false;
-      sub.subscription.unsubscribe();
-      document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('pagehide', onPageHide);
-    };
-  }, [setSession, setUsername, setUsernamePromptOpen]);
+  // Auth session hydration & server JWT verification live in AuthGate (wraps entire app).
 
   const wasModalOpenRef = useRef(false);
   useEffect(() => {
@@ -203,8 +143,9 @@ export function AuthModal() {
     await supabase.auth.signOut();
     setBusy(false);
     resetCloudSyncGuard();
+    setAuthOpen(false);
+    setUsernamePromptOpen(false);
     setSession(null);
-    setStatus('Signed out.');
   }
 
   async function handleManualSync() {

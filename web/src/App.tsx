@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
+import { AuthGate } from '@/components/AuthGate';
 import { AuthModal } from '@/components/AuthModal';
 import { FriendInviteHost } from '@/components/FriendInviteHost';
 import { UpdateBanner } from '@/components/UpdateBanner';
@@ -46,24 +47,26 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <ErrorBoundary>
         <HashRouter>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
-              <Route element={<Layout />}>
-                <Route index element={<Dashboard />} />
-                <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />
-                <Route path="mocks" element={<Suspense fallback={<RouteFallback />}><Mocks /></Suspense>} />
-                <Route path="speed" element={<Suspense fallback={<RouteFallback />}><SpeedPage /></Suspense>} />
-                <Route path="vault" element={<Suspense fallback={<RouteFallback />}><VaultPage /></Suspense>} />
-                <Route path="mistakes" element={<Suspense fallback={<RouteFallback />}><MistakesPage /></Suspense>} />
-                <Route path="ows" element={<Suspense fallback={<RouteFallback />}><OwsPage /></Suspense>} />
-                <Route path="quant-plan" element={<Suspense fallback={<RouteFallback />}><QuantPlanPage /></Suspense>} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Route>
-            </Routes>
-          </Suspense>
-          <AuthModal />
-          <FriendInviteHost />
+          <AuthGate>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
+                <Route element={<Layout />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="practice" element={<Suspense fallback={<RouteFallback />}><PracticePage /></Suspense>} />
+                  <Route path="mocks" element={<Suspense fallback={<RouteFallback />}><Mocks /></Suspense>} />
+                  <Route path="speed" element={<Suspense fallback={<RouteFallback />}><SpeedPage /></Suspense>} />
+                  <Route path="vault" element={<Suspense fallback={<RouteFallback />}><VaultPage /></Suspense>} />
+                  <Route path="mistakes" element={<Suspense fallback={<RouteFallback />}><MistakesPage /></Suspense>} />
+                  <Route path="ows" element={<Suspense fallback={<RouteFallback />}><OwsPage /></Suspense>} />
+                  <Route path="quant-plan" element={<Suspense fallback={<RouteFallback />}><QuantPlanPage /></Suspense>} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </Suspense>
+            <AuthModal />
+            <FriendInviteHost />
+          </AuthGate>
           <UpdateBanner />
           <ToastHost />
         </HashRouter>
