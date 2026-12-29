@@ -106,12 +106,25 @@ export interface GsV2CardReport {
   createdAt: number;
 }
 
+export interface GsV2CardSrs {
+  box: 0 | 1 | 2 | 3 | 4; // Silent speed-based mastery box
+  nextAt: number; // epoch ms
+  lastAt: number; // epoch ms
+  lastMs: number; // last response time ms
+  wrongCount: number;
+  trap?: boolean; // Hypercorrection: answered wrong while marked "Sure"
+}
+
 export interface GsV2State {
   lang: 'en' | 'hi';
   xp: number;
   episodes: Record<string, GsV2EpisodeProgress>;
   revengeQueue: Record<string, GsV2RevengeItem>; // key = `${episodeId}::${cardId}`
   reports?: GsV2CardReport[];
+  cardSrs?: Record<string, GsV2CardSrs>; // key = `${episodeId}::${cardId}`
+  dailyCardsDate?: string; // IST YYYY-MM-DD
+  dailyCardsCount?: number;
+  trapsClearedToday?: number;
 }
 
 export interface GsPlanConfig {

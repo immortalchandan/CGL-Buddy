@@ -95,6 +95,7 @@ export async function pullCloudProgress(): Promise<boolean> {
         Object.keys(merged.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
         Object.keys(merged.gsPlan?.chapters ?? {}).length > Object.keys(remote.gsPlan?.chapters ?? {}).length ||
         Object.keys(merged.gsV2?.episodes ?? {}).length > Object.keys(remote.gsV2?.episodes ?? {}).length ||
+        Object.keys(merged.gsV2?.cardSrs ?? {}).length > Object.keys(remote.gsV2?.cardSrs ?? {}).length ||
         remote.gsResetEpoch !== merged.gsResetEpoch ||
         (merged.favoriteFriends?.length ?? 0) > (remote.favoriteFriends?.length ?? 0) ||
         (local.favoriteFriends?.length ?? 0) !== (remote.favoriteFriends?.length ?? 0) ||

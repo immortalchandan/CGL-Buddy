@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Scale,
   Shield,
+  ShieldAlert,
   Sparkles,
   Square,
   Sun,
@@ -76,6 +77,13 @@ interface GsEpisodePlayerProps {
     passedCardIds: string[];
   }) => void;
   onReport: (payload: { episodeId: string; cardId: string; reason: string; notes?: string }) => void;
+  onStealthResult?: (payload: {
+    episodeId: string;
+    cardId: string;
+    correct: boolean;
+    ms: number;
+    confident?: boolean;
+  }) => { trapTriggered: boolean; clearedTrap: boolean };
   onClose: () => void;
   initialSheetOpen?: boolean;
 }
@@ -993,6 +1001,7 @@ export function GsEpisodePlayer({
   onStartNextEpisode,
   onComplete,
   onReport,
+  onStealthResult,
   onClose,
   initialSheetOpen = false,
 }: GsEpisodePlayerProps) {
@@ -1007,6 +1016,9 @@ export function GsEpisodePlayer({
   const [idx, setIdx] = useState(0);
   const [outcomes, setOutcomes] = useState<Record<string, CardOutcome>>({});
   const [shaky, setShaky] = useState<Record<string, boolean>>({});
+  const [sureMap, setSureMap] = useState<Record<string, boolean>>({});
+  const [trapFlashId, setTrapFlashId] = useState<string | null>(null);
+  const cardStartRef = useRef<number>(performance.now());
   const [finished, setFinished] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(initialSheetOpen);
   const [sheetFilter, setSheetFilter] = useState<'ep' | 'all'>(initialSheetOpen ? 'all' : 'ep');
@@ -1021,15 +1033,31 @@ export function GsEpisodePlayer({
 
   // Stop any active narration when changing cards, toggling sheet, or closing player
   useEffect(() => {
+    cardStartRef.current = performance.now();
     stopSpeech();
     return () => stopSpeech();
   }, [idx, sheetOpen, finished]);
 
   const markOutcome = (cardId: string, missed: boolean) => {
+    const ms = Math.max(250, Math.round(performance.now() - cardStartRef.current));
+    const alreadyDone = Boolean(outcomes[cardId]?.done);
     setOutcomes((prev) => {
       if (prev[cardId]?.done) return prev;
       return { ...prev, [cardId]: { done: true, missed } };
     });
+    if (!alreadyDone && curItem && curCard && curCard.type !== 'learn' && onStealthResult) {
+      const res = onStealthResult({
+        episodeId: curItem.episodeId,
+        cardId,
+        correct: !missed,
+        ms,
+        confident: Boolean(sureMap[cardId]),
+      });
+      if (res.trapTriggered) {
+        setTrapFlashId(cardId);
+        emitToast('Personal Trap tagged — will resurface in 2-Min Rescue!', 'info');
+      }
+    }
     if (revengeMode && curItem) {
       revengeMode.onCardResult(curItem.episodeId, cardId, !missed && !shaky[cardId]);
     }
@@ -1358,6 +1386,31 @@ export function GsEpisodePlayer({
                   )}
                 </div>
                 <div className="flex items-center gap-1.5">
+                  {(curCard.type === 'twin' || curCard.type === 'blitz') && !outcomes[curCard.id]?.done && (
+                    <button
+                      type="button"
+                      aria-pressed={Boolean(sureMap[curCard.id])}
+                      onClick={() => setSureMap((p) => ({ ...p, [curCard.id]: !p[curCard.id] }))}
+                      title="Mark Sure before answering — getting it wrong auto-tags a Personal Trap"
+                      className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10.5px] font-semibold"
+                      style={{
+                        borderColor: sureMap[curCard.id] ? 'var(--warning)' : 'var(--border)',
+                        backgroundColor: sureMap[curCard.id] ? 'var(--warning-bg)' : 'transparent',
+                        color: sureMap[curCard.id] ? 'var(--warning)' : 'var(--text-muted)',
+                      }}
+                    >
+                      <ShieldAlert className="h-3 w-3" aria-hidden="true" />
+                      {sureMap[curCard.id] ? 'Sure!' : 'Sure?'}
+                    </button>
+                  )}
+                  {trapFlashId === curCard.id && (
+                    <span
+                      className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
+                      style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}
+                    >
+                      Trap tagged
+                    </span>
+                  )}
                   <button
                     type="button"
                     aria-pressed={Boolean(shaky[curCard.id])}

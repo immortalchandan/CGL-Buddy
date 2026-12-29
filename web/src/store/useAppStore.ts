@@ -10,6 +10,7 @@ import {
   type GsPlanConfig,
   type GsPlanPace,
   type GsV2CardReport,
+  type GsV2CardSrs,
   type GsV2EpisodeProgress,
   type GsV2RevengeItem,
   type GsV2State,
@@ -26,6 +27,7 @@ import {
 import { type TypeSrsUpdateInput, evaluateTypeSrsUpdate } from '@/lib/typeSrs';
 import { GS_SRS_INTERVALS, addDaysIst } from '@/lib/gsPlan';
 import { GS_V2_RECALL_DAYS } from '@/lib/gsV2Data';
+import { computeNextCardSrs } from '@/lib/gsStealthSrs';
 
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
 /** Bump to execute a safe, one-time reset of everyone's GS progress (Quant/Mocks/OWS/Friends untouched). */
@@ -175,12 +177,32 @@ function sanitizeGsV2(raw: unknown): GsV2State | undefined {
         .slice(-50)
     : [];
   const xp = Math.max(0, Math.round(Number(r.xp) || 0));
+  const cardSrs: Record<string, GsV2CardSrs> = {};
+  if (r.cardSrs && typeof r.cardSrs === 'object') {
+    for (const [k, v] of Object.entries(r.cardSrs)) {
+      if (!v || typeof v !== 'object') continue;
+      const sv = v as Partial<GsV2CardSrs>;
+      cardSrs[k] = {
+        box: Math.max(0, Math.min(4, Math.round(Number(sv.box) || 0))) as 0 | 1 | 2 | 3 | 4,
+        nextAt: Number(sv.nextAt) || 0,
+        lastAt: Number(sv.lastAt) || 0,
+        lastMs: Number(sv.lastMs) || 4000,
+        wrongCount: Math.max(0, Math.round(Number(sv.wrongCount) || 0)),
+        ...(sv.trap ? { trap: true } : {}),
+      };
+    }
+  }
+  const dailyCardsDate = typeof r.dailyCardsDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.dailyCardsDate) ? r.dailyCardsDate : undefined;
+  const dailyCardsCount = Math.max(0, Math.round(Number(r.dailyCardsCount) || 0));
+  const trapsClearedToday = Math.max(0, Math.round(Number(r.trapsClearedToday) || 0));
   return {
     lang: r.lang === 'hi' ? 'hi' : 'en',
     xp,
     episodes,
     revengeQueue,
     ...(reports.length > 0 ? { reports } : {}),
+    ...(Object.keys(cardSrs).length > 0 ? { cardSrs } : {}),
+    ...(dailyCardsDate ? { dailyCardsDate, dailyCardsCount, trapsClearedToday } : {}),
   };
 }
 
@@ -208,6 +230,16 @@ function mergeGsV2(local?: GsV2State, rem?: GsV2State): GsV2State | undefined {
     };
   }
   const revengeQueue: Record<string, GsV2RevengeItem> = { ...r.revengeQueue, ...l.revengeQueue };
+  const cardSrs: Record<string, GsV2CardSrs> = { ...(r.cardSrs ?? {}) };
+  for (const [k, v] of Object.entries(l.cardSrs ?? {})) {
+    const prev = cardSrs[k];
+    if (!prev || v.lastAt >= prev.lastAt) cardSrs[k] = v;
+  }
+  const todayStr = getIstDateStr();
+  const lToday = l.dailyCardsDate === todayStr ? l.dailyCardsCount ?? 0 : 0;
+  const rToday = r.dailyCardsDate === todayStr ? r.dailyCardsCount ?? 0 : 0;
+  const lTraps = l.dailyCardsDate === todayStr ? l.trapsClearedToday ?? 0 : 0;
+  const rTraps = r.dailyCardsDate === todayStr ? r.trapsClearedToday ?? 0 : 0;
   const xp = Object.values(episodes).reduce((s, e) => s + (e.xpEarned || 0), 0);
   return {
     lang: l.lang,
@@ -215,6 +247,10 @@ function mergeGsV2(local?: GsV2State, rem?: GsV2State): GsV2State | undefined {
     episodes,
     revengeQueue,
     reports: [...(r.reports ?? []), ...(l.reports ?? [])].slice(-50),
+    ...(Object.keys(cardSrs).length > 0 ? { cardSrs } : {}),
+    dailyCardsDate: todayStr,
+    dailyCardsCount: Math.max(lToday, rToday),
+    trapsClearedToday: Math.max(lTraps, rTraps),
   };
 }
 
@@ -849,6 +885,13 @@ interface AppStore extends LegacyCompatibleState {
   }) => void;
   recordGsV2RevengeResult: (episodeId: string, cardId: string, correct: boolean) => void;
   submitGsV2CardReport: (report: Omit<GsV2CardReport, 'id' | 'createdAt'>) => void;
+  recordGsStealthCard: (payload: {
+    episodeId: string;
+    cardId: string;
+    correct: boolean;
+    ms: number;
+    confident?: boolean;
+  }) => { trapTriggered: boolean; clearedTrap: boolean };
   toggleChapterMastered: (subject: string, chapter: string) => void;
   togglePatternFlag: (key: string) => void;
   saveMockAttempt: (attempt: {
@@ -1534,6 +1577,48 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextGsV2: GsV2State = { ...cur, reports: [...(cur.reports ?? []), item].slice(-50) };
     writeLegacyPatch({ gsV2: nextGsV2 }, true);
     set({ gsV2: nextGsV2 });
+  },
+
+  recordGsStealthCard: ({ episodeId, cardId, correct, ms, confident }) => {
+    const now = Date.now();
+    const todayStr = getIstDateStr();
+    const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
+    const k = `${episodeId}::${cardId}`;
+    const prevSrs = cur.cardSrs?.[k];
+    const nextSrs = computeNextCardSrs(prevSrs, { correct, ms, confident, nowMs: now });
+    const nextCardSrs = { ...(cur.cardSrs ?? {}), [k]: nextSrs };
+
+    const nextRevenge = { ...cur.revengeQueue };
+    const wasInRevenge = Boolean(nextRevenge[k]);
+    const wasTrap = Boolean(prevSrs?.trap);
+    if (!correct) {
+      nextRevenge[k] = { episodeId, cardId, streakToClear: 0, addedAt: now };
+    } else if (wasInRevenge) {
+      if (nextRevenge[k].streakToClear + 1 >= 2 || (ms < 4000 && !confident)) {
+        delete nextRevenge[k];
+      } else {
+        nextRevenge[k] = { ...nextRevenge[k], streakToClear: nextRevenge[k].streakToClear + 1 };
+      }
+    }
+
+    const clearedTrap = Boolean(correct && (wasTrap || (wasInRevenge && !nextRevenge[k])));
+    const trapTriggered = Boolean(!correct && confident);
+    const prevDayCnt = cur.dailyCardsDate === todayStr ? cur.dailyCardsCount ?? 0 : 0;
+    const prevTrapsCnt = cur.dailyCardsDate === todayStr ? cur.trapsClearedToday ?? 0 : 0;
+    const xpDelta = correct ? (ms < 4000 ? 12 : 8) : 0;
+
+    const nextGsV2: GsV2State = {
+      ...cur,
+      xp: cur.xp + xpDelta,
+      revengeQueue: nextRevenge,
+      cardSrs: nextCardSrs,
+      dailyCardsDate: todayStr,
+      dailyCardsCount: prevDayCnt + 1,
+      trapsClearedToday: prevTrapsCnt + (clearedTrap ? 1 : 0),
+    };
+    writeLegacyPatch({ gsV2: nextGsV2 }, true);
+    set({ gsV2: nextGsV2 });
+    return { trapTriggered, clearedTrap };
   },
 
   toggleChapterMastered: (subject, chapter) => {

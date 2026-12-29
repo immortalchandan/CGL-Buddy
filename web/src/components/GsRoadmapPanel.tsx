@@ -9,11 +9,15 @@ import {
   ChevronRight,
   FileText,
   Flame,
+  Headphones,
+  Layers,
   NotebookPen,
   RefreshCw,
   Search,
   Shuffle,
   Sparkles,
+  Swords,
+  Zap,
 } from 'lucide-react';
 import {
   GS_CHAPTERS,
@@ -37,6 +41,14 @@ import {
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
+import {
+  GS_DAILY_MICRO_GOAL,
+  buildRedChaptersDeck,
+  buildReelsDeck,
+  buildRescueDeck,
+  computeStealthSummary,
+} from '@/lib/gsStealthSrs';
+import { CommuteAudioModal, ReelsFeedModal } from '@/components/GsStealthModes';
 import { GsEpisodePlayer } from '@/components/GsEpisodePlayer';
 
 type GsViewTab = 'today' | 'subjects' | 'syllabus' | 'retention';
@@ -68,6 +80,7 @@ export function GsRoadmapPanel() {
     setGsV2Lang,
     completeGsV2Episode,
     recordGsV2RevengeResult,
+    recordGsStealthCard,
     submitGsV2CardReport,
   } = useAppStore();
   const todayStr = getIstDateStr();
@@ -91,6 +104,9 @@ export function GsRoadmapPanel() {
   } | null>(null);
   const [revengeOpen, setRevengeOpen] = useState(false);
   const [mixedRecallOpen, setMixedRecallOpen] = useState(false);
+  const [stealthMode, setStealthMode] = useState<null | 'rescue' | 'reels' | 'twins' | 'red'>(null);
+  const [stealthSubject, setStealthSubject] = useState('all');
+  const [commuteOpen, setCommuteOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -152,7 +168,30 @@ export function GsRoadmapPanel() {
     () => computeGsMemoryLoop({ gsPlan: plan.config, gsV2, v2Index, todayStr }),
     [plan.config, gsV2, v2Index, todayStr]
   );
+  const stealth = useMemo(
+    () => computeStealthSummary({ v2Index, gsV2, todayStr }),
+    [v2Index, gsV2, todayStr]
+  );
+  const [activeStealthDeck, setActiveStealthDeck] = useState<ReturnType<typeof buildRescueDeck>>([]);
   const nowMs = Date.now();
+
+  // Snapshot deck ONLY when opening a stealth mode or changing subject filter (never reshuffle mid-session when SRS updates!)
+  useEffect(() => {
+    if (!stealthMode) {
+      setActiveStealthDeck([]);
+      return;
+    }
+    if (stealthMode === 'rescue') {
+      setActiveStealthDeck(buildRescueDeck(v2Index, gsV2, 12));
+    } else if (stealthMode === 'twins') {
+      setActiveStealthDeck(buildReelsDeck(v2Index, gsV2, { onlyTwins: true, subjectSlug: stealthSubject }));
+    } else if (stealthMode === 'red') {
+      setActiveStealthDeck(buildRedChaptersDeck(v2Index, gsV2, stealth.redChapterIds, 15));
+    } else {
+      setActiveStealthDeck(buildReelsDeck(v2Index, gsV2, { subjectSlug: stealthSubject }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stealthMode, stealthSubject, v2Index]);
   const dueEpisodes = memoryLoop.dueEpisodes;
 
   const revengeCards = useMemo(() => {
@@ -548,24 +587,22 @@ export function GsRoadmapPanel() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setStealthMode('rescue')}
+                className="btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
+              >
+                <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                2-Min Rescue
+              </button>
               {nextHeroChapter && nextHeroV2 && (
                 <button
                   type="button"
                   onClick={() => openEpisode(nextHeroChapter, nextHeroV2, nextHeroEpIdx, false)}
-                  className="btn-cta inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
+                  className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
                 >
                   {completedEpCount > 0 ? 'Continue Episode' : 'Start Chapter 1'}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              )}
-              {nextHeroChapter && nextHeroV2 && (
-                <button
-                  type="button"
-                  onClick={() => openEpisode(nextHeroChapter, nextHeroV2, 0, true)}
-                  className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
-                >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  Cheat Sheet
                 </button>
               )}
               {revengeCards.length > 0 && (
@@ -583,37 +620,43 @@ export function GsRoadmapPanel() {
           </div>
         </div>
 
-        {/* Right: Clean Key Metrics Rail (Hairline-Divided) */}
+        {/* Right: Exam-Score Framing Rail (Hairline-Divided) */}
         <div className="flex flex-col justify-between gap-4 border-t border-[var(--border)] p-5 sm:p-6 lg:border-l lg:border-t-0">
           <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-[var(--border)]">
             <div className="lg:flex lg:items-baseline lg:justify-between lg:pb-3">
-              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Episodes</div>
+              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Est. GS Recall</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
-                <span className="text-[15px] font-bold sm:text-base">{completedEpCount}/{epTotal}</span>
+                <span className="text-[15px] font-bold sm:text-base">{stealth.estimatedScoreOutOf50}/50</span>
                 <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
-                  {epPct}%
+                  {completedEpCount}/{epTotal} ep
                 </span>
               </div>
             </div>
             <div className="border-x border-[var(--border)] px-3 lg:flex lg:items-baseline lg:justify-between lg:border-x-0 lg:px-0 lg:py-3">
-              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>GS XP</div>
+              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Daily Goal</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
-                <span className="text-[15px] font-bold sm:text-base" style={{ color: 'var(--accent)' }}>
-                  {gsV2?.xp ?? 0}
+                <span
+                  className="text-[15px] font-bold sm:text-base"
+                  style={{ color: stealth.goalMet ? 'var(--success)' : 'var(--accent)' }}
+                >
+                  {stealth.dailyCards}/{GS_DAILY_MICRO_GOAL}
+                </span>
+                <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
+                  {stealth.goalMet ? 'safe ✓' : 'cards'}
                 </span>
               </div>
             </div>
             <div className="lg:flex lg:items-baseline lg:justify-between lg:pt-3">
-              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Recall due</div>
+              <div className="text-[11px] font-medium lg:text-xs" style={{ color: 'var(--text-muted)' }}>Traps Cleared</div>
               <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
                 <span
                   className="text-[15px] font-bold sm:text-base"
-                  style={{ color: dueTotal > 0 ? 'var(--warning)' : 'var(--success)' }}
+                  style={{ color: stealth.personalTrapCount > 0 ? 'var(--danger)' : 'var(--success)' }}
                 >
-                  {dueTotal}
+                  {stealth.trapsClearedToday}
                 </span>
                 <span className="ml-1.5 hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>
-                  {plan.donePages}/{plan.totalPages}p
+                  {stealth.personalTrapCount > 0 ? `${stealth.personalTrapCount} open` : 'today'}
                 </span>
               </div>
             </div>
@@ -627,11 +670,86 @@ export function GsRoadmapPanel() {
           >
             <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
               <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-              Today&apos;s bite: <strong style={{ color: 'var(--text)' }}>{plan.todayTotalPages} pp</strong> ({plan.spec.estMins})
+              Today&apos;s bite: <strong style={{ color: 'var(--text)' }}>{plan.todayTotalPages} pp</strong> · {gsV2?.xp ?? 0} XP
             </span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
           </button>
         </div>
+      </section>
+
+      {/* Zero-Friction Micro-Revision Strip (Reels · Confusion Pairs · Commute Audio) */}
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <button
+          type="button"
+          onClick={() => {
+            setStealthSubject('all');
+            setStealthMode('reels');
+          }}
+          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              style={{ backgroundColor: 'rgba(99,102,241,0.14)', color: '#818cf8' }}
+            >
+              <Layers className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-[13px] font-bold">Reels Feed</div>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                546 Myth/Fact &amp; Twin cards
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setStealthSubject('all');
+            setStealthMode('twins');
+          }}
+          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              style={{ backgroundColor: 'rgba(244,63,94,0.14)', color: '#fb7185' }}
+            >
+              <Swords className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-[13px] font-bold">Confusion Pairs</div>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                273 Trap Killer lookalikes
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCommuteOpen(true)}
+          className="studio-card flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              style={{ backgroundColor: 'rgba(16,185,129,0.14)', color: '#34d399' }}
+            >
+              <Headphones className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-[13px] font-bold">Commute Audio</div>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                320 notes · 2s pause recall
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+        </button>
       </section>
 
       {/* Clean Single View Switcher + Search Bar */}
@@ -1063,6 +1181,67 @@ export function GsRoadmapPanel() {
       {/* VIEW 4: MEMORY RETENTION LOOP (Mirror of Quant Ebbinghaus Loop for GS) */}
       {view === 'retention' && (
         <div className="space-y-4">
+          {/* 121-Chapter Decay Heatmap (Green / Amber / Red / Unseen) */}
+          <section className="studio-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+              <div>
+                <h3 className="text-[14.5px] font-bold tracking-tight">121-Chapter Decay Heatmap</h3>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-emerald-500" /> {stealth.freshCount} fresh</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-amber-500" /> {stealth.fadingCount} fading</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-rose-500" /> {stealth.weakCount} red</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-slate-500/35" /> {stealth.unseenCount} unseen</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStealthMode(stealth.redChapterIds.length > 0 ? 'red' : 'rescue')}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold text-white"
+                style={{ backgroundColor: stealth.redChapterIds.length > 0 ? '#e11d48' : 'var(--accent)' }}
+              >
+                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                {stealth.redChapterIds.length > 0 ? `Revise Red Only (${stealth.redChapterIds.length})` : '2-Min Rescue'}
+              </button>
+            </div>
+            <div className="space-y-2.5 p-4 sm:p-5">
+              {GS_SUBJECTS.map((subj) => {
+                const cells = stealth.heatmap.filter((c) => c.chapter.subjectId === subj.id);
+                return (
+                  <div key={subj.id} className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:items-center sm:gap-3">
+                    <span className="truncate text-[11.5px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                      {subj.name}
+                    </span>
+                    <div className="flex flex-wrap gap-1">
+                      {cells.map((cell) => {
+                        const bg =
+                          cell.status === 'fresh'
+                            ? '#10b981'
+                            : cell.status === 'fading'
+                              ? '#f59e0b'
+                              : cell.status === 'weak'
+                                ? '#f43f5e'
+                                : 'rgba(148,163,184,0.22)';
+                        return (
+                          <button
+                            key={cell.chapter.id}
+                            type="button"
+                            onClick={() => {
+                              if (cell.v2Chapter) openEpisode(cell.chapter, cell.v2Chapter, 0, false);
+                            }}
+                            title={`${cell.chapter.title} · ${cell.status === 'unseen' ? 'Unseen' : `${cell.pct}% recall`}${cell.trapCount > 0 ? ` · ${cell.trapCount} trap` : ''}`}
+                            aria-label={`${cell.chapter.title}: ${cell.status}`}
+                            className="h-5 w-5 rounded-[4px] transition-transform hover:scale-125 sm:h-4 sm:w-4"
+                            style={{ backgroundColor: bg }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           <section className="studio-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
               <div className="flex items-center gap-2">
@@ -1389,6 +1568,7 @@ export function GsRoadmapPanel() {
               );
             }}
             onReport={(rpt) => submitGsV2CardReport(rpt)}
+            onStealthResult={(res) => recordGsStealthCard(res)}
             onClose={() => setActiveEp(null)}
           />
         );
@@ -1447,6 +1627,49 @@ export function GsRoadmapPanel() {
           />
         );
       })()}
+
+      {/* Reels Feed / 2-Min Rescue / Confusion Pairs / Red-Only Modal */}
+      {stealthMode && (
+        <ReelsFeedModal
+          title={
+            stealthMode === 'rescue'
+              ? '2-Min Rescue'
+              : stealthMode === 'twins'
+                ? 'Confusion Pairs'
+                : stealthMode === 'red'
+                  ? 'Revise Red Only'
+                  : 'Reels Feed'
+          }
+          subtitle={
+            stealthMode === 'rescue'
+              ? 'Traps, due & high-ROI facts first'
+              : stealthMode === 'twins'
+                ? 'Lookalike Trap Killer sprint'
+                : stealthMode === 'red'
+                  ? 'Weak & trap-flagged chapters only'
+                  : 'Swipe left = Myth · right = Fact'
+          }
+          initialDeck={activeStealthDeck}
+          v2Index={v2Index}
+          lang={lang}
+          onChangeLang={setGsV2Lang}
+          dailyCards={stealth.dailyCards}
+          subjectFilter={stealthSubject}
+          showSubjectChips={stealthMode === 'reels' || stealthMode === 'twins'}
+          onChangeSubjectFilter={setStealthSubject}
+          onRecordResult={(res) => recordGsStealthCard(res)}
+          onClose={() => setStealthMode(null)}
+        />
+      )}
+
+      {/* 60-Second Call-and-Response Commute Audio Mode */}
+      {commuteOpen && (
+        <CommuteAudioModal
+          v2Index={v2Index}
+          lang={lang}
+          onClose={() => setCommuteOpen(false)}
+        />
+      )}
     </div>
   );
 }
