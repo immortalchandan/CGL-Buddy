@@ -252,7 +252,7 @@ const DEFAULT_STATE: LegacyCompatibleState = {
   projectedTier2: 0,
   targetExamDate: '2027-09-15',
   targetTier2Cutoff: 325,
-  quantBook: 'aditya',
+  quantBook: 'pyq2526',
   chapterResume: null,
   dailyActivity: {},
   focusedMinutesByDate: {},
@@ -340,7 +340,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         ? parsed.targetExamDate
         : '2027-09-15',
     targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
-    quantBook: parsed.quantBook === 'pinnacle' || parsed.quantBook === 'pyq2526' ? parsed.quantBook : 'aditya',
+    quantBook: parsed.quantBook === 'aditya' || parsed.quantBook === 'pinnacle' ? parsed.quantBook : 'pyq2526',
     gsPlan: sanitizeGsPlan(parsed.gsPlan),
     gsV2: sanitizeGsV2(parsed.gsV2),
     quantPlan:

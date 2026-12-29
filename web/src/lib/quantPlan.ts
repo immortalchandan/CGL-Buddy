@@ -1,4 +1,4 @@
-import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, PYQ_2025_26_TOTAL, fetchTopicQuestions } from '@/lib/banks';
+import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP, PYQ_2025_26_TOTAL, fetchTopicQuestions, loadPyq202526Bank } from '@/lib/banks';
 import {
   type BuiltMockPaper,
   type MockQuestion,
@@ -60,7 +60,7 @@ export interface PhaseBlueprint {
   chapters: string[];
 }
 
-/** User's 3-Tier priority order covering all 26 official PYQ book chapters (Tier 1 starts with Algebra). */
+/** User's 3-Tier priority order covering all 26 SSC CGL 2025-26 PYQ chapters (2,453 Qs; Tier 1 starts with Algebra). */
 export const DEFAULT_PLAN_START_DATE = '2026-12-28';
 
 export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
@@ -70,7 +70,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2026/27 exam weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration (3D first, then 2D). (Statistics is non-book — drill via 2027 mocks.)',
+      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,020 Qs).',
     chapters: [
       'Algebra',
       'Trigonometry',
@@ -85,7 +85,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 2',
     badgeName: 'Arithmetic Ace',
     rationale:
-      'Surds & Indices via Simplification, Number System (incl. AP/GP/HP), Profit/Loss/Discount, Time & Work, Ratio & Proportion, Alligation & Mixture, and CI/SI (incl. Installments).',
+      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (936 Qs).',
     chapters: [
       'Simplification',
       'Number System',
@@ -101,22 +101,22 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
   },
   {
     phase: 3,
-    title: 'Tier 3 · Quick Finishers',
+    title: 'Tier 3 · Quick Finishers & DI',
     shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
     rationale:
-      'Fast scoring finishers: Partnership, Average, Percentage, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, Boat & Stream, and Age. (Probability is non-book — drill via 2027 mocks.)',
+      'Fast scoring finishers & charts from 2025-26 Tier-1: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (497 Qs).',
     chapters: [
       'Partnership',
       'Average',
       'Percentage',
+      'Data Interpretation',
       'Time & Distance',
       'Co-ordinate Geometry',
       'Pipe & Cistern',
       'LCM & HCF',
       'Train',
       'Race & Circular Motion',
-      'Boat & Stream',
       'Age',
     ],
   },
@@ -129,7 +129,8 @@ const CHAPTER_SUB_SPRINTS: Record<string, string[]> = {
   'Mensuration 2D & 3D': ['3D: Prism, Pyramid & Cylinders', '3D: Cones, Spheres & Frustum', '2D: Areas & Perimeters'],
 };
 
-const CHAPTER_COUNT_MAP = new Map<string, number>(ADITYA_CHAPTERS.map((c) => [c.topic, c.count]));
+const CHAPTER_COUNT_MAP = new Map<string, number>(PYQ_2025_26_COUNT_MAP);
+const CGL_PYQ_COUNT_MAP = new Map<string, number>(ADITYA_CHAPTERS.map((c) => [c.topic, c.count]));
 
 export function subSprintKey(topic: string, label: string): string {
   return `sub::Quant::${topic}::${label}`;
@@ -320,20 +321,20 @@ export function computeQuantPlan(opts: {
   };
   const spec = PACE_SPECS[config.pace];
 
-  // Count solved Quant Qs mapped to official 26 CGL PYQ chapters (skip Pinnacle & 25-26 PYQ packs)
-  // Track standalone 25-26 PYQ pack solved count separately per chapter.
+  // Active roadmap tracks standalone 25-26 PYQ pack (2,453 Qs across 26 chapters).
+  // Also track CGL PYQ book (6,680 Qs) separately per chapter as a secondary chip.
   const solvedMap = new Map<string, number>();
-  const pyq2526SolvedMap = new Map<string, number>();
+  const cglPyqSolvedMap = new Map<string, number>();
   for (const [id, rec] of Object.entries(opts.solvedById ?? {})) {
     if (!rec?.subject || !rec?.topic) continue;
     if (mapMockSubjectToPractice(rec.subject) !== 'Quant') continue;
     const ch = mapMockTopicToChapter('Quant', rec.topic);
     if (id.startsWith('pin_')) continue;
     if (id.startsWith('PYQ2526-')) {
-      pyq2526SolvedMap.set(ch, (pyq2526SolvedMap.get(ch) ?? 0) + 1);
+      solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
       continue;
     }
-    solvedMap.set(ch, (solvedMap.get(ch) ?? 0) + 1);
+    cglPyqSolvedMap.set(ch, (cglPyqSolvedMap.get(ch) ?? 0) + 1);
   }
 
   // Live anchor: never lets unmastered deadlines rot in the past (waits on 28 Dec before start, shifts to today after)
@@ -369,10 +370,10 @@ export function computeQuantPlan(opts: {
 
     for (const topic of bp.chapters) {
       order += 1;
-      const count = CHAPTER_COUNT_MAP.get(topic) ?? 80;
-      const solved = solvedMap.get(topic) ?? 0;
-      const pyq2526Total = PYQ_2025_26_COUNT_MAP.get(topic) ?? 0;
-      const pyq2526Solved = Math.min(pyq2526SolvedMap.get(topic) ?? 0, pyq2526Total);
+      const count = CHAPTER_COUNT_MAP.get(topic) ?? 20;
+      const solved = Math.min(solvedMap.get(topic) ?? 0, count);
+      const pyq2526Total = CGL_PYQ_COUNT_MAP.get(topic) ?? 0;
+      const pyq2526Solved = Math.min(cglPyqSolvedMap.get(topic) ?? 0, pyq2526Total);
       const pct = Math.min(100, Math.round((solved / Math.max(1, count)) * 100));
       const autoMastered = count > 0 && solved / count >= 0.8;
       // Chapters are strictly auto-marked mastered from solved question count (never manually ticked).
@@ -683,6 +684,29 @@ export async function buildMultiChapterQuantTest(opts: {
           }
         }
       }
+    }
+  } catch {
+    // offline fallback ok
+  }
+
+  // 1b. Standalone 25-26 PYQ pack (primary active roadmap bank)
+  try {
+    const p2526 = await loadPyq202526Bank();
+    for (const rq of p2526.questions) {
+      if (!targetSet.has(rq.topic.toLowerCase())) continue;
+      pushUnique(
+        {
+          id: rq.id,
+          subject: 'Quant',
+          topic: rq.topic,
+          subTopic: rq.shift || `${rq.year}`,
+          q: rq.q,
+          opts: rq.opts,
+          ans: rq.ans,
+          sol: rq.sol || '',
+        },
+        rq.topic
+      );
     }
   } catch {
     // offline fallback ok

@@ -110,7 +110,7 @@ export function VaultPage() {
   const navigate = useNavigate();
   const { starredIds = [], toggleStarId, pinnedFormulas = [], togglePinnedFormula } = useAppStore();
   const [tab, setTab] = useState<'pyq' | 'formulas' | 'news'>('pyq');
-  const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya' | 'pyq2526'>('aditya');
+  const [pyqSource, setPyqSource] = useState<'pinnacle' | 'aditya' | 'pyq2526'>('pyq2526');
   const [pyqSubj, setPyqSubj] = useState<PracticeSubject>(() => {
     try {
       const s = localStorage.getItem('cgl_vault_subj');
@@ -303,7 +303,7 @@ export function VaultPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">PYQs &amp; Formulas</h1>
           <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Search <span className="cgl-pyq">CGL PYQ</span>, Pinnacle &amp; 25-26 PYQs, shortcuts, and GS News.
+            Search 25-26 PYQ, Pinnacle &amp; <span className="cgl-pyq">CGL PYQ</span>, shortcuts, and GS News.
           </p>
         </div>
 
@@ -328,9 +328,9 @@ export function VaultPage() {
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
             >
               {([
-                ['aditya', 'CGL PYQ', pyqSubj === 'Quant' ? '(6,680)' : ''],
-                ['pinnacle', 'Pinnacle', '(1,190)'],
                 ['pyq2526', '25-26 PYQ', `(${PYQ_2025_26_TOTAL.toLocaleString()})`],
+                ['pinnacle', 'Pinnacle', '(1,190)'],
+                ['aditya', 'CGL PYQ', pyqSubj === 'Quant' ? '(6,680)' : ''],
               ] as const).map(([src, lbl, cnt]) => (
                 <button
                   key={src}

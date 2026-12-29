@@ -73,7 +73,7 @@ export function PracticePage() {
     solvedById = {},
     starredIds = [],
     questionNotes = {},
-    quantBook = 'aditya',
+    quantBook = 'pyq2526',
     setQuantBook,
     chapterResume,
     setChapterResume,
@@ -2138,14 +2138,14 @@ export function PracticePage() {
         aria-label="Subject"
       >
         {SUBJECTS.map((s) => {
-          const solved = Object.entries(solvedById).filter(
-            ([id, r]) =>
-              !id.startsWith('pin_') &&
-              !id.startsWith('PYQ2526-') &&
-              String(r?.subject ?? '').toLowerCase() === (s.id === 'GS' ? 'gs' : s.id.toLowerCase())
-          ).length;
+          const solved = Object.entries(solvedById).filter(([id, r]) => {
+            const subj = String(r?.subject ?? '').toLowerCase();
+            if (subj !== (s.id === 'GS' ? 'gs' : s.id.toLowerCase())) return false;
+            if (s.id === 'Quant') return id.startsWith('PYQ2526-');
+            return !id.startsWith('pin_') && !id.startsWith('PYQ2526-');
+          }).length;
           const totalRaw = s.id === 'Quant'
-            ? adityaTotalQs
+            ? PYQ_2025_26_TOTAL
             : Object.values(allCounts?.[s.id] ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0);
           const pct = totalRaw > 0 ? Math.min(100, Math.round((solved / totalRaw) * 100)) : 0;
           const activeSubj = subject === s.id;
@@ -2209,9 +2209,9 @@ export function PracticePage() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={quantBook === 'aditya'}
+                  aria-selected={quantBook === 'pyq2526'}
                   onClick={() => {
-                    setQuantBook('aditya');
+                    setQuantBook('pyq2526');
                     setChapterQuery('');
                     setMasteryFilter('all');
                     setShowAllChapters(false);
@@ -2219,12 +2219,12 @@ export function PracticePage() {
                   }}
                   className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
                   style={{
-                    backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
-                    color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
+                    backgroundColor: quantBook === 'pyq2526' ? 'var(--surface)' : 'transparent',
+                    color: quantBook === 'pyq2526' ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span className="cgl-pyq whitespace-nowrap">CGL PYQ</span>
-                  <span className="text-[10px] opacity-80 sm:text-xs">({adityaTotalQs.toLocaleString()})</span>
+                  <span className="whitespace-nowrap">25-26 PYQ</span>
+                  <span className="text-[10px] opacity-80 sm:text-xs">({PYQ_2025_26_TOTAL.toLocaleString()})</span>
                 </button>
                 <button
                   type="button"
@@ -2249,9 +2249,9 @@ export function PracticePage() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={quantBook === 'pyq2526'}
+                  aria-selected={quantBook === 'aditya'}
                   onClick={() => {
-                    setQuantBook('pyq2526');
+                    setQuantBook('aditya');
                     setChapterQuery('');
                     setMasteryFilter('all');
                     setShowAllChapters(false);
@@ -2259,12 +2259,12 @@ export function PracticePage() {
                   }}
                   className="flex flex-col items-center justify-center rounded-lg px-2 py-1.5 text-[11px] font-semibold leading-tight tabular-nums transition-colors sm:flex-row sm:gap-1 sm:px-3 sm:text-xs"
                   style={{
-                    backgroundColor: quantBook === 'pyq2526' ? 'var(--surface)' : 'transparent',
-                    color: quantBook === 'pyq2526' ? 'var(--text)' : 'var(--text-secondary)',
+                    backgroundColor: quantBook === 'aditya' ? 'var(--surface)' : 'transparent',
+                    color: quantBook === 'aditya' ? 'var(--text)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span className="whitespace-nowrap">25-26 PYQ</span>
-                  <span className="text-[10px] opacity-80 sm:text-xs">({PYQ_2025_26_TOTAL.toLocaleString()})</span>
+                  <span className="cgl-pyq whitespace-nowrap">CGL PYQ</span>
+                  <span className="text-[10px] opacity-80 sm:text-xs">({adityaTotalQs.toLocaleString()})</span>
                 </button>
               </div>
             ) : (
