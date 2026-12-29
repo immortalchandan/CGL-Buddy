@@ -273,7 +273,7 @@ export function PracticePage() {
           items: [] as PracticeQuestion[],
           remoteSubject: 'Quant' as PracticeSubject,
         };
-      });
+      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -302,7 +302,7 @@ export function PracticePage() {
             shortcut: x.shortcut,
           })),
         };
-      });
+      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -332,7 +332,7 @@ export function PracticePage() {
             sol: x.sol,
           })),
         };
-      });
+      }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
       return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
     }
 
@@ -346,7 +346,7 @@ export function PracticePage() {
         remoteSubject: subject as PracticeSubject | null,
         items: [] as PracticeQuestion[],
       }))
-      .sort((a, b) => b.total - a.total);
+      .sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
     return q ? list.filter((c) => c.topic.toLowerCase().includes(q)) : list;
   }, [subject, isAditya, isPinnacle, isPyq2526, pinnacle, pyq2526, adityaCounts, allCounts, solvedBySubjectTopic, chapterQuery, solvedById]);
 
