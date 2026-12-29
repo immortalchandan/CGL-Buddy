@@ -5,6 +5,8 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
+  Feather,
   FileText,
   Flag,
   Flame,
@@ -77,6 +79,7 @@ function TileIcon({ name, color }: { name: string; color: string }) {
   const style = { color };
   if (name === 'flag') return <Flag className={cls} style={style} aria-hidden="true" />;
   if (name === 'book') return <BookOpen className={cls} style={style} aria-hidden="true" />;
+  if (name === 'feather') return <Feather className={cls} style={style} aria-hidden="true" />;
   if (name === 'gavel' || name === 'scale') return <Scale className={cls} style={style} aria-hidden="true" />;
   if (name === 'shield') return <Shield className={cls} style={style} aria-hidden="true" />;
   if (name === 'globe' || name === 'passport') return <Globe className={cls} style={style} aria-hidden="true" />;
@@ -105,16 +108,29 @@ function LearnCardView({
   }, [allFlipped]);
 
   return (
-    <div className="space-y-3">
-      <div>
-        <h3 className="text-[16px] font-bold tracking-tight sm:text-[18px]">
-          {lang === 'hi' ? card.headline_hi : card.headline_en}
-        </h3>
-        <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-          {flippedCount} / {card.tiles.length} tiles flipped — tap each tile to unlock
-        </p>
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-[16px] font-bold leading-snug tracking-tight sm:text-[18px]">
+            {lang === 'hi' ? card.headline_hi : card.headline_en}
+          </h3>
+          <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+            Tap each point to read the story
+          </p>
+        </div>
+        <span
+          className="shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
+          style={{
+            borderColor: allFlipped ? 'var(--success-border)' : 'var(--border)',
+            backgroundColor: allFlipped ? 'var(--success-bg)' : 'var(--surface)',
+            color: allFlipped ? 'var(--success)' : 'var(--text-secondary)',
+          }}
+        >
+          {flippedCount}/{card.tiles.length}
+        </span>
       </div>
-      <div className="grid gap-2.5">
+
+      <div className="space-y-2.5">
         {card.tiles.map((t, i) => {
           const isOpen = Boolean(flipped[i]);
           const palette = TILE_COLORS[t.color] ?? TILE_COLORS.sky;
@@ -122,45 +138,70 @@ function LearnCardView({
             <button
               key={i}
               type="button"
+              aria-expanded={isOpen}
               onClick={() => setFlipped((p) => ({ ...p, [i]: !p[i] }))}
-              className="w-full rounded-xl border p-3.5 text-left transition-all sm:p-4"
+              className="relative w-full overflow-hidden rounded-xl border p-4 text-left transition-colors"
               style={{
-                borderColor: isOpen ? palette.border : 'var(--border)',
-                backgroundColor: isOpen ? palette.bg : 'var(--surface)',
+                borderColor: isOpen ? 'var(--border-strong)' : 'var(--border)',
+                backgroundColor: 'var(--surface)',
               }}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
+              {isOpen && (
+                <span
+                  className="pointer-events-none absolute inset-y-3 left-0 w-[3px] rounded-r-full"
+                  style={{ backgroundColor: palette.fg }}
+                  aria-hidden="true"
+                />
+              )}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-start gap-3">
                   <span
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                    className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
                     style={{ backgroundColor: palette.bg, border: `1px solid ${palette.border}` }}
                   >
                     <TileIcon name={t.icon} color={palette.fg} />
                   </span>
-                  <div className="min-w-0">
-                    <div className="text-[14px] font-bold leading-snug">{t.front}</div>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{t.cue}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-semibold leading-snug tracking-tight" style={{ color: 'var(--text)' }}>
+                      {t.front}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+                      {t.cue}
+                    </div>
                   </div>
                 </div>
-                {t.pyq && (
+                <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                  {t.pyq && (
+                    <span
+                      className="hidden rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums sm:inline"
+                      style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+                    >
+                      {t.pyq}
+                    </span>
+                  )}
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    style={{ color: isOpen ? palette.fg : 'var(--text-muted)' }}
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+              {t.pyq && (
+                <div className="mt-2 pl-10 sm:hidden">
                   <span
-                    className="shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-bold"
-                    style={{ backgroundColor: 'var(--surface-2)', color: palette.fg }}
+                    className="inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                    style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                   >
                     {t.pyq}
                   </span>
-                )}
-              </div>
-              {isOpen ? (
-                <p
-                  className="mt-2.5 border-t pt-2.5 text-[13px] leading-relaxed"
-                  style={{ borderColor: palette.border, color: 'var(--text)' }}
+                </div>
+              )}
+              {isOpen && (
+                <div
+                  className="ml-10 mt-3 border-t pt-3 text-[13.5px] leading-[1.68]"
+                  style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
                 >
                   {lang === 'hi' ? t.back_hi : t.back_en}
-                </p>
-              ) : (
-                <div className="mt-2 text-[11px] font-semibold" style={{ color: palette.fg }}>
-                  Tap to flip &amp; lock →
                 </div>
               )}
             </button>
@@ -1055,20 +1096,38 @@ export function GsEpisodePlayer({
                   </button>
                 </div>
               </div>
-              <div className="divide-y rounded-xl border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-                {sheetRows.map((row, i) => (
-                  <div
-                    key={i}
-                    className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-4"
-                  >
-                    <div className="text-[12px] font-bold leading-snug" style={{ color: 'var(--accent)' }}>
-                      {row.key}
+              <div className="divide-y divide-[var(--border)] rounded-xl border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
+                {sheetRows.map((row, i) => {
+                  const parts = row.val.includes(' | ') ? row.val.split(' | ').map((s) => s.trim()).filter(Boolean) : null;
+                  return (
+                    <div
+                      key={i}
+                      className="grid grid-cols-1 gap-1.5 px-4 py-3.5 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-4"
+                    >
+                      <div className="text-[12px] font-semibold leading-snug" style={{ color: 'var(--accent)' }}>
+                        {row.key}
+                      </div>
+                      {parts ? (
+                        <ul className="space-y-1 text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
+                          {parts.map((pt, pi) => (
+                            <li key={pi} className="flex items-start gap-2">
+                              <span
+                                className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full"
+                                style={{ backgroundColor: 'var(--text-muted)' }}
+                                aria-hidden="true"
+                              />
+                              <span>{pt}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
+                          {row.val}
+                        </div>
+                      )}
                     </div>
-                    <div className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
-                      {row.val}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               {initialSheetOpen && (
                 <button

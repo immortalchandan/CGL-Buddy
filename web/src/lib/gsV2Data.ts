@@ -4,7 +4,16 @@ import type { GsChapterDef } from '@/lib/gsPlan';
 // GS v2 Multi-Episode Card Types (all 7 interactive engines)
 // ============================================================================
 
-export type GsV2Icon = 'spark' | 'flag' | 'book' | 'gavel' | 'scale' | 'shield' | 'globe' | 'passport';
+export type GsV2Icon =
+  | 'spark'
+  | 'flag'
+  | 'book'
+  | 'gavel'
+  | 'scale'
+  | 'shield'
+  | 'globe'
+  | 'passport'
+  | 'feather';
 export type GsV2Color = 'sky' | 'amber' | 'emerald' | 'indigo' | 'rose';
 
 export interface GsLearnTile {
@@ -131,6 +140,7 @@ export interface GsV2Chapter {
 
 interface RawV2Batch {
   schema_version: string;
+  pedagogy?: string;
   batch: string;
   chapters: GsV2Chapter[];
 }
