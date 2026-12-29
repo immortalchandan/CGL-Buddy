@@ -171,7 +171,8 @@ export function Dashboard() {
   const arenaWeekId = quantMasteredList.length > 0 ? getCumulativeCohortWeekId(todayStr, quantMasteredList) : '';
   const arenaDoneToday = arenaWeekId ? mockHistory.some((m) => String(m.id ?? '') === arenaWeekId) : false;
   const qTarget = qPlan.spec.qsPerDay;
-  const targetPct = Math.min(100, Math.round((solvedToday / Math.max(1, qTarget)) * 100));
+  const roadmapToday = qPlan.todaySolvedQs;
+  const targetPct = Math.min(100, Math.round((roadmapToday / Math.max(1, qTarget)) * 100));
   const mocksUnlocked = qPlan.masteredCount >= Math.ceil(qPlan.totalChapters * 0.5);
 
   // Quietly prefetch active + next Quant chapter + static OWS/formulas in background (skips Data Saver).
@@ -204,8 +205,8 @@ export function Dashboard() {
             title: `Quant · ${qPlan.activeChapter.topic}`,
             meta: `Due ${formatShortDate(qPlan.activeChapter.deadlineDate)} · ${qPlan.activeChapter.solvedQs}/${qPlan.activeChapter.totalQs} Qs · target ${qPlan.dailyMissionQs} Qs today`,
             progressPct: Math.min(100, Math.round((qPlan.activeChapter.solvedQs / Math.max(1, qPlan.activeChapter.totalQs)) * 100)),
-            done: qPlan.activeChapter.isMastered || solvedToday >= qPlan.dailyMissionQs,
-            cta: solvedToday >= qPlan.dailyMissionQs ? 'More Qs' : 'Practice',
+            done: qPlan.activeChapter.isMastered || roadmapToday >= qPlan.dailyMissionQs,
+            cta: roadmapToday >= qPlan.dailyMissionQs ? 'More Qs' : 'Practice',
             to: `/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}&book=pyq2526`,
           },
         ]
@@ -539,7 +540,7 @@ export function Dashboard() {
                   )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  <span className="tabular-nums">{daysLeft}</span> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {solvedToday} / {qTarget} Qs today
+                  <span className="tabular-nums">{daysLeft}</span> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {roadmapToday} / {qTarget} Qs today
                 </p>
               </div>
               <button
@@ -773,10 +774,12 @@ export function Dashboard() {
                   )}
                 </div>
                 <div className="tabular-nums mt-0.5 text-lg font-bold tracking-tight">
-                  {solvedToday} / {qTarget} Qs
+                  {roadmapToday} / {qTarget} Qs
                 </div>
                 <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                  {targetPct >= 100 ? 'Goal hit — keep going!' : `${qTarget - solvedToday} left for streak boost`}
+                  {targetPct >= 100
+                    ? '25-26 PYQ goal hit!'
+                    : `${qTarget - roadmapToday} left (25-26 PYQ)${solvedToday > roadmapToday ? ` · +${solvedToday - roadmapToday} other` : ''}`}
                 </div>
               </div>
               <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" className="shrink-0">
