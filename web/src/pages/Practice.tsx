@@ -330,6 +330,7 @@ export function PracticePage() {
             opts: x.opts,
             ans: x.ans,
             sol: x.sol,
+            shortcut: x.shortcut,
           })),
         };
       }).sort((a, b) => a.topic.localeCompare(b.topic, 'en', { sensitivity: 'base' }));
@@ -510,6 +511,7 @@ export function PracticePage() {
             opts: x.opts,
             ans: x.ans,
             sol: x.sol,
+            shortcut: x.shortcut,
           }));
         if (qs.length) startSession(`25-26 PYQ · ${topic}`, qs, topic, 'pyq2526');
       });

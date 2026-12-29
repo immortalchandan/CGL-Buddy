@@ -70,7 +70,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 1',
     badgeName: 'Core Advance Unlocked',
     rationale:
-      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,132 Qs).',
+      'Highest 2025-26 CGL weightage: Algebra, Trigonometry, Height & Distance, Plane Geometry, and Mensuration 2D & 3D (1,185 Qs).',
     chapters: [
       'Algebra',
       'Trigonometry',
@@ -85,7 +85,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 2',
     badgeName: 'Arithmetic Ace',
     rationale:
-      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (881 Qs).',
+      'Core scoring arithmetic & numbers from 2025-26 Tier-1 shifts: Simplification, Number System, Profit/Loss/Discount, Time & Work, Ratio & Proportion, Mixture & Alligation, and CI/SI (826 Qs).',
     chapters: [
       'Simplification',
       'Number System',
@@ -105,7 +105,7 @@ export const QUANT_PHASES: ReadonlyArray<PhaseBlueprint> = [
     shortTitle: 'Tier 3',
     badgeName: 'Quant Finisher',
     rationale:
-      'Fast scoring finishers & charts from 2025-26 Tier-1: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (541 Qs).',
+      'Fast scoring finishers & charts from 2025-26 Tier-1: Partnership, Average, Percentage, Data Interpretation, TSD, Coordinate Geometry, Pipe & Cistern, LCM/HCF, Trains, Race, and Age (543 Qs).',
     chapters: [
       'Partnership',
       'Average',

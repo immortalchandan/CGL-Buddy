@@ -78,33 +78,33 @@ export const ADITYA_CHAPTERS: ReadonlyArray<ChapterMeta> = [
   { ch: 26, topic: 'Mensuration 2D & 3D', count: 662 },
 ];
 
-/** Exact 26 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 2,554 Qs: 1,229 from 2025 + 1,325 from 2026 — 53/53 shifts complete). */
+/** Exact 26 Quant chapters in SSC CGL 2025-26 Tier-1 pack (`./data/pyq_2025_26.json`, total = 2,554 Qs: 1,229 from 2025 + 1,325 from 2026 — 53/53 shifts complete, enriched with method guides & shortcuts). */
 export const PYQ_2025_26_CHAPTERS: ReadonlyArray<ChapterMeta> = [
-  { ch: 1, topic: 'Percentage', count: 78 },
+  { ch: 1, topic: 'Percentage', count: 79 },
   { ch: 2, topic: 'Profit & Loss', count: 74 },
   { ch: 3, topic: 'Discount', count: 90 },
   { ch: 4, topic: 'Simple Interest', count: 54 },
   { ch: 5, topic: 'Compound Interest', count: 58 },
-  { ch: 6, topic: 'Ratio', count: 75 },
+  { ch: 6, topic: 'Ratio', count: 76 },
   { ch: 7, topic: 'Proportion', count: 5 },
   { ch: 8, topic: 'Age', count: 2 },
   { ch: 9, topic: 'Partnership', count: 101 },
-  { ch: 10, topic: 'Mixture & Alligation', count: 75 },
+  { ch: 10, topic: 'Mixture & Alligation', count: 76 },
   { ch: 11, topic: 'Average', count: 85 },
-  { ch: 12, topic: 'Time & Work', count: 78 },
+  { ch: 12, topic: 'Time & Work', count: 84 },
   { ch: 13, topic: 'Pipe & Cistern', count: 20 },
-  { ch: 14, topic: 'Time & Distance', count: 63 },
+  { ch: 14, topic: 'Time & Distance', count: 64 },
   { ch: 15, topic: 'Race & Circular Motion', count: 2 },
   { ch: 16, topic: 'Train', count: 13 },
-  { ch: 18, topic: 'Number System', count: 224 },
+  { ch: 18, topic: 'Number System', count: 93 },
   { ch: 19, topic: 'LCM & HCF', count: 5 },
-  { ch: 20, topic: 'Simplification', count: 148 },
-  { ch: 21, topic: 'Algebra', count: 92 },
-  { ch: 22, topic: 'Trigonometry', count: 223 },
+  { ch: 20, topic: 'Simplification', count: 216 },
+  { ch: 21, topic: 'Algebra', count: 136 },
+  { ch: 22, topic: 'Trigonometry', count: 227 },
   { ch: 23, topic: 'Height & Distance', count: 63 },
-  { ch: 24, topic: 'Geometry', count: 340 },
+  { ch: 24, topic: 'Geometry', count: 343 },
   { ch: 25, topic: 'Co-ordinate Geometry', count: 44 },
-  { ch: 26, topic: 'Mensuration 2D & 3D', count: 414 },
+  { ch: 26, topic: 'Mensuration 2D & 3D', count: 416 },
   { ch: 27, topic: 'Data Interpretation', count: 128 },
 ];
 
@@ -157,6 +157,7 @@ interface Pyq202526Row {
   opts: string[];
   ans: number;
   sol?: string;
+  shortcut?: string;
 }
 
 export interface Pyq202526Bank {
@@ -173,6 +174,7 @@ export interface Pyq202526Bank {
     opts: string[];
     ans: number;
     sol: string;
+    shortcut?: string;
   }>;
 }
 
@@ -202,6 +204,7 @@ export async function loadPyq202526Bank(): Promise<Pyq202526Bank> {
       opts: r.opts.map(String),
       ans: Number(r.ans) || 0,
       sol: String(r.sol || ''),
+      shortcut: r.shortcut ? String(r.shortcut) : undefined,
     });
     grouped.set(r.topic, list);
   }
