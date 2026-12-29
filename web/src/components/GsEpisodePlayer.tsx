@@ -49,10 +49,14 @@ interface GsEpisodePlayerProps {
   subjectAccent: string;
   lang: 'en' | 'hi';
   onChangeLang: (lang: 'en' | 'hi') => void;
-  /** Optional subset mode when drilling Revenge Queue cards */
+  /** Optional subset mode when drilling Revenge Queue or Interleaved Recall cards */
   revengeMode?: {
     cards: Array<{ episodeId: string; card: GsV2Card; title: string }>;
     onCardResult: (episodeId: string, cardId: string, correct: boolean) => void;
+    modeLabel?: string;
+    modeHeader?: string;
+    completeTitle?: string;
+    completeHint?: string;
   };
   nextEpisode?: GsV2Episode | null;
   onStartNextEpisode?: () => void;
@@ -989,12 +993,12 @@ export function GsEpisodePlayer({
             <div className="flex min-w-0 items-center gap-2">
               <span
                 className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                style={{ backgroundColor: revengeMode ? '#f43f5e' : subjectAccent }}
+                style={{ backgroundColor: revengeMode ? subjectAccent || '#f43f5e' : subjectAccent }}
               >
-                {revengeMode ? 'Revenge' : subjectName}
+                {revengeMode ? revengeMode.modeLabel || 'Revenge' : subjectName}
               </span>
               <span className="truncate text-xs font-bold">
-                {revengeMode ? `${deck.length} Shaky Cards` : curItem?.label || episode.short_title}
+                {revengeMode ? revengeMode.modeHeader || `${deck.length} Shaky Cards` : curItem?.label || episode.short_title}
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -1149,11 +1153,11 @@ export function GsEpisodePlayer({
               </div>
               <div>
                 <h3 className="text-xl font-bold tracking-tight">
-                  {revengeMode ? 'Revenge Drill Complete!' : `${episode.short_title} Locked!`}
+                  {revengeMode ? revengeMode.completeTitle || 'Revenge Drill Complete!' : `${episode.short_title} Locked!`}
                 </h3>
                 <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
                   {revengeMode
-                    ? 'Cards nailed 2× in a row automatically clear from your Revenge Queue.'
+                    ? revengeMode.completeHint || 'Cards nailed 2× in a row automatically clear from your Revenge Queue.'
                     : episode.takeaway}
                 </p>
               </div>

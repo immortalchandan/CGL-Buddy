@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Brain,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -11,6 +12,7 @@ import {
   NotebookPen,
   RefreshCw,
   Search,
+  Shuffle,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -24,6 +26,7 @@ import {
   type GsChapterDef,
   type GsTier,
 } from '@/lib/gsPlan';
+import { computeGsMemoryLoop, type GsRetentionState } from '@/lib/gsRetention';
 import {
   type GsV2Chapter,
   type GsV2Episode,
@@ -36,8 +39,14 @@ import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import { GsEpisodePlayer } from '@/components/GsEpisodePlayer';
 
-type GsViewTab = 'today' | 'syllabus' | 'live';
+type GsViewTab = 'today' | 'syllabus' | 'live' | 'retention';
 type FilterMode = 'all' | 'pending' | 'done' | 'due' | 'notes';
+
+function retentionTone(state: GsRetentionState): { fg: string; bg: string; bar: string } {
+  if (state === 'fresh') return { fg: 'var(--success)', bg: 'var(--success-bg)', bar: 'var(--success)' };
+  if (state === 'at_risk') return { fg: 'var(--danger)', bg: 'var(--danger-bg)', bar: 'var(--danger)' };
+  return { fg: 'var(--warning)', bg: 'var(--warning-bg)', bar: 'var(--warning)' };
+}
 
 function boxBadgeStyle(box?: number, due?: boolean): { label: string; bg: string; fg: string } {
   if (due) return { label: `Box ${box ?? 1} · Due`, bg: 'var(--warning-bg)', fg: 'var(--warning)' };
@@ -81,6 +90,7 @@ export function GsRoadmapPanel() {
     openSheet?: boolean;
   } | null>(null);
   const [revengeOpen, setRevengeOpen] = useState(false);
+  const [mixedRecallOpen, setMixedRecallOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -137,17 +147,13 @@ export function GsRoadmapPanel() {
     () => Object.values(epProgress).filter((e) => e.completed).length,
     [epProgress]
   );
+
+  const memoryLoop = useMemo(
+    () => computeGsMemoryLoop({ gsPlan: plan.config, gsV2, v2Index, todayStr }),
+    [plan.config, gsV2, v2Index, todayStr]
+  );
   const nowMs = Date.now();
-  const dueEpisodes = useMemo(() => {
-    if (!v2Index) return [];
-    const list: Array<{ chapter: GsV2Chapter; episode: GsV2Episode; epIndex: number; stage: number }> = [];
-    for (const [epId, prog] of Object.entries(epProgress)) {
-      if (!prog.completed || !prog.nextReviewAt || prog.nextReviewAt > nowMs) continue;
-      const meta = v2Index.episodesById.get(epId);
-      if (meta) list.push({ ...meta, stage: prog.recallStage });
-    }
-    return list;
-  }, [v2Index, epProgress, nowMs]);
+  const dueEpisodes = memoryLoop.dueEpisodes;
 
   const revengeCards = useMemo(() => {
     if (!v2Index) return [];
@@ -288,6 +294,8 @@ export function GsRoadmapPanel() {
     const epDoneCnt = v2Ch
       ? v2Ch.episodes.filter((ep) => epProgress[ep.id]?.completed).length
       : 0;
+    const chRet = memoryLoop.byChapterId.get(ch.id);
+    const rTone = chRet && chRet.state !== 'unseen' ? retentionTone(chRet.state) : null;
 
     return (
       <div key={ch.id} className="px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:px-6">
@@ -320,6 +328,15 @@ export function GsRoadmapPanel() {
                     style={{ backgroundColor: badge.bg, color: badge.fg }}
                   >
                     {badge.label}
+                  </span>
+                )}
+                {chRet && rTone && (
+                  <span
+                    className="rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+                    style={{ backgroundColor: rTone.bg, color: rTone.fg }}
+                    title={`Memory retention ${chRet.retentionPct}% · ${chRet.boxLabel}`}
+                  >
+                    {chRet.retentionPct}%
                   </span>
                 )}
               </div>
@@ -622,7 +639,7 @@ export function GsRoadmapPanel() {
       {/* Clean Single View Switcher + Search Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
-          className="inline-flex rounded-xl border p-0.5"
+          className="inline-flex max-w-full overflow-x-auto rounded-xl border p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
           role="tablist"
           aria-label="GS roadmap view"
@@ -630,7 +647,8 @@ export function GsRoadmapPanel() {
           {([
             ['today', "Today's Bite"],
             ['live', `Polity Live (${liveChapters.length})`],
-            ['syllabus', 'Full Syllabus'],
+            ['syllabus', 'Syllabus'],
+            ['retention', dueTotal + memoryLoop.revengeCount > 0 ? `Retention (${dueTotal + memoryLoop.revengeCount})` : 'Retention'],
           ] as Array<[GsViewTab, string]>).map(([id, label]) => {
             const on = view === id;
             return (
@@ -643,7 +661,7 @@ export function GsRoadmapPanel() {
                   setView(id);
                   setFilter('all');
                 }}
-                className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold transition-colors"
+                className="inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-semibold transition-colors sm:px-3"
                 style={{
                   backgroundColor: on ? 'var(--surface-2)' : 'transparent',
                   color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -655,7 +673,7 @@ export function GsRoadmapPanel() {
           })}
         </div>
 
-        {view !== 'today' && (
+        {(view === 'live' || view === 'syllabus') && (
           <div className="relative w-full sm:w-64">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
@@ -955,6 +973,288 @@ export function GsRoadmapPanel() {
         </div>
       )}
 
+      {/* VIEW 4: MEMORY RETENTION LOOP (Mirror of Quant Ebbinghaus Loop for GS) */}
+      {view === 'retention' && (
+        <div className="space-y-4">
+          <section className="studio-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+              <div className="flex items-center gap-2">
+                <Brain className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                <h3 className="text-[14.5px] font-bold">Memory Retention</h3>
+                {memoryLoop.avgRetentionPct !== null && (
+                  <span className="tabular-nums text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                    · {memoryLoop.avgRetentionPct}% avg
+                  </span>
+                )}
+              </div>
+              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Day 1 → 3 → 7 → 21 → 30 · 2× Revenge gate
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 divide-y divide-[var(--border)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {/* Pillar 1: Interleaved Mixed Recall */}
+              <div className="flex flex-col justify-between gap-3 p-5">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                    <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                    Interleaved Recall
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    Mixes quiz cards from your lowest-retention episodes and shaky queue so older chapters stay sharp.
+                  </p>
+                  {memoryLoop.interleaveChapters.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {memoryLoop.interleaveChapters.map((r) => (
+                        <span
+                          key={r.chapter.id}
+                          className="rounded-md border px-2 py-0.5 text-[10.5px] font-medium"
+                          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+                        >
+                          {r.chapter.title} · {r.retentionPct}%
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (memoryLoop.mixedDeck.length > 0) {
+                      setMixedRecallOpen(true);
+                    } else if (nextHeroChapter && nextHeroV2) {
+                      openEpisode(nextHeroChapter, nextHeroV2, nextHeroEpIdx, false);
+                    }
+                  }}
+                  className="btn-cta h-9 w-full rounded-lg text-xs font-semibold"
+                >
+                  {memoryLoop.mixedDeck.length > 0
+                    ? `Start Mixed Recall (${memoryLoop.mixedDeck.length})`
+                    : 'Start Chapter 1'}
+                </button>
+              </div>
+
+              {/* Pillar 2: Spaced Recall Queue */}
+              <div className="flex flex-col justify-between gap-3 p-5">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--warning)' }}>
+                      <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                      Spaced Recall Due
+                    </span>
+                    <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      {dueTotal} due
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    Each completed episode promotes to the next interval (1d → 3d → 7d → 21d → 30d) right before forgetting.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const topEp = memoryLoop.dueEpisodes[0];
+                    if (topEp) {
+                      openEpisode(topEp.planChapter, topEp.chapter, topEp.epIndex, false);
+                      return;
+                    }
+                    const topBook = plan.dueReviews[0];
+                    if (topBook) {
+                      reviewGsChapter(topBook.chapter.id, true);
+                      emitToast(`Promoted "${topBook.chapter.title}" to next recall box!`, 'success');
+                      return;
+                    }
+                    if (nextHeroChapter && nextHeroV2) {
+                      openEpisode(nextHeroChapter, nextHeroV2, nextHeroEpIdx, false);
+                    }
+                  }}
+                  className="btn-subtle h-9 w-full rounded-lg text-xs font-semibold"
+                >
+                  {memoryLoop.dueEpisodes.length > 0
+                    ? `Replay Due Episode (${memoryLoop.dueEpisodes.length})`
+                    : plan.dueReviews.length > 0
+                      ? `Mark Book Recall (${plan.dueReviews.length})`
+                      : 'Learn Next Episode'}
+                </button>
+              </div>
+
+              {/* Pillar 3: Decay Rescue & Revenge */}
+              <div className="flex flex-col justify-between gap-3 p-5">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--success)' }}>
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      Decay Rescue
+                    </span>
+                    <span className="tabular-nums text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      {memoryLoop.fadingChapters.length} fading · {memoryLoop.revengeCount} shaky
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    Clear shaky cards 2× in a row or fast-scan the lowest-retention Cheat Sheet before recall drops under ~64%.
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  {memoryLoop.revengeCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setRevengeOpen(true)}
+                      className="h-9 flex-1 rounded-lg px-3 text-xs font-semibold text-white"
+                      style={{ backgroundColor: '#e11d48' }}
+                    >
+                      Revenge ({memoryLoop.revengeCount})
+                    </button>
+                  )}
+                  {memoryLoop.decayRescueChapter?.v2Chapter && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEpisode(
+                          memoryLoop.decayRescueChapter!.chapter,
+                          memoryLoop.decayRescueChapter!.v2Chapter!,
+                          0,
+                          true
+                        )
+                      }
+                      className="btn-subtle h-9 flex-1 rounded-lg px-3 text-xs font-semibold"
+                    >
+                      Cheat Sheet
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Chapter Memory Map (Ebbinghaus decay sorted weakest first) */}
+          <section className="studio-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
+              <div>
+                <h3 className="text-[14.5px] font-bold tracking-tight">Chapter Memory Map</h3>
+                <p className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {memoryLoop.studiedCount} studied · weakest memory shown first
+                </p>
+              </div>
+            </div>
+
+            {memoryLoop.studiedChapters.length === 0 ? (
+              <div className="px-6 py-10 text-center">
+                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                  Finish any episode or mark a book chapter read to activate automatic Ebbinghaus recall tracking.
+                </p>
+                {nextHeroChapter && nextHeroV2 && (
+                  <button
+                    type="button"
+                    onClick={() => openEpisode(nextHeroChapter, nextHeroV2, nextHeroEpIdx, false)}
+                    className="btn-cta mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
+                  >
+                    Start Chapter 1
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="divide-y divide-[var(--border)]">
+                {memoryLoop.studiedChapters.map((r) => {
+                  const tone = retentionTone(r.state);
+                  const subj = GS_SUBJECT_BY_ID[r.chapter.subjectId];
+                  const recallLabel =
+                    r.dueEpisodes > 0 || r.bookDue || (r.daysUntilRecall ?? 99) <= 0
+                      ? 'Recall due now'
+                      : r.daysUntilRecall === 1
+                        ? 'Due tomorrow'
+                        : r.nextRecallDate
+                          ? `Due ${formatGsShortDate(r.nextRecallDate)}`
+                          : 'Tracked';
+                  return (
+                    <div
+                      key={r.chapter.id}
+                      className="flex flex-col gap-2.5 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span
+                              className="h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: subj.accent }}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate text-[13.5px] font-semibold tracking-tight">
+                              {r.chapter.title}
+                            </span>
+                            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                              {r.boxLabel}
+                            </span>
+                            {r.shakyCount > 0 && (
+                              <span
+                                className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
+                                style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+                              >
+                                {r.shakyCount} shaky
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex shrink-0 items-center gap-2 text-xs tabular-nums">
+                            <span className="text-[11px]" style={{ color: r.dueEpisodes > 0 || r.bookDue ? 'var(--warning)' : 'var(--text-muted)' }}>
+                              {recallLabel}
+                            </span>
+                            <span className="font-mono font-bold" style={{ color: tone.fg }}>
+                              {r.retentionPct}%
+                            </span>
+                          </div>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div
+                            className="h-full rounded-full transition-[width] duration-300"
+                            style={{ width: `${Math.max(4, r.retentionPct)}%`, backgroundColor: tone.bar }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {r.v2Chapter && (
+                          <button
+                            type="button"
+                            onClick={() => openEpisode(r.chapter, r.v2Chapter!, 0, true)}
+                            className="btn-subtle h-8 rounded-lg px-2.5 text-[11px] font-semibold"
+                          >
+                            Sheet
+                          </button>
+                        )}
+                        {r.v2Chapter ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const dueMatch = memoryLoop.dueEpisodes.find((d) => d.planChapter.id === r.chapter.id);
+                              openEpisode(r.chapter, r.v2Chapter!, dueMatch?.epIndex ?? 0, false);
+                            }}
+                            className="btn-cta h-8 rounded-lg px-3 text-[11px] font-semibold"
+                          >
+                            Review
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              reviewGsChapter(r.chapter.id, true);
+                              emitToast(`Reviewed "${r.chapter.title}" · pushed to next recall box!`, 'success');
+                            }}
+                            className="btn-subtle h-8 rounded-lg px-3 text-[11px] font-semibold"
+                            style={{ color: 'var(--success)' }}
+                          >
+                            Recall ✓
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
       {/* Active Episode Player Modal */}
       {activeEp && (() => {
         const subj = GS_SUBJECT_BY_ID[activeEp.planChapter.subjectId];
@@ -1028,6 +1328,35 @@ export function GsRoadmapPanel() {
             onComplete={() => {}}
             onReport={(rpt) => submitGsV2CardReport(rpt)}
             onClose={() => setRevengeOpen(false)}
+          />
+        );
+      })()}
+
+      {/* Interleaved Mixed Recall Modal */}
+      {mixedRecallOpen && memoryLoop.mixedDeck.length > 0 && v2Index && (() => {
+        const fallbackCh = Array.from(v2Index.chaptersById.values())[0];
+        const fallbackEp = fallbackCh.episodes[0];
+        return (
+          <GsEpisodePlayer
+            key="mixed-recall-drill"
+            chapter={fallbackCh}
+            episode={fallbackEp}
+            episodeIndex={0}
+            subjectName="Recall"
+            subjectAccent="#6366f1"
+            lang={lang}
+            onChangeLang={setGsV2Lang}
+            revengeMode={{
+              cards: memoryLoop.mixedDeck,
+              modeLabel: 'Recall',
+              modeHeader: `Mixed Recall · ${memoryLoop.mixedDeck.length} Cards`,
+              completeTitle: 'Recall Session Complete!',
+              completeHint: 'Missed facts automatically enter Revenge Queue for 2× follow-up.',
+              onCardResult: (epId, cardId, correct) => recordGsV2RevengeResult(epId, cardId, correct),
+            }}
+            onComplete={() => {}}
+            onReport={(rpt) => submitGsV2CardReport(rpt)}
+            onClose={() => setMixedRecallOpen(false)}
           />
         );
       })()}
