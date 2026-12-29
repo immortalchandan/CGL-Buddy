@@ -206,7 +206,7 @@ export function Dashboard() {
             progressPct: Math.min(100, Math.round((qPlan.activeChapter.solvedQs / Math.max(1, qPlan.activeChapter.totalQs)) * 100)),
             done: qPlan.activeChapter.isMastered || solvedToday >= qPlan.dailyMissionQs,
             cta: solvedToday >= qPlan.dailyMissionQs ? 'More Qs' : 'Practice',
-            to: `/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}`,
+            to: `/practice?subject=Quant&topic=${encodeURIComponent(qPlan.activeChapter.topic)}&book=pyq2526`,
           },
         ]
       : []),

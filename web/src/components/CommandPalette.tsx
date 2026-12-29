@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { ADITYA_CHAPTERS } from '@/lib/banks';
+import { ADITYA_CHAPTERS, PYQ_2025_26_COUNT_MAP } from '@/lib/banks';
 import { useAppStore } from '@/store/useAppStore';
 
 interface CmdItem {
@@ -94,10 +94,26 @@ export function CommandPalette({
         : []),
     ];
     const solvedByTopic = new Map<string, number>();
+    const solved2526ByTopic = new Map<string, number>();
     for (const [id, rec] of Object.entries(solvedById)) {
-      if (id.startsWith('pin_') || id.startsWith('PYQ2526-') || !rec || rec.subject !== 'Quant' || !rec.topic) continue;
-      solvedByTopic.set(rec.topic, (solvedByTopic.get(rec.topic) ?? 0) + 1);
+      if (id.startsWith('pin_') || !rec || rec.subject !== 'Quant' || !rec.topic) continue;
+      if (id.startsWith('PYQ2526-')) {
+        solved2526ByTopic.set(rec.topic, (solved2526ByTopic.get(rec.topic) ?? 0) + 1);
+      } else {
+        solvedByTopic.set(rec.topic, (solvedByTopic.get(rec.topic) ?? 0) + 1);
+      }
     }
+    const chapters2526: CmdItem[] = Array.from(PYQ_2025_26_COUNT_MAP.entries()).map(([topic, count], i) => {
+      const done = solved2526ByTopic.get(topic) ?? 0;
+      const pct = count > 0 ? Math.min(100, Math.round((done / count) * 100)) : 0;
+      return {
+        id: `p2526-${i}`,
+        group: '25-26 PYQ Quant',
+        label: topic,
+        hint: done > 0 ? `${pct}% · ${count} Qs` : `${count} Qs`,
+        run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(topic)}&book=pyq2526`),
+      };
+    });
     const chapters: CmdItem[] = ADITYA_CHAPTERS.map((ch) => {
       const done = solvedByTopic.get(ch.topic) ?? 0;
       const pct = ch.count > 0 ? Math.min(100, Math.round((done / ch.count) * 100)) : 0;
@@ -109,7 +125,7 @@ export function CommandPalette({
         run: () => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=aditya`),
       };
     });
-    const all = [...pages, ...chapters];
+    const all = [...pages, ...chapters2526, ...chapters];
     const q = query.trim().toLowerCase();
     if (!q) return all.slice(0, 14);
     return all.filter(

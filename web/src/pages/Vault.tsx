@@ -479,6 +479,7 @@ export function VaultPage() {
                             if ('pattern' in p && p.pattern) params.set('pattern', String(p.pattern));
                             if (pyqSource === 'pinnacle') params.set('book', 'pinnacle');
                             else if (pyqSource === 'pyq2526') params.set('book', 'pyq2526');
+                            else if (targetSubj === 'Quant') params.set('book', 'aditya');
                             navigate(`/practice?${params.toString()}`);
                           }}
                           className="btn-ghost inline-flex items-center gap-1 rounded-none border-r px-2 py-1 text-[11px] font-semibold"

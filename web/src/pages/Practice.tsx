@@ -465,8 +465,57 @@ export function PracticePage() {
       items,
       [],
       '',
-      resumeTopic ? { subject, quantBook: subject === 'Quant' ? resumeBook ?? 'pinnacle' : undefined, topic: resumeTopic } : undefined
+      resumeTopic ? { subject, quantBook: subject === 'Quant' ? resumeBook ?? quantBook : undefined, topic: resumeTopic } : undefined
     );
+  }
+
+  function launchQuantBookChapter(topic: string, targetBook: QuantBook, pattern = '', showChooser = false, keepPatternLocked = false) {
+    setSubject('Quant');
+    setQuantBook(targetBook);
+    if (targetBook === 'pinnacle') {
+      void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
+        const qs = pin.questions
+          .filter((x) => x.topic.toLowerCase() === topic.toLowerCase())
+          .map<PracticeQuestion>((x) => ({
+            id: x.id,
+            subject: 'Quant',
+            topic: x.topic,
+            ch: x.ch,
+            qNum: x.qNum,
+            year: x.year,
+            shift: x.shift,
+            q: x.q,
+            opts: x.opts,
+            ans: x.ans,
+            sol: x.sol,
+            shortcut: x.shortcut,
+          }));
+        if (qs.length) startSession(topic, qs, topic, 'pinnacle');
+      });
+    } else if (targetBook === 'pyq2526') {
+      void queryClient.fetchQuery({ queryKey: ['bank-pyq2526'], queryFn: loadPyq202526Bank, staleTime: Infinity }).then((pack) => {
+        const qs = pack.questions
+          .filter((x) => x.topic.toLowerCase() === topic.toLowerCase())
+          .map<PracticeQuestion>((x) => ({
+            id: x.id,
+            subject: 'Quant',
+            topic: x.topic,
+            ch: x.ch,
+            qNum: x.qNum,
+            year: x.year,
+            shift: x.shift,
+            pattern: x.shift || undefined,
+            q: x.q,
+            img: x.img,
+            opts: x.opts,
+            ans: x.ans,
+            sol: x.sol,
+          }));
+        if (qs.length) startSession(`25-26 PYQ · ${topic}`, qs, topic, 'pyq2526');
+      });
+    } else {
+      void startRemoteChapter('Quant', topic, 'aditya', pattern, showChooser, keepPatternLocked);
+    }
   }
 
   async function startRemoteChapter(
@@ -557,54 +606,23 @@ export function PracticePage() {
     deepLinkHandledRef.current = key;
     const targetSubj: PracticeSubject =
       sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
+    const effectiveBook: QuantBook | undefined =
+      targetSubj === 'Quant'
+        ? bParam === 'pinnacle' || bParam === 'aditya' || bParam === 'pyq2526'
+          ? bParam
+          : pParam
+            ? 'aditya'
+            : 'pyq2526'
+        : undefined;
     setSubject(targetSubj);
-    if (targetSubj === 'Quant' && (bParam === 'pinnacle' || bParam === 'aditya' || bParam === 'pyq2526')) {
-      setQuantBook(bParam);
+    if (targetSubj === 'Quant' && effectiveBook) {
+      setQuantBook(effectiveBook);
     }
     setSearchParams({}, { replace: true });
-    if (targetSubj === 'Quant' && bParam === 'pinnacle') {
-      void queryClient.fetchQuery({ queryKey: ['bank-pinnacle'], queryFn: loadPinnacleBank, staleTime: Infinity }).then((pin) => {
-        const qs = pin.questions
-          .filter((x) => x.topic.toLowerCase() === tParam.toLowerCase())
-          .map<PracticeQuestion>((x) => ({
-            id: x.id,
-            subject: 'Quant',
-            topic: x.topic,
-            ch: x.ch,
-            qNum: x.qNum,
-            year: x.year,
-            shift: x.shift,
-            q: x.q,
-            opts: x.opts,
-            ans: x.ans,
-            sol: x.sol,
-            shortcut: x.shortcut,
-          }));
-        if (qs.length) startSession(tParam, qs, tParam, 'pinnacle');
-      });
-    } else if (targetSubj === 'Quant' && bParam === 'pyq2526') {
-      void queryClient.fetchQuery({ queryKey: ['bank-pyq2526'], queryFn: loadPyq202526Bank, staleTime: Infinity }).then((pack) => {
-        const qs = pack.questions
-          .filter((x) => x.topic.toLowerCase() === tParam.toLowerCase())
-          .map<PracticeQuestion>((x) => ({
-            id: x.id,
-            subject: 'Quant',
-            topic: x.topic,
-            ch: x.ch,
-            qNum: x.qNum,
-            year: x.year,
-            shift: x.shift,
-            pattern: x.shift || undefined,
-            q: x.q,
-            img: x.img,
-            opts: x.opts,
-            ans: x.ans,
-            sol: x.sol,
-          }));
-        if (qs.length) startSession(`25-26 PYQ · ${tParam}`, qs, tParam, 'pyq2526');
-      });
+    if (targetSubj === 'Quant' && effectiveBook) {
+      launchQuantBookChapter(tParam, effectiveBook, pParam, !pParam, Boolean(pParam));
     } else {
-      void startRemoteChapter(targetSubj, tParam, bParam === 'pinnacle' ? 'pinnacle' : 'aditya', pParam, !pParam, Boolean(pParam));
+      void startRemoteChapter(targetSubj, tParam, undefined, pParam, !pParam, Boolean(pParam));
     }
   });
 
@@ -763,7 +781,7 @@ export function PracticePage() {
                   onClick={() => {
                     setActive(false);
                     setSummaryOpen(false);
-                    void startRemoteChapter('Quant', nextRoadmapChapter, 'aditya', '', true, false);
+                    launchQuantBookChapter(nextRoadmapChapter, 'pyq2526', '', true, false);
                   }}
                   className="btn-cta shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold"
                 >
@@ -796,7 +814,7 @@ export function PracticePage() {
                     onClick={() => {
                       setActive(false);
                       setSummaryOpen(false);
-                      void startRemoteChapter('Quant', interleavePick, 'aditya', '', true, false);
+                      launchQuantBookChapter(interleavePick, quantBook, '', true, false);
                     }}
                     className="btn-subtle shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
                   >

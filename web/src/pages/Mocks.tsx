@@ -1418,7 +1418,12 @@ export function Mocks() {
                           type="button"
                           onClick={() => {
                             const params = new URLSearchParams({ subject: pSubj, topic: pTopic });
-                            if (ts.subTopic) params.set('pattern', ts.subTopic);
+                            if (ts.subTopic) {
+                              params.set('pattern', ts.subTopic);
+                              if (pSubj === 'Quant') params.set('book', 'aditya');
+                            } else if (pSubj === 'Quant') {
+                              params.set('book', 'pyq2526');
+                            }
                             navigate(`/practice?${params.toString()}`);
                           }}
                           className="btn-subtle rounded-lg px-2.5 py-1 text-[11px] font-semibold"
@@ -1463,7 +1468,12 @@ export function Mocks() {
           onPracticeSimilar={(q) => setSimilarSource(q)}
           onReviseType={(subj, topic, pat) => {
             const params = new URLSearchParams({ subject: subj, topic });
-            if (pat) params.set('pattern', pat);
+            if (pat) {
+              params.set('pattern', pat);
+              if (subj === 'Quant') params.set('book', 'aditya');
+            } else if (subj === 'Quant') {
+              params.set('book', 'pyq2526');
+            }
             navigate(`/practice?${params.toString()}`);
           }}
         />
@@ -2261,7 +2271,12 @@ export function Mocks() {
               }}
               onReviseType={(subj, chapter, pattern) => {
                 const params = new URLSearchParams({ subject: subj, topic: chapter });
-                if (pattern && pattern !== chapter) params.set('pattern', pattern);
+                if (pattern && pattern !== chapter) {
+                  params.set('pattern', pattern);
+                  if (subj === 'Quant') params.set('book', 'aditya');
+                } else if (subj === 'Quant') {
+                  params.set('book', 'pyq2526');
+                }
                 navigate(`/practice?${params.toString()}`);
               }}
             />

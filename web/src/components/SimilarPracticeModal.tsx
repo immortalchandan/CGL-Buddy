@@ -87,7 +87,12 @@ export function SimilarPracticeModal({ source, onClose }: Props) {
   const openFullChapter = () => {
     onClose();
     const params = new URLSearchParams({ subject: practiceSubj, topic: practiceChapter });
-    if (source.bookPattern) params.set('pattern', source.bookPattern);
+    if (source.bookPattern) {
+      params.set('pattern', source.bookPattern);
+      if (practiceSubj === 'Quant') params.set('book', 'aditya');
+    } else if (practiceSubj === 'Quant') {
+      params.set('book', 'pyq2526');
+    }
     navigate(`/practice?${params.toString()}`);
   };
 
