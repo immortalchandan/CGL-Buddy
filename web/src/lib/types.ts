@@ -67,6 +67,26 @@ export interface QuantPlanConfig {
   chapterDays?: Record<string, number>;
 }
 
+export type GsPlanPace = 'steady' | 'balanced' | 'sprint';
+
+export interface GsChapterProgress {
+  done?: boolean;
+  doneAt?: number; // epoch ms when first marked read
+  /** For long Static GK chapters split into 2-3 page daily bites, tracks pages already read (0..pages). */
+  pagesRead?: number;
+  box?: 1 | 2 | 3 | 4 | 5;
+  dueDate?: string; // YYYY-MM-DD (IST)
+  reviews?: number;
+  note?: string; // 3-line memory hook (max 280 chars)
+  updatedAt?: number;
+}
+
+export interface GsPlanConfig {
+  startDate: string; // YYYY-MM-DD (IST)
+  pace: GsPlanPace;
+  chapters: Record<string, GsChapterProgress>;
+}
+
 export type AccentMode = 'indigo' | 'emerald' | 'slate';
 
 export interface FavoriteFriend {
@@ -161,6 +181,7 @@ export interface LegacyCompatibleState {
   targetTier2Cutoff?: number;
   quantBook?: 'aditya' | 'pinnacle';
   quantPlan?: QuantPlanConfig;
+  gsPlan?: GsPlanConfig;
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
   focusedMinutesByDate?: Record<string, number>;

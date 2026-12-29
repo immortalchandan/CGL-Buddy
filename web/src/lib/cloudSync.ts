@@ -93,6 +93,7 @@ export async function pullCloudProgress(): Promise<boolean> {
         Object.keys(merged.customRotation?.qLastSeen ?? {}).length > Object.keys(remote.customRotation?.qLastSeen ?? {}).length ||
         Object.keys(merged.customRotation?.typeLastSeen ?? {}).length > Object.keys(remote.customRotation?.typeLastSeen ?? {}).length ||
         Object.keys(merged.typeSrs ?? {}).length > Object.keys(remote.typeSrs ?? {}).length ||
+        Object.keys(merged.gsPlan?.chapters ?? {}).length > Object.keys(remote.gsPlan?.chapters ?? {}).length ||
         (merged.favoriteFriends?.length ?? 0) > (remote.favoriteFriends?.length ?? 0) ||
         (local.favoriteFriends?.length ?? 0) !== (remote.favoriteFriends?.length ?? 0) ||
         Object.keys(merged.removedFriends ?? {}).length > Object.keys(remote.removedFriends ?? {}).length ||

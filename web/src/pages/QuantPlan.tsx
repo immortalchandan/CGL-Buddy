@@ -31,6 +31,8 @@ import { type QuantPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
 import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
+import { GsRoadmapPanel } from '@/components/GsRoadmapPanel';
+import { SegmentedTabs } from '@/components/SegmentedTabs';
 
 function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: string } {
   if (status === 'mastered') {
@@ -50,7 +52,14 @@ function statusStyle(status: ChapterStatus): { label: string; bg: string; fg: st
 
 export function QuantPlanPage() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab: 'quant' | 'gs' = searchParams.get('tab') === 'gs' ? 'gs' : 'quant';
+  const setActiveTab = (next: 'quant' | 'gs') => {
+    const p = new URLSearchParams(searchParams);
+    if (next === 'gs') p.set('tab', 'gs');
+    else p.delete('tab');
+    setSearchParams(p, { replace: true });
+  };
   const {
     hunterName,
     quantPlan,
@@ -179,18 +188,35 @@ export function QuantPlanPage() {
 
   return (
     <div className="page-enter space-y-5">
+      {/* Compact Roadmap Track Switcher (keeps bottom nav at 7 icons!) */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Dashboard
+        </button>
+        <SegmentedTabs
+          ariaLabel="Roadmap subject track"
+          value={activeTab}
+          onChange={setActiveTab}
+          items={[
+            { value: 'quant', label: 'Quant Roadmap' },
+            { value: 'gs', label: 'GS · Fatman 2026' },
+          ]}
+        />
+      </div>
+
+      {activeTab === 'gs' ? (
+        <GsRoadmapPanel />
+      ) : (
+        <>
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="mb-3 inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)]"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Dashboard
-          </button>
           <h1 className="text-[22px] font-bold sm:text-[26px]">Quant Mastery Roadmap</h1>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             All 26 PYQ book chapters ({plan.totalQs.toLocaleString()} Qs) in 3 priority tiers · fixed deadlines · weekly &amp; tier tests.
@@ -978,6 +1004,8 @@ export function QuantPlanPage() {
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { ACTIVE_CBT_SAVE_KEY, type SavedCbtSnapshot } from '@/components/CbtRunn
 import { computeChapterRetentionPlan } from '@/lib/chapterTests';
 import { getCumulativeCohortLabel, getCumulativeCohortWeekId, getEligibleArenaChapters } from '@/lib/cumulativeArena';
 import { computeQuantPlan, formatShortDate } from '@/lib/quantPlan';
+import { GS_SUBJECT_BY_ID, computeGsPlan } from '@/lib/gsPlan';
 import { summarizeTypeSrs } from '@/lib/typeSrs';
 import { CountUp } from '@/components/CountUp';
 import { RoadmapRivalsCard } from '@/components/RoadmapRivalsCard';
@@ -47,6 +48,7 @@ export function Dashboard() {
     focusedMinutesByDate = {},
     chapterResume,
     quantPlan,
+    gsPlan,
     typeSrs,
     tipDismissed,
     dismissTip,
@@ -73,6 +75,7 @@ export function Dashboard() {
     }
   });
   const todayStr = getIstDateStr();
+  const gsSummary = useMemo(() => computeGsPlan(gsPlan, todayStr), [gsPlan, todayStr]);
   const daysLeft = Math.max(
     0,
     Math.round((Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`)) / 86400000)
@@ -704,6 +707,50 @@ export function Dashboard() {
         <div className="motion-stagger space-y-4">
           {/* Prominent Live Roadmap Rivals Card (always visible right on Dashboard!) */}
           <RoadmapRivalsCard plan={qPlan} compact />
+
+          {/* Compact Today's GS Fatman 2026 Bite */}
+          <button
+            type="button"
+            onClick={() => navigate('/quant-plan?tab=gs')}
+            className="studio-card group flex w-full flex-col gap-2 p-4 text-left transition-colors hover:border-[var(--accent)]"
+          >
+            <div className="flex w-full items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                GS · Fatman 2026
+              </span>
+              <span className="tabular-nums text-[11px] font-bold" style={{ color: gsSummary.dueReviews.length > 0 ? 'var(--warning)' : 'var(--accent)' }}>
+                {gsSummary.dueReviews.length > 0
+                  ? `${gsSummary.dueReviews.length} recall due`
+                  : `${gsSummary.donePages}/${gsSummary.totalPages} pp`}
+              </span>
+            </div>
+            <div className="w-full">
+              <div className="truncate text-[13.5px] font-bold tracking-tight">
+                {gsSummary.todayCoreBites[0]
+                  ? `${GS_SUBJECT_BY_ID[gsSummary.todayCoreBites[0].subjectId].name}: ${gsSummary.todayCoreBites[0].title}`
+                  : gsSummary.todayStaticBite
+                    ? `Static GK: ${gsSummary.todayStaticBite.chapter.title}`
+                    : 'All 509 pages completed!'}
+              </div>
+              <div className="mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                <span className="tabular-nums">
+                  {gsSummary.todayCoreBites[0]
+                    ? `${gsSummary.todayCoreBites[0].pageStart === gsSummary.todayCoreBites[0].pageEnd ? `p. ${gsSummary.todayCoreBites[0].pageStart}` : `pp. ${gsSummary.todayCoreBites[0].pageStart}–${gsSummary.todayCoreBites[0].pageEnd}`}${gsSummary.todayStaticBite ? ` + Static (${gsSummary.todayStaticBite.pages}p)` : ''}`
+                    : `${gsSummary.doneCount}/${gsSummary.totalChapters} chapters done`}
+                </span>
+                <span className="inline-flex items-center gap-0.5 font-semibold" style={{ color: 'var(--accent)' }}>
+                  Open
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+            <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div
+                className="h-full rounded-full transition-[width] duration-300"
+                style={{ width: `${gsSummary.pct}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
+              />
+            </div>
+          </button>
 
           {/* Daily Target Ring + 14-Day Heatmap */}
           <section

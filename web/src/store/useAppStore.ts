@@ -6,6 +6,9 @@ import {
   type CustomRotationState,
   type DailyHours,
   type FavoriteFriend,
+  type GsChapterProgress,
+  type GsPlanConfig,
+  type GsPlanPace,
   type LegacyCompatibleState,
   type MistakeTag,
   type QuantPlanConfig,
@@ -17,6 +20,7 @@ import {
   getIstDateStr,
 } from '@/lib/types';
 import { type TypeSrsUpdateInput, evaluateTypeSrsUpdate } from '@/lib/typeSrs';
+import { GS_SRS_INTERVALS, addDaysIst } from '@/lib/gsPlan';
 
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
 const HRS_KEY = 'cgl_buddy_daily_hours_v135';
@@ -53,6 +57,76 @@ function trimCustomRotation(raw?: Partial<CustomRotationState>): CustomRotationS
   return {
     qLastSeen: trimTimestampMap(raw?.qLastSeen, 1500),
     typeLastSeen: trimTimestampMap(raw?.typeLastSeen, 500),
+  };
+}
+
+function sanitizeGsPlan(raw: unknown): GsPlanConfig | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const r = raw as Partial<GsPlanConfig>;
+  const startDate =
+    typeof r.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.startDate)
+      ? r.startDate
+      : getIstDateStr();
+  const pace: GsPlanPace = r.pace === 'steady' || r.pace === 'sprint' ? r.pace : 'balanced';
+  const chapters: Record<string, GsChapterProgress> = {};
+  if (r.chapters && typeof r.chapters === 'object') {
+    for (const [k, v] of Object.entries(r.chapters)) {
+      if (!k || !v || typeof v !== 'object') continue;
+      const boxRaw = Number(v.box);
+      const box: 1 | 2 | 3 | 4 | 5 | undefined =
+        boxRaw >= 1 && boxRaw <= 5 ? (Math.round(boxRaw) as 1 | 2 | 3 | 4 | 5) : undefined;
+      chapters[k.slice(0, 48)] = {
+        ...(v.done ? { done: true } : { done: false }),
+        ...(Number.isFinite(Number(v.pagesRead)) && Number(v.pagesRead) > 0 ? { pagesRead: Math.round(Number(v.pagesRead)) } : {}),
+        ...(Number.isFinite(Number(v.doneAt)) && Number(v.doneAt) > 0 ? { doneAt: Number(v.doneAt) } : {}),
+        ...(box ? { box } : {}),
+        ...(typeof v.dueDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.dueDate) ? { dueDate: v.dueDate } : {}),
+        ...(Number.isFinite(Number(v.reviews)) && Number(v.reviews) >= 0 ? { reviews: Math.round(Number(v.reviews)) } : {}),
+        ...(typeof v.note === 'string' && v.note.trim() ? { note: v.note.trim().slice(0, 280) } : {}),
+        ...(Number.isFinite(Number(v.updatedAt)) && Number(v.updatedAt) > 0 ? { updatedAt: Number(v.updatedAt) } : {}),
+      };
+    }
+  }
+  return { startDate, pace, chapters };
+}
+
+function mergeGsPlans(local?: GsPlanConfig, rem?: GsPlanConfig, preferRemMeta = false): GsPlanConfig | undefined {
+  const l = sanitizeGsPlan(local);
+  const r = sanitizeGsPlan(rem);
+  if (!l && !r) return undefined;
+  if (!l) return r;
+  if (!r) return l;
+  const chapters: Record<string, GsChapterProgress> = {};
+  const keys = new Set([...Object.keys(l.chapters), ...Object.keys(r.chapters)]);
+  for (const k of keys) {
+    const a = l.chapters[k];
+    const b = r.chapters[k];
+    if (!a) {
+      chapters[k] = b;
+      continue;
+    }
+    if (!b) {
+      chapters[k] = a;
+      continue;
+    }
+    const ta = a.updatedAt ?? a.doneAt ?? 0;
+    const tb = b.updatedAt ?? b.doneAt ?? 0;
+    const winner = tb > ta ? b : a;
+    const other = tb > ta ? a : b;
+    chapters[k] = {
+      ...other,
+      ...winner,
+      note: winner.note || other.note,
+      pagesRead: Math.max(a.pagesRead ?? 0, b.pagesRead ?? 0) || undefined,
+      reviews: Math.max(a.reviews ?? 0, b.reviews ?? 0) || undefined,
+      updatedAt: Math.max(ta, tb) || undefined,
+    };
+  }
+  const metaSrc = preferRemMeta ? r : l;
+  return {
+    startDate: metaSrc.startDate,
+    pace: metaSrc.pace,
+    chapters,
   };
 }
 
@@ -181,6 +255,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
         : '2027-09-15',
     targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
     quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
+    gsPlan: sanitizeGsPlan(parsed.gsPlan),
     quantPlan:
       parsed.quantPlan &&
       typeof parsed.quantPlan === 'object' &&
@@ -571,6 +646,7 @@ export function mergeStates(
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
+    gsPlan: mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0)),
     balancedPlan: newer.balancedPlan ?? local.balancedPlan ?? rem.balancedPlan ?? false,
     dailyHours: newer.dailyHours ?? local.dailyHours ?? rem.dailyHours ?? 4,
     tipDismissed: Boolean(local.tipDismissed || rem.tipDismissed),
@@ -641,6 +717,11 @@ interface AppStore extends LegacyCompatibleState {
   setTargetTier2Cutoff: (score: number) => void;
   setTargetExamDate: (isoDate: string) => void;
   setQuantPlan: (plan: QuantPlanConfig) => void;
+  setGsPlanMeta: (patch: { startDate?: string; pace?: GsPlanPace }) => void;
+  toggleGsChapterDone: (chapterId: string) => void;
+  advanceGsChapterPages: (chapterId: string, nextPagesRead: number, totalPages: number) => void;
+  reviewGsChapter: (chapterId: string, remembered: boolean) => void;
+  setGsChapterNote: (chapterId: string, note: string) => void;
   toggleChapterMastered: (subject: string, chapter: string) => void;
   togglePatternFlag: (key: string) => void;
   saveMockAttempt: (attempt: {
@@ -855,6 +936,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       targetExamDate: st.targetExamDate,
       quantBook: st.quantBook,
       quantPlan: st.quantPlan,
+      gsPlan: st.gsPlan,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
       focusedMinutesByDate: st.focusedMinutesByDate,
@@ -1103,6 +1185,124 @@ export const useAppStore = create<AppStore>((set, get) => ({
     };
     writeLegacyPatch({ quantPlan: clean }, true);
     set({ quantPlan: clean });
+  },
+
+  setGsPlanMeta: (patch) => {
+    const cur = sanitizeGsPlan(get().gsPlan) ?? {
+      startDate: getIstDateStr(),
+      pace: 'balanced' as GsPlanPace,
+      chapters: {},
+    };
+    const next: GsPlanConfig = {
+      ...cur,
+      ...(patch.startDate && /^\d{4}-\d{2}-\d{2}$/.test(patch.startDate) ? { startDate: patch.startDate } : {}),
+      ...(patch.pace === 'steady' || patch.pace === 'balanced' || patch.pace === 'sprint' ? { pace: patch.pace } : {}),
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
+  },
+
+  toggleGsChapterDone: (chapterId) => {
+    const todayStr = getIstDateStr();
+    const now = Date.now();
+    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+    const existing = cur.chapters[chapterId];
+    const nextDone = !existing?.done;
+    const nextEntry: GsChapterProgress = nextDone
+      ? {
+          ...existing,
+          done: true,
+          doneAt: existing?.doneAt ?? now,
+          box: existing?.box ?? 1,
+          dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[1]),
+          reviews: existing?.reviews ?? 0,
+          updatedAt: now,
+        }
+      : {
+          ...(existing?.note ? { note: existing.note } : {}),
+          done: false,
+          updatedAt: now,
+        };
+    const next: GsPlanConfig = {
+      ...cur,
+      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
+  },
+
+  advanceGsChapterPages: (chapterId, nextPagesRead, totalPages) => {
+    const todayStr = getIstDateStr();
+    const now = Date.now();
+    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+    const existing = cur.chapters[chapterId] ?? {};
+    const finished = nextPagesRead >= totalPages;
+    const nextEntry: GsChapterProgress = finished
+      ? {
+          ...existing,
+          done: true,
+          pagesRead: totalPages,
+          doneAt: existing.doneAt ?? now,
+          box: existing.box ?? 1,
+          dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[1]),
+          reviews: existing.reviews ?? 0,
+          updatedAt: now,
+        }
+      : {
+          ...existing,
+          done: false,
+          pagesRead: Math.max(0, Math.round(nextPagesRead)),
+          updatedAt: now,
+        };
+    const next: GsPlanConfig = {
+      ...cur,
+      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
+  },
+
+  reviewGsChapter: (chapterId, remembered) => {
+    const todayStr = getIstDateStr();
+    const now = Date.now();
+    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+    const existing = cur.chapters[chapterId] ?? { done: true, doneAt: now, box: 1 as const, reviews: 0 };
+    const curBox = (existing.box ?? 1) as 1 | 2 | 3 | 4 | 5;
+    const nextBox = remembered ? (Math.min(5, curBox + 1) as 1 | 2 | 3 | 4 | 5) : 1;
+    const nextEntry: GsChapterProgress = {
+      ...existing,
+      done: true,
+      doneAt: existing.doneAt ?? now,
+      box: nextBox,
+      dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[nextBox]),
+      reviews: (existing.reviews ?? 0) + 1,
+      updatedAt: now,
+    };
+    const next: GsPlanConfig = {
+      ...cur,
+      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
+  },
+
+  setGsChapterNote: (chapterId, note) => {
+    const todayStr = getIstDateStr();
+    const now = Date.now();
+    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+    const existing = cur.chapters[chapterId] ?? {};
+    const cleanNote = note.trim().slice(0, 280);
+    const nextEntry: GsChapterProgress = {
+      ...existing,
+      ...(cleanNote ? { note: cleanNote } : { note: undefined }),
+      updatedAt: now,
+    };
+    const next: GsPlanConfig = {
+      ...cur,
+      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
   },
 
   toggleChapterMastered: (subject, chapter) => {
