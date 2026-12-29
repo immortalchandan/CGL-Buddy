@@ -216,6 +216,7 @@ export interface LegacyCompatibleState {
   quantPlan?: QuantPlanConfig;
   gsPlan?: GsPlanConfig;
   gsV2?: GsV2State;
+  gsResetEpoch?: string;
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
   focusedMinutesByDate?: Record<string, number>;

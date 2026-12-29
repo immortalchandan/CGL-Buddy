@@ -28,6 +28,8 @@ import { GS_SRS_INTERVALS, addDaysIst } from '@/lib/gsPlan';
 import { GS_V2_RECALL_DAYS } from '@/lib/gsV2Data';
 
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
+/** Bump to execute a safe, one-time reset of everyone's GS progress (Quant/Mocks/OWS/Friends untouched). */
+export const GS_RESET_EPOCH = '2026-12-30-gs-v2-5card';
 const HRS_KEY = 'cgl_buddy_daily_hours_v135';
 const TIP_KEY = 'cgl_v139_tip_dismissed';
 const ACCENT_KEY = 'cgl_accent';
@@ -343,6 +345,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     quantBook: parsed.quantBook === 'aditya' || parsed.quantBook === 'pinnacle' ? parsed.quantBook : 'pyq2526',
     gsPlan: sanitizeGsPlan(parsed.gsPlan),
     gsV2: sanitizeGsV2(parsed.gsV2),
+    gsResetEpoch: typeof parsed.gsResetEpoch === 'string' ? parsed.gsResetEpoch : undefined,
     quantPlan:
       parsed.quantPlan &&
       typeof parsed.quantPlan === 'object' &&
@@ -423,6 +426,23 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     merged.todaySolvedDate = healedToday > 0 ? todayStr : merged.todaySolvedDate;
     merged.todaySolvedCount = healedToday;
     merged.dailyActivity = { ...(merged.dailyActivity ?? {}), [todayStr]: healedToday };
+  }
+  // One-time global GS progress reset (preserves user's reading pace, card language & ALL Quant/Mocks/OWS/Friends data)
+  if (merged.gsResetEpoch !== GS_RESET_EPOCH) {
+    const keptPace = merged.gsPlan?.pace ?? 'balanced';
+    const keptLang = merged.gsV2?.lang ?? 'en';
+    merged.gsPlan = {
+      startDate: todayStr,
+      pace: keptPace,
+      chapters: {},
+    };
+    merged.gsV2 = {
+      lang: keptLang,
+      xp: 0,
+      episodes: {},
+      revengeQueue: {},
+    };
+    merged.gsResetEpoch = GS_RESET_EPOCH;
   }
   return merged;
 }
@@ -735,8 +755,12 @@ export function mergeStates(
     mockHistory,
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
-    gsPlan: mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0)),
-    gsV2: mergeGsV2(local.gsV2, rem.gsV2),
+    gsPlan:
+      rem.gsResetEpoch === GS_RESET_EPOCH
+        ? mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0))
+        : local.gsPlan,
+    gsV2: rem.gsResetEpoch === GS_RESET_EPOCH ? mergeGsV2(local.gsV2, rem.gsV2) : local.gsV2,
+    gsResetEpoch: GS_RESET_EPOCH,
     balancedPlan: newer.balancedPlan ?? local.balancedPlan ?? rem.balancedPlan ?? false,
     dailyHours: newer.dailyHours ?? local.dailyHours ?? rem.dailyHours ?? 4,
     tipDismissed: Boolean(local.tipDismissed || rem.tipDismissed),
@@ -1043,6 +1067,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       quantPlan: st.quantPlan,
       gsPlan: st.gsPlan,
       gsV2: st.gsV2,
+      gsResetEpoch: st.gsResetEpoch ?? GS_RESET_EPOCH,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
       focusedMinutesByDate: st.focusedMinutesByDate,
