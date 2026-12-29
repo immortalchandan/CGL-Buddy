@@ -731,10 +731,16 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
   const playingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const pauseTickRef = useRef<number | null>(null);
+  const pollRef = useRef<number | null>(null);
+  const pollAnsRef = useRef<number | null>(null);
+  const unsubRef = useRef<(() => void) | null>(null);
 
   const clearTimers = () => {
     if (timerRef.current) { window.clearTimeout(timerRef.current); timerRef.current = null; }
     if (pauseTickRef.current) { window.clearInterval(pauseTickRef.current); pauseTickRef.current = null; }
+    if (pollRef.current) { window.clearInterval(pollRef.current); pollRef.current = null; }
+    if (pollAnsRef.current) { window.clearInterval(pollAnsRef.current); pollAnsRef.current = null; }
+    if (unsubRef.current) { unsubRef.current(); unsubRef.current = null; }
   };
 
   useEffect(() => {
@@ -785,15 +791,15 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
 
     // Watch TTS end to enter the 2.0-second silent active-recall pause!
     let sawSpeaking = false;
-    const poll = window.setInterval(() => {
+    pollRef.current = window.setInterval(() => {
       if (!playingRef.current || phaseRef.current !== 'prompt') {
-        window.clearInterval(poll);
+        if (pollRef.current) { window.clearInterval(pollRef.current); pollRef.current = null; }
         return;
       }
       const st = getTtsState();
       if (st.speaking) sawSpeaking = true;
       if (sawSpeaking && !st.speaking) {
-        window.clearInterval(poll);
+        if (pollRef.current) { window.clearInterval(pollRef.current); pollRef.current = null; }
         // Enter 2.0s silent recall pause!
         setPhase('pause');
         phaseRef.current = 'pause';
@@ -810,15 +816,15 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
             speakText(c.answer, { key: `commute-a-${c.id}`, lang, mode: 'prose' });
 
             let sawAns = false;
-            const pollAns = window.setInterval(() => {
+            pollAnsRef.current = window.setInterval(() => {
               if (!playingRef.current || phaseRef.current !== 'answer') {
-                window.clearInterval(pollAns);
+                if (pollAnsRef.current) { window.clearInterval(pollAnsRef.current); pollAnsRef.current = null; }
                 return;
               }
               const ast = getTtsState();
               if (ast.speaking) sawAns = true;
               if (sawAns && !ast.speaking) {
-                window.clearInterval(pollAns);
+                if (pollAnsRef.current) { window.clearInterval(pollAnsRef.current); pollAnsRef.current = null; }
                 timerRef.current = window.setTimeout(() => {
                   if (!playingRef.current) return;
                   const nextI = (targetIdx + 1) % Math.max(1, queue.length);
@@ -833,11 +839,11 @@ export function CommuteAudioModal({ v2Index, lang, onClose }: CommuteAudioModalP
     }, 140);
 
     // Also subscribe briefly so if browser TTS never starts (silent fallback), pause still progresses after 2.2s
-    const unsub = subscribeTts(() => {
+    unsubRef.current = subscribeTts(() => {
       if (getTtsState().speaking) sawSpeaking = true;
     });
     timerRef.current = window.setTimeout(() => {
-      unsub();
+      if (unsubRef.current) { unsubRef.current(); unsubRef.current = null; }
       if (!sawSpeaking && playingRef.current && phaseRef.current === 'prompt') {
         sawSpeaking = true;
       }

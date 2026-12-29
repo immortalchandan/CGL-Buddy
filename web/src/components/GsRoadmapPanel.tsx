@@ -1253,8 +1253,12 @@ export function GsRoadmapPanel() {
               <button
                 type="button"
                 onClick={() => setStealthMode(stealth.redChapterIds.length > 0 ? 'red' : 'rescue')}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold text-white"
-                style={{ backgroundColor: stealth.redChapterIds.length > 0 ? '#e11d48' : 'var(--accent)' }}
+                className={
+                  stealth.redChapterIds.length > 0
+                    ? 'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold text-white'
+                    : 'btn-cta inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold'
+                }
+                style={stealth.redChapterIds.length > 0 ? { backgroundColor: '#e11d48' } : undefined}
               >
                 <Flame className="h-3.5 w-3.5" aria-hidden="true" />
                 {stealth.redChapterIds.length > 0 ? `Revise Red Only (${stealth.redChapterIds.length})` : '2-Min Rescue'}

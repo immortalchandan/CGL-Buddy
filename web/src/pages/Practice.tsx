@@ -187,8 +187,9 @@ export function PracticePage() {
     qStartRef.current = Date.now();
     setElapsed(0);
     const id = window.setInterval(() => {
-      setElapsed((Date.now() - qStartRef.current) / 1000);
-    }, 100);
+      const next = (Date.now() - qStartRef.current) / 1000;
+      setElapsed((prev) => (Math.floor(next) === Math.floor(prev) ? prev : next));
+    }, 500);
     return () => window.clearInterval(id);
   }, [active, summaryOpen, idx, picked]);
 
@@ -1262,8 +1263,8 @@ export function PracticePage() {
             />
 
             {/* Quiet Eyebrow Metadata + Book Q# + Type Left/Wrong + Live Score */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-x-2">
                 <span
                   className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.06em]"
                   style={{ color: 'var(--accent)' }}
@@ -1274,15 +1275,15 @@ export function PracticePage() {
                 </span>
                 {currentQ.qNum && (
                   <span
-                    className="shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums"
+                    className="shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums"
                     style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                     title="Question number in chapter book order"
                   >
-                    Book Q{currentQ.qNum}
+                    Q{currentQ.qNum}
                   </span>
                 )}
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-1.5 font-mono text-[10.5px] font-semibold tabular-nums">
+              <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] font-semibold tabular-nums">
                 <span
                   className="rounded-full px-2 py-0.5"
                   style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}

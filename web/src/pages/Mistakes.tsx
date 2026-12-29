@@ -103,7 +103,10 @@ export function MistakesPage() {
     if (!zenActive || zenPick !== null) return;
     zenStartRef.current = Date.now();
     setZenElapsed(0);
-    const id = window.setInterval(() => setZenElapsed((Date.now() - zenStartRef.current) / 1000), 200);
+    const id = window.setInterval(() => {
+      const next = (Date.now() - zenStartRef.current) / 1000;
+      setZenElapsed((prev) => (Math.floor(next) === Math.floor(prev) ? prev : next));
+    }, 500);
     return () => window.clearInterval(id);
   }, [zenActive, zenIdx, zenPick]);
 

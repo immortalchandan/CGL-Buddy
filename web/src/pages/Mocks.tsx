@@ -453,7 +453,11 @@ export function Mocks() {
     const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${arenaParam}|${prefixParam}|${chaptersParam}`;
     if (deepLinkRef.current === key) return;
     deepLinkRef.current = key;
-    if (tParam === 'chapter') setTab('chapter');
+    if (tParam === 'library' || tParam === 'queue') {
+      setTab('queue');
+    } else if (tParam === 'daily' || tParam === 'chapter' || tParam === 'custom' || tParam === 'history') {
+      setTab(tParam);
+    }
     if (sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam)) {
       setChSubj(sParam);
     }
