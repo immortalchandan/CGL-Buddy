@@ -1318,16 +1318,16 @@ export function PracticePage() {
 
             {currentQ.img ? (
               <div className="space-y-2">
-                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2 sm:p-3">
+                <div className="q-scan-frame sm:p-3">
                   <img
                     src={currentQ.img}
                     alt={`${currentQ.topic} question`}
                     loading="eager"
-                    className="mx-auto max-h-[420px] w-auto max-w-full object-contain"
+                    className="q-scan-img mx-auto max-h-[420px]"
                   />
                 </div>
                 <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                  Select the matching option below (original PDF scan for exact math &amp; diagrams).
+                  Select the matching option below (exact original scan — preserves fractions, roots &amp; diagrams).
                 </p>
               </div>
             ) : (

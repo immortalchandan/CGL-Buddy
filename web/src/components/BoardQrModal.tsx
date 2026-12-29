@@ -140,7 +140,7 @@ export function BoardShareModal({
           <div>
             <h2 className="text-base font-bold tracking-tight">Share &amp; Connect Phone</h2>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              Scan QR on phone for stylus writing, or send link to a friend — no login needed.
+              Scan QR on phone for stylus writing, or send link to a friend — opens straight after sign-in.
             </p>
           </div>
           <button

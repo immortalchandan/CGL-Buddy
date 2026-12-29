@@ -171,7 +171,7 @@ export function WhiteboardPage() {
               <div>
                 <div className="text-base font-bold">Start New Board</div>
                 <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-                  Instant room code + QR for your phone &amp; friends. No login required.
+                  Instant room code + QR for your phone &amp; friends. Synced to your account.
                 </div>
               </div>
               <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-semibold" style={{ color: 'var(--accent)' }}>

@@ -778,6 +778,38 @@ html[data-accent="slate"] .brand-logo {
   white-space: nowrap;
 }
 
+/* Native theme blending for grayscale 25-26 PYQ PDF scans so they read like real text across Dark, Light, and Sepia themes */
+.q-scan-frame {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  padding: 0.5rem;
+}
+.q-scan-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: contrast(1.06);
+}
+html[data-theme="sepia"] .q-scan-frame {
+  background-color: #f6eedf;
+}
+html[data-theme="sepia"] .q-scan-img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.08);
+}
+html[data-theme="dark"] .q-scan-frame {
+  background-color: var(--surface-2);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .q-scan-img {
+  filter: invert(0.925) contrast(1.18) brightness(1.04);
+  mix-blend-mode: lighten;
+}
+
 /* Clean A4 print stylesheet for Reports, Mistake Vault, and Formula sheets */
 @media print {
   @page {

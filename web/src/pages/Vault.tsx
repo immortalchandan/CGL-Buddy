@@ -536,12 +536,12 @@ export function VaultPage() {
                       </div>
                     </div>
                     {'img' in p && p.img ? (
-                      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+                      <div className="q-scan-frame">
                         <img
                           src={String(p.img)}
                           alt={`${p.topic} question`}
                           loading="lazy"
-                          className="max-h-[340px] w-auto max-w-full object-contain"
+                          className="q-scan-img max-h-[340px]"
                         />
                       </div>
                     ) : (
