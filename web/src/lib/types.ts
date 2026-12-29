@@ -77,9 +77,40 @@ export interface GsChapterProgress {
   box?: 1 | 2 | 3 | 4 | 5;
   dueDate?: string; // YYYY-MM-DD (IST)
   reviews?: number;
-  bestQuizScore?: number; // 0..100 percentage across chapter story quizzes
   note?: string; // 3-line memory hook (max 280 chars)
   updatedAt?: number;
+}
+
+export interface GsV2EpisodeProgress {
+  completed: boolean;
+  recallStage: 0 | 1 | 2 | 3 | 4; // Day 0 -> 1 -> 3 -> 7 -> 21+
+  nextReviewAt?: number; // epoch ms
+  xpEarned: number;
+  updatedAt: number;
+}
+
+export interface GsV2RevengeItem {
+  episodeId: string;
+  cardId: string;
+  streakToClear: number; // clears at 2 in a row
+  addedAt: number;
+}
+
+export interface GsV2CardReport {
+  id: string;
+  episodeId: string;
+  cardId: string;
+  reason: string;
+  notes?: string;
+  createdAt: number;
+}
+
+export interface GsV2State {
+  lang: 'en' | 'hi';
+  xp: number;
+  episodes: Record<string, GsV2EpisodeProgress>;
+  revengeQueue: Record<string, GsV2RevengeItem>; // key = `${episodeId}::${cardId}`
+  reports?: GsV2CardReport[];
 }
 
 export interface GsPlanConfig {
@@ -183,6 +214,7 @@ export interface LegacyCompatibleState {
   quantBook?: 'aditya' | 'pinnacle';
   quantPlan?: QuantPlanConfig;
   gsPlan?: GsPlanConfig;
+  gsV2?: GsV2State;
   chapterResume?: ChapterResumeState | null;
   dailyActivity?: Record<string, number>;
   focusedMinutesByDate?: Record<string, number>;

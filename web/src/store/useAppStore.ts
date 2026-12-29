@@ -9,6 +9,10 @@ import {
   type GsChapterProgress,
   type GsPlanConfig,
   type GsPlanPace,
+  type GsV2CardReport,
+  type GsV2EpisodeProgress,
+  type GsV2RevengeItem,
+  type GsV2State,
   type LegacyCompatibleState,
   type MistakeTag,
   type QuantPlanConfig,
@@ -21,6 +25,7 @@ import {
 } from '@/lib/types';
 import { type TypeSrsUpdateInput, evaluateTypeSrsUpdate } from '@/lib/typeSrs';
 import { GS_SRS_INTERVALS, addDaysIst } from '@/lib/gsPlan';
+import { GS_V2_RECALL_DAYS } from '@/lib/gsV2Data';
 
 export const LEGACY_STORAGE_KEY = 'arise_cgl_system_v3_state';
 const HRS_KEY = 'cgl_buddy_daily_hours_v135';
@@ -82,9 +87,6 @@ function sanitizeGsPlan(raw: unknown): GsPlanConfig | undefined {
         ...(box ? { box } : {}),
         ...(typeof v.dueDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.dueDate) ? { dueDate: v.dueDate } : {}),
         ...(Number.isFinite(Number(v.reviews)) && Number(v.reviews) >= 0 ? { reviews: Math.round(Number(v.reviews)) } : {}),
-        ...(Number.isFinite(Number(v.bestQuizScore)) && Number(v.bestQuizScore) >= 0
-          ? { bestQuizScore: Math.min(100, Math.round(Number(v.bestQuizScore))) }
-          : {}),
         ...(typeof v.note === 'string' && v.note.trim() ? { note: v.note.trim().slice(0, 280) } : {}),
         ...(Number.isFinite(Number(v.updatedAt)) && Number(v.updatedAt) > 0 ? { updatedAt: Number(v.updatedAt) } : {}),
       };
@@ -122,7 +124,6 @@ function mergeGsPlans(local?: GsPlanConfig, rem?: GsPlanConfig, preferRemMeta = 
       note: winner.note || other.note,
       pagesRead: Math.max(a.pagesRead ?? 0, b.pagesRead ?? 0) || undefined,
       reviews: Math.max(a.reviews ?? 0, b.reviews ?? 0) || undefined,
-      bestQuizScore: Math.max(a.bestQuizScore ?? 0, b.bestQuizScore ?? 0) || undefined,
       updatedAt: Math.max(ta, tb) || undefined,
     };
   }
@@ -131,6 +132,87 @@ function mergeGsPlans(local?: GsPlanConfig, rem?: GsPlanConfig, preferRemMeta = 
     startDate: metaSrc.startDate,
     pace: metaSrc.pace,
     chapters,
+  };
+}
+
+function sanitizeGsV2(raw: unknown): GsV2State | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const r = raw as Partial<GsV2State>;
+  const episodes: Record<string, GsV2EpisodeProgress> = {};
+  if (r.episodes && typeof r.episodes === 'object') {
+    for (const [k, v] of Object.entries(r.episodes)) {
+      if (!k || !v || typeof v !== 'object') continue;
+      const stRaw = Number(v.recallStage);
+      const recallStage = (Math.max(0, Math.min(4, Number.isFinite(stRaw) ? Math.round(stRaw) : 0))) as 0 | 1 | 2 | 3 | 4;
+      episodes[k.slice(0, 48)] = {
+        completed: Boolean(v.completed),
+        recallStage,
+        ...(Number.isFinite(Number(v.nextReviewAt)) && Number(v.nextReviewAt) > 0
+          ? { nextReviewAt: Number(v.nextReviewAt) }
+          : {}),
+        xpEarned: Math.max(0, Math.round(Number(v.xpEarned) || 0)),
+        updatedAt: Math.max(0, Number(v.updatedAt) || 0),
+      };
+    }
+  }
+  const revengeQueue: Record<string, GsV2RevengeItem> = {};
+  if (r.revengeQueue && typeof r.revengeQueue === 'object') {
+    for (const [k, v] of Object.entries(r.revengeQueue)) {
+      if (!k || !v || typeof v !== 'object' || !v.episodeId || !v.cardId) continue;
+      revengeQueue[k.slice(0, 80)] = {
+        episodeId: String(v.episodeId),
+        cardId: String(v.cardId),
+        streakToClear: Math.max(0, Math.min(2, Math.round(Number(v.streakToClear) || 0))),
+        addedAt: Number(v.addedAt) || Date.now(),
+      };
+    }
+  }
+  const reports: GsV2CardReport[] = Array.isArray(r.reports)
+    ? r.reports
+        .filter((x): x is GsV2CardReport => Boolean(x && x.episodeId && x.cardId && x.reason))
+        .slice(-50)
+    : [];
+  const xp = Math.max(0, Math.round(Number(r.xp) || 0));
+  return {
+    lang: r.lang === 'hi' ? 'hi' : 'en',
+    xp,
+    episodes,
+    revengeQueue,
+    ...(reports.length > 0 ? { reports } : {}),
+  };
+}
+
+function mergeGsV2(local?: GsV2State, rem?: GsV2State): GsV2State | undefined {
+  const l = sanitizeGsV2(local);
+  const r = sanitizeGsV2(rem);
+  if (!l && !r) return undefined;
+  if (!l) return r;
+  if (!r) return l;
+  const episodes: Record<string, GsV2EpisodeProgress> = {};
+  const epKeys = new Set([...Object.keys(l.episodes), ...Object.keys(r.episodes)]);
+  for (const k of epKeys) {
+    const a = l.episodes[k];
+    const b = r.episodes[k];
+    if (!a) { episodes[k] = b; continue; }
+    if (!b) { episodes[k] = a; continue; }
+    const win = b.updatedAt > a.updatedAt ? b : a;
+    const oth = b.updatedAt > a.updatedAt ? a : b;
+    episodes[k] = {
+      completed: win.completed || oth.completed,
+      recallStage: Math.max(win.recallStage, oth.recallStage) as 0 | 1 | 2 | 3 | 4,
+      nextReviewAt: win.nextReviewAt ?? oth.nextReviewAt,
+      xpEarned: Math.max(win.xpEarned, oth.xpEarned),
+      updatedAt: Math.max(win.updatedAt, oth.updatedAt),
+    };
+  }
+  const revengeQueue: Record<string, GsV2RevengeItem> = { ...r.revengeQueue, ...l.revengeQueue };
+  const xp = Object.values(episodes).reduce((s, e) => s + (e.xpEarned || 0), 0);
+  return {
+    lang: l.lang,
+    xp: Math.max(xp, l.xp, r.xp),
+    episodes,
+    revengeQueue,
+    reports: [...(r.reports ?? []), ...(l.reports ?? [])].slice(-50),
   };
 }
 
@@ -260,6 +342,7 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
     targetTier2Cutoff: Math.max(200, Math.min(390, Number(parsed.targetTier2Cutoff) || 325)),
     quantBook: parsed.quantBook === 'pinnacle' ? 'pinnacle' : 'aditya',
     gsPlan: sanitizeGsPlan(parsed.gsPlan),
+    gsV2: sanitizeGsV2(parsed.gsV2),
     quantPlan:
       parsed.quantPlan &&
       typeof parsed.quantPlan === 'object' &&
@@ -651,6 +734,7 @@ export function mergeStates(
     chapterResume,
     quantPlan: newer.quantPlan ?? local.quantPlan ?? rem.quantPlan,
     gsPlan: mergeGsPlans(local.gsPlan, rem.gsPlan, (rem._updatedAt ?? 0) > (local._updatedAt ?? 0)),
+    gsV2: mergeGsV2(local.gsV2, rem.gsV2),
     balancedPlan: newer.balancedPlan ?? local.balancedPlan ?? rem.balancedPlan ?? false,
     dailyHours: newer.dailyHours ?? local.dailyHours ?? rem.dailyHours ?? 4,
     tipDismissed: Boolean(local.tipDismissed || rem.tipDismissed),
@@ -728,7 +812,17 @@ interface AppStore extends LegacyCompatibleState {
   advanceGsChapterPages: (chapterId: string, nextPagesRead: number, totalPages: number) => void;
   reviewGsChapter: (chapterId: string, remembered: boolean) => void;
   setGsChapterNote: (chapterId: string, note: string) => void;
-  recordGsQuizScore: (chapterId: string, scorePct: number) => void;
+  setGsV2Lang: (lang: 'en' | 'hi') => void;
+  completeGsV2Episode: (payload: {
+    episodeId: string;
+    planChapterId: string;
+    xpGain: number;
+    missedCardIds: string[];
+    passedCardIds: string[];
+    allChapterDone?: boolean;
+  }) => void;
+  recordGsV2RevengeResult: (episodeId: string, cardId: string, correct: boolean) => void;
+  submitGsV2CardReport: (report: Omit<GsV2CardReport, 'id' | 'createdAt'>) => void;
   toggleChapterMastered: (subject: string, chapter: string) => void;
   togglePatternFlag: (key: string) => void;
   saveMockAttempt: (attempt: {
@@ -946,6 +1040,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       quantBook: st.quantBook,
       quantPlan: st.quantPlan,
       gsPlan: st.gsPlan,
+      gsV2: st.gsV2,
       chapterResume: st.chapterResume,
       dailyActivity: st.dailyActivity,
       focusedMinutesByDate: st.focusedMinutesByDate,
@@ -1314,33 +1409,104 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ gsPlan: next });
   },
 
-  recordGsQuizScore: (chapterId, scorePct) => {
-    const todayStr = getIstDateStr();
+  setGsV2Lang: (lang) => {
+    const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
+    const next: GsV2State = { ...cur, lang };
+    writeLegacyPatch({ gsV2: next }, true);
+    set({ gsV2: next });
+  },
+
+  completeGsV2Episode: ({ episodeId, planChapterId, xpGain, missedCardIds, passedCardIds, allChapterDone }) => {
     const now = Date.now();
-    const clamped = Math.max(0, Math.min(100, Math.round(scorePct)));
-    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
-    const existing = cur.chapters[chapterId] ?? {};
-    const autoComplete = clamped >= 60;
-    const nextEntry: GsChapterProgress = {
-      ...existing,
-      bestQuizScore: Math.max(existing.bestQuizScore ?? 0, clamped),
-      ...(autoComplete && !existing.done
-        ? {
-            done: true,
-            doneAt: existing.doneAt ?? now,
-            box: existing.box ?? 1,
-            dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[1]),
-            reviews: existing.reviews ?? 0,
-          }
-        : {}),
+    const todayStr = getIstDateStr();
+    const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
+    const prevEp = cur.episodes[episodeId];
+    const nextStage = prevEp?.completed
+      ? (Math.min(4, prevEp.recallStage + 1) as 0 | 1 | 2 | 3 | 4)
+      : (0 as const);
+    const daysAhead = GS_V2_RECALL_DAYS[nextStage] ?? 1;
+    const nextEp: GsV2EpisodeProgress = {
+      completed: true,
+      recallStage: nextStage,
+      nextReviewAt: now + daysAhead * 86_400_000,
+      xpEarned: (prevEp?.xpEarned ?? 0) + Math.max(0, Math.round(xpGain)),
       updatedAt: now,
     };
-    const next: GsPlanConfig = {
-      ...cur,
-      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    const nextRevenge: Record<string, GsV2RevengeItem> = { ...cur.revengeQueue };
+    for (const cid of missedCardIds) {
+      const k = `${episodeId}::${cid}`;
+      nextRevenge[k] = { episodeId, cardId: cid, streakToClear: 0, addedAt: now };
+    }
+    for (const cid of passedCardIds) {
+      const k = `${episodeId}::${cid}`;
+      const existing = nextRevenge[k];
+      if (!existing) continue;
+      if (existing.streakToClear + 1 >= 2) delete nextRevenge[k];
+      else nextRevenge[k] = { ...existing, streakToClear: existing.streakToClear + 1 };
+    }
+    const nextEpisodes = { ...cur.episodes, [episodeId]: nextEp };
+    const nextXp = Object.values(nextEpisodes).reduce((s, e) => s + (e.xpEarned || 0), 0);
+    const nextGsV2: GsV2State = { ...cur, xp: nextXp, episodes: nextEpisodes, revengeQueue: nextRevenge };
+
+    // Auto-mark chapter done in gsPlan once all episodes of that chapter are finished
+    let nextGsPlan = get().gsPlan;
+    if (allChapterDone && planChapterId) {
+      const pCur = sanitizeGsPlan(nextGsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+      const existingCh = pCur.chapters[planChapterId] ?? {};
+      nextGsPlan = {
+        ...pCur,
+        chapters: {
+          ...pCur.chapters,
+          [planChapterId]: {
+            ...existingCh,
+            done: true,
+            doneAt: existingCh.doneAt ?? now,
+            box: existingCh.box ?? 1,
+            dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[1]),
+            reviews: existingCh.reviews ?? 0,
+            updatedAt: now,
+          },
+        },
+      };
+      writeLegacyPatch({ gsV2: nextGsV2, gsPlan: nextGsPlan }, true);
+      set({ gsV2: nextGsV2, gsPlan: nextGsPlan });
+      return;
+    }
+
+    writeLegacyPatch({ gsV2: nextGsV2 }, true);
+    set({ gsV2: nextGsV2 });
+  },
+
+  recordGsV2RevengeResult: (episodeId, cardId, correct) => {
+    const now = Date.now();
+    const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
+    const k = `${episodeId}::${cardId}`;
+    const existing = cur.revengeQueue[k];
+    const nextRevenge = { ...cur.revengeQueue };
+    if (correct) {
+      if (existing && existing.streakToClear + 1 >= 2) {
+        delete nextRevenge[k];
+      } else if (existing) {
+        nextRevenge[k] = { ...existing, streakToClear: existing.streakToClear + 1 };
+      }
+    } else {
+      nextRevenge[k] = { episodeId, cardId, streakToClear: 0, addedAt: now };
+    }
+    const nextGsV2: GsV2State = { ...cur, xp: cur.xp + (correct ? 10 : 0), revengeQueue: nextRevenge };
+    writeLegacyPatch({ gsV2: nextGsV2 }, true);
+    set({ gsV2: nextGsV2 });
+  },
+
+  submitGsV2CardReport: (report) => {
+    const cur = sanitizeGsV2(get().gsV2) ?? { lang: 'en' as const, xp: 0, episodes: {}, revengeQueue: {} };
+    const item: GsV2CardReport = {
+      ...report,
+      id: `rpt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      createdAt: Date.now(),
     };
-    writeLegacyPatch({ gsPlan: next }, true);
-    set({ gsPlan: next });
+    const nextGsV2: GsV2State = { ...cur, reports: [...(cur.reports ?? []), item].slice(-50) };
+    writeLegacyPatch({ gsV2: nextGsV2 }, true);
+    set({ gsV2: nextGsV2 });
   },
 
   toggleChapterMastered: (subject, chapter) => {

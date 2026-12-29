@@ -2,19 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
-  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  FileText,
   Flame,
   NotebookPen,
   RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
-  Trophy,
+  Zap,
 } from 'lucide-react';
 import {
   GS_CHAPTERS,
@@ -28,26 +27,23 @@ import {
   type GsTier,
 } from '@/lib/gsPlan';
 import {
-  getGsStoryForChapter,
-  loadGsStoryIndex,
-  type GsChapterStoryBundle,
-  type GsStoryIndex,
-} from '@/lib/gsStoryData';
+  type GsV2Chapter,
+  type GsV2Episode,
+  type GsV2Index,
+  getGsV2Chapter,
+  loadGsV2Index,
+} from '@/lib/gsV2Data';
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
-import { GsStoryModal } from '@/components/GsStoryModal';
+import { GsEpisodePlayer } from '@/components/GsEpisodePlayer';
 
-type FilterMode = 'all' | 'story' | 'pending' | 'done' | 'due' | 'notes';
+type FilterMode = 'all' | 'live' | 'pending' | 'done' | 'due' | 'notes';
 
 function boxBadgeStyle(box?: number, due?: boolean): { label: string; bg: string; fg: string } {
-  if (due) {
-    return { label: `Box ${box ?? 1} · Due`, bg: 'var(--warning-bg)', fg: 'var(--warning)' };
-  }
+  if (due) return { label: `Box ${box ?? 1} · Due`, bg: 'var(--warning-bg)', fg: 'var(--warning)' };
   const b = box ?? 1;
-  if (b >= 4) {
-    return { label: `Box ${b}`, bg: 'var(--success-bg)', fg: 'var(--success)' };
-  }
+  if (b >= 4) return { label: `Box ${b}`, bg: 'var(--success-bg)', fg: 'var(--success)' };
   return { label: `Box ${b}`, bg: 'var(--accent-bg)', fg: 'var(--accent)' };
 }
 
@@ -55,14 +51,19 @@ export function GsRoadmapPanel() {
   const navigate = useNavigate();
   const {
     gsPlan,
+    gsV2,
     setGsPlanMeta,
     toggleGsChapterDone,
     advanceGsChapterPages,
     reviewGsChapter,
     setGsChapterNote,
-    recordGsQuizScore,
+    setGsV2Lang,
+    completeGsV2Episode,
+    recordGsV2RevengeResult,
+    submitGsV2CardReport,
   } = useAppStore();
   const todayStr = getIstDateStr();
+  const lang = gsV2?.lang ?? 'en';
 
   const plan = useMemo(() => computeGsPlan(gsPlan, todayStr), [gsPlan, todayStr]);
 
@@ -71,18 +72,21 @@ export function GsRoadmapPanel() {
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState('');
 
-  // Story-driven GS modules (Story + Audio + Cloze + Exam Traps + Chapter MCQs)
-  const [storyIndex, setStoryIndex] = useState<GsStoryIndex | null>(null);
-  const [activeStory, setActiveStory] = useState<{
-    chapter: GsChapterDef;
-    bundle: GsChapterStoryBundle;
-    initialTab?: 'story' | 'cloze' | 'traps' | 'quiz';
+  // Multi-Episode GS v2 index & active modal
+  const [v2Index, setV2Index] = useState<GsV2Index | null>(null);
+  const [activeEp, setActiveEp] = useState<{
+    planChapter: GsChapterDef;
+    chapter: GsV2Chapter;
+    episode: GsV2Episode;
+    epIndex: number;
+    openSheet?: boolean;
   } | null>(null);
+  const [revengeOpen, setRevengeOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    void loadGsStoryIndex().then((idx) => {
-      if (alive) setStoryIndex(idx);
+    void loadGsV2Index().then((idx) => {
+      if (alive) setV2Index(idx);
     });
     return () => {
       alive = false;
@@ -121,19 +125,47 @@ export function GsRoadmapPanel() {
   const markBiteRead = (ch: GsChapterDef) => {
     const already = Boolean(plan.config.chapters[ch.id]?.done);
     toggleGsChapterDone(ch.id);
-    if (!already) {
-      emitToast(`Marked "${ch.title}" read · Box 1 recall tomorrow!`, 'success');
-    }
+    if (!already) emitToast(`Marked "${ch.title}" read · Box 1 recall tomorrow!`, 'success');
   };
 
-  const openStoryModal = (
-    ch: GsChapterDef,
-    initialTab: 'story' | 'cloze' | 'traps' | 'quiz' = 'story'
-  ) => {
-    const bundle = getGsStoryForChapter(storyIndex, ch);
-    if (!bundle) return;
-    setActiveStory({ chapter: ch, bundle, initialTab });
+  const openEpisode = (planCh: GsChapterDef, v2Ch: GsV2Chapter, epIndex = 0, openSheet = false) => {
+    const ep = v2Ch.episodes[epIndex] ?? v2Ch.episodes[0];
+    if (!ep) return;
+    setActiveEp({ planChapter: planCh, chapter: v2Ch, episode: ep, epIndex, openSheet });
   };
+
+  // Compute v2 stats (XP, episodes done, spaced recall due, revenge queue)
+  const epProgress = gsV2?.episodes ?? {};
+  const completedEpCount = useMemo(
+    () => Object.values(epProgress).filter((e) => e.completed).length,
+    [epProgress]
+  );
+  const nowMs = Date.now();
+  const dueEpisodes = useMemo(() => {
+    if (!v2Index) return [];
+    const list: Array<{ chapter: GsV2Chapter; episode: GsV2Episode; epIndex: number; stage: number }> = [];
+    for (const [epId, prog] of Object.entries(epProgress)) {
+      if (!prog.completed || !prog.nextReviewAt || prog.nextReviewAt > nowMs) continue;
+      const meta = v2Index.episodesById.get(epId);
+      if (meta) list.push({ ...meta, stage: prog.recallStage });
+    }
+    return list;
+  }, [v2Index, epProgress, nowMs]);
+
+  const revengeCards = useMemo(() => {
+    if (!v2Index) return [];
+    const out: Array<{ episodeId: string; card: GsV2Episode['cards'][number]; title: string }> = [];
+    for (const item of Object.values(gsV2?.revengeQueue ?? {})) {
+      const ref = v2Index.cardsByKey.get(`${item.episodeId}::${item.cardId}`);
+      if (ref) out.push({ episodeId: item.episodeId, card: ref.card, title: `${ref.chapter.title} · ${ref.episode.short_title}` });
+    }
+    return out;
+  }, [v2Index, gsV2?.revengeQueue]);
+
+  const firstLiveCh = useMemo(
+    () => GS_CHAPTERS.find((c) => Boolean(getGsV2Chapter(v2Index, c))) ?? null,
+    [v2Index]
+  );
 
   const normQ = query.trim().toLowerCase();
 
@@ -141,7 +173,7 @@ export function GsRoadmapPanel() {
     const p = plan.config.chapters[ch.id];
     const done = Boolean(p?.done);
     const due = done && (p?.dueDate ?? '') <= todayStr;
-    if (filter === 'story' && !getGsStoryForChapter(storyIndex, ch)) return false;
+    if (filter === 'live' && !getGsV2Chapter(v2Index, ch)) return false;
     if (filter === 'pending' && done) return false;
     if (filter === 'done' && !done) return false;
     if (filter === 'due' && !due) return false;
@@ -167,148 +199,215 @@ export function GsRoadmapPanel() {
     }
     return map;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.config.chapters, filter, normQ, todayStr, storyIndex]);
-
-  const firstStoryChapter = useMemo(
-    () => GS_CHAPTERS.find((c) => Boolean(getGsStoryForChapter(storyIndex, c))) ?? null,
-    [storyIndex]
-  );
+  }, [plan.config.chapters, filter, normQ, todayStr, v2Index]);
 
   const tiers: GsTier[] = [1, 2, 3, 4];
 
+  const renderEpisodePills = (planCh: GsChapterDef, v2Ch: GsV2Chapter) => (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {v2Ch.episodes.map((ep, ei) => {
+        const epState = epProgress[ep.id];
+        const done = Boolean(epState?.completed);
+        const isDue = done && Boolean(epState?.nextReviewAt && epState.nextReviewAt <= nowMs);
+        return (
+          <button
+            key={ep.id}
+            type="button"
+            onClick={() => openEpisode(planCh, v2Ch, ei, false)}
+            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--accent)]"
+            style={{
+              borderColor: isDue ? 'var(--warning)' : done ? 'var(--success-border)' : 'var(--border)',
+              backgroundColor: isDue ? 'var(--warning-bg)' : done ? 'var(--success-bg)' : 'var(--surface-2)',
+              color: isDue ? 'var(--warning)' : done ? 'var(--success)' : 'var(--text)',
+            }}
+          >
+            {done && <Check className="h-3 w-3 shrink-0" aria-hidden="true" />}
+            {ep.short_title}
+            {isDue ? ' · Due' : ''}
+          </button>
+        );
+      })}
+      <button
+        type="button"
+        onClick={() => openEpisode(planCh, v2Ch, 0, true)}
+        className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors hover:border-[var(--accent)]"
+        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
+      >
+        <FileText className="h-3 w-3" aria-hidden="true" />
+        Cheat Sheet ({v2Ch.cheat_sheet.length})
+      </button>
+    </div>
+  );
+
   return (
     <div className="space-y-5">
-      {/* Compact Hero Header & Pace Picker */}
+      {/* Compact Hero Header & Pace / Lang Switcher */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div
             className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
           >
-            <Sparkles className="h-3 w-3" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            Story-Driven GS · Fatman 2026
+            <Zap className="h-3 w-3" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            Zero-Miss GS v2 · Fatman 2026
           </div>
-          <h2 className="mt-2 text-[22px] font-bold tracking-tight sm:text-[26px]">GS Bite-Size Roadmap</h2>
+          <h2 className="mt-2 text-[22px] font-bold tracking-tight sm:text-[26px]">GS Multi-Episode Roadmap</h2>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Narrative stories · 45s audio · cloze recall · exam traps · chapter MCQs · 5-box spaced revision.
+            7 interactive card types (Learn · Twin · Order · Swipe · Match · Cloze · 18s Blitz) + Revenge Queue + Cheat Sheets.
           </p>
         </div>
 
-        {/* Pace Switcher */}
-        <div
-          className="inline-flex items-center rounded-xl border p-1"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-          role="group"
-          aria-label="GS daily reading pace"
-        >
-          {(['steady', 'balanced', 'sprint'] as GsPlanPace[]).map((pId) => {
-            const sp = GS_PACE_SPECS[pId];
-            const active = plan.config.pace === pId;
-            return (
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex items-center rounded-xl border p-1 text-[11px] font-bold"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            role="group"
+            aria-label="Card language"
+          >
+            {(['en', 'hi'] as const).map((l) => (
               <button
-                key={pId}
+                key={l}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setGsPlanMeta({ pace: pId })}
-                className="rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:px-3"
+                onClick={() => setGsV2Lang(l)}
+                className="rounded-lg px-2.5 py-1 transition-colors"
                 style={{
-                  backgroundColor: active ? 'var(--accent)' : 'transparent',
-                  color: active ? '#fff' : 'var(--text-secondary)',
+                  backgroundColor: lang === l ? 'var(--accent)' : 'transparent',
+                  color: lang === l ? '#fff' : 'var(--text-secondary)',
                 }}
               >
-                {sp.shortLabel}
+                {l === 'en' ? 'EN' : 'Hinglish'}
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <div
+            className="inline-flex items-center rounded-xl border p-1"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+            role="group"
+            aria-label="GS daily reading pace"
+          >
+            {(['steady', 'balanced', 'sprint'] as GsPlanPace[]).map((pId) => {
+              const sp = GS_PACE_SPECS[pId];
+              const active = plan.config.pace === pId;
+              return (
+                <button
+                  key={pId}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setGsPlanMeta({ pace: pId })}
+                  className="rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors sm:px-3"
+                  style={{
+                    backgroundColor: active ? 'var(--accent)' : 'transparent',
+                    color: active ? '#fff' : 'var(--text-secondary)',
+                  }}
+                >
+                  {sp.shortLabel}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="studio-card p-3.5 sm:p-4">
-          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>Book Pages Covered</div>
+          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>Episodes Done</div>
           <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
-            {plan.donePages} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {plan.totalPages}</span>
+            {completedEpCount} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {v2Index?.totalEpisodes ?? 0} live</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
-            <div
-              className="h-full rounded-full transition-[width] duration-300"
-              style={{ width: `${plan.pct}%`, background: 'linear-gradient(90deg, var(--accent), var(--success))' }}
-            />
+          <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+            {plan.doneCount}/{plan.totalChapters} chapters · {plan.donePages}/{plan.totalPages}p
           </div>
         </div>
         <div className="studio-card p-3.5 sm:p-4">
-          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>Chapters Done</div>
-          <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
-            {plan.doneCount} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {plan.totalChapters}</span>
+          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>GS XP Earned</div>
+          <div className="tabular-nums mt-1 text-xl font-bold tracking-tight" style={{ color: 'var(--accent)' }}>
+            {gsV2?.xp ?? 0}
           </div>
           <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            {plan.pct}% complete · {plan.notesCount} hooks
+            {v2Index?.totalCards ?? 0} cards · {v2Index?.totalSheetFacts ?? 0} cheat facts
           </div>
         </div>
         <div className="studio-card p-3.5 sm:p-4">
           <div className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-            <Calendar className="h-3 w-3" aria-hidden="true" />
-            Finish ETA
-          </div>
-          <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
-            {plan.daysLeft > 0 ? formatGsShortDate(plan.etaDate) : 'Done!'}
-          </div>
-          <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            {plan.daysLeft > 0 ? `${plan.daysLeft}d left · ${plan.spec.totalPerDay}/day` : 'All 509 pp done'}
-          </div>
-        </div>
-        <div className="studio-card p-3.5 sm:p-4">
-          <div className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-            <Flame className="h-3 w-3" style={{ color: plan.dueReviews.length > 0 ? 'var(--warning)' : 'var(--success)' }} aria-hidden="true" />
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Recall Due
           </div>
           <div
             className="tabular-nums mt-1 text-xl font-bold tracking-tight"
-            style={{ color: plan.dueReviews.length > 0 ? 'var(--warning)' : 'var(--success)' }}
+            style={{ color: dueEpisodes.length + plan.dueReviews.length > 0 ? 'var(--warning)' : 'var(--success)' }}
           >
-            {plan.dueReviews.length}
+            {dueEpisodes.length + plan.dueReviews.length}
           </div>
           <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            {plan.dueReviews.length > 0 ? 'Quick 5-min SRS review' : 'Memory queue clear'}
+            Day 0 → 1 → 3 → 7 → 21
+          </div>
+        </div>
+        <div className="studio-card p-3.5 sm:p-4">
+          <div className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+            <Flame className="h-3 w-3" style={{ color: revengeCards.length > 0 ? 'var(--danger)' : 'var(--success)' }} aria-hidden="true" />
+            Revenge Queue
+          </div>
+          <div
+            className="tabular-nums mt-1 text-xl font-bold tracking-tight"
+            style={{ color: revengeCards.length > 0 ? 'var(--danger)' : 'var(--success)' }}
+          >
+            {revengeCards.length}
+          </div>
+          <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+            {revengeCards.length > 0 ? 'Nail 2× in a row to clear' : 'Zero shaky cards'}
           </div>
         </div>
       </div>
 
-      {/* Story-Driven Modules Ready Strip */}
-      {storyIndex && storyIndex.totalChapters > 0 && (
+      {/* Live Batch & Revenge Drill Strip */}
+      {v2Index && (
         <div
           className="studio-card flex flex-wrap items-center justify-between gap-2.5 px-4 py-3"
           style={{
-            borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--border))',
-            backgroundColor: 'var(--accent-bg)',
+            borderColor: revengeCards.length > 0 ? 'var(--danger)' : 'color-mix(in srgb, var(--accent) 42%, var(--border))',
+            backgroundColor: revengeCards.length > 0 ? 'var(--danger-bg)' : 'var(--accent-bg)',
           }}
         >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            <div className="min-w-0">
-              <div className="truncate text-xs font-bold">
-                {storyIndex.totalChapters} Story Modules Live · {storyIndex.totalQuizzes} MCQs · {storyIndex.totalClozeCards} Cloze Cards
-              </div>
-              <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                Polity Ch 1–5 ready inside app with story, 45s audio, exam traps &amp; graded quizzes.
-              </div>
+          <div className="min-w-0">
+            <div className="truncate text-xs font-bold">
+              {v2Index.totalChapters} Chapters Live · {v2Index.totalEpisodes} Episodes · {v2Index.totalCards} Interactive Cards
+            </div>
+            <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+              Polity Ch 1–5 live with bilingual EN/Hinglish flip tiles, Trap Killers, Chronology, Match, Cloze &amp; 18s Blitz.
             </div>
           </div>
-          {firstStoryChapter && (
-            <button
-              type="button"
-              onClick={() => openStoryModal(firstStoryChapter, 'story')}
-              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-            >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Start Ch 1
-            </button>
-          )}
+          <div className="flex shrink-0 items-center gap-2">
+            {revengeCards.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setRevengeOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white"
+                style={{ backgroundColor: '#e11d48' }}
+              >
+                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                Revenge Drill ({revengeCards.length})
+              </button>
+            )}
+            {firstLiveCh && (() => {
+              const v2 = getGsV2Chapter(v2Index, firstLiveCh);
+              if (!v2) return null;
+              return (
+                <button
+                  type="button"
+                  onClick={() => openEpisode(firstLiveCh, v2, 0, false)}
+                  className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                >
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  Launch Ch 1
+                </button>
+              );
+            })()}
+          </div>
         </div>
       )}
 
-      {/* Today's Bite Card (Core + Static GK Drip) */}
+      {/* Today's Bite Card (with live multi-episode pills!) */}
       {(plan.todayCoreBites.length > 0 || plan.todayStaticBite) && (
         <section
           className="studio-card overflow-hidden border"
@@ -321,10 +420,7 @@ export function GsRoadmapPanel() {
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
               <Sparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <span className="text-sm font-bold tracking-tight">Today&apos;s Bite</span>
-              <span
-                className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold"
-                style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}
-              >
+              <span className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold" style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}>
                 {plan.todayTotalPages} pp · {plan.spec.estMins}
               </span>
             </div>
@@ -344,71 +440,44 @@ export function GsRoadmapPanel() {
           <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
             {plan.todayCoreBites.map((ch) => {
               const subj = GS_SUBJECT_BY_ID[ch.subjectId];
-              const hasStory = Boolean(getGsStoryForChapter(storyIndex, ch));
-              const bestScore = plan.config.chapters[ch.id]?.bestQuizScore;
+              const v2Ch = getGsV2Chapter(v2Index, ch);
               return (
-                <div
-                  key={ch.id}
-                  className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                        style={{ backgroundColor: subj.accent }}
-                      >
-                        {subj.name}
-                      </span>
-                      <span style={{ color: 'var(--text-muted)' }}>Core Track</span>
-                      <span
-                        className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
-                        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
-                      >
-                        {ch.pageStart === ch.pageEnd ? `p. ${ch.pageStart}` : `pp. ${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
-                      </span>
-                      {typeof bestScore === 'number' && bestScore > 0 && (
-                        <span
-                          className="tabular-nums inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
-                          style={{
-                            backgroundColor: bestScore >= 60 ? 'var(--success-bg)' : 'var(--warning-bg)',
-                            color: bestScore >= 60 ? 'var(--success)' : 'var(--warning)',
-                          }}
-                        >
-                          <Trophy className="h-2.5 w-2.5" aria-hidden="true" />
-                          {bestScore}%
+                <div key={ch.id} className="px-4 py-3.5 sm:px-5">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ backgroundColor: subj.accent }}>
+                          {subj.name}
                         </span>
-                      )}
+                        <span style={{ color: 'var(--text-muted)' }}>Core Track</span>
+                        <span
+                          className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
+                          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
+                        >
+                          {ch.pageStart === ch.pageEnd ? `p. ${ch.pageStart}` : `pp. ${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[14.5px] font-bold tracking-tight">{ch.title}</div>
+                      {v2Ch && renderEpisodePills(ch, v2Ch)}
                     </div>
-                    <div className="mt-1 text-[14.5px] font-bold tracking-tight">{ch.title}</div>
-                  </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                    {hasStory && (
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => openStoryModal(ch, 'story')}
-                        className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                        onClick={() => launchGsPyqs(ch.subjectId)}
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
                       >
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        Story · Quiz
+                        PYQs <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => launchGsPyqs(ch.subjectId)}
-                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      PYQs
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => markBiteRead(ch)}
-                      className={hasStory ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
-                    >
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      Mark Read
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => markBiteRead(ch)}
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                      >
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        Done
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -416,18 +485,11 @@ export function GsRoadmapPanel() {
             {plan.todayStaticBite && (() => {
               const s = plan.todayStaticBite;
               const subj = GS_SUBJECT_BY_ID[s.chapter.subjectId];
-              const hasStory = Boolean(getGsStoryForChapter(storyIndex, s.chapter));
               return (
-                <div
-                  key={`${s.chapter.id}-p${s.partNo}`}
-                  className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-                >
+                <div key={`${s.chapter.id}-p${s.partNo}`} className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                        style={{ backgroundColor: subj.accent }}
-                      >
+                      <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ backgroundColor: subj.accent }}>
                         {subj.name}
                       </span>
                       <span style={{ color: 'var(--text-muted)' }}>
@@ -444,23 +506,12 @@ export function GsRoadmapPanel() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
-                    {hasStory && (
-                      <button
-                        type="button"
-                        onClick={() => openStoryModal(s.chapter, 'story')}
-                        className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                      >
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        Story · Quiz
-                      </button>
-                    )}
                     <button
                       type="button"
                       onClick={() => launchGsPyqs(s.chapter.subjectId)}
                       className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
                     >
-                      PYQs
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      PYQs <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
@@ -473,7 +524,7 @@ export function GsRoadmapPanel() {
                           'success'
                         );
                       }}
-                      className={hasStory ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
+                      className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       {s.isFinalPart ? 'Mark Read' : `Done (${s.pages}p)`}
@@ -482,84 +533,6 @@ export function GsRoadmapPanel() {
                 </div>
               );
             })()}
-          </div>
-        </section>
-      )}
-
-      {/* 5-Box Spaced Recall Queue */}
-      {plan.dueReviews.length > 0 && (
-        <section className="studio-card overflow-hidden border" style={{ borderColor: 'var(--warning)' }}>
-          <div
-            className="flex items-center justify-between border-b px-4 py-2.5 sm:px-5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--warning-bg)' }}
-          >
-            <div className="flex items-center gap-2 text-xs font-bold" style={{ color: 'var(--warning)' }}>
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Spaced Recall Due ({plan.dueReviews.length} {plan.dueReviews.length === 1 ? 'chapter' : 'chapters'})
-            </div>
-            <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>Re-test cloze or quiz</span>
-          </div>
-          <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
-            {plan.dueReviews.slice(0, 6).map(({ chapter, progress }) => {
-              const subj = GS_SUBJECT_BY_ID[chapter.subjectId];
-              const hasStory = Boolean(getGsStoryForChapter(storyIndex, chapter));
-              return (
-                <div
-                  key={chapter.id}
-                  className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span className="font-bold" style={{ color: subj.accent }}>{subj.name}</span>
-                      <span style={{ color: 'var(--text-muted)' }}>
-                        · pp. {chapter.pageStart === chapter.pageEnd ? chapter.pageStart : `${chapter.pageStart}–${chapter.pageEnd}`} · Box {progress.box ?? 1}
-                      </span>
-                    </div>
-                    <div className="text-[13.5px] font-semibold">{chapter.title}</div>
-                    {progress.note && (
-                      <div className="mt-0.5 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-                        Hook: {progress.note}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    {hasStory && (
-                      <button
-                        type="button"
-                        onClick={() => openStoryModal(chapter, 'cloze')}
-                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
-                      >
-                        <BookOpen className="h-3 w-3" aria-hidden="true" />
-                        Recall
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        reviewGsChapter(chapter.id, false);
-                        emitToast(`Reset "${chapter.title}" to Box 1 (due tomorrow).`, 'info');
-                      }}
-                      className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
-                      style={{ color: 'var(--danger)' }}
-                    >
-                      Forgot
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        reviewGsChapter(chapter.id, true);
-                        const nextB = Math.min(5, (progress.box ?? 1) + 1);
-                        emitToast(`Promoted "${chapter.title}" to Box ${nextB}!`, 'success');
-                      }}
-                      className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
-                      style={{ borderColor: 'var(--success-border)', backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
-                    >
-                      Got it ✓
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </section>
       )}
@@ -580,9 +553,9 @@ export function GsRoadmapPanel() {
         <div className="flex flex-wrap items-center gap-1.5">
           {([
             ['all', 'All'],
-            ['story', `Story Live (${storyIndex?.totalChapters ?? 0})`],
+            ['live', `Live v2 (${v2Index?.totalChapters ?? 0})`],
             ['pending', 'Unread'],
-            ['done', 'Read'],
+            ['done', 'Done'],
             ['due', `Due (${plan.dueReviews.length})`],
             ['notes', `Hooks (${plan.notesCount})`],
           ] as Array<[FilterMode, string]>).map(([id, label]) => {
@@ -607,7 +580,7 @@ export function GsRoadmapPanel() {
         </div>
       </div>
 
-      {/* 4-Tier Collapsible Subject Syllabus */}
+      {/* 4-Tier Collapsible Syllabus */}
       <div className="space-y-4">
         {tiers.map((tier) => {
           const meta = GS_TIER_META[tier];
@@ -617,19 +590,14 @@ export function GsRoadmapPanel() {
 
           return (
             <section key={tier} className="space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold tracking-tight">{meta.title}</h3>
-                    <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                      style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-                    >
-                      {meta.badge}
-                    </span>
-                  </div>
-                  <p className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>{meta.desc}</p>
+              <div className="px-0.5">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-bold tracking-tight">{meta.title}</h3>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
+                    {meta.badge}
+                  </span>
                 </div>
+                <p className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>{meta.desc}</p>
               </div>
 
               <div className="space-y-2">
@@ -653,10 +621,7 @@ export function GsRoadmapPanel() {
                         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span
-                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold text-white"
-                            style={{ backgroundColor: subj.accent }}
-                          >
+                          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold text-white" style={{ backgroundColor: subj.accent }}>
                             {String(subj.bookOrder).padStart(2, '0')}
                           </span>
                           <div className="min-w-0">
@@ -667,23 +632,15 @@ export function GsRoadmapPanel() {
                               </span>
                             </div>
                             <div className="mt-1 h-1 w-28 overflow-hidden rounded-full sm:w-40" style={{ backgroundColor: 'var(--surface-2)' }}>
-                              <div
-                                className="h-full rounded-full transition-[width] duration-300"
-                                style={{ width: `${subjPct}%`, backgroundColor: subj.accent }}
-                              />
+                              <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${subjPct}%`, backgroundColor: subj.accent }} />
                             </div>
                           </div>
                         </div>
-
                         <div className="flex shrink-0 items-center gap-2">
                           <span className="tabular-nums text-[11.5px] font-bold" style={{ color: subjPct === 100 ? 'var(--success)' : 'var(--text-secondary)' }}>
                             {subjDonePages}/{subjTotalPages}p
                           </span>
-                          {expanded ? (
-                            <ChevronDown className="h-4 w-4" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
-                          )}
+                          {expanded ? <ChevronDown className="h-4 w-4" style={{ color: 'var(--text-muted)' }} /> : <ChevronRight className="h-4 w-4" style={{ color: 'var(--text-muted)' }} />}
                         </div>
                       </button>
 
@@ -695,11 +652,11 @@ export function GsRoadmapPanel() {
                             const due = done && (prog?.dueDate ?? '') <= todayStr;
                             const badge = done ? boxBadgeStyle(prog?.box, due) : null;
                             const isEditing = editingNoteId === ch.id;
-                            const storyBundle = getGsStoryForChapter(storyIndex, ch);
-                            const bestScore = prog?.bestQuizScore;
+                            const v2Ch = getGsV2Chapter(v2Index, ch);
+                            const epDoneCnt = v2Ch ? v2Ch.episodes.filter((ep) => epProgress[ep.id]?.completed).length : 0;
 
                             return (
-                              <div key={ch.id} className="px-4 py-2.5">
+                              <div key={ch.id} className="px-4 py-3">
                                 <div className="flex items-start justify-between gap-2.5">
                                   <div className="flex min-w-0 items-start gap-2.5">
                                     <button
@@ -720,45 +677,24 @@ export function GsRoadmapPanel() {
                                         <span className={`text-[13px] font-semibold ${done ? 'line-through opacity-75' : ''}`}>
                                           {ch.chapterNo}. {ch.title}
                                         </span>
-                                        {storyBundle && (
-                                          <span
-                                            className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
-                                            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-                                          >
-                                            Story + {storyBundle.quizzes.length}Q
-                                          </span>
-                                        )}
-                                        {typeof bestScore === 'number' && bestScore > 0 && (
-                                          <span
-                                            className="tabular-nums rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
-                                            style={{
-                                              backgroundColor: bestScore >= 60 ? 'var(--success-bg)' : 'var(--warning-bg)',
-                                              color: bestScore >= 60 ? 'var(--success)' : 'var(--warning)',
-                                            }}
-                                          >
-                                            Quiz {bestScore}%
+                                        {v2Ch && (
+                                          <span className="tabular-nums rounded-full px-1.5 py-0.5 text-[9.5px] font-bold" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}>
+                                            {epDoneCnt}/{v2Ch.episodes.length} Ep
                                           </span>
                                         )}
                                         {badge && (
-                                          <span
-                                            className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
-                                            style={{ backgroundColor: badge.bg, color: badge.fg }}
-                                          >
+                                          <span className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold" style={{ backgroundColor: badge.bg, color: badge.fg }}>
                                             {badge.label}
                                           </span>
                                         )}
                                       </div>
-                                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                                        <span>pp. {ch.pageStart === ch.pageEnd ? ch.pageStart : `${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)</span>
-                                        {done && prog?.dueDate && !due && (
-                                          <span>· next recall {formatGsShortDate(prog.dueDate)}</span>
-                                        )}
+                                      <div className="mt-0.5 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                                        pp. {ch.pageStart === ch.pageEnd ? ch.pageStart : `${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
+                                        {done && prog?.dueDate && !due && ` · next recall ${formatGsShortDate(prog.dueDate)}`}
                                       </div>
+                                      {v2Ch && renderEpisodePills(ch, v2Ch)}
                                       {prog?.note && !isEditing && (
-                                        <div
-                                          className="mt-1 rounded-md px-2 py-1 text-[11.5px]"
-                                          style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
-                                        >
+                                        <div className="mt-1.5 rounded-md px-2 py-1 text-[11.5px]" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
                                           {prog.note}
                                         </div>
                                       )}
@@ -766,16 +702,17 @@ export function GsRoadmapPanel() {
                                   </div>
 
                                   <div className="flex shrink-0 items-center gap-1">
-                                    {storyBundle && (
+                                    {due && (
                                       <button
                                         type="button"
-                                        onClick={() => openStoryModal(ch, 'story')}
-                                        title={`Open story, audio, cloze & ${storyBundle.quizzes.length}-question quiz`}
-                                        aria-label={`Study ${ch.title}`}
-                                        className="btn-cta inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10.5px] font-semibold"
+                                        onClick={() => {
+                                          reviewGsChapter(ch.id, true);
+                                          emitToast(`Promoted "${ch.title}" to next recall box!`, 'success');
+                                        }}
+                                        className="btn-subtle rounded-md px-2 py-1 text-[10.5px] font-semibold"
+                                        style={{ color: 'var(--success)' }}
                                       >
-                                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                                        Study
+                                        Recall ✓
                                       </button>
                                     )}
                                     <button
@@ -812,20 +749,9 @@ export function GsRoadmapPanel() {
                                       className="input-studio w-full px-2.5 py-1.5 text-xs"
                                     />
                                     <div className="flex items-center justify-end gap-1.5">
-                                      <button
-                                        type="button"
-                                        onClick={() => setEditingNoteId(null)}
-                                        className="btn-subtle rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                                      >
-                                        Cancel
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => saveNote(ch.id)}
-                                        className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                                      >
-                                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                                        Save Hook
+                                      <button type="button" onClick={() => setEditingNoteId(null)} className="btn-subtle rounded-md px-2.5 py-1 text-[11px] font-semibold">Cancel</button>
+                                      <button type="button" onClick={() => saveNote(ch.id)} className="btn-cta inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold">
+                                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Save Hook
                                       </button>
                                     </div>
                                   </div>
@@ -850,25 +776,82 @@ export function GsRoadmapPanel() {
         )}
       </div>
 
-      {/* Story-Driven GS Learning Studio Modal */}
-      {activeStory && (
-        <GsStoryModal
-          chapter={activeStory.chapter}
-          bundle={activeStory.bundle}
-          initialTab={activeStory.initialTab}
-          isDone={Boolean(plan.config.chapters[activeStory.chapter.id]?.done)}
-          bestQuizScore={plan.config.chapters[activeStory.chapter.id]?.bestQuizScore}
-          onMarkDone={() => markBiteRead(activeStory.chapter)}
-          onRecordQuizScore={(scorePct) => {
-            recordGsQuizScore(activeStory.chapter.id, scorePct);
-            if (scorePct >= 60) {
-              emitToast(`Quiz ${scorePct}% · chapter marked read & recall set!`, 'success');
+      {/* Active Episode Player Modal */}
+      {activeEp && (() => {
+        const subj = GS_SUBJECT_BY_ID[activeEp.planChapter.subjectId];
+        const nextEp = activeEp.chapter.episodes[activeEp.epIndex + 1] ?? null;
+        return (
+          <GsEpisodePlayer
+            key={`${activeEp.episode.id}-${activeEp.openSheet ? 'sheet' : 'play'}`}
+            chapter={activeEp.chapter}
+            episode={activeEp.episode}
+            episodeIndex={activeEp.epIndex}
+            subjectName={subj.name}
+            subjectAccent={subj.accent}
+            lang={lang}
+            onChangeLang={setGsV2Lang}
+            initialSheetOpen={Boolean(activeEp.openSheet)}
+            nextEpisode={nextEp}
+            onStartNextEpisode={
+              nextEp
+                ? () =>
+                    setActiveEp({
+                      planChapter: activeEp.planChapter,
+                      chapter: activeEp.chapter,
+                      episode: nextEp,
+                      epIndex: activeEp.epIndex + 1,
+                    })
+                : undefined
             }
-          }}
-          onLaunchPyqs={() => launchGsPyqs(activeStory.chapter.subjectId)}
-          onClose={() => setActiveStory(null)}
-        />
-      )}
+            onComplete={({ xpGain, missedCardIds, passedCardIds }) => {
+              const allDoneNow = activeEp.chapter.episodes.every(
+                (ep) => ep.id === activeEp.episode.id || Boolean(epProgress[ep.id]?.completed)
+              );
+              completeGsV2Episode({
+                episodeId: activeEp.episode.id,
+                planChapterId: activeEp.planChapter.id,
+                xpGain,
+                missedCardIds,
+                passedCardIds,
+                allChapterDone: allDoneNow,
+              });
+              emitToast(
+                allDoneNow
+                  ? `Chapter done! +${xpGain} XP · Spaced Recall scheduled.`
+                  : `+${xpGain} XP · ${missedCardIds.length > 0 ? `${missedCardIds.length} added to Revenge` : 'Clean episode!'}`,
+                'success'
+              );
+            }}
+            onReport={(rpt) => submitGsV2CardReport(rpt)}
+            onClose={() => setActiveEp(null)}
+          />
+        );
+      })()}
+
+      {/* Revenge Queue Drill Modal */}
+      {revengeOpen && revengeCards.length > 0 && v2Index && (() => {
+        const fallbackCh = Array.from(v2Index.chaptersById.values())[0];
+        const fallbackEp = fallbackCh.episodes[0];
+        return (
+          <GsEpisodePlayer
+            key="revenge-drill"
+            chapter={fallbackCh}
+            episode={fallbackEp}
+            episodeIndex={0}
+            subjectName="Revenge"
+            subjectAccent="#e11d48"
+            lang={lang}
+            onChangeLang={setGsV2Lang}
+            revengeMode={{
+              cards: revengeCards,
+              onCardResult: (epId, cardId, correct) => recordGsV2RevengeResult(epId, cardId, correct),
+            }}
+            onComplete={() => {}}
+            onReport={(rpt) => submitGsV2CardReport(rpt)}
+            onClose={() => setRevengeOpen(false)}
+          />
+        );
+      })()}
     </div>
   );
 }

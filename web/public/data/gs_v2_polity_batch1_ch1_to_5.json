@@ -1,0 +1,805 @@
+{
+  "schema_version": "2.0",
+  "subject": {
+    "slug": "polity",
+    "subject_no": 5,
+    "title": "Indian Polity",
+    "tier": "tier_1",
+    "total_chapters": 19,
+    "page_start": 187,
+    "page_end": 247
+  },
+  "batch": "polity_v2_ch_01_to_05",
+  "chapters": [
+    {
+      "id": "polity-01",
+      "subject_slug": "polity",
+      "chapter_no": 1,
+      "title": "Making of the Constitution",
+      "pages": "pp. 187–189",
+      "page_start": 187,
+      "page_end": 189,
+      "cheat_sheet": [
+        { "ep": 0, "key": "1934 · M.N. Roy", "val": "First proposed the idea of a Constituent Assembly for India (1935: INC officially demanded it)." },
+        { "ep": 0, "key": "Cabinet Mission (1946)", "val": "Constituent Assembly formed in Nov 1946 with 389 seats (296 British India + 93 Princely States); shrunk to 299 after Partition." },
+        { "ep": 0, "key": "9 Dec 1946 (1st Sitting)", "val": "211 members attended (Muslim League boycotted); Dr. Sachchidananda Sinha made Temporary President (French practice)." },
+        { "ep": 0, "key": "11 Dec 1946", "val": "Dr. Rajendra Prasad elected Permanent President; H.C. Mukherjee & V.T. Krishnamachari Vice-Presidents; Sir B.N. Rau Constitutional Advisor." },
+        { "ep": 0, "key": "13 Dec 1946", "val": "Jawaharlal Nehru moved the Objectives Resolution (adopted unanimously on 22 Jan 1947 → became Preamble)." },
+        { "ep": 1, "key": "Drafting Committee (29 Aug 1947)", "val": "7 members chaired by Dr. B.R. Ambedkar (N. Gopalaswami Ayyangar, Alladi Krishnaswami Ayyar, K.M. Munshi, Syed Mohammad Saadullah, N. Madhava Rau, T.T. Krishnamachari)." },
+        { "ep": 1, "key": "Major Committees", "val": "Nehru: Union Powers, Union Constitution, States | Patel: Provincial Constitution, Advisory on FR/Minorities | Prasad: Rules of Procedure, Steering." },
+        { "ep": 1, "key": "Seal & Calligraphy", "val": "Official Seal = Elephant. Hand-written calligraphy = Prem Behari Narain Raizada (italic style); artwork by Nandalal Bose (Shantiniketan)." },
+        { "ep": 1, "key": "Time & Cost", "val": "11 sessions over 2 years, 11 months, 18 days (~₹64 lakh); 60 countries' constitutions studied." },
+        { "ep": 1, "key": "26 Nov 1949 vs 26 Jan 1950", "val": "Adopted on 26 Nov 1949 (Constitution Day; Citizenship & Elections took effect immediately). Enforced on 26 Jan 1950 (honouring 1930 Purna Swaraj)." },
+        { "ep": 1, "key": "National Symbols Dates", "val": "National Flag: 22 July 1947 | National Anthem & National Song: 24 Jan 1950 | First President Rajendra Prasad elected: 24 Jan 1950." },
+        { "ep": 0, "key": "15 Women Members", "val": "15 women in Constituent Assembly (Sarojini Naidu, Sucheta Kripalani, Rajkumari Amrit Kaur, Dakshayani Velayudhan; Begum Aizaz Rasul = ONLY Muslim woman)." },
+        { "ep": 1, "key": "Sub-Committees & Signatories", "val": "J.B. Kripalani (FR Sub-Committee), H.C. Mukherjee (Minorities Sub-Committee), G.V. Mavalankar (Functions of Assembly; 1st LS Speaker). 284 members signed on 24 Jan 1950; Hindi calligraphy by Vasant Krishan Vaidya." },
+        { "ep": 1, "key": "1st Cabinet of Free India (1947)", "val": "Nehru (PM/External), Patel (Home/I&B), Rajendra Prasad (Food & Agri), Maulana Azad (Education), John Mathai (Railways), R.K. Shanmukham Chetty (Finance), B.R. Ambedkar (Law), Jagjivan Ram (Labour), Sardar Baldev Singh (Defence), Rajkumari Amrit Kaur (Health)." }
+      ],
+      "episodes": [
+        {
+          "id": "p01-ep1",
+          "short_title": "Ep 1 · Assembly & Dec 1946",
+          "takeaway": "1934 M.N. Roy → 1946 Cabinet Mission (389 seats) → 9 Dec Sinha (Temp), 11 Dec Prasad + B.N. Rau (Advisor), 13 Dec Nehru (Objectives Resolution).",
+          "cards": [
+            {
+              "id": "p01-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 11×",
+              "headline_en": "Tap all 3 tiles — Birth of the Assembly",
+              "headline_hi": "Teeno tiles tap karo — Constituent Assembly ki shuruat!",
+              "tiles": [
+                { "icon": "spark", "color": "sky", "pyq": "CGL 8×", "front": "1934 M.N. Roy → 1946 Cabinet Mission", "cue": "389 Seats (296 + 93) → 299 after Partition", "back_en": "M.N. Roy first gave the idea (1934). Cabinet Mission Plan (1946) created the 389-seat Assembly (1 seat per 10 lakh people).", "back_hi": "Sabse pehle M.N. Roy ne 1934 mein idea diya. 1946 Cabinet Mission Plan se 389 seats ki Assembly bani (Partition ke baad 299 bachi)." },
+                { "icon": "flag", "color": "amber", "pyq": "9–11–13 Dec", "front": "9 Dec · 11 Dec · 13 Dec 1946", "cue": "Sinha → Prasad + B.N. Rau → Nehru", "back_en": "9 Dec: Dr. Sachchidananda Sinha (Temp President). 11 Dec: Dr. Rajendra Prasad (Permanent) & Sir B.N. Rau (Advisor). 13 Dec: Nehru moved Objectives Resolution.", "back_hi": "9 Dec: Sachchidananda Sinha (Temp President). 11 Dec: Rajendra Prasad (Permanent) aur B.N. Rau (Advisor). 13 Dec: Nehru ne Objectives Resolution pesh kiya." },
+                { "icon": "book", "color": "emerald", "pyq": "PYQ", "front": "22 Jan 1947 · Objectives Adopted", "cue": "Seed of India's Preamble", "back_en": "Objectives Resolution was adopted unanimously on 22 Jan 1947. Also remember: H.C. Mukherjee & V.T. Krishnamachari were the two Vice-Presidents.", "back_hi": "Objectives Resolution 22 Jan 1947 ko pass hua — yahi aage Preamble bana. H.C. Mukherjee aur V.T. Krishnamachari Vice-Presidents the." }
+              ]
+            },
+            {
+              "id": "p01-e1-OR1",
+              "type": "order",
+              "badge": "CHRONOLOGY SNAP",
+              "pyq": "Timeline Lock",
+              "prompt": "Tap these 4 milestones in exact chronological order:",
+              "items": [
+                { "label": "M.N. Roy proposes Constituent Assembly", "sub": "1934" },
+                { "label": "1st Sitting (Sachchidananda Sinha)", "sub": "9 Dec 1946" },
+                { "label": "Rajendra Prasad becomes Permanent President", "sub": "11 Dec 1946" },
+                { "label": "Nehru moves Objectives Resolution", "sub": "13 Dec 1946" }
+              ]
+            },
+            {
+              "id": "p01-e1-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "CGL Trap",
+              "title": "Don't Mix Up These Roles",
+              "rounds": [
+                { "q": "Who was the Constitutional Advisor to the Constituent Assembly?", "left": "Dr. B.R. Ambedkar", "right": "Sir B.N. Rau", "ans": 1, "why": "Sir B.N. Rau was the Constitutional Advisor (and not even a member); Ambedkar chaired the Drafting Committee." },
+                { "q": "Which plan actually formed the Constituent Assembly in 1946?", "left": "Cripps Mission", "right": "Cabinet Mission", "ans": 1, "why": "Cabinet Mission Plan (1946) formed it; Cripps Mission (1942) had failed." }
+              ]
+            },
+            {
+              "id": "p01-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "statement_en": "Dr. Rajendra Prasad presided over the very first sitting of the Constituent Assembly on 9 December 1946.",
+              "statement_hi": "Kya 9 December 1946 ki pehli meeting mein Dr. Rajendra Prasad ne chair sambhali thi?",
+              "answer": false,
+              "punch_en": "Trap! On 9 Dec 1946, oldest member Dr. Sachchidananda Sinha was Temporary President. Rajendra Prasad was elected 2 days later on 11 Dec!",
+              "punch_hi": "Exam trap! 9 Dec ko Dr. Sachchidananda Sinha Temporary President the. Rajendra Prasad 11 Dec ko permanent chune gaye!"
+            }
+          ]
+        },
+        {
+          "id": "p01-ep2",
+          "short_title": "Ep 2 · Drafting & Adoption",
+          "takeaway": "29 Aug 1947 Drafting (7 members, Ambedkar) | Seal=Elephant | Calligrapher=Raizada | 2y 11m 18d | Adopted 26 Nov 1949, Enforced 26 Jan 1950.",
+          "cards": [
+            {
+              "id": "p01-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 10×",
+              "headline_en": "Committees, Seal & Final Dates — tap to lock",
+              "headline_hi": "Committees, Seal aur Final Dates — tap karke lock karo",
+              "tiles": [
+                { "icon": "gavel", "color": "indigo", "pyq": "CGL 9×", "front": "29 Aug 1947 · 7-Member Drafting", "cue": "Ambedkar + Union (Nehru) vs Provincial (Patel)", "back_en": "Ambedkar chaired the 7-member Drafting Committee. Nehru chaired Union Powers & Union Constitution; Sardar Patel chaired Provincial Constitution & FR Advisory.", "back_hi": "Ambedkar 7-member Drafting Committee ke head the. Nehru = Union committees; Sardar Patel = Provincial & FR Advisory committees." },
+                { "icon": "spark", "color": "amber", "pyq": "Static PYQ", "front": "Elephant · Raizada · 2y 11m 18d", "cue": "Seal · Calligrapher · Total Time", "back_en": "Official Seal = Elephant. Handwritten by Prem Behari Narain Raizada; decorated by Nandalal Bose. Took 11 sessions (2 yrs, 11 mos, 18 days).", "back_hi": "Seal = Elephant (Haathi). Haath se Prem Behari Narain Raizada ne likha; art Nandalal Bose ne kiya. Kul samay: 2 saal, 11 mahine, 18 din." },
+                { "icon": "flag", "color": "emerald", "pyq": "CGL Trap", "front": "26 Nov 1949 vs 26 Jan 1950", "cue": "Flag (22 Jul 47) · Anthem/Song (24 Jan 50)", "back_en": "Adopted 26 Nov 1949 (Constitution Day). Enforced 26 Jan 1950 (honouring 1930 Purna Swaraj). Flag adopted 22 Jul 1947; Anthem & Song on 24 Jan 1950.", "back_hi": "26 Nov 1949 ko Adopt hua (Constitution Day); 26 Jan 1950 ko Enforce (1930 Purna Swaraj). Flag: 22 Jul 1947; Anthem/Song: 24 Jan 1950." }
+              ]
+            },
+            {
+              "id": "p01-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "prompt": "Snap all 4 Assembly facts:",
+              "pairs": [
+                { "left": "Elephant", "right": "Assembly Official Seal" },
+                { "left": "Sardar Patel", "right": "Provincial Constitution" },
+                { "left": "22 July 1947", "right": "National Flag Adopted" },
+                { "left": "Prem Behari Raizada", "right": "Original Calligrapher" }
+              ]
+            },
+            {
+              "id": "p01-e2-CL1",
+              "type": "cloze",
+              "badge": "FILL & LOCK",
+              "segments": ["The ", { "blank": 0 }, "-member Drafting Committee was formed on ", { "blank": 1 }, ". The Constitution was adopted on ", { "blank": 2 }, " and enforced on ", { "blank": 3 }, "."],
+              "answers": ["7", "29 Aug 1947", "26 Nov 1949", "26 Jan 1950"],
+              "distractors": ["9", "15 Aug 1947"]
+            },
+            {
+              "id": "p01-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                { "q": "Who chaired the Provincial Constitution Committee?", "opts": ["J.L. Nehru", "Sardar Patel", "Rajendra Prasad", "B.R. Ambedkar"], "ans": 1 },
+                { "q": "When were the National Anthem and National Song adopted?", "opts": ["22 July 1947", "26 Nov 1949", "24 Jan 1950", "26 Jan 1950"], "ans": 2 },
+                { "q": "Who was the Constitutional Advisor to the Assembly?", "opts": ["B.N. Rau", "K.M. Munshi", "H.C. Mukherjee", "T.T. Krishnamachari"], "ans": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p01-ep3",
+          "short_title": "Ep 3 · 1st Cabinet & Women",
+          "takeaway": "15 women (Begum Aizaz Rasul = only Muslim woman) | Hindi calligraphy = Vasant Krishan Vaidya | 1st Cabinet: Baldev Singh (Defence), Amrit Kaur (Health), Chetty (Finance), Azad (Education).",
+          "cards": [
+            {
+              "id": "p01-e3-L1",
+              "type": "learn",
+              "badge": "EP 3 · LEARN",
+              "pyq": "CGL Static",
+              "headline_en": "Tap all 3 tiles — 1st Cabinet, Women & Sub-Committees",
+              "headline_hi": "Teeno tiles tap karo — 1st Cabinet aur 15 Women facts lock!",
+              "tiles": [
+                { "icon": "flag", "color": "sky", "pyq": "CGL 7×", "front": "1st Cabinet of Free India (1947)", "cue": "Baldev (Defence) · Amrit Kaur (Health) · Chetty (Finance)", "back_en": "Education: Maulana Azad | Law: B.R. Ambedkar | Labour: Jagjivan Ram | Railways: John Mathai | Food & Agri: Rajendra Prasad | Defence: Baldev Singh | Health: Rajkumari Amrit Kaur | Finance: R.K. Shanmukham Chetty.", "back_hi": "Education: Maulana Azad | Law: Ambedkar | Labour: Jagjivan Ram | Railways: John Mathai | Defence: Baldev Singh | Health: Rajkumari Amrit Kaur | Finance: Shanmukham Chetty." },
+                { "icon": "spark", "color": "amber", "pyq": "PYQ Trap", "front": "15 Women · Begum Aizaz Rasul", "cue": "Only Muslim Woman · 284 Final Signatories", "back_en": "15 women served in the Constituent Assembly — Begum Aizaz Rasul was the ONLY Muslim woman; Dakshayani Velayudhan was the only Dalit woman. 284 members signed on 24 Jan 1950.", "back_hi": "Assembly mein 15 women thi — Begum Aizaz Rasul akeli Muslim woman thi; Dakshayani Velayudhan akeli Dalit woman. 24 Jan 1950 ko 284 members ne sign kiya." },
+                { "icon": "book", "color": "indigo", "pyq": "Sub-Committees", "front": "Kripalani · Mavalankar · Vasant Vaidya", "cue": "FR Sub-Comm · Assembly Functions · Hindi Calligraphy", "back_en": "J.B. Kripalani chaired FR Sub-Committee; G.V. Mavalankar chaired Functions of Assembly (also 1st Lok Sabha Speaker). Hindi calligraphy was written by Vasant Krishan Vaidya.", "back_hi": "J.B. Kripalani = FR Sub-Committee; G.V. Mavalankar = Functions of Assembly (1st LS Speaker). Hindi calligraphy Vasant Krishan Vaidya ne likhi." }
+              ]
+            },
+            {
+              "id": "p01-e3-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "1st Cabinet",
+              "prompt": "Match India's First Cabinet Ministers (1947):",
+              "pairs": [
+                { "left": "Sardar Baldev Singh", "right": "Defence Minister" },
+                { "left": "Rajkumari Amrit Kaur", "right": "Health Minister" },
+                { "left": "R.K. Shanmukham Chetty", "right": "Finance Minister" },
+                { "left": "Maulana Abul Kalam Azad", "right": "Education Minister" }
+              ]
+            },
+            {
+              "id": "p01-e3-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "English vs Hindi Calligraphy & Sub-Committees",
+              "rounds": [
+                { "q": "Who hand-wrote the HINDI calligraphy of the Indian Constitution?", "left": "Prem Behari Raizada", "right": "Vasant Krishan Vaidya", "ans": 1, "why": "Prem Behari Narain Raizada wrote the English version; Vasant Krishan Vaidya wrote the Hindi version." },
+                { "q": "Who was the ONLY Muslim woman member of the Constituent Assembly?", "left": "Begum Aizaz Rasul", "right": "Sucheta Kripalani", "ans": 0, "why": "Begum Aizaz Rasul was the sole Muslim woman among the 15 women members." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-02",
+      "subject_slug": "polity",
+      "chapter_no": 2,
+      "title": "Salient Features of the Constitution",
+      "pages": "pp. 190–191",
+      "page_start": 190,
+      "page_end": 191,
+      "cheat_sheet": [
+        { "ep": 0, "key": "Original vs Present", "val": "1950: 395 Articles, 22 Parts, 8 Schedules. Today: ~470+ Articles, 25 Parts, 12 Schedules." },
+        { "ep": 0, "key": "Quasi-Federal", "val": "K.C. Wheare called India 'Quasi-Federal' (federal structure with unitary bias). Granville Austin called it 'Cooperative Federalism'." },
+        { "ep": 0, "key": "Rigid + Flexible", "val": "Blend of UK (flexible) & USA (rigid); Art 368 handles Special Majority & Special Majority + half States." },
+        { "ep": 0, "key": "61st CAA (1988)", "val": "Lowered voting age from 21 to 18 years (Universal Adult Franchise under Art 326)." },
+        { "ep": 0, "key": "73rd & 74th CAA (1992)", "val": "Created India's unique 3-tier government: Panchayats (Part 9, Sch 11) & Municipalities (Part 9A, Sch 12)." },
+        { "ep": 1, "key": "Schedules 1–4 (T-E-A-R)", "val": "1: Territories/States | 2: Emoluments/Salaries | 3: Affirmations/Oaths | 4: Rajya Sabha seats." },
+        { "ep": 1, "key": "Schedules 5–8 (S-O-F-O)", "val": "5: Scheduled Areas (general) | 6: Other Tribal Areas (AMTM = Assam, Meghalaya, Tripura, Mizoram) | 7: Federal Lists (Union/State/Concurrent) | 8: Official Languages (14 → 22)." },
+        { "ep": 1, "key": "Schedules 9–12 (L-D-P-M)", "val": "9: Land Reforms (1st CAA, 1951) | 10: Anti-Defection (52nd CAA, 1985) | 11: Panchayats — 29 items (73rd CAA) | 12: Municipalities — 18 items (74th CAA)." },
+        { "ep": 0, "key": "Critics & Scholar Quotes", "val": "K.C. Wheare ('Quasi-Federal'), Granville Austin ('Cooperative Federalism'), Morris Jones ('Bargaining Federalism'), Sir Ivor Jennings ('Lawyer's Paradise')." },
+        { "ep": 1, "key": "8th Schedule Amendments (14 → 22)", "val": "21st CAA (1967): Sindhi (15th) | 71st CAA (1992): Konkani, Manipuri, Nepali [KMN] (18) | 92nd CAA (2003): Bodo, Dogri, Maithili, Santhali [BDMS] (22). 96th CAA (2011): Oriya → Odia." }
+      ],
+      "episodes": [
+        {
+          "id": "p02-ep1",
+          "short_title": "Ep 1 · Core Features",
+          "takeaway": "395 Art/22 Parts/8→12 Schedules | Quasi-Federal (K.C. Wheare) | 61st CAA (21→18 voting) | 73rd/74th CAA (3-tier govt).",
+          "cards": [
+            {
+              "id": "p02-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 8×",
+              "headline_en": "Tap all 3 tiles — India's Hybrid Constitution",
+              "headline_hi": "Teeno tiles tap karo — Salient Features lock!",
+              "tiles": [
+                { "icon": "book", "color": "sky", "pyq": "PYQ", "front": "395 Art · 22 Parts · 8 → 12 Sch", "cue": "Lengthiest Written Constitution", "back_en": "Started in 1950 with 395 Articles, 22 Parts, 8 Schedules (now 25 Parts, 12 Schedules). Blend of Rigid (USA) + Flexible (UK) via Art 368.", "back_hi": "1950 mein 395 Articles, 22 Parts, 8 Schedules the (ab 25 Parts, 12 Schedules). Rigid (USA) + Flexible (UK) dono ka mix hai." },
+                { "icon": "scale", "color": "indigo", "pyq": "CGL 7×", "front": "Quasi-Federal (K.C. Wheare)", "cue": "Single Citizenship + Integrated Judiciary", "back_en": "K.C. Wheare called India 'Quasi-Federal'; Granville Austin called it 'Cooperative Federalism'. Single Citizenship (UK) + Independent Judiciary (USA).", "back_hi": "K.C. Wheare ne 'Quasi-Federal' aur Granville Austin ne 'Cooperative Federalism' kaha. Single Citizenship (UK) + Independent Judiciary (USA)." },
+                { "icon": "spark", "color": "emerald", "pyq": "CGL 9×", "front": "61st CAA (21→18) · 73rd/74th (3-Tier)", "cue": "Voting Age & Local Self-Government", "back_en": "61st CAA (1988) lowered voting age from 21 to 18 (Art 326). 73rd & 74th CAA (1992) added unique 3rd tier (Panchayats & Municipalities).", "back_hi": "61st CAA (1988) ne voting age 21 se 18 ki. 73rd & 74th CAA (1992) ne duniya ka unique 3-tier system (Panchayat + Municipality) joda." }
+              ]
+            },
+            {
+              "id": "p02-e1-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "Scholar & Amendment Traps",
+              "rounds": [
+                { "q": "Who described the Indian Constitution as 'Quasi-Federal'?", "left": "K.C. Wheare", "right": "Granville Austin", "ans": 0, "why": "K.C. Wheare = Quasi-Federal; Granville Austin = Cooperative Federalism." },
+                { "q": "Which Amendment lowered the voting age from 21 to 18?", "left": "42nd CAA (1976)", "right": "61st CAA (1988)", "ans": 1, "why": "61st Constitutional Amendment Act (1988, effective 1989) lowered voting age to 18." }
+              ]
+            },
+            {
+              "id": "p02-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "statement_en": "Like the USA, India follows Dual Citizenship — one for the Union and one for the State.",
+              "statement_hi": "Kya USA ki tarah India mein bhi Dual Citizenship (Union + State) hoti hai?",
+              "answer": false,
+              "punch_en": "India follows Single Citizenship (borrowed from the UK) to promote national unity.",
+              "punch_hi": "Nahi! India mein Single Citizenship hai (UK se liya gaya), taaki national unity bani rahe."
+            }
+          ]
+        },
+        {
+          "id": "p02-ep2",
+          "short_title": "Ep 2 · All 12 Schedules",
+          "takeaway": "TEARS OF OLD PM: 6th=AMTM (not Manipur!), 8th=22 Languages, 9th=1st CAA, 10th=52nd Anti-Defection, 11th=29 items, 12th=18 items. | 8th Sch languages: 21st (Sindhi), 71st (KMN), 92nd (BDMS) | Ivor Jennings = 'Lawyer's Paradise'.",
+          "cards": [
+            {
+              "id": "p02-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 15×",
+              "headline_en": "All 12 Schedules via 'TEARS OF OLD PM'",
+              "headline_hi": "Saare 12 Schedules yaad karo — 'TEARS OF OLD PM'",
+              "tiles": [
+                { "icon": "flag", "color": "sky", "pyq": "Sch 1–4", "front": "T · E · A · R (Schedules 1–4)", "cue": "Territories · Emoluments · Affirmations · Rajya Sabha", "back_en": "1: States & UTs | 2: Salaries/Emoluments | 3: Oaths/Affirmations | 4: Allocation of Rajya Sabha seats.", "back_hi": "1: States/UTs | 2: Salaries (Emoluments) | 3: Oaths (Affirmations) | 4: Rajya Sabha seats." },
+                { "icon": "globe", "color": "amber", "pyq": "CGL Trap", "front": "S · O · F · O (Schedules 5–8)", "cue": "6th = AMTM (NO Manipur!) · 8th = 22 Languages", "back_en": "5: Scheduled Areas | 6: Tribal Areas of Assam, Meghalaya, Tripura, Mizoram (AMTM) | 7: 3 Lists (Union/State/Concurrent) | 8: 22 Official Languages (originally 14).", "back_hi": "5: Scheduled Areas | 6: AMTM (Assam, Meghalaya, Tripura, Mizoram — Manipur NAHI!) | 7: 3 Lists | 8: 22 Languages (pehle 14)." },
+                { "icon": "gavel", "color": "rose", "pyq": "Added Later", "front": "L · D · P · M (Schedules 9–12)", "cue": "1st · 52nd · 73rd (29) · 74th (18)", "back_en": "9: Land Reforms (1st CAA, 1951) | 10: Anti-Defection (52nd CAA, 1985) | 11: Panchayats (73rd CAA, 29 subjects) | 12: Municipalities (74th CAA, 18 subjects).", "back_hi": "9: Land Reforms (1st CAA) | 10: Anti-Defection (52nd CAA) | 11: Panchayats (73rd, 29 subjects) | 12: Municipalities (74th, 18 subjects)." }
+              ]
+            },
+            {
+              "id": "p02-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 12×",
+              "prompt": "Match the 4 Added Schedules to their Amendments:",
+              "pairs": [
+                { "left": "9th Schedule", "right": "1st CAA (1951)" },
+                { "left": "10th Schedule", "right": "52nd CAA (1985)" },
+                { "left": "11th Schedule", "right": "73rd CAA (29 items)" },
+                { "left": "12th Schedule", "right": "74th CAA (18 items)" }
+              ]
+            },
+            {
+              "id": "p02-e2-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "CGL 10×",
+              "title": "8th Schedule & Scholar Traps",
+              "rounds": [
+                { "q": "Which Amendment added Bodo, Dogri, Maithili & Santhali (BDMS)?", "left": "71st CAA (1992)", "right": "92nd CAA (2003)", "ans": 1, "why": "21st = Sindhi | 71st = KMN (Konkani, Manipuri, Nepali) | 92nd = BDMS (Bodo, Dogri, Maithili, Santhali)." },
+                { "q": "Who called the Indian Constitution a 'Lawyer's Paradise'?", "left": "Sir Ivor Jennings", "right": "Morris Jones", "ans": 0, "why": "Sir Ivor Jennings = 'Lawyer's Paradise'; Morris Jones = 'Bargaining Federalism'." }
+              ]
+            },
+            {
+              "id": "p02-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                { "q": "Which state is NOT covered under the 6th Schedule?", "opts": ["Assam", "Tripura", "Manipur", "Mizoram"], "ans": 2 },
+                { "q": "Which Schedule deals with Anti-Defection Law?", "opts": ["8th", "9th", "10th", "11th"], "ans": 2 },
+                { "q": "How many functional subjects are in the 11th Schedule (Panchayats)?", "opts": ["18", "22", "29", "32"], "ans": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-03",
+      "subject_slug": "polity",
+      "chapter_no": 3,
+      "title": "Preamble of the Constitution",
+      "pages": "pp. 192–193",
+      "page_start": 192,
+      "page_end": 193,
+      "cheat_sheet": [
+        { "ep": 0, "key": "Origin", "val": "Based on Nehru's Objectives Resolution (13 Dec 1946); Concept of Preamble borrowed from USA, language from Australia." },
+        { "ep": 0, "key": "Exact Sequence (SSSDR)", "val": "Sovereign → Socialist → Secular → Democratic → Republic." },
+        { "ep": 0, "key": "42nd CAA (1976)", "val": "Amended ONLY ONCE — added 3 words: Socialist, Secular, Integrity." },
+        { "ep": 0, "key": "Borrowed Ideals", "val": "Justice (Social, Economic, Political) = Russian Revolution (1917); Liberty, Equality, Fraternity = French Revolution (1789)." },
+        { "ep": 0, "key": "Famous Quotes", "val": "N.A. Palkhivala = 'Identity Card'; K.M. Munshi = 'Political Horoscope'; Thakur Das Bhargava = 'Soul of the Constitution'." },
+        { "ep": 1, "key": "Berubari Union (1960)", "val": "SC ruled Preamble is NOT a part of the Constitution (key to minds of makers)." },
+        { "ep": 1, "key": "Kesavananda Bharati (1973)", "val": "SC overruled Berubari: Preamble IS a part & CAN be amended without destroying 'Basic Structure'." },
+        { "ep": 1, "key": "LIC of India (1995)", "val": "Reaffirmed Preamble is an integral part; it is NON-JUSTICIABLE (cannot be enforced in court)." },
+        { "ep": 0, "key": "Exact Counts (3-5-2)", "val": "3 Justices (Social, Economic, Political) | 5 Liberties (Thought, Expression, Belief, Faith, Worship) | 2 Equalities (Status, Opportunity). Ernest Barker called Preamble 'Keynote to the Constitution'." }
+      ],
+      "episodes": [
+        {
+          "id": "p03-ep1",
+          "short_title": "Ep 1 · Words & Revolutions",
+          "takeaway": "Exact order: SSSDR | 42nd CAA (1976) added Socialist, Secular, Integrity | Justice=Russia, Liberty-Equality-Fraternity=France. | Exact counts 3-5-2 (5 Liberties: Thought, Expression, Belief, Faith, Worship) | Ernest Barker='Keynote'.",
+          "cards": [
+            {
+              "id": "p03-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 12×",
+              "headline_en": "Tap all 3 tiles — Preamble DNA locked",
+              "headline_hi": "Teeno tiles tap karo — Preamble ke saare words lock!",
+              "tiles": [
+                { "icon": "spark", "color": "sky", "pyq": "CGL 10×", "front": "Sovereign · Socialist · Secular · Democratic · Republic", "cue": "Exact Order: S-S-S-D-R (42nd CAA added 3 words)", "back_en": "Amended ONLY ONCE by 42nd CAA (1976) — added Socialist, Secular, and Integrity. Date mentioned inside Preamble: 26 Nov 1949.", "back_hi": "Sirf EK BAAR amend hua (42nd CAA, 1976) — 3 words jode: Socialist, Secular, Integrity. Preamble mein likhi date: 26 Nov 1949." },
+                { "icon": "globe", "color": "amber", "pyq": "CGL 7×", "front": "Russia (Justice) · France (LEF)", "cue": "3 Justices vs Liberty-Equality-Fraternity", "back_en": "Justice (Social, Economic, Political) = Russian Revolution (1917). Liberty, Equality & Fraternity = French Revolution (1789).", "back_hi": "Justice (Social, Economic, Political) = Russian Revolution (1917). Liberty, Equality, Fraternity = French Revolution (1789)." },
+                { "icon": "book", "color": "indigo", "pyq": "PYQ", "front": "Identity Card · Political Horoscope", "cue": "Palkhivala · K.M. Munshi · USA/Australia", "back_en": "N.A. Palkhivala called it 'Identity Card'; K.M. Munshi called it 'Political Horoscope'. Idea of Preamble = USA; Language = Australia.", "back_hi": "N.A. Palkhivala = 'Identity Card'; K.M. Munshi = 'Political Horoscope'. Preamble ka idea = USA; Language = Australia." }
+              ]
+            },
+            {
+              "id": "p03-e1-OR1",
+              "type": "order",
+              "badge": "ORDER SNAP",
+              "pyq": "CGL Favourite",
+              "prompt": "Tap the Preamble keywords in their EXACT sequence:",
+              "items": [
+                { "label": "Sovereign", "sub": "Independent authority" },
+                { "label": "Socialist", "sub": "Added by 42nd CAA" },
+                { "label": "Secular", "sub": "Added by 42nd CAA" },
+                { "label": "Democratic Republic", "sub": "Elected Head of State" }
+              ]
+            },
+            {
+              "id": "p03-e1-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "Revolution & Scholar Match",
+              "rounds": [
+                { "q": "Liberty, Equality & Fraternity in the Preamble came from?", "left": "Russian Revolution", "right": "French Revolution", "ans": 1, "why": "French Revolution (1789) = Liberty, Equality, Fraternity. Russian Revolution (1917) = Justice." },
+                { "q": "Who called the Preamble the 'Identity Card of the Constitution'?", "left": "N.A. Palkhivala", "right": "K.M. Munshi", "ans": 0, "why": "N.A. Palkhivala = Identity Card; K.M. Munshi = Political Horoscope." }
+              ]
+            },
+            {
+              "id": "p03-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CGL Trap",
+              "statement_en": "The Preamble guarantees 5 types of Liberty: Thought, Expression, Belief, Faith, and Worship.",
+              "statement_hi": "Kya Preamble mein 5 tarah ki Liberty di gayi hai: Thought, Expression, Belief, Faith, aur Worship?",
+              "answer": true,
+              "punch_en": "100% True! Remember the exact count '3-5-2': 3 Justices (Social, Economic, Political), 5 Liberties (TEBFW), 2 Equalities (Status & Opportunity). Ernest Barker called it the 'Keynote'.",
+              "punch_hi": "Bilkul sahi! Exact formula '3-5-2' yaad rakho: 3 Justices, 5 Liberties (Thought, Expression, Belief, Faith, Worship), 2 Equalities (Status & Opportunity)."
+            }
+          ]
+        },
+        {
+          "id": "p03-ep2",
+          "short_title": "Ep 2 · Cases & Amendability",
+          "takeaway": "Berubari (1960) = NOT part → Kesavananda (1973) = PART + Basic Structure → LIC (1995) = Integral part; Non-Justiciable.",
+          "cards": [
+            {
+              "id": "p03-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 9×",
+              "headline_en": "3 Supreme Court Cases That Settled the Preamble",
+              "headline_hi": "Teeno SC Cases tap karo — Preamble ki kahani clear!",
+              "tiles": [
+                { "icon": "gavel", "color": "rose", "pyq": "1960", "front": "Berubari Union Case (1960)", "cue": "Said: NOT a part of Constitution", "back_en": "SC said Preamble is a key to the minds of the makers, but NOT a part of the Constitution (later overruled!).", "back_hi": "SC ne kaha Preamble Constitution ka part NAHI hai (baad mein 1973 mein ye faisla palat diya gaya!)." },
+                { "icon": "shield", "color": "emerald", "pyq": "CGL 11×", "front": "Kesavananda Bharati (1973)", "cue": "IS a Part + Basic Structure Doctrine", "back_en": "13-judge bench overruled Berubari: Preamble IS a part & CAN be amended under Art 368 — without touching 'Basic Structure'.", "back_hi": "13-judge bench ne kaha Preamble part HAI aur amend ho sakta hai, par 'Basic Structure' nahi badal sakte." },
+                { "icon": "scale", "color": "sky", "pyq": "SSC Trap", "front": "LIC Case (1995) · Non-Justiciable", "cue": "Integral Part, NOT Enforceable in Court", "back_en": "LIC of India (1995) reaffirmed Preamble is an integral part. Remember: It is NON-JUSTICIABLE (neither a source of power nor a prohibition).", "back_hi": "LIC Case (1995) ne confirm kiya ki ye integral part hai. Yaad rakho: Preamble NON-JUSTICIABLE hai (court mein enforce nahi hota)." }
+              ]
+            },
+            {
+              "id": "p03-e2-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "statement_en": "The Preamble of the Indian Constitution is legally enforceable (justiciable) in a court of law.",
+              "statement_hi": "Kya Indian Constitution ka Preamble court mein legally enforceable (justiciable) hai?",
+              "answer": false,
+              "punch_en": "Non-justiciable! You cannot go to court to enforce the Preamble (only Fundamental Rights are justiciable).",
+              "punch_hi": "Nahi! Preamble non-justiciable hai — sirf Fundamental Rights court mein enforce ho sakte hain."
+            },
+            {
+              "id": "p03-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                { "q": "How many times has the Preamble been amended so far?", "opts": ["Never", "Once (42nd)", "Twice", "Three times"], "ans": 1 },
+                { "q": "Which word was NOT added by the 42nd Amendment (1976)?", "opts": ["Socialist", "Secular", "Integrity", "Republic"], "ans": 3 },
+                { "q": "Which case established the 'Basic Structure' doctrine?", "opts": ["Berubari 1960", "Golaknath 1967", "Kesavananda 1973", "LIC 1995"], "ans": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-04",
+      "subject_slug": "polity",
+      "chapter_no": 4,
+      "title": "Part 1 (Union) & Part 2 (Citizenship)",
+      "pages": "pp. 194–197",
+      "page_start": 194,
+      "page_end": 197,
+      "cheat_sheet": [
+        { "ep": 0, "key": "Art 1 ('Union of States')", "val": "'India, that is Bharat, shall be a Union of States' — states have NO right to secede (indestructible Union of destructible states)." },
+        { "ep": 0, "key": "Art 2 vs Art 3", "val": "Art 2: Admit/establish NEW external states (e.g. Sikkim). Art 3: Split, merge, or rename EXISTING internal states (e.g. Telangana)." },
+        { "ep": 0, "key": "Art 4 (Simple Majority)", "val": "Laws under Art 2 & 3 are NOT amendments under Art 368 — passed by Simple Majority! (Exception: ceding territory abroad needs Art 368, e.g. 100th CAA Bangladesh)." },
+        { "ep": 0, "key": "Linguistic Commissions", "val": "Dhar (1948) & JVP (1948) rejected language basis → 1st linguistic state Andhra (Oct 1953) → Fazl Ali Commission (1953) → 7th CAA (1956): 14 States & 6 UTs." },
+        { "ep": 0, "key": "Key Statehood Years", "val": "Nagaland (1963), Haryana (1966), Sikkim (35th Associate 1974 → 36th Full State 1975), Goa (1987), Uttarakhand/Jharkhand/Chhattisgarh (2000), Telangana (2 June 2014)." },
+        { "ep": 1, "key": "Part 2 (Art 5–11)", "val": "Single Citizenship (UK). Art 5 (domicile), Art 6 (Pakistan→India), Art 7 (India→Pak→India), Art 8 (Indians abroad), Art 9 (voluntary foreign citizenship = automatic loss), Art 11 (Parliament regulates citizenship)." },
+        { "ep": 1, "key": "Citizenship Act 1955 — 5 Acquire", "val": "Mnemonic BRAND: Birth, Registration, Acquisition of territory, Naturalisation, Descent." },
+        { "ep": 1, "key": "Citizenship Act 1955 — 3 Lose", "val": "Renunciation (voluntary), Termination (taking foreign citizenship), Deprivation (compulsory by Govt for fraud/disloyalty)." },
+        { "ep": 0, "key": "Full Statehood Timeline", "val": "1960: Maharashtra & Gujarat | 1963: Nagaland | 1966: Haryana | 1971: Himachal Pradesh | 1972: Manipur, Tripura, Meghalaya | 1975: Sikkim (36th) | 1987: Mizoram, Arunachal, Goa | 2000: Chhattisgarh (1 Nov), Uttarakhand (9 Nov), Jharkhand (15 Nov) | 2014: Telangana (2 June)." },
+        { "ep": 0, "key": "28 States & 8 UTs (2019–2020)", "val": "J&K Reorganisation Act (31 Oct 2019) split J&K into 2 UTs (J&K + Ladakh). Dadra & Nagar Haveli + Daman & Diu merged into 1 UT on 26 Jan 2020 → 28 States, 8 UTs." },
+        { "ep": 1, "key": "CAA 2019 & OCI/PIO", "val": "Citizenship Amendment Act 2019 fast-tracks citizenship for 6 non-Muslim minorities (Hindu, Sikh, Buddhist, Jain, Parsi, Christian) from Pakistan, Bangladesh & Afghanistan who entered India on or before 31 Dec 2014. PIO merged into OCI in 2015." }
+      ],
+      "episodes": [
+        {
+          "id": "p04-ep1",
+          "short_title": "Ep 1 · Part 1 Union (Art 1–4)",
+          "takeaway": "Art 2=External new state, Art 3=Internal redraw, Art 4=Simple Majority (not 368) | Andhra 1953 (1st linguistic) | Fazl Ali + 7th CAA (1956) | Sikkim 36th CAA.",
+          "cards": [
+            {
+              "id": "p04-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 10×",
+              "headline_en": "Tap all 3 tiles — Articles 1–4 & States",
+              "headline_hi": "Teeno tiles tap karo — Part 1 (Art 1–4) pakka!",
+              "tiles": [
+                { "icon": "flag", "color": "sky", "pyq": "CGL 8×", "front": "Art 1 · Art 2 · Art 3 · Art 4", "cue": "Art 2 = External · Art 3 = Internal · Art 4 = Simple Majority", "back_en": "Art 1: 'Union of States'. Art 2 admits NEW external states; Art 3 alters/renames EXISTING states. Art 4: both need only Simple Majority (NOT Art 368!).", "back_hi": "Art 1: 'Union of States'. Art 2: bahar se NAYA state jodna; Art 3: andar ke state todna/rename karna. Art 4: Simple Majority kaafi hai (Art 368 nahi!)." },
+                { "icon": "globe", "color": "amber", "pyq": "CGL 9×", "front": "Dhar → JVP → Andhra (1953) → Fazl Ali", "cue": "7th CAA (1956) → 14 States & 6 UTs", "back_en": "Dhar & JVP rejected language basis, but Potti Sriramulu's fast created 1st linguistic state Andhra (1953). Fazl Ali Commission + 7th CAA (1956) made 14 States & 6 UTs.", "back_hi": "Dhar aur JVP ne language reject ki, par 1953 mein Andhra 1st linguistic state bana. Fazl Ali Commission + 7th CAA (1956) se 14 States & 6 UTs bane." },
+                { "icon": "spark", "color": "emerald", "pyq": "SSC Trap", "front": "Sikkim (36th, 1975) · Telangana (2014)", "cue": "35th = Associate · 36th = Full 22nd State", "back_en": "Sikkim became Associate State via 35th CAA (1974) and Full State via 36th CAA (1975). Goa became state in 1987; Telangana on 2 June 2014.", "back_hi": "Sikkim 35th CAA (1974) se Associate aur 36th CAA (1975) se Full State bana. Goa: 1987; Telangana: 2 June 2014." }
+              ]
+            },
+            {
+              "id": "p04-e1-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "CGL Trap",
+              "title": "Art 2 vs Art 3 & Sikkim Trap",
+              "rounds": [
+                { "q": "Parliament creates Telangana by splitting Andhra Pradesh under?", "left": "Article 2", "right": "Article 3", "ans": 1, "why": "Art 3 alters/splits existing Indian states; Art 2 admits new external territories." },
+                { "q": "Which Amendment made Sikkim a FULL-FLEDGED State of India (1975)?", "left": "35th CAA", "right": "36th CAA", "ans": 1, "why": "35th CAA (1974) made it Associate State; 36th CAA (1975) made it a Full State." }
+              ]
+            },
+            {
+              "id": "p04-e1-OR1",
+              "type": "order",
+              "badge": "CHRONOLOGY SNAP",
+              "prompt": "Tap these 4 statehood milestones in order (Earliest → Latest):",
+              "items": [
+                { "label": "Andhra (1st Linguistic State)", "sub": "1953" },
+                { "label": "States Reorganisation Act (7th CAA)", "sub": "1956" },
+                { "label": "Sikkim becomes Full State (36th CAA)", "sub": "1975" },
+                { "label": "Telangana carved out of Andhra", "sub": "2014" }
+              ]
+            },
+            {
+              "id": "p04-e1-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "Statehood Years",
+              "prompt": "Lock the full Statehood & UT timeline:",
+              "pairs": [
+                { "left": "1960", "right": "Maharashtra & Gujarat" },
+                { "left": "1972", "right": "Manipur · Tripura · Meghalaya" },
+                { "left": "Nov 2000", "right": "CG · UK · Jharkhand" },
+                { "left": "31 Oct 2019", "right": "J&K + Ladakh UTs (28/8)" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p04-ep2",
+          "short_title": "Ep 2 · Part 2 Citizenship (5–11)",
+          "takeaway": "Single Citizenship (UK) | Art 9=Foreign passport kills Indian citizenship | Art 11=Parliament decides | 5 Acquire (BRAND), 3 Lose (RTD).",
+          "cards": [
+            {
+              "id": "p04-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 7×",
+              "headline_en": "Tap all 3 tiles — Citizenship (Art 5–11)",
+              "headline_hi": "Teeno tiles tap karo — Citizenship (Art 5–11) clear!",
+              "tiles": [
+                { "icon": "passport", "color": "sky", "pyq": "CGL 6×", "front": "Part 2 (Art 5–11) · Single (UK)", "cue": "Art 9 = Auto-Loss · Art 11 = Parliament's Power", "back_en": "Art 5: Domicile | Art 6–7: Pakistan migrants | Art 9: Voluntarily taking foreign citizenship ends Indian citizenship | Art 11: ONLY Parliament makes citizenship laws.", "back_hi": "Art 5: Domicile | Art 6–7: Pak migrants | Art 9: Foreign citizenship lene par Indian citizenship khatam | Art 11: Sirf Parliament law bana sakti hai." },
+                { "icon": "spark", "color": "emerald", "pyq": "Mnemonic", "front": "5 Ways to Acquire — 'BRAND'", "cue": "Birth · Registration · Acquisition · Naturalisation · Descent", "back_en": "Under Citizenship Act 1955, acquire citizenship by: Birth, Registration, Acquisition of territory, Naturalisation, or Descent.", "back_hi": "Citizenship Act 1955 ke 5 tareeke (BRAND): Birth, Registration, Acquisition of territory, Naturalisation, Descent." },
+                { "icon": "shield", "color": "rose", "pyq": "3 Ways", "front": "3 Ways to Lose — 'R-T-D'", "cue": "Renunciation · Termination · Deprivation", "back_en": "Renunciation (give up voluntarily), Termination (automatically on taking foreign citizenship), Deprivation (cancelled by Govt for fraud/disloyalty).", "back_hi": "3 tareeke se jaati hai: Renunciation (khud chhodna), Termination (foreign passport lena), Deprivation (Govt dwara cancel)." }
+              ]
+            },
+            {
+              "id": "p04-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "prompt": "Match the Citizenship Articles & Rules:",
+              "pairs": [
+                { "left": "Article 9", "right": "Foreign Citizenship = Loss" },
+                { "left": "Article 11", "right": "Parliament Makes Laws" },
+                { "left": "BRAND (1955)", "right": "5 Ways to Acquire" },
+                { "left": "Single Citizenship", "right": "Borrowed from UK" }
+              ]
+            },
+            {
+              "id": "p04-e2-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CAA 2019",
+              "statement_en": "CAA 2019 covers 6 minority communities from Pakistan, Bangladesh, and Afghanistan who entered India on or before 31 December 2014.",
+              "statement_hi": "Kya CAA 2019 mein Pakistan, Bangladesh aur Afghanistan ki 6 communities ke liye cutoff date 31 December 2014 hai?",
+              "answer": true,
+              "punch_en": "Correct! Hindu, Sikh, Buddhist, Jain, Parsi & Christian migrants from Pak, Bangladesh & Afghanistan (cutoff 31 Dec 2014). Also remember: PIO & OCI cards merged in 2015.",
+              "punch_hi": "Bilkul sahi! 6 communities (Hindu, Sikh, Buddhist, Jain, Parsi, Christian), 3 countries (Pak, Bangladesh, Afghanistan), cutoff 31 Dec 2014."
+            },
+            {
+              "id": "p04-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                { "q": "Which Article gives Parliament power to regulate Citizenship by law?", "opts": ["Article 5", "Article 8", "Article 9", "Article 11"], "ans": 3 },
+                { "q": "A law altering state boundaries under Art 3 requires what majority?", "opts": ["Simple Majority", "Special Majority", "Art 368 + Half States", "Unanimous"], "ans": 0 },
+                { "q": "Which is NOT one of the 3 ways to lose Indian citizenship?", "opts": ["Renunciation", "Termination", "Deprivation", "Naturalisation"], "ans": 3 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-05",
+      "subject_slug": "polity",
+      "chapter_no": 5,
+      "title": "Fundamental Rights",
+      "pages": "pp. 198–202",
+      "page_start": 198,
+      "page_end": 202,
+      "cheat_sheet": [
+        { "ep": 0, "key": "Part 3 (Art 12–35)", "val": "Magna Carta of India (USA); Justiciable; Art 12 defines 'State', Art 13 = Judicial Review (Eclipse & Severability)." },
+        { "ep": 0, "key": "Citizens-Only FRs", "val": "Articles 15, 16, 19, 29, 30 (Foreigners excluded)." },
+        { "ep": 0, "key": "Right to Property", "val": "Removed by 44th CAA (1978) → Legal Right under Art 300A (Part 12)." },
+        { "ep": 0, "key": "Art 14–18 (Equality)", "val": "14: Equality before law (UK) & Equal protection (USA) | 15/16: No bias & EWS 10% (103rd CAA, 2019) | 17: No Untouchability | 18: No Titles (Bharat Ratna/Padma allowed per Balaji Raghavan, not as prefix/suffix)." },
+        { "ep": 1, "key": "Art 19(1)(a)–(g)", "val": "6 Freedoms (SAAMRP): Speech, Assembly, Association (+Co-ops 97th CAA), Movement, Residence, Profession. 19(1)(f) Property deleted." },
+        { "ep": 1, "key": "Art 20 (3 Protections)", "val": "No Ex-post facto (criminal), No Double Jeopardy, No Self-incrimination. NEVER suspended in Emergency." },
+        { "ep": 1, "key": "Art 21 & 21A", "val": "21: Life & Liberty (Maneka Gandhi; K.S. Puttaswamy 2017 = Right to Privacy; never suspended). 21A: Free Education 6–14 yrs (86th CAA, 2002)." },
+        { "ep": 1, "key": "Art 22 (Arrest Rules)", "val": "Produce before Magistrate within 24 hrs (excluding journey time). Preventive detention max 3 months without Advisory Board." },
+        { "ep": 2, "key": "Art 23–24 (Exploitation)", "val": "23: Bans human trafficking & Begar (forced labour). 24: Bans child labour below 14 yrs in factories/mines/hazardous jobs." },
+        { "ep": 2, "key": "Art 25–28 (Religion)", "val": "25: Conscience & Sikh Kirpan | 26: Manage religious affairs | 27: No tax for religion | 28: No religious instruction in state schools." },
+        { "ep": 2, "key": "Art 29–30 (Minorities)", "val": "29: Protect distinct language/script/culture. 30: Minorities' right to establish & administer educational institutions." },
+        { "ep": 3, "key": "Art 32 vs Art 226", "val": "32 (SC, 'Heart & Soul' by Ambedkar) = FRs only. 226 (HC) is WIDER (FRs + ordinary legal rights)." },
+        { "ep": 3, "key": "5 Writs", "val": "Habeas Corpus (body), Mandamus (command), Prohibition (PAUSE mid-case), Certiorari (CANCEL passed order), Quo Warranto (authority)." },
+        { "ep": 3, "key": "Art 33, 34, 35", "val": "33: Parliament restricts FRs of Armed Forces/Police/IB | 34: Martial Law indemnity | 35: ONLY Parliament makes FR laws." },
+        { "ep": 0, "key": "Indra Sawhney (1992) & Art 15(4)/15(5)", "val": "Indra Sawhney (Mandal case, 1992): 27% OBC quota valid, 50% total cap & Creamy Layer introduced. Art 15(4) added by 1st CAA (1951); Art 15(5) by 93rd CAA (2005)." },
+        { "ep": 3, "key": "Art 31A · 31B · 31C (Saving Laws)", "val": "31A: Estate/land reform protection | 31B: Protects 9th Schedule acts (but I.R. Coelho 2007 ruled post-24 Apr 1973 laws ARE open to Basic Structure judicial review!) | 31C: Protects DPSP Art 39(b)&(c)." },
+        { "ep": 3, "key": "Art 358 vs Art 359 (Emergency)", "val": "Art 358: Art 19 auto-suspends ONLY on War/External Aggression (NOT Armed Rebellion — 44th CAA). Art 359: President can suspend court enforcement of other FRs, NEVER Art 20 & 21." }
+      ],
+      "episodes": [
+        {
+          "id": "p05-ep1",
+          "short_title": "Ep 1 · Equality (12–18)",
+          "takeaway": "Art 12=State, 13=Judicial Review, 14–18=Equality, 15·16·19·29·30=Citizens ONLY, 44th CAA=Property→300A, 103rd CAA=EWS.",
+          "cards": [
+            {
+              "id": "p05-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 9×",
+              "headline_en": "Tap all 3 tiles to lock Articles 12–18",
+              "headline_hi": "Teeno tiles tap karo — Articles 12–18 lock!",
+              "tiles": [
+                { "icon": "book", "color": "indigo", "pyq": "PYQ", "front": "Part 3 (12–35) · USA", "cue": "Magna Carta + Judicial Review", "back_en": "Borrowed from USA (Justiciable). Art 12 defines 'State'; Art 13 gives Judicial Review (Eclipse & Severability).", "back_hi": "USA se liya (Justiciable). Art 12 = 'State' ki definition; Art 13 = Judicial Review (Eclipse & Severability)." },
+                { "icon": "passport", "color": "sky", "pyq": "CGL 8×", "front": "15 · 16 · 19 · 29 · 30", "cue": "Citizens ONLY + 44th CAA → 300A", "back_en": "Foreigners CANNOT claim these 5. Also, 44th CAA (1978) moved Right to Property from Part 3 to Art 300A (Legal Right).", "back_hi": "Foreigners ye 5 nahi maang sakte! Aur 44th CAA (1978) ne Property ko Part 3 se Art 300A (Legal Right) bheja." },
+                { "icon": "scale", "color": "emerald", "pyq": "SSC Trap", "front": "Art 14 · 15 · 16 · 17 · 18", "cue": "Equality + 103rd EWS + No Titles", "back_en": "14: Before law (UK) & Equal protection (USA) | 15(6)/16(6): 10% EWS (103rd CAA) | 17: No Untouchability | 18: No Titles (Bharat Ratna allowed, not as prefix).", "back_hi": "14: Before law (UK), Equal protection (USA) | 15/16: 10% EWS (103rd CAA) | 17: Untouchability ban | 18: Titles ban (Bharat Ratna prefix nahi)." }
+              ]
+            },
+            {
+              "id": "p05-e1-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "CGL Trap",
+              "title": "Kill the Look-Alike Traps",
+              "rounds": [
+                { "q": "Moved Right to Property to Art 300A (1978)?", "left": "42nd CAA", "right": "44th CAA", "ans": 1, "why": "44th CAA (1978) moved Property to 300A. 42nd (1976) is 'Mini Constitution'." },
+                { "q": "'Equality Before Law' (Art 14) is borrowed from?", "left": "UK (Britain)", "right": "USA", "ans": 0, "why": "Equality Before Law = UK; Equal Protection of Laws = USA." },
+                { "q": "Added 10% EWS reservation under Art 15(6) & 16(6)?", "left": "101st CAA", "right": "103rd CAA", "ans": 1, "why": "103rd CAA (2019) = EWS; 101st = GST." }
+              ]
+            },
+            {
+              "id": "p05-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CGL 2023",
+              "statement_en": "Under Article 18, recipients of Bharat Ratna can legally use it as a prefix before their name.",
+              "statement_hi": "Kya Article 18 ke under Bharat Ratna milne par koi use apne naam ke aage prefix laga sakta hai?",
+              "answer": false,
+              "punch_en": "Balaji Raghavan case (1996): National awards are valid under Art 18, but CANNOT be used as prefixes or suffixes!",
+              "punch_hi": "Balaji Raghavan case (1996): Bharat Ratna/Padma awards allowed hain, par prefix ya suffix nahi laga sakte!"
+            },
+            {
+              "id": "p05-e1-CL1",
+              "type": "cloze",
+              "badge": "FILL & LOCK",
+              "segments": ["Art ", { "blank": 0 }, " gives Judicial Review, Art ", { "blank": 1 }, " abolishes Untouchability, and the ", { "blank": 2 }, " Amendment shifted Property to Art ", { "blank": 3 }, "."],
+              "answers": ["13", "17", "44th", "300A"],
+              "distractors": ["42nd", "18"]
+            }
+          ]
+        },
+        {
+          "id": "p05-ep2",
+          "short_title": "Ep 2 · Freedom (19–22)",
+          "takeaway": "Art 19 = 6 Freedoms (SAAMRP); Art 20 & 21 = Unbreakable in Emergency; Art 21A = 86th CAA; Art 22 = 24-hr Magistrate rule.",
+          "cards": [
+            {
+              "id": "p05-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 10×",
+              "headline_en": "Tap all 3 tiles to master Articles 19–22",
+              "headline_hi": "Teeno tiles tap karo — Articles 19–22 pakka!",
+              "tiles": [
+                { "icon": "spark", "color": "sky", "pyq": "CGL 7×", "front": "Art 19(1) · 6 Freedoms", "cue": "Mnemonic: SAAMRP (19(1)(f) Deleted)", "back_en": "Speech, Assembly, Association (+Co-ops 97th CAA), Movement, Residence, Profession. 19(1)(f) Property was deleted.", "back_hi": "SAAMRP: Speech, Assembly, Association (Co-ops 97th CAA), Movement, Residence, Profession. 19(1)(f) Property hat gaya." },
+                { "icon": "shield", "color": "amber", "pyq": "Never Suspended", "front": "Art 20 & 21 · Iron Shield", "cue": "3 Criminal Shields + Privacy (Puttaswamy)", "back_en": "NEVER suspended in Emergency! Art 20: No ex-post facto, No double jeopardy, No self-incrimination. Art 21: Life & Privacy (Puttaswamy 2017).", "back_hi": "Emergency mein KABHI suspend nahi! Art 20: Ex-post facto, Double Jeopardy, Self-incrimination se bachaav. Art 21: Life & Privacy (Puttaswamy 2017)." },
+                { "icon": "book", "color": "emerald", "pyq": "CGL 8×", "front": "Art 21A & Art 22", "cue": "86th CAA Education · 24-Hr Arrest Rule", "back_en": "21A: Free education 6–14 yrs (86th CAA, 2002). 22: Produce arrested person before Magistrate within 24 hrs (excl. travel); preventive detention max 3 months.", "back_hi": "21A: Free education 6–14 yrs (86th CAA, 2002). 22: Arrest ke 24 ghante mein Magistrate ke saamne pesh; preventive detention max 3 mahine." }
+              ]
+            },
+            {
+              "id": "p05-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "PYQ Mix",
+              "prompt": "Snap all 4 Freedom & Life pairs:",
+              "pairs": [
+                { "left": "Art 20", "right": "No Double Jeopardy" },
+                { "left": "Puttaswamy Case", "right": "Right to Privacy (21)" },
+                { "left": "Art 21A (86th)", "right": "Education 6–14 yrs" },
+                { "left": "Art 22", "right": "24-Hr Magistrate Rule" }
+              ]
+            },
+            {
+              "id": "p05-e2-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "Pick the Exact Match",
+              "rounds": [
+                { "q": "Which clause of Art 19(1) was DELETED by 44th CAA?", "left": "19(1)(f) Property", "right": "19(1)(g) Profession", "ans": 0, "why": "19(1)(f) Right to Property was deleted; 19(1)(g) Profession still exists." },
+                { "q": "Preventive detention without Advisory Board is capped at?", "left": "2 Months", "right": "3 Months", "ans": 1, "why": "Under Art 22(4), preventive detention cannot exceed 3 months without an Advisory Board." }
+              ]
+            },
+            {
+              "id": "p05-e2-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "statement_en": "Travel time to court is INCLUDED inside the 24-hour magistrate limit under Article 22.",
+              "statement_hi": "Kya Article 22 ki 24-hour magistrate limit mein court tak jaane ka travel time INCLUDE hota hai?",
+              "answer": false,
+              "punch_en": "Classic trap! Art 22 explicitly EXCLUDES journey time from the 24-hour window.",
+              "punch_hi": "Exam trap! Art 22 mein 24 ghante ki limit mein journey (travel) time EXCLUDE hota hai."
+            }
+          ]
+        },
+        {
+          "id": "p05-ep3",
+          "short_title": "Ep 3 · Religion (23–30)",
+          "takeaway": "23=No Begar/Trafficking, 24=No Child Labour <14, 25–28=Religion (Kirpan in 25), 29–30=Minorities (Citizens ONLY).",
+          "cards": [
+            {
+              "id": "p05-e3-L1",
+              "type": "learn",
+              "badge": "EP 3 · LEARN",
+              "pyq": "Asked 7×",
+              "headline_en": "Tap all 3 tiles to lock Articles 23–30",
+              "headline_hi": "Teeno tiles tap karo — Articles 23–30 clear!",
+              "tiles": [
+                { "icon": "shield", "color": "rose", "pyq": "CGL 7×", "front": "Art 23 & 24 · Exploitation", "cue": "Begar (23) · Child Labour <14 (24)", "back_en": "Art 23 bans Human Trafficking & Begar (forced labour). Art 24 bans employing children under 14 in factories, mines, or hazardous work.", "back_hi": "Art 23: Human trafficking aur Begar ban. Art 24: 14 saal se kam bacchon ka factory/mines mein kaam ban." },
+                { "icon": "globe", "color": "amber", "pyq": "PYQ", "front": "Art 25 · 26 · 27 · 28", "cue": "Religion · Kirpan · No Tax · No School Preaching", "back_en": "25: Conscience & Sikh Kirpan | 26: Manage religious affairs | 27: No tax for religion | 28: No religious instruction in state schools.", "back_hi": "25: Conscience aur Sikh Kirpan | 26: Religious affairs manage | 27: Religion par koi tax nahi | 28: State schools mein dharmic shiksha nahi." },
+                { "icon": "passport", "color": "sky", "pyq": "Citizens Only", "front": "Art 29 & 30 · Minorities", "cue": "Culture (29) · Institutions (30)", "back_en": "Citizens ONLY! Art 29 protects distinct language, script & culture; Art 30 lets minorities establish & administer educational institutions.", "back_hi": "Sirf Citizens ke liye! Art 29: Language/script/culture ki raksha; Art 30: Minorities apne educational institutions chala sakti hain." }
+              ]
+            },
+            {
+              "id": "p05-e3-OR1",
+              "type": "order",
+              "badge": "ORDER SNAP",
+              "pyq": "Sequence Lock",
+              "prompt": "Tap these 4 Rights in exact Article order (Lowest → Highest):",
+              "items": [
+                { "label": "Art 17 · No Untouchability", "sub": "Equality" },
+                { "label": "Art 21A · Free Education", "sub": "Freedom" },
+                { "label": "Art 24 · Child Labour (<14)", "sub": "Exploitation" },
+                { "label": "Art 29 · Minority Culture", "sub": "Cultural Right" }
+              ]
+            },
+            {
+              "id": "p05-e3-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "prompt": "Lock Articles 23–30 in 10 seconds:",
+              "pairs": [
+                { "left": "Art 23", "right": "No Begar / Trafficking" },
+                { "left": "Art 25", "right": "Sikh Kirpan Included" },
+                { "left": "Art 27", "right": "No Tax for Religion" },
+                { "left": "Art 30", "right": "Minority Colleges" }
+              ]
+            },
+            {
+              "id": "p05-e3-CL1",
+              "type": "cloze",
+              "badge": "FILL & LOCK",
+              "segments": ["Art 24 bans child labour below ", { "blank": 0 }, " years, wearing a Kirpan is protected under Art ", { "blank": 1 }, ", and Art ", { "blank": 2 }, " lets minorities run their own educational institutions."],
+              "answers": ["14", "25", "30"],
+              "distractors": ["18", "28"]
+            }
+          ]
+        },
+        {
+          "id": "p05-ep4",
+          "short_title": "Ep 4 · Writs & Boss (32–35)",
+          "takeaway": "Art 32='Heart & Soul' (SC), Art 226 (HC) is WIDER; Prohibition=Pause, Certiorari=Cancel; Art 33=Armed Forces, 34=Martial Law, 35=Parliament Only. | Art 358 (Art 19 auto-suspends ONLY on War/External) vs Art 359 | I.R. Coelho (9th Sch review) | Indra Sawhney (50% cap).",
+          "cards": [
+            {
+              "id": "p05-e4-L1",
+              "type": "learn",
+              "badge": "EP 4 · LEARN",
+              "pyq": "Asked 12×",
+              "headline_en": "Final 3 tiles — Writs & Articles 33–35",
+              "headline_hi": "Aakhiri 3 tiles — Writs aur Articles 33–35 lock!",
+              "tiles": [
+                { "icon": "scale", "color": "emerald", "pyq": "CGL 9×", "front": "Art 32 (SC) vs Art 226 (HC)", "cue": "Ambedkar's 'Heart & Soul' · HC is WIDER", "back_en": "Art 32 = Supreme Court writs (FRs only). Art 226 = High Court writs (WIDER: covers FRs + ordinary legal rights!).", "back_hi": "Art 32 = Supreme Court (sirf FRs). Art 226 = High Court (ZYADA wide: FRs + normal legal rights dono!)." },
+                { "icon": "gavel", "color": "indigo", "pyq": "All 5 Writs", "front": "The 5 Constitutional Writs", "cue": "Body · Command · Pause · Cancel · Authority", "back_en": "Habeas Corpus (produce body), Mandamus (command official), Prohibition (PAUSE mid-case), Certiorari (CANCEL passed order), Quo Warranto (by what authority?).", "back_hi": "Habeas (body pesh), Mandamus (order), Prohibition (beech mein PAUSE), Certiorari (order CANCEL), Quo Warranto (kis haq se?)." },
+                { "icon": "shield", "color": "rose", "pyq": "Rare PYQ", "front": "Art 33 · 34 · 35", "cue": "Armed Forces · Martial Law · Parliament Only", "back_en": "33: Parliament can restrict FRs of Armed Forces/Police/IB | 34: Martial Law indemnity | 35: ONLY Parliament (not States) can legislate on FRs.", "back_hi": "33: Armed Forces/Police/IB ke FRs par rok | 34: Martial Law protection | 35: Sirf Parliament (States nahi) FR laws bana sakti hai." }
+              ]
+            },
+            {
+              "id": "p05-e4-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "CGL Trap",
+              "title": "Writ & Exception Showdown",
+              "rounds": [
+                { "q": "QUASHES an already-passed illegal order of a lower court?", "left": "Prohibition", "right": "Certiorari", "ans": 1, "why": "Prohibition = PAUSE mid-case; Certiorari = CANCEL after order is passed." },
+                { "q": "Which court has WIDER writ jurisdiction in India?", "left": "Supreme Court (32)", "right": "High Court (226)", "ans": 1, "why": "High Court (Art 226) covers both FRs and ordinary legal rights." },
+                { "q": "Restricts Fundamental Rights of Armed Forces & Intelligence?", "left": "Article 33", "right": "Article 35", "ans": 0, "why": "Art 33 = Armed Forces/Police/IB; Art 35 = Parliament's exclusive power to make FR laws." }
+              ]
+            },
+            {
+              "id": "p05-e4-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "Art 358 Trap",
+              "statement_en": "Article 19 automatically suspends during a National Emergency declared on the ground of 'Armed Rebellion'.",
+              "statement_hi": "Kya 'Armed Rebellion' ke ground par National Emergency lagne par Article 19 automatically suspend ho jata hai?",
+              "answer": false,
+              "punch_en": "44th CAA Trap! Under Art 358, Art 19 auto-suspends ONLY during War or External Aggression — NEVER on Armed Rebellion! (Also remember: Indra Sawhney 1992 = 50% cap & Creamy Layer; I.R. Coelho = 9th Sch judicial review post-1973).",
+              "punch_hi": "44th CAA Trap! Art 358 ke under Art 19 sirf War ya External Aggression mein auto-suspend hota hai — Armed Rebellion mein NAHI!"
+            },
+            {
+              "id": "p05-e4-B1",
+              "type": "blitz",
+              "badge": "FULL CHAPTER · 18s BOSS",
+              "pyq": "Art 12–35",
+              "seconds": 18,
+              "questions": [
+                { "q": "Which Amendment added 10% EWS reservation (Art 15(6) & 16(6))?", "opts": ["101st CAA", "102nd CAA", "103rd CAA", "86th CAA"], "ans": 2 },
+                { "q": "Right to Privacy under Art 21 was affirmed in which case?", "opts": ["K.S. Puttaswamy", "Golaknath", "Minerva Mills", "Berubari"], "ans": 0 },
+                { "q": "Which Article empowers ONLY Parliament to make laws on FRs?", "opts": ["Article 32", "Article 33", "Article 34", "Article 35"], "ans": 3 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
