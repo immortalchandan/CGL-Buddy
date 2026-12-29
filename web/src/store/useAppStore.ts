@@ -351,8 +351,10 @@ function sanitizeState(parsed: Partial<LegacyCompatibleState>): LegacyCompatible
       (parsed.quantPlan.pace === 'sprint' || parsed.quantPlan.pace === 'standard' || parsed.quantPlan.pace === 'steady')
         ? {
             startDate:
-              parsed.quantPlan.startDate === '2026-12-26' || parsed.quantPlan.startDate === '2026-12-27'
-                ? '2026-12-28'
+              parsed.quantPlan.startDate === '2026-12-26' ||
+              parsed.quantPlan.startDate === '2026-12-27' ||
+              parsed.quantPlan.startDate === '2026-12-28'
+                ? '2026-12-30'
                 : parsed.quantPlan.startDate,
             pace: parsed.quantPlan.pace,
             chapterDays:

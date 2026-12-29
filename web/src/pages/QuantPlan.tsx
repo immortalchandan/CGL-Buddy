@@ -181,21 +181,29 @@ export function QuantPlanPage() {
       })();
 
   const pacePillText =
-    plan.paceDeltaDays > 0
-      ? `${plan.paceDeltaDays}d ahead`
-      : plan.paceDeltaDays < 0
-        ? `${Math.abs(plan.paceDeltaDays)}d behind`
-        : 'On track';
+    plan.startsInDays > 0
+      ? plan.totalSolvedQs > 0
+        ? `+${plan.totalSolvedQs} Qs early`
+        : plan.startsInDays === 1
+          ? 'Starts tomorrow'
+          : `Starts in ${plan.startsInDays}d`
+      : plan.todaySurplusQs > 0
+        ? `+${plan.todaySurplusQs} extra today`
+        : plan.paceDeltaDays > 0
+          ? `${plan.paceDeltaDays}d ahead`
+          : plan.paceDeltaDays < 0
+            ? `${Math.abs(plan.paceDeltaDays)}d behind`
+            : 'On track';
 
   const pacePillColor =
-    plan.paceDeltaDays > 0
+    plan.paceDeltaDays > 0 || (plan.startsInDays > 0 && plan.totalSolvedQs > 0) || plan.todaySurplusQs > 0
       ? 'var(--success)'
       : plan.paceDeltaDays < 0
         ? 'var(--danger)'
         : 'var(--accent)';
 
   const pacePillBg =
-    plan.paceDeltaDays > 0
+    plan.paceDeltaDays > 0 || (plan.startsInDays > 0 && plan.totalSolvedQs > 0) || plan.todaySurplusQs > 0
       ? 'var(--success-bg)'
       : plan.paceDeltaDays < 0
         ? 'var(--danger-bg)'
@@ -237,18 +245,34 @@ export function QuantPlanPage() {
             Active book: <strong>25-26 PYQ</strong> ({plan.totalQs.toLocaleString()} Qs · 26 chapters) in 3 priority tiers · CGL PYQ book (6,680 Qs) linked per chapter.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            {(plan.daysSavedByProgress > 0 || plan.autoShiftedDays > 0) && (
+            {(plan.daysSavedByProgress > 0 || plan.autoShiftedDays > 0 || plan.startsInDays > 0 || plan.todaySurplusQs > 0) && (
               <span
                 className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold tabular-nums"
                 style={{
-                  borderColor: plan.daysSavedByProgress > 0 && plan.autoShiftedDays === 0 ? 'var(--success)' : 'var(--accent)',
-                  backgroundColor: plan.daysSavedByProgress > 0 && plan.autoShiftedDays === 0 ? 'var(--success-bg)' : 'var(--accent-bg)',
-                  color: plan.daysSavedByProgress > 0 && plan.autoShiftedDays === 0 ? 'var(--success)' : 'var(--accent)',
+                  borderColor:
+                    plan.daysSavedByProgress > 0 || plan.todaySurplusQs > 0 || (plan.startsInDays > 0 && plan.totalSolvedQs > 0)
+                      ? 'var(--success)'
+                      : 'var(--accent)',
+                  backgroundColor:
+                    plan.daysSavedByProgress > 0 || plan.todaySurplusQs > 0 || (plan.startsInDays > 0 && plan.totalSolvedQs > 0)
+                      ? 'var(--success-bg)'
+                      : 'var(--accent-bg)',
+                  color:
+                    plan.daysSavedByProgress > 0 || plan.todaySurplusQs > 0 || (plan.startsInDays > 0 && plan.totalSolvedQs > 0)
+                      ? 'var(--success)'
+                      : 'var(--accent)',
                 }}
               >
-                Auto-adjusted
-                {plan.daysSavedByProgress > 0 ? ` · ${plan.daysSavedByProgress}d saved` : ''}
-                {plan.autoShiftedDays > 0 ? ` · shifted to today (+${plan.autoShiftedDays}d)` : ''}
+                Auto-adjust on
+                {plan.startsInDays > 0
+                  ? plan.totalSolvedQs > 0
+                    ? ` · ${plan.totalSolvedQs} Qs head start (${plan.daysSavedByProgress}d saved)`
+                    : ` · starts ${formatShortDate(plan.config.startDate)}`
+                  : plan.todaySurplusQs > 0
+                    ? ` · +${plan.todaySurplusQs} extra today`
+                    : plan.daysSavedByProgress > 0
+                      ? ` · ${plan.daysSavedByProgress}d saved`
+                      : ` · shifted to today (+${plan.autoShiftedDays}d)`}
               </span>
             )}
             {srsSummary.total > 0 && (
@@ -392,7 +416,15 @@ export function QuantPlanPage() {
                     </span>
                     <span className="hidden sm:inline" aria-hidden="true">·</span>
                     <span className="whitespace-nowrap">
-                      Today&apos;s target: <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
+                      {plan.startsInDays > 0
+                        ? `Day 1 target: `
+                        : plan.todaySurplusQs > 0
+                          ? `Target hit (+${plan.todaySurplusQs} extra) · next: `
+                          : `Today's target: `}
+                      <strong className="tabular-nums" style={{ color: 'var(--text)' }}>{plan.dailyMissionQs} Qs</strong>
+                      {plan.activeChapter.remainingQs < plan.dailyMissionQs && (
+                        <span className="opacity-75"> ({plan.activeChapter.remainingQs} here + {plan.dailyMissionQs - plan.activeChapter.remainingQs} next)</span>
+                      )}
                     </span>
                     {plan.activeChapter.subSprints && (
                       <>
