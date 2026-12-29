@@ -82,6 +82,9 @@ function sanitizeGsPlan(raw: unknown): GsPlanConfig | undefined {
         ...(box ? { box } : {}),
         ...(typeof v.dueDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.dueDate) ? { dueDate: v.dueDate } : {}),
         ...(Number.isFinite(Number(v.reviews)) && Number(v.reviews) >= 0 ? { reviews: Math.round(Number(v.reviews)) } : {}),
+        ...(Number.isFinite(Number(v.bestQuizScore)) && Number(v.bestQuizScore) >= 0
+          ? { bestQuizScore: Math.min(100, Math.round(Number(v.bestQuizScore))) }
+          : {}),
         ...(typeof v.note === 'string' && v.note.trim() ? { note: v.note.trim().slice(0, 280) } : {}),
         ...(Number.isFinite(Number(v.updatedAt)) && Number(v.updatedAt) > 0 ? { updatedAt: Number(v.updatedAt) } : {}),
       };
@@ -119,6 +122,7 @@ function mergeGsPlans(local?: GsPlanConfig, rem?: GsPlanConfig, preferRemMeta = 
       note: winner.note || other.note,
       pagesRead: Math.max(a.pagesRead ?? 0, b.pagesRead ?? 0) || undefined,
       reviews: Math.max(a.reviews ?? 0, b.reviews ?? 0) || undefined,
+      bestQuizScore: Math.max(a.bestQuizScore ?? 0, b.bestQuizScore ?? 0) || undefined,
       updatedAt: Math.max(ta, tb) || undefined,
     };
   }
@@ -722,6 +726,7 @@ interface AppStore extends LegacyCompatibleState {
   advanceGsChapterPages: (chapterId: string, nextPagesRead: number, totalPages: number) => void;
   reviewGsChapter: (chapterId: string, remembered: boolean) => void;
   setGsChapterNote: (chapterId: string, note: string) => void;
+  recordGsQuizScore: (chapterId: string, scorePct: number) => void;
   toggleChapterMastered: (subject: string, chapter: string) => void;
   togglePatternFlag: (key: string) => void;
   saveMockAttempt: (attempt: {
@@ -1295,6 +1300,35 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const nextEntry: GsChapterProgress = {
       ...existing,
       ...(cleanNote ? { note: cleanNote } : { note: undefined }),
+      updatedAt: now,
+    };
+    const next: GsPlanConfig = {
+      ...cur,
+      chapters: { ...cur.chapters, [chapterId]: nextEntry },
+    };
+    writeLegacyPatch({ gsPlan: next }, true);
+    set({ gsPlan: next });
+  },
+
+  recordGsQuizScore: (chapterId, scorePct) => {
+    const todayStr = getIstDateStr();
+    const now = Date.now();
+    const clamped = Math.max(0, Math.min(100, Math.round(scorePct)));
+    const cur = sanitizeGsPlan(get().gsPlan) ?? { startDate: todayStr, pace: 'balanced' as GsPlanPace, chapters: {} };
+    const existing = cur.chapters[chapterId] ?? {};
+    const autoComplete = clamped >= 60;
+    const nextEntry: GsChapterProgress = {
+      ...existing,
+      bestQuizScore: Math.max(existing.bestQuizScore ?? 0, clamped),
+      ...(autoComplete && !existing.done
+        ? {
+            done: true,
+            doneAt: existing.doneAt ?? now,
+            box: existing.box ?? 1,
+            dueDate: addDaysIst(todayStr, GS_SRS_INTERVALS[1]),
+            reviews: existing.reviews ?? 0,
+          }
+        : {}),
       updatedAt: now,
     };
     const next: GsPlanConfig = {

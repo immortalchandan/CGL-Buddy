@@ -48,7 +48,7 @@ export default defineConfig({
       registerType: 'prompt',
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg}'],
+        globPatterns: ['**/*.{js,css,html,png,svg}'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {

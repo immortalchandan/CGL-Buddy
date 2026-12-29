@@ -77,6 +77,7 @@ export interface GsChapterProgress {
   box?: 1 | 2 | 3 | 4 | 5;
   dueDate?: string; // YYYY-MM-DD (IST)
   reviews?: number;
+  bestQuizScore?: number; // 0..100 percentage across chapter story quizzes
   note?: string; // 3-line memory hook (max 280 chars)
   updatedAt?: number;
 }

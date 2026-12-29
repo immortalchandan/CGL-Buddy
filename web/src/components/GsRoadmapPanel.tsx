@@ -1,5 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -9,14 +8,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  FileUp,
   Flame,
   NotebookPen,
   RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
-  Trash2,
+  Trophy,
 } from 'lucide-react';
 import {
   GS_CHAPTERS,
@@ -30,22 +28,17 @@ import {
   type GsTier,
 } from '@/lib/gsPlan';
 import {
-  clearFatmanPdf,
-  loadFatmanPdf,
-  peekFatmanPdfMeta,
-  saveFatmanPdf,
-  type StoredLocalPdfMeta,
-} from '@/lib/localPdfStore';
+  getGsStoryForChapter,
+  loadGsStoryIndex,
+  type GsChapterStoryBundle,
+  type GsStoryIndex,
+} from '@/lib/gsStoryData';
 import { type GsPlanPace, getIstDateStr } from '@/lib/types';
 import { useAppStore } from '@/store/useAppStore';
 import { emitToast } from '@/components/ToastHost';
-import type { FatmanReaderTarget } from '@/components/FatmanPdfReader';
+import { GsStoryModal } from '@/components/GsStoryModal';
 
-const LazyFatmanPdfReader = lazy(() =>
-  import('@/components/FatmanPdfReader').then((m) => ({ default: m.FatmanPdfReader }))
-);
-
-type FilterMode = 'all' | 'pending' | 'done' | 'due' | 'notes';
+type FilterMode = 'all' | 'story' | 'pending' | 'done' | 'due' | 'notes';
 
 function boxBadgeStyle(box?: number, due?: boolean): { label: string; bg: string; fg: string } {
   if (due) {
@@ -60,8 +53,15 @@ function boxBadgeStyle(box?: number, due?: boolean): { label: string; bg: string
 
 export function GsRoadmapPanel() {
   const navigate = useNavigate();
-  const { gsPlan, setGsPlanMeta, toggleGsChapterDone, advanceGsChapterPages, reviewGsChapter, setGsChapterNote } =
-    useAppStore();
+  const {
+    gsPlan,
+    setGsPlanMeta,
+    toggleGsChapterDone,
+    advanceGsChapterPages,
+    reviewGsChapter,
+    setGsChapterNote,
+    recordGsQuizScore,
+  } = useAppStore();
   const todayStr = getIstDateStr();
 
   const plan = useMemo(() => computeGsPlan(gsPlan, todayStr), [gsPlan, todayStr]);
@@ -71,87 +71,24 @@ export function GsRoadmapPanel() {
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState('');
 
-  // Private local-only Fatman PDF state (stored in IndexedDB — never uploaded!)
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [pdfMeta, setPdfMeta] = useState<StoredLocalPdfMeta | null>(() => peekFatmanPdfMeta());
-  const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
-  const [savingPdf, setSavingPdf] = useState(false);
-  const [readerTarget, setReaderTarget] = useState<FatmanReaderTarget | null>(null);
-  const [attachPromptOpen, setAttachPromptOpen] = useState(false);
-  const pendingOpenRef = useRef<FatmanReaderTarget | null>(null);
+  // Story-driven GS modules (Story + Audio + Cloze + Exam Traps + Chapter MCQs)
+  const [storyIndex, setStoryIndex] = useState<GsStoryIndex | null>(null);
+  const [activeStory, setActiveStory] = useState<{
+    chapter: GsChapterDef;
+    bundle: GsChapterStoryBundle;
+    initialTab?: 'story' | 'cloze' | 'traps' | 'quiz';
+  } | null>(null);
 
   useEffect(() => {
     let alive = true;
-    void loadFatmanPdf().then((rec) => {
-      if (!alive) return;
-      if (rec) {
-        setPdfMeta({ name: rec.name, size: rec.size, savedAt: rec.savedAt });
-        setPdfBlob(rec.blob);
-      } else {
-        setPdfMeta(null);
-        setPdfBlob(null);
-      }
+    void loadGsStoryIndex().then((idx) => {
+      if (alive) setStoryIndex(idx);
     });
     return () => {
       alive = false;
     };
   }, []);
 
-  const openReader = async (target: FatmanReaderTarget) => {
-    if (pdfBlob) {
-      setReaderTarget(target);
-      return;
-    }
-    const rec = await loadFatmanPdf();
-    if (rec?.blob) {
-      setPdfBlob(rec.blob);
-      setPdfMeta({ name: rec.name, size: rec.size, savedAt: rec.savedAt });
-      setReaderTarget(target);
-      return;
-    }
-    // Show explicit in-app prompt so the file picker opens on a direct user click (works on iOS Safari & explains why).
-    pendingOpenRef.current = target;
-    setAttachPromptOpen(true);
-  };
-
-  const handlePdfPicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    setAttachPromptOpen(false);
-    setSavingPdf(true);
-    try {
-      const meta = await saveFatmanPdf(file);
-      setPdfMeta(meta);
-      setPdfBlob(file);
-      emitToast(`Fatman PDF saved offline (${(file.size / 1024 / 1024).toFixed(0)} MB).`, 'success');
-      if (pendingOpenRef.current) {
-        setReaderTarget(pendingOpenRef.current);
-        pendingOpenRef.current = null;
-      }
-    } catch {
-      // Fallback: still open in-memory for this session even if IndexedDB blocks large blob!
-      setPdfMeta({ name: file.name, size: file.size, savedAt: Date.now() });
-      setPdfBlob(file);
-      emitToast('Opened for this session (browser limited offline storage).', 'warning');
-      if (pendingOpenRef.current) {
-        setReaderTarget(pendingOpenRef.current);
-        pendingOpenRef.current = null;
-      }
-    } finally {
-      setSavingPdf(false);
-    }
-  };
-
-  const removeStoredPdf = async () => {
-    await clearFatmanPdf();
-    setPdfMeta(null);
-    setPdfBlob(null);
-    setReaderTarget(null);
-    emitToast('Local PDF removed from this device.', 'info');
-  };
-
-  // Open the subject of today's core bite by default
   const defaultOpenId = plan.todayCoreBites[0]?.subjectId ?? 'polity';
   const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({
     [defaultOpenId]: true,
@@ -189,12 +126,22 @@ export function GsRoadmapPanel() {
     }
   };
 
+  const openStoryModal = (
+    ch: GsChapterDef,
+    initialTab: 'story' | 'cloze' | 'traps' | 'quiz' = 'story'
+  ) => {
+    const bundle = getGsStoryForChapter(storyIndex, ch);
+    if (!bundle) return;
+    setActiveStory({ chapter: ch, bundle, initialTab });
+  };
+
   const normQ = query.trim().toLowerCase();
 
   const matchesFilter = (ch: GsChapterDef): boolean => {
     const p = plan.config.chapters[ch.id];
     const done = Boolean(p?.done);
     const due = done && (p?.dueDate ?? '') <= todayStr;
+    if (filter === 'story' && !getGsStoryForChapter(storyIndex, ch)) return false;
     if (filter === 'pending' && done) return false;
     if (filter === 'done' && !done) return false;
     if (filter === 'due' && !due) return false;
@@ -220,7 +167,12 @@ export function GsRoadmapPanel() {
     }
     return map;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.config.chapters, filter, normQ, todayStr]);
+  }, [plan.config.chapters, filter, normQ, todayStr, storyIndex]);
+
+  const firstStoryChapter = useMemo(
+    () => GS_CHAPTERS.find((c) => Boolean(getGsStoryForChapter(storyIndex, c))) ?? null,
+    [storyIndex]
+  );
 
   const tiers: GsTier[] = [1, 2, 3, 4];
 
@@ -229,15 +181,16 @@ export function GsRoadmapPanel() {
       {/* Compact Hero Header & Pace Picker */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+          <div
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
           >
-            <BookOpen className="h-3 w-3" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-            Parmar SSC Fatman · 2nd Ed 2026
+            <Sparkles className="h-3 w-3" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            Story-Driven GS · Fatman 2026
           </div>
           <h2 className="mt-2 text-[22px] font-bold tracking-tight sm:text-[26px]">GS Bite-Size Roadmap</h2>
           <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            All 11 subjects · {plan.totalChapters} chapters · {plan.totalPages} book pages · dual-track Core + Static GK drip + 5-box recall.
+            Narrative stories · 45s audio · cloze recall · exam traps · chapter MCQs · 5-box spaced revision.
           </p>
         </div>
 
@@ -273,7 +226,7 @@ export function GsRoadmapPanel() {
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="studio-card p-3.5 sm:p-4">
-          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>Book Pages Read</div>
+          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>Book Pages Covered</div>
           <div className="tabular-nums mt-1 text-xl font-bold tracking-tight">
             {plan.donePages} <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>/ {plan.totalPages}</span>
           </div>
@@ -302,7 +255,7 @@ export function GsRoadmapPanel() {
             {plan.daysLeft > 0 ? formatGsShortDate(plan.etaDate) : 'Done!'}
           </div>
           <div className="mt-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            {plan.daysLeft > 0 ? `${plan.daysLeft}d left · ${plan.spec.totalPerDay}/day` : 'All 509 pp read'}
+            {plan.daysLeft > 0 ? `${plan.daysLeft}d left · ${plan.spec.totalPerDay}/day` : 'All 509 pp done'}
           </div>
         </div>
         <div className="studio-card p-3.5 sm:p-4">
@@ -322,81 +275,54 @@ export function GsRoadmapPanel() {
         </div>
       </div>
 
-      {/* Hidden local PDF picker (zero upload — stays inside this device) */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="application/pdf,.pdf"
-        onChange={(e) => void handlePdfPicked(e)}
-        className="hidden"
-        aria-label="Choose Fatman 2026 PDF file"
-      />
-
-      {/* In-App Fatman Book Strip */}
-      <div
-        className="studio-card flex flex-wrap items-center justify-between gap-2.5 px-4 py-3"
-        style={{
-          borderColor: pdfMeta ? 'var(--success-border)' : 'var(--border)',
-          backgroundColor: pdfMeta ? 'var(--success-bg)' : 'var(--surface)',
-        }}
-      >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <BookOpen
-            className="h-4 w-4 shrink-0"
-            style={{ color: pdfMeta ? 'var(--success)' : 'var(--accent)' }}
-            aria-hidden="true"
-          />
-          <div className="min-w-0">
-            <div className="truncate text-xs font-bold">
-              {pdfMeta
-                ? `In-App Reader Ready · ${Math.round(pdfMeta.size / 1024 / 1024)} MB`
-                : 'Read Fatman 2026 right inside CGL-Buddy'}
-            </div>
-            <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-              {pdfMeta
-                ? 'Private on this device · tap Read on any chapter to jump to its exact page.'
-                : 'Select your PDF once — stored privately on this device (never uploaded), works offline.'}
+      {/* Story-Driven Modules Ready Strip */}
+      {storyIndex && storyIndex.totalChapters > 0 && (
+        <div
+          className="studio-card flex flex-wrap items-center justify-between gap-2.5 px-4 py-3"
+          style={{
+            borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--border))',
+            backgroundColor: 'var(--accent-bg)',
+          }}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+            <div className="min-w-0">
+              <div className="truncate text-xs font-bold">
+                {storyIndex.totalChapters} Story Modules Live · {storyIndex.totalQuizzes} MCQs · {storyIndex.totalClozeCards} Cloze Cards
+              </div>
+              <div className="truncate text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                Polity Ch 1–5 ready inside app with story, 45s audio, exam traps &amp; graded quizzes.
+              </div>
             </div>
           </div>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          {pdfMeta && (
+          {firstStoryChapter && (
             <button
               type="button"
-              onClick={() => void removeStoredPdf()}
-              title="Remove stored PDF from this device"
-              aria-label="Remove local PDF"
-              className="btn-ghost inline-flex h-8 w-8 items-center justify-center rounded-lg border"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+              onClick={() => openStoryModal(firstStoryChapter, 'story')}
+              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Start Ch 1
             </button>
           )}
-          <button
-            type="button"
-            disabled={savingPdf}
-            onClick={() => fileInputRef.current?.click()}
-            className={pdfMeta ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
-          >
-            <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
-            {savingPdf ? 'Saving…' : pdfMeta ? 'Change PDF' : 'Attach PDF'}
-          </button>
         </div>
-      </div>
+      )}
 
-      {/* Today's Reading Bite Card (Core + Static GK Drip) */}
+      {/* Today's Bite Card (Core + Static GK Drip) */}
       {(plan.todayCoreBites.length > 0 || plan.todayStaticBite) && (
         <section
           className="studio-card overflow-hidden border"
           style={{ borderColor: 'color-mix(in srgb, var(--accent) 42%, var(--border))' }}
         >
-          <div className="flex items-center justify-between gap-2 border-b px-4 py-3 sm:px-5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--accent-bg)' }}
+          <div
+            className="flex items-center justify-between gap-2 border-b px-4 py-3 sm:px-5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
           >
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
               <Sparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
               <span className="text-sm font-bold tracking-tight">Today&apos;s Bite</span>
-              <span className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+              <span
+                className="tabular-nums rounded-full px-2 py-0.5 text-[10.5px] font-bold"
                 style={{ backgroundColor: 'var(--surface)', color: 'var(--accent)' }}
               >
                 {plan.todayTotalPages} pp · {plan.spec.estMins}
@@ -418,6 +344,8 @@ export function GsRoadmapPanel() {
           <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
             {plan.todayCoreBites.map((ch) => {
               const subj = GS_SUBJECT_BY_ID[ch.subjectId];
+              const hasStory = Boolean(getGsStoryForChapter(storyIndex, ch));
+              const bestScore = plan.config.chapters[ch.id]?.bestQuizScore;
               return (
                 <div
                   key={ch.id}
@@ -432,39 +360,39 @@ export function GsRoadmapPanel() {
                         {subj.name}
                       </span>
                       <span style={{ color: 'var(--text-muted)' }}>Core Track</span>
-                      <span className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
+                      <span
+                        className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
                         style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                       >
                         {ch.pageStart === ch.pageEnd ? `p. ${ch.pageStart}` : `pp. ${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
                       </span>
+                      {typeof bestScore === 'number' && bestScore > 0 && (
+                        <span
+                          className="tabular-nums inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                          style={{
+                            backgroundColor: bestScore >= 60 ? 'var(--success-bg)' : 'var(--warning-bg)',
+                            color: bestScore >= 60 ? 'var(--success)' : 'var(--warning)',
+                          }}
+                        >
+                          <Trophy className="h-2.5 w-2.5" aria-hidden="true" />
+                          {bestScore}%
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1 text-[14.5px] font-bold tracking-tight">{ch.title}</div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void openReader({
-                          chapter: ch,
-                          pageStart: ch.pageStart,
-                          pageEnd: ch.pageEnd,
-                          markLabel: 'Mark Read',
-                          isDone: Boolean(plan.config.chapters[ch.id]?.done),
-                          onMarkDone: () => markBiteRead(ch),
-                          onLaunchPyqs: () => launchGsPyqs(ch.subjectId),
-                          note: plan.config.chapters[ch.id]?.note ?? '',
-                          onSaveNote: (text) => {
-                            setGsChapterNote(ch.id, text);
-                            emitToast('Memory hook saved & synced.', 'success');
-                          },
-                        })
-                      }
-                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      Read
-                    </button>
+                  <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                    {hasStory && (
+                      <button
+                        type="button"
+                        onClick={() => openStoryModal(ch, 'story')}
+                        className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        Story · Quiz
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => launchGsPyqs(ch.subjectId)}
@@ -476,7 +404,7 @@ export function GsRoadmapPanel() {
                     <button
                       type="button"
                       onClick={() => markBiteRead(ch)}
-                      className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                      className={hasStory ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       Mark Read
@@ -488,6 +416,7 @@ export function GsRoadmapPanel() {
             {plan.todayStaticBite && (() => {
               const s = plan.todayStaticBite;
               const subj = GS_SUBJECT_BY_ID[s.chapter.subjectId];
+              const hasStory = Boolean(getGsStoryForChapter(storyIndex, s.chapter));
               return (
                 <div
                   key={`${s.chapter.id}-p${s.partNo}`}
@@ -504,7 +433,8 @@ export function GsRoadmapPanel() {
                       <span style={{ color: 'var(--text-muted)' }}>
                         Drip{s.totalParts > 1 ? ` · Part ${s.partNo}/${s.totalParts}` : ''}
                       </span>
-                      <span className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
+                      <span
+                        className="tabular-nums rounded border px-1.5 py-0.5 text-[10px] font-bold"
                         style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)', color: 'var(--text)' }}
                       >
                         {s.pageStart === s.pageEnd ? `p. ${s.pageStart}` : `pp. ${s.pageStart}–${s.pageEnd}`} ({s.pages}p)
@@ -514,38 +444,16 @@ export function GsRoadmapPanel() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void openReader({
-                          chapter: s.chapter,
-                          pageStart: s.pageStart,
-                          pageEnd: s.pageEnd,
-                          slicePartLabel: s.totalParts > 1 ? `Part ${s.partNo}/${s.totalParts}` : undefined,
-                          markLabel: s.isFinalPart ? 'Mark Read' : `Done (${s.pages}p)`,
-                          isDone: false,
-                          onMarkDone: () => {
-                            advanceGsChapterPages(s.chapter.id, s.nextPagesRead, s.chapter.pages);
-                            emitToast(
-                              s.isFinalPart
-                                ? `Finished "${s.chapter.title}" · Box 1 recall tomorrow!`
-                                : `Read ${s.pages}p of "${s.chapter.title}" (${s.nextPagesRead}/${s.chapter.pages}p).`,
-                              'success'
-                            );
-                          },
-                          onLaunchPyqs: () => launchGsPyqs(s.chapter.subjectId),
-                          note: plan.config.chapters[s.chapter.id]?.note ?? '',
-                          onSaveNote: (text) => {
-                            setGsChapterNote(s.chapter.id, text);
-                            emitToast('Memory hook saved & synced.', 'success');
-                          },
-                        })
-                      }
-                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      Read
-                    </button>
+                    {hasStory && (
+                      <button
+                        type="button"
+                        onClick={() => openStoryModal(s.chapter, 'story')}
+                        className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        Story · Quiz
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => launchGsPyqs(s.chapter.subjectId)}
@@ -565,7 +473,7 @@ export function GsRoadmapPanel() {
                           'success'
                         );
                       }}
-                      className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                      className={hasStory ? 'btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold' : 'btn-cta inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold'}
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       {s.isFinalPart ? 'Mark Read' : `Done (${s.pages}p)`}
@@ -580,22 +488,21 @@ export function GsRoadmapPanel() {
 
       {/* 5-Box Spaced Recall Queue */}
       {plan.dueReviews.length > 0 && (
-        <section
-          className="studio-card overflow-hidden border"
-          style={{ borderColor: 'var(--warning)' }}
-        >
-          <div className="flex items-center justify-between border-b px-4 py-2.5 sm:px-5"
+        <section className="studio-card overflow-hidden border" style={{ borderColor: 'var(--warning)' }}>
+          <div
+            className="flex items-center justify-between border-b px-4 py-2.5 sm:px-5"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--warning-bg)' }}
           >
             <div className="flex items-center gap-2 text-xs font-bold" style={{ color: 'var(--warning)' }}>
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Spaced Recall Due ({plan.dueReviews.length} {plan.dueReviews.length === 1 ? 'chapter' : 'chapters'})
             </div>
-            <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>Skim your hook + key facts</span>
+            <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>Re-test cloze or quiz</span>
           </div>
           <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
             {plan.dueReviews.slice(0, 6).map(({ chapter, progress }) => {
               const subj = GS_SUBJECT_BY_ID[chapter.subjectId];
+              const hasStory = Boolean(getGsStoryForChapter(storyIndex, chapter));
               return (
                 <div
                   key={chapter.id}
@@ -616,33 +523,16 @@ export function GsRoadmapPanel() {
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void openReader({
-                          chapter,
-                          pageStart: chapter.pageStart,
-                          pageEnd: chapter.pageEnd,
-                          markLabel: 'Got it ✓',
-                          isDone: false,
-                          onMarkDone: () => {
-                            reviewGsChapter(chapter.id, true);
-                            const nextB = Math.min(5, (progress.box ?? 1) + 1);
-                            emitToast(`Promoted "${chapter.title}" to Box ${nextB}!`, 'success');
-                          },
-                          onLaunchPyqs: () => launchGsPyqs(chapter.subjectId),
-                          note: progress.note ?? '',
-                          onSaveNote: (text) => {
-                            setGsChapterNote(chapter.id, text);
-                            emitToast('Memory hook saved & synced.', 'success');
-                          },
-                        })
-                      }
-                      className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
-                    >
-                      <BookOpen className="h-3 w-3" aria-hidden="true" />
-                      Read
-                    </button>
+                    {hasStory && (
+                      <button
+                        type="button"
+                        onClick={() => openStoryModal(chapter, 'cloze')}
+                        className="btn-subtle inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold"
+                      >
+                        <BookOpen className="h-3 w-3" aria-hidden="true" />
+                        Recall
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -683,13 +573,14 @@ export function GsRoadmapPanel() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chapter, subject or page…"
-            aria-label="Search Fatman GS chapters"
+            aria-label="Search GS chapters"
             className="input-studio w-full py-1.5 pl-8 pr-3 text-xs"
           />
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {([
             ['all', 'All'],
+            ['story', `Story Live (${storyIndex?.totalChapters ?? 0})`],
             ['pending', 'Unread'],
             ['done', 'Read'],
             ['due', `Due (${plan.dueReviews.length})`],
@@ -804,6 +695,8 @@ export function GsRoadmapPanel() {
                             const due = done && (prog?.dueDate ?? '') <= todayStr;
                             const badge = done ? boxBadgeStyle(prog?.box, due) : null;
                             const isEditing = editingNoteId === ch.id;
+                            const storyBundle = getGsStoryForChapter(storyIndex, ch);
+                            const bestScore = prog?.bestQuizScore;
 
                             return (
                               <div key={ch.id} className="px-4 py-2.5">
@@ -824,11 +717,28 @@ export function GsRoadmapPanel() {
                                     </button>
                                     <div className="min-w-0">
                                       <div className="flex flex-wrap items-center gap-1.5">
-                                        <span
-                                          className={`text-[13px] font-semibold ${done ? 'line-through opacity-75' : ''}`}
-                                        >
+                                        <span className={`text-[13px] font-semibold ${done ? 'line-through opacity-75' : ''}`}>
                                           {ch.chapterNo}. {ch.title}
                                         </span>
+                                        {storyBundle && (
+                                          <span
+                                            className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
+                                          >
+                                            Story + {storyBundle.quizzes.length}Q
+                                          </span>
+                                        )}
+                                        {typeof bestScore === 'number' && bestScore > 0 && (
+                                          <span
+                                            className="tabular-nums rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
+                                            style={{
+                                              backgroundColor: bestScore >= 60 ? 'var(--success-bg)' : 'var(--warning-bg)',
+                                              color: bestScore >= 60 ? 'var(--success)' : 'var(--warning)',
+                                            }}
+                                          >
+                                            Quiz {bestScore}%
+                                          </span>
+                                        )}
                                         {badge && (
                                           <span
                                             className="rounded-full px-1.5 py-0.5 text-[9.5px] font-bold"
@@ -845,7 +755,8 @@ export function GsRoadmapPanel() {
                                         )}
                                       </div>
                                       {prog?.note && !isEditing && (
-                                        <div className="mt-1 rounded-md px-2 py-1 text-[11.5px]"
+                                        <div
+                                          className="mt-1 rounded-md px-2 py-1 text-[11.5px]"
                                           style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
                                         >
                                           {prog.note}
@@ -855,33 +766,18 @@ export function GsRoadmapPanel() {
                                   </div>
 
                                   <div className="flex shrink-0 items-center gap-1">
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        void openReader({
-                                          chapter: ch,
-                                          pageStart: ch.pageStart,
-                                          pageEnd: ch.pageEnd,
-                                          markLabel: 'Mark Read',
-                                          isDone: done,
-                                          onMarkDone: () => {
-                                            if (!done) markBiteRead(ch);
-                                          },
-                                          onLaunchPyqs: () => launchGsPyqs(ch.subjectId),
-                                          note: prog?.note ?? '',
-                                          onSaveNote: (text) => {
-                                            setGsChapterNote(ch.id, text);
-                                            emitToast('Memory hook saved & synced.', 'success');
-                                          },
-                                        })
-                                      }
-                                      title={`Read pp. ${ch.pageStart}–${ch.pageEnd} inside app`}
-                                      aria-label={`Read ${ch.title}`}
-                                      className="btn-subtle inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10.5px] font-semibold"
-                                    >
-                                      <BookOpen className="h-3 w-3" aria-hidden="true" />
-                                      Read
-                                    </button>
+                                    {storyBundle && (
+                                      <button
+                                        type="button"
+                                        onClick={() => openStoryModal(ch, 'story')}
+                                        title={`Open story, audio, cloze & ${storyBundle.quizzes.length}-question quiz`}
+                                        aria-label={`Study ${ch.title}`}
+                                        className="btn-cta inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10.5px] font-semibold"
+                                      >
+                                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                                        Study
+                                      </button>
+                                    )}
                                     <button
                                       type="button"
                                       onClick={() => openNoteEditor(ch)}
@@ -954,63 +850,24 @@ export function GsRoadmapPanel() {
         )}
       </div>
 
-      {/* Explicit in-app attach prompt via portal (avoids unexpected OS dialog & keeps iOS Safari user gesture valid) */}
-      {attachPromptOpen && createPortal(
-        <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Attach Fatman 2026 PDF"
-          onClick={() => {
-            setAttachPromptOpen(false);
-            pendingOpenRef.current = null;
+      {/* Story-Driven GS Learning Studio Modal */}
+      {activeStory && (
+        <GsStoryModal
+          chapter={activeStory.chapter}
+          bundle={activeStory.bundle}
+          initialTab={activeStory.initialTab}
+          isDone={Boolean(plan.config.chapters[activeStory.chapter.id]?.done)}
+          bestQuizScore={plan.config.chapters[activeStory.chapter.id]?.bestQuizScore}
+          onMarkDone={() => markBiteRead(activeStory.chapter)}
+          onRecordQuizScore={(scorePct) => {
+            recordGsQuizScore(activeStory.chapter.id, scorePct);
+            if (scorePct >= 60) {
+              emitToast(`Quiz ${scorePct}% · chapter marked read & recall set!`, 'success');
+            }
           }}
-        >
-          <div
-            className="studio-card w-full max-w-sm space-y-3 p-5 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
-              <h3 className="text-base font-bold tracking-tight">Open Fatman 2026 inside app</h3>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Pick your <strong>Parmar SSC Fatman 2nd Ed 2026 PDF</strong> once. It stays privately on this device (never uploaded or downloaded) and opens every chapter right inside CGL-Buddy, even offline.
-            </p>
-            <div className="flex items-center justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setAttachPromptOpen(false);
-                  pendingOpenRef.current = null;
-                }}
-                className="btn-subtle rounded-lg px-3 py-2 text-xs font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="btn-cta inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold"
-              >
-                <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
-                Choose PDF
-              </button>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-
-      {/* Lazy In-App Fatman PDF Reader Modal */}
-      {readerTarget && pdfBlob && (
-        <Suspense fallback={null}>
-          <LazyFatmanPdfReader
-            pdfBlob={pdfBlob}
-            target={readerTarget}
-            onClose={() => setReaderTarget(null)}
-          />
-        </Suspense>
+          onLaunchPyqs={() => launchGsPyqs(activeStory.chapter.subjectId)}
+          onClose={() => setActiveStory(null)}
+        />
       )}
     </div>
   );
