@@ -1,0 +1,1733 @@
+{
+  "schema_version": "2.0",
+  "subject": {
+    "slug": "polity",
+    "subject_no": 5,
+    "title": "Indian Polity",
+    "tier": "tier_1",
+    "total_chapters": 19,
+    "page_start": 187,
+    "page_end": 247
+  },
+  "batch": "polity_v2_ch_13_to_19",
+  "chapters": [
+    {
+      "id": "polity-13",
+      "subject_slug": "polity",
+      "chapter_no": 13,
+      "title": "Supreme Court and High Court",
+      "pages": "pp. 229–233",
+      "page_start": 229,
+      "page_end": 233,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "SC Setup (Art 124)",
+          "val": "Part V (Art 124–147). Inaugurated 28 Jan 1950 (succeeded Federal Court 1937). Original strength: 8 (1+7); Current: 34 (1 CJI + 33 Judges). Only Parliament (by law) can increase SC strength."
+        },
+        {
+          "ep": 0,
+          "key": "SC Appointment & Collegium",
+          "val": "Appointed by President via Collegium (CJI + 4 senior-most SC judges — 3rd Judges Case 1998; 99th CAA NJAC struck down in 2015). Qualifications (124(3)): Citizen + 5 yrs HC Judge OR 10 yrs HC Advocate OR Distinguished Jurist (NO minimum age)."
+        },
+        {
+          "ep": 0,
+          "key": "SC Tenure, Removal & Articles",
+          "val": "Retires at 65 yrs; Oath & resignation to President. Removal (124(4), Judges Enquiry Act 1968): ONLY 'Proved Misbehaviour or Incapacity'; 100 LS or 50 RS sign → 3-member probe → Special Majority in BOTH Houses in same session. Art 127 (Ad-hoc Judges), 128 (Retired Judges), 129 (Court of Record), 130 (Seat: Delhi)."
+        },
+        {
+          "ep": 0,
+          "key": "SC Firsts & Records",
+          "val": "1st CJI: H.J. Kania | 1st Woman SC Judge: M. Fathima Beevi (1989) | Longest CJI: Y.V. Chandrachud | Shortest CJI: K.N. Singh (17 days) | PIL Pioneers: P.N. Bhagwati & V.R. Krishna Iyer."
+        },
+        {
+          "ep": 1,
+          "key": "SC Jurisdictions",
+          "val": "Art 131: Original Exclusive (Centre-State / State-State; excludes pre-1950 treaties & water disputes) | Art 32: Writs (FRs ONLY) | Art 132–134: Appellate | Art 136: Special Leave Petition (not for Military Tribunals) | Art 137: Review own judgment | Art 141: Law binding on all courts | Art 142: Complete Justice."
+        },
+        {
+          "ep": 1,
+          "key": "Advisory (143), JR & PIL",
+          "val": "Art 143: President seeks SC advice (non-binding; SC MUST advise on pre-constitutional treaty, MAY advise on public importance). Judicial Review & PIL borrowed from USA (Hussainara Khatoon 1979, S.P. Gupta 1981)."
+        },
+        {
+          "ep": 2,
+          "key": "High Courts (Art 214–231)",
+          "val": "Part VI. Total 25 HCs (25th = Andhra Pradesh at Amaravati, 2019). Oldest (1862): Calcutta, Bombay, Madras (Allahabad 1866). Common HC for 2+ states: 7th CAA 1956 (Art 231). UTs with own HC: Delhi (1966) & J&K/Ladakh."
+        },
+        {
+          "ep": 2,
+          "key": "HC Judges & Key Articles",
+          "val": "Retires at 62 yrs (raised from 60 by 15th CAA 1963). Qual (217): Citizen + 10 yrs Judicial Office OR 10 yrs HC Advocate (NO Distinguished Jurist!). Appointed by President, Oath by Governor, Resigns to President; Salary from State Consolidated Fund, Pension from CFI! Art 215 (Court of Record), 222 (Transfer), 226 (Wider Writs: FRs + Legal Rights), 227 (Superintendence). 1st Woman HC Judge: Anna Chandy; 1st Woman HC CJ: Leila Seth."
+        },
+        {
+          "ep": 2,
+          "key": "Subordinate Courts & Tribunals",
+          "val": "Art 233: District Judge appointed by Governor (in consultation with HC). Lok Adalat: Legal Services Authorities Act 1987 (statutory, final & binding award, NO appeal). Tribunals (Part XIVA, 42nd CAA): Art 323A (Administrative/CAT — Parliament ONLY) vs Art 323B (Other matters — Parliament & States)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p13-ep1",
+          "short_title": "Ep 1 · Supreme Court & Judges",
+          "takeaway": "Art 124 (28 Jan 1950) | 34 Judges (1+33) | Qual: 5 yrs HC Judge / 10 yrs Adv / Distinguished Jurist (NO min age) | Retires 65 | Removal: 100 LS / 50 RS + Special Majority.",
+          "cards": [
+            {
+              "id": "p13-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 14×",
+              "headline_en": "Tap all 3 tiles — Supreme Court Setup & Judges",
+              "headline_hi": "Teeno tiles tap karo — Supreme Court setup 100% lock!",
+              "tiles": [
+                {
+                  "icon": "scale",
+                  "color": "sky",
+                  "pyq": "Art 124",
+                  "front": "28 Jan 1950 · 34 Judges (1+33)",
+                  "cue": "Parliament increases strength · Collegium = CJI + 4",
+                  "back_en": "Inaugurated 28 Jan 1950 (Part V, Art 124–147). Original strength was 8 (1+7); now 34 (1 CJI + 33). Only Parliament increases strength. Collegium (3rd Judges Case 1998) = CJI + 4 senior-most judges.",
+                  "back_hi": "28 Jan 1950 ko shuru (Part V, Art 124–147). Shuru mein 8 judges the, ab 34 (1+33). Strength sirf Parliament badha sakti hai. Collegium = CJI + 4 senior judges."
+                },
+                {
+                  "icon": "passport",
+                  "color": "emerald",
+                  "pyq": "Qual & Age",
+                  "front": "5 yrs HC Judge · 10 yrs Adv · Jurist",
+                  "cue": "NO Minimum Age · Retires at 65 · Oath by President",
+                  "back_en": "Art 124(3): Citizen + 5 yrs HC Judge OR 10 yrs HC Advocate OR Distinguished Jurist. No minimum age! Retires at 65 yrs. Oath & resignation to President. 1st CJI: H.J. Kania; 1st Woman SC Judge: Fathima Beevi.",
+                  "back_hi": "5 saal HC Judge ya 10 saal HC Advocate ya Distinguished Jurist. Minimum age NAHI hai! Retirement 65 yrs. Oath & resignation President ko. 1st CJI: H.J. Kania; 1st Woman Judge: Fathima Beevi."
+                },
+                {
+                  "icon": "shield",
+                  "color": "amber",
+                  "pyq": "Art 124(4)",
+                  "front": "Removal + Art 127 · 129 · 130",
+                  "cue": "100 LS / 50 RS · Misbehaviour/Incapacity · Court of Record",
+                  "back_en": "Removal: ONLY 'Proved Misbehaviour or Incapacity'; signed by 100 LS or 50 RS → 3-member probe → Special Majority in BOTH Houses in same session. Art 127 = Ad-hoc Judges; 128 = Retired; 129 = Court of Record; 130 = Seat (Delhi).",
+                  "back_hi": "Removal: sirf Proved Misbehaviour/Incapacity; 100 LS ya 50 RS sign → Special Majority dono Houses mein. Art 127 = Ad-hoc, 129 = Court of Record, 130 = Delhi seat."
+                }
+              ]
+            },
+            {
+              "id": "p13-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CGL Trap",
+              "statement_en": "The Constitution prescribes a minimum age of 35 years to be appointed as a Supreme Court Judge.",
+              "statement_hi": "Kya Supreme Court Judge banne ke liye Constitution mein 35 saal ki minimum age likhi hai?",
+              "answer": false,
+              "punch_en": "Trap! The Constitution prescribes NO minimum age for Supreme Court or High Court judges — only retirement ages (65 for SC, 62 for HC)!",
+              "punch_hi": "Trap! SC ya HC Judge ke liye koi minimum age nahi hai — sirf retirement age hai (SC = 65 yrs, HC = 62 yrs)!"
+            },
+            {
+              "id": "p13-e1-CL1",
+              "type": "cloze",
+              "badge": "FILL & LOCK",
+              "segments": [
+                "SC removal motion needs ",
+                {
+                  "blank": 0
+                },
+                " LS or ",
+                {
+                  "blank": 1
+                },
+                " RS signatures. Ad-hoc judges are appointed under Art ",
+                {
+                  "blank": 2
+                },
+                ", and SC is a Court of Record under Art 129."
+              ],
+              "answers": [
+                "100",
+                "50",
+                "127"
+              ],
+              "distractors": [
+                "75",
+                "128"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p13-ep2",
+          "short_title": "Ep 2 · SC Jurisdictions & PIL",
+          "takeaway": "131 Original Federal | 32 Writs (FRs only) | 136 SLP | 137 Review | 141 Binding | 142 Complete Justice | 143 Advisory (non-binding) | PIL = P.N. Bhagwati.",
+          "cards": [
+            {
+              "id": "p13-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 12×",
+              "headline_en": "Tap all 3 tiles — SC Powers (Art 131–143)",
+              "headline_hi": "Teeno tiles tap karo — SC ke saare power Articles lock!",
+              "tiles": [
+                {
+                  "icon": "globe",
+                  "color": "sky",
+                  "pyq": "Art 131",
+                  "front": "Original (131) & Appellate (132–134)",
+                  "cue": "Federal Disputes · Excludes Water Disputes (262)",
+                  "back_en": "Art 131 gives SC exclusive original jurisdiction in Centre-State & State-State disputes (excludes pre-1950 treaties & inter-state water disputes). Art 132–134 cover Constitutional, Civil & Criminal appeals.",
+                  "back_hi": "Art 131 = Centre vs State ya State vs State disputes (water disputes Art 262 bahar hain). Art 132–134 = Constitutional, Civil & Criminal appeals."
+                },
+                {
+                  "icon": "spark",
+                  "color": "emerald",
+                  "pyq": "Art 136–142",
+                  "front": "136 SLP · 137 Review · 141 · 142",
+                  "cue": "Binding Law (141) · Complete Justice (142)",
+                  "back_en": "Art 136: Special Leave Petition against any court/tribunal (except Military Tribunals). Art 137: Review own judgments. Art 141: SC law binds all Indian courts. Art 142: Pass decrees for 'Complete Justice'.",
+                  "back_hi": "136 = Special Leave Petition (Military courts par nahi) | 137 = Apna faisla review | 141 = SC law sab courts par binding | 142 = Complete Justice."
+                },
+                {
+                  "icon": "book",
+                  "color": "amber",
+                  "pyq": "Art 143 & PIL",
+                  "front": "Advisory (143) · Judicial Review · PIL",
+                  "cue": "Non-binding Advice · USA Borrowed · P.N. Bhagwati",
+                  "back_en": "Art 143: President seeks SC advice (non-binding; SC MUST advise on pre-1950 treaty, MAY advise on public importance). Judicial Review & PIL came from USA; Justice P.N. Bhagwati pioneered PIL in India.",
+                  "back_hi": "Art 143 = President SC se advice maang sakta hai (non-binding). Judicial Review aur PIL USA se liye; India mein PIL ke pioneer = Justice P.N. Bhagwati."
+                }
+              ]
+            },
+            {
+              "id": "p13-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 11×",
+              "prompt": "Match the Supreme Court Article to its power:",
+              "pairs": [
+                {
+                  "left": "Article 131",
+                  "right": "Original Federal Disputes"
+                },
+                {
+                  "left": "Article 136",
+                  "right": "Special Leave Petition"
+                },
+                {
+                  "left": "Article 142",
+                  "right": "Complete Justice Power"
+                },
+                {
+                  "left": "Article 143",
+                  "right": "Advisory Jurisdiction"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p13-ep3",
+          "short_title": "Ep 3 · High Courts & Tribunals",
+          "takeaway": "25 HCs | Retires 62 (15th CAA) | NO Distinguished Jurist | Oath=Governor, Resign=President, Pension=CFI | Art 226 wider than Art 32 | 323A=CAT (Parliament only).",
+          "cards": [
+            {
+              "id": "p13-e3-L1",
+              "type": "learn",
+              "badge": "EP 3 · LEARN",
+              "pyq": "Asked 13×",
+              "headline_en": "Tap all 3 tiles — High Courts & Tribunals",
+              "headline_hi": "Teeno tiles tap karo — High Court aur Tribunals pakke!",
+              "tiles": [
+                {
+                  "icon": "scale",
+                  "color": "sky",
+                  "pyq": "25 HCs",
+                  "front": "Art 214–231 · 25 HCs · 62 Yrs",
+                  "cue": "Calcutta/Bombay/Madras (1862) · 25th AP (2019)",
+                  "back_en": "25 High Courts (25th = Andhra Pradesh at Amaravati, 2019). Oldest (1862): Calcutta, Bombay, Madras. 7th CAA (Art 231) allows common HC for 2+ states. Only Delhi & J&K/Ladakh UTs have own HCs. Retires at 62 (15th CAA 1963).",
+                  "back_hi": "Total 25 High Courts (25th = Andhra Pradesh 2019). Sabse purane 1862: Calcutta, Bombay, Madras. Common HC = 7th CAA (Art 231). Retirement = 62 yrs (15th CAA)."
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "SSC Traps",
+                  "front": "HC Oath · Pension · Art 226 Writs",
+                  "cue": "Oath=Governor · Pension=CFI · NO Distinguished Jurist",
+                  "back_en": "HC Judge: Appointed by President, Oath by Governor, Resigns to President. Salary from State Consolidated Fund, Pension from Consolidated Fund of India! NO 'Distinguished Jurist' clause. Art 226 writs cover FRs + Legal Rights (wider than Art 32).",
+                  "back_hi": "Appointment/Resignation = President, Oath = Governor! Salary State Fund se par Pension CFI (Centre) se! Distinguished Jurist clause NAHI hai. Art 226 Art 32 se zyada wide hai."
+                },
+                {
+                  "icon": "flag",
+                  "color": "amber",
+                  "pyq": "Part XIVA",
+                  "front": "District Judges (233) · Lok Adalat · 323A/B",
+                  "cue": "42nd CAA Tribunals · Lok Adalat = Final & Binding",
+                  "back_en": "Art 233: District Judge appointed by Governor with HC. Lok Adalat (Legal Services Authorities Act 1987): statutory, award is final & binding (NO appeal). 42nd CAA added Part XIVA: Art 323A (CAT — Parliament ONLY) vs 323B (Parliament & States).",
+                  "back_hi": "Art 233 = District Judge (Governor + HC). Lok Adalat (1987 Act) ka faisla final hota hai (NO appeal). 42nd CAA Part XIVA: 323A (CAT — sirf Parliament) vs 323B (dono)."
+                }
+              ]
+            },
+            {
+              "id": "p13-e3-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "SC vs High Court Traps",
+              "rounds": [
+                {
+                  "q": "Who pays the PENSION of a retired High Court Judge?",
+                  "left": "State Consolidated Fund",
+                  "right": "Consolidated Fund of India",
+                  "ans": 1,
+                  "why": "Salary comes from State Consolidated Fund, but PENSION is charged on the Consolidated Fund of India!"
+                },
+                {
+                  "q": "Which court has WIDER Writ Jurisdiction (FRs + ordinary legal rights)?",
+                  "left": "Supreme Court (Art 32)",
+                  "right": "High Court (Art 226)",
+                  "ans": 1,
+                  "why": "High Court (Art 226) issues writs for both FRs and ordinary legal rights; SC (Art 32) issues writs ONLY for FRs!"
+                }
+              ]
+            },
+            {
+              "id": "p13-e3-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Who was the first woman Chief Justice of a High Court in India?",
+                  "opts": [
+                    "Anna Chandy",
+                    "Fathima Beevi",
+                    "Leila Seth",
+                    "Indu Malhotra"
+                  ],
+                  "ans": 2
+                },
+                {
+                  "q": "Which Amendment raised High Court judges' retirement age from 60 to 62?",
+                  "opts": [
+                    "7th CAA",
+                    "15th CAA",
+                    "42nd CAA",
+                    "44th CAA"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "Who administers the Oath of Office to a High Court Judge?",
+                  "opts": [
+                    "President",
+                    "CJI",
+                    "Governor",
+                    "HC Chief Justice"
+                  ],
+                  "ans": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-14",
+      "subject_slug": "polity",
+      "chapter_no": 14,
+      "title": "Local Government (Panchayati Raj & Municipalities)",
+      "pages": "pp. 234–236",
+      "page_start": 234,
+      "page_end": 236,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "Evolution & Committees",
+          "val": "Lord Ripon (1882) = Father of Local Self-Govt. Committees: Balwant Rai Mehta (1957 — 3-tier; led to 2 Oct 1959 Nagaur, Rajasthan & 2nd AP) → Ashok Mehta (1977 — 2-tier) → G.V.K. Rao (1985 — 'Grass without roots') → L.M. Singhvi (1986 — Constitutional status) → Thungon & Gadgil (1988)."
+        },
+        {
+          "ep": 0,
+          "key": "73rd CAA 1992 (Part IX)",
+          "val": "In force 24 April 1993 (National Panchayati Raj Day). Added Part IX (Art 243–243O) & 11th Schedule (29 subjects). Exempts Nagaland, Meghalaya, Mizoram & 5th/6th Schedule areas (PESA Act 1996 covers 5th Schedule)."
+        },
+        {
+          "ep": 0,
+          "key": "Key Panchayat Articles",
+          "val": "243A: Gram Sabha (all registered voters) | 243B: 3-tier (pop < 20 lakh may skip middle tier) | 243D: SC/ST proportional + min 1/3rd Women reservation | 243E: 5-yr term (fresh poll within 6 months of dissolution) | 243F: Min age 21 yrs | 243I: State Finance Comm | 243K: State Election Comm."
+        },
+        {
+          "ep": 1,
+          "key": "74th CAA 1992 (Part IXA)",
+          "val": "1st Municipal Corp: Madras (1687–88). 74th CAA (in force 1 June 1993) added Part IXA (Art 243P–243ZG) & 12th Schedule (18 subjects). 3 Types (243Q): Nagar Panchayat (transitional), Municipal Council (smaller urban), Municipal Corporation (larger urban)."
+        },
+        {
+          "ep": 1,
+          "key": "Key Municipality Articles",
+          "val": "243S: Ward Committees (pop ≥ 3 lakh) | 243T: 1/3rd Women + SC/ST reservation | 243U: 5-yr term | 243V: Min age 21 yrs | 243Y: State Finance Comm | 243ZA: State Election Comm | 243ZD: District Planning Comm (4/5th elected) | 243ZE: Metropolitan Planning Comm (2/3rd elected; pop ≥ 10 lakh)."
+        },
+        {
+          "ep": 1,
+          "key": "Cantonment & Co-ops (97th)",
+          "val": "Cantonment Board (Act 2006) operates under Ministry of Defence. 97th CAA (2011) gave Constitutional status to Co-operative Societies: Part IXB (Art 243ZH–243ZT), Art 43B (DPSP), and Art 19(1)(c)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p14-ep1",
+          "short_title": "Ep 1 · Panchayati Raj (73rd CAA)",
+          "takeaway": "Ripon (1882) | Nagaur (2 Oct 1959) | Balwant (3-tier) → Ashok (2-tier) → GVK Rao → LM Singhvi (Const status) | 73rd CAA (24 Apr 1993), 11th Sch (29), Age 21, 1/3rd Women.",
+          "cards": [
+            {
+              "id": "p14-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 16×",
+              "headline_en": "Tap all 3 tiles — Panchayati Raj (73rd CAA)",
+              "headline_hi": "Teeno tiles tap karo — Panchayati Raj 100% yaad!",
+              "tiles": [
+                {
+                  "icon": "globe",
+                  "color": "sky",
+                  "pyq": "Committees",
+                  "front": "Ripon · Nagaur (1959) · 4 Committees",
+                  "cue": "Balwant (3-tier) · Ashok (2-tier) · Singhvi (Const Status)",
+                  "back_en": "Lord Ripon (1882) = Father of Local Self-Govt. Balwant Rai Mehta (1957, 3-tier) led to 1st Panchayat at Nagaur, Rajasthan (2 Oct 1959; 2nd = Andhra Pradesh). Ashok Mehta (1977) = 2-tier; G.V.K. Rao (1985); L.M. Singhvi (1986) = Constitutional status.",
+                  "back_hi": "Lord Ripon (1882) = Father of Local Self-Govt. 1st Panchayat: Nagaur, Rajasthan (2 Oct 1959; 2nd AP). Balwant (3-tier) → Ashok (2-tier) → GVK Rao → L.M. Singhvi (Constitutional status)."
+                },
+                {
+                  "icon": "flag",
+                  "color": "emerald",
+                  "pyq": "73rd CAA",
+                  "front": "Part IX · 11th Sch (29) · 24 Apr 1993",
+                  "cue": "243A Gram Sabha · 243D 1/3rd Women · Age 21",
+                  "back_en": "73rd CAA (1992, in force 24 Apr 1993 — Panchayati Raj Day): Part IX (243–243O), 11th Schedule (29 subjects). 243A = Gram Sabha; 243B = 3-tier (pop < 20 lakh can skip middle); 243D = min 1/3rd women; 243F = Min age 21 yrs.",
+                  "back_hi": "73rd CAA (24 Apr 1993): Part IX, 11th Schedule (29 subjects). 243A = Gram Sabha | 243B = 3-tier (< 20 lakh pop middle skip) | 243D = 1/3rd Women | Min age = 21 yrs."
+                },
+                {
+                  "icon": "shield",
+                  "color": "amber",
+                  "pyq": "243I & 243K",
+                  "front": "243E (6m) · 243I (SFC) · 243K (SEC) · PESA",
+                  "cue": "Exempt: Nagaland, Meghalaya, Mizoram · PESA 1996",
+                  "back_en": "243E: 5-yr term (fresh elections within 6 months of dissolution). 243I: State Finance Commission. 243K: State Election Commission. Exempts Nagaland, Meghalaya, Mizoram; PESA Act 1996 extends PR to 5th Schedule areas.",
+                  "back_hi": "243E = 5 saal (bhang hone par 6 months mein election) | 243I = State Finance Comm | 243K = State Election Comm. PESA Act 1996 = 5th Schedule areas."
+                }
+              ]
+            },
+            {
+              "id": "p14-e1-OR1",
+              "type": "order",
+              "badge": "CHRONOLOGY SNAP",
+              "pyq": "CGL 10×",
+              "prompt": "Tap the 4 Panchayati Raj Committees in exact chronological order:",
+              "items": [
+                {
+                  "label": "Balwant Rai Mehta (3-tier PR)",
+                  "sub": "1957"
+                },
+                {
+                  "label": "Ashok Mehta (2-tier PR)",
+                  "sub": "1977"
+                },
+                {
+                  "label": "G.V.K. Rao ('Grass without roots')",
+                  "sub": "1985"
+                },
+                {
+                  "label": "L.M. Singhvi (Constitutional Status)",
+                  "sub": "1986"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p14-ep2",
+          "short_title": "Ep 2 · Municipalities & Co-ops",
+          "takeaway": "1st Corp: Madras (1687) | 74th CAA (1 Jun 1993): Part IXA, 12th Sch (18 subjects) | 243ZD DPC (4/5) | 243ZE MPC (2/3) | 97th CAA = Part IXB Co-ops.",
+          "cards": [
+            {
+              "id": "p14-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 11×",
+              "headline_en": "Tap all 3 tiles — 74th CAA & Co-operative Societies",
+              "headline_hi": "Teeno tiles tap karo — Municipalities aur Co-ops lock!",
+              "tiles": [
+                {
+                  "icon": "flag",
+                  "color": "sky",
+                  "pyq": "74th CAA",
+                  "front": "Part IXA · 12th Sch (18) · Madras 1687",
+                  "cue": "3 Types (243Q): Nagar Panchayat · Council · Corp",
+                  "back_en": "1st Municipal Corp in India: Madras (1687–88). 74th CAA (in force 1 June 1993): Part IXA (243P–243ZG), 12th Schedule (18 subjects). Art 243Q creates 3 types: Nagar Panchayat, Municipal Council, Municipal Corporation.",
+                  "back_hi": "1st Municipal Corp: Madras (1687). 74th CAA (1 June 1993): Part IXA, 12th Schedule (18 subjects). 3 types (243Q): Nagar Panchayat, Municipal Council, Municipal Corp."
+                },
+                {
+                  "icon": "book",
+                  "color": "emerald",
+                  "pyq": "243S/ZD/ZE",
+                  "front": "Wards (3L) · DPC (4/5) · MPC (2/3)",
+                  "cue": "243T 1/3rd Women · 243Y SFC · 243ZA SEC",
+                  "back_en": "243S: Ward Committees (pop ≥ 3 lakh). 243T: 1/3rd women reservation. 243V: Min age 21 yrs. 243ZD: District Planning Committee (4/5th elected). 243ZE: Metropolitan Planning Committee (2/3rd elected; metro ≥ 10 lakh).",
+                  "back_hi": "243S = Ward Comm (≥ 3 lakh pop) | 243ZD = DPC (4/5 elected) | 243ZE = MPC (2/3 elected, ≥ 10 lakh pop) | Min age 21 yrs."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "97th CAA",
+                  "front": "Cantonment Board & Part IXB Co-ops",
+                  "cue": "Cantonment = Defence Min · 97th CAA (2011) = Co-ops",
+                  "back_en": "Cantonment Board (Act 2006) works under Ministry of Defence. 97th CAA (2011) gave Constitutional status to Co-operative Societies: Part IXB (243ZH–243ZT), Art 43B (DPSP), and Art 19(1)(c) FR.",
+                  "back_hi": "Cantonment Board Ministry of Defence ke under aata hai. 97th CAA (2011) ne Co-operative Societies ko Part IXB (243ZH–243ZT), Art 43B aur 19(1)(c) mein joda."
+                }
+              ]
+            },
+            {
+              "id": "p14-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 9×",
+              "prompt": "Match the Local Government Schedule / Article:",
+              "pairs": [
+                {
+                  "left": "11th Schedule (73rd CAA)",
+                  "right": "29 Panchayat Subjects"
+                },
+                {
+                  "left": "12th Schedule (74th CAA)",
+                  "right": "18 Municipal Subjects"
+                },
+                {
+                  "left": "Article 243K",
+                  "right": "State Election Commission"
+                },
+                {
+                  "left": "Part IXB (97th CAA)",
+                  "right": "Co-operative Societies"
+                }
+              ]
+            },
+            {
+              "id": "p14-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Which was the SECOND state in India to adopt Panchayati Raj in 1959?",
+                  "opts": [
+                    "Gujarat",
+                    "Andhra Pradesh",
+                    "Maharashtra",
+                    "Tamil Nadu"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "What is the minimum age to contest Panchayat or Municipal elections?",
+                  "opts": [
+                    "18 years",
+                    "21 years",
+                    "25 years",
+                    "30 years"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "National Panchayati Raj Day is celebrated every year on:",
+                  "opts": [
+                    "2 October",
+                    "26 November",
+                    "24 April",
+                    "1 June"
+                  ],
+                  "ans": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-15",
+      "subject_slug": "polity",
+      "chapter_no": 15,
+      "title": "Constitutional and Non-Constitutional Bodies",
+      "pages": "pp. 237–240",
+      "page_start": 237,
+      "page_end": 240,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "Election Commission (324)",
+          "val": "Part XV (Art 324–329). Est. 25 Jan 1950 (National Voters' Day). 1 CEC + 2 ECs (multi-member since 1993). Tenure: 6 yrs or 65 yrs. CEC removed like SC Judge. 1st CEC: Sukumar Sen; 1st Woman: V.S. Ramadevi. Art 326: Adult Suffrage (61st CAA: 21→18). Does NOT conduct Panchayat/Municipal polls!"
+        },
+        {
+          "ep": 0,
+          "key": "UPSC & SPSC (Art 315–323)",
+          "val": "Part XIV. UPSC: 6 yrs or 65 yrs (appointed & removed by President). SPSC: 6 yrs or 62 yrs — appointed by Governor, BUT removed ONLY by President! Art 312: All India Services (RS 2/3rd)."
+        },
+        {
+          "ep": 0,
+          "key": "Finance Commission (280)",
+          "val": "Quasi-judicial body constituted every 5 yrs by President (1 Chairman + 4 Members). 1st: K.C. Neogy (1951) | 15th: N.K. Singh | 16th: Dr. Arvind Panagariya (2026–31). Recommends Centre-State tax sharing & Art 275 grants."
+        },
+        {
+          "ep": 1,
+          "key": "CAG (Art 148–151)",
+          "val": "'Guardian of Public Purse' (Ambedkar: most important officer). Tenure: 6 yrs or 65 yrs; removed like SC Judge; barred from further govt office. Audits Centre & State accounts; reports to President/Governor (Art 151). 1st CAG: V. Narahari Rao."
+        },
+        {
+          "ep": 1,
+          "key": "AG (76) & Adv General (165)",
+          "val": "Highest law officers of India (Art 76) & State (Art 165). Hold office during pleasure of President/Governor (NO fixed tenure!). Right to speak & attend Parliament/Legislature (Art 88/177) WITHOUT voting right. 1st AG: M.C. Setalvad."
+        },
+        {
+          "ep": 1,
+          "key": "GST Council & Commissions",
+          "val": "GST Council (Art 279A, 101st CAA): Chaired by Union FM; Centre 1/3rd + States 2/3rd weightage; 3/4th majority needed. NCSC (338), NCST (338A — 89th CAA 2003), NCBC (338B — 102nd CAA 2018), Linguistic Minorities Officer (350B — 7th CAA)."
+        },
+        {
+          "ep": 2,
+          "key": "NITI Aayog & NHRC",
+          "val": "NITI Aayog: Non-constitutional executive body (1 Jan 2015, replaced Planning Commission of 15 Mar 1950); Chairman = PM. NHRC: Statutory (Act 1993, amended 2019); tenure 3 yrs or 70 yrs; Chairman = retired CJI or SC Judge."
+        },
+        {
+          "ep": 2,
+          "key": "CVC, CBI, CIC & Lokpal",
+          "val": "CVC: Santhanam Comm (1964) → Statutory 2003; 4 yrs or 65 yrs. CBI: 1963, derives power from DSPE Act 1946 (NOT statutory; Ministry of Personnel). CIC: RTI Act 2005 (3 yrs / 65 yrs). Lokpal (Act 2013): 5 yrs or 70 yrs; 1st Lokpal = Pinaki Chandra Ghose; 1st State Lokayukta = Maharashtra (1971)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p15-ep1",
+          "short_title": "Ep 1 · ECI, UPSC & Finance Comm",
+          "takeaway": "ECI (324, 25 Jan 1950, 6/65) | UPSC (315, 6/65) vs SPSC (6/62, appointed by Gov, removed by President!) | Finance Comm (280): 1st K.C. Neogy, 16th Arvind Panagariya.",
+          "cards": [
+            {
+              "id": "p15-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 16×",
+              "headline_en": "Tap all 3 tiles — ECI, UPSC & Finance Commission",
+              "headline_hi": "Teeno tiles tap karo — ECI, UPSC aur Finance Commission lock!",
+              "tiles": [
+                {
+                  "icon": "flag",
+                  "color": "sky",
+                  "pyq": "Art 324",
+                  "front": "Election Commission · 25 Jan 1950",
+                  "cue": "6 yrs / 65 yrs · Sukumar Sen · NO Local Polls!",
+                  "back_en": "Part XV (Art 324–329). Est. 25 Jan 1950 (National Voters' Day). 1 CEC + 2 ECs (6 yrs or 65 yrs). 1st CEC: Sukumar Sen; 1st Woman: V.S. Ramadevi. Conducts Parliament, State, President & VP polls — NOT Panchayats/Municipalities!",
+                  "back_hi": "Art 324, 25 Jan 1950 (Voters' Day). Tenure 6 yrs / 65 yrs. 1st CEC: Sukumar Sen; 1st Woman: V.S. Ramadevi. Panchayat/Municipality polls State EC karata hai, ECI nahi!"
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "Art 315",
+                  "front": "UPSC (6/65) vs SPSC (6/62)",
+                  "cue": "SPSC: Appointed by Governor, Removed ONLY by President!",
+                  "back_en": "Part XIV (Art 315–323). UPSC & JSPSC: appointed & removed by President (UPSC = 6 yrs / 65 yrs). SPSC: tenure 6 yrs / 62 yrs — appointed by Governor, BUT removed ONLY by the President!",
+                  "back_hi": "UPSC = 6/65 yrs (President). SPSC = 6/62 yrs — appointment Governor karta hai, PAR removal sirf President kar sakta hai (classic SSC trap!)."
+                },
+                {
+                  "icon": "scale",
+                  "color": "amber",
+                  "pyq": "Art 280",
+                  "front": "Finance Commission · 1st vs 16th",
+                  "cue": "1st K.C. Neogy · 15th N.K. Singh · 16th Arvind Panagariya",
+                  "back_en": "Art 280: Quasi-judicial body constituted every 5 yrs by President (1 Chairman + 4 Members). 1st FC (1951): K.C. Neogy | 15th: N.K. Singh | 16th FC (2026–31): Dr. Arvind Panagariya.",
+                  "back_hi": "Art 280: President har 5 saal mein banata hai (1+4). 1st = K.C. Neogy, 15th = N.K. Singh, 16th = Dr. Arvind Panagariya (2026–31)."
+                }
+              ]
+            },
+            {
+              "id": "p15-e1-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CGL Trap",
+              "statement_en": "The Governor of a state can remove the Chairman of the State Public Service Commission (SPSC).",
+              "statement_hi": "Kya State Governor SPSC ke Chairman ko remove kar sakta hai?",
+              "answer": false,
+              "punch_en": "Famous SSC trap! The Governor APPOINTS SPSC members, but ONLY the President of India can REMOVE them (Art 317)!",
+              "punch_hi": "Super trap! Governor sirf APPOINT karta hai — SPSC Chairman/Members ko REMOVE sirf President kar sakta hai (Art 317)!"
+            }
+          ]
+        },
+        {
+          "id": "p15-ep2",
+          "short_title": "Ep 2 · CAG, AG, GST & Commissions",
+          "takeaway": "CAG (148, 6/65, Public Purse) | AG (76) & Adv Gen (165) = Pleasure, speak no vote | GST Council (279A, Union FM) | NCSC 338, NCST 338A (89th), NCBC 338B (102nd).",
+          "cards": [
+            {
+              "id": "p15-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 15×",
+              "headline_en": "Tap all 3 tiles — CAG, AG & Constitutional Commissions",
+              "headline_hi": "Teeno tiles tap karo — CAG, AG, GST Council aur Commissions lock!",
+              "tiles": [
+                {
+                  "icon": "book",
+                  "color": "sky",
+                  "pyq": "Art 148",
+                  "front": "CAG (148–151) · Guardian of Public Purse",
+                  "cue": "6 yrs / 65 yrs · Removed like SC Judge · 1st V. Narahari Rao",
+                  "back_en": "Ambedkar called CAG the most important officer. Tenure: 6 yrs or 65 yrs; removed like SC Judge; ineligible for further govt office. Audits both Centre & State accounts (reports under Art 151). 1st CAG: V. Narahari Rao.",
+                  "back_hi": "Art 148: Guardian of Public Purse (6 yrs / 65 yrs). SC Judge ki tarah removal; retirement ke baad koi govt post nahi. Centre aur State dono ka audit karta hai."
+                },
+                {
+                  "icon": "passport",
+                  "color": "emerald",
+                  "pyq": "Art 76 & 165",
+                  "front": "Attorney General (76) & Adv General (165)",
+                  "cue": "Pleasure of President/Gov · Speak YES, Vote NO (88/177)",
+                  "back_en": "AG (Art 76) = India's highest law officer (1st: M.C. Setalvad); Advocate General (Art 165) = State's highest. No fixed tenure (hold office at pleasure). Right to speak in House proceedings (Art 88/177) WITHOUT voting right.",
+                  "back_hi": "AG (Art 76, 1st M.C. Setalvad) aur Advocate General (165): fixed tenure nahi (pleasure). House mein bol sakte hain par VOTE nahi de sakte (Art 88/177)."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "279A & 338s",
+                  "front": "GST Council (279A) · 338 · 338A · 338B",
+                  "cue": "Union FM chairs GST · 89th=NCST · 102nd=NCBC · 350B",
+                  "back_en": "GST Council (Art 279A, 101st CAA): Chaired by Union FM; Centre 1/3rd + States 2/3rd; 3/4th majority. NCSC (338), NCST (338A, 89th CAA 2003), NCBC (338B, 102nd CAA 2018), Linguistic Minorities Officer (350B, 7th CAA).",
+                  "back_hi": "GST Council (279A) = Union FM chair (3/4 majority). NCSC = 338 | NCST = 338A (89th CAA) | NCBC = 338B (102nd CAA) | Linguistic Minorities = 350B."
+                }
+              ]
+            },
+            {
+              "id": "p15-e2-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 12×",
+              "prompt": "Match the Constitutional Body to its exact Article:",
+              "pairs": [
+                {
+                  "left": "Attorney General of India",
+                  "right": "Article 76"
+                },
+                {
+                  "left": "CAG of India",
+                  "right": "Article 148"
+                },
+                {
+                  "left": "GST Council (101st CAA)",
+                  "right": "Article 279A"
+                },
+                {
+                  "left": "NCBC (102nd CAA)",
+                  "right": "Article 338B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p15-ep3",
+          "short_title": "Ep 3 · Non-Constitutional Bodies",
+          "takeaway": "NITI Aayog (1 Jan 2015, Executive, PM) | NHRC (1993, 3/70) | CVC (Santhanam, 4/65) | CBI (DSPE 1946, non-statutory) | Lokpal (2013, 5/70, P.C. Ghose).",
+          "cards": [
+            {
+              "id": "p15-e3-L1",
+              "type": "learn",
+              "badge": "EP 3 · LEARN",
+              "pyq": "Asked 11×",
+              "headline_en": "Tap all 3 tiles — NITI, NHRC, CVC, CBI & Lokpal",
+              "headline_hi": "Teeno tiles tap karo — Non-Constitutional bodies 100% lock!",
+              "tiles": [
+                {
+                  "icon": "globe",
+                  "color": "sky",
+                  "pyq": "Executive",
+                  "front": "NITI Aayog (1 Jan 2015) · NHRC (1993)",
+                  "cue": "NITI = Non-Statutory (PM) · NHRC = Statutory (3/70)",
+                  "back_en": "NITI Aayog (1 Jan 2015) replaced Planning Commission (15 Mar 1950); executive (non-constitutional, non-statutory), Chairman = PM. NHRC (Statutory, Act 1993, amended 2019): 3 yrs or 70 yrs; Chairman = retired CJI or SC Judge.",
+                  "back_hi": "NITI Aayog (1 Jan 2015): Executive body (Chairman = PM). NHRC (Statutory 1993, 2019 amendment): tenure 3 yrs / 70 yrs; Chairman = retd CJI ya SC Judge."
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "Santhanam",
+                  "front": "CVC (4/65) · CBI (DSPE 1946) · CIC (RTI)",
+                  "cue": "CVC = Statutory (2003) · CBI = NOT Statutory!",
+                  "back_en": "CVC (Santhanam Comm 1964 → Statutory 2003): 4 yrs or 65 yrs. CBI (1963): derives power from DSPE Act 1946 (NOT a statutory body itself; Ministry of Personnel). CIC (RTI Act 2005): statutory (3 yrs / 65 yrs).",
+                  "back_hi": "CVC (Santhanam Comm, Statutory 2003) = 4/65 yrs. CBI = DSPE Act 1946 se power leta hai (statutory body NAHI hai!). CIC = RTI Act 2005."
+                },
+                {
+                  "icon": "scale",
+                  "color": "amber",
+                  "pyq": "Act 2013",
+                  "front": "Lokpal (5/70) & Lokayukta",
+                  "cue": "1st Lokpal: P.C. Ghose · 1st State: Maharashtra (1971)",
+                  "back_en": "Lokpal & Lokayuktas Act 2013: 1 Chairperson + max 8 members (50% judicial, 50% SC/ST/OBC/Minorities/Women); tenure 5 yrs or 70 yrs. 1st Lokpal: Justice Pinaki Chandra Ghose. 1st State with Lokayukta: Maharashtra (1971).",
+                  "back_hi": "Lokpal Act 2013: tenure 5 yrs / 70 yrs (1+8 members). 1st Lokpal = Pinaki Chandra Ghose. 1st State Lokayukta = Maharashtra (1971)."
+                }
+              ]
+            },
+            {
+              "id": "p15-e3-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "Constitutional vs Non-Constitutional",
+              "rounds": [
+                {
+                  "q": "Which of these is a CONSTITUTIONAL body?",
+                  "left": "NITI Aayog",
+                  "right": "GST Council",
+                  "ans": 1,
+                  "why": "GST Council is under Art 279A (101st CAA). NITI Aayog is an executive (non-constitutional, non-statutory) body."
+                },
+                {
+                  "q": "Which body is NOT a statutory body (derives power from DSPE Act 1946)?",
+                  "left": "CVC",
+                  "right": "CBI",
+                  "ans": 1,
+                  "why": "CVC got statutory status in 2003; CBI is neither constitutional nor statutory — it derives powers from DSPE Act 1946!"
+                }
+              ]
+            },
+            {
+              "id": "p15-e3-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Who is the Chairman of the 16th Finance Commission?",
+                  "opts": [
+                    "N.K. Singh",
+                    "Y.V. Reddy",
+                    "Arvind Panagariya",
+                    "K.C. Neogy"
+                  ],
+                  "ans": 2
+                },
+                {
+                  "q": "What is the tenure of the NHRC Chairperson after the 2019 Amendment?",
+                  "opts": [
+                    "3 yrs or 70 yrs",
+                    "5 yrs or 70 yrs",
+                    "4 yrs or 65 yrs",
+                    "6 yrs or 65 yrs"
+                  ],
+                  "ans": 0
+                },
+                {
+                  "q": "Which Committee recommended establishing the Central Vigilance Commission (CVC)?",
+                  "opts": [
+                    "Sarkaria",
+                    "Santhanam",
+                    "Swaran Singh",
+                    "Kothari"
+                  ],
+                  "ans": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-16",
+      "subject_slug": "polity",
+      "chapter_no": 16,
+      "title": "New Criminal Laws 2023",
+      "pages": "pp. 241–242",
+      "page_start": 241,
+      "page_end": 242,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "3 New Laws (1 July 2024)",
+          "val": "Presidential assent: 25 Dec 2023; Came into force: 1 July 2024. (1) BNS 2023 replaces IPC 1860 (358 sections vs 511) | (2) BNSS 2023 replaces CrPC 1973 (531 sections vs 484) | (3) BSA 2023 replaces Indian Evidence Act 1872 (170 sections vs 167)."
+        },
+        {
+          "ep": 0,
+          "key": "BNS 2023 Key Reforms",
+          "val": "Sedition (IPC 124A) repealed → replaced by Sec 152 (endangering sovereignty/unity/integrity). New offences: Mob Lynching (Sec 103(2), 5+ persons), Organised Crime (Sec 111), Terrorism (Sec 113), Snatching (Sec 304), Hit-and-Run (Sec 106(2)), False promise of marriage (Sec 69). Community Service introduced for petty offences."
+        },
+        {
+          "ep": 1,
+          "key": "BNSS 2023 Reforms",
+          "val": "Zero FIR (Sec 173 — file at ANY police station) & e-FIR (sign within 3 days). Mandatory Forensic videography for offences with ≥ 7 yrs punishment. Judgment within 45 days of trial end; charges framed within 60 days; Trial in Absentia for proclaimed offenders; audio-video recording of search & seizure."
+        },
+        {
+          "ep": 1,
+          "key": "BSA 2023 Reforms",
+          "val": "Electronic & Digital records (emails, server logs, phones, cloud data) elevated to Primary Evidence (Sec 57/61/63). Electronic/oral testimony via video-conferencing allowed. Colonial references ('Crown', 'British India', 'London Gazette') removed."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p16-ep1",
+          "short_title": "Ep 1 · BNS, BNSS, BSA & BNS Reforms",
+          "takeaway": "In force 1 July 2024 | BNS→IPC (358), BNSS→CrPC (531), BSA→Evidence Act (170) | Sedition 124A→Sec 152 | Mob Lynching 103(2), Terrorism 113, Community Service.",
+          "cards": [
+            {
+              "id": "p16-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "New Hot Topic",
+              "headline_en": "Tap all 3 tiles — 3 New Criminal Laws (2023)",
+              "headline_hi": "Teeno tiles tap karo — BNS, BNSS, BSA 100% lock!",
+              "tiles": [
+                {
+                  "icon": "scale",
+                  "color": "sky",
+                  "pyq": "1 July 2024",
+                  "front": "BNS · BNSS · BSA (In Force 1 July 2024)",
+                  "cue": "BNS→IPC (358) · BNSS→CrPC (531) · BSA→IEA (170)",
+                  "back_en": "Assent on 25 Dec 2023; effective 1 July 2024. Bharatiya Nyaya Sanhita (BNS, 358 sec) replaced IPC 1860 (511); BNSS (531 sec) replaced CrPC 1973 (484); Bharatiya Sakshya Adhiniyam (BSA, 170 sec) replaced Indian Evidence Act 1872 (167).",
+                  "back_hi": "1 July 2024 se laagu! BNS (358 sec) = IPC 1860 | BNSS (531 sec) = CrPC 1973 | BSA (170 sec) = Evidence Act 1872."
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "BNS Sections",
+                  "front": "Sec 152 (Sedition) · Mob Lynching · Terrorism",
+                  "cue": "IPC 124A gone → Sec 152 · Sec 103(2) Mob · Sec 113 Terror",
+                  "back_en": "BNS repealed colonial Sedition (IPC 124A) and introduced Sec 152 (acts endangering sovereignty, unity & integrity). First-time definitions for Mob Lynching (Sec 103(2), 5+ persons), Organised Crime (Sec 111), and Terrorism (Sec 113).",
+                  "back_hi": "IPC 124A (Sedition) hata kar Sec 152 aaya. Pehli baar Mob Lynching (103(2)), Organised Crime (111) aur Terrorism (113) define hue."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "New Penalties",
+                  "front": "Community Service · Snatching · Sec 69",
+                  "cue": "Community Service (petty crimes) · Sec 106(2) Hit-and-Run",
+                  "back_en": "Community Service added as a new punishment for petty offences. Snatching (Sec 304), Hit-and-Run (Sec 106(2)), and deceitful sexual intercourse on false promise of marriage (Sec 69) added; crimes against women/children moved to Chapter V.",
+                  "back_hi": "Chhote jurm ke liye Community Service nayi saza! Snatching (304), Hit-and-Run (106(2)), aur false promise of marriage (Sec 69) jode gaye."
+                }
+              ]
+            },
+            {
+              "id": "p16-e1-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 2024–25",
+              "prompt": "Match each New Criminal Law to the colonial law it replaced:",
+              "pairs": [
+                {
+                  "left": "BNS, 2023 (358 sec)",
+                  "right": "IPC, 1860 (511 sec)"
+                },
+                {
+                  "left": "BNSS, 2023 (531 sec)",
+                  "right": "CrPC, 1973 (484 sec)"
+                },
+                {
+                  "left": "BSA, 2023 (170 sec)",
+                  "right": "Indian Evidence Act, 1872"
+                },
+                {
+                  "left": "BNS Section 152",
+                  "right": "Replaced Sedition (IPC 124A)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p16-ep2",
+          "short_title": "Ep 2 · BNSS & BSA Digital Reforms",
+          "takeaway": "BNSS: Zero FIR, e-FIR (3 days), Forensics mandatory (≥7 yrs), Judgment in 45 days, Trial in Absentia | BSA: Electronic/Digital records = Primary Evidence.",
+          "cards": [
+            {
+              "id": "p16-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 6×",
+              "headline_en": "Tap all 3 tiles — BNSS & BSA Key Reforms",
+              "headline_hi": "Teeno tiles tap karo — BNSS aur BSA reforms lock!",
+              "tiles": [
+                {
+                  "icon": "flag",
+                  "color": "sky",
+                  "pyq": "BNSS 2023",
+                  "front": "Zero FIR (Sec 173) · e-FIR · Forensics (≥7 yrs)",
+                  "cue": "File anywhere · Sign e-FIR in 3 days · Video search/seizure",
+                  "back_en": "BNSS institutionalises Zero FIR (file at ANY police station) and e-FIR (signed within 3 days). Forensic team visit & videography is MANDATORY for crimes punishable with ≥ 7 years; audio-video recording of search & seizure.",
+                  "back_hi": "Zero FIR (kisi bhi thane mein) aur e-FIR (3 din mein sign). ≥ 7 saal ki saza wale crimes mein Forensic team aur videography mandatory hai."
+                },
+                {
+                  "icon": "bolt",
+                  "color": "emerald",
+                  "pyq": "Timelines",
+                  "front": "45-Day Judgment · 60-Day Charges · Absentia",
+                  "cue": "Fast-track timelines · Trial in Absentia for absconders",
+                  "back_en": "BNSS mandates framing of charges within 60 days, judgment within 45 days of trial conclusion, and allows Trial in Absentia for proclaimed offenders who flee justice.",
+                  "back_hi": "60 din mein charges frame, trial khatam hone ke 45 din mein judgment, aur bhagodon ke liye Trial in Absentia."
+                },
+                {
+                  "icon": "book",
+                  "color": "amber",
+                  "pyq": "BSA 2023",
+                  "front": "Electronic Records = Primary Evidence",
+                  "cue": "Emails, Phones, Cloud Logs · Colonial Terms Deleted",
+                  "back_en": "BSA 2023 makes electronic & digital records (emails, server logs, smartphones, cloud data) Primary Evidence on par with paper documents, allows video-conferencing testimony, and removes terms like 'Crown' & 'London Gazette'.",
+                  "back_hi": "BSA 2023 mein digital/electronic records (email, phone, cloud) ko Primary Evidence ka darja mila aur colonial terms ('Crown', 'British India') hata diye gaye."
+                }
+              ]
+            },
+            {
+              "id": "p16-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "On which date did BNS, BNSS, and BSA 2023 come into force across India?",
+                  "opts": [
+                    "26 Jan 2024",
+                    "1 April 2024",
+                    "1 July 2024",
+                    "15 Aug 2024"
+                  ],
+                  "ans": 2
+                },
+                {
+                  "q": "Under BNSS 2023, forensic investigation is mandatory for offences punishable with at least:",
+                  "opts": [
+                    "3 years",
+                    "5 years",
+                    "7 years",
+                    "10 years"
+                  ],
+                  "ans": 2
+                },
+                {
+                  "q": "Which new law replaced the Indian Evidence Act of 1872?",
+                  "opts": [
+                    "BNS 2023",
+                    "BNSS 2023",
+                    "BSA 2023",
+                    "BNA 2023"
+                  ],
+                  "ans": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-17",
+      "subject_slug": "polity",
+      "chapter_no": 17,
+      "title": "Important Historical & Constitutional Acts (1773–1947)",
+      "pages": "pp. 243–245",
+      "page_start": 243,
+      "page_end": 245,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "1773 & 1784 Acts",
+          "val": "Regulating Act 1773: Governor of Bengal → GG of Bengal (Warren Hastings); SC at Calcutta (1774, CJ Elijah Impey + 3); banned private trade. Pitt's India Act 1784: Double Govt — Court of Directors (Commercial) + Board of Control (Political); 'British possessions in India'."
+        },
+        {
+          "ep": 0,
+          "key": "Charter Acts 1813, 1833, 1853",
+          "val": "1813: Ended EIC monopoly EXCEPT tea & China; ₹1 lakh for education; missionaries allowed. 1833: GG of Bengal → GG of India (William Bentinck); ended EIC commercial role; Law Commission (Macaulay). 1853: Separated Legislative & Executive functions; Open Civil Services (Macaulay Comm 1854); local representation."
+        },
+        {
+          "ep": 1,
+          "key": "1858, 1861 & 1892 Acts",
+          "val": "GoI Act 1858: Ended EIC & Double Govt; GG → Viceroy (Lord Canning); Secretary of State + 15-member Council. Councils Act 1861: Portfolio System (Canning), Ordinance power (6m), 3 Indians nominated (Benaras, Patiala, Dinkar Rao), restored Bombay/Madras powers. Councils Act 1892: Discuss budget & ask questions."
+        },
+        {
+          "ep": 1,
+          "key": "Morley-Minto Reforms (1909)",
+          "val": "Introduced Separate Electorate for Muslims (Lord Minto = Father of Communal Electorate). 1st Indian in Viceroy's Executive Council: Satyendra Prasad Sinha (Law Member). Expanded Central Legislative Council 16 → 60."
+        },
+        {
+          "ep": 2,
+          "key": "GoI Act 1919 (Montagu-Chelmsford)",
+          "val": "Dyarchy in Provinces (Transferred vs Reserved); Bicameralism & Direct Elections at Centre; Separate Electorates extended to Sikhs, Christians, Anglo-Indians, Europeans; Central PSC (1926, Lee Comm); separated Central & Provincial budgets."
+        },
+        {
+          "ep": 2,
+          "key": "GoI Act 1935 (Blueprint)",
+          "val": "Abolished Dyarchy in Provinces (Provincial Autonomy); proposed Dyarchy at Centre & All-India Federation; 3 Lists (Federal 59, Provincial 54, Concurrent 36; residuary to Viceroy); Bicameralism in 6/11 provinces; RBI (1935) & Federal Court (1937); Burma separated (1937)."
+        },
+        {
+          "ep": 2,
+          "key": "Indian Independence Act 1947",
+          "val": "Mountbatten Plan (3 June 1947); Royal Assent 18 July 1947; Partition into India & Pakistan on 15 Aug 1947. Abolished Viceroy & Secretary of State; sovereign Constituent Assemblies; 1st GG of Free India = Mountbatten (1st & last Indian = C. Rajagopalachari)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p17-ep1",
+          "short_title": "Ep 1 · Company Rule (1773–1853)",
+          "takeaway": "1773: GG Bengal (Hastings) + SC Calcutta 1774 | 1784: Board of Control | 1813: Tea/China left | 1833: GG India (Bentinck) | 1853: Open Civil Services.",
+          "cards": [
+            {
+              "id": "p17-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 16×",
+              "headline_en": "Tap all 3 tiles — Company Rule (1773–1853)",
+              "headline_hi": "Teeno tiles tap karo — Company Rule ke 5 Acts lock!",
+              "tiles": [
+                {
+                  "icon": "scale",
+                  "color": "sky",
+                  "pyq": "1773 & 1784",
+                  "front": "Regulating 1773 & Pitt's India 1784",
+                  "cue": "Warren Hastings · SC Calcutta (1774) · Double Govt",
+                  "back_en": "1773: Governor of Bengal → GG of Bengal (Warren Hastings); Supreme Court at Calcutta (1774, CJ Elijah Impey). 1784: Double Government — Court of Directors (Commercial) + Board of Control (Political).",
+                  "back_hi": "1773: GG of Bengal = Warren Hastings + Calcutta Supreme Court (1774, CJ Elijah Impey). 1784 Pitt's Act: Double Govt (Court of Directors + Board of Control)."
+                },
+                {
+                  "icon": "globe",
+                  "color": "emerald",
+                  "pyq": "1813 & 1833",
+                  "front": "Charter Acts 1813 & 1833",
+                  "cue": "1813: Tea/China left + ₹1L Edu · 1833: Bentinck (GG India)",
+                  "back_en": "1813: Ended EIC trade monopoly EXCEPT tea & China; ₹1 lakh/yr for education. 1833: Peak centralization — GG of Bengal → GG of India (William Bentinck); ended EIC commercial role; Law Commission (Macaulay).",
+                  "back_hi": "1813: EIC monopoly khatam (sirf tea & China bacha) + ₹1 lakh education. 1833: GG of India = William Bentinck + EIC purely administrative."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "1853 Act",
+                  "front": "Charter Act 1853 · Open Civil Services",
+                  "cue": "Legislative ≠ Executive · Macaulay Committee (1854)",
+                  "back_en": "Separated Legislative & Executive functions of GG's Council (mini-Parliament); introduced Open Competition for Civil Services (Macaulay Committee 1854); first local representation in Central Legislative Council.",
+                  "back_hi": "1853: Legislative aur Executive alag hue; Civil Services mein Open Competition (Macaulay Committee 1854); pehli baar local representation."
+                }
+              ]
+            },
+            {
+              "id": "p17-e1-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 12×",
+              "prompt": "Match each Company Rule Act to its landmark change:",
+              "pairs": [
+                {
+                  "left": "Regulating Act 1773",
+                  "right": "GG of Bengal & SC Calcutta"
+                },
+                {
+                  "left": "Pitt's India Act 1784",
+                  "right": "Board of Control (Double Govt)"
+                },
+                {
+                  "left": "Charter Act 1833",
+                  "right": "GG of India (W. Bentinck)"
+                },
+                {
+                  "left": "Charter Act 1853",
+                  "right": "Open Civil Services Exam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p17-ep2",
+          "short_title": "Ep 2 · Crown Rule (1858–1909)",
+          "takeaway": "1858: Viceroy (Canning) + Sec of State | 1861: Portfolio + Ordinance | 1892: Discuss Budget | 1909 Morley-Minto: Separate Electorate (Muslims) + S.P. Sinha.",
+          "cards": [
+            {
+              "id": "p17-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 14×",
+              "headline_en": "Tap all 3 tiles — Crown Rule (1858–1909)",
+              "headline_hi": "Teeno tiles tap karo — 1858 se 1909 tak ke saare Acts lock!",
+              "tiles": [
+                {
+                  "icon": "flag",
+                  "color": "sky",
+                  "pyq": "1858 Act",
+                  "front": "GoI Act 1858 · Viceroy & Sec of State",
+                  "cue": "Good Govt Act · Lord Canning = 1st Viceroy",
+                  "back_en": "After 1857 Revolt: abolished EIC, Board of Control & Court of Directors. GG of India became Viceroy (Lord Canning); created Secretary of State for India + 15-member Council of India.",
+                  "back_hi": "1858: EIC aur Double Govt khatam; 1st Viceroy = Lord Canning; Secretary of State for India + 15-member Council bana."
+                },
+                {
+                  "icon": "book",
+                  "color": "emerald",
+                  "pyq": "1861 & 1892",
+                  "front": "Councils Acts 1861 & 1892",
+                  "cue": "1861: Portfolio + Ordinance · 1892: Discuss Budget",
+                  "back_en": "1861: Portfolio System (Canning), Ordinance power (6 months), 3 Indians nominated (Benaras, Patiala, Dinkar Rao), decentralization to Bombay/Madras. 1892: Power to discuss budget & ask questions.",
+                  "back_hi": "1861: Portfolio System, Ordinance power (6m), 3 Indians nominate. 1892: Budget par charcha aur sawal poochne ka haq."
+                },
+                {
+                  "icon": "shield",
+                  "color": "amber",
+                  "pyq": "1909 Act",
+                  "front": "Morley-Minto Reforms (1909)",
+                  "cue": "Separate Electorate (Muslims) · 1st Indian: S.P. Sinha",
+                  "back_en": "Introduced Separate Electorate for Muslims (Lord Minto = Father of Communal Electorate). Satyendra Prasad Sinha became 1st Indian in Viceroy's Executive Council (Law Member).",
+                  "back_hi": "1909 Morley-Minto: Muslims ke liye Separate Electorate (Minto = Father of Communal Electorate). 1st Indian in Viceroy's Exec Council = Satyendra Prasad Sinha."
+                }
+              ]
+            },
+            {
+              "id": "p17-e2-CL1",
+              "type": "cloze",
+              "badge": "FILL & LOCK",
+              "segments": [
+                "The 1st Viceroy of India (1858) was Lord ",
+                {
+                  "blank": 0
+                },
+                ", who also started the Portfolio System (1861). Under 1909 Morley-Minto Reforms, ",
+                {
+                  "blank": 1
+                },
+                " became the 1st Indian in the Viceroy's Executive Council, and Lord ",
+                {
+                  "blank": 2
+                },
+                " is called Father of Communal Electorate."
+              ],
+              "answers": [
+                "Canning",
+                "S.P. Sinha",
+                "Minto"
+              ],
+              "distractors": [
+                "Hastings",
+                "Bentinck"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p17-ep3",
+          "short_title": "Ep 3 · 1919, 1935 & 1947 Acts",
+          "takeaway": "1919: Dyarchy in Provinces + Central Bicameralism + CPSC 1926 | 1935: Provincial Autonomy + 3 Lists + RBI/Federal Court + Burma split | 1947: Partition 15 Aug.",
+          "cards": [
+            {
+              "id": "p17-e3-L1",
+              "type": "learn",
+              "badge": "EP 3 · LEARN",
+              "pyq": "Asked 18×",
+              "headline_en": "Tap all 3 tiles — 1919, 1935 & 1947 Acts",
+              "headline_hi": "Teeno tiles tap karo — 1919, 1935 aur 1947 100% pakke!",
+              "tiles": [
+                {
+                  "icon": "scale",
+                  "color": "sky",
+                  "pyq": "1919 Act",
+                  "front": "GoI Act 1919 · Montagu-Chelmsford",
+                  "cue": "Dyarchy in Provinces · Central Bicameralism · CPSC 1926",
+                  "back_en": "Introduced Dyarchy in Provinces (Transferred vs Reserved subjects), Bicameralism & Direct Elections at Centre, Separate Electorates for Sikhs/Christians/Anglo-Indians/Europeans, and Central PSC (1926, Lee Comm).",
+                  "back_hi": "1919: Provinces mein Dyarchy, Centre mein Bicameralism & Direct Elections, Sikhs/Christians ko separate electorate, Central PSC (1926)."
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "1935 Act",
+                  "front": "GoI Act 1935 · Blueprint of Constitution",
+                  "cue": "Provincial Autonomy · 3 Lists · RBI (1935) · Federal Court (1937)",
+                  "back_en": "Abolished Dyarchy in Provinces → Provincial Autonomy; proposed Centre Dyarchy & All-India Federation; 3 Lists (Federal/Provincial/Concurrent, residuary to Viceroy); Bicameralism in 6/11 provinces; RBI (1935), Federal Court (1937), Burma separated (1937).",
+                  "back_hi": "1935: Provinces mein Dyarchy khatam (Provincial Autonomy), 3 Lists (residuary Viceroy ko), RBI (1935), Federal Court (1937), Burma alag (1937)."
+                },
+                {
+                  "icon": "flag",
+                  "color": "amber",
+                  "pyq": "1947 Act",
+                  "front": "Indian Independence Act 1947",
+                  "cue": "Mountbatten Plan (3 June) · Free India (15 Aug) · Rajaji",
+                  "back_en": "Based on Mountbatten Plan (3 June 1947; Royal Assent 18 July). Partitioned India & Pakistan from 15 Aug 1947; abolished Viceroy & Secretary of State; 1st GG of Free India = Mountbatten (1st & last Indian GG = C. Rajagopalachari).",
+                  "back_hi": "1947 Act (Mountbatten Plan 3 June): 15 Aug 1947 ko azadi & partition. 1st GG = Mountbatten; 1st & last Indian GG = C. Rajagopalachari."
+                }
+              ]
+            },
+            {
+              "id": "p17-e3-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC #1 Trap",
+              "title": "1919 vs 1935 Dyarchy Trap",
+              "rounds": [
+                {
+                  "q": "Which Act INTRODUCED Dyarchy in the Provinces?",
+                  "left": "GoI Act 1919",
+                  "right": "GoI Act 1935",
+                  "ans": 0,
+                  "why": "GoI Act 1919 introduced Dyarchy in Provinces; GoI Act 1935 ABOLISHED it in Provinces (giving Provincial Autonomy) and proposed it at the Centre!"
+                },
+                {
+                  "q": "Under GoI Act 1935, residuary powers were given to:",
+                  "left": "Federal Legislature",
+                  "right": "Viceroy (Governor-General)",
+                  "ans": 1,
+                  "why": "Under GoI Act 1935, residuary powers went to the Viceroy (today under Art 248, they go to Parliament)."
+                }
+              ]
+            },
+            {
+              "id": "p17-e3-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Which Act established the Supreme Court at Calcutta in 1774?",
+                  "opts": [
+                    "Regulating Act 1773",
+                    "Pitt's Act 1784",
+                    "Charter Act 1813",
+                    "Charter Act 1833"
+                  ],
+                  "ans": 0
+                },
+                {
+                  "q": "Which Act separated Burma from India?",
+                  "opts": [
+                    "GoI Act 1909",
+                    "GoI Act 1919",
+                    "GoI Act 1935",
+                    "Independence Act 1947"
+                  ],
+                  "ans": 2
+                },
+                {
+                  "q": "Who became the first Governor-General of India under the Charter Act 1833?",
+                  "opts": [
+                    "Warren Hastings",
+                    "Lord Canning",
+                    "William Bentinck",
+                    "Lord Dalhousie"
+                  ],
+                  "ans": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-18",
+      "subject_slug": "polity",
+      "chapter_no": 18,
+      "title": "Sources of the Indian Constitution",
+      "pages": "p. 246",
+      "page_start": 246,
+      "page_end": 246,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "GoI Act 1935",
+          "val": "Federal Scheme, Office of Governor, Judiciary, Public Service Commissions, Emergency Provisions, Administrative details (~2/3rd structural blueprint)."
+        },
+        {
+          "ep": 0,
+          "key": "UK (Britain)",
+          "val": "Parliamentary Govt, Rule of Law, Legislative Procedure, Single Citizenship, Cabinet System, Prerogative Writs, Parliamentary Privileges, Bicameralism, CAG, FPTP system."
+        },
+        {
+          "ep": 0,
+          "key": "USA & Ireland",
+          "val": "USA: Fundamental Rights, Independent Judiciary, Judicial Review, Impeachment of President, Removal of SC/HC Judges, Post of Vice-President, PIL. Ireland: DPSP (Part IV), Nomination of 12 RS members, Method of Election of President."
+        },
+        {
+          "ep": 1,
+          "key": "Canada & Australia",
+          "val": "Canada: Federation with strong Centre, Residuary Powers with Centre, Appointment of State Governors by Centre, SC Advisory Jurisdiction (Art 143). Australia: Concurrent List, Freedom of Trade/Commerce, Joint Sitting of Parliament (Art 108), Language of Preamble."
+        },
+        {
+          "ep": 1,
+          "key": "Germany, USSR & France",
+          "val": "Weimar Germany: Suspension of FRs during Emergency. USSR (Russia): Fundamental Duties (51A), Ideals of Justice (Social, Economic, Political) in Preamble. France: Republic + Liberty, Equality, Fraternity in Preamble."
+        },
+        {
+          "ep": 1,
+          "key": "South Africa & Japan",
+          "val": "South Africa: Constitutional Amendment procedure (Art 368), Election of Rajya Sabha members. Japan: Procedure Established by Law (Art 21 — vs USA's Due Process of Law)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p18-ep1",
+          "short_title": "Ep 1 · 1935, UK, USA & Ireland",
+          "takeaway": "1935: Governor, PSC, Emergency | UK: Single Citizenship, Writs, Parliament, Rule of Law | USA: FRs, JR, VP, Impeachment | Ireland: DPSP, Pres Election, 12 RS Nom.",
+          "cards": [
+            {
+              "id": "p18-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 18×",
+              "headline_en": "Tap all 3 tiles — 1935, UK, USA & Ireland",
+              "headline_hi": "Teeno tiles tap karo — sabse zyada pooche jaane wale Sources!",
+              "tiles": [
+                {
+                  "icon": "flag",
+                  "color": "sky",
+                  "pyq": "UK & 1935",
+                  "front": "UK (Citizenship/Writs) & GoI Act 1935",
+                  "cue": "UK: Parliament, Rule of Law, Writs, Single Citizenship",
+                  "back_en": "GoI Act 1935: Federal Scheme, Office of Governor, PSCs, Judiciary, Emergency Provisions. UK: Parliamentary Govt, Rule of Law, Single Citizenship, Cabinet, Prerogative Writs, Bicameralism, FPTP, CAG.",
+                  "back_hi": "1935 Act: Governor ka office, PSC, Emergency provisions. UK: Single Citizenship, Parliamentary system, Rule of Law, Writs, Bicameralism."
+                },
+                {
+                  "icon": "scale",
+                  "color": "emerald",
+                  "pyq": "USA",
+                  "front": "USA · FRs · Judicial Review · VP · Impeachment",
+                  "cue": "Independent Judiciary · Removal of SC/HC Judges · PIL",
+                  "back_en": "Borrowed from USA: Fundamental Rights, Independent Judiciary, Judicial Review, Impeachment of President, Removal of SC/HC Judges, Post of Vice-President, and PIL.",
+                  "back_hi": "USA se: Fundamental Rights, Judicial Review, Vice-President ki post, President ka Impeachment, SC/HC Judges ka removal."
+                },
+                {
+                  "icon": "globe",
+                  "color": "amber",
+                  "pyq": "Ireland",
+                  "front": "Ireland · DPSP · Pres Election · 12 RS",
+                  "cue": "Method of President's Election · 12 Nominated RS MPs",
+                  "back_en": "Borrowed from Ireland: Directive Principles (DPSP, Part IV), Method of Election of President, and Nomination of 12 members to Rajya Sabha by President.",
+                  "back_hi": "Ireland se: DPSP, President ke election ka tareeka, aur Rajya Sabha mein 12 members ka nomination."
+                }
+              ]
+            },
+            {
+              "id": "p18-e1-M1",
+              "type": "match",
+              "badge": "SPEED MATCH",
+              "pyq": "CGL 14×",
+              "prompt": "Match the constitutional feature to its source country:",
+              "pairs": [
+                {
+                  "left": "Single Citizenship & Writs",
+                  "right": "UK (Britain)"
+                },
+                {
+                  "left": "Vice-President & Judicial Review",
+                  "right": "USA"
+                },
+                {
+                  "left": "DPSP & 12 RS Nominations",
+                  "right": "Ireland"
+                },
+                {
+                  "left": "Office of Governor & PSCs",
+                  "right": "GoI Act 1935"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p18-ep2",
+          "short_title": "Ep 2 · Canada to Japan (7 Countries)",
+          "takeaway": "Canada: Strong Centre/Residuary/Gov Appt | Australia: Concurrent/Joint Sitting | Germany: FR Suspend | USSR: FDs/Justice | France: LEF | SA: Art 368/RS Poll | Japan: Law Proc.",
+          "cards": [
+            {
+              "id": "p18-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 16×",
+              "headline_en": "Tap all 3 tiles — Canada, Australia, Germany to Japan",
+              "headline_hi": "Teeno tiles tap karo — baaki 7 deshon ke Sources 100% lock!",
+              "tiles": [
+                {
+                  "icon": "globe",
+                  "color": "sky",
+                  "pyq": "Canada & Aus",
+                  "front": "Canada (Strong Centre) & Australia (108)",
+                  "cue": "Canada: Residuary, Gov Appt · Aus: Concurrent, Joint Sitting",
+                  "back_en": "Canada: Federation with strong Centre, Residuary Powers with Centre, Appointment of Governors by Centre, SC Advisory (143). Australia: Concurrent List, Joint Sitting (Art 108), Trade freedom, Preamble language.",
+                  "back_hi": "Canada: Strong Centre, Residuary powers, Governor ki appointment. Australia: Concurrent List, Joint Sitting (Art 108), Preamble ki bhasha."
+                },
+                {
+                  "icon": "shield",
+                  "color": "emerald",
+                  "pyq": "Ger, USSR, Fr",
+                  "front": "Germany · USSR · France",
+                  "cue": "Ger: FR Suspend · USSR: FDs & Justice · Fr: Republic + LEF",
+                  "back_en": "Weimar Germany: Suspension of FRs during Emergency. USSR: Fundamental Duties (51A) & Ideals of Justice (Social, Economic, Political). France: Republic & Liberty, Equality, Fraternity.",
+                  "back_hi": "Germany: Emergency mein FR suspend | USSR: Fundamental Duties & Justice | France: Republic + Liberty, Equality, Fraternity."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "SA & Japan",
+                  "front": "South Africa (Art 368) & Japan (Art 21)",
+                  "cue": "SA: Amendment + RS Election · Japan: Procedure Est. by Law",
+                  "back_en": "South Africa: Constitutional Amendment procedure (Art 368) & Election of Rajya Sabha members. Japan: 'Procedure Established by Law' (Art 21).",
+                  "back_hi": "South Africa: Art 368 Amendment & RS Election | Japan: Procedure Established by Law (Art 21)."
+                }
+              ]
+            },
+            {
+              "id": "p18-e2-TW1",
+              "type": "twin",
+              "badge": "TWIN KILLER",
+              "pyq": "SSC Trap",
+              "title": "Source Country Look-Alikes",
+              "rounds": [
+                {
+                  "q": "Office of Governor (1935) vs APPOINTMENT of Governor by Centre?",
+                  "left": "GoI Act 1935",
+                  "right": "Canada",
+                  "ans": 1,
+                  "why": "Office of Governor came from GoI Act 1935, while Appointment of State Governors by Centre came from Canada!"
+                },
+                {
+                  "q": "Emergency Provisions (1935) vs SUSPENSION of FRs during Emergency?",
+                  "left": "GoI Act 1935",
+                  "right": "Weimar Germany",
+                  "ans": 1,
+                  "why": "Emergency framework is from GoI Act 1935, while Suspension of FRs during Emergency is from Weimar Germany!"
+                }
+              ]
+            },
+            {
+              "id": "p18-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Joint Sitting of Parliament (Art 108) & Concurrent List were borrowed from:",
+                  "opts": [
+                    "Canada",
+                    "Australia",
+                    "USA",
+                    "South Africa"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "Election of Rajya Sabha members & Art 368 Amendment were borrowed from:",
+                  "opts": [
+                    "Ireland",
+                    "South Africa",
+                    "Canada",
+                    "France"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "'Procedure Established by Law' (Art 21) was borrowed from:",
+                  "opts": [
+                    "USA",
+                    "UK",
+                    "Japan",
+                    "Germany"
+                  ],
+                  "ans": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity-19",
+      "subject_slug": "polity",
+      "chapter_no": 19,
+      "title": "Noteworthy Points (Schedules, Languages & Landmark Amendments)",
+      "pages": "p. 247",
+      "page_start": 247,
+      "page_end": 247,
+      "cheat_sheet": [
+        {
+          "ep": 0,
+          "key": "Schedules 1–6 (TEARS O)",
+          "val": "1st: States & UTs | 2nd: Emoluments/Salaries (Pres, Gov, Speakers, Judges, CAG — NOT MPs!) | 3rd: Oaths (NOT Pres/VP/Gov — Art 60, 69, 159!) | 4th: RS Seats | 5th: Scheduled Areas (10 states) | 6th: Tribal Areas of AMTM (Assam, Meghalaya, Tripura, Mizoram — NO Manipur!)."
+        },
+        {
+          "ep": 0,
+          "key": "Schedules 7–12 (F OLD PM)",
+          "val": "7th: 3 Lists (Union 100, State 61, Concurrent 52) | 8th: 22 Languages | 9th: Land Reforms (1st CAA 1951; I.R. Coelho 2007 allows JR post-24 Apr 1973) | 10th: Anti-Defection (52nd CAA 1985) | 11th: Panchayats (73rd CAA, 29) | 12th: Municipalities (74th CAA, 18)."
+        },
+        {
+          "ep": 0,
+          "key": "8th Schedule (14 → 22 Languages)",
+          "val": "21st CAA (1967): +Sindhi (15) | 71st CAA (1992): +Konkani, Manipuri, Nepali (18) | 92nd CAA (2003): +Bodo, Dogri, Maithili, Santhali (22). 96th CAA (2011): Oriya → Odia. English & Rajasthani are NOT in 8th Schedule!"
+        },
+        {
+          "ep": 1,
+          "key": "Amendments 1st to 97th",
+          "val": "1st (1951): 9th Sch | 7th (1956): Linguistic States | 36th (1975): Sikkim 22nd State | 42nd (1976): Mini-Constitution | 44th (1978): Property→300A, Armed Rebellion | 52nd (1985): Anti-Defection | 61st (1988): Vote 21→18 | 69th (1991): NCT Delhi (239AA) | 86th (2002): 21A | 91st (2003): CoM ≤15% | 97th (2011): Co-ops."
+        },
+        {
+          "ep": 1,
+          "key": "Amendments 100th to 106th",
+          "val": "100th (2015): India-Bangladesh Land Boundary | 101st (2016): GST | 102nd (2018): NCBC (338B) | 103rd (2019): 10% EWS | 104th (2020): Ended Anglo-Indian seats, extended SC/ST 10 yrs | 105th (2021): States' OBC list power | 106th (2023): Nari Shakti Vandan (33% Women Reservation)."
+        },
+        {
+          "ep": 1,
+          "key": "Official/Classical Lang & Art 371",
+          "val": "Art 343: Official Language = Hindi in Devanagari script. 11 Classical Languages: Tamil (2004), Sanskrit (2005), Kannada/Telugu (2008), Malayalam (2013), Odia (2014) + Marathi, Pali, Prakrit, Assamese, Bengali (Oct 2024). Part XXI Art 371–371J: Special provisions (371A Nagaland, 371F Sikkim, 371G Mizoram, 371J Karnataka)."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "p19-ep1",
+          "short_title": "Ep 1 · 12 Schedules & 22 Languages",
+          "takeaway": "TEARS OF OLD PM | 6th = AMTM (NO Manipur!) | 3rd = Oaths (NO Pres/VP/Gov) | 8th Languages: 21st (Sindhi) → 71st (KMN) → 92nd (BDMS) = 22 (NO English!).",
+          "cards": [
+            {
+              "id": "p19-e1-L1",
+              "type": "learn",
+              "badge": "EP 1 · LEARN",
+              "pyq": "Asked 20×",
+              "headline_en": "Tap all 3 tiles — All 12 Schedules & 22 Languages",
+              "headline_hi": "Teeno tiles tap karo — 12 Schedules aur 22 Languages 100% lock!",
+              "tiles": [
+                {
+                  "icon": "book",
+                  "color": "sky",
+                  "pyq": "TEARS OF",
+                  "front": "Schedules 1–6 · 6th = AMTM",
+                  "cue": "1 States · 2 Pay · 3 Oaths · 4 RS · 5 Sch · 6 AMTM",
+                  "back_en": "1st: States/UTs | 2nd: Salaries (NOT MPs) | 3rd: Oaths (NOT President/VP/Governor!) | 4th: RS Seats | 5th: Scheduled Areas | 6th: Tribal Areas of AMTM (Assam, Meghalaya, Tripura, Mizoram — NO Manipur!).",
+                  "back_hi": "1: States | 2: Salaries | 3: Oaths (Pres/VP/Gov nahi!) | 4: RS seats | 5: Scheduled Areas | 6: AMTM (Assam, Meghalaya, Tripura, Mizoram — Manipur NAHI!)."
+                },
+                {
+                  "icon": "flag",
+                  "color": "emerald",
+                  "pyq": "OLD PM",
+                  "front": "Schedules 7–12 · 9th · 10th · 11th · 12th",
+                  "cue": "7 Lists · 8 Lang · 9 (1st) · 10 (52nd) · 11 (73rd) · 12 (74th)",
+                  "back_en": "7th: 3 Lists | 8th: 22 Languages | 9th: Land Reforms (1st CAA 1951; I.R. Coelho 2007 allows JR post-24 Apr 1973) | 10th: Anti-Defection (52nd CAA 1985) | 11th: Panchayats (73rd) | 12th: Municipalities (74th).",
+                  "back_hi": "7: 3 Lists | 8: 22 Languages | 9: 1st CAA (1951) | 10: Anti-Defection (52nd) | 11: Panchayats (73rd) | 12: Municipalities (74th)."
+                },
+                {
+                  "icon": "spark",
+                  "color": "amber",
+                  "pyq": "8th Schedule",
+                  "front": "14 → 22 Languages (21st · 71st · 92nd)",
+                  "cue": "Sindhi (21) · KMN (71) · BDMS (92) · NO English!",
+                  "back_en": "Originally 14 languages. 21st CAA (1967): +Sindhi (15). 71st CAA (1992): +Konkani, Manipuri, Nepali (18). 92nd CAA (2003): +Bodo, Dogri, Maithili, Santhali (22). 96th (2011): Oriya→Odia. English is NOT included!",
+                  "back_hi": "14 se 22: 21st (Sindhi) + 71st (Konkani, Manipuri, Nepali) + 92nd (Bodo, Dogri, Maithili, Santhali). English 8th Schedule mein NAHI hai!"
+                }
+              ]
+            },
+            {
+              "id": "p19-e1-OR1",
+              "type": "order",
+              "badge": "CHRONOLOGY SNAP",
+              "pyq": "CGL 12×",
+              "prompt": "Tap the 4 Schedule/Language Amendments in exact chronological order:",
+              "items": [
+                {
+                  "label": "1st CAA — Added 9th Schedule",
+                  "sub": "1951"
+                },
+                {
+                  "label": "21st CAA — Added Sindhi (15th lang)",
+                  "sub": "1967"
+                },
+                {
+                  "label": "52nd CAA — Added 10th Schedule",
+                  "sub": "1985"
+                },
+                {
+                  "label": "92nd CAA — Added BDMS (22 langs)",
+                  "sub": "2003"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p19-ep2",
+          "short_title": "Ep 2 · Landmark CAAs & Art 371",
+          "takeaway": "36th Sikkim | 61st Vote 18 | 69th NCT Delhi | 91st CoM 15% | 100th–106th CAAs (101 GST, 103 EWS, 106 Women 33%) | 11 Classical Languages | Art 371A–J.",
+          "cards": [
+            {
+              "id": "p19-e2-L1",
+              "type": "learn",
+              "badge": "EP 2 · LEARN",
+              "pyq": "Asked 18×",
+              "headline_en": "Tap all 3 tiles — Landmark Amendments & Art 371",
+              "headline_hi": "Teeno tiles tap karo — saare Landmark Amendments lock!",
+              "tiles": [
+                {
+                  "icon": "bolt",
+                  "color": "sky",
+                  "pyq": "36th–91st",
+                  "front": "36th · 61st · 69th · 86th · 91st CAAs",
+                  "cue": "Sikkim · Vote 18 · NCT Delhi · Art 21A · 15% Cap",
+                  "back_en": "36th (1975): Sikkim 22nd full state | 61st (1988): Voting age 21→18 | 69th (1991): NCT Delhi (Art 239AA) | 86th (2002): Art 21A + 51A(k) | 91st (2003): Council of Ministers capped at 15%.",
+                  "back_hi": "36th = Sikkim | 61st = Voting age 21→18 | 69th = NCT Delhi | 86th = Art 21A | 91st = Ministers ≤ 15%."
+                },
+                {
+                  "icon": "spark",
+                  "color": "emerald",
+                  "pyq": "100th–106th",
+                  "front": "100th to 106th CAAs (All 7!)",
+                  "cue": "100 Bang · 101 GST · 102 NCBC · 103 EWS · 104 Anglo · 105 OBC · 106 Women",
+                  "back_en": "100th: Bangladesh Land Boundary | 101st: GST | 102nd: NCBC (338B) | 103rd: 10% EWS | 104th: Ended 2 Anglo-Indian seats | 105th: States' OBC power | 106th (2023): Nari Shakti Vandan (33% Women Reservation).",
+                  "back_hi": "100=Bangladesh, 101=GST, 102=NCBC, 103=EWS 10%, 104=Anglo-Indian end, 105=State OBC list, 106=33% Women Reservation."
+                },
+                {
+                  "icon": "globe",
+                  "color": "amber",
+                  "pyq": "343 & 371",
+                  "front": "11 Classical Languages & Art 371A–J",
+                  "cue": "5 added Oct 2024 · 371A Nagaland · 371F Sikkim",
+                  "back_en": "Art 343: Hindi (Devanagari) = Union official language. 11 Classical Languages: Tamil, Sanskrit, Kannada, Telugu, Malayalam, Odia + Marathi, Pali, Prakrit, Assamese, Bengali (Oct 2024). Art 371A=Nagaland, 371F=Sikkim, 371G=Mizoram, 371J=Karnataka.",
+                  "back_hi": "Art 343 = Hindi (Devanagari). 11 Classical Languages (Oct 2024 mein Marathi, Pali, Prakrit, Assamese, Bengali jode). 371A=Nagaland, 371F=Sikkim, 371J=Karnataka."
+                }
+              ]
+            },
+            {
+              "id": "p19-e2-SW1",
+              "type": "swipe",
+              "badge": "MYTH OR FACT",
+              "pyq": "CGL #1 Trap",
+              "statement_en": "Manipur is one of the four North-Eastern states covered under the 6th Schedule of the Constitution.",
+              "statement_hi": "Kya Manipur 6th Schedule ke 4 North-Eastern states mein shamil hai?",
+              "answer": false,
+              "punch_en": "Classic SSC trap! The 6th Schedule covers ONLY AMTM — Assam, Meghalaya, Tripura, and Mizoram. Manipur is NOT in the 6th Schedule!",
+              "punch_hi": "Biggest trap! 6th Schedule mein sirf AMTM hain — Assam, Meghalaya, Tripura, Mizoram. Manipur NAHI hai!"
+            },
+            {
+              "id": "p19-e2-B1",
+              "type": "blitz",
+              "badge": "18s BOSS BLITZ",
+              "seconds": 18,
+              "questions": [
+                {
+                  "q": "Which Amendment made Delhi the National Capital Territory (Art 239AA)?",
+                  "opts": [
+                    "61st CAA",
+                    "69th CAA",
+                    "71st CAA",
+                    "91st CAA"
+                  ],
+                  "ans": 1
+                },
+                {
+                  "q": "Which Amendment is the Nari Shakti Vandan Adhiniyam (33% Women's Reservation)?",
+                  "opts": [
+                    "103rd CAA",
+                    "104th CAA",
+                    "105th CAA",
+                    "106th CAA"
+                  ],
+                  "ans": 3
+                },
+                {
+                  "q": "Which Amendment added Konkani, Manipuri, and Nepali to the 8th Schedule?",
+                  "opts": [
+                    "21st CAA",
+                    "71st CAA",
+                    "92nd CAA",
+                    "96th CAA"
+                  ],
+                  "ans": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

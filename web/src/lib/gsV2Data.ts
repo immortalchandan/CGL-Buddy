@@ -139,6 +139,7 @@ interface RawV2Batch {
 const GS_V2_BATCH_FILES: ReadonlyArray<string> = [
   './data/gs_v2_polity_batch1_ch1_to_5.json',
   './data/gs_v2_polity_batch2_ch6_to_12.json',
+  './data/gs_v2_polity_batch3_ch13_to_19.json',
 ];
 
 /** Recall stages: Day 0 -> Day 1 -> Day 3 -> Day 7 -> Day 21 */

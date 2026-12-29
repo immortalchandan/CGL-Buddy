@@ -1057,9 +1057,16 @@ export function GsEpisodePlayer({
               </div>
               <div className="divide-y rounded-xl border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
                 {sheetRows.map((row, i) => (
-                  <div key={i} className="px-3.5 py-2.5">
-                    <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>{row.key}</div>
-                    <div className="mt-0.5 text-[12.5px] leading-relaxed" style={{ color: 'var(--text)' }}>{row.val}</div>
+                  <div
+                    key={i}
+                    className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-4"
+                  >
+                    <div className="text-[12px] font-bold leading-snug" style={{ color: 'var(--accent)' }}>
+                      {row.key}
+                    </div>
+                    <div className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>
+                      {row.val}
+                    </div>
                   </div>
                 ))}
               </div>
