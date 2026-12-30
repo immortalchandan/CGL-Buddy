@@ -320,16 +320,44 @@ export function QuantPlanPage() {
                       >
                         Chapter Test
                       </button>
-                      {plan.activeChapter.topic === 'Algebra' && (
-                        <button
-                          type="button"
-                          onClick={() => navigate('/algebra-revision')}
-                          className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
-                        >
-                          Algebra Guide
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      )}
+                      {(() => {
+                        const chNum =
+                          {
+                            'Number System': 1,
+                            'LCM & HCF': 2,
+                            Percentage: 3,
+                            Ratio: 4,
+                            Proportion: 4,
+                            Age: 4,
+                            Partnership: 4,
+                            'Profit & Loss': 5,
+                            Discount: 6,
+                            'Time & Work': 7,
+                            'Pipe & Cistern': 7,
+                            'Simple Interest': 8,
+                            'Compound Interest': 9,
+                            'Mixture & Alligation': 10,
+                            'Time & Distance': 11,
+                            'Boat & Stream': 12,
+                            Train: 12,
+                            'Race & Circular Motion': 12,
+                            Geometry: 13,
+                            'Mensuration 2D & 3D': 14,
+                            'Co-ordinate Geometry': 15,
+                            Algebra: 16,
+                          }[plan.activeChapter.topic] ?? null;
+                        if (!chNum) return null;
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => navigate(`/maths-revision?ch=${chNum}`)}
+                            className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
+                          >
+                            Revision Guide
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        );
+                      })()}
                     </>
                   )}
                   {plan.paceDeltaDays < 0 && plan.activeChapter && (

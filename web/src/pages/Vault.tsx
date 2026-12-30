@@ -583,15 +583,15 @@ export function VaultPage() {
           >
             <div className="min-w-0">
               <div className="text-xs font-bold" style={{ color: 'var(--text)' }}>
-                Complete Algebra Revision Guide (14 Chapters)
+                Complete Maths Revision Guide (16 Chapters · 106 Sub-Topics)
               </div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                Worked examples · Rishtedaar Calculator · 20 Flashcards · 10-Q Formula Drill
+                Worked examples · Reciprocal &amp; Successive % Calcs · 52 Flashcards · 27-Q Drill
               </div>
             </div>
             <button
               type="button"
-              onClick={() => navigate('/algebra-revision')}
+              onClick={() => navigate('/maths-revision')}
               className="btn-cta inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
             >
               Open Guide
