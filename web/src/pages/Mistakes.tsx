@@ -323,7 +323,7 @@ export function MistakesPage() {
                     aria-label="Filter mistakes by subject"
                     value={subjFilter}
                     onChange={(e) => setSubjFilter(e.target.value)}
-                    className="input-studio px-3 py-1.5 text-xs"
+                    className="input-studio h-9 px-3 py-1 text-xs font-medium"
                   >
                     <option value="">All Subjects</option>
                     <option value="Quant">Quant</option>

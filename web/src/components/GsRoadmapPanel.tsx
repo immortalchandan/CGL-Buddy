@@ -754,7 +754,7 @@ export function GsRoadmapPanel() {
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold">Reels Feed</div>
               <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                546 Myth/Fact &amp; Twin cards
+                546 Myth &amp; Twin cards
               </div>
             </div>
           </div>

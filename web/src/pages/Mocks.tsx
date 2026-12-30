@@ -2642,7 +2642,7 @@ export function Mocks() {
                   setPerSubj(nextPer);
                   if (autoPace) setMinsPerSubj(Math.max(1, Math.ceil(nextPer * 0.6)));
                 }}
-                className="input-studio w-full px-3 py-2 text-xs"
+                className="input-studio h-10 w-full px-3 py-1.5 text-xs font-medium"
               >
                 {[10, 15, 20, 25, 30].map((n) => (
                   <option key={n} value={n}>{n} Qs / subject ({n * customSubjs.length} total)</option>
@@ -2678,7 +2678,7 @@ export function Mocks() {
                   setMinsPerSubj(Number(e.target.value));
                   setAutoPace(false);
                 }}
-                className="input-studio w-full px-3 py-2 text-xs"
+                className="input-studio h-10 w-full px-3 py-1.5 text-xs font-medium"
               >
                 {[6, 9, 10, 12, 15, 18, 20, 30].map((n) => (
                   <option key={n} value={n}>

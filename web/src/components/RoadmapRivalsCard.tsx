@@ -292,7 +292,10 @@ export function RoadmapRivalsCard({
                 </div>
 
                 {/* Progress Bar */}
-                <div className={`${compact ? 'h-1.5' : 'h-2'} w-full overflow-hidden rounded-full`} style={{ backgroundColor: 'var(--surface-2)' }}>
+                <div
+                  className={`${compact ? 'h-1.5' : 'h-2'} w-full overflow-hidden rounded-full`}
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--border-strong) 26%, var(--surface-2))' }}
+                >
                   <div
                     className="h-full rounded-full transition-[width] duration-300"
                     style={{

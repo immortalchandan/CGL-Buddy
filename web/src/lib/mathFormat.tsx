@@ -42,8 +42,8 @@ function findMatchingBrace(text: string, openIdx: number): number {
 }
 
 /** Converts LaTeX commands inside a math segment to clean Unicode + structural markers. */
-function normalizeLatexSymbols(raw: string): string {
-  return raw
+function normalizeLatexSymbols(raw: string, inLatex = false): string {
+  const out = raw
     .replace(/\\%/g, '%')
     // Replace multi-letter arrows/relations BEFORE \left / \right so \leftrightarrow is never mangled!
     .replace(/\\leftrightarrow\b/g, '↔')
@@ -133,8 +133,10 @@ function normalizeLatexSymbols(raw: string): string {
     .replace(/\\,|\\;|\\!/g, ' ')
     .replace(/\\quad\b/g, '  ')
     .replace(/\\\{/g, '{')
-    .replace(/\\\}/g, '}')
-    // Preserve minus as true Unicode minus inside LaTeX expressions
+    .replace(/\\\}/g, '}');
+  if (!inLatex) return out;
+  // Preserve minus as true Unicode minus ONLY inside $...$ LaTeX expressions (keeps English hyphens intact!)
+  return out
     .replace(/([0-9a-zA-Zπθ°%²³⁴⁵⁶⁷⁸⁹\)\]}])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1 − ')
     .replace(/(^|[=,(:\[{])\s*-\s*(?=[0-9a-zA-Zπθ√\(\[\\])/g, '$1−');
 }
@@ -144,7 +146,7 @@ function normalizeLatexSymbols(raw: string): string {
  * without mutating prose words, hyphenated terms, or URLs.
  */
 function normalizeMathSymbols(raw: string): string {
-  return normalizeLatexSymbols(raw)
+  return normalizeLatexSymbols(raw, false)
     .replace(/\bpi\b/g, 'π')
     .replace(/\btheta\b/g, 'θ')
     .replace(/\balpha\b/g, 'α')
@@ -781,7 +783,7 @@ export function renderMathText(input?: string | null): ReactNode {
     if (seg.isMath) {
       return (
         <span key={`lm-${idx}`} className="math-inline-latex">
-          {renderInlineNodes(normalizeLatexSymbols(seg.text), 0)}
+          {renderInlineNodes(normalizeLatexSymbols(seg.text, true), 0)}
         </span>
       );
     }
