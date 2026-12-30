@@ -127,10 +127,8 @@ export function Dashboard() {
       window.clearTimeout(t);
     };
   }, []);
-  const daysLeft = Math.max(
-    0,
-    Math.round((Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`)) / 86400000)
-  );
+  const rawDaysDiff = Date.parse(`${targetExamDate}T00:00:00Z`) - Date.parse(`${todayStr}T00:00:00Z`);
+  const daysLeft = Number.isFinite(rawDaysDiff) ? Math.max(0, Math.round(rawDaysDiff / 86400000)) : 0;
   const solvedToday = useMemo(
     () => computeTrueTodaySolved({ todaySolvedDate, todaySolvedCount, dailyActivity, solvedById }, todayStr),
     [todaySolvedDate, todaySolvedCount, dailyActivity, solvedById, todayStr]
@@ -181,7 +179,7 @@ export function Dashboard() {
     const qCount = heatmapDays.slice(-7).reduce((s, d) => s + d.count, 0);
     const focusMins = Array.from(weekSet).reduce((s, d) => s + (Number(focusedMinutesByDate[d]) || 0), 0);
     const mockCount = mockHistory.filter((m) => weekSet.has(String(m.date ?? '').slice(0, 10))).length;
-    const cutoffTs = Date.now() - 7 * 86400000;
+    const cutoffTs = Date.parse(`${getIstDateStr(-6)}T00:00:00+05:30`);
     let wkTot = 0;
     let wkOk = 0;
     for (const rec of Object.values(solvedById)) {
@@ -301,29 +299,32 @@ export function Dashboard() {
             title: `Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`,
             meta: `${qPlan.currentWeeklyDue.chapters.join(', ')} · 25 type-balanced Qs`,
             done: Boolean(qPlan.currentWeeklyDue.doneDate),
-            cta: 'Start Test',
+            cta: qPlan.currentWeeklyDue.doneDate ? 'Retake' : 'Start Test',
             to: `/mocks?tab=chapter&weekly=1&prefix=${encodeURIComponent(qPlan.currentWeeklyDue.testIdPrefix)}&title=${encodeURIComponent(`Weekly Quant Test · Week ${qPlan.currentWeeklyDue.week}`)}&chapters=${encodeURIComponent(qPlan.currentWeeklyDue.chapters.join('||'))}&autostart=1`,
           },
         ]
       : []),
     ...(mocksUnlocked
-      ? [
-          {
-            title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
-            meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
-            done: mockHistory.some(
-              (m) =>
-                String(m.date ?? '').slice(0, 10) === todayStr &&
-                !String(m.id ?? '').startsWith('CHTEST-') &&
-                !String(m.id ?? '').startsWith('RECOVERY-') &&
-                !String(m.id ?? '').startsWith('WKTST-') &&
-                !String(m.id ?? '').startsWith('PHTST-') &&
-                !String(m.id ?? '').startsWith('DAILY-CUM-')
-            ),
-            cta: 'Start Mock',
-            to: '/mocks',
-          },
-        ]
+      ? (() => {
+          const todayMockDone = mockHistory.some(
+            (m) =>
+              String(m.date ?? '').slice(0, 10) === todayStr &&
+              !String(m.id ?? '').startsWith('CHTEST-') &&
+              !String(m.id ?? '').startsWith('RECOVERY-') &&
+              !String(m.id ?? '').startsWith('WKTST-') &&
+              !String(m.id ?? '').startsWith('PHTST-') &&
+              !String(m.id ?? '').startsWith('DAILY-CUM-')
+          );
+          return [
+            {
+              title: `Daily Ranked Paper (${tierMode === 'T2' ? 'Tier-2' : 'Tier-1'})`,
+              meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
+              done: todayMockDone,
+              cta: todayMockDone ? 'Retake' : 'Start Mock',
+              to: '/mocks',
+            },
+          ];
+        })()
       : []),
     ...(srsDueCount >= 3
       ? [
@@ -383,7 +384,7 @@ export function Dashboard() {
   const dashOffset = circ * (1 - targetPct / 100);
 
   return (
-    <div className="page-enter space-y-5">
+    <div className="page-enter space-y-3.5 sm:space-y-5">
       {/* Calm Editorial Greeting Header (single readiness line, zero pill clutter) */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -409,13 +410,13 @@ export function Dashboard() {
                     if (e.key === 'Escape') setEditingDate(false);
                     else if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
                   }}
-                  className="input-studio mr-1.5 px-2 py-0.5 text-xs tabular-nums"
+                  className="input-studio mr-1.5 px-2 py-0.5 text-base sm:text-xs tabular-nums"
                 />
               ) : (
                 <button
                   type="button"
                   onClick={() => setEditingDate(true)}
-                  className="inline-flex min-h-[36px] items-center rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)] lg:min-h-0"
+                  className="inline-flex min-h-[40px] items-center rounded px-0.5 font-semibold underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--accent)] lg:min-h-0"
                   style={{ color: 'var(--text)' }}
                   title={`Target date: ${targetExamDate} (click to edit)`}
                 >
@@ -454,11 +455,12 @@ export function Dashboard() {
             onClick={() => void forceRefreshApp()}
             title="Refresh app & pull latest updates"
             aria-label="Refresh app"
-            className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-full lg:h-8 lg:w-8"
+            className="btn-subtle inline-flex h-10 w-10 items-center justify-center rounded-full lg:h-8 lg:w-8"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <div
+            role="img"
             className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 sm:inline-flex"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             title="Last 7 days practice rhythm"
@@ -480,18 +482,18 @@ export function Dashboard() {
       </div>
 
       {/* Dismissible First-Run Orientation Banner (auto-hides once user solves 5 Quant Qs or 5 GS cards) */}
-      {totalSolved < 5 && gsDailyCards < 5 && !hasMock && !tipDismissed && (
+      {totalSolved < 5 && gsDailyCards < 5 && !hasMock && !tipDismissed && !savedMock && (
         <div
           className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-[13px]"
           style={{ backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)' }}
         >
           <span>
-            <strong>New here?</strong> Start with the highlighted step below — scores and analytics fill in automatically.
+            <strong>New here?</strong> Start below. Scores update automatically.
           </span>
           <button
             type="button"
             onClick={dismissTip}
-            className="btn-subtle min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0 lg:py-1"
+            className="btn-subtle min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0 lg:py-1"
           >
             Got it
           </button>
@@ -505,14 +507,15 @@ export function Dashboard() {
           {/* Active In-Progress Mock Banner */}
           {savedMock && (
             <section
+              aria-label="Unfinished mock saved"
               className="studio-card flex flex-wrap items-center justify-between gap-3 border px-4 py-3 text-xs"
               style={{ borderColor: 'var(--warning-border)', backgroundColor: 'var(--warning-bg)' }}
             >
               <div className="min-w-0 flex-1">
-                <div className="font-semibold" style={{ color: 'var(--warning)' }}>
+                <h2 className="text-xs font-semibold" style={{ color: 'var(--warning)' }}>
                   Unfinished Mock Saved
-                </div>
-                <div className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-snug">
+                </h2>
+                <div className="mt-0.5 truncate text-[13px] font-bold leading-snug">
                   {savedMock.paper.title}
                 </div>
                 <div className="tabular-nums mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -532,14 +535,14 @@ export function Dashboard() {
                     setSavedMock(null);
                     emitToast('Saved mock discarded', 'info');
                   }}
-                  className="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                  className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                 >
                   Discard
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/mocks')}
-                  className="btn-cta inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                  className="btn-cta inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
                 >
                   <Play className="h-3 w-3" aria-hidden="true" />
                   Resume
@@ -551,7 +554,8 @@ export function Dashboard() {
           {/* Recommended Next Step / Continue Focus Card */}
           <section
             data-spotlight
-            className="studio-card hero-surface hero-sheen studio-spotlight relative overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7"
+            aria-label="Recommended next study step"
+            className="studio-card hero-surface studio-spotlight relative overflow-hidden p-4 pl-5 sm:p-6 sm:pl-7"
           >
             <span
               className="pointer-events-none absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full"
@@ -615,7 +619,8 @@ export function Dashboard() {
                     navigate('/mocks');
                   }
                 }}
-                className="btn-cta group inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center"
+                className={`${savedMock ? 'btn-subtle' : 'btn-cta'} group inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 text-sm font-semibold sm:self-center`}
+                style={savedMock ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' } : undefined}
               >
                 {chapterResume ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
                 {chapterResume
@@ -647,7 +652,7 @@ export function Dashboard() {
 
           {/* Unified Today's Study Plan (synced directly to Quant Mastery Roadmap) */}
           <section className="studio-card overflow-hidden">
-            <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
+            <div className="px-4 pt-4 pb-3.5 sm:px-6 sm:pt-6 sm:pb-4">
               <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <h2 className="text-[15.5px] font-bold tracking-tight">Today&apos;s Study Plan</h2>
@@ -660,7 +665,7 @@ export function Dashboard() {
                     type="button"
                     aria-pressed={balancedPlan}
                     onClick={toggleBalancedPlan}
-                    className="btn-subtle rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
+                    className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-2.5 text-xs font-semibold"
                     style={
                       balancedPlan
                         ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }
@@ -673,7 +678,7 @@ export function Dashboard() {
                   <button
                     type="button"
                     onClick={() => navigate('/quant-plan')}
-                    className="btn-subtle inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold lg:min-h-0"
+                    className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] shrink-0 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold"
                   >
                     Roadmap
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -681,7 +686,15 @@ export function Dashboard() {
                 </div>
               </div>
 
-              <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div
+                role="progressbar"
+                aria-valuenow={progressPct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Daily study plan completion"
+                className="h-1 w-full overflow-hidden rounded-full"
+                style={{ backgroundColor: 'var(--surface-2)' }}
+              >
                 <div
                   className="bar-grow-x h-full rounded-full transition-[width] duration-500"
                   style={{ width: `${progressPct}%`, backgroundColor: 'var(--accent)' }}
@@ -692,13 +705,11 @@ export function Dashboard() {
             <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
               {steps.map((s) => {
                 return (
-                  <div
+                  <button
                     key={s.title}
+                    type="button"
                     onClick={() => navigate(s.to)}
-                    className="flex cursor-pointer items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
-                    style={{
-                      backgroundColor: s.done ? 'var(--success-bg)' : undefined,
-                    }}
+                    className={`flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] sm:px-6 ${s.done ? 'bg-[var(--success-bg)]' : ''}`}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3">
                       <span
@@ -720,7 +731,15 @@ export function Dashboard() {
                           {s.meta}
                         </div>
                         {'progressPct' in s && typeof s.progressPct === 'number' && (
-                          <div className="mt-1.5 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                          <div
+                            role="progressbar"
+                            aria-valuenow={Math.round(s.progressPct)}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-label={`${s.title} progress`}
+                            className="mt-1.5 h-[3px] w-full max-w-[220px] overflow-hidden rounded-full"
+                            style={{ backgroundColor: 'var(--surface-2)' }}
+                          >
                             <div
                               className="h-full rounded-full transition-[width] duration-500"
                               style={{ width: `${s.progressPct}%`, backgroundColor: s.done ? 'var(--success)' : 'var(--accent)' }}
@@ -729,17 +748,10 @@ export function Dashboard() {
                         )}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate(s.to);
-                      }}
-                      className="btn-subtle min-h-[36px] shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold lg:min-h-0"
-                    >
+                    <span className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] shrink-0 items-center rounded-lg px-3 text-xs font-semibold">
                       {s.cta}
-                    </button>
-                  </div>
+                    </span>
+                  </button>
                 );
               })}
             </div>
@@ -748,8 +760,8 @@ export function Dashboard() {
             <button
               type="button"
               onClick={() => navigate('/quant-plan')}
-              className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 text-left text-[11.5px] transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
-              style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}
+              className="flex min-h-[40px] w-full flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 text-left text-[11.5px] transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span className="tabular-nums">
                 <strong style={{ color: 'var(--text)' }}>Rank {qPlan.rank.level} · {qPlan.rank.title}</strong>
@@ -766,7 +778,7 @@ export function Dashboard() {
 
           {/* Balanced Architectural 4-Up KPI Strip (eliminates empty left-column void on desktop) */}
           <section className="studio-card grid grid-cols-2 overflow-hidden xl:grid-cols-4">
-            <div className="border-b border-r p-4 xl:border-b-0" style={{ borderColor: 'var(--border)' }}>
+            <div className="border-b border-r p-3.5 sm:p-4 xl:border-b-0" style={{ borderColor: 'var(--border)' }}>
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Questions solved
               </div>
@@ -777,7 +789,7 @@ export function Dashboard() {
                 {accuracy}% accuracy
               </div>
             </div>
-            <div className="border-b p-4 xl:border-b-0 xl:border-r" style={{ borderColor: 'var(--border)' }}>
+            <div className="border-b p-3.5 sm:p-4 xl:border-b-0 xl:border-r" style={{ borderColor: 'var(--border)' }}>
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Avg solve speed
               </div>
@@ -786,7 +798,7 @@ export function Dashboard() {
                 Target ≤36s / Q
               </div>
             </div>
-            <div className="border-r p-4" style={{ borderColor: 'var(--border)' }}>
+            <div className="border-r p-3.5 sm:p-4" style={{ borderColor: 'var(--border)' }}>
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                 <div className="whitespace-nowrap text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                   Tier-2 est.
@@ -807,17 +819,31 @@ export function Dashboard() {
                   >
                     <input
                       type="number"
+                      inputMode="numeric"
                       min={200}
                       max={390}
                       autoFocus
                       value={goalDraft}
                       onChange={(e) => setGoalDraft(e.target.value)}
-                      onBlur={() => setEditingGoal(false)}
+                      onBlur={() => {
+                        const val = Number(goalDraft);
+                        if (goalDraft.trim() !== '' && !Number.isNaN(val)) {
+                          const clamped = Math.max(200, Math.min(390, Math.round(val)));
+                          if (clamped !== targetTier2Cutoff) {
+                            setTargetTier2Cutoff(clamped);
+                            emitToast(`Tier-2 cutoff goal set to ${clamped}`, 'success');
+                          }
+                        }
+                        setEditingGoal(false);
+                      }}
                       onKeyDown={(e) => {
-                        if (e.key === 'Escape') setEditingGoal(false);
+                        if (e.key === 'Escape') {
+                          setGoalDraft(String(targetTier2Cutoff));
+                          setEditingGoal(false);
+                        }
                       }}
                       aria-label="Target Tier-2 cutoff"
-                      className="input-studio w-14 px-1.5 py-0.5 text-xs tabular-nums"
+                      className="input-studio w-16 sm:w-14 px-1.5 py-0.5 text-base sm:text-xs tabular-nums"
                     />
                   </form>
                 ) : (
@@ -827,7 +853,7 @@ export function Dashboard() {
                       setGoalDraft(String(targetTier2Cutoff));
                       setEditingGoal(true);
                     }}
-                    className="inline-flex min-h-[36px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-0"
+                    className="inline-flex min-h-[40px] items-center whitespace-nowrap text-[11px] font-semibold hover:underline lg:min-h-0"
                     style={{ color: 'var(--accent)' }}
                   >
                     Goal {targetTier2Cutoff}
@@ -851,7 +877,15 @@ export function Dashboard() {
                   </span>
                 )}
               </div>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div
+                role="progressbar"
+                aria-valuenow={hasMock ? Math.min(100, Math.round((projectedTier2 / Math.max(1, targetTier2Cutoff)) * 100)) : 0}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Tier-2 score progress toward goal"
+                className="mt-2 h-1 w-full overflow-hidden rounded-full"
+                style={{ backgroundColor: 'var(--surface-2)' }}
+              >
                 <div
                   className="h-full rounded-full transition-[width]"
                   style={{
@@ -870,7 +904,7 @@ export function Dashboard() {
                     : `Unlocks at ${Math.ceil(qPlan.totalChapters * 0.5)}/${qPlan.totalChapters} ch`}
               </div>
             </div>
-            <div className="p-4">
+            <div className="p-3.5 sm:p-4">
               <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 Quant chapters
               </div>
@@ -914,7 +948,15 @@ export function Dashboard() {
                     : 'All 509 pages completed!'}
               </div>
             </button>
-            <div className="h-1 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+            <div
+              role="progressbar"
+              aria-valuenow={Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100))}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="GS daily cards progress"
+              className="h-1 w-full overflow-hidden rounded-full"
+              style={{ backgroundColor: 'var(--surface-2)' }}
+            >
               <div
                 className="h-full rounded-full transition-[width] duration-300"
                 style={{ width: `${Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100))}%`, backgroundColor: 'var(--accent)' }}
@@ -924,7 +966,7 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => navigate('/gs-plan?mode=rescue')}
-                className="btn-subtle inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg text-xs font-semibold lg:h-8 lg:min-h-0"
+                className="btn-subtle inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg text-xs font-semibold lg:h-8 lg:min-h-0"
               >
                 <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                 2-Min Rescue
@@ -932,7 +974,7 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => navigate('/gs-plan?mode=reels')}
-                className="btn-subtle min-h-[36px] rounded-lg px-3 text-xs font-semibold lg:h-8 lg:min-h-0"
+                className="btn-subtle min-h-[40px] rounded-lg px-3 text-xs font-semibold lg:h-8 lg:min-h-0"
               >
                 Reels
               </button>
@@ -981,19 +1023,20 @@ export function Dashboard() {
                   transform="rotate(-90 22 22)"
                   className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
                 />
-                <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)">
+                <text x="22" y="25.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text)" className="font-display tabular-nums">
                   <CountUp value={targetPct} suffix="%" />
                 </text>
               </svg>
+              <span className="sr-only">{targetPct}% of daily goal complete</span>
             </div>
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span>{activeHeatDay ? `${activeHeatDay.date}: ${activeHeatDay.count} Qs` : 'Last 14 days'}</span>
                 <span>{heatmapDays.reduce((s, d) => s + d.count, 0)} Qs</span>
               </div>
-              <div className="grid grid-cols-14 gap-1" role="group" aria-label="14-day practice activity heatmap">
+              <div className="grid grid-cols-7 gap-1.5 sm:grid-cols-14 sm:gap-1" role="group" aria-label="14-day practice activity heatmap">
                 {heatmapDays.map((d) => {
-                  const ratio = d.count === 0 ? 0 : Math.max(0.24, Math.min(1, d.count / maxDayCount));
+                  const ratio = d.count === 0 ? 0 : Math.max(0.32, Math.min(1, d.count / maxDayCount));
                   const selected = selectedHeatDate === d.date;
                   return (
                     <button
@@ -1007,17 +1050,17 @@ export function Dashboard() {
                       onFocus={() => setHoverHeatDay(d)}
                       onBlur={() => setHoverHeatDay(null)}
                       onClick={() => setSelectedHeatDate((prev) => (prev === d.date ? null : d.date))}
-                      className="h-7 rounded-[5px] transition-transform hover:scale-110 sm:h-4"
+                      className="h-9 rounded-[5px] transition-transform hover:scale-110 sm:h-6 lg:h-4"
                       style={{
                         backgroundColor: d.count === 0 ? 'var(--surface-2)' : 'var(--accent)',
                         opacity: d.count === 0 ? 1 : ratio,
-                        boxShadow: selected ? '0 0 0 2px var(--text)' : 'none',
+                        boxShadow: selected ? '0 0 0 1px var(--surface), 0 0 0 2.5px var(--accent)' : 'none',
                       }}
                     />
                   );
                 })}
               </div>
-              <div className="mt-1 flex items-center justify-between text-xs" style={{ color: 'var(--text-muted)' }}>
+              <div className="mt-1.5 flex items-center justify-between text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 <span>14d ago</span>
                 <span>Today</span>
               </div>

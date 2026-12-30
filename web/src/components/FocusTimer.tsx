@@ -32,7 +32,9 @@ export function FocusTimer() {
   const [secsLeft, setSecsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const endAtRef = useRef<number | null>(null);
+  const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => {
     if (!open) return;
@@ -40,7 +42,10 @@ export function FocusTimer() {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
@@ -84,6 +89,7 @@ export function FocusTimer() {
     setSecsLeft(preset * 60);
     addFocusedMinutes(preset);
     playFocusChime();
+    setAnnouncement(`${preset} minute focus session completed and logged.`);
     emitToast(`${preset}m focus session logged`, 'success');
   }, [running, secsLeft, preset, addFocusedMinutes]);
 
@@ -116,14 +122,17 @@ export function FocusTimer() {
 
   return (
     <div ref={wrapRef} className="relative shrink-0">
+      <span className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="btn-subtle inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold tabular-nums sm:h-10 sm:w-10 lg:h-8 lg:w-8 xl:w-auto xl:min-w-[68px] xl:px-2.5"
-        aria-label="Focus timer"
+        className={`btn-subtle inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold tabular-nums xl:h-8 xl:min-h-0 ${running ? 'w-auto min-w-[76px] px-2.5' : 'w-10 xl:w-auto xl:min-w-[68px] xl:px-2.5'}`}
+        aria-label={running ? `Focus timer: ${mm}:${ss} remaining` : 'Focus timer'}
         aria-expanded={open}
+        aria-controls="focus-timer-popover"
         title="Pomodoro focus timer"
-        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)', width: 'auto', minWidth: '76px', paddingInline: '0.625rem' } : undefined}
+        style={running ? { color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', borderColor: 'var(--border-strong)' } : undefined}
       >
         {running && (
           <span
@@ -140,25 +149,33 @@ export function FocusTimer() {
 
       {open && (
         <div
-          className="reveal-pop topbar-glass absolute right-0 top-11 z-40 w-56 space-y-3 rounded-[16px] border p-3.5 text-xs shadow-xl"
+          id="focus-timer-popover"
+          className="reveal-pop topbar-glass absolute right-0 top-full mt-2 z-40 w-56 space-y-3 rounded-[16px] border p-3.5 text-xs shadow-xl"
           style={{ borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-hover)' }}
           role="dialog"
           aria-label="Focus timer controls"
         >
           <div className="flex items-center justify-between">
             <span className="font-semibold">Focus timer</span>
-            <div className="inline-flex rounded-md border p-0.5" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+            <div
+              role="group"
+              aria-label="Timer duration"
+              className="inline-flex rounded-md border p-0.5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            >
               {([15, 25, 50] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
+                  aria-pressed={preset === m}
                   onClick={() => {
                     endAtRef.current = null;
                     setRunning(false);
                     setPreset(m);
                     setSecsLeft(m * 60);
+                    setAnnouncement(`Timer set to ${m} minutes.`);
                   }}
-                  className="min-h-[36px] rounded px-2.5 py-1 text-[11px] font-semibold xl:min-h-0 xl:px-2 xl:py-0.5"
+                  className="min-h-[40px] rounded px-2.5 py-1 text-[11px] font-semibold xl:min-h-[28px] xl:px-2 xl:py-0.5"
                   style={{
                     backgroundColor: preset === m ? 'var(--surface)' : 'transparent',
                     color: preset === m ? 'var(--text)' : 'var(--text-secondary)',
@@ -187,7 +204,7 @@ export function FocusTimer() {
                 className="transition-[stroke-dashoffset] duration-700 ease-linear motion-reduce:transition-none"
               />
             </svg>
-            <div className="font-display tabular-nums text-[22px] font-bold tracking-tight">
+            <div role="timer" aria-live="off" className="font-display tabular-nums text-[22px] font-bold tracking-tight">
               {mm}:{ss}
             </div>
           </div>
@@ -195,8 +212,14 @@ export function FocusTimer() {
           <div className="flex items-center justify-center gap-2">
             <button
               type="button"
-              onClick={() => setRunning((r) => !r)}
-              className="btn-cta inline-flex min-h-[36px] items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold xl:min-h-0"
+              onClick={() =>
+                setRunning((r) => {
+                  const next = !r;
+                  setAnnouncement(next ? `Focus timer started for ${mm} minutes ${ss} seconds.` : 'Focus timer paused.');
+                  return next;
+                })
+              }
+              className="btn-cta inline-flex min-h-[40px] items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-semibold xl:min-h-[32px]"
             >
               {running ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
               {running ? 'Pause' : 'Start'}
@@ -207,8 +230,9 @@ export function FocusTimer() {
                 endAtRef.current = null;
                 setRunning(false);
                 setSecsLeft(preset * 60);
+                setAnnouncement(`Focus timer reset to ${preset} minutes.`);
               }}
-              className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg xl:h-7 xl:w-7"
+              className="btn-subtle inline-flex h-10 w-10 items-center justify-center rounded-lg xl:h-8 xl:w-8"
               aria-label="Reset timer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

@@ -16,13 +16,18 @@ export function CountUp({
   suffix = '',
   locale = false,
 }: CountUpProps) {
-  const [display, setDisplay] = useState(value);
-  const prevRef = useRef<number>(0);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const [display, setDisplay] = useState(() =>
+    prefersReduced || !Number.isFinite(value) ? value : 0
+  );
+  const prevRef = useRef<number>(prefersReduced || !Number.isFinite(value) ? value : 0);
 
   useEffect(() => {
     const reduce =
       typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
     if (reduce || !Number.isFinite(value)) {
       prevRef.current = value;
       setDisplay(value);
@@ -39,6 +44,7 @@ export function CountUp({
       const t = Math.min(1, (now - start) / duration);
       const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
       const cur = from + (to - from) * eased;
+      prevRef.current = cur;
       setDisplay(cur);
       if (t < 1) {
         raf = requestAnimationFrame(tick);
