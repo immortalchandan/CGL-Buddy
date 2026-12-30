@@ -616,17 +616,30 @@ export function PracticePage() {
     }
   }
 
-  // Deep-link launcher: #/practice?subject=Quant&topic=Percentage&book=aditya&pattern=Type%20I...
+  // Deep-link launcher: #/practice?subject=GS or #/practice?subject=Quant&topic=Percentage&book=aditya&pattern=Type%20I...
   useEffect(() => {
-    const sParam = searchParams.get('subject') as PracticeSubject | null;
+    const rawSubj = searchParams.get('subject');
     const tParam = searchParams.get('topic');
     const bParam = searchParams.get('book') as QuantBook | null;
     const pParam = searchParams.get('pattern') || '';
-    const key = `${sParam ?? ''}|${tParam ?? ''}|${bParam ?? ''}|${pParam}`;
-    if (!tParam || deepLinkHandledRef.current === key) return;
+    if (!rawSubj && !tParam) {
+      deepLinkHandledRef.current = '';
+      return;
+    }
+    const key = `${rawSubj ?? ''}|${tParam ?? ''}|${bParam ?? ''}|${pParam}`;
+    if (deepLinkHandledRef.current === key) return;
     deepLinkHandledRef.current = key;
+    const sLow = String(rawSubj ?? '').trim().toLowerCase();
     const targetSubj: PracticeSubject =
-      sParam && ['Quant', 'Reasoning', 'English', 'GS', 'Computer'].includes(sParam) ? sParam : 'Quant';
+      sLow === 'reasoning'
+        ? 'Reasoning'
+        : sLow === 'english'
+          ? 'English'
+          : sLow === 'gs' || sLow === 'ga' || sLow === 'general awareness'
+            ? 'GS'
+            : sLow === 'computer'
+              ? 'Computer'
+              : 'Quant';
     const effectiveBook: QuantBook | undefined =
       targetSubj === 'Quant'
         ? bParam === 'pinnacle' || bParam === 'aditya' || bParam === 'pyq2526'
@@ -640,6 +653,15 @@ export function PracticePage() {
       setQuantBook(effectiveBook);
     }
     setSearchParams({}, { replace: true });
+    if (!tParam) {
+      setChapterQuery('');
+      setMasteryFilter('all');
+      setShowAllChapters(false);
+      setPendingChapter(null);
+      setActive(false);
+      setSummaryOpen(false);
+      return;
+    }
     if (targetSubj === 'Quant' && effectiveBook) {
       launchQuantBookChapter(tParam, effectiveBook, pParam, !pParam, Boolean(pParam));
     } else {
@@ -2203,8 +2225,12 @@ export function PracticePage() {
       >
         {SUBJECTS.map((s) => {
           const solved = Object.entries(solvedById).filter(([id, r]) => {
-            const subj = String(r?.subject ?? '').toLowerCase();
-            if (subj !== (s.id === 'GS' ? 'gs' : s.id.toLowerCase())) return false;
+            const subj = String(r?.subject ?? '').trim().toLowerCase();
+            if (s.id === 'GS') {
+              if (subj !== 'gs' && subj !== 'ga' && subj !== 'general awareness') return false;
+            } else if (subj !== s.id.toLowerCase()) {
+              return false;
+            }
             if (s.id === 'Quant') {
               if (quantBook === 'pyq2526') return id.startsWith('PYQ2526-');
               if (quantBook === 'pinnacle') return id.startsWith('pin_');

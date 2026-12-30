@@ -142,10 +142,10 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
   }) => {
     const p = new URLSearchParams({
       tab: 'chapter',
-      subject: 'Quant',
-      bundle: opts.chapters.join(','),
-      title: opts.title,
+      weekly: '1',
       prefix: opts.prefix,
+      title: opts.title,
+      chapters: opts.chapters.join('||'),
       autostart: '1',
     });
     navigate(`/mocks?${p.toString()}`);

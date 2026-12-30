@@ -81,7 +81,7 @@ export function TypeSrsPanel({ typeSrs, launching, onStartDue, onReviseType }: T
               type="button"
               disabled={launching || summary.due.length === 0}
               onClick={() => onStartDue(15)}
-              className="btn-cta min-h-[40px] px-3.5 py-2 text-xs disabled:opacity-45"
+              className="btn-cta inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold disabled:opacity-45"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
               {launching ? 'Loading…' : `Revise Due (${Math.min(15, summary.due.length)})`}

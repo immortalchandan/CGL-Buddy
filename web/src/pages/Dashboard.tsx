@@ -247,6 +247,16 @@ export function Dashboard() {
     }
   }, [qPlan.activeChapter?.topic, qPlan.allChapters]);
 
+  const todayStartTs = new Date(`${todayStr}T00:00:00+05:30`).getTime();
+  const reasoningToday = Object.values(solvedById).filter(
+    (r) => String(r?.subject ?? '').trim().toLowerCase() === 'reasoning' && Number(r?.ts) >= todayStartTs
+  ).length;
+  const gsPyqToday = Object.values(solvedById).filter((r) => {
+    const subj = String(r?.subject ?? '').trim().toLowerCase();
+    return (subj === 'gs' || subj === 'ga' || subj === 'general awareness') && Number(r?.ts) >= todayStartTs;
+  }).length;
+  const owsDoneToday = Object.values(owsProgress ?? {}).filter((r) => r?.lastDate === todayStr).length;
+
   const steps = [
     ...(qPlan.activeChapter
       ? [
@@ -270,7 +280,7 @@ export function Dashboard() {
             done: arenaDoneToday,
             cta: arenaDoneToday ? 'Leaderboard' : 'Compete',
             to: arenaDoneToday
-              ? '/mocks?tab=chapter'
+              ? '/mocks?tab=chapter&focus=arena'
               : `/mocks?tab=chapter&arena=1&chapters=${encodeURIComponent(quantMasteredList.join('||'))}&autostart=1`,
           },
         ]
@@ -321,7 +331,7 @@ export function Dashboard() {
               meta: tierMode === 'T2' ? '150 Qs · Official Tier-2 timing' : '100 Qs · 4×15m Tier-1 timing',
               done: todayMockDone,
               cta: todayMockDone ? 'Retake' : 'Start Mock',
-              to: '/mocks',
+              to: '/mocks?tab=daily',
             },
           ];
         })()
@@ -333,18 +343,42 @@ export function Dashboard() {
             meta: 'Timed recall of studied Quant patterns to lock 36s speed',
             done: false,
             cta: 'Drill',
-            to: '/mocks?tab=chapter',
+            to: '/mocks?tab=chapter&focus=srs',
           },
         ]
       : []),
-    ...(dueShadows > 0 || dueOws > 0
+    {
+      title: 'GS · 2-Min Rescue',
+      meta: `${gsDailyCards}/${GS_DAILY_MICRO_GOAL} cards today · Fatman 2026 SRS`,
+      progressPct: Math.min(100, Math.round((gsDailyCards / GS_DAILY_MICRO_GOAL) * 100)),
+      done: gsDailyCards >= GS_DAILY_MICRO_GOAL,
+      cta: gsDailyCards >= GS_DAILY_MICRO_GOAL ? 'More' : 'Rescue',
+      to: '/gs-plan?mode=rescue',
+    },
+    ...(dueShadows > 0
       ? [
           {
-            title: 'Revise Due Mistakes & OWS',
-            meta: `${dueShadows} mistake${dueShadows === 1 ? '' : 's'} due · ${dueOws} OWS due`,
+            title: 'Revise Due Mistakes',
+            meta: `${dueShadows} mistake${dueShadows === 1 ? '' : 's'} due · spaced repetition vault`,
             done: false,
             cta: 'Revise',
-            to: dueShadows > 0 ? '/mistakes' : '/ows',
+            to: '/mistakes',
+          },
+        ]
+      : []),
+    ...(dueOws > 0 || balancedPlan
+      ? [
+          {
+            title: 'English · Vocab & OWS',
+            meta:
+              dueOws > 0
+                ? balancedPlan
+                  ? `${dueOws} due · ${owsDoneToday}/20 recall cards today`
+                  : `${dueOws} OWS due · Blackbook recall`
+                : `${owsDoneToday}/20 OWS recall cards today`,
+            done: balancedPlan ? owsDoneToday >= 20 : false,
+            cta: 'Open OWS',
+            to: '/ows',
           },
         ]
       : []),
@@ -352,22 +386,15 @@ export function Dashboard() {
       ? [
           {
             title: 'Reasoning · Light Touch',
-            meta: '25 Qs to keep pattern speed sharp',
-            done: Object.values(solvedById).filter((r) => r?.subject === 'Reasoning' && Number(r?.ts) >= new Date(`${todayStr}T00:00:00+05:30`).getTime()).length >= 25,
+            meta: `${reasoningToday}/25 Qs to keep pattern speed sharp`,
+            done: reasoningToday >= 25,
             cta: 'Practice',
             to: '/practice?subject=Reasoning',
           },
           {
-            title: 'English · Vocab & OWS',
-            meta: '20 OWS recall cards',
-            done: Object.values(owsProgress ?? {}).filter((r) => r?.lastDate === todayStr).length >= 20,
-            cta: 'Open OWS',
-            to: '/ows',
-          },
-          {
             title: 'GS · Light Touch',
-            meta: '20 Qs static & current revision',
-            done: Object.values(solvedById).filter((r) => (r?.subject === 'GS' || r?.subject === 'GA') && Number(r?.ts) >= new Date(`${todayStr}T00:00:00+05:30`).getTime()).length >= 20,
+            meta: `${gsPyqToday}/20 PYQs static & current revision`,
+            done: gsPyqToday >= 20,
             cta: 'Practice',
             to: '/practice?subject=GS',
           },

@@ -464,8 +464,12 @@ export function Mocks() {
     const prefixParam = searchParams.get('prefix');
     const titleParam = searchParams.get('title');
     const chaptersParam = searchParams.get('chapters');
-    if (!tParam && !topicParam && !weeklyParam && !arenaParam) return;
-    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${arenaParam}|${prefixParam}|${chaptersParam}`;
+    const focusParam = searchParams.get('focus');
+    if (!tParam && !topicParam && !weeklyParam && !arenaParam && !focusParam) {
+      deepLinkRef.current = '';
+      return;
+    }
+    const key = `${tParam}|${sParam}|${topicParam}|${autoParam}|${weeklyParam}|${arenaParam}|${prefixParam}|${chaptersParam}|${focusParam}`;
     if (deepLinkRef.current === key) return;
     deepLinkRef.current = key;
     if (tParam === 'library' || tParam === 'queue') {
@@ -477,6 +481,13 @@ export function Mocks() {
       setChSubj(sParam);
     }
     setSearchParams({}, { replace: true });
+    if (focusParam === 'arena' || focusParam === 'srs') {
+      const targetId = focusParam === 'arena' ? 'cumulative-arena-section' : 'type-srs-section';
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return;
+    }
     if (arenaParam === '1' && chaptersParam && autoParam === '1') {
       const chList = chaptersParam.split('||').map((x) => x.trim()).filter(Boolean);
       setLaunching(true);
@@ -2271,6 +2282,7 @@ export function Mocks() {
 
         return (
           <div className="tab-panel-enter space-y-4">
+            <div id="type-srs-section" className="scroll-mt-20">
             <TypeSrsPanel
               typeSrs={typeSrs}
               launching={launching}
@@ -2304,7 +2316,9 @@ export function Mocks() {
                 navigate(`/practice?${params.toString()}`);
               }}
             />
+            </div>
 
+            <div id="cumulative-arena-section" className="scroll-mt-20">
             <CumulativeArenaCard
               dateStr={getIstDateStr()}
               masteredChapters={quantMasteredTopics}
@@ -2336,6 +2350,7 @@ export function Mocks() {
                 }
               }}
             />
+            </div>
 
             <section className="studio-card overflow-hidden">
             <div className="space-y-3 border-b border-[var(--border)] p-5 sm:px-6">
