@@ -92,7 +92,7 @@ export function RoughSheet({
   externalInvite = null,
 }: RoughSheetProps) {
   const navigate = useNavigate();
-  const { hunterName } = useAppStore();
+  const hunterName = useAppStore((s) => s.hunterName);
   const session = useAppStore((s) => s.session);
   const setAuthOpen = useAppStore((s) => s.setAuthOpen);
   const favoriteFriendsRaw = useAppStore((s) => s.favoriteFriends);
@@ -683,23 +683,6 @@ export function RoughSheet({
       window.prompt('Copy board link:', url);
     }
   };
-
-  // Close cleanly on Escape without triggering parent hotkeys
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        if (qrOpen) {
-          setQrOpen(false);
-          return;
-        }
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, qrOpen, onClose]);
 
   const handleLocalCommit = useCallback((el: BoardElement) => {
     setLocalElements((prev) => {

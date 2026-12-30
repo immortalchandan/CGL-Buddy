@@ -755,6 +755,10 @@ function ActiveWhiteboardRoom({
 
     clientRef.current = client;
     return () => {
+      if (remoteVanishClearTimerRef.current) {
+        window.clearTimeout(remoteVanishClearTimerRef.current);
+        remoteVanishClearTimerRef.current = null;
+      }
       client.destroy();
       clientRef.current = null;
     };
@@ -902,22 +906,28 @@ function ActiveWhiteboardRoom({
   // Keyboard shortcuts on laptop
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         if (e.shiftKey) handleRedo();
         else handleUndo();
-      } else if (e.key.toLowerCase() === 'p') setTool('pen');
-      else if (e.key.toLowerCase() === 'e') setTool('eraser');
-      else if (e.key.toLowerCase() === 't') setTool('text');
-      else if (e.key.toLowerCase() === 'l') setTool('laser');
-      else if (e.key.toLowerCase() === 'v') setTool('pan');
-      else if (e.key.toLowerCase() === 'f') setFitContentSignal((n) => n + 1);
-      else if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === '0') {
         e.preventDefault();
         setResetViewSignal((n) => n + 1);
+        return;
       }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'p') setTool('pen');
+      else if (k === 'e') setTool('eraser');
+      else if (k === 't') setTool('text');
+      else if (k === 'l') setTool('laser');
+      else if (k === 'v') setTool('pan');
+      else if (k === 'f') setFitContentSignal((n) => n + 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -1258,7 +1268,7 @@ function ActiveWhiteboardRoom({
                               />
                               <span className="truncate">{f.name}</span>
                             </span>
-                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: '#3b82f6' }}>
+                            <span className="shrink-0 text-[10.5px] font-bold" style={{ color: 'var(--accent)' }}>
                               Invite
                             </span>
                           </button>
@@ -1675,7 +1685,7 @@ function ActiveWhiteboardRoom({
             style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(255,59,48,0.45)' }}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: '#ff3b30', boxShadow: '0 0 8px #ff3b30' }} aria-hidden="true" />
-            <span className="mr-0.5 text-[10.5px] font-bold" style={{ color: '#ff3b30' }}>
+            <span className="mr-0.5 text-[10.5px] font-bold" style={{ color: 'var(--danger)' }}>
               <span className="sm:hidden">Fade:</span>
               <span className="hidden sm:inline">Laser fades:</span>
             </span>

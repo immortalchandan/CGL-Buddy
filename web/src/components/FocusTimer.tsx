@@ -36,16 +36,16 @@ export function FocusTimer() {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
+    document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -158,7 +158,7 @@ export function FocusTimer() {
                     setPreset(m);
                     setSecsLeft(m * 60);
                   }}
-                  className="rounded px-2 py-0.5 text-[11px] font-semibold"
+                  className="min-h-[36px] rounded px-2.5 py-1 text-[11px] font-semibold xl:min-h-0 xl:px-2 xl:py-0.5"
                   style={{
                     backgroundColor: preset === m ? 'var(--surface)' : 'transparent',
                     color: preset === m ? 'var(--text)' : 'var(--text-secondary)',
@@ -196,7 +196,7 @@ export function FocusTimer() {
             <button
               type="button"
               onClick={() => setRunning((r) => !r)}
-              className="btn-cta inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
+              className="btn-cta inline-flex min-h-[36px] items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold xl:min-h-0"
             >
               {running ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
               {running ? 'Pause' : 'Start'}
@@ -208,7 +208,7 @@ export function FocusTimer() {
                 setRunning(false);
                 setSecsLeft(preset * 60);
               }}
-              className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
+              className="btn-subtle inline-flex h-9 w-9 items-center justify-center rounded-lg xl:h-7 xl:w-7"
               aria-label="Reset timer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

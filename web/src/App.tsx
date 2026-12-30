@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
@@ -54,6 +54,11 @@ const queryClient = new QueryClient({
   },
 });
 
+function BoardRoomRedirect() {
+  const { roomId } = useParams();
+  return <Navigate to={roomId ? `/board?room=${encodeURIComponent(roomId)}` : '/board'} replace />;
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -63,6 +68,7 @@ export function App() {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="board" element={<Suspense fallback={<RouteFallback />}><WhiteboardPage /></Suspense>} />
+                <Route path="board/:roomId" element={<BoardRoomRedirect />} />
                 <Route element={<Layout />}>
                   <Route index element={<Dashboard />} />
                   <Route path="maths-revision" element={<Suspense fallback={<RouteFallback />}><MathsRevisionPage /></Suspense>} />

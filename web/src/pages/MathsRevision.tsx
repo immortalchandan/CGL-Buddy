@@ -136,8 +136,9 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
             const doc = frame.contentDocument;
             if (!doc) return;
             const sync = () => {
-              const h = Math.max(560, doc.documentElement.scrollHeight);
-              frame.style.height = `${h}px`;
+              const contentH = doc.body.firstElementChild?.getBoundingClientRect().height ?? doc.body.scrollHeight;
+              const h = Math.max(560, Math.ceil(contentH));
+              if (Math.abs(h - parseFloat(frame.style.height || '0')) > 4) frame.style.height = `${h}px`;
             };
             sync();
             roRef.current?.disconnect();

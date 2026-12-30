@@ -45,7 +45,7 @@ const EMPTY_FRIENDS: ReadonlyArray<{ userId: string; name: string; addedAt: numb
 const MISTAKE_TAGS: MistakeTag[] = ['Silly', 'Formula', 'Concept', 'Time'];
 
 const SUBJECTS: Array<{ id: PracticeSubject; color: string }> = [
-  { id: 'Quant', color: '#6366f1' },
+  { id: 'Quant', color: 'var(--accent)' },
   { id: 'Reasoning', color: '#8b5cf6' },
   { id: 'English', color: '#0ea5e9' },
   { id: 'GS', color: '#10b981' },

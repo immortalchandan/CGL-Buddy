@@ -100,9 +100,9 @@ export function CumulativeArenaCard({
   };
 
   const rankBadgeBg = (rank: number) =>
-    rank === 1 ? 'rgba(245,158,11,0.16)' : rank === 2 ? 'rgba(148,163,184,0.18)' : rank === 3 ? 'rgba(180,83,9,0.18)' : 'var(--surface-2)';
+    rank === 1 ? 'var(--warning-bg)' : rank === 2 ? 'var(--surface-2)' : rank === 3 ? 'var(--warning-bg)' : 'var(--surface-2)';
   const rankBadgeFg = (rank: number) =>
-    rank === 1 ? '#f59e0b' : rank === 2 ? '#cbd5e1' : rank === 3 ? '#d97706' : 'var(--text-secondary)';
+    rank === 1 ? 'var(--warning)' : rank === 2 ? 'var(--text)' : rank === 3 ? 'var(--warning)' : 'var(--text-secondary)';
 
   const shownRows = rows.slice(0, 8);
   const myOutOfTop = myRow && myIdx >= 8 ? [{ row: myRow, rank: myIdx + 1 }] : [];

@@ -403,7 +403,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                   <div className="mt-0.5 tabular-nums lg:mt-0 lg:text-right">
                     <span
                       className="text-[15px] font-bold sm:text-base"
-                      style={{ color: plan.examMarginDays >= 60 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : '#fb7185' }}
+                      style={{ color: plan.examMarginDays >= 60 ? 'var(--success)' : plan.examMarginDays >= 0 ? 'var(--warning)' : 'var(--danger)' }}
                     >
                       {plan.examMarginDays}d
                     </span>
@@ -656,7 +656,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                   style={{
                                     borderColor: ch.isMastered ? 'var(--success)' : isCurrent ? 'var(--accent)' : 'var(--border-strong)',
                                     backgroundColor: ch.isMastered ? 'var(--success)' : isCurrent ? 'var(--accent-bg)' : 'transparent',
-                                    color: ch.isMastered ? '#fff' : 'var(--accent)',
+                                    color: ch.isMastered ? 'var(--success-ink)' : 'var(--accent)',
                                   }}
                                   title={
                                     ch.isMastered

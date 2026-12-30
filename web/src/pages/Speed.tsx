@@ -280,7 +280,10 @@ export function SpeedPage() {
     }, 360);
   }
 
+  const startBestRef = useRef(0);
+
   function startBlitz() {
+    startBestRef.current = Number(modeBests[drillMode] ?? 0);
     setScore(0);
     setAttempted(0);
     setCombo(0);
@@ -410,7 +413,7 @@ export function SpeedPage() {
                     setDrillMode(id);
                     setCurQ(genMathQ(id));
                   }}
-                  className="min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11.5px] font-semibold disabled:opacity-50 lg:min-h-0 lg:px-2.5"
+                  className="min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-[11.5px] font-semibold disabled:opacity-50 xl:min-h-0 xl:px-2.5"
                   style={{
                     borderColor: on ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',
@@ -482,10 +485,10 @@ export function SpeedPage() {
                 </span>
                 <span>
                   vs Best:{' '}
-                  <strong style={{ color: score > (modeBests[drillMode] ?? 0) && score > 0 ? 'var(--success)' : 'var(--text)' }}>
-                    {score > (modeBests[drillMode] ?? 0) && score > 0
+                  <strong style={{ color: score > (running ? (modeBests[drillMode] ?? 0) : startBestRef.current) && score > 0 ? 'var(--success)' : 'var(--text)' }}>
+                    {score > (running ? (modeBests[drillMode] ?? 0) : startBestRef.current) && score > 0
                       ? 'New PB!'
-                      : `${score}/${Math.max(1, modeBests[drillMode] ?? 1)}`}
+                      : `${score}/${Math.max(1, running ? (modeBests[drillMode] ?? 1) : (startBestRef.current || 1))}`}
                   </strong>
                 </span>
               </div>
@@ -558,7 +561,7 @@ export function SpeedPage() {
                   : '11 SSC mental-speed drills: % of number, successive % / CI−SI, triplets, unit digit, approximation, Trig/Alg identities, squares, cubes, tables & roots.'}
               </p>
               {timeLeft === 0 && attempted > 0 && (() => {
-                const pb = Number(modeBests[drillMode] ?? 0);
+                const pb = startBestRef.current;
                 if (pb <= 0) return null;
                 const diff = score - pb;
                 const pct = Math.round((diff / pb) * 100);
@@ -757,7 +760,7 @@ export function SpeedPage() {
             <button
               type="button"
               onClick={() => resetDest(passageIdx)}
-              className="btn-subtle inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+              className="btn-subtle inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold xl:min-h-0"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Passage

@@ -71,7 +71,7 @@ export function ShortcutModal({ open, onClose }: { open: boolean; onClose: () =>
       onClick={onClose}
     >
       <div
-        className="modal-panel studio-card hero-surface w-full max-w-lg space-y-4 p-6 outline-none"
+        className="modal-panel studio-card hero-surface max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-lg space-y-4 overflow-y-auto overscroll-contain p-5 outline-none sm:p-6"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => {

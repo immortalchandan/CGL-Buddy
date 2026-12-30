@@ -475,7 +475,7 @@ export function VaultPage() {
                           </span>
                         )}
                       </div>
-                      <div className="grid w-full grid-cols-4 overflow-hidden rounded-lg border sm:inline-flex sm:w-auto sm:shrink-0 sm:items-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                      <div className="grid w-full grid-cols-2 overflow-hidden rounded-lg border sm:inline-flex sm:w-auto sm:shrink-0 sm:grid-cols-4 sm:items-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                         <button
                           type="button"
                           onClick={() => {

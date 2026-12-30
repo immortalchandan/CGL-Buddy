@@ -706,7 +706,7 @@ export function Dashboard() {
                         style={{
                           borderColor: s.done ? 'var(--success)' : 'var(--border-strong)',
                           backgroundColor: s.done ? 'var(--success)' : 'transparent',
-                          color: '#fff',
+                          color: 'var(--success-ink)',
                         }}
                         aria-hidden="true"
                       >

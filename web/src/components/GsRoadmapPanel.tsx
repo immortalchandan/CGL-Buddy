@@ -374,7 +374,7 @@ export function GsRoadmapPanel() {
               style={{
                 borderColor: done ? 'var(--success)' : 'var(--border-strong)',
                 backgroundColor: done ? 'var(--success)' : 'transparent',
-                color: '#ffffff',
+                color: 'var(--success-ink)',
               }}
             >
               {done && <Check className="h-3 w-3" aria-hidden="true" />}
@@ -772,7 +772,7 @@ export function GsRoadmapPanel() {
               style={{
                 borderColor: 'rgba(99,102,241,0.28)',
                 background: 'linear-gradient(135deg, rgba(99,102,241,0.22), rgba(129,140,248,0.08))',
-                color: '#818cf8',
+                color: 'var(--accent)',
               }}
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
@@ -808,7 +808,7 @@ export function GsRoadmapPanel() {
               style={{
                 borderColor: 'rgba(244,63,94,0.28)',
                 background: 'linear-gradient(135deg, rgba(244,63,94,0.22), rgba(251,113,133,0.08))',
-                color: '#fb7185',
+                color: 'var(--danger)',
               }}
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
@@ -841,7 +841,7 @@ export function GsRoadmapPanel() {
               style={{
                 borderColor: 'rgba(16,185,129,0.28)',
                 background: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(52,211,153,0.08))',
-                color: '#34d399',
+                color: 'var(--success)',
               }}
             >
               <Headphones className="h-4 w-4" aria-hidden="true" />
@@ -953,7 +953,7 @@ export function GsRoadmapPanel() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-semibold" style={{ color: subj.accent }}>{subj.name}</span>
+                        <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{subj.name}</span>
                         <span style={{ color: 'var(--text-muted)' }}>·</span>
                         <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
                           pp. {ch.pageStart === ch.pageEnd ? ch.pageStart : `${ch.pageStart}–${ch.pageEnd}`} ({ch.pages}p)
@@ -1000,7 +1000,7 @@ export function GsRoadmapPanel() {
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-semibold" style={{ color: subj.accent }}>{subj.name}</span>
+                      <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{subj.name}</span>
                       <span style={{ color: 'var(--text-muted)' }}>·</span>
                       <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
                         pp. {s.pageStart === s.pageEnd ? s.pageStart : `${s.pageStart}–${s.pageEnd}`} ({s.pages}p)
@@ -1095,7 +1095,7 @@ export function GsRoadmapPanel() {
                 />
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: subj.accent }}>
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
                       {GS_TIER_META[subj.tier].badge}
                     </span>
                     <span className="font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
@@ -1225,8 +1225,12 @@ export function GsRoadmapPanel() {
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <span
-                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold tabular-nums text-white"
-                              style={{ backgroundColor: subj.accent }}
+                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[10px] font-bold tabular-nums"
+                              style={{
+                                borderColor: `color-mix(in srgb, ${subj.accent} 40%, transparent)`,
+                                backgroundColor: `color-mix(in srgb, ${subj.accent} 14%, transparent)`,
+                                color: 'var(--text)',
+                              }}
                             >
                               {String(subj.bookOrder).padStart(2, '0')}
                             </span>

@@ -85,7 +85,7 @@ export function SegmentedTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(item.value)}
             className={`relative z-10 shrink-0 whitespace-nowrap rounded-[8px] font-semibold transition-colors duration-150 ${
-              size === 'sm' ? 'min-h-[36px] px-2.5 py-1 text-[11px] lg:min-h-0' : 'min-h-[36px] px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs lg:min-h-0'
+              size === 'sm' ? 'min-h-[36px] px-2.5 py-1 text-[11px] xl:min-h-0' : 'min-h-[36px] px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs xl:min-h-0'
             }`}
             style={{
               backgroundColor: 'transparent',
