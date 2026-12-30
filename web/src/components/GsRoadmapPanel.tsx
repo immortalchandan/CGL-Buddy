@@ -370,7 +370,7 @@ export function GsRoadmapPanel() {
               type="button"
               onClick={() => markBiteRead(ch)}
               aria-label={done ? `Mark ${ch.title} unread` : `Mark ${ch.title} read`}
-              className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors"
+              className="relative mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors before:absolute before:-inset-2"
               style={{
                 borderColor: done ? 'var(--success)' : 'var(--border-strong)',
                 backgroundColor: done ? 'var(--success)' : 'transparent',
@@ -471,13 +471,13 @@ export function GsRoadmapPanel() {
               value={draftNote}
               onChange={(e) => setDraftNote(e.target.value)}
               placeholder="Key articles, dates, rivers, mnemonics (max 280 chars)…"
-              className="input-studio w-full px-3 py-2 text-xs"
+              className="input-studio w-full px-3 py-2 text-base sm:text-xs"
             />
             <div className="flex items-center justify-end gap-1.5">
               <button
                 type="button"
                 onClick={() => setEditingNoteId(null)}
-                className="btn-subtle h-8 rounded-lg px-3 text-[11px] font-semibold"
+                className="btn-subtle min-h-[36px] rounded-lg px-3 text-xs font-semibold"
               >
                 Cancel
               </button>
@@ -672,7 +672,7 @@ export function GsRoadmapPanel() {
                 <button
                   type="button"
                   onClick={() => openEpisode(nextHeroChapter, nextHeroV2, nextHeroEpIdx, false)}
-                  className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
+                  className="btn-subtle inline-flex min-h-[40px] lg:min-h-[36px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
                 >
                   {completedEpCount > 0 ? 'Continue Episode' : 'Start Chapter 1'}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -682,8 +682,8 @@ export function GsRoadmapPanel() {
                 <button
                   type="button"
                   onClick={() => setRevengeOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-white"
-                  style={{ backgroundColor: '#e11d48' }}
+                  className="btn-subtle inline-flex min-h-[40px] lg:min-h-[36px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
+                  style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 35%, var(--border))' }}
                 >
                   <Flame className="h-3.5 w-3.5" aria-hidden="true" />
                   Revenge ({revengeCards.length})
@@ -754,24 +754,24 @@ export function GsRoadmapPanel() {
       </section>
 
       {/* Zero-Friction Micro-Revision Strip (Reels · Confusion Pairs · Commute Audio) */}
-      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
         <button
           type="button"
           onClick={() => {
             setStealthSubject('all');
             setStealthMode('reels');
           }}
-          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
           style={{
-            background: 'radial-gradient(220px circle at 0% 50%, rgba(99,102,241,0.10), transparent 72%), var(--surface)',
+            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%), var(--surface)',
           }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
               style={{
-                borderColor: 'rgba(99,102,241,0.28)',
-                background: 'linear-gradient(135deg, rgba(99,102,241,0.22), rgba(129,140,248,0.08))',
+                borderColor: 'color-mix(in srgb, var(--accent) 28%, var(--border))',
+                backgroundColor: 'var(--accent-bg)',
                 color: 'var(--accent)',
               }}
             >
@@ -797,17 +797,17 @@ export function GsRoadmapPanel() {
             setStealthSubject('all');
             setStealthMode('twins');
           }}
-          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
           style={{
-            background: 'radial-gradient(220px circle at 0% 50%, rgba(244,63,94,0.10), transparent 72%), var(--surface)',
+            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--danger) 11%, transparent), transparent 72%), var(--surface)',
           }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
               style={{
-                borderColor: 'rgba(244,63,94,0.28)',
-                background: 'linear-gradient(135deg, rgba(244,63,94,0.22), rgba(251,113,133,0.08))',
+                borderColor: 'color-mix(in srgb, var(--danger) 28%, var(--border))',
+                backgroundColor: 'var(--danger-bg)',
                 color: 'var(--danger)',
               }}
             >
@@ -830,17 +830,17 @@ export function GsRoadmapPanel() {
         <button
           type="button"
           onClick={() => setCommuteOpen(true)}
-          className="studio-card group flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          className="studio-card group flex min-w-[235px] shrink-0 items-center justify-between gap-3 px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:min-w-0"
           style={{
-            background: 'radial-gradient(220px circle at 0% 50%, rgba(16,185,129,0.10), transparent 72%), var(--surface)',
+            background: 'radial-gradient(220px circle at 0% 50%, color-mix(in srgb, var(--success) 11%, transparent), transparent 72%), var(--surface)',
           }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
               style={{
-                borderColor: 'rgba(16,185,129,0.28)',
-                background: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(52,211,153,0.08))',
+                borderColor: 'color-mix(in srgb, var(--success) 28%, var(--border))',
+                backgroundColor: 'var(--success-bg)',
                 color: 'var(--success)',
               }}
             >
@@ -907,7 +907,7 @@ export function GsRoadmapPanel() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search chapter or page…"
               aria-label="Search GS chapters"
-              className="input-studio h-9 w-full pl-8 pr-3 text-xs"
+              className="input-studio min-h-[40px] lg:min-h-[36px] w-full pl-8 pr-3 text-base sm:text-xs"
             />
           </div>
         )}
@@ -932,10 +932,11 @@ export function GsRoadmapPanel() {
                 setGsPlanMeta({ startDate: todayStr });
                 emitToast('GS schedule re-synced from today.', 'info');
               }}
-              className="btn-subtle inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
+              className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+              title="Re-anchor GS schedule from today"
             >
-              <RefreshCw className="h-3 w-3" aria-hidden="true" />
-              Sync
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Re-baseline
             </button>
           </div>
 
@@ -1095,7 +1096,7 @@ export function GsRoadmapPanel() {
                 />
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       {GS_TIER_META[subj.tier].badge}
                     </span>
                     <span className="font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
@@ -1132,10 +1133,11 @@ export function GsRoadmapPanel() {
                       <button
                         type="button"
                         onClick={() => openEpisode(nextCh, nextV2, nextEpI, false)}
-                        className="btn-cta inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-[11.5px] font-semibold"
+                        className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] flex-1 items-center justify-center gap-1 rounded-lg text-xs font-semibold"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 30%, var(--border))' }}
                       >
                         {doneEps > 0 && doneEps < totalEps ? 'Continue' : doneEps === totalEps ? 'Revise' : 'Start'}
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     )}
                     <button
@@ -1146,7 +1148,7 @@ export function GsRoadmapPanel() {
                         setQuery('');
                         setView('syllabus');
                       }}
-                      className="btn-subtle h-8 rounded-lg px-3 text-[11.5px] font-semibold"
+                      className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                     >
                       Chapters
                     </button>
@@ -1220,6 +1222,7 @@ export function GsRoadmapPanel() {
                       <div key={subj.id} className="studio-card overflow-hidden">
                         <button
                           type="button"
+                          aria-expanded={expanded}
                           onClick={() => toggleSubject(subj.id)}
                           className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[var(--surface-hover)] sm:px-6"
                         >
@@ -1280,8 +1283,21 @@ export function GsRoadmapPanel() {
           })}
 
           {filteredChaptersBySubj.size === 0 && (
-            <div className="studio-card p-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-              No chapters match your current filter.
+            <div className="studio-card flex flex-col items-center gap-3 p-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+              <span>No chapters match your current filter.</span>
+              {(query || filter !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setFilter('all');
+                  }}
+                  className="btn-subtle inline-flex min-h-[36px] items-center rounded-lg px-3.5 text-xs font-semibold"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Reset filters
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -1296,21 +1312,21 @@ export function GsRoadmapPanel() {
               <div>
                 <h3 className="text-[14.5px] font-bold tracking-tight">121-Chapter Decay Heatmap</h3>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-emerald-500" /> {stealth.freshCount} fresh</span>
-                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-amber-500" /> {stealth.fadingCount} fading</span>
-                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-rose-500" /> {stealth.weakCount} red</span>
-                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs bg-slate-500/35" /> {stealth.unseenCount} unseen</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'var(--success)' }} /> {stealth.freshCount} fresh</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'var(--warning)' }} /> {stealth.fadingCount} fading</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'var(--danger)' }} /> {stealth.weakCount} red</span>
+                  <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-xs" style={{ backgroundColor: 'color-mix(in srgb, var(--border-strong) 45%, var(--surface-2))' }} /> {stealth.unseenCount} unseen</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setStealthMode(stealth.redChapterIds.length > 0 ? 'red' : 'rescue')}
-                className={
+                className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+                style={
                   stealth.redChapterIds.length > 0
-                    ? 'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold text-white'
-                    : 'btn-cta inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-semibold'
+                    ? { backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 35%, var(--border))' }
+                    : { backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' }
                 }
-                style={stealth.redChapterIds.length > 0 ? { backgroundColor: '#e11d48' } : undefined}
               >
                 <Flame className="h-3.5 w-3.5" aria-hidden="true" />
                 {stealth.redChapterIds.length > 0 ? `Revise Red Only (${stealth.redChapterIds.length})` : '2-Min Rescue'}
@@ -1328,22 +1344,23 @@ export function GsRoadmapPanel() {
                       {cells.map((cell) => {
                         const bg =
                           cell.status === 'fresh'
-                            ? '#10b981'
+                            ? 'var(--success)'
                             : cell.status === 'fading'
-                              ? '#f59e0b'
+                              ? 'var(--warning)'
                               : cell.status === 'weak'
-                                ? '#f43f5e'
-                                : 'rgba(148,163,184,0.22)';
+                                ? 'var(--danger)'
+                                : 'color-mix(in srgb, var(--border-strong) 35%, var(--surface-2))';
                         return (
                           <button
                             key={cell.chapter.id}
                             type="button"
+                            disabled={!cell.v2Chapter}
                             onClick={() => {
                               if (cell.v2Chapter) openEpisode(cell.chapter, cell.v2Chapter, 0, false);
                             }}
                             title={`${cell.chapter.title} · ${cell.status === 'unseen' ? 'Unseen' : `${cell.pct}% recall`}${cell.trapCount > 0 ? ` · ${cell.trapCount} trap` : ''}`}
                             aria-label={`${cell.chapter.title}: ${cell.status}`}
-                            className="h-5 w-5 rounded-[4px] transition-transform hover:scale-125 sm:h-4 sm:w-4"
+                            className="h-6 w-6 rounded-[4px] transition-transform hover:scale-115 disabled:cursor-default disabled:hover:scale-100 sm:h-4 sm:w-4"
                             style={{ backgroundColor: bg }}
                           />
                         );
@@ -1478,8 +1495,8 @@ export function GsRoadmapPanel() {
                     <button
                       type="button"
                       onClick={() => setRevengeOpen(true)}
-                      className="h-9 flex-1 rounded-lg px-3 text-xs font-semibold text-white"
-                      style={{ backgroundColor: '#e11d48' }}
+                      className="btn-subtle min-h-[40px] flex-1 rounded-lg px-3 text-xs font-semibold"
+                      style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 35%, var(--border))' }}
                     >
                       Revenge ({memoryLoop.revengeCount})
                     </button>
@@ -1495,7 +1512,7 @@ export function GsRoadmapPanel() {
                           true
                         )
                       }
-                      className="btn-subtle h-9 flex-1 rounded-lg px-3 text-xs font-semibold"
+                      className="btn-subtle min-h-[40px] flex-1 rounded-lg px-3 text-xs font-semibold"
                     >
                       Cheat Sheet
                     </button>
@@ -1607,7 +1624,8 @@ export function GsRoadmapPanel() {
                               const dueMatch = memoryLoop.dueEpisodes.find((d) => d.planChapter.id === r.chapter.id);
                               openEpisode(r.chapter, r.v2Chapter!, dueMatch?.epIndex ?? 0, false);
                             }}
-                            className="btn-cta h-8 rounded-lg px-3 text-[11px] font-semibold"
+                            className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
+                            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 30%, var(--border))' }}
                           >
                             Review
                           </button>
@@ -1618,7 +1636,7 @@ export function GsRoadmapPanel() {
                               reviewGsChapter(r.chapter.id, true);
                               emitToast(`Reviewed "${r.chapter.title}" · pushed to next recall box!`, 'success');
                             }}
-                            className="btn-subtle h-8 rounded-lg px-3 text-[11px] font-semibold"
+                            className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                             style={{ color: 'var(--success)' }}
                           >
                             Recall ✓
@@ -1698,7 +1716,7 @@ export function GsRoadmapPanel() {
             episode={fallbackEp}
             episodeIndex={0}
             subjectName="Revenge"
-            subjectAccent="#e11d48"
+            subjectAccent="var(--danger)"
             lang={lang}
             onChangeLang={setGsV2Lang}
             revengeMode={{
@@ -1723,7 +1741,7 @@ export function GsRoadmapPanel() {
             episode={fallbackEp}
             episodeIndex={0}
             subjectName="Recall"
-            subjectAccent="#6366f1"
+            subjectAccent="var(--accent)"
             lang={lang}
             onChangeLang={setGsV2Lang}
             revengeMode={{

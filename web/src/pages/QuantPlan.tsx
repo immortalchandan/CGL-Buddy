@@ -186,60 +186,81 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
   return (
     <div className="page-enter space-y-5">
-      {/* Top Navigation Row (compact switch; mobile shows back button since sidebar is hidden) */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Dashboard
-        </button>
-        <div className="hidden lg:block" />
-        <SegmentedTabs
-          ariaLabel="Roadmap subject track"
-          value={activeTab}
-          onChange={setActiveTab}
-          items={[
-            { value: 'quant', label: 'Quant Roadmap' },
-            { value: 'gs', label: 'GS · Fatman 2026' },
-          ]}
-        />
-      </div>
-
+      {/* Unified Top Header & Track Switcher */}
       {activeTab === 'gs' ? (
-        <GsRoadmapPanel />
-      ) : (
         <>
-          {/* Clean Page Header */}
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Quant Roadmap</h1>
-              <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                25-26 PYQ · {plan.totalQs.toLocaleString()} questions · Auto-adjusts daily from {formatShortDate(plan.config.startDate)}
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              disabled={exportingPdf}
-              onClick={async () => {
-                setExportingPdf(true);
-                try {
-                  await exportQuantPlanPdf(plan, targetExamDate, hunterName || 'Aspirant');
-                  emitToast('Exported Quant Roadmap wall-chart PDF', 'success');
-                } catch {
-                  emitToast('Could not export roadmap PDF', 'warning');
-                } finally {
-                  setExportingPdf(false);
-                }
-              }}
-              className="btn-subtle inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold disabled:opacity-50"
+              onClick={() => navigate('/')}
+              className="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
+              style={{ color: 'var(--text-muted)' }}
             >
-              <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-              {exportingPdf ? 'Exporting…' : 'Export PDF'}
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Dashboard
             </button>
+            <div className="hidden lg:block" />
+            <SegmentedTabs
+              ariaLabel="Roadmap subject track"
+              value={activeTab}
+              onChange={setActiveTab}
+              items={[
+                { value: 'quant', label: 'Quant' },
+                { value: 'gs', label: 'GS · Fatman 2026' },
+              ]}
+            />
+          </div>
+          <GsRoadmapPanel />
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="mb-1 inline-flex min-h-[36px] items-center gap-1 text-xs font-medium transition-colors hover:text-[var(--accent)] lg:hidden"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Dashboard
+              </button>
+              <h1 className="text-[22px] font-bold tracking-tight sm:text-[26px]">Quant Roadmap</h1>
+              <p className="mt-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                25-26 PYQ · {plan.totalQs.toLocaleString()} questions · Auto-adjusts from {formatShortDate(plan.config.startDate)}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <SegmentedTabs
+                ariaLabel="Roadmap subject track"
+                value={activeTab}
+                onChange={setActiveTab}
+                items={[
+                  { value: 'quant', label: 'Quant' },
+                  { value: 'gs', label: 'GS · Fatman 2026' },
+                ]}
+              />
+              <button
+                type="button"
+                disabled={exportingPdf}
+                aria-busy={exportingPdf}
+                onClick={async () => {
+                  setExportingPdf(true);
+                  try {
+                    await exportQuantPlanPdf(plan, targetExamDate, hunterName || 'Aspirant');
+                    emitToast('Exported Quant Roadmap wall-chart PDF', 'success');
+                  } catch {
+                    emitToast('Could not export roadmap PDF', 'warning');
+                  } finally {
+                    setExportingPdf(false);
+                  }
+                }}
+                className="btn-subtle inline-flex min-h-[40px] lg:min-h-[36px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold disabled:opacity-50"
+              >
+                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                {exportingPdf ? 'Exporting…' : 'Export PDF'}
+              </button>
+            </div>
           </div>
 
           {/* Unified Executive Summary Card (Single Calm Focal Point — Zero Nested Box Clutter) */}
@@ -298,7 +319,15 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
               <div className="space-y-4">
                 {plan.activeChapter && (
-                  <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-2)' }}>
+                  <div
+                    role="progressbar"
+                    aria-valuenow={plan.activeChapter.pct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${plan.activeChapter.topic} completion`}
+                    className="h-1.5 w-full overflow-hidden rounded-full"
+                    style={{ backgroundColor: 'var(--surface-2)' }}
+                  >
                     <div
                       className="h-full rounded-full transition-[width] duration-500"
                       style={{
@@ -433,7 +462,8 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                       chapters: plan.currentWeeklyDue!.chapters,
                     })
                   }
-                  className="btn-cta flex w-full items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold"
+                  className="btn-subtle flex min-h-[40px] w-full items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold"
+                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' }}
                 >
                   <span className="truncate">Start Week {plan.currentWeeklyDue.week} Test</span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -481,7 +511,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     role="tab"
                     aria-selected={on}
                     onClick={() => setSection(key)}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors lg:h-8 lg:min-h-0"
+                    className="inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors"
                     style={{
                       backgroundColor: on ? 'var(--surface-2)' : 'transparent',
                       color: on ? 'var(--text)' : 'var(--text-secondary)',
@@ -516,10 +546,10 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                       type="button"
                       aria-pressed={active}
                       onClick={() => {
-                        setQuantPlan({ startDate: plan.config.startDate, pace: p });
+                        setQuantPlan({ startDate: plan.config.startDate, pace: p, chapterDays: plan.config.chapterDays });
                         emitToast(`${PACE_SPECS[p].label} · ${PACE_SPECS[p].qsPerDay} Qs/day`, 'info');
                       }}
-                      className="min-h-[36px] rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors lg:h-8 lg:min-h-0"
+                      className="min-h-[40px] lg:min-h-[34px] rounded-lg px-3 text-xs font-semibold transition-colors"
                       style={{
                         backgroundColor: active ? 'var(--seg-active-bg, var(--surface))' : 'transparent',
                         color: active ? 'var(--seg-active-ink, var(--text))' : 'var(--text-secondary)',
@@ -534,7 +564,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
               </div>
 
               <label
-                className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-[11.5px]"
+                className="relative inline-flex min-h-[40px] lg:min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs focus-within:ring-2 focus-within:ring-[var(--accent)]"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
                 title="Click to change roadmap start date"
               >
@@ -553,7 +583,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                       emitToast(`Deadlines anchored to ${formatShortDate(e.target.value, true)}`, 'success');
                     }
                   }}
-                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  className="absolute inset-0 h-full w-full cursor-pointer text-base sm:text-xs opacity-0"
                 />
               </label>
             </div>
@@ -562,6 +592,25 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
           {/* TAB 1: CLEAN 3-TIER SYLLABUS TIMELINE */}
           {section === 'syllabus' && (
             <div className="space-y-3">
+              {plan.customDaysCount > 0 && (
+                <div
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}
+                >
+                  <span>{plan.customDaysCount} chapter day override{plan.customDaysCount === 1 ? '' : 's'} active</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuantPlan({ startDate: plan.config.startDate, pace: plan.config.pace });
+                      emitToast('Reset all chapter days to auto pace', 'info');
+                    }}
+                    className="min-h-[32px] font-semibold underline-offset-2 hover:underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Reset to auto
+                  </button>
+                </div>
+              )}
               {plan.phases.map((ph) => {
                 const isOpen = Boolean(openPhases[ph.phase]);
                 const phDone = ph.masteredCount === ph.chapters.length;
@@ -615,7 +664,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                               chapters: ph.chapters.map((c) => c.topic),
                             })
                           }
-                          className="btn-subtle h-8 rounded-lg px-2.5 text-[11px] font-semibold"
+                          className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                         >
                           {ph.bossTestedDate ? `Retake (${ph.bossBestPct ?? 0}%)` : `Tier ${ph.phase} Test`}
                         </button>
@@ -624,23 +673,6 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
                     {isOpen && (
                       <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-                        {plan.customDaysCount > 0 && ph.phase === 1 && (
-                          <div className="flex items-center justify-between gap-2 px-5 py-2 text-[11.5px] sm:px-6" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-secondary)' }}>
-                            <span>{plan.customDaysCount} chapter day override{plan.customDaysCount === 1 ? '' : 's'} active</span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setQuantPlan({ startDate: plan.config.startDate, pace: plan.config.pace });
-                                emitToast('Reset all chapter days to auto pace', 'info');
-                              }}
-                              className="font-semibold underline-offset-2 hover:underline"
-                              style={{ color: 'var(--accent)' }}
-                            >
-                              Reset to auto
-                            </button>
-                          </div>
-                        )}
-
                         {ph.chapters.map((ch) => {
                           const isCurrent = plan.activeChapter?.topic === ch.topic;
                           const ret = memoryLoop.byTopic.get(ch.topic);
@@ -695,7 +727,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                     )}
                                   </div>
 
-                                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 pl-7 text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums sm:pl-7" style={{ color: 'var(--text-muted)' }}>
                                     {ch.isMastered ? (
                                       <span style={{ color: 'var(--success)' }}>Done · {ch.solvedQs}/{ch.totalQs} Qs</span>
                                     ) : (
@@ -720,7 +752,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
 
                                   {/* Show sub-sprints inline ONLY for the active chapter to keep other rows quiet */}
                                   {isCurrent && ch.subSprints && !ch.isMastered && (
-                                    <div className="mt-2 flex flex-wrap gap-1.5 pl-7">
+                                    <div className="mt-2.5 flex flex-wrap gap-1.5 sm:pl-7">
                                       {ch.subSprints.map((sp) => {
                                         const sk = subSprintKey(ch.topic, sp);
                                         const done = Boolean(patternStats[sk]?.mastered);
@@ -730,7 +762,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                             type="button"
                                             aria-pressed={done}
                                             onClick={() => togglePatternFlag(sk)}
-                                            className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-medium transition-colors"
+                                            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors"
                                             style={{
                                               borderColor: done ? 'var(--success)' : 'var(--border)',
                                               backgroundColor: done ? 'var(--success-bg)' : 'var(--surface-2)',
@@ -747,10 +779,10 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                 </div>
                               </div>
 
-                              <div className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0">
+                              <div className="flex shrink-0 flex-wrap items-center gap-2">
                                 {!ch.isMastered && (
                                   <div
-                                    className="inline-flex h-8 items-center overflow-hidden rounded-lg border"
+                                    className="inline-flex min-h-[40px] lg:min-h-[34px] items-center overflow-hidden rounded-lg border"
                                     style={{ borderColor: ch.isCustomDays ? 'var(--accent)' : 'var(--border)', backgroundColor: 'var(--bg)' }}
                                     title={ch.isCustomDays ? `Custom ${ch.daysAllocated}d (auto: ${ch.recommendedDays}d)` : 'Auto-packed day span'}
                                   >
@@ -759,7 +791,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                       aria-label={`Decrease days for ${ch.topic}`}
                                       disabled={ch.daysAllocated <= 1}
                                       onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated - 1, ch.recommendedDays)}
-                                      className="h-full px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
+                                      className="inline-flex h-full min-w-[32px] items-center justify-center px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
                                     >
                                       −
                                     </button>
@@ -774,7 +806,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                       aria-label={`Increase days for ${ch.topic}`}
                                       disabled={ch.daysAllocated >= 30}
                                       onClick={() => adjustChapterDays(ch.topic, ch.daysAllocated + 1, ch.recommendedDays)}
-                                      className="h-full px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
+                                      className="inline-flex h-full min-w-[32px] items-center justify-center px-2 text-xs font-semibold hover:bg-[var(--surface-hover)] disabled:opacity-30"
                                     >
                                       +
                                     </button>
@@ -783,14 +815,15 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                                 <button
                                   type="button"
                                   onClick={() => navigate(`/practice?subject=Quant&topic=${encodeURIComponent(ch.topic)}&book=pyq2526`)}
-                                  className={`${isCurrent ? 'btn-cta' : 'btn-subtle'} h-8 rounded-lg px-3 text-[11.5px] font-semibold`}
+                                  className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
+                                  style={isCurrent ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' } : undefined}
                                 >
                                   Practice
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => launchChapterTest(ch.topic)}
-                                  className="btn-subtle h-8 rounded-lg px-2.5 text-[11.5px] font-semibold"
+                                  className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                                 >
                                   Test
                                 </button>
@@ -820,17 +853,17 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                   <button
                     type="button"
                     onClick={() => setShowAllWeeks((v) => !v)}
-                    className="btn-subtle h-8 rounded-lg px-3 text-[11px] font-semibold"
+                    className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
                   >
                     {showAllWeeks ? 'Focus window' : `Show all ${plan.weeklyCheckpoints.length} weeks`}
                   </button>
                 )}
               </div>
-              <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-px bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
                 {visibleWeeks.map((w) => (
                   <div
                     key={w.week}
-                    className="flex flex-col justify-between gap-3 p-4 sm:p-5"
+                    className="flex flex-col justify-between gap-3 bg-[var(--surface)] p-4 sm:p-5"
                     style={{ backgroundColor: w.doneDate ? 'var(--success-bg)' : w.isCurrent ? 'var(--accent-bg)' : undefined }}
                   >
                     <div>
@@ -866,7 +899,8 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                             chapters: w.chapters,
                           })
                         }
-                        className="btn-cta h-8 w-full rounded-lg text-[11px] font-semibold"
+                        className="btn-subtle min-h-[40px] lg:min-h-[36px] w-full rounded-lg text-xs font-semibold"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' }}
                       >
                         Start Test (25 Qs)
                       </button>
@@ -936,7 +970,8 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                           chapters: memoryLoop.interleaveChapters,
                         })
                       }
-                      className="btn-cta h-9 w-full rounded-lg text-xs font-semibold"
+                      className="btn-subtle min-h-[40px] w-full rounded-lg text-xs font-semibold"
+                      style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 32%, var(--border))' }}
                     >
                       Start Mixed Sprint
                     </button>
@@ -960,7 +995,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     <button
                       type="button"
                       onClick={() => navigate('/mocks?tab=chapter')}
-                      className="btn-subtle h-9 w-full rounded-lg text-xs font-semibold"
+                      className="btn-subtle min-h-[40px] w-full rounded-lg text-xs font-semibold"
                     >
                       Open Due Types
                     </button>
@@ -984,7 +1019,7 @@ export function QuantPlanPage({ defaultTab = 'quant' }: { defaultTab?: 'quant' |
                     <button
                       type="button"
                       onClick={() => navigate('/vault?subject=Quant')}
-                      className="btn-subtle h-9 w-full rounded-lg text-xs font-semibold"
+                      className="btn-subtle min-h-[40px] w-full rounded-lg text-xs font-semibold"
                     >
                       Formula Recall
                     </button>

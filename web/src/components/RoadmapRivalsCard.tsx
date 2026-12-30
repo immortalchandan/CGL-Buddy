@@ -149,9 +149,9 @@ export function RoadmapRivalsCard({
     const topOther = [...comparableOthers].sort((a, b) => metricOf(b) - metricOf(a))[0];
     const topVal = metricOf(topOther);
     const diff = myVal - topVal;
-    if (diff > 0) return `Leading ${topOther.name} by +${diff} ${unit} — keep setting the pace!`;
-    if (diff < 0) return `${topOther.name} is ${Math.abs(diff)} ${unit} ahead — one focused sprint closes it!`;
-    return `Tied with ${topOther.name} (${myVal} ${unit}) — take the lead next!`;
+    if (diff > 0) return `Leading ${topOther.name} by +${diff} ${unit}`;
+    if (diff < 0) return `${topOther.name} is ${Math.abs(diff)} ${unit} ahead`;
+    return `Tied with ${topOther.name} at ${myVal} ${unit}`;
   }, [others.length, comparableOthers, sortBy, myRow, session]);
 
   const favSet = new Set((Array.isArray(favoriteFriends) ? favoriteFriends : EMPTY_FRIENDS).map((f) => f.userId));
@@ -180,7 +180,7 @@ export function RoadmapRivalsCard({
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
                 style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--success)' }} aria-hidden="true" />
                 {Object.keys(onlineById).length} live
               </span>
             )}
@@ -229,7 +229,7 @@ export function RoadmapRivalsCard({
             <div
               key={r.userId}
               className={`flex flex-col gap-2 ${
-                compact ? 'px-4 py-2.5' : 'px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6'
+                compact ? 'px-4 py-2.5' : 'px-5 py-3 md:flex-row md:items-center md:justify-between md:gap-4 sm:px-6'
               }`}
               style={isMe ? { backgroundColor: 'color-mix(in srgb, var(--accent-bg) 55%, transparent)' } : undefined}
             >
@@ -237,11 +237,18 @@ export function RoadmapRivalsCard({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold tabular-nums" style={{ backgroundColor: 'var(--surface-2)', color: idx === 0 && comparableOthers.length > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
-                      {idx === 0 && comparableOthers.length > 0 ? <Crown className="h-3 w-3" aria-hidden="true" /> : idx + 1}
+                      {idx === 0 && comparableOthers.length > 0 ? (
+                        <>
+                          <Crown className="h-3 w-3" aria-hidden="true" />
+                          <span className="sr-only">Rank 1</span>
+                        </>
+                      ) : (
+                        idx + 1
+                      )}
                     </span>
                     <span
                       className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: isOnline ? '#10b981' : '#94a3b8' }}
+                      style={{ backgroundColor: isOnline ? 'var(--success)' : 'var(--text-muted)' }}
                       title={isOnline ? 'Online now' : `Last seen ${relTime(r.ts)}`}
                       aria-hidden="true"
                     />
@@ -271,6 +278,11 @@ export function RoadmapRivalsCard({
 
                 {/* Progress Bar */}
                 <div
+                  role="progressbar"
+                  aria-valuenow={barPct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${r.name} progress`}
                   className={`${compact ? 'h-1.5' : 'h-2'} w-full overflow-hidden rounded-full`}
                   style={{ backgroundColor: 'color-mix(in srgb, var(--border-strong) 26%, var(--surface-2))' }}
                 >
@@ -309,7 +321,7 @@ export function RoadmapRivalsCard({
                           emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
                         }}
                         title="Send a friendly keep-going nudge"
-                        className="btn-subtle inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
+                        className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold disabled:opacity-50"
                         style={{ color: 'var(--warning)' }}
                       >
                         <Flame className="h-3 w-3" aria-hidden="true" />
@@ -323,10 +335,10 @@ export function RoadmapRivalsCard({
                         }}
                         title="Remove friend"
                         aria-label={`Remove friend ${r.name}`}
-                        className="btn-subtle inline-flex min-h-[36px] min-w-[36px] items-center lg:h-7 lg:w-7 lg:min-h-0 lg:min-w-0 justify-center rounded-lg"
-                        style={{ color: '#f59e0b' }}
+                        className="btn-subtle inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center rounded-lg"
+                        style={{ color: 'var(--warning)' }}
                       >
-                        <Star className="h-3.5 w-3.5" fill="#f59e0b" aria-hidden="true" />
+                        <Star className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
@@ -343,7 +355,8 @@ export function RoadmapRivalsCard({
                           navigate(`/board?room=${room}`);
                         }}
                         title="Invite friend to live whiteboard"
-                        className="btn-cta inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
+                        className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 30%, var(--border))' }}
                       >
                         <PenTool className="h-3 w-3" aria-hidden="true" />
                         Invite
@@ -372,7 +385,7 @@ export function RoadmapRivalsCard({
                         }
                       }}
                       title="Send friend request before live collaboration"
-                      className="btn-subtle inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2.5 text-[10.5px] font-bold disabled:opacity-60"
+                      className="btn-subtle inline-flex min-h-[40px] lg:min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold disabled:opacity-60"
                       style={{ color: 'var(--accent)', borderColor: 'var(--accent)' }}
                     >
                       <UserPlus className="h-3 w-3" aria-hidden="true" />
@@ -398,7 +411,8 @@ export function RoadmapRivalsCard({
               ? 'Sign in to race friends live.'
               : 'Sign in to share your chapter progress, nudge friends & start 1-tap collaborative boards.'}
           </span>
-          <button type="button" onClick={() => setAuthOpen(true)} className="btn-cta shrink-0 rounded-lg px-3 py-1 text-[11px] font-bold">
+          <button type="button" onClick={() => setAuthOpen(true)} className="btn-subtle shrink-0 inline-flex min-h-[40px] lg:min-h-[34px] items-center rounded-lg px-3 text-xs font-semibold"
+            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)', borderColor: 'color-mix(in srgb, var(--accent) 30%, var(--border))' }}>
             Sign in
           </button>
         </div>
@@ -407,7 +421,7 @@ export function RoadmapRivalsCard({
         <button
           type="button"
           onClick={() => navigate('/quant-plan?focus=rivals')}
-          className="flex w-full items-center justify-between gap-2 border-t border-[var(--border)] px-4 py-2 text-left text-[11px] font-semibold transition-colors hover:bg-[var(--surface-hover)]"
+          className="flex min-h-[40px] w-full items-center justify-between gap-2 border-t border-[var(--border)] px-4 py-2 text-left text-[11.5px] font-semibold transition-colors hover:bg-[var(--surface-hover)]"
           style={{ color: 'var(--accent)' }}
         >
           <span className="tabular-nums">
