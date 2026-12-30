@@ -371,7 +371,7 @@ export function VaultPage() {
                         setTopicFilter('');
                         setLimit(20);
                       }}
-                      className="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                      className="min-h-[36px] rounded-lg border px-3 py-1 text-[11px] font-semibold transition-colors lg:min-h-0 lg:px-2.5"
                       style={{
                         borderColor: on ? 'var(--accent)' : 'var(--border)',
                         backgroundColor: on ? 'var(--accent-bg)' : 'var(--bg)',
@@ -475,7 +475,7 @@ export function VaultPage() {
                           </span>
                         )}
                       </div>
-                      <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                      <div className="grid w-full grid-cols-4 overflow-hidden rounded-lg border sm:inline-flex sm:w-auto sm:shrink-0 sm:items-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}>
                         <button
                           type="button"
                           onClick={() => {

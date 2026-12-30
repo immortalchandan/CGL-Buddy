@@ -324,7 +324,7 @@ export function AuthGate({ children }: AuthGateProps) {
         {/* Copy */}
         <div>
           <h2 className="text-base font-bold tracking-tight">
-            {mode === 'signin' ? 'Sign in to continue' : 'Create your aspirant account'}
+            {mode === 'signin' ? 'Sign in to continue' : mode === 'reset' ? 'Reset your password' : 'Create your aspirant account'}
           </h2>
           <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             All progress, roadmaps, GS quizzes, mocks, and live whiteboards sync securely to your account.
@@ -332,6 +332,7 @@ export function AuthGate({ children }: AuthGateProps) {
         </div>
 
         {/* Mode Switcher */}
+        {mode !== 'reset' && (
         <div
           className="grid grid-cols-2 gap-1 rounded-xl border p-1"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
@@ -359,6 +360,7 @@ export function AuthGate({ children }: AuthGateProps) {
             </button>
           ))}
         </div>
+        )}
 
         {/* Auth Form */}
         <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -500,7 +502,7 @@ export function AuthGate({ children }: AuthGateProps) {
         <div className="space-y-3 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
           <div className="grid grid-cols-3 gap-1.5">
             {([
-              ['dark', 'Dark', '#0b0f17', '#eef2f7'],
+              ['dark', 'Dark', '#334155', '#94a3b8'],
               ['light', 'Paper', '#f3f5f8', '#0f172a'],
               ['sepia', 'Sepia', '#f3ede0', '#271f16'],
             ] as const).map(([val, lbl, swatchBg, swatchInk]) => {

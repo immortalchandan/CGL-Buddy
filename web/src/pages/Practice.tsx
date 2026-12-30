@@ -2500,8 +2500,8 @@ export function PracticePage() {
             </div>
           )}
           <div
-            className="inline-flex rounded-xl border p-0.5"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
+            className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-xl border p-0.5"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track-bg, var(--surface-2))' }}
             role="group"
             aria-label="Chapter mastery filter"
           >

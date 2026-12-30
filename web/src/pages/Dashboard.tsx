@@ -592,7 +592,7 @@ export function Dashboard() {
                   )}
                 </h2>
                 <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  <span className="tabular-nums">{daysLeft}</span> days to exam · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {roadmapToday} / {qTarget} Qs today
+                  {qPlan.activeChapter ? `Due ${formatShortDate(qPlan.activeChapter.deadlineDate)}` : `${daysLeft} days to exam`} · {dueShadows} due{shadows.length > dueShadows ? ` (${shadows.length} saved)` : ''} · {roadmapToday} / {qTarget} Qs today
                 </p>
               </div>
               <button

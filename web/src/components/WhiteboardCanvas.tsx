@@ -646,7 +646,7 @@ export function WhiteboardCanvas({
     if (!canvas) return;
     // Use native 3x sharpness on iPhone 16 / 16 Pro Max & high-DPI phones; cap 2x on large desktop monitors
     const rawDpr = window.devicePixelRatio || 1;
-    const maxDpr = boxSize.w < 640 ? 3 : 2;
+    const maxDpr = 2;
     const dpr = Math.min(rawDpr, maxDpr);
     const targetW = Math.max(1, Math.round(boxSize.w * dpr));
     const targetH = Math.max(1, Math.round(boxSize.h * dpr));

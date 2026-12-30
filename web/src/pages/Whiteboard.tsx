@@ -1173,7 +1173,7 @@ function ActiveWhiteboardRoom({
             onClick={() => void handleExportPng()}
             aria-label="Export PNG"
             title="Save page as PNG"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg sm:h-8 sm:w-8"
+            className="btn-ghost hidden h-8 w-8 items-center justify-center rounded-lg sm:inline-flex"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -1326,7 +1326,7 @@ function ActiveWhiteboardRoom({
             onClick={() => setShareOpen(true)}
             aria-label="Share QR or link"
             title="Show QR code, room link & settings"
-            className="btn-ghost inline-flex h-7 w-7 items-center justify-center rounded-lg sm:h-8 sm:w-8"
+            className="btn-ghost hidden h-8 w-8 items-center justify-center rounded-lg sm:inline-flex"
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
           </button>

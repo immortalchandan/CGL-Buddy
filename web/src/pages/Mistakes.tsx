@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileDown, Layers, PenTool, Play, Printer, Star, Trash2, XCircle } from 'lucide-react';
-import { RoughSheet } from '@/components/RoughSheet';
+const RoughSheet = lazy(() => import('@/components/RoughSheet').then((m) => ({ default: m.RoughSheet })));
 import { loadPinnacleBank, loadPyq202526Bank } from '@/lib/banks';
 import { exportMistakesRevisionPdf } from '@/lib/exportMistakesPdf';
 import { exportWeakTypesCheatSheetPdf } from '@/lib/exportCheatSheetPdf';
 import type { MockQuestion } from '@/lib/mockBuilder';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase';
 import { renderMathText } from '@/lib/mathFormat';
-import { SimilarPracticeModal } from '@/components/SimilarPracticeModal';
+const SimilarPracticeModal = lazy(() => import('@/components/SimilarPracticeModal').then((m) => ({ default: m.SimilarPracticeModal })));
 import { SolutionCard } from '@/components/SolutionCard';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -260,7 +260,7 @@ export function MistakesPage() {
   }, [starredIds, starredMap, pinnacle, pyq2526, fetchedStars]);
 
   return (
-    <div className="page-enter space-y-4">
+    <div className="page-enter space-y-4 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
@@ -738,7 +738,7 @@ export function MistakesPage() {
         </section>
       )}
       {similarSource && (
-        <SimilarPracticeModal source={similarSource} onClose={() => setSimilarSource(null)} />
+        <Suspense fallback={null}><SimilarPracticeModal source={similarSource} onClose={() => setSimilarSource(null)} /></Suspense>
       )}
 
       {/* Full-Screen Mistake Vault Zen Re-attempt Queue */}
@@ -898,11 +898,11 @@ export function MistakesPage() {
               </div>
             ) : null}
           </div>
-          <RoughSheet
+          <Suspense fallback={null}><RoughSheet
             open={roughOpen}
             onClose={() => setRoughOpen(false)}
             contextLabel="Mistake Queue"
-          />
+          /></Suspense>
         </div>
       )}
     </div>

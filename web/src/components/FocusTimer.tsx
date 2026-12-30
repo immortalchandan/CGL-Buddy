@@ -90,14 +90,24 @@ export function FocusTimer() {
   const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
   const ss = String(secsLeft % 60).padStart(2, '0');
 
+  const savedTitleRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!running) return;
-    const prev = document.title;
-    document.title = `${mm}:${ss} · Focus — CGL-Buddy`;
-    return () => {
-      document.title = prev;
-    };
+    if (running) {
+      if (savedTitleRef.current === null) savedTitleRef.current = document.title;
+      document.title = `${mm}:${ss} · Focus — CGL-Buddy`;
+    } else if (savedTitleRef.current !== null) {
+      document.title = savedTitleRef.current;
+      savedTitleRef.current = null;
+    }
   }, [running, mm, ss]);
+  useEffect(() => {
+    return () => {
+      if (savedTitleRef.current !== null) {
+        document.title = savedTitleRef.current;
+        savedTitleRef.current = null;
+      }
+    };
+  }, []);
 
   const ringR = 46;
   const ringCirc = 2 * Math.PI * ringR;

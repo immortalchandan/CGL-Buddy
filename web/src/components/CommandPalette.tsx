@@ -35,7 +35,8 @@ export function CommandPalette({
     if (open) {
       setQuery('');
       setActiveIdx(0);
-      window.setTimeout(() => inputRef.current?.focus(), 20);
+      const t = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => window.clearTimeout(t);
     }
   }, [open]);
 

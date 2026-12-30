@@ -148,7 +148,11 @@ export default defineConfig({
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
+        experimentalMinChunkSize: 8000,
         manualChunks(id) {
+          if (id.includes('/src/lib/whiteboardSync') || id.includes('/src/components/WhiteboardCanvas')) {
+            return 'whiteboard-core';
+          }
           if (!id.includes('node_modules')) return undefined;
           if (
             id.includes('/node_modules/react/') ||
@@ -162,6 +166,7 @@ export default defineConfig({
           if (id.includes('/node_modules/@tanstack/react-query') || id.includes('/node_modules/zustand/')) {
             return 'data';
           }
+          if (id.includes('/node_modules/lucide-react/')) return 'icons';
           return undefined;
         },
       },

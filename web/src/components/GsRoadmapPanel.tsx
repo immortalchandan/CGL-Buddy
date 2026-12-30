@@ -304,7 +304,7 @@ export function GsRoadmapPanel() {
             key={ep.id}
             type="button"
             onClick={() => openEpisode(planCh, v2Ch, ei, false)}
-            className="inline-flex h-auto min-h-[32px] max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-[11.5px] font-medium leading-snug transition-colors hover:border-[var(--accent)]"
+            className="inline-flex h-auto min-h-[36px] lg:min-h-[32px] max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-[11.5px] font-medium leading-snug transition-colors hover:border-[var(--accent)]"
             style={{
               borderColor: isDue
                 ? 'var(--warning)'
@@ -335,7 +335,7 @@ export function GsRoadmapPanel() {
       <button
         type="button"
         onClick={() => openEpisode(planCh, v2Ch, 0, true)}
-        className="inline-flex h-auto min-h-[32px] max-w-full items-center gap-1.5 rounded-lg border border-dashed px-2.5 py-1.5 text-[11.5px] font-medium leading-snug transition-colors hover:border-[var(--accent)]"
+        className="inline-flex h-auto min-h-[36px] lg:min-h-[32px] max-w-full items-center gap-1.5 rounded-lg border border-dashed px-2.5 py-1.5 text-[11.5px] font-medium leading-snug transition-colors hover:border-[var(--accent)]"
         style={{
           borderColor: 'var(--border-strong)',
           backgroundColor: 'transparent',

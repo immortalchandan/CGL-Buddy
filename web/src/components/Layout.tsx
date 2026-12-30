@@ -403,7 +403,7 @@ export function Layout() {
           aria-label={collapsed ? 'Live Whiteboard' : undefined}
           title={collapsed ? 'Live Whiteboard (Stylus & Collab)' : 'Open collaborative phone/friend whiteboard'}
           className={({ isActive }) =>
-            `group mb-1.5 flex items-center rounded-[10px] py-2 text-[13px] transition-colors ${
+            `group touch-target mb-1.5 flex items-center rounded-[10px] py-2 text-[13px] transition-colors ${
               collapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
             } ${isActive ? 'nav-item-active' : 'nav-item-idle font-medium'}`
           }

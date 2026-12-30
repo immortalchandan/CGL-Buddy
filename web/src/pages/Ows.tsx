@@ -538,7 +538,7 @@ export function OwsPage() {
                     </button>
                   </div>
                   <div className="text-[10.5px] lg:hidden" style={{ color: 'var(--text-muted)' }}>
-                    Tip: swipe left (Forgot) or right (Knew It) on tablet
+                    Tip: swipe left (Forgot) or right (Knew It) on touch devices
                   </div>
                 </div>
               )}

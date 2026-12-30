@@ -423,7 +423,8 @@ export function Mocks() {
     queryKey: ['daily-lb', weekId],
     queryFn: () => fetchLeaderboard(weekId, dateStr, mode, tierMode),
     staleTime: 20_000,
-    refetchInterval: 45_000,
+    enabled: tab === 'daily' && !activePaper && !report,
+    refetchInterval: tab === 'daily' && !activePaper && !report ? 45_000 : false,
   });
 
   const { data: mockIndex = [], isLoading: loadingIndex } = useQuery({
@@ -1936,7 +1937,7 @@ export function Mocks() {
               </div>
               )}
               <div
-                className="inline-flex rounded-lg border p-0.5"
+                className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 role="group"
                 aria-label="Filter papers by attempt status"
@@ -2360,7 +2361,7 @@ export function Mocks() {
                     Quant Roadmap →
                   </button>
                   <div
-                    className="inline-flex rounded-lg border p-0.5"
+                    className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                     style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                     role="group"
                     aria-label="Chapterwise test question count"
@@ -2813,7 +2814,7 @@ export function Mocks() {
                 4. Question Pool
               </div>
               <div
-                className="inline-flex rounded-lg border p-0.5"
+                className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 role="group"
                 aria-label="Custom mock question filter"
@@ -2847,7 +2848,7 @@ export function Mocks() {
                 5. Exam Year
               </div>
               <div
-                className="inline-flex rounded-lg border p-0.5"
+                className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 role="group"
                 aria-label="Custom mock exam year filter"
@@ -2880,7 +2881,7 @@ export function Mocks() {
                 6. Chapter Weighting
               </div>
               <div
-                className="inline-flex rounded-lg border p-0.5"
+                className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                 role="group"
                 aria-label="Custom mock chapter weighting mode"
@@ -3248,7 +3249,7 @@ export function Mocks() {
                       Completed attempts ({mockHistory.length})
                     </span>
                     <div
-                      className="inline-flex rounded-lg border p-0.5"
+                      className="inline-flex max-w-full flex-nowrap overflow-x-auto no-scrollbar rounded-lg border p-0.5"
                       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-2)' }}
                       role="group"
                       aria-label="Sort mock history"

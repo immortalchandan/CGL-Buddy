@@ -309,7 +309,7 @@ export function RoadmapRivalsCard({
                           emitToast(ok ? `Nudged ${r.name}!` : `Could not reach ${r.name}.`, ok ? 'success' : 'warning');
                         }}
                         title="Send a friendly keep-going nudge"
-                        className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
+                        className="btn-subtle inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2 text-[10.5px] font-semibold disabled:opacity-50"
                         style={{ color: 'var(--warning)' }}
                       >
                         <Flame className="h-3 w-3" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function RoadmapRivalsCard({
                         }}
                         title="Remove friend"
                         aria-label={`Remove friend ${r.name}`}
-                        className="btn-subtle inline-flex h-7 w-7 items-center justify-center rounded-lg"
+                        className="btn-subtle inline-flex min-h-[36px] min-w-[36px] items-center lg:h-7 lg:w-7 lg:min-h-0 lg:min-w-0 justify-center rounded-lg"
                         style={{ color: '#f59e0b' }}
                       >
                         <Star className="h-3.5 w-3.5" fill="#f59e0b" aria-hidden="true" />
@@ -343,7 +343,7 @@ export function RoadmapRivalsCard({
                           navigate(`/board?room=${room}`);
                         }}
                         title="Invite friend to live whiteboard"
-                        className="btn-cta inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
+                        className="btn-cta inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2.5 text-[10.5px] font-bold"
                       >
                         <PenTool className="h-3 w-3" aria-hidden="true" />
                         Invite
@@ -372,7 +372,7 @@ export function RoadmapRivalsCard({
                         }
                       }}
                       title="Send friend request before live collaboration"
-                      className="btn-subtle inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[10.5px] font-bold disabled:opacity-60"
+                      className="btn-subtle inline-flex min-h-[36px] items-center lg:h-7 lg:min-h-0 gap-1 rounded-lg px-2.5 text-[10.5px] font-bold disabled:opacity-60"
                       style={{ color: 'var(--accent)', borderColor: 'var(--accent)' }}
                     >
                       <UserPlus className="h-3 w-3" aria-hidden="true" />

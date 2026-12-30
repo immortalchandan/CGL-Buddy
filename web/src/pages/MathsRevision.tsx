@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
@@ -54,6 +54,8 @@ export function getMathsGuideChapterId(topic: string): number | null {
 
 export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
   const navigate = useNavigate();
+  const roRef = useRef<ResizeObserver | null>(null);
+  useEffect(() => () => { roRef.current?.disconnect(); }, []);
   const [searchParams] = useSearchParams();
   const theme = useAppStore((s) => s.theme);
   const iframeTheme = theme === 'sepia' ? 'sepia' : theme === 'light' ? 'light' : 'dark';
@@ -138,7 +140,10 @@ export function MathsRevisionPage({ defaultCh }: { defaultCh?: number } = {}) {
               frame.style.height = `${h}px`;
             };
             sync();
-            new ResizeObserver(sync).observe(doc.body);
+            roRef.current?.disconnect();
+                    const ro = new ResizeObserver(sync);
+                    ro.observe(doc.body);
+                    roRef.current = ro;
           }}
           className="block min-h-[560px] w-full border-0 transition-opacity duration-200"
           style={{ opacity: loaded ? 1 : 0 }}

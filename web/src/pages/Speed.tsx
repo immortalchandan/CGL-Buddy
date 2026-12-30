@@ -380,7 +380,7 @@ export function SpeedPage() {
       {tab === 'calc' && (
         <section
           data-spotlight
-          className={`tab-panel-enter studio-card hero-surface studio-spotlight mx-auto max-w-[680px] space-y-5 overflow-hidden p-6 text-center transition-shadow ${
+          className={`tab-panel-enter studio-card hero-surface studio-spotlight mx-auto max-w-[680px] space-y-5 overflow-hidden p-4 sm:p-6 text-center transition-shadow ${
             pulseState === 'ok' ? 'flash-ok' : pulseState === 'err' ? 'flash-err' : ''
           }`}
         >
@@ -668,7 +668,7 @@ export function SpeedPage() {
               }}
             >
               <span>
-                Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct}% accuracy
+                Verdict: {errNum <= 5 ? 'QUALIFIED (UR ≤ 5% error threshold)' : errNum <= 7 ? 'QUALIFIED (OBC/EWS ≤ 7% error threshold)' : 'Retry needed (> 7% errors)'} · {wpm} WPM · {accuracyPct} accuracy
               </span>
               <span
                 className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"

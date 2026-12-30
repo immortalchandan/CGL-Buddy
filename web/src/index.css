@@ -369,7 +369,7 @@ html[data-theme="sepia"][data-accent="slate"] {
     font-size: 16px !important;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px), (pointer: coarse) {
   .studio-card {
     background-color: var(--surface);
     backdrop-filter: none;
@@ -510,6 +510,11 @@ html[data-theme="sepia"][data-accent="slate"] {
   html[data-theme="light"] body::before,
   html[data-theme="sepia"] body::before {
     opacity: 0.42;
+  }
+  @media (max-width: 767px) {
+    body::before {
+      display: none;
+    }
   }
   .card-flip-in {
     transform-origin: top center;
